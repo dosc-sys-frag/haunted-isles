@@ -50,6 +50,7 @@ def write():
 {beats}{after}
 </main>
 ''' + (f'<div class="fireside"><button type="button" class="soft" id="bprev" hidden>Back</button><button type="button" class="go" id="bnext">{e(s["beats"][0].get("ask","Next"))}</button><a class="go" id="bafter" href="#after" hidden>{e(s.get("last","See where it happened"))}</a><span id="count"></span></div>\n' if tap else '') + f'''<script type="application/json" id="story">{json.dumps(run, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>
+<script src="js/pics.js"></script>
 <script src="js/sounds.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/story.js"></script>
@@ -63,6 +64,7 @@ def write():
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
 <p class="hub-end">A new one goes up each month.</p>
 </main>
+<script src="js/pics.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/stories.js"></script>
 <script src="js/nav.js"></script>

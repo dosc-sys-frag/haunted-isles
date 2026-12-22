@@ -173,13 +173,13 @@
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
     const w = el("div", "detail");
     w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length]), () => share(p.n, p.tag)));
-    let h = p.im ? '<div class="d-img"><img src="img/' + p.im.f + '.jpg" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">Photo: ' + credit(p.im.c) + "</span></div>" : "";
+    let h = p.im ? '<div class="d-img" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">Photo: ' + credit(p.im.c) + "</span></div>" : "";
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
 
-    if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.jpg" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
+    if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
 
     if (window.Grades) h += Grades.facts(p.g, esc);
     h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p);
@@ -190,6 +190,9 @@
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap === "peek") setSnap("half");
     highlight(id, null);
+    const pic = c.querySelector(".d-img img"); if (pic) { const ok = () => pic.classList.remove("in"); if (pic.complete && pic.naturalWidth) ok(); else pic.addEventListener("load", ok); }
+    /* the next one along, ready for the arrow */
+    setTimeout(() => { if (st.cur !== id) return; const q = byId[order[(i + 1) % order.length]]; if (q && q.im) new Image().src = "img/" + q.im.f + ".webp"; }, 1200);
     map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 700 });
   }
   function openSimple(kind, x, eyebrow, text, link) {

@@ -174,4 +174,10 @@ The list is always about somewhere, and says where: "Near you" or "Around Edenbr
 
 ## The scariest places
 
-`scariest.html` is in the main bar and is built from the gradings. The five faces are the filter. Every graded place shows a slim strip under its opening line.
+`scariest.html` is in the main bar and is built from the gradings. The five faces are the filter. Every graded place shows a slim strip under its opening line, which is not a link.
+
+## Pictures
+
+Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `_t.jpg` (the small one, shown behind while the big one arrives). `js/pics.js` tries a failed picture again by itself, and `sw.js` keeps pictures and sounds on the phone. If a picture is replaced under the same name, raise the number in `sw.js`.
+
+The ghost face and candles on a place page are information, not links.

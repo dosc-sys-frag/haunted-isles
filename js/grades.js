@@ -32,7 +32,7 @@ window.Grades = (function () {
     return '<svg class="gr-can" viewBox="0 0 120 100" role="img" aria-label="' + NERVE[n] + '">' + s + '<path d="M0 94.5h120" stroke="#2b3733" stroke-width="1"/></svg>';
   }
   /* on a place's page: one slim line under the opening, and who saw it further down */
-  function strip(g, esc) { return !g || !g[0] ? "" : '<a class="gr-strip" href="scariest.html' + (g[2] ? "?temper=" + g[2] : "") + '">' + (g[2] ? face(g[2]) + "<b>" + TEMPER[g[2]] + "</b>" : "") + candles(g[3]) + "<b>" + esc(NERVE[g[3]]) + "</b></a>"; }
+  function strip(g, esc) { return !g || !g[0] ? "" : '<div class="gr-strip">' + (g[2] ? face(g[2]) + "<b>" + TEMPER[g[2]] + "</b>" : "") + candles(g[3]) + "<b>" + esc(NERVE[g[3]]) + "</b></div>"; }
   function facts(g, esc) { return !g || !g[0] ? "" : '<dl class="gr-dl"><div><dt>Last seen</dt><dd>' + esc(g[0]) + "</dd></div><div><dt>Seen by</dt><dd>" + esc(g[1]) + "</dd></div></dl>"; }
   function panel(g, esc) {
     if (!g || !g[0]) return "";

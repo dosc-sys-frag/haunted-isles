@@ -144,3 +144,4 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .d-top>span{display:flex;gap:6px}
 .detail .golink{margin:0}.golink a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--wisp);text-underline-offset:4px}
 .acts{display:flex;gap:18px}.acts a,.acts button{border:0;padding:0;min-height:44px;font-family:inherit;letter-spacing:0;font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+.d-img{background-size:cover;background-position:center}.d-img img{transition:opacity .35s}.d-img img.in{opacity:0}

@@ -26,6 +26,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',)):
 <main>
 '''+body+'''
 </main>
+<script src="js/pics.js"></script>
 <script src="js/nav.js"></script>
 '''+''.join('<script src="%s"></script>\n'%x for x in scripts)+'''</body>
 </html>

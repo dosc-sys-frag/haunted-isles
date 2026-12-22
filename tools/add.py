@@ -11,7 +11,7 @@ KEEP = ['content', 'data', 'patterns.html', 'about.html', 'places.html', 'trails
 def save(f, d): json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 def photo(src, i):
     from PIL import Image
-    I = Image.open(src).convert('RGB'); I.thumbnail((900, 900)); I.save(f'img/{i}.jpg', quality=80, progressive=True); w, h = I.size; a = 4 / 3
+    I = Image.open(src).convert('RGB'); I.thumbnail((900, 900)); I.save(f'img/{i}.jpg', quality=80, progressive=True); I.save(f'img/{i}.webp', quality=66, method=6); w, h = I.size; a = 4 / 3
     I.crop(((w - min(w, h * a)) / 2, (h - min(h, w / a)) / 2, (w + min(w, h * a)) / 2, (h + min(h, w / a)) / 2)).resize((360, 270)).save(f'img/{i}_t.jpg', quality=74)
     return w, h
 def cal_errors(e):
