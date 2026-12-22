@@ -19,8 +19,8 @@
   const G = await (await fetch("data/guide.json")).json(), S = G.places;
   if (G.hero && G.hero.c && $("#hero-cred")) $("#hero-cred").innerHTML = "Wistman's Wood. Photo: " + credit(G.hero.c);
 
-  if ($("#gal")) G.gal.forEach((g) => { const li = el("li"), hoax = /fraud|hoax/i.test(g.v);
-    li.innerHTML = '<figure><div class="im"><img loading="lazy" src="img/' + g.f + '.jpg" width="' + g.w + '" height="' + g.h + '" alt="' + esc(g.t) + '"></div><figcaption><b>' + esc(g.t) + '</b><span class="yr">' + esc(g.y) + "</span><p>" + esc(g.cap) + '</p><span class="vd' + (hoax ? "" : " open") + '">' + esc(g.v) + '</span><div class="cred" style="margin-top:8px">' + credit(g.c) + "</div></figcaption></figure>"; $("#gal").appendChild(li); });
+  if ($("#gal")) G.gal.forEach((g) => { const li = el("li");
+    li.innerHTML = '<figure><div class="im"><img loading="lazy" src="img/' + g.f + '.jpg" width="' + g.w + '" height="' + g.h + '" alt="' + esc(g.t) + '"></div><figcaption><b>' + esc(g.t) + '</b><span class="yr">' + esc(g.y) + "</span><p>" + esc(g.cap) + '</p><div class="cred" style="margin-top:8px">' + credit(g.c) + "</div></figcaption></figure>"; $("#gal").appendChild(li); });
 
   if ($("#typebars")) (function () { const tot = G.types.reduce((a, t) => a + t[1], 0), mx = G.types[0][1];
     G.types.forEach((t) => $("#typebars").appendChild(el("div", "bar", "<span>" + esc(t[0]) + '</span><span class="tr"><i style="width:' + (100 * t[1] / mx).toFixed(0) + '%"></i></span><span class="v">' + Math.round(100 * t[1] / tot) + "%</span>"))); })();

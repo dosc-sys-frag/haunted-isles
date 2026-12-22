@@ -7,9 +7,13 @@
   const ROWS = {
     "#r-seen": ["epworth", "stocksbridge", "edgehill", "rendlesham", "borley", "enfield", "hinton", "woolpit"],
     "#r-dusk": ["castlerigg", "coldrum", "westkennet", "wayland", "chanctonbury", "reculver", "callanish", "maggiewall", "avebury"],
-    "#r-road": ["bluebell", "stocksbridge", "wistman", "plasteg", "bonnybridge", "overtoun"],
-    "#r-water": ["shipwrights", "goodwin", "llynfan", "flannan", "northberwick", "whitby", "stmichael"],
-    "#r-devil": ["loftus", "hellfire", "glamis", "chanctonbury", "brentor", "hoofmarks", "stanton", "blythburgh", "northberwick"],
+    "#r-road": ["bluebell", "a75", "stocksbridge", "wistman", "plasteg", "bonnybridge", "overtoun"],
+    "#r-water": ["shipwrights", "goodwin", "llynfan", "sandwood", "zennor", "dunwich", "semerwater", "corryvreckan", "flannan", "northberwick", "whitby", "stmichael"],
+    "#r-little": ["doonhill", "eildon", "dunvegan", "simonside", "schiehallion", "cottingley", "woolpit", "pentreifan"],
+    "#r-beasts": ["lochness", "morar", "lambton", "mordiford", "mawnan", "annis", "dinasemrys", "blythburgh"],
+    "#r-sky": ["broadhaven", "dechmont", "soutra", "rendlesham", "berwyn", "todmorden", "warminster", "edgehill"],
+    "#r-sleep": ["alderley", "loughgur", "richmond", "stiperstones", "knocknarea"],
+    "#r-devil": ["loftus", "hellfire", "glamis", "chanctonbury", "brentor", "hoofmarks", "dyke", "devilsbridge", "stanton", "blythburgh", "northberwick"],
   };
   for (const id in ROWS) $(id).innerHTML = ROWS[id].map((x) => by[x]).filter(Boolean).map((p) => '<li><a href="index.html#p-' + p.id + '">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.tag) + "</small></span></a></li>").join("");
   const st = { k: "all", q: "", nat: "", sort: "az" };
