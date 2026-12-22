@@ -153,3 +153,7 @@ Nothing is graded where something cruel really happened to real people: witch tr
 ```
 
 `inbox/added/` keeps the drafts that have gone in. `checked` is the day somebody last held the names and dates against the sources. If the text is edited it goes back to empty, and `check.py` counts how many are waiting.
+
+## The light on the map
+
+`js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.

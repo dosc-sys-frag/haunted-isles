@@ -26,14 +26,14 @@
   const FONT = ["Noto Sans Regular"];
   for (const l of style.layers) {
     const p = (l.paint = l.paint || {}), id = l.id;
-    if (l.type === "background") p["background-color"] = "#121715";
+    if (l.type === "background") p["background-color"] = "#101917";
     else if (l.type === "fill") {
-      if (/water/.test(id)) p["fill-color"] = "#070a0a";
+      if (/water/.test(id)) p["fill-color"] = "#04080b";
       else if (/wood|park|landcover/.test(id)) { p["fill-color"] = "#141c18"; p["fill-opacity"] = 0.7; }
       else if (/building/.test(id)) p["fill-color"] = "#1a201d";
       else if (/residential/.test(id)) p["fill-color"] = "#151b18";
     } else if (l.type === "line") {
-      if (/waterway/.test(id)) p["line-color"] = "#070a0a";
+      if (/waterway/.test(id)) p["line-color"] = "#04080b";
       else if (/motorway/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#3b4741";
       else if (/highway|road/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#28312d";
       else if (/railway/.test(id)) p["line-color"] = "#1d2421";
@@ -43,9 +43,17 @@
       p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2;
     }
   }
+  for (const l of style.layers) {
+    const p = l.paint, id = l.id;
+    if (l.type === "line" && !/waterway|boundary/.test(id)) p["line-opacity"] = ["interpolate", ["linear"], ["zoom"], 6.2, 0, 8, 1];
+    if (l.type === "symbol") { if (/country|state|continent/.test(id)) (l.layout = l.layout || {}).visibility = "none"; else p["text-opacity"] = ["interpolate", ["linear"], ["zoom"], 5.4, 0, 6.4, 0.85]; }
+  }
+  /* moonlight on the coast */
+  { const wi = style.layers.findIndex((l) => l.type === "fill" && l["source-layer"] === "water"); if (wi >= 0) { const w = style.layers[wi], base = { type: "line", source: w.source, "source-layer": "water", filter: ["match", ["get", "class"], ["ocean", "sea"], true, false] };
+    style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
   const map = new maplibregl.Map({ container: "map", style, center: [-3.6, 54.6], zoom: 4.6, minZoom: 4, maxZoom: 17, maxBounds: [[-22, 46], [12, 63.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
-  window.__map = map;
+  window.__map = map; Object.defineProperty(window, "__light", { get: () => lights });
 
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
@@ -172,7 +180,7 @@
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half"); highlight(null, null); spot(x);
     map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 600 });
   }
-  const spot = (x) => { const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
+  const spot = (x) => { if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
   const slug = (n) => n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : ""), h.u); }
   let CF = [], CC = [];
@@ -237,7 +245,9 @@
   /* ---------- map layers ---------- */
   const fc = (features) => ({ type: "FeatureCollection", features });
   const circlePoly = (c, km, n = 72) => { const pts = []; for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; pts.push([c[0] + (km / (111.2 * Math.cos(c[1] * Math.PI / 180))) * Math.cos(a), c[1] + (km / 111.2) * Math.sin(a)]); } return pts; };
+  let lights = null;
   function highlight(pid, lid) {
+    if (lights) lights.select(pid, lid);
     if (!map.getLayer("places-sel")) return;
     map.setFilter("places-sel", ["==", ["get", "id"], pid || ""]); map.setFilter("ley-hot", ["==", ["get", "id"], lid || ""]); map.setFilter("ley-pts", ["==", ["get", "ley"], lid || ""]); map.setFilter("ley-pts-l", ["==", ["get", "ley"], lid || ""]);
   }
@@ -251,7 +261,7 @@
   }
   function layerVis() {
     const v = (on) => (on ? "visible" : "none");
-    map.setLayoutProperty("haunts", "visibility", v(ticked("heat") && !st.heat)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
+    map.setLayoutProperty("haunts", "visibility", v(false)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
     for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v(ticked("haunt") && (st.k === "all" || st.k === "haunt")));
     for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && ticked("stones") && (st.k === "all" || st.k === "stones")));
     for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-ley").checked));
@@ -262,7 +272,7 @@
     /* Hide everything beyond Britain and Ireland: a sea-coloured mask with a hole around the islands. */
     const HOLE = [[-11.8, 49.2], [-6, 49.45], [-3.2, 49.85], [-1, 50.15], [0.4, 50.4], [1.3, 50.8], [1.58, 51.03], [2.0, 51.4], [2.7, 52.6], [2.2, 55], [0.5, 58.5], [0.5, 61.4], [-9.5, 61.4], [-14.5, 58], [-12.5, 52], [-11.8, 49.2]];
     map.addSource("mask", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], HOLE] } } });
-    map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#070a0a", "fill-antialias": false } });
+    map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#04080b", "fill-antialias": false } });
     map.addSource("haunts", { type: "geojson", data: fc(G.glow.map((h) => ({ type: "Feature", geometry: { type: "Point", coordinates: h }, properties: {} }))) });
     map.addSource("witches", { type: "geojson", data: fc(G.witches.map((w) => ({ type: "Feature", geometry: { type: "Point", coordinates: [w[0], w[1]] }, properties: { n: w[2], pl: w[3] } }))) });
     map.addSource("leys", { type: "geojson", data: fc(L.map((l) => ({ type: "Feature", geometry: { type: "LineString", coordinates: l.id === "apollo" ? l.ll : [l.ll[0], l.ll[l.ll.length - 1]] }, properties: { id: l.id, k: l.k, n: l.n } }))) });
@@ -306,10 +316,10 @@
     fetch("data/crops.json").then((r) => r.json()).then((d) => {
       CF = d.f.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], when: x[4], t: x[5], u: x[6] })); CC = d.c.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], field: x[4], d: x[5] }));
       const pts = (a) => fc(a.map((x) => ({ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: { i: x.i, n: x.n, c: x.d ? x.d.length : 1 } })));
-      map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF));
+      map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF)); if (lights) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     }).catch(() => {});
     map.addLayer({ id: "spot", type: "circle", source: "spot", paint: { "circle-radius": 14, "circle-color": "rgba(233,226,208,.15)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
-    fetch("data/ancient.json").then((r) => r.json()).then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (st.view === "list") renderList(); }).catch(() => {});
+    fetch("data/ancient.json").then((r) => r.json()).then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (lights) lights.add("anc", "stones", A); if (st.view === "list") renderList(); }).catch(() => {});
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 17], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     map.addLayer({ id: "places", type: "circle", source: "places", paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
@@ -317,6 +327,16 @@
     map.addLayer({ id: "trail-no", type: "symbol", source: "trail", filter: ["==", ["geometry-type"], "Point"], layout: { "text-field": ["get", "i"], "text-font": FONT, "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#0d100f" } });
     map.addLayer({ id: "me", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#e9e2d0", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 3 } });
 
+    /* The markers people see are drawn by js/light.js. These stay so that they can be tapped. */
+    for (const id of ["witches", "anc", "pins", "crops", "cropf", "spot", "places-sel", "places"]) { map.setPaintProperty(id, "circle-opacity", 0); map.setPaintProperty(id, "circle-stroke-opacity", 0); }
+    for (const id of ["leys", "leys-built", "ley-hot"]) map.setPaintProperty(id, "line-opacity", 0);
+    map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
+    map.setPaintProperty("trail-no", "text-color", "#fff6e2"); map.setPaintProperty("trail-no", "text-halo-color", "#0b0f0e"); map.setPaintProperty("trail-no", "text-halo-width", 1.6);
+    map.setPaintProperty("trail-line", "line-blur", 2); map.setPaintProperty("trail-line", "line-width", 4);
+    const at = (k) => st.k === "all" || st.k === k, up = () => !st.heat || map.getZoom() > 8.4;
+    lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: ticked("haunt") && at("haunt"), stones: ticked("stones") && at("stones"), strange: ticked("strange") && at("strange"), pin: up() && ticked("haunt") && at("haunt"), anc: !st.heat && ticked("stones") && at("stones"), crop: !st.heat && ticked("crop") && at("strange"), cropf: !st.heat && ticked("crop") && at("strange"), witch: !st.heat && ticked("witch"), ley: !st.heat && ticked("ley"), leyOnly: st.k === "ley", glow: ticked("heat") && !st.heat }) });
+    lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
+    if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     map.on("click", (e) => {
       const pad = 14, box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
       const pf = map.queryRenderedFeatures(box, { layers: ["places"] });

@@ -111,3 +111,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .hkey i{width:64px;height:7px;border-radius:9px;background:linear-gradient(90deg,#1d4a45,#469c8a,#e2b25c,#de7848)}
 
 .panel label>span{flex:1}.panel label .glow{background:radial-gradient(circle,#a9d8d2,rgba(169,216,210,0) 70%);width:20px;height:20px}
+#light{position:fixed;inset:0;z-index:1;pointer-events:none}
+#map{background:#04080b}
+.maplibregl-ctrl-attrib{background:rgba(4,8,11,.55)!important;color:#8f8c80!important}.maplibregl-ctrl-attrib-button{filter:invert(.75)}
+.chip .sw,.panel label .sw{box-shadow:0 0 8px 1px currentColor}

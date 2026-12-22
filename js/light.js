@@ -1,0 +1,104 @@
+/* The Haunted Isles: the light on the map. Every marker is a small living light drawn over the map: it breathes at its own pace,
+   wisps travel between hauntings, embers come off the strange places and light runs along the ley lines.
+   The map's own circles are still there underneath, invisible, so that tapping works as before. */
+window.Light = function (map, opt) {
+  "use strict";
+  const cv = document.createElement("canvas"); cv.id = "light"; cv.setAttribute("aria-hidden", "true"); document.getElementById("map").after(cv);
+  const c = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = Math.PI * 2, R = Math.random, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  let W = 0, H = 0, D = 1, pts = [], leys = [], t0 = performance.now(), last = 0, raf = 0, moving = false, sel = null, selLey = null, spot = null, z = 5, ws = 1, ox = 0, oy = 0;
+  let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
+
+  /* ---------- sprites, painted once ---------- */
+  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], witch: [186, 146, 232], bone: [255, 244, 222], mist: [74, 146, 146], sea: [48, 96, 124] };
+  const rgba = (k, a) => "rgba(" + COL[k].join(",") + "," + a + ")";
+  const page = (s) => { const x = document.createElement("canvas"); x.width = x.height = s; return [x, x.getContext("2d")]; };
+  function blob(g, x, y, r, k, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(k, a)); q.addColorStop(0.35, rgba(k, a * 0.42)); q.addColorStop(0.7, rgba(k, a * 0.1)); q.addColorStop(1, rgba(k, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  let seed = 7; const S = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  /* a halo that isn't quite round: a few soft lobes leaning different ways */
+  const halo = (k) => Array.from({ length: 5 }, () => { const [x, g] = page(128); g.globalCompositeOperation = "lighter"; blob(g, 64, 64, 60, k, 0.3); for (let i = 0; i < 6; i++) { const a = S() * TAU, d = 8 + S() * 20; blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 16 + S() * 22, k, 0.1 + S() * 0.13); } return x; });
+  const core = (k) => { const [x, g] = page(64); g.globalCompositeOperation = "lighter"; blob(g, 32, 32, 30, k, 0.9); blob(g, 32, 32, 17, k, 0.9); blob(g, 32, 32, 12, "bone", 1); return x; };
+  const cloud = (k) => Array.from({ length: 3 }, () => { const [x, g] = page(256); g.globalCompositeOperation = "lighter"; for (let i = 0; i < 26; i++) { const a = S() * TAU, d = Math.pow(S(), 0.7) * 78; blob(g, 128 + Math.cos(a) * d * 1.05, 128 + Math.sin(a) * d * 0.7, 24 + S() * 34, k, 0.05 + S() * 0.08); } return x; });
+  const ring = (k) => { const [x, g] = page(128), q = g.createRadialGradient(64, 64, 34, 64, 64, 62); q.addColorStop(0, rgba(k, 0)); q.addColorStop(0.55, rgba(k, 0.5)); q.addColorStop(0.7, rgba(k, 0.28)); q.addColorStop(1, rgba(k, 0)); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return x; };
+  const swirl = () => Array.from({ length: 6 }, () => { const [x, g] = page(128); g.globalCompositeOperation = "lighter"; const n = 46 + S() * 30, gap = S() * TAU, wide = 0.5 + S() * 1.1, r0 = 34 + S() * 8, tw = S() < 0.5 ? 1 : -1; for (let i = 0; i < n; i++) { const a = (i / n) * TAU, miss = Math.max(0, 1 - Math.abs(((a - gap + TAU * 1.5) % TAU) - Math.PI) / wide), d = r0 + (S() - 0.5) * 11 + Math.sin(a * 3 + gap) * 3; blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 5 + S() * 7, "crop", (0.1 + S() * 0.2) * (1 - miss * 0.9)); }
+    for (let i = 0; i < 34; i++) { const u = i / 34, a = gap + tw * u * TAU * 1.6, d = 4 + u * (r0 - 6); blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 4 + S() * 5, "crop", 0.05 + S() * 0.1); } blob(g, 64, 64, 26, "crop", 0.12); return x; });
+  const SWIRL = swirl();
+  const HALO = {}, CORE = {}, RING = {}; for (const k of ["haunt", "stones", "strange", "crop", "witch"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
+  const MIST = cloud("mist"), SEA = cloud("sea"); RING.bone = ring("bone"); CORE.bone = core("bone");
+
+  /* ---------- where things are ---------- */
+  const mx = (lon) => lon / 360 + 0.5, my = (lat) => 0.5 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / TAU;
+  /* size and brightness of each sort: [core, halo, brightness] */
+  const SORT = { place: [1, 1, 1], pin: [0.62, 0.66, 0.72], anc: [0.44, 0.42, 0.6], crop: [0.3, 0.34, 0.42], cropf: [0.62, 0.6, 0.8], witch: [0.4, 0.5, 0.55] };
+  function add(sort, k, list) {
+    pts = pts.filter((p) => p.sort !== sort);
+    list.forEach((o) => { const h = Math.abs(Math.sin(o.lon * 91.7 + o.lat * 47.3) * 43758.5) % 1, h2 = (h * 97.13) % 1, h3 = (h * 641.7) % 1; pts.push({ sort, k: k || o.k, id: o.id, x: mx(o.lon), y: my(o.lat), n: o.w || 1, h, h2, h3, v: (h * 5) | 0, born: calm ? 0 : 300 + (58.5 - o.lat) * 90 + h2 * 1500, f: 0 }); });
+    pts.forEach((p) => { let n = 0; for (const q of pts) if (q !== p && Math.abs(q.x - p.x) < 0.0009 && Math.abs(q.y - p.y) < 0.0009) n += q.sort === "crop" ? 0.35 : 1; p.c = n; }); pts.sort((a, b) => (a.sort === "place") - (b.sort === "place")); kick();
+  }
+  function lines(L) { leys = L.map((l) => ({ id: l.id, k: l.k, p: l.ll.map((q) => [mx(q[0]), my(q[1])]), h: R() })); }
+  /* the mist: big slow clouds that belong to the map, thickest where the hauntings are */
+  const FOG = [[-1.6, 52.2, 3.3, 0], [0.7, 51.3, 2.6, 0], [-3.9, 50.8, 2.8, 0], [-3.6, 52.4, 2.8, 0], [-1.6, 54.3, 3, 0], [-3.4, 56, 3.1, 0], [-4.6, 57.6, 3.4, 0], [-7.2, 54.2, 3.1, 0], [-8.4, 52.4, 3.3, 0], [-6.4, 53.1, 2.4, 0], [-2.8, 59.2, 2.4, 0],
+    [-5, 53.6, 4.4, 1], [2.6, 54.6, 5.4, 1], [-10.5, 55.6, 5.6, 1], [-6.5, 50, 5, 1], [-0.4, 58, 5, 1], [-11.5, 51.6, 4.6, 1]].map((f, i) => ({ x: mx(f[0]), y: my(f[1]), r: f[2] / 360 * 1.5, s: f[3], i }));
+
+  function size() { D = Math.min(1.75, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + "px"; cv.style.height = H + "px"; draw(performance.now()); }
+  function aim() { const q = map.getCenter(), a = map.project(q); z = map.getZoom(); ws = 512 * Math.pow(2, z); ox = a.x - mx(q.lng) * ws; oy = a.y - my(q.lat) * ws; }
+  const X = (p) => p.x * ws + ox, Y = (p) => p.y * ws + oy;
+  const put = (im, x, y, r, a) => { if (a < 0.004) return; c.globalAlpha = a > 1 ? 1 : a; c.drawImage(im, x - r, y - r, r * 2, r * 2); };
+  function turn(im, x, y, r, a, w) { if (a < 0.004) return; c.globalAlpha = a > 1 ? 1 : a; const s = Math.sin(w) * D, k = Math.cos(w) * D; c.setTransform(k, s, -s, k, x * D, y * D); c.drawImage(im, -r, -r, r * 2, r * 2); c.setTransform(D, 0, 0, D, 0, 0); }
+
+  function draw(now) {
+    const t = calm ? 9000 : now - t0, sec = t / 1000, see = opt.see(); aim();
+    c.setTransform(D, 0, 0, D, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, W, H); c.globalCompositeOperation = "lighter";
+    const near = clamp((z - 4.4) / 6, 0, 1), rise = clamp(t / 2600, 0, 1);
+
+    /* mist */
+    for (const f of FOG) { if (!f.s && !see.glow) continue; const r = f.r * ws * (1 + Math.sin(sec / 9 + f.i * 1.7) * 0.07), x = X(f) + Math.sin(sec / 13 + f.i * 2.1) * r * 0.1, y = Y(f) + Math.cos(sec / 17 + f.i) * r * 0.07; if (x + r < 0 || x - r > W || y + r < 0 || y - r > H) continue;
+      const a = (f.s ? 0.55 : 1) * (0.78 + Math.sin(sec / 7 + f.i * 2.3) * 0.2) * rise * clamp(1 - Math.max(0, z - 6) * 0.2, 0.18, 1), S2 = f.s ? SEA : MIST; turn(S2[f.i % 3], x, y, r, a, sec / 70 * (f.i % 2 ? 1 : -1) + f.i); turn(S2[(f.i + 1) % 3], x + r * 0.18, y - r * 0.08, r * 0.8, a * 0.7, -sec / 55 + f.i * 2); }
+
+    /* ley lines: a thread of light that is brighter in some places than others, and the bright places move */
+    if (see.ley) for (const l of leys) { const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.k === "built" ? "bone" : "stones";
+      for (let i = 1; i < l.p.length; i++) { if (l.id !== "apollo" && i > 1) break; const a = l.p[i - 1], b = l.id === "apollo" ? l.p[i] : l.p[l.p.length - 1], x0 = a[0] * ws + ox, y0 = a[1] * ws + oy, x1 = b[0] * ws + ox, y1 = b[1] * ws + oy; if (Math.max(x0, x1) < -40 || Math.min(x0, x1) > W + 40 || Math.max(y0, y1) < -40 || Math.min(y0, y1) > H + 40) continue;
+        const far = see.leyOnly ? 1.3 : 0.62 + 0.38 * clamp((z - 5.2) / 2.2, 0, 1), long = l.id === "apollo" && !on ? 0.55 : 1, lit = on ? 1 : far * long;
+        const g = c.createLinearGradient(x0, y0, x1, y1); for (let q = 0; q <= 14; q++) { const u = q / 14, e = Math.sin(u * Math.PI), s = 0.5 + 0.5 * Math.sin(u * 13 - sec * 0.55 + l.h * 40) * Math.sin(u * 5 + sec * 0.23 + l.h * 9); g.addColorStop(u, rgba(k, (0.03 + 0.62 * s * s) * (0.12 + 0.88 * e))); }
+        c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.75) * rise * dim * lit; c.lineWidth = on ? 1.6 : 0.8; c.stroke(); } }
+    for (const r of runs) { const l = r.l, a = l.p[0], b = l.p[l.p.length - 1], p = (t - r.t) / r.d; if (p > 1 || p < 0) continue; for (let k = 0; k < 9; k++) { const u = clamp(r.back ? 1 - p + k * 0.012 : p - k * 0.012, 0, 1), x = (a[0] + (b[0] - a[0]) * u) * ws + ox, y = (a[1] + (b[1] - a[1]) * u) * ws + oy; put(CORE.stones, x, y, (k ? 4.5 : 8) - k * 0.35, (1 - k / 9) * 0.7 * Math.sin(Math.PI * p)); } }
+
+    /* the lights */
+    const cr = 4.9 + near * 9, hr = 19 + near * 36;
+    for (const p of pts) { const on = see[p.sort] && (p.sort !== "place" || see[p.k]); p.f += ((on ? 1 : 0) - p.f) * (calm || moving ? 1 : 0.09); if (p.f < 0.01) continue;
+      const wx = Math.sin(sec * (0.35 + p.h * 0.4) + p.h2 * TAU) * (1 + near * 1.6), wy = Math.cos(sec * (0.3 + p.h3 * 0.4) + p.h * TAU) * (1 + near * 1.6), x = X(p) + wx, y = Y(p) + wy; p.sx = x; p.sy = y; if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { p.off = true; continue; } p.off = false;
+      const b = clamp((t - p.born) / 1100, 0, 1); if (!b) continue; const flash = b < 1 ? Math.sin(b * Math.PI) * 0.8 : 0;
+      const Q = SORT[p.sort], thin = 1 - Math.min(0.8, (p.c || 0) * 0.075) * (1 - near * 0.8), big = p.sort === "crop" || p.sort === "witch" ? 1 + Math.min(1.2, Math.sqrt(p.n) * 0.12) : 1;
+      /* breathing: slow, uneven, and out of step with its neighbours. The strange places gutter a little, like a candle. */
+      let br = 0.72 + 0.2 * Math.sin(sec * (0.55 + p.h * 0.7) + p.h2 * TAU) + 0.12 * Math.sin(sec * (1.3 + p.h3) + p.h * 30); if (p.k === "strange") br += 0.1 * Math.sin(sec * 7.3 + p.h * 50) * Math.sin(sec * 2.9 + p.h2 * 20); if (p.k === "stones") br = 0.8 + 0.16 * Math.sin(sec * (0.3 + p.h * 0.25) + p.h2 * TAU);
+      if (p.hit) { const q = (t - p.hit) / 1500; if (q < 1) br += (1 - q) * (1 - q) * 0.9; else p.hit = 0; }
+      const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (z < 9 ? 0.6 : 0.85) : 1); if (mine) br += 0.5;
+      const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1);
+      if (p.sort !== "crop" || z > 9) turn(HALO[p.k][p.v], x, y, rh, a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin, p.h * TAU + sec * (p.h2 - 0.5) * 0.35);
+      if ((p.sort === "crop" || p.sort === "cropf") && z > 7.4) turn(SWIRL[(p.h2 * 6) | 0], x, y, (5 + near * 11) * big * (0.75 + p.h3 * 0.55) * (0.95 + 0.06 * br), a * (0.75 + 0.5 * br) * clamp((z - 7.4) / 1.2, 0, 1), p.h * TAU + sec * (p.h - 0.5) * 0.25);
+      put(CORE[p.k], x, y, cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1), a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin));
+      if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
+    }
+    if (spot) { const x = X(spot), y = Y(spot), q = (sec % 2.6) / 2.6; put(CORE.bone, x, y, 13, 0.7); put(RING.bone, x, y, 16 + q * 26, (1 - q) * 0.75); }
+    if (sel && !calm) { const p = pts.find((o) => o.sort === "place" && o.id === sel); if (p && !p.off) { const q = (sec % 2.8) / 2.8; put(RING[p.k], p.sx, p.sy, 14 + q * 34, (1 - q) * 0.7); } }
+    if (calm) return;
+
+    embers = embers.filter((e) => { const p = (t - e.t) / e.d; if (p >= 1) return false; if (!e.p.off && e.p.f > 0.5) { const x = e.p.sx + e.x + e.s * p + Math.sin(p * 9 + e.w) * 2.4, y = e.p.sy - e.u * p; put(CORE.strange, x, y, 2.5 * (1 - p * 0.5), Math.sin(Math.PI * Math.min(1, p * 1.3)) * 0.9 * (1 - p * 0.4)); } return true; });
+    rings = rings.filter((r) => { const p = (t - r.t) / 1900; if (p >= 1) return false; if (!r.p.off) { const e = 1 - Math.pow(1 - p, 2.4); put(RING[r.p.k], r.p.sx, r.p.sy, 6 + e * (r.big ? 34 : 20), (1 - p) * (1 - p) * (r.big ? 0.75 : 0.45)); } return true; });
+    /* wisps: they leave one haunting, wander, and settle on another */
+    wisps = wisps.filter((w) => { const p = (t - w.t) / w.d; if (p >= 1) { w.b.hit = t; rings.push({ p: w.b, t }); return false; } const A = w.a, B = w.b, dx = X(B) - X(A), dy = Y(B) - Y(A), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      for (let k = 0; k < 11; k++) { const u = Math.max(0, e - k * 0.021), s = Math.sin(u * Math.PI), wob = Math.sin(u * 11 + w.h * 9) * 0.05 * s, x = X(A) + dx * u - dy * (w.c * s + wob), y = Y(A) + dy * u + dx * (w.c * s + wob); put(CORE.haunt, x, y, k ? 4.6 - k * 0.3 : 7.5, (1 - k / 11) * 0.72 * Math.min(1, Math.sin(Math.PI * p) * 2)); } return true; });
+    runs = runs.filter((r) => t - r.t < r.d);
+    if (moving) return;
+    const vis = (f) => pts.filter((p) => !p.off && p.f > 0.9 && t > p.born + 1200 && f(p));
+    if (t > nextWisp) { nextWisp = t + 500 + R() * 1100; const v = vis((p) => p.k === "haunt" && p.sort !== "crop"); if (v.length > 3 && wisps.length < 6) { const a = v[(R() * v.length) | 0], o = v.filter((p) => { const d = Math.hypot(p.sx - a.sx, p.sy - a.sy); return d > 28 && d < 170; }); if (o.length) { const b = o[(R() * o.length) | 0]; wisps.push({ a, b, t, d: 1700 + R() * 1700, c: (R() - 0.5) * 0.6, h: R() }); a.hit = t; } } }
+    if (t > nextPing) { nextPing = t + 1500 + R() * 2300; const v = vis((p) => p.sort === "place"); if (v.length) { const p = v[(R() * v.length) | 0]; p.hit = t; rings.push({ p, t, big: true }); } }
+    if (see.ley && t > nextRun) { nextRun = t + 1500 + R() * 2400; const v = leys.filter((l) => l.k !== "built" && l.id !== "apollo" && Math.hypot((l.p[0][0] - l.p[l.p.length - 1][0]) * ws, (l.p[0][1] - l.p[l.p.length - 1][1]) * ws) > 30); if (v.length) { const l = v[(R() * v.length) | 0]; runs.push({ l, t, d: 2600 + R() * 2600, back: R() < 0.5 }); } }
+  }
+
+  /* While the map is moving, the light is drawn in the same frame as the map so that nothing slides. At rest it runs by itself, and the map underneath doesn't have to redraw. */
+  function frame(n) { raf = 0; if (document.hidden || calm) return; raf = requestAnimationFrame(frame); if (moving || n - last < 30) return; if (opt.covered()) return; last = n; draw(n); }
+  function kick() { if (calm) { requestAnimationFrame(() => draw(performance.now())); return; } if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
+  map.on("movestart", () => { moving = true; }); map.on("moveend", () => { moving = false; kick(); }); map.on("render", () => { if (moving || calm) draw(performance.now()); });
+  addEventListener("resize", size); document.addEventListener("visibilitychange", kick); size(); kick();
+  return { add, lines, select(p, l) { sel = p || null; selLey = l || null; kick(); }, spot(q) { spot = q ? { x: mx(q.lon), y: my(q.lat) } : null; kick(); }, refresh: kick, stats: () => ({ wisps: wisps.length, embers: embers.length, rings: rings.length, runs: runs.length, pts: pts.length }), time(n) { for (let i = 0; i < n; i++) draw(performance.now()); } };
+};
