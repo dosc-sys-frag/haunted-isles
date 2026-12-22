@@ -8,11 +8,11 @@
   const u = new URLSearchParams(location.search), st = { t: u.get("temper") || "", n: u.get("nerve") || "", s: u.get("sort") || "worst", q: u.get("q") || "" };
   const az = (a, b) => bare(a.n).localeCompare(bare(b.n));
   const sorters = { worst: (a, b) => b.g[2] - a.g[2] || b.g[3] - a.g[3] || az(a, b), nerve: (a, b) => b.g[3] - a.g[3] || b.g[2] - a.g[2] || az(a, b), gentle: (a, b) => (a.g[2] || 9) - (b.g[2] || 9) || (a.g[3] || 9) - (b.g[3] || 9) || az(a, b), az };
-  const opt = (sel, L) => { $(sel).innerHTML = L.map((x) => '<option value="' + x[0] + '">' + esc(x[1]) + "</option>").join(""); };
-  opt("#gn", [["", "How hard to visit?"]].concat([5, 4, 3, 2, 1, 0].map((n) => [n, G.NERVE[n]])));
-  opt("#gs", [["worst", "Nastiest first"], ["gentle", "Gentlest first"], ["nerve", "Hardest to visit"], ["az", "A to Z"]]);
+  const SORT = { worst: "Nastiest first", gentle: "Gentlest first", nerve: "Hardest to visit", az: "A to Z" };
+  /* easiest first, and the ones to leave alone at the end */
+  const HARD = [1, 2, 3, 4, 5, 0];
   if (!sorters[st.s]) st.s = "worst";
-  $("#gn").value = st.n; $("#gs").value = st.s; $("#gq").value = st.q;
+  $("#gq").value = st.q;
   function pool() {
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
     return P.filter((p) => (st.n === "" || p.g[3] === +st.n) && words.every((w) => (p.n + " " + p.pl + " " + p.g[0] + " " + p.g[1]).toLowerCase().includes(w)));
@@ -20,6 +20,7 @@
   function draw() {
     const A = pool(), L = A.filter((p) => st.t === "" || p.g[2] === +st.t).sort(sorters[st.s]);
     $("#gfaces").innerHTML = [1, 2, 3, 4, 5].map((t) => '<button type="button" data-t="' + t + '" aria-pressed="' + (String(t) === st.t) + '">' + G.face(t) + "<b>" + tname(t) + "</b></button>").join("");
+    $("#gn").innerHTML = "<span>" + (st.n === "" ? "Hard to visit?" : esc(G.NERVE[st.n])) + "</span>"; $("#gn").classList.toggle("on", st.n !== ""); $("#gs").innerHTML = "<span>" + SORT[st.s] + "</span>";
     $("#gcount").textContent = L.length ? L.length + (L.length === 1 ? " place" : " places") : "Nothing matches.";
     $("#gall").hidden = !(st.t || st.n || st.q);
     $("#gl").innerHTML = L.map((p) => '<li><a href="index.html#p-' + p.id + '"><span class="gf">' + (p.g[2] ? G.face(p.g[2]) : "") + "</span><span class=\"gt\"><b>" + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="gw">' + tname(p.g[2]) + " &middot; " + esc(G.NERVE[p.g[3]]) + "</span>" + (p.g[0] ? "<small>Last seen: " + esc(p.g[0]) + "</small><small>Seen by: " + esc(p.g[1]) + "</small>" : "<small>Left ungraded</small>") + '</span><span class="gk">' + G.candles(p.g[3]) + "</span></a></li>").join("");
@@ -33,9 +34,22 @@
     if (scrollY > top) scrollTo(0, top);
   }
   $("#gfaces").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.t = st.t === b.dataset.t ? "" : b.dataset.t; change(); });
-  $("#gall").addEventListener("click", () => { st.t = st.n = st.q = ""; $("#gn").value = ""; $("#gq").value = ""; change(); });
-  $("#gn").addEventListener("change", (e) => { st.n = e.target.value; change(); });
-  $("#gs").addEventListener("change", (e) => { st.s = e.target.value; change(); });
+  $("#gall").addEventListener("click", () => { st.t = st.n = st.q = ""; $("#gq").value = ""; change(); });
+  /* Two buttons that each open a menu under them. The question is the heading, so it can't be taken for one of the answers. */
+  const gm = $("#gm"); let open = "";
+  function shut(back) { if (!open) return; const b = $("#" + open); open = ""; gm.hidden = true; b.setAttribute("aria-expanded", "false"); if (back) b.focus({ preventScroll: true }); }
+  function menu(id) {
+    if (open === id) return shut(true); shut(); open = id; $("#" + id).setAttribute("aria-expanded", "true"); const hard = id === "gn", now = hard ? st.n : st.s, A = P.filter((p) => st.t === "" || p.g[2] === +st.t);
+    const row = (v, label, pic, n) => '<button type="button" data-v="' + v + '" aria-pressed="' + (String(v) === String(now)) + '"' + (n === 0 ? " disabled" : "") + ">" + (pic || "") + "<span>" + esc(label) + "</span>" + (n == null ? "" : "<small>" + n + "</small>") + "</button>";
+    gm.setAttribute("aria-label", hard ? "How hard is it to visit?" : "What order?");
+    gm.innerHTML = "<h3>" + (hard ? "How hard is it to visit?" : "What order?") + "</h3>" + (hard ? HARD.map((n) => row(n, G.NERVE[n], G.candles(n), A.filter((p) => p.g[3] === n).length)).join("") + (st.n === "" ? "" : row("", "Show all of them")) : Object.keys(SORT).map((k) => row(k, SORT[k])).join(""));
+    gm.classList.toggle("hard", hard); gm.hidden = false;
+    /* make room for it */
+    const low = gm.getBoundingClientRect().bottom - (innerHeight - 64), up = $("#gbar").getBoundingClientRect().top; if (low > 0 && up > 0) scrollBy({ top: Math.min(low + 12, up), behavior: "smooth" });
+  }
+  $("#gn").addEventListener("click", () => menu("gn")); $("#gs").addEventListener("click", () => menu("gs"));
+  gm.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (open === "gn") st.n = st.n === b.dataset.v ? "" : b.dataset.v; else st.s = b.dataset.v; shut(true); change(); });
+  document.addEventListener("pointerdown", (e) => { if (open && !e.target.closest("#gm,.gpick")) shut(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(true); });
   $("#gq").addEventListener("input", (e) => { st.q = e.target.value.trim(); change(); });
   /* coming back from a place returns to the same spot */
   const K = "hi-gradings"; draw();

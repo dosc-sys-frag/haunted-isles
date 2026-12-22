@@ -268,3 +268,18 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 #gall{background:none;border:0;color:var(--wisp);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 0 0 14px;font-size:1rem;cursor:pointer}#gall[hidden]{display:none}
 .gfaces button[aria-pressed="false"]:not(:hover){opacity:.95}.gfaces:has([aria-pressed="true"]) button[aria-pressed="false"]{opacity:.5}
 @media(min-width:700px){.gfaces svg{max-height:150px}}
+
+.gpick{position:relative;min-height:44px;padding:0 34px 0 14px;border-radius:10px;border:1px solid var(--moss);background:var(--bog);color:var(--bone);font-size:1rem;text-align:left;cursor:pointer;min-width:0}
+.gpick span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpick::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.gpick[aria-expanded="true"]{border-color:var(--wisp)}.gpick[aria-expanded="true"]::after{transform:translateY(-25%) rotate(225deg)}
+.gpick.on{border-color:var(--wisp);background:rgba(169,216,210,.1)}
+.gbar{z-index:4}
+.gmenu{position:absolute;left:0;right:0;top:calc(100% - 4px);z-index:5;padding:14px 12px 12px;border:1px solid var(--moss);border-radius:14px;background:#0f1514;box-shadow:0 22px 50px rgba(0,0,0,.75);max-height:calc(100dvh - 270px);min-height:220px;overflow-y:auto;overscroll-behavior:contain}
+.gmenu[hidden]{display:none}
+.gmenu h3{font:400 1.3rem/1.2 var(--display);margin:0 4px 10px;color:var(--bone)}
+.gmenu button{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;width:100%;min-height:46px;padding:4px 10px;border:0;border-top:1px solid var(--moss);background:none;color:var(--bone);font-size:1.05rem;text-align:left;cursor:pointer}
+.gmenu.hard button{grid-template-columns:56px 1fr auto}.gmenu.hard button[data-v=""]{grid-template-columns:1fr;color:var(--wisp)}
+.gmenu svg{width:56px;height:46px}.gmenu small{color:var(--ash)}
+.gmenu button[aria-pressed="true"]{background:rgba(169,216,210,.12);color:#fff}
+.gmenu button:disabled{opacity:.35;cursor:default}
