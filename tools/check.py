@@ -26,7 +26,7 @@ def language(c):
         if m: W.append(f'{why}: "...{t[max(0, m.start() - 25):m.end() + 15]}..."')
     m = re.search(AMERICAN, t)
     if m: W.append(f'American spelling: "{m[0]}"')
-    low, high = (110, 340) if c['k'] == 'stones' else (150, 360)
+    low, high = (90, 340) if c['k'] == 'stones' else (110, 340)
     if words < low: E.append(f'too short to tell the story: {words} words, at least {low}')
     if words > high: W.append(f'long for a phone: {words} words')
     if len(paras) < 3: E.append(f'{len(paras)} paragraphs, at least 3')
@@ -38,6 +38,9 @@ def language(c):
     for i, x in enumerate(paras):
         z = [s for s in re.split(r'(?<=[.!?])\s+(?=[A-Z"\'“‘])', x) if s]
         if len(z) > 1 and len(z[-1].split()) <= 6: W.append(f'neat closing line, join it up or cut it: "{z[-1]}"')
+    z = [len(x.split()) for x in paras]
+    if len(z) > 2 and max(z) < 1.45 * min(z): W.append('every paragraph is about the same length: ' + ', '.join(map(str, z)) + ' words')
+    for x in repeats(t): W.append('said more than once: ' + x)
     if len(c['tag'].split()) > 14: W.append('the line under the title is long')
     return E, W
 # ---------- credit where possible: a gap never keeps a story out, but somebody has to have looked ----------

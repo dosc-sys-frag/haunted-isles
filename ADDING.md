@@ -86,7 +86,29 @@ Credit whoever made or told it, with a link, for every story, picture, sound and
 
 ## The words
 
-Told as a story, in plain British English. Set the place first, let one thing lead to the next, and let the frightening part arrive when it arrives. Three to six paragraphs, 150 to 350 words. Stone circles and thin tales can be shorter.
+### The hauntings voice (settled 22 December 2026; it replaces anything earlier)
+
+About 60% storyteller. Somebody who knows the story is telling it to you, calmly, and doesn't find any of it impossible.
+
+- **No humour.** Not dry, not wry. (The three told stories are allowed some. The hauntings are not, and many of them are about real deaths.)
+- **The odd detail does the work, not the sentence.** At Chislehurst it is the trail of flour, and the policeman carving a horse while something made noises behind him. If an entry is flat, the cure is a better detail from an older account, never a more colourful sentence.
+- **Write from the accounts, never from what is on the site.** Rewriting an entry copies a copy, and each pass loses something. Go back to the first tellings: local papers, folklore collections, chronicles, the investigator's own report. Wikipedia is where to start looking, not what to write from.
+- **Nothing invented.** No weather, thoughts, words or sounds that no account gives. "Strange noises" does not become "something moving about".
+- **Where accounts disagree,** use the better source, or give both in a few words ("some say two of the guides, others two friends").
+- **Paragraphs come out different lengths,** because the telling hurries in some places and slows down where it gets frightening. One can be a single sentence. If they are all the same size it reads like a form being filled in. The checker lists these.
+- **Nothing said twice.** Read it aloud for the same word or the same turn of phrase, inside the entry and against the ones near it.
+- No made-up general rules about how people or ghosts behave.
+- Past tense for what happened. Place first. Then one thing leads to the next. 120 to 300 words, and thin tales shorter.
+
+**Leave alone what works.** Many entries already do, such as the green children of Woolpit and Black Annis on the Dane Hills: they were told close to the old tellings and are full of particular things. Before changing any entry put it in one of three piles:
+
+1. **Leave alone.** Only a check for repeated words and facts.
+2. **Light touch.** The detail is there and a few sentences are flat. Change those sentences.
+3. **Write afresh,** from the accounts. The entry is thin or vague ("one of them was hurt").
+
+If in doubt between two piles, choose the lighter one.
+
+### Everything else on the site
 
 - The tale and other explanations stand side by side. Nobody is told what is real.
 - A detail that belongs to the tale can stay if somebody tells it that way. "People say" and "in some tellings" are fine.
@@ -166,7 +188,7 @@ Crop circles come from `data/crops.json`. The archives' own pages are what is wo
 
 ## Introductions
 
-The top of a page never explains the site or tells people how to use it. It opens on people and what happened to them. No hedging about what is and isn't explained: give a real case and leave it.
+The top of a page never explains the site or tells people how to use it. It opens on people and what happened to them, and stays with one of them: a page that jumps between four stories in four paragraphs reads as nonsense (About did). No grand phrases that need explaining ("these are small islands"). Nothing on a page says what its buttons do. No hedging about what is and isn't explained: give a real case and leave it.
 
 ## The list and the place page
 
@@ -181,3 +203,16 @@ The list is always about somewhere, and says where: "Near you" or "Around Edenbr
 Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `_t.jpg` (the small one, shown behind while the big one arrives). `js/pics.js` tries a failed picture again by itself, and `sw.js` keeps pictures and sounds on the phone. If a picture is replaced under the same name, raise the number in `sw.js`.
 
 The ghost face and candles on a place page are information, not links.
+
+## Pages must never arrive empty
+
+- Anything that can be written into the page by `tools/pages.py` is (Trails is). Lists that are too big for that ask for their file with `Get()` from `js/pics.js`, which tries again and says so if it fails. Never use a bare `fetch` for a page's main content.
+- `sw.js` always asks the site first and keeps the last good copy for when the connection drops.
+- After publishing, open every page on the live site, not only the one that changed.
+
+## Working with James
+
+- He reads it on his phone. Publish as things are finished.
+- When he asks a question, answer it and think it through before building anything.
+- A change of voice is tried on one or two pieces in the chat before it goes near the rest.
+- When he changes a rule, change it here in the same turn, and take out the one it replaces.

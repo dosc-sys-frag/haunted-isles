@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s), G = Grades;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const P = (await (await fetch("data/guide.json")).json()).places.filter((p) => p.g[0]);
+  const P = (await Get("data/guide.json")).places.filter((p) => p.g[0]);
   const tname = (t) => G.TEMPER[t] || "No temper", bare = (n) => n.replace(/^The /, "");
   const u = new URLSearchParams(location.search), st = { t: u.get("temper") || "", n: u.get("nerve") || "", s: u.get("sort") || "worst", q: u.get("q") || "" };
   const az = (a, b) => bare(a.n).localeCompare(bare(b.n));

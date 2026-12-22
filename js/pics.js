@@ -2,6 +2,15 @@
    Every picture that has been seen is kept on the phone, so it is there at once the next time and a new version of the site doesn't fetch it again. */
 (function () {
   "use strict";
+  /* Get("data/x.json"): asks again if the answer is lost, slow or broken, instead of leaving the page empty. */
+  window.Get = async function (u) {
+    for (let n = 0; ; n++) {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 12000 + n * 8000);
+      try { const r = await fetch(u, { signal: c.signal, cache: n ? "reload" : "default" }); if (!r.ok) throw 0; const j = await r.json(); clearTimeout(t); return j; }
+      catch (e) { clearTimeout(t); if (n > 4) { fail(); throw e; } await new Promise((k) => setTimeout(k, [400, 1000, 2500, 5000, 8000][n])); }
+    }
+  };
+  function fail() { const m = document.querySelector("main"); if (!m || document.querySelector(".lost")) return; const p = document.createElement("p"); p.className = "lost"; p.innerHTML = 'The connection dropped. <button type="button" class="btn">Try again</button>'; p.style.cssText = "position:relative;z-index:9;padding:16px;margin:0"; p.querySelector("button").onclick = () => location.reload(); m.prepend(p); }
   addEventListener("error", (e) => {
     const i = e.target; if (!i || i.tagName !== "IMG" || !/\bimg\//.test(i.getAttribute("src") || "")) return;
     const n = +(i.dataset.n || 0); i.classList.add("bad"); if (n > 4) return; i.dataset.n = n + 1; const u = i.getAttribute("src").split("?")[0];

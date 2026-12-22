@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const G = await (await fetch("data/guide.json")).json(), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
+  const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
   const ROWS = {
     "#r-seen": ["epworth", "stocksbridge", "edgehill", "rendlesham", "borley", "enfield", "hinton", "woolpit"],
     "#r-dusk": ["castlerigg", "coldrum", "westkennet", "wayland", "chanctonbury", "reculver", "callanish", "maggiewall", "avebury"],

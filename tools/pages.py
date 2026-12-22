@@ -1,7 +1,7 @@
 """Writes the pages that are generated: patterns, about, places, trails, calendar, sightings, gradings. Run by build.py."""
 import re,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import json,math
+import json,math,html
 _c=json.load(open('data/crops.json')); _N=[(x[0],x[1],d[0]) for x in _c['c'] for d in x[5]]; CROPS=len(_N)
 CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CROPY=[int(d[-4:]) for _,_,d in _N]
 TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
@@ -70,7 +70,7 @@ see='''
 <li><b>Your local archive or history society</b> They may know who lived in the house, and whether anyone has seen it before you.</li>
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
-page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Most of the stories on the map have come down to us because somebody wrote down what they saw while it was fresh. Here is how to do that, what other people have thought it was, and who will listen.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')))
+page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')))
 
 
 pat='''<div class="finds">
@@ -111,11 +111,12 @@ pat='''<div class="finds">
 page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
 
 about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><i class="mist"></i><div class="wrap"><h1>The Haunted <em>Isles</em></h1>
-<p>Everybody knows somebody it has happened to. It's an aunt, or a man at work, somebody with no imagination whatsoever, who came down in the middle of the night for a glass of water and found that there was already someone in the kitchen. They nearly always start by telling you that they don't believe in this sort of thing.</p></div><span class="cred" id="hero-cred"></span></header>
+<p>For more than fifty years there was somebody at the Ministry of Defence whose job it was to deal with flying saucers.</p></div><span class="cred" id="hero-cred"></span></header>
 <section class="ab"><div class="wrap ab-t">
-<p>These are small islands, and people have been living on them, and dying on them, for a very long time. It would be odd if nothing had been left behind. There are stones that somebody dragged for miles and stood on end, and never told anybody why. There are houses where one of the bedrooms isn't used. There's a road in Kent where drivers brake for a girl who steps out in front of them, and when they get out to help her there's nobody there.</p>
-<p>You'd think that somebody would have found out by now what it all is, and every so often somebody has tried. Clergymen have sat up all night in cold houses with a candle and a notebook. A Fellow of the Royal Society once rode down to Wiltshire to listen to a drum that nobody was playing. The Ministry of Defence kept a desk for flying saucers for more than fifty years, with a telephone on it, and in 2009 they closed the desk and gave the man something else to do.</p>
-<p>They all wrote down what they'd seen, and then they went home. So it's still out there, very nearly all of it, and some of it is a good deal closer to your house than you'd like.</p>
+<p>It wasn't an important job. One person did it at a time, and quite a lot of it was looking things up on the internet. But if you'd seen something over your garden that you couldn't account for, you could ring a number in Whitehall and leave a message about it on the answering machine.</p>
+<p>And people did. They wrote letters too, and sent in drawings, including one from a schoolgirl in Manchester of a friendly spaceship. In 2009 there were 643 reports, about three times as many as the year before. That November the Ministry decided that none of it was any use for defending the country. They switched off the machine, found the man at the desk another job, and sent his files to the National Archives in Kew, where anybody can read them.</p>
+<p>There was never a number to ring about ghosts. If you met a woman on the stairs at two in the morning you told your sister, and your sister told somebody at work, and if it was good enough it was still being told when all of you were dead.</p>
+<p>This is a map of the ones that lasted, all over Britain and Ireland. The lights in the sky are here too, with the stone circles, and the witches, and the shapes that turn up in the corn.</p>
 </div>
 <div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">
 <li><a href="story-rendlesham.html"><img loading="lazy" src="img/s_memo.jpg" alt="A typed US Air Force memo"><span class="fd">13 January 1981 &middot; Suffolk</span><b>Unexplained Lights</b><span>A memo to the Ministry of Defence from the deputy commander of an air base.</span></a></li>
@@ -133,12 +134,12 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <p><b>Accused witches.</b> The Survey of Scottish Witchcraft at the University of Edinburgh, through Wikidata. England, Wales and Ireland have no single register like it.</p>
 <p><b>Ley lines.</b> Lines published by Alfred Watkins, John Michell, Paul Devereux and others.</p>
 <p><b>Crop circles.</b> @CROPS@ reports from the Crop Circle Connector archive, gathered by <a href="https://github.com/digitaleuan/gce_predictor">DigitalEuan</a> and used under the MIT licence.</p>
-<p><b>Lights in the sky.</b> Reports to the Ministry of Defence, the American centre NUFORC and the French office GEIPAN.</p>
+<p><b>Lights in the sky.</b> Reports to the <a href="https://blog.nationalarchives.gov.uk/guest-blog-ufo-desk-closed/">Ministry of Defence</a>, the American centre NUFORC and the French office GEIPAN.</p>
 <p><b>The map.</b> OpenFreeMap, drawn from OpenStreetMap.</p>
 <p><b>The sounds.</b> Made by James Easley for <a href="https://strangeadvantages.com">Strange Advantages</a>. The recordings in the stories are credited at the end of each one.</p></div></details>
 <details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
 </div></div></section>'''
-page('about.html','about','About','Eight hundred years of ghosts, strange lights and old stones in Britain and Ireland.',about)
+page('about.html','about','About','Ghosts, strange lights and old stones in Britain and Ireland.',about)
 
 def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
 places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
@@ -147,7 +148,19 @@ places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search pla
 <div id="themes">'''+reel('r-seen','The famous ones')+reel('r-dusk','Good at dusk')+reel('r-road','Haunted roads')+reel('r-water','Lakes, rivers and coast')+reel('r-sea','Mermaids and seal people')+reel('r-wells','Holy wells')+reel('r-little','Fairies')+reel('r-beasts','Big cats, dragons and black dogs')+reel('r-sky','Lights in the sky')+reel('r-sleep','Sleeping kings and knights')+reel('r-devil','The Devil')+reel('r-witch','Witches')+'''</div><h3 class="allh" id="allh">Every place</h3><p class="count" id="pcount" aria-live="polite"></p><ul class="cards" id="cards"></ul>
 <div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
 page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/places.js',))
-page('trails.html','trails','Trails',NUM+' ghost-hunting days out: two in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails',NUM+' routes for a day or a weekend. Each one opens on the map with the stops in order, and Directions hands it to your phone.','<div id="ttop"></div><div class="gbar" id="tbar"><div class="fchips" id="tjump" role="group" aria-label="Trail"></div></div><div id="trails"></div><p class="note">Distances are straight lines between stops, so allow more by road. Check opening times before you travel.</p>'),('js/trails.js',))
+def trails():
+    e=lambda x:html.escape(str(x),quote=True).replace('&#x27;',"'"); by={x['id']:x for x in json.load(open('data/guide.json'))['places']}; J=['<button type="button" data-t="" aria-pressed="true">All</button>']; O=[]
+    for t in json.load(open('data/trails.json')):
+        st=[by[x] for x in t['stops']]; im=by[t['lead']].get('im'); c=im and im.get('c')
+        mi=sum(math.hypot((a['lat']-b['lat'])*69.1,(a['lon']-b['lon'])*69.1*math.cos(math.radians((a['lat']+b['lat'])/2))) for a,b in zip(st,st[1:])); mi=max(1,round(mi)) if mi<20 else 5*round(mi/5)
+        pt=[f"{x['lat']},{x['lon']}" for x in st]; d='https://www.google.com/maps/dir/?api=1&amp;origin='+pt[0]+'&amp;destination='+pt[-1]+('&amp;waypoints='+'%7C'.join(pt[1:-1]) if len(pt)>2 else '')
+        J.append(f'<button type="button" data-t="{t["id"]}" aria-pressed="false">'+e(re.sub('^Kent: the haunted ','Kent ',t['n']) if t['n'].startswith('Kent') else t['n'].split(':')[0])+'</button>')
+        O.append(f'<article class="trail" id="{t["id"]}"><div class="top">'+(f'<img loading="lazy" src="img/{im["f"]}.webp" alt="{e(by[t["lead"]]["n"])}">' if im else '')+f'<div><h3>{e(t["n"])}</h3></div></div><div class="in"><ul class="facts"><li>{e(t["how"])}</li><li>{len(st)} stops</li><li>{mi} mile{"s" if mi>1 else ""} in a straight line</li><li>Best time: {e(t["when"])}</li></ul><p>{e(t["intro"])}</p><ol class="tstops">'
+          +''.join(f'<li><a href="index.html#p-{x["id"]}">'+(f'<img loading="lazy" src="img/{x["im"]["f"]}_t.jpg" alt="">' if x.get('im') else f'<span class="ph"><i class="glyph {x["k"]}"></i></span>')+f'<span><b>{e(x["n"])}</b><small>{e(x["tag"])}</small><small>{e(x["visit"])}</small></span></a></li>' for x in st)
+          +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a></div>'
+          +(f'<p class="cred" style="margin:12px 0 0">Top photo: <a href="{e(c["u"])}" rel="noopener">{e("Unknown author" if c["a"]=="Unknown" else c["a"])}</a>, {e(c["l"])}</p>' if c else '')+'</div></article>')
+    return '<div id="ttop"></div><div class="gbar" id="tbar"><div class="fchips" id="tjump" role="group" aria-label="Trail">'+''.join(J)+'</div></div><div id="trails">'+''.join(O)+'</div>'
+page('trails.html','trails','Trails','Ghost-hunting days out in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails','Edinburgh can be done on foot in an afternoon, provided you save the graveyard until it is dark. Dartmoor and Cornwall take a weekend. In Kent you can meet the girl on Blue Bell Hill and still be in Pluckley, with its twelve ghosts, in time for a drink.',trails()),('js/trails.js',))
 CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
 import json as J,unicodedata,html
 g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}

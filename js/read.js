@@ -16,7 +16,7 @@
   }
   if (!$("#gal") && !$("#typebars") && !$("#credits")) return;
 
-  const G = await (await fetch("data/guide.json")).json(), S = G.places;
+  const G = await Get("data/guide.json"), S = G.places;
   if (G.hero && G.hero.c && $("#hero-cred")) $("#hero-cred").innerHTML = "Wistman's Wood. Photo: " + credit(G.hero.c);
 
   if ($("#gal")) G.gal.forEach((g) => { const li = el("li");
