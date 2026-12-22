@@ -54,7 +54,7 @@
   const sheetPx = () => (wide() ? 0 : visible[snap]());
   function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-list").lastElementChild.textContent = st.trail ? "Trail" : "List"; }
   /* Put the tray away and let go of whatever was selected. A trail stays drawn, so its stops can be walked on the map. */
-  function closeSheet() { if (st.trail) { st.view = "trail"; highlight(null, null); spot(null); history.replaceState(null, "", "#t-" + st.trail); } else { history.replaceState(null, "", location.pathname); renderList(); } setSnap(wide() ? snap : "peek"); }
+  function closeSheet() { if (st.trail) { st.view = "trail"; highlight(null, null); spot(null); history.replaceState(null, "", "#t-" + st.trail); } else { history.replaceState(null, "", location.pathname + location.search); renderList(); } setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + 90, left: 24, right: 24 });
   const offs = () => { const p = padding(); return [(p.left - p.right) / 2, (p.top - p.bottom) / 2]; };
   (function drag() {
@@ -127,7 +127,7 @@
   function detailTop(prev, next) {
     const d = el("div", "d-top");
     d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span><button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
-    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname); renderList(); setSnap(wide() ? snap : "half"); });
+    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next);
     return d;
   }
@@ -142,6 +142,7 @@
     let h = p.im ? '<div class="d-img"><img src="img/' + p.im.f + '.jpg" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">Photo: ' + credit(p.im.c) + "</span></div>" : "";
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><h2>' + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + ", " + esc(p.nat) + '</p><p class="tag">' + esc(p.tag) + "</p>";
 
+    if (window.Grades && /[?&]grades\b/.test(location.search)) h += Grades.panel(p.g, esc);
     h += '<div class="acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + p.lat + "," + p.lon + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div>';
     h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
 
@@ -159,7 +160,7 @@
     map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 700 });
   }
   function openSimple(kind, x, eyebrow, text, link) {
-    st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname);
+    st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search);
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + eyebrow + "</small></span>";
     const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; List</button>');
     top.firstChild.addEventListener("click", () => { spot(null); renderList(); }); w.appendChild(top);
@@ -205,7 +206,7 @@
     let km = 0; for (let i = 1; i < stops.length; i++) km += kmBetween([stops[i - 1].lon, stops[i - 1].lat], [stops[i].lon, stops[i].lat]);
     head.innerHTML = '<span><b>' + esc(t.n) + '</b><small>' + esc(t.how) + " &middot; " + stops.length + " stops</small></span>";
     const w = el("div", "detail"), top = el("div", "d-top", '<button type="button" data-a="back">&larr; All places</button><a href="trails.html">All trails</a>');
-    top.querySelector("button").addEventListener("click", () => { history.replaceState(null, "", location.pathname); st.trail = null; setTrail(null); renderList(); });
+    top.querySelector("button").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); st.trail = null; setTrail(null); renderList(); });
     w.appendChild(top);
     const pts = stops.map((p) => p.lat + "," + p.lon);
     const dir = "https://www.google.com/maps/dir/?api=1&origin=" + pts[0] + "&destination=" + pts[pts.length - 1] + (pts.length > 2 ? "&waypoints=" + pts.slice(1, -1).join("%7C") : "");
@@ -229,7 +230,7 @@
     const url = location.href;
     try { if (navigator.share) { await navigator.share({ title: title + " | The Haunted Isles", text, url }); return; } await navigator.clipboard.writeText(url); toast("Link copied"); } catch (e) { /* cancelled */ }
   }
-  function toast(msg) { const t = el("div", "toast", esc(msg)); t.setAttribute("role", "status"); document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+  function toast(msg, ms) { const t = el("div", "toast", esc(msg)); t.setAttribute("role", "status"); document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3600); }
 
   /* ---------- map layers ---------- */
   const fc = (features) => ({ type: "FeatureCollection", features });
@@ -241,16 +242,19 @@
   function placeFilter() {
     const f = st.k === "all" ? null : st.k === "ley" ? ["==", ["get", "k"], "none"] : ["==", ["get", "k"], st.k];
     for (const id of ["places", "places-l"]) map.setFilter(id, f);
+    /* Heat map view: the markers step aside until you are close enough to want them. */
+    for (const id of ["places", "pins"]) map.setLayerZoomRange(id, st.heat ? 8.4 : id === "pins" ? 5.2 : 0, 24);
+    for (const id of ["places-l", "pins-l"]) map.setLayerZoomRange(id, st.heat ? 9.4 : id === "pins-l" ? 8.2 : 6.2, 24);
     layerVis();
   }
   function layerVis() {
     const v = (on) => (on ? "visible" : "none");
-    map.setLayoutProperty("haunts", "visibility", v($("#l-heat").checked));
+    map.setLayoutProperty("haunts", "visibility", v($("#l-heat").checked && !st.heat)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
     for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v($("#l-pins").checked && (st.k === "all" || st.k === "haunt")));
-    for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v($("#l-anc").checked && (st.k === "all" || st.k === "stones")));
-    for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v($("#l-ley").checked));
-    map.setLayoutProperty("witches", "visibility", v($("#l-witch").checked));
-    for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v($("#l-crop").checked && (st.k === "all" || st.k === "strange")));
+    for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-anc").checked && (st.k === "all" || st.k === "stones")));
+    for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-ley").checked));
+    map.setLayoutProperty("witches", "visibility", v(!st.heat && $("#l-witch").checked));
+    for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-crop").checked && (st.k === "all" || st.k === "strange")));
   }
   map.on("load", () => {
     /* Hide everything beyond Britain and Ireland: a sea-coloured mask with a hole around the islands. */
@@ -270,6 +274,10 @@
       "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 4, 16, 8, 38, 11, 60], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 9, 1],
       "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(169,216,210,0)", 0.25, "rgba(169,216,210,0.16)", 0.6, "rgba(169,216,210,0.34)", 1, "rgba(233,226,208,0.5)"],
       "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.95, 9, 0.6, 12, 0] } });
+    map.addLayer({ id: "heatview", type: "heatmap", source: "haunts", maxzoom: 13, layout: { visibility: "none" }, paint: {
+      "heatmap-radius": ["interpolate", ["exponential", 1.6], ["zoom"], 4, 17, 6, 34, 8, 62, 11, 120], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 6, 0.6, 9, 0.9],
+      "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(20,60,64,0)", 0.08, "rgba(28,82,86,0.55)", 0.25, "rgba(70,140,138,0.72)", 0.45, "rgba(169,216,210,0.82)", 0.68, "rgba(226,178,92,0.9)", 0.88, "rgba(222,120,72,0.94)", 1, "rgba(255,238,206,0.98)"],
+      "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.95, 11, 0.45, 13, 0] } });
     map.addLayer({ id: "crop", type: "line", source: "crop", maxzoom: 8, paint: { "line-color": "#cfba5c", "line-width": 1.2, "line-dasharray": [1, 2], "line-opacity": 0.8 } });
     map.addLayer({ id: "crop-l", type: "symbol", source: "crop", minzoom: 6, maxzoom: 8, layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.1 }, paint: { "text-color": "#cfba5c", "text-halo-color": "#0d100f", "text-halo-width": 1.2 } });
     map.addLayer({ id: "witches", type: "circle", source: "witches", layout: { visibility: "none" }, paint: { "circle-color": "#b99bd8", "circle-opacity": 0.6, "circle-stroke-color": "#0d100f", "circle-stroke-width": 0.5, "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["+", 1.2, ["*", 0.6, ["sqrt", ["get", "n"]]]], 10, ["+", 3, ["*", 1.6, ["sqrt", ["get", "n"]]]]] } });
@@ -332,8 +340,8 @@
   });
 
   /* ---------- controls ---------- */
-  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.k = c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); }));
-  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && st.k !== "all") { st.k = "all"; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); placeFilter(); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
+  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.heat = c.dataset.k === "heat"; st.k = st.heat ? "all" : c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); if (st.heat) { toast("Brighter where more stories gather. Zoom in to see the places."); if (st.view !== "list" || snap !== "peek") closeSheet(); if (map.getZoom() > 7.5) map.easeTo({ zoom: 6, duration: 700 }); } if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); }));
+  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.k !== "all" || st.heat)) { st.k = "all"; st.heat = false; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); placeFilter(); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
@@ -348,7 +356,7 @@
       map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }]));
       const near = P.slice().sort(sorters.near).slice(0, 4), b = new maplibregl.LngLatBounds(); b.extend(st.me); near.forEach((p) => b.extend([p.lon, p.lat]));
       map.fitBounds(b, { padding: padding(), maxZoom: 11 }); renderList();
-    }, () => toast("Location not available. Search for a place instead."), { enableHighAccuracy: false, timeout: 10000 });
+    }, (err) => toast(err.code === 1 ? "Your phone is not sharing its location with this site. Turn it on for your browser in Settings, under Location, then tap again." : "Could not find where you are just now. Try again, or search for a place.", 6500), { enableHighAccuracy: false, timeout: 10000 });
   });
   addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
 
