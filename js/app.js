@@ -14,8 +14,9 @@
   const wide = () => matchMedia("(min-width:900px)").matches;
 
   const G = await (await fetch("data/guide.json")).json();
+  const T = await fetch("data/trails.json").then((r) => r.json()).catch(() => []);
   const P = G.places, L = G.leys;
-  const byId = Object.fromEntries(P.map((p) => [p.id, p])), leyById = Object.fromEntries(L.map((l) => [l.id, l]));
+  const byId = Object.fromEntries(P.map((p) => [p.id, p])), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   const st = { k: "all", q: "", sort: "rec", view: "list", cur: null, me: null, order: [] };
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
@@ -47,10 +48,10 @@
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
   let snap = "peek";
-  const visible = { peek: () => 148, half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
+  const visible = { peek: () => 96, half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
   function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; }
-  const padding = () => (wide() ? { left: 424, top: 110, right: 30, bottom: 30 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + 16, left: 24, right: 24 });
+  const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + 90, left: 24, right: 24 });
   (function drag() {
     let y0 = 0, t0 = 0, start = 0, moved = false, on = false;
     const cur = () => new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42;
@@ -110,8 +111,8 @@
   /* ---------- detail views ---------- */
   function detailTop(prev, next) {
     const d = el("div", "d-top");
-    d.innerHTML = '<button type="button" data-a="back">&larr; List</button><span><button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
-    d.querySelector('[data-a="back"]').addEventListener("click", () => { history.replaceState(null, "", location.pathname); renderList(); setSnap(wide() ? snap : "half"); });
+    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span><button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
+    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next);
     return d;
   }
@@ -129,7 +130,7 @@
     h += "<h3>The story</h3><p>" + esc(p.story) + "</p><h3>What the record shows</h3><p>" + esc(p.ev) + "</p>";
     if (p.data) h += '<div class="ours"><b>From our own data</b>' + esc(p.data) + "</div>";
     if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.jpg" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
-    h += '<h3>The six tests</h3><div class="grid6">' + TESTS.map((t, j) => "<span>" + t + '</span><span class="p2" role="img" aria-label="' + p.sc[j] + ' of 2"><i class="' + (p.sc[j] >= 1 ? "on" : "") + '"></i><i class="' + (p.sc[j] >= 2 ? "on" : "") + '"></i></span>').join("") + '<span class="tot"><span>' + p.tier + "</span><span>" + p.tot + ' of 12</span></span></div><p style="margin-top:8px"><a href="read.html#grading">How the grading works</a></p>';
+    h += '<h3>The six tests</h3><div class="grid6">' + TESTS.map((t, j) => "<span>" + t + '</span><span class="p2" role="img" aria-label="' + p.sc[j] + ' of 2"><i class="' + (p.sc[j] >= 1 ? "on" : "") + '"></i><i class="' + (p.sc[j] >= 2 ? "on" : "") + '"></i></span>').join("") + '<span class="tot"><span>' + p.tier + "</span><span>" + p.tot + ' of 12</span></span></div><p style="margin-top:8px"><a href="grading.html">How the grading works</a></p>';
     h += "<h3>Visiting</h3><p>" + esc(p.visit) + "</p>";
     h += '<h3>Read more</h3><ul class="links">' + p.src.map((x) => '<li><a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a></li>").join("") + "</ul>";
     h += '<h3>Nearest in the guide</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + n[1] + " km &middot; " + o.tot + "/12</small></button>"; }).join("") + "</div>";
@@ -152,7 +153,7 @@
     let h = '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>";
     h += '<div class="acts"><button type="button" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
     h += "<h3>Places on the line</h3><ol>" + l.m.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>" + fit;
-    h += l.k === "built" ? "<p>Archaeologists accept that this alignment was laid out on purpose.</p>" : '<p>A ley is a line somebody drew through old sites. Britain has so many that straight runs turn up by chance; <a href="read.html#patterns">see what the numbers say</a>.</p>';
+    h += l.k === "built" ? "<p>Archaeologists accept that this alignment was laid out on purpose.</p>" : '<p>A ley is a line somebody drew through old sites. Britain has so many that straight runs turn up by chance; <a href="patterns.html">see what the numbers say</a>.</p>';
     h += '<h3>Source</h3><ul class="links"><li><a href="' + esc(l.src[1]) + '" rel="noopener">' + esc(l.src[0]) + "</a></li></ul>";
     const c = el("div", null, h); w.appendChild(c);
     c.querySelector('[data-a="zoom"]').addEventListener("click", () => fitLey(l)); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
@@ -160,6 +161,31 @@
     if (snap === "peek") setSnap("half");
     if (!$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); }
     highlight(null, id); fitLey(l);
+  }
+  function openTrail(id) {
+    const t = trailById[id]; if (!t) return; st.view = "trail"; st.cur = id;
+    const stops = t.stops.map((x) => byId[x]); st.order = t.stops.slice();
+    let km = 0; for (let i = 1; i < stops.length; i++) km += kmBetween([stops[i - 1].lon, stops[i - 1].lat], [stops[i].lon, stops[i].lat]);
+    head.innerHTML = '<span><b>' + esc(t.n) + '</b><small>' + esc(t.how) + " &middot; " + stops.length + " stops</small></span>";
+    const w = el("div", "detail"), top = el("div", "d-top", '<button type="button" data-a="back">&larr; All places</button><a href="trails.html">All trails</a>');
+    top.querySelector("button").addEventListener("click", () => { history.replaceState(null, "", location.pathname); st.trail = null; setTrail(null); renderList(); });
+    w.appendChild(top);
+    const pts = stops.map((p) => p.lat + "," + p.lon);
+    const dir = "https://www.google.com/maps/dir/?api=1&origin=" + pts[0] + "&destination=" + pts[pts.length - 1] + (pts.length > 2 ? "&waypoints=" + pts.slice(1, -1).join("%7C") : "");
+    const c = el("div", null, '<div class="eyebrow">trail</div><h2>' + esc(t.n) + '</h2><p class="pl">' + esc(t.how) + ". Best time: " + esc(t.when) + '.</p><p>' + esc(t.intro) + '</p><div class="acts"><a href="' + dir + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div><h3>The stops</h3><ol class="stops">' +
+      stops.map((p) => '<li><button type="button" data-go="' + p.id + '"><span><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + " &middot; " + p.tot + "/12 " + p.tier + "</small><small>" + esc(p.visit) + "</small></span></button></li>").join("") + "</ol><p>" + esc(t.tip) + '</p><p class="pl" style="font-size:.9rem">About ' + Math.round(km / 5) * 5 + " km between stops in straight lines. Allow more by road.</p>");
+    w.appendChild(c);
+    c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
+    c.querySelector('[data-a="share"]').addEventListener("click", () => share(t.n, t.intro));
+    body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half");
+    st.trail = t.id; highlight(null, null); setTrail(t);
+    const b = new maplibregl.LngLatBounds(); stops.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: padding(), maxZoom: 14, duration: 800 });
+  }
+  function setTrail(t) {
+    const src = map.getSource("trail"); if (!src) return;
+    if (!t) { src.setData(fc([])); return; }
+    const stops = t.stops.map((x) => byId[x]);
+    src.setData(fc([{ type: "Feature", geometry: { type: "LineString", coordinates: stops.map((p) => [p.lon, p.lat]) }, properties: {} }].concat(stops.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i: String(i + 1) } })))));
   }
   function fitLey(l) { const b = new maplibregl.LngLatBounds(); l.ll.forEach((q) => b.extend(q)); map.fitBounds(b, { padding: padding(), maxZoom: 14, duration: 800 }); }
   async function share(title, text) {
@@ -194,6 +220,7 @@
     map.addSource("crop", { type: "geojson", data: fc([{ type: "Feature", geometry: { type: "LineString", coordinates: circlePoly(G.crop, 22) }, properties: { n: "crop circle country" } }]) });
     map.addSource("places", { type: "geojson", data: fc(P.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { id: p.id, k: p.k === "road" ? "haunt" : p.k, kk: p.k, tot: p.tot, n: p.n } }))) });
     map.addSource("me", { type: "geojson", data: fc([]) });
+    map.addSource("trail", { type: "geojson", data: fc([]) });
 
     map.addLayer({ id: "haunts", type: "heatmap", source: "haunts", maxzoom: 12, paint: {
       "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 4, 16, 8, 38, 11, 60], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 9, 1],
@@ -213,6 +240,8 @@
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["+", 10, ["*", 0.35, ["get", "tot"]]], 10, ["+", 13, ["*", 0.6, ["get", "tot"]]]], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     map.addLayer({ id: "places", type: "circle", source: "places", layout: { "circle-sort-key": ["get", "tot"] }, paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9, "symbol-sort-key": ["-", 12, ["get", "tot"]] }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
+    map.addLayer({ id: "trail-line", type: "line", source: "trail", filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#a9d8d2", "line-width": 2.5, "line-opacity": 0.8 } }, "places-sel");
+    map.addLayer({ id: "trail-no", type: "symbol", source: "trail", filter: ["==", ["geometry-type"], "Point"], layout: { "text-field": ["get", "i"], "text-font": FONT, "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#0d100f" } });
     map.addLayer({ id: "me", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#e9e2d0", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 3 } });
 
     map.on("click", (e) => {
@@ -227,7 +256,7 @@
     for (const id of ["places", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", () => { if (st.view === "list") renderList(); });
     layerVis(); placeFilter(); setSnap(wide() ? "half" : "peek");
-    map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 160, left: 10, right: 10 }, duration: 0 });
+    map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 170, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
   });
 
@@ -251,6 +280,6 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else if (st.view !== "list") { history.replaceState(null, "", location.pathname); renderList(); } } });
 
   /* ---------- deep links ---------- */
-  function route() { const h = location.hash.slice(1); if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } return false; }
+  function route() { const h = location.hash.slice(1); if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
 })();

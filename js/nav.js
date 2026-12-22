@@ -1,0 +1,28 @@
+/* The Haunted Isles: one navigation for every page. Bottom tab bar on phones, top bar on wide screens. */
+(function () {
+  "use strict";
+  const I = {
+    map: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    places: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>',
+    trails: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+    grading: '<path d="M4 19V9M9.3 19V5M14.6 19v-7M20 19v-11"/>',
+    more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  };
+  const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["trails", "Trails", "trails.html"], ["grading", "Grading", "grading.html"]];
+  const MORE = [["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const here = document.body.dataset.page || "";
+  const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
+  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
+  const inMore = MORE.some((p) => p[0] === here);
+  const nav = document.createElement("nav");
+  nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
+  nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
+    '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu"' + (inMore ? ' data-on="1"' : "") + ">" + icon("more") + "<span>More</span></button>" +
+    '<div class="sn-menu" id="sn-menu" hidden>' + MORE.map((p) => link(p, false)).join("") + "</div></div>";
+  document.body.appendChild(nav);
+  const btn = nav.querySelector(".sn-more"), menu = nav.querySelector(".sn-menu");
+  const set = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); set(menu.hidden); });
+  document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+})();

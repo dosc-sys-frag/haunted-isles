@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patterns in the dark: what the numbers say | The Haunted Isles</title>
+<meta name="description" content="What sighting data says about witches and haunted castles, ley lines, crop circles, stone circles and reputation.">
+<meta name="theme-color" content="#0d100f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d100f'/%3E%3Cpath d='M9 26V14a7 7 0 0 1 14 0v12l-2.4-2-2.3 2-2.3-2-2.3 2-2.3-2z' fill='%23a9d8d2'/%3E%3Ccircle cx='13.5' cy='14' r='1.5' fill='%230d100f'/%3E%3Ccircle cx='18.5' cy='14' r='1.5' fill='%230d100f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="css/base.css" rel="stylesheet">
+<link href="css/read.css" rel="stylesheet">
+</head>
+<body class="page" data-page="patterns">
+<main>
+<!-- ============ PATTERNS ============ -->
+
+<section class="view" id="patterns" aria-labelledby="h-patterns">
+ <div class="wrap">
+  <div class="eyebrow">what the numbers say</div>
+  <h2 id="h-patterns">Patterns in the dark</h2>
+  <p class="lede">We have spent a while testing sighting reports against maps, calendars and official files: about 5,000 British reports, 65,000 American ones and 3,400 graded French cases. Most of that is about lights in the sky, because that is where the data is. Here is what carries over to ghost hunting.</p>
+  <div class="finds">
+    <div class="find wide">
+      <div class="eyebrow">this guide</div>
+      <h3>The eeriest places have the weakest evidence</h3>
+      <p>Each dot is a place in the guide: how strong its record is, against how unsettling it is to stand there. Tap a dot for its name. <span id="scat-r"></span></p>
+      <svg id="scat" viewBox="0 0 400 320" role="img" aria-label="Scatter chart of record strength against atmosphere for every place in the guide"></svg>
+      <p id="scat-tip" aria-live="polite">&nbsp;</p>
+      <p class="src">Both scales are our own marks, so this describes the guide and is not a finding about the world. It is still the most useful thing to know before you set out: choose a strong record or a strong atmosphere, because you rarely get both.</p>
+    </div>
+    <div class="find wide">
+      <div class="eyebrow">new: witches and ghosts</div>
+      <h3>Scotland's haunted castles stand in witch country</h3>
+      <p>The Survey of Scottish Witchcraft names 3,215 people accused between 1563 and 1736, and 3,136 of them can be placed on the map. We set them against 816 Scottish castles, 37 of which appear on Wikipedia's list of reportedly haunted places.</p>
+      <div class="pair">
+        <div><span class="bigfig">32</span><small>Accused witches who lived within 10 km of the typical haunted castle</small></div>
+        <div><span class="bigfig">7</span><small>The same count for the typical castle with no ghost story</small></div>
+      </div>
+      <p>Allowing for how many people live nearby today, each doubling in the number of accused raises the odds that a castle is called haunted by about a quarter (1.23 times, range 1.02 to 1.49). It holds with Edinburgh taken out, and a second test on a 10 km grid points the same way. Turn on the witch layer on <a href="index.html">the map</a> to see it.</p>
+      <p>The accusations came in waves, with panics in 1597, 1629, 1649 and 1661 to 1662. Accused per decade:</p>
+      <div class="bars" id="wdec"></div>
+      <p><b style="font-weight:600">Why only Scotland?</b> Because Scotland is the only part of these islands with a complete, open, mapped register of the accused. English trials survive county by county in assize rolls, with whole circuits lost, and nobody has put them on one open map. Wales and Ireland held very few trials at all. Scotland also hunted far harder: England is thought to have put about 500 people to death for witchcraft, while Scotland, with a much smaller population, accused nearly 4,000.</p>
+      <p class="src">Treat this as a lead. Present-day population is a poor stand-in for where people lived in 1650, and both witch trials and castles follow the old Lowland burghs. Some accused are recorded only by county and sit on the county town; Haddington's 218 is inflated that way. Even so, this is the first signal we have found on the ghost side: the places that hunted witches hardest are the places still telling ghost stories.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">where ghosts live</div>
+      <h3>Hauntings attach to places with a guide and a gift shop</h3>
+      <p>Of 193 reportedly haunted places listed on Wikipedia for these islands, four in five are castles, big houses or inns. Somebody has to keep telling the story, and those places have staff.</p>
+      <div class="bars" id="typebars"></div>
+      <p class="src">Counted from Wikipedia's category of reportedly haunted locations in the UK and Ireland, December 2026.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">what makes a case last</div>
+      <h3>Close, solid, physical and seen by more than one</h3>
+      <p>France's official UFO unit, GEIPAN, grades every case from A (explained) to D (unexplained after investigation). These features raise the odds that a case ends up in D.</p>
+      <div class="bars">
+        <div class="bar l"><span>A solid shape, not a light</span><span class="tr"><i style="width:100%"></i></span><span class="v">7.1x</span></div>
+        <div class="bar l"><span>Effect on people, gear or ground</span><span class="tr"><i style="width:72%"></i></span><span class="v">5.1x</span></div>
+        <div class="bar l"><span>It made a sound</span><span class="tr"><i style="width:56%"></i></span><span class="v">4.0x</span></div>
+        <div class="bar l"><span>Within 500 metres</span><span class="tr"><i style="width:42%"></i></span><span class="v">3.0x</span></div>
+        <div class="bar l"><span>Two or more testimonies</span><span class="tr"><i style="width:30%"></i></span><span class="v">2.1x</span></div>
+      </div>
+      <p class="src">Our analysis of GEIPAN's published files: 84 D cases against 1,859 explained ones. Strangeness is part of how GEIPAN grades, so this is partly circular. The same five questions work for an apparition.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">reputation</div>
+      <h3>A famous sky fills with lights. A famous ghost does not.</h3>
+      <div class="pair">
+        <div><span class="bigfig">2.7x</span><small>Unexplained sky reports in 16 US towns known for UFO lore, against towns of the same size</small></div>
+        <div><span class="bigfig">0.9x</span><small>The same count in 10 towns known for ghosts and witches, such as Salem and Sleepy Hollow</small></div>
+      </div>
+      <p>In Britain, living near a reportedly haunted place made no difference to sky reports either (1.08 times, well inside chance). People see what a place has taught them to look for, and only that.</p>
+      <p class="src">Our tests on NUFORC and Ministry of Defence reports, 1997 to 2014.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">the stones</div>
+      <h3>Something faint around the circles</h3>
+      <p>British towns within 10 km of a henge or stone circle filed about a quarter more sky reports than matched towns (1.26 times). Six of our 15 stand-out places sit near stones, where two would be expected. Matlock, Hathersage, Flint, Pontesbury, Wells and Whitby are the six.</p>
+      <p>It weakened once explained sightings were removed, and a matching test on American burial mounds found nothing. The likeliest reading is visitors and dark skies. We have left it open.</p>
+      <p class="src">Our analysis; 1.26 has a 95% range of 1.08 to 1.48.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">ley lines</div>
+      <h3>Draw enough dots and you can always find a line</h3>
+      <p>On 30 June 1921 Alfred Watkins, a Hereford brewer and photographer, looked at a map and saw churches, mounds and standing stones falling into straight lines. He called them leys and thought they were prehistoric trackways. The idea that they carry earth energy came forty years later.</p>
+      <p>The trouble is arithmetic. Britain has tens of thousands of old sites, and any scatter that dense throws up straight runs of four or five by chance. In 2010 the mathematician Matt Parker made the point by finding precise alignments among former Woolworths shops.</p>
+      <p>We plotted 29 published lines from their own markers. The ley hunters were careful: on most lines the markers we could place fall within 300 metres of the ruler's edge, using nothing better than village centres. That shows the lines are straight. It does not show they are more than chance, which needs a count of how many such lines a random scatter gives.</p>
+      <p class="src">We have not yet tested leys against sightings or hauntings. The nearest thing we did test, sightings near stone circles, gave a faint signal that did not repeat.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">crop circles</div>
+      <h3>A pattern with a season, a postcode and two confessions</h3>
+      <p>English crop formations appear between May and August, when the crop is tall enough to hold a shape, and most appear in Wiltshire and Hampshire, within a short drive of Avebury, Silbury Hill and Stonehenge. They sit on slopes and beside roads, where they can be seen.</p>
+      <p>That is the pattern of something made to be looked at. Doug Bower and Dave Chorley confessed in 1991, and teams have made formations to order ever since. On our six tests the record is excellent and the last test, survives scrutiny, scores nothing.</p>
+      <p class="src">Go anyway. A fresh formation under Milk Hill at dawn is extraordinary land art, and nobody knows who made most of them.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">the echo</div>
+      <h3>One sighting brings another</h3>
+      <div class="pair">
+        <div><span class="bigfig">14x</span><small>Chance of a second report from the same town on the same day</small></div>
+        <div><span class="bigfig">2.5x</span><small>Within the following week, after removing repeat callers</small></div>
+      </div>
+      <p>The effect is gone 25 km away. If you want to catch something, go where something was reported last week. If you want to test something, remember the second witness may only be the first one's neighbour.</p>
+      <p class="src">Ministry of Defence UFO files, 1997 to 2009, 2,395 reports.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">the police</div>
+      <h3>People do ring 999 about ghosts</h3>
+      <p>Northern Ireland's police logged 81 calls mentioning ghosts, 104 mentioning demons and 6 mentioning poltergeists between 2019 and 2024. Where forces publish the detail, many are people in distress, not sightings.</p>
+      <p>We tried to build a national map from these logs and gave up. Counts ran from 0.2 to 35 calls per 100,000 people between neighbouring forces, which measures how each force searches its database.</p>
+      <p class="src">Freedom of Information disclosures from ten UK forces.</p>
+    </div>
+    <div class="find">
+      <div class="eyebrow">what does nothing</div>
+      <h3>Fault lines, magnetic storms and nuclear sites</h3>
+      <p>We tested each against sighting reports. Geomagnetic storms: no effect in Britain, France or the US. Earthquakes: no build-up of reports beforehand. Nuclear sites and airbases: nothing consistent. If a book tells you hauntings follow fault lines or solar storms, ask to see the numbers.</p>
+      <p class="src">The Hampton Court finding on local magnetic variation is real but is about single rooms, not the planet.</p>
+    </div>
+  </div>
+   </div>
+</section>
+</main><div class="wrap"><p class="onward"><a href="index.html">Open the map</a> <a href="about.html">Sources and limits</a></p></div>
+</main>
+<script src="js/nav.js"></script>
+<script src="js/read.js"></script>
+</body>
+</html>

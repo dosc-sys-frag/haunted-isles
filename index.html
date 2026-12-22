@@ -17,12 +17,11 @@
 <link href="css/base.css" rel="stylesheet">
 <link href="css/app.css" rel="stylesheet">
 </head>
-<body>
+<body data-page="map">
 <div id="map" role="application" aria-label="Map of haunted places, stone circles and ley lines"></div>
 
 <header class="top">
   <div class="bar">
-    <a class="brand" href="read.html" title="About the guide, grading and patterns">Haunted <em>Isles</em></a>
     <div class="search"><label class="vh" for="q">Search places and ley lines</label><input id="q" type="search" placeholder="Search places and ley lines" autocomplete="off"></div>
   </div>
   <div class="chips" id="kinds" role="group" aria-label="Show">
@@ -61,8 +60,9 @@
   <div class="sh-body" id="shbody"><p class="empty">Loading the guide.</p></div>
 </section>
 
-<noscript><p style="padding:20px">This map needs JavaScript. The written guide is at <a href="read.html">read.html</a>.</p></noscript>
+<noscript><p style="padding:20px">This map needs JavaScript. The list of places is at <a href="places.html">places.html</a>.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="js/nav.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
