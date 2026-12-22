@@ -140,6 +140,13 @@ def connected():
     for f in ('patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html'):
         if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
     return E, W
+COMMON = set('about after again always another anybody anything around because before could every first found going having might nobody never other people people\'s right should something somebody still their there these thing things those three through under until where which while would years'.split())
+def repeats(t):
+    """Words and phrases said too often in one part. Names are let off."""
+    from collections import Counter
+    t = re.sub(r'<[^>]+>', '', t); w = re.findall(r"[A-Za-z\u00c0-\u017f']+", t); names = {x.lower() for x in re.findall(r"(?<=[a-z,] )[A-Z][\w']+", t)}; l = [x.lower() for x in w]
+    c = Counter(re.sub(r's$', '', x) for x in l if len(x) > 4 and x not in COMMON and x not in names); out = [f'"{k}" {v} times' for k, v in c.items() if v > 2]
+    g = Counter(' '.join(l[i:i + 4]) for i in range(len(l) - 3)); return out + [f'"{k}" twice' for k, v in g.items() if v > 1]
 def stories():
     E, W = [], []; I = {os.path.basename(f)[:-5] for f in glob.glob('content/places/*.json')}
     for f in sorted(glob.glob('content/stories/*.json')):
@@ -148,6 +155,8 @@ def stories():
         m = re.search(META, T, re.I)
         if m: E.append(f'story {n}: talks about itself or judges the story: "{m[0]}"')
         for x in s['beats']:
+            r = repeats(' '.join(b['x'] for b in x['b'] if b['t'] == 'p'))
+            if r: W.append(f'story {n}, {x["id"]}: repeats ' + ', '.join(r))
             for k in x['m']:
                 if k not in s['layers']: E.append(f'story {n}, {x["id"]}: sound {k} is not set up')
         if not s['credits']: E.append(f'story {n}: nobody is credited')
