@@ -71,7 +71,7 @@ window.Light = function (map, opt) {
       /* breathing: slow, uneven, and out of step with its neighbours. The strange places gutter a little, like a candle. */
       let br = 0.72 + 0.2 * Math.sin(sec * (0.55 + p.h * 0.7) + p.h2 * TAU) + 0.12 * Math.sin(sec * (1.3 + p.h3) + p.h * 30); if (p.k === "strange") br += 0.1 * Math.sin(sec * 7.3 + p.h * 50) * Math.sin(sec * 2.9 + p.h2 * 20); if (p.k === "stones") br = 0.8 + 0.16 * Math.sin(sec * (0.3 + p.h * 0.25) + p.h2 * TAU);
       if (p.hit) { const q = (t - p.hit) / 1500; if (q < 1) br += (1 - q) * (1 - q) * 0.9; else p.hit = 0; }
-      const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 1.05 : 0.26) : 1); if (mine) br += 0.5;
+      const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
       const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1);
       if (p.sort !== "crop" || z > 9) turn(HALO[p.k][p.v], x, y, rh, a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin, p.h * TAU + sec * (p.h2 - 0.5) * 0.35);
       if ((p.sort === "crop" || p.sort === "cropf") && z > 7.4) turn(SWIRL[(p.h2 * 6) | 0], x, y, (5 + near * 11) * big * (0.75 + p.h3 * 0.55) * (0.95 + 0.06 * br), a * (0.75 + 0.5 * br) * clamp((z - 7.4) / 1.2, 0, 1), p.h * TAU + sec * (p.h - 0.5) * 0.25);

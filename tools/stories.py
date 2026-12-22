@@ -56,10 +56,10 @@ def write():
 </body>
 </html>
 ''')
-    open('stories.html', 'w', encoding='utf8').write(HEAD % ('Stories', 'Longer versions of stories from the map, with the original recordings and film.') + f'''<body class="st page" data-page="stories">
+    open('stories.html', 'w', encoding='utf8').write(HEAD % ('Stories', 'An American officer in a Suffolk forest, a tune from the fairies and a wolf on the stairs, with the original recordings and film.') + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <main>
-<header class="hub-top"><h1>Stories</h1><p>These are longer versions of some of the stories on the map. Each one has a recording or a film from the people involved, so you can listen for yourself.</p></header>
+<header class="hub-top"><h1>Stories</h1><p>People have always told these stories, but every now and then somebody had a tape recorder running.</p><p>In 1980 an American officer took one into a forest in Suffolk to find out what his men had been seeing. In 1968 a man from the Blasket Islands sat down in front of one and played a tune that came from the fairies. And in 1976 a respectable archaeologist went on the BBC at teatime and described the thing, half wolf and half man, that she'd followed down her own stairs.</p></header>
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
 <p class="hub-end">A new one goes up each month.</p>
 </main>

@@ -110,11 +110,11 @@ pat='''<div class="finds">
 page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
 
 about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><i class="mist"></i><div class="wrap"><h1>The Haunted <em>Isles</em></h1>
-<p>Everybody knows somebody it has happened to. A nurse on a night shift, or a man driving home over the moor, or two children who came in from the garden one evening and wouldn't go out again. They tell it quietly, usually late on, and they nearly always begin by saying that they don't believe in this sort of thing.</p></div><span class="cred" id="hero-cred"></span></header>
+<p>Everybody knows somebody it has happened to. A nurse on a night shift, or a man driving home over the moor, or two children who came in from the garden one evening and wouldn't go out again. They nearly always start by telling you that they don't believe in this sort of thing.</p></div><span class="cred" id="hero-cred"></span></header>
 <section class="ab"><div class="wrap ab-t">
 <p>People in Britain and Ireland have been writing these things down for more than eight hundred years. Two chroniclers wrote about the green children who walked out of a pit in Suffolk. A magistrate in Wiltshire had his house filled with drumming, night after night, and a Fellow of the Royal Society went to listen. There are police notebooks and letters to the Ministry of Defence, and there's a tape that an American officer made in a forest at three o'clock in the morning.</p>
-<p>Most of it is in archives and old newspapers, a long way from where it happened. This map puts it back. You can look up what's near your own house, read what people said they saw, and then go and stand in the same place.</p>
-<p>Some of it has an ordinary explanation, and where there is one you'll find it beside the story. A good deal of it has been looked at by sensible people for a very long time, and nobody has got to the bottom of it.</p>
+<p>On a map you can see how close together some of it happened. A black dog is supposed to have killed two people in Bungay church on a Sunday morning in 1577, and then two more at Blythburgh, twelve miles away, before the morning was out. There are twelve ghosts in one village in Kent. More than three hundred crop circles have come down within ten miles of the stones at Avebury.</p>
+<p>Some of it was people having a laugh. In 1991 two friends called Doug Bower and Dave Chorley told a newspaper that they'd been making crop circles since the seventies with a plank and a length of rope. But historians are still arguing about who the green children were, and you can still put your fingers in the claw marks on the church door at Blythburgh.</p>
 </div>
 <div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">
 <li><a href="story-rendlesham.html"><img loading="lazy" src="img/s_memo.jpg" alt="A typed US Air Force memo"><span class="fd">13 January 1981 &middot; Suffolk</span><b>Unexplained Lights</b><span>A memo to the Ministry of Defence from the deputy commander of an air base.</span></a></li>
@@ -137,7 +137,7 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <p><b>The sounds.</b> Made by James Easley for <a href="https://strangeadvantages.com">Strange Advantages</a>. The recordings in the stories are credited at the end of each one.</p></div></details>
 <details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
 </div></div></section>'''
-page('about.html','about','About','Eight hundred years of ghosts, strange lights and old stones in Britain and Ireland, and where to go to stand in the same place.',about)
+page('about.html','about','About','Eight hundred years of ghosts, strange lights and old stones in Britain and Ireland.',about)
 
 def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
 places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">

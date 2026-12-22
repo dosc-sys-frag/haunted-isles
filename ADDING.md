@@ -163,3 +163,7 @@ Nothing is graded where something cruel really happened to real people: witch tr
 The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, mist). A new kind of place goes in the row, never in the panel.
 
 Crop circles come from `data/crops.json`. The archives' own pages are what is worth seeing, so every one that can be tapped has a link that works, and the third value on a report says that its page has photographs. The checker refuses one with no page.
+
+## Introductions
+
+The top of a page never explains the site or tells people how to use it. It opens on people and what happened to them. No hedging about what is and isn't explained: give a real case and leave it.
