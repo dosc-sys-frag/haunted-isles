@@ -7,7 +7,7 @@ CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CRO
 TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
 ICON=re.search(r'<link rel="icon"[^>]+>',open('index.html').read()).group(0)
 def page(name,key,title,desc,body,scripts=('js/read.js',)):
-    for a,v in (('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
+    for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
     open(name,'w').write('''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -109,27 +109,35 @@ pat='''<div class="finds">
 </div>'''
 page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
 
-about='''<header class="hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><div class="wrap">
-<h1>The Haunted <em>Isles</em></h1>
-<p>Ghosts, stone circles, ley lines and strange places across Britain and Ireland: what happened, who saw it and how to get there.</p>
-<p style="margin-top:20px"><a class="cta" href="index.html">Open the map</a></p></div><span class="cred" id="hero-cred">Photo: Wikimedia Commons</span></header>
-<section class="view"><div class="wrap">
-<div class="eyebrow">about</div><h2>Where it all comes from</h2>
-<ul class="srcs">
-<li><b>The stories</b> Published accounts, from chronicles and pamphlets to local newspapers. Each place has its own links.</li>
-<li><b>More hauntings</b> Places on Wikipedia's lists of reportedly haunted locations. The short lines retell the story usually told there.</li>
-<li><b>Ancient sites</b> Nearly 4,000 stone circles, standing stones, tombs, holy wells, hillforts and brochs, from Wikidata. Some positions are rough, and many sites are on private land.</li>
-<li><b>Accused witches</b> The Survey of Scottish Witchcraft at the University of Edinburgh, through Wikidata. England, Wales and Ireland have no single register like it.</li>
-<li><b>Ley lines</b> Lines published by Alfred Watkins, John Michell, Paul Devereux and others.</li>
-<li><b>Crop circles</b> @CROPS@ reports from the Crop Circle Connector archive, placed by grid reference where there was one and by village where there was not. The list was gathered by <a href="https://github.com/digitaleuan/gce_predictor">DigitalEuan</a> and is used under the MIT licence.</li>
-<li><b>Lights in the sky</b> Reports to the Ministry of Defence, the American centre NUFORC and the French office GEIPAN.</li>
-<li><b>The map</b> OpenFreeMap, drawn from OpenStreetMap.</li>
+about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><i class="mist"></i><div class="wrap"><h1>The Haunted <em>Isles</em></h1>
+<p>Everybody knows somebody it has happened to. A nurse on a night shift, or a man driving home over the moor, or two children who came in from the garden one evening and wouldn't go out again. They tell it quietly, usually late on, and they nearly always begin by saying that they don't believe in this sort of thing.</p></div><span class="cred" id="hero-cred"></span></header>
+<section class="ab"><div class="wrap ab-t">
+<p>People in Britain and Ireland have been writing these things down for more than eight hundred years. Two chroniclers wrote about the green children who walked out of a pit in Suffolk. A magistrate in Wiltshire had his house filled with drumming, night after night, and a Fellow of the Royal Society went to listen. There are police notebooks and letters to the Ministry of Defence, and there's a tape that an American officer made in a forest at three o'clock in the morning.</p>
+<p>Most of it is in archives and old newspapers, a long way from where it happened. This map puts it back. You can look up what's near your own house, read what people said they saw, and then go and stand in the same place.</p>
+<p>Some of it has an ordinary explanation, and where there is one you'll find it beside the story. A good deal of it has been looked at by sensible people for a very long time, and nobody has got to the bottom of it.</p>
+</div>
+<div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">
+<li><a href="story-rendlesham.html"><img loading="lazy" src="img/s_memo.jpg" alt="A typed US Air Force memo"><span class="fd">13 January 1981 &middot; Suffolk</span><b>Unexplained Lights</b><span>A memo to the Ministry of Defence from the deputy commander of an air base.</span></a></li>
+<li><a href="pictures.html"><img loading="lazy" src="img/x_mowing.jpg" alt="A woodcut of a devil mowing a field in rings"><span class="fd">1678 &middot; Hertfordshire</span><b>The Mowing-Devil</b><span>A pamphlet about a field of oats that was cut in rings overnight.</span></a></li>
+<li><a href="story-hexham.html"><img loading="lazy" src="img/st_hexham.jpg" alt="A wolf on a wall behind a fire"><span class="fd">20 February 1976 &middot; BBC One</span><b>The Hexham Heads</b><span>A television report that was lost for nearly fifty years.</span></a></li>
+<li><a href="index.html#p-borley"><img loading="lazy" src="img/x_borley1892.jpg" alt="Borley Rectory in 1892"><span class="fd">28 July 1900 &middot; Essex</span><b>Borley Rectory</b><span>Four sisters saw a nun on the lawn in the evening, and she vanished.</span></a></li>
 </ul>
-<div class="sect"><h3>Before you go</h3>
-<p class="lede">Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div>
-<details style="margin-top:14px" open><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--wisp)">Picture credits</summary><ul id="credits" style="font-size:.82rem;color:var(--ash);columns:2 260px;padding-left:18px"></ul></details>
-</div></section>'''
-page('about.html','about','About','Where the stories, the pictures and the map come from.',about)
+<div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="stories.html">Hear a story</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
+<div class="acc">
+<details><summary>Before you go</summary><div><p>Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div></details>
+<details><summary>Where the stories come from</summary><div>
+<p><b>The stories.</b> Published accounts, from chronicles and pamphlets to local newspapers. Each place has its own links.</p>
+<p><b>More hauntings.</b> Places on Wikipedia's lists of reportedly haunted locations. The short lines retell the story usually told there.</p>
+<p><b>Ancient sites.</b> @ANC@ stone circles, standing stones, tombs, holy wells, hillforts and brochs, placed from Wikidata and written up from the article linked on each one. Many are on private land.</p>
+<p><b>Accused witches.</b> The Survey of Scottish Witchcraft at the University of Edinburgh, through Wikidata. England, Wales and Ireland have no single register like it.</p>
+<p><b>Ley lines.</b> Lines published by Alfred Watkins, John Michell, Paul Devereux and others.</p>
+<p><b>Crop circles.</b> @CROPS@ reports from the Crop Circle Connector archive, gathered by <a href="https://github.com/digitaleuan/gce_predictor">DigitalEuan</a> and used under the MIT licence.</p>
+<p><b>Lights in the sky.</b> Reports to the Ministry of Defence, the American centre NUFORC and the French office GEIPAN.</p>
+<p><b>The map.</b> OpenFreeMap, drawn from OpenStreetMap.</p>
+<p><b>The sounds.</b> Made by James Easley for <a href="https://strangeadvantages.com">Strange Advantages</a>. The recordings in the stories are credited at the end of each one.</p></div></details>
+<details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
+</div></div></section>'''
+page('about.html','about','About','Eight hundred years of ghosts, strange lights and old stones in Britain and Ireland, and where to go to stand in the same place.',about)
 
 def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
 places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">

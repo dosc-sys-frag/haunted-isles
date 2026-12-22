@@ -2,7 +2,7 @@
 hidden=True keeps them out of the menu and out of search engines."""
 import glob, html, json, re
 ICON = re.search(r'<link rel="icon"[^>]+>', open('index.html', encoding='utf8').read()).group(0)
-HIDDEN = True
+HIDDEN = False
 e = lambda s: html.escape(str(s), quote=True)
 HEAD = '''<!DOCTYPE html>
 <html lang="en-GB">

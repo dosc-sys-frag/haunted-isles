@@ -29,5 +29,7 @@
     G.wdec.forEach((d) => { if (d[0] < 1560 || d[0] > 1720) return; $("#wdec").appendChild(el("div", "bar", "<span>" + d[0] + 's</span><span class="tr"><i style="width:' + (100 * d[1] / mx).toFixed(1) + '%;background:var(--heather)"></i></span><span class="v">' + d[1] + "</span>")); }); })();
 
   if ($("#credits")) (function () { const ul = $("#credits"), add = (label, c) => { if (c) ul.appendChild(el("li", null, esc(label) + ": " + credit(c))); };
-    add("Wistman's Wood", G.hero && G.hero.c); S.forEach((s) => { if (s.im) add(s.n, s.im.c); if (s.ex) add(s.ex.cap, s.ex.c); }); G.gal.forEach((g) => add(g.t, g.c)); })();
+    add("Wistman's Wood", G.hero && G.hero.c); S.forEach((s) => { if (s.im) add(s.n, s.im.c); if (s.ex) add(s.ex.cap, s.ex.c); }); G.gal.forEach((g) => add(g.t, g.c));
+    const L = [...ul.children].sort((a, b) => a.textContent.localeCompare(b.textContent)); L.forEach((x) => ul.appendChild(x)); if ($("#crn")) $("#crn").textContent = L.length;
+    if ($("#crq")) $("#crq").addEventListener("input", (e) => { const q = e.target.value.trim().toLowerCase(); L.forEach((x) => { x.hidden = !x.textContent.toLowerCase().includes(q); }); }); })();
 })();

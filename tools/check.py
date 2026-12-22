@@ -35,6 +35,9 @@ def language(c):
     for n in L:
         run = run + 1 if n <= 7 else 0; best = max(best, run)
     if best >= 3: W.append(f'{best} very short sentences in a row')
+    for i, x in enumerate(paras):
+        z = [s for s in re.split(r'(?<=[.!?])\s+(?=[A-Z"\'“‘])', x) if s]
+        if len(z) > 1 and len(z[-1].split()) <= 6: W.append(f'neat closing line, join it up or cut it: "{z[-1]}"')
     if len(c['tag'].split()) > 14: W.append('the line under the title is long')
     return E, W
 # ---------- credit where possible: a gap never keeps a story out, but somebody has to have looked ----------

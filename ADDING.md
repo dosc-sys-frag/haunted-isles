@@ -80,6 +80,8 @@ Told as a story, in plain British English. Set the place first, let one thing le
 - A detail that belongs to the tale can stay if somebody tells it that way. "People say" and "in some tellings" are fine.
 - A real person gets only what a source says. No thoughts, words or feelings added.
 - The site never talks about itself, its research or its evidence.
+- No neat closing line. "The water was there first", "He meant it kindly" and "They all saw it" sound deep and say nothing. End on the last thing that happened, in a whole sentence. The checker points out short closers.
+- Headings and labels say plainly what is there: "Haunted roads", not "On the road". No strapline under them.
 - No stock phrases (legend has it, steeped in, chilling), no dashes as asides, no string of very short sentences.
 
 The tool stops drafts that are too short, too clipped, or that talk about themselves. It points at stock phrases and leaves them to a person.
