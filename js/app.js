@@ -340,7 +340,7 @@
   });
 
   /* ---------- controls ---------- */
-  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.heat = c.dataset.k === "heat"; st.k = st.heat ? "all" : c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); if (st.heat) { toast("Brighter where more stories gather. Zoom in to see the places."); if (st.view !== "list" || snap !== "peek") closeSheet(); if (map.getZoom() > 7.5) map.easeTo({ zoom: 6, duration: 700 }); } if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); }));
+  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.heat = c.dataset.k === "heat"; st.k = st.heat ? "all" : c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); document.body.classList.toggle("heat-on", st.heat); if (st.heat) { if (st.view !== "list" || snap !== "peek") closeSheet(); if (map.getZoom() > 7.5) map.easeTo({ zoom: 6, duration: 700 }); } if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); }));
   $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.k !== "all" || st.heat)) { st.k = "all"; st.heat = false; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); placeFilter(); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };

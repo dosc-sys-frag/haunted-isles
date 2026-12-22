@@ -50,6 +50,18 @@ These do not change when a place is added, because they rest on fixed outside re
 7. **Run `add.py --dry`,** read what it says, then run it for real.
 8. **Look at it** on a phone-sized screen, then commit.
 
+## The told stories
+
+`stories.html` and the `story-*.html` pages are built from `content/stories/*.json`. One new one a month. They don't share a format: the way it is told comes from what somebody brought back from the place.
+
+- **scene** is the scenery: `forest`, `sea` or `fire`, drawn in `js/scenes.js`. A new story can have a new one.
+- **way** is `scroll` (it moves as you read) or `tap` (one part at a time).
+- **beats** are the parts. Each has its words (`b`), the state of the scenery (`s`) and how loud each sound is (`m`). `layers` sets the sounds up. They come from Strange Advantages and are made in code.
+- Pictures, tapes, films and links go inside the words, at the moment they belong to.
+- **credits** lists everyone, for everything, with links. Sounds made for the story say so, and are never presented as recordings.
+- Nothing is copied unless it is openly licensed. Anything else plays from its owner's own page or is linked.
+- `tools/posters.py` draws the picture for the door. `HIDDEN` in `tools/stories.py` keeps the section out of search engines until it is ready.
+
 ## Credit
 
 Credit whoever made or told it, with a link, for every story, picture, sound and film. Go out of your way to find them.
@@ -93,14 +105,14 @@ The tool stops drafts that are too short, too clipped, or that talk about themse
 
 | | |
 | --- | --- |
-| 1 | Bring the children. Easy to reach, daylight, a gentle story |
+| 1 | Easy to visit. Open, close to a road, fine in daylight. It is about the place and never about the story |
 | 2 | Bring a friend |
 | 3 | Be gone by dark |
 | 4 | Don't go alone. Remote, dark or known for frightening people |
 | 5 | Think again. All of that, or real danger on the ground |
 | 0 | Private. A home, or shut |
 
-Leave `last` and `by` empty and both numbers at 0 for a real killing where any of this would be cruel.
+Nothing is graded where something cruel really happened to real people: witch trials, murders, executions that are the story itself. Leave `last` and `by` empty and both numbers at 0. No face, no candles and no "seen by" are shown, and the place stays off the gradings list.
 
 ## A draft
 

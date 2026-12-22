@@ -2,7 +2,7 @@
 window.Grades = (function () {
   "use strict";
   const TEMPER = ["", "Keeps to itself", "Wants company", "Plays tricks", "Follows you", "Means you harm"];
-  const NERVE = ["Private. Leave it be", "Bring the children", "Bring a friend", "Be gone by dark", "Don't go alone", "Think again"];
+  const NERVE = ["Private. Leave it be", "Easy to visit", "Bring a friend", "Be gone by dark", "Don't go alone", "Think again"];
   let uid = 0;
   const HOOD = "M18 100C16 74 20 60 27 50C24 28 36 12 50 11C64 12 76 28 73 50C80 60 84 74 82 100Z";
   const VOID = "M50 21C39 21 32 33 33 47C34 62 42 72 50 72C58 72 66 62 67 47C68 33 61 21 50 21Z";

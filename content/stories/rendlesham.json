@@ -1,0 +1,411 @@
+{
+ "id": "rendlesham",
+ "place": "rendlesham",
+ "order": 1,
+ "scene": "forest",
+ "way": "scroll",
+ "title": "The Night Tape",
+ "where": "Rendlesham Forest, Suffolk",
+ "when": "December 1980",
+ "tag": "A man walks into a dark wood with a tape recorder, and leaves it running.",
+ "inside": [
+  "The tape he made",
+  "The letter he sent"
+ ],
+ "begin": "Go into the forest",
+ "layers": {
+  "wind": {
+   "strength": 0.35,
+   "gust": 0.35,
+   "wild": 0.3,
+   "pitch": 0.35
+  },
+  "owl": {
+   "often": 0.35,
+   "far": 0.6
+  },
+  "geiger": {},
+  "hiss": {},
+  "drone": {
+   "pitch": 0.2,
+   "warm": 0.15,
+   "move": 0.4,
+   "mood": 0.2
+  },
+  "glass": {
+   "often": 0.55,
+   "high": 0.35,
+   "many": 0.3,
+   "far": 0.6
+  },
+  "whispers": {
+   "often": 0.2,
+   "far": 0.8,
+   "many": 0.2
+  }
+ },
+ "beats": [
+  {
+   "id": "gate",
+   "clock": "26 December, about 3am",
+   "s": {
+    "walk": 0
+   },
+   "m": {
+    "wind": 0.5,
+    "owl": 0.5
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "It's the small hours after Christmas Day. There are two airfields out here with a pine forest between them, and the men who guard them are Americans, a long way from home."
+    },
+    {
+     "t": "p",
+     "x": "At the back gate of RAF Woodbridge two of them see lights come down into the trees. They think that an aircraft has crashed. They ring for permission to leave the base, and three men go in on foot."
+    }
+   ]
+  },
+  {
+   "id": "ship",
+   "s": {
+    "walk": 0.35,
+    "ship": 1
+   },
+   "m": {
+    "wind": 0.3,
+    "drone": 0.55,
+    "glass": 0.4
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "What they said they saw was in among the trees, and it was either standing on legs or hanging just above the ground. It was metal and shaped like a triangle, two or three metres across. A red light pulsed on the top of it and there were blue ones underneath, and it lit up the whole forest white."
+    },
+    {
+     "t": "p",
+     "x": "As they came towards it, it moved away between the trunks. On the farm nearby all the animals went into a frenzy."
+    }
+   ]
+  },
+  {
+   "id": "dents",
+   "s": {
+    "walk": 0.6
+   },
+   "m": {
+    "wind": 0.55,
+    "owl": 0.3
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "When it got light they found three dents in the ground, in a clearing, and broken branches up above. The police came out to look. They thought that an animal had probably made them."
+    }
+   ]
+  },
+  {
+   "id": "halt",
+   "clock": "Two nights later",
+   "s": {
+    "walk": 0.85,
+    "torch": 1
+   },
+   "m": {
+    "wind": 0.45,
+    "owl": 0.5,
+    "hiss": 0.35
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "The lights come back. This time the deputy base commander goes in himself, Lieutenant Colonel Charles Halt, with a handful of men and a Geiger counter. They've brought a big lamp on a trailer and it won't work, so they send for another."
+    },
+    {
+     "t": "p",
+     "x": "He has a small tape recorder in his hand that he uses for making notes. He presses the button."
+    }
+   ]
+  },
+  {
+   "id": "t0125",
+   "clock": "01:25",
+   "s": {
+    "walk": 1.0,
+    "torch": 1
+   },
+   "m": {
+    "wind": 0.35,
+    "geiger": 0.6,
+    "hiss": 0.5
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "They're standing at the dents. The counter ticks slowly, and then not so slowly. Somebody points out that the trees are scraped, and that the scrapes are all on the side facing the clearing. They take some of the sap."
+    },
+    {
+     "t": "p",
+     "x": "Halt keeps stopping the tape to save it, so the night comes in pieces, with a click between each one and the next."
+    }
+   ]
+  },
+  {
+   "id": "t0148",
+   "clock": "01:48",
+   "s": {
+    "walk": 1.1,
+    "torch": 0.25,
+    "red": 0.75
+   },
+   "m": {
+    "wind": 0.3,
+    "hiss": 0.5,
+    "drone": 0.45,
+    "geiger": 0.2
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "The farm animals have started up again, and he says so to the tape. Then one of the men sees a light. It's small and red, and it's straight ahead of them, through the trees."
+    },
+    {
+     "t": "watch",
+     "x": "Keep looking."
+    }
+   ],
+   "wide": 1
+  },
+  {
+   "id": "t0244",
+   "clock": "02:44",
+   "s": {
+    "walk": 1.25,
+    "field": 1,
+    "red": 0.7,
+    "torch": 0.1
+   },
+   "m": {
+    "wind": 0.65,
+    "hiss": 0.5,
+    "drone": 0.4
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "They go after it. They come out of the trees and cross one field, and then another, and the light keeps the same distance. It's down on the horizon now. It's steady, and every so often it flashes."
+    }
+   ]
+  },
+  {
+   "id": "t0305",
+   "clock": "03:05",
+   "s": {
+    "walk": 1.25,
+    "field": 1,
+    "moons": 1,
+    "full": 0
+   },
+   "m": {
+    "wind": 0.5,
+    "hiss": 0.5,
+    "drone": 0.45,
+    "glass": 0.6
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "Now there's something in the sky as well. Away to the north there are two shapes like half moons, with coloured lights on them. As the men watch, they fill out into circles."
+    }
+   ]
+  },
+  {
+   "id": "t0315",
+   "clock": "03:15",
+   "s": {
+    "walk": 1.25,
+    "field": 1,
+    "moons": 0.5,
+    "full": 1,
+    "beam": 1
+   },
+   "m": {
+    "wind": 0.3,
+    "hiss": 0.5,
+    "drone": 0.7,
+    "glass": 0.6,
+    "whispers": 0.3
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "Another one is coming from the south, and it's coming towards them. A beam of light drops out of it and touches the ground. On the tape you can hear a man shouting."
+    }
+   ]
+  },
+  {
+   "id": "t0400",
+   "clock": "04:00",
+   "s": {
+    "walk": 1.25,
+    "field": 1,
+    "moons": 0.25,
+    "full": 1
+   },
+   "m": {
+    "wind": 0.6,
+    "hiss": 0.45
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "One of them is still there. It's hanging low over the base with its beams coming down, and he says so. That's almost the last thing he says."
+    }
+   ]
+  },
+  {
+   "id": "tape",
+   "s": {
+    "walk": 1.6
+   },
+   "m": {
+    "wind": 0.25
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "This is what he recorded. It lasts eighteen minutes, and it covers most of that night. The red light turns up about two-thirds of the way through."
+    },
+    {
+     "t": "audio",
+     "label": "The tape, 28 December 1980",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Rendelsham.ogg/Rendelsham.ogg.mp3",
+     "alt": "https://upload.wikimedia.org/wikipedia/commons/6/64/Rendelsham.ogg",
+     "page": "https://commons.wikimedia.org/wiki/File:Rendelsham.ogg",
+     "by": "Lt Col Charles Halt, played from Wikimedia Commons"
+    }
+   ]
+  },
+  {
+   "id": "memo",
+   "s": {
+    "walk": 1.75
+   },
+   "m": {
+    "wind": 0.4,
+    "owl": 0.4
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "Two weeks later he typed it up on one sheet of paper and sent it to the Ministry of Defence. Where it said <i>Subject</i> he put <i>Unexplained Lights</i>."
+    },
+    {
+     "t": "img",
+     "f": "s_memo",
+     "w": 986,
+     "h": 1400,
+     "alt": "A typed memo headed Department of the Air Force, dated 13 January 1981, with the subject Unexplained Lights, signed by Charles I. Halt",
+     "cap": "Halt remembered the dates as a day later than they were."
+    }
+   ]
+  },
+  {
+   "id": "five",
+   "s": {
+    "walk": 1.95,
+    "house": 1
+   },
+   "m": {
+    "wind": 0.6,
+    "owl": 0.35
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "There was a lighthouse at Orford Ness, a few miles off on the coast. From the edge of the forest you could see it through the trunks, low down, and it flashed once in every five seconds."
+    },
+    {
+     "t": "watch",
+     "x": "Count them."
+    },
+    {
+     "t": "p",
+     "x": "The light the men were calling out about on the tape flashed every five seconds too. And at three o'clock on that first morning, a fireball had burned up over the south of England."
+    },
+    {
+     "t": "p",
+     "x": "Halt has always said that he knew the lighthouse perfectly well, and that what he saw was something else."
+    }
+   ],
+   "wide": 1
+  },
+  {
+   "id": "end",
+   "s": {
+    "walk": 2.1
+   },
+   "m": {
+    "wind": 0.5,
+    "owl": 0.6
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "The lighthouse went dark in 2013, with the sea coming up to its door, and in 2020 they took it down. So there's nothing on that horizon now. If you're out in the forest on a clear night, and you see a light through the trees, it's something else."
+    }
+   ]
+  }
+ ],
+ "go": "Forestry England has a signed UFO Trail from the Rendlesham Forest Centre. It's free, but you pay to park.",
+ "credits": [
+  {
+   "what": "The tape",
+   "who": "Lt Col Charles Halt, 28 December 1980",
+   "lic": "Marked public domain on Wikimedia Commons, where that is being questioned. It plays from there and is not copied here",
+   "url": "https://commons.wikimedia.org/wiki/File:Rendelsham.ogg"
+  },
+  {
+   "what": "The memo",
+   "who": "Lt Col Charles Halt, US Air Force, 13 January 1981",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Halt_Memorandum.jpg"
+  },
+  {
+   "what": "Transcripts of the tape",
+   "who": "Ian Ridpath",
+   "lic": "Read there",
+   "url": "http://www.ianridpath.com/ufo/halttape.html"
+  },
+  {
+   "what": "Times on the tape",
+   "who": "Patrick Gross",
+   "lic": "Read there",
+   "url": "https://ufologie.patrickgross.org/htm/rendlestape.htm"
+  },
+  {
+   "what": "The story",
+   "who": "Wikipedia contributors",
+   "lic": "Read there",
+   "url": "https://en.wikipedia.org/wiki/Rendlesham_Forest_incident"
+  },
+  {
+   "what": "The lighthouse",
+   "who": "Wikipedia contributors",
+   "lic": "Read there",
+   "url": "https://en.wikipedia.org/wiki/Orfordness_Lighthouse"
+  },
+  {
+   "what": "Wind, owl, counter and hiss",
+   "who": "James Easley, from Strange Advantages",
+   "lic": "Made for this, not recorded in the forest",
+   "url": "https://strangeadvantages.com"
+  }
+ ],
+ "door": {
+  "walk": 0.12,
+  "red": 1,
+  "torch": 0.7
+ },
+ "door_t": 13.3
+}

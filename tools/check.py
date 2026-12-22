@@ -84,6 +84,7 @@ def place(c, P, new=False):
         for y in sorted(set(re.findall(r'\b1[0-9]\d\d\b|\b20\d\d\b', t + ' ' + str(c['grade'].get('last', ''))))):
             if y not in said: W.append(f'{y} is in the story but no claim covers it')
     # gradings
+    if c['grade'].get('last') and not c['grade'].get('temper'): W.append('graded, but with no temper')
     g = c['grade']
     if set(g) != {'last', 'by', 'temper', 'nerve'}: E.append('grade needs last, by, temper and nerve')
     else:
@@ -136,6 +137,23 @@ def connected():
     for f in ('patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html'):
         if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
     return E, W
+def stories():
+    E, W = [], []; I = {os.path.basename(f)[:-5] for f in glob.glob('content/places/*.json')}
+    for f in sorted(glob.glob('content/stories/*.json')):
+        s = J(f); n = s['id']; T = ' '.join(b['x'] for x in s['beats'] for b in x['b'] if b['t'] == 'p')
+        if s['place'] not in I: E.append(f'story {n}: no place called {s["place"]}')
+        m = re.search(META, T, re.I)
+        if m: E.append(f'story {n}: talks about itself or judges the story: "{m[0]}"')
+        for x in s['beats']:
+            for k in x['m']:
+                if k not in s['layers']: E.append(f'story {n}, {x["id"]}: sound {k} is not set up')
+        if not s['credits']: E.append(f'story {n}: nobody is credited')
+        for c in s['credits']:
+            if not c.get('who') or not c.get('url'): W.append(f"story {n}: credit has a gap: {c['what']}")
+        for x in s['beats']:
+            for b in x['b']:
+                if b['t'] in ('img', 'audio', 'video', 'link') and not any(k in json.dumps(s['credits']) for k in [b.get('page'), b.get('yt'), b.get('u'), 'Memorandum' if b.get('f') == 's_memo' else None] if k) and b['t'] != 'link': W.append(f'story {n}: a {b["t"]} is not in the credits')
+    return E, W
 def main():
     brief = '--brief' in sys.argv; P = [J(f) for f in sorted(glob.glob('content/places/*.json'))]; ne = 0; kinds = {}
     for c in P:
@@ -144,7 +162,7 @@ def main():
         for w in W:
             k = re.sub(r':.*|\d+(\.\d+)?', '', w).strip(); kinds.setdefault(k, []).append(c['id'])
             if not brief: print('look at', c['id'] + ':', w)
-    E, W = connected(); ne += len(E)
+    E, W = connected(); e, w = stories(); E += e; W += w; ne += len(E)
     for e in E: print('ERROR  ', e)
     if not brief:
         for w in W: print('look at', w)

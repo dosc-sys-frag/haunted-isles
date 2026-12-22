@@ -3,14 +3,14 @@
   "use strict";
   const $ = (s) => document.querySelector(s), G = Grades;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const P = (await (await fetch("data/guide.json")).json()).places;
+  const P = (await (await fetch("data/guide.json")).json()).places.filter((p) => p.g[0]);
   const tname = (t) => G.TEMPER[t] || "No temper", bare = (n) => n.replace(/^The /, "");
   const u = new URLSearchParams(location.search), st = { t: u.get("temper") || "", n: u.get("nerve") || "", s: u.get("sort") || "worst", q: u.get("q") || "" };
   const az = (a, b) => bare(a.n).localeCompare(bare(b.n));
   const sorters = { worst: (a, b) => b.g[2] - a.g[2] || b.g[3] - a.g[3] || az(a, b), nerve: (a, b) => b.g[3] - a.g[3] || b.g[2] - a.g[2] || az(a, b), gentle: (a, b) => (a.g[2] || 9) - (b.g[2] || 9) || (a.g[3] || 9) - (b.g[3] || 9) || az(a, b), az };
   const opt = (sel, L) => { $(sel).innerHTML = L.map((x) => '<option value="' + x[0] + '">' + esc(x[1]) + "</option>").join(""); };
-  opt("#gn", [["", "Any nerve"]].concat([5, 4, 3, 2, 1, 0].map((n) => [n, G.NERVE[n]])));
-  opt("#gs", [["worst", "Worst first"], ["gentle", "Gentlest first"], ["nerve", "Most nerve first"], ["az", "A to Z"]]);
+  opt("#gn", [["", "How hard to visit?"]].concat([5, 4, 3, 2, 1, 0].map((n) => [n, G.NERVE[n]])));
+  opt("#gs", [["worst", "Nastiest first"], ["gentle", "Gentlest first"], ["nerve", "Hardest to visit"], ["az", "A to Z"]]);
   if (!sorters[st.s]) st.s = "worst";
   $("#gn").value = st.n; $("#gs").value = st.s; $("#gq").value = st.q;
   function pool() {
@@ -19,7 +19,7 @@
   }
   function draw() {
     const A = pool(), L = A.filter((p) => st.t === "" || p.g[2] === +st.t).sort(sorters[st.s]);
-    $("#gc").innerHTML = ["", 5, 4, 3, 2, 1, 0].map((t) => { const c = t === "" ? A.length : A.filter((p) => p.g[2] === t).length;
+    $("#gc").innerHTML = ["", 5, 4, 3, 2, 1].map((t) => { const c = t === "" ? A.length : A.filter((p) => p.g[2] === t).length;
       return '<button type="button" data-t="' + t + '" aria-pressed="' + (String(t) === st.t) + '">' + (t === "" ? "All" : tname(t)) + " <small>" + c + "</small></button>"; }).join("");
     $("#gcount").textContent = L.length ? L.length + (L.length === 1 ? " place" : " places") : "Nothing matches. Try another filter.";
     $("#gl").innerHTML = L.map((p) => '<li><a href="index.html?grades#p-' + p.id + '"><span class="gf">' + (p.g[2] ? G.face(p.g[2]) : "") + "</span><span class=\"gt\"><b>" + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="gw">' + tname(p.g[2]) + " &middot; " + esc(G.NERVE[p.g[3]]) + "</span>" + (p.g[0] ? "<small>Last seen: " + esc(p.g[0]) + "</small><small>Seen by: " + esc(p.g[1]) + "</small>" : "<small>Left ungraded</small>") + '</span><span class="gk">' + G.candles(p.g[3]) + "</span></a></li>").join("");

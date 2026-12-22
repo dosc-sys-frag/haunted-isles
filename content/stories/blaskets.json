@@ -1,0 +1,324 @@
+{
+ "id": "blaskets",
+ "place": "blaskets",
+ "order": 2,
+ "scene": "sea",
+ "way": "scroll",
+ "title": "What Came Up Through the Boat",
+ "where": "The Blasket Islands, County Kerry",
+ "when": "Nobody knows when",
+ "tag": "Three men are rowing home in the dark when the floor of the boat begins to sing.",
+ "inside": [
+  "A voice recorded under the sea",
+  "An islander telling it in 1968"
+ ],
+ "begin": "Get in the boat",
+ "layers": {
+  "sea": {
+   "rough": 0.35,
+   "far": 0.35,
+   "waves": 0.35
+  },
+  "wind": {
+   "strength": 0.35,
+   "gust": 0.3,
+   "wild": 0.25,
+   "pitch": 0.3
+  },
+  "whale": {},
+  "cave": {
+   "size": 0.8,
+   "air": 0.3,
+   "move": 0.3
+  },
+  "drips": {
+   "often": 0.25,
+   "high": 0.3,
+   "far": 0.6
+  },
+  "choir": {
+   "often": 0.4,
+   "vowel": 0.2,
+   "voices": 0.3,
+   "high": 0.6
+  },
+  "fire": {
+   "crackle": 0.4,
+   "warmth": 0.4,
+   "size": 0.3
+  },
+  "drone": {
+   "pitch": 0.15,
+   "warm": 0.12,
+   "move": 0.5,
+   "mood": 0.2
+  }
+ },
+ "beats": [
+  {
+   "id": "row",
+   "s": {
+    "depth": 0,
+    "boat": 1
+   },
+   "m": {
+    "sea": 0.6,
+    "wind": 0.45
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "Three men are rowing home at night. They're going out to Inis Mhic Uibhleáin, one of the smaller of the Blasket Islands, off the very end of Kerry, where there's one house. One of them has a fiddle with him."
+    }
+   ]
+  },
+  {
+   "id": "skin",
+   "s": {
+    "depth": 0.1,
+    "boat": 1
+   },
+   "m": {
+    "sea": 0.6,
+    "wind": 0.3,
+    "drips": 0.3
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "The boat is hardly a boat at all. It's some ribs of wood with canvas stretched over them and tarred. That's all there is between the men and the Atlantic, and when they sit still they can feel the water moving under their feet."
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "s": {
+    "depth": 0.2,
+    "boat": 1,
+    "still": 1,
+    "ring": 0.5
+   },
+   "m": {
+    "sea": 0.35,
+    "wind": 0.12,
+    "whale": 0.16
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "It begins so low that it could be the wind. Then the oars stop."
+    },
+    {
+     "t": "p",
+     "x": "It's music, or it's very nearly music, and it's slow and terribly sad. It isn't coming across the water. It's coming up through the floor."
+    }
+   ]
+  },
+  {
+   "id": "ear",
+   "s": {
+    "depth": 0.3,
+    "boat": 1,
+    "still": 1,
+    "ring": 1
+   },
+   "m": {
+    "sea": 0.2,
+    "cave": 0.3,
+    "whale": 0.3
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "Put your ear to the boat."
+    },
+    {
+     "t": "hold",
+     "x": "Press and hold"
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "room": "under",
+   "s": {
+    "depth": 0.85,
+    "boat": 1,
+    "still": 1,
+    "whale": 0.8
+   },
+   "m": {
+    "cave": 0.5,
+    "whale": 0.75,
+    "drone": 0.35,
+    "drips": 0.2
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "None of them says anything. The one with the fiddle gets it out from under his coat and feels for the notes in the dark. He finds one and then the next one, and he keeps losing it and coming back to it. By the time they reach the island he has the whole of it."
+    }
+   ]
+  },
+  {
+   "id": "house",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 1
+   },
+   "m": {
+    "wind": 0.7,
+    "sea": 0.5,
+    "fire": 0.25
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "That's one way it's told. In another there isn't any boat. It's night on the island, and a fiddler is lying awake in the house when the tune goes over the roof. He gets up and plays it until he has it."
+    },
+    {
+     "t": "p",
+     "x": "And some say that it had words, and that it was a woman of the fairies who was singing. She'd come in across the waves, and she could only stay until the cock crowed."
+    }
+   ]
+  },
+  {
+   "id": "funeral",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 0.75,
+    "lights": 1
+   },
+   "m": {
+    "wind": 0.35,
+    "sea": 0.45,
+    "choir": 0.6
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "Robin Flower used to come over from London to learn Irish from the islanders, and he wrote down what they told him about it. It was a funeral. The fairies don't live for ever, they said, any more than we do. One of them had died that night, and what the fiddler heard was the rest of them going by, with the body."
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "s": {
+    "depth": 0.02,
+    "boat": 0,
+    "isle": 0.45
+   },
+   "m": {
+    "sea": 0.4,
+    "wind": 0.3
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "They call it <i>Port na bPúcaí</i>, the tune of the fairies. In 1968 a man from the Great Blasket called Seán Cheaist Ó Catháin told the story into a microphone, in Irish, and then he picked up his fiddle and played it."
+    },
+    {
+     "t": "link",
+     "x": "Hear him tell it and play it",
+     "u": "https://soundcloud.com/patrick-cavanagh-2/port-na-bp-ca-played-by-se-n",
+     "by": "On SoundCloud"
+    }
+   ]
+  },
+  {
+   "id": "whale",
+   "room": "under",
+   "s": {
+    "depth": 1,
+    "boat": 0,
+    "whale": 1
+   },
+   "m": {
+    "cave": 0.4,
+    "whale": 0.8,
+    "drone": 0.25
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "Humpback whales go past those islands in the winter, and they sing as they go. You can hear it a long way off through water, and tarred canvas on a wooden frame is very like the skin of a drum."
+    },
+    {
+     "t": "p",
+     "x": "What you heard through the bottom of the boat was a humpback. It was recorded under the sea in Alaska, in November 2020."
+    },
+    {
+     "t": "p",
+     "x": "And in the 1990s a piper called Ronan Browne was going through some old cassettes of whales when he sat up, because he knew the tune. The opening notes were there on the tape, in the middle of the killer whales."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "s": {
+    "depth": 0,
+    "boat": 1,
+    "isle": 0.1
+   },
+   "m": {
+    "sea": 0.6,
+    "wind": 0.5
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "So it might have been that. It might have been a funeral going by. People still play it, and it doesn't go quite like any other tune, and if you're ever out there in a small boat at night, you could stop rowing for a minute and listen."
+    }
+   ]
+  }
+ ],
+ "go": "The island is private. You can look out at it from Slea Head or Dunquin, and the Blasket Centre at Dunquin tells the islanders' story.",
+ "credits": [
+  {
+   "what": "The whale",
+   "who": "Chris Gabriele, US National Park Service, Glacier Bay, 13 November 2020",
+   "lic": "Public domain. Cleaned up a little",
+   "url": "https://www.nps.gov/glba/learn/nature/soundclips.htm"
+  },
+  {
+   "what": "The tune and the telling, 1968",
+   "who": "Seán Cheaist Ó Catháin, recorded by Muiris Mac Conghail, from <i>Beauty an Oileáin</i> (Claddagh Records)",
+   "lic": "Linked, not copied",
+   "url": "https://thesession.org/tunes/1811"
+  },
+  {
+   "what": "The fiddler in the house, and the funeral",
+   "who": "Robin Flower, as told in An Irishman's Diary, The Irish Times",
+   "lic": "Read there",
+   "url": "https://www.irishtimes.com/opinion/an-irishman-s-diary-about-music-with-special-powers-natural-and-otherwise-1.2424566"
+  },
+  {
+   "what": "The words",
+   "who": "The Ó Dálaigh family and Muireann Nic Amhlaoibh, in The Irish Times",
+   "lic": "Read there",
+   "url": "https://www.irishtimes.com/culture/music/the-fairy-tune-from-the-blasket-islands-given-new-life-1.3952348"
+  },
+  {
+   "what": "The killer whale tape",
+   "who": "Ronan Browne, quoted by Futility Closet",
+   "lic": "Read there",
+   "url": "https://www.futilitycloset.com/2015/02/11/sea-music/"
+  },
+  {
+   "what": "Sea, wind and voices",
+   "who": "James Easley, from Strange Advantages",
+   "lic": "Made for this, not recorded on the islands",
+   "url": "https://strangeadvantages.com"
+  }
+ ],
+ "door": {
+  "depth": 0.09,
+  "boat": 1,
+  "still": 1,
+  "whale": 1,
+  "ring": 0.5
+ },
+ "door_t": 13.4
+}

@@ -1,0 +1,329 @@
+{
+ "id": "hexham",
+ "place": "hexham",
+ "order": 3,
+ "scene": "fire",
+ "way": "tap",
+ "title": "The Thing on the Stairs",
+ "where": "Hexham, Northumberland",
+ "when": "1904 to now",
+ "tag": "Two little stone heads come out of a back garden, and something comes with them.",
+ "inside": [
+  "A film the BBC lost for nearly fifty years"
+ ],
+ "begin": "Sit by the fire",
+ "next": "Put another log on",
+ "layers": {
+  "hearth": {},
+  "wind": {
+   "strength": 0.4,
+   "gust": 0.4,
+   "wild": 0.4,
+   "pitch": 0.3
+  },
+  "wolf": {
+   "often": 0.3,
+   "far": 0.75,
+   "pack": 0.3
+  },
+  "owl": {
+   "often": 0.3,
+   "far": 0.7
+  },
+  "drone": {
+   "pitch": 0.15,
+   "warm": 0.12,
+   "move": 0.4,
+   "mood": 0.1
+  },
+  "ghost": {
+   "often": 0.25,
+   "far": 0.8,
+   "pack": 0.1
+  },
+  "heart": {
+   "slow": 0.6,
+   "deep": 0.6,
+   "far": 0.4
+  }
+ },
+ "beats": [
+  {
+   "id": "wolf",
+   "s": {
+    "fire": 0.8,
+    "wolf": 0
+   },
+   "m": {
+    "hearth": 0.7,
+    "wind": 0.35
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "In the winter of 1904 something was killing sheep on the moors above Hexham. It had forty of them in a week. Farmers brought their animals inside and kept lamps burning all night, and up in Allendale the mothers wouldn't let their children go to school."
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "s": {
+    "fire": 0.55,
+    "wolf": 1
+   },
+   "m": {
+    "hearth": 0.55,
+    "wind": 0.45,
+    "wolf": 0.35
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "One evening a shepherd was driving his flock home when it hopped up on to the wall. It stood there and looked the sheep over, as if it was choosing. Then it noticed him, and it went back into the wood."
+    },
+    {
+     "t": "p",
+     "x": "Forty men with guns put themselves all the way round a wood that they'd tracked it to. It came out past the worst shot of the lot of them."
+    }
+   ]
+  },
+  {
+   "id": "line",
+   "s": {
+    "fire": 0.8,
+    "eyes": 0.25
+   },
+   "m": {
+    "hearth": 0.65,
+    "wind": 0.4,
+    "wolf": 0.5
+   },
+   "poke": [
+    "wolf"
+   ],
+   "b": [
+    {
+     "t": "p",
+     "x": "Just after Christmas some men working on the railway near Carlisle found a grey wolf on the line. A train had cut it in half. You'd think that would have been the end of it."
+    },
+    {
+     "t": "p",
+     "x": "But a Captain Bain, who really had lost a wolf that autumn, went to look at the body and said that his was only a cub. And the people who'd been hunting it said it wasn't theirs either. Theirs was still out there. Nobody ever found it."
+    }
+   ]
+  },
+  {
+   "id": "heads",
+   "s": {
+    "fire": 0.85,
+    "heads": 1
+   },
+   "m": {
+    "hearth": 0.7,
+    "wind": 0.25,
+    "drone": 0.2
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "In 1971 two brothers were digging in the back garden of their council house in Hexham, and they turned up two little stone heads. Each of them was small enough to hold in your hand. They took them indoors."
+    },
+    {
+     "t": "p",
+     "x": "After that the heads wouldn't stay as they were put. They'd be found facing the other way when nobody had been in the room. Bottles flew across the kitchen."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "s": {
+    "fire": 0.6,
+    "heads": 1,
+    "turn": 1,
+    "eyes": 0.5
+   },
+   "m": {
+    "hearth": 0.55,
+    "wind": 0.3,
+    "drone": 0.35,
+    "ghost": 0.35
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "In the house next door one of the boys had his hair pulled in the night. His mother was in the room with him. She saw something get up and go out, and it was half a man and half a goat. She heard it going down the stairs, and afterwards the front door was open."
+    }
+   ]
+  },
+  {
+   "id": "ross",
+   "s": {
+    "fire": 0.45,
+    "heads": 0.6,
+    "thing": 0.5
+   },
+   "m": {
+    "hearth": 0.42,
+    "wind": 0.2,
+    "drone": 0.5,
+    "heart": 0.4
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "The heads were sent to a woman in Southampton called Dr Anne Ross, who knew more than almost anybody about the Celts and what they did with heads. She took against them straight away, and covered them up."
+    },
+    {
+     "t": "p",
+     "x": "She woke at about two in the morning, frightened, and very cold. Something was going out of the bedroom. It was tall and it was dark, and part of it was a wolf and part of it was a man. She felt that she had to go after it. She followed it down as far as the kitchen, and there she lost it."
+    },
+    {
+     "t": "p",
+     "x": "She told herself that it was a nightmare, and she didn't tell anyone else."
+    }
+   ]
+  },
+  {
+   "id": "stairs",
+   "s": {
+    "fire": 0.3,
+    "thing": 1,
+    "eyes": 1
+   },
+   "m": {
+    "hearth": 0.3,
+    "wind": 0.15,
+    "drone": 0.65,
+    "heart": 0.6,
+    "wolf": 0.3
+   },
+   "poke": [
+    "wolf"
+   ],
+   "b": [
+    {
+     "t": "p",
+     "x": "A few days later her daughter came home from school and let herself in, and it was on the stairs."
+    },
+    {
+     "t": "p",
+     "x": "It was huge, and nearly black. It came down towards her and went over the banisters, and landed in the passage, and ran."
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "s": {
+    "fire": 0.8,
+    "eyes": 0.25
+   },
+   "m": {
+    "hearth": 0.5,
+    "wind": 0.3
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "In February 1976 Dr Ross told it on television, at teatime. A lot of children were watching, and some of them still talk about it. For nearly fifty years nobody could show them what they'd seen, because the BBC had lost the film. In 2024 they found it."
+    },
+    {
+     "t": "video",
+     "yt": "J4WXop9q1lU",
+     "label": "The Hexham Heads on Nationwide, 20 February 1976",
+     "by": "BBC Archive, on YouTube"
+    }
+   ]
+  },
+  {
+   "id": "made",
+   "s": {
+    "fire": 0.7,
+    "heads": 1
+   },
+   "m": {
+    "hearth": 0.65,
+    "wind": 0.3
+   },
+   "b": [
+    {
+     "t": "p",
+     "x": "There was a man called Des Craigie who used to live in the brothers' house. He said that he'd made the heads himself, in 1956, as toys for his little girl. He worked with concrete. He made some more to show people how, and they didn't look quite the same. A professor at Newcastle examined the old ones and said that they hadn't been carved. They'd been made in a mould."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "s": {
+    "fire": 0.28,
+    "eyes": 0.75
+   },
+   "m": {
+    "hearth": 0.35,
+    "wind": 0.55,
+    "wolf": 0.45
+   },
+   "poke": [
+    "wolf"
+   ],
+   "b": [
+    {
+     "t": "p",
+     "x": "Dr Ross got rid of them in the end. She said that once they were out of the house, it stopped. They went to somebody else, and then he couldn't be found, and neither could they."
+    },
+    {
+     "t": "p",
+     "x": "So they'll be somewhere. In a box, probably, or at the back of a shelf, in a house where nobody knows what they are."
+    },
+    {
+     "t": "p",
+     "x": "That's the last of the wood."
+    }
+   ]
+  }
+ ],
+ "go": "The house is private, so leave it alone. Hexham Abbey, in the middle of the town, has old carved heads of its own.",
+ "credits": [
+  {
+   "what": "The film",
+   "who": "BBC Archive. Reported by Luke Casey for <i>Nationwide</i>, BBC One, 20 February 1976",
+   "lic": "Plays from the BBC's own YouTube channel",
+   "url": "https://www.youtube.com/watch?v=J4WXop9q1lU"
+  },
+  {
+   "what": "The wolf on the wall",
+   "who": "<i>The Spectator</i>, 17 December 1904",
+   "lic": "Read there",
+   "url": "https://archive.spectator.co.uk/article/17th-december-1904/12/t-he-children-of-allendale-and-of-the-fells-north-"
+  },
+  {
+   "what": "The wolf on the line",
+   "who": "Wikipedia contributors",
+   "lic": "Read there",
+   "url": "https://en.wikipedia.org/wiki/Hexham_wolf"
+  },
+  {
+   "what": "The heads",
+   "who": "Wikipedia contributors",
+   "lic": "Read there",
+   "url": "https://en.wikipedia.org/wiki/Hexham_Heads"
+  },
+  {
+   "what": "Dr Ross's night",
+   "who": "<i>The Worker's Cauldron</i> podcast",
+   "lic": "Read there",
+   "url": "https://1263770.buzzsprout.com/1263770/episodes/5169010-hauntology-and-the-hexham-head-hex"
+  },
+  {
+   "what": "Fire, wind and wolves",
+   "who": "James Easley, from Strange Advantages",
+   "lic": "Made for this, not recorded in Hexham",
+   "url": "https://strangeadvantages.com"
+  }
+ ],
+ "door": {
+  "fire": 0.8,
+  "wolf": 1,
+  "eyes": 0.6
+ },
+ "door_t": 6
+}

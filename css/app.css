@@ -104,3 +104,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .mini button{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-bottom:1px solid var(--moss);padding:8px 4px;cursor:pointer}
 .mini b{font:400 1.05rem/1.2 var(--display);display:block}.mini small{color:var(--ash);display:block;line-height:1.35}
 .panel{max-height:calc(100dvh - var(--navh) - 150px);overflow-y:auto}
+
+/* key to the heat map: under the filters, and you can touch the map through it */
+.top>.hkey{display:none;pointer-events:none;justify-self:start;align-items:center;gap:8px;padding:3px 12px;border-radius:99px;background:rgba(13,16,15,.78);font-size:.82rem;color:var(--ash)}
+.heat-on .top>.hkey{display:flex}
+.hkey i{width:64px;height:7px;border-radius:9px;background:linear-gradient(90deg,#1d4a45,#469c8a,#e2b25c,#de7848)}

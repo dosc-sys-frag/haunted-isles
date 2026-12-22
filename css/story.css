@@ -1,0 +1,86 @@
+/* The Haunted Isles: stories. Everything sits on the scene; the words are the only bright thing. */
+[hidden]{display:none!important}
+body.st{background:#04070a;padding:0;overflow-x:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;display:block}
+.st-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 45%,transparent 45%,rgba(2,4,6,.62) 100%)}
+.st main{position:relative;z-index:2}
+.st-top{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;pointer-events:none}
+.st-top a,.st-top button{pointer-events:auto;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:99px;border:1px solid rgba(233,226,208,.22);background:rgba(5,8,10,.6);color:var(--bone);text-decoration:none;font-family:var(--caps);letter-spacing:.05em;font-size:.95rem;cursor:pointer}
+.st-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#snd[aria-pressed="false"] .wv{opacity:0}#snd[aria-pressed="true"] .mu{opacity:0}
+.cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:90px 22px calc(34px + env(safe-area-inset-bottom,0px));max-width:38rem;margin:0 auto;text-shadow:0 1px 18px #000}
+.cover h1{font-size:clamp(2.7rem,12.5vw,4.6rem);line-height:1}
+.cover .tag{font-size:1.18rem;margin:4px 0 6px}
+.cover .in{color:var(--ash);margin:0 0 10px;font-size:.98rem}
+.st .go{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:99px;border:1px solid var(--ember);background:rgba(60,26,10,.55);color:#ffdcb8;font:400 1.25rem/1 var(--display);cursor:pointer;text-decoration:none}
+.st .soft{background:none;border:0;color:var(--ash);min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.beat{min-height:150vh;min-height:150svh;display:flex;align-items:center;padding:12vh 20px}
+.say{max-width:33rem;margin:0 auto;width:100%;padding:18px 20px;border-radius:18px;background:radial-gradient(100% 100% at 50% 50%,rgba(3,6,8,.72),rgba(3,6,8,.42) 70%,rgba(3,6,8,.05));text-shadow:0 1px 12px #000,0 0 3px #000;outline:0;opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s ease}
+.beat.in .say{opacity:1;transform:none}
+.say p{font-size:1.24rem;line-height:1.58;margin:0 0 .9em}
+.say p:last-child{margin-bottom:0}
+.clock{display:block;font:400 2.5rem/1.1 var(--display);color:#ff9c74;margin:0 0 12px;letter-spacing:.03em}
+.clock.long{font-size:1.35rem}
+.watch{font-family:var(--caps);letter-spacing:.12em;color:#ffb596;text-align:center;font-size:1.15rem!important;margin:1.2em 0!important}
+.hold{display:block;margin:22px auto 4px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(169,216,210,.5);background:radial-gradient(circle,rgba(169,216,210,.2),rgba(6,24,30,.55) 70%);color:#dff4f0;font:400 1.25rem/1.2 var(--display);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .8s ease,background .8s ease;animation:hb 4.5s ease-in-out infinite}
+.hold.down{transform:scale(1.14);background:radial-gradient(circle,rgba(169,216,210,.5),rgba(6,24,30,.4) 72%)}
+@keyframes hb{50%{box-shadow:0 0 0 18px rgba(169,216,210,.07),0 0 50px rgba(169,216,210,.2)}}
+.media{margin:18px 0 0;padding:14px;border:1px solid rgba(233,226,208,.18);border-radius:14px;background:rgba(4,7,9,.82);text-shadow:none}
+.media b{display:block;font:400 1.15rem/1.25 var(--display);margin-bottom:8px}
+.media audio{width:100%;display:block}
+.media small{display:block;color:var(--ash);margin-top:8px;font-size:.86rem;line-height:1.4}
+.media img{border-radius:6px;width:100%;height:auto;filter:sepia(.28) brightness(.86)}
+.vid .vf{position:relative;aspect-ratio:16/9;background:#020304;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.after{position:relative;z-index:2;background:linear-gradient(180deg,rgba(4,7,10,0),rgba(6,9,11,.94) 90px,#0a0e0f);padding:120px 20px calc(60px + env(safe-area-inset-bottom,0px))}
+.after>div{max-width:33rem;margin:0 auto}
+.after h2{font-size:1.75rem;margin:34px 0 10px}
+.after h2:first-child{margin-top:0}
+.after .go{margin:16px 0 0}
+.cr{list-style:none;padding:0;margin:0}
+.cr li{padding:12px 0;border-top:1px solid var(--moss);line-height:1.45;font-size:.98rem}
+.cr b{display:block;font:400 1.08rem/1.3 var(--display)}
+.cr small{display:block;color:var(--ash);font-size:.88rem}
+.more{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+/* by the fire: one part at a time, above the flames */
+.tap .beat{min-height:0;display:block;padding:78px 16px 0}
+.tap .beat[hidden]{display:none}
+.tap .say p{font-size:1.16rem;line-height:1.52}
+.tap .say{background:rgba(3,5,8,.5)}
+.tap.begun .cover{display:none}
+.tap:not(.begun) .beat,.tap:not(.begun) .fireside{display:none}
+.tap main{min-height:100vh;min-height:100svh;padding-bottom:150px}
+.fireside{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:30px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:linear-gradient(180deg,transparent,rgba(3,4,6,.85) 60%)}
+.fireside .go{grid-column:2;padding:0 18px;text-align:center}
+.fireside .soft{grid-column:1}
+.fireside.away{opacity:0;pointer-events:none}
+.fireside span{grid-column:3;color:var(--ash);font-size:.9rem;text-align:right}
+.tap .after{margin-top:46vh}
+.beat.wide{min-height:210vh;min-height:210svh}
+@media(min-width:900px){.beat{padding:12vh 8vw}.say{margin:0 auto 0 0}.tap .say{margin:0 auto}}
+
+/* ---------- the way in ---------- */
+.hub-top{position:relative;z-index:2;min-height:92vh;min-height:92svh;padding:13vh 22px 34px;max-width:46rem;margin:0 auto;text-shadow:0 1px 18px #000}
+.hub-top h1{font-size:clamp(3rem,14vw,5.4rem);line-height:.98}
+.hub-top p{font-size:1.18rem;margin:12px 0 0;max-width:32rem}
+.doors{position:relative;z-index:2;list-style:none;margin:0 auto;padding:0 14px 40px;display:grid;gap:18px;max-width:74rem}
+.door{position:relative;display:flex;min-height:74vh;min-height:min(74svh,640px);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--bone);border:1px solid rgba(233,226,208,.12);isolation:isolate;background:#05090b}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 6s ease}
+.door:hover img,.door:focus-visible img{transform:scale(1.06)}
+.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,6,8,.1) 35%,rgba(3,6,8,.9) 88%)}
+.door>span{margin-top:auto;padding:22px 20px 24px;display:block;text-shadow:0 1px 14px #000}
+.door b{display:block;font:400 clamp(2rem,8.6vw,2.6rem)/1.04 var(--display);margin:4px 0 8px}
+.door .tg{display:block;font-size:1.08rem;line-height:1.45}
+.door .ins{display:block;color:#f0bd97;margin-top:10px;font-size:.96rem;line-height:1.45}
+.door i.fx{position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
+.door.rendlesham i.fx{left:51%;top:58%;width:14px;height:14px;background:#ffd2bd;box-shadow:0 0 30px 16px rgba(230,70,40,.55),0 0 120px 60px rgba(210,60,34,.35);animation:five 5s infinite}
+@keyframes five{0%,24%,100%{opacity:.08}10%{opacity:1}}
+.door.blaskets i.fx{left:8%;right:8%;top:30%;height:60%;background:radial-gradient(closest-side,rgba(169,216,210,.16),transparent);animation:swl 7s ease-in-out infinite alternate}
+@keyframes swl{to{transform:translateY(-16%) scale(1.1);opacity:.5}}
+.door.hexham i.fx{left:0;right:0;top:35%;height:60%;background:radial-gradient(closest-side,rgba(240,120,40,.3),transparent);animation:flk 2.3s ease-in-out infinite alternate}
+@keyframes flk{0%{opacity:.55}30%{opacity:.95}55%{opacity:.65}100%{opacity:1}}
+.hub-end{position:relative;z-index:2;text-align:center;color:var(--ash);padding:0 20px 40px}
+@media(min-width:900px){.doors{grid-template-columns:repeat(3,1fr)}.door{min-height:78vh}}
+.more .door{min-height:220px}
+.more .door b{font-size:1.7rem}
+@media(prefers-reduced-motion:reduce){.say{opacity:1;transform:none}}
