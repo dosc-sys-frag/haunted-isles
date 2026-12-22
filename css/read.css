@@ -166,3 +166,15 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .tjump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px}
 .tjump::-webkit-scrollbar{display:none}
 .tjump a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--moss);background:var(--bog);text-decoration:none;color:var(--bone);font-family:var(--caps);letter-spacing:.05em}
+.steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:10px;max-width:44em}
+.steps li{counter-increment:n;display:block;position:relative;padding:12px 14px 12px 52px;background:var(--bog);border:1px solid var(--moss);border-radius:12px}
+.steps li::before{content:counter(n);position:absolute;left:16px;top:8px;font:italic 400 1.9rem/1 var(--display);color:var(--wisp)}
+.steps b,.causes b{font-weight:400;font-family:var(--display);font-size:1.12rem}
+.notes{display:grid;gap:14px;max-width:44em;margin-top:14px;background:var(--bog);border:1px solid var(--moss);border-radius:14px;padding:16px}
+.notes label{display:grid;gap:5px;font:400 1.08rem/1.25 var(--display)}
+.notes input,.notes textarea{width:100%;font:400 16px/1.45 var(--body);color:var(--bone);background:#0d1110;border:1px solid var(--moss);border-radius:10px;padding:11px 12px;resize:vertical}
+.notes ::placeholder{color:#7d796c}
+.acts2{display:flex;flex-wrap:wrap;gap:10px}.acts2 .go{background:var(--wisp);color:var(--peat)}
+.srcs .pl2{display:block;color:var(--ash);font-size:.86rem}
+.reel .glyph{position:absolute;inset:0}
+.find[id]{scroll-margin-top:calc(var(--navh) + 12px)}

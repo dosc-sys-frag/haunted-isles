@@ -5,10 +5,10 @@
     map: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/>',
     places: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>',
     trails: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
-    grading: '<path d="M4 19V9M9.3 19V5M14.6 19v-7M20 19v-11"/>',
+    sightings: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
     more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
   };
-  const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["trails", "Trails", "trails.html"], ["grading", "Grading", "grading.html"]];
+  const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["trails", "Trails", "trails.html"], ["sightings", "Seen one?", "sightings.html"]];
   const MORE = [["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = document.body.dataset.page || "";
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";

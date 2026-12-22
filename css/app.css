@@ -94,3 +94,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .stops button::before{content:counter(s);font:italic 400 1.5rem/1 var(--display);color:var(--wisp)}
 .stops b{font:400 1.15rem/1.15 var(--display);display:block}
 .stops small{color:var(--ash);display:block;line-height:1.35}
+.sh-body h3.more{font-family:var(--caps);font-weight:400;letter-spacing:.12em;font-size:.95rem;color:var(--ash);margin:22px 4px 8px;text-transform:lowercase}
+.mini{list-style:none;margin:0;padding:0;border-top:1px solid var(--moss)}
+.mini button{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-bottom:1px solid var(--moss);padding:8px 4px;cursor:pointer}
+.mini b{font:400 1.05rem/1.2 var(--display);display:block}.mini small{color:var(--ash);display:block;line-height:1.35}
+.panel{max-height:calc(100dvh - var(--navh) - 150px);overflow-y:auto}

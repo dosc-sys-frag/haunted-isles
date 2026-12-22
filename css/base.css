@@ -17,13 +17,6 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--wisp);outline-offset:2px;border-radius:4px}
 .eyebrow{font-family:var(--caps);letter-spacing:.14em;font-size:.82rem;color:var(--wisp);text-transform:lowercase}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pips{display:inline-flex;gap:3px;vertical-align:middle}
-.pips i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ash)}
-.pips i.h{background:linear-gradient(90deg,var(--bone) 50%,transparent 50%);border-color:var(--bone)}
-.pips i.f{background:var(--bone);border-color:var(--bone)}
-.flames{display:inline-flex;gap:2px}
-.flames i{width:6px;height:10px;border-radius:50%/60% 60% 40% 40%;background:#3a433f}
-.flames i.on{background:var(--ember)}
 .sw{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
 .sw.st{border-radius:2px 2px 0 0;height:13px;width:8px}
 .sw.sg{transform:rotate(45deg);border-radius:1px;width:9px;height:9px}
@@ -59,3 +52,6 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
   .sn-menu,.sn-shade{display:none!important}
   body.page{padding-top:var(--navh);padding-bottom:40px}
 }
+.glyph{display:block;width:100%;height:100%;background:radial-gradient(60% 50% at 50% 62%,rgba(169,216,210,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
+.glyph.stones{background:radial-gradient(60% 50% at 50% 62%,rgba(207,186,92,.25),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
+.glyph.strange{background:radial-gradient(60% 50% at 50% 62%,rgba(212,143,102,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
