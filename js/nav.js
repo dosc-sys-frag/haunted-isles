@@ -17,12 +17,19 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
-    '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu"' + (inMore ? ' data-on="1"' : "") + ">" + icon("more") + "<span>More</span></button>" +
-    '<div class="sn-menu" id="sn-menu" hidden>' + MORE.map((p) => link(p, false)).join("") + "</div></div>";
+    MORE.map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
+    '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu"' + (inMore ? ' data-on="1"' : "") + ">" + icon("more") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
-  const btn = nav.querySelector(".sn-more"), menu = nav.querySelector(".sn-menu");
-  const set = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); };
-  btn.addEventListener("click", (e) => { e.stopPropagation(); set(menu.hidden); });
-  document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
+  /* The phone menu lives outside the bar, as its own layer, so nothing in the bar can swallow its taps. */
+  const shade = document.createElement("div"); shade.className = "sn-shade"; shade.hidden = true;
+  const menu = document.createElement("div"); menu.className = "sn-menu"; menu.id = "sn-menu"; menu.hidden = true;
+  menu.innerHTML = MORE.map((p) => link(p, false)).join("");
+  document.body.appendChild(shade); document.body.appendChild(menu);
+  const btn = nav.querySelector(".sn-more");
+  const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => set(menu.hidden));
+  shade.addEventListener("click", () => set(false));
+  menu.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { e.preventDefault(); location.href = a.href; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  addEventListener("pageshow", () => set(false));
 })();
