@@ -168,6 +168,9 @@ def ancient():
         if (n, round(a['lon'], 3)) in seen: E.append(f'ancient site {n}: there twice')
         seen.add((n, round(a['lon'], 3))); m = re.search(META, t, re.I)
         if m: E.append(f'ancient site {n}: talks about itself or judges the story: "{m[0]}"')
+    D = J('data/crops.json')
+    for c in D['c']:
+        if not any(d[1] for d in c[5]): E.append(f'crop circle {c[2]}: no page to read and nothing written, so there is nothing to open')
     return E, W
 def main():
     brief = '--brief' in sys.argv; P = [J(f) for f in sorted(glob.glob('content/places/*.json'))]; ne = 0; kinds = {}

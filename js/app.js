@@ -19,7 +19,7 @@
   const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
-  const st = { k: "all", q: "", sort: "az", view: "list", cur: null, me: null, order: [] };
+  const st = { on: new Set(), look: { towns: true, mist: true }, q: "", sort: "az", view: "list", cur: null, me: null, order: [] };
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
   const style = await (await fetch("https://tiles.openfreemap.org/styles/dark")).json();
@@ -81,7 +81,6 @@
   })();
 
   /* ---------- filters ---------- */
-  const matchKind = (p) => st.k === "all" || p.k === st.k;
   const matchQ = (text) => !st.q || st.q.toLowerCase().split(/\s+/).every((w) => text.toLowerCase().includes(w));
   const sorters = {
 
@@ -89,29 +88,31 @@
     az: (a, b) => a.n.localeCompare(b.n),
     near: (a, b) => kmBetween(st.me, [a.lon, a.lat]) - kmBetween(st.me, [b.lon, b.lat]),
   };
-  /* The Layers panel: a tick decides what is on the map and what is in the list. */
-  const ticked = (k) => $("#l-" + k).checked;
+  /* The row at the top decides WHAT is on the map and in the list: everything, or any mix of kinds. The panel only decides how the map looks. */
+  const want = (k) => !st.on.size || st.on.has(k), only = (k) => st.on.size === 1 && st.on.has(k);
+  function setKinds(list) { st.on = new Set(list.length >= 6 ? [] : list); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all" ? !st.on.size : st.on.has(x.dataset.k))); placeFilter(); }
+  function setHeat(v) { st.heat = v; document.body.classList.toggle("heat-on", v); document.querySelector('[name="look"][value="' + (v ? "heat" : "lights") + '"]').checked = true; placeFilter(); }
   function currentPlaces() {
-    if (st.k === "ley") return [];
-    let list = P.filter((p) => matchKind(p) && ticked(p.k) && matchQ(p.n + " " + p.pl + " " + p.nat + " " + p.tag + " " + p.story));
+    let list = P.filter((p) => want(p.k) && matchQ(p.n + " " + p.pl + " " + p.nat + " " + p.tag + " " + p.story));
     if (!st.q && st.sort !== "near") { const b = map.getBounds(); const inView = list.filter((p) => b.contains([p.lon, p.lat])); if (inView.length) list = inView; }
     return list.sort(sorters[st.sort] || sorters.az);
   }
-  const currentLeys = () => (st.k === "ley" || (st.k === "all" && st.q) ? L.filter((l) => matchQ(l.n + " " + l.who + " " + l.note + " " + l.m.join(" "))) : []);
+  const currentLeys = () => (st.on.has("ley") || (!st.on.size && st.q) ? L.filter((l) => matchQ(l.n + " " + l.who + " " + l.note + " " + l.m.join(" "))) : []);
 
   const inView = (list) => { const b = map.getBounds(); return list.filter((p) => b.contains([p.lon, p.lat])); };
   const byDist = (list) => { const c = st.sort === "near" && st.me ? st.me : map.getCenter().toArray(); return list.map((p) => [kmBetween(c, [p.lon, p.lat]), p]).sort((x, y) => x[0] - y[0]).map((x) => x[1]); };
-  const currentHaunts = () => ((st.k !== "all" && st.k !== "haunt") || !ticked("haunt") ? [] : st.q ? H.filter((h) => matchQ(h.n + " " + h.t + " " + h.d)) : map.getZoom() < 6.5 ? [] : byDist(inView(H)));
-  const currentAncient = () => ((st.k !== "all" && st.k !== "stones") || !ticked("stones") ? [] : st.q ? (st.q.length < 3 ? [] : A.filter((a) => matchQ(a.n + " " + a.s))) : map.getZoom() < 6.5 ? [] : byDist(inView(A)));
+  const currentHaunts = () => (!want("haunt") ? [] : st.q ? H.filter((h) => matchQ(h.n + " " + h.t + " " + h.d)) : map.getZoom() < 6.5 ? [] : byDist(inView(H)));
+  const currentCrops = (all) => (!want("crop") || (!st.on.has("crop") && !st.q && map.getZoom() < 8) ? [] : st.q ? all.filter((c) => matchQ(c.n + " " + c.cty + " crop circle")) : byDist(inView(all)));
+  const currentAncient = () => (!want("stones") ? [] : st.q ? (st.q.length < 3 ? [] : A.filter((a) => matchQ(a.n + " " + a.s))) : map.getZoom() < 6.5 ? [] : byDist(inView(A)));
 
   /* ---------- list view ---------- */
   function renderList() {
     spot(null);
     st.view = "list"; st.cur = null;
-    const places = currentPlaces(), leys = currentLeys(), hs = currentHaunts(), as = currentAncient(); st.order = places.map((p) => p.id);
-    const n = places.length + leys.length + hs.length + as.length, all = !st.q && map.getZoom() < 6.5;
-    head.innerHTML = '<span><b>' + (st.k === "ley" ? leys.length + " ley lines" : n + (n === 1 ? " place" : " places")) + '</b><small>' + (st.q ? "matching your search" : st.k === "ley" ? "published, 1906 to 2026" : all ? "across Britain and Ireland" : "in this part of the map") + '</small></span>' +
-      (st.k === "ley" ? "" : '<label class="vh" for="sort">Sort</label><select id="sort"><option value="az">A to Z</option><option value="north">North to south</option>' + (st.me ? '<option value="near">Nearest to me</option>' : "") + "</select>");
+    const places = currentPlaces(), leys = currentLeys(), hs = currentHaunts(), as = currentAncient(), cf = currentCrops(CF), cc = currentCrops(CC); st.order = places.map((p) => p.id);
+    const n = places.length + leys.length + hs.length + as.length + cf.length + cc.length, all = !st.q && map.getZoom() < 6.5;
+    head.innerHTML = '<span><b>' + (only("ley") ? leys.length + " ley lines" : only("witch") ? G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people" : only("crop") ? cc.reduce((a, c) => a + c.d.length, 0) + " crop circles" : n + (n === 1 ? " place" : " places")) + '</b><small>' + (st.q ? "matching your search" : only("ley") ? "published, 1906 to 2026" : only("witch") ? "accused of witchcraft in Scotland, 1563 to 1736" : all ? "across Britain and Ireland" : "in this part of the map") + '</small></span>' +
+      (!places.length ? "" : '<label class="vh" for="sort">Sort</label><select id="sort"><option value="az">A to Z</option><option value="north">North to south</option>' + (st.me ? '<option value="near">Nearest to me</option>' : "") + "</select>");
     const sel = $("#sort"); if (sel) { sel.value = st.sort; sel.addEventListener("change", (e) => { st.sort = e.target.value; renderList(); }); }
     const ul = el("ul", "rows");
     places.forEach((p) => {
@@ -125,11 +126,11 @@
       b.innerHTML = '<span class="ph ley">' + LEYKIND[l.k] + '</span><span><b>' + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + (l.km < 10 ? l.km.toFixed(1) : Math.round(l.km)) + ' km</span><span class="tg">' + esc(l.note) + "</span></span>";
       b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li);
     });
-    body.textContent = ""; if (!n) body.appendChild(el("p", "empty", st.q ? "Nothing matches. Try another word." : "Nothing here. Zoom out or move the map.")); else body.appendChild(ul);
+    body.textContent = ""; if (only("witch")) body.appendChild(el("p", "empty", "Each violet light is a place where people were accused. The brighter it is, the more there were. Tap one to see how many.")); else if (!n) body.appendChild(el("p", "empty", st.q ? "Nothing matches. Try another word." : "Nothing here. Zoom out or move the map.")); else body.appendChild(ul);
     const more = (title, list, open) => { if (!list.length) return; body.appendChild(el("h3", "more", title + " <small>" + list.length + "</small>")); const u = el("ul", "mini");
-      list.slice(0, 60).forEach((x) => { const li = el("li"), b = el("button", null, "<b>" + esc(x.n) + "</b><small>" + esc(x.t || x.d || (x.g != null ? ANC[x.g] : "Reported haunted")) + "</small>"); b.type = "button"; b.addEventListener("click", () => open(x.i)); li.appendChild(b); u.appendChild(li); }); body.appendChild(u);
+      list.slice(0, 60).forEach((x) => { const li = el("li"), b = el("button", null, "<b>" + esc(x.n) + "</b><small>" + esc(x.d && x.d.map ? cropLine(x) : x.when || x.t || x.d || (x.g != null ? ANC[x.g] : "Reported haunted")) + "</small>"); b.type = "button"; b.addEventListener("click", () => open(x.i)); li.appendChild(b); u.appendChild(li); }); body.appendChild(u);
       if (list.length > 60) body.appendChild(el("p", "empty", "Zoom in to see the rest.")); };
-    more(places.length ? "More hauntings here" : "Hauntings", hs, openHaunt); more("Tombs, forts, wells and stones", as, openAncient);
+    more(places.length ? "More hauntings here" : "Hauntings", hs, openHaunt); more("Tombs, forts, wells and stones", as, openAncient); more("Crop circles with a story", cf, openCropStory); more("Crop circles", cc, openCrop);
     body.scrollTop = 0; highlight(null, null);
   }
 
@@ -185,10 +186,17 @@
   function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : ""), h.u); }
   let CF = [], CC = [];
   function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
+  const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const SITE = { "www.cropcircleconnector.com": "Crop Circle Connector", "www.cropcirclearchives.co.uk": "The Crop Circle Archives", "temporarytemples.co.uk": "Temporary Temples" };
+  const years = (c) => { const y = c.d.map((x) => +x[0].slice(-4)); return [Math.min(...y), Math.max(...y)]; };
+  const cropLine = (c) => { const [a, b] = years(c); return c.d.length === 1 ? c.d[0][0] : c.d.length + " between " + a + " and " + b; };
+  /* The archives' own pages are the thing worth seeing: each one is a card, with what is on it. */
   function openCrop(i) {
-    const c = CC[i], one = c.d.length === 1;
-    openSimple("crop2", c, one ? "Crop circle" : c.d.length + " crop circles", '<p class="pl">' + esc(c.cty) + "</p><p>" + (c.field ? (one ? "It was reported in this field." : "They were reported in this field or the ones beside it.") : (one ? "It was" : "They were") + " in the fields near here. The marker is on the village.") + '</p><ul class="links">' + c.d.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul>");
+    const c = CC[i], n = c.d.length, [a, b] = years(c);
+    const say = n === 1 ? "" : "<p>" + Cap(num(n)) + " crop circles have been reported here" + (a === b ? ", all in " + a : ", between " + a + " and " + b) + ".</p>";
+    openSimple("crop2", c, esc(c.cty) + " &middot; " + (n === 1 ? "crop circle" : n + " crop circles"), say + '<ul class="cards">' + c.d.map((x) => { let h = ""; try { h = SITE[new URL(x[1]).hostname] || ""; } catch (e) {} const t = "<b>" + esc(x[0]) + "</b><small>" + (h ? (x[2] ? "Photographs" : "Page") + " at " + h : "No page for this one") + "</small>"; return "<li>" + (h ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + t + '<i aria-hidden="true">&rarr;</i></a>' : "<span>" + t + "</span>") + "</li>"; }).join("") + "</ul>" + (c.field ? "" : '<p class="pl">The light is on the village. The field was close by.</p>'));
   }
+
   function openAncient(i) { const a = A[i]; openSimple("anc1", a, ANC[a.g], "<p>" + esc(a.s) + "</p>", a.w); }
   function openLey(id, fromHash) {
     const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
@@ -207,7 +215,7 @@
     c.querySelector('[data-a="zoom"]').addEventListener("click", () => fitLey(l)); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap === "peek") setSnap("half");
-    if (!$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); }
+    if (!want("ley")) setKinds([...st.on, "ley"]); if (st.heat) setHeat(false);
     highlight(null, id); fitLey(l);
   }
   function openTrail(id) {
@@ -252,7 +260,7 @@
     map.setFilter("places-sel", ["==", ["get", "id"], pid || ""]); map.setFilter("ley-hot", ["==", ["get", "id"], lid || ""]); map.setFilter("ley-pts", ["==", ["get", "ley"], lid || ""]); map.setFilter("ley-pts-l", ["==", ["get", "ley"], lid || ""]);
   }
   function placeFilter() {
-    const on = ["haunt", "stones", "strange"].filter((k) => ticked(k) && (st.k === "all" || st.k === k)), f = ["in", ["get", "k"], ["literal", on]];
+    const on = ["haunt", "stones", "strange"].filter(want), f = ["in", ["get", "k"], ["literal", on]];
     for (const id of ["places", "places-l"]) map.setFilter(id, f);
     /* Heat map view: the markers step aside until you are close enough to want them. */
     for (const id of ["places", "pins"]) map.setLayerZoomRange(id, st.heat ? 8.4 : 0, 24);
@@ -262,11 +270,11 @@
   function layerVis() {
     const v = (on) => (on ? "visible" : "none");
     map.setLayoutProperty("haunts", "visibility", v(false)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
-    for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v(ticked("haunt") && (st.k === "all" || st.k === "haunt")));
-    for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && ticked("stones") && (st.k === "all" || st.k === "stones")));
-    for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-ley").checked));
-    map.setLayoutProperty("witches", "visibility", v(!st.heat && $("#l-witch").checked));
-    for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-crop").checked && (st.k === "all" || st.k === "strange")));
+    for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v(want("haunt")));
+    for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("stones")));
+    for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("ley")));
+    map.setLayoutProperty("witches", "visibility", v(!st.heat && want("witch")));
+    for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("crop")));
   }
   map.on("load", () => {
     /* Hide everything beyond Britain and Ireland: a sea-coloured mask with a hole around the islands. */
@@ -333,8 +341,8 @@
     map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
     map.setPaintProperty("trail-no", "text-color", "#fff6e2"); map.setPaintProperty("trail-no", "text-halo-color", "#0b0f0e"); map.setPaintProperty("trail-no", "text-halo-width", 1.6);
     map.setPaintProperty("trail-line", "line-blur", 2); map.setPaintProperty("trail-line", "line-width", 4);
-    const at = (k) => st.k === "all" || st.k === k, up = () => !st.heat || map.getZoom() > 8.4;
-    lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: ticked("haunt") && at("haunt"), stones: ticked("stones") && at("stones"), strange: ticked("strange") && at("strange"), pin: up() && ticked("haunt") && at("haunt"), anc: !st.heat && ticked("stones") && at("stones"), crop: !st.heat && ticked("crop") && at("strange"), cropf: !st.heat && ticked("crop") && at("strange"), witch: !st.heat && ticked("witch"), ley: !st.heat && ticked("ley"), leyOnly: st.k === "ley", glow: ticked("heat") && !st.heat }) });
+    const up = () => !st.heat || map.getZoom() > 8.4;
+    lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), leyOnly: only("ley"), glow: !st.heat && st.look.mist, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     map.on("click", (e) => {
@@ -362,16 +370,21 @@
   });
 
   /* ---------- controls ---------- */
-  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.heat = c.dataset.k === "heat"; st.k = st.heat ? "all" : c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); document.body.classList.toggle("heat-on", st.heat); if (st.heat) { if (st.view !== "list" || snap !== "peek") closeSheet(); if (map.getZoom() > 7.5) map.easeTo({ zoom: 6, duration: 700 }); } if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); }));
-  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.k !== "all" || st.heat)) { st.k = "all"; st.heat = false; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); placeFilter(); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
+  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => {
+    /* One tap shows just that kind. Another kind can be added to it, and tapping a lit one takes it off again. */
+    const k = c.dataset.k; if (st.heat) setHeat(false); c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); setKinds(k === "all" ? [] : st.on.has(k) ? [...st.on].filter((x) => x !== k) : [...st.on, k]); if (st.view !== "list" && !st.trail) closeSheet(); renderList();
+  }));
+  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.on.size || st.heat)) { setHeat(false); setKinds([]); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
+  const TOWNS = map.getStyle ? style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id) : [];
   lp.addEventListener("change", (e) => {
-    /* If a chip is hiding the thing that was ticked, go back to All so the tick shows. */
-    const k = e.target.id.slice(2), hid = st.heat || (st.k !== "all" && ((k === "crop" && st.k !== "strange") || (["haunt", "stones", "strange"].includes(k) && st.k !== k)));
-    if (hid) { st.k = "all"; st.heat = false; document.body.classList.remove("heat-on"); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); }
-    placeFilter(); if (st.view === "list") renderList();
+    const t = e.target;
+    if (t.name === "look") { setHeat(t.value === "heat"); if (st.heat) { if (st.view !== "list" || snap !== "peek") closeSheet(); if (map.getZoom() > 7.5) map.easeTo({ zoom: 6, duration: 700 }); toggleLayers(false); } }
+    else if (t.id === "v-towns") { for (const id of TOWNS) if (map.getLayer(id) && !/country|state|continent/.test(id)) map.setLayoutProperty(id, "visibility", t.checked ? "visible" : "none"); }
+    else if (t.id === "v-mist") { st.look.mist = t.checked; if (lights) lights.refresh(); }
+    if (st.view === "list") renderList();
   });
   $("#b-list").addEventListener("click", () => { if (st.trail) openTrail(st.trail); else renderList(); setSnap("half"); });
   $("#sh-x").addEventListener("click", closeSheet);

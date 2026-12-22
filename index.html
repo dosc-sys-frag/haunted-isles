@@ -24,31 +24,31 @@
   <div class="bar">
     <div class="search"><label class="vh" for="q">Search places and ley lines</label><input id="q" type="search" placeholder="Search a place, a ghost, a county" autocomplete="off"></div>
   </div>
-  <div class="chips" id="kinds" role="group" aria-label="Show">
-    <button type="button" class="chip" data-k="all" aria-pressed="true">All</button>
-    <button type="button" class="chip" data-k="heat" aria-pressed="false"><i class="sw" style="background:linear-gradient(135deg,#469c8a,#e2b25c,#de7848)"></i>Heat map</button>
-    <button type="button" class="chip" data-k="haunt" aria-pressed="false"><i class="sw" style="background:var(--wisp)"></i>Hauntings</button>
-    <button type="button" class="chip" data-k="stones" aria-pressed="false"><i class="sw st" style="background:var(--lichen)"></i>Stones</button>
-    <button type="button" class="chip" data-k="strange" aria-pressed="false"><i class="sw sg" style="background:var(--ember)"></i>Strange places</button>
-    <button type="button" class="chip" data-k="ley" aria-pressed="false">Ley lines</button>
+  <div class="chips" id="kinds" role="group" aria-label="What is on the map">
+    <button type="button" class="chip" data-k="all" aria-pressed="true">Everything</button>
+    <button type="button" class="chip" data-k="haunt" aria-pressed="false" style="--c:#a9d8d2"><i class="lt haunt"></i>Hauntings</button>
+    <button type="button" class="chip" data-k="strange" aria-pressed="false" style="--c:#ff9a62"><i class="lt strange"></i>Strange places</button>
+    <button type="button" class="chip" data-k="stones" aria-pressed="false" style="--c:#e8c868"><i class="lt stones"></i>Stones and tombs</button>
+    <button type="button" class="chip" data-k="ley" aria-pressed="false" style="--c:#cfba5c"><i class="lt ley"></i>Ley lines</button>
+    <button type="button" class="chip" data-k="crop" aria-pressed="false" style="--c:#f0d27a"><i class="lt crop"></i>Crop circles</button>
+    <button type="button" class="chip" data-k="witch" aria-pressed="false" style="--c:#b99bd8"><i class="lt witch"></i>Accused witches</button>
   </div>
   <div class="hkey" role="status"><span>Fewer</span><i></i><span>More stories</span></div>
 </header>
 
 <div class="fabs">
-  <button type="button" class="fab" id="b-layers" aria-label="Map layers" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button type="button" class="fab" id="b-layers" aria-label="Map view" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button type="button" class="fab" id="b-locate" aria-label="Show places near me" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 </div>
 
 <div class="panel" id="layers" hidden>
-  <h2>Layers <button type="button" class="x" id="layers-x" aria-label="Close layers">&#x2715;</button></h2>
-  <label><input type="checkbox" id="l-haunt" checked> <span>Hauntings</span><i class="sw" style="background:var(--wisp)"></i></label>
-  <label><input type="checkbox" id="l-stones" checked> <span>Stone circles and ancient sites</span><i class="sw st" style="background:var(--lichen)"></i></label>
-  <label><input type="checkbox" id="l-strange" checked> <span>Strange places</span><i class="sw sg" style="background:var(--ember)"></i></label>
-  <label><input type="checkbox" id="l-ley" checked> <span>Ley lines</span><i style="width:18px;border-top:2px dashed var(--lichen)"></i></label>
-  <label><input type="checkbox" id="l-crop" checked> <span>Crop circles</span><i class="sw" style="background:rgba(224,190,84,.12);border:2px solid #e0be54"></i></label>
-  <label><input type="checkbox" id="l-witch"> <span>People accused of witchcraft, Scotland</span><i class="sw" style="background:#b99bd8"></i></label>
-  <label><input type="checkbox" id="l-heat" checked> <span>Glow around hauntings</span><i class="sw glow"></i></label>
+  <h2>Map view <button type="button" class="x" id="layers-x" aria-label="Close">&#x2715;</button></h2>
+  <div class="looks" role="radiogroup" aria-label="Map view">
+    <label><input type="radio" name="look" value="lights" checked><i class="pv lights"></i><span>Lights</span></label>
+    <label><input type="radio" name="look" value="heat"><i class="pv heat"></i><span>Heat map</span></label>
+  </div>
+  <label><input type="checkbox" id="v-towns" checked> <span>Towns and roads</span></label>
+  <label><input type="checkbox" id="v-mist" checked> <span>Mist</span></label>
 </div>
 
 <button type="button" class="listbtn" id="b-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>List</span></button>
