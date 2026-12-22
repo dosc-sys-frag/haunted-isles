@@ -141,11 +141,11 @@
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><h2>' + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + ", " + esc(p.nat) + '</p><p class="tag">' + esc(p.tag) + "</p>";
 
     h += '<div class="acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + p.lat + "," + p.lon + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div>';
-    h += "<p>" + esc(p.story) + "</p><h3>On record</h3><p>" + esc(p.rec) + "</p>";
+    h += "<p>" + esc(p.story) + "</p><p>" + esc(p.rec) + "</p>";
 
     if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.jpg" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
 
-    h += "<h3>Visiting</h3><p>" + esc(p.visit) + "</p>";
+    h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>";
     h += '<h3>Read more</h3><ul class="links">' + p.src.map((x) => '<li><a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a></li>").join("") + "</ul>";
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + n[1] + " km</small></button>"; }).join("") + "</div>";
     const c = el("div", null, h); w.appendChild(c);
