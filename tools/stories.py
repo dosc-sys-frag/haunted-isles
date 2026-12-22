@@ -43,7 +43,7 @@ def write():
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag'])) + f'''<body class="st {'tap' if tap else 'scroll'}">
-<img class="still" src="img/st_{s['id']}.jpg" alt=""><canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
+<img class="still" src="img/{s.get('still','st_'+s['id'])}.jpg" alt=""><canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
 <main>
 <section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>

@@ -1,6 +1,6 @@
 /* Keeps pictures and sounds that have been seen or heard. It never touches the pages, the words or the code, so changes to those show straight away.
    If a picture is replaced under the same name, change the number. */
-const KEEP = "hi-pics-1";
+const KEEP = "hi-pics-2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("hi-pics-") && x !== KEEP).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

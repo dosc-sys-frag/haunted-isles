@@ -95,3 +95,4 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .fireside #bnext{min-width:0;font-size:1.15rem;padding:0 20px;line-height:1.15}
 .fireside span{white-space:nowrap}
 @media(min-width:900px){.hub-top{margin:0;padding-left:5vw;padding-right:0;max-width:calc(5vw + 27rem)}}
+.still[src*=hub_moor]{object-position:49% 100%}

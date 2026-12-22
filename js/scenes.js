@@ -144,10 +144,15 @@ window.Scenes = (function () {
       g.globalCompositeOperation = "lighter"; g.save(); g.translate(W * 0.74, H * 0.66); g.scale(1, 0.4); glow(g, 0, 0, W * 0.8, "96,128,150", 0.4); g.restore(); g.globalCompositeOperation = "source-over";
       g.drawImage(hill, 0, 0);
       }
-      if (s.wolf) wolf(W * 0.76, wall(W * 0.76) - H * 0.03, Math.min(H * 0.13, W * 0.24), clamp(s.wolf * 1.4, 0, 1), t);
+      if (pic) {
+        /* the picture's own light is fixed, so when the fire is low the night closes in */
+        if (lv < 0.8) { g.fillStyle = "rgba(2,4,9," + (0.8 - lv) * 0.75 + ")"; g.fillRect(0, 0, W, H); }
+        if (s.wolf) { const a = clamp(s.wolf * 1.4, 0, 1), wide = W > 900, x = B.x + B.w * (wide ? 0.87 : 0.655), y = B.y + B.h * (wide ? 0.621 : 0.642), sz = Math.min(B.h * 0.092, H * 0.15); g.globalCompositeOperation = "lighter"; g.save(); g.translate(x, y - sz * 0.5); g.scale(1, 0.62); glow(g, 0, 0, sz * 2.1, "112,140,156", 0.42 * a); g.restore(); g.globalCompositeOperation = "source-over"; wolf(x, y, sz, a, t); }
+      } else if (s.wolf) wolf(W * 0.76, wall(W * 0.76) - H * 0.03, Math.min(H * 0.13, W * 0.24), clamp(s.wolf * 1.4, 0, 1), t);
       if (s.thing) {
         /* something tall on the far side of the fire. It has no shape; the stars go out where it is, and it looks back */
         const a = clamp(s.thing, 0, 1), hx = W * (0.5 + 0.012 * Math.sin(t * 0.4)), ey = H * 0.525, dark = (x, y, rx, ry, k) => { g.save(); g.translate(x, y); g.scale(rx / 100, ry / 100); const q = g.createRadialGradient(0, 0, 0, 0, 0, 100); q.addColorStop(0, "rgba(1,1,2," + k + ")"); q.addColorStop(0.55, "rgba(1,1,2," + k * 0.86 + ")"); q.addColorStop(1, "rgba(1,1,2,0)"); g.fillStyle = q; g.fillRect(-100, -100, 200, 200); g.restore(); };
+        if (pic) { g.globalCompositeOperation = "lighter"; glow(g, hx, H * 0.62, H * 0.27, "70,92,108", 0.3 * a); g.globalCompositeOperation = "source-over"; }
         dark(hx, H * 0.7, H * 0.17, H * 0.21, 0.97 * a); dark(hx, H * 0.6, H * 0.13, H * 0.12, 0.95 * a); dark(hx, ey, H * 0.066, H * 0.085, 0.98 * a);
         const bl = (t * 0.17) % 1 < 0.03 ? 0 : 1; g.globalCompositeOperation = "lighter"; for (const d of [-1, 1]) { glow(g, hx + d * H * 0.0155, ey, H * 0.018, "228,150,56", 0.95 * a * a * bl); g.fillStyle = "rgba(255,214,130," + 0.9 * a * a * bl + ")"; g.beginPath(); g.ellipse(hx + d * H * 0.0155, ey, H * 0.0032, H * 0.0021, d * 0.35, 0, TAU); g.fill(); } g.globalCompositeOperation = "source-over";
       }
@@ -168,10 +173,12 @@ window.Scenes = (function () {
       E = E.filter((e) => (e[4] += dt) < e[5]); for (const e of E) { e[0] += (e[2] + Math.sin(t * 3 + e[5] * 9) * u * 0.4) * dt; e[1] += e[3] * dt; const a = 1 - e[4] / e[5]; g.fillStyle = "rgba(255," + (120 + 90 * a | 0) + ",60," + a + ")"; g.fillRect(e[0], e[1], 2, 2); }
       g.globalCompositeOperation = "source-over";
       for (let i = 0; i < 11 && !pic; i++) { const a = Math.PI * 2 * i / 11 + 0.2; if (Math.sin(a) >= 0) { const x = fx + Math.cos(a) * u * 1.3, y = fy + Math.sin(a) * u * 0.36 + u * 0.12; g.fillStyle = "#161210"; g.beginPath(); g.ellipse(x, y, u * 0.21, u * 0.14, 0, 0, TAU); g.fill(); g.fillStyle = "rgba(230,120,50," + 0.2 * lv * fk + ")"; g.beginPath(); g.ellipse(x - Math.cos(a) * u * 0.04, y - u * 0.06, u * 0.15, u * 0.05, 0, 0, TAU); g.fill(); } }
-      if (s.heads) for (const [d, sc] of [[-1, 1], [1, 0.88]]) { const x = fx + d * u * 0.62, y = fy + u * 0.92, r = u * 0.34 * sc; g.save(); g.globalAlpha = s.heads; g.translate(x, y); g.rotate(-d * 0.1 + (s.turn || 0) * d * 0.5); const q = g.createRadialGradient(-d * r * 0.1, -r * 0.7, r * 0.1, 0, 0, r * 1.25); q.addColorStop(0, "#a06a40"); q.addColorStop(0.45, "#4c3626"); q.addColorStop(1, "#120d0a"); g.fillStyle = q; g.beginPath(); g.ellipse(0, 0, r * 0.82, r, 0, 0, TAU); g.fill();
+      if (s.heads) for (const [d, sc] of [[-1, 1], [1, 0.88]]) { const x = fx + d * u * 0.62, y = fy + u * (pic ? 0.5 : 0.92), r = u * (pic ? 0.38 : 0.34) * sc; g.save(); g.globalAlpha = s.heads; g.translate(x, y); g.rotate(-d * 0.1 + (s.turn || 0) * d * 0.5); const q = g.createRadialGradient(-d * r * 0.1, -r * 0.7, r * 0.1, 0, 0, r * 1.25); q.addColorStop(0, "#a06a40"); q.addColorStop(0.45, "#4c3626"); q.addColorStop(1, "#120d0a"); g.fillStyle = q; g.beginPath(); g.ellipse(0, 0, r * 0.82, r, 0, 0, TAU); g.fill();
         const sx = (s.turn || 0) * d * r * 0.3; g.fillStyle = "#0a0605"; g.beginPath(); g.ellipse(-r * 0.3 + sx, -r * 0.16, r * 0.15, r * 0.1, 0.15, 0, TAU); g.ellipse(r * 0.3 + sx, -r * 0.16, r * 0.15, r * 0.1, -0.15, 0, TAU); g.fill(); g.strokeStyle = "#0a0605"; g.lineWidth = r * 0.07; g.beginPath(); g.moveTo(sx - r * 0.03, -r * 0.12); g.lineTo(sx - r * 0.09, r * 0.2); g.lineTo(sx + r * 0.08, r * 0.21); g.moveTo(sx - r * 0.26, r * 0.48); g.lineTo(sx + r * 0.26, r * 0.46); g.stroke(); g.strokeStyle = "rgba(10,6,5,.5)"; g.lineWidth = r * 0.035; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * r * 0.18, -r * 0.62 + Math.abs(i) * r * 0.06); g.lineTo(i * r * 0.13, -r * 0.93 + Math.abs(i) * r * 0.06); g.stroke(); } g.restore(); }
     }
     return { size, draw };
   }
-  return { forest, sea, fire };
+  /* the moor at night, with a ring of stones waiting for a fire (picture made for James with ChatGPT, 22 Dec 2026) */
+  const MOOR = { src: "img/hub_moor.jpg", x: 0.491, y: 0.852, u: 0.088 };
+  return { forest, sea, fire, moor: (cv) => fire(cv, MOOR) };
 })();

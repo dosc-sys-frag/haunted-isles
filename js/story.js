@@ -99,7 +99,7 @@
     raf = 0; if (document.hidden) return; if (!calm) raf = requestAnimationFrame(frame); if (n - last < 31 && !dirty) return; const dt = Math.min(0.1, (n - last) / 1000); last = n; dirty = false;
     held += ((holding ? 1 : 0) - held) * Math.min(1, dt * 3); pop = Math.max(0, pop - dt * 0.7);
     KEYS.forEach((k) => { st[k] += ((aim[k] == null ? st[k] : aim[k]) - st[k]) * (calm ? 1 : Math.min(1, dt * (tap ? 1.3 : 5))); });
-    const s = Object.assign({}, st, { pop }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "fire") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
+    const s = Object.assign({}, st, { pop }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
     scene.draw(s, (n - t0) / 1000);
   }
   function kick() { if (!gone && !raf) raf = requestAnimationFrame(frame); }
