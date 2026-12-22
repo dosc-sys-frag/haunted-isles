@@ -20,7 +20,7 @@
   const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
-  const st = { on: new Set(), look: { towns: true, mist: true }, q: "", sort: "az", view: "list", cur: null, me: null, order: [] };
+  const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
   const FONT = ["Noto Sans Regular"];
@@ -62,7 +62,7 @@
   let snap = "peek";
   const visible = { peek: () => 0, half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
-  function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-list").lastElementChild.textContent = st.trail ? "Trail" : "List"; }
+  function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. A trail stays drawn, so its stops can be walked on the map. */
   function closeSheet() { if (st.trail) { st.view = "trail"; highlight(null, null); spot(null); history.replaceState(null, "", "#t-" + st.trail); } else { history.replaceState(null, "", location.pathname + location.search); renderList(); } setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + 90, left: 24, right: 24 });
@@ -84,64 +84,85 @@
 
   /* ---------- filters ---------- */
   const matchQ = (text) => !st.q || st.q.toLowerCase().split(/\s+/).every((w) => text.toLowerCase().includes(w));
-  const sorters = {
-
-    north: (a, b) => b.lat - a.lat,
-    az: (a, b) => a.n.localeCompare(b.n),
-    near: (a, b) => kmBetween(st.me, [a.lon, a.lat]) - kmBetween(st.me, [b.lon, b.lat]),
-  };
+  const sorters = { az: (a, b) => a.n.localeCompare(b.n) };
   /* The row at the top decides WHAT is on the map and in the list: everything, or any mix of kinds. The panel only decides how the map looks. */
   const want = (k) => !st.on.size || st.on.has(k), only = (k) => st.on.size === 1 && st.on.has(k);
   function setKinds(list) { st.on = new Set(list.length >= 6 ? [] : list); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all" ? !st.on.size : st.on.has(x.dataset.k))); placeFilter(); }
   function setHeat(v) { st.heat = v; document.body.classList.toggle("heat-on", v); document.querySelector('[name="look"][value="' + (v ? "heat" : "lights") + '"]').checked = true; placeFilter(); }
-  function currentPlaces() {
-    let list = P.filter((p) => want(p.k) && matchQ(p.n + " " + p.pl + " " + p.nat + " " + p.tag + " " + p.story));
-    if (!st.q && st.sort !== "near") { const b = map.getBounds(); const inView = list.filter((p) => b.contains([p.lon, p.lat])); if (inView.length) list = inView; }
-    return list.sort(sorters[st.sort] || sorters.az);
-  }
+  const miles = (km) => { const m = km * 0.6214; return m < 0.95 ? "under a mile" : Math.round(m) === 1 ? "1 mile" : Math.round(m) + " miles"; };
   const currentLeys = () => (st.on.has("ley") || (!st.on.size && st.q) ? L.filter((l) => matchQ(l.n + " " + l.who + " " + l.note + " " + l.m.join(" "))) : []);
 
-  const inView = (list) => { const b = map.getBounds(); return list.filter((p) => b.contains([p.lon, p.lat])); };
-  const byDist = (list) => { const c = st.sort === "near" && st.me ? st.me : map.getCenter().toArray(); return list.map((p) => [kmBetween(c, [p.lon, p.lat]), p]).sort((x, y) => x[0] - y[0]).map((x) => x[1]); };
-  const currentHaunts = () => (!want("haunt") ? [] : st.q ? H.filter((h) => matchQ(h.n + " " + h.t + " " + h.d)) : map.getZoom() < 6.5 ? [] : byDist(inView(H)));
-  const currentCrops = (all) => (!want("crop") || (!st.on.has("crop") && !st.q && map.getZoom() < 8) ? [] : st.q ? all.filter((c) => matchQ(c.n + " " + c.cty + " crop circle")) : byDist(inView(all)));
-  const currentAncient = () => (!want("stones") ? [] : st.q ? (st.q.length < 3 ? [] : A.filter((a) => matchQ(a.n + " " + a.s))) : map.getZoom() < 6.5 ? [] : byDist(inView(A)));
+  /* ---------- where the list is about ----------
+     "map": whatever the map is showing, measured from the nearest town to the middle of it. "me": wherever the person is.
+     The part of the map behind the tray doesn't count, because nobody can see it. */
+  function clearView() {
+    const top = wide() ? 60 : 116, left = wide() ? 420 : 0, bottom = innerHeight - (wide() ? 0 : (parseFloat(getComputedStyle(sheet).bottom) || 60) + sheetPx());
+    const a = map.unproject([left, top]), b = map.unproject([innerWidth, Math.max(top + 60, bottom)]);
+    return { mid: map.unproject([(left + innerWidth) / 2, (top + Math.max(top + 60, bottom)) / 2]), has: (x) => x.lon >= a.lng && x.lon <= b.lng && x.lat <= a.lat && x.lat >= b.lat };
+  }
+  const far = () => map.getZoom() < 6.5;
+  function town(q) {
+    let best = null, bd = 1e9; const z = map.getZoom(), rank = z > 11 ? ["city", "town", "village", "suburb"] : z > 9 ? ["city", "town", "village"] : ["city", "town"];
+    try { for (const f of map.querySourceFeatures("openmaptiles", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", rank]] })) { const c = f.geometry.coordinates, d = kmBetween([q.lng, q.lat], c) * (f.properties.class === "village" || f.properties.class === "suburb" ? 1.7 : 1); if (d < bd) { bd = d; best = { n: f.properties["name:en"] || f.properties.name, at: c }; } } } catch (e) {}
+    return best && bd < (z > 9 ? 26 : 45) ? best : null;
+  }
+  /* everything with something to read, in one list, whatever kind it is */
+  const things = () => [].concat(P.filter((p) => want(p.k)).map((p) => ({ t: "p", x: p, lon: p.lon, lat: p.lat })), want("haunt") ? H.map((h) => ({ t: "h", x: h, lon: h.lon, lat: h.lat })) : [], want("stones") ? A.map((a) => ({ t: "a", x: a, lon: a.lon, lat: a.lat })) : [], want("crop") ? CF.map((c) => ({ t: "f", x: c, lon: c.lon, lat: c.lat })) : []);
+  function around() {
+    const v = clearView(), me = st.where === "me" && st.me, tw = me ? null : town(v.mid), from = me ? st.me : tw ? tw.at : [v.mid.lng, v.mid.lat];
+    const by = (l) => l.map((o) => Object.assign(o, { km: kmBetween(from, [o.lon, o.lat]) })).sort((a, b) => a.km - b.km), all = by(things());
+    const here = me ? all.slice(0, 30) : all.filter(v.has), more = me ? [] : all.filter((o) => !v.has(o)).slice(0, Math.max(0, 8 - here.length));
+    const cc = want("crop") && (st.on.has("crop") || map.getZoom() > 8) ? by(CC.map((c) => ({ t: "c", x: c, lon: c.lon, lat: c.lat }))) : [];
+    return { me, name: tw && tw.n, here, more, cc: me ? cc.filter((o) => o.km < 40) : cc.filter(v.has) };
+  }
+  /* the button on the map says what it will open */
+  function nameButton() {
+    const t = $("#b-list").lastElementChild; if (st.trail) { t.textContent = "Trail"; return; } if (st.q) { t.textContent = "Search results"; return; }
+    if (only("ley")) { t.textContent = "The ley lines"; return; } if (only("witch")) { t.textContent = "The accused"; return; } if (far()) { t.textContent = "All " + things().length + " places"; return; }
+    const a = around(), n = a.here.length + a.cc.length; t.textContent = (n ? n + (n === 1 ? " place" : " places") + (a.name ? " around " : " ") : "Nearest to ") + (a.name || "here");
+  }
 
   /* ---------- list view ---------- */
   function renderList() {
-    spot(null);
-    st.view = "list"; st.cur = null;
-    const places = currentPlaces(), leys = currentLeys(), hs = currentHaunts(), as = currentAncient(), cf = currentCrops(CF), cc = currentCrops(CC); st.order = places.map((p) => p.id);
-    const n = places.length + leys.length + hs.length + as.length + cf.length + cc.length, all = !st.q && map.getZoom() < 6.5;
-    head.innerHTML = '<span><b>' + (only("ley") ? leys.length + " ley lines" : only("witch") ? G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people" : only("crop") ? cc.reduce((a, c) => a + c.d.length, 0) + " crop circles" : n + (n === 1 ? " place" : " places")) + '</b><small>' + (st.q ? "matching your search" : only("ley") ? "published, 1906 to 2026" : only("witch") ? "accused of witchcraft in Scotland, 1563 to 1736" : all ? "across Britain and Ireland" : "in this part of the map") + '</small></span>' +
-      (!places.length ? "" : '<label class="vh" for="sort">Sort</label><select id="sort"><option value="az">A to Z</option><option value="north">North to south</option>' + (st.me ? '<option value="near">Nearest to me</option>' : "") + "</select>");
-    const sel = $("#sort"); if (sel) { sel.value = st.sort; sel.addEventListener("change", (e) => { st.sort = e.target.value; renderList(); }); }
-    const ul = el("ul", "rows");
-    places.forEach((p) => {
-      const li = el("li"), b = el("button", "row"); b.type = "button";
-      const dist = st.me ? '<span>' + Math.round(kmBetween(st.me, [p.lon, p.lat])) + " km away</span>" : "";
-      b.innerHTML = '<span class="ph">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '_t.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span>" + (dist ? '<span class="meta">' + dist + "</span>" : "") + "</span>";
-      b.addEventListener("click", () => openPlace(p.id)); li.appendChild(b); ul.appendChild(li);
-    });
-    leys.forEach((l) => {
-      const li = el("li"), b = el("button", "row"); b.type = "button";
-      b.innerHTML = '<span class="ph ley">' + LEYKIND[l.k] + '</span><span><b>' + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + (l.km < 10 ? l.km.toFixed(1) : Math.round(l.km)) + ' km</span><span class="tg">' + esc(l.note) + "</span></span>";
-      b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li);
-    });
-    body.textContent = ""; if (only("witch")) body.appendChild(el("p", "empty", "Each violet light is a place where people were accused. The brighter it is, the more there were. Tap one to see how many.")); else if (!n) body.appendChild(el("p", "empty", st.q ? "Nothing matches. Try another word." : "Nothing here. Zoom out or move the map.")); else body.appendChild(ul);
-    const more = (title, list, open) => { if (!list.length) return; body.appendChild(el("h3", "more", title + " <small>" + list.length + "</small>")); const u = el("ul", "mini");
-      list.slice(0, 60).forEach((x) => { const li = el("li"), b = el("button", null, "<b>" + esc(x.n) + "</b><small>" + esc(x.d && x.d.map ? cropLine(x) : x.when || x.t || x.d || (x.g != null ? ANC[x.g] : "Reported haunted")) + "</small>"); b.type = "button"; b.addEventListener("click", () => open(x.i)); li.appendChild(b); u.appendChild(li); }); body.appendChild(u);
-      if (list.length > 60) body.appendChild(el("p", "empty", "Zoom in to see the rest.")); };
-    more(places.length ? "More hauntings here" : "Hauntings", hs, openHaunt); more("Tombs, forts, wells and stones", as, openAncient); more("Crop circles with a story", cf, openCropStory); more("Crop circles", cc, openCrop);
+    spot(null); st.view = "list"; st.cur = null; nameButton();
+    const leys = currentLeys(), sch = !!st.q, plain = !sch && !only("ley") && !only("witch");
+    /* the header: two ways to look, and a line that says what this is a list of */
+    let title, sub, items = [], more = [], cc = [];
+    if (sch) {
+      const ok = { p: (x) => x.n + " " + x.pl + " " + x.nat + " " + x.tag + " " + x.story, h: (x) => x.n + " " + x.t + " " + x.d, a: (x) => x.n + " " + x.s, f: (x) => x.n + " " + x.cty + " crop circle" };
+      items = things().filter((o) => matchQ(ok[o.t](o.x))); cc = CC.filter((c) => matchQ(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x })); const n = items.length + leys.length + cc.length; title = n + (n === 1 ? " match" : " matches"); sub = "for \u201c" + esc(st.q) + "\u201d";
+    } else if (only("ley")) { title = leys.length + " ley lines"; sub = "published between 1906 and 2026"; }
+    else if (only("witch")) { title = G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people"; sub = "accused of witchcraft in Scotland, 1563 to 1736"; }
+    else if (st.where !== "me" && far()) { items = things().sort((a, b) => a.x.n.localeCompare(b.x.n)); title = "Britain and Ireland"; sub = items.length + " places, A to Z. Zoom in to see what\u2019s in one area."; }
+    else { const a = around(); items = a.here; more = a.more; cc = a.cc; const n = items.length; title = a.me ? "Near you" : "Around " + (a.name || "here"); sub = a.me ? "The " + n + " closest, nearest first." : (n ? n + (n === 1 ? " place" : " places") + " on this bit of the map." : "Nothing on this bit of the map.") + " Move it to look somewhere else."; }
+    st.order = items.concat(more).filter((o) => o.t === "p").map((o) => o.x.id);
+    head.innerHTML = "<span><b>" + esc(title) + "</b><small>" + sub + "</small></span>";
+    body.textContent = "";
+    if (plain) { const tabs = el("div", "where", '<button type="button" data-w="me" aria-pressed="' + (st.where === "me") + '">Near me</button><button type="button" data-w="map" aria-pressed="' + (st.where !== "me") + '">This area</button>'); tabs.addEventListener("click", (e) => { const w = e.target.dataset.w; if (w === "me") locate(); else if (w) { st.where = "map"; renderList(); } }); body.appendChild(tabs); }
+    const OPEN = { p: (x) => openPlace(x.id), h: (x) => openHaunt(x.i), a: (x) => openAncient(x.i), f: (x) => openCropStory(x.i), c: (x) => openCrop(x.i) };
+    const row = (o) => {
+      const x = o.x, li = el("li"), b = el("button", "row"); b.type = "button"; const k = o.t === "p" ? x.k : o.t === "h" ? "haunt" : o.t === "a" ? "stones" : "crop";
+      const pl = o.t === "p" ? x.pl : o.t === "a" ? ANC[x.g] : o.t === "h" ? "Haunting" : o.t === "f" ? x.cty + ", " + x.when : x.cty, tg = o.t === "p" ? x.tag : o.t === "a" ? x.s : o.t === "c" ? cropLine(x) : x.t;
+      b.innerHTML = '<span class="ph">' + (x.im ? '<img loading="lazy" src="img/' + x.im.f + '_t.jpg" alt="">' : '<i class="lt big ' + (k === "crop" ? "crop" : "") + '" style="--c:' + { haunt: "#a9d8d2", stones: "#e8c868", strange: "#ff9a62", crop: "#f0d27a" }[k] + '"></i>') + "</span><span><b>" + esc(x.n) + '</b><span class="pl">' + (o.km != null ? "<em>" + miles(o.km) + "</em> &middot; " : "") + esc(pl) + '</span><span class="tg">' + esc(tg || "") + "</span></span>";
+      b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li;
+    };
+    const put = (h, list, cap) => { if (!list.length) return; if (h) body.appendChild(el("h3", "more", h)); const ul = el("ul", "rows"); list.slice(0, cap).forEach((o) => ul.appendChild(row(o))); body.appendChild(ul); if (list.length > cap) body.appendChild(el("p", "empty", (list.length - cap) + " more. Zoom in to see them.")); };
+    if (only("witch")) body.appendChild(el("p", "empty", "Each violet light is a place where people were accused, and the brighter ones had more. Tap one to see how many."));
+    put("", items, 400);
+    if (leys.length) { const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
+    put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8);
+    if (sch && !items.length && !leys.length && !cc.length) body.appendChild(el("p", "empty", "Nothing matches. Try another word."));
     body.scrollTop = 0; highlight(null, null);
   }
 
   /* ---------- detail views ---------- */
-  function detailTop(prev, next) {
+  const ICON = { share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>' };
+  const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;destination=" + x.lat + "," + x.lon);
+  function detailTop(prev, next, onShare) {
     const d = el("div", "d-top");
-    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span><button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
+    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span><button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
     d.querySelector('[data-a="back"]').addEventListener("click", () => { if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
-    d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next);
+    d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next); d.querySelector('[data-a="share"]').addEventListener("click", onShare);
     return d;
   }
   function openPlace(id, fromHash) {
@@ -151,22 +172,20 @@
     const order = st.order.includes(id) ? st.order : P.slice().sort(sorters.az).map((x) => x.id), i = order.indexOf(id);
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
     const w = el("div", "detail");
-    w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length])));
+    w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length]), () => share(p.n, p.tag)));
     let h = p.im ? '<div class="d-img"><img src="img/' + p.im.f + '.jpg" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">Photo: ' + credit(p.im.c) + "</span></div>" : "";
-    h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><h2>' + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + ", " + esc(p.nat) + '</p><p class="tag">' + esc(p.tag) + "</p>";
+    h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
     if (window.Grades && /[?&]grades\b/.test(location.search)) h += Grades.panel(p.g, esc);
-    h += '<div class="acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + p.lat + "," + p.lon + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div>';
     h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
 
     if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.jpg" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
 
-    h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>";
+    h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p);
     h += '<h3>Read more</h3><ul class="links">' + (p.src.length ? p.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") : "<li>Source not known</li>") + "</ul>";
-    h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + n[1] + " km</small></button>"; }).join("") + "</div>";
+    h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";
     const c = el("div", null, h); w.appendChild(c);
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
-    c.querySelector('[data-a="share"]').addEventListener("click", () => share(p.n, p.tag));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap === "peek") setSnap("half");
     highlight(id, null);
@@ -178,7 +197,7 @@
     const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; List</button>');
     top.firstChild.addEventListener("click", () => { spot(null); renderList(); }); w.appendChild(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
-    const c = el("div", null, text + '<div class="acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.lat + "," + x.lon + '" rel="noopener">Directions</a>' + (link ? '<a href="' + esc(link) + '" rel="noopener">Read more</a>' : "") + '</div><h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + Math.round(n[0]) + " km</small></button>").join("") + "</div>");
+    const c = el("div", null, text + (link ? '<p class="golink"><a href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>");
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); w.appendChild(c);
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half"); highlight(null, null); spot(x);
     map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 600 });
@@ -204,7 +223,7 @@
     const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
     if (!fromHash) history.replaceState(null, "", "#l-" + id);
     const i = L.indexOf(l);
-    head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + (l.km < 10 ? l.km.toFixed(1) : Math.round(l.km)) + " km</small></span>";
+    head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + miles(l.km) + "</small></span>";
     const w = el("div", "detail");
     w.appendChild(detailTop(() => openLey(L[(i - 1 + L.length) % L.length].id), () => openLey(L[(i + 1) % L.length].id)));
     const fit = l.res && l.res.length ? "<p>The places sit within " + (Math.max(...l.res) < 1 ? Math.round(Math.max(...l.res) * 1000) + " metres" : Math.max(...l.res).toFixed(1) + " km") + " of a dead straight line.</p>" : "";
@@ -367,7 +386,9 @@
       else if (wide() ? st.view !== "list" && !st.trail : snap !== "peek") closeSheet();
     });
     for (const id of ["places", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
-    map.on("moveend", () => { if (st.view === "list") renderList(); });
+    map.on("moveend", (e) => { if (e.originalEvent && st.where === "me") st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
+    /* town names arrive with the map's own pieces, sometimes just after it has stopped */
+    map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     layerVis(); placeFilter(); setSnap(wide() ? "half" : "peek");
     if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
@@ -390,18 +411,19 @@
     else if (t.id === "v-mist") { st.look.mist = t.checked; if (lights) lights.refresh(); }
     if (st.view === "list") renderList();
   });
-  $("#b-list").addEventListener("click", () => { if (st.trail) openTrail(st.trail); else renderList(); setSnap("half"); });
-  $("#sh-x").addEventListener("click", closeSheet);
-  $("#b-locate").addEventListener("click", () => {
-    if (!navigator.geolocation) return toast("This browser cannot share your location");
-    toast("Finding you");
-    navigator.geolocation.getCurrentPosition((pos) => {
-      st.me = [pos.coords.longitude, pos.coords.latitude]; st.sort = "near"; $("#b-locate").setAttribute("aria-pressed", "true");
-      map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }]));
-      const near = P.slice().sort(sorters.near).slice(0, 4), b = new maplibregl.LngLatBounds(); b.extend(st.me); near.forEach((p) => b.extend([p.lon, p.lat]));
-      map.fitBounds(b, { padding: padding(), maxZoom: 11 }); renderList();
-    }, (err) => toast(err.code === 1 ? "Your phone is not sharing its location with this site. Turn it on for your browser in Settings, under Location, then tap again." : "Could not find where you are just now. Try again, or search for a place.", 6500), { enableHighAccuracy: false, timeout: 10000 });
+  $("#b-list").addEventListener("click", () => {
+    if (st.trail) { openTrail(st.trail); setSnap("half"); return; }
+    /* keep what was in the middle of the map in the middle of what is left when the tray comes up */
+    const mid = clearView().mid; st.where = "map"; setSnap("half"); renderList(); if (!far() && !st.q) map.easeTo({ center: mid, offset: offs(), duration: 450 });
   });
+  $("#sh-x").addEventListener("click", closeSheet);
+  function locate() {
+    const show = () => { st.where = "me"; const c = { center: st.me, zoom: Math.max(map.getZoom(), 9.2) }; if (snap === "peek") setSnap("half"); renderList(); map.easeTo(Object.assign(c, { offset: offs(), duration: 900 })); };
+    if (st.me) return show(); if (!navigator.geolocation) return toast("This browser can't share where you are");
+    toast("Finding you", 2500);
+    navigator.geolocation.getCurrentPosition((pos) => { st.me = [pos.coords.longitude, pos.coords.latitude]; if (map.getSource("me")) map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }])); show(); }, () => toast("Your phone didn't share where you are. Search for a town instead.", 5000), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  }
+  $("#b-locate").addEventListener("click", locate);
   addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
 
   /* ---------- deep links ---------- */

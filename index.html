@@ -42,7 +42,6 @@
 
 <div class="fabs">
   <button type="button" class="fab" id="b-layers" aria-label="Map view" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
-  <button type="button" class="fab" id="b-locate" aria-label="Show places near me" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 </div>
 
 <div class="panel" id="layers" hidden>
@@ -55,7 +54,7 @@
   <label><input type="checkbox" id="v-mist" checked> <span>Mist</span></label>
 </div>
 
-<button type="button" class="listbtn" id="b-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>List</span></button>
+<div class="dock"><button type="button" class="listbtn" id="b-locate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Near me</span></button><button type="button" class="listbtn" id="b-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>List</span></button></div>
 
 <section id="sheet" aria-label="Places">
   <button type="button" class="grab" id="grab" aria-label="Resize the list"></button>

@@ -167,3 +167,7 @@ Crop circles come from `data/crops.json`. The archives' own pages are what is wo
 ## Introductions
 
 The top of a page never explains the site or tells people how to use it. It opens on people and what happened to them. No hedging about what is and isn't explained: give a real case and leave it.
+
+## The list and the place page
+
+The list is always about somewhere, and says where: "Near you" or "Around Edenbridge", nearest first, in miles. Only what can be seen on the map counts, not what is behind the tray. On a place page the story comes first. Share is an icon at the top and Directions sits under the visiting note.
