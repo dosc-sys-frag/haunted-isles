@@ -1,0 +1,32 @@
+/* The Haunted Isles: shared tokens and type. Night field guide: peat ground, bone type, one cold light. */
+:root{
+  --peat:#0d100f; --bog:#151a18; --moss:#232c28; --bone:#e9e2d0; --ash:#a8a494;
+  --wisp:#a9d8d2; --lichen:#cfba5c; --ember:#d48f66; --heather:#b99bd8;
+  --display:"IM Fell English",Georgia,"Times New Roman",serif;
+  --caps:"IM Fell English SC","IM Fell English",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--peat);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--peat);color:var(--bone);font:400 17px/1.55 var(--body)}
+img{max-width:100%;display:block}
+a{color:var(--wisp);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.12}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wisp);outline-offset:2px;border-radius:4px}
+.eyebrow{font-family:var(--caps);letter-spacing:.14em;font-size:.82rem;color:var(--wisp);text-transform:lowercase}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pips{display:inline-flex;gap:3px;vertical-align:middle}
+.pips i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ash)}
+.pips i.h{background:linear-gradient(90deg,var(--bone) 50%,transparent 50%);border-color:var(--bone)}
+.pips i.f{background:var(--bone);border-color:var(--bone)}
+.flames{display:inline-flex;gap:2px}
+.flames i{width:6px;height:10px;border-radius:50%/60% 60% 40% 40%;background:#3a433f}
+.flames i.on{background:var(--ember)}
+.sw{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
+.sw.st{border-radius:2px 2px 0 0;height:13px;width:8px}
+.sw.sg{transform:rotate(45deg);border-radius:1px;width:9px;height:9px}
+.cred{font-size:.72rem;color:var(--ash)}
+.cred a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

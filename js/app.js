@@ -1,0 +1,256 @@
+/* The Haunted Isles: Explore. Map (MapLibre + OpenFreeMap tiles) with one bottom sheet. No build step. */
+(async function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const KIND = { haunt: ["Haunting", "#a9d8d2"], road: ["Road haunting", "#a9d8d2"], stones: ["Stones", "#cfba5c"], strange: ["Strange place", "#d48f66"] };
+  const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment" };
+  const TESTS = ["Witnesses", "Recurrence", "Written at the time", "No expectation", "Investigated", "Survives scrutiny"];
+  const pips = (sc) => '<span class="pips" aria-hidden="true">' + sc.map((v) => '<i class="' + (v == 2 ? "f" : v == 1 ? "h" : "") + '"></i>').join("") + "</span>";
+  const flames = (n) => '<span class="flames" aria-hidden="true">' + [1, 2, 3, 4, 5].map((i) => '<i class="' + (i <= n ? "on" : "") + '"></i>').join("") + "</span>";
+  const credit = (c) => (c ? '<a href="' + esc(c.u) + '" rel="noopener">' + esc(c.a === "Unknown" ? "Unknown author" : c.a) + "</a>, " + esc(c.l) : "Wikimedia Commons");
+  const kmBetween = (a, b) => Math.hypot((a[1] - b[1]) * 111.2, (a[0] - b[0]) * 111.2 * Math.cos(((a[1] + b[1]) / 2) * Math.PI / 180));
+  const wide = () => matchMedia("(min-width:900px)").matches;
+
+  const G = await (await fetch("data/guide.json")).json();
+  const P = G.places, L = G.leys;
+  const byId = Object.fromEntries(P.map((p) => [p.id, p])), leyById = Object.fromEntries(L.map((l) => [l.id, l]));
+  const st = { k: "all", q: "", sort: "rec", view: "list", cur: null, me: null, order: [] };
+
+  /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
+  const style = await (await fetch("https://tiles.openfreemap.org/styles/dark")).json();
+  const FONT = ["Noto Sans Regular"];
+  for (const l of style.layers) {
+    const p = (l.paint = l.paint || {}), id = l.id;
+    if (l.type === "background") p["background-color"] = "#121715";
+    else if (l.type === "fill") {
+      if (/water/.test(id)) p["fill-color"] = "#070a0a";
+      else if (/wood|park|landcover/.test(id)) { p["fill-color"] = "#141c18"; p["fill-opacity"] = 0.7; }
+      else if (/building/.test(id)) p["fill-color"] = "#1a201d";
+      else if (/residential/.test(id)) p["fill-color"] = "#151b18";
+    } else if (l.type === "line") {
+      if (/waterway/.test(id)) p["line-color"] = "#070a0a";
+      else if (/motorway/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#3b4741";
+      else if (/highway|road/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#28312d";
+      else if (/railway/.test(id)) p["line-color"] = "#1d2421";
+      else if (/boundary/.test(id)) p["line-color"] = "#3a4741";
+    } else if (l.type === "symbol") {
+      p["text-color"] = /city|country|state/.test(id) ? "#b8b3a2" : "#7f7c70";
+      p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2;
+    }
+  }
+  const map = new maplibregl.Map({ container: "map", style, center: [-3.6, 54.6], zoom: 4.6, minZoom: 3.5, maxZoom: 17, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  map.touchZoomRotate.disableRotation();
+  window.__map = map;
+
+  /* ---------- sheet ---------- */
+  const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
+  let snap = "peek";
+  const visible = { peek: () => 148, half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
+  const sheetPx = () => (wide() ? 0 : visible[snap]());
+  function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; }
+  const padding = () => (wide() ? { left: 424, top: 110, right: 30, bottom: 30 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + 16, left: 24, right: 24 });
+  (function drag() {
+    let y0 = 0, t0 = 0, start = 0, moved = false, on = false;
+    const cur = () => new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42;
+    const down = (e) => { if (wide()) return; on = true; moved = false; y0 = e.clientY; start = cur(); sheet.classList.add("drag"); e.currentTarget.setPointerCapture(e.pointerId); };
+    const move = (e) => { if (!on) return; const dy = e.clientY - y0; if (Math.abs(dy) > 4) moved = true; const max = sheet.offsetHeight - 110; t0 = Math.max(0, Math.min(max, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
+    const up = (e) => { if (!on) return; on = false; sheet.classList.remove("drag");
+      if (!moved) { setSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half"); return; }
+      const vis = sheet.offsetHeight - t0, opts = ["peek", "half", "full"]; let best = "peek", bd = 1e9;
+      for (const o of opts) { const d = Math.abs(visible[o]() - vis); if (d < bd) { bd = d; best = o; } }
+      setSnap(best); };
+    for (const h of [$("#grab"), head]) { h.addEventListener("pointerdown", down); h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up); }
+    head.addEventListener("pointerdown", (e) => { if (e.target.closest("select,button,a")) { on = false; sheet.classList.remove("drag"); } }, true);
+    addEventListener("resize", () => setSnap(snap));
+  })();
+
+  /* ---------- filters ---------- */
+  const matchKind = (p) => st.k === "all" || (st.k === "haunt" ? p.k === "haunt" || p.k === "road" : p.k === st.k);
+  const matchQ = (text) => !st.q || st.q.toLowerCase().split(/\s+/).every((w) => text.toLowerCase().includes(w));
+  const sorters = {
+    rec: (a, b) => b.tot - a.tot || b.eer - a.eer || a.n.localeCompare(b.n),
+    eer: (a, b) => b.eer - a.eer || b.tot - a.tot,
+    az: (a, b) => a.n.localeCompare(b.n),
+    near: (a, b) => kmBetween(st.me, [a.lon, a.lat]) - kmBetween(st.me, [b.lon, b.lat]),
+  };
+  function currentPlaces() {
+    if (st.k === "ley") return [];
+    let list = P.filter((p) => matchKind(p) && matchQ(p.n + " " + p.pl + " " + p.nat + " " + p.tag + " " + p.story));
+    if (!st.q && st.sort !== "near") { const b = map.getBounds(); const inView = list.filter((p) => b.contains([p.lon, p.lat])); if (inView.length) list = inView; }
+    return list.sort(sorters[st.sort] || sorters.rec);
+  }
+  const currentLeys = () => (st.k === "ley" || (st.k === "all" && st.q) ? L.filter((l) => matchQ(l.n + " " + l.who + " " + l.note + " " + l.m.join(" "))) : []);
+
+  /* ---------- list view ---------- */
+  function renderList() {
+    st.view = "list"; st.cur = null;
+    const places = currentPlaces(), leys = currentLeys(); st.order = places.map((p) => p.id);
+    const n = places.length + leys.length, all = !st.q && places.length === P.filter(matchKind).length;
+    head.innerHTML = '<span><b>' + (st.k === "ley" ? leys.length + " ley lines" : n + (n === 1 ? " place" : " places")) + '</b><small>' + (st.q ? "matching your search" : st.k === "ley" ? "published, 1906 to 2026" : all ? "across Britain and Ireland" : "in this part of the map") + '</small></span>' +
+      (st.k === "ley" ? "" : '<label class="vh" for="sort">Sort</label><select id="sort"><option value="rec">Strongest record</option><option value="eer">Eeriest</option><option value="az">A to Z</option>' + (st.me ? '<option value="near">Nearest to me</option>' : "") + "</select>");
+    const sel = $("#sort"); if (sel) { sel.value = st.sort; sel.addEventListener("change", (e) => { st.sort = e.target.value; renderList(); }); }
+    const ul = el("ul", "rows");
+    places.forEach((p) => {
+      const li = el("li"), b = el("button", "row"); b.type = "button";
+      const dist = st.me ? '<span>' + Math.round(kmBetween(st.me, [p.lon, p.lat])) + " km away</span>" : "";
+      b.innerHTML = '<span class="ph">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '_t.jpg" alt="">' : "Not pictured") + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + '</span><span class="meta"><span>' + pips(p.sc) + " " + p.tot + "/12 " + p.tier + "</span>" + flames(p.eer) + dist + "</span></span>";
+      b.addEventListener("click", () => openPlace(p.id)); li.appendChild(b); ul.appendChild(li);
+    });
+    leys.forEach((l) => {
+      const li = el("li"), b = el("button", "row"); b.type = "button";
+      b.innerHTML = '<span class="ph ley">' + LEYKIND[l.k] + '</span><span><b>' + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + (l.km < 10 ? l.km.toFixed(1) : Math.round(l.km)) + ' km</span><span class="tg">' + esc(l.note) + "</span></span>";
+      b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li);
+    });
+    body.textContent = ""; if (!n) body.appendChild(el("p", "empty", "Nothing matches. Clear the search or choose All.")); else body.appendChild(ul);
+    body.scrollTop = 0; highlight(null, null);
+  }
+
+  /* ---------- detail views ---------- */
+  function detailTop(prev, next) {
+    const d = el("div", "d-top");
+    d.innerHTML = '<button type="button" data-a="back">&larr; List</button><span><button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
+    d.querySelector('[data-a="back"]').addEventListener("click", () => { history.replaceState(null, "", location.pathname); renderList(); setSnap(wide() ? snap : "half"); });
+    d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next);
+    return d;
+  }
+  function openPlace(id, fromHash) {
+    const p = byId[id]; if (!p) return; st.view = "place"; st.cur = id;
+    if (!fromHash) history.replaceState(null, "", "#p-" + id);
+    const order = st.order.includes(id) ? st.order : P.slice().sort(sorters.rec).map((x) => x.id), i = order.indexOf(id);
+    head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
+    const w = el("div", "detail");
+    w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length])));
+    let h = p.im ? '<div class="d-img"><img src="img/' + p.im.f + '.jpg" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">Photo: ' + credit(p.im.c) + "</span></div>" : '<div class="d-none">A private home. Not pictured.</div>';
+    h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><h2>' + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + ", " + esc(p.nat) + '</p><p class="tag">' + esc(p.tag) + "</p>";
+    h += '<div class="badges"><span class="badge t">' + p.tot + "/12 &middot; " + p.tier + "</span>" + (p.flag ? '<span class="badge f">' + esc(p.flag) + "</span>" : "") + '<span class="badge">Atmosphere ' + flames(p.eer) + '<span class="vh"> ' + p.eer + " of 5</span></span></div>";
+    h += '<div class="acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + p.lat + "," + p.lon + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div>';
+    h += "<h3>The story</h3><p>" + esc(p.story) + "</p><h3>What the record shows</h3><p>" + esc(p.ev) + "</p>";
+    if (p.data) h += '<div class="ours"><b>From our own data</b>' + esc(p.data) + "</div>";
+    if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.jpg" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
+    h += '<h3>The six tests</h3><div class="grid6">' + TESTS.map((t, j) => "<span>" + t + '</span><span class="p2" role="img" aria-label="' + p.sc[j] + ' of 2"><i class="' + (p.sc[j] >= 1 ? "on" : "") + '"></i><i class="' + (p.sc[j] >= 2 ? "on" : "") + '"></i></span>').join("") + '<span class="tot"><span>' + p.tier + "</span><span>" + p.tot + ' of 12</span></span></div><p style="margin-top:8px"><a href="read.html#grading">How the grading works</a></p>';
+    h += "<h3>Visiting</h3><p>" + esc(p.visit) + "</p>";
+    h += '<h3>Read more</h3><ul class="links">' + p.src.map((x) => '<li><a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a></li>").join("") + "</ul>";
+    h += '<h3>Nearest in the guide</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + n[1] + " km &middot; " + o.tot + "/12</small></button>"; }).join("") + "</div>";
+    const c = el("div", null, h); w.appendChild(c);
+    c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
+    c.querySelector('[data-a="share"]').addEventListener("click", () => share(p.n, p.tag));
+    body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
+    if (snap === "peek") setSnap("half");
+    highlight(id, null);
+    map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 9), padding: padding(), duration: 700 });
+  }
+  function openLey(id, fromHash) {
+    const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
+    if (!fromHash) history.replaceState(null, "", "#l-" + id);
+    const i = L.indexOf(l);
+    head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + (l.km < 10 ? l.km.toFixed(1) : Math.round(l.km)) + " km</small></span>";
+    const w = el("div", "detail");
+    w.appendChild(detailTop(() => openLey(L[(i - 1 + L.length) % L.length].id), () => openLey(L[(i + 1) % L.length].id)));
+    const fit = l.res && l.res.length ? "<p>Checked against modern coordinates, the markers we could place sit within " + (Math.max(...l.res) < 1 ? Math.round(Math.max(...l.res) * 1000) + " metres" : Math.max(...l.res).toFixed(1) + " km") + " of the line.</p>" : "";
+    let h = '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>";
+    h += '<div class="acts"><button type="button" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
+    h += "<h3>Places on the line</h3><ol>" + l.m.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>" + fit;
+    h += l.k === "built" ? "<p>Archaeologists accept that this alignment was laid out on purpose.</p>" : '<p>A ley is a line somebody drew through old sites. Britain has so many that straight runs turn up by chance; <a href="read.html#patterns">see what the numbers say</a>.</p>';
+    h += '<h3>Source</h3><ul class="links"><li><a href="' + esc(l.src[1]) + '" rel="noopener">' + esc(l.src[0]) + "</a></li></ul>";
+    const c = el("div", null, h); w.appendChild(c);
+    c.querySelector('[data-a="zoom"]').addEventListener("click", () => fitLey(l)); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
+    body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
+    if (snap === "peek") setSnap("half");
+    if (!$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); }
+    highlight(null, id); fitLey(l);
+  }
+  function fitLey(l) { const b = new maplibregl.LngLatBounds(); l.ll.forEach((q) => b.extend(q)); map.fitBounds(b, { padding: padding(), maxZoom: 14, duration: 800 }); }
+  async function share(title, text) {
+    const url = location.href;
+    try { if (navigator.share) { await navigator.share({ title: title + " | The Haunted Isles", text, url }); return; } await navigator.clipboard.writeText(url); toast("Link copied"); } catch (e) { /* cancelled */ }
+  }
+  function toast(msg) { const t = el("div", "toast", esc(msg)); t.setAttribute("role", "status"); document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+
+  /* ---------- map layers ---------- */
+  const fc = (features) => ({ type: "FeatureCollection", features });
+  const circlePoly = (c, km, n = 72) => { const pts = []; for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; pts.push([c[0] + (km / (111.2 * Math.cos(c[1] * Math.PI / 180))) * Math.cos(a), c[1] + (km / 111.2) * Math.sin(a)]); } return pts; };
+  function highlight(pid, lid) {
+    if (!map.getLayer("places-sel")) return;
+    map.setFilter("places-sel", ["==", ["get", "id"], pid || ""]); map.setFilter("ley-hot", ["==", ["get", "id"], lid || ""]); map.setFilter("ley-pts", ["==", ["get", "ley"], lid || ""]); map.setFilter("ley-pts-l", ["==", ["get", "ley"], lid || ""]);
+  }
+  function placeFilter() {
+    const f = st.k === "all" ? null : st.k === "haunt" ? ["in", ["get", "k"], ["literal", ["haunt", "road"]]] : st.k === "ley" ? ["==", ["get", "k"], "none"] : ["==", ["get", "k"], st.k];
+    for (const id of ["places", "places-l"]) map.setFilter(id, f);
+  }
+  function layerVis() {
+    const v = (on) => (on ? "visible" : "none");
+    map.setLayoutProperty("haunts", "visibility", v($("#l-heat").checked));
+    for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v($("#l-ley").checked));
+    map.setLayoutProperty("witches", "visibility", v($("#l-witch").checked));
+    for (const id of ["crop", "crop-l"]) map.setLayoutProperty(id, "visibility", v($("#l-crop").checked));
+  }
+  map.on("load", () => {
+    map.addSource("haunts", { type: "geojson", data: fc(G.haunts.map((h) => ({ type: "Feature", geometry: { type: "Point", coordinates: h }, properties: {} }))) });
+    map.addSource("witches", { type: "geojson", data: fc(G.witches.map((w) => ({ type: "Feature", geometry: { type: "Point", coordinates: [w[0], w[1]] }, properties: { n: w[2], pl: w[3] } }))) });
+    map.addSource("leys", { type: "geojson", data: fc(L.map((l) => ({ type: "Feature", geometry: { type: "LineString", coordinates: l.id === "apollo" ? l.ll : [l.ll[0], l.ll[l.ll.length - 1]] }, properties: { id: l.id, k: l.k, n: l.n } }))) });
+    map.addSource("leypts", { type: "geojson", data: fc(L.flatMap((l) => l.ll.map((q, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: q }, properties: { ley: l.id, n: l.m[i] } })))) });
+    map.addSource("crop", { type: "geojson", data: fc([{ type: "Feature", geometry: { type: "LineString", coordinates: circlePoly(G.crop, 22) }, properties: { n: "crop circle country" } }]) });
+    map.addSource("places", { type: "geojson", data: fc(P.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { id: p.id, k: p.k === "road" ? "haunt" : p.k, kk: p.k, tot: p.tot, n: p.n } }))) });
+    map.addSource("me", { type: "geojson", data: fc([]) });
+
+    map.addLayer({ id: "haunts", type: "heatmap", source: "haunts", maxzoom: 12, paint: {
+      "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 4, 16, 8, 38, 11, 60], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 9, 1],
+      "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(169,216,210,0)", 0.25, "rgba(169,216,210,0.16)", 0.6, "rgba(169,216,210,0.34)", 1, "rgba(233,226,208,0.5)"],
+      "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.95, 9, 0.6, 12, 0] } });
+    map.addLayer({ id: "crop", type: "line", source: "crop", paint: { "line-color": "#cfba5c", "line-width": 1.2, "line-dasharray": [1, 2], "line-opacity": 0.8 } });
+    map.addLayer({ id: "crop-l", type: "symbol", source: "crop", minzoom: 6, layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.1 }, paint: { "text-color": "#cfba5c", "text-halo-color": "#0d100f", "text-halo-width": 1.2 } });
+    map.addLayer({ id: "witches", type: "circle", source: "witches", layout: { visibility: "none" }, paint: { "circle-color": "#b99bd8", "circle-opacity": 0.6, "circle-stroke-color": "#0d100f", "circle-stroke-width": 0.5, "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["+", 1.2, ["*", 0.6, ["sqrt", ["get", "n"]]]], 10, ["+", 3, ["*", 1.6, ["sqrt", ["get", "n"]]]]] } });
+    map.addLayer({ id: "leys", type: "line", source: "leys", filter: ["!=", ["get", "k"], "built"], paint: { "line-color": "#cfba5c", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.2, 10, 2.2], "line-dasharray": [3, 2.5], "line-opacity": 0.85 } });
+    map.addLayer({ id: "leys-built", type: "line", source: "leys", filter: ["==", ["get", "k"], "built"], paint: { "line-color": "#e9e2d0", "line-width": 2.4 } });
+    map.addLayer({ id: "ley-hot", type: "line", source: "leys", filter: ["==", ["get", "id"], ""], paint: { "line-color": "#a9d8d2", "line-width": 4 } });
+    map.addLayer({ id: "leys-hit", type: "line", source: "leys", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 26 } });
+    map.addLayer({ id: "ley-pts", type: "circle", source: "leypts", filter: ["==", ["get", "ley"], ""], paint: { "circle-radius": 5, "circle-color": "#a9d8d2", "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
+    map.addLayer({ id: "ley-pts-l", type: "symbol", source: "leypts", filter: ["==", ["get", "ley"], ""], layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, -1.1], "text-anchor": "bottom" }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
+    const col = ["match", ["get", "k"], "stones", "#cfba5c", "strange", "#d48f66", "#a9d8d2"];
+    const rad = ["interpolate", ["linear"], ["zoom"], 4, ["+", 3, ["*", 0.35, ["get", "tot"]]], 10, ["+", 6, ["*", 0.6, ["get", "tot"]]]];
+    map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["+", 10, ["*", 0.35, ["get", "tot"]]], 10, ["+", 13, ["*", 0.6, ["get", "tot"]]]], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
+    map.addLayer({ id: "places", type: "circle", source: "places", layout: { "circle-sort-key": ["get", "tot"] }, paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
+    map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9, "symbol-sort-key": ["-", 12, ["get", "tot"]] }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
+    map.addLayer({ id: "me", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#e9e2d0", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 3 } });
+
+    map.on("click", (e) => {
+      const pad = 14, box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
+      const pf = map.queryRenderedFeatures(box, { layers: ["places"] });
+      if (pf.length) { let best = pf[0], bd = 1e9; for (const f of pf) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = f; } } openPlace(best.properties.id); return; }
+      const lf = map.queryRenderedFeatures(e.point, { layers: ["leys-hit"] });
+      if (lf.length) { openLey(lf[0].properties.id); return; }
+      const wf = map.getLayoutProperty("witches", "visibility") === "visible" ? map.queryRenderedFeatures(box, { layers: ["witches"] }) : [];
+      if (wf.length) toast(wf[0].properties.n + " accused of witchcraft lived at " + (wf[0].properties.pl || "this place"));
+    });
+    for (const id of ["places", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
+    map.on("moveend", () => { if (st.view === "list") renderList(); });
+    layerVis(); placeFilter(); setSnap(wide() ? "half" : "peek");
+    map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 160, left: 10, right: 10 }, duration: 0 });
+    route() || renderList();
+  });
+
+  /* ---------- controls ---------- */
+  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.k = c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); if (snap === "peek") setSnap("half"); }));
+  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && st.k !== "all") { st.k = "all"; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); placeFilter(); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
+  const lp = $("#layers"), lb = $("#b-layers");
+  const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
+  lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
+  lp.addEventListener("change", layerVis);
+  $("#b-locate").addEventListener("click", () => {
+    if (!navigator.geolocation) return toast("This browser cannot share your location");
+    toast("Finding you");
+    navigator.geolocation.getCurrentPosition((pos) => {
+      st.me = [pos.coords.longitude, pos.coords.latitude]; st.sort = "near"; $("#b-locate").setAttribute("aria-pressed", "true");
+      map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }]));
+      const near = P.slice().sort(sorters.near).slice(0, 4), b = new maplibregl.LngLatBounds(); b.extend(st.me); near.forEach((p) => b.extend([p.lon, p.lat]));
+      map.fitBounds(b, { padding: padding(), maxZoom: 11 }); renderList(); if (snap === "peek") setSnap("half");
+    }, () => toast("Location not available. Search for a place instead."), { enableHighAccuracy: false, timeout: 10000 });
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else if (st.view !== "list") { history.replaceState(null, "", location.pathname); renderList(); } } });
+
+  /* ---------- deep links ---------- */
+  function route() { const h = location.hash.slice(1); if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } return false; }
+  addEventListener("hashchange", () => { route() || renderList(); });
+})();
