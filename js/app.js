@@ -81,9 +81,11 @@
     az: (a, b) => a.n.localeCompare(b.n),
     near: (a, b) => kmBetween(st.me, [a.lon, a.lat]) - kmBetween(st.me, [b.lon, b.lat]),
   };
+  /* The Layers panel: a tick decides what is on the map and what is in the list. */
+  const ticked = (k) => $("#l-" + k).checked;
   function currentPlaces() {
     if (st.k === "ley") return [];
-    let list = P.filter((p) => matchKind(p) && matchQ(p.n + " " + p.pl + " " + p.nat + " " + p.tag + " " + p.story));
+    let list = P.filter((p) => matchKind(p) && ticked(p.k) && matchQ(p.n + " " + p.pl + " " + p.nat + " " + p.tag + " " + p.story));
     if (!st.q && st.sort !== "near") { const b = map.getBounds(); const inView = list.filter((p) => b.contains([p.lon, p.lat])); if (inView.length) list = inView; }
     return list.sort(sorters[st.sort] || sorters.az);
   }
@@ -91,8 +93,8 @@
 
   const inView = (list) => { const b = map.getBounds(); return list.filter((p) => b.contains([p.lon, p.lat])); };
   const byDist = (list) => { const c = st.sort === "near" && st.me ? st.me : map.getCenter().toArray(); return list.map((p) => [kmBetween(c, [p.lon, p.lat]), p]).sort((x, y) => x[0] - y[0]).map((x) => x[1]); };
-  const currentHaunts = () => (st.k !== "all" && st.k !== "haunt" ? [] : st.q ? H.filter((h) => matchQ(h.n + " " + h.t + " " + h.d)) : map.getZoom() < 6.5 ? [] : byDist(inView(H)));
-  const currentAncient = () => (st.k !== "all" && st.k !== "stones" ? [] : st.q ? (st.q.length < 3 ? [] : A.filter((a) => matchQ(a.n))) : map.getZoom() < 8 ? [] : byDist(inView(A)));
+  const currentHaunts = () => ((st.k !== "all" && st.k !== "haunt") || !ticked("haunt") ? [] : st.q ? H.filter((h) => matchQ(h.n + " " + h.t + " " + h.d)) : map.getZoom() < 6.5 ? [] : byDist(inView(H)));
+  const currentAncient = () => ((st.k !== "all" && st.k !== "stones") || !ticked("stones") ? [] : st.q ? (st.q.length < 3 ? [] : A.filter((a) => matchQ(a.n + " " + a.s))) : map.getZoom() < 6.5 ? [] : byDist(inView(A)));
 
   /* ---------- list view ---------- */
   function renderList() {
@@ -119,7 +121,7 @@
     const more = (title, list, open) => { if (!list.length) return; body.appendChild(el("h3", "more", title + " <small>" + list.length + "</small>")); const u = el("ul", "mini");
       list.slice(0, 60).forEach((x) => { const li = el("li"), b = el("button", null, "<b>" + esc(x.n) + "</b><small>" + esc(x.t || x.d || (x.g != null ? ANC[x.g] : "Reported haunted")) + "</small>"); b.type = "button"; b.addEventListener("click", () => open(x.i)); li.appendChild(b); u.appendChild(li); }); body.appendChild(u);
       if (list.length > 60) body.appendChild(el("p", "empty", "Zoom in to see the rest.")); };
-    more("Also haunted", hs, openHaunt); more("Ancient sites", as, openAncient);
+    more(places.length ? "More hauntings here" : "Hauntings", hs, openHaunt); more("Tombs, forts, wells and stones", as, openAncient);
     body.scrollTop = 0; highlight(null, null);
   }
 
@@ -165,7 +167,7 @@
     const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; List</button>');
     top.firstChild.addEventListener("click", () => { spot(null); renderList(); }); w.appendChild(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
-    const c = el("div", null, '<div class="eyebrow">' + eyebrow + "</div><h2>" + esc(x.n) + "</h2>" + text + '<div class="acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.lat + "," + x.lon + '" rel="noopener">Directions</a>' + (link ? '<a href="' + esc(link) + '" rel="noopener">Read more</a>' : "") + '</div><h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + Math.round(n[0]) + " km</small></button>").join("") + "</div>");
+    const c = el("div", null, text + '<div class="acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.lat + "," + x.lon + '" rel="noopener">Directions</a>' + (link ? '<a href="' + esc(link) + '" rel="noopener">Read more</a>' : "") + '</div><h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + Math.round(n[0]) + " km</small></button>").join("") + "</div>");
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); w.appendChild(c);
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half"); highlight(null, null); spot(x);
     map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 600 });
@@ -179,7 +181,7 @@
     const c = CC[i], one = c.d.length === 1;
     openSimple("crop2", c, one ? "Crop circle" : c.d.length + " crop circles", '<p class="pl">' + esc(c.cty) + "</p><p>" + (c.field ? (one ? "It was reported in this field." : "They were reported in this field or the ones beside it.") : (one ? "It was" : "They were") + " in the fields near here. The marker is on the village.") + '</p><ul class="links">' + c.d.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul>");
   }
-  function openAncient(i) { const a = A[i]; openSimple("anc1", a, ANC[a.g], "", a.w ? "https://en.wikipedia.org/wiki/" + a.w : ""); }
+  function openAncient(i) { const a = A[i]; openSimple("anc1", a, ANC[a.g], "<p>" + esc(a.s) + "</p>", a.w); }
   function openLey(id, fromHash) {
     const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
     if (!fromHash) history.replaceState(null, "", "#l-" + id);
@@ -240,18 +242,18 @@
     map.setFilter("places-sel", ["==", ["get", "id"], pid || ""]); map.setFilter("ley-hot", ["==", ["get", "id"], lid || ""]); map.setFilter("ley-pts", ["==", ["get", "ley"], lid || ""]); map.setFilter("ley-pts-l", ["==", ["get", "ley"], lid || ""]);
   }
   function placeFilter() {
-    const f = st.k === "all" ? null : st.k === "ley" ? ["==", ["get", "k"], "none"] : ["==", ["get", "k"], st.k];
+    const on = ["haunt", "stones", "strange"].filter((k) => ticked(k) && (st.k === "all" || st.k === k)), f = ["in", ["get", "k"], ["literal", on]];
     for (const id of ["places", "places-l"]) map.setFilter(id, f);
     /* Heat map view: the markers step aside until you are close enough to want them. */
-    for (const id of ["places", "pins"]) map.setLayerZoomRange(id, st.heat ? 8.4 : id === "pins" ? 5.2 : 0, 24);
+    for (const id of ["places", "pins"]) map.setLayerZoomRange(id, st.heat ? 8.4 : 0, 24);
     for (const id of ["places-l", "pins-l"]) map.setLayerZoomRange(id, st.heat ? 9.4 : id === "pins-l" ? 8.2 : 6.2, 24);
     layerVis();
   }
   function layerVis() {
     const v = (on) => (on ? "visible" : "none");
-    map.setLayoutProperty("haunts", "visibility", v($("#l-heat").checked && !st.heat)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
-    for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v($("#l-pins").checked && (st.k === "all" || st.k === "haunt")));
-    for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-anc").checked && (st.k === "all" || st.k === "stones")));
+    map.setLayoutProperty("haunts", "visibility", v(ticked("heat") && !st.heat)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
+    for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v(ticked("haunt") && (st.k === "all" || st.k === "haunt")));
+    for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && ticked("stones") && (st.k === "all" || st.k === "stones")));
     for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-ley").checked));
     map.setLayoutProperty("witches", "visibility", v(!st.heat && $("#l-witch").checked));
     for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && $("#l-crop").checked && (st.k === "all" || st.k === "strange")));
@@ -292,14 +294,14 @@
     map.addSource("pins", { type: "geojson", data: fc(H.map((h) => ({ type: "Feature", geometry: { type: "Point", coordinates: [h.lon, h.lat] }, properties: { i: h.i, n: h.n } }))) });
     map.addSource("anc", { type: "geojson", data: fc([]) });
     map.addSource("spot", { type: "geojson", data: fc([]) });
-    map.addLayer({ id: "anc", type: "circle", source: "anc", minzoom: 6.8, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 1.6, 10, 3.6, 13, 6], "circle-color": "#8f8246", "circle-opacity": ["interpolate", ["linear"], ["zoom"], 6.8, 0, 7.6, 0.8], "circle-stroke-color": "#0d100f", "circle-stroke-width": 0.8 } });
-    map.addLayer({ id: "anc-l", type: "symbol", source: "anc", minzoom: 10.5, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.8], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#a89c62", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });
-    map.addLayer({ id: "pins", type: "circle", source: "pins", minzoom: 5.2, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 5.2, 2, 10, 6], "circle-color": "#14201e", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 1.6 } });
+    map.addLayer({ id: "anc", type: "circle", source: "anc", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.1, 7, 3.2, 10, 5.5, 13, 7], "circle-color": "#a3954f", "circle-opacity": 0.95, "circle-stroke-color": "#0d100f", "circle-stroke-width": 0.8 } });
+    map.addLayer({ id: "anc-l", type: "symbol", source: "anc", minzoom: 8.6, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.8], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#a89c62", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });
+    map.addLayer({ id: "pins", type: "circle", source: "pins", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.1, 5.2, 2.6, 10, 6], "circle-color": "#14201e", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 1.6 } });
     map.addLayer({ id: "pins-l", type: "symbol", source: "pins", minzoom: 8.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#b9d3cf", "text-halo-color": "#0d100f", "text-halo-width": 1.4 } });
     map.addSource("crops", { type: "geojson", data: fc([]) }); map.addSource("cropf", { type: "geojson", data: fc([]) });
-    map.addLayer({ id: "crops", type: "circle", source: "crops", minzoom: 7, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, ["+", 1.5, ["*", 0.5, ["sqrt", ["get", "c"]]]], 11, ["+", 4, ["*", 1.4, ["sqrt", ["get", "c"]]]]], "circle-color": "rgba(224,190,84,.12)", "circle-stroke-color": "#e0be54", "circle-stroke-width": 1.3, "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.45, 9, 0.95] } });
+    map.addLayer({ id: "crops", type: "circle", source: "crops", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 7, ["+", 1.5, ["*", 0.5, ["sqrt", ["get", "c"]]]], 11, ["+", 4, ["*", 1.4, ["sqrt", ["get", "c"]]]]], "circle-color": "rgba(224,190,84,.12)", "circle-stroke-color": "#e0be54", "circle-stroke-width": 1.3, "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 9, 0.95] } });
     map.addLayer({ id: "crops-l", type: "symbol", source: "crops", minzoom: 11, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#d3b862", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });
-    map.addLayer({ id: "cropf", type: "circle", source: "cropf", minzoom: 6.2, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6.2, 3.5, 11, 9], "circle-color": "rgba(224,190,84,.35)", "circle-stroke-color": "#f0d27a", "circle-stroke-width": 2 } });
+    map.addLayer({ id: "cropf", type: "circle", source: "cropf", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.6, 6.2, 3.5, 11, 9], "circle-color": "rgba(224,190,84,.35)", "circle-stroke-color": "#f0d27a", "circle-stroke-width": 2 } });
     map.addLayer({ id: "cropf-l", type: "symbol", source: "cropf", minzoom: 8.6, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 11.5, "text-offset": [0, 1], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#f0d27a", "text-halo-color": "#0d100f", "text-halo-width": 1.5 } });
     fetch("data/crops.json").then((r) => r.json()).then((d) => {
       CF = d.f.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], when: x[4], t: x[5], u: x[6] })); CC = d.c.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], field: x[4], d: x[5] }));
@@ -307,7 +309,7 @@
       map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF));
     }).catch(() => {});
     map.addLayer({ id: "spot", type: "circle", source: "spot", paint: { "circle-radius": 14, "circle-color": "rgba(233,226,208,.15)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
-    fetch("data/ancient.json").then((r) => r.json()).then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], w: a[4] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (st.view === "list") renderList(); }).catch(() => {});
+    fetch("data/ancient.json").then((r) => r.json()).then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (st.view === "list") renderList(); }).catch(() => {});
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 17], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     map.addLayer({ id: "places", type: "circle", source: "places", paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
@@ -345,7 +347,12 @@
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
-  lp.addEventListener("change", layerVis);
+  lp.addEventListener("change", (e) => {
+    /* If a chip is hiding the thing that was ticked, go back to All so the tick shows. */
+    const k = e.target.id.slice(2), hid = st.heat || (st.k !== "all" && ((k === "crop" && st.k !== "strange") || (["haunt", "stones", "strange"].includes(k) && st.k !== k)));
+    if (hid) { st.k = "all"; st.heat = false; document.body.classList.remove("heat-on"); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); }
+    placeFilter(); if (st.view === "list") renderList();
+  });
   $("#b-list").addEventListener("click", () => { if (st.trail) openTrail(st.trail); else renderList(); setSnap("half"); });
   $("#sh-x").addEventListener("click", closeSheet);
   $("#b-locate").addEventListener("click", () => {

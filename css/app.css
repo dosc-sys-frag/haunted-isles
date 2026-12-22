@@ -109,3 +109,5 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .top>.hkey{display:none;pointer-events:none;justify-self:start;align-items:center;gap:8px;padding:3px 12px;border-radius:99px;background:rgba(13,16,15,.78);font-size:.82rem;color:var(--ash)}
 .heat-on .top>.hkey{display:flex}
 .hkey i{width:64px;height:7px;border-radius:9px;background:linear-gradient(90deg,#1d4a45,#469c8a,#e2b25c,#de7848)}
+
+.panel label>span{flex:1}.panel label .glow{background:radial-gradient(circle,#a9d8d2,rgba(169,216,210,0) 70%);width:20px;height:20px}

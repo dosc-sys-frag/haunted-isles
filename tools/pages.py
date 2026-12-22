@@ -127,7 +127,7 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <details><summary>Before you go</summary><div><p>Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div></details>
 <details><summary>Where the stories come from</summary><div>
 <p><b>The stories.</b> Published accounts, from chronicles and pamphlets to local newspapers. Each place has its own links.</p>
-<p><b>More hauntings.</b> Places on Wikipedia's lists of reportedly haunted locations. The short lines retell the story usually told there.</p>
+<p><b>Shorter hauntings.</b> Places on Wikipedia's lists of reportedly haunted locations. The short lines retell the story usually told there.</p>
 <p><b>Ancient sites.</b> @ANC@ stone circles, standing stones, tombs, holy wells, hillforts and brochs, placed from Wikidata and written up from the article linked on each one. Many are on private land.</p>
 <p><b>Accused witches.</b> The Survey of Scottish Witchcraft at the University of Edinburgh, through Wikidata. England, Wales and Ireland have no single register like it.</p>
 <p><b>Ley lines.</b> Lines published by Alfred Watkins, John Michell, Paul Devereux and others.</p>

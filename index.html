@@ -42,22 +42,13 @@
 
 <div class="panel" id="layers" hidden>
   <h2>Layers <button type="button" class="x" id="layers-x" aria-label="Close layers">&#x2715;</button></h2>
-  <label><input type="checkbox" id="l-pins" checked> More hauntings</label>
-  <label><input type="checkbox" id="l-anc" checked> Ancient sites</label>
-  <label><input type="checkbox" id="l-heat" checked> Haunt glow</label>
-  <label><input type="checkbox" id="l-ley" checked> Ley lines</label>
-  <label><input type="checkbox" id="l-witch"> Accused witches, Scotland</label>
-  <label><input type="checkbox" id="l-crop" checked> Crop circles</label>
-  <div class="legend">
-    <span><i class="sw" style="background:var(--wisp)"></i>Haunting</span>
-    <span><i class="sw st" style="background:var(--lichen)"></i>Stones</span>
-    <span><i class="sw sg" style="background:var(--ember)"></i>Strange place</span>
-    <span><i style="width:18px;border-top:2px dashed var(--lichen)"></i>Ley line</span>
-    <span><i style="width:18px;border-top:2px solid var(--bone)"></i>Built alignment</span>
-    <span><i class="sw" style="background:#14201e;border:2px solid var(--wisp)"></i>More hauntings</span>
-    <span><i class="sw" style="background:#8f8246;width:8px;height:8px"></i>Ancient site, zoom in to see</span>
-    <span><i class="sw" style="background:rgba(224,190,84,.12);border:2px solid #e0be54"></i>Crop circle, zoom in to see</span>
-  </div>
+  <label><input type="checkbox" id="l-haunt" checked> <span>Hauntings</span><i class="sw" style="background:var(--wisp)"></i></label>
+  <label><input type="checkbox" id="l-stones" checked> <span>Stone circles and ancient sites</span><i class="sw st" style="background:var(--lichen)"></i></label>
+  <label><input type="checkbox" id="l-strange" checked> <span>Strange places</span><i class="sw sg" style="background:var(--ember)"></i></label>
+  <label><input type="checkbox" id="l-ley" checked> <span>Ley lines</span><i style="width:18px;border-top:2px dashed var(--lichen)"></i></label>
+  <label><input type="checkbox" id="l-crop" checked> <span>Crop circles</span><i class="sw" style="background:rgba(224,190,84,.12);border:2px solid #e0be54"></i></label>
+  <label><input type="checkbox" id="l-witch"> <span>People accused of witchcraft, Scotland</span><i class="sw" style="background:#b99bd8"></i></label>
+  <label><input type="checkbox" id="l-heat" checked> <span>Glow around hauntings</span><i class="sw glow"></i></label>
 </div>
 
 <button type="button" class="listbtn" id="b-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>List</span></button>

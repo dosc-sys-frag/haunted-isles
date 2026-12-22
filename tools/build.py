@@ -21,6 +21,8 @@ def build():
     S = J('content/site.json')
     out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], hero=S['hero'], crop=S['crop'])
     json.dump(out, open('data/guide.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    KIND = ['circle', 'stone', 'tomb', 'well', 'fort']
+    json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src']] for a in J('content/ancient.json')], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
     return dict(places=len(P), haunts=len(H), glow=len(glow))

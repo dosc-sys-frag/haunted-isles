@@ -157,6 +157,18 @@ def stories():
             for b in x['b']:
                 if b['t'] in ('img', 'audio', 'video', 'link') and not any(k in json.dumps(s['credits']) for k in [b.get('page'), b.get('yt'), b.get('u'), 'Memorandum' if b.get('f') == 's_memo' else None] if k) and b['t'] != 'link': W.append(f'story {n}: a {b["t"]} is not in the credits')
     return E, W
+def ancient():
+    """Every ancient site on the map has something written about it, and a link to where it came from."""
+    E, W, seen = [], [], set()
+    for a in J('content/ancient.json'):
+        n = a['n']; t = a.get('text', '')
+        if len(t.split()) < 12: E.append(f'ancient site {n}: nothing written about it, so it belongs in ancient-queue.csv')
+        if not a.get('src'): W.append(f'ancient site {n}: no link to where it came from')
+        if a.get('g') not in ('circle', 'stone', 'tomb', 'well', 'fort'): E.append(f'ancient site {n}: unknown type')
+        if (n, round(a['lon'], 3)) in seen: E.append(f'ancient site {n}: there twice')
+        seen.add((n, round(a['lon'], 3))); m = re.search(META, t, re.I)
+        if m: E.append(f'ancient site {n}: talks about itself or judges the story: "{m[0]}"')
+    return E, W
 def main():
     brief = '--brief' in sys.argv; P = [J(f) for f in sorted(glob.glob('content/places/*.json'))]; ne = 0; kinds = {}
     for c in P:
@@ -165,7 +177,7 @@ def main():
         for w in W:
             k = re.sub(r':.*|\d+(\.\d+)?', '', w).strip(); kinds.setdefault(k, []).append(c['id'])
             if not brief: print('look at', c['id'] + ':', w)
-    E, W = connected(); e, w = stories(); E += e; W += w; ne += len(E)
+    E, W = connected(); e, w = stories(); E += e; W += w; e, w = ancient(); E += e; W += w; ne += len(E)
     for e in E: print('ERROR  ', e)
     if not brief:
         for w in W: print('look at', w)
