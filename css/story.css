@@ -84,3 +84,4 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .more .door{min-height:220px}
 .more .door b{font-size:1.7rem}
 @media(prefers-reduced-motion:reduce){.say{opacity:1;transform:none}}
+.tap .cover{justify-content:flex-start;padding-top:13vh}
