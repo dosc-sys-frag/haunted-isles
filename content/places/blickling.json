@@ -1,0 +1,47 @@
+{
+ "id": "blickling",
+ "n": "Blickling Hall",
+ "pl": "near Aylsham, Norfolk",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1536 to now",
+ "lat": 52.8117,
+ "lon": 1.2317,
+ "tag": "All the Boleyns come home on 19 May",
+ "text": [
+  "Anne Boleyn was beheaded on 19 May 1536, and she keeps the day. Every year when it gets dark a coach comes up the drive at Blickling. There are four horses, and none of them has a head, and neither has the man who's driving them. Anne is inside, all in white, with a red light round her, and she's holding hers on her lap. When the coach gets to the front door it isn't there any more. She goes in by herself, and she walks through all the rooms, one after another, until the morning.",
+  "The rest of the family have a harder time of it. Her brother George was killed two days before she was, and he's dragged across the fields by headless horses, over the hedges and ditches. Their father, Sir Thomas, had let the two of them die and kept his own place at court. He has to drive a coach over twelve bridges between Aylsham and Wroxham before the cock crows, every year for a thousand years, and he has got flames coming out of his mouth. You shouldn't try to stop him and ask.",
+  "The Boleyns lived here in the years around 1500, and Anne may well have been born here. But the house that she walks through was built eighty years after she died, so she must be having some trouble in finding her way. She's seen at Hever as well, and at the Tower.",
+  "A butler once met a lady in grey beside the lake, and asked if she was looking for someone. She told him that what she was looking for had been lost for ever. There are other people on the staff who say that they've been there for years and never met anyone."
+ ],
+ "visit": "National Trust, ticketed. The park is free to walk.",
+ "grade": {
+  "last": "No single date",
+  "by": "Staff, once or twice",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "The Anne Boleyn Files on Blickling",
+   "https://theanneboleynfiles.com/resources/anne-boleyn-places/blicking-hall"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Blickling_Hall"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "blickling",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Tobybuk",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:BlicklingHall.JPG"
+  }
+ },
+ "ex": null
+}

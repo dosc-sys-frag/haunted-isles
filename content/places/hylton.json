@@ -1,0 +1,43 @@
+{
+ "id": "hylton",
+ "n": "Hylton Castle",
+ "pl": "Sunderland, Tyne and Wear",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1609 to now",
+ "lat": 54.9225,
+ "lon": -1.44318,
+ "tag": "The Cauld Lad, who only wanted a cloak",
+ "text": [
+  "Baron Hylton had called for his horse, and it didn't come. He went down to the stables himself and found the boy, Roger Skelton, asleep in the straw. He was a violent man, and he picked up a hayfork, or in some tellings he took off the boy's head. When he saw what he had done he put him down a well.",
+  "After that they had trouble in the kitchen. If the servants went to bed and left it tidy, they'd hear plates smashing and pans being thrown about, and come down in the morning to a dreadful mess. If they left it in a mess it would be put straight for them, and swept. They took to leaving it dirty on purpose. Now and then one of them would hear a boy singing down there in the dark, and it was the saddest thing you ever heard. He was singing that the acorn hadn't fallen yet from the tree that would grow the wood to make the cradle for the child who'd be the man that would lay him.",
+  "They called him the Cauld Lad, and in the end they felt sorry for him. They made him a green cloak and hood and laid them out in front of the fire, and hid to see what would happen. At midnight he came in and saw them. He put them on, and he was so pleased that he turned somersaults all round the kitchen until the cock crew. Then he said that the Cauld Lad would do no more good, and he was gone.",
+  "A Roger Skelton really was killed here in July 1609, by the point of a scythe in the hand of Robert Hylton. The inquest called it an accident, and Hylton had his pardon by September."
+ ],
+ "visit": "Free grounds, and the castle is open on set days as a community centre.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Kitchen servants",
+  "temper": 3,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Hylton_Castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "hylton",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Craigy",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hylton_Castle.jpg"
+  }
+ },
+ "ex": null
+}

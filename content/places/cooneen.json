@@ -1,0 +1,38 @@
+{
+ "id": "cooneen",
+ "n": "The Cooneen ghost house",
+ "pl": "near Brookeborough, County Fermanagh",
+ "nat": "N. Ireland",
+ "k": "haunt",
+ "era": "1913",
+ "lat": 54.34,
+ "lon": -7.33,
+ "tag": "It went with them to America",
+ "text": [
+  "Bridget Murphy was a widow with a houseful of children, on a small farm at Cooneen, up near the Tyrone border. It began with a knocking at the door when there was nobody there. Then they heard footsteps in the hayloft. After that it came indoors. Plates flew across the kitchen, pots lifted themselves off the fire, and the bedclothes were pulled away from the children while they lay there and held on to them.",
+  "The neighbours came to sit with them, and saw it. So did the priests who were sent for. It wasn't afraid of them. It hissed at them, and snored, and made a noise like a kicking horse, and one of them saw a shape moving about under the sheet of an empty bed. It would beat out any tune that they asked for, on the wall. Two exorcisms made no difference to it.",
+  "Before long nobody would come near the Murphys. People said that they must have brought it on themselves. In 1913 they sold what they had and got on a ship for America, and other passengers on board complained about the banging from their cabin. It took some time to leave them alone even over there.",
+  "They're in the census for 1911, a mother and her children. The papers reported in May 1913 that they were thinking of leaving. Several priests saw things move in that house, and two or three of them fell ill afterwards. It's still standing in the forest, empty, and people who go inside don't seem to stay."
+ ],
+ "visit": "The empty cottage is in a forest near the Tyrone border, and it is in poor repair. Look at it from the outside.",
+ "grade": {
+  "last": "1913",
+  "by": "A family, their neighbours and the priests",
+  "temper": 5,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "An Irishman's Diary, Irish Times",
+   "https://www.irishtimes.com/opinion/an-irishman-s-diary-1.558564"
+  ],
+  [
+   "Fermanagh Herald",
+   "https://fermanaghherald.com/2016/10/revisiting-coonian-ghost-house/"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": null,
+ "ex": null
+}

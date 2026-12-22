@@ -1,0 +1,43 @@
+{
+ "id": "exmoorbeast",
+ "n": "The Beast of Exmoor",
+ "pl": "Molland Common, near South Molton, Devon",
+ "nat": "England",
+ "k": "strange",
+ "era": "1970 to now",
+ "lat": 51.0456,
+ "lon": -3.6904,
+ "tag": "They sent the Marines after it",
+ "text": [
+  "In the spring of 1983 a farmer near South Molton called Eric Ley lost a hundred sheep in three months. He would go out in the morning and find another one. They had been killed by the throat, and it had been done cleanly, which isn't what a dog does.",
+  "People had been catching sight of something for years. It was on the edge of the moor, a big cat, black or tan, with a long tail and very low to the ground. It would cross the road in front of a car, or be sitting on a wall at dusk, and when you looked again it wasn't there. There had been a few reports of it as long ago as about 1970. Nobody had liked to make much of it.",
+  "Now it was in all the papers. The Daily Express offered a reward. The Government sent the Royal Marines, with rifles and night sights, and they lay out on the hills at night and waited. Some of them said that they'd seen it, but nobody had a clear shot. After they went home the killing began again.",
+  "It may have been dogs. Or it may have been somebody's pet. In 1976 it became against the law to keep a dangerous animal without a licence, and some of the owners are thought to have driven out to a quiet place at night and opened the back of the van. A live puma was caught in Scotland in 1980. People on Exmoor are still seeing something."
+ ],
+ "visit": "Free. Open moorland with ponies and red deer. Keep dogs on a lead near sheep.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Farmers, drivers and some Marines",
+  "temper": 4,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/British_big_cats"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "exmoorbeast",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "See file page",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:MollandPanorama.jpg"
+  }
+ },
+ "ex": null
+}

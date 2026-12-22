@@ -1,0 +1,43 @@
+{
+ "id": "rollright",
+ "n": "The Rollright Stones",
+ "pl": "Oxfordshire and Warwickshire border",
+ "nat": "England",
+ "k": "stones",
+ "era": "2500 BC",
+ "lat": 51.9756,
+ "lon": -1.5708,
+ "tag": "A king turned to stone within sight of England",
+ "text": [
+  "A king was marching north over this ridge with his army when a witch stepped out in front of him. She told him to take seven long strides, and if he could see the village of Long Compton at the end of them he would be King of England. It was only just over the brow. He laughed and strode out, one, two, three, and on the seventh the ground rose up in front of him in a long mound, and he couldn't see a thing. \"Rise up stick, and stand still stone,\" she said, and he's been standing there by himself ever since, bent over against the wind.",
+  "His men are behind him in their circle. The knights are further off with their heads together, because they'd been whispering against him, and she caught them at it. When she had finished she turned herself into an elder tree, somewhere in the hedge, and if you cut it when it's in flower it bleeds.",
+  "Nobody can count the King's Men and get the same number twice. At midnight they're supposed to go down the hill to drink.",
+  "William Camden had the story in print in 1610. From 1977 some people who called themselves the Dragon Project came here at dawn with ultrasound detectors and Geiger counters. They did pick up some odd readings, but they could never get the stones to do it again."
+ ],
+ "visit": "Run by a small trust, with a small charge. Open sunrise to sunset.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A king and his army",
+  "temper": 3,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Rollright_Stones"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "rollright",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Midnightblueowl",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_King%27s_Men_stone_circle%2C_Rollright_Stones.jpg"
+  }
+ },
+ "ex": null
+}

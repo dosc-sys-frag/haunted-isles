@@ -1,0 +1,43 @@
+{
+ "id": "knowlton",
+ "n": "Knowlton Church",
+ "pl": "near Wimborne, Dorset",
+ "nat": "England",
+ "k": "strange",
+ "era": "2500 BC to now",
+ "lat": 50.892,
+ "lon": -1.967,
+ "tag": "A church inside a ring of the dead",
+ "text": [
+  "Somebody decided to put a church in the middle of a henge. The great round bank had already been there for three thousand years, and whoever built it must have known very well that it had been a holy place for people who weren't Christians. Perhaps they thought that this would settle the matter. There was a village here then. The plague came and emptied it, and in the eighteenth century the roof of the church fell in, and so it stands by itself in its ring, open to the sky, with a line of old yews behind it.",
+  "Ghost hunters come here more than almost anywhere in Dorset. They've seen a face at the top window of the tower, where there isn't any floor to stand on. A woman kneels outside the wall in tears. At night a horse and rider come galloping across the field and go straight through the church, in at one side and out at the other.",
+  "It used to have a bell. The Devil stole it and got as far as the river, and dropped it in. A team of men went down with ropes and oxen, and they'd very nearly got it to the bank when one of them shouted out that they had it now, in spite of all the devils in hell. The ropes broke, and it went back to the bottom.",
+  "There were other rings here, and a great many burial mounds, and they've nearly all been ploughed flat. Sixteen Saxon graves were found beside the henge in 1958."
+ ],
+ "visit": "English Heritage, free, always open.",
+ "grade": {
+  "last": "No single date",
+  "by": "Ghost hunters, often",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Knowlton_Circles"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "knowlton",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Chris Gunns",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Remains_of_Knowlton_church_and_henge_-_geograph.org.uk_-_1295979.jpg"
+  }
+ },
+ "ex": null
+}

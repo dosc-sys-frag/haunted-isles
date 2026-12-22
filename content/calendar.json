@@ -1,0 +1,632 @@
+[
+ {
+  "month": 1,
+  "day": 0,
+  "label": "All month",
+  "kind": "sun",
+  "where": "Maeshowe",
+  "link": "brodgar",
+  "text": "The setting sun still reaches down the passage until about the middle of January. The two o'clock tour is the one that sees it."
+ },
+ {
+  "month": 1,
+  "day": 5,
+  "label": "5 January 1900",
+  "kind": "was",
+  "where": "Sandwood Bay",
+  "link": "sandwood",
+  "text": "Alexander Gunn was looking for a sheep when his dog lay down at his feet. There was a mermaid on the ledge above him."
+ },
+ {
+  "month": 1,
+  "day": 23,
+  "label": "23 January 1974",
+  "kind": "was",
+  "where": "The Berwyn Mountains",
+  "link": "berwyn",
+  "text": "At 8.38 in the evening the mountain shook, and people saw lights on it."
+ },
+ {
+  "month": 1,
+  "day": 0,
+  "label": "January 1762",
+  "kind": "was",
+  "where": "Cock Lane",
+  "link": "cocklane",
+  "text": "The scratching in the bedroom wall was in the papers, and all London came to hear it."
+ },
+ {
+  "month": 1,
+  "day": 0,
+  "label": "January 1809",
+  "kind": "was",
+  "where": "Sandside Bay",
+  "link": "reay",
+  "text": "The minister's daughter and her cousin saw a mermaid in the waves."
+ },
+ {
+  "month": 2,
+  "day": 1,
+  "label": "1 February",
+  "kind": "sun",
+  "where": "St Brigid's Well",
+  "link": "brigidwell",
+  "text": "St Brigid's Day, the first day of spring in Ireland. People come to the well to pray."
+ },
+ {
+  "month": 2,
+  "day": 0,
+  "label": "Early February",
+  "kind": "sun",
+  "where": "Hill of Tara",
+  "link": "tara",
+  "text": "The rising sun shines into the Mound of the Hostages, as it does at Samhain."
+ },
+ {
+  "month": 2,
+  "day": 4,
+  "label": "4 February 1977",
+  "kind": "was",
+  "where": "Broad Haven",
+  "link": "broadhaven",
+  "text": "Fourteen children saw something shaped like a cigar in the field behind their school."
+ },
+ {
+  "month": 2,
+  "day": 8,
+  "label": "8 February 1855",
+  "kind": "was",
+  "where": "The Devil's Footprints",
+  "link": "hoofmarks",
+  "text": "Snow fell overnight in south Devon. In the morning there were hoofprints over the rooftops."
+ },
+ {
+  "month": 2,
+  "day": 0,
+  "label": "February 1748",
+  "kind": "was",
+  "where": "The Goodwin Sands",
+  "link": "goodwin",
+  "text": "The Lady Lovibond went onto the sands with a wedding party on board. She is due back in 2048."
+ },
+ {
+  "month": 2,
+  "day": 0,
+  "label": "February 1953",
+  "kind": "was",
+  "where": "Treasurer's House",
+  "link": "treasurer",
+  "text": "Harry Martindale was up a ladder in the cellar when the Romans came through the wall."
+ },
+ {
+  "month": 3,
+  "day": 20,
+  "label": "About 20 March",
+  "kind": "sun",
+  "where": "Loughcrew",
+  "link": "loughcrew",
+  "text": "At sunrise on the equinox the light moves across the carved suns at the back of Cairn T."
+ },
+ {
+  "month": 3,
+  "day": 13,
+  "label": "13 March 1970",
+  "kind": "was",
+  "where": "Highgate Cemetery",
+  "link": "highgate",
+  "text": "It was a Friday. A crowd came over the wall with stakes to look for a vampire."
+ },
+ {
+  "month": 3,
+  "day": 14,
+  "label": "14 March 1987",
+  "kind": "was",
+  "where": "Chislehurst Caves",
+  "link": "chislehurst",
+  "text": "Fourteen ghost hunters sat up all night in the dark with their instruments."
+ },
+ {
+  "month": 4,
+  "day": 0,
+  "label": "Easter",
+  "kind": "back",
+  "where": "Rochester Castle",
+  "link": "rochester",
+  "text": "Lady Blanche walks the battlements on the anniversary of the siege of 1264, with the arrow still in her."
+ },
+ {
+  "month": 4,
+  "day": 0,
+  "label": "Easter",
+  "kind": "back",
+  "where": "Prestbury",
+  "link": "h:Prestbury, Gloucestershire",
+  "text": "The Black Abbot walks out of the church. He comes at All Souls and Christmas as well."
+ },
+ {
+  "month": 4,
+  "day": 0,
+  "label": "Easter 1976",
+  "kind": "was",
+  "where": "Mawnan Old Church",
+  "link": "mawnan",
+  "text": "Two sisters on holiday saw a big man with feathers hanging in the air over the tower."
+ },
+ {
+  "month": 5,
+  "day": 1,
+  "label": "1 May",
+  "kind": "back",
+  "where": "O'Donoghue of the Lake",
+  "link": "odonoghue",
+  "text": "At sunrise he comes up out of the lake at Killarney on a white horse. Some say he does it every May morning, and some say every seventh."
+ },
+ {
+  "month": 5,
+  "day": 1,
+  "label": "1 May",
+  "kind": "sun",
+  "where": "Coldrum Long Barrow",
+  "link": "coldrum",
+  "text": "Morris men dance on the mound at dawn to sing the sun up."
+ },
+ {
+  "month": 5,
+  "day": 19,
+  "label": "19 May",
+  "kind": "back",
+  "where": "Blickling Hall",
+  "link": "blickling",
+  "text": "Anne Boleyn comes up the drive in a coach on the night of the day she was beheaded."
+ },
+ {
+  "month": 5,
+  "day": 23,
+  "label": "23 May 1964",
+  "kind": "was",
+  "where": "Burgh Marsh",
+  "link": "solway",
+  "text": "Jim Templeton took a photograph of his daughter on the marsh. When it was printed there was somebody standing behind her."
+ },
+ {
+  "month": 5,
+  "day": 27,
+  "label": "27 May 1913",
+  "kind": "was",
+  "where": "Montrose Airfield",
+  "link": "montrose",
+  "text": "Lieutenant Desmond Arthur's biplane broke up in the air. He came back to complain about the inquiry."
+ },
+ {
+  "month": 5,
+  "day": 0,
+  "label": "Early May",
+  "kind": "sun",
+  "where": "St Michael's Mount",
+  "link": "stmichael",
+  "text": "The sun comes up along the St Michael's Line, through Brent Tor, Glastonbury Tor and Avebury."
+ },
+ {
+  "month": 5,
+  "day": 0,
+  "label": "From May",
+  "kind": "sun",
+  "where": "Crop circle country",
+  "link": "altonbarnes",
+  "text": "The barley and wheat are tall enough to hold a shape. Most of the circles come between now and the end of August."
+ },
+ {
+  "month": 6,
+  "day": 21,
+  "label": "About 21 June",
+  "kind": "back",
+  "where": "West Kennet Long Barrow",
+  "link": "westkennet",
+  "text": "At sunrise on the longest day a figure in white walks into the barrow with a white hound beside him."
+ },
+ {
+  "month": 6,
+  "day": 21,
+  "label": "About 21 June",
+  "kind": "back",
+  "where": "Calanais",
+  "link": "callanish",
+  "text": "The Shining One walks down the avenue at sunrise, and a cuckoo calls to say it is coming."
+ },
+ {
+  "month": 6,
+  "day": 23,
+  "label": "Midsummer's evening 1745",
+  "kind": "was",
+  "where": "Souther Fell",
+  "link": "soutra",
+  "text": "An army marched along the top of the fell. In the morning there was not one footprint."
+ },
+ {
+  "month": 6,
+  "day": 11,
+  "label": "11 June 1980",
+  "kind": "was",
+  "where": "Todmorden",
+  "link": "todmorden",
+  "text": "Zigmund Adamski was found lying on top of a coal heap in the station yard."
+ },
+ {
+  "month": 6,
+  "day": 19,
+  "label": "19 June 1966",
+  "kind": "was",
+  "where": "The Queen's House",
+  "link": "queens",
+  "text": "Ralph Hardy photographed an empty staircase at Greenwich, and somebody was on it."
+ },
+ {
+  "month": 7,
+  "day": 13,
+  "label": "13 July 1974",
+  "kind": "was",
+  "where": "Blue Bell Hill",
+  "link": "bluebell",
+  "text": "Maurice Goodenough ran into Rochester police station and said he had knocked down a girl. There was nobody there."
+ },
+ {
+  "month": 7,
+  "day": 0,
+  "label": "July 1990",
+  "kind": "was",
+  "where": "Alton Barnes",
+  "link": "altonbarnes",
+  "text": "A chain of circles, rings and claws appeared in the East Field one morning, longer than a football pitch."
+ },
+ {
+  "month": 7,
+  "day": 0,
+  "label": "July 1990",
+  "kind": "was",
+  "where": "Eynhallow",
+  "link": "eynhallow",
+  "text": "Two people counted onto the island for a day trip were not on the boat when it came back."
+ },
+ {
+  "month": 7,
+  "day": 31,
+  "label": "End of July",
+  "kind": "sun",
+  "where": "St Brigid's Well",
+  "link": "brigidwell",
+  "text": "The old harvest festival, Lughnasa. People used to come from the Aran Islands by boat and stay up all night."
+ },
+ {
+  "month": 8,
+  "day": 4,
+  "label": "4 August 1577",
+  "kind": "was",
+  "where": "Blythburgh and Bungay",
+  "link": "blythburgh",
+  "text": "Black Shuck came through two churches in one storm."
+ },
+ {
+  "month": 8,
+  "day": 21,
+  "label": "21 August 1879",
+  "kind": "was",
+  "where": "Knock",
+  "link": "knock",
+  "text": "Three figures stood in the rain at the end of the church, and the people who came to look saw them too."
+ },
+ {
+  "month": 8,
+  "day": 0,
+  "label": "August 1977",
+  "kind": "was",
+  "where": "The Enfield poltergeist",
+  "link": "enfield",
+  "text": "Peggy Hodgson called the police because the furniture was moving."
+ },
+ {
+  "month": 8,
+  "day": 0,
+  "label": "August 1969",
+  "kind": "was",
+  "where": "Loch Morar",
+  "link": "morar",
+  "text": "Something hit two men's boat on the way home down the loch."
+ },
+ {
+  "month": 8,
+  "day": 0,
+  "label": "August 2001",
+  "kind": "was",
+  "where": "Milk Hill",
+  "link": "altonbarnes",
+  "text": "After a night of rain there was a spiral of 409 circles on the slope."
+ },
+ {
+  "month": 9,
+  "day": 13,
+  "label": "13 September",
+  "kind": "back",
+  "where": "Newark Castle",
+  "link": "h:Newark Castle, Selkirkshire",
+  "text": "The women and children killed after the battle of Philiphaugh in 1645 are heard crying."
+ },
+ {
+  "month": 9,
+  "day": 0,
+  "label": "All month",
+  "kind": "back",
+  "where": "The Grenadier",
+  "link": "h:The Grenadier",
+  "text": "The young soldier who was flogged to death for cheating at cards is at his worst in September."
+ },
+ {
+  "month": 9,
+  "day": 22,
+  "label": "About 22 September",
+  "kind": "sun",
+  "where": "Loughcrew",
+  "link": "loughcrew",
+  "text": "The equinox sun comes back into Cairn T."
+ },
+ {
+  "month": 9,
+  "day": 0,
+  "label": "September 1987",
+  "kind": "was",
+  "where": "Stocksbridge Bypass",
+  "link": "stocksbridge",
+  "text": "Two security guards saw a hooded figure standing on the half-built bridge."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "31 October",
+  "kind": "back",
+  "where": "Oweynagat",
+  "link": "oweynagat",
+  "text": "At Samhain the cave opens, and red birds, pigs and three wild cats come out of it."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "31 October",
+  "kind": "back",
+  "where": "Hill of Tara",
+  "link": "tara",
+  "text": "A fire-breathing creature used to come out of the ground each Samhain and burn the hall down, until Fionn stayed awake for it."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "31 October",
+  "kind": "back",
+  "where": "Canewdon",
+  "link": "canewdon",
+  "text": "Seven times round the church the wrong way and you will see a witch. The police close the village that night, so go on another one."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "Halloween 1590",
+  "kind": "was",
+  "where": "The Auld Kirk, North Berwick",
+  "link": "northberwick",
+  "text": "Two hundred witches met the Devil in the church by the harbour. Some of them came by sieve."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "31 October",
+  "kind": "sun",
+  "where": "Pendle Hill",
+  "link": "pendle",
+  "text": "People climb the hill in crowds."
+ },
+ {
+  "month": 10,
+  "day": 0,
+  "label": "All month",
+  "kind": "back",
+  "where": "Burford Priory",
+  "link": "h:Burford Priory",
+  "text": "A gamekeeper with an old flintlock comes out by the vegetable garden."
+ },
+ {
+  "month": 10,
+  "day": 0,
+  "label": "October 1817",
+  "kind": "was",
+  "where": "Tower of London",
+  "link": "tower",
+  "text": "The Keeper of the Crown Jewels was at supper when a tube of pale moving fluid appeared above the table."
+ },
+ {
+  "month": 10,
+  "day": 0,
+  "label": "October 2003",
+  "kind": "was",
+  "where": "Hampton Court",
+  "link": "hampton",
+  "text": "A fire door burst open on three days running, and the camera caught somebody in a robe closing it."
+ },
+ {
+  "month": 11,
+  "day": 2,
+  "label": "2 November",
+  "kind": "back",
+  "where": "Prestbury",
+  "link": "h:Prestbury, Gloucestershire",
+  "text": "All Souls' Day, when the Black Abbot walks out of the church."
+ },
+ {
+  "month": 11,
+  "day": 9,
+  "label": "9 November 1979",
+  "kind": "was",
+  "where": "Dechmont Law",
+  "link": "dechmont",
+  "text": "Bob Taylor met something in a clearing at ten in the morning, and the police opened a file."
+ },
+ {
+  "month": 11,
+  "day": 0,
+  "label": "Early November",
+  "kind": "sun",
+  "where": "Hill of Tara",
+  "link": "tara",
+  "text": "The Samhain sunrise reaches down the passage of the Mound of the Hostages."
+ },
+ {
+  "month": 11,
+  "day": 0,
+  "label": "November 1992",
+  "kind": "was",
+  "where": "Blue Bell Hill",
+  "link": "bluebell",
+  "text": "Drivers began hitting the girl again."
+ },
+ {
+  "month": 11,
+  "day": 0,
+  "label": "November 1980",
+  "kind": "was",
+  "where": "Todmorden",
+  "link": "todmorden",
+  "text": "A policeman looking for lost cows met something slewed across Burnley Road."
+ },
+ {
+  "month": 12,
+  "day": 21,
+  "label": "About 21 December",
+  "kind": "sun",
+  "where": "Newgrange",
+  "link": "newgrange",
+  "text": "The rising sun comes in over the door and lights the chamber for seventeen minutes."
+ },
+ {
+  "month": 12,
+  "day": 21,
+  "label": "About 21 December",
+  "kind": "sun",
+  "where": "Maeshowe",
+  "link": "brodgar",
+  "text": "The setting sun shines down the passage to the back wall."
+ },
+ {
+  "month": 12,
+  "day": 21,
+  "label": "About 21 December",
+  "kind": "sun",
+  "where": "Slieve Gullion",
+  "link": "gullion",
+  "text": "The midwinter sun goes down in line with the entrance to the cairn at the top."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve",
+  "kind": "back",
+  "where": "Hever Castle",
+  "link": "hever",
+  "text": "Anne Boleyn crosses the bridge over the Eden, going home."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve",
+  "kind": "back",
+  "where": "Rochester Castle",
+  "link": "rochester",
+  "text": "Charles Dickens comes back to the moat, near the graveyard where he once hoped to be buried."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve",
+  "kind": "back",
+  "where": "Bradley Woods",
+  "link": "bradley",
+  "text": "Call out three times that you have stolen her baby, and the Black Lady will come for it."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve 1969",
+  "kind": "was",
+  "where": "Highgate Cemetery",
+  "link": "highgate",
+  "text": "David Farrant was passing the gates when he saw a tall grey figure inside."
+ },
+ {
+  "month": 12,
+  "day": 25,
+  "label": "Christmas",
+  "kind": "back",
+  "where": "Prestbury",
+  "link": "h:Prestbury, Gloucestershire",
+  "text": "The Black Abbot walks out of the church."
+ },
+ {
+  "month": 12,
+  "day": 25,
+  "label": "Christmas 1642",
+  "kind": "was",
+  "where": "Edge Hill",
+  "link": "edgehill",
+  "text": "Shepherds saw the battle fought again in the night sky above the field."
+ },
+ {
+  "month": 12,
+  "day": 25,
+  "label": "Christmas morning 1964",
+  "kind": "was",
+  "where": "Warminster",
+  "link": "warminster",
+  "text": "People woke to a sound like chains being dragged over their roofs."
+ },
+ {
+  "month": 12,
+  "day": 25,
+  "label": "Christmas Day 1763",
+  "kind": "was",
+  "where": "Leith Hall",
+  "link": "h:Leith Hall",
+  "text": "John Leith was shot in the head. He was seen by a guest's bed two hundred years later."
+ },
+ {
+  "month": 12,
+  "day": 26,
+  "label": "After Christmas 1980",
+  "kind": "was",
+  "where": "Rendlesham Forest",
+  "link": "rendlesham",
+  "text": "American airmen went into the pines after strange lights, and some of them went back two nights later."
+ },
+ {
+  "month": 12,
+  "day": 26,
+  "label": "Boxing Day 1900",
+  "kind": "was",
+  "where": "The Flannan Isles",
+  "link": "flannan",
+  "text": "The relief boat came out to the lighthouse and nobody came down to meet it."
+ },
+ {
+  "month": 12,
+  "day": 31,
+  "label": "New Year's Eve",
+  "kind": "back",
+  "where": "Knighton",
+  "link": "h:Knighton, Isle of Wight",
+  "text": "The old house was pulled down two hundred years ago. Tonight it comes back."
+ },
+ {
+  "month": 12,
+  "day": 31,
+  "label": "New Year's Eve",
+  "kind": "back",
+  "where": "Arthur's Stone",
+  "link": "arthurstone",
+  "text": "The stone gets up and goes down to the sea to drink."
+ }
+]

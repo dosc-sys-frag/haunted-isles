@@ -1,0 +1,42 @@
+{
+ "id": "bonnybridge",
+ "n": "Bonnybridge and the Falkirk Triangle",
+ "pl": "Falkirk",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1992 to now",
+ "lat": 56.0036,
+ "lon": -3.8857,
+ "tag": "A town that keeps looking up",
+ "text": [
+  "One night in January 1992 a man was driving home near Bonnybridge when he came round a bend and found a light hanging over the road in front of him, not very high up and making no sound. He told people about it, and it turned out that he had only been the first to say anything. Others had seen things too. Within a few months there were so many reports that Billy Buchanan, a local councillor, called a public meeting, and then began writing to the Prime Minister to ask for an inquiry. He went on writing, to one prime minister after another.",
+  "People here will still tell you what they saw if you ask. There are the lights that stop and start again, and shapes that go over the rooftops with a low hum, and the ones that drop down beside a car on a back road and keep pace with it for a mile or two before they go.",
+  "Taken together, the people of Bonnybridge and Falkirk have reported about three times as many strange lights as you would expect from towns of their size. The flight paths into Edinburgh and Glasgow airports pass not far away. The hills to the south are dark, and there's a lot of sky."
+ ],
+ "visit": "An ordinary town. The hills to the south give the widest sky.",
+ "grade": {
+  "last": "No single date",
+  "by": "Hundreds of people, over years",
+  "temper": 4,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Bonnybridge"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "bonnybridge",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "John Lord",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Broomhill_Inn%2C_Bonnybridge_-_geograph.org.uk_-_986712.jpg"
+  }
+ },
+ "ex": null
+}

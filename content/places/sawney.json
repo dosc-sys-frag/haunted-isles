@@ -1,0 +1,44 @@
+{
+ "id": "sawney",
+ "n": "Sawney Bean's cave",
+ "pl": "Bennane Head, near Ballantrae, South Ayrshire",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1400s or 1500s",
+ "lat": 55.1378,
+ "lon": -4.9964,
+ "tag": "The family in the cave ate whoever came by",
+ "text": [
+  "Sawney Bean didn't care for work, and neither did the woman he ran away with. They found a cave on this shore that goes back a mile into the rock. The tide comes over the mouth of it twice a day, so nobody ever thought to look inside. They lived there for twenty-five years, and in all that time they never bought anything to eat.",
+  "They had fourteen children, and then there were thirty-two grandchildren, and none of those people had ever lived in any other way. They went out at night on to the road and waited for somebody to come by. They only attacked people who were alone, or in twos and threes, and they never let one of them get away. What they couldn't eat fresh they pickled. Now and then an arm or a leg would be washed up along the coast, and innkeepers were hanged for it, because they'd been the last to see the man alive.",
+  "One night they jumped out on a couple who were riding home from a fair on one horse. They dragged the woman down. The man had a sword, and he was still fighting when twenty other people came round the bend from the same fair. It was the first time that anybody had ever got away to tell.",
+  "The King came himself, with four hundred men and bloodhounds, and it was the dogs that found the cave.",
+  "The story turns up in cheap booklets in the eighteenth century, and nobody has found a word about it from the time when it was meant to have happened. Some people think it was put about to make the Scots look like savages. There's an older one from the 1300s, about a butcher called Christie Cleek who ate people in a famine, that is very like it."
+ ],
+ "visit": "See the headland from the old coast road. The way down to the cave is steep, loose and cut off by the tide, so leave it alone.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Travellers, once",
+  "temper": 5,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Sawney_Bean"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "sawney",
+  "w": 500,
+  "h": 352,
+  "c": {
+   "a": "Mary and Angus Hogg",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Towards_Bennane_Head_-_geograph.org.uk_-_475753.jpg"
+  }
+ },
+ "ex": null
+}

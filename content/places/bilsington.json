@@ -1,0 +1,46 @@
+{
+ "id": "bilsington",
+ "n": "Bilsington Priory",
+ "pl": "Romney Marsh edge, near Ashford, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1253 to now",
+ "lat": 51.0817,
+ "lon": 0.9225,
+ "tag": "Monks marching up the kitchen stairs",
+ "text": [
+  "The priory at Bilsington stands on the last piece of rising ground before the marsh. It was built for the monks in 1253. When you've turned off the lane, there is nothing past it but flat fields and ditches, all the way to the sea, and the light goes early there in winter.",
+  "The monks have been gone for nearly five hundred years, but they've kept their habits. People who lived and worked in the house have heard them, and some of them have seen them, not one or two but a whole column, walking in file through the kitchens and up the stairs with their heads down. They pay no attention to anybody. You stand back against the wall and let them go past.",
+  "There is one who isn't with the others. He did something so bad that they bricked him up alive, and nobody now can tell you what it was. He's still in there. He knocks from the inside of the wall, and then he waits for a bit, and then he knocks again."
+ ],
+ "visit": "Used for weddings and events. The footpaths across the fields give a good view of it.",
+ "grade": {
+  "last": "No single date",
+  "by": "People who worked in the house",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Kent Archaeological Society on Kent hauntings",
+   "https://kentarchaeology.org.uk/notes/tag/Hauntings"
+  ],
+  [
+   "Kent Online on Kent hauntings",
+   "https://www.kentonline.co.uk/kent/news/the-most-haunted-places-in-kent-to-brave-this-halloween-256540/"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "bilsington",
+  "w": 500,
+  "h": 664,
+  "c": {
+   "a": "Mat Elliott",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Augustinian_Priory%2C_Bilsington%2C_Kent_-_geograph.org.uk_-_12909.jpg"
+  }
+ },
+ "ex": null
+}

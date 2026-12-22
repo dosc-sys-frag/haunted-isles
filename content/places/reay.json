@@ -1,0 +1,48 @@
+{
+ "id": "reay",
+ "n": "The mermaid of Sandside Bay",
+ "pl": "Reay, Caithness",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1797 and 1809",
+ "lat": 58.564,
+ "lon": -3.789,
+ "tag": "The schoolmaster watched her comb her hair",
+ "text": [
+  "William Munro was the schoolmaster at Reay, and he used to walk by the shore. One warm day in about 1797 there was a woman sitting on a rock a little way out in the water, with nothing on, combing her hair. He might have thought that she was somebody bathing, but he knew that rock, and nobody could have swum to it and lived.",
+  "He stood and looked at her for three or four minutes, and he noticed everything he could, as a schoolmaster would. The hair was light brown and it was long and thick. She had a plump face, with red in the cheeks, and blue eyes. She was handling her hair as if she was rather proud of it. Then she dropped off the rock into the sea, and she didn't come up again.",
+  "He told people, and they were polite about it.",
+  "In January 1809 the minister's daughter, Elizabeth Mackay, was on the same beach with her cousin, and there were three other people with them. There was a face in the waves. They watched it for an hour. It went under when a wave broke, and came up again, and every time it did that it put its hair back out of its eyes with a white hand. She wrote about it in a letter to a lady she knew, and somebody gave it to the newspapers without asking her. That summer everyone in Britain was talking about the mermaid.",
+  "Munro sat down then and wrote out his own account, though it was twelve years late, and he put his name to it. He said that he was doing it so that people would believe her."
+ ],
+ "visit": "Free. A wide beach with a small harbour. Tiny radioactive particles from the old Dounreay plant are sometimes found on it, and there are signs about this.",
+ "grade": {
+  "last": "January 1809",
+  "by": "Five people, for an hour",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Simon Young, The Reay Mermaids",
+   "https://www.shimajournal.org/issues/v12n2/e.-Young-Shima-v12n2.pdf"
+  ],
+  [
+   "Strange History, Munro's letter",
+   "https://strangehistory.net/2011/10/23/more-caithness-mermaids"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "reay",
+  "w": 900,
+  "h": 603,
+  "c": {
+   "a": "Dorcas Sinclair",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Reay_Village_-_geograph.org.uk_-_10300.jpg"
+  }
+ },
+ "ex": null
+}

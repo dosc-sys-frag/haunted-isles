@@ -1,0 +1,51 @@
+{
+ "id": "dunluce",
+ "n": "Dunluce Castle",
+ "pl": "near Bushmills, County Antrim",
+ "nat": "N. Ireland",
+ "k": "haunt",
+ "era": "1500s to now",
+ "lat": 55.2114,
+ "lon": -6.5792,
+ "tag": "Maeve, still wailing on stormy nights",
+ "text": [
+  "Lord MacQuillan had only one daughter, and he meant her to marry a man of his own choosing. Maeve couldn't stand him. Her father locked her up in the north-east tower until she should change her mind, and she spent the time in sweeping the floor and sewing, and what she sewed was her shroud.",
+  "He let somebody know. Or else he was sorry for her, and it was the old man himself who left a door unlocked. One wild night the man that she did love, Reginald O'Cahan, climbed up and got her out, and they went down together through the cave that goes right under the castle to the sea. They had a small boat waiting. They pushed off for Portrush, in the dark, with the wind getting up all the time. Her father stood at the window and saw the boat go over.",
+  "They found him, but Maeve's body never came ashore. She's up in the tower. The floor is always clean there, however many people have been through, and when the wind rises you can hear her crying.",
+  "It's a terrible place for a castle. The rock drops straight into the sea on three sides, and on another stormy night, in 1639, part of the kitchen is said to have gone over the edge with the servants in it, while the family was sitting waiting for dinner. There was a kitchen boy who was left sitting in the one corner that didn't fall. The lady of the house wouldn't live here after that."
+ ],
+ "visit": "Department for Communities, ticketed. There is a good free view from the lay-by at Magheracross.",
+ "grade": {
+  "last": "No single date",
+  "by": "Visitors, when the wind gets up",
+  "temper": 2,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Department for Communities",
+   "https://www.communities-ni.gov.uk/heritage-sites/dunluce-castle"
+  ],
+  [
+   "Emerald Isle on the haunting",
+   "https://emeraldisle.ie/the-haunting-of-dunluce"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Dunluce_Castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "dunluce",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Unknown",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Dunluce3.JPG"
+  }
+ },
+ "ex": null
+}

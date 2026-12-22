@@ -1,0 +1,43 @@
+{
+ "id": "chanonry",
+ "n": "Chanonry Point",
+ "pl": "Fortrose, Black Isle",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1600s",
+ "lat": 57.574,
+ "lon": -4.093,
+ "tag": "Burned for what he saw in a stone",
+ "text": [
+  "Kenneth Mackenzie worked with his hands on the Seaforth estate, and he had the sight. He had a small stone with a hole in it, and when he put it to his eye he could see things a long way off, and things that hadn't happened yet. He said that ships would one day sail round the back of Tomnahurich hill, and that long strings of carriages without horses would run between Dingwall and Inverness. They called him the Brahan Seer.",
+  "The Earl of Seaforth had gone to Paris and was a long time coming home, and Lady Seaforth sent for Kenneth to ask how her husband was. He looked, and he laughed, and he told her that the Earl was very well. She could see that there was something else. He begged her not to make him say it. She insisted, in front of everybody, and at last he told her that her husband was on his knees to a lady who was a great deal more beautiful than she was.",
+  "She had him tried for a witch and brought out here to the point, where they put him head first into a barrel of burning tar. Before he died he looked through the stone once more. He said that the last of the Seaforths would be deaf and dumb and would see all his sons die before him. Then he threw the stone into the water.",
+  "His prophecies were passed on by word of mouth and collected long after his time. There's a memorial to him at the end of the point, where people stand to watch the dolphins."
+ ],
+ "visit": "Free. This is also one of the best places in Britain to see dolphins from the shore, on a rising tide.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Lady Seaforth, and her guests",
+  "temper": 5,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Brahan_Seer"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "chanonry",
+  "w": 900,
+  "h": 598,
+  "c": {
+   "a": "Shirehorse at English Wikipedia",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Chanonry_Point2006-11.jpg"
+  }
+ },
+ "ex": null
+}

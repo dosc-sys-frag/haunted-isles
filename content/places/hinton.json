@@ -1,0 +1,42 @@
+{
+ "id": "hinton",
+ "n": "Hinton Ampner",
+ "pl": "near Alresford, Hampshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1765 to 1771",
+ "lat": 51.0451,
+ "lon": -1.1491,
+ "tag": "An admiral sat up all night with a pistol",
+ "text": [
+  "Mary Ricketts took the old manor at Hinton Ampner in 1765, and lived in it with her children and servants while her husband was away in Jamaica. The doors slammed at night when they were known to be locked. A silk dress went rustling past her bed. After a time there were voices as well, a woman's and two men's, talking in rooms that turned out to be empty when somebody plucked up the courage to open the door. She never could make out the words. One lot of servants after another gave notice and went.",
+  "At last she told her brother, who was a captain in the Navy and would one day be Admiral Earl St Vincent, and not a man who frightened easily. He and his friend Captain Luttrell sat up all night with their pistols and heard it for themselves. Then for a week he slept in the daytime and kept watch through the dark, armed, going from room to room after the sounds. At the end of the week he told his sister that the house was no place for her to live, and that she should leave it.",
+  "She did. Nobody would stay there long after her, and in 1793 the house was pulled down. Mrs Ricketts had already written the whole thing out, plainly and without any decoration, in 1772, so that her children would know what had happened."
+ ],
+ "visit": "National Trust house and garden. The present house stands a little way from where the old one was.",
+ "grade": {
+  "last": "Before 1772",
+  "by": "A mother, her servants and an armed brother",
+  "temper": 4,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Hinton_Ampner"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "hinton",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Rwendland",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hinton_Ampner_House%2C_from_lawn.jpg"
+  }
+ },
+ "ex": null
+}

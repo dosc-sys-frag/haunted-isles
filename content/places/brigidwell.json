@@ -1,0 +1,43 @@
+{
+ "id": "brigidwell",
+ "n": "St Brigid's Well",
+ "pl": "Liscannor, County Clare",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "Ancient to now",
+ "lat": 52.9521,
+ "lon": -9.4224,
+ "tag": "A passage full of rosaries, with water at the end",
+ "text": [
+  "You go in through a low stone passage, and you can hear the water before you see it. The walls on both sides are covered. There are rosaries hanging there, and photographs of babies and soldiers and people on their wedding day. There are hospital bracelets and letters and baby shoes, and dozens of little statues with the damp getting into them. Every one of those things was brought here by somebody who was asking for something.",
+  "At the far end it runs down out of the rock into a basin. People go round the well, saying their prayers, and climb the steps to the cross and kiss it, and then they come down again and drink. If you should happen to see an eel in the water, your prayer has been heard.",
+  "The first of February is St Brigid's own day, the beginning of spring, and there are people here then in all weathers. It used to be busier still at the end of July. They'd come over from the Aran Islands in boats, and walk up from the shore barefoot, and the women would sing at the well all night, and in the morning everyone went down to Lahinch for the races and the dancing.",
+  "That's the old harvest festival, Lughnasa, and it's older than the saint. The water was there first."
+ ],
+ "visit": "Free, always open, beside the road between Liscannor and the Cliffs of Moher. People come here to pray.",
+ "grade": {
+  "last": "Never",
+  "by": "People with something to ask for",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Liscannor"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "brigidwell",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "Liscannorman",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Entrance_to_St_Brigids_Well.JPG"
+  }
+ },
+ "ex": null
+}

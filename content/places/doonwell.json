@@ -1,0 +1,39 @@
+{
+ "id": "doonwell",
+ "n": "Doon Well",
+ "pl": "near Kilmacrennan, County Donegal",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "1700s to now",
+ "lat": 55.0248,
+ "lon": -7.8225,
+ "tag": "They left their crutches behind and walked home",
+ "text": [
+  "Lector O'Friel had the cure. People came to him from all over Donegal, and he made them better, and as he got old they began to be afraid. They asked him what they'd do without him. He told them that he would see to it.",
+  "He walked across the bog to Doon, a long way, without having eaten anything, and he said his prayers beside a spring there and walked back. He did it again the next day, and day after day, until he was satisfied. He'd blessed the water, so that it would go on doing his work after he was gone.",
+  "And it did. The lame came to Doon Well on their crutches, and left them there and walked home. The blind went away without their sticks. In the old photographs the crutches are standing round the well like a fence.",
+  "Children in the schools round about wrote all this down in the 1930s, from their grandparents. One of them said that its proper name was the Well of the World. You're supposed to take off your shoes before you go up to it, even in the winter. There are two small trees beside it, so thick with rags and ribbons and beads that you can hardly see the leaves.",
+  "On the rock above, the O'Donnells were made chiefs of Donegal, one after another, for hundreds of years, standing where they could see the whole of their country."
+ ],
+ "visit": "Free, always open, with a car park.",
+ "grade": {
+  "last": "Never",
+  "by": "People who came on crutches",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Pilgrimage in Medieval Ireland on Doon Well",
+   "https://pilgrimagemedievalireland.com/2022/02/14/doon-holy-well-through-the-ages/"
+  ],
+  [
+   "The Schools' Collection, Dúchas",
+   "https://duchas.ie/en/cbes/4428403/4404860/4514839"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

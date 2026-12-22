@@ -1,0 +1,42 @@
+{
+ "id": "herne",
+ "n": "Windsor Great Park",
+ "pl": "Windsor, Berkshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1597 to now",
+ "lat": 51.444444444,
+ "lon": -0.604166666,
+ "tag": "Herne, with the antlers on his head",
+ "text": [
+  "Herne was a keeper in Windsor Forest, and the best huntsman that the King had. In one story he saved the King's life by throwing himself in front of a wounded stag. He was dying of it when a stranger stepped out of the trees and said that he could cure him. He tied the stag's antlers to Herne's head. Herne got better, but the price was all of his skill. He could no longer find a deer or follow a track, and the other keepers saw to it that he lost his place. They found him hanging from an oak.",
+  "That's the tree he walks round. He's there all through the winter, at midnight, with great ragged horns on his head and shaking a chain. Trees wither when he touches them, and the cows give blood instead of milk. Now and then he has a pack of hounds with him, and you hear a horn a long way off in the park. He's been seen when the king is going to die, and when there's going to be a war.",
+  "Shakespeare put him in The Merry Wives of Windsor in about 1597, and spoke of him as somebody that everybody knew. Nobody has found him written down before that. The tree that was shown to visitors as Herne's Oak came down in 1796, or else in 1863, depending on which one you believe in."
+ ],
+ "visit": "The park is free, and open from dawn to dusk. The oak stood in the Home Park, which is private.",
+ "grade": {
+  "last": "No single date",
+  "by": "Keepers and riders in the park",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Herne_the_Hunter"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "herne",
+  "w": 600,
+  "h": 900,
+  "c": {
+   "a": "Smithr32",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Windsor_Great_Park.jpg"
+  }
+ },
+ "ex": null
+}

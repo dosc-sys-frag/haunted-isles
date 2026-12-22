@@ -1,0 +1,169 @@
+"""Writes the pages that are generated: patterns, about, places, trails, calendar, sightings, gradings. Run by build.py."""
+import re,os
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import json,math
+_c=json.load(open('data/crops.json')); _N=[(x[0],x[1],d[0]) for x in _c['c'] for d in x[5]]; CROPS=len(_N)
+CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CROPY=[int(d[-4:]) for _,_,d in _N]
+TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
+ICON=re.search(r'<link rel="icon"[^>]+>',open('index.html').read()).group(0)
+def page(name,key,title,desc,body,scripts=('js/read.js',)):
+    for a,v in (('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
+    open(name,'w').write('''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>'''+title+''' | The Haunted Isles</title>
+<meta name="description" content="'''+desc+'''">
+<meta name="theme-color" content="#0d100f">
+'''+ICON+'''
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="css/base.css" rel="stylesheet">
+<link href="css/read.css" rel="stylesheet">
+</head>
+<body class="page" data-page="'''+key+'''">
+<main>
+'''+body+'''
+</main>
+<script src="js/nav.js"></script>
+'''+''.join('<script src="%s"></script>\n'%x for x in scripts)+'''</body>
+</html>
+''')
+def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
+def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap"><div class="eyebrow">{eye}</div><h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
+
+see='''
+<div class="sect" style="margin-top:10px"><h3>While it is happening</h3>
+<ol class="steps">
+<li><b>Look at your watch.</b> Say the time out loud if someone is with you.</li>
+<li><b>Look for something to measure it by.</b> A doorway, a tree or a fence post beside it will tell you afterwards how tall it was and how far away.</li>
+<li><b>Take a picture, then put the phone down.</b> Pictures in the dark come out badly, and you will remember more by watching.</li>
+<li><b>Notice the ordinary things.</b> Whether the dog heard it, whether the lights dipped, how cold it was, which way the wind blew.</li>
+</ol></div>
+<div class="sect"><h3>As soon as it is over</h3>
+<p class="lede">Write it down before you talk about it. Two people who compare notes in the car end up with one story between them. If each of you writes your own first, there are two. The Wesleys did that at Epworth in 1717, and people are still reading their letters.</p>
+<form class="notes" id="notes" autocomplete="off">
+<label for="n-where">Where were you?<input id="n-where" type="text" placeholder="Upstairs landing, facing the window"></label>
+<label for="n-when">What was the date and time?<input id="n-when" type="text" placeholder="Tuesday 22 December, about 4.10pm"></label>
+<label for="n-who">Who else was there, and what did they notice?<textarea id="n-who" rows="2"></textarea></label>
+<label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
+<label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
+<label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
+<div class="acts2"><button type="submit" class="btn go">Copy my account</button><button type="button" class="btn" id="n-share">Send it to someone</button></div>
+<p class="note" id="n-msg" aria-live="polite">Nothing you type here is sent or saved.</p>
+</form></div>
+<div class="sect"><h3>What people say it is</h3>
+<ul class="causes">
+<li><b>The visitor in the bedroom.</b> You wake and can't move. There is a weight on your chest and someone is in the room. Doctors call it sleep paralysis. In Newfoundland it is the Old Hag, and the mare in nightmare was a spirit that sat on sleepers. The medical name describes what the body is doing. People who have been through it still disagree about who was in the room.</li>
+<li><b>The grey figure at the edge of your eye.</b> In 1998 an engineer called Vic Tandy wrote about a ghost in a laboratory where he used to work. He had felt watched, broken into a sweat and seen something grey beside him. He traced it to a new extractor fan that was humming too low to hear. He later measured the same hum in a cellar in Coventry where visitors had been seeing a face.</li>
+<li><b>The recording in the walls.</b> Some ghosts do the same thing every time and never notice you. In the 1960s and 1970s writers began to suggest that stone takes in what happens near it and plays it back. No one has found how that could work. It fits the Roman soldiers at York very well.</li>
+<li><b>The one who throws things.</b> Poltergeists tend to turn up in a house with a troubled child in it. Some investigators say the child is doing it. Others say the child is doing it without touching anything.</li>
+<li><b>The dead.</b> This is the oldest answer and still the commonest one people give. Someone has something left to do, or doesn't know they have died, or has come to say goodbye.</li>
+<li><b>Something that was never human.</b> Black dogs, hounds in the sky, the hag, the little people in red caps. These belong to places, and they were here before the houses were.</li>
+</ul></div>
+<div class="sect"><h3>Who to tell</h3>
+<ul class="srcs">
+<li><b><a href="https://www.spr.ac.uk/">The Society for Psychical Research</a></b> Collecting and looking into accounts since 1882.</li>
+<li><b><a href="https://www.assap.ac.uk/">ASSAP</a></b> The Association for the Scientific Study of Anomalous Phenomena. It trains investigators and will talk to people who are worried by what is happening at home.</li>
+<li><b>Your local archive or history society</b> They may know who lived in the house, and whether anyone has seen it before you.</li>
+<li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
+</ul></div>'''
+page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('if you see something','Seen a ghost?','Most of the stories on the map have come down to us because somebody wrote down what they saw while it was fresh. Here is how to do that, what other people have thought it was, and who will listen.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')))
+
+
+pat='''<div class="finds">
+<div class="find wide"><div class="eyebrow">witches and ghosts</div><h3>Scotland's haunted castles stand in witch country</h3>
+<p>Between 1563 and 1736 more than 3,000 people in Scotland were accused of witchcraft, and the Survey of Scottish Witchcraft knows where nearly all of them lived. Put them on the same map as the country's castles and the haunted ones stand out.</p>
+<div class="pair"><div><span class="bigfig">32</span><small>accused witches lived within 10 km of the typical haunted castle</small></div><div><span class="bigfig">6</span><small>lived within 10 km of the typical castle with no ghost</small></div></div>
+<p>The accusations came in waves, in 1597, 1629, 1649 and 1661. Whole parishes turned on their neighbours and then stopped. The bars show the number accused in each ten years.</p>
+<div class="bars" id="wdec"></div>
+<p class="src">816 castles, 37 of them listed as haunted. More people live near some castles than others, and the link still holds when that is allowed for. Haddington's count includes people recorded only by county.</p></div>
+<div class="find"><div class="eyebrow">second sightings</div><h3>One report brings another</h3>
+<p>When somebody reported a strange light to the Ministry of Defence, another report from the same town on the same day was fourteen times more likely than usual. Over the week that followed it was still two and a half times more likely. More than 25 kilometres away there was no rise at all.</p>
+<p class="src">Ministry of Defence files, 1997 to 2009, with people who rang twice counted once for the weekly figure.</p></div>
+<div class="find"><div class="eyebrow">the stones</div><h3>Lights around the circles</h3>
+<p>Towns within 10 km of a henge or a stone circle sent in about a quarter more reports of strange lights than towns like them elsewhere. Matlock, Hathersage, Flint, Pontesbury, Wells and Whitby all reported far more than their size would suggest, and all six are near old stones.</p>
+<p>Stone circles are on high, dark, open ground, and people go up to them at night. The same comparison around burial mounds in America showed no difference.</p>
+<p class="src">Ministry of Defence and NUFORC reports, 1997 to 2014. The true gap could be anywhere from 8 to 48 per cent.</p></div>
+<div class="find" id="leys"><div class="eyebrow">ley lines</div><h3>What Alfred Watkins saw on the map</h3>
+<p>On 30 June 1921 Alfred Watkins, who had made his living from beer and photography in Hereford, was looking at a map when he saw that the old places were in rows. Hillforts, mounds, standing stones and churches ran in straight lines from one hilltop to the next. He called the lines leys and thought they were the tracks of prehistoric traders. He went out on his bicycle and in his car to check, and took photographs.</p>
+<p>In the 1960s John Michell and others said that something flowed along them. Dowsers have followed the St Michael's Line from Cornwall to Norfolk and drawn two currents winding round it, one male and one female.</p>
+<p>In 2010 the mathematician Matt Parker drew lines just as straight through the sites of old Woolworths shops. There are so many ancient places in Britain that a ruler will find some in a row wherever it is put down. A few lines were certainly meant, such as the row of cairns at Kilmartin and the Dorset Cursus.</p>
+<p class="src"><a href="index.html">The map</a> has 29 lines on it. Tap any of them for the places along it.</p></div>
+<div class="find"><div class="eyebrow">crop circles</div><h3>Down in the night, between May and August</h3>
+<p>The first pattern in the corn may be the one in a pamphlet of 1678, when the Devil was said to have mown a Hertfordshire field in rings. The modern ones began in the 1970s. They come when the crop is tall enough to hold a shape, and many of them are within a short drive of Avebury and Silbury Hill.</p>
+<p>Of @CROPS@ reported in England between @CY0@ and @CY1@, @CROPNEAR@ were within 15 kilometres of the stones at Avebury. More than eight in ten came in June, July or August.</p>
+<p>In 1991 Doug Bower and Dave Chorley said they had been making them with a plank and a rope, and showed how. Teams now make them for advertisers. The ones that nobody has claimed still draw people from all over the world to stand in a field in Wiltshire at dawn.</p>
+<p class="src">Crop Circle Connector archive, as gathered by DigitalEuan. It is thin for the years from 1999 to 2009. <a href="index.html">The map</a> shows all of them when you zoom in.</p></div>
+<div class="find"><div class="eyebrow">where they live</div><h3>Four in five are in a castle, a big house or an inn</h3>
+<p>These are the kinds of place on Wikipedia's lists of haunted Britain and Ireland. Old buildings with staff have someone there at night to see things, and someone to pass it on.</p>
+<div class="bars" id="typebars"></div>
+<p class="src">193 places, December 2026.</p></div>
+<div class="find"><div class="eyebrow">the French files</div><h3>What the unexplained ones have in common</h3>
+<p>France has had an official office for things seen in the sky since 1977. It has explained nearly 2,300 cases, and 106 have beaten it. The ones it could not explain were much more often a solid shape than a light, and much more often left a mark on a person, a machine or the ground. They were closer, they made a sound more often, and more of them had been seen by two or more people.</p>
+<p class="src">Published files of GEIPAN, part of the French space agency.</p></div>
+<div class="find"><div class="eyebrow">999</div><h3>People do ring the police</h3>
+<p>Between 2019 and 2024 the police in Northern Ireland logged 81 calls that mentioned ghosts, 104 that mentioned demons and six that mentioned poltergeists. Where the notes have been published, many of the callers were ill or very frightened.</p>
+<p class="src">Freedom of Information disclosures.</p></div>
+</div>'''
+page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('when you put it all on one map','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
+
+about='''<header class="hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><div class="wrap">
+<h1>The Haunted <em>Isles</em></h1>
+<p>Ghosts, stone circles, ley lines and strange places across Britain and Ireland: what happened, who saw it and how to get there.</p>
+<p style="margin-top:20px"><a class="cta" href="index.html">Open the map</a></p></div><span class="cred" id="hero-cred">Photo: Wikimedia Commons</span></header>
+<section class="view"><div class="wrap">
+<div class="eyebrow">about</div><h2>Where it all comes from</h2>
+<ul class="srcs">
+<li><b>The stories</b> Published accounts, from chronicles and pamphlets to local newspapers. Each place has its own links.</li>
+<li><b>More hauntings</b> Places on Wikipedia's lists of reportedly haunted locations. The short lines retell the story usually told there.</li>
+<li><b>Ancient sites</b> Nearly 4,000 stone circles, standing stones, tombs, holy wells, hillforts and brochs, from Wikidata. Some positions are rough, and many sites are on private land.</li>
+<li><b>Accused witches</b> The Survey of Scottish Witchcraft at the University of Edinburgh, through Wikidata. England, Wales and Ireland have no single register like it.</li>
+<li><b>Ley lines</b> Lines published by Alfred Watkins, John Michell, Paul Devereux and others.</li>
+<li><b>Crop circles</b> @CROPS@ reports from the Crop Circle Connector archive, placed by grid reference where there was one and by village where there was not. The list was gathered by <a href="https://github.com/digitaleuan/gce_predictor">DigitalEuan</a> and is used under the MIT licence.</li>
+<li><b>Lights in the sky</b> Reports to the Ministry of Defence, the American centre NUFORC and the French office GEIPAN.</li>
+<li><b>The map</b> OpenFreeMap, drawn from OpenStreetMap.</li>
+</ul>
+<div class="sect"><h3>Before you go</h3>
+<p class="lede">Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div>
+<details style="margin-top:14px" open><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--wisp)">Picture credits</summary><ul id="credits" style="font-size:.82rem;color:var(--ash);columns:2 260px;padding-left:18px"></ul></details>
+</div></section>'''
+page('about.html','about','About','Where the stories, the pictures and the map come from.',about)
+
+def reel(i,h,p): return f'<div class="sect listhead"><h3>{h}</h3><p>{p}</p><ol class="reel" id="{i}"></ol></div>'
+places=reel('r-seen','They all saw it','Four sisters on a rectory lawn, and two policemen in a parked car.')+reel('r-dusk','Go at dusk','Nobody locks these up at night.')+reel('r-road','On the road','A girl in the headlights, and a pair of hands on the wheel.')+reel('r-water','By the water','A drowned captain, a ghost ship and a wife who went back into the lake.')+reel('r-sea','Seals, mermaids and the Finfolk','They come ashore, and sometimes they take somebody back with them.')+reel('r-wells','Wells and cures','Crutches on the wall and rags on the trees.')+reel('r-little','The little people','They live in the hills, and they like music.')+reel('r-beasts','Things with too many teeth','Big cats, dragons, a black dog and something with feathers.')+reel('r-sky','From the sky','Lights, landings and an army marching over a mountain.')+reel('r-sleep','Asleep under the hill','Knights, kings and one earl, waiting to be woken.')+reel('r-devil','The Devil was here','He plays cards, moves churches and brings soup.')+reel('r-witch','Called a witch','Some of these stories are legends, and some of these women were hanged or burned.')+'''
+<div class="sect" id="all"><h3>All of them</h3>
+<div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
+<div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button></div>
+<div class="r"><label class="vh" for="pn">Country</label><select id="pn"><option value="">Every country</option></select><label class="vh" for="ps">Sort</label><select id="ps"><option value="az">A to Z</option><option value="north">North to south</option></select></div></div>
+<p class="count" id="pcount" aria-live="polite"></p><ul class="cards" id="cards"></ul>
+<div id="hwrap"><h3 style="margin-top:34px">And more hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
+page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('where to go','Places','',places),('js/places.js',))
+page('trails.html','trails','Trails',NUM+' ghost-hunting days out: two in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('days out','Trails',NUM+' routes for a day or a weekend. Each one opens on the map with the stops in order, and Directions hands it to your phone.','<div class="tjump" id="tjump"></div><div id="trails"></div><p class="note">Distances are straight lines between stops, so allow more by road. Check opening times before you travel.</p>'),('js/trails.js',))
+CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
+import json as J,unicodedata,html
+g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}
+slug=lambda n: re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',n.lower())).strip('-')
+MN='January February March April May June July August September October November December'.split()
+KN=[('back','They come back'),('sun','Light, crowds and dawn'),('was','It happened then')]
+out=''
+for m,mn in enumerate(MN,1):
+    out+=f'<section class="month" id="{mn.lower()}" data-m="{m}"><h3>{mn}</h3>'
+    for k,kn in KN:
+        E=sorted((e for e in CAL if e[0]==m and e[3]==k),key=lambda e:e[1] or 99)
+        if not E: continue
+        out+=f'<h4>{kn}</h4><ul class="cal">'
+        for _,d,l,_,n,i,t in E:
+            if i.startswith('h:'): assert i[2:] in HN,i; u='h-'+slug(i[2:])
+            else: assert i in PI,i; u='p-'+i
+            out+=f'<li data-d="{d}"><a href="index.html#{u}"><span class="cd">{html.escape(l,False)}</span><b>{html.escape(n,False)}</b><span>{html.escape(t,False)}</span></a></li>'
+        out+='</ul>'
+    out+='</section>'
+jump='<div class="tjump" id="mjump">'+''.join(f'<a href="#{x.lower()}">{x[:3]}</a>' for x in MN)+'</div>'
+page('calendar.html','calendar','Calendar','The nights they come back: ghosts, lakes, stones and strange lights through the year in Britain and Ireland.',sec('through the year','What\'s stirring','Some of them keep to a date. These are the nights to be out, and the anniversaries of the things that only happened once.',jump+'<div id="months">'+out+'</div>')+more(('index.html','Open the map'),('trails.html','Plan a day out')),('js/calendar.js',))
+print('calendar',len(CAL))
+
+GN={0:'Private, leave it be',1:'Bring the children',2:'Bring a friend',3:'Be gone by dark',4:"Don't go alone",5:'Think again'}
+page('gradings.html','gradings','Gradings','Draft gradings.',sec('draft','Gradings','Tap a name to see it in place.','<div class="tjump" id="gj"></div><div id="gl"></div>'),('js/grades.js','js/gradings.js'))
+_s=open('gradings.html').read(); open('gradings.html','w').write(_s.replace('<meta name="theme-color"','<meta name="robots" content="noindex">\n<meta name="theme-color"',1))

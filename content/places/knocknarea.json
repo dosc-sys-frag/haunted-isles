@@ -1,0 +1,42 @@
+{
+ "id": "knocknarea",
+ "n": "Knocknarea",
+ "pl": "near Strandhill, County Sligo",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "3000 BC to now",
+ "lat": 54.25891,
+ "lon": -8.57463,
+ "tag": "Queen Maeve, standing up in her grave",
+ "text": [
+  "You can see it from half of Sligo, a great heap of stones on the top of a flat hill, as big as a church. Queen Maeve of Connacht is inside. She was a warrior queen who had more husbands than she had patience with. She once started a war because her husband had a bull that was better than any of hers. When she died they buried her as she'd told them to. She's standing up, in her armour, with her spear in her hand, and she's facing north, because that's where her enemies are, in Ulster, and she wants to see them coming.",
+  "There's a rule about it. When you go up you should bring a stone with you from the bottom and add it to the pile. That's for luck, or it's to help to keep her in. You must never, for any reason, take one away. People have done it, and have posted it back.",
+  "A cairn like this was probably built around 3000 BC, which is a long time before anybody was telling stories about Maeve. It has never been opened, so nobody knows who is in it. So many people climb up here now that the stones have begun to slip, and it's kinder these days to go round it and look."
+ ],
+ "visit": "Free. Forty minutes up from the car park at Strandhill. Please don't climb on the cairn itself.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Nobody. She has never been dug up",
+  "temper": 4,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Knocknarea"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "knocknarea",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Unknown",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Sligo.jpg"
+  }
+ },
+ "ex": null
+}

@@ -3,7 +3,8 @@
 Ghosts, stone circles, ley lines and strange places across Britain and Ireland. Live at https://dosc-sys-frag.github.io/haunted-isles/
 
 - `index.html` is the map. `places.html`, `trails.html`, `sightings.html`, `patterns.html`, `pictures.html` and `about.html` are the other pages. `js/nav.js` draws the same navigation on all of them.
-- Plain HTML, CSS and JavaScript with no build step and no keys, served by GitHub Pages from `main`.
+- Plain HTML, CSS and JavaScript with no keys, served by GitHub Pages from `main`.
+- To add or change a story, read [ADDING.md](ADDING.md). Everything is built from `content/` by the scripts in `tools/`.
 - The map is [MapLibre GL JS](https://maplibre.org/) on [OpenFreeMap](https://openfreemap.org/) tiles.
 
 ## Data

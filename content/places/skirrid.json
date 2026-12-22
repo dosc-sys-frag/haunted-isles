@@ -1,0 +1,42 @@
+{
+ "id": "skirrid",
+ "n": "The Skirrid Inn",
+ "pl": "Llanvihangel Crucorney, Monmouthshire",
+ "nat": "Wales",
+ "k": "haunt",
+ "era": "1900s to now",
+ "lat": 51.8805,
+ "lon": -2.9807,
+ "tag": "A rope over the stairs",
+ "text": [
+  "Go up the stairs at the Skirrid and look at the beam over the stairwell. It's oak, very old, and there's a mark worn into it of the sort that a rope would make if it had been used again and again. The upstairs room is said to have been a courtroom. A man could be tried there for stealing a sheep, and if they found against him he hadn't far to go. A hundred and eighty of them are supposed to have finished up on that beam.",
+  "Drinkers have felt something settle round their necks, quite gently at first, and then begin to tighten. They've gone outside to get their breath, and other people have seen the marks. Glasses take themselves off the bar and smash. There's a woman who goes about the upper floor, and a smell of scent when she has passed, and the landlords have learned to put out a drink for the Devil before they lock up.",
+  "Nobody has found the trials written down anywhere. The rope marks are there for anyone to see."
+ ],
+ "visit": "A pub with rooms, on the edge of the Black Mountains.",
+ "grade": {
+  "last": "No single date",
+  "by": "Drinkers and landlords",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/The_Skirrid_Inn"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "skirrid",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "andy dolman",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Skirrid_Inn_-_geograph.org.uk_-_1142004.jpg"
+  }
+ },
+ "ex": null
+}

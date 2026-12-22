@@ -1,0 +1,46 @@
+{
+ "id": "queens",
+ "n": "The Queen's House",
+ "pl": "Greenwich, London",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1966",
+ "lat": 51.4812,
+ "lon": -0.0038,
+ "tag": "Someone was on the stairs when the film came back",
+ "text": [
+  "On 19 June 1966 a retired clergyman from Canada, Ralph Hardy, was looking round the Queen's House at Greenwich with his wife. He wanted a picture of the Tulip Stairs, which go up in a spiral with nothing to hold them in the middle, and because it was a dark day he had to give the camera several seconds. They waited until there was nobody about. Mrs Hardy stood beside him while he took it, and neither of them saw a soul.",
+  "When the film was developed at home there was somebody on the stairs. A figure in what looks like a shroud is climbing them, bent forward as if every step was an effort, with both hands gripping the rail. The Hardys had no interest in ghosts and didn't know what to make of it.",
+  "Kodak looked over the film and could find no sign that anybody had tampered with it. The Ghost Club spent a night at the house in June 1967, and nothing came. The exposure was long enough for someone hurrying up the stairs to have been smeared into a shape like that, if there had been anybody there to hurry."
+ ],
+ "visit": "Royal Museums Greenwich, free. The Tulip Stairs are just off the Great Hall.",
+ "grade": {
+  "last": "19 June 1966",
+  "by": "Nobody, until the film came back",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Royal Museums Greenwich, with the photograph",
+   "https://www.rmg.co.uk/queens-house/top-things-to-do/queens-house-ghost"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Queen%27s_House"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "queens",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Vladimír Procházka",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Greenwich_London.jpg"
+  }
+ },
+ "ex": null
+}

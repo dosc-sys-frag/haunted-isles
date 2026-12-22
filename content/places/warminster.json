@@ -1,0 +1,42 @@
+{
+ "id": "warminster",
+ "n": "Cley Hill and the Warminster Thing",
+ "pl": "Wiltshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1964 to 1970s",
+ "lat": 51.2031,
+ "lon": -2.2333,
+ "tag": "The Thing over the roofs",
+ "text": [
+  "Early on Christmas morning in 1964, while it was still dark, people in Warminster were woken by a noise on the roof. Some said it was like chains being dragged across the tiles. Others thought of branches, or of gravel coming down by the ton. A woman who was walking to church that morning heard it come over her in the empty street, and it bore down on her so hard that she couldn't move her head or her shoulders until it had passed on.",
+  "Nobody could find out what it was, and because it had to be called something they called it the Thing. In the months that followed people began to see it as well as hear it. There were lights over the downs, and long glowing shapes like cigars that hung in the air above the town. Word got out, and for the next ten years there were crowds up on Cley Hill every weekend, with blankets and flasks, looking at the sky.",
+  "A local journalist, Arthur Shuttlewood, wrote it all up week by week. He had begun by thinking it was nonsense, and he ended up with several books. The Army trains on Salisbury Plain, which begins at the edge of the town."
+ ],
+ "visit": "National Trust, free. A short climb to an Iron Age fort.",
+ "grade": {
+  "last": "1970s",
+  "by": "A whole town, then crowds",
+  "temper": 4,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Warminster"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "cleyhill",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Phil Williams",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Cley_Hill.jpg"
+  }
+ },
+ "ex": null
+}

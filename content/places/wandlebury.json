@@ -1,0 +1,52 @@
+{
+ "id": "wandlebury",
+ "n": "Wandlebury Ring",
+ "pl": "south of Cambridge",
+ "nat": "England",
+ "k": "strange",
+ "era": "1100s to now",
+ "lat": 52.1588,
+ "lon": 0.1827,
+ "tag": "Shout, and a knight will come out to fight you",
+ "text": [
+  "You had to go into the ring at dead of night, when the moon was up, and you had to be alone. If you'd brought friends they had to stay outside the bank. Then you called out, knight to knight, come forth, and one would come. He'd be on horseback, and armed, and you had to fight him.",
+  "Osbert FitzHugh was a great man in his time, and very brave. He was staying in Cambridge one winter, and the family were telling stories round the fire, as people do, and they told him that one. He got up and had his horse saddled. He rode out here with his squire, left him at the bank and went in, and called.",
+  "The knight came at once. They charged at each other, and Osbert knocked him out of the saddle. He took hold of the horse's bridle to lead it away, because that was his by right. Then the knight got up off the ground, and threw his spear like a javelin, and it went into Osbert's thigh, and he vanished. Osbert hadn't felt it. When he got home and they took off his armour his boot was full of blood.",
+  "Everybody in the town came to look at the horse. It was huge, and as black as pitch, with wild eyes. They tied it up in the yard. When the first cock crowed it reared and snapped the ropes and went off at a gallop, and nobody could find a trace of it. Every year on that same night, for as long as he lived, the wound opened again.",
+  "Gervase of Tilbury wrote it down in about 1211. In the 1950s the archaeologist T. C. Lethbridge pushed an iron bar into the hillside thousands of times, and he thought that he had found giants cut in the chalk under the grass. These are the Gog Magog hills, and there were old people who remembered that there had been one."
+ ],
+ "visit": "A country park. Free, and you pay to park. A public bus passes on the A1307.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "One knight, alone",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Otia_Imperialia"
+  ],
+  [
+   "Strange History on Osbert",
+   "https://www.strangehistory.net/2012/10/26/fairy-jousting/"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Gog_Magog_Hills"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "wandlebury",
+  "w": 900,
+  "h": 540,
+  "c": {
+   "a": "Ethan Doyle White",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Wandlebury_Hill_Fort_Fortification.jpg"
+  }
+ },
+ "ex": null
+}

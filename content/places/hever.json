@@ -1,0 +1,47 @@
+{
+ "id": "hever",
+ "n": "Hever Castle",
+ "pl": "near Edenbridge, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1536 to now",
+ "lat": 51.186944,
+ "lon": 0.113889,
+ "tag": "Anne Boleyn, on her way home",
+ "text": [
+  "Anne Boleyn was a girl in this house. She'd come home from the French court to a small, damp castle in the Kent countryside, and before very long the King of England was riding over from Eltham to see her. He wrote her love letters, and you can still read them. She held him off for years. Then she married him, and three years after that he had her beheaded at the Tower.",
+  "She was killed in May, but it's at Christmas that she comes back to Hever. On Christmas Eve she crosses the bridge over the River Eden, on foot and by herself, on her way to the house. People who have met her in the grounds have said that she was smiling, and that she looked young. It seems to be the only place where she does.",
+  "Others have seen a coach come up to the door with Anne sitting in the back of it, dressed in white, and her head in her lap.",
+  "She's seen at the Tower as well, and at Blickling in Norfolk, and each place tells it differently."
+ ],
+ "visit": "Ticketed, open most of the year. A walk across the fields from Hever station.",
+ "grade": {
+  "last": "No single date",
+  "by": "People in the grounds",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Hever_Castle"
+  ],
+  [
+   "Kent Online on Kent hauntings",
+   "https://www.kentonline.co.uk/kent/news/the-most-haunted-places-in-kent-to-brave-this-halloween-256540/"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "hever",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "Nigel Lamb",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hever_Castle.jpg"
+  }
+ },
+ "ex": null
+}

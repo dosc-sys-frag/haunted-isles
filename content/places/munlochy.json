@@ -1,0 +1,44 @@
+{
+ "id": "munlochy",
+ "n": "The Clootie Well",
+ "pl": "Munlochy, Black Isle",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "Ancient to now",
+ "lat": 57.549,
+ "lon": -4.288,
+ "tag": "A wood full of rags",
+ "text": [
+  "You see it from the road before you know what it is. The trees on the bank are hung with cloth, thousands of strips of it, and socks and shirts and scarves and baby clothes, some of them bright and some rotted to a grey web. There's a spring in the middle of it all.",
+  "This is how it's done. You tear a rag from something that has been next to your skin. You dip it in the water and touch it to the part of you that hurts, and walk round the well with the sun, and then you tie it to a branch and go away. As the cloth rots the pain will go. It has to be something that will rot, or you may be waiting for a long time.",
+  "Parents used to bring a sick child here at nightfall and leave it by the water until morning. If the child was going to get better, it would be better by then.",
+  "You mustn't touch anybody else's rag. If you take it down, you'll take home whatever was wrong with them.",
+  "The well is dedicated to St Curetán, who preached on the Black Isle in about the seventh century, but nobody thinks that he was the first person to come here and ask for something. The wood has to be cleared of plastic from time to time."
+ ],
+ "visit": "Free, always open, beside the A832. Bring cotton or wool, which will rot.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Whoever takes a rag home",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Clootie_well"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "munlochy",
+  "w": 900,
+  "h": 549,
+  "c": {
+   "a": "Dr Julian Paren",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Post_Office_and_High_Street%2C_Munlochy.jpg"
+  }
+ },
+ "ex": null
+}

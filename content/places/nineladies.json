@@ -1,0 +1,52 @@
+{
+ "id": "nineladies",
+ "n": "Nine Ladies and Arbor Low",
+ "pl": "Peak District, Derbyshire",
+ "nat": "England",
+ "k": "stones",
+ "era": "2000 BC",
+ "lat": 53.1681,
+ "lon": -1.6289,
+ "tag": "Nine dancers, and a clock lying on its back",
+ "text": [
+  "Nine women went up on to Stanton Moor one Sunday to dance, and took a fiddler with them. They were all turned to stone for it. The women are in a ring among the birch trees, and they aren't very tall. The fiddler is a little way off by himself, as he would have been.",
+  "A few miles to the west, on a high bare hill, there's something much bigger and much stranger. At Arbor Low about fifty great slabs of limestone are lying on their backs inside a round bank, with their feet to the middle, like the figures on a clock. Not one of them is upright. Nobody has worked out whether they fell, or were pushed over by people who were frightened of them, or were put down like that on purpose.",
+  "There are said to have been people living nearby in the nineteenth century who wouldn't cross that field at night, because of the boggarts. Matlock and Hathersage, on either side of these moors, have sent in more reports of lights that nobody could explain than other towns of their size."
+ ],
+ "visit": "Nine Ladies is free, a short walk through birch woods. Arbor Low is reached through a farmyard, with a small charge.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Nobody living",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Nine_Ladies"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "nineladies",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "PaleCloudedWhite",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Nine_Ladies_02.jpg"
+  }
+ },
+ "ex": {
+  "f": "arborlow",
+  "w": 900,
+  "h": 385,
+  "c": {
+   "a": "MichaelMaggs",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Arbor_Low_henge%2C_Derbyshire-Pano.jpg"
+  },
+  "cap": "Arbor Low henge"
+ }
+}

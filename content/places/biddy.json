@@ -1,0 +1,43 @@
+{
+ "id": "biddy",
+ "n": "Biddy Early's country",
+ "pl": "Feakle, County Clare",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "1798 to 1874",
+ "lat": 52.9259,
+ "lon": -8.6498,
+ "tag": "She looked into a bottle and told you what was wrong",
+ "text": [
+  "People would walk for days to see Biddy Early. They came along the road to Feakle with a sick child in a shawl, or with a cow that had stopped giving milk, and very often she'd be standing at the door as they came round the corner, and would tell them their names and what they'd come about. She had a dark bottle. She'd look into it, and then she'd say what was wrong, and whether it could be put right. If it couldn't, she said so.",
+  "Some said that the fairies had given it to her. Others said that it was from her brother, or from her son, who had come back from the dead to put it in her hands because he couldn't bear to see her so poor. She wouldn't take any money. Nobody minded bringing whiskey, though, and she was generous with it, and there was usually a crowd in the house.",
+  "The priests preached against her and told people to keep away, and they went on coming, at night. There's more than one story of a priest who cursed her on the road and then found that his horse couldn't lift its feet until he'd asked her pardon.",
+  "In 1865 she was taken to court at Ennis under a law against witchcraft that dated from the time of Elizabeth I. Hardly anyone could be got to speak against her, and it came to nothing. She outlived three husbands, and she was past seventy when she married again. When she was dying in 1874 the bottle was thrown into the lake, they say, and it's still there. Lady Gregory went round Clare twenty years later, and found that everyone had a story about her. When Clare couldn't win at hurling, it was put down to Biddy's curse."
+ ],
+ "visit": "Feakle is a small village with a music festival in August. The ruin of her cottage is on private land.",
+ "grade": {
+  "last": "1874",
+  "by": "Anyone who asked for her",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Biddy_Early"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "biddy",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Richard Webb",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Feakle_-_An_Fhiacail_-_geograph.org.uk_-_293810.jpg"
+  }
+ },
+ "ex": null
+}

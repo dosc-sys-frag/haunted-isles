@@ -1,0 +1,35 @@
+{
+ "id": "abhartach",
+ "n": "Abhartach's grave",
+ "pl": "Slaghtaverty, near Garvagh, County Londonderry",
+ "nat": "N. Ireland",
+ "k": "strange",
+ "era": "400s or so",
+ "lat": 54.9537,
+ "lon": -6.7158,
+ "tag": "The chief who would not stay in the ground",
+ "text": [
+  "Abhartach was a small man, and a magician, and he was cruel to everybody who lived under him. In the end his people went to a chief called Cathán and asked him to kill him, because they were too frightened to do it themselves. Cathán did it, and they buried Abhartach standing up in his grave, as a chief ought to be.",
+  "The next day he was back. He went from house to house, and he was worse than he'd been when he was alive. Cathán killed him again, and buried him in the same way, and the day after that he got up again and went on exactly as before.",
+  "Then Cathán went to a druid. He was told that a man like that can't be killed, not really. He can only be stopped. It had to be done with a sword made out of yew. He had to be put into the ground upside down, with thorns planted all round him, and a very big stone on top, and nobody was ever to move it, because if it was lifted he'd be free. So that's what they did.",
+  "Patrick Weston Joyce printed the story in 1870. In the way that it's told now, Abhartach came back each time wanting a bowl of blood out of everybody's wrists, and some people think that Bram Stoker, who was from Dublin, had heard about him before he wrote Dracula.",
+  "The stone is there in the middle of a field, with a thorn tree growing over it. They say that some men tried to clear it once, and that their chainsaws stopped, three times, and at the third time a chain snapped and cut one of them. They let it alone after that."
+ ],
+ "visit": "The grave is in a farmer's field on private land. Ask before you go in, and leave the tree alone.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "His own people, three times",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Abhartach"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

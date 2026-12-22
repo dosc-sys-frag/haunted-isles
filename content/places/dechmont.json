@@ -1,0 +1,34 @@
+{
+ "id": "dechmont",
+ "n": "Dechmont Law",
+ "pl": "Livingston, West Lothian",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "9 November 1979",
+ "lat": 55.908,
+ "lon": -3.544,
+ "tag": "The assault that the police put on file",
+ "text": [
+  "Bob Taylor was a forester, and on 9 November 1979, at about ten in the morning, he left his truck by the road and walked into the plantation at Dechmont Law with his dog to check the trees. He came round a corner into a clearing, and there was something in it.",
+  "It was a dome, dark grey and rough like sandpaper, hanging just above the grass. Parts of it seemed to come and go, so that he could see the trees through it. As he stood there two balls dropped out of it and came rolling across the ground towards him. They had spikes all round them like sea mines, and they made a sucking noise as each spike touched the earth. One took hold of each leg of his trousers. There was a horrible choking smell, like burning brakes, and he felt himself being dragged, and that was the last thing that he knew.",
+  "When he woke up he was face down and the clearing was empty. The dog was barking furiously. He couldn't get the truck to start, and so he walked home, and his wife saw him come in covered with mud and with his trousers torn, and rang for the police and a doctor.",
+  "The police went back with him and found marks in the grass like the rungs of a ladder, and a great many small holes. They didn't know what else to put, and so they wrote it up as an assault. People who knew Bob Taylor said that he was a churchgoing man who didn't drink. He told the same story until he died in 2007."
+ ],
+ "visit": "Free woodland on the edge of town, with a path to a plaque in the clearing.",
+ "grade": {
+  "last": "9 November 1979",
+  "by": "One forester and his dog",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Robert_Taylor_incident"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": null,
+ "ex": null
+}

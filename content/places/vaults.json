@@ -1,0 +1,46 @@
+{
+ "id": "vaults",
+ "n": "South Bridge Vaults",
+ "pl": "Edinburgh",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1788 to now",
+ "lat": 55.9494,
+ "lon": -3.1872,
+ "tag": "Rooms under a bridge, and a man called Mr Boots",
+ "text": [
+  "When South Bridge was finished in 1788 there were rooms built into the arches underneath it, stacked one above another in the dark. Cobblers and other tradesmen worked down there at first. When the damp drove them out, some of the poorest people in Edinburgh moved in, whole families to a room with no window and no water. Then the vaults were filled up and forgotten, and they stayed that way until the 1980s, when somebody dug their way back in.",
+  "People who are taken down there now come up with the same few stories. A small boy slips his hand into theirs and holds on. Footsteps cross a room that everyone has just left. And there is a man in heavy boots, whom the guides call Mr Boots, who stands close behind you and wants you to go.",
+  "Richard Wiseman tried the vaults out by putting volunteers into them one at a time, alone, without telling them which rooms had a reputation. The ones who were put in the worst rooms still reported the most. He also found that the size of each room, the light and the movement of the air followed the same pattern."
+ ],
+ "visit": "By guided tour only, from the Royal Mile. Cold, damp and very dark.",
+ "grade": {
+  "last": "Still reported on the tours",
+  "by": "Visitors, one after another",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wiseman et al., British Journal of Psychology, 2003",
+   "https://www.research.ed.ac.uk/en/publications/an-investigation-into-alleged-hauntings/"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Edinburgh_Vaults"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "vaults",
+  "w": 500,
+  "h": 831,
+  "c": {
+   "a": "Kjetil Bjørnsrud",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Edinburgh_valuts_1.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "tower",
+ "n": "Tower of London",
+ "pl": "London",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1500s to now",
+ "lat": 51.5082,
+ "lon": -0.0762,
+ "tag": "Something hovered over the supper table",
+ "text": [
+  "Edmund Lenthal Swifte was Keeper of the Crown Jewels, and he lived with his family in the Martin Tower, in rooms where prisoners had once been kept. One night in October 1817 they were all at supper. The doors were shut and the curtains drawn, and there were two candles on the table. Swifte had just offered his wife a glass of wine when she looked past him and cried out.",
+  "There was something in the air above the table. He described it as a glass tube, about as thick as his arm, filled with a pale fluid that rolled and mingled inside it. It hung there for a while and then began to move, slowly, along behind the backs of the chairs, until it stopped at his wife's shoulder. She crouched down and covered herself with her hands, and screamed that it had seized her. Swifte picked up his chair and threw it. Nobody else at the table except his wife had seen anything at all, and he found that harder to understand than the rest of it.",
+  "He put his name to the account when he published it in 1860. The Tower has better-known ghosts than this. Anne Boleyn is the one most people ask about, and she is seen walking towards the chapel where she is buried."
+ ],
+ "visit": "Historic Royal Palaces, ticketed. Go late on a winter afternoon.",
+ "grade": {
+  "last": "October 1817",
+  "by": "A husband and wife, at supper",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Tower_of_London"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "tower",
+  "w": 900,
+  "h": 565,
+  "c": {
+   "a": "Bob Collowan",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "stonehenge",
+ "n": "Stonehenge",
+ "pl": "Salisbury Plain, Wiltshire",
+ "nat": "England",
+ "k": "stones",
+ "era": "3000 BC",
+ "lat": 51.1789,
+ "lon": -1.8261,
+ "tag": "The Giants' Dance",
+ "text": [
+  "Giants brought the stones out of Africa and set them up on a mountain in Ireland. They were healing stones. If you poured water over them and bathed in it, there wasn't a wound or an illness that it wouldn't cure. So when a king of the Britons wanted a monument for his murdered lords, Merlin told him to send for the Giants' Dance. An army went over with ropes and ladders and couldn't move them an inch. Merlin laughed at them, and did it by magic.",
+  "That is how Geoffrey of Monmouth told it in the twelfth century, and he wasn't altogether wrong. Some of the stones did come a very long way from the west. The bluestones are from the hills of Pembrokeshire, about 150 miles away, and the Altar Stone came from the far north of Scotland, and nobody knows how that was done either.",
+  "On the longest day the sun comes up in line with the stones, and on the shortest it goes down in line with them. People came here for one or the other, or for both, from a great distance, and brought their pigs to eat. What they did when the moment came has been lost."
+ ],
+ "visit": "English Heritage, timed tickets. Book a Stone Circle Experience at dawn or dusk to go in among the stones.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Nobody living",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Stonehenge"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "stonehenge",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Stefan Kühn",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Stonehenge_Total.jpg"
+  }
+ },
+ "ex": null
+}

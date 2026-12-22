@@ -1,0 +1,43 @@
+{
+ "id": "berwyn",
+ "n": "The Berwyn Mountains",
+ "pl": "Llandrillo, Denbighshire",
+ "nat": "Wales",
+ "k": "strange",
+ "era": "23 January 1974",
+ "lat": 52.88,
+ "lon": -3.38,
+ "tag": "The night the mountain shook",
+ "text": [
+  "At 8.38 in the evening on 23 January 1974 there was a tremendous bang, and all the houses under the Berwyns shook. Plates came off the shelves. People ran out into the road to see what it was, and there were lights over the mountain.",
+  "Pat Evans was a district nurse at Llandderfel, and she took it for a plane crash. There would be people up there who needed help. She rang the police, and then she put her two daughters in the car and drove up the mountain road as far as she could go. What she saw from the top was a great round ball on the hillside, glowing and pulsing, and changing from red to yellow to white. There were small lights moving about below it. It wasn't like any fire that she'd ever seen, and there was no road to it. After a while she turned round and went home.",
+  "The police and a team from the RAF searched next day, and there was nothing to find. Later on people began to say that the roads had been closed and that there had been army lorries, and that something had been taken away in the dark under a sheet.",
+  "There was an earthquake of magnitude 3.5 at that very minute, and a bright meteor crossed the sky over Wales that same evening. The writer Andy Roberts found out years later that there had been poachers on the mountain with powerful lamps. Mrs Evans knew what a lamp looked like. She always said that that wasn't what she saw."
+ ],
+ "visit": "Open mountain. Paths go up from Llandrillo to Cadair Berwyn, and it is a full day's walk.",
+ "grade": {
+  "last": "23 January 1974",
+  "by": "A nurse and her daughters",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Berwyn_Mountain_UFO_incident"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "berwyn",
+  "w": 900,
+  "h": 624,
+  "c": {
+   "a": "Espresso Addict",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Cadair_Bronwen.jpg"
+  }
+ },
+ "ex": null
+}

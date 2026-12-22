@@ -1,0 +1,43 @@
+{
+ "id": "morar",
+ "n": "Loch Morar",
+ "pl": "near Mallaig, Highland",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1887 to now",
+ "lat": 56.95,
+ "lon": -5.672222222,
+ "tag": "Morag, in the deepest water in Britain",
+ "text": [
+  "Loch Ness gets all the visitors, but the deepest fresh water in the British Isles is over here. Loch Morar goes down more than a thousand feet, and there's nobody much living round it.",
+  "In August 1969 Duncan McDonell and William Simpson were on their way home down the loch in the evening, in a motor boat, after a day's fishing. They heard a splash behind them, and saw something coming after them. It came fast. It ran into the side of the boat, and then it stayed there, and McDonell tried to push it off with an oar. They said that it was long, with rough brown skin and three humps, and a head a foot wide held up out of the water. Simpson got hold of his rifle and fired. It sank slowly away underneath them, and they didn't see it again, and didn't want to.",
+  "They call her Morag. In the old days she wasn't really an animal at all. She came up to the surface when somebody in one particular family was going to die, and people heard her crying.",
+  "She's been seen since at least 1887. Thirty-four sightings had been collected by 1981, and on sixteen of those occasions there was more than one person watching."
+ ],
+ "visit": "Free. A quiet road runs along the north shore from Morar village, and a footpath carries on from the end of it.",
+ "grade": {
+  "last": "August 1969",
+  "by": "Two men in a boat",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Morag_(lake_monster)"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "morar",
+  "w": 900,
+  "h": 518,
+  "c": {
+   "a": "Lynne Kirton",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Loch_Morar.jpg"
+  }
+ },
+ "ex": null
+}

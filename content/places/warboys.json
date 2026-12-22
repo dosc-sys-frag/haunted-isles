@@ -1,0 +1,44 @@
+{
+ "id": "warboys",
+ "n": "The witches of Warboys",
+ "pl": "Warboys, near Huntingdon",
+ "nat": "England",
+ "k": "strange",
+ "era": "1589 to 1593",
+ "lat": 52.401,
+ "lon": -0.079,
+ "tag": "Five sisters, and the old woman next door",
+ "text": [
+  "In November 1589 an old woman came in to sit for a while by her neighbours' fire. Alice Samuel was 76, and she lived next door to the Throckmortons at Warboys. One of their daughters, Jane, who was nine or ten, had been having fits. She pointed at Alice and said, did you ever see anyone more like a witch than she is? Take off her black cap, I can't bear to look at her.",
+  "After that her four sisters began to have fits too, and so did the maids. They only stopped if Alice was made to come and stand there. The family had her to live in the house, so as to have her handy.",
+  "Lady Cromwell came to call. She lost her temper with the old woman, pulled off her cap and cut off a piece of her hair and told them to burn it. \"Madam, why do you use me thus?\" Alice said. \"I never did you any harm, as yet.\" That night Lady Cromwell dreamed about a cat that was trying to pull the skin off her arms. She was never well afterwards, and she was dead within a couple of years, and people remembered the last two words.",
+  "Alice was worn down until she said that it was true. Then she said that it wasn't. She was hanged at Huntingdon in 1593, and so were her husband John and their daughter Agnes. Some people told Agnes to say that she was pregnant, to save herself, and she wouldn't.",
+  "A pamphlet about it was read all over England. Lady Cromwell's husband, who was Oliver Cromwell's grandfather, got the Samuels' goods, and he used the money to pay for a sermon against witchcraft every year. They were still preaching it two centuries later."
+ ],
+ "visit": "A large village on the edge of the Fens. The clock tower in the middle was built in 1887.",
+ "grade": {
+  "last": "1593",
+  "by": "A household of children",
+  "temper": 0,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Witches_of_Warboys"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "warboys",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Chris Stafford",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Mary_Magdalene_Warboys_-_geograph.org.uk_-_350635.jpg"
+  }
+ },
+ "ex": null
+}

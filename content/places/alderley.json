@@ -1,0 +1,34 @@
+{
+ "id": "alderley",
+ "n": "Alderley Edge",
+ "pl": "Cheshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1700s to now",
+ "lat": 53.296,
+ "lon": -2.213,
+ "tag": "Knights asleep under the hill, one horse short",
+ "text": [
+  "A farmer from Mobberley was taking a white mare to sell at Macclesfield, early in the morning, over the top of the Edge. An old man in grey was standing in the road. He wanted to buy her, and he named a price. The farmer thought that he could do better, and he said no. The old man told him that nobody else would want her, and that he'd be waiting there in the evening.",
+  "Everybody at the market admired the mare, and nobody made him an offer. When he came back over the hill the old man was there, as he'd said, and he told the farmer to follow him. They went by Seven Firs and Golden Stone, and by Stormy Point, and stopped at a bare rock face. He touched it with a wand. There was a noise like thunder, and a pair of iron gates stood open in the rock.",
+  "Inside there was a long cavern, and it was full of men in armour, fast asleep, and beside every one of them there was a white horse, asleep as well. There was just one who hadn't got a horse. The old man showed him a heap of gold and jewels and told him to take what the mare was worth. When England is in so much danger that nothing else will save her, he said, they'll wake up. The farmer filled his pockets and ran, and the gates crashed shut behind him, and nobody has ever found them since.",
+  "A clergyman called Parson Shrigley was telling the story here before 1776, and it was in print by 1805. There's a face with a beard carved over the Wizard's Well, and you can drink there."
+ ],
+ "visit": "National Trust. The woods are free, and you pay to park. Keep away from the old mine shafts.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A farmer with a white mare",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Alderley_Edge"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

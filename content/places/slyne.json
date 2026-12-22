@@ -1,0 +1,39 @@
+{
+ "id": "slyne",
+ "n": "The seal people of Slyne Head",
+ "pl": "Ballyconneely, Connemara, County Galway",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "1600s to now",
+ "lat": 53.409,
+ "lon": -10.08,
+ "tag": "\"Don't strike me, Peaitsín,\" said the young seal",
+ "text": [
+  "The Conneelys are seals, or some of them were. They were changed by magic a very long time ago, all in one family, and afterwards no Conneely would ever kill a seal, or eat one, or even sit down in a house where somebody else was doing it. You might as well eat your own cousin.",
+  "Two brothers called Roche were on the shore at Slyne Head one spring, gathering weed. When they turned round there was a young seal lying on the rocks behind them. One of the brothers lifted his stick to hit it. The seal looked at him, and it spoke, and it called him by his name and asked him not to.",
+  "That's as much as anybody knows about what was said. A wave came in then, from nowhere, on a calm day, and it took one of the two of them out to sea. The other one saw him go. He was never got back.",
+  "Beartlí Mac Donncha was 82, and had lived beside Slyne Head all of his life, when he told that to a man who was collecting stories in 1939. He said that he had seen it, and that he was there when the man was drowned.",
+  "The story about the Conneelys was in print in the nineteenth century. By then some of the family had grown tired of it, and had changed their name to Connolly."
+ ],
+ "visit": "Free. Ballyconneely has long white beaches with seals offshore. Slyne Head itself is a string of rocks in rough water, so look from the land.",
+ "grade": {
+  "last": "1939 at the latest",
+  "by": "Two brothers",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Conneely"
+  ],
+  [
+   "University College Dublin, seal stories",
+   "https://www.ucd.ie/irishfolklore/en/sealstories/story/beartlimacdonncha/beartlimacdonncha.html"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

@@ -1,0 +1,53 @@
+{
+ "id": "pendle",
+ "n": "Pendle Hill",
+ "pl": "Lancashire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1612 to now",
+ "lat": 53.869,
+ "lon": -2.3,
+ "tag": "Ten people from under this hill",
+ "text": [
+  "In March 1612 a girl called Alizon Device met a pedlar on the road and asked him for some pins. He wouldn't undo his pack for her. She was angry and cursed him, and he had gone only a little way on when he dropped to the ground, and couldn't move one side of his body or speak. Alizon was as horrified as anybody. She believed that she had done it, and when they took her to see him she went down on her knees and asked him to forgive her.",
+  "After that it spread. There were two old women under the hill, each at the head of a poor family, and each with a name for curing cattle and worse, and they and their children began to accuse one another. By August ten people from these villages had been hanged at Lancaster.",
+  "The chief witness was Alizon's little sister, Jennet, who was about nine. When she was brought into court her mother screamed at her so terribly that they had to take the woman out. Then they stood the child on a table where everyone could see her, and she gave evidence against her mother, her brother and her neighbours, and pointed them out one by one.",
+  "The clerk of the court, Thomas Potts, published the trial in 1613, so that you can still read what was said in the room. People climb the hill in crowds every Halloween."
+ ],
+ "visit": "Open access land. The steep path from Barley takes about an hour.",
+ "grade": {
+  "last": "1612",
+  "by": "Neighbours, against each other",
+  "temper": 0,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Pendle_Hill"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "pendle",
+  "w": 500,
+  "h": 191,
+  "c": {
+   "a": "Charles Rawding",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Pendle_hill.jpg"
+  }
+ },
+ "ex": {
+  "f": "x_pendlewitches",
+  "w": 576,
+  "h": 900,
+  "c": {
+   "a": "William Harrison Ainsworth",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Nance_Redferne_%26_Chattox.jpg"
+  },
+  "cap": "Two of the accused, from an 1849 novel about the trials"
+ }
+}

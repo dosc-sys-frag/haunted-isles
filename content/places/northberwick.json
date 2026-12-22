@@ -1,0 +1,57 @@
+{
+ "id": "northberwick",
+ "n": "The Auld Kirk, North Berwick",
+ "pl": "East Lothian",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1590 to 1592",
+ "lat": 56.0612,
+ "lon": -2.7178,
+ "tag": "The night the Devil preached against the King",
+ "text": [
+  "In 1590 King James VI was bringing his new wife home from Denmark when a storm came up that very nearly drowned them both. He was told that it had been raised by witches, and he believed it.",
+  "A maidservant called Geillis Duncan had been tortured by her master until she gave him some names. Those people were tortured in their turn, and by the end there was a story. On Halloween, they said, two hundred of them had put to sea in sieves, with flagons of wine, and had landed here and danced up to the church on the harbour. The Devil was waiting for them in the pulpit, with black candles burning round him. He told them that the King was the greatest enemy he had in the world.",
+  "James questioned some of them himself. One was Agnes Sampson, a healer and midwife, and an old woman. He said that she was a liar. She took him to one side then, and told him the very words that he and the Queen had said to one another in private on their wedding night, and he turned pale and said that all the devils in hell could not have found it out. She was strangled and burned.",
+  "A pamphlet called Newes from Scotland spread the story in 1591. Every bit of it had come from people under torture. Thirty-three of the accused lived within ten kilometres of here. The Auld Kirk has mostly fallen into the sea."
+ ],
+ "visit": "Free, always open, beside the Scottish Seabird Centre.",
+ "grade": {
+  "last": "1590",
+  "by": "People under torture",
+  "temper": 0,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Survey of Scottish Witchcraft",
+   "https://witches.hca.ed.ac.uk/"
+  ],
+  [
+   "North Berwick witch trials, on Wikipedia",
+   "https://en.wikipedia.org/wiki/North_Berwick_witch_trials"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "northberwick",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "james denham",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_auld_kirk_of_St._Andrew_at_North_Berwick_-_geograph.org.uk_-_1034100.jpg"
+  }
+ },
+ "ex": {
+  "f": "x_nbwitches",
+  "w": 900,
+  "h": 722,
+  "c": {
+   "a": "Unknown",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:North_Berwick_witches.jpg"
+  },
+  "cap": "The North Berwick witches before the King, from Newes from Scotland, 1591"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cottingley",
+ "n": "Cottingley Beck",
+ "pl": "Cottingley, near Bradford",
+ "nat": "England",
+ "k": "strange",
+ "era": "1917 to 1920",
+ "lat": 53.83,
+ "lon": -1.825,
+ "tag": "Two girls, a camera and the end of the garden",
+ "text": [
+  "Frances Griffiths was nine, and in the summer of 1917 she kept coming home with her shoes wet. Her mother asked her what on earth she found to do down at the beck. She said that she went to see the fairies.",
+  "The grown-ups laughed at her. Her cousin Elsie was sixteen and took her side, and she borrowed her father's camera and said that they'd show them. They were back within the hour. When he developed the plate that evening there was Frances, leaning on the bank with her chin on her hand, and in front of her there were four little dancers with wings. He never let them have the camera again after they'd taken another one, of Elsie with a gnome.",
+  "It might have stopped there, but their mother went to a lecture and mentioned it. The pictures got to Arthur Conan Doyle, who had lost a son and who very much wanted there to be more in the world than there seemed to be. He put them in the Strand Magazine at Christmas in 1920, and the whole country argued about them.",
+  "They were old women in the 1980s when they said how it was done. They'd cut the figures out of card and stood them up with hatpins. They'd felt that they couldn't own up after they had taken in the man who wrote Sherlock Holmes.",
+  "Frances always said that the last of the five photographs was real. And she said that there were fairies at the beck."
+ ],
+ "visit": "The beck runs behind the houses on Main Street, partly on private land. The cameras and prints are in the National Science and Media Museum in Bradford.",
+ "grade": {
+  "last": "1920",
+  "by": "Two cousins",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Cottingley_Fairies"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "cottingley",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Stephen Armstrong",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Cottingley_Beck_-_geograph.org.uk_-_4321051.jpg"
+  }
+ },
+ "ex": null
+}

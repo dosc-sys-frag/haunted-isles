@@ -1,0 +1,48 @@
+{
+ "id": "rochester",
+ "n": "Rochester Castle",
+ "pl": "Rochester, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1264 to now",
+ "lat": 51.3898,
+ "lon": 0.50163,
+ "tag": "Lady Blanche, killed by the man who loved her",
+ "text": [
+  "Rochester Castle was under siege at Easter in 1264, and Lady Blanche de Warenne was inside it. So was the man that she was going to marry, Ralph de Capo, who was helping to defend it. Among the enemy outside was a knight called Gilbert de Clare, whom she'd refused.",
+  "The siege was lifted, and Ralph rode out after the men who were running away. Gilbert put on armour like his and got into the castle in the confusion. He found Blanche on the battlements. From down below Ralph looked up and saw a man struggling with her against the sky, and he snatched a crossbow from somebody and shot. He was a good shot. The bolt struck the man's armour and glanced off it, and went into her heart.",
+  "She walks up there on the anniversary, in white, with her dark hair blowing loose and the arrow still in her.",
+  "Charles Dickens is said to come back too, on Christmas Eve, to the old graveyard by the moat. He grew up near here, and once hoped that he would be buried in it, but they put him in Westminster Abbey.",
+  "The siege did happen. Blanche and Ralph and Gilbert's plot are only in the story."
+ ],
+ "visit": "English Heritage, ticketed. The keep is a shell, so you climb the walls in the open air.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Whoever looks up on the night",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Rochester_Castle"
+  ],
+  [
+   "Kent Online on Kent hauntings",
+   "https://www.kentonline.co.uk/kent/news/the-most-haunted-places-in-kent-to-brave-this-halloween-256540/"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "rochester",
+  "w": 900,
+  "h": 518,
+  "c": {
+   "a": "Clem Rutter, Rochester, Kent",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Rochester_Castle_Keep_and_Bailey_0038stcp.JPG"
+  }
+ },
+ "ex": null
+}

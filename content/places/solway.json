@@ -1,0 +1,43 @@
+{
+ "id": "solway",
+ "n": "Burgh Marsh",
+ "pl": "Burgh by Sands, Cumbria",
+ "nat": "England",
+ "k": "strange",
+ "era": "23 May 1964",
+ "lat": 54.929,
+ "lon": -3.06,
+ "tag": "The spaceman behind the little girl",
+ "text": [
+  "Jim Templeton was a fireman from Carlisle who was fond of photography. On 23 May 1964 he took his wife and daughters out to Burgh Marsh for the day, and picked out a good place for a picture of Elizabeth, who was five and had a new dress on. She sat on the grass with a bunch of flowers and he took three. There was hardly anybody else on the marsh, only a couple of old ladies in a car a long way off.",
+  "When he went to fetch the pictures from the chemist, the man said that it was a pity about the best one, because somebody had got in the way. Templeton looked at it. Behind his daughter's head there was a figure in what looked like a white space suit, tilted a little, with one arm on its hip. He was quite sure that nobody had been there.",
+  "He took it to the police, and it was in newspapers all over the world. Two men came to see him, he said later, and called each other by numbers, and drove him out to the marsh, and were angry when he wouldn't say that he'd photographed an ordinary man.",
+  "Kodak could find nothing wrong with the film. Many people think now that it's his wife Annie with her back to the camera, and that the sun has washed the colour out of her pale blue dress. Templeton died in 2011, and he never agreed."
+ ],
+ "visit": "Free. Open salt marsh beside the Solway. Watch the tide, which comes in fast.",
+ "grade": {
+  "last": "23 May 1964",
+  "by": "Nobody, until the film came back",
+  "temper": 4,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Solway_Firth_Spaceman"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "solway",
+  "w": 500,
+  "h": 374,
+  "c": {
+   "a": "Alexander P Kapp",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Michael%27s_Church%2C_Burgh_by_Sands_-_geograph.org.uk_-_351846.jpg"
+  }
+ },
+ "ex": null
+}

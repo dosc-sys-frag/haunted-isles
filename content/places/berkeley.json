@@ -1,0 +1,43 @@
+{
+ "id": "berkeley",
+ "n": "50 Berkeley Square",
+ "pl": "Mayfair, London",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1870s",
+ "lat": 51.5089,
+ "lon": -0.1459,
+ "tag": "The room at the top of the house",
+ "text": [
+  "In the 1870s people in London would cross over so as not to walk past number 50. The windows were black with dirt, and nobody was seen to go in or out. There was a room at the top of the house, they said, and it wasn't safe to be in it at night.",
+  "A maid had been put to sleep up there. They heard her scream, and found her standing in the middle of the floor, quite out of her mind. She died the next day in an asylum, and she'd never been able to say what it was that she had seen. A nobleman laughed at the story and said that he'd spend a night in the room himself. He took a bell to ring if he should want anybody. It rang once, and then it rang and rang, and when they got to him he couldn't speak.",
+  "In a later story two sailors with nowhere to sleep broke in and lay down in that same room. Something came up the stairs. One of them got past it, and ran into the square and found a policeman, and when they came back the other was on the railings underneath the window.",
+  "The stories ran in a magazine called Mayfair in 1879, when the house really was standing neglected. The sailors seem to have been invented by the ghost writer Elliott O'Donnell. Maggs Brothers sold rare books there from the 1930s until 2015, and were not disturbed."
+ ],
+ "visit": "Private offices. Look from the pavement.",
+ "grade": {
+  "last": "1870s",
+  "by": "A maid, who never said what",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/50_Berkeley_Square"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "berkeley",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "Spudgun67",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Canning_-_50_Berkeley_Square_Mayfair_W1J_5BA.JPG"
+  }
+ },
+ "ex": null
+}

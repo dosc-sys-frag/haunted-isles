@@ -1,0 +1,37 @@
+{
+ "id": "goodwin",
+ "n": "The Goodwin Sands",
+ "pl": "off Deal, Kent",
+ "nat": "England",
+ "k": "strange",
+ "era": "1748 to now",
+ "lat": 51.274,
+ "lon": 1.508,
+ "tag": "The ghost ship that is due back in 2048",
+ "text": [
+  "It was February 1748, and Captain Simon Reed was taking the Lady Lovibond to Oporto. He'd just been married, and he had his wife with him, and some of the wedding guests, although sailors will tell you that it's bad luck to have a woman on board. They were all below with the lamps lit, drinking to the marriage. The mate had loved her too. He came up on deck, took a heavy pin from the rail and brought it down on the head of the man at the wheel, and then he turned the ship and ran her on to the Goodwin Sands with everybody still singing. Not one of them was saved.",
+  "She comes back every fifty years. In 1798 a coaster nearly ran into her, and heard the party going on. In 1848 the boatmen of Deal saw a ship go aground, and rowed out to help, and there was nothing there. In 1948 a captain saw her again, and said that there was a white glow all round her. People went down to the shore to look for her in 1998 and she didn't come. She's due again in 2048.",
+  "Nobody has found her in anything that was written in 1748. The earliest telling that anyone has traced was in the Daily Chronicle in 1924. But hundreds of real ships have gone down on these sands, and most of the people in them, and when the tide is low you can still see some of the masts and ribs."
+ ],
+ "visit": "Six miles out. Look for the line of white water from Deal pier or the seafront.",
+ "grade": {
+  "last": "1948",
+  "by": "Sailors, every fifty years",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Lady_Lovibond"
+  ],
+  [
+   "Haunted Britain on Kent",
+   "https://haunted-britain.com/haunted-kent.htm"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

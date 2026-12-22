@@ -1,0 +1,47 @@
+{
+ "id": "alloway",
+ "n": "Alloway Auld Kirk",
+ "pl": "Alloway, near Ayr",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1500s to now",
+ "lat": 55.4279,
+ "lon": -4.6376,
+ "tag": "The lights were on in the ruined church",
+ "text": [
+  "It was market night in Ayr, and Tam o' Shanter had stayed much too long in the pub. He had to ride home on his old grey mare, Meg, in a thunderstorm, past every place on the road where somebody had been drowned or murdered. When he got to Alloway kirk, there was a light coming through the walls.",
+  "He was drunk enough to go and look. Witches and warlocks were dancing in there, in a ruin with no roof on. The coffins were standing open round the walls with the dead inside them, each one holding up a candle, and the Devil was sitting on the windowsill in the shape of a great shaggy dog, playing the pipes until the rafters rang. Most of the witches were old. But there was one who was young and strong, and she had on a shift that had been made for her when she was a little girl. Tam stood and stared. He forgot where he was, and shouted out, well done, Cutty-sark, and all the lights went out.",
+  "They came after him like bees out of a hive. There's one thing that a witch can't do, and that's to cross running water, and it wasn't far to the bridge over the Doon. Meg ran as she'd never run before. She got him over the middle of it, with the young one so close behind that she had hold of the mare's tail, and that's what she was left with.",
+  "Robert Burns grew up a few hundred yards away, and heard stories about the kirk from an old woman who lived with the family. In 1790 he put three of them in a letter, and then he wrote the poem. The church was already a ruin, and his father is buried by the gate."
+ ],
+ "visit": "Free. The Brig o' Doon is five minutes' walk away. The Robert Burns Birthplace Museum is ticketed.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "One man, drunk",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Alloway_Auld_Kirk"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Tam_o'_Shanter_(poem)"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "alloway",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Mary and Angus Hogg",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Whare_Ghaists_And_Houlets_Nightly_Cry_-_geograph.org.uk_-_1213346.jpg"
+  }
+ },
+ "ex": null
+}

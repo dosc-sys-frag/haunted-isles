@@ -1,0 +1,47 @@
+{
+ "id": "maggiewall",
+ "n": "Maggie Wall's Monument",
+ "pl": "near Dunning, Perth and Kinross",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1657",
+ "lat": 56.3113,
+ "lon": -3.6076,
+ "tag": "Burnt here as a witch, and nobody knows who she was",
+ "text": [
+  "It stands by itself at the side of a back road near Dunning, a rough stone pillar twice as high as a man, with a cross on the top. On the front of it, in white letters, somebody has painted that Maggie Wall was burnt here in 1657 as a witch. The odd thing is the paint. It never fades. It's always clean and fresh, as though it had been done last week, and nobody has ever owned up to doing it, or seen anyone at it.",
+  "Nobody knows who Maggie Wall was, either. Scotland kept good records of its witches, and the names of more than 3,000 people who were accused have been gathered together, and she's not one of them. There were witches burned in this parish a few years later, and their names are known, but nobody put up a stone to them. The monument isn't mentioned by anyone until about 1800.",
+  "Some people think that she was real and that the family who owned the land wanted it forgotten. Others think that there never was a Maggie, and that she is there for all of the rest.",
+  "Whoever she was, she's looked after. There are always coins and shells and little toys at the foot of the cross, and flowers in a jar."
+ ],
+ "visit": "By the B8062, free, always there. There is a lay-by a few yards on.",
+ "grade": {
+  "last": "The paint is always fresh",
+  "by": "Nobody has seen who does it",
+  "temper": 0,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Survey of Scottish Witchcraft",
+   "https://witches.hca.ed.ac.uk/"
+  ],
+  [
+   "Maggie Wall, on Wikipedia",
+   "https://en.wikipedia.org/wiki/Maggie_Wall"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "maggiewall",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Euan Nelson",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Maggie_Wall_monument%2C_Dunning_-_geograph.org.uk_-_4391059.jpg"
+  }
+ },
+ "ex": null
+}

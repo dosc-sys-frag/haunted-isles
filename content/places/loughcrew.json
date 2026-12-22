@@ -1,0 +1,42 @@
+{
+ "id": "loughcrew",
+ "n": "Loughcrew",
+ "pl": "County Meath",
+ "nat": "Ireland",
+ "k": "stones",
+ "era": "3300 BC",
+ "lat": 53.7694,
+ "lon": -7.1031,
+ "tag": "The hag's mountain",
+ "text": [
+  "The Cailleach was as old as the hills, because she had made most of them. She was a giant and a hag, and one day she set out to become the ruler of all Ireland. She had only to jump from one of these hilltops to the next with an apron full of stones, and drop some on each as she landed. She did the first and the second, and there's a heap of stones on each of them to prove it. When she came to the last jump her foot slipped. She broke her neck, and they buried her where she fell.",
+  "The heaps are tombs, dozens of them, scattered along the ridge. On the side of the biggest one there's an enormous stone cut in the shape of a seat, and that's the Hag's Chair, where she used to sit and smoke her pipe and look over the country. You can sit there yourself and have a wish.",
+  "At sunrise on the spring and autumn equinoxes, people squeeze into Cairn T to see what happens at the back. A patch of light comes in and moves slowly across the stone, over suns and flowers that somebody carved on it about 5,000 years ago, one after another, as if it was reading them."
+ ],
+ "visit": "Free. A steep fifteen-minute climb from the car park. Cairn T is opened by guides at the equinoxes.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Nobody living",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Loughcrew"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "loughcrew",
+  "w": 900,
+  "h": 599,
+  "c": {
+   "a": "Haydn Hammerton",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Loughcrew_Cairn_in_snow.jpg"
+  }
+ },
+ "ex": null
+}

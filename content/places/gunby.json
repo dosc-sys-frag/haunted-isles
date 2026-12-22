@@ -1,0 +1,63 @@
+{
+ "id": "gunby",
+ "n": "Gunby Hall",
+ "pl": "near Spilsby, Lincolnshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1700s",
+ "lat": 53.1785,
+ "lon": 0.1925,
+ "tag": "He is still waiting for her by the pond",
+ "text": [
+  "Sir William Massingberd finished his new house at Gunby in 1700, a tall red-brick box standing by itself in the flat fields below the Wolds. He had a daughter, and he had plans for her. She had some of her own. She had fallen in love with one of the servants, a young man who rode the lead horse when the family coach went out, and the two of them had made up their minds to run away together.",
+  "Somebody told her father. On the night that they were going to go he went out and waited in the dark, and when the young man came for her he shot him. They dragged the body across the garden and put it into the pond. In some tellings he was so angry that he shot his daughter as well.",
+  "There's a path that goes along beside the water, and it's called the Ghost Walk. He's been seen there. He goes up and down as anybody does who has been kept waiting, and there are people who say that she comes in the end, and that they've seen the two of them walking together. Others haven't seen anything at all. They've been strolling round the garden on a warm afternoon when they've gone suddenly cold beside the pond, and had the feeling that somebody was looking at them.",
+  "It was said afterwards that the house had been cursed for it, and that no son would ever inherit Gunby from his father. The story isn't quite sure of itself. There are versions in which the lady is Sir William's wife. The family gave the house to the National Trust in 1944. Tennyson, who grew up a few miles away, had called it a haunt of ancient peace."
+ ],
+ "visit": "National Trust, ticketed. The Ghost Walk is in the gardens, beside the pond. Check opening times before you travel.",
+ "grade": {
+  "last": "No single date",
+  "by": "Visitors, beside the pond",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Lincolnshire Folk Tales Project",
+   "https://lincolnshirefolktalesproject.com/2024/06/20/gunby-hall-ghost"
+  ],
+  [
+   "Mysterious Britain",
+   "https://mysteriousbritain.co.uk/?p=4441"
+  ],
+  [
+   "Gunby Hall on Wikipedia",
+   "https://en.wikipedia.org/wiki/Gunby_Hall"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [
+  {
+   "says": "Built for Sir William Massingberd and dated 1700",
+   "src": "https://mysteriousbritain.co.uk/?p=4441"
+  },
+  {
+   "says": "The lover was a postilion rider, shot and put in the pond; both have been seen on the Ghost Walk",
+   "src": "https://www.aboutbritain.com/GunbyHall.htm"
+  },
+  {
+   "says": "Some versions say it was his wife, others that he killed his daughter too; a curse on male heirs",
+   "src": "https://www.ancient-history-sites.com/?p=262262"
+  },
+  {
+   "says": "Visitors report sudden chills and a feeling of being watched beside the pond",
+   "src": "https://www.gardensillustrated.com/gardens/haunted-gardens"
+  },
+  {
+   "says": "Given to the National Trust in 1944; Tennyson's line about it",
+   "src": "https://en.wikipedia.org/wiki/Gunby_Hall"
+  }
+ ],
+ "im": null,
+ "ex": null
+}

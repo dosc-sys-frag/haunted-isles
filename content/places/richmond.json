@@ -1,0 +1,43 @@
+{
+ "id": "richmond",
+ "n": "Richmond Castle",
+ "pl": "Richmond, North Yorkshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1700s to now",
+ "lat": 54.40218548,
+ "lon": -1.737511865,
+ "tag": "The drumming stopped at Easby Wood",
+ "text": [
+  "The soldiers at Richmond Castle once found the mouth of a tunnel under the keep. It was too narrow for any of them. They picked the smallest drummer boy they had, gave him a light, and told him to walk along it and keep on drumming, so that they could follow him from above and find out where it went.",
+  "He went in. They heard him go away under the wall, and they walked along on top of the sound, across the market place and out through the edge of the town, and down along the river towards Easby Abbey. It was a good strong beat to begin with. They'd gone about half a mile when it stopped, and they stood there in the wood and waited for it to start again. He never came out. There are still nights when somebody walking by the river hears a drum, faintly, from under their feet.",
+  "There may have been others down there. A potter called Thompson, who was out walking to get away from his wife, found a way in under the castle once, and came to a vault where King Arthur and all his knights were lying asleep round a great table. There was a horn on it, and a sword. He took hold of the sword, and began to draw it, and they stirred. He dropped it and ran. As he went he heard a voice behind him say that if he'd only drawn the sword or blown the horn, he'd have been the luckiest man ever born.",
+  "A stone marks the place where the drumming stopped. The tunnel hasn't been found."
+ ],
+ "visit": "English Heritage, ticketed. The walk to the Drummer Boy's Stone is free and takes half an hour.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Soldiers, listening from above",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Richmond_Castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "richmond",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Dylan Moore",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Bailey_and_keep%2C_Richmond_Castle_-_geograph.org.uk_-_1318287.jpg"
+  }
+ },
+ "ex": null
+}

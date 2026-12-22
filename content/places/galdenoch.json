@@ -1,0 +1,47 @@
+{
+ "id": "galdenoch",
+ "n": "Galdenoch Castle",
+ "pl": "near Leswalt, west of Stranraer",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1640s to 1700s",
+ "lat": 54.9226,
+ "lon": -5.1638,
+ "tag": "The ghost that sang louder than the minister",
+ "text": [
+  "One of the Agnews of Galdenoch had been on the losing side in a battle, and was making his way home by night. A farmer took him in, gave him supper and let him sleep by the fire. In the morning, though, the man stood in front of the door and wouldn't let him leave. Agnew was afraid that he was going to be given up. He shot him, and jumped on his horse and rode for Galdenoch.",
+  "That night, when he'd gone to bed, there was somebody else in the room. It was the farmer, and he had come to stay.",
+  "He was there for years. The house was sold, and he stayed on with the people who bought it. He was more of a nuisance than a terror. He broke the threads when the women were spinning, and dropped peat into the porridge. One cold day the old grandmother was sitting at her wheel when he picked her up, carried her out to the burn and ducked her in it. The family heard him outside saying that he'd washed granny and laid her on the wall to dry. They found her there, without a stitch on, and nearly dead with cold.",
+  "They sent for ministers to sing psalms at him, one after another. He sang louder than they did, and they went home beaten. Then there came a young man called Marshall, from Kirkcolm, who had a voice like a trumpet. He sang all through the night without stopping once. The rest of them dropped out, and it was only the two of them, roaring at each other in the dark. When the light came the ghost croaked, \"Roar awa, Marshall, I can roar nae mair,\" and nobody has heard from him since."
+ ],
+ "visit": "A roofless tower beside a working farm. Look at it from the road.",
+ "grade": {
+  "last": "No single date",
+  "by": "A household, and a row of ministers",
+  "temper": 3,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Strange Company on the ghost of Galdenoch",
+   "https://strangeco.blogspot.com/2019/08/the-vengeful-ghost-of-galdenoch.html"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Galdenoch_Castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "galdenoch",
+  "w": 900,
+  "h": 636,
+  "c": {
+   "a": "Mary and Angus Hogg",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Galdenoch_Castle_-_geograph.org.uk_-_1708980.jpg"
+  }
+ },
+ "ex": null
+}

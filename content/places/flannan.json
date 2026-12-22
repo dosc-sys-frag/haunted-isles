@@ -1,0 +1,43 @@
+{
+ "id": "flannan",
+ "n": "The Flannan Isles lighthouse",
+ "pl": "west of Lewis, Outer Hebrides",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "December 1900",
+ "lat": 58.28811,
+ "lon": -7.588285,
+ "tag": "Three keepers, and nobody there",
+ "text": [
+  "The relief boat was late, because of the weather, and it was Boxing Day 1900 before she got out to the lighthouse on Eilean Mòr. There should have been a flag up, and men on the landing with the empty boxes. There was nobody. They blew the whistle and sent up a rocket. In the end Joseph Moore was put ashore, and he climbed the long steps to the lighthouse by himself, calling as he went.",
+  "The gate was shut and so was the door. Inside, the clock had stopped, the fire had been out for days and the beds were unmade. James Ducat, Thomas Marshall and Donald McArthur weren't in any of the rooms. The lamp was cleaned and filled and ready to be lit. Two of the men had taken their boots and oilskins, but the third set was still hanging on its hook, so one of them had gone out into a winter gale in his shirtsleeves.",
+  "People on Lewis hadn't ever liked the island. Shepherds who took their sheep out there in the summer would take off their hats when they landed, turn round with the sun and say their prayers before they did anything else, and they wouldn't sleep a night on it.",
+  "The superintendent, Robert Muirhead, went over it all himself. He found that the sea had torn up the turf and bent the iron railings more than a hundred feet above the west landing. He thought that the men had gone down to save their gear, and that one great wave had taken all three. No bodies were ever found."
+ ],
+ "visit": "Twenty miles out in the Atlantic. Boat trips run from Lewis in summer when the weather allows.",
+ "grade": {
+  "last": "Boxing Day 1900",
+  "by": "Nobody. They had gone",
+  "temper": 5,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "flannan",
+  "w": 500,
+  "h": 338,
+  "c": {
+   "a": "JJM",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St._Flannan%27s_Cell_and_Flannan_Isles_Lighthouse_-_geograph.org.uk_-_623920.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,43 @@
+{
+ "id": "clophill",
+ "n": "Old St Mary's, Clophill",
+ "pl": "Clophill, Bedfordshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1963 to now",
+ "lat": 52.0373,
+ "lon": -0.4096,
+ "tag": "Somebody had been opening the graves",
+ "text": [
+  "In March 1963 two boys were playing about in the empty church on the hill above Clophill. It had no roof on, and hadn't been used for a long time. Somebody had been there before them. There were bones laid out on the floor in a pattern, and a skull had been stuck on a spike. They were from the grave of a young woman called Jenny Humberstone, who had died in 1770 at the age of 22, and the slab had been dragged off it.",
+  "The papers said that it was black magic. After that there was no peace up there at all. People came from miles away on Midsummer's Eve and Halloween to see what would happen, and some came to make sure that something did, and more of the graves were opened.",
+  "People who come up at night still say that they hear voices in the tower.",
+  "It had a bad name long before any of that, because of body snatchers. Then the village grew tired of it. The ruin was repaired in 2013 and it has a staircase now, so that you can go up the tower and see right across the county, and people walk up there with their dogs."
+ ],
+ "visit": "Free, always open. A short climb up a track from the village. The graves have been put right, so please leave them alone.",
+ "grade": {
+  "last": "No single date",
+  "by": "People who go up at night",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/St_Mary's_Church,_Clophill"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "clophill",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Mr Biz",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Old_Church%2C_Clophill_-_geograph.org.uk_-_2816961.jpg"
+  }
+ },
+ "ex": null
+}

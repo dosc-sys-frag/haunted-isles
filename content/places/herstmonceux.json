@@ -1,0 +1,48 @@
+{
+ "id": "herstmonceux",
+ "n": "Herstmonceux Castle",
+ "pl": "near Hailsham, East Sussex",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1400s to now",
+ "lat": 50.8702,
+ "lon": 0.3392,
+ "tag": "The drummer on the battlements is nine feet tall",
+ "text": [
+  "Old Lord Dacre let it be known that he was dead. It wasn't true. He had a wife who was a good deal younger than he was, and very beautiful, and he wanted to know how she'd behave. He hid himself in a room in the castle. Before long there were gentlemen riding over to be kind to the widow.",
+  "So at night he dressed himself up as a drummer, and rubbed himself all over with phosphorus so that he glowed, and marched along the battlements banging on a drum. It worked very well, and the gentlemen went home at a gallop. His wife knew perfectly well who it was. She stood it for as long as she could. Then one night, when he'd gone back to his room, she turned the key in the door, and she didn't open it again.",
+  "He starved in there. He has gone on drumming, though, and he's supposed to be nine feet tall now, with blue sparks coming off his sticks.",
+  "Others will tell you that he was a soldier who was killed at Agincourt, and that he followed Sir Roger Fiennes home from the war. There were smugglers on the marshes here for a long time, and they may have been very glad that people were afraid to come out and look.",
+  "There's a Grey Lady as well. She was Grace Naylor, who died in the castle in 1727 when she was still a girl, and her governess is supposed to have starved her."
+ ],
+ "visit": "The castle belongs to a Canadian university. The gardens and grounds are ticketed. The inside has been closed for repairs, so ask about castle tours before you go.",
+ "grade": {
+  "last": "No single date",
+  "by": "Suitors and smugglers",
+  "temper": 3,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Historic England on the phantom drummer",
+   "https://heritagecalling.com/2016/10/24/7-spooky-tales-from-englands-haunted-castles/"
+  ],
+  [
+   "Queen's University on the castle ghosts",
+   "https://www.queensu.ca/gazette/stories/spooky-stories-500-year-old-castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "herstmonceux",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Michael Coppins",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Herstmonceux_Castle_with_moat.jpg"
+  }
+ },
+ "ex": null
+}

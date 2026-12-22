@@ -1,0 +1,42 @@
+{
+ "id": "knockma",
+ "n": "Knockma",
+ "pl": "near Tuam, County Galway",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "Ancient to now",
+ "lat": 53.4819,
+ "lon": -8.9605,
+ "tag": "The King of the Fairies took his wife, so he dug up the hill",
+ "text": [
+  "Finvarra is King of the Connacht fairies, and he lives under this hill. He has a queen of his own who is the most beautiful woman anywhere, but it has never stopped him from looking at other people's.",
+  "There was a young lord who married a girl called Ethna, and she was the loveliest bride in Ireland. The feasting went on for days. One night in the middle of a dance she slipped down out of his arms on to the floor, and nobody could wake her, and in the morning her bed was empty. He rode to the hill. He heard voices in the air over his head, laughing, and they were saying that Finvarra had her now and that he would never see her face again.",
+  "He brought every man that he could find, with spades, and they dug a great trench down into the side of the hill. When they came back in the morning the grass had closed over it as if nobody had been there. It was the same the next day, and the next. Then a voice told him to sprinkle the ground with salt. That night it stayed open. They dug on, until he could put his ear to the earth and hear the fairies talking and one of them crying out that the spades were going to cut them, and at last Finvarra said that they could have her.",
+  "She lay as if she was asleep for a whole year, until he found that there was a fairy girdle round her waist, and he burned it, and she opened her eyes. People used to show the trench on the hill. Oscar Wilde's mother put the story in print in 1887. Queen Maeve is supposed to be buried in one of the cairns on the top."
+ ],
+ "visit": "Free. Woodland paths go up from the car park beside Castle Hackett.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A young lord, digging",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Cnoc_Meadha"
+  ],
+  [
+   "Ethna the Bride, Library Ireland",
+   "https://www.libraryireland.booksulster.com/AncientLegendsSuperstitions/Ethna-Bride.php"
+  ],
+  [
+   "Galway Tourism",
+   "https://www.galwaytourism.ie/knockma-hill/"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

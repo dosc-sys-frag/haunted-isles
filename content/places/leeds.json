@@ -1,0 +1,47 @@
+{
+ "id": "leeds",
+ "n": "Leeds Castle",
+ "pl": "near Maidstone, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1441 to now",
+ "lat": 51.248888888,
+ "lon": 0.63,
+ "tag": "Two black dogs, and you want the second one",
+ "text": [
+  "Eleanor Cobham was a duchess, and if the young King died, her husband would be next in line. In 1441 she was accused of going to a witch and an astrologer to find out when that would be. They held her for a time at Leeds Castle before they tried her, and she was locked up for the rest of her life.",
+  "It was after that, people say, that the dog began to be seen. He's large and black and curly-haired, and he pads along the passages and goes into walls and out through doors that are shut. For a long time the families who lived here dreaded the sight of him, because when he came somebody in the house would die.",
+  "There's a second black dog, though, and he means well. Somebody was sitting in a window seat over the moat one day, quite comfortable, when the dog appeared in the room and barked, and wouldn't stop barking or leave them alone. In the end they got up to see what was the matter with him. As they did, the window they'd been leaning on came away from the wall, seat and all, and went down into the water.",
+  "The stories come from the castle's own staff, and from the families who lived there. Nobody has worked out how you tell the two dogs apart."
+ ],
+ "visit": "Ticketed, open most of the year.",
+ "grade": {
+  "last": "No single date",
+  "by": "The families who lived there",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Leeds Castle on its ghosts",
+   "https://www.leeds-castle.com/news/leeds-castle-ghost-stories/"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Leeds_Castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "leeds",
+  "w": 900,
+  "h": 598,
+  "c": {
+   "a": "Misterzee",
+   "l": "CC BY 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Castle_Leeds1_cz.jpg"
+  }
+ },
+ "ex": null
+}

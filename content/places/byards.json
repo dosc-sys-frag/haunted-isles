@@ -1,0 +1,44 @@
+{
+ "id": "byards",
+ "n": "Byard's Leap",
+ "pl": "near Sleaford, Lincolnshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "Medieval",
+ "lat": 53.023,
+ "lon": -0.528,
+ "tag": "A blind horse, a witch and a very long jump",
+ "text": [
+  "Old Meg lived in a cave beside the Roman road, and when she looked at a field the corn withered in it. The cattle died, and so did the babies. A retired soldier who was living in the village said that if they'd find him a horse he would put his sword through her heart.",
+  "He asked the witch's own trick to choose it for him. The horses were all drinking at the pond, and he threw a stone in among them, and said that he'd have the one that lifted its head first. It was Byard. Byard was old and he was blind. The soldier thought about that, and then he saddled him.",
+  "He rode up to the cave and called to Meg to come out and get up behind him. She shouted back that he'd have to wait. She was buckling her shoes, she said, and then she had to suckle her cubs. All at once she was out, and with one spring she was up on the horse's back, and she dug in her claws. Blind Byard screamed and leapt, and he came down sixty feet away. The soldier turned in the saddle while they were in the air and ran his sword through her, and she fell off into the pond.",
+  "There are four big horseshoes set in the ground here, where he took off, and four more where he landed. Pace it out.",
+  "The folklorist Ethel Rudkin wrote the story down in 1934. In other tellings the man is a knight, or a shepherd, but the horse is always Byard, and he's always blind."
+ ],
+ "visit": "Free, beside the B6403 near Cranwell.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "An old soldier on a blind horse",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Byard's_Leap"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "byards",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Richard Croft",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Byards_Leap_-_geograph.org.uk_-_130593.jpg"
+  }
+ },
+ "ex": null
+}

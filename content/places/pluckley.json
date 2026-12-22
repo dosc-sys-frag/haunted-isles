@@ -1,0 +1,46 @@
+{
+ "id": "pluckley",
+ "n": "Pluckley",
+ "pl": "near Ashford, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1939 to now",
+ "lat": 51.1761,
+ "lon": 0.7578,
+ "tag": "Twelve ghosts and a wood that screams",
+ "text": [
+  "You could keep company with the dead in Pluckley all the way round the village. Begin at Fright Corner, where a highwayman was run through with a sword and left pinned to a hollow oak. He dies there again after dark. At the brickworks a man who fell to his death can still be heard screaming on the way down. A schoolmaster hangs in Dicky Buss's Lane, and there's a colonel in the wood. A lady in red goes about among the graves at St Nicholas's looking for her child, and by the bridge there used to be an old woman who sold watercress and sat there of an evening with her pipe and her gin. One spark was enough. She glows a little still, on some nights.",
+  "When you have had your fill of them there's Dering Wood, to the south, which people call the Screaming Woods. They go in there at night to listen, and some of them get lost.",
+  "In 2025 a study in the journal Folklore traced ten of the ghosts to a local writer, Frederick Sanders, who published them between 1939 and 1960, and three more to a piece in the TV Times by the actor Desmond Carrington. People who live here have reported others since."
+ ],
+ "visit": "A pretty village with a good pub. Residents ask people to stay away at Halloween.",
+ "grade": {
+  "last": "No single date",
+  "by": "Two or three writers, and the village since",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "UWE Bristol on the research",
+   "https://www.uwe.ac.uk/news/research-uncovers-truth-about-pluckleys-ghosts"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Pluckley"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "pluckley",
+  "w": 900,
+  "h": 596,
+  "c": {
+   "a": "Julian P Guffogg",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Pluckley_Church_-_geograph.org.uk_-_1361245.jpg"
+  }
+ },
+ "ex": null
+}

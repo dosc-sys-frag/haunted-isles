@@ -1,0 +1,42 @@
+{
+ "id": "shipwrights",
+ "n": "The Shipwright's Arms",
+ "pl": "Hollowshore, near Faversham, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1800s to now",
+ "lat": 51.3376,
+ "lon": 0.8757,
+ "tag": "A drowned captain at the foot of the bed",
+ "text": [
+  "It was a freezing night, a long time ago, and a ship had gone down in the Swale. The captain got ashore. He was half drowned, and he'd dragged himself through the mud to the bank when he saw a light across the marsh, and it was this inn, which was then as it is now the only house for miles. He got as far as the door and knocked. The landlord called down to ask who was there, and didn't like the sound of him, and wouldn't open it. In the morning he found him dead on the step.",
+  "He comes in now whenever he likes. You notice the cold first, and then the smell, which is rum and tar and tobacco. One landlady woke in the night and found him standing at the foot of her bed in a reefer jacket and a cap, with glaring eyes. A landlord's son, Barry Tester, woke up and found the old man in the bed beside him.",
+  "It's the families who kept the inn who tell it, and they grew used to him. Customers have seen him too. He walks through the bar and into a small room at the side, and somebody goes to look, and there's nobody in there."
+ ],
+ "visit": "A weatherboarded pub on its own beside the creek, down a long track. Check that it is open before you go.",
+ "grade": {
+  "last": "No single date",
+  "by": "The families who kept the inn",
+  "temper": 2,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Haunted Britain on Kent",
+   "https://haunted-britain.com/haunted-kent.htm"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "shipwrights",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Chris Whippet",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Shipwrights_Arms,_Hollowshore_-_geograph.org.uk_-_3678133.jpg"
+  }
+ },
+ "ex": null
+}

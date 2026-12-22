@@ -1,0 +1,43 @@
+{
+ "id": "drury",
+ "n": "Theatre Royal, Drury Lane",
+ "pl": "Covent Garden, London",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1800s to now",
+ "lat": 51.5131,
+ "lon": -0.1203,
+ "tag": "The Man in Grey, who comes to the good ones",
+ "text": [
+  "The actors look out for him at rehearsals. He comes in the daytime, usually between the morning and the late afternoon, and he sits or walks along the back of the upper circle in a long grey riding cloak, with a powdered wig and a three-cornered hat, like a man from two hundred years ago who has come in to see how it's getting on. If anyone goes up to speak to him he moves off along the row and goes into the wall, always at the same place.",
+  "Nobody at Drury Lane is sorry to see him. The shows he visits are the ones that run, and there have been casts who were quite downcast because he had stayed away.",
+  "The story goes that in 1848 some workmen came to a part of that wall that sounded hollow, and when they broke through they found a little room, or a passage, that had been bricked up. There was a skeleton inside it with a dagger between its ribs. Nobody ever found out who he was.",
+  "Actors and front-of-house staff have reported the Man in Grey over many decades. The theatre's historian, W. J. Macqueen-Pope, said that he had seen him often, and as he was also its publicist he made sure that people heard about it."
+ ],
+ "visit": "A working West End theatre, with guided tours.",
+ "grade": {
+  "last": "No single date",
+  "by": "Actors and staff, over decades",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Theatre_Royal%2C_Drury_Lane"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "drury",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Sue Adair",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Theatre_Royal%2C_Drury_Lane_-_geograph.org.uk_-_543440.jpg"
+  }
+ },
+ "ex": null
+}

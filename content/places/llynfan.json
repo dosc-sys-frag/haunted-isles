@@ -1,0 +1,44 @@
+{
+ "id": "llynfan",
+ "n": "Llyn y Fan Fach",
+ "pl": "near Llanddeusant, Carmarthenshire",
+ "nat": "Wales",
+ "k": "strange",
+ "era": "Medieval",
+ "lat": 51.882,
+ "lon": -3.743,
+ "tag": "She came out of the water, and went back into it",
+ "text": [
+  "A widow's son from Blaensawdde used to bring the cattle up here to graze. One day he saw a woman sitting on the water, combing her hair, with the lake for a looking glass. He held out the only thing he had, which was some barley bread. She said that it was baked too hard, and went under. The next day he brought dough, and that was no good either. On the third day the bread was half baked, and she smiled, and came ashore.",
+  "She said that she'd marry him, and she brought cattle and sheep and horses with her up out of the lake, as many as she could count in one breath. There was one condition. If he struck her three times without a cause, she'd have to go back.",
+  "They were happy for years and had three sons. The first blow was hardly a blow at all, just a tap with his gloves to hurry her up when they were late for a christening. The second was at a wedding, where she'd burst into tears, and he touched her arm to ask her why. The third time was at a funeral. She was laughing. She said that when people die their troubles are over, and he put out his hand to hush her.",
+  "She walked out of the house then and called to her cattle, every one by name, and they followed her over the mountain to the lake. Even the little black calf that had been slaughtered came down off its hook. Four oxen that were ploughing went too, and dragged the plough behind them, and you can still be shown the furrow.",
+  "She came back to her sons now and again, and taught them about herbs. They became the Physicians of Myddfai, who were real doctors. Their remedies are in a manuscript from the fourteenth century."
+ ],
+ "visit": "Free. A two-mile walk uphill on a stony track from the car park beyond Llanddeusant.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "One young man",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Llyn_y_Fan_Fach"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "llynfan",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "SNappa2006",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Llyn_y_Fan_Fach_%281323880330%29.jpg"
+  }
+ },
+ "ex": null
+}

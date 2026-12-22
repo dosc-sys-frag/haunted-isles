@@ -1,0 +1,51 @@
+{
+ "id": "dover",
+ "n": "Dover Castle",
+ "pl": "Dover, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1800s to now",
+ "lat": 51.128268,
+ "lon": 1.3235035,
+ "tag": "A headless boy, still drumming",
+ "text": [
+  "There was a drummer boy at Dover in the wars with Napoleon, and one night he was sent on an errand through the castle by himself. He was carrying some money, or else it was a message. Two men knew that he was coming. They found the boy in the morning, but they'd cut off his head.",
+  "He still walks the battlements. Some people see him, and he has nothing above the collar. More often it's only the drum that you hear, going along the wall ahead of you in the dark, quite steadily, as though it was keeping his spirits up. Nobody has ever found out who he was.",
+  "He has plenty of company. A woman in red comes and goes on the stairs of the keep, crying. In the King's bedroom the staff have seen a pair of legs walk through a doorway with no body on top of them. And deep down in the tunnels under the cliff, people have met a man in wartime uniform who was busy checking the equipment and took no notice of them. Some thought that he was one of the guides.",
+  "The first of those tunnels were dug from around 1800 to hold soldiers who were waiting for a French invasion. In 1940 they were used again, and the evacuation of Dunkirk was run from down there by people who hardly saw daylight for a week."
+ ],
+ "visit": "English Heritage, ticketed. The wartime tunnels are by timed tour.",
+ "grade": {
+  "last": "No single date",
+  "by": "Castle staff and visitors",
+  "temper": 4,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Dover_Castle"
+  ],
+  [
+   "Kent Archaeological Society on Kent hauntings",
+   "https://kentarchaeology.org.uk/notes/tag/Hauntings"
+  ],
+  [
+   "Kent Online on Kent hauntings",
+   "https://www.kentonline.co.uk/kent/news/the-most-haunted-places-in-kent-to-brave-this-halloween-256540/"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "dover",
+  "w": 900,
+  "h": 522,
+  "c": {
+   "a": "Chensiyuan",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:1_dover_castle_aerial_panorama_2017.jpg"
+  }
+ },
+ "ex": null
+}

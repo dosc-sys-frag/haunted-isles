@@ -1,0 +1,43 @@
+{
+ "id": "glamis",
+ "n": "Glamis Castle",
+ "pl": "Angus",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1800s",
+ "lat": 56.6203,
+ "lon": -3.0024,
+ "tag": "There is one more window outside than in",
+ "text": [
+  "Something was known at Glamis that was only ever told to three people, the Earl, his heir and the man who managed the estate. The heir heard it on the night he came of age. There were some who had been cheerful young men until then, and were not afterwards.",
+  "What people said was that a child had been born to the family so badly deformed that they gave out he was dead. He wasn't. He was strong, and he lived for a very long time, in a hidden room, and was taken out to walk on the roof at night. Once when the Earl was away the guests decided to find the place. They went into every room they could get to and hung a towel out of the window, and then they all went outside to look. There were windows with no towel in them.",
+  "There's another room as well, and it's walled up. Earl Beardie was a guest here, and he wanted to go on playing cards when it had turned midnight and was the Sabbath. Nobody would play with him. He shouted that he would play with the Devil himself, then, until Judgement Day, and there was a knock at the door. They're still at it. You can hear the dice and the swearing.",
+  "The secret was being talked about in print by the 1880s. Members of the family have seen a lady in grey in the chapel, kneeling, with the sun coming through her."
+ ],
+ "visit": "Open to visitors spring to autumn, ticketed.",
+ "grade": {
+  "last": "No single date",
+  "by": "The family, and uneasy guests",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Glamis_Castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "glamis",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Worldfootage",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG"
+  }
+ },
+ "ex": null
+}

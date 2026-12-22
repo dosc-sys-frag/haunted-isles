@@ -1,0 +1,42 @@
+{
+ "id": "tara",
+ "n": "Hill of Tara",
+ "pl": "County Meath",
+ "nat": "Ireland",
+ "k": "stones",
+ "era": "3000 BC",
+ "lat": 53.5775,
+ "lon": -6.6119,
+ "tag": "The stone that roars for a true king",
+ "text": [
+  "The high kings of Ireland were made here, and it was the stone that decided. A man could have all the armies he liked, but when he put his foot on the Lia Fáil it either screamed or it didn't, and if it was silent he wasn't the king.",
+  "The gods had Tara before there were any kings. Even afterwards it wasn't altogether safe. At Samhain, at the end of October, the doors stood open between that world and this one, and every year a creature called Aillén came out of the ground playing a harp so sweetly that everyone who heard it fell asleep. Then he opened his mouth and breathed fire, and burned the hall down round them. This went on for twenty-three years. The boy who stopped it was Fionn mac Cumhaill. He sat up holding the point of a spear against his own forehead, so that the pain would keep him awake, and when Aillén came he killed him.",
+  "There isn't much to see now but green banks and a very great deal of sky. The oldest thing on the hill is the Mound of the Hostages, which was built around 3000 BC, and its passage lets in the rising sun at Samhain, and again in early February."
+ ],
+ "visit": "Free, always open. The visitor centre in the church is seasonal.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A king's household, asleep",
+  "temper": 5,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Hill_of_Tara"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "tara",
+  "w": 330,
+  "h": 247,
+  "c": {
+   "a": "Patrick Brown",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Collinaditara.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "wistman",
+ "n": "Wistman's Wood and the Hairy Hands",
+ "pl": "Dartmoor, Devon",
+ "nat": "England",
+ "k": "strange",
+ "era": "1921 to now",
+ "lat": 50.5778,
+ "lon": -3.9614,
+ "tag": "The wood, the hounds and the hands",
+ "text": [
+  "You come on Wistman's Wood quite suddenly, in a fold of the open moor. The oaks are ancient, but on parts of the slope they're hardly taller than a man, and they grow out of a heap of boulders with their branches twisted round each other. Everything is wrapped in moss. This is where the Wisht Hounds are kennelled. They're black, with eyes like coals, and at night the huntsman lets them out across the moor to run down lost souls. If you hear them you should lie flat on your face until they've gone over.",
+  "A few miles off, on the road by Postbridge, there's something else. You're driving along with nothing on the road when a pair of hands closes over your own on the wheel. They're large and covered in hair, and they pull towards the ditch.",
+  "That road began to get its name in 1921, when the doctor from Dartmoor prison was killed there on his motorcycle. In August of that year an army captain was thrown off his, and said afterwards that hands had taken hold of him and forced him off the road. In 1924 a woman who was sleeping in a caravan nearby woke up with the feeling that something was wrong. She looked across at the window, and there was a hand on it, climbing."
+ ],
+ "visit": "Park at Two Bridges and walk a mile and a half north. The wood is fragile, and walkers are asked to look at it from the edge and not go in among the trees.",
+ "grade": {
+  "last": "1924",
+  "by": "Drivers and riders, alone",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Wistman%27s_Wood"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "wistman",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "alex jane from london, uk",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Wistman%27s_Wood_in_winter.jpg"
+  }
+ },
+ "ex": null
+}

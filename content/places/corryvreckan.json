@@ -1,0 +1,42 @@
+{
+ "id": "corryvreckan",
+ "n": "The Corryvreckan whirlpool",
+ "pl": "between Jura and Scarba, Argyll",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "Ancient",
+ "lat": 56.153,
+ "lon": -5.71,
+ "tag": "The hag does her washing here",
+ "text": [
+  "When the autumn is nearly over, the Cailleach comes down to the sea between Jura and Scarba to do her washing. She's the old woman of winter, and what she washes is her great plaid, in a tub that is big enough for it. She treads on it with her feet. The roar can be heard for three days before she's finished and for miles inland. When she takes it out it's pure white, and she spreads it over the hills to dry, and that's the first snow.",
+  "There was a Norse prince called Breacan who wanted to marry the daughter of the Lord of the Isles, and her father told him that he could have her if he'd anchor his boat in the whirlpool for three days and nights. He went home to ask how it could be done. He was told to take three ropes, one of hemp, one of wool and one made from the hair of women who had never been unfaithful, and he went all round the country collecting it. The first rope broke on the first night and the second on the second. On the third night the last one parted. There was one hair in it that shouldn't have been there. His dog dragged his body ashore.",
+  "The tide runs through this gap at a terrific speed, and there's a pinnacle of rock on the sea bed that it has to climb over. George Orwell was very nearly drowned here in 1947, with his small son in the boat, while he was living on Jura and writing Nineteen Eighty-Four."
+ ],
+ "visit": "Boat trips go out in summer from the Argyll coast. You can also walk to the north end of Jura and look down on it.",
+ "grade": {
+  "last": "Every autumn",
+  "by": "Anyone within earshot",
+  "temper": 5,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Corryvreckan"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "corryvreckan",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Oliver Dixon",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Corryvreckan_whirlpool_-_geograph.org.uk_-_4160212.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,43 @@
+{
+ "id": "mawnan",
+ "n": "Mawnan Old Church",
+ "pl": "near Falmouth, Cornwall",
+ "nat": "England",
+ "k": "strange",
+ "era": "1976 to now",
+ "lat": 50.101,
+ "lon": -5.098,
+ "tag": "Something with feathers above the tower",
+ "text": [
+  "At Easter in 1976 two sisters on holiday, June and Vicky Melling, were walking through the wood by Mawnan church. Something was over the tower. It was a big man covered in feathers, and he was hanging in the air. They ran back to their father, and they were so frightened that he packed up and took the whole family home three days early. He let them draw it, but he wouldn't let anybody talk to them.",
+  "That summer two girls of fourteen were camping in the trees below the church. It was getting late when they heard hissing. They looked round. It was standing among the pines like an owl with pointed ears, and it was as tall as a man, with red eyes that shone. They thought that it was somebody dressed up and laughed at it. Then it went up, straight up into the air through the branches, and they saw its feet, and it had black claws like pincers.",
+  "They called it the Owlman. All of the first reports came through Tony Shiels, a showman and wizard who was also busy raising sea monsters in Falmouth Bay that year, and he said himself that he told lies sometimes. Barn owls nest in churches, and they look a good deal bigger when you're not expecting them.",
+  "Others who had never heard of Shiels have written in since to say that they've seen it. The church stands alone among the trees, inside the bank of a much older ring, and it gets dark there early."
+ ],
+ "visit": "Free. The church is alone in the trees at the mouth of the Helford river, on the coast path.",
+ "grade": {
+  "last": "1976",
+  "by": "Two sisters, then two friends",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Owlman"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "mawnan",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Andrewrabbott",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Mawnan_and_St_Stephen%27s_church%2C_Mawnan.JPG"
+  }
+ },
+ "ex": null
+}

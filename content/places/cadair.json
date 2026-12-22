@@ -1,0 +1,43 @@
+{
+ "id": "cadair",
+ "n": "Cadair Idris",
+ "pl": "near Dolgellau, Gwynedd",
+ "nat": "Wales",
+ "k": "strange",
+ "era": "Ancient",
+ "lat": 52.699827777,
+ "lon": -3.908694444,
+ "tag": "Sleep on it, and wake up mad or a poet",
+ "text": [
+  "Idris was a giant, and he liked to look at the stars. He used the whole of this mountain for a chair, and he'd sit with his back against the ridge and his feet somewhere down in the lake, and work out how they moved. When there was some grit in his shoe he shook it out, and three great boulders at the foot of the hill are what fell on the ground.",
+  "If you spend a night by yourself on the top of Cadair Idris, you'll come down in the morning a poet, or you'll come down mad. That's what everyone says. There's a third thing that can happen, but people don't always mention it, which is that you don't come down at all.",
+  "The hounds of Gwyn ap Nudd hunt over these slopes in the dark. He's the king of the fairies and of the dead, and the dogs are white with red ears. They sound loudest when they're a long way off. It's when they begin to sound quiet that they're near you, and anybody who hears them will die.",
+  "There was a prince called Idris who fought the Irish round here in the seventh century. The deep lake under the summit is Llyn Cau, and there's supposed to be a monster in that as well, which once pulled down a young man who was swimming across it."
+ ],
+ "visit": "Free, with paid parking at Minffordd. A hard mountain walk of five or six hours.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Anyone who sleeps on the top",
+  "temper": 5,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Cadair_Idris"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "cadair",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Entopos",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Cadair_Idris_from_Bwlch_y_Rhiwgyr.jpg"
+  }
+ },
+ "ex": null
+}

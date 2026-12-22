@@ -1,0 +1,43 @@
+{
+ "id": "knock",
+ "n": "Knock",
+ "pl": "County Mayo",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "21 August 1879",
+ "lat": 53.7921,
+ "lon": -8.9177,
+ "tag": "Three figures on the wall of the church, in the rain",
+ "text": [
+  "It was pouring with rain at eight in the evening on 21 August 1879, and not quite dark. The priest's housekeeper was walking a friend home, a young woman called Mary Byrne, and they came past the end of the church. There were three people standing there in a bright light, close up against the gable. The women thought that they were statues. They wondered when Father Cavanagh had bought them, and why he'd left them out in the wet.",
+  "Then they understood that these weren't statues at all, and Mary Byrne ran for her family.",
+  "It was the Virgin, in white, with a crown on, and Joseph beside her with his head bent, and St John holding a book. There was an altar behind them, and a lamb on it, and something like wings going round. The neighbours came and knelt down in the mud. They stayed there for two hours, soaked to the skin, and watched. An old woman went right up to kiss the Virgin's feet, and there was nothing under her hands. She said that she couldn't understand it, when she could see them so plainly. The rain was driving straight at that wall, but where the figures were it was dry, and the ground was dry under them.",
+  "Fifteen people told the Church what they had seen, from a boy of five to an old woman who had no English. A farmer half a mile off had seen a globe of golden light at the end of the church, and hadn't known what it was until next day. In 1936 those who were still alive were asked again, and they said the same. People have wondered about a magic lantern."
+ ],
+ "visit": "A big, busy shrine with a museum, open all year and free. The end wall of the old church is inside a glass chapel.",
+ "grade": {
+  "last": "21 August 1879",
+  "by": "Fifteen people, in the rain",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Knock_Shrine"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "knock",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "Paul Cowan",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Knock_Shrine.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gullion",
+ "n": "Slieve Gullion",
+ "pl": "County Armagh",
+ "nat": "N. Ireland",
+ "k": "strange",
+ "era": "Ancient",
+ "lat": 54.133333333,
+ "lon": -6.433333333,
+ "tag": "Swim in the lake and you will come out old",
+ "text": [
+  "There were two sisters who both wanted Fionn mac Cumhaill, and the elder one, Miluchra, had heard the younger one say that she'd never marry a man with grey hair. So she went up to the little lake at the top of Slieve Gullion and put a spell on it. Then she sat down on the bank and waited.",
+  "Fionn was out hunting, and he came on her there, crying as if her heart would break. She'd dropped her gold ring in the water, she said. He was never able to say no to anybody in trouble. He took off his clothes and dived in, and went round the bottom of the lake three times until he found it. When he reached up out of the water to give it to her, she took it and vanished. He pulled himself out on to the grass, and he was an old man, so weak that he couldn't stand up.",
+  "His warriors came looking for him, and didn't know him. He had to whisper to them who he was. They carried him on their shields to the cairn, and dug for three days and nights, until the witch came up out of the ground with a gold cup in her hand and let him drink from it. He was young again then, all except for his hair. It stayed white. He said that he rather liked it.",
+  "The cairn beside the lake is the highest passage tomb still surviving in Ireland, and the sun on the shortest day goes down in line with its door. People still think twice about swimming there."
+ ],
+ "visit": "Free. A forest drive goes most of the way up, and then it is a steep half-hour's walk.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Fionn, and his men",
+  "temper": 3,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Slieve_Gullion"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "gullion",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Deathpool4 at English Wikipedia",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Slieve_Gullion.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "brentor",
+ "n": "Brent Tor",
+ "pl": "Dartmoor, Devon",
+ "nat": "England",
+ "k": "strange",
+ "era": "1130 to now",
+ "lat": 50.6032,
+ "lon": -4.1625,
+ "tag": "The church the Devil moved",
+ "text": [
+  "They were going to build the church at the bottom of the hill, where it would have been convenient. They'd brought all the stone and made a start on the walls. In the morning there was nothing there. It had all been carried up to the very top of the tor in the night, and everyone knew whose doing it was, because the Devil thought that nobody would climb so far to say their prayers. They brought it down again, and up it went. In the end the people grew more stubborn than he was. They built it on the top and gave it to St Michael, who came and threw rocks at the Devil until he left.",
+  "There's another story that has the Devil out of it. A merchant was caught in a storm at sea and expected to be drowned. He promised St Michael that if he lived he'd build a church on the first land he saw, and what he saw was this crag.",
+  "It is a strange little place to say your prayers in. The rock is the stump of an old volcano, 1,100 feet up, and there's barely room on it for the graves. When the cloud is low you can stand on the moor and see a church floating by itself in the air. There has been one up there since about 1130, and it stands on the St Michael's Line."
+ ],
+ "visit": "Free, always open. A steep ten-minute path from the car park. Services are still held.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Builders, every morning",
+  "temper": 3,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Brent_Tor"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "brentor",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Tony Atkin",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Brent_Tor_-_geograph.org.uk_-_183206.jpg"
+  }
+ },
+ "ex": null
+}

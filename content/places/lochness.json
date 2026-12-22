@@ -1,0 +1,43 @@
+{
+ "id": "lochness",
+ "n": "Loch Ness",
+ "pl": "near Inverness, Highland",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "565 to now",
+ "lat": 57.324,
+ "lon": -4.4419,
+ "tag": "It was dragged back as if by ropes",
+ "text": [
+  "In 565 St Columba came to the River Ness and wanted to get across. On the bank there were people burying a man. He'd been swimming, they said, and something in the water had seized him and bitten him to death. Columba looked at the body, and then told one of his own followers to take off his clothes and swim over to fetch the boat.",
+  "Lugne Mocumin did as he was told. He was halfway across when it came up behind him with its mouth open and a great roar. Everybody on the bank stood stiff with terror. Columba raised his hand and made the sign of the cross. He told it to go no further and not to touch the man, and to go back at once. It stopped as though it had been hauled back with ropes, though there was hardly the length of a pole between them.",
+  "After that there were stories of water horses in the loch from time to time, and nobody outside took much notice. Then in 1933 a new road was finished along the north side, and people began to drive along it and look at the water. The newspapers got hold of it that spring. There have been people sitting beside the loch with cameras ever since, and one or two of them have given it their whole lives.",
+  "Adomnán wrote the story of Columba and the beast about a century after it happened. The best-known photographs have been argued over from the day that they were taken."
+ ],
+ "visit": "Urquhart Castle, ticketed, has the widest view of the deep water. There are free lay-bys all along the A82.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Hundreds of people",
+  "temper": 4,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Loch_Ness_Monster"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "lochness",
+  "w": 900,
+  "h": 596,
+  "c": {
+   "a": "Sam Fentress",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:LochNessUrquhart.jpg"
+  }
+ },
+ "ex": null
+}

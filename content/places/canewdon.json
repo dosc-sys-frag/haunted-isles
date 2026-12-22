@@ -1,0 +1,47 @@
+{
+ "id": "canewdon",
+ "n": "Canewdon",
+ "pl": "near Rochford, Essex",
+ "nat": "England",
+ "k": "strange",
+ "era": "1500s to now",
+ "lat": 51.617,
+ "lon": 0.744,
+ "tag": "There will always be six witches here",
+ "text": [
+  "For as long as the church tower stands there'll be six witches in Canewdon. Three of them wear silk and three wear cotton, so you can't tell anything by how rich they are. When a stone falls off the tower it means that one of them has died, and another takes her place. Nobody ever knew who they all were. People had their ideas, and one of the six was generally thought to be the vicar's wife.",
+  "George Pickingill was the master of all of them. He was an old farm worker, tall and dirty, with long nails and very bright eyes, and he lived in a cottage where people passing in the dark had seen the furniture dancing. He could stop a threshing machine by looking at it. Farmers used to send him out a jug of beer in the hope that he'd go and look at somebody else's. If he whistled, the witches had to come to their doors and show themselves, and he'd often said that he had a good mind to do it. He died in 1909. When his coffin was brought to the churchyard, the horses walked out of the shafts of the hearse and away down the road.",
+  "Eric Maple went round asking the old people about it all in the late 1950s, and they'd known him. The saying about the six witches was in a book by 1867.",
+  "If you walk round the church on Halloween, the wrong way, seven times, you'll see a witch. If you do it thirteen times you'll vanish. There's nobody who can tell you what happens then."
+ ],
+ "visit": "The church is on the hill at the end of the High Street. The police close the village to visitors on Halloween, so come on another day.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Nobody is supposed to say",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Hidden East Anglia",
+   "https://hiddenea.com/essexc.htm"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/George_Pickingill"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "canewdon",
+  "w": 500,
+  "h": 628,
+  "c": {
+   "a": "Terryjoyce",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Canewdon_sign.jpg"
+  }
+ },
+ "ex": null
+}

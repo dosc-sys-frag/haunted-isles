@@ -1,0 +1,47 @@
+{
+ "id": "kyteler",
+ "n": "Dame Alice Kyteler",
+ "pl": "Kilkenny",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "1324",
+ "lat": 52.6532,
+ "lon": -7.2532,
+ "tag": "Four husbands, a fortune and a demon called Robin",
+ "text": [
+  "Dame Alice Kyteler was a rich woman. She lent money, and half of Kilkenny owed her some, and she had been married four times. By 1324 her fourth husband was a sick man. His hair was coming out and so were his nails, and somebody told him to look in her boxes. He and his stepchildren took what they found there to the Bishop, and said that she'd poisoned the other three.",
+  "Bishop Ledrede thought that it was worse than that. He said that she had a whole company of people who met at night at the crossroads and cut up living cocks to give to a demon. The demon's name was Robin Artisson. He came to her as a cat, or as a black dog, or as a man, and he was her lover. She swept the dust of the streets of Kilkenny up to the door of her own son at sunset, so that all the luck in the town would go to him.",
+  "Alice had powerful friends. When the Bishop tried to arrest her, one of them put him in prison for seventeen days. But he didn't give up, and when he came for her again she'd gone, to England, people thought. She was never heard of after that.",
+  "Her maid, Petronilla de Meath, hadn't got anywhere to go. She was whipped until she confessed to everything that they wanted, and on 3 November 1324 she was burned in the street. Nobody is known to have been burned in Ireland for such a thing before. The inn is called after the family, and people argue about whether they ever lived in that building."
+ ],
+ "visit": "Kyteler's Inn is a pub and restaurant on St Kieran's Street, in the middle of the town.",
+ "grade": {
+  "last": "1324",
+  "by": "A bishop's court",
+  "temper": 0,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Alice_Kyteler"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Petronilla_de_Meath"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "kyteler",
+  "w": 900,
+  "h": 620,
+  "c": {
+   "a": "Elisa.rolle",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Kyteler%27s_Inn.jpg"
+  }
+ },
+ "ex": null
+}

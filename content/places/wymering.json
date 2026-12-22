@@ -1,0 +1,43 @@
+{
+ "id": "wymering",
+ "n": "Wymering Manor",
+ "pl": "Cosham, Portsmouth",
+ "nat": "England",
+ "k": "haunt",
+ "era": "Medieval to now",
+ "lat": 50.846,
+ "lon": -1.078,
+ "tag": "A nun with blood on her hands",
+ "text": [
+  "Sir Roderick of Portchester heard that there was a bride at Wymering Manor, and that her husband had been called away on their wedding night. He rode over to see what he could do about it. The husband came home sooner than anyone had expected. Sir Roderick got as far as the lane with a sword through him, and was trying to climb on his horse when he died, and the horse galloped off without him.",
+  "So when a new bride comes to live in the house she'll hear it, at two in the morning or thereabouts, going away down the lane as fast as it can. Leonard Metcalfe heard it in the Second World War, soon after he was married. A warden called Jones heard it in 1960, when the place was a youth hostel.",
+  "It's the oldest house in Portsmouth, with council houses all round it, and it has more in it than horses. There's a nun who stands at the top of the stairs that go up to the attic. She looks down at you, and her hands are red. Choristers have been heard singing in the hall, and children whispering. Guests at the hostel would come down in the morning and ask to be moved.",
+  "It was a hostel until 2006, and a good many of the reports were collected in those years."
+ ],
+ "visit": "In the care of a local trust, which is repairing it. There are several open days and events a year.",
+ "grade": {
+  "last": "Before 2006",
+  "by": "New brides, and hostel guests",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Wymering_Manor"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "wymering",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Basher Eyre",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Wymering_Manor%2C_reputedly_the_most_haunted_house_in_England_-_geograph.org.uk_-_597427.jpg"
+  }
+ },
+ "ex": null
+}

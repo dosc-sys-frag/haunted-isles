@@ -1,0 +1,42 @@
+{
+ "id": "newgrange",
+ "n": "Newgrange",
+ "pl": "Boyne Valley, County Meath",
+ "nat": "Ireland",
+ "k": "stones",
+ "era": "3200 BC",
+ "lat": 53.6947,
+ "lon": -6.4756,
+ "tag": "Seventeen minutes of light on the shortest day",
+ "text": [
+  "In the old stories this was a house. It belonged to the Dagda, the father of the gods, until his son Aengus got it out of him by a trick. Aengus had asked if he might stay there for a day and a night, and when the time was up he said that the whole of the world is made out of days and nights, and so it was his for ever. Nobody grew old there. There were trees that were always in fruit, and a pig that was always cooked and ready to eat.",
+  "It's older than the pyramids. For most of the year the room at the heart of it is as black as the inside of a stone. But at dawn on the few days around the winter solstice, a narrow beam of sunlight comes in through a slot above the door. It creeps along the passage, reaches the floor of the chamber, widens until you can see everyone's faces, and after seventeen minutes it goes away again.",
+  "Local people had always said that the sun shone in there on a certain day. The slot was uncovered in 1963, and in December 1967 the archaeologist Michael O'Kelly went in by himself before dawn and waited. As far as anyone knows he was the first person to see it for thousands of years. He said that he had half expected the roof to come down."
+ ],
+ "visit": "Entry only through the Brú na Bóinne visitor centre. Places inside on solstice mornings are drawn by lottery.",
+ "grade": {
+  "last": "Every midwinter",
+  "by": "A few people, at dawn",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Newgrange"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "newgrange",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Tjp finn",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Irelands_history.jpg"
+  }
+ },
+ "ex": null
+}

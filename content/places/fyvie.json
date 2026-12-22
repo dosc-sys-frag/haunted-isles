@@ -1,0 +1,43 @@
+{
+ "id": "fyvie",
+ "n": "Fyvie Castle",
+ "pl": "near Turriff, Aberdeenshire",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1601 to now",
+ "lat": 57.443452955,
+ "lon": -2.394986395,
+ "tag": "She wrote her name on the outside of the wall",
+ "text": [
+  "Lilias Drummond had given her husband five daughters. Alexander Seton wanted a son. In 1601 she died, and people in the castle said that he had starved her to do it. He'd certainly made up his mind who was coming next, because he was married again within the year.",
+  "On the wedding night the two of them were in a bedroom high up in the tower when they heard somebody sighing outside the window. It was a heavy, dreadful sort of sigh, and it went on all night. There was nothing out there except a drop of more than fifty feet. In the morning they opened the shutters. Her name had been cut into the stone of the sill, in letters three inches high, and it was facing outwards, as though she'd done it from the air.",
+  "It's still there. It reads D LILLIES DRUMMOND. She goes about the corridors in green, and when she's been there you can smell roses.",
+  "That isn't all that is wrong with Fyvie. There's a sealed room at the bottom of one of the towers, and if anyone opens it the laird will die and his wife will go blind. And Thomas the Rhymer was once kept standing at the gate in the rain, and he put a curse on the place. There were three stones that weep, he said, and until they were all brought together no eldest son would ever inherit. They've got one of them in the castle. It's in a bowl, and there are days when it's wet."
+ ],
+ "visit": "National Trust for Scotland, ticketed, open spring to autumn.",
+ "grade": {
+  "last": "No single date",
+  "by": "A bride and groom, on the wedding night",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Fyvie_Castle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "fyvie",
+  "w": 500,
+  "h": 333,
+  "c": {
+   "a": "Techsp64",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Fyvie_Castle_Edwardian_splendor.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,43 @@
+{
+ "id": "zennor",
+ "n": "Zennor",
+ "pl": "near St Ives, Cornwall",
+ "nat": "England",
+ "k": "strange",
+ "era": "Medieval to now",
+ "lat": 50.192,
+ "lon": -5.568,
+ "tag": "The best singer in the parish went off with her",
+ "text": [
+  "A woman used to come to church at Zennor in very fine clothes. She sat at the back, and she was beautiful, and she had a lovely voice, and nobody knew who she was. People did notice that the hem of her dress was always wet. She came for years on and off and never seemed to get any older. It was really Mathey Trewella that she came for. He was the churchwarden's son and he had the best voice in the parish, and when he sang the last hymn she used to turn round and look at him.",
+  "One Sunday she smiled at him, and he got up and followed her out. They were seen going down together beside the stream, towards the cliffs. Nobody in Zennor ever saw either of them again.",
+  "It must have been years later that a ship dropped her anchor off Pendour Cove. A mermaid came up beside it and called to the captain, quite politely, and asked if he'd be good enough to move it. It was lying across her door, she said, and she couldn't get in to Mathey and the children. The captain had the anchor up at once and got out of there as fast as he could.",
+  "William Bottrell wrote the story down in 1873. On the end of an old bench in the church there's a mermaid carved with a comb and a looking glass, and people say that that's where she used to sit. If you go down to the cove on a summer evening you may hear him singing, very low if the weather is going to be fine."
+ ],
+ "visit": "The church is open daily and free. A path goes down to the cliffs above Pendour Cove.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A ship's captain",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Mermaid_of_Zennor"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "zennor",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Jim Champion",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Zennor_from_trewey_hill_cornwall.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "westkennet",
+ "n": "West Kennet Long Barrow",
+ "pl": "near Avebury, Wiltshire",
+ "nat": "England",
+ "k": "stones",
+ "era": "3650 BC",
+ "lat": 51.4086,
+ "lon": -1.851,
+ "tag": "A priest comes at midsummer with a white dog",
+ "text": [
+  "Be here before sunrise on the longest day. As the light comes, they say, a figure in white walks up to the barrow with a white hound at his heels, and the ears of the hound are red. In the old stories of Wales and Ireland, dogs of that colour belong to the other world. He doesn't look round. The two of them go in at the entrance, and nobody has seen them come out.",
+  "You can walk in after him. You go round behind the great stones that were set up to close the place, and there's a passage, just high enough, with small rooms opening off it on either side and one at the end. At least thirty-six people were put in here, men, women and children. They weren't left in peace. Somebody kept coming back, and took out skulls and long bones, and moved the others about.",
+  "It was built around 3650 BC and it was already very old when it was blocked up. People still leave things inside. There are often flowers on the ledges, and the stub of a candle."
+ ],
+ "visit": "Free, always open. Fifteen minutes' walk from a lay-by on the A4. Take a torch.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Whoever is there at sunrise",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/West_Kennet_Long_Barrow"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "westkennet",
+  "w": 900,
+  "h": 596,
+  "c": {
+   "a": "Jarkeld",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:1010628-WestKennettLongbarrow_%2814%29.jpg"
+  }
+ },
+ "ex": null
+}

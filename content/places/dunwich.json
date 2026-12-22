@@ -1,0 +1,43 @@
+{
+ "id": "dunwich",
+ "n": "Dunwich",
+ "pl": "Suffolk",
+ "nat": "England",
+ "k": "strange",
+ "era": "1286 to now",
+ "lat": 52.2775,
+ "lon": 1.631111111,
+ "tag": "Bells under the sea",
+ "text": [
+  "Dunwich had eight or nine churches once, and shipyards, and a mint, and it was one of the biggest ports in England. It had about three thousand people in it. On the first night of 1286 there was a storm, and in the dark the sea came in and took part of the town away.",
+  "They built it up again as well as they could. It came back twice in the next year. In 1347 it took four hundred houses, and from then on the people of Dunwich went on losing it street by street. They would take the lead off a church, and the bells if they had time, and wait. The last one was All Saints. It stood on the edge of the cliff for years with nobody in it, and lost a bit of itself every winter, until the end of the tower went over in 1919. The bones from the churchyard stuck out of the cliff for a long while afterwards, and people used to find them on the beach.",
+  "When the tide is right you can hear the bells ringing under the water. Fishermen didn't like it, and some of them wouldn't put out on a day when they'd heard them.",
+  "There were 84 people living here at the census in 2001. Divers have been down with sonar to look for the rest of it. The water out there is so thick with mud that you can't see your own hand, but they've found the walls of the churches on the sea bed, by feeling for them."
+ ],
+ "visit": "Free beach, with a small museum in the village. One grave from All Saints is still near the cliff edge.",
+ "grade": {
+  "last": "No single date",
+  "by": "Fishermen, who stayed ashore",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Dunwich"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "dunwich",
+  "w": 500,
+  "h": 299,
+  "c": {
+   "a": "User:Midnightblueowl",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dunwich%2C_Suffolk.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,43 @@
+{
+ "id": "greyfriars",
+ "n": "Greyfriars Kirkyard",
+ "pl": "Edinburgh",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1998 to now",
+ "lat": 55.947,
+ "lon": -3.1927,
+ "tag": "The thing in the Black Mausoleum",
+ "text": [
+  "Sir George Mackenzie was the King's Advocate, and he sent so many Covenanters to their deaths that Edinburgh called him Bluidy Mackenzie. Hundreds of them were kept in the open for months in a field beside Greyfriars Kirk. When his own time came he was buried in a fine domed tomb only a few yards away from it, and for three hundred years children dared each other to run up to the door and shout through the keyhole for him to come out.",
+  "One wet night in 1998 a homeless man broke in there to get out of the rain. He was trying to find somewhere to sleep when the floor gave way under him, and he fell into a pit full of old remains. He got out, and ran, and he frightened a man who was walking his dog so badly that they both ran.",
+  "Since then something has been wrong in that corner of the graveyard. People who go into the locked part, where the prisoners were held, come out and find scratches on their stomachs and backs, or bruises, or what look like burns. They talk about cold places and about being pushed. Some have dropped to the ground where they stood.",
+  "The company that runs the night tours keeps a log of it all, and by 2006 it held more than 450 incidents."
+ ],
+ "visit": "The kirkyard is free and open by day. The Covenanters' Prison is locked, and you go in with the evening tour.",
+ "grade": {
+  "last": "Still reported on the tours",
+  "by": "Hundreds of visitors",
+  "temper": 5,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Greyfriars_Kirkyard"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "greyfriars",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Warriston (Robert Reinhardt)",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:-15SirRobtDennistoun.jpg"
+  }
+ },
+ "ex": null
+}

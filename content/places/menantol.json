@@ -1,0 +1,43 @@
+{
+ "id": "menantol",
+ "n": "Mên-an-Tol",
+ "pl": "West Penwith, Cornwall",
+ "nat": "England",
+ "k": "stones",
+ "era": "2000 BC",
+ "lat": 50.1586,
+ "lon": -5.6045,
+ "tag": "Nine times through the hole",
+ "text": [
+  "When a child was sick in this part of Cornwall, the parents would bring it out here over the moor and pass it through the hole in the stone. It had to be naked, and it had to go through nine times. It was thought to be very good for rickets. Grown men and women came for their bad backs, and went through on their hands and knees. The other name for the place was the Crick Stone.",
+  "There was a piskie who looked after it. A woman whose baby had been stolen by the fairies, and a changeling left in the cradle, carried the thing here and put it through the hole, and when she reached round for it on the other side she had her own child in her arms.",
+  "You could ask it questions as well. If you laid two brass pins across one another on the top of the stone they were supposed to move, and somebody who knew how could tell you what it meant.",
+  "The cure was still being written down in the eighteenth and nineteenth centuries, by people who had met those who had tried it. The stone is just big enough for most people to get through, if they're not proud."
+ ],
+ "visit": "Free. A mile up a rough track from the Morvah to Madron road.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Parents with sick children",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/M%C3%AAn-an-Tol"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "menantol",
+  "w": 900,
+  "h": 619,
+  "c": {
+   "a": "Bkroll",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Men-an-Tol_2004.jpg"
+  }
+ },
+ "ex": null
+}

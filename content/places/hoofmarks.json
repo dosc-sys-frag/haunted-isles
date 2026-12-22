@@ -1,0 +1,43 @@
+{
+ "id": "hoofmarks",
+ "n": "The Devil's Footprints",
+ "pl": "the Exe estuary, Devon",
+ "nat": "England",
+ "k": "strange",
+ "era": "February 1855",
+ "lat": 50.682,
+ "lon": -3.4663,
+ "tag": "Hoofprints over the rooftops",
+ "text": [
+  "It snowed hard over south Devon on the night of 8 February 1855, and when people opened their doors in the morning something had been past. There was a line of small hoofprints in the snow, one directly in front of another, as if whatever made them had been walking on two legs along a tightrope. They followed the line down the street, and it went on into the next village, and out across the fields.",
+  "It didn't go round things. The prints went up to a wall fourteen feet high and carried on from the other side of it, with the snow on the top untouched, or else they went along the top. They went over the roofs of houses. They came up to one side of a haystack and went on from the other. In one place they led into a drainpipe four inches wide and came out at the far end. They reached the bank of the Exe, where it's two miles across, and there they were again on the opposite shore.",
+  "By evening everybody knew whose feet they were. Men went out with guns and dogs to follow the trail, and one pack of hounds is said to have come back out of a wood howling. People wouldn't leave their houses after dark.",
+  "The marks were reported from more than thirty places. The vicar of Clyst St George kept letters and tracings of them in a box, which was found again in the 1950s. Donkeys, badgers, mice and a runaway balloon have all been suggested."
+ ],
+ "visit": "Topsham, Lympstone and Exmouth are on the Exe Estuary Trail, on foot or by bike.",
+ "grade": {
+  "last": "9 February 1855",
+  "by": "People in thirty places",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Devil's_Footprints"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "hoofmarks",
+  "w": 500,
+  "h": 159,
+  "c": {
+   "a": "Raimond Spekking",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Topsham._Ferry_Road%2C_River_Exe-9172-74.jpg"
+  }
+ },
+ "ex": null
+}

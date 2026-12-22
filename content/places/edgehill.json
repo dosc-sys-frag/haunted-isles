@@ -1,0 +1,42 @@
+{
+ "id": "edgehill",
+ "n": "Edge Hill",
+ "pl": "Kineton, Warwickshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1642 to 1643",
+ "lat": 52.1228,
+ "lon": -1.4564,
+ "tag": "A battle fought again in the sky",
+ "text": [
+  "The first great battle of the Civil War was fought below this ridge in October 1642, and when it was over there were a great many men lying dead in the fields. Two months later, a few nights before Christmas, some shepherds were out here in the dark when they heard drums. The drums came nearer. Then there were muskets, and horses, and when the shepherds looked up they saw the whole battle going on again in the sky above them, with the banners flying and men falling and crying out.",
+  "It lasted for hours, and when it had faded they ran to fetch the magistrate and the minister. The next night half the village came out to see, and it was there again. After that it came back on night after night, and people travelled from miles around to stand in the frost and watch the dead fighting.",
+  "All of this was in print by January 1643, in a pamphlet that gives the names of the people who swore to it. It says that the King sent officers of his own to see whether it was true. They stood there with everybody else, and they recognised some of the men who were fighting, because they had known them, and had seen them killed."
+ ],
+ "visit": "Much of the battlefield is Ministry of Defence land. The Castle Inn on the ridge has the view.",
+ "grade": {
+  "last": "January 1643",
+  "by": "Shepherds, a magistrate and the King's officers",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Edge_Hill%2C_Warwickshire"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "edgehill",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "al partington",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Castle_Inn%2C_Edge_Hill_-_geograph.org.uk_-_418966.jpg"
+  }
+ },
+ "ex": null
+}

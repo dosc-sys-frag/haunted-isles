@@ -1,0 +1,58 @@
+{
+ "id": "altonbarnes",
+ "n": "Alton Barnes and Milk Hill",
+ "pl": "Vale of Pewsey, Wiltshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1990 to now",
+ "lat": 51.3726,
+ "lon": -1.8479,
+ "tag": "What came up in the East Field",
+ "text": [
+  "On a July morning in 1990 the people of Alton Barnes got up to find something in the East Field that hadn't been there the night before. It was longer than a football pitch, a chain of circles and rings joined together, with things like claws sticking out of the sides, all pressed into the wheat as neatly as if it had been ironed. Some of them had been woken in the night by the dogs barking. Others thought that they'd heard a humming.",
+  "By the end of the week thousands of people had come to stand in it, and the farmer was charging them a pound each at the gate.",
+  "In September of the following year two men from Southampton, Doug Bower and Dave Chorley, went to a newspaper. They were in their sixties. They said they had been making circles since the 1970s with a plank and a length of rope, for a laugh, on their way home from the pub, and they made one for the reporters to prove it. Teams of people make them to order now.",
+  "That ought to have been the end of it. But one morning in August 2001, after a night of rain, there was a spiral of 409 circles covering the whole slope of Milk Hill, and people who got there early said that there was no mud on the stalks. Most summers there's something within sight of the white horse. Some of them have never been claimed."
+ ],
+ "visit": "The season runs May to August. The fields are private farmland, so look from the road or the hill unless the farmer has opened the field, and pay at the honesty box.",
+ "grade": {
+  "last": "2026",
+  "by": "Whoever is up first",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Crop circles, on Wikipedia",
+   "https://en.wikipedia.org/wiki/Crop_circle"
+  ]
+ ],
+ "checked": null,
+ "claims": [
+  {
+   "says": "A circle was reported in the East Field on 21 June 2026",
+   "src": "https://digitaleuan.github.io/gce_predictor/"
+  }
+ ],
+ "im": {
+  "f": "altonbarnes",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Brian Robert Marshall",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Alton_Barnes_White_Horse_-_geograph.org.uk_-_1744619.jpg"
+  }
+ },
+ "ex": {
+  "f": "x_crop",
+  "w": 900,
+  "h": 533,
+  "c": {
+   "a": "Thomas J. Sutter, Jr",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:CropCircleSwirl.jpg"
+  },
+  "cap": "A crop formation from the air"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "blaskets",
+ "n": "The fairy tune of the Blaskets",
+ "pl": "Inis Mhic Uibhleáin, off Dunquin, County Kerry",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "1800s to now",
+ "lat": 52.0435,
+ "lon": -10.6083,
+ "tag": "Music that came in off the sea at night",
+ "text": [
+  "On the most westerly of the Blasket Islands there was only one house, and the people who stayed in it used to go for weeks without seeing a boat. One night they were in bed when they heard music. It was slow and very sad, and it seemed to come in on the wind, from the sea, with nobody playing it. They lay and listened. One of the men had a fiddle with him. He got up in the dark and felt for the notes, and followed it, and when it stopped he had the whole of it.",
+  "It's called Port na bPúcaí, the tune of the fairies. Fiddlers and pipers have been playing it ever since. It doesn't go quite like other tunes, and people who have only heard it once don't forget it. In some tellings there were words to it as well, sung by a woman of the fairies who had been carried away from her home over the waves.",
+  "It was the Ó Dálaigh family, who had the house, who kept it alive. Seamus Heaney wrote a poem about the man with the fiddle.",
+  "In the 1990s the piper Ronan Browne was listening to some recordings of whales, and he sat up, because he had heard the opening notes. Humpbacks go past the islands on their way south, and their singing comes up through the skin of a boat, so that anyone lying down in it would hear it in the wood by his ear. Others say that the whole story was made up by a composer."
+ ],
+ "visit": "The island is private, and you look at it from Slea Head or Dunquin. The Blasket Centre at Dunquin tells the islanders' story, and boats go to the Great Blasket in summer.",
+ "grade": {
+  "last": "No single date",
+  "by": "One man with a fiddle",
+  "temper": 2,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "The Irish Times on the fairy tune",
+   "https://www.irishtimes.com/culture/music/the-fairy-tune-from-the-blasket-islands-given-new-life-1.3952348"
+  ],
+  [
+   "RTÉ on the music of the Blaskets",
+   "https://www.rte.ie/news/munster/2022/0803/1313796-blasket-island-music"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "blaskets",
+  "w": 900,
+  "h": 673,
+  "c": {
+   "a": "Eileen Henderson",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Inishvickillane.jpg"
+  }
+ },
+ "ex": null
+}

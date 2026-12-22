@@ -1,0 +1,50 @@
+{
+ "id": "odonoghue",
+ "n": "O'Donoghue of the Lake",
+ "pl": "Ross Castle, Killarney, County Kerry",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "Medieval to now",
+ "lat": 52.0411,
+ "lon": -9.5314,
+ "tag": "He rides across the water on May morning",
+ "text": [
+  "O'Donoghue was lord of Lough Leane, and he knew more magic than was good for him. His wife knew that he did, and she plagued him to let her see some of it. He told her that he would, but that she mustn't make a sound, whatever he turned into, because if she did she'd lose him. He took her up to the room at the top of the tower. He was a great black bird, and then he was a serpent, and she bit her lip and kept quiet. Then something happened that was too much for her, and she screamed. He went straight out through the window and down into the lake. His horse went after him, and his table, and all his books, and they've been turned to stone round the shore.",
+  "He's got a palace on the bottom now, and he does very well there. At sunrise on the first of May he comes up. First there's music over the water, and then there's a wave with a man riding on it, on a white horse, in armour. He crosses from one side of the lake to the other with a crowd of young men and girls in front of him throwing flowers. Some people say that it's every May morning, and some say it's every seventh. If you see him you'll have good luck.",
+  "A schoolchild at Waterville wrote down the story of his wife in the 1930s. When the lake is rough and there are white tops on the waves, the Killarney boatmen used to say that those were O'Donoghue's horses."
+ ],
+ "visit": "Heritage Ireland. The castle is by guided tour in season. The lake shore is free, and boats go out from beside the castle.",
+ "grade": {
+  "last": "No single date",
+  "by": "Boatmen, on May morning",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Ross_Castle"
+  ],
+  [
+   "The Legend of O'Donoghue, Library Ireland",
+   "https://libraryireland.com/fairylegends/legend-of-odonoghue.php"
+  ],
+  [
+   "The Schools' Collection, Dúchas",
+   "https://duchas.ie/en/cbes/4742128/4738363"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "odonoghue",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Dumphasizer",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ross_Castle_on_Lough_Leane_%2815242590587%29.jpg"
+  }
+ },
+ "ex": null
+}

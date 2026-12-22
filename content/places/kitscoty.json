@@ -1,0 +1,42 @@
+{
+ "id": "kitscoty",
+ "n": "Kit's Coty and the Countless Stones",
+ "pl": "Blue Bell Hill, Kent",
+ "nat": "England",
+ "k": "stones",
+ "era": "4000 BC",
+ "lat": 51.32,
+ "lon": 0.5026,
+ "tag": "Stones you cannot count",
+ "text": [
+  "Kit's Coty is three upright stones with a fourth laid across the top, by itself in a field above the Medway. There was once a long mound behind it, and the stones were the doorway. It's older than Stonehenge. For hundreds of years people said that it was the grave of a British prince called Catigern, who was killed near here by the Saxons, and that on certain nights the battle was fought over again in the fields around it, without a sound.",
+  "Down the hill there's another tomb that has come to pieces, a great heap of stones lying anyhow under the trees. These are the Countless Stones. A baker once swore that he could number them. He brought a basket of loaves with him and put one on each stone, meaning to count the bread. Some people say that the Devil was walking round behind him eating the loaves, so that he never got the same answer twice. Others say that he did get to the end. He opened his mouth to call out the number, and dropped down dead.",
+  "People have been drawing Kit's Coty and writing about it since the sixteenth century."
+ ],
+ "visit": "English Heritage, free, behind iron railings. Take the footpath from the Blue Bell Hill picnic site.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A baker",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Kit%27s_Coty_House"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "kitscoty",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Simon Burchell",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Kit%27s_Coty_House_01.jpg"
+  }
+ },
+ "ex": null
+}

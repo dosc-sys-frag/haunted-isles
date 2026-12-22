@@ -1,0 +1,42 @@
+{
+ "id": "macdui",
+ "n": "Ben Macdui",
+ "pl": "Cairngorms",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1891 to now",
+ "lat": 57.0704,
+ "lon": -3.6691,
+ "tag": "Footsteps behind you in the mist",
+ "text": [
+  "Norman Collie was a professor of chemistry, one of the best climbers of his day and not at all a nervous man. In 1891 he was coming down alone from the cairn on the top of Ben Macdui, in thick mist, when he began to think he could hear something besides his own boots. For every few steps he took there was a crunch behind him, as though somebody was following with strides three or four times as long as his. He told himself it was nonsense. He walked on, and it walked on after him, and in the end his nerve went altogether and he ran, blindly, among the boulders, for four or five miles.",
+  "He said nothing about it for a long time. When he did tell the story, at a climbing club dinner in 1925, other climbers began to admit that the same thing had happened to them. They call it Am Fear Liath Mòr, the Big Grey Man.",
+  "Collie said that whatever was up there he would never go back alone. Most of those who came after him tell of the footsteps and of a terror that arrives all at once, and only a few have seen anything. When the sun is low a climber's own shadow can be thrown on the mist, enormous, with a ring of light about its head. The top of this mountain is a huge bare place, and the cloud comes down quickly."
+ ],
+ "visit": "The second highest mountain in Britain. It takes a map, a compass and, for much of the year, winter skills.",
+ "grade": {
+  "last": "No single date since 1925",
+  "by": "Climbers, alone, in mist",
+  "temper": 4,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Ben_Macdui"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "macdui",
+  "w": 900,
+  "h": 639,
+  "c": {
+   "a": "Mick Knapton",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ben_Macdui_from_Derry_Cairngorm.jpg"
+  }
+ },
+ "ex": null
+}

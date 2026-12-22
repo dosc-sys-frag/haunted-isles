@@ -1,0 +1,47 @@
+{
+ "id": "stiperstones",
+ "n": "The Stiperstones",
+ "pl": "near Minsterley, Shropshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1067 to now",
+ "lat": 52.581944444,
+ "lon": -2.935,
+ "tag": "If the Devil's Chair sinks, so does England",
+ "text": [
+  "The rocks along the top of this ridge stick up like broken teeth, and the biggest of them is called the Devil's Chair. When the cloud is down on it, he's sitting there. He was bringing an apron full of stones from Ireland, and he stopped here for a rest, and the string broke. You can still smell brimstone on the rocks when it's hot. He'd like nothing better than to push the whole hill down into the ground with his weight, because if the Stiperstones ever sink, England will go with them.",
+  "Somebody else is underneath. Wild Edric held out against the Normans for years after everyone else had given in, and he had a fairy wife called Godda, whom he'd stolen from a house in the forest. But he made his peace with William in the end. For that he and Godda and all of his men were shut up in the lead mines under the hill, and they can't die until England is put right again.",
+  "The miners used to hear them knocking, and followed the sound, because it led to the best of the lead. When there's a war coming they ride out over the hills, and the way that they're riding is where the enemy will be. A servant girl from Rorrington said in the 1860s that Edric was still down there with his wife and all his men, and she'd got it from people who had no doubt about it at all.",
+  "Edric was a real lord, and he did hold out until 1070."
+ ],
+ "visit": "Free, with a small car park at the Bog or on the ridge road. The path is very rough underfoot.",
+ "grade": {
+  "last": "No single date",
+  "by": "Miners, underground",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Stiperstones"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Wild_Edric"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "stiperstones",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Martyn B",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Stiperstones.jpg"
+  }
+ },
+ "ex": null
+}

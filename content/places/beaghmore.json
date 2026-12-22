@@ -1,0 +1,43 @@
+{
+ "id": "beaghmore",
+ "n": "Beaghmore",
+ "pl": "Sperrin Mountains, County Tyrone",
+ "nat": "N. Ireland",
+ "k": "stones",
+ "era": "2000 BC",
+ "lat": 54.7015,
+ "lon": -6.9387,
+ "tag": "What the bog was hiding",
+ "text": [
+  "In the late 1930s some men were cutting peat on the edge of the Sperrins, and their spades kept hitting stones. They thought nothing of it at first. Then somebody noticed that the stones were in rings.",
+  "When it had all been cleared there were seven circles, with ten rows running away from them and a dozen small cairns, set out about 4,000 years ago. Then the weather had turned wetter, and the bog had started to grow, and it had covered the whole thing and closed over the top. One of the circles is different from the others. It's packed inside with more than eight hundred little stones, all standing on end and close together, and they call them the Dragon's Teeth. You couldn't walk across it. Perhaps that was the idea.",
+  "At most stone circles there'll be somebody to tell you about a wedding or a witch. There's no story at all that belongs to Beaghmore. It had been out of sight for so long that the last person who could have told you what it was for had been dead for thousands of years.",
+  "Some of the rows point to the place where the sun comes up on the longest day. After dark you see why they might have been interested, because the sky here is among the blackest in Ireland."
+ ],
+ "visit": "Free, always open. The dark sky observatory at Davagh Forest is a few miles away.",
+ "grade": {
+  "last": "Never",
+  "by": "Nobody. There is no story",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Beaghmore"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "beaghmore",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Alun Salt",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Co.Tyrone%2C_Beaghmore.jpg"
+  }
+ },
+ "ex": null
+}

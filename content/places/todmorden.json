@@ -1,0 +1,43 @@
+{
+ "id": "todmorden",
+ "n": "Todmorden",
+ "pl": "Calderdale, West Yorkshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1980",
+ "lat": 53.713,
+ "lon": -2.096,
+ "tag": "A dead man on a coal heap, and a policeman who lost time",
+ "text": [
+  "On 11 June 1980 a man was found lying on top of the coal heap in the yard at Todmorden station, and there was nothing to show how he had got up there. He was Zigmund Adamski, a miner from Tingley, twenty miles away. He'd gone out to the shops five days before and hadn't come home. His shirt was missing. There were burns on his neck, and somebody had put an ointment on them that nobody could name. The coroner decided that he'd had a heart attack, and said that it was one of the most puzzling cases he'd ever known.",
+  "One of the policemen who was sent to the yard that day was Alan Godfrey.",
+  "That November he was on nights, and before dawn he was out along Burnley Road looking for some cows that had got loose. He saw something ahead of him, across the road, and thought it was the early bus and that it must have skidded. It wasn't touching the ground. It was a big thing, with a dome and what might have been a row of windows, and the bushes beside the road were shaking. He tried the radio and it didn't work, so he drew what he could see. Then he was further along the road, driving, and the thing had gone, and when he worked it out there were some minutes that he couldn't account for.",
+  "Godfrey told his story under his own name, and it cost him a good deal. He left the police, and has written a book about both of those nights."
+ ],
+ "visit": "A market town with its own railway station. There is a good climb to Stoodley Pike above it.",
+ "grade": {
+  "last": "November 1980",
+  "by": "One policeman, on nights",
+  "temper": 4,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Todmorden"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "todmorden",
+  "w": 900,
+  "h": 608,
+  "c": {
+   "a": "Loh93 at English Wikipedia",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Tod_from_golf_course.jpg"
+  }
+ },
+ "ex": null
+}

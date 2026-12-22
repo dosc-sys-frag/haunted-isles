@@ -1,0 +1,52 @@
+{
+ "id": "avebury",
+ "n": "Avebury",
+ "pl": "Wiltshire",
+ "nat": "England",
+ "k": "stones",
+ "era": "2600 BC",
+ "lat": 51.4286,
+ "lon": -1.8542,
+ "tag": "A village inside a stone circle",
+ "text": [
+  "Avebury's circle is so big that a village grew up in the middle of it. In the Middle Ages the people who lived there took against the stones, and began to pull them down and bury them. In 1938 some archaeologists raised one that had been under the ground for six hundred years, and there was a man beneath it. He had a pair of scissors in his pouch, and a lancet, and some coins from the 1320s. He must have been passing through, a barber and a surgeon, and it looks as if he'd stopped to lend a hand.",
+  "In the Red Lion they have a ghost called Florrie. Her husband came home from the Civil War and found her with another man, and he cut her throat and put her down the well. It's in the bar now with a sheet of glass over it, and you can rest your drink on it and look down. She's thought to be searching for him.",
+  "One evening in the First World War the writer Edith Olivier drove into the village at dusk in the rain, and saw that there was a fair going on among the stones, with lights and crowds and swingboats. She got out to look at it. It was years before she learned that there had been a fair at Avebury every year, and that the last one was held in 1850."
+ ],
+ "visit": "National Trust. The stones are free and open at all hours.",
+ "grade": {
+  "last": "First World War",
+  "by": "One writer, in the rain",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Avebury"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "avebury",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "MikPeach",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Wiltshire-Avebury.jpg"
+  }
+ },
+ "ex": {
+  "f": "silbury",
+  "w": 900,
+  "h": 591,
+  "c": {
+   "a": "Greg O'Beirne",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:SilburyHill_gobeirne.jpg"
+  },
+  "cap": "Silbury Hill, the largest man-made mound in Europe, a mile from the circle"
+ }
+}

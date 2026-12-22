@@ -1,0 +1,43 @@
+{
+ "id": "stmichael",
+ "n": "St Michael's Mount",
+ "pl": "Marazion, Cornwall",
+ "nat": "England",
+ "k": "strange",
+ "era": "495 to 1969",
+ "lat": 50.1169,
+ "lon": -5.478,
+ "tag": "A giant, an archangel and a line across England",
+ "text": [
+  "The Mount was built by a giant called Cormoran, who carried the stones here in the days when the sea was further out. He lived on top of it, and when he was hungry he waded ashore and helped himself to cattle, which he slung round his waist like candles. A boy called Jack got tired of it. He rowed over in the night and dug a pit, and in the morning he stood on the far side and blew his horn. The giant came running down the hill with the sun in his eyes. They'll show you a stone in the path that is his heart.",
+  "In 495 some fishermen looked up and saw the archangel Michael standing on the rock, and it has been his ever since.",
+  "In 1969 the writer John Michell put a ruler on the map and drew a line from here to the coast of Norfolk. It passes by Brent Tor, Glastonbury Tor and Avebury, and it runs the way the sun rises in early May. A good many of the high places along it have a church to St Michael on them, or did once. In the 1980s some dowsers walked the whole of it with their rods, and they said there were two currents winding about it, one on either side.",
+  "It's the best-known ley line in the world, though it's a few miles wide in places. You could draw others across a country that is as full of old sites as this one."
+ ],
+ "visit": "National Trust. Walk the causeway at low tide or take the boat.",
+ "grade": {
+  "last": "495",
+  "by": "Fishermen",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Ley lines, on Wikipedia",
+   "https://en.wikipedia.org/wiki/Ley_line"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "stmichael",
+  "w": 900,
+  "h": 640,
+  "c": {
+   "a": "Unknown",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:England-Saint-Michaels-Mount-1900-1.jpg"
+  }
+ },
+ "ex": null
+}

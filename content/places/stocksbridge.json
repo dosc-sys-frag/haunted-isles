@@ -1,0 +1,51 @@
+{
+ "id": "stocksbridge",
+ "n": "Stocksbridge Bypass",
+ "pl": "A616, South Yorkshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1987 to now",
+ "lat": 53.487,
+ "lon": -1.605,
+ "tag": "A monk on a bridge that nobody had finished building",
+ "text": [
+  "In September 1987 the bypass was still a building site, and two security guards were looking after it through the night. Somewhere past midnight they saw children playing round an electricity pylon, in the mud, in old-fashioned clothes, with nobody anywhere near who might have brought them. When the guards went over to look, the children had gone and there wasn't a footprint. Later they saw someone standing on Pearoyd Bridge, which was only half built and had no road to it. The figure wore a hood, and their headlights went straight through it.",
+  "They were frightened enough to go to the police about it in the morning, and after that they went to a clergyman.",
+  "A few nights later two officers drove up to see who was playing tricks. They parked by the bridge and waited, and for a while nothing happened. Then both of them became aware of a figure standing right beside the car, and as they turned it was on the other side, and then it had gone. While they were still trying to start the engine something hit the back of the car, hard, and there was nobody there.",
+  "PC Dick Ellis and Special Constable John Beet have both told the story under their own names, and the Sheffield Star had it on the front page that same month."
+ ],
+ "visit": "A busy trunk road with a bad accident record. Look at Pearoyd Bridge from the lane above and never stop on the carriageway.",
+ "grade": {
+  "last": "1987",
+  "by": "Two guards, then two policemen",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Sheffield Tribune long read",
+   "https://www.sheffieldtribune.co.uk/p/the-most-haunted-road-in-britain"
+  ],
+  [
+   "Dr David Clarke's research",
+   "https://drdavidclarke.co.uk/road-ghosts/"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Stocksbridge"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "stocksbridge",
+  "w": 900,
+  "h": 667,
+  "c": {
+   "a": "Dave Bevis",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Stocksbridge_-_Leisure_Centre_from_Steel_Works.jpg"
+  }
+ },
+ "ex": null
+}

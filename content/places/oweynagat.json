@@ -1,0 +1,34 @@
+{
+ "id": "oweynagat",
+ "n": "Oweynagat",
+ "pl": "Rathcroghan, near Tulsk, County Roscommon",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "Ancient",
+ "lat": 53.797,
+ "lon": -8.311,
+ "tag": "The way in to the other world is through a hawthorn bush",
+ "text": [
+  "There's a hole in the ground under a hawthorn tree, in a farmer's field in Roscommon. You have to go in on your hands and knees. It's wet and very narrow for the first few yards, and then it opens out and you can stand up in a long high crack in the rock, and when the lamp is switched off the darkness comes right up to your face.",
+  "This is the Cave of the Cats, and the Morrígan lives in it. She's the one who goes over a battlefield before the fighting and chooses who is going to die. A woman called Odras once followed her in here to ask for the return of a stolen cow, and she turned her into a pool of water.",
+  "At Samhain, when the year turns over and the dead are about, it opens. Things come out of it that don't belong up here. There were red birds that withered every leaf they breathed on. There were pigs that nobody could count, and wherever they went no corn would grow for seven years. And there were three wild cats as big as men, that came to the warriors in the dark when they were at their supper. The Christian monks who wrote all this down called it the gate of hell.",
+  "Rathcroghan was the royal seat of Connacht, and it's where Queen Medb set out from on her great cattle raid. There's a stone over the entrance to the cave with a name cut in it in ogham, Fraech son of Medb. Some people say that Halloween began here."
+ ],
+ "visit": "On private land. Book a guided tour at the Rathcroghan Visitor Centre in Tulsk, and expect mud.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Warriors at supper",
+  "temper": 5,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Rathcroghan"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

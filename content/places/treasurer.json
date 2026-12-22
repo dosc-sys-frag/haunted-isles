@@ -1,0 +1,46 @@
+{
+ "id": "treasurer",
+ "n": "Treasurer's House",
+ "pl": "York",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1953",
+ "lat": 53.963,
+ "lon": -1.0808,
+ "tag": "Roman soldiers, cut off at the knee",
+ "text": [
+  "In February 1953 Harry Martindale was eighteen, an apprentice heating engineer, and he was working by himself up a ladder in the cellar of the Treasurer's House. He heard a trumpet. It seemed to be a long way off, and he took it for a wireless upstairs, but it kept coming nearer, and then the top of a plumed helmet came out of the wall beside him.",
+  "He fell off the ladder and scrambled into a corner, and from there he watched the rest of them come through. There was a soldier, and then a big carthorse, and after it about twenty more men walking in pairs. They weren't grand at all. They were small and unshaven and they looked worn out, and they carried round shields and never once glanced at him. He could see them only from the knees up, until they came to a place where the floor had been dug away. Then he saw their feet. They were walking on the old Roman road, underneath the house.",
+  "He told his friends, who laughed at him, and so he kept it to himself until some people came asking in the 1970s. By then he was a policeman. He told it the same way for the rest of his life and never made any money out of it. That there was a Roman road under the house wasn't a secret, as Country Life had written about it in 1922."
+ ],
+ "visit": "National Trust. From April to October you go round on a guided tour, so book ahead and ask whether the cellar is included.",
+ "grade": {
+  "last": "February 1953",
+  "by": "One man, up a ladder",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Martindale's account and its sources",
+   "https://www.historicmysteries.com/unexplained-mysteries/treasurers-house-york-roman-soldiers-1953/40434/"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Treasurer%27s_House%2C_York"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "treasurer",
+  "w": 900,
+  "h": 639,
+  "c": {
+   "a": "Tom Pennington",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Treasurer%27s_House1.jpg"
+  }
+ },
+ "ex": null
+}

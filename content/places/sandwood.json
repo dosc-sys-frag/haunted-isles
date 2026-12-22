@@ -1,0 +1,42 @@
+{
+ "id": "sandwood",
+ "n": "Sandwood Bay",
+ "pl": "near Kinlochbervie, Sutherland",
+ "nat": "Scotland",
+ "k": "strange",
+ "era": "1900 to now",
+ "lat": 58.5396,
+ "lon": -5.0623,
+ "tag": "A mermaid on the ledge, and a sailor at the window",
+ "text": [
+  "You have to walk four miles over the moor to get to Sandwood Bay, and there's nothing there when you arrive but a mile and a half of sand. On 5 January 1900 a farmer called Alexander Gunn was looking for a sheep on the beach, with his collie. The dog had gone ahead among the rocks. Then it let out a howl and came back and lay down at his feet.",
+  "There was a ledge above the tide, and on it somebody was lying. He thought it was a seal until he saw her hair, which was reddish and curling. She had greenish blue eyes, he said, and she was as big as a man. She was stranded there by the tide, and as afraid of him as he was of her. He looked at her for a while. Then he turned round and went home without his sheep. He told it the same way for the rest of his life, to anyone who asked. In 1939 he told it to MacDonald Robertson, who passed it on.",
+  "There's a cottage behind the dunes that has been a ruin for a long time. People used to sleep there, and on stormy nights a bearded man in sea boots and a coat with brass buttons would come up and knock at the window. He's supposed to have been drowned off one of the ships that were lost here. There were a great many, before they built the lighthouse at Cape Wrath in 1828, and they're all still there under the sand."
+ ],
+ "visit": "Free. A four-mile walk each way on a track from the car park at Blairmore.",
+ "grade": {
+  "last": "5 January 1900",
+  "by": "One farmer and his dog",
+  "temper": 2,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Sandwood_Bay"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "sandwood",
+  "w": 900,
+  "h": 542,
+  "c": {
+   "a": "Manico at English Wikipedia",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Sandwoodbay1.jpg"
+  }
+ },
+ "ex": null
+}

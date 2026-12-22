@@ -1,0 +1,43 @@
+{
+ "id": "callanish",
+ "n": "Calanais",
+ "pl": "Isle of Lewis",
+ "nat": "Scotland",
+ "k": "stones",
+ "era": "2900 BC",
+ "lat": 58.1976,
+ "lon": -6.7451,
+ "tag": "The false men on the ridge",
+ "text": [
+  "The islanders called them Fir Bhrèige, the false men. They were giants who lived on Lewis in the old days. When St Kieran came to preach to them they met together on this ridge to talk it over, and decided that they wouldn't be christened, and wouldn't build him a church. He turned them all to stone as they stood there. From across the loch in bad light you can still take them for a crowd of people who have stopped talking because they've seen you.",
+  "At sunrise on midsummer morning something walks up the long avenue between them. It's called the Shining One, and a cuckoo calls to say that it's on its way. There were families here who were said to belong to the stones, and they'd go out on that day although the minister had told them not to.",
+  "Once there was a great hunger, and a white cow came up out of the sea and told the women to bring their pails to the stones. She gave them each a pailful every night, until a witch came with a sieve and milked her dry.",
+  "Every 18.6 years the moon does something here that it does nowhere else. It rolls along the tops of the southern hills, which look like a woman lying on her back, and goes in, and then shines out again among the stones. It last did it in 2024 and 2025."
+ ],
+ "visit": "Historic Environment Scotland. The stones never close. A new visitor centre opened in 2026, and there may be a charge while it is open.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Families who belonged to the stones",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Callanish_Stones"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "callanish",
+  "w": 900,
+  "h": 592,
+  "c": {
+   "a": "Unknown",
+   "l": "CC BY-SA 2.5",
+   "u": "https://commons.wikimedia.org/wiki/File:Standing_Stones_of_Callanish_%28Callanish_I%29_%289605427%29.jpg"
+  }
+ },
+ "ex": null
+}

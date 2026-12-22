@@ -1,0 +1,140 @@
+"""Checks the whole site, or one draft. Errors stop a draft going in. Warnings are for a person to read.
+usage: python3 tools/check.py            every entry, and every piece that is connected to them
+       python3 tools/check.py --brief    the same, with only the totals for the warnings"""
+import json, glob, os, re, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build import J, km, ROOT
+os.chdir(ROOT)
+TEMPER = {0: 'none given', 1: 'keeps to itself', 2: 'wants company', 3: 'plays tricks', 4: 'follows you', 5: 'means you harm'}
+FIELDS = 'id n pl nat k era lat lon tag text visit grade src checked claims'.split()
+NATS = {'England', 'Scotland', 'Wales', 'N. Ireland', 'Ireland', 'Isle of Man'}
+BOX = (-11, 49.8, 2.1, 61)
+# ---------- language ----------
+META = r"\b(this (guide|site|website|map|entry|page)|our (analysis|data|research|records?|map)|we (found|think|have|believe|know|could)|on record|the (evidence|data) (shows?|suggests?)|dataset|debunk\w*|sceptics?|skeptics?|allegedly|purported\w*|paranormal activity|believers?)\b"
+STOCK = r"\b(nestled|steeped in|shrouded in|testament to|a tapestry of|chilling|spine-tingling|eerie|haunting tale|legend has it|to this day|a mix of|boasts|whispers of|echoes of|little did|delve|bustling|serves as)\b"
+SHAPES = [(r"[—–]", 'a dash used as an aside'), (r"\bnot (just|only|merely)\b", '"not just" turn'), (r"\b(it|this|that) (is|was)n't (a|an|the) [\w ]{1,30}\. (It|This|That) (is|was)\b", 'a "not this, but that" turn'), (r"!", 'an exclamation mark'), (r"\?\s*$", 'ends on a question')]
+AMERICAN = r"\b(color|gray|center|neighbor\w*|favorite|traveler\w*|realiz\w*|recogniz\w*|harbor)\b"
+sents = lambda t: [s for s in re.split(r'(?<=[.!?])["”\']?\s+(?=["“\'A-Z0-9])', t) if s.strip()]
+def language(c):
+    E, W = [], []; paras = c['text']; t = ' '.join(paras); S = sents(t); L = [len(s.split()) for s in S]; words = sum(L)
+    m = re.search(META, t + ' ' + c['tag'] + ' ' + c['visit'], re.I)
+    if m: E.append(f'talks about itself or judges the story: "{m[0]}"')
+    m = re.search(STOCK, t, re.I)
+    if m: W.append(f'stock phrase: "{m[0]}"')
+    for rx, why in SHAPES:
+        m = re.search(rx, t)
+        if m: W.append(f'{why}: "...{t[max(0, m.start() - 25):m.end() + 15]}..."')
+    m = re.search(AMERICAN, t)
+    if m: W.append(f'American spelling: "{m[0]}"')
+    low, high = (110, 340) if c['k'] == 'stones' else (150, 360)
+    if words < low: E.append(f'too short to tell the story: {words} words, at least {low}')
+    if words > high: W.append(f'long for a phone: {words} words')
+    if len(paras) < 3: E.append(f'{len(paras)} paragraphs, at least 3')
+    if L and words / len(L) < 11: E.append(f'clipped: {words / len(L):.1f} words a sentence on average, at least 11')
+    run = best = 0
+    for n in L:
+        run = run + 1 if n <= 7 else 0; best = max(best, run)
+    if best >= 3: W.append(f'{best} very short sentences in a row')
+    if len(c['tag'].split()) > 14: W.append('the line under the title is long')
+    return E, W
+# ---------- one place ----------
+def place(c, P, new=False):
+    E, W = [], []
+    miss = [f for f in FIELDS if f not in c]
+    if miss: return [f'missing: {", ".join(miss)}'], W
+    if not re.fullmatch(r'[a-z0-9]+', c['id']): E.append('id must be plain lower-case letters and numbers')
+    if c['k'] not in ('haunt', 'stones', 'strange'): E.append(f"kind is {c['k']}, not haunt, stones or strange")
+    if c['nat'] not in NATS: E.append(f"country is {c['nat']}")
+    if not (BOX[0] < c['lon'] < BOX[2] and BOX[1] < c['lat'] < BOX[3]): E.append('outside Britain and Ireland')
+    others = [q for q in P if q['id'] != c['id']]
+    if new and any(q['id'] == c['id'] for q in P): E.append('that id is already on the map')
+    for q in others:
+        if q['n'].lower() == c['n'].lower(): E.append(f"same name as {q['id']}")
+        elif km(c, q) < 0.3: (E if new else W).append(f"{round(km(c, q) * 1000)} m from {q['n']}: is it the same place?")
+    # sources
+    if not c['src']: E.append('no source')
+    for s in c['src']:
+        if len(s) != 2 or not re.match(r'https?://', s[1]): E.append(f'bad source: {s}')
+    if new and len({re.sub(r'^www\.', '', s[1].split('/')[2].lower()) for s in c['src']}) < 2: E.append('a new story needs two sources from different places')
+    if new and not c['checked']: E.append('nobody has checked it against its sources (checked is empty)')
+    if new and not c['claims']: E.append('no claims listed: names, dates and visiting facts each need a source')
+    urls = {s[1] for s in c['src']}
+    for x in c['claims']:
+        if not x.get('says') or not re.match(r'https?://', x.get('src', '')): E.append(f'claim without a source: {x}')
+    if not c['checked'] and not new: W.append('names and dates not re-checked since the last rewrite')
+    # every year in a new story has to be in a claim
+    t = ' '.join(c['text'])
+    if new:
+        said = ' '.join(x['says'] for x in c['claims'])
+        for y in sorted(set(re.findall(r'\b1[0-9]\d\d\b|\b20\d\d\b', t + ' ' + str(c['grade'].get('last', ''))))):
+            if y not in said: E.append(f'{y} is in the story but no claim covers it')
+    # gradings
+    g = c['grade']
+    if set(g) != {'last', 'by', 'temper', 'nerve'}: E.append('grade needs last, by, temper and nerve')
+    else:
+        if g['temper'] not in range(6): E.append('temper is 0 to 5')
+        if g['nerve'] not in range(6): E.append('nerve is 0 to 5')
+        if (g['temper'] or g['nerve']) and not (g['last'] and g['by']): E.append('graded, but last seen or seen by is empty')
+        for y in re.findall(r'\b\d{4}\b', g['last']):
+            if y not in t and not any(y in x['says'] for x in c['claims']): (E if new else W).append(f'last seen says {y}, which is not in the story or a claim')
+        if g['last'].startswith('Still') and new and not any(re.search(r'still|recent|20[12]\d', x['says']) for x in c['claims']): E.append('"Still seen" needs a claim that says so')
+        private = re.search(r'\b(private (home|house)|not open|leave the house alone|closed to visitors|family still lives)\b', c['visit'], re.I)
+        if private and g['nerve'] and not re.search(r'show\w* (people|visitors) round', c['visit']): W.append('private place, but it has candles: nerve should be 0')
+    if re.search(r'\btrunk road|dual carriageway|fast (dual|trunk)|A\d+\b', c['visit']) and not re.search(r"(never|don't|not) stop", c['visit'], re.I) and re.search(r'fast|trunk', c['visit']): W.append('on a fast road, but the note does not say not to stop')
+    # picture
+    im = c.get('im')
+    if im:
+        for f in (f"img/{im['f']}.jpg", f"img/{im['f']}_t.jpg"):
+            if not os.path.exists(f): E.append(f'picture missing: {f}')
+        if not (im.get('c') or {}).get('a') or not im['c'].get('l'): E.append('picture has no credit or licence')
+    e, w = language(c); return E + e, W + w
+# ---------- everything joined to the places ----------
+slug = lambda n: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', n.lower())).strip('-')
+def connected():
+    E, W = [], []; G = J('data/guide.json'); P = G['places']; I = {p['id'] for p in P}; C = {os.path.basename(f)[:-5] for f in glob.glob('content/places/*.json')}
+    H = J('content/haunts.json')
+    if I != C: E.append(f'the built file and content/ differ: {sorted(I ^ C)}. Run build.py')
+    want = len(H) + sum(p['k'] != 'stones' for p in P)
+    pts = {(round(x, 4), round(y, 4)) for x, y in G['glow']}
+    lost = [p['id'] for p in P if p['k'] != 'stones' and (round(p['lon'], 4), round(p['lat'], 4)) not in pts]
+    if len(G['glow']) != want or lost: E.append(f"heat map has {len(G['glow'])} points and should have {want}. Missing: {lost}")
+    for p in P:
+        if len(p['near']) != 3 or any(n[0] not in I for n in p['near']): E.append(f"{p['id']}: nearby places are wrong")
+    hs = {slug(h['n']) for h in H}
+    for e in J('content/calendar.json'):
+        k = e['link']; ok = slug(k[2:]) in hs if k.startswith('h:') else k in I
+        if not ok: E.append(f"calendar: {e['label']} links to {k}, which is not there")
+        if not 1 <= e['month'] <= 12 or not 0 <= e['day'] <= 31 or e['kind'] not in ('back', 'sun', 'was'): E.append(f"calendar: bad date or kind, {e['label']}")
+    for t in J('data/trails.json'):
+        for s in t['stops'] + [t['lead']]:
+            if s not in I: E.append(f"trail {t['id']}: no place called {s}")
+    rows = re.findall(r'"(#r-\w+)": \[([^\]]*)\]', open('js/places.js', encoding='utf8').read())
+    for r, ids in rows:
+        for s in re.findall(r'"(\w+)"', ids):
+            if s not in I: E.append(f'Places page row {r}: no place called {s}')
+    cal = {e['link'] for e in J('content/calendar.json')}; MON = 'January|February|March|April|May|June|July|August|September|October|November|December'
+    for p in P:
+        t = p['story'] + ' ' + p['rec']
+        if p['id'] not in cal and re.search(rf"(every|each) year|anniversary|Christmas Eve|Halloween|New Year's Eve|\b\d{{1,2}} ({MON})\b", t): W.append(f"{p['id']}: mentions a date and is not on the calendar")
+    for h in H:
+        if not h['line'] or not h['src'].startswith('http'): E.append(f"shorter haunting without a line or a source: {h['n']}")
+    for f in ('patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html'):
+        if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
+    return E, W
+def main():
+    brief = '--brief' in sys.argv; P = [J(f) for f in sorted(glob.glob('content/places/*.json'))]; ne = 0; kinds = {}
+    for c in P:
+        E, W = place(c, P); ne += len(E)
+        for e in E: print('ERROR  ', c['id'] + ':', e)
+        for w in W:
+            k = re.sub(r':.*|\d+(\.\d+)?', '', w).strip(); kinds.setdefault(k, []).append(c['id'])
+            if not brief: print('look at', c['id'] + ':', w)
+    E, W = connected(); ne += len(E)
+    for e in E: print('ERROR  ', e)
+    if not brief:
+        for w in W: print('look at', w)
+    print(f'\n{len(P)} places, {ne} errors.')
+    for k, v in sorted(kinds.items(), key=lambda x: -len(x[1])): print(f'  {len(v):3} {k}')
+    print(f'  {len(W):3} mention a date and are not on the calendar')
+    return ne
+if __name__ == '__main__': sys.exit(1 if main() else 0)

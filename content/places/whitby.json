@@ -1,0 +1,43 @@
+{
+ "id": "whitby",
+ "n": "Whitby Abbey",
+ "pl": "Whitby, North Yorkshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1890 to now",
+ "lat": 54.488,
+ "lon": -0.6075,
+ "tag": "Where Dracula came ashore",
+ "text": [
+  "Bram Stoker came to Whitby for a holiday in the summer of 1890, and he had a novel on his mind. He sat on the cliff and talked to the old sailors. In the library he came across a book with the name Dracula in it, and wrote it down. So when the Count needed to get to England, it was here that Stoker landed him. The ship comes in through a storm with a dead man lashed to the wheel, and an immense black dog leaps from it on to the sand and goes bounding up the 199 steps towards the abbey.",
+  "There was a black dog in Whitby already. It's called the barguest, and it runs through the streets on the worst nights of the year. Most people never hear it. Anyone who does hear it howl hasn't long to live.",
+  "Up at the abbey itself, on certain mornings, St Hild can be seen at one of the high windows with her shroud wrapped round her. She was the abbess here thirteen hundred years ago, and she turned all the snakes to stone. You can pick them up on the beach.",
+  "Stoker's notes from that summer survive. People in Whitby have also reported more strange lights in the sky than you would expect from a town so small."
+ ],
+ "visit": "English Heritage, ticketed. The churchyard beside it is free.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Anyone with not long to live",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Whitby_Abbey"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "whitby",
+  "w": 900,
+  "h": 539,
+  "c": {
+   "a": "aude",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Whitby_Abbey_%28ruins%29_2013-09-04_11-25-09.jpg"
+  }
+ },
+ "ex": null
+}

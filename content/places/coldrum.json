@@ -1,0 +1,42 @@
+{
+ "id": "coldrum",
+ "n": "Coldrum Long Barrow",
+ "pl": "Trottiscliffe, Kent",
+ "nat": "England",
+ "k": "stones",
+ "era": "3900 BC",
+ "lat": 51.3217,
+ "lon": 0.3728,
+ "tag": "The dead are counted, the stones are not",
+ "text": [
+  "The stones of Coldrum are on a ledge under the Downs, with the whole of the valley open in front of them. People used to say that a Black Prince had been killed in a battle here and was lying in the chamber. The stones couldn't be counted. And there was a line of others, buried deep, that ran under the fields and the river all the way across to Kit's Coty.",
+  "It's a gentle sort of place, for a tomb. There's a tree beside it that is always hung with ribbons, some of them new and some almost gone, and each one was tied there by somebody who wanted something. At dawn on May Day the morris men come up in the half dark, with bells on, and dance on the mound to sing the sun up.",
+  "The bones of at least seventeen people have been found here. They were some of the first farmers in Britain, and they seem to have been one family. A ley line that was published in 1979 runs through the barrow, and Trottiscliffe church, and the churches of the Medway."
+ ],
+ "visit": "National Trust, free, always open. Twenty minutes' walk from the car park at Trottiscliffe.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Nobody living",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Coldrum_Long_Barrow"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "coldrum",
+  "w": 500,
+  "h": 396,
+  "c": {
+   "a": "Chris Gunns",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Part_of_Coldrum_Long_Barrow_-_geograph.org.uk_-_482591.jpg"
+  }
+ },
+ "ex": null
+}

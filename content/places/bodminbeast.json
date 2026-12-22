@@ -1,0 +1,47 @@
+{
+ "id": "bodminbeast",
+ "n": "The Beast of Bodmin Moor",
+ "pl": "Bodmin Moor, Cornwall",
+ "nat": "England",
+ "k": "strange",
+ "era": "1980s to now",
+ "lat": 50.5625,
+ "lon": -4.6132,
+ "tag": "A leopard's skull in the river",
+ "text": [
+  "It was the calves that worried the farmers most. They were finding them in the morning, on the high part of the moor, torn open. People who were out at night kept meeting something on the lanes, a big black cat with yellow eyes that lit up in the headlights. Some of them had lived there all their lives and had never seen anything like it.",
+  "In 1995 the Ministry of Agriculture sent two men to look into it. They said that they could find no proof that it was there. They also said that they couldn't prove that it wasn't.",
+  "Five days later a boy was walking beside the River Fowey when he found something in the water. It was a skull, with two enormous teeth in the front of it. He took it home, and it turned out to be a leopard's.",
+  "The Natural History Museum had it next. They said that it was real, and that it was from a young male. The back of it had been cut off, though, neatly, in the way that you'd do it if you were making a rug, and tucked up inside there was the egg case of a cockroach that only lives in the tropics. So it had come to Cornwall when it was already dead. Nobody has ever said who put it in the river. The sightings have gone on."
+ ],
+ "visit": "Free. Rough Tor and Brown Willy are good places to start from. The moor is boggy and the mist comes down quickly.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Farmers, at night",
+  "temper": 4,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "BFI, The Beast of Bodmin Moor",
+   "https://replay.bfi.org.uk/video/b334f061-8f86-59a9-9be3-c624189c6e77"
+  ],
+  [
+   "Bodmin Jail on the Beast",
+   "https://bodminjail.org/blog/historical-tales/beast-of-bodmin"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "bodminbeast",
+  "w": 900,
+  "h": 649,
+  "c": {
+   "a": "Andy F at English Wikipedia",
+   "l": "CC BY 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:RoughTor.jpg"
+  }
+ },
+ "ex": null
+}

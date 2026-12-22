@@ -1,0 +1,42 @@
+{
+ "id": "bryncelli",
+ "n": "Bryn Celli Ddu",
+ "pl": "Anglesey",
+ "nat": "Wales",
+ "k": "stones",
+ "era": "3000 BC",
+ "lat": 53.2079,
+ "lon": -4.2355,
+ "tag": "The mound in the dark grove",
+ "text": [
+  "The name means the mound in the dark grove, though the trees have gone. You have to stoop to get in. There's a passage, and at the end of it a small round chamber, and in the chamber somebody is waiting for you. It's a stone pillar, as smooth as skin and as tall as a man, and it holds up nothing at all. In a poor light people have wished it good morning.",
+  "At dawn on the longest day of the year the sun comes straight down the passage and touches the back wall. The people who built it meant it to do that, about 5,000 years ago. They had put it on top of an older place, a ring of stones with a ditch round it, and they buried something in a pit at the very centre before they closed it over. It was a stone carved all over, front, top and back, with one long line that wanders about like a stream and never seems to get anywhere. A copy of it stands outside.",
+  "Anglesey was the last stronghold of the druids. In AD 60 the Romans swam their horses across the strait to put an end to them, and cut down their groves."
+ ],
+ "visit": "Cadw, free. A ten-minute walk from the car park beside a stream.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Visitors, in poor light",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Bryn_Celli_Ddu"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "bryncelli",
+  "w": 330,
+  "h": 220,
+  "c": {
+   "a": "Jensketch",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Bryn_Ceilli_Ddu.jpg"
+  }
+ },
+ "ex": null
+}

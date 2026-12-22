@@ -1,0 +1,44 @@
+{
+ "id": "mordiford",
+ "n": "Mordiford",
+ "pl": "near Hereford",
+ "nat": "England",
+ "k": "strange",
+ "era": "Medieval",
+ "lat": 52.033330555,
+ "lon": -2.628219444,
+ "tag": "The dragon a little girl brought home",
+ "text": [
+  "A little girl called Maud was playing in the wood at Mordiford when she found something among the flowers. It was about as big as a cucumber, bright green, with small wings that it hadn't learned to use, and she took it home in her apron. Her mother and father knew what it was. They told her to put it back where she'd got it. She didn't. She hid it in a place that only she knew about and brought it milk every day in a saucer.",
+  "It grew, as they do. Soon milk wasn't enough and it took to eating ducks, and after that sheep and cows. Then a farmer went to see what was happening to his cattle, and it found out that it liked farmers. The only person in the world whom it wouldn't touch was Maud. She used to beg it to stop, and it would let her stroke its head, and go off that same night and eat somebody.",
+  "So they had to send for a man to kill it. He was one of the Garstones, and he waited for it on his horse beside the river and put a lance through its throat. Before it had finished dying Maud came running out of the trees. She lay down in the grass and put her arms round its neck, and wouldn't let anyone take her away.",
+  "There's another telling with no Maud in it. A man who had been condemned to death hid in a cider barrel by the water where the dragon came to drink, and shot it through the bunghole.",
+  "There was a green dragon twelve feet long painted on the wall of the church until about 1811, when the wall was rebuilt."
+ ],
+ "visit": "A village on the River Lugg, with footpaths into Haugh Wood.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A little girl",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Dragon_of_Mordiford"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "mordiford",
+  "w": 599,
+  "h": 900,
+  "c": {
+   "a": "Richard Croft",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Mordiford_Bridge_-_geograph.org.uk_-_1365983.jpg"
+  }
+ },
+ "ex": null
+}

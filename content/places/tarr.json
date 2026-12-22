@@ -1,0 +1,47 @@
+{
+ "id": "tarr",
+ "n": "Tarr Steps",
+ "pl": "near Dulverton, Somerset",
+ "nat": "England",
+ "k": "strange",
+ "era": "Medieval or older",
+ "lat": 51.0771,
+ "lon": -3.6177,
+ "tag": "The Devil lies here in the sun",
+ "text": [
+  "The Devil built the bridge at Tarr Steps in a single night, and he built it for himself. He wanted somewhere to lie in the sun. He laid the great flat stones across the River Barle and swore that he would kill anyone who set foot on them.",
+  "The people of the village needed to get across. They thought that they'd better find out if he meant it, and they sent a cat over first. It was torn to pieces in the air before it was half way. So they sent the parson. He walked out from one side with his Bible, and the Devil got up and came to meet him from the other, and they stopped in the middle, nose to nose.",
+  "The Devil swore at him. He said the most dreadful things he could think of. The parson listened to him, and then he took a breath and gave it all back to him, and it went on for some time, and people on the bank had to put their hands over their ears. It turned out that the parson was better at it. The Devil was quite taken aback. He said that people could use the bridge after that, except when he wanted to sunbathe.",
+  "It's got seventeen spans, and it is the longest bridge of its kind in Britain. Some of the slabs weigh two tons. When there's a flood the river carries them away, and they're brought back and put in the same places. Nobody is sure how old it is."
+ ],
+ "visit": "Free, with pay parking a short walk up the hill. The stones are slippery when wet, and there is a ford beside them.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A parson",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Exmoor National Park",
+   "https://www.exmoor-nationalpark.gov.uk/exmoor-for-everyone/things-to-do/tarr-steps"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Tarr_Steps"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "tarr",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Stefan Kühn (1975–)",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Tarr_Steps_01.jpg"
+  }
+ },
+ "ex": null
+}

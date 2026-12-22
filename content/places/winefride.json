@@ -1,0 +1,43 @@
+{
+ "id": "winefride",
+ "n": "St Winefride's Well",
+ "pl": "Holywell, Flintshire",
+ "nat": "Wales",
+ "k": "strange",
+ "era": "600s to now",
+ "lat": 53.2771,
+ "lon": -3.2236,
+ "tag": "Water came up where her head fell",
+ "text": [
+  "Winefride was at home by herself one Sunday when Prince Caradoc rode up to the door. The rest of the family had gone to church. He asked for a drink, and then he took hold of her. She told him that she'd have to go and put on a better dress, and she got out through the back of the house and ran for it, down the hill towards the church, with her hair coming loose. He caught her when she had almost got there. He was so angry that he drew his sword and cut off her head.",
+  "It rolled the rest of the way down the hill, and in at the door of the church, among all the people. Where it stopped the ground split open and water came pouring out.",
+  "Her uncle, St Beuno, was in the middle of the service. He picked up her head and carried it back up to where she was lying, and set it in its place, and put his cloak over her, and prayed. When he took the cloak away she got up. There was a thin white line round her neck, and she had that for the rest of her life. Then St Beuno looked at Caradoc, who was wiping his sword on the grass, and he cursed him, and he melted like wax.",
+  "The stones in the water are stained red with her blood. Pilgrims have been coming here for at least nine hundred years without a break, even when it was against the law and they had to come in the dark. Kings have been, and Henry V may have walked here all the way from Shrewsbury after Agincourt. People who were cured used to leave their crutches behind, and they hung them up in the vault."
+ ],
+ "visit": "A small charge. People still bathe in the outer pool, and you can ask about doing the same.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A congregation",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/St_Winefride's_Well"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "winefride",
+  "w": 500,
+  "h": 503,
+  "c": {
+   "a": "Llywelyn2000",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Winefride%27s_Well%2C_Wales_-_Ffynnon_Gwenffrewi%2C_Treffynnon%2C_Sir_y_Fflint_40.jpg"
+  }
+ },
+ "ex": null
+}

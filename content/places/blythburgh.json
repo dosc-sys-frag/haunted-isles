@@ -1,0 +1,43 @@
+{
+ "id": "blythburgh",
+ "n": "Black Shuck at Blythburgh and Bungay",
+ "pl": "Suffolk",
+ "nat": "England",
+ "k": "strange",
+ "era": "1577 to now",
+ "lat": 52.3213,
+ "lon": 1.5945,
+ "tag": "Burnt marks on a church door",
+ "text": [
+  "It was Sunday 4 August 1577, and the people of Bungay were in church when the sky went black. The storm came down on them so suddenly that the whole building shook. Then in a flash of fire they saw a great black dog running down the church. It passed between two people who were on their knees praying, and both of them died where they knelt. Another man that it touched shrivelled up like a piece of leather in the heat, but lived.",
+  "The same morning, twelve miles away, the doors of Blythburgh church burst open, and the dog came up the nave there too. It killed a man and a boy, and the steeple came crashing down through the roof. On its way out it reared up and put its claws on the north door. The marks are burnt into the wood, and you can put your fingers in them.",
+  "A clergyman called Abraham Fleming had it in print that same year, in A Straunge and Terrible Wunder.",
+  "They call the dog Black Shuck, and people in East Anglia have gone on meeting him on lonely roads. You hear his feet behind you, or feel his breath, and you should never turn round. In some villages to see him means a death before the year is out. In others he falls in beside a woman who is walking home by herself, and goes with her as far as her door."
+ ],
+ "visit": "Blythburgh church is open daily and free. The door is in the north wall. Bungay is half an hour's drive away.",
+ "grade": {
+  "last": "No single date since 1577",
+  "by": "Two congregations, then lonely walkers",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Black_Shuck"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "blythburgh",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Unknown",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Holy_Trinity_church%2C_Blyhburgh.jpg"
+  }
+ },
+ "ex": null
+}

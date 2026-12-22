@@ -1,0 +1,43 @@
+{
+ "id": "glastonbury",
+ "n": "Glastonbury Tor",
+ "pl": "Somerset",
+ "nat": "England",
+ "k": "strange",
+ "era": "Medieval to now",
+ "lat": 51.1444,
+ "lon": -2.6986,
+ "tag": "A hill with a door in it",
+ "text": [
+  "There was a door in the side of the Tor once, and behind it lived Gwyn ap Nudd, who was king of the fairies and lord of the dead. A holy man called Collen had made himself a cell at the foot of the hill, and he didn't approve. Three times Gwyn sent a messenger to ask him to come and dine, and the third time he went, but he took a flask of holy water with him under his cloak.",
+  "He was shown into a golden hall. There was music, and there were beautiful young people dancing, and the king sat in a golden chair and offered him anything on the table that he liked. Collen told him that he didn't eat the leaves of trees. Then he took out the flask and threw the water over all of them, and there was no hall and no king. He was by himself on the grass at the top of the hill.",
+  "The last Abbot of Glastonbury was dragged up here in 1539, an old man, and hanged beside the tower. People still see coloured lights moving round it.",
+  "The story of St Collen comes from a Welsh manuscript of the sixteenth century. The great steps that run round the sides of the hill are real enough, and nobody is sure who cut them, or why."
+ ],
+ "visit": "National Trust, free, always open. Ten steep minutes to the top.",
+ "grade": {
+  "last": "Lights still reported",
+  "by": "Many people, over centuries",
+  "temper": 3,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Glastonbury_Tor"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "glastonbury",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "Jim Champion",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Summit_of_glastonbury_tor.jpg"
+  }
+ },
+ "ex": null
+}

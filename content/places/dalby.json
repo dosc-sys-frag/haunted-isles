@@ -1,0 +1,52 @@
+{
+ "id": "dalby",
+ "n": "Gef the talking mongoose",
+ "pl": "Dalby, Isle of Man",
+ "nat": "Isle of Man",
+ "k": "strange",
+ "era": "1931 to 1939",
+ "lat": 54.1685,
+ "lon": -4.7294,
+ "tag": "A mongoose that could talk",
+ "text": [
+  "The Irvings lived a long way up a hillside on the Isle of Man, in a farmhouse called Doarlish Cashen that was lined with wooden panelling to keep out the wind. In the autumn of 1931 something got in behind the panels. They heard it scratching and spitting, and thought it was a rat. Then it began to copy the noises they made, and before long it was repeating nursery rhymes, and after that it talked.",
+  "It told them its name was Gef. It said that it was a mongoose, that it had been born in New Delhi, and that it was extra, extra clever. In time it was more or less one of the family. It sang, and swore, and threw things when it was cross. It rode about on the backs of buses and came home with the gossip from the depot, and it killed rabbits and left them where Mrs Irving would find them, so that the family could sell the skins. It would never let them have a proper look at it. \"I am a freak,\" it told them, \"and if you saw me you'd faint.\"",
+  "The ghost hunter Harry Price came in 1935 with Richard Lambert of the BBC, and Gef went away until they'd left. They wrote a book about it all the same. Some hairs that were said to be his turned out to match the family's dog. Some visitors thought that the voice belonged to the daughter, Voirrey, and she said to the end of her life that it did not."
+ ],
+ "visit": "The farmhouse has gone. The hillside above Dalby is open walking country with a long view to Ireland.",
+ "grade": {
+  "last": "1930s",
+  "by": "A family of three, and a few visitors",
+  "temper": 3,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Gef"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "dalby",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Andy Stephenson",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dalby_-_geograph.org.uk_-_25323.jpg"
+  }
+ },
+ "ex": {
+  "f": "x_gef",
+  "w": 500,
+  "h": 328,
+  "c": {
+   "a": "Harry Price and Richard Lambert",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Gef_the_talking_mongoose.png"
+  },
+  "cap": "A 1930s sketch of Gef, drawn from the family's description"
+ }
+}

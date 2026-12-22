@@ -1,0 +1,43 @@
+{
+ "id": "loftus",
+ "n": "Loftus Hall",
+ "pl": "Hook Head, County Wexford",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "1700s legend",
+ "lat": 52.1483,
+ "lon": -6.9092,
+ "tag": "The stranger who dropped in to play cards",
+ "text": [
+  "It was a wild night, and a ship had put in to shelter under the Hook. A young man came up from it to the Hall and asked for somewhere to stay. The family were glad of him. He had good manners and he was very good-looking, and the daughter of the house, Anne, had been a long time without any company. He stayed for several days, and in the evenings they all played cards.",
+  "One night Anne dropped a card, and bent down under the table to pick it up. She saw that where the stranger's foot should have been there was a hoof. She screamed. He went up through the ceiling in a clap of thunder and a ball of flame, and left the room stinking of sulphur.",
+  "She was never right again after that. They shut her away in the Tapestry Room, where she sat looking out to sea with her knees drawn up to her chin, and that is how she died. No builder could mend the hole in the ceiling so that it would stay mended. And at night there were footsteps, and horses, until they had to send for a priest.",
+  "The house you see now was built in the 1870s on the site of the one in the story."
+ ],
+ "visit": "Not open to visitors. It was sold again in 2025 and is being made into a hotel. You can see it from the road to Hook lighthouse.",
+ "grade": {
+  "last": "No single date",
+  "by": "A family, at cards",
+  "temper": 5,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Loftus_Hall"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "loftus",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "irpix.de",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:LoftusHall.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,43 @@
+{
+ "id": "marykings",
+ "n": "Mary King's Close",
+ "pl": "Edinburgh",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1685 to now",
+ "lat": 55.9501,
+ "lon": -3.1907,
+ "tag": "A street under the street",
+ "text": [
+  "When they wanted to build the Royal Exchange in Edinburgh in the 1750s, there was a street in the way. They took off the upper storeys and built on top of the rest, so that the lower floors of Mary King's Close are still there, underneath, with their doorways and fireplaces, going down the hill in the dark.",
+  "It had a name for being haunted long before that. The plague had been through it, and when it was over few people wanted to live there. A lawyer called Thomas Coltheart took a house in it because it was cheap. One night his wife looked up from her Bible and saw an old man's head, with a grey beard, hanging in the air and watching her. Later there was a child, and then an arm that reached out as though it wanted somebody to shake it by the hand. After a while there were a dog, a cat, and other things besides, until the room was full of them. The Colthearts prayed, and it all went off with a groan, and they stayed on.",
+  "In 1992 a Japanese medium who was visiting could hardly bear to go into one of the rooms. She said that there was a little girl in there called Annie, who had lost her family and her doll. She went out and bought her another one, and people have been bringing dolls for Annie ever since.",
+  "George Sinclair printed the story of the Colthearts in 1685, in a book called Satan's Invisible World Discovered."
+ ],
+ "visit": "Guided tours from the Royal Mile. Book ahead.",
+ "grade": {
+  "last": "Still reported on the tours",
+  "by": "A lawyer and his wife, then visitors",
+  "temper": 2,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Mary_King%27s_Close"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "marykings",
+  "w": 500,
+  "h": 746,
+  "c": {
+   "a": "The Real Mary King's Close",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Marykingsclose006.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,46 @@
+{
+ "id": "castlerigg",
+ "n": "Castlerigg",
+ "pl": "near Keswick, Cumbria",
+ "nat": "England",
+ "k": "stones",
+ "era": "3000 BC",
+ "lat": 54.6028,
+ "lon": -3.0984,
+ "tag": "White lights among the stones",
+ "text": [
+  "Two men were walking home late from Helvellyn, tired and thinking of their beds, when they saw that there were lights in the fields near the stone circle. They were round and white, and there were a good many of them. Nobody was carrying them. They drifted backwards and forwards across the grass, as if they were looking for something, and the two men leaned on a wall and watched.",
+  "After a while one of the lights left the rest and came straight towards them. It got nearer and nearer, and they made up their minds to stand still. Then it slowed down, and stopped, and went out.",
+  "One of the men was a Mr Singleton, and he described it all in the English Mechanic on 17 October 1919. He'd been thinking about it ever since. He wondered whether the people who built the circle had seen lights like these moving about on this same ground, and had taken them for something holy, and whether that was why they chose to put it here."
+ ],
+ "visit": "Free, always open. Go at first light.",
+ "grade": {
+  "last": "1919 at the latest",
+  "by": "Two men, walking home",
+  "temper": 4,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Singleton's account, quoted",
+   "https://www.themodernantiquarian.com/post/5465/folklore/castlerigg"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Castlerigg_stone_circle"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "castlerigg",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Mike Peel (www.mikepeel.net)",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Castlerigg_Stone_Circle_2015_18.jpg"
+  }
+ },
+ "ex": null
+}

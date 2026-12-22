@@ -1,0 +1,52 @@
+{
+ "id": "borley",
+ "n": "Borley Rectory",
+ "pl": "Borley, Essex",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1863 to 1944",
+ "lat": 52.0552,
+ "lon": 0.6933,
+ "tag": "The nun on the lawn",
+ "text": [
+  "One summer evening in 1900 four of the rector's daughters were coming home across the garden at Borley when they saw a nun on the far side of the lawn. She was walking slowly with her head bent, as though she was telling her beads. She looked so solid and so sad that one of them went up to ask what the matter was, and as she came near, the nun wasn't there any more.",
+  "It wasn't much of a surprise to the family. There had been footsteps in the house for years, and bells that rang by themselves. But it was after the ghost hunter Harry Price arrived in 1929 that Borley became famous. Stones were thrown. A coach was heard on the drive and never came. Messages appeared on the walls in a scrawl, asking somebody called Marianne for help and prayers. The house burned one night in 1939, and people in the road thought they saw figures moving about inside the flames. What was left was pulled down in 1944.",
+  "In 1956 three members of the Society for Psychical Research went through all Price's papers. They decided that some of what happened at Borley had natural causes, some of it had been exaggerated, and some of it Price might have done himself. The sisters saw their nun nearly thirty years before he came."
+ ],
+ "visit": "Nothing of the rectory survives and the site is private gardens. The church opposite is open. Villagers are tired of night visitors.",
+ "grade": {
+  "last": "1940s",
+  "by": "Four sisters, then a crowd of strangers",
+  "temper": 2,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Borley_Church"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "borley",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Oxyman",
+   "l": "GFDL",
+   "u": "https://commons.wikimedia.org/wiki/File:Parish_church_of_Borley_Essex.jpg"
+  }
+ },
+ "ex": {
+  "f": "x_borley1892",
+  "w": 900,
+  "h": 672,
+  "c": {
+   "a": "Unknown",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:BorleyRectory1892.jpg"
+  },
+  "cap": "Borley Rectory in 1892, with the Bull family on the lawn"
+ }
+}

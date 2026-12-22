@@ -1,0 +1,51 @@
+{
+ "id": "chambercombe",
+ "n": "Chambercombe Manor",
+ "pl": "Ilfracombe, Devon",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1700s to now",
+ "lat": 51.2017,
+ "lon": -4.1017,
+ "tag": "A window with no room behind it",
+ "text": [
+  "The tenant at Chambercombe was up on the roof, mending the slates, and he fell to counting the windows. He came down and counted the rooms. There was one window too many. He got his wife, and they knocked on the walls until they found the place that sounded hollow, and he broke through it with a spade and climbed in with a candle. It was a low, dark room with black hangings on the walls and a bed in it. He drew back the curtain, and there was a skeleton lying there.",
+  "She was Kate Oatway, they say. Her father William had lived in the house, and after a wreck one night he had found a woman on the beach, still breathing. Her face had been so badly hurt on the rocks that nobody could have known her. He carried her home, and she died there. She had money on her, and he kept it. Some days later somebody came asking for a passenger who was missing from the ship, and he found out who it was. She was his own daughter, on her way home to see him. He couldn't tell anyone. He walled her up where she lay, and said nothing.",
+  "People who went to see the room used to hear her moaning.",
+  "In some tellings this was in 1738, and in some of them it was 1865, and there's one where the bones belonged to an unhappy Frenchman. The people who have studied the house think that the Victorians made it up."
+ ],
+ "visit": "A private home since it was sold in 2023, and closed to visitors. Please leave the people who live there alone.",
+ "grade": {
+  "last": "No single date",
+  "by": "A tenant, counting windows",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Spooky Isles on Kate Oatway",
+   "https://www.spookyisles.com/?p=60835"
+  ],
+  [
+   "GENUKI on The Call of Chambercombe",
+   "https://www.genuki.org.uk/big/eng/DEV/Ilfracombe/Chambercombe"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Chambercombe_Manor"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "chambercombe",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "David Seale",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Chambercombe_Manor%2C_Ilfracombe_-_geograph.org.uk_-_468505.jpg"
+  }
+ },
+ "ex": null
+}

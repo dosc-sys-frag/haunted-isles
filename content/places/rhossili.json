@@ -1,0 +1,52 @@
+{
+ "id": "rhossili",
+ "n": "Rhossili and the Worm's Head",
+ "pl": "Gower",
+ "nat": "Wales",
+ "k": "haunt",
+ "era": "1700s to now",
+ "lat": 51.5735,
+ "lon": -4.292,
+ "tag": "Something comes out of the sea and goes into the house",
+ "text": [
+  "There's one house on the whole of this beach, and there's no other light for three miles. It's the old rectory. On winter nights, when it's very bad, something black comes up out of the sea, crosses the sand and goes in at the front door.",
+  "It has never been any good to lock it. People who have lived there have met with a cold patch on the stairs that stays in one place, and wet marks on the floor. And there's a voice. You're in the hall, or half way along the passage, with nobody behind you, and it says quietly, why don't you turn round and look at me? None of them has.",
+  "There's plenty of company out of doors. On stormy nights the Reverend John Ponsonby Lucas goes past along the edge of the waves, as fast as he can ride, and his horse doesn't make a sound. Squire Mansell has a coach, all black, with four horses, and he drives it up and down the beach looking for his silver. He'd found a chest of it, they say, off a Spanish ship, and had kept it all to himself.",
+  "The silver's real. There was a ship lost here, and people came running down with sieves in the early 1800s and dug her coins out of the sand.",
+  "The long rock at the end of the bay is called the Worm, and that's the old word for a dragon. From the top of the cliff that's just what it looks like, going out to sea with its head up. When there's a big swell the air is squeezed out through a hole in the rock, and you can hear it breathing."
+ ],
+ "visit": "National Trust. The beach and cliffs are free, and you pay to park. The way over to the Worm's Head is under water for most of the day and people have died trying to cross late, so read the tide times at the lookout.",
+ "grade": {
+  "last": "No single date",
+  "by": "People who lived in the rectory",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Spooky Isles on the Old Rectory",
+   "https://www.spookyisles.com/?p=19184"
+  ],
+  [
+   "Visit Swansea Bay",
+   "https://www.visitswanseabay.com/?p=11457"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Worm's_Head"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "rhossili",
+  "w": 500,
+  "h": 281,
+  "c": {
+   "a": "Llywelyn2000",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Worm%27s_Head_%28Welsh_-_Pen_Pyrrod%29%2C_Rhossili%2C_Penrhyn_G%C5%B5yr%2C_Cymru_%28Wales%29_24.jpg"
+  }
+ },
+ "ex": null
+}

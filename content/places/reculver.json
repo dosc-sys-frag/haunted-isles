@@ -1,0 +1,51 @@
+{
+ "id": "reculver",
+ "n": "Reculver Towers",
+ "pl": "near Herne Bay, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "Roman to now",
+ "lat": 51.3797,
+ "lon": 1.1996,
+ "tag": "A baby crying under the walls",
+ "text": [
+  "There are two tall towers at the edge of the cliff at Reculver, with nothing behind them. The church they belonged to was pulled down, and the sea has taken half of the Roman fort that it stood in. Sailors asked for the towers to be kept so that they'd know where they were. On a wild night, when the wind is coming in off the water, people who are down there hear a baby crying.",
+  "It had been heard for as long as anyone could remember, and there was never any reason for it. Then in the 1960s archaeologists began to dig among the Roman buildings, and under the walls they found the skeletons of babies. They'd been put there when the foundations were laid.",
+  "At least ten of them have been found inside the fort, along with coins from between AD 270 and 300. Nobody can say whether they had already died, and were laid there out of love or for luck, or whether it was something worse.",
+  "More recently people have seen two hooded figures after dark, moving between the towers."
+ ],
+ "visit": "English Heritage, free, always open. A good walk along the sea wall from Herne Bay.",
+ "grade": {
+  "last": "No single date",
+  "by": "People on the cliff, on bad nights",
+  "temper": 2,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Reculver"
+  ],
+  [
+   "Haunted Britain on Kent",
+   "https://haunted-britain.com/haunted-kent.htm"
+  ],
+  [
+   "Kent Online on Kent hauntings",
+   "https://www.kentonline.co.uk/kent/news/the-most-haunted-places-in-kent-to-brave-this-halloween-256540/"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "reculver",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "PhilipJSchadenfreude",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Marys_Church_Reculver_Towers.jpg"
+  }
+ },
+ "ex": null
+}

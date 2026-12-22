@@ -1,0 +1,43 @@
+{
+ "id": "raynham",
+ "n": "Raynham Hall",
+ "pl": "near Fakenham, Norfolk",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1835 to 1936",
+ "lat": 52.7965,
+ "lon": 0.7902,
+ "tag": "The Brown Lady on the stairs",
+ "text": [
+  "She comes down the oak staircase in a dress of brown brocade, and from a little way off you might take her for one of the guests. People have only understood when she came close enough for the lamp to light her face, because where her eyes should be there are two dark holes.",
+  "House guests were meeting her in the 1830s, and there was one of them, the novelist Captain Marryat, who asked to be given the room where her portrait hung. The story goes that she came along the corridor towards him that night carrying a lamp, and that as she drew level she held it up and grinned at him. He had a pistol in his hand and he fired it straight at her. The ball was found in the door on the other side of the passage.",
+  "In September 1936 two photographers from Country Life were working in the hall, and had just taken a picture of the staircase, when one of them saw a veiled shape beginning to come down it. He shouted. The other one, who had seen nothing, took the cap off the lens and fired the flash.",
+  "The photograph ran in Country Life that December, and it has become the best-known picture of a ghost there is. People have argued ever since over whether it shows a double exposure, something on the lens, or her."
+ ],
+ "visit": "A family home. Open only on occasional event and concert days.",
+ "grade": {
+  "last": "September 1936",
+  "by": "Two photographers",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "The photograph, on Wikipedia",
+   "https://en.wikipedia.org/wiki/Brown_Lady_of_Raynham_Hall"
+  ]
+ ],
+ "checked": "2026-12-22",
+ "claims": [],
+ "im": {
+  "f": "raynham",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Nigel Jones",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Raynham_Hall.jpg"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,42 @@
+{
+ "id": "latoon",
+ "n": "The Latoon fairy bush",
+ "pl": "Newmarket-on-Fergus, County Clare",
+ "nat": "Ireland",
+ "k": "strange",
+ "era": "1999 to now",
+ "lat": 52.7901,
+ "lon": -8.9213,
+ "tag": "The thorn tree beside the motorway",
+ "text": [
+  "When the fairies of Kerry go north to fight the fairies of Connacht, this is where they stop. It's a whitethorn bush, by itself, and not much to look at. They meet here to settle what they're going to do, and they come back to it afterwards with their wounded. A farmer had seen the blood on the grass in the early morning. It was white.",
+  "In 1999 the new road was coming, and it was going straight through it. The storyteller Eddie Lenihan had been told all about the bush by an old man, and he wrote to the papers. He said that anybody who cut it down would be sorry, and that so would the people who drove over the spot when the road was open, because there would be deaths there. He meant it kindly.",
+  "The story went right round the world. The council looked at its plans, and a fence was put up, and the road goes by on one side of it. You can see it from the car. One of the engineers wrote to the Irish Times years later to say that they'd never moved the road for it at all, and that it had only needed a little care.",
+  "In 2002 somebody came in the night with a chainsaw and cut off every branch. There was nothing left but a stump. Nobody has ever said who did it, or what became of him. It was in leaf again the next year."
+ ],
+ "visit": "Beside the M18 at junction 11. See it from the car and don't stop on the motorway.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A farmer, in the early morning",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Latoon_fairy_bush"
+  ],
+  [
+   "The Irish Times, 1999",
+   "https://www.irishtimes.com/news/fairy-bush-survives-the-motorway-planners-1.190053"
+  ],
+  [
+   "The Irish Times on the bush growing back",
+   "https://www.irishtimes.com/news/fairies-defy-chainsaw-attacker-to-sprout-new-leaves-on-thorn-bush-1.361067"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

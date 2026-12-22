@@ -1,0 +1,43 @@
+{
+ "id": "soutra",
+ "n": "Souther Fell",
+ "pl": "near Mungrisdale, Cumbria",
+ "nat": "England",
+ "k": "strange",
+ "era": "Midsummer 1745",
+ "lat": 54.6538,
+ "lon": -3.00122,
+ "tag": "An army marched over the top and left no footprints",
+ "text": [
+  "It was Midsummer's evening in 1745, and as light as day. Somebody in the valley happened to look up at Souther Fell, and saw soldiers. They were coming over the top of the hill from the north end, in ranks, with horsemen beside them, and there were officers riding up and down to keep them in order. There were even carriages, on ground where nobody in his right mind would have tried to take one.",
+  "A farm servant had seen something of the sort a few years earlier and had been laughed at. This time he ran for the neighbours. Twenty-six people stood there in the end and watched. The line came on at one end of the ridge and went out of sight at the other, and there was always more of it, for hours, until it was too dark to see.",
+  "In the morning they climbed up to look for the tracks. The ground was soft after rain, and an army had just been over it, with horses. There wasn't one footprint. There wasn't a hoofmark or a rut, or so much as a bent blade of grass.",
+  "They swore to it before a magistrate, all of them. Bonnie Prince Charlie was on his way to Scotland that summer, and some people have wondered whether his men were drilling on some beach far away, and the light had carried them here."
+ ],
+ "visit": "Free. A grassy climb from Mungrisdale or Scales.",
+ "grade": {
+  "last": "Midsummer 1745",
+  "by": "Twenty-six people",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Souther_Fell"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "soutra",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Mick Knapton",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Souther_Fell_from_Scales_Fell%2C_Blencathra.jpg"
+  }
+ },
+ "ex": null
+}

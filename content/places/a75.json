@@ -1,0 +1,34 @@
+{
+ "id": "a75",
+ "n": "The Kinmount Straight",
+ "pl": "A75, near Annan, Dumfriesshire",
+ "nat": "Scotland",
+ "k": "haunt",
+ "era": "1962 to now",
+ "lat": 55.008,
+ "lon": -3.36,
+ "tag": "A hen, an old woman and then everything at once",
+ "text": [
+  "Around midnight one night in 1962, Derek and Norman Ferguson were driving along the A75 near Kinmount, two brothers on their way home from a holiday, with nobody else on the road. A large hen came flying at the windscreen. Derek swerved, and it vanished at the very moment when it should have hit the glass.",
+  "Then an old woman was running at them with her arms out. After her came a man with long hair, screaming, and great cats, and wild dogs, and goats, and stranger things than that, all pouring towards the car along the beam of the headlights. None of them ever struck it. Derek said that he felt something take hold of the steering wheel, and he had to fight it. The air went cold. They stopped the car, and it began to rock from side to side as if a crowd of people had got hold of it, and there was a wind howling, and laughter in the wind. He got out, and it all stopped. When he got back in it began again.",
+  "At last they saw a big furniture van coming straight at them, and thought that they were dead, and it went through them like mist.",
+  "Lorry drivers and motorists have gone on reporting people here who run out into the road, and aren't there when they stop. The place that comes up again and again is by Kelhead Moss, where the trees close in overhead."
+ ],
+ "visit": "A fast trunk road, so don't stop on it. The village of Carrutherstown is at the western end.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Drivers, after dark",
+  "temper": 4,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/A75_road"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}

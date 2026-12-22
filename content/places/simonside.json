@@ -1,0 +1,43 @@
+{
+ "id": "simonside",
+ "n": "The Simonside Hills",
+ "pl": "near Rothbury, Northumberland",
+ "nat": "England",
+ "k": "strange",
+ "era": "Ancient",
+ "lat": 55.283,
+ "lon": -1.956,
+ "tag": "Follow the light and you will go over the edge",
+ "text": [
+  "These hills belong to the Duergar. They're dwarfs, dark and ugly and strong, and they can't abide people. One who was seen had a coat of lambskin, trousers and shoes made from the skins of moles, and a green hat of moss with a feather in it. When it gets dark they come out with little lights. A man who has lost the path will see one, and think that it's a window, and go towards it, and there's a bog in between.",
+  "There was a traveller who thought that he'd been lucky. He was lost on the tops one night when he came on a small stone hut with a fire in it, and there was a grey stone to sit on at each side. He sat down. After a time the door opened, and a dwarf came in and sat down on the other stone and stared at him. Neither of them said a word. The fire burned low. The dwarf leaned over and picked up a great log that lay on his side and broke it across his knee as if it had been a twig, and he looked at the man as though he was daring him to reach for the other one. The man had the sense to keep still.",
+  "They sat like that all night. Then a cock crowed somewhere, and the dwarf was gone, and the hut and the fire with him. The man was on his grey stone at the very edge of a cliff. If he'd leaned over for the log he would have gone down it.",
+  "The dwarfs were in the Morpeth Gazette in 1889, and Frederick Grice told the story again in 1944."
+ ],
+ "visit": "Free. A good circular walk from the Forestry England car park.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Travellers who lost the path",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Duergar"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": {
+  "f": "simonside",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Carroll Pierce",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Simonside_Hills_-_geograph.org.uk_-_3550111.jpg"
+  }
+ },
+ "ex": null
+}

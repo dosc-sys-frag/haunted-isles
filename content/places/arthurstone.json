@@ -1,0 +1,43 @@
+{
+ "id": "arthurstone",
+ "n": "Arthur's Stone",
+ "pl": "Cefn Bryn, Gower",
+ "nat": "Wales",
+ "k": "stones",
+ "era": "2500 BC or so",
+ "lat": 51.5937,
+ "lon": -4.1794,
+ "tag": "It goes down to the sea for a drink",
+ "text": [
+  "King Arthur was on the other side of the estuary, on his way to his last battle, when he felt something in his shoe. He sat down and took it off and shook out a pebble, and threw it over his shoulder without looking. It flew right across the water and landed up here on Cefn Bryn. It was so proud of having been touched by the King that it had grown to twenty-five tons on the way.",
+  "On New Year's Eve it gets up off its legs and goes down to the sea to drink. You shouldn't be in the road when it's coming back.",
+  "The girls from round about used to come up here at midnight, when the moon was full. They each brought a cake made of barley and honey, and laid it on the stone, and poured milk over it from the well underneath. Then they went round it three times on their hands and knees. If her young man was faithful to her a girl would see him, there in the moonlight, coming up the hill to her. If he wasn't, there would be nobody.",
+  "There have been people who saw someone else. He comes out from under the stone when there's a full moon, in gold armour that shines so brightly that you can hardly look at it, and he goes off down the hill towards the sea.",
+  "It's a tomb from the New Stone Age, with the earth gone from round it. There's a big piece split off one side. That was done with Arthur's sword, or else it was St David who did it, because he'd grown tired of seeing people worship it."
+ ],
+ "visit": "Free, always open. Ten minutes across open common from the road over Cefn Bryn.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Girls, at full moon",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Coflein",
+   "https://coflein.gov.uk/en/site/95736"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Cefn_Bryn"
+  ],
+  [
+   "People's Collection Wales",
+   "https://www.peoplescollection.wales/items/1588976"
+  ]
+ ],
+ "checked": null,
+ "claims": [],
+ "im": null,
+ "ex": null
+}
