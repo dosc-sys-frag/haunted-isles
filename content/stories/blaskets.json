@@ -4,15 +4,15 @@
  "order": 2,
  "scene": "sea",
  "way": "scroll",
- "title": "What Came Up Through the Boat",
+ "title": "The fairies' tune",
  "where": "The Blasket Islands, County Kerry",
- "when": "Nobody knows when",
- "tag": "Three men are rowing home in the dark when the floor of the boat begins to sing.",
+ "when": "Recorded in 1968",
+ "tag": "There is a tune from the Blasket Islands that a fiddler is supposed to have heard out at sea one night and learned by ear.",
  "inside": [
-  "A voice recorded under the sea",
-  "An islander telling it in 1968"
+  "An islander telling it in 1968",
+  "Whale song"
  ],
- "begin": "Get in the boat",
+ "begin": "Start",
  "layers": {
   "sea": {
    "rough": 0.35,
@@ -39,7 +39,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Three men are rowing home at night. They're going out to Inis Mhic Uibhleáin, one of the smaller of the Blasket Islands, off the very end of Kerry, where there's one house. One of them has a fiddle with him."
+     "x": "The Blaskets are a group of small islands off the end of County Kerry, and people lived on them until 1953. One of the smaller ones, Inis Mhic Uibhleáin, had a single house on it. The story is that three men were rowing out there one night, and one of them had his fiddle with him."
     }
    ],
    "bed": 1
@@ -56,7 +56,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The boat is hardly a boat at all. It's some ribs of wood with canvas stretched over them and tarred. That's all there is between the men and the Atlantic, and when they sit still they can feel the water moving under their feet."
+     "x": "The boats that they used were a light wooden frame with canvas stretched over it and tarred to keep the water out. When you sat still in one you could feel the sea moving under your feet."
     }
    ],
    "bed": 1
@@ -76,11 +76,7 @@
    "b": [
     {
      "t": "p",
-     "x": "It begins so low that it could be the wind. Then the oars stop."
-    },
-    {
-     "t": "p",
-     "x": "It's music, or it's very nearly music, and it's slow and terribly sad. It isn't coming across the water. It's coming up through the floor."
+     "x": "Part of the way across they heard music and stopped rowing to listen to it. It was slow and very sad, and it seemed to be coming up through the bottom of the boat."
     }
    ],
    "bed": 0.85
@@ -100,7 +96,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Put your ear to the boat."
+     "x": "Hold this down to hear the sea from underneath."
     },
     {
      "t": "hold",
@@ -124,7 +120,7 @@
    "b": [
     {
      "t": "p",
-     "x": "None of them says anything. The one with the fiddle gets it out from under his coat and feels for the notes in the dark. He finds one and then the next one, and he keeps losing it and coming back to it. By the time they reach the island he has the whole of it."
+     "x": "The fiddler got his fiddle out and tried to follow the tune. He kept losing it and going back to it, and by the time they reached the island he could play the whole thing."
     }
    ],
    "bed": 0.65
@@ -143,11 +139,11 @@
    "b": [
     {
      "t": "p",
-     "x": "That's one way it's told. In another there isn't any boat. It's night on the island, and a fiddler is lying awake in the house when the tune goes over the roof. He gets up and plays it until he has it."
+     "x": "People tell it in different ways. In one version there isn't a boat, and the fiddler is lying awake in the house on the island when he hears the tune going over the roof, so he gets up and plays along until he has it."
     },
     {
      "t": "p",
-     "x": "And some say that it had words, and that it was a woman of the fairies who was singing. She'd come in across the waves, and she could only stay until the cock crowed."
+     "x": "In another it had words. A fairy woman had come in over the sea and was singing it, and she could only stay until the cock crowed."
     }
    ],
    "bed": 1
@@ -166,7 +162,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Robin Flower used to come over from London to learn Irish from the islanders, and he wrote down what they told him about it. It was a funeral. The fairies don't live for ever, they said, any more than we do. One of them had died that night, and what the fiddler heard was the rest of them going by, with the body."
+     "x": "Robin Flower came over from London to learn Irish from the islanders, and he wrote down what they told him about it. They said that fairies die just as people do, and that the fiddler had heard a funeral going past."
     }
    ],
    "bed": 1
@@ -184,7 +180,7 @@
    "b": [
     {
      "t": "p",
-     "x": "They call it <i>Port na bPúcaí</i>, the tune of the fairies. In 1968 a man from the Great Blasket called Seán Cheaist Ó Catháin told the story into a microphone, in Irish, and then he picked up his fiddle and played it."
+     "x": "The tune is called <i>Port na bPúcaí</i>, which means the tune of the fairies. In 1968 a man from the Great Blasket called Seán Cheaist Ó Catháin was recorded telling the story in Irish and then playing it on the fiddle."
     },
     {
      "t": "link",
@@ -209,15 +205,11 @@
    "b": [
     {
      "t": "p",
-     "x": "Humpback whales go past those islands in the winter, and they sing as they go. You can hear it a long way off through water, and tarred canvas on a wooden frame is very like the skin of a drum."
+     "x": "Humpback whales go past the islands in the winter, singing as they go, and the sound travels a long way under water. Tarred canvas on a wooden frame works a bit like the skin of a drum, so the men in the boat could have been listening to a whale. The one that you can hear was recorded in Alaska in November 2020."
     },
     {
      "t": "p",
-     "x": "What you heard through the bottom of the boat was a humpback. It was recorded under the sea in Alaska, in November 2020."
-    },
-    {
-     "t": "p",
-     "x": "And in the 1990s a piper called Ronan Browne was going through some old cassettes of whales when he sat up, because he knew the tune. The opening notes were there on the tape, in the middle of the killer whales."
+     "x": "In the 1990s a piper called Ronan Browne was going through some old cassettes of whales, and he recognised the opening notes of the tune in the middle of a recording of killer whales."
     }
    ],
    "bed": 0.6
@@ -235,7 +227,7 @@
    "b": [
     {
      "t": "p",
-     "x": "So it might have been that. It might have been a funeral going by. People still play it, and it doesn't go quite like any other tune, and if you're ever out there in a small boat at night, you could stop rowing for a minute and listen."
+     "x": "Seamus Heaney wrote a poem about the fiddler, called <i>The Given Note</i>, and musicians all over Ireland still play the tune."
     }
    ],
    "bed": 1

@@ -26,11 +26,11 @@ def block(b):
     if t == 'hold': return f"<button type=\"button\" class=\"hold\">{b['x']}</button>"
     if t == 'link': return f"<div class=\"media\"><a href=\"{e(b['u'])}\" target=\"_blank\" rel=\"noopener\">{b['x']}</a><small>{b['by']}</small></div>"
     if t == 'img': return f"<figure class=\"media\"><a href=\"img/{b['f']}.jpg\" target=\"_blank\"><img loading=\"lazy\" src=\"img/{b['f']}.jpg\" width=\"{b['w']}\" height=\"{b['h']}\" alt=\"{e(b['alt'])}\"></a><small>{b.get('cap', '')}</small></figure>"
-    if t == 'audio': return f"<div class=\"media\"><b>{b['label']}</b><audio controls preload=\"none\"><source src=\"{e(b['src'])}\" type=\"audio/mpeg\"><source src=\"{e(b['alt'])}\" type=\"audio/ogg\"></audio><p class=\"gone\" hidden><a href=\"{e(b['page'])}\" rel=\"noopener\">Listen to it where it is kept</a></p><small>{b['by']}. <a href=\"{e(b['page'])}\" target=\"_blank\" rel=\"noopener\">Listen there</a> if it won't play here.</small></div>"
+    if t == 'audio': return f"<div class=\"media\"><b>{b['label']}</b><audio controls preload=\"none\"><source src=\"{e(b['src'])}\" type=\"audio/mpeg\"><source src=\"{e(b['alt'])}\" type=\"audio/ogg\"></audio><p class=\"gone\" hidden><a href=\"{e(b['page'])}\" rel=\"noopener\">Listen on Wikimedia Commons</a></p><small>{b['by']}. <a href=\"{e(b['page'])}\" target=\"_blank\" rel=\"noopener\">Listen there</a> if it won't play here.</small></div>"
     if t == 'video': return f"<div class=\"media vid\" data-yt=\"{b['yt']}\" data-label=\"{e(b['label'])}\"><b>{b['label']}</b><div class=\"vf\"><button type=\"button\" class=\"go\">Play the film</button></div><small>{b['by']}. <a href=\"https://www.youtube.com/watch?v={b['yt']}\" target=\"_blank\" rel=\"noopener\">Watch it there</a> if it won't play here.</small></div>"
     raise ValueError(t)
 def door(s): return f'<li><a class="door {s["id"]}" href="story-{s["id"]}.html"><img src="img/st_{s["id"]}.jpg" alt=""><i class="fx"></i><span><small class="eyebrow">{e(s["where"])}</small><b>{e(s["title"])}</b><span class="tg">{e(s["tag"])}</span><span class="ins">{" &middot; ".join(e(x) for x in s["inside"])}</span></span></a></li>'
-SND = '<button type="button" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path class="wv" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg><span>Sound off</span></button>'
+SND = '<button type="button" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path class="wv" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg><span>Sound on</span></button>'
 def write():
     S = sorted((json.load(open(f, encoding='utf8')) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])
     for s in S:
@@ -39,14 +39,14 @@ def write():
             ck = f"<span class=\"clock{' long' if len(b['clock']) > 6 else ''}\">{b['clock']}</span>" if b.get('clock') else ''
             beats += f"<section class=\"beat{' wide' if b.get('wide') else ''}\" id=\"{b['id']}\"{' hidden' if tap else ''}><div class=\"say\">{ck}{''.join(block(x) for x in b['b'])}</div></section>\n"
         after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div><h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a>
-<h2>Who it came from</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul>
-<h2>Another one</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
+<h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul>
+<h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag'])) + f'''<body class="st {'tap' if tap else 'scroll'}">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
 <main>
-<section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button><button type="button" class="soft" id="quiet">Go without sound</button></section>
+<section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>
 {beats}{after}
 </main>
 ''' + (f'<div class="fireside"><button type="button" class="soft" id="bprev" hidden>Back</button><button type="button" class="go" id="bnext">{e(s["next"])}</button><a class="go" id="bafter" href="#after" hidden>See where it happened</a><span id="count"></span></div>\n' if tap else '') + f'''<script type="application/json" id="story">{json.dumps(run, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>
@@ -56,12 +56,12 @@ def write():
 </body>
 </html>
 ''')
-    open('stories.html', 'w', encoding='utf8').write(HEAD % ('Stories', 'Ghost stories told in the places they happened, with the sounds and the film that people brought back.') + f'''<body class="st page" data-page="stories">
+    open('stories.html', 'w', encoding='utf8').write(HEAD % ('Stories', 'Longer versions of stories from the map, with the original recordings and film.') + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <main>
-<header class="hub-top"><h1>Stories</h1><p>For after dark, with the sound up. All of them come from real places, and somebody brought something back from each.</p></header>
+<header class="hub-top"><h1>Stories</h1><p>These are longer versions of some of the stories on the map. Each one has a recording or a film from the people involved, so you can listen for yourself.</p></header>
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
-<p class="hub-end">There's a new one every month.</p>
+<p class="hub-end">A new one goes up each month.</p>
 </main>
 <script src="js/scenes.js"></script>
 <script src="js/stories.js"></script>

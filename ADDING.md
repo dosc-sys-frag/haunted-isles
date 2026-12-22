@@ -37,7 +37,9 @@ These do not change when a place is added, because they rest on fixed outside re
 | `content/calendar.json` | Dates. `kind` is `back` (it returns), `sun` (light and gatherings) or `was` (it happened) |
 | `content/site.json` | Ley lines, accused witches, pictures page |
 | `content/order.json` | The order of the first 182 places |
-| `data/crops.json`, `data/trails.json`, `data/ancient.json` | Read by the site as they are |
+| `content/ancient.json` | Ancient sites with something written about them. Only these are on the map |
+| `content/ancient-queue.csv` | Every ancient site still to be written up, with its record numbers and what it needs |
+| `data/crops.json`, `data/trails.json` | Read by the site as they are |
 
 ## From finding to publishing
 
@@ -50,7 +52,17 @@ These do not change when a place is added, because they rest on fixed outside re
 7. **Run `add.py --dry`,** read what it says, then run it for real.
 8. **Look at it** on a phone-sized screen, then commit.
 
+## Ancient sites
+
+Nothing goes on the map until there is something to say about it. To add one: take it from the top of `content/ancient-queue.csv` (step 1 first, then 2 and so on), read its source, write two to four plain sentences in `content/ancient.json` with the link, delete its line from the queue, then build and check.
+
+1. Wikipedia article already read. 2. Has an article, still to read. 3. Has an official record (Historic England, Canmore, Cadw). 4. Ireland and Northern Ireland, matched to the state monuments record by position. 5. Nothing matched yet.
+
+Say what it is, how old, what is left to see and what people have said about it. Only what the source says. If a site can't be visited, say so.
+
 ## The told stories
+
+**How they are written.** The way James writes in his own book: past tense, joined-up sentences, who people were and why they were there explained as it goes. The pictures and the sound do the atmosphere and the words tell what happened. No present tense for effect, no talking to the reader, no teasing titles or buttons ("Go into the forest"), no closing line. Titles name the thing: The Hexham Heads. Buttons say Start and Next. End on the last thing that happened. Sound is on unless somebody turns it off.
 
 `stories.html` and the `story-*.html` pages are built from `content/stories/*.json`. One new one a month. They don't share a format: the way it is told comes from what somebody brought back from the place.
 

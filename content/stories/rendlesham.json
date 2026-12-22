@@ -4,15 +4,15 @@
  "order": 1,
  "scene": "forest",
  "way": "scroll",
- "title": "The Night Tape",
+ "title": "The Rendlesham tape",
  "where": "Rendlesham Forest, Suffolk",
  "when": "December 1980",
- "tag": "A man walks into a dark wood with a tape recorder, and leaves it running.",
+ "tag": "In December 1980 American airmen saw lights in a Suffolk forest on two different nights. On the second night one of their officers had a tape recorder with him.",
  "inside": [
-  "The tape he made",
-  "The letter he sent"
+  "The original tape",
+  "Halt's memo"
  ],
- "begin": "Go into the forest",
+ "begin": "Start",
  "layers": {
   "geiger": {},
   "hiss": {}
@@ -28,11 +28,7 @@
    "b": [
     {
      "t": "p",
-     "x": "It's the small hours after Christmas Day. There are two airfields out here with a pine forest between them, and the men who guard them are Americans, a long way from home."
-    },
-    {
-     "t": "p",
-     "x": "At the back gate of RAF Woodbridge two of them see lights come down into the trees. They think that an aircraft has crashed. They ring for permission to leave the base, and three men go in on foot."
+     "x": "RAF Woodbridge and RAF Bentwaters were two airfields in Suffolk with a pine forest between them, and in 1980 they were run by the US Air Force. In the early hours of Boxing Day two of the airmen guarding the back gate at Woodbridge saw lights coming down into the trees. They thought that an aircraft had crashed, so they rang for permission to leave the base, and three of them went in on foot to look for it."
     }
    ],
    "bed": 1
@@ -47,11 +43,11 @@
    "b": [
     {
      "t": "p",
-     "x": "What they said they saw was in among the trees, and it was either standing on legs or hanging just above the ground. It was metal and shaped like a triangle, two or three metres across. A red light pulsed on the top of it and there were blue ones underneath, and it lit up the whole forest white."
+     "x": "The report on it says that they found something metal in among the trees. It was triangular, two or three metres across, and it was either hovering or standing on legs. It had a red light pulsing on the top and blue ones underneath, and it lit up the whole of the forest."
     },
     {
      "t": "p",
-     "x": "As they came towards it, it moved away between the trunks. On the farm nearby all the animals went into a frenzy."
+     "x": "When they got closer it moved away through the trees, and the animals on a farm nearby went into a frenzy."
     }
    ],
    "bed": 0.8
@@ -65,7 +61,7 @@
    "b": [
     {
      "t": "p",
-     "x": "When it got light they found three dents in the ground, in a clearing, and broken branches up above. The police came out to look. They thought that an animal had probably made them."
+     "x": "In daylight they went back and found three dents in the ground in a clearing, with broken branches above them. The police came out to have a look and thought that the dents had probably been made by an animal."
     }
    ],
    "bed": 1
@@ -83,11 +79,11 @@
    "b": [
     {
      "t": "p",
-     "x": "The lights come back. This time the deputy base commander goes in himself, Lieutenant Colonel Charles Halt, with a handful of men and a Geiger counter. They've brought a big lamp on a trailer and it won't work, so they send for another."
+     "x": "Two nights later the lights were back, and this time the deputy base commander went out to see for himself. Lieutenant Colonel Charles Halt took a few of his men, a Geiger counter and a big lamp on a trailer, which wouldn't work, so they had to send for another one."
     },
     {
      "t": "p",
-     "x": "He has a small tape recorder in his hand that he uses for making notes. He presses the button."
+     "x": "He also had the small tape recorder that he used for making notes, and he switched it on."
     }
    ],
    "bed": 1
@@ -106,11 +102,11 @@
    "b": [
     {
      "t": "p",
-     "x": "They're standing at the dents. The counter ticks slowly, and then not so slowly. Somebody points out that the trees are scraped, and that the scrapes are all on the side facing the clearing. They take some of the sap."
+     "x": "They started at the dents. The Geiger counter was clicking, and the men noticed that the trees had been scraped, all of them on the side that faced the clearing, so they took samples of the sap."
     },
     {
      "t": "p",
-     "x": "Halt keeps stopping the tape to save it, so the night comes in pieces, with a click between each one and the next."
+     "x": "Halt kept stopping the recorder to save tape, which is how a night that went on until four in the morning comes to be eighteen minutes long."
     }
    ],
    "bed": 1
@@ -130,11 +126,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The farm animals have started up again, and he says so to the tape. Then one of the men sees a light. It's small and red, and it's straight ahead of them, through the trees."
-    },
-    {
-     "t": "watch",
-     "x": "Keep looking."
+     "x": "The farm animals had started making a noise again, and he mentions it on the tape. Then one of the men saw a small red light straight ahead of them through the trees."
     }
    ],
    "wide": 1,
@@ -155,7 +147,7 @@
    "b": [
     {
      "t": "p",
-     "x": "They go after it. They come out of the trees and cross one field, and then another, and the light keeps the same distance. It's down on the horizon now. It's steady, and every so often it flashes."
+     "x": "They followed it out of the forest and across two fields without getting any nearer to it. By then it was down on the horizon, and Halt describes it as steady, with a flash every so often."
     }
    ],
    "bed": 1
@@ -175,7 +167,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Now there's something in the sky as well. Away to the north there are two shapes like half moons, with coloured lights on them. As the men watch, they fill out into circles."
+     "x": "Then there were lights in the sky as well. Halt describes two of them to the north, shaped like half moons with coloured lights on them, and he says that they turned into full circles while he was looking at them."
     }
    ],
    "bed": 1
@@ -196,7 +188,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Another one is coming from the south, and it's coming towards them. A beam of light drops out of it and touches the ground. On the tape you can hear a man shouting."
+     "x": "Another one came towards them from the south. He says that there's a beam coming down from it to the ground, and you can hear one of the men shouting."
     }
    ],
    "bed": 0.75
@@ -216,7 +208,7 @@
    "b": [
     {
      "t": "p",
-     "x": "One of them is still there. It's hanging low over the base with its beams coming down, and he says so. That's almost the last thing he says."
+     "x": "The last part was recorded at about four in the morning, when one of the lights was still there, low over the base, with beams coming down from it."
     }
    ],
    "bed": 1
@@ -230,7 +222,7 @@
    "b": [
     {
      "t": "p",
-     "x": "This is what he recorded. It lasts eighteen minutes, and it covers most of that night. The red light turns up about two-thirds of the way through."
+     "x": "This is the recording. The red light comes in about two-thirds of the way through."
     },
     {
      "t": "audio",
@@ -252,7 +244,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Two weeks later he typed it up on one sheet of paper and sent it to the Ministry of Defence. Where it said <i>Subject</i> he put <i>Unexplained Lights</i>."
+     "x": "Two weeks later Halt typed a one-page memo to the Ministry of Defence, with <i>Unexplained Lights</i> as the subject. The public didn't get to see it until 1983, when the Americans released a copy."
     },
     {
      "t": "img",
@@ -275,19 +267,15 @@
    "b": [
     {
      "t": "p",
-     "x": "There was a lighthouse at Orford Ness, a few miles off on the coast. From the edge of the forest you could see it through the trunks, low down, and it flashed once in every five seconds."
-    },
-    {
-     "t": "watch",
-     "x": "Count them."
+     "x": "The best-known explanation is the lighthouse at Orford Ness, which was a few miles away on the coast. It could be seen from the edge of the forest, low down through the trees, and it flashed once every five seconds. The light that the men are talking about on the tape flashes every five seconds too."
     },
     {
      "t": "p",
-     "x": "The light the men were calling out about on the tape flashed every five seconds too. And at three o'clock on that first morning, a fireball had burned up over the south of England."
+     "x": "There was also a very bright meteor over the south of England at about three o'clock on the first morning, which is when the men at the gate saw something come down."
     },
     {
      "t": "p",
-     "x": "Halt has always said that he knew the lighthouse perfectly well, and that what he saw was something else."
+     "x": "Halt has never agreed with this. He says that he knew the lighthouse perfectly well and that what he saw was something else."
     }
    ],
    "wide": 1,
@@ -302,7 +290,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The lighthouse went dark in 2013, with the sea coming up to its door, and in 2020 they took it down. So there's nothing on that horizon now. If you're out in the forest on a clear night, and you see a light through the trees, it's something else."
+     "x": "The lighthouse was switched off in 2013, because the sea was getting too close to it, and it was taken down in 2020. The forest is still there, and Forestry England has put in a marked trail for people who want to walk round the places where it happened."
     }
    ],
    "bed": 1

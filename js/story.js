@@ -53,8 +53,13 @@
     };
   })();
   const sb = $("#snd");
-  function showSound() { sb.setAttribute("aria-pressed", Snd.on); sb.querySelector("span").textContent = Snd.on ? "Sound on" : "Sound off"; }
-  sb.addEventListener("click", () => { Snd.on ? Snd.stop() : Snd.start(); if (Snd.on) Snd.room((beats[Math.max(0, cur)] || {}).room); showSound(); });
+  /* On unless somebody turns it off, and then it stays off in the next story too. A phone won't play anything until the first tap. */
+  let loud = true; try { loud = localStorage.getItem("hi-sound") !== "off"; } catch (e) {}
+  function showSound() { sb.setAttribute("aria-pressed", loud); sb.querySelector("span").textContent = loud ? "Sound on" : "Sound off"; }
+  function play() { if (loud && begun && !Snd.on) { Snd.start(); Snd.room((beats[Math.max(0, cur)] || {}).room); } }
+  function setLoud(v) { loud = v; try { localStorage.setItem("hi-sound", v ? "on" : "off"); } catch (e) {} if (v) play(); else if (Snd.on) Snd.stop(); showSound(); }
+  sb.addEventListener("click", () => setLoud(!loud)); showSound();
+  ["click", "touchend", "keydown"].forEach((n) => addEventListener(n, (e) => { if (!(e.target.closest && e.target.closest("#snd"))) play(); }, { passive: true }));
   document.addEventListener("visibilitychange", () => { Snd.hide(document.hidden); if (!document.hidden) kick(); });
 
   /* ---------- the state of the scene ---------- */
@@ -87,9 +92,9 @@
   if (!tap) addEventListener("scroll", () => { place(); if (calm) { dirty = true; kick(); } }, { passive: true });
 
   /* ---------- beginning ---------- */
-  function begin(sound) { if (begun) return; begun = true; if (sound) Snd.start(); showSound(); document.body.classList.add("begun"); if (tap) go(0); else { place(); els[0].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); } }
-  $("#go").addEventListener("click", () => begin(true)); $("#quiet").addEventListener("click", () => begin(false));
-  if (!tap) { addEventListener("scroll", () => { if (!begun && scrollY > innerHeight * 0.6) { begun = true; document.body.classList.add("begun"); showSound(); } }, { passive: true }); }
+  function begin() { if (begun) return; begun = true; play(); document.body.classList.add("begun"); if (tap) go(0); else { place(); els[0].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); } }
+  $("#go").addEventListener("click", begin);
+  if (!tap) { addEventListener("scroll", () => { if (!begun && scrollY > innerHeight * 0.6) { begun = true; document.body.classList.add("begun"); } }, { passive: true }); }
 
   /* ---------- by the fire: one part at a time ---------- */
   function go(i) {
@@ -101,7 +106,7 @@
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((L) => L.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { rootMargin: "-12% 0px -18% 0px" }); els.forEach((e) => io.observe(e)); } else els.forEach((e) => e.classList.add("in"));
 
   /* ---------- things to press ---------- */
-  $$(".hold").forEach((b) => { const on = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!Snd.on) { Snd.start(); showSound(); } holding = true; b.classList.add("down"); Snd.hold(1); Snd.room("under"); if (calm) { held = 1; dirty = true; kick(); } }, up = () => { if (!holding) return; holding = false; if (calm) { held = 0; dirty = true; kick(); } b.classList.remove("down"); Snd.hold(0); Snd.room((beats[cur] || {}).room); };
+  $$(".hold").forEach((b) => { const on = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!Snd.on) { begun = true; setLoud(true); } holding = true; b.classList.add("down"); Snd.hold(1); Snd.room("under"); if (calm) { held = 1; dirty = true; kick(); } }, up = () => { if (!holding) return; holding = false; if (calm) { held = 0; dirty = true; kick(); } b.classList.remove("down"); Snd.hold(0); Snd.room((beats[cur] || {}).room); };
     b.addEventListener("pointerdown", (e) => { try { b.setPointerCapture(e.pointerId); } catch (x) {} on(e); }); b.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false }); ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"].forEach((n) => b.addEventListener(n, up)); b.addEventListener("keydown", on); b.addEventListener("contextmenu", (e) => e.preventDefault()); });
   $$("audio").forEach((a) => { a.addEventListener("play", () => Snd.duck(0.12)); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => Snd.duck(1))); const src = a.querySelectorAll("source"); if (src.length) src[src.length - 1].addEventListener("error", () => { a.hidden = true; a.parentNode.querySelector(".gone").hidden = false; }); });
   $$(".vid").forEach((v) => v.querySelector("button").addEventListener("click", () => { Snd.duck(0); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.yt + "?autoplay=1&rel=0&playsinline=1"; f.title = v.dataset.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; v.querySelector(".vf").replaceChildren(f); }));
