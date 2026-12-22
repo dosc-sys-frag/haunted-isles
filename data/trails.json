@@ -1,30 +1,126 @@
 [
- {"id":"kent","n":"Kent: the haunted hill","how":"One day by car","when":"Any time of year","lead":"kitscoty",
-  "intro":"Start among the ribbons at Coldrum, cross the Medway to the stones that can't be counted, and walk up to the road where drivers keep hitting a girl. Finish with a drink in Pluckley, where there are at least twelve ghosts.",
-  "stops":["coldrum","kitscoty","bluebell","pluckley"],
-  "tip":"Never stop on the A229. Park at the Blue Bell Hill picnic site and walk down to the stones."},
- {"id":"kentcoast","n":"Kent: the haunted coast","how":"One day by car","when":"Autumn and winter, when there is fog on the marsh","lead":"reculver",
-  "intro":"A drowned captain on the marsh at Faversham, babies crying under the towers at Reculver, a Roman column marching out to sea at Richborough and a headless drummer on the walls at Dover. On a clear day you can see the Goodwin Sands from the castle, where a ghost ship is due in 2048.",
-  "stops":["shipwrights","reculver","richborough","dover"],
-  "tip":"The sea wall between Herne Bay and Reculver is a good hour's walk with the towers in front of you all the way."},
- {"id":"wiltshire","n":"Wiltshire: stones and circles","how":"One day by car","when":"May to August for crop circles","lead":"avebury",
-  "intro":"A village inside a stone circle, a tomb you can walk into, the fields where the corn goes down in the night, and Stonehenge. End on Cley Hill, where crowds used to sit up waiting for the Thing.",
-  "stops":["avebury","westkennet","altonbarnes","stonehenge","warminster"],
-  "tip":"Get to Avebury early, before the coaches. The St Michael's Line runs through it, and the Old Sarum ley goes south from Stonehenge."},
- {"id":"edinburgh","n":"Edinburgh: under the Old Town","how":"An afternoon and evening on foot","when":"Winter, when it is dark by four","lead":"greyfriars",
-  "intro":"A buried street, the vaults under South Bridge, and a locked graveyard with something in the Black Mausoleum. They are all a few minutes' walk from one another.",
-  "stops":["marykings","vaults","greyfriars"],
-  "tip":"Book the tours before you travel. Do the close and the vaults by day and leave the kirkyard for last."},
- {"id":"london","n":"London: palace to palace","how":"One full day by train and on foot","when":"A winter weekday","lead":"hampton",
-  "intro":"Catherine Howard at Hampton Court, the house in Berkeley Square that Victorians crossed the road to avoid, the Man in Grey at Drury Lane, the lane where a ghost knocked once for yes, the Tower, and a staircase in Greenwich with someone on it.",
-  "stops":["hampton","berkeley","drury","cocklane","tower","queens"],
-  "tip":"Hampton Court and the Tower can each fill half a day, so choose one to go inside. From the Tower, take the boat to Greenwich."},
- {"id":"west","n":"Dartmoor and the far west","how":"Two days by car","when":"Late spring or early autumn","lead":"wistman",
-  "intro":"The Blue Lady at Berry Pomeroy, the hounds of Wistman's Wood, a church the Devil moved, the jail at Bodmin, a giant's island, and a stone with a hole in it that cures bad backs.",
-  "stops":["berry","wistman","brentor","bodmin","stmichael","menantol"],
-  "tip":"Break the journey at Bodmin. Check the tide before you set off for the Mount."},
- {"id":"boyne","n":"Ireland: the Boyne and the Devil's lodge","how":"One long day by car from Dublin","when":"Around the equinoxes or the winter solstice","lead":"loughcrew",
-  "intro":"The hag's cairns at Loughcrew, the house of the gods at Newgrange and the hill where kings were made. Drive back over Dublin at dusk to the lodge on Montpelier Hill where the Devil sat down to cards.",
-  "stops":["loughcrew","newgrange","tara","hellfire"],
-  "tip":"You can only get into Newgrange through the Brú na Bóinne visitor centre, so book that first."}
+ {
+  "id": "kent",
+  "n": "Kent: the haunted hill",
+  "how": "One day by car",
+  "when": "Any time of year",
+  "lead": "kitscoty",
+  "intro": "Start among the ribbons at Coldrum, cross the Medway to the stones that can't be counted, and walk up to the road where drivers keep hitting a girl. Finish with a drink in Pluckley, where there are at least twelve ghosts.",
+  "stops": [
+   "coldrum",
+   "kitscoty",
+   "bluebell",
+   "pluckley"
+  ],
+  "tip": "Never stop on the A229. Park at the Blue Bell Hill picnic site and walk down to the stones."
+ },
+ {
+  "id": "kentcoast",
+  "n": "Kent: the haunted coast",
+  "how": "One day by car",
+  "when": "Autumn and winter, when there is fog on the marsh",
+  "lead": "reculver",
+  "intro": "A drowned captain on the marsh at Faversham, babies crying under the towers at Reculver, a Roman column marching out to sea at Richborough and a headless drummer on the walls at Dover. On a clear day you can see the Goodwin Sands from the castle, where a ghost ship is due in 2048.",
+  "stops": [
+   "shipwrights",
+   "reculver",
+   "richborough",
+   "dover"
+  ],
+  "tip": "The sea wall between Herne Bay and Reculver is a good hour's walk with the towers in front of you all the way."
+ },
+ {
+  "id": "wiltshire",
+  "n": "Wiltshire: stones and circles",
+  "how": "One day by car",
+  "when": "May to August for crop circles",
+  "lead": "avebury",
+  "intro": "A village inside a stone circle, a tomb you can walk into, the fields where the corn goes down in the night, and Stonehenge. End on Cley Hill, where crowds used to sit up waiting for the Thing.",
+  "stops": [
+   "avebury",
+   "westkennet",
+   "altonbarnes",
+   "stonehenge",
+   "warminster"
+  ],
+  "tip": "Get to Avebury early, before the coaches. The St Michael's Line runs through it, and the Old Sarum ley goes south from Stonehenge."
+ },
+ {
+  "id": "edinburgh",
+  "n": "Edinburgh: under the Old Town",
+  "how": "An afternoon and evening on foot",
+  "when": "Winter, when it is dark by four",
+  "lead": "greyfriars",
+  "intro": "A buried street, the vaults under South Bridge, and a locked graveyard with something in the Black Mausoleum. They are all a few minutes' walk from one another.",
+  "stops": [
+   "marykings",
+   "vaults",
+   "greyfriars"
+  ],
+  "tip": "Book the tours before you travel. Do the close and the vaults by day and leave the kirkyard for last."
+ },
+ {
+  "id": "london",
+  "n": "London: palace to palace",
+  "how": "One full day by train and on foot",
+  "when": "A winter weekday",
+  "lead": "hampton",
+  "intro": "Catherine Howard at Hampton Court, the house in Berkeley Square that Victorians crossed the road to avoid, the Man in Grey at Drury Lane, the lane where a ghost knocked once for yes, the Tower, and a staircase in Greenwich with someone on it.",
+  "stops": [
+   "hampton",
+   "berkeley",
+   "drury",
+   "cocklane",
+   "tower",
+   "queens"
+  ],
+  "tip": "Hampton Court and the Tower can each fill half a day, so choose one to go inside. From the Tower, take the boat to Greenwich."
+ },
+ {
+  "id": "west",
+  "n": "Dartmoor and the far west",
+  "how": "Two days by car",
+  "when": "Late spring or early autumn",
+  "lead": "wistman",
+  "intro": "The Blue Lady at Berry Pomeroy, the hounds of Wistman's Wood, a church the Devil moved, the jail at Bodmin, a giant's island, and a stone with a hole in it that cures bad backs.",
+  "stops": [
+   "berry",
+   "wistman",
+   "brentor",
+   "bodmin",
+   "stmichael",
+   "menantol"
+  ],
+  "tip": "Break the journey at Bodmin. Check the tide before you set off for the Mount."
+ },
+ {
+  "id": "boyne",
+  "n": "Ireland: the Boyne and the Devil's lodge",
+  "how": "One long day by car from Dublin",
+  "when": "Around the equinoxes or the winter solstice",
+  "lead": "loughcrew",
+  "intro": "The hag's cairns at Loughcrew, the house of the gods at Newgrange and the hill where kings were made. Drive back over Dublin at dusk to the lodge on Montpelier Hill where the Devil sat down to cards.",
+  "stops": [
+   "loughcrew",
+   "newgrange",
+   "tara",
+   "hellfire"
+  ],
+  "tip": "You can only get into Newgrange through the Brú na Bóinne visitor centre, so book that first."
+ },
+ {
+  "id": "antrim",
+  "n": "The Antrim coast",
+  "how": "One day by car",
+  "when": "A stormy day in autumn, if you want to hear Maeve",
+  "lead": "dunluce",
+  "intro": "Start at Dunluce, where a girl still wails in the tower on bad nights, and go on to the road that Finn MacCool built to Scotland. The Children of Lir are by the beach at Ballycastle. End with a knock on the bedroom door at Ballygally.",
+  "stops": [
+   "dunluce",
+   "causeway",
+   "lir",
+   "ballygally"
+  ],
+  "tip": "Waves come over the rocks at the Causeway without warning, so stay well back in a swell."
+ }
 ]
