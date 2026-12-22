@@ -84,6 +84,15 @@ Credit whoever made or told it, with a link, for every story, picture, sound and
 - `check.py` lists every gap under "credit", so they can be tried again later.
 - When the owner is known and has not agreed, link to it or use their own player instead of copying it.
 
+## Everything is written from its source
+
+This is the first rule and it covers the whole site: hauntings, strange places, ancient sites, crop circles, ley lines, told stories, picture captions, the calendar, trails and the short lines on the map.
+
+- Open the source and write from it. Never reword what is already on the site, and never write from memory or from another entry's summary.
+- Get as near to the first telling as can be reached. If the only thing that can be reached is a retelling, say so in `looked`.
+- A changed entry lists the accounts it was written from in `src`, not the page it used to rest on. On 22 December 2026, 136 of the 183 places rested on Wikipedia alone, and that is the thing to put right.
+- If no account can be found that adds anything, leave the entry as it is. Do not rephrase it for the sake of it.
+
 ## The words
 
 ### The hauntings voice (settled 22 December 2026; it replaces anything earlier)
