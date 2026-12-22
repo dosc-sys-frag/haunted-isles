@@ -15,36 +15,10 @@
  "next": "Put another log on",
  "layers": {
   "hearth": {},
-  "wind": {
-   "strength": 0.4,
-   "gust": 0.4,
-   "wild": 0.4,
-   "pitch": 0.3
-  },
-  "wolf": {
-   "often": 0.3,
-   "far": 0.75,
-   "pack": 0.3
-  },
-  "owl": {
-   "often": 0.3,
-   "far": 0.7
-  },
-  "drone": {
-   "pitch": 0.15,
-   "warm": 0.12,
-   "move": 0.4,
-   "mood": 0.1
-  },
-  "ghost": {
-   "often": 0.25,
-   "far": 0.8,
-   "pack": 0.1
-  },
   "heart": {
    "slow": 0.6,
    "deep": 0.6,
-   "far": 0.4
+   "far": 0.5
   }
  },
  "beats": [
@@ -55,15 +29,15 @@
     "wolf": 0
    },
    "m": {
-    "hearth": 0.7,
-    "wind": 0.35
+    "hearth": 0.56
    },
    "b": [
     {
      "t": "p",
      "x": "In the winter of 1904 something was killing sheep on the moors above Hexham. It had forty of them in a week. Farmers brought their animals inside and kept lamps burning all night, and up in Allendale the mothers wouldn't let their children go to school."
     }
-   ]
+   ],
+   "bed": 0.8
   },
   {
    "id": "wall",
@@ -72,9 +46,7 @@
     "wolf": 1
    },
    "m": {
-    "hearth": 0.55,
-    "wind": 0.45,
-    "wolf": 0.35
+    "hearth": 0.47
    },
    "b": [
     {
@@ -85,7 +57,8 @@
      "t": "p",
      "x": "Forty men with guns put themselves all the way round a wood that they'd tracked it to. It came out past the worst shot of the lot of them."
     }
-   ]
+   ],
+   "bed": 0.9
   },
   {
    "id": "line",
@@ -94,9 +67,7 @@
     "eyes": 0.25
    },
    "m": {
-    "hearth": 0.65,
-    "wind": 0.4,
-    "wolf": 0.5
+    "hearth": 0.55
    },
    "poke": [
     "wolf"
@@ -110,7 +81,8 @@
      "t": "p",
      "x": "But a Captain Bain, who really had lost a wolf that autumn, went to look at the body and said that his was only a cub. And the people who'd been hunting it said it wasn't theirs either. Theirs was still out there. Nobody ever found it."
     }
-   ]
+   ],
+   "bed": 0.95
   },
   {
    "id": "heads",
@@ -119,9 +91,7 @@
     "heads": 1
    },
    "m": {
-    "hearth": 0.7,
-    "wind": 0.25,
-    "drone": 0.2
+    "hearth": 0.56
    },
    "b": [
     {
@@ -132,7 +102,8 @@
      "t": "p",
      "x": "After that the heads wouldn't stay as they were put. They'd be found facing the other way when nobody had been in the room. Bottles flew across the kitchen."
     }
-   ]
+   ],
+   "bed": 0.8
   },
   {
    "id": "next",
@@ -143,17 +114,15 @@
     "eyes": 0.5
    },
    "m": {
-    "hearth": 0.55,
-    "wind": 0.3,
-    "drone": 0.35,
-    "ghost": 0.35
+    "hearth": 0.47
    },
    "b": [
     {
      "t": "p",
      "x": "In the house next door one of the boys had his hair pulled in the night. His mother was in the room with him. She saw something get up and go out, and it was half a man and half a goat. She heard it going down the stairs, and afterwards the front door was open."
     }
-   ]
+   ],
+   "bed": 0.8
   },
   {
    "id": "ross",
@@ -163,10 +132,7 @@
     "thing": 0.5
    },
    "m": {
-    "hearth": 0.42,
-    "wind": 0.2,
-    "drone": 0.5,
-    "heart": 0.4
+    "hearth": 0.39
    },
    "b": [
     {
@@ -181,7 +147,8 @@
      "t": "p",
      "x": "She told herself that it was a nightmare, and she didn't tell anyone else."
     }
-   ]
+   ],
+   "bed": 0.7
   },
   {
    "id": "stairs",
@@ -191,11 +158,8 @@
     "eyes": 1
    },
    "m": {
-    "hearth": 0.3,
-    "wind": 0.15,
-    "drone": 0.65,
-    "heart": 0.6,
-    "wolf": 0.3
+    "hearth": 0.31,
+    "heart": 0.35
    },
    "poke": [
     "wolf"
@@ -209,7 +173,8 @@
      "t": "p",
      "x": "It was huge, and nearly black. It came down towards her and went over the banisters, and landed in the passage, and ran."
     }
-   ]
+   ],
+   "bed": 0.65
   },
   {
    "id": "film",
@@ -218,8 +183,7 @@
     "eyes": 0.25
    },
    "m": {
-    "hearth": 0.5,
-    "wind": 0.3
+    "hearth": 0.47
    },
    "b": [
     {
@@ -232,7 +196,8 @@
      "label": "The Hexham Heads on Nationwide, 20 February 1976",
      "by": "BBC Archive, on YouTube"
     }
-   ]
+   ],
+   "bed": 0.75
   },
   {
    "id": "made",
@@ -241,15 +206,15 @@
     "heads": 1
    },
    "m": {
-    "hearth": 0.65,
-    "wind": 0.3
+    "hearth": 0.55
    },
    "b": [
     {
      "t": "p",
      "x": "There was a man called Des Craigie who used to live in the brothers' house. He said that he'd made the heads himself, in 1956, as toys for his little girl. He worked with concrete. He made some more to show people how, and they didn't look quite the same. A professor at Newcastle examined the old ones and said that they hadn't been carved. They'd been made in a mould."
     }
-   ]
+   ],
+   "bed": 0.8
   },
   {
    "id": "end",
@@ -258,9 +223,7 @@
     "eyes": 0.75
    },
    "m": {
-    "hearth": 0.35,
-    "wind": 0.55,
-    "wolf": 0.45
+    "hearth": 0.31
    },
    "poke": [
     "wolf"
@@ -278,7 +241,8 @@
      "t": "p",
      "x": "That's the last of the wood."
     }
-   ]
+   ],
+   "bed": 1
   }
  ],
  "go": "The house is private, so leave it alone. Hexham Abbey, in the middle of the town, has old carved heads of its own.",
@@ -325,5 +289,6 @@
   "wolf": 1,
   "eyes": 0.6
  },
- "door_t": 6
+ "door_t": 6,
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40"
 }

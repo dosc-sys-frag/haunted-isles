@@ -31,7 +31,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',)):
 </html>
 ''')
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
-def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap"><div class="eyebrow">{eye}</div><h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
+def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
 see='''
 <div class="sect" style="margin-top:10px"><h3>While it is happening</h3>
@@ -69,7 +69,7 @@ see='''
 <li><b>Your local archive or history society</b> They may know who lived in the house, and whether anyone has seen it before you.</li>
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
-page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('if you see something','Seen a ghost?','Most of the stories on the map have come down to us because somebody wrote down what they saw while it was fresh. Here is how to do that, what other people have thought it was, and who will listen.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')))
+page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Most of the stories on the map have come down to us because somebody wrote down what they saw while it was fresh. Here is how to do that, what other people have thought it was, and who will listen.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')))
 
 
 pat='''<div class="finds">
@@ -107,7 +107,7 @@ pat='''<div class="finds">
 <p>Between 2019 and 2024 the police in Northern Ireland logged 81 calls that mentioned ghosts, 104 that mentioned demons and six that mentioned poltergeists. Where the notes have been published, many of the callers were ill or very frightened.</p>
 <p class="src">Freedom of Information disclosures.</p></div>
 </div>'''
-page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('when you put it all on one map','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
+page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
 
 about='''<header class="hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><div class="wrap">
 <h1>The Haunted <em>Isles</em></h1>
@@ -131,22 +131,20 @@ about='''<header class="hero"><img src="img/wistman.jpg" alt="Wistman's Wood on 
 </div></section>'''
 page('about.html','about','About','Where the stories, the pictures and the map come from.',about)
 
-def reel(i,h,p): return f'<div class="sect listhead"><h3>{h}</h3><p>{p}</p><ol class="reel" id="{i}"></ol></div>'
-places=reel('r-seen','They all saw it','Four sisters on a rectory lawn, and two policemen in a parked car.')+reel('r-dusk','Go at dusk','Nobody locks these up at night.')+reel('r-road','On the road','A girl in the headlights, and a pair of hands on the wheel.')+reel('r-water','By the water','A drowned captain, a ghost ship and a wife who went back into the lake.')+reel('r-sea','Seals, mermaids and the Finfolk','They come ashore, and sometimes they take somebody back with them.')+reel('r-wells','Wells and cures','Crutches on the wall and rags on the trees.')+reel('r-little','The little people','They live in the hills, and they like music.')+reel('r-beasts','Things with too many teeth','Big cats, dragons, a black dog and something with feathers.')+reel('r-sky','From the sky','Lights, landings and an army marching over a mountain.')+reel('r-sleep','Asleep under the hill','Knights, kings and one earl, waiting to be woken.')+reel('r-devil','The Devil was here','He plays cards, moves churches and brings soup.')+reel('r-witch','Called a witch','Some of these stories are legends, and some of these women were hanged or burned.')+'''
-<div class="sect" id="all"><h3>All of them</h3>
-<div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
+def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
+places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
 <div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button></div>
 <div class="r"><label class="vh" for="pn">Country</label><select id="pn"><option value="">Every country</option></select><label class="vh" for="ps">Sort</label><select id="ps"><option value="az">A to Z</option><option value="north">North to south</option></select></div></div>
-<p class="count" id="pcount" aria-live="polite"></p><ul class="cards" id="cards"></ul>
-<div id="hwrap"><h3 style="margin-top:34px">And more hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
-page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('where to go','Places','',places),('js/places.js',))
-page('trails.html','trails','Trails',NUM+' ghost-hunting days out: two in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('days out','Trails',NUM+' routes for a day or a weekend. Each one opens on the map with the stops in order, and Directions hands it to your phone.','<div class="tjump" id="tjump"></div><div id="trails"></div><p class="note">Distances are straight lines between stops, so allow more by road. Check opening times before you travel.</p>'),('js/trails.js',))
+<div id="themes">'''+reel('r-seen','The famous ones')+reel('r-dusk','Good at dusk')+reel('r-road','Haunted roads')+reel('r-water','Lakes, rivers and coast')+reel('r-sea','Mermaids and seal people')+reel('r-wells','Holy wells')+reel('r-little','Fairies')+reel('r-beasts','Big cats, dragons and black dogs')+reel('r-sky','Lights in the sky')+reel('r-sleep','Sleeping kings and knights')+reel('r-devil','The Devil')+reel('r-witch','Witches')+'''</div><h3 class="allh" id="allh">Every place</h3><p class="count" id="pcount" aria-live="polite"></p><ul class="cards" id="cards"></ul>
+<div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
+page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/places.js',))
+page('trails.html','trails','Trails',NUM+' ghost-hunting days out: two in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails',NUM+' routes for a day or a weekend. Each one opens on the map with the stops in order, and Directions hands it to your phone.','<div class="tjump" id="tjump"></div><div id="trails"></div><p class="note">Distances are straight lines between stops, so allow more by road. Check opening times before you travel.</p>'),('js/trails.js',))
 CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
 import json as J,unicodedata,html
 g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}
 slug=lambda n: re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',n.lower())).strip('-')
 MN='January February March April May June July August September October November December'.split()
-KN=[('back','They come back'),('sun','Light, crowds and dawn'),('was','It happened then')]
+KN=[('back','Said to return'),('sun','Sunrises and gatherings'),('was','On this date')]
 out=''
 for m,mn in enumerate(MN,1):
     out+=f'<section class="month" id="{mn.lower()}" data-m="{m}"><h3>{mn}</h3>'
@@ -161,9 +159,9 @@ for m,mn in enumerate(MN,1):
         out+='</ul>'
     out+='</section>'
 jump='<div class="tjump" id="mjump">'+''.join(f'<a href="#{x.lower()}">{x[:3]}</a>' for x in MN)+'</div>'
-page('calendar.html','calendar','Calendar','The nights they come back: ghosts, lakes, stones and strange lights through the year in Britain and Ireland.',sec('through the year','What\'s stirring','Some of them keep to a date. These are the nights to be out, and the anniversaries of the things that only happened once.',jump+'<div id="months">'+out+'</div>')+more(('index.html','Open the map'),('trails.html','Plan a day out')),('js/calendar.js',))
+page('calendar.html','calendar','Calendar','The nights they come back: ghosts, lakes, stones and strange lights through the year in Britain and Ireland.',sec('','Calendar','The nights when something is said to return, and the dates when things happened.',jump+'<div id="months">'+out+'</div>')+more(('index.html','Open the map'),('trails.html','Plan a day out')),('js/calendar.js',))
 print('calendar',len(CAL))
 
 GN={0:'Private, leave it be',1:'Easy to visit',2:'Bring a friend',3:'Be gone by dark',4:"Don't go alone",5:'Think again'}
-page('gradings.html','gradings','Gradings','Draft gradings.',sec('draft','Gradings','The face is what the thing is like. The candles are what the place is like to visit, and the fewer are still lit, the harder it is.','<div class="gsel"><input id="gq" type="search" placeholder="Search the gradings" aria-label="Search the gradings"></div><div id="gtop"></div><div class="gbar" id="gbar"><div class="fchips" id="gc" role="group" aria-label="Temper"></div><div class="gsel"><select id="gn" aria-label="How hard to visit"></select><select id="gs" aria-label="Sort"></select></div></div><p class="pcount" id="gcount" role="status"></p><ul class="glist" id="gl"></ul>'),('js/grades.js','js/gradings.js'))
+page('gradings.html','gradings','Gradings','Draft gradings.',sec('','Gradings','The face is what the thing is like. The candles are what the place is like to visit, and the fewer are still lit, the harder it is.','<div class="gsel"><input id="gq" type="search" placeholder="Search the gradings" aria-label="Search the gradings"></div><div id="gtop"></div><div class="gbar" id="gbar"><div class="fchips" id="gc" role="group" aria-label="Temper"></div><div class="gsel"><select id="gn" aria-label="How hard to visit"></select><select id="gs" aria-label="Sort"></select></div></div><p class="pcount" id="gcount" role="status"></p><ul class="glist" id="gl"></ul>'),('js/grades.js','js/gradings.js'))
 _s=open('gradings.html').read(); open('gradings.html','w').write(_s.replace('<meta name="theme-color"','<meta name="robots" content="noindex">\n<meta name="theme-color"',1))

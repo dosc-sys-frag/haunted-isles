@@ -41,7 +41,7 @@ def write():
         after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div><h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a>
 <h2>Who it came from</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul>
 <h2>Another one</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
-        run = {k: s[k] for k in ('id', 'scene', 'way', 'layers')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'room', 'poke') if k in b} for b in s['beats']]
+        run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag'])) + f'''<body class="st {'tap' if tap else 'scroll'}">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>

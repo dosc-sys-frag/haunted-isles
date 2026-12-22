@@ -8,7 +8,7 @@
 
   /* ---------- sound ---------- */
   const Snd = (function () {
-    let ac, out, bus, on = false, live = {}, want = {}, now = {}, whale, hold = 0, duck = 1, tick = 0, wb = null, room = "";
+    let ac, out, bus, on = false, live = {}, want = {}, now = {}, whale, hold = 0, duck = 1, bed, bedG, bedWant = 1, bedNow = -1, tick = 0, wb = null, room = "";
     const rand = Math.random;
     function special(n) {
       const g = ac.createGain(); g.gain.value = 0; g.connect(bus.input); const send = ac.createGain(); send.gain.value = 0.2; g.connect(send); send.connect(bus.send);
@@ -30,8 +30,11 @@
       if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss") return (live[n] = special(n));
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
+    /* the ground under everything: James's own Far Shore mix, at his levels, played whole */
+    function makeBed() { const mm = SACore.decode(D.bed); bedG = ac.createGain(); bedG.gain.value = 0; bedG.connect(out); bed = SACore.Bus(ac, bedG); bed.setVolume(mm.vol); bed.setEcho(mm.echo); bed.setPhone(false); if (mm.feel) bed.setFeel(mm.feel, mm.key | 0); mm.rows.forEach((r) => { const L = bed.add(r.type, r.p); L.start(); if (r.type === "wolf") live.bedwolf = L; }); }
     function step() {
       if (!on) return;
+      const bv = bedWant * duck * (1 - hold * 0.8); if (Math.abs(bv - bedNow) > 0.004) { bedNow = bv; bedG.gain.setTargetAtTime(bv, ac.currentTime, 0.9); }
       for (const n in D.layers) {
         const t = (n === "whale" ? Math.max(want[n] || 0, hold * 0.95) : (want[n] || 0) * (1 - hold * 0.8)) * duck, v = now[n] || 0, nv = Math.abs(t - v) < 0.004 ? t : v + (t - v) * (hold ? 0.3 : 0.12);
         if (nv === v && !live[n]) continue; now[n] = nv;
@@ -40,11 +43,12 @@
     }
     return {
       get on() { return on; },
-      start() { ac = SACore.ctx(); if (!ac) return false; if (!bus) { out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); bus = SACore.Bus(ac, out); bus.setVolume(1.12); bus.setEcho(0.45); } on = true; ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
+      start() { ac = SACore.ctx(); if (!ac) return false; if (!bus) { out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); bus = SACore.Bus(ac, out); bus.setVolume(0.8); bus.setEcho(0.45); makeBed(); } on = true; ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
       stop() { on = false; clearInterval(tick); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
-      want(m) { want = m; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
+      want(m, b) { want = m; bedWant = b == null ? 1 : b; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); bed.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
       level() { const d = new Float32Array(bus.meter.fftSize); bus.meter.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
-      poke(n) { if (on && live[n] && live[n].poke) live[n].poke(); }, pop() { if (live.hearth) live.hearth.pop(true); },
+      bedLevel() { const d = new Float32Array(bed.meter.fftSize); bed.meter.getFloatTimeDomainData(d); return bedNow * Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
+      poke(n) { if (n === "wolf") { const w = live.bedwolf; if (on && w && w.gen.poke) w.gen.poke(); return; } if (on && live[n] && live[n].poke) live[n].poke(); }, pop() { if (live.hearth) live.hearth.pop(true); },
       hide(h) { if (!ac || !on) return; h ? ac.suspend() : ac.resume(); },
     };
   })();
@@ -57,13 +61,13 @@
   const KEYS = [...new Set(beats.flatMap((b) => Object.keys(b.s)))], st = {}; const val = (b, k) => (b && b.s[k]) || 0;
   let aim = {}, pop = 0, held = 0, holding = false;
   function place() {
-    if (tap) { const b = beats[Math.max(0, cur)]; KEYS.forEach((k) => (aim[k] = val(b, k))); Snd.want(begun ? b.m : {}); return; }
+    if (tap) { const b = beats[Math.max(0, cur)]; KEYS.forEach((k) => (aim[k] = val(b, k))); Snd.want(begun ? b.m : {}, b.bed); return; }
     /* where the middle of the screen is among the parts of the story */
     const mid = innerHeight * 0.55; let i = 0, k = 0; const c = els.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
     while (i < c.length - 1 && c[i + 1] < mid) i++;
     if (i < c.length - 1) k = clamp((mid - c[i]) / (c[i + 1] - c[i]), 0, 1); k = clamp((k - 0.2) / 0.6, 0, 1); k = k * k * (3 - 2 * k);
     const a = beats[i], b = beats[i + 1] || a; KEYS.forEach((q) => (aim[q] = mix(val(a, q), val(b, q), k)));
-    const m = {}; new Set([...Object.keys(a.m), ...Object.keys(b.m)]).forEach((n) => (m[n] = mix(a.m[n] || 0, b.m[n] || 0, k))); Snd.want(begun ? m : {});
+    const m = {}; new Set([...Object.keys(a.m), ...Object.keys(b.m)]).forEach((n) => (m[n] = mix(a.m[n] || 0, b.m[n] || 0, k))); Snd.want(begun ? m : {}, mix(a.bed, b.bed, k));
     const n = k > 0.5 ? Math.min(i + 1, beats.length - 1) : i; if (n !== cur) { cur = n; Snd.room(beats[n].room); (beats[n].poke || []).forEach((x) => setTimeout(() => Snd.poke(x), 1200)); }
   }
 

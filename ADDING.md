@@ -56,7 +56,7 @@ These do not change when a place is added, because they rest on fixed outside re
 
 - **scene** is the scenery: `forest`, `sea` or `fire`, drawn in `js/scenes.js`. A new story can have a new one.
 - **way** is `scroll` (it moves as you read) or `tap` (one part at a time).
-- **beats** are the parts. Each has its words (`b`), the state of the scenery (`s`) and how loud each sound is (`m`). `layers` sets the sounds up. They come from Strange Advantages and are made in code.
+- **beats** are the parts. Each has its words (`b`), the state of the scenery (`s`) and how loud each sound is (`m`). `bed` on the story is one of James's own Far Shore mixes, played whole and at his levels. `bed` on a part is how much of it is heard. `layers` are the few extra sounds on top, such as the sea or the fire. Keep them few and quiet.
 - Pictures, tapes, films and links go inside the words, at the moment they belong to.
 - **credits** lists everyone, for everything, with links. Sounds made for the story say so, and are never presented as recordings.
 - Nothing is copied unless it is openly licensed. Anything else plays from its owner's own page or is linked.

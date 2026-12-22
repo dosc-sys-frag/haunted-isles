@@ -14,35 +14,8 @@
  ],
  "begin": "Go into the forest",
  "layers": {
-  "wind": {
-   "strength": 0.35,
-   "gust": 0.35,
-   "wild": 0.3,
-   "pitch": 0.35
-  },
-  "owl": {
-   "often": 0.35,
-   "far": 0.6
-  },
   "geiger": {},
-  "hiss": {},
-  "drone": {
-   "pitch": 0.2,
-   "warm": 0.15,
-   "move": 0.4,
-   "mood": 0.2
-  },
-  "glass": {
-   "often": 0.55,
-   "high": 0.35,
-   "many": 0.3,
-   "far": 0.6
-  },
-  "whispers": {
-   "often": 0.2,
-   "far": 0.8,
-   "many": 0.2
-  }
+  "hiss": {}
  },
  "beats": [
   {
@@ -51,10 +24,7 @@
    "s": {
     "walk": 0
    },
-   "m": {
-    "wind": 0.5,
-    "owl": 0.5
-   },
+   "m": {},
    "b": [
     {
      "t": "p",
@@ -64,7 +34,8 @@
      "t": "p",
      "x": "At the back gate of RAF Woodbridge two of them see lights come down into the trees. They think that an aircraft has crashed. They ring for permission to leave the base, and three men go in on foot."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "ship",
@@ -72,11 +43,7 @@
     "walk": 0.35,
     "ship": 1
    },
-   "m": {
-    "wind": 0.3,
-    "drone": 0.55,
-    "glass": 0.4
-   },
+   "m": {},
    "b": [
     {
      "t": "p",
@@ -86,23 +53,22 @@
      "t": "p",
      "x": "As they came towards it, it moved away between the trunks. On the farm nearby all the animals went into a frenzy."
     }
-   ]
+   ],
+   "bed": 0.8
   },
   {
    "id": "dents",
    "s": {
     "walk": 0.6
    },
-   "m": {
-    "wind": 0.55,
-    "owl": 0.3
-   },
+   "m": {},
    "b": [
     {
      "t": "p",
      "x": "When it got light they found three dents in the ground, in a clearing, and broken branches up above. The police came out to look. They thought that an animal had probably made them."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "halt",
@@ -112,9 +78,7 @@
     "torch": 1
    },
    "m": {
-    "wind": 0.45,
-    "owl": 0.5,
-    "hiss": 0.35
+    "hiss": 0.18
    },
    "b": [
     {
@@ -125,7 +89,8 @@
      "t": "p",
      "x": "He has a small tape recorder in his hand that he uses for making notes. He presses the button."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "t0125",
@@ -135,9 +100,8 @@
     "torch": 1
    },
    "m": {
-    "wind": 0.35,
-    "geiger": 0.6,
-    "hiss": 0.5
+    "geiger": 0.3,
+    "hiss": 0.18
    },
    "b": [
     {
@@ -148,7 +112,8 @@
      "t": "p",
      "x": "Halt keeps stopping the tape to save it, so the night comes in pieces, with a click between each one and the next."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "t0148",
@@ -159,10 +124,8 @@
     "red": 0.75
    },
    "m": {
-    "wind": 0.3,
-    "hiss": 0.5,
-    "drone": 0.45,
-    "geiger": 0.2
+    "hiss": 0.18,
+    "geiger": 0.3
    },
    "b": [
     {
@@ -174,7 +137,8 @@
      "x": "Keep looking."
     }
    ],
-   "wide": 1
+   "wide": 1,
+   "bed": 1
   },
   {
    "id": "t0244",
@@ -186,16 +150,15 @@
     "torch": 0.1
    },
    "m": {
-    "wind": 0.65,
-    "hiss": 0.5,
-    "drone": 0.4
+    "hiss": 0.18
    },
    "b": [
     {
      "t": "p",
      "x": "They go after it. They come out of the trees and cross one field, and then another, and the light keeps the same distance. It's down on the horizon now. It's steady, and every so often it flashes."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "t0305",
@@ -207,17 +170,15 @@
     "full": 0
    },
    "m": {
-    "wind": 0.5,
-    "hiss": 0.5,
-    "drone": 0.45,
-    "glass": 0.6
+    "hiss": 0.18
    },
    "b": [
     {
      "t": "p",
      "x": "Now there's something in the sky as well. Away to the north there are two shapes like half moons, with coloured lights on them. As the men watch, they fill out into circles."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "t0315",
@@ -230,18 +191,15 @@
     "beam": 1
    },
    "m": {
-    "wind": 0.3,
-    "hiss": 0.5,
-    "drone": 0.7,
-    "glass": 0.6,
-    "whispers": 0.3
+    "hiss": 0.18
    },
    "b": [
     {
      "t": "p",
      "x": "Another one is coming from the south, and it's coming towards them. A beam of light drops out of it and touches the ground. On the tape you can hear a man shouting."
     }
-   ]
+   ],
+   "bed": 0.75
   },
   {
    "id": "t0400",
@@ -253,24 +211,22 @@
     "full": 1
    },
    "m": {
-    "wind": 0.6,
-    "hiss": 0.45
+    "hiss": 0.18
    },
    "b": [
     {
      "t": "p",
      "x": "One of them is still there. It's hanging low over the base with its beams coming down, and he says so. That's almost the last thing he says."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "tape",
    "s": {
     "walk": 1.6
    },
-   "m": {
-    "wind": 0.25
-   },
+   "m": {},
    "b": [
     {
      "t": "p",
@@ -284,17 +240,15 @@
      "page": "https://commons.wikimedia.org/wiki/File:Rendelsham.ogg",
      "by": "Lt Col Charles Halt, played from Wikimedia Commons"
     }
-   ]
+   ],
+   "bed": 0.85
   },
   {
    "id": "memo",
    "s": {
     "walk": 1.75
    },
-   "m": {
-    "wind": 0.4,
-    "owl": 0.4
-   },
+   "m": {},
    "b": [
     {
      "t": "p",
@@ -308,7 +262,8 @@
      "alt": "A typed memo headed Department of the Air Force, dated 13 January 1981, with the subject Unexplained Lights, signed by Charles I. Halt",
      "cap": "Halt remembered the dates as a day later than they were."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "five",
@@ -316,10 +271,7 @@
     "walk": 1.95,
     "house": 1
    },
-   "m": {
-    "wind": 0.6,
-    "owl": 0.35
-   },
+   "m": {},
    "b": [
     {
      "t": "p",
@@ -338,23 +290,22 @@
      "x": "Halt has always said that he knew the lighthouse perfectly well, and that what he saw was something else."
     }
    ],
-   "wide": 1
+   "wide": 1,
+   "bed": 1
   },
   {
    "id": "end",
    "s": {
     "walk": 2.1
    },
-   "m": {
-    "wind": 0.5,
-    "owl": 0.6
-   },
+   "m": {},
    "b": [
     {
      "t": "p",
      "x": "The lighthouse went dark in 2013, with the sea coming up to its door, and in 2020 they took it down. So there's nothing on that horizon now. If you're out in the forest on a clear night, and you see a light through the trees, it's something else."
     }
-   ]
+   ],
+   "bed": 1
   }
  ],
  "go": "Forestry England has a signed UFO Trail from the Rendlesham Forest Centre. It's free, but you pay to park.",
@@ -407,5 +358,6 @@
   "red": 1,
   "torch": 0.7
  },
- "door_t": 13.3
+ "door_t": 13.3,
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74"
 }

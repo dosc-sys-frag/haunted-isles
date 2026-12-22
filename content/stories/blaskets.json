@@ -16,42 +16,14 @@
  "layers": {
   "sea": {
    "rough": 0.35,
-   "far": 0.35,
+   "far": 0.4,
    "waves": 0.35
   },
-  "wind": {
-   "strength": 0.35,
-   "gust": 0.3,
-   "wild": 0.25,
-   "pitch": 0.3
-  },
   "whale": {},
-  "cave": {
-   "size": 0.8,
-   "air": 0.3,
-   "move": 0.3
-  },
-  "drips": {
-   "often": 0.25,
-   "high": 0.3,
-   "far": 0.6
-  },
-  "choir": {
-   "often": 0.4,
-   "vowel": 0.2,
-   "voices": 0.3,
-   "high": 0.6
-  },
   "fire": {
-   "crackle": 0.4,
+   "crackle": 0.35,
    "warmth": 0.4,
-   "size": 0.3
-  },
-  "drone": {
-   "pitch": 0.15,
-   "warm": 0.12,
-   "move": 0.5,
-   "mood": 0.2
+   "size": 0.25
   }
  },
  "beats": [
@@ -62,15 +34,15 @@
     "boat": 1
    },
    "m": {
-    "sea": 0.6,
-    "wind": 0.45
+    "sea": 0.38
    },
    "b": [
     {
      "t": "p",
      "x": "Three men are rowing home at night. They're going out to Inis Mhic Uibhleáin, one of the smaller of the Blasket Islands, off the very end of Kerry, where there's one house. One of them has a fiddle with him."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "skin",
@@ -79,16 +51,15 @@
     "boat": 1
    },
    "m": {
-    "sea": 0.6,
-    "wind": 0.3,
-    "drips": 0.3
+    "sea": 0.38
    },
    "b": [
     {
      "t": "p",
      "x": "The boat is hardly a boat at all. It's some ribs of wood with canvas stretched over them and tarred. That's all there is between the men and the Atlantic, and when they sit still they can feel the water moving under their feet."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "stop",
@@ -99,9 +70,8 @@
     "ring": 0.5
    },
    "m": {
-    "sea": 0.35,
-    "wind": 0.12,
-    "whale": 0.16
+    "sea": 0.28,
+    "whale": 0.15
    },
    "b": [
     {
@@ -112,7 +82,8 @@
      "t": "p",
      "x": "It's music, or it's very nearly music, and it's slow and terribly sad. It isn't coming across the water. It's coming up through the floor."
     }
-   ]
+   ],
+   "bed": 0.85
   },
   {
    "id": "ear",
@@ -123,9 +94,8 @@
     "ring": 1
    },
    "m": {
-    "sea": 0.2,
-    "cave": 0.3,
-    "whale": 0.3
+    "sea": 0.28,
+    "whale": 0.28
    },
    "b": [
     {
@@ -136,7 +106,8 @@
      "t": "hold",
      "x": "Press and hold"
     }
-   ]
+   ],
+   "bed": 0.65
   },
   {
    "id": "down",
@@ -148,17 +119,15 @@
     "whale": 0.8
    },
    "m": {
-    "cave": 0.5,
-    "whale": 0.75,
-    "drone": 0.35,
-    "drips": 0.2
+    "whale": 0.6
    },
    "b": [
     {
      "t": "p",
      "x": "None of them says anything. The one with the fiddle gets it out from under his coat and feels for the notes in the dark. He finds one and then the next one, and he keeps losing it and coming back to it. By the time they reach the island he has the whole of it."
     }
-   ]
+   ],
+   "bed": 0.65
   },
   {
    "id": "house",
@@ -168,9 +137,8 @@
     "isle": 1
    },
    "m": {
-    "wind": 0.7,
-    "sea": 0.5,
-    "fire": 0.25
+    "sea": 0.28,
+    "fire": 0.2
    },
    "b": [
     {
@@ -181,7 +149,8 @@
      "t": "p",
      "x": "And some say that it had words, and that it was a woman of the fairies who was singing. She'd come in across the waves, and she could only stay until the cock crowed."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "funeral",
@@ -192,16 +161,15 @@
     "lights": 1
    },
    "m": {
-    "wind": 0.35,
-    "sea": 0.45,
-    "choir": 0.6
+    "sea": 0.28
    },
    "b": [
     {
      "t": "p",
      "x": "Robin Flower used to come over from London to learn Irish from the islanders, and he wrote down what they told him about it. It was a funeral. The fairies don't live for ever, they said, any more than we do. One of them had died that night, and what the fiddler heard was the rest of them going by, with the body."
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "name",
@@ -211,8 +179,7 @@
     "isle": 0.45
    },
    "m": {
-    "sea": 0.4,
-    "wind": 0.3
+    "sea": 0.28
    },
    "b": [
     {
@@ -225,7 +192,8 @@
      "u": "https://soundcloud.com/patrick-cavanagh-2/port-na-bp-ca-played-by-se-n",
      "by": "On SoundCloud"
     }
-   ]
+   ],
+   "bed": 1
   },
   {
    "id": "whale",
@@ -236,9 +204,7 @@
     "whale": 1
    },
    "m": {
-    "cave": 0.4,
-    "whale": 0.8,
-    "drone": 0.25
+    "whale": 0.64
    },
    "b": [
     {
@@ -253,7 +219,8 @@
      "t": "p",
      "x": "And in the 1990s a piper called Ronan Browne was going through some old cassettes of whales when he sat up, because he knew the tune. The opening notes were there on the tape, in the middle of the killer whales."
     }
-   ]
+   ],
+   "bed": 0.6
   },
   {
    "id": "end",
@@ -263,15 +230,15 @@
     "isle": 0.1
    },
    "m": {
-    "sea": 0.6,
-    "wind": 0.5
+    "sea": 0.38
    },
    "b": [
     {
      "t": "p",
      "x": "So it might have been that. It might have been a funeral going by. People still play it, and it doesn't go quite like any other tune, and if you're ever out there in a small boat at night, you could stop rowing for a minute and listen."
     }
-   ]
+   ],
+   "bed": 1
   }
  ],
  "go": "The island is private. You can look out at it from Slea Head or Dunquin, and the Blasket Centre at Dunquin tells the islanders' story.",
@@ -320,5 +287,6 @@
   "whale": 1,
   "ring": 0.5
  },
- "door_t": 13.4
+ "door_t": 13.4,
+ "bed": "SA1|65.45.0.99.66.22.6.0|wind.47.0.30.0.14.15.15.30|sparkles.29.0.99.0.15.21.32.50|chimes.22.0.93.0.45.21.15.50.16|cave.43.0.50.0.99.43.91|music.15.0.30.0.door.44.26.2"
 }
