@@ -14,15 +14,15 @@
   const kmBetween = (a, b) => Math.hypot((a[1] - b[1]) * 111.2, (a[0] - b[0]) * 111.2 * Math.cos(((a[1] + b[1]) / 2) * Math.PI / 180));
   const wide = () => matchMedia("(min-width:900px)").matches;
 
-  const G = await (await fetch("data/guide.json")).json();
-  const T = await fetch("data/trails.json").then((r) => r.json()).catch(() => []);
+  /* everything at once, not one after another */
+  const J = (u) => fetch(u).then((r) => r.json());
+  const [G, T, style] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => []), J("https://tiles.openfreemap.org/styles/dark")]);
   const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true }, q: "", sort: "az", view: "list", cur: null, me: null, order: [] };
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
-  const style = await (await fetch("https://tiles.openfreemap.org/styles/dark")).json();
   const FONT = ["Noto Sans Regular"];
   for (const l of style.layers) {
     const p = (l.paint = l.paint || {}), id = l.id;
@@ -51,7 +51,9 @@
   /* moonlight on the coast */
   { const wi = style.layers.findIndex((l) => l.type === "fill" && l["source-layer"] === "water"); if (wi >= 0) { const w = style.layers[wi], base = { type: "line", source: w.source, "source-layer": "water", filter: ["match", ["get", "class"], ["ocean", "sea"], true, false] };
     style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
-  const map = new maplibregl.Map({ container: "map", style, center: [-3.6, 54.6], zoom: 4.6, minZoom: 4, maxZoom: 17, maxBounds: [[-22, 46], [12, 63.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  /* A link to one place opens on that place. It doesn't start with the whole country and travel. */
+  const first = (() => { const h = location.hash.slice(1), p = h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
+  const map = new maplibregl.Map({ container: "map", style, center: first ? [first.lon, first.lat] : [-3.6, 54.6], zoom: first ? 9 : 4.6, fadeDuration: 150, minZoom: 4, maxZoom: 17, maxBounds: [[-22, 46], [12, 63.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
   window.__map = map; Object.defineProperty(window, "__light", { get: () => lights });
 
@@ -182,7 +184,7 @@
     map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 600 });
   }
   const spot = (x) => { if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
-  const slug = (n) => n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : ""), h.u); }
   let CF = [], CC = [];
   function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
@@ -276,7 +278,8 @@
     map.setLayoutProperty("witches", "visibility", v(!st.heat && want("witch")));
     for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("crop")));
   }
-  map.on("load", () => {
+  /* as soon as the map can take markers, not when the last tile has landed */
+  map.once("style.load", () => {
     /* Hide everything beyond Britain and Ireland: a sea-coloured mask with a hole around the islands. */
     const HOLE = [[-11.8, 49.2], [-6, 49.45], [-3.2, 49.85], [-1, 50.15], [0.4, 50.4], [1.3, 50.8], [1.58, 51.03], [2.0, 51.4], [2.7, 52.6], [2.2, 55], [0.5, 58.5], [0.5, 61.4], [-9.5, 61.4], [-14.5, 58], [-12.5, 52], [-11.8, 49.2]];
     map.addSource("mask", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], HOLE] } } });
@@ -343,6 +346,7 @@
     map.setPaintProperty("trail-line", "line-blur", 2); map.setPaintProperty("trail-line", "line-width", 4);
     const up = () => !st.heat || map.getZoom() > 8.4;
     lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), leyOnly: only("ley"), glow: !st.heat && st.look.mist, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
+    if (location.hash.length > 3) lights.ready();
     lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     map.on("click", (e) => {
@@ -365,7 +369,7 @@
     for (const id of ["places", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", () => { if (st.view === "list") renderList(); });
     layerVis(); placeFilter(); setSnap(wide() ? "half" : "peek");
-    map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
+    if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
   });
 

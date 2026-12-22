@@ -62,7 +62,7 @@ Say what it is, how old, what is left to see and what people have said about it.
 
 ## The told stories
 
-**How they are written.** The way James writes in his own book: past tense, joined-up sentences, who people were and why they were there explained as it goes. The pictures and the sound do the atmosphere and the words tell what happened. No present tense for effect, no talking to the reader, no teasing titles or buttons ("Go into the forest"), no closing line. Titles name the thing: The Hexham Heads. Buttons say Start and Next. End on the last thing that happened. Sound is on unless somebody turns it off.
+**How they are written.** Like somebody telling it to you by a fire and enjoying it. James's model is *The Thief of Always*: the tone and the pace, never its words. Past tense. Perfectly matter-of-fact about impossible things. A little dry, a little funny, and then cold. Sentences run along on *and* and *but*, and the odd short one lands because the ones round it are long. The teller may have an opinion ("A sensible person would have stayed in bed"). No reporting ("he describes", "the report says"), no lists of steps, no fragments, no solemn last lines. Real people do and say only what the sources say they did. Buttons say Start and Next. Sound is on unless somebody turns it off.
 
 `stories.html` and the `story-*.html` pages are built from `content/stories/*.json`. One new one a month. They don't share a format: the way it is told comes from what somebody brought back from the place.
 

@@ -85,3 +85,9 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .more .door b{font-size:1.7rem}
 @media(prefers-reduced-motion:reduce){.say{opacity:1;transform:none}}
 .tap .cover{justify-content:flex-start;padding-top:13vh}
+
+/* the picture is up at once and the moving scene fades in over it */
+.still{position:fixed;inset:0;width:100%;height:100lvh;object-fit:cover;z-index:0}
+#scene.fade{opacity:0;transition:opacity .7s ease}#scene.fade.up{opacity:1}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}

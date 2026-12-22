@@ -100,5 +100,6 @@ window.Light = function (map, opt) {
   function kick() { if (calm) { requestAnimationFrame(() => draw(performance.now())); return; } if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
   map.on("movestart", () => { moving = true; }); map.on("moveend", () => { moving = false; kick(); }); map.on("render", () => { if (moving || calm) draw(performance.now()); });
   addEventListener("resize", size); document.addEventListener("visibilitychange", kick); size(); kick();
-  return { add, lines, select(p, l) { sel = p || null; selLey = l || null; kick(); }, spot(q) { spot = q ? { x: mx(q.lon), y: my(q.lat) } : null; kick(); }, refresh: kick, stats: () => ({ wisps: wisps.length, embers: embers.length, rings: rings.length, runs: runs.length, pts: pts.length }), time(n) { for (let i = 0; i < n; i++) draw(performance.now()); } };
+  /* somebody has come for one place: no slow opening */
+  return { ready() { t0 -= 9000; }, add, lines, select(p, l) { sel = p || null; selLey = l || null; kick(); }, spot(q) { spot = q ? { x: mx(q.lon), y: my(q.lat) } : null; kick(); }, refresh: kick, stats: () => ({ wisps: wisps.length, embers: embers.length, rings: rings.length, runs: runs.length, pts: pts.length }), time(n) { for (let i = 0; i < n; i++) draw(performance.now()); } };
 };

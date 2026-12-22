@@ -43,7 +43,7 @@ def write():
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag'])) + f'''<body class="st {'tap' if tap else 'scroll'}">
-<canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
+<img class="still" src="img/st_{s['id']}.jpg" alt=""><canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
 <main>
 <section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>
@@ -59,7 +59,7 @@ def write():
     open('stories.html', 'w', encoding='utf8').write(HEAD % ('Stories', 'An American officer in a Suffolk forest, a tune from the fairies and a wolf on the stairs, with the original recordings and film.') + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <main>
-<header class="hub-top"><h1>Stories</h1><p>People have always told these stories, but every now and then somebody had a tape recorder running.</p><p>In 1980 an American officer took one into a forest in Suffolk to find out what his men had been seeing. In 1968 a man from the Blasket Islands sat down in front of one and played a tune that came from the fairies. And in 1976 a respectable archaeologist went on the BBC at teatime and described the thing, half wolf and half man, that she'd followed down her own stairs.</p></header>
+<header class="hub-top"><h1>Stories</h1><p>At two o'clock one morning, in a house in Southampton, a woman woke up very cold and saw something going out of her bedroom. It was a wolf, more or less, except that it was also a man. She ought to have stayed where she was. She got up and followed it.</p><p>Off the end of Kerry there were three men in a very small boat, and the sea underneath them was singing.</p><p>And in a forest in Suffolk, a few nights after Christmas, a colonel with a tape recorder was walking towards a light, and the light kept walking away.</p></header>
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
 <p class="hub-end">A new one goes up each month.</p>
 </main>

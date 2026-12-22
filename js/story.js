@@ -16,7 +16,7 @@
       if (n === "hearth") { const f = FireSound(ac, g); send.gain.value = 0.05; stop = () => f.stop(); return { set, stop, pop: f.pop }; }
       if (n === "whale") {
         const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = 0.4; lp.connect(g); send.gain.value = 0.9; let s = null, dead = false;
-        (whale || (whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))))).then((buf) => { if (dead) return; s = ac.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(lp); s.start(0, 2); }).catch(() => {});
+        (whale || (whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))))).then((buf) => { if (dead) return; s = ac.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(lp); s.start(0, 0); }).catch(() => {});
         stop = () => { dead = true; if (s) s.stop(ac.currentTime + 1); };
         return { set: (v) => { const open = clamp((v - 0.15) / 0.6, 0, 1); set(v); lp.frequency.setTargetAtTime(380 * Math.pow(16, open), ac.currentTime, 0.4); }, stop };
       }
@@ -31,7 +31,11 @@
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
     /* the ground under everything: James's own Far Shore mix, at his levels, played whole */
-    function makeBed() { const mm = SACore.decode(D.bed); bedG = ac.createGain(); bedG.gain.value = 0; bedG.connect(out); bed = SACore.Bus(ac, bedG); bed.setVolume(mm.vol); bed.setEcho(mm.echo); bed.setPhone(false); if (mm.feel) bed.setFeel(mm.feel, mm.key | 0); mm.rows.forEach((r) => { const L = bed.add(r.type, r.p); L.start(); if (r.type === "wolf") live.bedwolf = L; }); }
+    function makeBed() { const mm = SACore.decode(D.bed); bedRows = mm.rows; bedG = ac.createGain(); bedG.gain.value = 0; bedG.connect(out); bed = SACore.Bus(ac, bedG); bed.setVolume(mm.vol); bed.setEcho(mm.echo); bed.setPhone(false); if (mm.feel) bed.setFeel(mm.feel, mm.key | 0);; }
+    /* the room the sound plays in is slow to build, so it is built while the title is up; then the sounds go in one at a time and never hold the screen up */
+    let bedRows = null;
+    function prep() { if (bus) return; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); bus = SACore.Bus(ac, out); bus.setVolume(0.8); bus.setEcho(0.45); makeBed(); }
+    function fill() { const q = bedRows; bedRows = null; if (!q) return; const one = () => { const r = q.shift(); if (!r) return; const L = bed.add(r.type, r.p); L.start(); if (r.type === "wolf") live.bedwolf = L; setTimeout(one, 60); }; one(); }
     function step() {
       if (!on) return;
       const bv = bedWant * duck * (1 - hold * 0.8); if (Math.abs(bv - bedNow) > 0.004) { bedNow = bv; bedG.gain.setTargetAtTime(bv, ac.currentTime, 0.9); }
@@ -41,9 +45,19 @@
         if (nv > 0.01) get(n).set(nv); else if (live[n]) { live[n].set(0); if (t < 0.01) { const x = live[n]; delete live[n]; now[n] = 0; setTimeout(() => x.stop(), 700); } }
       }
     }
+    /* Get everything ready while the title is on the screen, so that Start and the whale are immediate. The noises are the slow part:
+       they are made once in a silent rehearsal and kept. */
+    function warm() {
+      const c = SACore.ctx(); if (!c) return; ac = c; const wait = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 30);
+      if (D.layers.whale) whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
+      const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
+      SACore.decode(D.bed).rows.forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
+      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss"].includes(n)) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
+      const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
+    }
     return {
-      get on() { return on; },
-      start() { ac = SACore.ctx(); if (!ac) return false; if (!bus) { out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); bus = SACore.Bus(ac, out); bus.setVolume(0.8); bus.setEcho(0.45); makeBed(); } on = true; ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
+      warm, get on() { return on; },
+      start() { ac = SACore.ctx(); if (!ac) return false; prep(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
       stop() { on = false; clearInterval(tick); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
       want(m, b) { want = m; bedWant = b == null ? 1 : b; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); bed.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
       level() { const d = new Float32Array(bus.meter.fftSize); bus.meter.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
@@ -88,7 +102,7 @@
     scene.draw(s, (n - t0) / 1000);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-  size(); place(); kick(); addEventListener("resize", () => { size(); place(); dirty = true; kick(); }); 
+  size(); place(); kick(); requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add("up"))); setTimeout(() => { if (loud) Snd.warm(); }, 250); addEventListener("resize", () => { size(); place(); dirty = true; kick(); }); 
   if (!tap) addEventListener("scroll", () => { place(); if (calm) { dirty = true; kick(); } }, { passive: true });
 
   /* ---------- beginning ---------- */
@@ -111,5 +125,7 @@
   $$("audio").forEach((a) => { a.addEventListener("play", () => Snd.duck(0.12)); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => Snd.duck(1))); const src = a.querySelectorAll("source"); if (src.length) src[src.length - 1].addEventListener("error", () => { a.hidden = true; a.parentNode.querySelector(".gone").hidden = false; }); });
   $$(".vid").forEach((v) => v.querySelector("button").addEventListener("click", () => { Snd.duck(0); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.yt + "?autoplay=1&rel=0&playsinline=1"; f.title = v.dataset.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; v.querySelector(".vf").replaceChildren(f); }));
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
+  /* the map is the next stop: fetch it while the story is being read */
+  setTimeout(() => ["data/guide.json", "data/trails.json", "js/app.js", "js/light.js", "js/nav.js", "js/grades.js", "css/app.css", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css", "https://tiles.openfreemap.org/styles/dark"].forEach((u) => fetch(u, { priority: "low" }).catch(() => {})), 4000);
   window.Story = { st: () => st, go, begin, Snd, held: (v) => { holding = v; } };
 })();

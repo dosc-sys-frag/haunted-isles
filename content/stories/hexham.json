@@ -7,7 +7,7 @@
  "title": "The Hexham Heads",
  "where": "Hexham, Northumberland",
  "when": "1971",
- "tag": "Two brothers dug up a pair of small stone heads in their back garden, and the people who kept them in the house said that something came with them.",
+ "tag": "Two small stone heads came out of a back garden, and something a good deal bigger came with them.",
  "inside": [
   "The BBC film from 1976"
  ],
@@ -34,7 +34,11 @@
    "b": [
     {
      "t": "p",
-     "x": "There had been a wolf scare in this part of Northumberland long before anybody found the heads. In the winter of 1904 something was killing sheep on the moors above Hexham, forty of them in one week. Farmers brought their animals in and kept lamps burning all night, and in Allendale some mothers stopped sending their children to school."
+     "x": "Long before there were any heads, there was a wolf."
+    },
+    {
+     "t": "p",
+     "x": "Nobody in Northumberland had been troubled by a wolf for hundreds of years. But in the winter of 1904 something began coming down off the moors above Hexham in the dark and killing the sheep, and one week it had forty of them. The farmers took their animals indoors and burned lamps all night long, and in Allendale there were mothers who wouldn't let their children walk to school."
     }
    ],
    "bed": 0.8
@@ -51,11 +55,11 @@
    "b": [
     {
      "t": "p",
-     "x": "A shepherd who was taking his flock home one evening said that it jumped up on the wall and stood there looking at the sheep, and that when it noticed him it went back into the wood."
+     "x": "A shepherd was bringing his flock home one evening when it jumped up on to the wall. It stood there and looked the sheep over, like somebody choosing a cake. Then it noticed the shepherd, and it went back into the wood."
     },
     {
      "t": "p",
-     "x": "On one of the hunts forty men with guns surrounded a wood that they had tracked it to, and it got away past the worst shot among them."
+     "x": "So forty men went to the wood with guns, and stood all the way round it, and waited for the wolf to come out. It came out past the one who was the worst shot."
     }
    ],
    "bed": 0.9
@@ -75,7 +79,11 @@
    "b": [
     {
      "t": "p",
-     "x": "Just after Christmas some railwaymen near Carlisle found a grey wolf dead on the line, where a train had cut it in half. A Captain Bain had lost a wolf that autumn, so he went to look at it, and he said that his was only a cub. The people who had been hunting for it didn't think that it was the right animal either, and the one that they were after was never found."
+     "x": "Just after Christmas a train ran over a wolf near Carlisle and cut it in half, and that ought to have been that. But there was a Captain Bain, who had been careless enough to lose a wolf in the autumn, and he came to look at the body and said that it wasn't his. His was only a cub. Then the hunters had a look, and it wasn't theirs either."
+    },
+    {
+     "t": "p",
+     "x": "So theirs was still out there somewhere, and nobody ever caught it."
     }
    ],
    "bed": 0.95
@@ -92,11 +100,11 @@
    "b": [
     {
      "t": "p",
-     "x": "In 1971 two brothers were digging in the back garden of their council house in Hexham when they found two stone heads, each of them small enough to hold in one hand, and they took them indoors."
+     "x": "Everybody had forgotten about the wolf by 1971, when two brothers went out to dig in the back garden. It was an ordinary council house in Hexham, and an ordinary garden, and they dug up two little stone heads, just the right size to hold in your hand. They did what anybody would do, and took them indoors."
     },
     {
      "t": "p",
-     "x": "After that the family kept finding the heads facing a different way when nobody had been in the room, and they said that bottles flew across the kitchen."
+     "x": "The heads didn't care to be told which way to look. You'd put them down facing one way, and when you came back they'd be facing the other. Then the bottles in the kitchen began to fly about."
     }
    ],
    "bed": 0.8
@@ -115,7 +123,7 @@
    "b": [
     {
      "t": "p",
-     "x": "In the house next door one of the boys had his hair pulled in the night. His mother was in the room with him, and she saw something get up and leave that was half man and half goat. She heard it go down the stairs, and afterwards they found the front door open."
+     "x": "Next door there was a boy who couldn't sleep, because something was pulling his hair. His mother came and sat with him. And in the middle of the night it got up, whatever it was, and she saw that it was half a man and half a goat, and it walked out of the room and went down the stairs as if it lived there. Afterwards they found the front door open."
     }
    ],
    "bed": 0.8
@@ -133,11 +141,15 @@
    "b": [
     {
      "t": "p",
-     "x": "The heads were sent to Dr Anne Ross in Southampton, who was an expert on the Celts and on the stone heads that they made. She disliked these two from the start and covered them up."
+     "x": "The heads were sent to Southampton, to Dr Anne Ross, who knew more about the Celts than almost anybody, and knew that they had been very fond of heads. She didn't like these two at all. She covered them up."
     },
     {
      "t": "p",
-     "x": "Then she woke at about two in the morning, frightened and very cold, and saw something tall and dark going out of the bedroom. She said that it was part wolf and part man. She felt that she had to go after it, and she followed it down as far as the kitchen before she lost it. She decided that it must have been a nightmare, and she didn't tell anybody."
+     "x": "Not long after that she woke at two o'clock in the morning, very cold and very frightened, and something was going out of her bedroom. It was tall, and part of it was a wolf and part of it was a man. A sensible person would have stayed in bed. Dr Ross was a sensible person, but she found that she had to go after it, and she followed it all the way down to the kitchen, and there was nothing there."
+    },
+    {
+     "t": "p",
+     "x": "She decided that it had been a nightmare, and she didn't mention it to anybody."
     }
    ],
    "bed": 0.7
@@ -159,7 +171,11 @@
    "b": [
     {
      "t": "p",
-     "x": "A few days later her daughter let herself in after school and saw it on the stairs. She said that it was huge and nearly black, and that it came down towards her, jumped over the banisters into the passage and ran."
+     "x": "This was a pity, because a few days later her daughter came home from school, and let herself in, and it was on the stairs."
+    },
+    {
+     "t": "p",
+     "x": "It was enormous, and very nearly black. It came down towards her, and jumped over the banisters, and landed in the passage, and ran."
     }
    ],
    "bed": 0.65
@@ -176,7 +192,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Dr Ross talked about it on the BBC in February 1976, on a programme that went out at teatime, and some of the children who were watching still remember being frightened by it. The BBC lost the film for nearly fifty years, and then found it again in 2024."
+     "x": "In February 1976 the BBC invited Dr Ross to come on the television and talk about it. They did this at teatime, when all the children were watching, and some of those children are grandparents now and have never quite got over it. Then the BBC lost the film. It was gone for nearly fifty years, and in 2024 it turned up again."
     },
     {
      "t": "video",
@@ -199,7 +215,11 @@
    "b": [
     {
      "t": "p",
-     "x": "A man called Des Craigie, who used to live in the brothers' house, said that he had made the heads himself in 1956 as toys for his daughter. He worked with concrete, and he made some more to show people how he'd done it, although they didn't come out quite the same. A professor at Newcastle examined the originals and said that they had been made in a mould."
+     "x": "There was a man called Des Craigie who said that he could explain everything. He used to live in the brothers' house, and he worked with concrete, and in 1956 he had made the heads himself, as toys for his little girl. He made some more, to prove it. They were a bit like the others, but they weren't the same. A professor at Newcastle looked at the old ones and said that they'd been made in a mould, like a jelly."
+    },
+    {
+     "t": "p",
+     "x": "That still leaves the goat."
     }
    ],
    "bed": 0.8
@@ -219,7 +239,11 @@
    "b": [
     {
      "t": "p",
-     "x": "Dr Ross got rid of the heads in the end, and she said that everything stopped once they were out of the house. They were passed on to another man, and nobody has been able to trace him or the heads since."
+     "x": "Dr Ross got rid of the heads in the end, and when they went, it went too. They were given to a man who wanted to study them. After a while nobody could find the heads, and then nobody could find the man."
+    },
+    {
+     "t": "p",
+     "x": "They were only small. They might be in a shoebox in somebody's loft, or on a shelf in a charity shop, and whoever has them now probably thinks that they're rather sweet, and wonders why they won't stay facing the wall."
     }
    ],
    "bed": 1
