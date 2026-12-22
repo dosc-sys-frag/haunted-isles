@@ -37,6 +37,19 @@ def language(c):
     if best >= 3: W.append(f'{best} very short sentences in a row')
     if len(c['tag'].split()) > 14: W.append('the line under the title is long')
     return E, W
+# ---------- credit where possible: a gap never keeps a story out, but somebody has to have looked ----------
+URL = re.compile(r'https?://')
+def credit_gaps(c):
+    G = []; S = c.get('src') or []
+    if not S: G.append('source not known')
+    G += [f'no link for {s[0]}' for s in S if len(s) < 2 or not s[1]]
+    im = c.get('im')
+    if im:
+        k = im.get('c') or {}
+        if not k.get('a') or k['a'].lower() in ('unknown', 'see file page'): G.append('photographer not known')
+        if not k.get('l'): G.append('picture licence not known')
+        if not k.get('u'): G.append('no link for the picture')
+    return G
 # ---------- one place ----------
 def place(c, P, new=False):
     E, W = [], []
@@ -52,22 +65,24 @@ def place(c, P, new=False):
         if q['n'].lower() == c['n'].lower(): E.append(f"same name as {q['id']}")
         elif km(c, q) < 0.3: (E if new else W).append(f"{round(km(c, q) * 1000)} m from {q['n']}: is it the same place?")
     # sources
-    if not c['src']: E.append('no source')
     for s in c['src']:
-        if len(s) != 2 or not re.match(r'https?://', s[1]): E.append(f'bad source: {s}')
-    if new and len({re.sub(r'^www\.', '', s[1].split('/')[2].lower()) for s in c['src']}) < 2: E.append('a new story needs two sources from different places')
-    if new and not c['checked']: E.append('nobody has checked it against its sources (checked is empty)')
-    if new and not c['claims']: E.append('no claims listed: names, dates and visiting facts each need a source')
-    urls = {s[1] for s in c['src']}
+        if not s or not s[0] or len(s) > 2 or (len(s) == 2 and s[1] and not URL.match(s[1])): E.append(f'bad source: {s}')
+    gaps = credit_gaps(c)
+    for x in gaps: W.append(f'credit: {x}')
+    if gaps and new and not c.get('looked'): E.append('credit is missing something, so say in "looked" where it was searched for: ' + ', '.join(gaps))
+    if new and len({re.sub(r'^www\.', '', s[1].split('/')[2].lower()) for s in c['src'] if len(s) == 2 and s[1]}) < 2: W.append('fewer than two linked sources')
+    if new and not c['checked']: W.append('nobody has checked it against its sources (checked is empty)')
+    if new and not c['claims']: W.append('no claims listed for its names, dates and visiting facts')
     for x in c['claims']:
-        if not x.get('says') or not re.match(r'https?://', x.get('src', '')): E.append(f'claim without a source: {x}')
+        if not x.get('says'): E.append(f'empty claim: {x}')
+        elif not URL.match(x.get('src') or ''): W.append(f"claim with no link: {x['says'][:60]}")
     if not c['checked'] and not new: W.append('names and dates not re-checked since the last rewrite')
     # every year in a new story has to be in a claim
     t = ' '.join(c['text'])
     if new:
         said = ' '.join(x['says'] for x in c['claims'])
         for y in sorted(set(re.findall(r'\b1[0-9]\d\d\b|\b20\d\d\b', t + ' ' + str(c['grade'].get('last', ''))))):
-            if y not in said: E.append(f'{y} is in the story but no claim covers it')
+            if y not in said: W.append(f'{y} is in the story but no claim covers it')
     # gradings
     g = c['grade']
     if set(g) != {'last', 'by', 'temper', 'nerve'}: E.append('grade needs last, by, temper and nerve')
@@ -86,7 +101,6 @@ def place(c, P, new=False):
     if im:
         for f in (f"img/{im['f']}.jpg", f"img/{im['f']}_t.jpg"):
             if not os.path.exists(f): E.append(f'picture missing: {f}')
-        if not (im.get('c') or {}).get('a') or not im['c'].get('l'): E.append('picture has no credit or licence')
     e, w = language(c); return E + e, W + w
 # ---------- everything joined to the places ----------
 slug = lambda n: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', n.lower())).strip('-')
@@ -117,7 +131,8 @@ def connected():
         t = p['story'] + ' ' + p['rec']
         if p['id'] not in cal and re.search(rf"(every|each) year|anniversary|Christmas Eve|Halloween|New Year's Eve|\b\d{{1,2}} ({MON})\b", t): W.append(f"{p['id']}: mentions a date and is not on the calendar")
     for h in H:
-        if not h['line'] or not h['src'].startswith('http'): E.append(f"shorter haunting without a line or a source: {h['n']}")
+        if not h['line']: E.append(f"shorter haunting without a line: {h['n']}")
+        if not URL.match(h['src'] or ''): W.append(f"credit: no link for {h['n']}")
     for f in ('patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html'):
         if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
     return E, W

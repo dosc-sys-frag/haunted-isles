@@ -22,7 +22,7 @@ If any check fails, nothing is changed.
 | Calendar | Added if the draft has `calendar` entries | Built |
 | Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
 | Themed rows on the Places page | | By hand, `ROWS` in `js/places.js` |
-| Picture and credit | `--photo`, with `credit` in the draft | Built |
+| Picture and credit | `--photo`, with `credit` in the draft if it is known | Built |
 | A shorter haunting at the same spot | `add.py` warns, and it should come out | By hand, `content/haunts.json` |
 | Crop circle totals on Patterns and About | Counted from `data/crops.json` | Built |
 
@@ -44,11 +44,21 @@ These do not change when a place is added, because they rest on fixed outside re
 1. **Find.** Start with the gaps: places a long way from a story, or a kind of story there are few of. Look in local papers, folklore collections, council and heritage pages, society journals and Wikipedia. The Paranormal Database does not allow automated collection. Ask first, or leave it.
 2. **Check it is new.** The tool refuses anything within 300 m of another place.
 3. **Gather two sources or more, from different places.** One can be a retelling. Real people, dates and visiting details need the better one.
-4. **List the claims.** Every name, date and visiting fact goes in `claims` with its own link. Every year in the story must be in a claim.
+4. **List the claims.** Every name, date and visiting fact goes in `claims` with its own link where there is one. The tool points out any year in the story that no claim covers.
 5. **Write it.** See below.
 6. **Grade it.** See below.
 7. **Run `add.py --dry`,** read what it says, then run it for real.
 8. **Look at it** on a phone-sized screen, then commit.
+
+## Credit
+
+Credit whoever made or told it, with a link, for every story, picture, sound and film. Go out of your way to find them.
+
+- **A missing credit never keeps something out.** Some of the best things have no link and no name. They go in, and the page says the maker or source is not known.
+- Where something is missing, write in `looked` where it was searched for, such as "reverse image search, Commons, the parish site". The tool asks for that line and nothing more.
+- A source with no link is `["Told by a reader in Deal", ""]`.
+- `check.py` lists every gap under "credit", so they can be tried again later.
+- When the owner is known and has not agreed, link to it or use their own player instead of copying it.
 
 ## The words
 

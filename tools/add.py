@@ -23,8 +23,7 @@ def add(d, pic):
     if t == 'place':
         cal = d.pop('calendar', []); d.setdefault('im', None); d.setdefault('ex', None)
         if pic:
-            if not d.get('credit'): return ['a picture needs a credit: {"a": who, "l": licence, "u": page}'], [], T
-            w, h = photo(pic, d['id']); d['im'] = dict(f=d['id'], w=w, h=h, c=d['credit'])
+            w, h = photo(pic, d['id']); d['im'] = dict(f=d['id'], w=w, h=h, c=dict(dict(a='Unknown', l='', u=''), **(d.get('credit') or {})))
         d.pop('credit', None); E, W = check.place(d, P, new=True)
         for e in cal: E += cal_errors(e)
         if E: return E, W, T
@@ -40,27 +39,28 @@ def add(d, pic):
         if not d['im']: T.append('no picture yet')
         return [], W, T
     if t == 'haunt':
-        H = J('content/haunts.json'); E = [f'missing {k}' for k in ('n', 'lat', 'lon', 'line', 'src', 'what') if k not in d]
+        H = J('content/haunts.json'); E = [f'missing {k}' for k in ('n', 'lat', 'lon', 'line', 'what') if k not in d]
+        W = [] if check.URL.match(d.setdefault('src', '')) else ['credit: no link for the source']
+        if W and not d.get('looked'): E.append('credit is missing something, so say in "looked" where it was searched for')
         if E: return E, [], T
         if any(km(h, d) < .2 or h['n'] == d['n'] for h in H) or any(km(p, d) < .35 for p in P): E.append('already on the map, or right beside something that is')
         if not 10 <= len(d['line'].split()) <= 55: E.append('the line should be 10 to 55 words')
-        if not d['src'].startswith('http'): E.append('no source')
         m = re.search(check.META, d['line'], re.I)
         if m: E.append(f'talks about itself or judges the story: "{m[0]}"')
         if not (check.BOX[0] < d['lon'] < check.BOX[2] and check.BOX[1] < d['lat'] < check.BOX[3]): E.append('outside Britain and Ireland')
         if E: return E, [], T
-        save('content/haunts.json', H + [{k: d[k] for k in ('n', 'lat', 'lon', 'line', 'src', 'what')}]); return [], [], ['shorter hauntings: one more', 'heat map: one more point']
+        save('content/haunts.json', H + [{k: d[k] for k in ('n', 'lat', 'lon', 'line', 'src', 'what', 'looked') if k in d}]); return [], W, ['shorter hauntings: one more', 'heat map: one more point']
     if t == 'crop':
-        E = [f'missing {k}' for k in ('n', 'cty', 'lat', 'lon', 'date', 'src') if k not in d]
+        E = [f'missing {k}' for k in ('n', 'cty', 'lat', 'lon', 'date') if k not in d]
+        W = [] if check.URL.match(d.setdefault('src', '')) else ['credit: no link for the source']
         if E: return E, [], T
         if not re.fullmatch(r'(\d{1,2} )?[A-Z][a-z]+ \d{4}', d['date']): E.append('date should read like 21 June 2026')
-        if not d['src'].startswith('http'): E.append('no source')
         C = J('data/crops.json'); hit = next((x for x in C['c'] if x[4] and km(dict(lon=x[0], lat=x[1]), d) < .35), None)
         if hit and any(x[0] == d['date'] for x in hit[5]): E.append('already there')
         if E: return E, [], T
         if hit: hit[5].append([d['date'], d['src']])
         else: C['c'].append([round(d['lon'], 4), round(d['lat'], 4), d['n'], d['cty'], 1, [[d['date'], d['src']]]])
-        json.dump(C, open('data/crops.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); return [], [], ['crop circles: one more', 'totals on Patterns and About']
+        json.dump(C, open('data/crops.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); return [], W, ['crop circles: one more', 'totals on Patterns and About']
     if t == 'calendar':
         E = cal_errors(d)
         if not E: save('content/calendar.json', J('content/calendar.json') + [d])

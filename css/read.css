@@ -189,3 +189,21 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .cal .cd{font-size:.86rem;color:var(--lichen)}
 .cal .today a{border-color:var(--wisp)}
 .tjump a[aria-current]{background:var(--wisp);color:var(--peat)}
+
+/* ---------- gradings: filters that stay put ---------- */
+.gbar{position:sticky;top:0;z-index:20;background:var(--peat);margin:14px -16px 0;padding:10px 16px;border-bottom:1px solid var(--moss);display:grid;gap:8px}
+.gbar .fchips button small{color:inherit;opacity:.65;margin-left:3px}
+.gsel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gsel select,.gsel input{width:100%;min-width:0;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--moss);background:var(--bog);color:var(--bone);font-size:16px}
+.gsel input{grid-column:1/-1}
+.glist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.glist a{display:grid;grid-template-columns:58px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:10px;border:1px solid var(--moss);border-radius:14px;background:var(--bog);text-decoration:none;color:var(--bone)}
+.glist .gf{align-self:start;height:58px;border-radius:10px;overflow:hidden;background:#090c0b}
+.glist .gk{align-self:start}
+.glist svg{display:block;width:100%;height:auto}
+.glist svg *{animation:none!important}
+.glist .gt>*{display:block}
+.glist b{font:400 1.15rem/1.15 var(--display)}
+.glist .pl,.glist small{color:var(--ash);font-size:.86rem;line-height:1.35}
+.glist .gw{font-family:var(--caps);letter-spacing:.04em;color:var(--wisp);margin:3px 0;font-size:.92rem;line-height:1.3}
+@media(min-width:900px){.gbar{top:var(--navh)}.glist{grid-template-columns:1fr 1fr}}

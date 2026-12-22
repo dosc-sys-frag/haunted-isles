@@ -165,5 +165,5 @@ page('calendar.html','calendar','Calendar','The nights they come back: ghosts, l
 print('calendar',len(CAL))
 
 GN={0:'Private, leave it be',1:'Bring the children',2:'Bring a friend',3:'Be gone by dark',4:"Don't go alone",5:'Think again'}
-page('gradings.html','gradings','Gradings','Draft gradings.',sec('draft','Gradings','Tap a name to see it in place.','<div class="tjump" id="gj"></div><div id="gl"></div>'),('js/grades.js','js/gradings.js'))
+page('gradings.html','gradings','Gradings','Draft gradings.',sec('draft','Gradings','Tap a name to see it in place.','<div class="gsel"><input id="gq" type="search" placeholder="Search the gradings" aria-label="Search the gradings"></div><div id="gtop"></div><div class="gbar" id="gbar"><div class="fchips" id="gc" role="group" aria-label="Temper"></div><div class="gsel"><select id="gn" aria-label="Nerve"></select><select id="gs" aria-label="Sort"></select></div></div><p class="pcount" id="gcount" role="status"></p><ul class="glist" id="gl"></ul>'),('js/grades.js','js/gradings.js'))
 _s=open('gradings.html').read(); open('gradings.html','w').write(_s.replace('<meta name="theme-color"','<meta name="robots" content="noindex">\n<meta name="theme-color"',1))
