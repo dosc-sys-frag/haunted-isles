@@ -15,7 +15,24 @@
  "begin": "Start",
  "layers": {
   "geiger": {},
-  "hiss": {}
+  "hiss": {},
+  "radio": {
+   "clear": 0.6,
+   "hiss": 0.5,
+   "voices": 0.55,
+   "morse": 0.6,
+   "heart": 0,
+   "words": [
+    "WOODBRIDGE",
+    "BENTWATERS",
+    "CQ CQ",
+    "QRV",
+    "VVV",
+    "DE",
+    "WX",
+    "K"
+   ]
+  }
  },
  "beats": [
   {
@@ -43,7 +60,9 @@
     "walk": 0.35,
     "ship": 1
    },
-   "m": {},
+   "m": {
+    "radio": 0.2
+   },
    "b": [
     {
      "t": "p",
@@ -78,7 +97,8 @@
     "torch": 1
    },
    "m": {
-    "hiss": 0.18
+    "hiss": 0.18,
+    "radio": 0.3
    },
    "b": [
     {
@@ -101,7 +121,8 @@
    },
    "m": {
     "geiger": 0.3,
-    "hiss": 0.18
+    "hiss": 0.18,
+    "radio": 0.33
    },
    "b": [
     {
@@ -125,7 +146,8 @@
    },
    "m": {
     "hiss": 0.18,
-    "geiger": 0.3
+    "geiger": 0.3,
+    "radio": 0.41
    },
    "b": [
     {
@@ -150,7 +172,8 @@
     "torch": 0.1
    },
    "m": {
-    "hiss": 0.18
+    "hiss": 0.18,
+    "radio": 0.45
    },
    "b": [
     {
@@ -170,7 +193,8 @@
     "full": 0
    },
    "m": {
-    "hiss": 0.18
+    "hiss": 0.18,
+    "radio": 0.5
    },
    "b": [
     {
@@ -191,7 +215,8 @@
     "beam": 1
    },
    "m": {
-    "hiss": 0.18
+    "hiss": 0.18,
+    "radio": 0.56
    },
    "b": [
     {
@@ -211,7 +236,8 @@
     "full": 1
    },
    "m": {
-    "hiss": 0.18
+    "hiss": 0.18,
+    "radio": 0.46
    },
    "b": [
     {
@@ -226,7 +252,9 @@
    "s": {
     "walk": 1.6
    },
-   "m": {},
+   "m": {
+    "radio": 0.17
+   },
    "b": [
     {
      "t": "p",
@@ -271,7 +299,9 @@
     "walk": 1.95,
     "house": 1
    },
-   "m": {},
+   "m": {
+    "radio": 0.2
+   },
    "b": [
     {
      "t": "p",
@@ -343,7 +373,7 @@
    "url": "https://en.wikipedia.org/wiki/Orfordness_Lighthouse"
   },
   {
-   "what": "Wind, owl, counter and hiss",
+   "what": "Wind, owl, counter and radio",
    "who": "James Easley, from Strange Advantages",
    "lic": "Made for this, not recorded in the forest",
    "url": "https://strangeadvantages.com"
@@ -355,5 +385,5 @@
   "torch": 0.7
  },
  "door_t": 13.3,
- "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74"
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74"
 }
