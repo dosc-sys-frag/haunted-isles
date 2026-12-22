@@ -2,13 +2,13 @@
 
 A ghost hunter's map of Britain and Ireland: 68 haunted houses, stone circles and strange places, 29 published ley lines, and a six-test grade for how good the evidence is at each place.
 
-- `index.html` is the map. `read.html` explains the grading and shows the pictures and patterns.
+- `index.html` is the map. `places.html` lists every place, `trails.html` has six days out, and `grading.html`, `patterns.html`, `pictures.html` and `about.html` hold the rest. `js/nav.js` draws the same navigation on every page.
 - No build step and no keys. Plain HTML, CSS and JavaScript, served by GitHub Pages from the `main` branch.
 - Map drawn with [MapLibre GL JS](https://maplibre.org/) on free [OpenFreeMap](https://openfreemap.org/) tiles (OpenStreetMap data).
 
 ## Data
 
-Everything the pages show is in `data/guide.json`.
+Places, ley lines and map layers are in `data/guide.json`. Trails are in `data/trails.json`.
 
 | Part | Source |
 | --- | --- |
