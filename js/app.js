@@ -41,7 +41,7 @@
       p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2;
     }
   }
-  const map = new maplibregl.Map({ container: "map", style, center: [-3.6, 54.6], zoom: 4.6, minZoom: 3.5, maxZoom: 17, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  const map = new maplibregl.Map({ container: "map", style, center: [-3.6, 54.6], zoom: 4.6, minZoom: 4, maxZoom: 17, maxBounds: [[-22, 46], [12, 63.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
   window.__map = map;
 
@@ -213,6 +213,10 @@
     for (const id of ["crop", "crop-l"]) map.setLayoutProperty(id, "visibility", v($("#l-crop").checked));
   }
   map.on("load", () => {
+    /* Hide everything beyond Britain and Ireland: a sea-coloured mask with a hole around the islands. */
+    const HOLE = [[-11.8, 49.2], [-6, 49.45], [-3.2, 49.85], [-1, 50.15], [0.4, 50.4], [1.3, 50.8], [1.58, 51.03], [2.0, 51.4], [2.7, 52.6], [2.2, 55], [0.5, 58.5], [0.5, 61.4], [-9.5, 61.4], [-14.5, 58], [-12.5, 52], [-11.8, 49.2]];
+    map.addSource("mask", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], HOLE] } } });
+    map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#070a0a", "fill-antialias": false } });
     map.addSource("haunts", { type: "geojson", data: fc(G.haunts.map((h) => ({ type: "Feature", geometry: { type: "Point", coordinates: h }, properties: {} }))) });
     map.addSource("witches", { type: "geojson", data: fc(G.witches.map((w) => ({ type: "Feature", geometry: { type: "Point", coordinates: [w[0], w[1]] }, properties: { n: w[2], pl: w[3] } }))) });
     map.addSource("leys", { type: "geojson", data: fc(L.map((l) => ({ type: "Feature", geometry: { type: "LineString", coordinates: l.id === "apollo" ? l.ll : [l.ll[0], l.ll[l.ll.length - 1]] }, properties: { id: l.id, k: l.k, n: l.n } }))) });
