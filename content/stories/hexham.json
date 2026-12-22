@@ -11,8 +11,7 @@
  "inside": [
   "The BBC film from 1976"
  ],
- "begin": "Start",
- "next": "Next",
+ "begin": "What came with them?",
  "layers": {
   "hearth": {},
   "heart": {
@@ -41,7 +40,8 @@
      "x": "Nobody in Northumberland had been troubled by a wolf for hundreds of years. But in the winter of 1904 something began coming down off the moors above Hexham in the dark and killing the sheep, and one week it had forty of them. The farmers took their animals indoors and burned lamps all night long, and in Allendale there were mothers who wouldn't let their children walk to school."
     }
    ],
-   "bed": 0.8
+   "bed": 0.8,
+   "ask": "Did anybody see it?"
   },
   {
    "id": "wall",
@@ -62,7 +62,8 @@
      "x": "So forty men went to the wood with guns, and stood all the way round it, and waited for the wolf to come out. It came out past the one who was the worst shot."
     }
    ],
-   "bed": 0.9
+   "bed": 0.9,
+   "ask": "Did they ever catch it?"
   },
   {
    "id": "line",
@@ -86,7 +87,8 @@
      "x": "So theirs was still out there somewhere, and nobody ever caught it."
     }
    ],
-   "bed": 0.95
+   "bed": 0.95,
+   "ask": "What about the heads?"
   },
   {
    "id": "heads",
@@ -107,7 +109,8 @@
      "x": "The heads didn't care to be told which way to look. You'd put them down facing one way, and when you came back they'd be facing the other. Then the bottles in the kitchen began to fly about."
     }
    ],
-   "bed": 0.8
+   "bed": 0.8,
+   "ask": "Did the neighbours notice?"
   },
   {
    "id": "next",
@@ -126,7 +129,8 @@
      "x": "Next door there was a boy who couldn't sleep, because something was pulling his hair. His mother came and sat with him. And in the middle of the night it got up, whatever it was, and she saw that it was half a man and half a goat, and it walked out of the room and went down the stairs as if it lived there. Afterwards they found the front door open."
     }
    ],
-   "bed": 0.8
+   "bed": 0.8,
+   "ask": "What did they do with them?"
   },
   {
    "id": "ross",
@@ -152,7 +156,8 @@
      "x": "She decided that it had been a nightmare, and she didn't mention it to anybody."
     }
    ],
-   "bed": 0.7
+   "bed": 0.7,
+   "ask": "Was it a nightmare?"
   },
   {
    "id": "stairs",
@@ -178,7 +183,8 @@
      "x": "It was enormous, and very nearly black. It came down towards her, and jumped over the banisters, and landed in the passage, and ran."
     }
    ],
-   "bed": 0.65
+   "bed": 0.65,
+   "ask": "Did anybody believe them?"
   },
   {
    "id": "film",
@@ -201,7 +207,8 @@
      "by": "BBC Archive, on YouTube"
     }
    ],
-   "bed": 0.75
+   "bed": 0.75,
+   "ask": "Who made them?"
   },
   {
    "id": "made",
@@ -222,7 +229,8 @@
      "x": "That still leaves the goat."
     }
    ],
-   "bed": 0.8
+   "bed": 0.8,
+   "ask": "So where are they now?"
   },
   {
    "id": "end",
@@ -294,5 +302,6 @@
   "eyes": 0.6
  },
  "door_t": 6,
- "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40"
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40",
+ "last": "Where did all this happen?"
 }

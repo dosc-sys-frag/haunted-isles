@@ -176,11 +176,12 @@
     let h = p.im ? '<div class="d-img"><img src="img/' + p.im.f + '.jpg" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">Photo: ' + credit(p.im.c) + "</span></div>" : "";
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
-    if (window.Grades && /[?&]grades\b/.test(location.search)) h += Grades.panel(p.g, esc);
+    if (window.Grades) h += Grades.strip(p.g, esc);
     h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
 
     if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.jpg" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
 
+    if (window.Grades) h += Grades.facts(p.g, esc);
     h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p);
     h += '<h3>Read more</h3><ul class="links">' + (p.src.length ? p.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") : "<li>Source not known</li>") + "</ul>";
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";

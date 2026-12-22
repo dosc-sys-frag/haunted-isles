@@ -4,7 +4,7 @@
   const D = JSON.parse(document.getElementById("story").textContent), $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
   const cv = $("#scene"), scene = Scenes[D.scene](cv), beats = D.beats, els = $$(".beat"), tap = D.way === "tap";
-  let begun = false, cur = -1, W = 0, H = 0, dpr = 1;
+  let begun = false, gone = false, cur = -1, W = 0, H = 0, dpr = 1;
 
   /* ---------- sound ---------- */
   const Snd = (function () {
@@ -58,6 +58,7 @@
     return {
       warm, get on() { return on; },
       start() { ac = SACore.ctx(); if (!ac) return false; prep(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
+      cut() { on = false; clearInterval(tick); if (ac) ac.suspend(); },
       stop() { on = false; clearInterval(tick); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
       want(m, b) { want = m; bedWant = b == null ? 1 : b; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); bed.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
       level() { const d = new Float32Array(bus.meter.fftSize); bus.meter.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
@@ -101,7 +102,7 @@
     const s = Object.assign({}, st, { pop }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "fire") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
     scene.draw(s, (n - t0) / 1000);
   }
-  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function kick() { if (!gone && !raf) raf = requestAnimationFrame(frame); }
   size(); place(); kick(); requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add("up"))); setTimeout(() => { if (loud) Snd.warm(); }, 250); addEventListener("resize", () => { size(); place(); dirty = true; kick(); }); 
   if (!tap) addEventListener("scroll", () => { place(); if (calm) { dirty = true; kick(); } }, { passive: true });
 
@@ -113,7 +114,7 @@
   /* ---------- by the fire: one part at a time ---------- */
   function go(i) {
     cur = i; els.forEach((e, k) => { e.hidden = k !== i; e.classList.toggle("in", k === i); }); place(); const b = beats[i]; if (i) { pop = 1; Snd.pop(); } (b.poke || []).forEach((x) => setTimeout(() => cur === i && Snd.poke(x), 2600));
-    const end = i === beats.length - 1; $("#bnext").hidden = end; $("#bafter").hidden = !end; $("#bprev").hidden = i === 0; $("#after").hidden = !end; $("#count").textContent = i + 1 + " of " + beats.length; scrollTo(0, 0); if (calm) { dirty = true; kick(); }
+    const end = i === beats.length - 1; $("#bnext").hidden = end; $("#bnext").textContent = b.ask || "Next"; $("#bafter").hidden = !end; $("#bprev").hidden = i === 0; $("#after").hidden = !end; $("#count").textContent = i + 1 + "/" + beats.length; scrollTo(0, 0); if (calm) { dirty = true; kick(); }
     const h = els[i].querySelector(".say"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
   }
   if (tap) { addEventListener("scroll", () => $(".fireside").classList.toggle("away", !$("#after").hidden && scrollY > 120), { passive: true }); $("#bafter").addEventListener("click", (e) => { e.preventDefault(); $("#after h2").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); }); $("#bnext").addEventListener("click", () => go(cur + 1)); $("#bprev").addEventListener("click", () => go(cur - 1)); }
@@ -127,5 +128,10 @@
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
   /* the map is the next stop: fetch it while the story is being read */
   setTimeout(() => ["data/guide.json", "data/trails.json", "js/app.js", "js/light.js", "js/nav.js", "js/grades.js", "css/app.css", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css", "https://tiles.openfreemap.org/styles/dark"].forEach((u) => fetch(u, { priority: "low" }).catch(() => {})), 4000);
+  /* Back: stop the scene and the sound first, so that the phone has nothing else to do, and go back to the list as it was left */
+  let late = 0; const quiet = () => { gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } Snd.cut(); };
+  const back = $(".st-top a"); ["pointerdown", "touchstart"].forEach((n) => back.addEventListener(n, () => back.classList.add("down"), { passive: true }));
+  back.addEventListener("click", (e) => { quiet(); if (/stories\.html$/.test(document.referrer.split(/[?#]/)[0]) && history.length > 1) { e.preventDefault(); history.back(); late = setTimeout(() => { location.href = back.href; }, 900); } });
+  $$(".door, #after a.go").forEach((a) => a.addEventListener("click", quiet)); addEventListener("pagehide", () => { clearTimeout(late); quiet(); }); addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; if (loud && begun) Snd.start(); kick(); } });
   window.Story = { st: () => st, go, begin, Snd, held: (v) => { holding = v; } };
 })();

@@ -85,3 +85,7 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
 @keyframes grre{from{transform:translateY(5px)}to{transform:translateY(-3px)}}
 @keyframes grbu{from{opacity:.72}to{opacity:1}}
 @keyframes grnear{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+.gr-strip{display:grid;grid-template-columns:46px 1fr 54px 1fr;align-items:center;gap:10px;margin:2px 0 14px;padding:6px 10px;border:1px solid var(--moss);border-radius:12px;background:#0a0e0d;color:var(--bone);text-decoration:none}
+.gr-strip b{font:400 1rem/1.2 var(--display)}.gr-strip .gr-face{width:46px;height:46px}.gr-strip .gr-can{width:54px}
+.gr-strip>.gr-can:first-child{grid-column:1}

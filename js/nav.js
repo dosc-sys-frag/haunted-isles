@@ -7,10 +7,11 @@
     trails: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
     sightings: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
     stories: '<path d="M12 3c3 3.600 5.500 6.200 5.500 10a5.500 5.500 0 0 1-11 0c0-2 1-3.700 2.400-5 .2 1.700.9 2.700 2 3C11 8.500 11 5.500 12 3z"/><path d="M6 21l12-2.500M6 18.500L18 21"/>',
+    scariest: '<path d="M6 21c-.6-5 .3-8 2-10C7.500 6 9.500 3 12 3s4.500 3 4 8c1.700 2 2.600 5 2 10"/><path d="M12 6.500c-2 0-3 2-2.800 4.500.2 2.300 1.400 4 2.800 4s2.600-1.700 2.800-4c.2-2.500-.8-4.500-2.800-4.500z"/><path d="M10.700 10.300l.8.500M13.300 10.300l-.8.500"/>',
     more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
   };
-  const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["stories", "Stories", "stories.html"], ["trails", "Trails", "trails.html"]];
-  const MORE = [["sightings", "Seen one?", "sightings.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["stories", "Stories", "stories.html"], ["scariest", "Scariest", "scariest.html"]];
+  const MORE = [["trails", "Trails", "trails.html"], ["sightings", "Seen one?", "sightings.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = document.body.dataset.page || "";
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";

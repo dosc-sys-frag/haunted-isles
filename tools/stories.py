@@ -41,7 +41,7 @@ def write():
         after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div><h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a>
 <h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul>
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
-        run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in s['beats']]
+        run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag'])) + f'''<body class="st {'tap' if tap else 'scroll'}">
 <img class="still" src="img/st_{s['id']}.jpg" alt=""><canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
@@ -49,7 +49,7 @@ def write():
 <section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>
 {beats}{after}
 </main>
-''' + (f'<div class="fireside"><button type="button" class="soft" id="bprev" hidden>Back</button><button type="button" class="go" id="bnext">{e(s["next"])}</button><a class="go" id="bafter" href="#after" hidden>See where it happened</a><span id="count"></span></div>\n' if tap else '') + f'''<script type="application/json" id="story">{json.dumps(run, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>
+''' + (f'<div class="fireside"><button type="button" class="soft" id="bprev" hidden>Back</button><button type="button" class="go" id="bnext">{e(s["beats"][0].get("ask","Next"))}</button><a class="go" id="bafter" href="#after" hidden>{e(s.get("last","See where it happened"))}</a><span id="count"></span></div>\n' if tap else '') + f'''<script type="application/json" id="story">{json.dumps(run, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>
 <script src="js/sounds.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/story.js"></script>

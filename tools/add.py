@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import J, km, build, ROOT
 import check, glob
 os.chdir(ROOT)
-KEEP = ['content', 'data', 'patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html', 'sightings.html', 'gradings.html']
+KEEP = ['content', 'data', 'patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html', 'sightings.html', 'gradings.html', 'scariest.html']
 def save(f, d): json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 def photo(src, i):
     from PIL import Image

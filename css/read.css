@@ -254,3 +254,17 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .crl li{padding:8px 0;border-top:1px solid rgba(255,255,255,.05)}
 .crl li[hidden]{display:none}
 @media(min-width:900px){.files{flex-wrap:wrap;overflow:visible}.files li{width:calc(25% - 9px)}}
+
+.scary h2{font-size:clamp(2.6rem,11.5vw,4.4rem);line-height:1}
+.scary .lede{font-size:1.18rem;line-height:1.6}
+.gfaces{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 -8px 8px}
+.gfaces button{display:grid;justify-items:center;align-content:start;gap:4px;padding:0 0 7px;border:1px solid transparent;border-radius:12px;background:none;color:var(--bone);cursor:pointer;overflow:hidden}
+.gfaces svg{width:100%;height:auto;display:block}
+.gfaces b{font:400 .95rem/1.12 var(--display)}.gfaces small{color:var(--ash);font-size:.82rem}
+.gfaces button[aria-pressed="true"]{border-color:var(--wisp);background:rgba(169,216,210,.07)}
+.scary .pcount small{display:block;color:var(--ash);font-size:.92rem}
+.scary .gsel+.pcount{margin-top:14px}
+@media(min-width:700px){.gfaces{gap:16px;margin:0 0 12px}.gfaces b{font-size:1.25rem}}
+#gall{background:none;border:0;color:var(--wisp);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 0 0 14px;font-size:1rem;cursor:pointer}#gall[hidden]{display:none}
+.gfaces button[aria-pressed="false"]:not(:hover){opacity:.95}.gfaces:has([aria-pressed="true"]) button[aria-pressed="false"]{opacity:.5}
+@media(min-width:700px){.gfaces svg{max-height:150px}}

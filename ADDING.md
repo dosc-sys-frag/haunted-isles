@@ -62,7 +62,7 @@ Say what it is, how old, what is left to see and what people have said about it.
 
 ## The told stories
 
-**How they are written.** Like somebody telling it to you by a fire and enjoying it. James's model is *The Thief of Always*: the tone and the pace, never its words. Past tense. Perfectly matter-of-fact about impossible things. A little dry, a little funny, and then cold. Sentences run along on *and* and *but*, and the odd short one lands because the ones round it are long. The teller may have an opinion ("A sensible person would have stayed in bed"). No reporting ("he describes", "the report says"), no lists of steps, no fragments, no solemn last lines. Real people do and say only what the sources say they did. Buttons say Start and Next. Sound is on unless somebody turns it off.
+**How they are written.** Like somebody telling it to you by a fire and enjoying it. James's model is *The Thief of Always*: the tone and the pace, never its words. Past tense. Perfectly matter-of-fact about impossible things. A little dry, a little funny, and then cold. Sentences run along on *and* and *but*, and the odd short one lands because the ones round it are long. The teller may have an opinion ("A sensible person would have stayed in bed"). No reporting ("he describes", "the report says"), no lists of steps, no fragments, no solemn last lines. Real people do and say only what the sources say they did. The button is what somebody listening would ask next (`begin` on the story, `ask` on each part of a `tap` story): "Was it a nightmare?" Sound is on unless somebody turns it off.
 
 `stories.html` and the `story-*.html` pages are built from `content/stories/*.json`. One new one a month. They don't share a format: the way it is told comes from what somebody brought back from the place.
 
@@ -171,3 +171,7 @@ The top of a page never explains the site or tells people how to use it. It open
 ## The list and the place page
 
 The list is always about somewhere, and says where: "Near you" or "Around Edenbridge", nearest first, in miles. Only what can be seen on the map counts, not what is behind the tray. On a place page the story comes first. Share is an icon at the top and Directions sits under the visiting note.
+
+## The scariest places
+
+`scariest.html` is in the main bar and is built from the gradings. The five faces are the filter. Every graded place shows a slim strip under its opening line.

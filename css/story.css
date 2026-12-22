@@ -90,4 +90,7 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .still{position:fixed;inset:0;width:100%;height:100lvh;object-fit:cover;z-index:0}
 #scene.fade{opacity:0;transition:opacity .7s ease}#scene.fade.up{opacity:1}
 @view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.st-top a.down{background:rgba(169,216,210,.28);border-color:var(--wisp)}
+.fireside #bnext{min-width:0;font-size:1.15rem;padding:0 20px;line-height:1.15}
+.fireside span{white-space:nowrap}

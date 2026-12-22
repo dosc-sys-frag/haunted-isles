@@ -31,10 +31,13 @@ window.Grades = (function () {
     });
     return '<svg class="gr-can" viewBox="0 0 120 100" role="img" aria-label="' + NERVE[n] + '">' + s + '<path d="M0 94.5h120" stroke="#2b3733" stroke-width="1"/></svg>';
   }
+  /* on a place's page: one slim line under the opening, and who saw it further down */
+  function strip(g, esc) { return !g || !g[0] ? "" : '<a class="gr-strip" href="scariest.html' + (g[2] ? "?temper=" + g[2] : "") + '">' + (g[2] ? face(g[2]) + "<b>" + TEMPER[g[2]] + "</b>" : "") + candles(g[3]) + "<b>" + esc(NERVE[g[3]]) + "</b></a>"; }
+  function facts(g, esc) { return !g || !g[0] ? "" : '<dl class="gr-dl"><div><dt>Last seen</dt><dd>' + esc(g[0]) + "</dd></div><div><dt>Seen by</dt><dd>" + esc(g[1]) + "</dd></div></dl>"; }
   function panel(g, esc) {
     if (!g || !g[0]) return "";
     const tiles = (g[2] ? '<div class="gr-tile gr-h' + g[2] + '">' + face(g[2]) + "<b>" + TEMPER[g[2]] + "</b></div>" : "") + '<div class="gr-tile gr-n' + g[3] + '">' + candles(g[3]) + "<b>" + esc(NERVE[g[3]]) + "</b></div>";
     return '<div class="gr">' + '<div class="gr-tiles">' + tiles + '</div><dl class="gr-dl"><div><dt>Last seen</dt><dd>' + esc(g[0]) + "</dd></div><div><dt>Seen by</dt><dd>" + esc(g[1]) + "</dd></div></dl></div>";
   }
-  return { panel, face, candles, TEMPER, NERVE };
+  return { strip, facts, panel, face, candles, TEMPER, NERVE };
 })();
