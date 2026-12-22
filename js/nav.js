@@ -9,7 +9,7 @@
     more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
   };
   const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["trails", "Trails", "trails.html"], ["sightings", "Seen one?", "sightings.html"]];
-  const MORE = [["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const MORE = [["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = document.body.dataset.page || "";
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";

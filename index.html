@@ -45,7 +45,7 @@
   <label><input type="checkbox" id="l-heat" checked> Haunt glow</label>
   <label><input type="checkbox" id="l-ley" checked> Ley lines</label>
   <label><input type="checkbox" id="l-witch"> Accused witches, Scotland</label>
-  <label><input type="checkbox" id="l-crop" checked> Crop circle country</label>
+  <label><input type="checkbox" id="l-crop" checked> Crop circles</label>
   <div class="legend">
     <span><i class="sw" style="background:var(--wisp)"></i>Haunting</span>
     <span><i class="sw st" style="background:var(--lichen)"></i>Stones</span>
@@ -54,11 +54,15 @@
     <span><i style="width:18px;border-top:2px solid var(--bone)"></i>Built alignment</span>
     <span><i class="sw" style="background:#14201e;border:2px solid var(--wisp)"></i>More hauntings</span>
     <span><i class="sw" style="background:#8f8246;width:8px;height:8px"></i>Ancient site, zoom in to see</span>
+    <span><i class="sw" style="background:rgba(224,190,84,.12);border:2px solid #e0be54"></i>Crop circle, zoom in to see</span>
   </div>
 </div>
 
+<button type="button" class="listbtn" id="b-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>List</span></button>
+
 <section id="sheet" aria-label="Places">
   <button type="button" class="grab" id="grab" aria-label="Resize the list"></button>
+  <button type="button" class="sh-x" id="sh-x" aria-label="Close">&#x2715;</button>
   <div class="sh-head" id="shhead"></div>
   <div class="sh-body" id="shbody"><p class="empty">Loading.</p></div>
 </section>

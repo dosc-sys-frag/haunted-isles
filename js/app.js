@@ -50,21 +50,23 @@
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
   let snap = "peek";
-  const visible = { peek: () => 96, half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
+  const visible = { peek: () => 0, half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
-  function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; }
+  function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-list").lastElementChild.textContent = st.trail ? "Trail" : "List"; }
+  /* Put the tray away and let go of whatever was selected. A trail stays drawn, so its stops can be walked on the map. */
+  function closeSheet() { if (st.trail) { st.view = "trail"; highlight(null, null); spot(null); history.replaceState(null, "", "#t-" + st.trail); } else { history.replaceState(null, "", location.pathname); renderList(); } setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + 90, left: 24, right: 24 });
   const offs = () => { const p = padding(); return [(p.left - p.right) / 2, (p.top - p.bottom) / 2]; };
   (function drag() {
     let y0 = 0, t0 = 0, start = 0, moved = false, on = false;
     const cur = () => new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42;
     const down = (e) => { if (wide()) return; on = true; moved = false; y0 = e.clientY; start = cur(); sheet.classList.add("drag"); e.currentTarget.setPointerCapture(e.pointerId); };
-    const move = (e) => { if (!on) return; const dy = e.clientY - y0; if (Math.abs(dy) > 4) moved = true; const max = sheet.offsetHeight - 110; t0 = Math.max(0, Math.min(max, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
+    const move = (e) => { if (!on) return; const dy = e.clientY - y0; if (Math.abs(dy) > 4) moved = true; const max = sheet.offsetHeight; t0 = Math.max(0, Math.min(max, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
     const up = (e) => { if (!on) return; on = false; sheet.classList.remove("drag");
       if (!moved) { setSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half"); return; }
-      const vis = sheet.offsetHeight - t0, opts = ["peek", "half", "full"]; let best = "peek", bd = 1e9;
-      for (const o of opts) { const d = Math.abs(visible[o]() - vis); if (d < bd) { bd = d; best = o; } }
-      setSnap(best); };
+      const dy = t0 - start, vis = sheet.offsetHeight - t0;
+      if (dy > 50) { if (snap === "half" || vis < visible.half() * 0.75) closeSheet(); else setSnap("half"); }
+      else setSnap(dy < -50 ? "full" : snap); };
     for (const h of [$("#grab"), head]) { h.addEventListener("pointerdown", down); h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up); }
     head.addEventListener("pointerdown", (e) => { if (e.target.closest("select,button,a")) { on = false; sheet.classList.remove("drag"); } }, true);
     addEventListener("resize", () => setSnap(snap));
@@ -168,7 +170,14 @@
     map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 600 });
   }
   const spot = (x) => { const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
+  const slug = (n) => n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : ""), h.u); }
+  let CF = [], CC = [];
+  function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
+  function openCrop(i) {
+    const c = CC[i], one = c.d.length === 1;
+    openSimple("crop2", c, one ? "Crop circle" : c.d.length + " crop circles", '<p class="pl">' + esc(c.cty) + "</p><p>" + (c.field ? (one ? "It was reported in this field." : "They were reported in this field or the ones beside it.") : (one ? "It was" : "They were") + " in the fields near here. The marker is on the village.") + '</p><ul class="links">' + c.d.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul>");
+  }
   function openAncient(i) { const a = A[i]; openSimple("anc1", a, ANC[a.g], "", a.w ? "https://en.wikipedia.org/wiki/" + a.w : ""); }
   function openLey(id, fromHash) {
     const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
@@ -241,7 +250,7 @@
     for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v($("#l-anc").checked && (st.k === "all" || st.k === "stones")));
     for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v($("#l-ley").checked));
     map.setLayoutProperty("witches", "visibility", v($("#l-witch").checked));
-    for (const id of ["crop", "crop-l"]) map.setLayoutProperty(id, "visibility", v($("#l-crop").checked));
+    for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v($("#l-crop").checked && (st.k === "all" || st.k === "strange")));
   }
   map.on("load", () => {
     /* Hide everything beyond Britain and Ireland: a sea-coloured mask with a hole around the islands. */
@@ -261,8 +270,8 @@
       "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 4, 16, 8, 38, 11, 60], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 9, 1],
       "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(169,216,210,0)", 0.25, "rgba(169,216,210,0.16)", 0.6, "rgba(169,216,210,0.34)", 1, "rgba(233,226,208,0.5)"],
       "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.95, 9, 0.6, 12, 0] } });
-    map.addLayer({ id: "crop", type: "line", source: "crop", paint: { "line-color": "#cfba5c", "line-width": 1.2, "line-dasharray": [1, 2], "line-opacity": 0.8 } });
-    map.addLayer({ id: "crop-l", type: "symbol", source: "crop", minzoom: 6, layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.1 }, paint: { "text-color": "#cfba5c", "text-halo-color": "#0d100f", "text-halo-width": 1.2 } });
+    map.addLayer({ id: "crop", type: "line", source: "crop", maxzoom: 8, paint: { "line-color": "#cfba5c", "line-width": 1.2, "line-dasharray": [1, 2], "line-opacity": 0.8 } });
+    map.addLayer({ id: "crop-l", type: "symbol", source: "crop", minzoom: 6, maxzoom: 8, layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.1 }, paint: { "text-color": "#cfba5c", "text-halo-color": "#0d100f", "text-halo-width": 1.2 } });
     map.addLayer({ id: "witches", type: "circle", source: "witches", layout: { visibility: "none" }, paint: { "circle-color": "#b99bd8", "circle-opacity": 0.6, "circle-stroke-color": "#0d100f", "circle-stroke-width": 0.5, "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["+", 1.2, ["*", 0.6, ["sqrt", ["get", "n"]]]], 10, ["+", 3, ["*", 1.6, ["sqrt", ["get", "n"]]]]] } });
     map.addLayer({ id: "leys", type: "line", source: "leys", filter: ["!=", ["get", "k"], "built"], paint: { "line-color": "#cfba5c", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.2, 10, 2.2], "line-dasharray": [3, 2.5], "line-opacity": 0.85 } });
     map.addLayer({ id: "leys-built", type: "line", source: "leys", filter: ["==", ["get", "k"], "built"], paint: { "line-color": "#e9e2d0", "line-width": 2.4 } });
@@ -279,6 +288,16 @@
     map.addLayer({ id: "anc-l", type: "symbol", source: "anc", minzoom: 10.5, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.8], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#a89c62", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });
     map.addLayer({ id: "pins", type: "circle", source: "pins", minzoom: 5.2, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 5.2, 2, 10, 6], "circle-color": "#14201e", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 1.6 } });
     map.addLayer({ id: "pins-l", type: "symbol", source: "pins", minzoom: 8.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#b9d3cf", "text-halo-color": "#0d100f", "text-halo-width": 1.4 } });
+    map.addSource("crops", { type: "geojson", data: fc([]) }); map.addSource("cropf", { type: "geojson", data: fc([]) });
+    map.addLayer({ id: "crops", type: "circle", source: "crops", minzoom: 7, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, ["+", 1.5, ["*", 0.5, ["sqrt", ["get", "c"]]]], 11, ["+", 4, ["*", 1.4, ["sqrt", ["get", "c"]]]]], "circle-color": "rgba(224,190,84,.12)", "circle-stroke-color": "#e0be54", "circle-stroke-width": 1.3, "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.45, 9, 0.95] } });
+    map.addLayer({ id: "crops-l", type: "symbol", source: "crops", minzoom: 11, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#d3b862", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });
+    map.addLayer({ id: "cropf", type: "circle", source: "cropf", minzoom: 6.2, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6.2, 3.5, 11, 9], "circle-color": "rgba(224,190,84,.35)", "circle-stroke-color": "#f0d27a", "circle-stroke-width": 2 } });
+    map.addLayer({ id: "cropf-l", type: "symbol", source: "cropf", minzoom: 8.6, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 11.5, "text-offset": [0, 1], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#f0d27a", "text-halo-color": "#0d100f", "text-halo-width": 1.5 } });
+    fetch("data/crops.json").then((r) => r.json()).then((d) => {
+      CF = d.f.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], when: x[4], t: x[5], u: x[6] })); CC = d.c.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], field: x[4], d: x[5] }));
+      const pts = (a) => fc(a.map((x) => ({ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: { i: x.i, n: x.n, c: x.d ? x.d.length : 1 } })));
+      map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF));
+    }).catch(() => {});
     map.addLayer({ id: "spot", type: "circle", source: "spot", paint: { "circle-radius": 14, "circle-color": "rgba(233,226,208,.15)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     fetch("data/ancient.json").then((r) => r.json()).then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], w: a[4] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (st.view === "list") renderList(); }).catch(() => {});
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 17], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
@@ -294,26 +313,33 @@
       if (pf.length) { let best = pf[0], bd = 1e9; for (const f of pf) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = f; } } openPlace(best.properties.id); return; }
       const near = (layer) => { const f = map.queryRenderedFeatures(box, { layers: [layer] }); let best = null, bd = 1e9; for (const x of f) { const q = map.project(x.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = x; } } return best; };
       const hf = near("pins"); if (hf) { openHaunt(hf.properties.i); return; }
+      const near2 = (l) => (map.getLayer(l) ? near(l) : null);
+      const ff = near2("cropf"); if (ff) { openCropStory(ff.properties.i); return; }
+      const af0 = near("anc"), cf = near2("crops");
+      if (cf) { const dist = (f) => { const q = map.project(f.geometry.coordinates); return Math.hypot(q.x - e.point.x, q.y - e.point.y); }; if (!af0 || dist(cf) <= dist(af0)) { openCrop(cf.properties.i); return; } }
       const af = near("anc"); if (af) { openAncient(af.properties.i); return; }
       const lf = map.queryRenderedFeatures(e.point, { layers: ["leys-hit"] });
       if (lf.length) { openLey(lf[0].properties.id); return; }
       const wf = map.getLayoutProperty("witches", "visibility") === "visible" ? map.queryRenderedFeatures(box, { layers: ["witches"] }) : [];
       if (wf.length) toast(wf[0].properties.n + " accused of witchcraft, " + (wf[0].properties.pl || "this place"));
+      else if (wide() ? st.view !== "list" && !st.trail : snap !== "peek") closeSheet();
     });
-    for (const id of ["places", "pins", "anc", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
+    for (const id of ["places", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", () => { if (st.view === "list") renderList(); });
     layerVis(); placeFilter(); setSnap(wide() ? "half" : "peek");
-    map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 170, left: 10, right: 10 }, duration: 0 });
+    map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
   });
 
   /* ---------- controls ---------- */
-  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.k = c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); if (snap === "peek") setSnap("half"); }));
+  document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => { st.k = c.dataset.k; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); placeFilter(); if (st.k === "ley" && !$("#l-ley").checked) { $("#l-ley").checked = true; layerVis(); } renderList(); }));
   $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && st.k !== "all") { st.k = "all"; document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all")); placeFilter(); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
   lp.addEventListener("change", layerVis);
+  $("#b-list").addEventListener("click", () => { if (st.trail) openTrail(st.trail); else renderList(); setSnap("half"); });
+  $("#sh-x").addEventListener("click", closeSheet);
   $("#b-locate").addEventListener("click", () => {
     if (!navigator.geolocation) return toast("This browser cannot share your location");
     toast("Finding you");
@@ -321,12 +347,12 @@
       st.me = [pos.coords.longitude, pos.coords.latitude]; st.sort = "near"; $("#b-locate").setAttribute("aria-pressed", "true");
       map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }]));
       const near = P.slice().sort(sorters.near).slice(0, 4), b = new maplibregl.LngLatBounds(); b.extend(st.me); near.forEach((p) => b.extend([p.lon, p.lat]));
-      map.fitBounds(b, { padding: padding(), maxZoom: 11 }); renderList(); if (snap === "peek") setSnap("half");
+      map.fitBounds(b, { padding: padding(), maxZoom: 11 }); renderList();
     }, () => toast("Location not available. Search for a place instead."), { enableHighAccuracy: false, timeout: 10000 });
   });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else if (st.view !== "list") { history.replaceState(null, "", location.pathname); renderList(); } } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
 
   /* ---------- deep links ---------- */
-  function route() { const h = location.hash.slice(1); if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
+  function route() { const h = location.hash.slice(1); if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
 })();

@@ -178,3 +178,14 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .srcs .pl2{display:block;color:var(--ash);font-size:.86rem}
 .reel .glyph{position:absolute;inset:0}
 .find[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+
+.month{margin-top:34px;scroll-margin-top:calc(var(--navh) + 12px)}
+.month h3{font-size:1.9rem;margin:0}
+.month h4{font:400 .86rem/1.3 var(--caps);letter-spacing:.12em;text-transform:lowercase;color:var(--wisp);margin:18px 0 8px}
+.cal{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.cal a{display:block;height:100%;padding:13px 15px;background:var(--bog);border:1px solid var(--moss);border-radius:12px;color:var(--bone);text-decoration:none}
+.cal b{display:block;font:400 1.25rem/1.15 var(--display);margin:2px 0 4px}
+.cal span{display:block;font-size:.97rem;color:#d6cfbd}
+.cal .cd{font-size:.86rem;color:var(--lichen)}
+.cal .today a{border-color:var(--wisp)}
+.tjump a[aria-current]{background:var(--wisp);color:var(--peat)}
