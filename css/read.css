@@ -212,3 +212,9 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .allh:empty{display:none}
 .allh{margin:34px 0 4px}
 #themes[hidden]{display:none}
+
+.month[hidden],.cal li[hidden],.trail[hidden]{display:none}
+#months .month{margin-top:16px}
+.cal .cd{display:flex;justify-content:space-between;gap:10px}
+.cal .cd i{font-style:normal;color:var(--ash)}
+.month .cal{margin-top:12px}

@@ -138,27 +138,22 @@ places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search pla
 <div id="themes">'''+reel('r-seen','The famous ones')+reel('r-dusk','Good at dusk')+reel('r-road','Haunted roads')+reel('r-water','Lakes, rivers and coast')+reel('r-sea','Mermaids and seal people')+reel('r-wells','Holy wells')+reel('r-little','Fairies')+reel('r-beasts','Big cats, dragons and black dogs')+reel('r-sky','Lights in the sky')+reel('r-sleep','Sleeping kings and knights')+reel('r-devil','The Devil')+reel('r-witch','Witches')+'''</div><h3 class="allh" id="allh">Every place</h3><p class="count" id="pcount" aria-live="polite"></p><ul class="cards" id="cards"></ul>
 <div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
 page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/places.js',))
-page('trails.html','trails','Trails',NUM+' ghost-hunting days out: two in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails',NUM+' routes for a day or a weekend. Each one opens on the map with the stops in order, and Directions hands it to your phone.','<div class="tjump" id="tjump"></div><div id="trails"></div><p class="note">Distances are straight lines between stops, so allow more by road. Check opening times before you travel.</p>'),('js/trails.js',))
+page('trails.html','trails','Trails',NUM+' ghost-hunting days out: two in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails',NUM+' routes for a day or a weekend. Each one opens on the map with the stops in order, and Directions hands it to your phone.','<div id="ttop"></div><div class="gbar" id="tbar"><div class="fchips" id="tjump" role="group" aria-label="Trail"></div></div><div id="trails"></div><p class="note">Distances are straight lines between stops, so allow more by road. Check opening times before you travel.</p>'),('js/trails.js',))
 CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
 import json as J,unicodedata,html
 g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}
 slug=lambda n: re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',n.lower())).strip('-')
 MN='January February March April May June July August September October November December'.split()
-KN=[('back','Said to return'),('sun','Sunrises and gatherings'),('was','On this date')]
+KN=dict(back='Said to return',sun='Sunrises and gatherings',was='On this date')
 out=''
 for m,mn in enumerate(MN,1):
-    out+=f'<section class="month" id="{mn.lower()}" data-m="{m}"><h3>{mn}</h3>'
-    for k,kn in KN:
-        E=sorted((e for e in CAL if e[0]==m and e[3]==k),key=lambda e:e[1] or 99)
-        if not E: continue
-        out+=f'<h4>{kn}</h4><ul class="cal">'
-        for _,d,l,_,n,i,t in E:
-            if i.startswith('h:'): assert i[2:] in HN,i; u='h-'+slug(i[2:])
-            else: assert i in PI,i; u='p-'+i
-            out+=f'<li data-d="{d}"><a href="index.html#{u}"><span class="cd">{html.escape(l,False)}</span><b>{html.escape(n,False)}</b><span>{html.escape(t,False)}</span></a></li>'
-        out+='</ul>'
-    out+='</section>'
-jump='<div class="tjump" id="mjump">'+''.join(f'<a href="#{x.lower()}">{x[:3]}</a>' for x in MN)+'</div>'
+    out+=f'<section class="month" id="{mn.lower()}" data-m="{m}"><h3>{mn}</h3><ul class="cal">'
+    for _,d,l,k,n,i,t in sorted((e for e in CAL if e[0]==m),key=lambda e:e[1] or 0):
+        if i.startswith('h:'): assert i[2:] in HN,i; u='h-'+slug(i[2:])
+        else: assert i in PI,i; u='p-'+i
+        out+=f'<li data-d="{d}" data-k="{k}"><a href="index.html#{u}"><span class="cd">{html.escape(l,False)}<i>{KN[k]}</i></span><b>{html.escape(n,False)}</b><span>{html.escape(t,False)}</span></a></li>'
+    out+='</ul></section>'
+jump='<div id="ctop"></div><div class="gbar" id="cbar"><div class="fchips" id="mjump" role="group" aria-label="Month"><button type="button" data-m="0" aria-pressed="false">All year</button>'+''.join(f'<button type="button" data-m="{j}" aria-pressed="false">{x}</button>' for j,x in enumerate(MN,1))+'</div><div class="gsel"><select id="ck" aria-label="Kind of date" style="grid-column:1/-1"><option value="">Every kind of date</option>'+''.join(f'<option value="{k}">{v}</option>' for k,v in KN.items())+'</select></div></div><p class="count" id="ccount" role="status"></p>'
 page('calendar.html','calendar','Calendar','The nights they come back: ghosts, lakes, stones and strange lights through the year in Britain and Ireland.',sec('','Calendar','The nights when something is said to return, and the dates when things happened.',jump+'<div id="months">'+out+'</div>')+more(('index.html','Open the map'),('trails.html','Plan a day out')),('js/calendar.js',))
 print('calendar',len(CAL))
 
