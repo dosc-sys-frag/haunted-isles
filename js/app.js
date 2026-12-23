@@ -127,14 +127,14 @@
   /* the button on the map says what it will open */
   function nameButton() {
     const t = $("#b-list").lastElementChild; if (st.trail) { t.textContent = "Trail"; return; } if (st.q) { t.textContent = "Search results"; return; }
-    if (only("ley")) { t.textContent = "The ley lines"; return; } if (only("road")) { t.textContent = "The old roads"; return; } if (only("witch")) { t.textContent = "The accused"; return; } if (far()) { t.textContent = "All " + things().length + " places"; return; }
+    if (st.on.size === 2 && st.on.has("ley") && st.on.has("road")) { t.textContent = "Lines and roads"; return; } if (only("ley")) { t.textContent = "The ley lines"; return; } if (only("road")) { t.textContent = "The old roads"; return; } if (only("witch")) { t.textContent = "The accused"; return; } if (far()) { t.textContent = "All " + things().length + " places"; return; }
     const a = around(), n = a.here.length + a.cc.length; t.textContent = (n ? n + (n === 1 ? " place" : " places") + (a.name ? " around " : " ") : "Nearest to ") + (a.name || "here");
   }
 
   /* ---------- list view ---------- */
   function renderList() {
     spot(null); st.view = "list"; st.cur = null; nameButton();
-    let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !only("ley") && !only("road") && !only("witch");
+    let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !(st.on.size && [...st.on].every((k) => k === "ley" || k === "road")) && !only("witch");
     /* the header: two ways to look, and a line that says what this is a list of */
     let title, sub, items = [], more = [], cc = [];
     if (sch) {
@@ -145,6 +145,7 @@
       if (tw) { const at = [tw[2], tw[3]], seen = new Set(items.map((o) => o.x)); near = all.filter((o) => !seen.has(o.x)).map((o) => Object.assign(o, { km: kmBetween(at, [o.lon, o.lat]) })).filter((o) => o.km < 25).sort((a, b) => a.km - b.km).slice(0, 25); const nx = new Set(near.map((o) => o.x)); said = said.filter((o) => !nx.has(o.x)); nearName = tw[1]; leys = leys.filter((l) => matchWhole(l.n + " " + l.note + " " + l.m.join(" "))); }
       const n = items.length + near.length + said.length + leys.length + cc.length; title = tw ? tw[1] : n + (n === 1 ? " match" : " matches"); sub = tw ? n + (n === 1 ? " place or line" : " places and lines") + " here, nearby or that mention it" : "for \u201c" + esc(st.q) + "\u201d";
     } else if (only("ley")) { title = leys.length + " lines"; sub = "leys, sun lines and built lines"; }
+    else if (st.on.size === 2 && st.on.has("ley") && st.on.has("road")) { title = leys.length + " lines and roads"; sub = "leys, sun lines, Roman roads, trackways and corpse roads"; }
     else if (only("road")) { title = leys.length + " old roads"; sub = "Roman roads, ancient trackways and corpse roads"; }
     else if (only("witch")) { title = G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people"; sub = "accused of witchcraft in Scotland, 1563 to 1736"; }
     else if (st.where !== "me" && far()) { items = things().sort((a, b) => a.x.n.localeCompare(b.x.n)); title = "Britain and Ireland"; sub = items.length + " places, A to Z. Zoom in to see what\u2019s in one area."; }
