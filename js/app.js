@@ -17,7 +17,7 @@
   /* everything at once, not one after another */
   const J = (u) => Get(u);
   const [G, T, style] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => []), J("https://tiles.openfreemap.org/styles/dark")]);
-  const P = G.places, L = G.leys;
+  G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
@@ -87,7 +87,7 @@
   const sorters = { az: (a, b) => a.n.localeCompare(b.n) };
   /* The row at the top decides WHAT is on the map and in the list: everything, or any mix of kinds. The panel only decides how the map looks. */
   const want = (k) => !st.on.size || st.on.has(k), only = (k) => st.on.size === 1 && st.on.has(k);
-  function setKinds(list) { st.on = new Set(list.length >= 6 ? [] : list); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all" ? !st.on.size : st.on.has(x.dataset.k))); placeFilter(); }
+  function setKinds(list) { st.on = new Set(list.length >= 5 ? [] : list); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all" ? !st.on.size : st.on.has(x.dataset.k))); placeFilter(); }
   function setHeat(v) { st.heat = v; document.body.classList.toggle("heat-on", v); document.querySelector('[name="look"][value="' + (v ? "heat" : "lights") + '"]').checked = true; placeFilter(); }
   const miles = (km) => { const m = km * 0.6214; return m < 0.95 ? "under a mile" : Math.round(m) === 1 ? "1 mile" : Math.round(m) + " miles"; };
   const currentLeys = () => (st.on.has("ley") || (!st.on.size && st.q) ? L.filter((l) => matchQ(l.n + " " + l.who + " " + l.note + " " + l.m.join(" "))) : []);
