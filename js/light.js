@@ -34,7 +34,7 @@ window.Light = function (map, opt) {
     list.forEach((o) => { const h = Math.abs(Math.sin(o.lon * 91.7 + o.lat * 47.3) * 43758.5) % 1, h2 = (h * 97.13) % 1, h3 = (h * 641.7) % 1; pts.push({ sort, k: k || o.k, id: o.id, x: mx(o.lon), y: my(o.lat), n: o.w || 1, h, h2, h3, v: (h * 5) | 0, born: calm ? 0 : 300 + (58.5 - o.lat) * 90 + h2 * 1500, f: 0 }); });
     pts.forEach((p) => { let n = 0; for (const q of pts) if (q !== p && Math.abs(q.x - p.x) < 0.0009 && Math.abs(q.y - p.y) < 0.0009) n += q.sort === "witch" ? (p.sort === "witch" ? 0.5 : 0) : p.sort === "witch" ? 0 : q.sort === "crop" ? 0.35 : 1; p.c = n; }); pts.sort((a, b) => (a.sort === "place") - (b.sort === "place")); kick();
   }
-  function lines(L) { leys = L.map((l) => ({ id: l.id, k: l.k, p: l.ll.map((q) => [mx(q[0]), my(q[1])]), h: R() })); }
+  function lines(L) { leys = L.map((l) => ({ id: l.id, k: l.k, bend: l.id === "apollo" || !!l.bend, road: l.k === "road" || l.k === "path", p: l.ll.map((q) => [mx(q[0]), my(q[1])]), h: R() })); }
   /* the mist: big slow clouds that belong to the map, thickest where the hauntings are */
   const FOG = [[-1.6, 52.2, 3.3, 0], [0.7, 51.3, 2.6, 0], [-3.9, 50.8, 2.8, 0], [-3.6, 52.4, 2.8, 0], [-1.6, 54.3, 3, 0], [-3.4, 56, 3.1, 0], [-4.6, 57.6, 3.4, 0], [-7.2, 54.2, 3.1, 0], [-8.4, 52.4, 3.3, 0], [-6.4, 53.1, 2.4, 0], [-2.8, 59.2, 2.4, 0],
     [-5, 53.6, 4.4, 1], [2.6, 54.6, 5.4, 1], [-10.5, 55.6, 5.6, 1], [-6.5, 50, 5, 1], [-0.4, 58, 5, 1], [-11.5, 51.6, 4.6, 1]].map((f, i) => ({ x: mx(f[0]), y: my(f[1]), r: f[2] / 360 * 1.5, s: f[3], i }));
@@ -55,8 +55,8 @@ window.Light = function (map, opt) {
       const a = (f.s ? 0.55 : 1) * (0.78 + Math.sin(sec / 7 + f.i * 2.3) * 0.2) * rise * clamp(1 - Math.max(0, z - 6) * 0.2, 0.18, 1), S2 = f.s ? SEA : MIST; turn(S2[f.i % 3], x, y, r, a, sec / 70 * (f.i % 2 ? 1 : -1) + f.i); turn(S2[(f.i + 1) % 3], x + r * 0.18, y - r * 0.08, r * 0.8, a * 0.7, -sec / 55 + f.i * 2); }
 
     /* ley lines: a thread of light that is brighter in some places than others, and the bright places move */
-    if (see.ley) for (const l of leys) { const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.k === "built" ? "bone" : "stones";
-      for (let i = 1; i < l.p.length; i++) { if (l.id !== "apollo" && i > 1) break; const a = l.p[i - 1], b = l.id === "apollo" ? l.p[i] : l.p[l.p.length - 1], x0 = a[0] * ws + ox, y0 = a[1] * ws + oy, x1 = b[0] * ws + ox, y1 = b[1] * ws + oy; if (Math.max(x0, x1) < -40 || Math.min(x0, x1) > W + 40 || Math.max(y0, y1) < -40 || Math.min(y0, y1) > H + 40) continue;
+    if (see.ley || see.road) for (const l of leys) { if (l.road ? !see.road : !see.ley) continue; const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.road ? "witch" : l.k === "built" ? "bone" : "stones";
+      for (let i = 1; i < l.p.length; i++) { if (!l.bend && i > 1) break; const a = l.p[i - 1], b = l.bend ? l.p[i] : l.p[l.p.length - 1], x0 = a[0] * ws + ox, y0 = a[1] * ws + oy, x1 = b[0] * ws + ox, y1 = b[1] * ws + oy; if (Math.max(x0, x1) < -40 || Math.min(x0, x1) > W + 40 || Math.max(y0, y1) < -40 || Math.min(y0, y1) > H + 40) continue;
         const far = see.leyOnly ? 1.3 : 0.62 + 0.38 * clamp((z - 5.2) / 2.2, 0, 1), long = l.id === "apollo" && !on ? 0.55 : 1, lit = on ? 1 : far * long;
         const g = c.createLinearGradient(x0, y0, x1, y1); for (let q = 0; q <= 14; q++) { const u = q / 14, e = Math.sin(u * Math.PI), s = 0.5 + 0.5 * Math.sin(u * 13 - sec * 0.55 + l.h * 40) * Math.sin(u * 5 + sec * 0.23 + l.h * 9); g.addColorStop(u, rgba(k, (0.03 + 0.62 * s * s) * (0.12 + 0.88 * e))); }
         c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.75) * rise * dim * lit; c.lineWidth = on ? 1.6 : 0.8; c.stroke(); } }
@@ -92,7 +92,7 @@ window.Light = function (map, opt) {
     const vis = (f) => pts.filter((p) => !p.off && p.f > 0.9 && t > p.born + 1200 && f(p));
     if (t > nextWisp) { nextWisp = t + 500 + R() * 1100; const v = vis((p) => p.k === "haunt" && p.sort !== "crop"); if (v.length > 3 && wisps.length < 6) { const a = v[(R() * v.length) | 0], o = v.filter((p) => { const d = Math.hypot(p.sx - a.sx, p.sy - a.sy); return d > 28 && d < 170; }); if (o.length) { const b = o[(R() * o.length) | 0]; wisps.push({ a, b, t, d: 1700 + R() * 1700, c: (R() - 0.5) * 0.6, h: R() }); a.hit = t; } } }
     if (t > nextPing) { nextPing = t + 1500 + R() * 2300; const v = vis((p) => p.sort === "place"); if (v.length) { const p = v[(R() * v.length) | 0]; p.hit = t; rings.push({ p, t, big: true }); } }
-    if (see.ley && t > nextRun) { nextRun = t + 1500 + R() * 2400; const v = leys.filter((l) => l.k !== "built" && l.id !== "apollo" && Math.hypot((l.p[0][0] - l.p[l.p.length - 1][0]) * ws, (l.p[0][1] - l.p[l.p.length - 1][1]) * ws) > 30); if (v.length) { const l = v[(R() * v.length) | 0]; runs.push({ l, t, d: 2600 + R() * 2600, back: R() < 0.5 }); } }
+    if (see.ley && t > nextRun) { nextRun = t + 1500 + R() * 2400; const v = leys.filter((l) => l.k !== "built" && !l.bend && Math.hypot((l.p[0][0] - l.p[l.p.length - 1][0]) * ws, (l.p[0][1] - l.p[l.p.length - 1][1]) * ws) > 30); if (v.length) { const l = v[(R() * v.length) | 0]; runs.push({ l, t, d: 2600 + R() * 2600, back: R() < 0.5 }); } }
   }
 
   /* While the map is moving, the light is drawn in the same frame as the map so that nothing slides. At rest it runs by itself, and the map underneath doesn't have to redraw. */

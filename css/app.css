@@ -172,3 +172,5 @@ figure.filecard img{height:auto;max-height:260px}
 .cv-go svg{width:22px;height:22px;fill:none;stroke:var(--bone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @keyframes cvbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
 @media (prefers-reduced-motion:reduce){.cv-go{animation:none}}
+
+.row .ph.ley.road{border-style:solid;border-color:var(--heather);color:var(--heather)}

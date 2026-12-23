@@ -6,7 +6,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const KIND = { haunt: ["Haunting", "#a9d8d2"], stones: ["Stones", "#cfba5c"], strange: ["Strange place", "#d48f66"] };
   const ANC = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
-  const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment", sky: "Sun line", path: "Corpse road" };
+  const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment", sky: "Sun line", path: "Corpse road", road: "Old road" };
 
 
 
@@ -87,10 +87,11 @@
   const sorters = { az: (a, b) => a.n.localeCompare(b.n) };
   /* The row at the top decides WHAT is on the map and in the list: everything, or any mix of kinds. The panel only decides how the map looks. */
   const want = (k) => !st.on.size || st.on.has(k), only = (k) => st.on.size === 1 && st.on.has(k);
-  function setKinds(list) { st.on = new Set(list.length >= 5 ? [] : list); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all" ? !st.on.size : st.on.has(x.dataset.k))); placeFilter(); }
+  function setKinds(list) { st.on = new Set(list.length >= 6 ? [] : list); document.querySelectorAll("#kinds .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === "all" ? !st.on.size : st.on.has(x.dataset.k))); placeFilter(); }
   function setHeat(v) { st.heat = v; document.body.classList.toggle("heat-on", v); document.querySelector('[name="look"][value="' + (v ? "heat" : "lights") + '"]').checked = true; placeFilter(); }
   const miles = (km) => { const m = km * 0.6214; return m < 0.95 ? "under a mile" : Math.round(m) === 1 ? "1 mile" : Math.round(m) + " miles"; };
-  const currentLeys = () => (st.on.has("ley") || (!st.on.size && st.q) ? L.filter((l) => matchQ(l.n + " " + l.who + " " + l.note + " " + l.m.join(" "))) : []);
+  const isRoad = (l) => l.k === "road" || l.k === "path";
+  const currentLeys = () => (st.on.has("ley") || st.on.has("road") || (!st.on.size && st.q) ? L.filter((l) => (!st.on.size || st.on.has(isRoad(l) ? "road" : "ley")) && matchQ(l.n + " " + l.who + " " + l.note + " " + l.m.join(" "))) : []);
 
   /* ---------- where the list is about ----------
      "map": whatever the map is showing, measured from the nearest town to the middle of it. "me": wherever the person is.
@@ -118,20 +119,21 @@
   /* the button on the map says what it will open */
   function nameButton() {
     const t = $("#b-list").lastElementChild; if (st.trail) { t.textContent = "Trail"; return; } if (st.q) { t.textContent = "Search results"; return; }
-    if (only("ley")) { t.textContent = "The ley lines"; return; } if (only("witch")) { t.textContent = "The accused"; return; } if (far()) { t.textContent = "All " + things().length + " places"; return; }
+    if (only("ley")) { t.textContent = "The ley lines"; return; } if (only("road")) { t.textContent = "The old roads"; return; } if (only("witch")) { t.textContent = "The accused"; return; } if (far()) { t.textContent = "All " + things().length + " places"; return; }
     const a = around(), n = a.here.length + a.cc.length; t.textContent = (n ? n + (n === 1 ? " place" : " places") + (a.name ? " around " : " ") : "Nearest to ") + (a.name || "here");
   }
 
   /* ---------- list view ---------- */
   function renderList() {
     spot(null); st.view = "list"; st.cur = null; nameButton();
-    const leys = currentLeys(), sch = !!st.q, plain = !sch && !only("ley") && !only("witch");
+    const leys = currentLeys(), sch = !!st.q, plain = !sch && !only("ley") && !only("road") && !only("witch");
     /* the header: two ways to look, and a line that says what this is a list of */
     let title, sub, items = [], more = [], cc = [];
     if (sch) {
       const ok = { p: (x) => x.n + " " + x.pl + " " + x.nat + " " + x.tag + " " + x.story, h: (x) => x.n + " " + x.t + " " + x.d, a: (x) => x.n + " " + x.s, f: (x) => x.n + " " + x.cty + " crop circle" };
       items = things().filter((o) => matchQ(ok[o.t](o.x))); cc = CC.filter((c) => matchQ(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x })); const n = items.length + leys.length + cc.length; title = n + (n === 1 ? " match" : " matches"); sub = "for \u201c" + esc(st.q) + "\u201d";
-    } else if (only("ley")) { title = leys.length + " lines"; sub = "leys, sun lines, corpse roads and built lines"; }
+    } else if (only("ley")) { title = leys.length + " lines"; sub = "leys, sun lines and built lines"; }
+    else if (only("road")) { title = leys.length + " old roads"; sub = "Roman roads, ancient trackways and corpse roads"; }
     else if (only("witch")) { title = G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people"; sub = "accused of witchcraft in Scotland, 1563 to 1736"; }
     else if (st.where !== "me" && far()) { items = things().sort((a, b) => a.x.n.localeCompare(b.x.n)); title = "Britain and Ireland"; sub = items.length + " places, A to Z. Zoom in to see what\u2019s in one area."; }
     else { const a = around(); items = a.here; more = a.more; cc = a.cc; const n = items.length; title = a.me ? "Near you" : "Around " + (a.name || "here"); sub = a.me ? "The " + n + " closest, nearest first." : (n ? n + (n === 1 ? " place" : " places") + " on this bit of the map." : "Nothing on this bit of the map.") + " Move it to look somewhere else."; }
@@ -149,7 +151,7 @@
     const put = (h, list, cap) => { if (!list.length) return; if (h) body.appendChild(el("h3", "more", h)); const ul = el("ul", "rows"); list.slice(0, cap).forEach((o) => ul.appendChild(row(o))); body.appendChild(ul); if (list.length > cap) body.appendChild(el("p", "empty", (list.length - cap) + " more. Zoom in to see them.")); };
     if (only("witch")) body.appendChild(el("p", "empty", "Each violet light is a place where people were accused, and the brighter ones had more. Tap one to see how many."));
     put("", items, 400);
-    if (leys.length) { const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
+    if (leys.length) { const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley' + (isRoad(l) ? " road" : "") + '">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
     put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8);
     if (sch && !items.length && !leys.length && !cc.length) body.appendChild(el("p", "empty", "Nothing matches. Try another word."));
     body.scrollTop = 0; highlight(null, null);
@@ -235,14 +237,14 @@
     const fit = l.res && l.res.length ? "<p>The places sit within " + (Math.max(...l.res) < 1 ? Math.round(Math.max(...l.res) * 1000) + " metres" : Math.max(...l.res).toFixed(1) + " km") + " of a dead straight line.</p>" : "";
     let h = '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>";
     h += '<div class="acts"><button type="button" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
-    h += "<h3>" + (l.k === "sky" || l.k === "path" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>" + fit;
-    h += l.k === "built" ? "<p>Archaeologists agree that this one was laid out on purpose.</p>" : l.k === "sky" ? "<p>The line on the map shows the direction, drawn for four kilometres unless it ends at a named place.</p>" : l.k === "path" ? "" : '<p><a href="patterns.html#leys">More about ley lines</a></p>';
+    h += "<h3>" + (l.k === "sky" || l.k === "path" || l.k === "road" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>" + fit;
+    h += l.k === "built" ? "<p>Archaeologists agree that this one was laid out on purpose.</p>" : l.k === "sky" ? "<p>The line on the map shows the direction, drawn for four kilometres unless it ends at a named place.</p>" : l.k === "path" || l.k === "road" ? "" : '<p><a href="patterns.html#leys">More about ley lines</a></p>';
     h += '<h3>Source</h3><ul class="links"><li><a href="' + esc(l.src[1]) + '" rel="noopener">' + esc(l.src[0]) + "</a></li></ul>";
     const c = el("div", null, h); w.appendChild(c);
     c.querySelector('[data-a="zoom"]').addEventListener("click", () => fitLey(l)); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap === "peek") setSnap("half");
-    if (!want("ley")) setKinds([...st.on, "ley"]); if (st.heat) setHeat(false);
+    { const kk = isRoad(l) ? "road" : "ley"; if (!want(kk)) setKinds([...st.on, kk]); } if (st.heat) setHeat(false);
     highlight(null, id); fitLey(l);
   }
   function openTrail(id) {
@@ -299,7 +301,8 @@
     map.setLayoutProperty("haunts", "visibility", v(false)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
     for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v(want("haunt")));
     for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("stones")));
-    for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("ley")));
+    for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && (want("ley") || want("road"))));
+    if (map.getLayer("leys-hit")) map.setFilter("leys-hit", want("ley") && want("road") ? null : want("road") ? ["in", ["get", "k"], ["literal", ["road", "path"]]] : ["!", ["in", ["get", "k"], ["literal", ["road", "path"]]]]);
     map.setLayoutProperty("witches", "visibility", v(!st.heat && want("witch")));
     for (const id of ["crop", "crop-l", "crops", "crops-l", "cropf", "cropf-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("crop")));
   }
@@ -372,7 +375,7 @@
     map.setPaintProperty("trail-no", "text-color", "#fff6e2"); map.setPaintProperty("trail-no", "text-halo-color", "#a02648"); map.setPaintProperty("trail-no", "text-halo-width", 2);
     map.setPaintProperty("trail-line", "line-blur", 0.5); map.setPaintProperty("trail-line", "line-width", 4.6);
     const up = () => !st.heat || map.getZoom() > 8.4;
-    lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), leyOnly: only("ley"), glow: !st.heat && st.look.mist, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
+    lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), leyOnly: only("ley") || only("road"), glow: !st.heat && st.look.mist, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     if (location.hash.length > 3) lights.ready();
     lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
