@@ -68,10 +68,10 @@ def write():
 </body>
 </html>
 ''')
-    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Stories', 'An American officer in a Suffolk forest, a tune from the fairies and a wolf on the stairs, with the original recordings and film.') + f'''<body class="st page" data-page="stories">
+    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Stories', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.') + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <main>
-<header class="hub-top"><h1>Stories</h1><p>At two o'clock one morning, in a house in Southampton, a woman woke up very cold and saw something going out of her bedroom. It was a wolf, more or less, except that it was also a man. She ought to have stayed where she was. She got up and followed it.</p><p>Off the end of Kerry there were three men in a very small boat, and the sea underneath them was singing.</p><p>And in a forest in Suffolk, a few nights after Christmas, a colonel with a tape recorder was walking towards a light, and the light kept walking away.</p></header>
+<header class="hub-top"><h1>Stories</h1><p>You've caught us in the middle of one. Come and sit down. There's room on this side, out of the smoke, and the fire will last until morning if we keep feeding it.</p><p>Don't mind the eyes, out past the light. They're here most nights, and they don't usually come any closer.</p><p>Now, where were we?</p></header>
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
 <p class="hub-end">A new one goes up each month.</p>
 </main>
