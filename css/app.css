@@ -174,3 +174,5 @@ figure.filecard img{height:auto;max-height:260px}
 @media (prefers-reduced-motion:reduce){.cv-go{animation:none}}
 
 .row .ph.ley.road{border-style:solid;border-color:var(--heather);color:var(--heather)}
+
+.lk{background:none;border:0;padding:6px 0;margin:-6px 0;font:inherit;color:var(--wisp);text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}

@@ -7,6 +7,11 @@
   const KIND = { haunt: ["Haunting", "#a9d8d2"], stones: ["Stones", "#cfba5c"], strange: ["Strange place", "#d48f66"] };
   const ANC = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
   const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment", sky: "Sun line", path: "Corpse road", road: "Old road" };
+  const WHAT = {
+    ley: "In the 1920s Alfred Watkins noticed that old places, such as mounds, stones, churches and castles, often seemed to stand in straight lines. He called the lines leys and thought they were the tracks of prehistoric travellers. Others have since said that they carry some kind of energy. Archaeologists don't accept either idea.",
+    sky: "Some tombs and stone circles face the place where the sun rises or sets on a particular day, usually midsummer or midwinter. The line shows which way this one faces.",
+    built: "People laid this one out on purpose, in earth or stone, and archaeologists agree about that.",
+    long: "A ley that runs a very long way, sometimes for hundreds of miles. Most were drawn from the 1960s onwards by people looking for a pattern across the whole country." };
 
 
 
@@ -247,13 +252,17 @@
     head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + miles(l.km) + "</small></span>";
     const w = el("div", "detail");
     w.appendChild(detailTop(() => openLey(L[(i - 1 + L.length) % L.length].id), () => openLey(L[(i + 1) % L.length].id)));
-    const fit = l.res && l.res.length ? "<p>The places sit within " + (Math.max(...l.res) < 1 ? Math.round(Math.max(...l.res) * 1000) + " metres" : Math.max(...l.res).toFixed(1) + " km") + " of a dead straight line.</p>" : "";
+    /* a place on the line that is also on the map can be opened: it has to be close by and share its name */
+    const spotOf = (n, q) => { if (!q || /^West /.test(n)) return null; const w = plainText(n).split(/[^a-z0-9]+/).filter((x) => x.length > 3 && !/^(church|castle|hill|stone|stones|standing|circle|camp|barrow|with|near|abbey|priory|village|down|north|south|east|west|long|london|bridge|york|leicester|gloucester|cathedral)$/.test(x)); let best = null, bd = 1.2; const see = (x, go) => { const d = kmBetween(q, [x.lon, x.lat]); if (d < bd && w.some((k) => plainText(x.n).split(/[^a-z0-9]+/).includes(k))) { bd = d; best = go; } }; P.forEach((x) => see(x, () => openPlace(x.id))); A.forEach((x) => see(x, () => openAncient(x.i))); H.forEach((x) => see(x, () => openHaunt(x.i))); return best; };
+    const stops = l.m.map((n, i) => (l.m.length === l.ll.length ? spotOf(n, l.ll[i]) : null));
     let h = '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>";
     h += '<div class="acts"><button type="button" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
-    h += "<h3>" + (l.k === "sky" || l.k === "path" || l.k === "road" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>" + fit;
-    h += l.k === "built" ? "<p>Archaeologists agree that this one was laid out on purpose.</p>" : l.k === "sky" ? "<p>The line on the map shows the direction, drawn for four kilometres unless it ends at a named place.</p>" : l.k === "path" || l.k === "road" ? "" : '<p><a href="patterns.html#leys">More about ley lines</a></p>';
+    if (WHAT[l.k]) h += "<h3>What this is</h3><p>" + WHAT[l.k] + "</p>";
+    h += "<h3>" + (l.k === "sky" || l.k === "path" || l.k === "road" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m, i) => "<li>" + (stops[i] ? '<button type="button" class="lk" data-stop="' + i + '">' + esc(m) + "</button>" : esc(m)) + "</li>").join("") + "</ol>";
+    if (l.k !== "road" && l.k !== "path") h += '<p><a href="patterns.html#leys">More about ley lines</a></p>';
     h += '<h3>Source</h3><ul class="links"><li><a href="' + esc(l.src[1]) + '" rel="noopener">' + esc(l.src[0]) + "</a></li></ul>";
     const c = el("div", null, h); w.appendChild(c);
+    c.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => stops[+b.dataset.stop]()));
     c.querySelector('[data-a="zoom"]').addEventListener("click", () => { if (!wide()) setSnap("slim"); fitLey(l); }); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap !== "half") setSnap("half");
