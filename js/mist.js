@@ -27,7 +27,7 @@ void main(){
   float g=fog(px*2.3+bend*1.6,-slow*1.7+vec2(-71.,190.)),tear=smoothstep(.42,.66,g);
   float r=1.-abs((g-.5)*2.+(f-.5)*.9)*5.;float wisp=pow(clamp(r,0.,1.),1.7)*bank*(.25+.75*a);
   float v=bank*(.24+.40*a)*(.62+.6*tear)+wisp*(.16+.24*a);
-  v*=fade*calmth*mix(1.5,1.,near*3.>1.?1.:near*3.);vec3 c=mix(vec3(.17,.40,.43),vec3(.66,.88,.84),clamp(wisp*.75+a*.28+bank*.12,0.,1.));
+  v*=fade*calmth*mix(1.5,1.,near*3.>1.?1.:near*3.);v=.40*(1.-exp(-v/.40));vec3 c=mix(vec3(.17,.40,.43),vec3(.66,.88,.84),clamp(wisp*.55+a*.10+bank*.08,0.,.62));
   gl_FragColor=vec4(c*v,v*.6);}`;
   const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
   let P; try { P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw 0; } catch (e) { console.warn("mist", e); return null; }
