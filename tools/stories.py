@@ -71,7 +71,7 @@ def write():
     open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Stories', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.') + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <main>
-<header class="hub-top"><h1>Stories</h1><p>You've caught us in the middle of one. Come and sit down. There's room on this side, out of the smoke, and the fire will last until morning if we keep feeding it.</p><p>Don't mind the eyes, out past the light. They're here most nights, and they don't usually come any closer.</p><p>Now, where were we?</p></header>
+<header class="hub-top"><h1>Stories</h1><p>Come and sit down. There's room on this side, out of the smoke, and the fire will last until morning if we keep feeding it.</p><p>Don't mind the eyes, out past the light. They're here most nights, and they don't usually come any closer.</p><p>Now, where were we?</p></header>
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
 <p class="hub-end">A new one goes up each month.</p>
 </main>

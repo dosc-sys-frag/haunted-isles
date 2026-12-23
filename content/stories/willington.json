@@ -7,7 +7,7 @@
  "title": "The night at Willington Mill",
  "where": "Willington, near Newcastle",
  "when": "July 1840",
- "tag": "Two men sat up all night in a haunted house, and only one of them stayed awake.",
+ "tag": "A doctor who didn't believe in ghosts asked to spend the night in a haunted house, and the owner told him he was welcome to try.",
  "inside": [
   "Dr Drury's own letter",
   "The diary kept by the owner",
@@ -23,12 +23,12 @@
  },
  "go": "The house is gone. Part of the mill still stands on Willington Gut, inside a rope works, and it can be seen from the footpath on the other side of the water.",
  "door": {
-  "zoom": 0.55,
+  "zoom": 0.6,
   "candle": 1,
-  "men": 0,
+  "men": 1,
   "door": 1,
   "woman": 1,
-  "come": 0.05
+  "come": 0.03
  },
  "door_t": 9,
  "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80",
