@@ -39,7 +39,7 @@ def write():
             ck = f"<span class=\"clock{' long' if len(b['clock']) > 6 else ''}\">{b['clock']}</span>" if b.get('clock') else ''
             beats += f"<section class=\"beat{' wide' if b.get('wide') else ''}\" id=\"{b['id']}\"{' hidden' if tap else ''}><div class=\"say\">{ck}{''.join(block(x) for x in b['b'])}</div></section>\n"
         after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div><h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a>
-<h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul>
+<div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul></div>
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag'])) + f'''<body class="st {'tap' if tap else 'scroll'}">

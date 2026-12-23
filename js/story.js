@@ -13,8 +13,10 @@
     const samples = {}, BATTLE = {
       drums: { gain: 0.6, wet: 0.8, open: 9 },
       trumpets: { gain: 0.42, wet: 1.0, open: 8 },
-      muskets: { src: "audio/eh_musket.mp3", gain: 0.6, wet: 0.7, open: 14, every: [1.6, 5], rate: [0.82, 1.15], volley: 1, cuts: [[0.3, 0.9], [1.35, 1.1], [2.65, 2.0]] },
-      cannon: { src: "audio/eh_cannon.mp3", gain: 0.65, wet: 0.9, open: 10, every: [5, 13], rate: [0.6, 0.85], cuts: [[0, 1.75]] },
+      muskets: { src: "audio/eh_musket.mp3", gain: 0.6, wet: 0, open: 14, cuts: [[0.3, 0.5], [0.75, 0.45], [1.35, 0.6], [1.9, 0.55], [2.65, 0.6], [3.2, 0.7], [3.25, 1.4], [0.3, 0.9]],
+        tracks: [{ from: 0, lp: 700, gain: 0.3, wet: 1.6, rate: [0.66, 0.9], gap: 2.6, volley: 0.6, many: 8 }, { from: 0, lp: 1100, gain: 0.22, wet: 1.4, rate: [0.8, 1.0], gap: 4.3, volley: 0.35, many: 5 }, { from: 0.3, lp: 2600, gain: 0.6, wet: 0.7, rate: [0.85, 1.12], gap: 3.7, volley: 0.4, many: 5 }, { from: 0.62, lp: 9000, gain: 1.0, wet: 0.25, rate: [0.95, 1.2], gap: 8.5, volley: 0.2, many: 3 }] },
+      cannon: { src: "audio/eh_cannon.mp3", gain: 0.65, wet: 0, open: 10, cuts: [[0, 1.75]],
+        tracks: [{ from: 0, lp: 380, gain: 0.5, wet: 1.6, rate: [0.48, 0.66], gap: 7, volley: 0.25, many: 3 }, { from: 0.35, lp: 1200, gain: 0.75, wet: 0.9, rate: [0.62, 0.8], gap: 13, volley: 0.12, many: 2 }, { from: 0.65, lp: 6000, gain: 1.0, wet: 0.4, rate: [0.8, 0.95], gap: 24, volley: 0, many: 1 }] },
       horses: { src: "audio/eh_horse.mp3", gain: 0.42, wet: 0.9, open: 12, every: [6, 15], rate: [0.88, 1.1], cuts: [[0, 1.95], [3.9, 4.7]] },
       cries: { src: "audio/eh_battle.mp3", gain: 0.48, wet: 1.0, open: 9 },
     };
@@ -23,7 +25,7 @@
       const set = (v) => g.gain.setTargetAtTime(v * v * 1.6, ac.currentTime, 0.15); let stop = () => {};
       /* ---------- the battle over Edge Hill: recordings and two made sounds, each a long way off until it is turned up ---------- */
       if (BATTLE[n]) {
-        const c = BATTLE[n], lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.Q.value = 0.3; lp.connect(g); send.gain.value = c.wet; let alive = true, lvl = 0, buf = null, timer = 0;
+        const c = BATTLE[n], lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.Q.value = 0.3; lp.connect(g); send.gain.value = c.wet; let alive = true, lvl = 0, buf = null, timer = 0; const timers = [];
         const level = (v) => { lvl = v; set(v * c.gain); lp.frequency.setTargetAtTime(500 * Math.pow(c.open, clamp(v, 0, 1)), ac.currentTime, 0.8); };
         const env = (t0, dur, peak, a, r) => { const e = ac.createGain(); e.gain.setValueAtTime(0, t0); e.gain.linearRampToValueAtTime(peak, t0 + a); e.gain.setValueAtTime(peak, Math.max(t0 + a, t0 + dur - r)); e.gain.linearRampToValueAtTime(0, t0 + dur); return e; };
         const pan = (x) => { if (!ac.createStereoPanner) return lp; const p = ac.createStereoPanner(); p.pan.value = x; p.connect(lp); return p; };
@@ -43,9 +45,16 @@
             if (!alive) return; if (lvl > 0.02) { const f0 = 146.8, notes = [[3, 0.28], [4, 0.28], [3, 0.2], [4, 0.2], [5, 0.7], [4, 0.9]].slice(0, 3 + (rand() * 4 | 0)), x = pan(rand() * 1.4 - 0.7); let t = ac.currentTime + 0.1;
               notes.forEach(([h, d]) => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f0 * h * 0.985, t); o.frequency.linearRampToValueAtTime(f0 * h, t + 0.05); const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(2100, t + 0.06); f.frequency.linearRampToValueAtTime(1200, t + d); const e = env(t, d, 0.22, 0.03, 0.08); o.connect(f); f.connect(e); e.connect(x); o.start(t); o.stop(t + d + 0.05); t += d + 0.03; }); }
             again(call, 9, 20); }
-          : function shot() { if (!alive) return; if (lvl > 0.02) { const k = c.cuts[rand() * c.cuts.length | 0]; slice(k[0], k[1], c.rate[0] + rand() * (c.rate[1] - c.rate[0]), 0.55 + rand() * 0.45, rand() * 1.6 - 0.8, 0.012, 0.3); if (c.volley && rand() < 0.3 + lvl * 0.4) setTimeout(() => { if (alive && lvl > 0.02) { const k2 = c.cuts[rand() * c.cuts.length | 0]; slice(k2[0], k2[1], 0.85 + rand() * 0.3, 0.4 + rand() * 0.4, rand() * 1.6 - 0.8, 0.012, 0.3); } }, 180 + rand() * 500); } again(shot, c.every[0], c.every[1]); };
+          : !c.tracks ? function shot() { if (!alive) return; if (lvl > 0.02) { const k = c.cuts[rand() * c.cuts.length | 0]; slice(k[0], k[1], c.rate[0] + rand() * (c.rate[1] - c.rate[0]), 0.55 + rand() * 0.45, rand() * 1.6 - 0.8, 0.012, 0.3); } again(shot, c.every[0], c.every[1]); }
+          : function tracks() {
+            /* several lines of fire at once, each on its own clock: far ones dull and many, near ones sharp and few */
+            c.tracks.forEach((k) => { const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = k.lp; const dry = ac.createGain(); dry.gain.value = k.gain; const wet = ac.createGain(); wet.gain.value = k.gain * k.wet; f.connect(dry); dry.connect(g); f.connect(wet); wet.connect(bus.send);
+              const one = (when, big) => { const t0 = ac.currentTime + 0.03 + when, cut = c.cuts[rand() * c.cuts.length | 0], rate = k.rate[0] + rand() * (k.rate[1] - k.rate[0]), dur = cut[1] / rate, s2 = ac.createBufferSource(); s2.buffer = buf; s2.playbackRate.value = rate; const e = env(t0, dur, (0.35 + rand() * 0.65) * big, 0.008, Math.min(0.3, dur * 0.5)); s2.connect(e); if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = rand() * 1.8 - 0.9; e.connect(p); p.connect(f); } else e.connect(f); s2.start(t0, cut[0], cut[1]); };
+              const next = () => { if (!alive) return; if (lvl >= k.from) { if (rand() < k.volley) { const n = 2 + (rand() * k.many | 0), spread = 0.25 + rand() * 1.3; for (let q = 0; q < n; q++) one(Math.pow(rand(), 1.6) * spread, 0.6 + rand() * 0.4); } else one(0, 1); }
+                const lull = rand() < 0.14 ? 2.5 + rand() * 3 : 1; timers.push(setTimeout(next, -Math.log(1 - rand() * 0.98) * k.gap * lull * 1000 / (0.4 + lvl * 1.3) + 120)); };
+              timers.push(setTimeout(next, rand() * k.gap * 1000)); }); };
         const noise = c.src ? null : SACore.noise(ac, "white", 2); if (!c.src) go();
-        return { set: level, stop: () => { alive = false; clearTimeout(timer); } };
+        return { set: level, stop: () => { alive = false; clearTimeout(timer); timers.forEach(clearTimeout); } };
       }
       if (n === "hearth") { const f = FireSound(ac, g); send.gain.value = 0.05; stop = () => f.stop(); return { set, stop, pop: f.pop }; }
       if (n === "whale") {
@@ -141,7 +150,7 @@
   if (!tap) addEventListener("scroll", () => { place(); if (calm) { dirty = true; kick(); } }, { passive: true });
 
   /* ---------- beginning ---------- */
-  function begin() { if (begun) return; begun = true; play(); document.body.classList.add("begun"); if (tap) go(0); else { place(); els[0].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); } }
+  function begin() { if (begun) return; begun = true; play(); document.body.classList.add("begun"); if (tap) go(0); else { place(); els[0].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: els[0].offsetHeight > innerHeight * 0.85 ? "start" : "center" }); } }
   $("#go").addEventListener("click", begin);
   if (!tap) { addEventListener("scroll", () => { if (!begun && scrollY > innerHeight * 0.6) { begun = true; document.body.classList.add("begun"); } }, { passive: true }); }
 
