@@ -78,10 +78,10 @@
    "url": "https://www.invisibleworks.co.uk/black-dog-tales-bungay/"
   },
   {
-   "what": "The town and the festival",
-   "who": "Bungay town website",
+   "what": "The marks on the door at Blythburgh",
+   "who": "Atlas Obscura, <i>The Devil's Fingerprints</i>",
    "lic": "Read there",
-   "url": "https://bungay-suffolk.co.uk/?p=146"
+   "url": "https://atlasobscura.com/places/the-devils-fingerprints"
   },
   {
    "what": "The storm and the dog under it",
@@ -103,45 +103,13 @@
     "whispers": 0.1
    },
    "bed": 0.9,
-   "ask": "Was anybody hurt?",
    "b": [
     {
      "t": "p",
-     "x": "On the morning of Sunday the fourth of August 1577 the people of Bungay were in St Mary's church, where they were supposed to be. Some time after nine o'clock it began to rain. Then it was a good deal more than rain. There was thunder directly overhead, and lightning, and it grew so dark indoors that nobody could see the person next to them except when it flashed."
-    },
-    {
-     "t": "p",
-     "x": "The clerk was up cleaning out the gutter. A clap of thunder knocked him flat, and he got to his feet again with nothing the matter with him."
-    }
-   ]
-  },
-  {
-   "id": "dog",
-   "s": {
-    "storm": 1,
-    "dog": 0.25,
-    "candles": 0.6
-   },
-   "m": {
-    "heart": 0.3,
-    "rain": 0.22,
-    "whispers": 0.13
-   },
-   "bed": 1,
-   "ask": "What did it do?",
-   "b": [
-    {
-     "t": "p",
-     "x": "He was the lucky one. In the next flash there was a dog in the church."
-    },
-    {
-     "t": "p",
-     "x": "It was black, as far as anybody could make out, and it was coming down the middle of the building at a run, in among them all, faster than they could get out of its way."
+     "x": "On Sunday the fourth of August 1577, between nine and ten in the morning, the people of Bungay were at prayer in St Mary's when a storm came down on the town. It rained hard, and the thunder was so close that the church seemed to shake, and it went so dark inside that nobody could see the person next to them except when the lightning came."
     }
    ],
-   "poke": [
-    "wolf"
-   ]
+   "ask": "What did they see?"
   },
   {
    "id": "necks",
@@ -156,12 +124,15 @@
     "whispers": 0.16
    },
    "bed": 0.9,
-   "ask": "Did it touch anyone else?",
    "b": [
     {
      "t": "p",
-     "x": "Two of them were on their knees, praying. It went between them, and as it passed it wrung both their necks, backwards, at the same instant, and they died where they were kneeling."
+     "x": "In one of those flashes there was a black dog in the church. It was running down the length of the building, in among the people, and it went between two of them who were on their knees praying. As it passed it wrung both their necks backwards, and they died where they knelt."
     }
+   ],
+   "ask": "Did it touch anyone else?",
+   "poke": [
+    "wolf"
    ]
   },
   {
@@ -178,13 +149,13 @@
     "whispers": 0.18
    },
    "bed": 0.8,
-   "ask": "What was left afterwards?",
    "b": [
     {
      "t": "p",
-     "x": "It caught another man in the back. He didn't die. He shrank, all drawn together like a piece of leather that has been held in a hot fire, or like the mouth of a purse when you pull the string."
+     "x": "Another man it caught by the back, and he didn't die, but he shrank and drew together, they said, like a piece of leather scorched in a hot fire, or like the mouth of a purse when the string is pulled. Weeks later he was said to be still alive."
     }
-   ]
+   ],
+   "ask": "What was left afterwards?"
   },
   {
    "id": "clock",
@@ -199,17 +170,41 @@
     "rain": 0.1
    },
    "bed": 0.6,
-   "ask": "Where did it go?",
    "b": [
     {
      "t": "p",
-     "x": "When it had gone the clock was in pieces, with its wires and wheels wrenched apart. On the stones, and on the door, there were marks that hadn't been there before, and they looked as though claws had made them."
-    },
+     "x": "The parish clerk was knocked flat by a clap of thunder and got up unhurt, and he said that he had seen the dog as well. The minister steadied the rest and set them to pray. When it was over they found the wires and wheels of the clock wrenched apart, and the stones and the church door torn with marks like the marks of claws."
+    }
+   ],
+   "ask": "Who wrote it down?"
+  },
+  {
+   "id": "print",
+   "s": {
+    "storm": 0.1,
+    "candles": 1,
+    "folk": 0,
+    "day": 0.6
+   },
+   "m": {
+    "whispers": 0.08
+   },
+   "bed": 0.4,
+   "b": [
     {
      "t": "p",
-     "x": "The minister told everybody to pray, and they did."
+     "x": "The parish register for St Mary's records a terrible storm that morning and two men killed in the belfry, and it says nothing else. The dog is in a pamphlet printed in London that same summer by a man called Abraham Fleming, who had it from people who were in the church, and who wrote that only God knew what the thing was."
+    },
+    {
+     "t": "img",
+     "f": "s_wunder",
+     "w": 504,
+     "h": 954,
+     "alt": "The title page of a pamphlet in black-letter type, headed A straunge and terrible Wunder, with a woodcut below it of a shaggy black dog with long claws",
+     "file": "wunder"
     }
-   ]
+   ],
+   "ask": "Where did it go?"
   },
   {
    "id": "blyth",
@@ -224,98 +219,14 @@
     "whispers": 0.16
    },
    "bed": 0.85,
-   "ask": "Who wrote it down?",
-   "b": [
-    {
-     "t": "p",
-     "x": "That same morning it was in the church at Blythburgh, which is twelve miles off. It got up on the beam where the cross used to stand, and swung itself down among the congregation, and killed two men and a boy. Somebody else had his hand burnt. Then it flew out again."
-    },
-    {
-     "t": "p",
-     "x": "People there will show you the north door, and the marks on it."
-    }
-   ],
    "poke": [
     "wolf"
-   ]
-  },
-  {
-   "id": "print",
-   "s": {
-    "storm": 0.1,
-    "candles": 1,
-    "folk": 0,
-    "day": 0.6
-   },
-   "m": {
-    "whispers": 0.08
-   },
-   "bed": 0.4,
-   "ask": "Was there really a dog?",
-   "b": [
-    {
-     "t": "p",
-     "x": "A writer in London called Abraham Fleming had it in print within weeks, and said that he'd got it from people who were there. Nobody had given him leave to publish it. On the second of September the Bishop of London was told to find out how that had happened."
-    },
-    {
-     "t": "img",
-     "f": "s_wunder",
-     "w": 504,
-     "h": 954,
-     "alt": "The title page of a pamphlet in black-letter type, headed A straunge and terrible Wunder, with a woodcut below it of a shaggy black dog with long claws",
-     "file": "wunder"
-    }
-   ]
-  },
-  {
-   "id": "book",
-   "s": {
-    "storm": 0.15,
-    "candles": 1,
-    "folk": 0,
-    "day": 0.4
-   },
-   "m": {
-    "bells": 0.2,
-    "whispers": 0.1
-   },
-   "bed": 0.4,
-   "ask": "What became of it?",
-   "b": [
-    {
-     "t": "p",
-     "x": "The parish register at St Mary's has that morning in it too. It says that there was a terrible storm, and that two men were killed in the belfry. It doesn't mention a dog."
-    },
-    {
-     "t": "p",
-     "x": "It doesn't mention the man who shrank, either. Fleming said that he was thought to be still alive."
-    }
-   ]
-  },
-  {
-   "id": "end",
-   "s": {
-    "storm": 0.2,
-    "candles": 0.6,
-    "folk": 0,
-    "dog": 0.12
-   },
-   "m": {
-    "whispers": 0.14
-   },
-   "bed": 0.6,
-   "b": [
-    {
-     "t": "p",
-     "x": "Bungay kept the dog. It's on the town's coat of arms, and the football club are the Black Dogs, and all along that coast a black dog met on the road at night is called Shuck."
-    },
-    {
-     "t": "p",
-     "x": "Since 2022 the town has held a festival for it every year on the fourth of August, the day that it came."
-    }
    ],
-   "poke": [
-    "wolf"
+   "b": [
+    {
+     "t": "p",
+     "x": "That same day it was in the church at Blythburgh too, a few miles off, sitting up on a great beam above the people. It swung down among them and killed two men and a boy, and burnt another man's hand, and flew out again. People say it went by the north door, and the black marks on that door are still there."
+    }
    ]
   }
  ]
