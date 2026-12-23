@@ -31,7 +31,7 @@
   "come": 0.03
  },
  "door_t": 9,
- "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80",
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80",
  "credits": [
   {
    "what": "Dr Drury's letters and Mr Procter's replies",
@@ -52,7 +52,7 @@
    "url": "https://blogs.ncl.ac.uk/speccoll/2016/10/26/the-haunted-house-at-willington/"
   },
   {
-   "what": "The wind and the bells",
+   "what": "The wind and the owl",
    "who": "James Easley, from a Far Shore mix in Strange Advantages",
    "lic": "The noises in the house were made for this story",
    "url": "https://strangeadvantages.com"
@@ -177,8 +177,8 @@
     "feet": 1
    },
    "m": {
-    "patter": 0.95,
-    "knock": 0.7
+    "patter": 0.6,
+    "knock": 0.45
    },
    "bed": 0.3,
    "b": [
@@ -212,7 +212,7 @@
     "pace": 1
    },
    "m": {
-    "tread": 0.7
+    "tread": 0.55
    },
    "bed": 0.6,
    "b": [
@@ -252,8 +252,8 @@
     "zoom": 0.3
    },
    "m": {
-    "drag": 0.72,
-    "tread": 0.3
+    "drag": 0.62,
+    "tread": 0.32
    },
    "bed": 0.35,
    "b": [
