@@ -10,7 +10,8 @@
  "tag": "A colonel went into a forest to put a stop to a silly story, and he took a tape recorder with him.",
  "inside": [
   "The original tape",
-  "Halt's memo"
+  "Halt's memo",
+  "Photographs of the gate, the forest and the lighthouse"
  ],
  "begin": "What did they see?",
  "layers": {
@@ -51,6 +52,14 @@
     {
      "t": "p",
      "x": "Late on the twenty-seventh of December 1980 somebody came to tell Lieutenant Colonel Charles Halt that it was back. He was the deputy commander of RAF Woodbridge, an American air base in Suffolk, and he had heard quite enough about it already. He took some men and a Geiger counter and went into Rendlesham Forest to put a stop to the whole thing, and he had a little tape recorder in his hand, the kind you use for making notes, which he switched on."
+    },
+    {
+     "t": "img",
+     "f": "s_rendlesham_gate",
+     "w": 900,
+     "h": 675,
+     "alt": "A pair of tall wire gates with barbed wire along the top, closed across an old road, with trees on either side",
+     "cap": "The east gate of RAF Woodbridge, photographed in 2014."
     }
    ]
   },
@@ -119,6 +128,14 @@
     {
      "t": "p",
      "x": "By twelve minutes to two the farm animals had started up again, and he mentioned it to the tape. Then one of the men said that there was a light. It was small and red, and it was straight ahead of them between the trees, winking. Sceptics have said ever since that it was the lighthouse at Orford Ness, a few miles off on the coast, which showed low down between the trees from the edge of the forest and flashed once every five seconds, as the red light on the tape does. Halt has always said that he knew perfectly well what was out there on the coast, and that this was something else."
+    },
+    {
+     "t": "img",
+     "f": "s_rendlesham_light",
+     "w": 900,
+     "h": 597,
+     "alt": "A red and white banded lighthouse on a shingle shore, with low buildings beside it",
+     "cap": "The lighthouse at Orford Ness, photographed in 2010. It was switched off in 2013 and taken down in 2020."
     }
    ]
   },
@@ -140,6 +157,14 @@
     {
      "t": "p",
      "x": "They followed it out of the forest and across a field, and across another field after that, and it stayed just as far away as it had been to begin with."
+    },
+    {
+     "t": "img",
+     "f": "s_rendlesham_edge",
+     "w": 755,
+     "h": 502,
+     "alt": "Tall pine trunks at the edge of a wood, with a green field and a far line of trees beyond them",
+     "cap": "The eastern edge of the forest, looking out over the field."
     }
    ]
   },
@@ -209,6 +234,24 @@
    "who": "Lt Col Charles Halt, US Air Force, 13 January 1981",
    "lic": "Public domain",
    "url": "https://commons.wikimedia.org/wiki/File:Halt_Memorandum.jpg"
+  },
+  {
+   "what": "Photograph of the east gate",
+   "who": "Taras Young, 2014, from Wikimedia Commons",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:RAF_Woodbridge_East_Gate.jpg"
+  },
+  {
+   "what": "Photograph of the lighthouse",
+   "who": "David Merrett, 2010, from Wikimedia Commons",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orford_Ness_Lighthouse,_Suffolk.jpg"
+  },
+  {
+   "what": "Photograph of the edge of the forest",
+   "who": "Simon Leatherdale, from Geograph by way of Wikimedia Commons",
+   "lic": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg"
   },
   {
    "what": "Transcripts of the tape",
