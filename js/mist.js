@@ -21,12 +21,13 @@ void main(){
   vec2 slow=vec2(t*7.,-t*2.);
   vec2 bend=(vec2(fog(px*.6,slow*.4+vec2(40.,7.)),fog(px*.6,slow*.4+vec2(-90.,130.)))-.5)*150.;
   float f=mix(fog(px+bend,-slow-flow*(p0-.5)*T*.42),fog(px+bend,-slow-flow*(p1-.5)*T*.42+vec2(311.,97.)),m);
-  f=clamp((f-.5)*2.1+.5,0.,1.);a=min(a*1.25,1.);
+  f=clamp((f-.5)*2.1+.5,0.,1.);a=min(a*1.25,1.)*mix(1.,.62,near);
   float bank=smoothstep(.36-.16*a,.92-.16*a,f);
   /* wisps: the thin bright edges where two banks meet */
-  float r=1.-abs(f-.52+.08*a)*7.;float wisp=pow(clamp(r,0.,1.),2.2)*(.16+.84*a);
-  float v=bank*(.30+.52*a)+wisp*(.14+.30*a);
-  v*=fade*calmth;vec3 c=mix(vec3(.17,.40,.43),vec3(.66,.88,.84),clamp(wisp*.75+a*.28+bank*.12,0.,1.));
+  float g=fog(px*2.3+bend*1.6,-slow*1.7+vec2(-71.,190.)),tear=smoothstep(.42,.66,g);
+  float r=1.-abs((g-.5)*2.+(f-.5)*.9)*5.;float wisp=pow(clamp(r,0.,1.),1.7)*bank*(.25+.75*a);
+  float v=bank*(.24+.40*a)*(.62+.6*tear)+wisp*(.16+.24*a);
+  v*=fade*calmth*mix(1.5,1.,near*3.>1.?1.:near*3.);vec3 c=mix(vec3(.17,.40,.43),vec3(.66,.88,.84),clamp(wisp*.75+a*.28+bank*.12,0.,1.));
   gl_FragColor=vec4(c*v,v*.6);}`;
   const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
   let P; try { P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw 0; } catch (e) { console.warn("mist", e); return null; }
@@ -50,8 +51,8 @@ void main(){
     draw(now, sec, ws, ox, oy, z, on, rise) {
       if (!ready || dead) return; const show = on ? 1 : 0; if (cv._o !== show) { cv._o = show; cv.style.opacity = show; } if (!show) return;
       if (!calm && lastN && now - lastN < 400) { slow = slow * 0.95 + (now - lastN) * 0.05; if (slow > 75 && Q > 0.26) { Q *= 0.7; slow = 34; size(); } } lastN = now;
-      const L = Math.log2(ws / 300), k0 = Math.floor(L), fr = L - k0; let sum = 0;
-      for (let i = 0; i < OCT; i++) { const f = Math.pow(2, k0 + i), g = i - fr, a = (i === 0 ? 1 - fr : i === OCT - 1 ? fr : 1) * Math.pow(0.5, Math.max(0, g)); wt[i] = a; sum += a; org[i * 3] = ((-ox / ws * f) % 256 + 256 + SH[(k0 + i + 50) % 5]) % 256; org[i * 3 + 1] = ((-oy / ws * f) % 256 + 256 + SH[(k0 + i + 52) % 5]) % 256; org[i * 3 + 2] = f / ws / Q; }
+      const L = Math.log2(ws / 210), k0 = Math.floor(L), fr = L - k0; let sum = 0;
+      for (let i = 0; i < OCT; i++) { const f = Math.pow(2, k0 + i), g = i - fr, a = (i === 0 ? 1 - fr : i === OCT - 1 ? fr : 1) * Math.pow(0.62, Math.max(0, g)); wt[i] = a; sum += a; org[i * 3] = ((-ox / ws * f) % 256 + 256 + SH[(k0 + i + 50) % 5]) % 256; org[i * 3 + 1] = ((-oy / ws * f) % 256 + 256 + SH[(k0 + i + 52) % 5]) % 256; org[i * 3 + 2] = f / ws / Q; }
       for (let i = 0; i < OCT; i++) wt[i] /= sum;
       gl.uniform2f(U.size, cv.width, cv.height); gl.uniform1f(U.t, sec); gl.uniform1f(U.fade, rise * Math.max(0.42, Math.min(1, 1.25 - (z - 5) * 0.11))); gl.uniform1f(U.calmth, 1); gl.uniform1f(U.near, Math.max(0, Math.min(1, (z - 6) / 6)));
       gl.uniform3fv(U.org, org); gl.uniform1fv(U.w, wt); gl.uniform4f(U.box, (-ox / ws - X0) / (X1 - X0), (-oy / ws - Y0) / (Y1 - Y0), 1 / ws / Q / (X1 - X0), 1 / ws / Q / (Y1 - Y0)); gl.uniform1i(U.act, 0);
