@@ -6,7 +6,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const KIND = { haunt: ["Haunting", "#a9d8d2"], stones: ["Stones", "#cfba5c"], strange: ["Strange place", "#d48f66"] };
   const ANC = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
-  const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment" };
+  const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment", sky: "Sun line", path: "Corpse road" };
 
 
 
@@ -131,7 +131,7 @@
     if (sch) {
       const ok = { p: (x) => x.n + " " + x.pl + " " + x.nat + " " + x.tag + " " + x.story, h: (x) => x.n + " " + x.t + " " + x.d, a: (x) => x.n + " " + x.s, f: (x) => x.n + " " + x.cty + " crop circle" };
       items = things().filter((o) => matchQ(ok[o.t](o.x))); cc = CC.filter((c) => matchQ(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x })); const n = items.length + leys.length + cc.length; title = n + (n === 1 ? " match" : " matches"); sub = "for \u201c" + esc(st.q) + "\u201d";
-    } else if (only("ley")) { title = leys.length + " ley lines"; sub = "published between 1906 and 2026"; }
+    } else if (only("ley")) { title = leys.length + " lines"; sub = "leys, sun lines, corpse roads and built lines"; }
     else if (only("witch")) { title = G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people"; sub = "accused of witchcraft in Scotland, 1563 to 1736"; }
     else if (st.where !== "me" && far()) { items = things().sort((a, b) => a.x.n.localeCompare(b.x.n)); title = "Britain and Ireland"; sub = items.length + " places, A to Z. Zoom in to see what\u2019s in one area."; }
     else { const a = around(); items = a.here; more = a.more; cc = a.cc; const n = items.length; title = a.me ? "Near you" : "Around " + (a.name || "here"); sub = a.me ? "The " + n + " closest, nearest first." : (n ? n + (n === 1 ? " place" : " places") + " on this bit of the map." : "Nothing on this bit of the map.") + " Move it to look somewhere else."; }
@@ -235,8 +235,8 @@
     const fit = l.res && l.res.length ? "<p>The places sit within " + (Math.max(...l.res) < 1 ? Math.round(Math.max(...l.res) * 1000) + " metres" : Math.max(...l.res).toFixed(1) + " km") + " of a dead straight line.</p>" : "";
     let h = '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>";
     h += '<div class="acts"><button type="button" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
-    h += "<h3>Places on the line</h3><ol>" + l.m.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>" + fit;
-    h += l.k === "built" ? "<p>Archaeologists agree that this one was laid out on purpose.</p>" : '<p><a href="patterns.html#leys">More about ley lines</a></p>';
+    h += "<h3>" + (l.k === "sky" || l.k === "path" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>" + fit;
+    h += l.k === "built" ? "<p>Archaeologists agree that this one was laid out on purpose.</p>" : l.k === "sky" ? "<p>The line on the map shows the direction, drawn for four kilometres unless it ends at a named place.</p>" : l.k === "path" ? "" : '<p><a href="patterns.html#leys">More about ley lines</a></p>';
     h += '<h3>Source</h3><ul class="links"><li><a href="' + esc(l.src[1]) + '" rel="noopener">' + esc(l.src[0]) + "</a></li></ul>";
     const c = el("div", null, h); w.appendChild(c);
     c.querySelector('[data-a="zoom"]').addEventListener("click", () => fitLey(l)); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
