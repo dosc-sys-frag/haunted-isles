@@ -9,7 +9,7 @@
  "when": "December 1900",
  "tag": "Three men were put on a rock in the Atlantic to keep a lamp burning, and one night it wasn't lit.",
  "inside": [
-  "Photographs of the island",
+  "A photograph of the lighthouse",
   "The keeper's letter",
   "The superintendent's report"
  ],
@@ -56,12 +56,6 @@
    "url": "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
   },
   {
-   "what": "Photograph of St Flannan's cell",
-   "who": "JJM",
-   "lic": "CC BY-SA 2.0",
-   "url": "https://commons.wikimedia.org/wiki/File:St._Flannan%27s_Cell_and_Flannan_Isles_Lighthouse_-_geograph.org.uk_-_623920.jpg"
-  },
-  {
    "what": "Photograph of the lighthouse",
    "who": "Chris Downer",
    "lic": "CC BY-SA 2.0",
@@ -99,14 +93,6 @@
     {
      "t": "p",
      "x": "A man who was new to it was given a partner, to teach him all this before he had the chance to get it wrong. A traveller from Skye called Martin Martin wrote it down in the 1690s."
-    },
-    {
-     "t": "img",
-     "f": "flannan",
-     "w": 500,
-     "h": 338,
-     "alt": "A small beehive hut of piled stones on a grassy slope, with a white lighthouse on the skyline behind it",
-     "cap": "St Flannan's cell on Eilean Mòr, with the lighthouse above it."
     }
    ]
   },
