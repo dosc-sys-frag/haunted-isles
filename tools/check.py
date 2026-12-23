@@ -176,7 +176,7 @@ def ancient():
         n = a['n']; t = a.get('text', '')
         if len(t.split()) < 12: E.append(f'ancient site {n}: nothing written about it, so it belongs in ancient-queue.csv')
         if not a.get('src'): W.append(f'ancient site {n}: no link to where it came from')
-        if a.get('g') not in ('circle', 'stone', 'tomb', 'well', 'fort'): E.append(f'ancient site {n}: unknown type')
+        if a.get('g') not in ('circle', 'stone', 'tomb', 'well', 'fort', 'mound'): E.append(f'ancient site {n}: unknown type')
         if (n, round(a['lon'], 3)) in seen: E.append(f'ancient site {n}: there twice')
         seen.add((n, round(a['lon'], 3))); m = re.search(META, t, re.I)
         if m: E.append(f'ancient site {n}: talks about itself or judges the story: "{m[0]}"')
