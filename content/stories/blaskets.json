@@ -62,14 +62,17 @@
     "ring": 1
    },
    "m": {
-    "sea": 0.28,
-    "whale": 0.28
+    "sea": 0.28
    },
    "bed": 0.65,
    "b": [
     {
      "t": "p",
      "x": "They were a good way out when they heard music. It was slow and sad, and it was coming up through the floor of the boat."
+    },
+    {
+     "t": "hold",
+     "x": "Press and hold"
     }
    ]
   },
