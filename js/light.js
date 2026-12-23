@@ -5,11 +5,11 @@ window.Light = function (map, opt) {
   "use strict";
   const cv = document.createElement("canvas"); cv.id = "light"; cv.setAttribute("aria-hidden", "true"); document.getElementById("map").after(cv);
   const c = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = Math.PI * 2, R = Math.random, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  let W = 0, H = 0, D = 1, pts = [], leys = [], t0 = performance.now(), last = 0, raf = 0, moving = false, sel = null, selLey = null, spot = null, z = 5, ws = 1, ox = 0, oy = 0;
+  let W = 0, H = 0, D = 1, pts = [], leys = [], t0 = performance.now(), last = 0, raf = 0, moving = false, sel = null, selLey = null, spot = null, trail = [], z = 5, ws = 1, ox = 0, oy = 0;
   let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
 
   /* ---------- sprites, painted once ---------- */
-  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], witch: [186, 146, 232], bone: [255, 244, 222], mist: [74, 146, 146], sea: [48, 96, 124] };
+  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], bone: [255, 244, 222], mist: [74, 146, 146], sea: [48, 96, 124] };
   const rgba = (k, a) => "rgba(" + COL[k].join(",") + "," + a + ")";
   const page = (s) => { const x = document.createElement("canvas"); x.width = x.height = s; return [x, x.getContext("2d")]; };
   function blob(g, x, y, r, k, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(k, a)); q.addColorStop(0.35, rgba(k, a * 0.42)); q.addColorStop(0.7, rgba(k, a * 0.1)); q.addColorStop(1, rgba(k, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
@@ -59,7 +59,7 @@ window.Light = function (map, opt) {
       for (let i = 1; i < l.p.length; i++) { if (!l.bend && i > 1) break; const a = l.p[i - 1], b = l.bend ? l.p[i] : l.p[l.p.length - 1], x0 = a[0] * ws + ox, y0 = a[1] * ws + oy, x1 = b[0] * ws + ox, y1 = b[1] * ws + oy; if (Math.max(x0, x1) < -40 || Math.min(x0, x1) > W + 40 || Math.max(y0, y1) < -40 || Math.min(y0, y1) > H + 40) continue;
         const far = see.leyOnly ? 1.3 : 0.62 + 0.38 * clamp((z - 5.2) / 2.2, 0, 1), long = l.id === "apollo" && !on ? 0.55 : 1, lit = on ? 1 : far * long;
         const g = c.createLinearGradient(x0, y0, x1, y1); for (let q = 0; q <= 14; q++) { const u = q / 14, e = Math.sin(u * Math.PI), s = 0.5 + 0.5 * Math.sin(u * 13 - sec * 0.55 + l.h * 40) * Math.sin(u * 5 + sec * 0.23 + l.h * 9); g.addColorStop(u, rgba(k, (0.03 + 0.62 * s * s) * (0.12 + 0.88 * e))); }
-        c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.75) * rise * dim * lit; c.lineWidth = on ? 1.6 : 0.8; c.stroke(); } }
+        c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.75) * rise * dim * lit; c.lineWidth = on ? 2.4 : 0.8; c.stroke(); } }
     for (const r of runs) { const l = r.l, a = l.p[0], b = l.p[l.p.length - 1], p = (t - r.t) / r.d; if (p > 1 || p < 0) continue; for (let k = 0; k < 9; k++) { const u = clamp(r.back ? 1 - p + k * 0.012 : p - k * 0.012, 0, 1), x = (a[0] + (b[0] - a[0]) * u) * ws + ox, y = (a[1] + (b[1] - a[1]) * u) * ws + oy; put(CORE.stones, x, y, (k ? 4.5 : 8) - k * 0.35, (1 - k / 9) * 0.7 * Math.sin(Math.PI * p)); } }
 
     /* the lights */
@@ -78,6 +78,13 @@ window.Light = function (map, opt) {
       put(CORE[p.k], x, y, cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1), a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin));
       if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
     }
+    /* a trail: three threads that wander round each other from stop to stop, thick in some places and thin in others, and never quite still */
+    if (trail.length > 1) { c.lineCap = "round"; c.lineJoin = "round"; const A = calm ? 0 : sec;
+      for (let i = 1; i < trail.length; i++) { const a = trail[i - 1], b = trail[i], ax = X(a), ay = Y(a), dx = X(b) - ax, dy = Y(b) - ay, L = Math.hypot(dx, dy); if (L < 2) continue; const nx = -dy / L, ny = dx / L, h = (Math.abs(Math.sin(a.x * 9173 + b.y * 4099)) * 437.5) % 1, bow = (h - 0.5) * Math.min(L * 0.22, 46), n = Math.max(8, Math.min(90, Math.round(L / 7))), amp = Math.min(9, L * 0.06);
+        for (let k = 0; k < 3; k++) { const pt = []; for (let q = 0; q <= n; q++) { const u = q / n, e = Math.sin(u * Math.PI), w = L / 60; const o = bow * e + (Math.sin(u * w * 2.1 + h * 30 + k * 2.1 + A * 0.22) + 0.6 * Math.sin(u * w * 4.7 - h * 17 + k * 4.4 - A * 0.31) + 0.35 * Math.sin(u * w * 9.3 + k * 7 + h * 50)) * amp * (k ? 0.75 : 0.42) * Math.min(1, e * 2.6); pt.push([ax + dx * u + nx * o, ay + dy * u + ny * o]); }
+          if (Math.max(ax, ax + dx) < -80 || Math.min(ax, ax + dx) > W + 80 || Math.max(ay, ay + dy) < -80 || Math.min(ay, ay + dy) > H + 80) continue;
+          if (!k) { c.strokeStyle = rgba("trail", 1); c.globalAlpha = 0.2 * rise; c.lineWidth = 11; c.beginPath(); pt.forEach((p, q) => q ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); }
+          for (let q = 1; q <= n; q++) { const u = q / n, v = 0.5 + 0.5 * Math.sin(u * L / 23 + h * 40 + k * 3 - A * 0.5) * Math.sin(u * L / 61 + k * 5 + A * 0.13); c.strokeStyle = rgba("trail", 1); c.globalAlpha = (k ? 0.3 + 0.45 * v : 0.8 + 0.2 * v) * rise; c.lineWidth = k ? 0.8 + 1.5 * v : 2.1 + 2.7 * v; c.beginPath(); c.moveTo(pt[q - 1][0], pt[q - 1][1]); c.lineTo(pt[q][0], pt[q][1]); c.stroke(); } } } }
     if (spot) { const x = X(spot), y = Y(spot), q = (sec % 2.6) / 2.6; put(CORE.bone, x, y, 13, 0.7); put(RING.bone, x, y, 16 + q * 26, (1 - q) * 0.75); }
     if (sel && !calm) { const p = pts.find((o) => o.sort === "place" && o.id === sel); if (p && !p.off) { const q = (sec % 2.8) / 2.8; put(RING[p.k], p.sx, p.sy, 14 + q * 34, (1 - q) * 0.7); } }
     if (calm) return;
@@ -101,5 +108,5 @@ window.Light = function (map, opt) {
   map.on("movestart", () => { moving = true; }); map.on("moveend", () => { moving = false; kick(); }); map.on("render", () => { if (moving || calm) draw(performance.now()); });
   addEventListener("resize", size); document.addEventListener("visibilitychange", kick); size(); kick();
   /* somebody has come for one place: no slow opening */
-  return { ready() { t0 -= 9000; }, add, lines, select(p, l) { sel = p || null; selLey = l || null; kick(); }, spot(q) { spot = q ? { x: mx(q.lon), y: my(q.lat) } : null; kick(); }, refresh: kick, stats: () => ({ wisps: wisps.length, embers: embers.length, rings: rings.length, runs: runs.length, pts: pts.length }), time(n) { for (let i = 0; i < n; i++) draw(performance.now()); } };
+  return { ready() { t0 -= 9000; }, add, lines, trail(S) { trail = (S || []).map((p) => ({ x: mx(p.lon), y: my(p.lat) })); kick(); }, select(p, l) { sel = p || null; selLey = l || null; kick(); }, spot(q) { spot = q ? { x: mx(q.lon), y: my(q.lat) } : null; kick(); }, refresh: kick, stats: () => ({ wisps: wisps.length, embers: embers.length, rings: rings.length, runs: runs.length, pts: pts.length }), time(n) { for (let i = 0; i < n; i++) draw(performance.now()); } };
 };

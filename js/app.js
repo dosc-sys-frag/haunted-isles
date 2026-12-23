@@ -53,19 +53,19 @@
     style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
   /* A link to one place opens on that place. It doesn't start with the whole country and travel. */
   const first = (() => { const h = location.hash.slice(1), p = h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
-  const map = new maplibregl.Map({ container: "map", style, center: first ? [first.lon, first.lat] : [-3.6, 54.6], zoom: first ? 9 : 4.6, fadeDuration: 150, minZoom: 4, maxZoom: 17, maxBounds: [[-22, 46], [12, 63.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  const map = new maplibregl.Map({ container: "map", style, center: first ? [first.lon, first.lat] : [-3.6, 54.6], zoom: first ? 9 : 4.6, fadeDuration: 150, minZoom: 4, maxZoom: 17, maxBounds: [[-40, 30], [30, 68]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
   window.__map = map; Object.defineProperty(window, "__light", { get: () => lights });
 
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
   let snap = "peek";
-  const visible = { peek: () => 0, half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
+  const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
   function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. A trail stays drawn, so its stops can be walked on the map. */
   function closeSheet() { if (st.trail) { st.view = "trail"; highlight(null, null); spot(null); history.replaceState(null, "", "#t-" + st.trail); } else { history.replaceState(null, "", location.pathname + location.search); renderList(); } setSnap(wide() ? snap : "peek"); }
-  const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + 90, left: 24, right: 24 });
+  const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" ? 64 : 30 });
   const offs = () => { const p = padding(); return [(p.left - p.right) / 2, (p.top - p.bottom) / 2]; };
   (function drag() {
     let y0 = 0, t0 = 0, start = 0, moved = false, on = false;
@@ -241,9 +241,9 @@
     h += l.k === "built" ? "<p>Archaeologists agree that this one was laid out on purpose.</p>" : l.k === "sky" ? "<p>The line on the map shows the direction, drawn for four kilometres unless it ends at a named place.</p>" : l.k === "path" || l.k === "road" ? "" : '<p><a href="patterns.html#leys">More about ley lines</a></p>';
     h += '<h3>Source</h3><ul class="links"><li><a href="' + esc(l.src[1]) + '" rel="noopener">' + esc(l.src[0]) + "</a></li></ul>";
     const c = el("div", null, h); w.appendChild(c);
-    c.querySelector('[data-a="zoom"]').addEventListener("click", () => fitLey(l)); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
+    c.querySelector('[data-a="zoom"]').addEventListener("click", () => { if (!wide()) setSnap("slim"); fitLey(l); }); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
-    if (snap === "peek") setSnap("half");
+    if (snap !== "half") setSnap("half");
     { const kk = isRoad(l) ? "road" : "ley"; if (!want(kk)) setKinds([...st.on, kk]); } if (st.heat) setHeat(false);
     highlight(null, id); fitLey(l);
   }
@@ -268,8 +268,8 @@
   }
   function setTrail(t) {
     const src = map.getSource("trail"); if (!src) return;
-    if (!t) { src.setData(fc([])); return; }
-    const stops = t.stops.map((x) => byId[x]);
+    if (!t) { src.setData(fc([])); if (lights) lights.trail(null); return; }
+    const stops = t.stops.map((x) => byId[x]); if (lights) lights.trail(stops);
     src.setData(fc([{ type: "Feature", geometry: { type: "LineString", coordinates: stops.map((p) => [p.lon, p.lat]) }, properties: {} }].concat(stops.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i: String(i + 1) } })))));
   }
   function fitLey(l) { const b = new maplibregl.LngLatBounds(); l.ll.forEach((q) => b.extend(q)); map.fitBounds(b, { padding: padding(), maxZoom: 14, duration: 800 }); }
@@ -373,7 +373,7 @@
     for (const id of ["leys", "leys-built", "ley-hot"]) map.setPaintProperty(id, "line-opacity", 0);
     map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
     map.setPaintProperty("trail-no", "text-color", "#fff6e2"); map.setPaintProperty("trail-no", "text-halo-color", "#a02648"); map.setPaintProperty("trail-no", "text-halo-width", 2);
-    map.setPaintProperty("trail-line", "line-blur", 0.5); map.setPaintProperty("trail-line", "line-width", 4.6);
+    map.setPaintProperty("trail-line", "line-opacity", 0); map.setPaintProperty("trail-edge", "line-width", 16); map.setPaintProperty("trail-edge", "line-blur", 9); map.setPaintProperty("trail-edge", "line-opacity", 0.55);
     const up = () => !st.heat || map.getZoom() > 8.4;
     lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), leyOnly: only("ley") || only("road"), glow: !st.heat && st.look.mist, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     if (location.hash.length > 3) lights.ready();
