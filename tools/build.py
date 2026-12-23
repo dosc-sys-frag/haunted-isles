@@ -16,7 +16,9 @@ def build():
                       src=c['src'], lat=c['lat'], lon=c['lon'], im=c.get('im'), ex=c.get('ex'), g=[g['last'], g['by'], g['temper'], g['nerve']]))
     for x in J('content/files.json'):
         for p in P:
-            if p['id'] == x.get('place'): p['file'] = dict(f=x['f'], alt=x['alt'], when=x['when'], where=x['where'], title=x['title'], line=x['line'], to='story-' + x['story'] + '.html')
+            if p['id'] == x.get('place') and 'file' not in p:
+                to = 'story-' + x['story'] + '.html' if x.get('story') else x['href'] if str(x.get('href', '')).startswith('story-') else None
+                p['file'] = dict(f=x['f'], alt=x['alt'], when=x['when'], where=x['where'], title=x['title'], line=x['line'], to=to, c=(p.get('ex') or {}).get('c') if (p.get('ex') or {}).get('f') == x['f'] else None)
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:3]]
     H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what']] for h in J('content/haunts.json')]

@@ -74,18 +74,63 @@
   "alt": "A wolf on a wall behind a fire",
   "when": "20 February 1976",
   "where": "BBC One",
-  "title": "The Hexham Heads",
+  "title": "The Hexham Heads on Nationwide",
   "line": "A television report that was lost for nearly fifty years.",
-  "href": "story-hexham.html"
+  "href": "story-hexham.html",
+  "place": "hexham",
+  "film": "The report the BBC broadcast on 20 February 1976."
  },
  {
   "id": "borley",
   "f": "x_borley1892",
   "alt": "Borley Rectory in 1892",
-  "when": "28 July 1900",
+  "when": "1892",
   "where": "Essex",
-  "title": "Borley Rectory",
-  "line": "Four sisters saw a nun on the lawn in the evening, and she vanished.",
-  "href": "index.html#p-borley"
+  "title": "The Bull family on the lawn",
+  "line": "A photograph of the rectory, eight years before four of the daughters saw a nun on this lawn.",
+  "href": "index.html#p-borley",
+  "place": "borley"
+ },
+ {
+  "id": "tape",
+  "f": "st_rendlesham",
+  "alt": "",
+  "when": "28 December 1980",
+  "where": "Rendlesham Forest",
+  "title": "The tape",
+  "line": "Recorded in the forest by the deputy base commander while it was happening.",
+  "story": "rendlesham",
+  "shelf": 0
+ },
+ {
+  "id": "newes",
+  "f": "x_nbwitches",
+  "alt": "A woodcut of a devil in a pulpit, people kneeling, and a ship in a storm",
+  "when": "1591",
+  "where": "East Lothian",
+  "title": "Newes from Scotland",
+  "line": "A woodcut from the pamphlet printed in London about the witches tried before the King.",
+  "place": "northberwick"
+ },
+ {
+  "id": "gef",
+  "f": "x_gef",
+  "alt": "A pencil sketch of a small animal like a mongoose",
+  "when": "1930s",
+  "where": "Isle of Man",
+  "title": "Gef",
+  "line": "A sketch of the talking mongoose, made from what the Irving family said he looked like.",
+  "place": "dalby"
+ },
+ {
+  "id": "port",
+  "f": "st_blaskets",
+  "alt": "",
+  "when": "1968",
+  "where": "The Great Blasket",
+  "title": "Port na bPúcaí",
+  "line": "Seán Cheaist Ó Catháin tells the story in Irish, then plays the tune on his fiddle.",
+  "story": "blaskets",
+  "shelf": 0
  }
 ]

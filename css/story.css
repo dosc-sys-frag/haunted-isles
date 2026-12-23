@@ -112,3 +112,8 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .filecard b{display:block;font:400 1.35rem/1.12 var(--display);margin:3px 0 6px}
 .filecard .fo{display:inline-block;margin-top:12px;color:#7a2a1a;text-decoration:underline;text-underline-offset:3px}
 .filecard small{display:block;color:#5d5546;font-size:.8rem;margin-top:2px}
+.filecard.nopic{padding:16px 14px 16px;transform:rotate(.5deg)}
+.filecard audio{width:100%;display:block;margin-top:12px}
+.filecard .vf{margin-top:12px}
+.filecard small a{color:inherit}
+.filecard .gone a{color:#7a2a1a}

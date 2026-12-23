@@ -25,6 +25,11 @@ def block(b):
     if t == 'p': return f"<p>{b['x']}</p>"
     if t == 'watch': return f"<p class=\"watch\">{b['x']}</p>"
     if t == 'hold': return f"<button type=\"button\" class=\"hold\">{b['x']}</button>"
+    if b.get('file') and t != 'img':
+        x = FILES[b['file']]; head = f"<span class=\"fd\">{x['when']} &middot; {x['where']}</span><b>{x['title']}</b><span>{x.get('film') or x['line']}</span>"
+        if t == 'link': return f"<div class=\"filecard nopic\">{head}<a class=\"fo\" href=\"{e(b['u'])}\" target=\"_blank\" rel=\"noopener\">{b['x']}</a><small>{b['by']}</small></div>"
+        if t == 'audio': return f"<div class=\"filecard nopic\">{head}<audio controls preload=\"none\"><source src=\"{e(b['src'])}\" type=\"audio/mpeg\"><source src=\"{e(b['alt'])}\" type=\"audio/ogg\"></audio><p class=\"gone\" hidden><a href=\"{e(b['page'])}\" rel=\"noopener\">Listen on Wikimedia Commons</a></p><small>{b['by']}. <a href=\"{e(b['page'])}\" target=\"_blank\" rel=\"noopener\">Listen there</a> if it won't play here.</small></div>"
+        if t == 'video': return f"<div class=\"filecard nopic vid\" data-yt=\"{b['yt']}\" data-label=\"{e(b['label'])}\">{head}<div class=\"vf\"><button type=\"button\" class=\"go\">Play the film</button></div><small>{b['by']}. <a href=\"https://www.youtube.com/watch?v={b['yt']}\" target=\"_blank\" rel=\"noopener\">Watch it there</a> if it won't play here.</small></div>"
     if t == 'link': return f"<div class=\"media\"><a href=\"{e(b['u'])}\" target=\"_blank\" rel=\"noopener\">{b['x']}</a><small>{b['by']}</small></div>"
     if t == 'img' and b.get('file'):
         x = FILES[b['file']]; o = x.get('open')

@@ -30,59 +30,16 @@ These do not change when a place is added, because they rest on fixed outside re
 
 ## Files
 
-| File | Holds |
-| --- | --- |
-| `content/places/ID.json` | One full story each |
-| `content/haunts.json` | Shorter hauntings |
-| `content/calendar.json` | Dates. `kind` is `back` (it returns), `sun` (light and gatherings) or `was` (it happened) |
-| `content/site.json` | Ley lines, accused witches, pictures page |
-| `content/order.json` | The order of the first 182 places |
-| `content/ancient.json` | Ancient sites with something written about them. Only these are on the map |
-| `content/ancient-queue.csv` | Every ancient site still to be written up, with its record numbers and what it needs |
-| `data/crops.json`, `data/trails.json` | Read by the site as they are |
+A file card is the paper card first used on the About page: a picture or a recording, a red line with its date and place, its name, and one line saying what it is. James likes it as "a secret file" and wants it used sparingly (23 December 2026): "it can't just be splattered everywhere as a new style".
 
-## From finding to publishing
+This is a guide and James has said not to apply it rigidly. Use judgement.
 
-1. **Find.** Start with the gaps: places a long way from a story, or a kind of story there are few of. Look in local papers, folklore collections, council and heritage pages, society journals and Wikipedia. The Paranormal Database does not allow automated collection. Ask first, or leave it.
-2. **Check it is new.** The tool refuses anything within 300 m of another place.
-3. **Gather two sources or more, from different places.** One can be a retelling. Real people, dates and visiting details need the better one.
-4. **List the claims.** Every name, date and visiting fact goes in `claims` with its own link where there is one. The tool points out any year in the story that no claim covers.
-5. **Write it.** See below.
-6. **Grade it.** See below.
-7. **Run `add.py --dry`,** read what it says, then run it for real.
-8. **Look at it** on a phone-sized screen, then commit.
-
-## Ancient sites
-
-Nothing goes on the map until there is something to say about it. To add one: take it from the top of `content/ancient-queue.csv` (step 1 first, then 2 and so on), read its source, write two to four plain sentences in `content/ancient.json` with the link, delete its line from the queue, then build and check.
-
-1. Wikipedia article already read. 2. Has an article, still to read. 3. Has an official record (Historic England, Canmore, Cadw). 4. Ireland and Northern Ireland, matched to the state monuments record by position. 5. Nothing matched yet.
-
-Say what it is, how old, what is left to see and what people have said about it. Only what the source says. If a site can't be visited, say so.
-
-## The told stories
-
-**How they are written.** Like somebody telling it to you by a fire and enjoying it. James's model is *The Thief of Always*: the tone and the pace, never its words. Past tense. Perfectly matter-of-fact about impossible things. A little dry, a little funny, and then cold. Sentences run along on *and* and *but*, and the odd short one lands because the ones round it are long. The teller may have an opinion ("A sensible person would have stayed in bed"). The teller is only funny about something that happened: where there is only information, it is short and plain, and there are no made-up general rules ("Colonels have to write things down"). Read it aloud for words said twice (the checker lists some). No reporting ("he describes", "the report says"), no lists of steps, no fragments, no solemn last lines. Real people do and say only what the sources say they did. The button is what somebody listening would ask next (`begin` on the story, `ask` on each part of a `tap` story): "Was it a nightmare?" Sound is on unless somebody turns it off.
-
-`stories.html` and the `story-*.html` pages are built from `content/stories/*.json`. One new one a month. They don't share a format: the way it is told comes from what somebody brought back from the place.
-
-- **scene** is the scenery, drawn in `js/scenes.js`: `forest`, `sea`, `fire` (and `moor`, the fire on James's photograph), `light` (a lighthouse on a rock, with views of the steps, the kitchen, the lamp room and the pegs: `climb`, `kitchen`, `lens`, `pegs`), `church` (a nave in a thunderstorm) and `ridge` (a hill with armies in the air). A new story can have a new one.
-- **way** is `scroll` (it moves as you read) or `tap` (one part at a time).
-- **beats** are the parts. Each has its words (`b`), the state of the scenery (`s`) and how loud each sound is (`m`). `bed` on the story is a Sound Studio code, played whole. The first three use James's own Far Shore mixes at his levels. The Flannan light and the battle over Edge Hill also sit on his mixes. Claude-written codes sounded thin to him (23 December 2026): do not compose a mix, ask him for one. The battle has layers of its own in `js/story.js` (`drums`, `trumpets`, `muskets`, `cannon`, `horses`, `cries`), played from openly licensed recordings in `audio/eh_*.mp3` and two made sounds. Nothing in it may loop or keep time: the drums are short calls with gaps, the shouting is cut from a different stretch each time (James heard the first version as drum and bass). The guns run as several tracks at once, far to near, each on its own clock, so they never fall into a beat. In stories that turn a page at a time the words fade out and in. `bed` on a part is how much of it is heard. `layers` are the few extra sounds on top, such as the sea or the fire. Keep them few and quiet.
-- Pictures, tapes, films and links go inside the words, at the moment they belong to.
-- **credits** lists everyone, for everything, with links. Sounds made for the story say so, and are never presented as recordings.
-- Nothing is copied unless it is openly licensed. Anything else plays from its owner's own page or is linked.
-- `tools/posters.py` draws the picture for the door. `HIDDEN` in `tools/stories.py` keeps the section out of search engines until it is ready.
-
-## Files
-
-A file card is the paper card first used on the About page: a picture of a document, a red line with its date and place, its name, and one line saying what it is. James likes it as "a secret file" and wants it used sparingly (23 December 2026): "it can't just be splattered everywhere as a new style".
-
-- **Only for a real document** that can be opened or looked at: a memo, a pamphlet, a telegram, a statement, a letter, an old photograph from an archive. Never for ordinary text or a modern photograph.
-- **One at most** in a story's part or on a place's page.
-- **No invented secrecy.** No stamps or markings the document never had.
+- **For something the reader can open, look at or play that comes from the time or from an archive:** a memo, a pamphlet, a telegram, a tape, a film, an old photograph, a sketch. Not for ordinary text or a modern photograph of the place.
+- **Usually one** in a story's part or on a place's page.
+- **No invented secrecy.** No stamps or markings the thing never had.
 - **A drawn copy says so** in its line, as the Flannan telegram does.
-- They are all listed in `content/files.json`. That one list writes the shelf on the About page, the card inside a told story (`"file": "<id>"` on an `img` block) and the card under a place's story (`place` in the list). Add a file there and nowhere else.
+- They are all listed in `content/files.json`. That one list writes the shelf on the About page (`"shelf": 0` keeps one off it), the card inside a told story (`"file": "<id>"` on an `img`, `audio`, `video` or `link` block) and the card under a place's story (`place` in the list). Where the card uses the place's own extra picture, the card replaces it and carries its credit. Add a file there and nowhere else.
+- Left as ordinary pictures on purpose: the Pendle drawing (from an 1849 novel, not from the trials), the Landseer painting in Edge Hill, and the gallery on `pictures.html`, which has its own layout.
 
 ## Credit
 

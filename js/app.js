@@ -179,8 +179,9 @@
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
 
-    if (p.file) h += '<h3>From the files</h3><a class="filecard" href="' + p.file.to + '"><img loading="lazy" src="img/' + p.file.f + '.jpg" alt="' + esc(p.file.alt) + '"><span class="fd">' + esc(p.file.when) + " &middot; " + esc(p.file.where) + "</span><b>" + esc(p.file.title) + "</b><span>" + esc(p.file.line) + "</span></a>";
-    if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
+    if (p.file) { const f = p.file, inner = '<img loading="lazy" src="img/' + f.f + '.jpg" alt="' + esc(f.alt) + '"><span class="fd">' + esc(f.when) + " &middot; " + esc(f.where) + "</span><b>" + esc(f.title) + "</b><span>" + esc(f.line) + "</span>";
+      h += "<h3>From the files</h3>" + (f.to ? '<a class="filecard" href="' + f.to + '">' + inner + "</a>" : '<figure class="filecard">' + inner + (f.c ? "<small>" + credit(f.c) + "</small>" : "") + "</figure>"); }
+    if (p.ex && !(p.file && p.file.f === p.ex.f)) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
 
     if (window.Grades) h += Grades.facts(p.g, esc);
     h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p);
