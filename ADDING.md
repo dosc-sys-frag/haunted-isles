@@ -109,13 +109,16 @@ About 60% storyteller. Somebody who knows the story is telling it to you, calmly
 - No made-up general rules about how people or ghosts behave.
 - Past tense for what happened. Place first. Then one thing leads to the next. 120 to 300 words, and thin tales shorter.
 
-**Leave alone what works.** Many entries already do, such as the green children of Woolpit and Black Annis on the Dane Hills: they were told close to the old tellings and are full of particular things. Before changing any entry put it in one of three piles:
+**Leave alone what works.** There are two questions, and they are settled in different ways.
 
-1. **Leave alone.** Only a check for repeated words and facts.
-2. **Light touch.** The detail is there and a few sentences are flat. Change those sentences.
-3. **Write afresh,** from the accounts. The entry is thin or vague ("one of them was hurt").
+- **Is it true to the source? This is a rule.** Open the oldest account that can be reached and compare. Nothing is left alone until that has been done. If the entry says something no account gives, or has gone vague where the account is particular, it needs work.
+- **Is it good? This is a judgement, made by ear and from examples, not from a checklist.** Read James's keeps and rejects first (the project doc `claude/VOICE-haunted-isles.md`), then the entry aloud. Writing to a checklist makes entries that pass the checklist and all sound alike.
 
-If in doubt between two piles, choose the lighter one.
+Questions that help when something feels wrong and it isn't clear why. They are never a pass mark: Is there anything here you'd tell somebody tomorrow? Could this sentence sit in another haunting without anybody noticing? Does it go vague at the moment that matters?
+
+Then: **leave alone**, **light touch** (change the flat sentences only), or **write afresh** from the accounts. If in doubt, the lighter one.
+
+Whoever wrote an entry is the worst judge of it. New and changed entries are read cold by a second reader, who gets the examples and the entry but not the reasons behind it. James's own verdict beats both, and goes into the examples.
 
 ### Everything else on the site
 
