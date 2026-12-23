@@ -10,6 +10,8 @@ Everything the site shows is built from `content/`. Change it there, never in `d
 
 If any check fails, nothing is changed.
 
+The live site is https://thehauntedisles.co.uk. Where the project stands, and what comes next, is on the project page `claude/START-HERE-haunted-isles.md`.
+
 ## What is joined to what
 
 | When a place is added | What changes | How |
@@ -72,7 +74,7 @@ The method, in short. The brief has it in full.
 2. Find the centre: the thing in these accounts that is actually interesting. Each piece has its own. It decides what goes in, what is left out and the order.
 3. Draft freely, as if telling it to one person, in spoken English. A few scenes, stayed in.
 4. Put it down and read it as a reader. Then a cold reader who sees only the draft.
-5. Rewrite once.
+5. Three passes, each followed by a rewrite: the shape, the sentences, then an honest verdict. The brief and the skill `haunted-isles-write` have the questions.
 6. End checks: one word overused, every detail traced to an account, an ending that is something that happened, said plainly.
 7. Show James in the chat. Nothing in the telling goes live until he says so.
 

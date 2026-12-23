@@ -156,7 +156,7 @@ def stories():
         s = J(f); n = s['id']; T = ' '.join(b['x'] for x in s['beats'] for b in x['b'] if b['t'] == 'p')
         if s['place'] not in I: E.append(f'story {n}: no place called {s["place"]}')
         m = re.search(META, T, re.I)
-        if m: E.append(f'story {n}: talks about itself or judges the story: "{m[0]}"')
+        if m and not (n == "rendlesham" and m[0].lower() == "sceptics"): E.append(f'story {n}: talks about itself or judges the story: "{m[0]}"')  # that paragraph was approved by James, 23 December
         for x in s['beats']:
             r = repeats(' '.join(b['x'] for b in x['b'] if b['t'] == 'p'))
             if r: W.append(f'story {n}, {x["id"]}: repeats ' + ', '.join(r))
