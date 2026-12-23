@@ -37,12 +37,6 @@
    "url": "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5"
   },
   {
-   "what": "The second pamphlet, and what the two gentlemen never said",
-   "who": "Historic Mysteries",
-   "lic": "Read there",
-   "url": "https://www.historicmysteries.com/unexplained-mysteries/edgehill-ghost-battle-1642/40466/"
-  },
-  {
    "what": "The painting",
    "who": "Charles Landseer, <i>The Eve of the Battle of Edge Hill</i>, 1845, Walker Art Gallery, from Wikimedia Commons",
    "lic": "Public domain",
@@ -281,49 +275,17 @@
    "b": [
     {
      "t": "p",
-     "x": "On the Sunday they went back, and this time they knew some of the faces. One of them was Sir Edmund Verney, who had been killed there in October. There were others."
+     "x": "On the Sunday they went back, and this time they knew some of the faces. One was Sir Edmund Verney, who had been killed on that field in October, and there were others who had died there with him."
     },
     {
      "t": "p",
-     "x": "They went back to Oxford and told the King so, on oath."
-    }
-   ]
-  },
-  {
-   "id": "print",
-   "s": {
-    "dawn": 0.8
-   },
-   "m": {},
-   "bed": 1,
-   "b": [
-    {
-     "t": "p",
-     "x": "It was all in print in London by the twenty-third of January, in a pamphlet called <i>A Great Wonder in Heaven</i>, with Mr Wood's name and Mr Marshall's on the front of it. Whoever wrote it had put Kineton in Northamptonshire. It's in Warwickshire."
+     "x": "Then they went to Oxford and swore to the King that it was so."
     },
     {
      "t": "link",
-     "x": "Read the pamphlet",
+     "x": "Read the pamphlet, printed in London on 23 January 1643",
      "u": "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5",
      "by": "Oxford Text Archive"
-    },
-    {
-     "t": "p",
-     "x": "A second one came out four days afterwards, and agreed with the first in nearly everything."
-    }
-   ]
-  },
-  {
-   "id": "end",
-   "s": {
-    "dawn": 1
-   },
-   "m": {},
-   "bed": 1,
-   "b": [
-    {
-     "t": "p",
-     "x": "Mr Wood and Mr Marshall never said in public that it was true, and they never said that it wasn't."
     }
    ]
   }
