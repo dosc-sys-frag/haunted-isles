@@ -127,7 +127,6 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <p><b>The stories.</b> Published accounts, from chronicles and pamphlets to local newspapers. Each place has its own links.</p>
 <p><b>Shorter hauntings.</b> Places on Wikipedia's lists of reportedly haunted locations. The short lines retell the story usually told there.</p>
 <p><b>Ancient sites.</b> @ANC@ stone circles, standing stones, tombs, holy wells, forts, brochs, mounds and hill figures, placed from Wikidata and written up from the article linked on each one. Many are on private land.</p>
-<p><b>Accused witches.</b> The Survey of Scottish Witchcraft at the University of Edinburgh, through Wikidata. England, Wales and Ireland have no single register like it.</p>
 <p><b>Ley lines.</b> Lines published by Alfred Watkins, John Michell, Paul Devereux and others.</p>
 <p><b>Crop circles.</b> @CROPS@ reports from the Crop Circle Connector archive, gathered by <a href="https://github.com/digitaleuan/gce_predictor">DigitalEuan</a> and used under the MIT licence.</p>
 <p><b>Lights in the sky.</b> Reports to the <a href="https://blog.nationalarchives.gov.uk/guest-blog-ufo-desk-closed/">Ministry of Defence</a>, the American centre NUFORC and the French office GEIPAN.</p>
