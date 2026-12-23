@@ -119,3 +119,6 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .filecard .vf{margin-top:12px}
 .filecard small a{color:inherit}
 .filecard .gone a{color:#7a2a1a}
+
+/* the start button is only as wide as its words, on every screen */
+.cover .go{align-self:flex-start;min-height:40px;padding:0 18px;font-size:1rem}
