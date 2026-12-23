@@ -1,0 +1,270 @@
+{
+ "id": "bungay",
+ "place": "blythburgh",
+ "order": 5,
+ "scene": "fire",
+ "way": "tap",
+ "title": "The dog in the church",
+ "where": "Bungay, Suffolk",
+ "when": "4 August 1577",
+ "tag": "It was a Sunday morning, and the whole town was at prayer when something black came running down the church.",
+ "inside": [
+  "The pamphlet of 1577"
+ ],
+ "begin": "What came in?",
+ "layers": {
+  "hearth": {},
+  "heart": {
+   "slow": 0.6,
+   "deep": 0.6,
+   "far": 0.5
+  }
+ },
+ "go": "St Mary's is in the middle of Bungay. Blythburgh church is open daily and free, and the door is in the north wall. The two are half an hour's drive apart.",
+ "door": {
+  "fire": 0.7,
+  "wolf": 1,
+  "eyes": 0.4
+ },
+ "door_t": 6,
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40",
+ "last": "Where did all this happen?",
+ "credits": [
+  {
+   "what": "The pamphlet",
+   "who": "Abraham Fleming, <i>A Straunge and Terrible Wunder</i>, London, 1577, at the Oxford Text Archive",
+   "lic": "Read there",
+   "url": "https://ota.bodleian.ox.ac.uk/repository/xmlui/handle/20.500.12024/A00943?show=full"
+  },
+  {
+   "what": "The same pamphlet, page by page",
+   "who": "Early English Books Online, University of Michigan",
+   "lic": "Read there",
+   "url": "https://quod.lib.umich.edu/e/eebo/a00943.0001.001/1:3?rgn=div1"
+  },
+  {
+   "what": "The parish register",
+   "who": "Invisible Works, <i>Black dog tales: Bungay</i>",
+   "lic": "Read there",
+   "url": "https://www.invisibleworks.co.uk/black-dog-tales-bungay/"
+  },
+  {
+   "what": "The town and the festival",
+   "who": "Bungay town website",
+   "lic": "Read there",
+   "url": "https://bungay-suffolk.co.uk/?p=146"
+  },
+  {
+   "what": "Fire, thunder and the dog",
+   "who": "James Easley, from Strange Advantages",
+   "lic": "Made for this, not recorded in Bungay",
+   "url": "https://strangeadvantages.com"
+  }
+ ],
+ "beats": [
+  {
+   "id": "storm",
+   "s": {
+    "fire": 0.8
+   },
+   "m": {
+    "hearth": 0.55
+   },
+   "bed": 0.9,
+   "ask": "Was anybody hurt?",
+   "b": [
+    {
+     "t": "p",
+     "x": "On the morning of Sunday the fourth of August 1577 the people of Bungay were in St Mary's church, where they were supposed to be. Some time after nine o'clock it began to rain. Then it was a good deal more than rain. There was thunder directly overhead, and lightning, and it grew so dark indoors that nobody could see the person next to them except when it flashed."
+    },
+    {
+     "t": "p",
+     "x": "The clerk was up cleaning out the gutter. A clap of thunder knocked him flat, and he got to his feet again with nothing the matter with him."
+    }
+   ]
+  },
+  {
+   "id": "dog",
+   "s": {
+    "fire": 0.55,
+    "wolf": 1
+   },
+   "m": {
+    "hearth": 0.45
+   },
+   "bed": 1,
+   "poke": [
+    "wolf"
+   ],
+   "ask": "What did it do?",
+   "b": [
+    {
+     "t": "p",
+     "x": "He was the lucky one. In the next flash there was a dog in the church."
+    },
+    {
+     "t": "p",
+     "x": "It was black, as far as anybody could make out, and it was coming down the middle of the building at a run, in among them all, faster than they could get out of its way."
+    }
+   ]
+  },
+  {
+   "id": "necks",
+   "s": {
+    "fire": 0.35,
+    "wolf": 0.6,
+    "eyes": 0.5
+   },
+   "m": {
+    "hearth": 0.35,
+    "heart": 0.3
+   },
+   "bed": 0.7,
+   "ask": "Did it touch anyone else?",
+   "b": [
+    {
+     "t": "p",
+     "x": "Two of them were on their knees, praying. It went between them, and as it passed it wrung both their necks, backwards, at the same instant, and they died where they were kneeling."
+    }
+   ]
+  },
+  {
+   "id": "purse",
+   "s": {
+    "fire": 0.4,
+    "eyes": 0.75
+   },
+   "m": {
+    "hearth": 0.35,
+    "heart": 0.3
+   },
+   "bed": 0.7,
+   "ask": "What was left afterwards?",
+   "b": [
+    {
+     "t": "p",
+     "x": "It caught another man in the back. He didn't die. He shrank, all drawn together like a piece of leather that has been held in a hot fire, or like the mouth of a purse when you pull the string."
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "s": {
+    "fire": 0.7,
+    "eyes": 0.25
+   },
+   "m": {
+    "hearth": 0.5
+   },
+   "bed": 0.9,
+   "ask": "Where did it go?",
+   "b": [
+    {
+     "t": "p",
+     "x": "When it had gone the clock was in pieces, with its wires and wheels wrenched apart. On the stones, and on the door, there were marks that hadn't been there before, and they looked as though claws had made them."
+    },
+    {
+     "t": "p",
+     "x": "The minister told everybody to pray, and they did."
+    }
+   ]
+  },
+  {
+   "id": "blyth",
+   "s": {
+    "fire": 0.5,
+    "wolf": 1,
+    "eyes": 0.5
+   },
+   "m": {
+    "hearth": 0.42,
+    "heart": 0.2
+   },
+   "bed": 0.85,
+   "poke": [
+    "wolf"
+   ],
+   "ask": "Who wrote it down?",
+   "b": [
+    {
+     "t": "p",
+     "x": "That same morning it was in the church at Blythburgh, which is twelve miles off. It got up on the beam where the cross used to stand, and swung itself down among the congregation, and killed two men and a boy. Somebody else had his hand burnt. Then it flew out again."
+    },
+    {
+     "t": "p",
+     "x": "People there will show you the north door, and the marks on it."
+    }
+   ]
+  },
+  {
+   "id": "print",
+   "s": {
+    "fire": 0.8
+   },
+   "m": {
+    "hearth": 0.55
+   },
+   "bed": 1,
+   "ask": "Was there really a dog?",
+   "b": [
+    {
+     "t": "p",
+     "x": "A writer in London called Abraham Fleming had it in print within weeks, and said that he'd got it from people who were there. Nobody had given him leave to publish it. On the second of September the Bishop of London was told to find out how that had happened."
+    },
+    {
+     "t": "link",
+     "x": "Read his pamphlet",
+     "u": "https://ota.bodleian.ox.ac.uk/repository/xmlui/handle/20.500.12024/A00943?show=full",
+     "by": "Oxford Text Archive"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "s": {
+    "fire": 0.7,
+    "eyes": 0.25
+   },
+   "m": {
+    "hearth": 0.5
+   },
+   "bed": 1,
+   "ask": "What became of it?",
+   "b": [
+    {
+     "t": "p",
+     "x": "The parish register at St Mary's has that morning in it too. It says that there was a terrible storm, and that two men were killed in the belfry. It doesn't mention a dog."
+    },
+    {
+     "t": "p",
+     "x": "It doesn't mention the man who shrank, either. Fleming said that he was thought to be still alive."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "s": {
+    "fire": 0.3,
+    "wolf": 1,
+    "eyes": 0.75
+   },
+   "m": {
+    "hearth": 0.3
+   },
+   "bed": 1,
+   "poke": [
+    "wolf"
+   ],
+   "b": [
+    {
+     "t": "p",
+     "x": "Bungay kept the dog. It's on the town's coat of arms, and the football club are the Black Dogs, and all along that coast a black dog met on the road at night is called Shuck."
+    },
+    {
+     "t": "p",
+     "x": "Since 2022 the town has held a festival for it every year on the fourth of August, the day that it came."
+    }
+   ]
+  }
+ ]
+}

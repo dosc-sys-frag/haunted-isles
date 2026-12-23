@@ -1,0 +1,315 @@
+{
+ "id": "flannan",
+ "place": "flannan",
+ "order": 4,
+ "scene": "sea",
+ "way": "scroll",
+ "title": "The Flannan light",
+ "where": "Eilean Mòr, the Flannan Isles",
+ "when": "December 1900",
+ "tag": "Three men were put on a rock in the Atlantic to keep a lamp burning, and one night it wasn't lit.",
+ "inside": [
+  "The keeper's letter",
+  "The superintendent's report"
+ ],
+ "begin": "Where had they gone?",
+ "layers": {
+  "sea": {
+   "rough": 0.7,
+   "far": 0.3,
+   "waves": 0.6
+  }
+ },
+ "go": "Twenty miles out in the Atlantic. Boat trips run from Lewis in summer when the weather allows.",
+ "door": {
+  "depth": 0,
+  "boat": 0,
+  "isle": 0.8
+ },
+ "door_t": 9.2,
+ "bed": "SA1|65.45.0.99.66.22.6.0|wind.47.0.30.0.14.15.15.30|sparkles.29.0.99.0.15.21.32.50|chimes.22.0.93.0.45.21.15.50.16|cave.43.0.50.0.99.43.91|music.15.0.30.0.door.44.26.2",
+ "credits": [
+  {
+   "what": "The telegram, Joseph Moore's letter and Robert Muirhead's report",
+   "who": "Northern Lighthouse Board",
+   "lic": "Read there",
+   "url": "https://www.nlb.org.uk/history/flannan-isles/"
+  },
+  {
+   "what": "The keepers and their families",
+   "who": "National Records of Scotland",
+   "lic": "Read there",
+   "url": "https://blog.nrscotland.gov.uk/2023/12/12/flannan-isles-lighthouse-keepers-the-disappearance/"
+  },
+  {
+   "what": "The fowlers' rules",
+   "who": "Martin Martin, <i>A Description of the Western Islands of Scotland</i>, 1703, on Undiscovered Scotland",
+   "lic": "Read there",
+   "url": "https://mail.undiscoveredscotland.co.uk/usebooks/martin-westernislands/section03.html"
+  },
+  {
+   "what": "The steamer, the late relief and the poem",
+   "who": "Wikipedia contributors",
+   "lic": "Read there",
+   "url": "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
+  },
+  {
+   "what": "The sea",
+   "who": "James Easley, from Strange Advantages",
+   "lic": "Made for this, not recorded at the Flannans",
+   "url": "https://strangeadvantages.com"
+  }
+ ],
+ "beats": [
+  {
+   "id": "wind",
+   "s": {
+    "depth": 0,
+    "boat": 1,
+    "isle": 0.1
+   },
+   "m": {
+    "sea": 0.3
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "Twenty miles out from Lewis there are some small islands called the Flannans, and the men of Lewis used to go over to them in the summer for the seabirds and their eggs. They would only set out on an east wind. If it swung round to the west before they had landed, they put the boat about and went home again."
+    },
+    {
+     "t": "p",
+     "x": "There were rules for the place. As soon as they were up the rock every man took off his hat and turned round once, the way the sun goes, and thanked God that he had got there. They prayed three times before they touched a bird. And there were words that were not to be spoken while they were on it. You couldn't say water, or rock, or shore, and you couldn't call the islands by their name."
+    },
+    {
+     "t": "p",
+     "x": "A man who was new to it was given a partner, to teach him all this before he had the chance to get it wrong. A traveller from Skye called Martin Martin wrote it down in the 1690s."
+    }
+   ]
+  },
+  {
+   "id": "lit",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 0.45
+   },
+   "m": {
+    "sea": 0.34
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "Two hundred years later a lighthouse was built on the biggest of them, Eilean Mòr, and the lamp was lit for the first time on the seventh of December 1899. Three keepers lived out there, and a fourth took his turn ashore."
+    }
+   ]
+  },
+  {
+   "id": "dark",
+   "clock": "15 December 1900",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 0.3
+   },
+   "m": {
+    "sea": 0.42
+   },
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "A year and eight days after that, at about midnight, a steamer called the <i>Archtor</i> went by on her way from Philadelphia to Leith, and her captain noticed that there was nothing showing on the Flannans. He mentioned it when he got in. It didn't reach the people who ran the lighthouses."
+    },
+    {
+     "t": "p",
+     "x": "There was a signalman on Lewis who was supposed to watch for the light. He had seen it on the seventh, and on the twelfth, and after that he didn't see it at all."
+    }
+   ]
+  },
+  {
+   "id": "boat",
+   "clock": "Boxing Day, noon",
+   "s": {
+    "depth": 0,
+    "boat": 1,
+    "still": 0,
+    "isle": 0.7
+   },
+   "m": {
+    "sea": 0.4
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "The relief boat was the <i>Hesperus</i>. She should have gone out on the twentieth, but the sea wouldn't let her, and it was noon on Boxing Day before she got there. She was bringing Joseph Moore back for his spell on the rock."
+    },
+    {
+     "t": "p",
+     "x": "There ought to have been a flag on the pole, and the empty boxes set out on the landing, and somebody coming down the steps to meet them. Captain Harvie blew the whistle. Then he fired a rocket. Then they lowered a boat and put Moore ashore, and he went up by himself."
+    }
+   ]
+  },
+  {
+   "id": "house",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 1
+   },
+   "m": {
+    "sea": 0.22
+   },
+   "bed": 0.8,
+   "b": [
+    {
+     "t": "p",
+     "x": "The gate was shut, and so was the door. In the kitchen the fire had been out for days and the clock had stopped. All the pots and pans had been washed and put away, so they had eaten their dinner. The beds were just as the men had left them when they got up."
+    },
+    {
+     "t": "p",
+     "x": "Moore went through every room. Then he ran back down to the landing, and he didn't go up again until he had company."
+    }
+   ],
+   "wide": 1
+  },
+  {
+   "id": "slate",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 1
+   },
+   "m": {
+    "sea": 0.22
+   },
+   "bed": 0.85,
+   "b": [
+    {
+     "t": "p",
+     "x": "Up in the lightroom everything was in order. The lamp had been cleaned and filled, and the blinds were on the windows. The last thing that James Ducat had written on the slate was the weather at nine o'clock on the morning of Saturday the fifteenth."
+    },
+    {
+     "t": "p",
+     "x": "So it had happened that afternoon, whatever it was, before it was time to light up."
+    }
+   ]
+  },
+  {
+   "id": "coats",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 0.9
+   },
+   "m": {
+    "sea": 0.3
+   },
+   "bed": 0.8,
+   "b": [
+    {
+     "t": "p",
+     "x": "Ducat's sea boots were gone, and his old waterproof. Thomas Marshall's boots and oilskins were missing too, and Moore knew that they only put those on to go down to the landings."
+    },
+    {
+     "t": "p",
+     "x": "The third man was Donald McArthur, who was there because one of the regular keepers was ill. His coat was still in the house. He had gone out of doors on a rock in the Atlantic, in the middle of December, in his shirt sleeves."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "s": {
+    "depth": 0,
+    "boat": 1,
+    "still": 1,
+    "isle": 0.6
+   },
+   "m": {
+    "sea": 0.36
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "Captain Harvie left Moore on the island with three volunteers to keep the lamp going, and went to send a telegram. \"A dreadful accident has happened at the Flannans,\" it began."
+    },
+    {
+     "t": "link",
+     "x": "Read the telegram, Moore's letter and the superintendent's report",
+     "u": "https://www.nlb.org.uk/history/flannan-isles/",
+     "by": "Northern Lighthouse Board"
+    }
+   ]
+  },
+  {
+   "id": "west",
+   "s": {
+    "depth": 0.04,
+    "boat": 0,
+    "isle": 0.85
+   },
+   "m": {
+    "sea": 0.5
+   },
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "The superintendent was Robert Muirhead. He had taken on all three of them himself, and he had been out to the island on the seventh of December, which made him the last person to shake their hands. He went over the whole of it."
+    },
+    {
+     "t": "p",
+     "x": "The east landing was just as it should be. At the west one the iron railings were twisted out of place, and a block of stone weighing more than a ton had been shifted on to the path. A box of ropes that was kept a hundred and ten feet above the sea had been washed away altogether, and at that same height a lifebuoy had been torn off its lashings."
+    },
+    {
+     "t": "p",
+     "x": "He thought that the keepers had gone down there on the Saturday afternoon to make things fast, and that one wave, a great deal bigger than the others, had come up the rock and swept them off it."
+    }
+   ],
+   "wide": 1
+  },
+  {
+   "id": "poem",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 0.5
+   },
+   "m": {
+    "sea": 0.3
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "Twelve years afterwards a poet put a meal on the table, untouched, and a chair lying on its side. Neither of them had been there. The pans were clean."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 0.25
+   },
+   "m": {
+    "sea": 0.38
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "Nothing of them was ever found. Ducat left a wife and four children, and McArthur a wife and two. Since 1971 the lamp has looked after itself."
+    },
+    {
+     "t": "p",
+     "x": "Moore went back on duty at the light that winter, and a seaman called Lamont was left out there with him, to keep him company."
+    }
+   ]
+  }
+ ]
+}
