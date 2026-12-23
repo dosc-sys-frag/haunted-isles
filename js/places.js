@@ -24,7 +24,7 @@
   const sorters = { az: (a, b) => a.n.replace(/^The /, "").localeCompare(b.n.replace(/^The /, "")), north: (a, b) => b.lat - a.lat };
   const H = G.haunts.filter((h) => h[3]).sort((a, b) => a[2].replace(/^The /, "").localeCompare(b[2].replace(/^The /, "")));
   function draw() {
-    const words = st.q.toLowerCase().split(/\s+/).filter(Boolean), hit = (t) => words.every((w) => t.toLowerCase().includes(w));
+    const words = st.q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?"))), hit = (t) => words.every((w) => w.test(t.toLowerCase()));
     const list = P.filter((p) => (st.k === "all" || p.k === st.k) && (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.tag, p.story].join(" "))).sort(sorters[st.sort]);
     const hs = st.nat || (st.k !== "all" && st.k !== "haunt") ? [] : H.filter((h) => hit([h[2], h[3], h[5]].join(" ")));
     $("#pcount").textContent = list.length ? list.length + (list.length === 1 ? " place" : " places") : hs.length ? "" : "Nothing matches. Try another word.";

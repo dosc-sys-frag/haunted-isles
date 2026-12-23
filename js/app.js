@@ -83,7 +83,15 @@
   })();
 
   /* ---------- filters ---------- */
-  const matchQ = (text) => !st.q || st.q.toLowerCase().split(/\s+/).every((w) => text.toLowerCase().includes(w));
+  /* A search word has to begin a word: "Dover" finds Dover and not Windover or Andover. Accents and apostrophes don't matter. */
+  const plainText = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f'\u2019]/g, "").toLowerCase();
+  let qFor = null, qRe = [], qWhole = []; const qWords = () => { if (qFor !== st.q) { qFor = st.q; const w = plainText(st.q).split(/[^a-z0-9]+/).filter(Boolean); qRe = w.map((x) => new RegExp("(^|[^a-z0-9])" + x)); qWhole = w.map((x) => new RegExp("(^|[^a-z0-9])" + x + "($|[^a-z0-9])")); } };
+  const matchQ = (text) => { if (!st.q) return true; qWords(); const t = plainText(text); return qRe.every((r) => r.test(t)); };
+  const matchWhole = (text) => { qWords(); const t = plainText(text); return qWhole.every((r) => r.test(t)); };
+  /* towns and villages, so that a search for one can say what is near it. Fetched the first time somebody goes to search. */
+  let GAZ = null; const getTowns = () => { if (GAZ) return; GAZ = []; Get("data/towns.json").then((d) => { GAZ = d.map((t) => [plainText(t[0]), t[0], t[1], t[2]]); if (st.q) { renderList(); goTown(); } }).catch(() => { GAZ = null; }); };
+  const townQ = () => { const q = plainText(st.q).replace(/\s+/g, " ").trim(); return (q.length > 2 && GAZ && GAZ.find((t) => t[0] === q)) || null; };
+  let townT = 0; const goTown = () => { clearTimeout(townT); townT = setTimeout(() => { const t = st.q && townQ(); if (t && st.view === "list") map.easeTo({ center: [t[2], t[3]], zoom: 9.6, offset: offs(), duration: 900 }); }, 700); };
   const sorters = { az: (a, b) => a.n.localeCompare(b.n) };
   /* The row at the top decides WHAT is on the map and in the list: everything, or any mix of kinds. The panel only decides how the map looks. */
   const want = (k) => !st.on.size || st.on.has(k), only = (k) => st.on.size === 1 && st.on.has(k);
@@ -126,12 +134,16 @@
   /* ---------- list view ---------- */
   function renderList() {
     spot(null); st.view = "list"; st.cur = null; nameButton();
-    const leys = currentLeys(), sch = !!st.q, plain = !sch && !only("ley") && !only("road") && !only("witch");
+    let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !only("ley") && !only("road") && !only("witch");
     /* the header: two ways to look, and a line that says what this is a list of */
     let title, sub, items = [], more = [], cc = [];
     if (sch) {
       const ok = { p: (x) => x.n + " " + x.pl + " " + x.nat + " " + x.tag + " " + x.story, h: (x) => x.n + " " + x.t + " " + x.d, a: (x) => x.n + " " + x.s, f: (x) => x.n + " " + x.cty + " crop circle" };
-      items = things().filter((o) => matchQ(ok[o.t](o.x))); cc = CC.filter((c) => matchQ(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x })); const n = items.length + leys.length + cc.length; title = n + (n === 1 ? " match" : " matches"); sub = "for \u201c" + esc(st.q) + "\u201d";
+      const tw = townQ(), good = tw ? matchWhole : matchQ, where = (o) => o.x.n + " " + (o.x.pl || o.x.cty || "");
+      const all = things(), hit = all.filter((o) => good(ok[o.t](o.x))); hit.forEach((o) => { o.r = matchWhole(o.x.n) ? 0 : matchQ(o.x.n) ? 1 : matchWhole(where(o)) ? 2 : matchQ(where(o)) ? 3 : 4; }); hit.sort((a, b) => a.r - b.r);
+      items = hit.filter((o) => o.r < 4); said = hit.filter((o) => o.r === 4); { const ws = plainText(st.q).split(/[^a-z0-9]+/).filter(Boolean); if (ws.length > 1) { const ph = new RegExp("(^|[^a-z0-9])" + ws.join("[^a-z0-9]+")), as = said.filter((o) => ph.test(plainText(ok[o.t](o.x)))); if (as.length || items.length) said = as; } } cc = CC.filter((c) => good(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x }));
+      if (tw) { const at = [tw[2], tw[3]], seen = new Set(items.map((o) => o.x)); near = all.filter((o) => !seen.has(o.x)).map((o) => Object.assign(o, { km: kmBetween(at, [o.lon, o.lat]) })).filter((o) => o.km < 25).sort((a, b) => a.km - b.km).slice(0, 25); const nx = new Set(near.map((o) => o.x)); said = said.filter((o) => !nx.has(o.x)); nearName = tw[1]; leys = leys.filter((l) => matchWhole(l.n + " " + l.note + " " + l.m.join(" "))); }
+      const n = items.length + near.length + said.length + leys.length + cc.length; title = tw ? tw[1] : n + (n === 1 ? " match" : " matches"); sub = tw ? n + (n === 1 ? " place or line" : " places and lines") + " here, nearby or that mention it" : "for \u201c" + esc(st.q) + "\u201d";
     } else if (only("ley")) { title = leys.length + " lines"; sub = "leys, sun lines and built lines"; }
     else if (only("road")) { title = leys.length + " old roads"; sub = "Roman roads, ancient trackways and corpse roads"; }
     else if (only("witch")) { title = G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people"; sub = "accused of witchcraft in Scotland, 1563 to 1736"; }
@@ -150,10 +162,10 @@
     };
     const put = (h, list, cap) => { if (!list.length) return; if (h) body.appendChild(el("h3", "more", h)); const ul = el("ul", "rows"); list.slice(0, cap).forEach((o) => ul.appendChild(row(o))); body.appendChild(ul); if (list.length > cap) body.appendChild(el("p", "empty", (list.length - cap) + " more. Zoom in to see them.")); };
     if (only("witch")) body.appendChild(el("p", "empty", "Each violet light is a place where people were accused, and the brighter ones had more. Tap one to see how many."));
-    put("", items, 400);
-    if (leys.length) { const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley' + (isRoad(l) ? " road" : "") + '">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
-    put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8);
-    if (sch && !items.length && !leys.length && !cc.length) body.appendChild(el("p", "empty", "Nothing matches. Try another word."));
+    put("", items, 400); put("Near " + esc(nearName), near, 25);
+    if (leys.length) { if (sch) body.appendChild(el("h3", "more", "Lines and old roads")); const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley' + (isRoad(l) ? " road" : "") + '">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
+    put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8); put("Mentioned in the story", said, 40);
+    if (sch && !items.length && !near.length && !said.length && !leys.length && !cc.length) body.appendChild(el("p", "empty", "Nothing matches. Try another word."));
     body.scrollTop = 0; highlight(null, null);
   }
 
@@ -410,7 +422,8 @@
     /* One tap shows just that kind. Another kind can be added to it, and tapping a lit one takes it off again. */
     const k = c.dataset.k; if (st.heat) setHeat(false); c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); setKinds(k === "all" ? [] : st.on.has(k) ? [...st.on].filter((x) => x !== k) : [...st.on, k]); if (st.view !== "list" && !st.trail) closeSheet(); renderList();
   }));
-  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.on.size || st.heat)) { setHeat(false); setKinds([]); } renderList(); if (st.q && snap === "peek") setSnap("half"); });
+  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.on.size || st.heat)) { setHeat(false); setKinds([]); } renderList(); getTowns(); goTown(); if (st.q && snap === "peek") setSnap("half"); });
+  $("#q").addEventListener("focus", getTowns);
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));

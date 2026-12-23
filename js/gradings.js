@@ -15,7 +15,7 @@
   $("#gq").value = st.q;
   function pool() {
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
-    return P.filter((p) => (st.n === "" || p.g[3] === +st.n) && words.every((w) => (p.n + " " + p.pl + " " + p.g[0] + " " + p.g[1]).toLowerCase().includes(w)));
+    return P.filter((p) => (st.n === "" || p.g[3] === +st.n) && words.every((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?")).test((p.n + " " + p.pl + " " + p.g[0] + " " + p.g[1]).toLowerCase())));
   }
   function draw() {
     const A = pool(), L = A.filter((p) => st.t === "" || p.g[2] === +st.t).sort(sorters[st.s]);
