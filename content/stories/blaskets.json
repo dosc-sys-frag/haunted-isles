@@ -10,7 +10,8 @@
  "tag": "A fiddler went to sea one night and came home with a tune that nobody had taught him.",
  "inside": [
   "An islander telling it in 1968",
-  "Whale song"
+  "Whale song",
+  "A photograph of the men and their boat"
  ],
  "begin": "What did they hear?",
  "layers": {
@@ -36,54 +37,21 @@
    "m": {
     "sea": 0.38
    },
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "At the far end of Kerry, where Ireland runs out, there are some islands called the Blaskets. People lived on them for hundreds of years, and caught fish, and told stories, until 1953, when there were too few of them left to manage and they had to go and live on the mainland. This was a long time before that."
+     "x": "One night some fishermen were rowing out to Inis Mhic Uibhleáin, an island off the far end of Kerry with a single house on it, and one of them had brought his fiddle. This was when people still lived on the Blasket Islands, before the last of them left in 1953. The boat was only canvas, stretched over thin wooden ribs and painted with tar, and when you sat in the bottom of it you could feel the whole Atlantic moving about underneath you, like the back of something asleep."
     },
     {
-     "t": "p",
-     "x": "One night three men were rowing out to Inis Mhic Uibhleáin, which is so small that it had a single house on it. One of them had brought his fiddle."
+     "t": "img",
+     "f": "s_blaskets_boat",
+     "w": 900,
+     "h": 729,
+     "alt": "A black and white photograph of a dozen men and a boy in flat caps carrying a long, light, open boat up from the water, with its thin wooden ribs showing inside",
+     "cap": "Men from the Blasket Islands carrying one of their canvas boats, in 1935."
     }
-   ],
-   "bed": 1
-  },
-  {
-   "id": "skin",
-   "s": {
-    "depth": 0.1,
-    "boat": 1
-   },
-   "m": {
-    "sea": 0.38
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "You ought to know about the boat. It was made of thin wooden ribs, with canvas pulled over them and tar painted over that, and it was so light that the men could carry it up the beach on their heads. When you sat in the bottom of it you could feel the whole Atlantic moving about underneath you, like the back of something asleep."
-    }
-   ],
-   "bed": 1
-  },
-  {
-   "id": "stop",
-   "s": {
-    "depth": 0.2,
-    "boat": 1,
-    "still": 1,
-    "ring": 0.5
-   },
-   "m": {
-    "sea": 0.28,
-    "whale": 0.15
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "They were a good way out when one of them stopped rowing, and then they all did, because there was music. It was slow, and it was so sad that nobody wanted to be the first to say anything. They looked round for another boat, and there wasn't one. The music was coming up through the floor."
-    }
-   ],
-   "bed": 0.85
+   ]
   },
   {
    "id": "ear",
@@ -97,17 +65,17 @@
     "sea": 0.28,
     "whale": 0.28
    },
+   "bed": 0.65,
    "b": [
     {
      "t": "p",
-     "x": "You could hear it better if you put your ear to the bottom."
+     "x": "They were a good way out when they heard music. It was slow and sad, and it was coming up through the floor of the boat."
     },
     {
      "t": "hold",
      "x": "Press and hold"
     }
-   ],
-   "bed": 0.65
+   ]
   },
   {
    "id": "down",
@@ -121,55 +89,13 @@
    "m": {
     "whale": 0.6
    },
+   "bed": 0.65,
    "b": [
     {
      "t": "p",
-     "x": "Most people would have rowed for their lives. The fiddler got out his fiddle. He tried one note and then another, and lost the tune, and found it again, with the oars up and the boat going wherever it liked, and by the time they bumped against the island he had the whole of it by heart."
+     "x": "Most people would have rowed for their lives, but the fiddler got out his fiddle and played it back, a bit at a time, until he had the whole of it by heart."
     }
-   ],
-   "bed": 0.65
-  },
-  {
-   "id": "house",
-   "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 1
-   },
-   "m": {
-    "sea": 0.28,
-    "fire": 0.2
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "That's how some people tell it. Others say that there was never any boat, and that he was in bed in the one house on the island when the tune came over the roof in the middle of the night. He got up in the dark and played along with it until he had it."
-    },
-    {
-     "t": "p",
-     "x": "And there are some who say that it had words. A woman of the fairies had come in across the waves, and she was singing them, and she had to be gone before the cock crowed."
-    }
-   ],
-   "bed": 1
-  },
-  {
-   "id": "funeral",
-   "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 0.75,
-    "lights": 1
-   },
-   "m": {
-    "sea": 0.28
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "A man called Robin Flower used to come over from London to learn Irish from the islanders, and he asked them what the music was. It was a funeral, they said. Fairies don't live for ever, any more than we do. One of them had died that night, and the rest were going by with the body, and the fiddler happened to be awake."
-    }
-   ],
-   "bed": 1
+   ]
   },
   {
    "id": "name",
@@ -181,10 +107,11 @@
    "m": {
     "sea": 0.28
    },
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "It's called <i>Port na bPúcaí</i>, the tune of the fairies. A man from the Great Blasket called Seán Cheaist Ó Catháin knew it, and knew the story as well, and in 1968 somebody asked him for both. He did the telling first, in Irish, and then he picked up his fiddle and played."
+     "x": "It's called <i>Port na bPúcaí</i>, the tune of the fairies, and people all over Ireland play it now. In 1968 a man from the Great Blasket, Seán Cheaist Ó Catháin, told the story in Irish and then picked up his own fiddle and played the tune."
     },
     {
      "t": "link",
@@ -193,8 +120,7 @@
      "by": "On SoundCloud",
      "file": "port"
     }
-   ],
-   "bed": 1
+   ]
   },
   {
    "id": "whale",
@@ -207,39 +133,51 @@
    "m": {
     "whale": 0.64
    },
+   "bed": 0.6,
    "b": [
     {
      "t": "p",
-     "x": "There is something else that sings in that sea. Humpback whales go past in the winter, on their way to somewhere warmer, and they do it as they go, very low and very slow, and it carries for miles under the water. If one of them went by beneath a thing made of canvas and tar, the whole of it would hum like a drum."
-    },
-    {
-     "t": "p",
-     "x": "The one underneath this boat was singing in Alaska, in November 2020."
-    },
-    {
-     "t": "p",
-     "x": "And in the 1990s a piper called Ronan Browne was listening to some old tapes when he heard the beginning of the tune. There it was, in the middle of a lot of killer whales."
+     "x": "Humpback whales go south through that sea in the winter, singing as they go, and some people think that's what it was, a whale passing underneath in the dark and the canvas humming with the sound of it."
     }
-   ],
-   "bed": 0.6
+   ]
   },
   {
-   "id": "end",
+   "id": "house",
    "s": {
     "depth": 0,
-    "boat": 1,
-    "isle": 0.1
+    "boat": 0,
+    "isle": 1
    },
    "m": {
-    "sea": 0.38
+    "sea": 0.28,
+    "fire": 0.2
    },
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "Whether it was a funeral or a whale, the men in the boat weren't in a position to look. Seamus Heaney put the fiddler in a poem, and people all over Ireland still play the tune."
+     "x": "The tune has words as well, though hardly anybody sings them. They belong to a woman of the fairies, who has come in over the waves and can only stay until the cock crows. An island fiddler called Muiris Ó Dálaigh passed them on, many years ago, with a warning that you can only sing this song if you believe the story."
     }
-   ],
-   "bed": 1
+   ]
+  },
+  {
+   "id": "funeral",
+   "s": {
+    "depth": 0,
+    "boat": 0,
+    "isle": 0.75,
+    "lights": 1
+   },
+   "m": {
+    "sea": 0.28
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "There was no boat at all in the story that the islanders told Robin Flower, who used to come over from London to learn Irish from them. They said that the fiddler was at home on Inis Mhic Uibhleáin, and the music went over the roof of his house in the night, and he learned it as it passed. It was a funeral. One of the fairies had died, and the others were carrying the body to the island to be buried."
+    }
+   ]
   }
  ],
  "go": "The island is private. You can look out at it from Slea Head or Dunquin, and the Blasket Centre at Dunquin tells the islanders' story.",
@@ -249,6 +187,18 @@
    "who": "Chris Gabriele, US National Park Service, Glacier Bay, 13 November 2020",
    "lic": "Public domain. Cleaned up a little",
    "url": "https://www.nps.gov/glba/learn/nature/soundclips.htm"
+  },
+  {
+   "what": "The photograph of the men with the boat",
+   "who": "Albert Eskeröd, 1935. “The Photographic Collection, B006.18.00038” by <a href=\"https://www.duchas.ie/en/cbeg/21996\">Dúchas</a> © National Folklore Collection, UCD",
+   "lic": "CC BY-NC 4.0",
+   "url": "https://www.duchas.ie/en/cbeg/21996"
+  },
+  {
+   "what": "The whales in winter",
+   "who": "Futility Closet, <i>Sea Music</i>",
+   "lic": "Read there",
+   "url": "https://www.futilitycloset.com/2015/02/11/sea-music/"
   },
   {
    "what": "The tune and the telling, 1968",
@@ -267,12 +217,6 @@
    "who": "The Ó Dálaigh family and Muireann Nic Amhlaoibh, in The Irish Times",
    "lic": "Read there",
    "url": "https://www.irishtimes.com/culture/music/the-fairy-tune-from-the-blasket-islands-given-new-life-1.3952348"
-  },
-  {
-   "what": "The killer whale tape",
-   "who": "Ronan Browne, quoted by Futility Closet",
-   "lic": "Read there",
-   "url": "https://www.futilitycloset.com/2015/02/11/sea-music/"
   },
   {
    "what": "Sea, wind and voices",
