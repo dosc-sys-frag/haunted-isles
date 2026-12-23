@@ -226,42 +226,28 @@
    ]
   },
   {
-   "id": "robins",
-   "s": {
-    "fire": 0.55,
-    "heads": 0.7,
-    "eyes": 0.25
-   },
-   "m": {
-    "hearth": 0.45
-   },
-   "bed": 0.85,
-   "ask": "Did he get them back?",
-   "b": [
-    {
-     "t": "p",
-     "x": "The heads themselves ended up at Southampton University, where a chemist called Don Robins went to look at them in 1977 and was asked if he'd like to take them home. The offer nearly panicked him, he said, but he couldn't refuse it. He hid them under a tree in his garden the first night, and kept them in the shed for a couple of months before he'd have them indoors. Then he took them to Frank Hyde, an astrologer in Kilburn, who dowsed over them and asked if he could keep them for a while. Robins said yes."
-    }
-   ]
-  },
-  {
    "id": "end",
    "s": {
-    "fire": 0.28,
-    "eyes": 0.75
+    "fire": 0.35,
+    "heads": 0.5,
+    "eyes": 0.6
    },
    "m": {
-    "hearth": 0.31
+    "hearth": 0.34
    },
-   "poke": [
-    "wolf"
-   ],
    "bed": 1,
    "b": [
     {
      "t": "p",
+     "x": "The heads themselves ended up at Southampton University, where a chemist called Don Robins went to look at them in 1977 and was asked if he'd like to take them home. The offer nearly panicked him, he said, but he couldn't refuse it. He hid them under a tree in his garden the first night, and kept them in the shed for a couple of months before he'd have them indoors. Then he took them to Frank Hyde, an astrologer in Kilburn, who dowsed over them and asked if he could keep them for a while. Robins said yes."
+    },
+    {
+     "t": "p",
      "x": "Not long after, Hyde was badly hurt in a car crash. Robins never managed to reach him again, and that's the last anyone knows of the two heads."
     }
+   ],
+   "poke": [
+    "wolf"
    ]
   }
  ],
