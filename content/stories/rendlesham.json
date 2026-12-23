@@ -37,22 +37,22 @@
  "beats": [
   {
    "id": "gate",
-   "clock": "26 December, about 3am",
+   "clock": "27 December 1980",
    "s": {
-    "walk": 0
+    "walk": 0,
+    "torch": 1
    },
-   "m": {},
+   "m": {
+    "hiss": 0.18,
+    "radio": 0.3
+   },
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "Nothing is supposed to happen on the night after Christmas Day. Everybody who can be asleep is asleep. But somebody has to guard the gate, and at RAF Woodbridge in Suffolk, in 1980, it was a couple of American airmen, a long way from home, with nothing to look at but a pine forest."
-    },
-    {
-     "t": "p",
-     "x": "At about three in the morning some lights came down out of the sky and went in among the trees. The airmen thought that a plane had crashed. They asked if they could go and help, and three of them went in on foot."
+     "x": "Late on the twenty-seventh of December 1980 somebody came to tell Lieutenant Colonel Charles Halt that it was back. He was the deputy commander of RAF Woodbridge, an American air base in Suffolk, and he had heard quite enough about it already. He took some men and a Geiger counter and went into Rendlesham Forest to put a stop to the whole thing, and he had a little tape recorder in his hand, the kind you use for making notes, which he switched on."
     }
-   ],
-   "bed": 1
+   ]
   },
   {
    "id": "ship",
@@ -63,54 +63,22 @@
    "m": {
     "radio": 0.2
    },
+   "bed": 0.8,
    "b": [
     {
      "t": "p",
-     "x": "It wasn't a plane. What they said they found, standing on legs among the pine trees or else hanging just above the ground, was a metal thing shaped like a triangle, about as wide as a small car is long. It had a red light on the top and blue ones underneath, and it was so bright that the whole forest had turned white."
+     "x": "It had started at about three in the morning on the twenty-sixth, when the airmen guarding the east gate saw lights come down into the trees and thought that a plane had crashed. Three of them went in on foot. They said they found a metal thing shaped like a triangle, two or three metres across, standing on legs or hanging just above the ground, with a red light on the top and blue ones underneath, and so bright that the whole forest had turned white. When they went closer it slipped away between the trees, and on the farm next door all the animals went mad at once. In daylight there were three dents in the ground where it might have stood, and broken branches above them, and the police came out and said it had probably been an animal. Two weeks later, when Halt wrote to the Ministry of Defence on a single sheet headed <i>Unexplained Lights</i>, that night was where he began."
     },
     {
-     "t": "p",
-     "x": "They went closer, and it went further away. It slipped off between the trees, and on the farm next door all the animals went mad at once."
+     "t": "img",
+     "f": "s_memo",
+     "w": 986,
+     "h": 1400,
+     "alt": "A typed memo headed Department of the Air Force, dated 13 January 1981, with the subject Unexplained Lights, signed by Charles I. Halt",
+     "cap": "Halt remembered the dates as a day later than they were.",
+     "file": "memo"
     }
-   ],
-   "bed": 0.8
-  },
-  {
-   "id": "dents",
-   "s": {
-    "walk": 0.6
-   },
-   "m": {},
-   "b": [
-    {
-     "t": "p",
-     "x": "When it got light they went back, as you would, and there were three dents in the ground where it might have stood, and broken branches up above. The police came out to have a look too. They thought that it had probably been an animal."
-    }
-   ],
-   "bed": 1
-  },
-  {
-   "id": "halt",
-   "clock": "Two nights later",
-   "s": {
-    "walk": 0.85,
-    "torch": 1
-   },
-   "m": {
-    "hiss": 0.18,
-    "radio": 0.3
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "Somebody came to tell the deputy commander that it was back. His name was Lieutenant Colonel Charles Halt, and he had heard quite enough about it already. He took some men and a Geiger counter and went into the forest to put a stop to the whole thing."
-    },
-    {
-     "t": "p",
-     "x": "They had a big lamp with them that wouldn't work, and they had to send for another. Halt had a little tape recorder in his hand, the kind you use for making notes, and he switched it on."
-    }
-   ],
-   "bed": 1
+   ]
   },
   {
    "id": "t0125",
@@ -124,17 +92,13 @@
     "hiss": 0.18,
     "radio": 0.33
    },
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "They began with the dents. The Geiger counter clicked at them. Then the men looked at the trees, and found that they'd been scraped, and that the scrapes were always on the side that faced the clearing. They took some of the sap away with them to look at later."
-    },
-    {
-     "t": "p",
-     "x": "Halt was careful with his tape. He kept switching it off to save it, so the night comes out in pieces."
+     "x": "His men took him to the dents first, and the Geiger counter clicked at them a little more than it clicked anywhere else. The trees round about had been scraped, always on the side that faced the dents, and they took some of the sap away to look at later. He kept switching the recorder off to save the tape, so the night comes out in pieces, each one with the time on it."
     }
-   ],
-   "bed": 1
+   ]
   },
   {
    "id": "t0148",
@@ -149,18 +113,14 @@
     "geiger": 0.3,
     "radio": 0.41
    },
+   "bed": 1,
+   "wide": 1,
    "b": [
     {
      "t": "p",
-     "x": "The farm animals had started up again. Halt mentioned it to his tape recorder. And then one of the men said that there was a light."
-    },
-    {
-     "t": "p",
-     "x": "It was small and red, and it was straight ahead of them, between the trees."
+     "x": "By twelve minutes to two the farm animals had started up again, and he mentioned it to the tape. Then one of the men said that there was a light. It was small and red, and it was straight ahead of them between the trees, winking. Sceptics have said ever since that it was the lighthouse at Orford Ness, a few miles off on the coast, which showed low down between the trees from the edge of the forest and flashed once every five seconds, as the red light on the tape does. Halt has always said that he knew perfectly well what was out there on the coast, and that this was something else."
     }
-   ],
-   "wide": 1,
-   "bed": 1
+   ]
   },
   {
    "id": "t0244",
@@ -175,34 +135,13 @@
     "hiss": 0.18,
     "radio": 0.45
    },
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "So they followed it. They followed it out of the forest and across a field, and across another field after that, and it stayed just as far away as it had been to begin with, which is what lights in forests have always done to people. It sat on the horizon and winked at them."
+     "x": "They followed it out of the forest and across a field, and across another field after that, and it stayed just as far away as it had been to begin with."
     }
-   ],
-   "bed": 1
-  },
-  {
-   "id": "t0305",
-   "clock": "03:05",
-   "s": {
-    "walk": 1.25,
-    "field": 1,
-    "moons": 1,
-    "full": 0
-   },
-   "m": {
-    "hiss": 0.18,
-    "radio": 0.5
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "By now the sky had joined in. There were two more of them away to the north, like half moons with coloured lights on, and while Halt was busy describing them they filled themselves in and turned into whole ones."
-    }
-   ],
-   "bed": 1
+   ]
   },
   {
    "id": "t0315",
@@ -218,13 +157,13 @@
     "hiss": 0.18,
     "radio": 0.56
    },
+   "bed": 0.75,
    "b": [
     {
      "t": "p",
-     "x": "Then there was one in the south, and that one was coming towards them. It let down a beam of light and touched the ground with it. You can hear one of the men shouting."
+     "x": "Then there were lights in the sky as well. Through binoculars the two to the north were shaped like half moons, and while Halt was describing them they turned into full circles. A third, in the south, was coming towards them, and it let a beam of light down to the ground, and on the tape you can hear one of the men shout."
     }
-   ],
-   "bed": 0.75
+   ]
   },
   {
    "id": "t0400",
@@ -239,26 +178,11 @@
     "hiss": 0.18,
     "radio": 0.46
    },
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "It was four in the morning by the time Halt made the last of his notes. One of the lights was still up there, hanging over the base with its beams coming down, and soon after that the tape runs out."
-    }
-   ],
-   "bed": 1
-  },
-  {
-   "id": "tape",
-   "s": {
-    "walk": 1.6
-   },
-   "m": {
-    "radio": 0.17
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "Here it is. It lasts for eighteen minutes, and the red light turns up when you're about two-thirds of the way through."
+     "x": "They watched for most of an hour after that. The tape lasts eighteen minutes, and the last thing on it is Halt at four in the morning. One of the lights, he says, is still up there over the base, and its beams are still coming down. Soon after that the tape runs out."
     },
     {
      "t": "audio",
@@ -269,71 +193,7 @@
      "by": "Lt Col Charles Halt, played from Wikimedia Commons",
      "file": "tape"
     }
-   ],
-   "bed": 0.85
-  },
-  {
-   "id": "memo",
-   "s": {
-    "walk": 1.75
-   },
-   "m": {},
-   "b": [
-    {
-     "t": "p",
-     "x": "Halt had followed a red light across two fields in the middle of the night, and watched another one put a beam down on the ground, and now he had to explain it to the Ministry of Defence. It was the middle of January before he got it on to paper, and when he did it came to a single sheet. At the top, where it asked for a subject, he put <i>Unexplained Lights</i>. It was more than two years before anybody outside was allowed to read it."
-    },
-    {
-     "t": "img",
-     "f": "s_memo",
-     "w": 986,
-     "h": 1400,
-     "alt": "A typed memo headed Department of the Air Force, dated 13 January 1981, with the subject Unexplained Lights, signed by Charles I. Halt",
-     "cap": "Halt remembered the dates as a day later than they were.",
-     "file": "memo"
-    }
-   ],
-   "bed": 1
-  },
-  {
-   "id": "five",
-   "s": {
-    "walk": 1.95,
-    "house": 1
-   },
-   "m": {
-    "radio": 0.2
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "A few miles away on the coast, at Orford Ness, there was a lighthouse. From the edge of the forest you could see it low down between the trees, and it flashed once every five seconds, and so does the light on the tape."
-    },
-    {
-     "t": "p",
-     "x": "And on that first night, at about three in the morning, an enormous shooting star had gone over the south of England."
-    },
-    {
-     "t": "p",
-     "x": "People have been putting this to Halt for years. He says that he knew perfectly well what was out there on the coast, and that this was something else."
-    }
-   ],
-   "wide": 1,
-   "bed": 1
-  },
-  {
-   "id": "end",
-   "s": {
-    "walk": 2.1
-   },
-   "m": {},
-   "b": [
-    {
-     "t": "p",
-     "x": "The sea got the lighthouse eventually. It came so close that they switched the light off in 2013, and in 2020 they took the tower down before it could fall in. But the forest is still there, and there's a path through it now with signposts, and you can go and stand at the edge of the trees after dark and look out the way that they did."
-    }
-   ],
-   "bed": 1
+   ]
   }
  ],
  "go": "Forestry England has a signed UFO Trail from the Rendlesham Forest Centre. It's free, but you pay to park.",
