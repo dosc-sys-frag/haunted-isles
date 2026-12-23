@@ -33,6 +33,9 @@
     "WX",
     "K"
    ]
+  },
+  "tape": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Rendelsham.ogg/Rendelsham.ogg.mp3"
   }
  },
  "beats": [
@@ -120,7 +123,8 @@
    "m": {
     "hiss": 0.18,
     "geiger": 0.3,
-    "radio": 0.41
+    "radio": 0.41,
+    "tape": 0.1
    },
    "bed": 1,
    "wide": 1,
@@ -150,7 +154,8 @@
    },
    "m": {
     "hiss": 0.18,
-    "radio": 0.45
+    "radio": 0.45,
+    "tape": 0.2
    },
    "bed": 1,
    "b": [
@@ -180,7 +185,8 @@
    },
    "m": {
     "hiss": 0.18,
-    "radio": 0.56
+    "radio": 0.56,
+    "tape": 0.3
    },
    "bed": 0.75,
    "b": [
@@ -201,7 +207,8 @@
    },
    "m": {
     "hiss": 0.18,
-    "radio": 0.46
+    "radio": 0.46,
+    "tape": 0.4
    },
    "bed": 1,
    "b": [

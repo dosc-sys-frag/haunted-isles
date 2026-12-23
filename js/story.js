@@ -62,6 +62,10 @@
       const g = ac.createGain(); g.gain.value = 0; g.connect(bus.input); const send = ac.createGain(); send.gain.value = 0.2; g.connect(send); send.connect(bus.send);
       const set = (v) => g.gain.setTargetAtTime(v * v * 1.6, ac.currentTime, 0.15); let stop = () => {};
       if (HOUSE[n]) return houseNoise(n, g, send, set);
+      /* the real tape, streamed from where it is kept and played very low under the last screens. A phone ignores a volume set on a
+         recording, so it goes through the same desk as everything else. It was started once, silently, on the first tap, or a phone would refuse it later. */
+      if (n === "tape") { const el = tapeEl; if (!el || !tapeSrc) return { set() {}, stop() {} }; const bp = ac.createBiquadFilter(); bp.type = "highpass"; bp.frequency.value = 260; tapeSrc.disconnect(); tapeSrc.connect(bp); bp.connect(g); send.gain.value = 0.35;
+        return { set: (v) => { set(tapeOff ? 0 : v * 0.7); if (el.paused && !tapeOff && !document.hidden) { const q = el.play(); if (q) q.catch(() => {}); } }, stop: () => { el.pause(); } }; }
       /* ---------- the battle over Edge Hill: recordings and two made sounds, each a long way off until it is turned up ---------- */
       if (BATTLE[n]) {
         const c = BATTLE[n], lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.Q.value = 0.3; lp.connect(g); send.gain.value = c.wet; let alive = true, lvl = 0, buf = null, timer = 0; const timers = [];
@@ -109,9 +113,12 @@
       /* hiss: a small tape running, with a hum under it */
       const s = ac.createBufferSource(); s.buffer = SACore.noise(ac, "pink", 7); s.loop = true; const bp = ac.createBiquadFilter(); bp.type = "highpass"; bp.frequency.value = 1500; s.connect(bp); bp.connect(g); s.start(); send.gain.value = 0; stop = () => s.stop(); return { set: (v) => set(v * 0.45), stop };
     }
+    let tapeEl = null, tapeSrc = null, tapeOff = false;
+    function tapePrime() { if (tapeEl || !D.layers.tape) return; try { const el = new Audio(); el.crossOrigin = "anonymous"; el.preload = "none"; el.src = D.layers.tape.src; tapeSrc = ac.createMediaElementSource(el); tapeEl = el; el.addEventListener("error", () => { tapeOff = true; });
+      const q = el.play(); if (q) q.then(() => { if (!live.tape) el.pause(); }).catch(() => {}); } catch (e) { tapeEl = null; tapeSrc = null; } }
     function get(n) {
       if (live[n]) return live[n];
-      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || HOUSE[n] || BATTLE[n]) return (live[n] = special(n));
+      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || n === "tape" || HOUSE[n] || BATTLE[n]) return (live[n] = special(n));
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
     /* the ground under everything: James's own Far Shore mix, at his levels, played whole */
@@ -136,20 +143,22 @@
       if (D.layers.whale) whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
       SACore.decode(D.bed).rows.forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
-      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss"].includes(n) && !HOUSE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
+      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
       const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
     }
     return {
       warm, get on() { return on; },
-      start() { ac = SACore.ctx(); if (!ac) return false; prep(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
-      cut() { on = false; clearInterval(tick); if (ac) ac.suspend(); },
-      stop() { on = false; clearInterval(tick); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
+      start() { ac = SACore.ctx(); if (!ac) return false; prep(); tapePrime(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
+      cut() { on = false; clearInterval(tick); if (tapeEl) tapeEl.pause(); if (ac) ac.suspend(); },
+      stop() { on = false; clearInterval(tick); if (tapeEl) setTimeout(() => { if (!on) tapeEl.pause(); }, 700); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
       want(m, b) { want = m; bedWant = b == null ? 1 : b; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); bed.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
       phone() { const h = ac.createBiquadFilter(), k = ac.createBiquadFilter(), a = ac.createAnalyser(); h.type = k.type = "highpass"; h.frequency.value = k.frequency.value = 380; a.fftSize = 4096; out.connect(h); h.connect(k); k.connect(a); const d = new Float32Array(4096); return () => { a.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((q, x) => q + x * x, 0) / 4096); }; },
       level() { const d = new Float32Array(bus.meter.fftSize); bus.meter.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
       bedLevel() { const d = new Float32Array(bed.meter.fftSize); bed.meter.getFloatTimeDomainData(d); return bedNow * Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
       poke(n) { if (n === "wolf") { const w = live.bedwolf; if (on && w && w.gen.poke) w.gen.poke(); return; } if (on && live[n] && live[n].poke) live[n].poke(); }, pop() { if (live.hearth) live.hearth.pop(true); },
-      hide(h) { if (!ac || !on) return; h ? ac.suspend() : ac.resume(); },
+      hide(h) { if (!ac || !on) return; if (h && tapeEl) tapeEl.pause(); h ? ac.suspend() : ac.resume(); },
+      /* when the reader presses play on the tape itself, the one underneath stops for good */
+      tapeDone() { tapeOff = true; if (tapeEl) tapeEl.pause(); },
     };
   })();
   const sb = $("#snd");
@@ -212,7 +221,7 @@
   /* ---------- things to press ---------- */
   $$(".hold").forEach((b) => { const on = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!Snd.on) { begun = true; setLoud(true); } holding = true; b.classList.add("down"); Snd.hold(1); Snd.room("under"); if (calm) { held = 1; dirty = true; kick(); } }, up = () => { if (!holding) return; holding = false; if (calm) { held = 0; dirty = true; kick(); } b.classList.remove("down"); Snd.hold(0); Snd.room((beats[cur] || {}).room); };
     b.addEventListener("pointerdown", (e) => { try { b.setPointerCapture(e.pointerId); } catch (x) {} on(e); }); b.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false }); ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"].forEach((n) => b.addEventListener(n, up)); b.addEventListener("keydown", on); b.addEventListener("contextmenu", (e) => e.preventDefault()); });
-  $$("audio").forEach((a) => { a.addEventListener("play", () => Snd.duck(0.12)); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => Snd.duck(1))); const src = a.querySelectorAll("source"); if (src.length) src[src.length - 1].addEventListener("error", () => { a.hidden = true; a.parentNode.querySelector(".gone").hidden = false; }); });
+  $$("audio").forEach((a) => { a.addEventListener("play", () => { Snd.tapeDone(); Snd.duck(0.12); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => Snd.duck(1))); const src = a.querySelectorAll("source"); if (src.length) src[src.length - 1].addEventListener("error", () => { a.hidden = true; a.parentNode.querySelector(".gone").hidden = false; }); });
   $$(".vid").forEach((v) => v.querySelector("button").addEventListener("click", () => { Snd.duck(0); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.yt + "?autoplay=1&rel=0&playsinline=1"; f.title = v.dataset.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; v.querySelector(".vf").replaceChildren(f); }));
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
   /* the map is the next stop: fetch it while the story is being read */
