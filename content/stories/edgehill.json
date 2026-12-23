@@ -69,14 +69,14 @@
  ],
  "beats": [
   {
-   "id": "field",
+   "id": "king",
    "s": {},
    "m": {},
    "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "The first great battle of the Civil War was fought in the fields under Edge Hill, near the village of Kineton, in October 1642. That year Christmas Eve fell on a Saturday."
+     "x": "Early in 1643 the King, who was at Oxford, sent six officers to a village under Edge Hill to find out whether a story was true. The first great battle of the war had been fought in the fields there the October before, and word had come from Kineton that it was being fought again at night, in the sky. Colonel Lewis Kirke went, with Captain Dudley, Captain Wainman and three other gentlemen."
     },
     {
      "t": "img",
@@ -90,7 +90,7 @@
   },
   {
    "id": "drums",
-   "clock": "Saturday, after midnight",
+   "clock": "The Saturday before Christmas",
    "s": {},
    "m": {
     "drums": 0.45
@@ -99,38 +99,12 @@
    "b": [
     {
      "t": "p",
-     "x": "Between twelve and one that night there were some shepherds out there, with a few other countrymen and some travellers, and they heard drums a long way off. Then they heard something else, which was the noise that soldiers make when they are dying."
-    },
-    {
-     "t": "p",
-     "x": "They stood still. It came nearer. They made up their minds to leave, as quickly as they could."
+     "x": "At Kineton they went to the minister, Mr Marshall, and heard it from him. On the Saturday night before Christmas, between twelve and one, some shepherds had been out in those fields with a few other countrymen and some travellers when they heard drums a long way off, and then men groaning as if they were dying. It came nearer, and they decided to run."
     }
    ]
   },
   {
    "id": "air",
-   "s": {
-    "army": 1,
-    "fight": 0.5
-   },
-   "m": {
-    "drums": 0.7,
-    "muskets": 0.5,
-    "cannon": 0.4,
-    "horses": 0.45,
-    "cries": 0.35
-   },
-   "bed": 0.6,
-   "wide": 1,
-   "b": [
-    {
-     "t": "p",
-     "x": "They were too late. The men who were making the noise had appeared over their heads, in the air, with their flags out and their drums beating, and muskets going off, and cannon, and horses neighing. One army carried the King's colours and the other carried Parliament's, and they went at each other."
-    }
-   ]
-  },
-  {
-   "id": "hours",
    "s": {
     "army": 1,
     "fight": 1
@@ -144,33 +118,11 @@
     "trumpets": 0.4
    },
    "bed": 0.5,
+   "wide": 1,
    "b": [
     {
      "t": "p",
-     "x": "It lasted until two or three in the morning. The King's side seemed to be getting the best of it to begin with, and then it was routed. The shepherds would have run, but they didn't dare, in case they were noticed. So they stayed where they were and watched the whole of it."
-    },
-    {
-     "t": "p",
-     "x": "At the end the King's men fled. The others stayed on the field for a good while, celebrating, and then every one of them vanished, with their trumpets and their guns."
-    }
-   ]
-  },
-  {
-   "id": "wood",
-   "clock": "Before it was light",
-   "s": {
-    "dawn": 0.5
-   },
-   "m": {},
-   "bed": 1,
-   "b": [
-    {
-     "t": "p",
-     "x": "The men went straight to Kineton and knocked up Mr Wood, who was a Justice of the Peace. He fetched his neighbour Mr Marshall, the minister, and they swore to the pair of them that all of it was true."
-    },
-    {
-     "t": "p",
-     "x": "Mr Wood and Mr Marshall would have taken them for madmen, or supposed that they had been drinking. But they knew some of them, and knew that they were honest."
+     "x": "They were too late, because the men who were making the noise had appeared over their heads, in the air, with their flags flying and their drums beating, and muskets going off, and cannon, and horses neighing. One army carried the King's colours and the other carried Parliament's, and they went at each other. The shepherds didn't dare move in case they were noticed, so they stood where they were until two or three in the morning and watched the whole of it. The King's side had the best of it to begin with and then broke and fled, and the others stayed on the field for a good while, celebrating, before every one of them vanished."
     }
    ]
   },
@@ -194,69 +146,20 @@
    "b": [
     {
      "t": "p",
-     "x": "So on the Sunday the two gentlemen went out to see for themselves. They took the same men with them, and all the solid people of Kineton and the parishes round about came too."
+     "x": "It was Mr Marshall they had come to in the end. They had run to Kineton and woken the magistrate, Mr Wood, and Mr Wood had fetched him, and the two of them would have taken the shepherds for madmen or drunks if they hadn't known some of them for honest men. So on Christmas night they went out themselves, with most of the respectable people of Kineton, and they had been standing there about half an hour when both armies came back and fought again. A week later it happened a third time and a fourth, louder and for longer, and after that Mr Wood left his house and went to live somewhere safer."
     },
     {
-     "t": "p",
-     "x": "They had been standing there for about half an hour when both armies appeared again, and fought as bitterly as before. Everybody went home and asked God to protect them."
-    }
-   ]
-  },
-  {
-   "id": "week",
-   "clock": "A week later",
-   "s": {
-    "army": 1,
-    "fight": 1,
-    "crowd": 0.5,
-    "lamps": 0.6
-   },
-   "m": {
-    "drums": 0.7,
-    "muskets": 0.9,
-    "cannon": 0.8,
-    "horses": 0.6,
-    "cries": 0.8,
-    "trumpets": 0.5
-   },
-   "bed": 0.5,
-   "b": [
-    {
-     "t": "p",
-     "x": "Nothing happened for the rest of that week, and people began to hope that it was over. The next Saturday it was back, in the same place and at the same hour, louder than ever, and it went on for nearly four hours. It came again on the Sunday."
-    },
-    {
-     "t": "p",
-     "x": "After that Mr Wood left his house and went to live somewhere safer, and so did several others. Mr Marshall stayed."
-    }
-   ]
-  },
-  {
-   "id": "king",
-   "s": {
-    "army": 0.5,
-    "fight": 0.3,
-    "crowd": 0.4,
-    "lamps": 0.8
-   },
-   "m": {
-    "drums": 0.3
-   },
-   "bed": 0.9,
-   "b": [
-    {
-     "t": "p",
-     "x": "By now the King had heard. He was at Oxford, and he sent six men to find out what was going on: Colonel Lewis Kirke, Captain Dudley, Captain Wainman and three other gentlemen."
-    },
-    {
-     "t": "p",
-     "x": "They listened to Mr Marshall. Then they waited for Saturday night, and went up to the field, and saw and heard it for themselves."
+     "t": "img",
+     "f": "s_edgehill_pamphlet",
+     "w": 688,
+     "h": 664,
+     "alt": "The wording of the pamphlet's title page: A Great Wonder in Heaven, shewing the late apparitions and prodigious noises of war and battles seen on Edge-Hill near Keinton in Northamptonshire, certified under the hands of William Wood Esquire and Samuel Marshall, London, printed for Thomas Jackson, January 23, 1642",
+     "file": "wonder"
     }
    ]
   },
   {
    "id": "faces",
-   "clock": "The Sunday",
    "s": {
     "army": 1,
     "fight": 0.6,
@@ -275,19 +178,7 @@
    "b": [
     {
      "t": "p",
-     "x": "On the Sunday they went back, and this time they knew some of the faces. One was Sir Edmund Verney, who had been killed on that field in October, and there were others who had died there with him."
-    },
-    {
-     "t": "p",
-     "x": "Then they went to Oxford and swore to the King that it was so."
-    },
-    {
-     "t": "img",
-     "f": "s_edgehill_pamphlet",
-     "w": 688,
-     "h": 664,
-     "alt": "The wording of the pamphlet's title page: A Great Wonder in Heaven, shewing the late apparitions and prodigious noises of war and battles seen on Edge-Hill near Keinton in Northamptonshire, certified under the hands of William Wood Esquire and Samuel Marshall, London, printed for Thomas Jackson, January 23, 1642",
-     "file": "wonder"
+     "x": "The officers waited for Saturday night and went up to the field, and they saw it and heard it for themselves, as they afterwards swore to the King. On the Sunday they went back, and this time they knew some of the men who were fighting by their faces. One was Sir Edmund Verney, who had carried the King's standard on that field in October and been killed there."
     }
    ]
   }
