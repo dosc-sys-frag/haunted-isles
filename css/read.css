@@ -283,3 +283,5 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .gmenu svg{width:56px;height:46px}.gmenu small{color:var(--ash)}
 .gmenu button[aria-pressed="true"]{background:rgba(169,216,210,.12);color:#fff}
 .gmenu button:disabled{opacity:.35;cursor:default}
+.ab-hero p.by{font-size:1rem;line-height:1.5}
+.ab-hero p.by a{color:inherit;text-decoration:underline;text-underline-offset:3px}
