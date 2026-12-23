@@ -1,6 +1,7 @@
 """Writes stories.html and one page for each file in content/stories. Run by build.py.
 hidden=True keeps them out of the menu and out of search engines."""
 import glob, html, json, re
+FILES = {x['id']: x for x in __import__('json').load(open('content/files.json', encoding='utf8'))}
 ICON = re.search(r'<link rel="icon"[^>]+>', open('index.html', encoding='utf8').read()).group(0)
 HIDDEN = False
 e = lambda s: html.escape(str(s), quote=True)
@@ -25,6 +26,11 @@ def block(b):
     if t == 'watch': return f"<p class=\"watch\">{b['x']}</p>"
     if t == 'hold': return f"<button type=\"button\" class=\"hold\">{b['x']}</button>"
     if t == 'link': return f"<div class=\"media\"><a href=\"{e(b['u'])}\" target=\"_blank\" rel=\"noopener\">{b['x']}</a><small>{b['by']}</small></div>"
+    if t == 'img' and b.get('file'):
+        x = FILES[b['file']]; o = x.get('open')
+        return (f"<figure class=\"filecard\"><a href=\"img/{b['f']}.jpg\" target=\"_blank\"><img loading=\"lazy\" src=\"img/{b['f']}.jpg\" width=\"{b['w']}\" height=\"{b['h']}\" alt=\"{e(b['alt'])}\"></a>"
+                f"<span class=\"fd\">{x['when']} &middot; {x['where']}</span><b>{x['title']}</b><span>{b.get('cap') or x['line']}</span>"
+                + (f"<a class=\"fo\" href=\"{e(o[2])}\" target=\"_blank\" rel=\"noopener\">{o[0]}</a><small>{o[1]}</small>" if o else "") + "</figure>")
     if t == 'img': return f"<figure class=\"media\"><a href=\"img/{b['f']}.jpg\" target=\"_blank\"><img loading=\"lazy\" src=\"img/{b['f']}.jpg\" width=\"{b['w']}\" height=\"{b['h']}\" alt=\"{e(b['alt'])}\"></a><small>{b.get('cap', '')}</small></figure>"
     if t == 'audio': return f"<div class=\"media\"><b>{b['label']}</b><audio controls preload=\"none\"><source src=\"{e(b['src'])}\" type=\"audio/mpeg\"><source src=\"{e(b['alt'])}\" type=\"audio/ogg\"></audio><p class=\"gone\" hidden><a href=\"{e(b['page'])}\" rel=\"noopener\">Listen on Wikimedia Commons</a></p><small>{b['by']}. <a href=\"{e(b['page'])}\" target=\"_blank\" rel=\"noopener\">Listen there</a> if it won't play here.</small></div>"
     if t == 'video': return f"<div class=\"media vid\" data-yt=\"{b['yt']}\" data-label=\"{e(b['label'])}\"><b>{b['label']}</b><div class=\"vf\"><button type=\"button\" class=\"go\">Play the film</button></div><small>{b['by']}. <a href=\"https://www.youtube.com/watch?v={b['yt']}\" target=\"_blank\" rel=\"noopener\">Watch it there</a> if it won't play here.</small></div>"

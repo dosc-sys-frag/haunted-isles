@@ -145,3 +145,10 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .detail .golink{margin:0}.golink a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--wisp);text-underline-offset:4px}
 .acts{display:flex;gap:18px}.acts a,.acts button{border:0;padding:0;min-height:44px;font-family:inherit;letter-spacing:0;font-size:1rem;text-decoration:underline;text-underline-offset:4px}
 .d-img{background-size:cover;background-position:center}.d-img img{transition:opacity .35s}.d-img img.in{opacity:0}
+
+/* a real document, shown as a file (content/files.json): one at most on a place's page */
+.filecard{display:block;max-width:260px;margin:6px 0 18px;padding:10px 10px 16px;background:#cfc6ae;color:#1b1813;text-decoration:none;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5);transform:rotate(-.6deg)}
+.filecard img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05) sepia(.25);margin-bottom:10px}
+.filecard span{display:block;font-size:.95rem;line-height:1.4}
+.filecard .fd{font-family:var(--caps);letter-spacing:.05em;color:#7a2a1a;font-size:.88rem}
+.filecard b{display:block;font:400 1.35rem/1.12 var(--display);margin:3px 0 6px}

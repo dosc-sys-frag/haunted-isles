@@ -103,3 +103,12 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .fireside span{white-space:nowrap}
 @media(min-width:900px){.hub-top{margin:0;padding-left:5vw;padding-right:0;max-width:calc(5vw + 27rem)}}
 .still[src*=hub_moor]{object-position:49% 100%}
+
+/* a real document, shown as a file: used only for memos, pamphlets, telegrams and the like (content/files.json) */
+.filecard{margin:20px 0 4px;padding:10px 10px 16px;background:#cfc6ae;color:#1b1813;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5);text-shadow:none;transform:rotate(-.6deg)}
+.filecard img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05) sepia(.25);margin-bottom:10px}
+.filecard span{display:block;font-size:.95rem;line-height:1.4}
+.filecard .fd{font-family:var(--caps);letter-spacing:.05em;color:#7a2a1a;font-size:.88rem}
+.filecard b{display:block;font:400 1.35rem/1.12 var(--display);margin:3px 0 6px}
+.filecard .fo{display:inline-block;margin-top:12px;color:#7a2a1a;text-decoration:underline;text-underline-offset:3px}
+.filecard small{display:block;color:#5d5546;font-size:.8rem;margin-top:2px}

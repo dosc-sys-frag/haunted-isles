@@ -110,18 +110,15 @@ pat='''<div class="finds">
 </div>'''
 page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
 
+def _file(x): return f'<li><a href="{x.get("href") or "story-"+x["story"]+".html"}"><img loading="lazy" src="img/{x["f"]}.jpg" alt="{x["alt"]}"><span class="fd">{x["when"]} &middot; {x["where"]}</span><b>{x["title"]}</b><span>{x["line"]}</span></a></li>'
+FILES='<div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">\n'+'\n'.join(_file(x) for x in json.load(open('content/files.json',encoding='utf8')))+'\n</ul>'
 about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><i class="mist"></i><div class="wrap"><h1>The Haunted <em>Isles</em></h1>
 <p>For more than fifty years there was somebody at the Ministry of Defence whose job it was to deal with flying saucers.</p></div><span class="cred" id="hero-cred"></span></header>
 <section class="ab"><div class="wrap ab-t">
 <p>It wasn't an important job. One person did it at a time, and quite a lot of it was looking things up on the internet. But if you'd seen something over your garden that you couldn't account for, you could ring a number in Whitehall and leave a message about it on the answering machine.</p>
 <p>And people did. They wrote letters too, and sent in drawings, including one from a schoolgirl in Manchester of a friendly spaceship. In 2009 there were 643 reports, about three times as many as the year before. That November the Ministry decided that none of it was any use for defending the country. They switched off the machine, found the man at the desk another job, and sent his files to the National Archives in Kew, where anybody can read them.</p>
 </div>
-<div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">
-<li><a href="story-rendlesham.html"><img loading="lazy" src="img/s_memo.jpg" alt="A typed US Air Force memo"><span class="fd">13 January 1981 &middot; Suffolk</span><b>Unexplained Lights</b><span>A memo to the Ministry of Defence from the deputy commander of an air base.</span></a></li>
-<li><a href="pictures.html"><img loading="lazy" src="img/x_mowing.jpg" alt="A woodcut of a devil mowing a field in rings"><span class="fd">1678 &middot; Hertfordshire</span><b>The Mowing-Devil</b><span>A pamphlet about a field of oats that was cut in rings overnight.</span></a></li>
-<li><a href="story-hexham.html"><img loading="lazy" src="img/st_hexham.jpg" alt="A wolf on a wall behind a fire"><span class="fd">20 February 1976 &middot; BBC One</span><b>The Hexham Heads</b><span>A television report that was lost for nearly fifty years.</span></a></li>
-<li><a href="index.html#p-borley"><img loading="lazy" src="img/x_borley1892.jpg" alt="Borley Rectory in 1892"><span class="fd">28 July 1900 &middot; Essex</span><b>Borley Rectory</b><span>Four sisters saw a nun on the lawn in the evening, and she vanished.</span></a></li>
-</ul>
+'''+FILES+'''
 <div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="stories.html">Hear a story</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
 <div class="acc">
 <details><summary>Before you go</summary><div><p>Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div></details>

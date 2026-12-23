@@ -1,0 +1,91 @@
+[
+ {
+  "id": "memo",
+  "f": "s_memo",
+  "alt": "A typed US Air Force memo",
+  "when": "13 January 1981",
+  "where": "Suffolk",
+  "title": "Unexplained Lights",
+  "line": "A memo to the Ministry of Defence from the deputy commander of an air base.",
+  "place": "rendlesham",
+  "story": "rendlesham"
+ },
+ {
+  "id": "wunder",
+  "f": "s_wunder",
+  "alt": "The title page of a pamphlet of 1577, with a woodcut of a black dog",
+  "when": "1577",
+  "where": "Suffolk",
+  "title": "A Straunge and Terrible Wunder",
+  "line": "A pamphlet about a black dog in a church in a thunderstorm, printed without a licence.",
+  "place": "blythburgh",
+  "story": "bungay",
+  "open": [
+   "Read the pamphlet",
+   "Oxford Text Archive",
+   "https://ota.bodleian.ox.ac.uk/repository/xmlui/handle/20.500.12024/A00943?show=full"
+  ]
+ },
+ {
+  "id": "wonder",
+  "f": "s_edgehill_pamphlet",
+  "alt": "The wording of the title page of a pamphlet of 1643",
+  "when": "23 January 1643",
+  "where": "Warwickshire",
+  "title": "A Great Wonder in Heaven",
+  "line": "A pamphlet about two armies seen fighting in the sky, two months after the battle.",
+  "place": "edgehill",
+  "story": "edgehill",
+  "open": [
+   "Read the pamphlet",
+   "Oxford Text Archive",
+   "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5"
+  ]
+ },
+ {
+  "id": "telegram",
+  "f": "s_flannan_telegram",
+  "alt": "A telegram typed in capitals on yellowed paper",
+  "when": "26 December 1900",
+  "where": "The Flannan Isles",
+  "title": "A dreadful accident",
+  "line": "The telegram from the captain of the relief ship. His words, on paper drawn for this site.",
+  "place": "flannan",
+  "story": "flannan",
+  "open": [
+   "Read it with the keeper's letter and the superintendent's report",
+   "Northern Lighthouse Board",
+   "https://www.nlb.org.uk/history/flannan-isles/"
+  ]
+ },
+ {
+  "id": "mowing",
+  "f": "x_mowing",
+  "alt": "A woodcut of a devil mowing a field in rings",
+  "when": "1678",
+  "where": "Hertfordshire",
+  "title": "The Mowing-Devil",
+  "line": "A pamphlet about a field of oats that was cut in rings overnight.",
+  "href": "pictures.html"
+ },
+ {
+  "id": "hexham",
+  "f": "st_hexham",
+  "alt": "A wolf on a wall behind a fire",
+  "when": "20 February 1976",
+  "where": "BBC One",
+  "title": "The Hexham Heads",
+  "line": "A television report that was lost for nearly fifty years.",
+  "href": "story-hexham.html"
+ },
+ {
+  "id": "borley",
+  "f": "x_borley1892",
+  "alt": "Borley Rectory in 1892",
+  "when": "28 July 1900",
+  "where": "Essex",
+  "title": "Borley Rectory",
+  "line": "Four sisters saw a nun on the lawn in the evening, and she vanished.",
+  "href": "index.html#p-borley"
+ }
+]

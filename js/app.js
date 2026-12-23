@@ -179,6 +179,7 @@
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
 
+    if (p.file) h += '<h3>From the files</h3><a class="filecard" href="' + p.file.to + '"><img loading="lazy" src="img/' + p.file.f + '.jpg" alt="' + esc(p.file.alt) + '"><span class="fd">' + esc(p.file.when) + " &middot; " + esc(p.file.where) + "</span><b>" + esc(p.file.title) + "</b><span>" + esc(p.file.line) + "</span></a>";
     if (p.ex) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
 
     if (window.Grades) h += Grades.facts(p.g, esc);

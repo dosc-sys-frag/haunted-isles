@@ -74,6 +74,16 @@ Say what it is, how old, what is left to see and what people have said about it.
 - Nothing is copied unless it is openly licensed. Anything else plays from its owner's own page or is linked.
 - `tools/posters.py` draws the picture for the door. `HIDDEN` in `tools/stories.py` keeps the section out of search engines until it is ready.
 
+## Files
+
+A file card is the paper card first used on the About page: a picture of a document, a red line with its date and place, its name, and one line saying what it is. James likes it as "a secret file" and wants it used sparingly (23 December 2026): "it can't just be splattered everywhere as a new style".
+
+- **Only for a real document** that can be opened or looked at: a memo, a pamphlet, a telegram, a statement, a letter, an old photograph from an archive. Never for ordinary text or a modern photograph.
+- **One at most** in a story's part or on a place's page.
+- **No invented secrecy.** No stamps or markings the document never had.
+- **A drawn copy says so** in its line, as the Flannan telegram does.
+- They are all listed in `content/files.json`. That one list writes the shelf on the About page, the card inside a told story (`"file": "<id>"` on an `img` block) and the card under a place's story (`place` in the list). Add a file there and nowhere else.
+
 ## Credit
 
 Credit whoever made or told it, with a link, for every story, picture, sound and film. Go out of your way to find them.
