@@ -29,6 +29,15 @@
  ],
  "checked": "2026-12-22",
  "claims": [],
- "im": null,
+ "im": {
+  "f": "broadhaven",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Eirian Evans",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Broad_Haven_beach_-_geograph.org.uk_-_7303513.jpg"
+  }
+ },
  "ex": null
 }

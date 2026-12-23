@@ -33,6 +33,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "formby",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Mike Peel (www.mikepeel.net)",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Formby_beach_1.jpg"
+  }
+ },
  "ex": null
 }

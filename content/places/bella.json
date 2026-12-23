@@ -29,6 +29,15 @@
  ],
  "checked": "2026-12-22",
  "claims": [],
- "im": null,
+ "im": {
+  "f": "bella",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Greenfinch100",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Wychbury_Hill.jpg"
+  }
+ },
  "ex": null
 }

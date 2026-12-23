@@ -29,6 +29,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "a75",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Steven Brown",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:A75_near_Annan_-_geograph.org.uk_-_7538622.jpg"
+  }
+ },
  "ex": null
 }

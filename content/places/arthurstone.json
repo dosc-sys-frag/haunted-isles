@@ -38,6 +38,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "arthurstone",
+  "w": 900,
+  "h": 676,
+  "c": {
+   "a": "RobinLeicester",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Arthur%27s_stone_-_Maen_Ceti.JPG"
+  }
+ },
  "ex": null
 }

@@ -34,6 +34,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "borth",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Ian Medcalf",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Coedwig_foddedig_-_Y_Borth_-_Borth_-_Submerged_forest_-_geograph.org.uk_-_4076797.jpg"
+  }
+ },
  "ex": null
 }

@@ -33,6 +33,15 @@
    "src": "https://en.wikipedia.org/wiki/Enfield_poltergeist"
   }
  ],
- "im": null,
+ "im": {
+  "f": "enfield",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Martin Addison",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Green_Street_-_geograph.org.uk_-_1828764.jpg"
+  }
+ },
  "ex": null
 }

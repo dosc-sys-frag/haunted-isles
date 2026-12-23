@@ -29,6 +29,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "alderley",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Raymond Knapman",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Wizard%27s_Well_at_Alderley_Edge_-_geograph.org.uk_-_3416570.jpg"
+  }
+ },
  "ex": null
 }

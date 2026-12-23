@@ -58,6 +58,15 @@
    "src": "https://en.wikipedia.org/wiki/Gunby_Hall"
   }
  ],
- "im": null,
+ "im": {
+  "f": "gunby",
+  "w": 900,
+  "h": 491,
+  "c": {
+   "a": "DeFacto",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Gunby_Hall_from_the_west.jpg"
+  }
+ },
  "ex": null
 }

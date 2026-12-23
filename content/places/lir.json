@@ -29,6 +29,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "lir",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Patrick Baldwin",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Children_of_Lir,_Ballycastle_-_geograph.org.uk_-_2796238.jpg"
+  }
+ },
  "ex": null
 }

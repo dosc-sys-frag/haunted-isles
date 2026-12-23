@@ -29,6 +29,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "oweynagat",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Gillaween",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Oweynagat_cave,_Rathcroghan_Co_Roscommon.jpg"
+  }
+ },
  "ex": null
 }

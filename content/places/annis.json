@@ -29,6 +29,15 @@
  ],
  "checked": null,
  "claims": [],
- "im": null,
+ "im": {
+  "f": "annis",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Mat Fascione",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Path_through_Western_Park,_Leicester_-_geograph.org.uk_-_7924219.jpg"
+  }
+ },
  "ex": null
 }
