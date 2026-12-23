@@ -96,7 +96,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .stops{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;counter-reset:s}
 .stops li{counter-increment:s}
 .stops button{width:100%;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;text-align:left;background:var(--bog);border:1px solid var(--moss);border-radius:12px;padding:10px 12px;cursor:pointer}
-.stops button::before{content:counter(s);font:italic 400 1.5rem/1 var(--display);color:var(--wisp)}
+.stops button::before{content:counter(s);font:italic 400 1.5rem/1 var(--display);color:#ff7f9f}
+.eyebrow.tr{color:#ff7f9f}
 .stops b{font:400 1.15rem/1.15 var(--display);display:block}
 .stops small{color:var(--ash);display:block;line-height:1.35}
 .sh-body h3.more{font-family:var(--caps);font-weight:400;letter-spacing:.12em;font-size:.95rem;color:var(--ash);margin:22px 4px 8px;text-transform:lowercase}
