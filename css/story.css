@@ -64,7 +64,7 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .fireside span{grid-column:3;color:var(--ash);font-size:.9rem;text-align:right}
 .tap .after{margin-top:26vh}
 .beat.wide{padding-top:32vh;padding-bottom:32vh;padding-top:32svh;padding-bottom:32svh}
-@media(min-width:900px){.beat{padding-left:8vw;padding-right:8vw}.say{margin:0 auto 0 0}.cover{margin:0 auto 0 8vw}.after>div{margin:0 auto 0 8vw}.st .go{min-height:42px;font-size:1.02rem}.fireside{left:8vw;right:auto;width:min(33rem,84vw);grid-template-columns:auto 1fr auto;padding:22px 20px 20px;background:none}.fireside .soft{grid-column:1}.fireside .go{grid-column:2;justify-self:start}.fireside span{grid-column:3}}
+@media(min-width:900px){.beat{padding-left:8vw;padding-right:8vw}.say{margin:0 auto 0 0}.cover{margin:0 auto 0 8vw}.after>div{margin:0 auto 0 8vw}.st .go{min-height:42px;font-size:1.02rem}.tap .beat{padding-left:8vw;padding-right:8vw}.fireside{left:8vw;right:auto;width:min(33rem,84vw);grid-template-columns:auto 1fr auto;padding:34px 20px 20px;background:linear-gradient(180deg,transparent,rgba(3,4,6,.92) 55%)}.fireside .soft{grid-column:1}.fireside .go{grid-column:2;justify-self:start}.fireside span{grid-column:3}}
 /* pictures inside a tapped story stay small enough for the scene behind them to show */
 .tap .say figure img{width:auto;height:auto;max-width:100%;max-height:36vh;max-height:36svh;display:block;margin:0 auto}
 
