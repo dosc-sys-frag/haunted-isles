@@ -20,9 +20,30 @@
       horses: { src: "audio/eh_horse.mp3", gain: 0.42, wet: 0.9, open: 12, every: [6, 15], rate: [0.88, 1.1], cuts: [[0, 1.95], [3.9, 4.7]] },
       cries: { src: "audio/eh_battle.mp3", gain: 0.48, wet: 1.0, open: 9 },
     };
+    /* the noises of a house at night, made here: bare feet, knuckles on a board, somebody walking overhead, boxes going down the stairs. Nothing keeps time and nothing repeats. */
+    const HOUSE = { patter: 1, knock: 1, tread: 1, drag: 1 };
+    function houseNoise(n, g, send, set) {
+      let alive = true, lvl = 0, timer = 0; const nz = SACore.noise(ac, "white", 2), bn = SACore.noise(ac, "brown", 3); send.gain.value = { patter: 0.5, knock: 0.35, tread: 0.5, drag: 0.6 }[n];
+      const at = (x) => { if (!ac.createStereoPanner) return g; const p = ac.createStereoPanner(); p.pan.value = clamp(x, -1, 1); p.connect(g); return p; };
+      const puff = (t, f, q, a, d, to, buf, type) => { const s = ac.createBufferSource(); s.buffer = buf || nz; s.loop = true; const b = ac.createBiquadFilter(); b.type = type || "bandpass"; b.frequency.value = f; b.Q.value = q; const e = ac.createGain(); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a, t + Math.min(0.006, d * 0.2)); e.gain.exponentialRampToValueAtTime(0.0005, t + d); s.connect(b); b.connect(e); e.connect(to); s.start(t, rand()); s.stop(t + d + 0.02); };
+      const thud = (t, f, a, d, to) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.setValueAtTime(f * 1.7, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.05); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a, t + 0.006); e.gain.exponentialRampToValueAtTime(0.0005, t + d); o.connect(e); e.connect(to); o.start(t); o.stop(t + d + 0.02); };
+      const go = () => { if (!alive) return; let t = ac.currentTime + 0.06, wait = 3; const t0 = t;
+        if (lvl > 0.02) {
+          if (n === "patter") { const many = 2 + (rand() * 4 | 0); for (let k = 0; k < many; k++) { let x = rand() * 1.6 - 0.8, tt = t0 + rand() * 0.9; const to = at(x), steps = 5 + (rand() * 9 | 0), pace = 0.15 + rand() * 0.12, near = 0.35 + rand() * 0.65; for (let i = 0; i < steps; i++) { const a = near * (0.5 + rand() * 0.5); puff(tt, 420 + rand() * 500, 1.1, 0.5 * a, 0.05 + rand() * 0.03, to); thud(tt, 95 + rand() * 30, 0.2 * a, 0.07, to); tt += pace * (0.75 + rand() * 0.5); } t = Math.max(t, tt); } wait = 1.8 + rand() * 4.5; }
+          else if (n === "knock") { const to = at(rand() * 0.8 - 0.4), k = 2 + (rand() * 4 | 0), f = 300 + rand() * 90; for (let i = 0; i < k; i++) { const a = 0.6 + rand() * 0.4; thud(t, f, 0.34 * a, 0.09, to); thud(t, f * 2.35, 0.13 * a, 0.045, to); puff(t, 1500, 0.8, 0.22 * a, 0.02, to); t += 0.17 + rand() * 0.16 + (rand() < 0.15 ? 0.35 : 0); } wait = 5 + rand() * 9; }
+          else if (n === "tread") { let x = rand() < 0.5 ? -0.7 : 0.7; const d = x < 0 ? 1 : -1, k = 5 + (rand() * 4 | 0); for (let i = 0; i < k; i++) { const to = at(x + d * 1.4 * i / k), a = 0.7 + rand() * 0.3; thud(t, 52 + rand() * 9, 0.85 * a, 0.24, to); puff(t, 190, 0.7, 0.55 * a, 0.12, to, bn, "lowpass"); if (rand() < 0.3) { const o = ac.createOscillator(), e = ac.createGain(), w = t + 0.12 + rand() * 0.1; o.type = "sawtooth"; o.frequency.setValueAtTime(210 + rand() * 90, w); o.frequency.linearRampToValueAtTime(150 + rand() * 120, w + 0.22); e.gain.setValueAtTime(0.0001, w); e.gain.linearRampToValueAtTime(0.022, w + 0.06); e.gain.linearRampToValueAtTime(0.0001, w + 0.25); const b = ac.createBiquadFilter(); b.type = "bandpass"; b.frequency.value = 900; b.Q.value = 3; o.connect(b); b.connect(e); e.connect(to); o.start(w); o.stop(w + 0.3); } t += 0.62 + rand() * 0.24; } wait = 1.6 + rand() * 4; }
+          else { const to = at(rand() * 1.4 - 0.7), what = rand();
+            if (what < 0.62) { const L = 0.7 + rand() * 1.1, s = ac.createBufferSource(); s.buffer = bn; s.loop = true; const b = ac.createBiquadFilter(); b.type = "bandpass"; b.frequency.setValueAtTime(260 + rand() * 120, t); b.frequency.linearRampToValueAtTime(180 + rand() * 160, t + L); b.Q.value = 0.9; const e = ac.createGain(); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(1.1, t + 0.15); for (let i = 1; i < 7; i++) e.gain.linearRampToValueAtTime(0.5 + rand() * 0.8, t + 0.15 + (L - 0.25) * i / 7); e.gain.linearRampToValueAtTime(0.0001, t + L); s.connect(b); b.connect(e); e.connect(to); s.start(t, rand()); s.stop(t + L + 0.05); t += L + 0.05; const k = 2 + (rand() * 5 | 0); for (let i = 0; i < k; i++) { const a = 0.55 + rand() * 0.45; thud(t, 58 + rand() * 14, a, 0.22, to); puff(t, 420, 0.7, 0.6 * a, 0.09, to, bn, "lowpass"); t += 0.26 + rand() * 0.3; } }
+            else if (what < 0.82) { thud(t, 74, 1, 0.3, to); puff(t, 900, 0.5, 0.75, 0.13, to); puff(t + 0.05, 2300, 2, 0.16, 0.05, to); t += 0.4; }
+            else { for (let i = 0; i < 2 + rand() * 3; i++) { thud(t, 88 + rand() * 40, 0.5, 0.14, to); puff(t, 600, 0.8, 0.3, 0.07, to); t += 0.35 + rand() * 0.6; } } wait = 0.7 + rand() * 3.2; }
+        }
+        timer = setTimeout(go, (t - t0 + wait) * 1000); };
+      timer = setTimeout(go, 300 + rand() * 900); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
+    }
     function special(n) {
       const g = ac.createGain(); g.gain.value = 0; g.connect(bus.input); const send = ac.createGain(); send.gain.value = 0.2; g.connect(send); send.connect(bus.send);
       const set = (v) => g.gain.setTargetAtTime(v * v * 1.6, ac.currentTime, 0.15); let stop = () => {};
+      if (HOUSE[n]) return houseNoise(n, g, send, set);
       /* ---------- the battle over Edge Hill: recordings and two made sounds, each a long way off until it is turned up ---------- */
       if (BATTLE[n]) {
         const c = BATTLE[n], lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.Q.value = 0.3; lp.connect(g); send.gain.value = c.wet; let alive = true, lvl = 0, buf = null, timer = 0; const timers = [];
@@ -72,7 +93,7 @@
     }
     function get(n) {
       if (live[n]) return live[n];
-      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || BATTLE[n]) return (live[n] = special(n));
+      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || HOUSE[n] || BATTLE[n]) return (live[n] = special(n));
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
     /* the ground under everything: James's own Far Shore mix, at his levels, played whole */
@@ -97,7 +118,7 @@
       if (D.layers.whale) whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
       SACore.decode(D.bed).rows.forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
-      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss"].includes(n)) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
+      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss"].includes(n) && !HOUSE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
       const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
     }
     return {

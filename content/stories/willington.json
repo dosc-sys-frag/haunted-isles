@@ -1,0 +1,267 @@
+{
+ "id": "willington",
+ "place": "willington",
+ "order": 0,
+ "scene": "house",
+ "way": "scroll",
+ "title": "The night at Willington Mill",
+ "where": "Willington, near Newcastle",
+ "when": "July 1840",
+ "tag": "Two men sat up all night in a haunted house, and only one of them stayed awake.",
+ "inside": [
+  "Dr Drury's own letter",
+  "The diary kept by the owner",
+  "The house, drawn in 1887"
+ ],
+ "begin": "What was in the closet?",
+ "layers": {
+  "hearth": {},
+  "patter": {},
+  "knock": {},
+  "tread": {},
+  "drag": {}
+ },
+ "go": "The house is gone. Part of the mill still stands on Willington Gut, inside a rope works, and it can be seen from the footpath on the other side of the water.",
+ "door": {
+  "zoom": 0.55,
+  "candle": 1,
+  "men": 0,
+  "door": 1,
+  "woman": 1,
+  "come": 0.05
+ },
+ "door_t": 9,
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80",
+ "credits": [
+  {
+   "what": "Dr Drury's letters and Mr Procter's replies",
+   "who": "Printed by M. A. Richardson and reprinted in Catherine Crowe, The Night Side of Nature",
+   "lic": "Out of copyright. Read them there",
+   "url": "https://www.gutenberg.org/ebooks/54532"
+  },
+  {
+   "what": "Joseph Procter's diary, his letter to his wife, and the last night in the house",
+   "who": "Edmund Procter, Journal of the Society for Psychical Research, December 1892",
+   "lic": "Out of copyright. Read it there",
+   "url": "https://archive.org/details/journalofsociety05soci"
+  },
+  {
+   "what": "The drawing of the house and the pamphlet of 1842",
+   "who": "Newcastle University Special Collections",
+   "lic": "The drawing is signed C. X. Sykes. Both are out of copyright",
+   "url": "https://blogs.ncl.ac.uk/speccoll/2016/10/26/the-haunted-house-at-willington/"
+  },
+  {
+   "what": "The wind and the bells",
+   "who": "James Easley, from a Far Shore mix in Strange Advantages",
+   "lic": "The noises in the house were made for this story",
+   "url": "https://strangeadvantages.com"
+  }
+ ],
+ "beats": [
+  {
+   "id": "landing",
+   "clock": "July 1840",
+   "s": {
+    "zoom": 0.08,
+    "candle": 1,
+    "men": 1
+   },
+   "m": {},
+   "bed": 0.5,
+   "b": [
+    {
+     "t": "p",
+     "x": "At a quarter to one in the morning Dr Drury said that he was cold and he'd like to go to bed. He and his friend Hudson had been sitting on the top landing since eleven, waiting for the ghost, but the house had gone quiet and he thought they'd hear it just as well lying down. Hudson said that he wasn't going to bed until daylight. A few minutes later he was asleep."
+    }
+   ]
+  },
+  {
+   "id": "watch",
+   "s": {
+    "zoom": 0.7,
+    "candle": 0.9,
+    "men": 1,
+    "door": 1
+   },
+   "m": {},
+   "bed": 0.25,
+   "b": [
+    {
+     "t": "p",
+     "x": "Drury picked up a note he'd dropped, read it, and took out his watch to see the time. It was ten to one. When he looked up, the closet door was open."
+    }
+   ]
+  },
+  {
+   "id": "closet",
+   "s": {
+    "zoom": 1,
+    "candle": 0.85,
+    "men": 1,
+    "door": 1
+   },
+   "m": {},
+   "bed": 0.2,
+   "b": [
+    {
+     "t": "p",
+     "x": "It was in the room across the landing, and he had searched it himself that evening. It was too shallow for anybody to stand in."
+    }
+   ]
+  },
+  {
+   "id": "there",
+   "s": {
+    "zoom": 0.75,
+    "candle": 0.8,
+    "men": 1,
+    "door": 1,
+    "woman": 1,
+    "come": 0.02
+   },
+   "m": {},
+   "bed": 0.12,
+   "b": []
+  },
+  {
+   "id": "woman",
+   "s": {
+    "zoom": 0.42,
+    "candle": 0.75,
+    "men": 1,
+    "door": 1,
+    "woman": 1,
+    "come": 1
+   },
+   "m": {},
+   "bed": 0.2,
+   "b": [
+    {
+     "t": "p",
+     "x": "Now a woman was coming out of it, dressed in grey, with her head bent and one hand pressed to her chest as if it hurt her. With the other hand she was pointing at the floor. She came towards him slowly, putting her feet down with care, until she got to where Hudson was asleep, and then she reached out her hand to him."
+    }
+   ]
+  },
+  {
+   "id": "arrival",
+   "s": {
+    "outside": 1,
+    "lit": 1,
+    "candle": 1,
+    "men": 1
+   },
+   "m": {},
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "Drury didn't believe in ghosts. He was a doctor in Sunderland, and in the summer of 1840 he had written to a Mr Procter, who owned the flour mill at Willington, near Newcastle, and asked if he could sit up all night in the house beside it and find out what was making the noises. Mr Procter was a Quaker, and very polite, and he wrote back to say that he was welcome to try, though he might well see nothing. Drury came with a pair of pistols in his pocket. He meant to drop one in front of Mr Procter, as if by accident, in case it was the miller himself who was playing tricks, but once they'd met he didn't think he needed to, and he never loaded them."
+    },
+    {
+     "t": "img",
+     "f": "s_willington_mill",
+     "w": 1000,
+     "h": 580,
+     "alt": "An ink drawing of a three-storey house beside a pond, with two tall mill buildings and a chimney behind it",
+     "cap": "The house is the white one in front, with the mill behind it. Drawn in 1887."
+    }
+   ]
+  },
+  {
+   "id": "feet",
+   "s": {
+    "zoom": 0.15,
+    "candle": 1,
+    "men": 1,
+    "feet": 1
+   },
+   "m": {
+    "patter": 0.95,
+    "knock": 0.7
+   },
+   "bed": 0.3,
+   "b": [
+    {
+     "t": "p",
+     "x": "Then a little before midnight he and Hudson had heard bare feet, a lot of them, pattering on a floor somewhere, and a knocking right down by their feet, and then somebody coughing in the room across the landing."
+    }
+   ]
+  },
+  {
+   "id": "scream",
+   "s": {
+    "hearth": 1,
+    "candle": 0.4
+   },
+   "m": {
+    "hearth": 0.6
+   },
+   "bed": 0.3,
+   "b": [
+    {
+     "t": "p",
+     "x": "Mr Procter had gone to bed. At about one o'clock he heard a scream, and he pulled on his trousers and ran upstairs. Drury had thrown himself at her and landed on Hudson, and fainted. They got him downstairs and woke the servant to light the fires and make coffee, and he shook for hours. He jumped at the smallest sound, and he couldn't bear to look at anything white. Hudson had slept until the scream and hadn't seen her at all."
+    }
+   ]
+  },
+  {
+   "id": "wife",
+   "s": {
+    "outside": 1,
+    "pace": 1
+   },
+   "m": {
+    "tread": 0.7
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "The next evening Mr Procter wrote to his wife, who was away with the children, to tell her that Dr Drury had seen the G. He didn't have to spell it out for her. For five years she had been listening to somebody walk up and down in an empty room on that floor, heavily enough to rattle the window in the nursery underneath, and one night, in her own bed, something as cold as ice had been laid over her eye and pressed down hard, and then taken away. Her sister slept in the room above the nursery for three months and heard it all, and said nothing to anyone until another sister heard it too."
+    }
+   ]
+  },
+  {
+   "id": "letter",
+   "s": {
+    "outside": 1,
+    "lit": 1
+   },
+   "m": {},
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "Drury had gone dull in one ear, with a noise in it that wouldn't stop, and he wrote to beg Mr Procter never to let his children into the house again. They lived in it for another seven years."
+    },
+    {
+     "t": "img",
+     "f": "s_willington_pamphlet",
+     "w": 700,
+     "h": 1000,
+     "alt": "The title page of a pamphlet: Authentic Account of a Visit to the Haunted House at Willington, near Newcastle-upon-Tyne, 1842",
+     "file": "willington"
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "s": {
+    "bare": 1,
+    "zoom": 0.3
+   },
+   "m": {
+    "drag": 0.72,
+    "tread": 0.3
+   },
+   "bed": 0.35,
+   "b": [
+    {
+     "t": "p",
+     "x": "On their last night there, in 1847, the children had already gone on ahead to the new house, and Mr and Mrs Procter were by themselves. All night long they heard boxes being dragged down the bare stairs, and doors banging, and heavy furniture being roped up and hauled about over their heads, where there wasn't any. They were used to the noises by then. They lay and listened to it packing, and they were afraid that it was coming with them."
+    }
+   ]
+  }
+ ]
+}

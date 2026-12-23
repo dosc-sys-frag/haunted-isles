@@ -1,0 +1,68 @@
+{
+ "type": "place",
+ "id": "willington",
+ "n": "Willington Mill",
+ "pl": "near Wallsend, Tyne and Wear",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1830s and 1840s",
+ "lat": 54.9925,
+ "lon": -1.5048,
+ "tag": "Twelve years of footsteps in an empty room",
+ "text": [
+  "Joseph Procter owned the flour mill here with his cousin, and he lived in the house beside it. In the winter of 1834 the nursemaid told his wife that she was frightened to sit with the baby in the evenings, because somebody was walking up and down in the room above, and the room above was empty. Before long everybody in the house had heard it. He was a Quaker and a careful man, and he began to write it all down.",
+  "Beds were lifted from underneath. The children heard their names called. A woman in grey was seen in the bedrooms, and one night the foreman and his family stood outside and watched a man in a white robe, as bright as a star, going backwards and forwards behind an upstairs window, about three feet off the floor.",
+  "In July 1840 a doctor from Sunderland called Edward Drury, who didn't believe any of it, asked to sit up in the house for a night. At ten to one in the morning he saw a closet door open and a woman come out of it. He was carried downstairs, and he wrote to beg Mr Procter never to let his children into the house again.",
+  "The Procters stayed until 1847. On their last night they lay awake and listened to boxes being dragged down the stairs."
+ ],
+ "visit": "The house has gone. Part of the mill still stands inside a rope works beside Willington Gut, and there is no way in. You can see it from the footpath on the other side of the water.",
+ "grade": {
+  "last": "1847",
+  "by": "The Procter family, their servants and their guests, over twelve years",
+  "temper": 4,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Joseph Procter's diary, in the Journal of the Society for Psychical Research, 1892",
+   "https://archive.org/details/journalofsociety05soci"
+  ],
+  [
+   "Catherine Crowe, The Night Side of Nature",
+   "https://www.gutenberg.org/ebooks/54532"
+  ],
+  [
+   "Sitelines, Tyne and Wear Historic Environment Record",
+   "https://sitelines.newcastle.gov.uk/SMR/1177"
+  ]
+ ],
+ "checked": "2026-12-23",
+ "claims": [
+  {
+   "says": "Drury sat up on 3 July 1840 and saw the figure at ten minutes to one",
+   "src": "https://www.gutenberg.org/ebooks/54532"
+  },
+  {
+   "says": "The family left the house in 1847, after a last night of noises like a house being moved",
+   "src": "https://archive.org/details/journalofsociety05soci"
+  },
+  {
+   "says": "The mill stands at NZ 31780 66550 and is part of the rope works",
+   "src": "https://sitelines.newcastle.gov.uk/SMR/1177"
+  },
+  {
+   "says": "The house is gone, and the mill can be seen from the footpath across Willington Gut",
+   "src": "https://hauntedpalaceblog.com/2022/10/27/the-haunting-of-willington-mill-a-true-life-haunting-for-halloween/"
+  },
+  {
+   "says": "The nursemaid's report was made in the winter of 1834, about six weeks before 28 January 1835",
+   "src": "https://archive.org/details/journalofsociety05soci"
+  }
+ ],
+ "calendar": [],
+ "credit": {
+  "a": "C. X. Sykes, 1887",
+  "l": "Out of copyright",
+  "u": "https://blogs.ncl.ac.uk/speccoll/2016/10/26/the-haunted-house-at-willington/"
+ }
+}

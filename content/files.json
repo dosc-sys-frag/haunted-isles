@@ -144,5 +144,22 @@
   "line": "Seán Cheaist Ó Catháin tells the story in Irish, then plays the tune on his fiddle.",
   "story": "blaskets",
   "shelf": 0
+ },
+ {
+  "id": "willington",
+  "f": "s_willington_pamphlet",
+  "alt": "The title page of a pamphlet about the haunted house at Willington, 1842",
+  "when": "1842",
+  "where": "Newcastle",
+  "title": "The Haunted House at Willington",
+  "line": "A pamphlet with Dr Drury's letters in it, printed in Newcastle two years after he sat up in the house.",
+  "place": "willington",
+  "story": "willington",
+  "shelf": 0,
+  "open": [
+   "See it at the library",
+   "Newcastle University Special Collections",
+   "https://blogs.ncl.ac.uk/speccoll/2016/10/26/the-haunted-house-at-willington/"
+  ]
  }
 ]
