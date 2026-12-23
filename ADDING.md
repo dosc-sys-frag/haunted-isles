@@ -95,6 +95,8 @@ This is the first rule and it covers the whole site: hauntings, strange places, 
 
 ## The words
 
+**From 23 December 2026 the rules for the words are in the project page `claude/WRITING-BRIEF-haunted-isles.md`. Where this section disagrees with it, that page wins.** James found the entries and stories written under this section "a list of step by step facts and chopped up sentences". This section is kept until the new approach has produced a story he keeps, and is then to be rewritten from that page.
+
 ### The hauntings voice (settled 22 December 2026; it replaces anything earlier)
 
 About 60% storyteller. Somebody who knows the story is telling it to you, calmly, and doesn't find any of it impossible.
