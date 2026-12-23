@@ -37,6 +37,11 @@
    "soft": 0.7,
    "drawn": 0.4,
    "mixlong": 0.3
+  },
+  "rain": {
+   "heavy": 0.4,
+   "close": 0.15,
+   "drips": 0.15
   }
  },
  "go": "St Mary's is in the middle of Bungay. Blythburgh church is open daily and free, and the door is in the north wall. The two are half an hour's drive apart.",
@@ -46,7 +51,7 @@
   "candles": 0.3
  },
  "door_t": 6,
- "bed": "SA1|80.50.0|rain.55.0.30.0.85.60.35|thunder.72.0.50.0.75.25|wind.40.0.30.0.50.55.45.40|wolf.66.0.75.0.30.75.40",
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40",
  "last": "Where did all this happen?",
  "credits": [
   {
@@ -80,9 +85,9 @@
    "url": "https://bungay-suffolk.co.uk/?p=146"
   },
   {
-   "what": "The storm, the bells, the people praying and the dog",
-   "who": "James Easley, from Strange Advantages",
-   "lic": "Made for this, not recorded in Bungay",
+   "what": "The storm and the dog under it",
+   "who": "James Easley, a Far Shore mix from Strange Advantages",
+   "lic": "Made for The Far Shore, not recorded in Bungay",
    "url": "https://strangeadvantages.com"
   }
  ],
@@ -94,7 +99,8 @@
     "candles": 1
    },
    "m": {
-    "choir": 0.3
+    "choir": 0.3,
+    "rain": 0.2
    },
    "bed": 0.9,
    "ask": "Was anybody hurt?",
@@ -117,7 +123,8 @@
     "candles": 0.6
    },
    "m": {
-    "heart": 0.3
+    "heart": 0.3,
+    "rain": 0.22
    },
    "bed": 1,
    "ask": "What did it do?",
@@ -143,7 +150,8 @@
     "candles": 0.3
    },
    "m": {
-    "heart": 0.5
+    "heart": 0.5,
+    "rain": 0.2
    },
    "bed": 0.9,
    "ask": "Did it touch anyone else?",
@@ -163,7 +171,8 @@
     "folk": 0.6
    },
    "m": {
-    "heart": 0.6
+    "heart": 0.6,
+    "rain": 0.18
    },
    "bed": 0.8,
    "ask": "What was left afterwards?",
@@ -183,7 +192,8 @@
    },
    "m": {
     "whispers": 0.35,
-    "bells": 0.15
+    "bells": 0.15,
+    "rain": 0.1
    },
    "bed": 0.6,
    "ask": "Where did it go?",
@@ -206,7 +216,8 @@
     "candles": 0.5
    },
    "m": {
-    "heart": 0.4
+    "heart": 0.4,
+    "rain": 0.18
    },
    "bed": 0.85,
    "ask": "Who wrote it down?",

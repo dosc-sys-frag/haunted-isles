@@ -11,7 +11,7 @@
     let ac, out, bus, on = false, live = {}, want = {}, now = {}, whale, hold = 0, duck = 1, bed, bedG, bedWant = 1, bedNow = -1, tick = 0, wb = null, room = "";
     const rand = Math.random;
     const samples = {}, BATTLE = {
-      drums: { gain: 0.6, wet: 0.8, open: 9 },
+      drums: { gain: 0.85, wet: 1.1, open: 6 },
       trumpets: { gain: 0.42, wet: 1.0, open: 8 },
       muskets: { src: "audio/eh_musket.mp3", gain: 0.6, wet: 0, open: 14, cuts: [[0.3, 0.5], [0.75, 0.45], [1.35, 0.6], [1.9, 0.55], [2.65, 0.6], [3.2, 0.7], [3.25, 1.4], [0.3, 0.9]],
         tracks: [{ from: 0, lp: 700, gain: 0.3, wet: 1.6, rate: [0.66, 0.9], gap: 2.6, volley: 0.6, many: 8 }, { from: 0, lp: 1100, gain: 0.22, wet: 1.4, rate: [0.8, 1.0], gap: 4.3, volley: 0.35, many: 5 }, { from: 0.3, lp: 2600, gain: 0.6, wet: 0.7, rate: [0.85, 1.12], gap: 3.7, volley: 0.4, many: 5 }, { from: 0.62, lp: 9000, gain: 1.0, wet: 0.25, rate: [0.95, 1.2], gap: 8.5, volley: 0.2, many: 3 }] },
@@ -32,14 +32,16 @@
         const again = (f, lo, hi) => { timer = setTimeout(() => { if (alive) f(); }, (lo + rand() * (hi - lo)) * 1000 / (0.35 + lvl * 1.5)); };
         if (c.src) (samples[c.src] || (samples[c.src] = fetch(c.src).then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))))).then((b) => { buf = b; if (alive) go(); }).catch(() => {});
         const slice = (off, dur, rate, peak, x, a, r) => { const t0 = ac.currentTime + 0.03, s = ac.createBufferSource(); s.buffer = buf; s.playbackRate.value = rate; const e = env(t0, dur / rate, peak, a, r); s.connect(e); e.connect(pan(x)); s.start(t0, off, dur); };
-        const go = n === "cries" ? function loop() { if (!alive) return; const rate = 0.78 + rand() * 0.12, dur = buf.duration - 0.1; if (lvl > 0.02) slice(0.05, dur, rate, 1, rand() * 0.8 - 0.4, 0.9, 1.1); timer = setTimeout(loop, (dur / rate - 1.2) * 1000); }
+        const go = n === "cries" ? function loop() { if (!alive) return; const rate = 0.7 + rand() * 0.26, len = 1.6 + rand() * 2.6, off = rand() * Math.max(0.1, buf.duration - len - 0.1); if (lvl > 0.02) slice(off, len, rate, 0.7 + rand() * 0.3, rand() * 1.2 - 0.6, 0.7, 0.9); timer = setTimeout(loop, (len / rate) * (0.45 + rand() * 0.75) * 1000); }
           : n === "drums" ? function beat() {
-            /* a big rope drum, beaten slowly: a thump, the skin, and the snares under it */
-            if (!alive) return; const step = 60 / 66 / 4, t0 = ac.currentTime + 0.08, pat = [1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0.5, 0, 0.8, 0, 0.6, 0.6];
-            if (lvl > 0.02) pat.forEach((v, i) => { if (!v) return; const t = t0 + i * step + (rand() - 0.5) * 0.012, o = ac.createOscillator(), og = ac.createGain(); o.frequency.setValueAtTime(128, t); o.frequency.exponentialRampToValueAtTime(74, t + 0.16); og.gain.setValueAtTime(0.9 * v, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.34); o.connect(og); og.connect(lp); o.start(t); o.stop(t + 0.4);
-              const nz = ac.createBufferSource(); nz.buffer = noise; const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 330 + rand() * 60; bp.Q.value = 0.9; const ng = ac.createGain(); ng.gain.setValueAtTime(0.7 * v, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.2); nz.connect(bp); bp.connect(ng); ng.connect(lp); nz.start(t, rand() * 0.5, 0.25);
-              const sn = ac.createBufferSource(); sn.buffer = noise; const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 2200; const sg = ac.createGain(); sg.gain.setValueAtTime(0.16 * v, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.13); sn.connect(hp); hp.connect(sg); sg.connect(lp); sn.start(t, rand() * 0.5, 0.16); });
-            timer = setTimeout(beat, step * 16 * 1000); }
+            /* a rope drum a long way off: a few strokes, sometimes a roll, then nothing for a while. No two calls the same, and no steady pulse. */
+            if (!alive) return; const t0 = ac.currentTime + 0.08, gap = (0.34 + rand() * 0.3), hits = []; let t = 0;
+            const n1 = 2 + (rand() * 5 | 0); for (let i = 0; i < n1; i++) { hits.push([t, 0.55 + rand() * 0.45]); t += gap * [1, 1, 0.5, 1.5, 0.75][rand() * 5 | 0] * (0.9 + rand() * 0.2); }
+            if (rand() < 0.45) { const r = 5 + (rand() * 9 | 0); for (let i = 0; i < r; i++) { hits.push([t, 0.25 + 0.5 * i / r]); t += 0.055 + rand() * 0.02; } hits.push([t + 0.05, 1]); t += 0.3; }
+            if (lvl > 0.02) hits.forEach(([dt, v]) => { const tt = t0 + dt, nz = ac.createBufferSource(); nz.buffer = noise; const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 210 + rand() * 70; bp.Q.value = 1.6; const ng = ac.createGain(); ng.gain.setValueAtTime(1.1 * v, tt); ng.gain.exponentialRampToValueAtTime(0.001, tt + 0.22); nz.connect(bp); bp.connect(ng); ng.connect(lp); nz.start(tt, rand() * 0.5, 0.26);
+              const o = ac.createOscillator(), og = ac.createGain(); o.frequency.setValueAtTime(190, tt); o.frequency.exponentialRampToValueAtTime(140, tt + 0.08); og.gain.setValueAtTime(0.22 * v, tt); og.gain.exponentialRampToValueAtTime(0.001, tt + 0.12); o.connect(og); og.connect(lp); o.start(tt); o.stop(tt + 0.15);
+              const sn = ac.createBufferSource(); sn.buffer = noise; const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1800; const sg = ac.createGain(); sg.gain.setValueAtTime(0.2 * v, tt); sg.gain.exponentialRampToValueAtTime(0.001, tt + 0.1); sn.connect(hp); hp.connect(sg); sg.connect(lp); sn.start(tt, rand() * 0.5, 0.12); });
+            timer = setTimeout(beat, (t + 0.8 + rand() * 3.2 / (0.5 + lvl)) * 1000); }
           : n === "trumpets" ? function call() {
             /* a natural trumpet has only the notes of its own harmonics */
             if (!alive) return; if (lvl > 0.02) { const f0 = 146.8, notes = [[3, 0.28], [4, 0.28], [3, 0.2], [4, 0.2], [5, 0.7], [4, 0.9]].slice(0, 3 + (rand() * 4 | 0)), x = pan(rand() * 1.4 - 0.7); let t = ac.currentTime + 0.1;
