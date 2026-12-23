@@ -10,7 +10,7 @@
  "tag": "Three men were put on a rock in the Atlantic to keep a lamp burning, and one night it wasn't lit.",
  "inside": [
   "A photograph of the lighthouse",
-  "The keeper's letter",
+  "The captain's telegram",
   "The superintendent's report"
  ],
  "begin": "Where had they gone?",
@@ -279,6 +279,14 @@
     {
      "t": "p",
      "x": "Captain Harvie left Moore on the island with three volunteers to keep the lamp going, and went to send a telegram. \"A dreadful accident has happened at the Flannans,\" it began."
+    },
+    {
+     "t": "img",
+     "f": "s_flannan_telegram",
+     "w": 900,
+     "h": 1570,
+     "alt": "A telegram on yellowed paper, typed in capitals, from the Master of the Hesperus on 26 December 1900, beginning: A dreadful accident has happened at Flannans. The three keepers, Ducat, Marshall and the occasional, have disappeared from the island.",
+     "cap": "Captain Harvie's telegram, word for word. The paper is drawn for this page; the original is with the Northern Lighthouse Board."
     },
     {
      "t": "link",
