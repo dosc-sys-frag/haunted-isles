@@ -1,6 +1,6 @@
 # The Haunted Isles
 
-Ghosts, stone circles, ley lines and strange places across Britain and Ireland. Live at https://dosc-sys-frag.github.io/haunted-isles/
+Ghosts, stone circles, ley lines and strange places across Britain and Ireland. Live at https://thehauntedisles.co.uk/
 
 - `index.html` is the map. `places.html`, `trails.html`, `sightings.html`, `patterns.html`, `pictures.html` and `about.html` are the other pages. `js/nav.js` draws the same navigation on all of them.
 - Plain HTML, CSS and JavaScript with no keys, served by GitHub Pages from `main`.
