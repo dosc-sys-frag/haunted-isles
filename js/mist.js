@@ -21,12 +21,13 @@ void main(){
   vec2 slow=vec2(t*7.,-t*2.);
   vec2 bend=(vec2(fog(px*.6,slow*.4+vec2(40.,7.)),fog(px*.6,slow*.4+vec2(-90.,130.)))-.5)*150.;
   float f=mix(fog(px+bend,-slow-flow*(p0-.5)*T*.42),fog(px+bend,-slow-flow*(p1-.5)*T*.42+vec2(311.,97.)),m);
-  float bank=smoothstep(.40-.13*a,.80-.10*a,f);
+  f=clamp((f-.5)*2.1+.5,0.,1.);a=min(a*1.25,1.);
+  float bank=smoothstep(.36-.16*a,.92-.16*a,f);
   /* wisps: the thin bright edges where two banks meet */
-  float r=1.-abs(f-.5+.05*a)*9.;float wisp=pow(clamp(r,0.,1.),2.4)*(.10+.9*a);
-  float v=bank*(.17+.50*a)+wisp*(.10+.26*a);
-  v*=fade*calmth;vec3 c=mix(vec3(.16,.34,.37),vec3(.62,.83,.80),clamp(wisp*.75+a*.28+bank*.12,0.,1.));
-  gl_FragColor=vec4(c*v,v*.72);}`;
+  float r=1.-abs(f-.52+.08*a)*7.;float wisp=pow(clamp(r,0.,1.),2.2)*(.16+.84*a);
+  float v=bank*(.30+.52*a)+wisp*(.14+.30*a);
+  v*=fade*calmth;vec3 c=mix(vec3(.17,.40,.43),vec3(.66,.88,.84),clamp(wisp*.75+a*.28+bank*.12,0.,1.));
+  gl_FragColor=vec4(c*v,v*.6);}`;
   const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
   let P; try { P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw 0; } catch (e) { console.warn("mist", e); return null; }
   gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, "p"); const pl = gl.getAttribLocation(P, "p"); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
