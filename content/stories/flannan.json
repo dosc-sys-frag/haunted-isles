@@ -100,7 +100,8 @@
    "id": "lit",
    "s": {
     "lamp": 1,
-    "near": 0.45
+    "near": 0.45,
+    "tower": 1
    },
    "m": {
     "sea": 0.3
@@ -129,7 +130,8 @@
     "near": 0.3,
     "storm": 0.6,
     "boat": 1,
-    "pass": 1
+    "pass": 1,
+    "tower": 1
    },
    "m": {
     "sea": 0.4
@@ -156,7 +158,8 @@
     "boat": 1,
     "rocket": 1,
     "flag": 1,
-    "day": 0.6
+    "day": 0.6,
+    "tower": 1
    },
    "m": {
     "sea": 0.38
@@ -175,7 +178,8 @@
     "lamp": 0,
     "near": 0.8,
     "climb": 1,
-    "day": 0.6
+    "day": 0.6,
+    "tower": 1
    },
    "m": {
     "sea": 0.42
@@ -193,7 +197,8 @@
    "s": {
     "lamp": 0,
     "near": 1,
-    "kitchen": 1
+    "kitchen": 1,
+    "tower": 1
    },
    "m": {
     "sea": 0.12
@@ -215,7 +220,8 @@
    "s": {
     "lamp": 0,
     "near": 1,
-    "lens": 1
+    "lens": 1,
+    "tower": 1
    },
    "m": {
     "sea": 0.1
@@ -237,7 +243,8 @@
    "s": {
     "lamp": 0,
     "near": 1,
-    "pegs": 1
+    "pegs": 1,
+    "tower": 1
    },
    "m": {
     "sea": 0.14
@@ -261,7 +268,8 @@
     "near": 0.6,
     "storm": 0.2,
     "boat": 1,
-    "flag": 1
+    "flag": 1,
+    "tower": 1
    },
    "m": {
     "sea": 0.36
@@ -287,7 +295,8 @@
     "near": 1,
     "storm": 1,
     "wave": 1,
-    "day": 0.3
+    "day": 0.3,
+    "tower": 1
    },
    "m": {
     "sea": 0.5
@@ -313,7 +322,8 @@
    "s": {
     "lamp": 1,
     "near": 1,
-    "kitchen": 1
+    "kitchen": 1,
+    "tower": 1
    },
    "m": {
     "sea": 0.12
@@ -331,7 +341,8 @@
    "s": {
     "lamp": 1,
     "near": 0.3,
-    "storm": 0.15
+    "storm": 0.15,
+    "tower": 1
    },
    "m": {
     "sea": 0.36
