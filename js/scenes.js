@@ -217,7 +217,7 @@ window.Scenes = (function () {
       /* where the face would be there is only more dark */
       { const f = q.createRadialGradient(1.8, -80, 0, 1.8, -80, 8); f.addColorStop(0, "rgba(0,0,0,.95)"); f.addColorStop(0.5, "rgba(0,0,0,.7)"); f.addColorStop(1, "rgba(0,0,0,0)"); q.globalCompositeOperation = "destination-out"; q.fillStyle = f; q.fillRect(-8, -90, 20, 20); q.globalCompositeOperation = "source-over"; }
       q.strokeStyle = "rgba(142,158,168,.5)"; q.lineWidth = 3; q.beginPath(); q.moveTo(-8, -72); q.lineTo(-10, -62); q.lineTo(-1, -65.5); q.stroke(); q.beginPath(); q.moveTo(8, -72); q.lineTo(12, -59); q.lineTo(13.6, -48); q.stroke(); q.strokeStyle = "rgba(168,182,190,.6)"; q.lineWidth = 1.5; q.beginPath(); q.moveTo(13.6, -48); q.lineTo(14.6, -41); q.stroke();
-      const k = h / 100, fl = 0.72 + 0.28 * NZ(t * 1.3, 12); c.save(); c.imageSmoothingQuality = "high"; for (const [dx, dy, o] of [[0, 0, 0.5], [-1.1, 0.4, 0.2], [1.3, -0.3, 0.18], [0, -1.6, 0.12]]) { const ox = dx + (NZ(t * 0.6 + dx * 5, 13) - 0.5) * 1.8; c.globalAlpha = Math.min(1, a * o * (0.82 + 0.18 * fl) * 1.2); c.drawImage(b, x + (ox - 30) * k, y + (dy - 102) * k, 60 * k, 104 * k); } c.restore();
+      const k = h / 100, fl = 0.72 + 0.28 * NZ(t * 1.3, 12); c.save(); c.imageSmoothingQuality = "high"; for (const [dx, dy, o] of [[0, 0, 0.5], [-1.1, 0.4, 0.2], [1.3, -0.3, 0.18], [0, -1.6, 0.12]]) { const ox = dx + (NZ(t * 0.6 + dx * 5, 13) - 0.5) * 1.8; c.globalAlpha = Math.min(1, a * o * (0.8 + 0.2 * fl) * 0.78); c.drawImage(b, x + (ox - 30) * k, y + (dy - 102) * k, 60 * k, 104 * k); } c.restore();
     }
 
     function landing(c, s, t) {
