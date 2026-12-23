@@ -62,44 +62,32 @@ This is the first rule and it covers the whole site: hauntings, strange places, 
 
 ## The words
 
-**From 23 December 2026 the rules for the words are in the project page `claude/WRITING-BRIEF-haunted-isles.md`. Where this section disagrees with it, that page wins.** James found the entries and stories written under this section "a list of step by step facts and chopped up sentences". This section is kept until the new approach has produced a story he keeps, and is then to be rewritten from that page.
+**The rules for the words are in the project page `claude/WRITING-BRIEF-haunted-isles.md`. Start there.** It covers the place entries, the told stories and everything else that is written, and it has James's keeps, his rejects and a worked example.
 
-### The hauntings voice (settled 22 December 2026; it replaces anything earlier)
+The earlier voice rules that stood here (about 60% storyteller, the tone of another book, nothing said twice, paragraphs of different lengths) were dropped by James on 23 December 2026. Writing to them produced "a list of step by step facts and chopped up sentences". Do not bring them back.
 
-About 60% storyteller. Somebody who knows the story is telling it to you, calmly, and doesn't find any of it impossible.
+The method, in short. The brief has it in full.
 
-- **No humour.** Not dry, not wry. (The three told stories are allowed some. The hauntings are not, and many of them are about real deaths.)
-- **The odd detail does the work, not the sentence.** At Chislehurst it is the trail of flour, and the policeman carving a horse while something made noises behind him. If an entry is flat, the cure is a better detail from an older account, never a more colourful sentence.
-- **Write from the accounts, never from what is on the site.** Rewriting an entry copies a copy, and each pass loses something. Go back to the first tellings: local papers, folklore collections, chronicles, the investigator's own report. Wikipedia is where to start looking, not what to write from.
-- **Nothing invented.** No weather, thoughts, words or sounds that no account gives. "Strange noises" does not become "something moving about".
-- **Where accounts disagree,** use the better source, or give both in a few words ("some say two of the guides, others two friends").
-- **Paragraphs come out different lengths,** because the telling hurries in some places and slows down where it gets frightening. One can be a single sentence. If they are all the same size it reads like a form being filled in. The checker lists these.
-- **Nothing said twice.** Read it aloud for the same word or the same turn of phrase, inside the entry and against the ones near it.
-- No made-up general rules about how people or ghosts behave.
-- Past tense for what happened. Place first. Then one thing leads to the next. 120 to 300 words, and thin tales shorter.
+1. Read the accounts, the oldest and closest that can be reached, and the people's own words where they survive.
+2. Find the centre: the thing in these accounts that is actually interesting. Each piece has its own. It decides what goes in, what is left out and the order.
+3. Draft freely, as if telling it to one person, in spoken English. A few scenes, stayed in.
+4. Put it down and read it as a reader. Then a cold reader who sees only the draft.
+5. Rewrite once.
+6. End checks: one word overused, every detail traced to an account, an ending that is something that happened, said plainly.
+7. Show James in the chat. Nothing in the telling goes live until he says so.
 
-**Leave alone what works.** There are two questions, and they are settled in different ways.
+What does not change:
 
-- **Is it true to the source? This is a rule.** Open the oldest account that can be reached and compare. Nothing is left alone until that has been done. If the entry says something no account gives, or has gone vague where the account is particular, it needs work.
-- **Is it good? This is a judgement, made by ear and from examples, not from a checklist.** Read James's keeps and rejects first (the project doc `claude/VOICE-haunted-isles.md`), then the entry aloud. Writing to a checklist makes entries that pass the checklist and all sound alike.
-
-Questions that help when something feels wrong and it isn't clear why. They are never a pass mark: Is there anything here you'd tell somebody tomorrow? Could this sentence sit in another haunting without anybody noticing? Does it go vague at the moment that matters?
-
-Then: **leave alone**, **light touch** (change the flat sentences only), or **write afresh** from the accounts. If in doubt, the lighter one.
-
-Whoever wrote an entry is the worst judge of it. New and changed entries are read cold by a second reader, who gets the examples and the entry but not the reasons behind it. James's own verdict beats both, and goes into the examples.
-
-### Everything else on the site
-
+- Nothing invented. A real person gets only what a source says. No thoughts, words or feelings added.
+- Where accounts disagree, tell the version in the person's own words and give the other as "in another telling". "People say" is fine.
 - The tale and other explanations stand side by side. Nobody is told what is real.
-- A detail that belongs to the tale can stay if somebody tells it that way. "People say" and "in some tellings" are fine.
-- A real person gets only what a source says. No thoughts, words or feelings added.
 - The site never talks about itself, its research or its evidence.
-- No neat closing line. "The water was there first", "He meant it kindly" and "They all saw it" sound deep and say nothing. End on the last thing that happened, in a whole sentence. The checker points out short closers.
+- No humour in the place entries.
 - Headings and labels say plainly what is there: "Haunted roads", not "On the road". No strapline under them.
-- No stock phrases (legend has it, steeped in, chilling), no dashes as asides, no string of very short sentences.
+- Short lines (map lines, trails, captions, page openings) are fine as they are so long as they are explanatory, make plain practical sense and are never meta.
+- Wrong facts (names, dates, visiting details) are corrected as they are found, and James gets a short list afterwards.
 
-The tool stops drafts that are too short, too clipped, or that talk about themselves. It points at stock phrases and leaves them to a person.
+The checker still points at short closers, clipped drafts and stock phrases. Treat what it says as a hint to look, not a pass mark.
 
 ## The gradings
 
