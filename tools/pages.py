@@ -115,8 +115,6 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <section class="ab"><div class="wrap ab-t">
 <p>It wasn't an important job. One person did it at a time, and quite a lot of it was looking things up on the internet. But if you'd seen something over your garden that you couldn't account for, you could ring a number in Whitehall and leave a message about it on the answering machine.</p>
 <p>And people did. They wrote letters too, and sent in drawings, including one from a schoolgirl in Manchester of a friendly spaceship. In 2009 there were 643 reports, about three times as many as the year before. That November the Ministry decided that none of it was any use for defending the country. They switched off the machine, found the man at the desk another job, and sent his files to the National Archives in Kew, where anybody can read them.</p>
-<p>There was never a number to ring about ghosts. If you met a woman on the stairs at two in the morning you told your sister, and your sister told somebody at work, and if it was good enough it was still being told when all of you were dead.</p>
-<p>This is a map of the ones that lasted, all over Britain and Ireland. The lights in the sky are here too, with the stone circles, and the witches, and the shapes that turn up in the corn.</p>
 </div>
 <div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">
 <li><a href="story-rendlesham.html"><img loading="lazy" src="img/s_memo.jpg" alt="A typed US Air Force memo"><span class="fd">13 January 1981 &middot; Suffolk</span><b>Unexplained Lights</b><span>A memo to the Ministry of Defence from the deputy commander of an air base.</span></a></li>
