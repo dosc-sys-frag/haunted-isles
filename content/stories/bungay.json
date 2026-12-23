@@ -31,12 +31,12 @@
    "far": 0.6
   },
   "whispers": {
-   "often": 0.6,
-   "far": 0.4,
-   "many": 0.6,
-   "soft": 0.7,
-   "drawn": 0.4,
-   "mixlong": 0.3
+   "often": 0.5,
+   "far": 0.85,
+   "many": 0.7,
+   "soft": 0.95,
+   "drawn": 0.95,
+   "mixlong": 0.95
   },
   "rain": {
    "heavy": 0.4,
@@ -100,7 +100,8 @@
    },
    "m": {
     "choir": 0.3,
-    "rain": 0.2
+    "rain": 0.2,
+    "whispers": 0.1
    },
    "bed": 0.9,
    "ask": "Was anybody hurt?",
@@ -124,7 +125,8 @@
    },
    "m": {
     "heart": 0.3,
-    "rain": 0.22
+    "rain": 0.22,
+    "whispers": 0.13
    },
    "bed": 1,
    "ask": "What did it do?",
@@ -151,7 +153,8 @@
    },
    "m": {
     "heart": 0.5,
-    "rain": 0.2
+    "rain": 0.2,
+    "whispers": 0.16
    },
    "bed": 0.9,
    "ask": "Did it touch anyone else?",
@@ -172,7 +175,8 @@
    },
    "m": {
     "heart": 0.6,
-    "rain": 0.18
+    "rain": 0.18,
+    "whispers": 0.18
    },
    "bed": 0.8,
    "ask": "What was left afterwards?",
@@ -191,7 +195,7 @@
     "folk": 0.5
    },
    "m": {
-    "whispers": 0.35,
+    "whispers": 0.18,
     "bells": 0.15,
     "rain": 0.1
    },
@@ -217,7 +221,8 @@
    },
    "m": {
     "heart": 0.4,
-    "rain": 0.18
+    "rain": 0.18,
+    "whispers": 0.16
    },
    "bed": 0.85,
    "ask": "Who wrote it down?",
@@ -243,7 +248,9 @@
     "folk": 0,
     "day": 0.6
    },
-   "m": {},
+   "m": {
+    "whispers": 0.08
+   },
    "bed": 0.4,
    "ask": "Was there really a dog?",
    "b": [
@@ -276,7 +283,8 @@
     "day": 0.4
    },
    "m": {
-    "bells": 0.2
+    "bells": 0.2,
+    "whispers": 0.1
    },
    "bed": 0.4,
    "ask": "What became of it?",
@@ -299,7 +307,9 @@
     "folk": 0,
     "dog": 0.12
    },
-   "m": {},
+   "m": {
+    "whispers": 0.14
+   },
    "bed": 0.6,
    "b": [
     {
