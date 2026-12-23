@@ -129,3 +129,5 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 @media(max-width:899px) and (orientation:portrait){.hub-top{padding-top:9vh}}
 /* a part with no words: only the scene */
 .say:empty{visibility:hidden}
+/* the sound button on the list of stories: top right, under the bar on a big screen */
+.hub-snd{position:absolute;left:auto}@media(min-width:900px){.hub-snd{top:var(--navh)}}
