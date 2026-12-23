@@ -177,3 +177,5 @@ figure.filecard img{height:auto;max-height:260px}
 
 #mist{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s}
 .lk{background:none;border:0;padding:6px 0;margin:-6px 0;font:inherit;color:var(--wisp);text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
+
+.rows.briefs{gap:0;border-top:1px solid var(--moss)}.rows.briefs li{border-bottom:1px solid var(--moss)}.row.brief{display:block;background:none;border:0;border-radius:0;padding:12px 4px}.row.brief b{font-size:1.08rem}.row.brief .pl{display:block;margin:1px 0 0}.row.brief .tg{display:block;-webkit-line-clamp:none;overflow:visible;margin-top:2px;color:var(--ash)}

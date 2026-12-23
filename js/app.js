@@ -166,9 +166,13 @@
       b.innerHTML = '<span class="ph">' + (x.im ? '<img loading="lazy" src="img/' + x.im.f + '_t.jpg" alt="">' : '<i class="lt big ' + (k === "crop" ? "crop" : "") + '" style="--c:' + { haunt: "#a9d8d2", stones: "#e8c868", strange: "#ff9a62", crop: "#f0d27a" }[k] + '"></i>') + "</span><span><b>" + esc(x.n) + '</b><span class="pl">' + (o.km != null ? "<em>" + miles(o.km) + "</em> &middot; " : "") + esc(pl) + '</span><span class="tg">' + esc(tg || "") + "</span></span>";
       b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li;
     };
+    const brief = (o) => { const x = o.x, li = el("li"), b = el("button", "row brief"); b.type = "button"; b.innerHTML = "<span><b>" + esc(x.n) + "</b>" + (o.km != null ? ' <span class="pl"><em>' + miles(o.km) + "</em></span>" : "") + '<span class="tg">' + esc(o.t === "a" ? x.s : x.t) + "</span></span>"; b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li; };
+    const isBrief = (o) => o.t === "h" || o.t === "a";
+    const putBrief = (h, list, cap) => { if (!list.length) return; body.appendChild(el("h3", "more", h)); const ul = el("ul", "rows briefs"); list.slice(0, cap).forEach((o) => ul.appendChild(brief(o))); body.appendChild(ul); };
     const put = (h, list, cap) => { if (!list.length) return; if (h) body.appendChild(el("h3", "more", h)); const ul = el("ul", "rows"); list.slice(0, cap).forEach((o) => ul.appendChild(row(o))); body.appendChild(ul); if (list.length > cap) body.appendChild(el("p", "empty", (list.length - cap) + " more. Zoom in to see them.")); };
     if (only("witch")) body.appendChild(el("p", "empty", "Each violet light is a place where people were accused, and the brighter ones had more. Tap one to see how many."));
-    put("", items, 400); put("Near " + esc(nearName), near, 25);
+    put("", items.filter((o) => !isBrief(o)), 400); put("Near " + esc(nearName), near.filter((o) => !isBrief(o)), 25);
+    const low = items.concat(near).filter(isBrief); putBrief("Also said to be haunted", low.filter((o) => o.t === "h"), 200); putBrief("Other old stones and places", low.filter((o) => o.t === "a"), 200);
     if (leys.length) { if (sch) body.appendChild(el("h3", "more", "Lines and old roads")); const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley' + (isRoad(l) ? " road" : "") + '">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
     put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8); put("Mentioned in the story", said, 40);
     if (sch && !items.length && !near.length && !said.length && !leys.length && !cc.length) body.appendChild(el("p", "empty", "Nothing matches. Try another word."));
@@ -315,7 +319,7 @@
     for (const id of ["places", "places-l"]) map.setFilter(id, f);
     /* Heat map view: the markers step aside until you are close enough to want them. */
     for (const id of ["places", "pins"]) map.setLayerZoomRange(id, st.heat ? 8.4 : 0, 24);
-    for (const id of ["places-l", "pins-l"]) map.setLayerZoomRange(id, st.heat ? 9.4 : id === "pins-l" ? 8.2 : 6.2, 24);
+    for (const id of ["places-l", "pins-l"]) map.setLayerZoomRange(id, st.heat ? 9.4 : id === "pins-l" ? 9.6 : 6.2, 24);
     layerVis();
   }
   function layerVis() {
@@ -366,9 +370,9 @@
     map.addSource("anc", { type: "geojson", data: fc([]) });
     map.addSource("spot", { type: "geojson", data: fc([]) });
     map.addLayer({ id: "anc", type: "circle", source: "anc", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.1, 7, 3.2, 10, 5.5, 13, 7], "circle-color": "#a3954f", "circle-opacity": 0.95, "circle-stroke-color": "#0d100f", "circle-stroke-width": 0.8 } });
-    map.addLayer({ id: "anc-l", type: "symbol", source: "anc", minzoom: 8.6, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.8], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#a89c62", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });
+    map.addLayer({ id: "anc-l", type: "symbol", source: "anc", minzoom: 9.6, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.8], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#a89c62", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });
     map.addLayer({ id: "pins", type: "circle", source: "pins", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.1, 5.2, 2.6, 10, 6], "circle-color": "#14201e", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 1.6 } });
-    map.addLayer({ id: "pins-l", type: "symbol", source: "pins", minzoom: 8.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#b9d3cf", "text-halo-color": "#0d100f", "text-halo-width": 1.4 } });
+    map.addLayer({ id: "pins-l", type: "symbol", source: "pins", minzoom: 9.6, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#b9d3cf", "text-halo-color": "#0d100f", "text-halo-width": 1.4 } });
     map.addSource("crops", { type: "geojson", data: fc([]) }); map.addSource("cropf", { type: "geojson", data: fc([]) });
     map.addLayer({ id: "crops", type: "circle", source: "crops", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 7, ["+", 1.5, ["*", 0.5, ["sqrt", ["get", "c"]]]], 11, ["+", 4, ["*", 1.4, ["sqrt", ["get", "c"]]]]], "circle-color": "rgba(224,190,84,.12)", "circle-stroke-color": "#e0be54", "circle-stroke-width": 1.3, "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 9, 0.95] } });
     map.addLayer({ id: "crops-l", type: "symbol", source: "crops", minzoom: 11, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 10.5, "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#d3b862", "text-halo-color": "#0d100f", "text-halo-width": 1.3 } });

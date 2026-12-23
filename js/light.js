@@ -29,7 +29,7 @@ window.Light = function (map, opt) {
   /* ---------- where things are ---------- */
   const mx = (lon) => lon / 360 + 0.5, my = (lat) => 0.5 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / TAU;
   /* size and brightness of each sort: [core, halo, brightness] */
-  const SORT = { place: [1, 1, 1], pin: [0.62, 0.66, 0.72], anc: [0.44, 0.42, 0.6], crop: [0.3, 0.34, 0.42], cropf: [0.62, 0.6, 0.8], witch: [0.4, 0.5, 0.55] };
+  const SORT = { place: [1, 1, 1], pin: [0.4, 0.4, 0.5], anc: [0.38, 0.36, 0.5], crop: [0.3, 0.34, 0.42], cropf: [0.62, 0.6, 0.8], witch: [0.4, 0.5, 0.55] };
   function add(sort, k, list) {
     pts = pts.filter((p) => p.sort !== sort);
     list.forEach((o) => { const h = Math.abs(Math.sin(o.lon * 91.7 + o.lat * 47.3) * 43758.5) % 1, h2 = (h * 97.13) % 1, h3 = (h * 641.7) % 1; pts.push({ sort, k: k || o.k, id: o.id, x: mx(o.lon), y: my(o.lat), n: o.w || 1, h, h2, h3, v: (h * 5) | 0, born: calm ? 0 : 300 + (58.5 - o.lat) * 90 + h2 * 1500, f: 0 }); });
