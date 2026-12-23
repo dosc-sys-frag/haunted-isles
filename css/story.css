@@ -125,3 +125,5 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 
 /* and in the scrolling stories, except the documents people read */
 .say figure.media img{width:auto;height:auto;max-width:100%;max-height:36vh;max-height:36svh;display:block;margin:0 auto}
+/* on a phone the words start higher, so that the fire can be seen under them */
+@media(max-width:899px) and (orientation:portrait){.hub-top{padding-top:4vh}}

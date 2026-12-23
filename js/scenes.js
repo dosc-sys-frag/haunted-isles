@@ -109,10 +109,11 @@ window.Scenes = (function () {
 
   /* ---------- a fire on the moor ---------- */
   /* photo: a picture of the moor to light instead of the drawn one. { src, x, y } is where the ring of stones is in it, u is half the width of the ring, all as parts of the picture. */
-  function fire(cv, photo) {
-    let im = null, lit = null, B = null; if (photo) { im = new Image(); im.onload = () => { im.ok = true; if (W) fit(); }; im.src = photo.src; }
+  function fire(cv, photo, up) {
+    /* up: how far to lift the whole scene, as a part of the height, so that the fire clears the bar at the foot of a phone */
+    up = up || 0; let im = null, lit = null, B = null; if (photo) { im = new Image(); im.onload = () => { im.ok = true; if (W) fit(); }; im.src = photo.src; }
     function fit() {
-      const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k, x = Math.min(0, Math.max(W - w, W * 0.5 - photo.x * w)), y = Math.min(0, Math.max(H - h, H * 0.83 - photo.y * h)); B = { x, y, w, h, fx: x + photo.x * w, fy: y + photo.y * h, u: photo.u * w };
+      const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k, x = Math.min(0, Math.max(W - w, W * 0.5 - photo.x * w)), y = Math.min(0, Math.max(H - h, H * 0.83 - photo.y * h)) - H * up; B = { x, y, w, h, fx: x + photo.x * w, fy: y + photo.y * h, u: photo.u * w };
       /* the grass and stones round the fire, brighter, to be faded up and down as the flames move */
       const R = B.u * 5.4; let c; [lit, c] = off(R * 2, R * 1.5); c.filter = "none"; c.drawImage(im, x - B.fx + R, y - B.fy + R * 0.85, w, h); c.globalCompositeOperation = "color-dodge"; c.fillStyle = "rgb(120,62,24)"; c.fillRect(0, 0, R * 2, R * 1.5);
       c.globalCompositeOperation = "destination-in"; c.save(); c.translate(R, R * 0.85); c.scale(1, 0.6); const q = c.createRadialGradient(0, 0, 0, 0, 0, R); q.addColorStop(0, "rgba(0,0,0,1)"); q.addColorStop(0.45, "rgba(0,0,0,.6)"); q.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = q; c.fillRect(-R, -R * 2, R * 2, R * 4); c.restore(); lit.r = R;
@@ -135,7 +136,7 @@ window.Scenes = (function () {
       const dt = Math.min(0.06, Math.max(0, t - last)); last = t; const pic = im && B, fx = pic ? B.fx : W * 0.5, fy = pic ? B.fy : H * 0.835, u = pic ? B.u : Math.min(W, H) * 0.115, lv = s.fire == null ? 0.8 : s.fire, fk = 0.7 + 0.22 * NZ(t * 3.1, 1) + 0.12 * NZ(t * 9.3, 2) + 0.06 * NZ(t * 21, 3);
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
       if (im) {
-        g.fillStyle = "#04070c"; g.fillRect(0, 0, W, H); if (!B) return; g.drawImage(im, B.x, B.y, B.w, B.h); g.globalCompositeOperation = "lighter";
+        g.fillStyle = "#04070c"; g.fillRect(0, 0, W, H); if (!B) return; g.drawImage(im, B.x, B.y, B.w, B.h); if (up) { /* the grass carries on below the picture */ g.save(); g.translate(0, 2 * (B.y + B.h) - 1); g.scale(1, -1); g.drawImage(im, B.x, B.y, B.w, B.h); g.restore(); } g.globalCompositeOperation = "lighter";
         g.globalAlpha = 0.34 + 0.12 * Math.sin(t * 0.9); g.drawImage(ST, 0, 0); g.globalAlpha = 1;
         /* mist moving along the dips behind the wall */
         for (let i = 0; i < 4; i++) { g.save(); g.translate(((t * (0.006 + i * 0.002) + i * 0.31) % 1.6 - 0.3) * W, B.y + B.h * (0.59 + i * 0.018)); g.scale(1, 0.13); glow(g, 0, 0, B.w * 0.36, "96,122,134", 0.085 + 0.03 * Math.sin(t * 0.3 + i)); g.restore(); }
@@ -158,7 +159,7 @@ window.Scenes = (function () {
         const bl = (t * 0.17) % 1 < 0.03 ? 0 : 1; g.globalCompositeOperation = "lighter"; for (const d of [-1, 1]) { glow(g, hx + d * H * 0.0155, ey, H * 0.018, "228,150,56", 0.95 * a * a * bl); g.fillStyle = "rgba(255,214,130," + 0.9 * a * a * bl + ")"; g.beginPath(); g.ellipse(hx + d * H * 0.0155, ey, H * 0.0032, H * 0.0021, d * 0.35, 0, TAU); g.fill(); } g.globalCompositeOperation = "source-over";
       }
       g.globalCompositeOperation = "lighter"; g.save(); g.translate(fx, fy + u * 0.3); g.scale(1, 0.42); glow(g, 0, 0, u * 7.5, "214,104,34", (pic ? 0.16 : 0.36) * lv * fk); g.restore(); glow(g, fx, fy - u, u * 5.5, "200,84,24", 0.2 * lv * fk);
-      if (s.eyes) { const n = [[0.13, 0.765, 0.9], [0.87, 0.75, 1], [0.25, 0.738, 0.6], [0.75, 0.772, 0.7]]; n.forEach(([ex, ey, z], i) => { const a = clamp(s.eyes * 4 - i, 0, 1) * ((t * 0.21 + i * 0.37) % 1 < 0.035 ? 0 : 1); for (const d of [-1, 1]) { glow(g, W * ex + d * u * 0.09 * z, H * ey, u * 0.11 * z, "226,190,92", 0.95 * a); g.fillStyle = "rgba(250,226,140," + a + ")"; g.fillRect(W * ex + d * u * 0.09 * z - 1.2, H * ey - 1.2, 2.4, 2.4); } }); }
+      if (s.eyes) { const n = [[0.13, 0.765, 0.9], [0.87, 0.75, 1], [0.25, 0.738, 0.6], [0.75, 0.772, 0.7]]; n.forEach(([ex, ey, z], i) => { const a = clamp(s.eyes * 4 - i, 0, 1) * ((t * 0.21 + i * 0.37) % 1 < 0.035 ? 0 : 1); for (const d of [-1, 1]) { glow(g, W * ex + d * u * 0.09 * z, H * (ey - up), u * 0.11 * z, "226,190,92", 0.95 * a); g.fillStyle = "rgba(250,226,140," + a + ")"; g.fillRect(W * ex + d * u * 0.09 * z - 1.2, H * (ey - up) - 1.2, 2.4, 2.4); } }); }
       g.globalCompositeOperation = "source-over";
       /* stones and logs */
       for (let i = 0; i < 11 && !pic; i++) { const a = Math.PI * 2 * i / 11 + 0.2, x = fx + Math.cos(a) * u * 1.3, y = fy + Math.sin(a) * u * 0.36 + u * 0.12; if (Math.sin(a) < 0) { g.fillStyle = "#1a1512"; g.beginPath(); g.ellipse(x, y, u * 0.2, u * 0.13, 0, 0, TAU); g.fill(); } }
@@ -371,5 +372,5 @@ window.Scenes = (function () {
     }
     return { size, draw };
   }
-  return { forest, sea, fire, light, church, ridge, moor: (cv) => fire(cv, MOOR) };
+  return { forest, sea, fire, light, church, ridge, moor: (cv, up) => fire(cv, MOOR, up) };
 })();
