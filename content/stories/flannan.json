@@ -2,7 +2,7 @@
  "id": "flannan",
  "place": "flannan",
  "order": 4,
- "scene": "sea",
+ "scene": "light",
  "way": "scroll",
  "title": "The Flannan light",
  "where": "Eilean Mòr, the Flannan Isles",
@@ -15,19 +15,32 @@
  "begin": "Where had they gone?",
  "layers": {
   "sea": {
-   "rough": 0.7,
-   "far": 0.3,
-   "waves": 0.6
+   "rough": 0.85,
+   "far": 0.15,
+   "waves": 0.8
+  },
+  "wind": {
+   "strength": 0.9,
+   "gust": 0.8,
+   "wild": 0.7,
+   "pitch": 0.4
+  },
+  "drone": {
+   "pitch": 0.2,
+   "warm": 0.3,
+   "move": 0.2,
+   "mood": 0.2
   }
  },
  "go": "Twenty miles out in the Atlantic. Boat trips run from Lewis in summer when the weather allows.",
  "door": {
-  "depth": 0,
-  "boat": 0,
-  "isle": 0.8
+  "near": 0.75,
+  "lamp": 0,
+  "storm": 0.4,
+  "tower": 1
  },
- "door_t": 9.2,
- "bed": "SA1|65.45.0.99.66.22.6.0|wind.47.0.30.0.14.15.15.30|sparkles.29.0.99.0.15.21.32.50|chimes.22.0.93.0.45.21.15.50.16|cave.43.0.50.0.99.43.91|music.15.0.30.0.door.44.26.2",
+ "door_t": 9,
+ "bed": "SA1|80.45.0|wind.50.0.30.0.60.60.45.40|sea.55.0.30.0.80.30.75|gull.14.0.60.0.12.85",
  "credits": [
   {
    "what": "The telegram, Joseph Moore's letter and Robert Muirhead's report",
@@ -54,7 +67,7 @@
    "url": "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
   },
   {
-   "what": "The sea",
+   "what": "The sea, the wind and the gulls",
    "who": "James Easley, from Strange Advantages",
    "lic": "Made for this, not recorded at the Flannans",
    "url": "https://strangeadvantages.com"
@@ -64,12 +77,12 @@
   {
    "id": "wind",
    "s": {
-    "depth": 0,
-    "boat": 1,
-    "isle": 0.1
+    "tower": 0,
+    "near": 0.1,
+    "storm": 0.1
    },
    "m": {
-    "sea": 0.3
+    "sea": 0.25
    },
    "bed": 1,
    "b": [
@@ -90,12 +103,11 @@
   {
    "id": "lit",
    "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 0.45
+    "lamp": 1,
+    "near": 0.25
    },
    "m": {
-    "sea": 0.34
+    "sea": 0.25
    },
    "bed": 1,
    "b": [
@@ -109,12 +121,14 @@
    "id": "dark",
    "clock": "15 December 1900",
    "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 0.3
+    "lamp": 0,
+    "near": 0.2,
+    "storm": 0.6,
+    "boat": 1
    },
    "m": {
-    "sea": 0.42
+    "sea": 0.3,
+    "wind": 0.3
    },
    "bed": 0.9,
    "b": [
@@ -132,10 +146,12 @@
    "id": "boat",
    "clock": "Boxing Day, noon",
    "s": {
-    "depth": 0,
+    "lamp": 0,
+    "near": 0.5,
+    "storm": 0.25,
     "boat": 1,
-    "still": 0,
-    "isle": 0.7
+    "rocket": 1,
+    "flag": 1
    },
    "m": {
     "sea": 0.4
@@ -155,14 +171,16 @@
   {
    "id": "house",
    "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 1
+    "lamp": 0,
+    "near": 1,
+    "storm": 0.1,
+    "flag": 1
    },
    "m": {
-    "sea": 0.22
+    "sea": 0.15,
+    "drone": 0.3
    },
-   "bed": 0.8,
+   "bed": 0.6,
    "b": [
     {
      "t": "p",
@@ -178,14 +196,16 @@
   {
    "id": "slate",
    "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 1
+    "lamp": 0,
+    "near": 1,
+    "storm": 0.1,
+    "flag": 1
    },
    "m": {
-    "sea": 0.22
+    "sea": 0.12,
+    "drone": 0.35
    },
-   "bed": 0.85,
+   "bed": 0.55,
    "b": [
     {
      "t": "p",
@@ -200,14 +220,17 @@
   {
    "id": "coats",
    "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 0.9
+    "lamp": 0,
+    "near": 0.9,
+    "storm": 0.3,
+    "flag": 1
    },
    "m": {
-    "sea": 0.3
+    "sea": 0.2,
+    "drone": 0.3,
+    "wind": 0.15
    },
-   "bed": 0.8,
+   "bed": 0.6,
    "b": [
     {
      "t": "p",
@@ -222,13 +245,14 @@
   {
    "id": "wire",
    "s": {
-    "depth": 0,
+    "lamp": 1,
+    "near": 0.5,
+    "storm": 0.2,
     "boat": 1,
-    "still": 1,
-    "isle": 0.6
+    "flag": 1
    },
    "m": {
-    "sea": 0.36
+    "sea": 0.35
    },
    "bed": 1,
    "b": [
@@ -247,14 +271,16 @@
   {
    "id": "west",
    "s": {
-    "depth": 0.04,
-    "boat": 0,
-    "isle": 0.85
+    "lamp": 0,
+    "near": 1,
+    "storm": 1,
+    "wave": 1
    },
    "m": {
-    "sea": 0.5
+    "sea": 0.7,
+    "wind": 0.6
    },
-   "bed": 0.9,
+   "bed": 1,
    "b": [
     {
      "t": "p",
@@ -274,9 +300,9 @@
   {
    "id": "poem",
    "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 0.5
+    "lamp": 1,
+    "near": 0.5,
+    "storm": 0.2
    },
    "m": {
     "sea": 0.3
@@ -292,12 +318,12 @@
   {
    "id": "end",
    "s": {
-    "depth": 0,
-    "boat": 0,
-    "isle": 0.25
+    "lamp": 1,
+    "near": 0.2,
+    "storm": 0.15
    },
    "m": {
-    "sea": 0.38
+    "sea": 0.35
    },
    "bed": 1,
    "b": [

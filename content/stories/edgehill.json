@@ -2,7 +2,7 @@
  "id": "edgehill",
  "place": "edgehill",
  "order": 6,
- "scene": "forest",
+ "scene": "ridge",
  "way": "scroll",
  "title": "The battle over Edge Hill",
  "where": "Edge Hill, Warwickshire",
@@ -14,21 +14,28 @@
  "begin": "What did they see?",
  "layers": {
   "heart": {
-   "slow": 0.75,
-   "deep": 0.8,
-   "far": 0.8
+   "slow": 0.55,
+   "deep": 0.9,
+   "far": 0.7
+  },
+  "ghost": {
+   "often": 0.5,
+   "far": 0.7,
+   "pack": 0.8
+  },
+  "thunder": {
+   "often": 0.9,
+   "far": 0.45
   }
  },
  "go": "Much of the battlefield is Ministry of Defence land. The Castle Inn on the ridge has the view.",
  "door": {
-  "walk": 1.25,
-  "field": 1,
-  "moons": 1,
-  "full": 1,
-  "red": 0.6
+  "army": 1,
+  "fight": 0.8,
+  "near": 0.4
  },
  "door_t": 13.3,
- "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74",
+ "bed": "SA1|80.50.0|wind.42.0.30.0.35.40.20.35|owl.40.0.99.0.25.85|thunder.50.0.70.0.30.90",
  "credits": [
   {
    "what": "The pamphlet",
@@ -43,7 +50,7 @@
    "url": "https://www.historicmysteries.com/unexplained-mysteries/edgehill-ghost-battle-1642/40466/"
   },
   {
-   "what": "The drums",
+   "what": "The drums, the guns and the voices",
    "who": "James Easley, from Strange Advantages",
    "lic": "Made for this, not recorded at Edge Hill",
    "url": "https://strangeadvantages.com"
@@ -52,10 +59,7 @@
  "beats": [
   {
    "id": "field",
-   "s": {
-    "walk": 0.2,
-    "field": 0.6
-   },
+   "s": {},
    "m": {},
    "bed": 1,
    "b": [
@@ -68,12 +72,9 @@
   {
    "id": "drums",
    "clock": "Saturday, after midnight",
-   "s": {
-    "walk": 0.6,
-    "field": 1
-   },
+   "s": {},
    "m": {
-    "heart": 0.25
+    "heart": 0.35
    },
    "bed": 0.85,
    "b": [
@@ -90,14 +91,13 @@
   {
    "id": "air",
    "s": {
-    "walk": 1.0,
-    "field": 1,
-    "moons": 1,
-    "full": 0,
-    "red": 0.5
+    "army": 1,
+    "fight": 0.5
    },
    "m": {
-    "heart": 0.45
+    "heart": 0.5,
+    "thunder": 0.3,
+    "ghost": 0.2
    },
    "bed": 0.7,
    "wide": 1,
@@ -111,14 +111,13 @@
   {
    "id": "hours",
    "s": {
-    "walk": 1.1,
-    "field": 1,
-    "moons": 1,
-    "full": 1,
-    "red": 0.75
+    "army": 1,
+    "fight": 1
    },
    "m": {
-    "heart": 0.5
+    "heart": 0.55,
+    "thunder": 0.45,
+    "ghost": 0.3
    },
    "bed": 0.7,
    "b": [
@@ -136,9 +135,7 @@
    "id": "wood",
    "clock": "Before it was light",
    "s": {
-    "walk": 1.25,
-    "field": 1,
-    "torch": 0.6
+    "dawn": 0.5
    },
    "m": {},
    "bed": 1,
@@ -157,15 +154,15 @@
    "id": "xmas",
    "clock": "Christmas night",
    "s": {
-    "walk": 1.25,
-    "field": 1,
-    "torch": 0.8,
-    "moons": 1,
-    "full": 1,
-    "red": 0.6
+    "army": 1,
+    "fight": 0.8,
+    "crowd": 1,
+    "lamps": 1
    },
    "m": {
-    "heart": 0.45
+    "heart": 0.5,
+    "thunder": 0.35,
+    "ghost": 0.25
    },
    "bed": 0.75,
    "b": [
@@ -183,14 +180,15 @@
    "id": "week",
    "clock": "A week later",
    "s": {
-    "walk": 1.25,
-    "field": 1,
-    "moons": 1,
-    "full": 1,
-    "red": 0.9
+    "army": 1,
+    "fight": 1,
+    "crowd": 0.5,
+    "lamps": 0.6
    },
    "m": {
-    "heart": 0.55
+    "heart": 0.6,
+    "thunder": 0.5,
+    "ghost": 0.3
    },
    "bed": 0.7,
    "b": [
@@ -207,11 +205,10 @@
   {
    "id": "king",
    "s": {
-    "walk": 1.25,
-    "field": 1,
-    "torch": 0.4,
-    "moons": 0.5,
-    "full": 1
+    "army": 0.5,
+    "fight": 0.3,
+    "crowd": 0.4,
+    "lamps": 0.8
    },
    "m": {
     "heart": 0.3
@@ -232,14 +229,15 @@
    "id": "faces",
    "clock": "The Sunday",
    "s": {
-    "walk": 1.25,
-    "field": 1,
-    "moons": 1,
-    "full": 1,
-    "red": 1
+    "army": 1,
+    "fight": 0.6,
+    "near": 1,
+    "crowd": 0.4,
+    "lamps": 0.5
    },
    "m": {
-    "heart": 0.6
+    "heart": 0.5,
+    "ghost": 0.45
    },
    "bed": 0.6,
    "wide": 1,
@@ -257,8 +255,7 @@
   {
    "id": "print",
    "s": {
-    "walk": 1.6,
-    "field": 0.6
+    "dawn": 0.8
    },
    "m": {},
    "bed": 1,
@@ -282,8 +279,7 @@
   {
    "id": "end",
    "s": {
-    "walk": 1.9,
-    "field": 0.4
+    "dawn": 1
    },
    "m": {},
    "bed": 1,

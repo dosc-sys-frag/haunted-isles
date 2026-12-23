@@ -1,4 +1,4 @@
-/* The Haunted Isles: scenery for the stories. Three night scenes drawn on a canvas. Each takes a state (numbers from 0 to 1) and draws one frame. */
+/* The Haunted Isles: scenery for the stories. Night scenes drawn on a canvas. Each takes a state (numbers from 0 to 1) and draws one frame. */
 window.Scenes = (function () {
   "use strict";
   const rng = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
@@ -180,5 +180,133 @@ window.Scenes = (function () {
   }
   /* the moor at night, with a ring of stones waiting for a fire (picture made for James with ChatGPT, 22 Dec 2026) */
   const MOOR = { src: "img/hub_moor.jpg", x: 0.491, y: 0.852, u: 0.088 };
-  return { forest, sea, fire, moor: (cv) => fire(cv, MOOR) };
+  /* ---------- a lighthouse on a rock in the Atlantic ---------- */
+  function light(cv) {
+    const g = cv.getContext("2d"); let W, H, ST, SP;
+    function size(w, h) { W = w; H = h; ST = stars(W, H * 0.62, 240, 19); const R = rng(5); SP = Array.from({ length: 54 }, () => [R(), R(), R(), R() * TAU]); }
+    function draw(s, t) {
+      const near = s.near || 0, storm = s.storm || 0, tower = s.tower == null ? 1 : s.tower, lamp = s.lamp || 0, y0 = H * (0.6 + 0.05 * near);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+      const sk = g.createLinearGradient(0, 0, 0, y0); sk.addColorStop(0, "#03060b"); sk.addColorStop(0.7, "#0b1722"); sk.addColorStop(1, "#18303b"); g.fillStyle = sk; g.fillRect(0, 0, W, H);
+      g.globalAlpha = 0.9 * (1 - 0.8 * storm); g.drawImage(ST, 0, 0); g.globalAlpha = 1;
+      g.globalCompositeOperation = "lighter"; glow(g, W * 0.2, H * 0.15, H * 0.3, "150,176,190", 0.2 * (1 - storm)); g.globalCompositeOperation = "source-over";
+      if (storm > 0.02) for (let i = 0; i < 5; i++) { const x = ((i * 0.27 + t * 0.012 * (1 + i * 0.2)) % 1.4 - 0.2) * W; g.save(); g.translate(x, H * (0.1 + 0.07 * i)); g.scale(2.6, 0.6); glow(g, 0, 0, H * 0.2, "26,36,46", 0.75 * storm); g.restore(); }
+      const cx = W * (0.57 - 0.05 * near), sz = Math.min(W * (0.16 + 0.2 * near), H * 0.4), top = y0 - sz * 0.6, tx = cx + sz * 0.1, th = sz * 0.36, ty = top - th;
+      /* the two beams, turning */
+      if (lamp > 0.01 && tower > 0.5) {
+        g.globalCompositeOperation = "lighter"; const a = t * 0.55;
+        for (const d of [0, Math.PI]) { const c = Math.cos(a + d), len = W * 1.2 * Math.abs(c), dir = c > 0 ? 1 : -1, sp = sz * 0.03 + len * 0.1; if (len < 4) continue; const q = g.createLinearGradient(tx, 0, tx + dir * len, 0); q.addColorStop(0, "rgba(255,236,190," + 0.36 * lamp + ")"); q.addColorStop(1, "rgba(255,236,190,0)"); g.fillStyle = q; g.beginPath(); g.moveTo(tx, ty - 1); g.lineTo(tx + dir * len, ty - sp); g.lineTo(tx + dir * len, ty + sp); g.lineTo(tx, ty + 1); g.fill(); }
+        glow(g, tx, ty, sz * (0.3 + 0.5 * Math.pow(Math.abs(Math.sin(a)), 6)), "255,228,170", 0.55 * lamp); g.globalCompositeOperation = "source-over";
+      }
+      /* the rock */
+      const P = [[-1.3, 0.02], [-1.08, -0.18], [-0.86, -0.26], [-0.66, -0.5], [-0.34, -0.57], [0.3, -0.6], [0.52, -0.5], [0.72, -0.26], [0.98, -0.14], [1.2, -0.05], [1.36, 0.02]];
+      g.fillStyle = "#04080a"; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(cx + x * sz, y0 + y * sz) : g.moveTo(cx + x * sz, y0 + y * sz)); g.lineTo(cx + sz * 1.36, y0 + 30); g.lineTo(cx - sz * 1.3, y0 + 30); g.fill();
+      if (near > 0.3 && tower > 0.5) { g.strokeStyle = "rgba(128,140,142," + 0.4 * (near - 0.3) + ")"; g.lineWidth = Math.max(1, sz * 0.006); g.beginPath(); g.moveTo(cx - sz * 1.0, y0 - sz * 0.06); g.lineTo(cx - sz * 0.8, y0 - sz * 0.2); g.lineTo(cx - sz * 0.62, y0 - sz * 0.43); g.lineTo(cx - sz * 0.3, y0 - sz * 0.53); g.lineTo(tx - sz * 0.08, top + sz * 0.02); g.stroke(); }
+      if (tower > 0.01) {
+        g.globalAlpha = tower; g.fillStyle = "#0a1114"; g.fillRect(tx - sz * 0.2, top - sz * 0.07, sz * 0.16, sz * 0.08);
+        const q = g.createLinearGradient(tx - sz * 0.03, 0, tx + sz * 0.03, 0); q.addColorStop(0, "#7f8a8c"); q.addColorStop(1, "#3a4346"); g.fillStyle = q; g.beginPath(); g.moveTo(tx - sz * 0.032, top + 2); g.lineTo(tx - sz * 0.022, ty + sz * 0.03); g.lineTo(tx + sz * 0.022, ty + sz * 0.03); g.lineTo(tx + sz * 0.032, top + 2); g.fill();
+        g.fillStyle = "#05090b"; g.fillRect(tx - sz * 0.03, ty + sz * 0.022, sz * 0.06, sz * 0.012); g.fillRect(tx - sz * 0.02, ty - sz * 0.025, sz * 0.04, sz * 0.05); g.beginPath(); g.moveTo(tx - sz * 0.024, ty - sz * 0.025); g.lineTo(tx, ty - sz * 0.055); g.lineTo(tx + sz * 0.024, ty - sz * 0.025); g.fill();
+        if (lamp > 0.01) { g.fillStyle = "rgba(255,236,190," + lamp + ")"; g.fillRect(tx - sz * 0.012, ty - sz * 0.015, sz * 0.024, sz * 0.03); }
+        if (s.flag) { g.strokeStyle = "#0a1114"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(tx + sz * 0.16, top - sz * 0.01); g.lineTo(tx + sz * 0.16, top - sz * 0.17); g.stroke(); }
+        g.globalAlpha = 1;
+      }
+      /* the sea */
+      const w = g.createLinearGradient(0, y0, 0, H); w.addColorStop(0, "#15343f"); w.addColorStop(0.3, "#0a222c"); w.addColorStop(1, "#02080b"); g.fillStyle = w; g.fillRect(0, y0, W, H - y0);
+      for (let i = 0; i < 9; i++) { const y = y0 + Math.pow(i + 1, 1.7) * H * 0.0095, am = H * (0.002 + 0.0012 * i) * (1 + 1.3 * storm); g.strokeStyle = "rgba(176,210,214," + (0.07 + 0.012 * i * storm + 0.08 * storm) + ")"; g.lineWidth = 1 + i * 0.25; g.beginPath(); for (let x = 0; x <= W; x += W / 36) { const yy = y + Math.sin(x / W * (14 - i) + t * (0.6 + 0.12 * i) + i * 1.7) * am + Math.sin(x / W * 31 - t * 1.3 + i) * am * 0.4; x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); }
+      g.globalCompositeOperation = "lighter"; for (const sx of [-1.12, -0.5, 0.4, 1.15]) { const b = 0.5 + 0.5 * Math.sin(t * 0.9 + sx * 4); glow(g, cx + sx * sz, y0 + 2, sz * (0.14 + 0.22 * storm * b), "170,204,208", (0.1 + 0.5 * storm) * b); }
+      /* the steamer */
+      if (s.boat) { const bx = W * (0.16 + 0.05 * near), by = y0 + H * 0.022 + Math.sin(t * 0.8) * 2, u = Math.min(W * 0.05, H * 0.03); g.globalCompositeOperation = "source-over"; g.globalAlpha = s.boat; g.fillStyle = "#030607"; g.beginPath(); g.moveTo(bx - u * 1.5, by - u * 0.3); g.lineTo(bx + u * 1.6, by - u * 0.3); g.lineTo(bx + u * 1.25, by + u * 0.1); g.lineTo(bx - u * 1.3, by + u * 0.1); g.fill(); g.fillRect(bx - u * 0.5, by - u * 0.6, u * 0.9, u * 0.32); g.fillRect(bx - u * 0.15, by - u * 1.05, u * 0.22, u * 0.5); g.fillRect(bx + u * 0.95, by - u * 1.25, u * 0.05, u); g.globalCompositeOperation = "lighter"; glow(g, bx + u * 0.97, by - u * 1.25, u * 0.9, "255,214,150", 0.8 * s.boat);
+        if (s.rocket) { const k = (t * 0.16) % 1, ry = by - u * 1.2 - H * 0.3 * Math.min(1, k * 2.2), a = s.rocket * (k < 0.45 ? 1 : Math.max(0, 1 - (k - 0.45) * 2.4)); glow(g, bx + u * 2 * k, ry, H * 0.16, "255,120,90", 0.5 * a); glow(g, bx + u * 2 * k, ry, H * 0.02, "255,236,220", a); }
+        g.globalAlpha = 1; }
+      /* the one great wave */
+      if (s.wave) { const k = s.wave, bx = cx - sz * 0.98, hh = sz * 0.8 * k * (0.9 + 0.1 * Math.sin(t * 0.7)); g.globalCompositeOperation = "source-over"; const q = g.createLinearGradient(0, y0 - hh, 0, y0 + 10); q.addColorStop(0, "#1d4753"); q.addColorStop(1, "#0a222c"); g.fillStyle = q; g.beginPath(); g.moveTo(bx - sz * 1.9, y0 + 10); g.quadraticCurveTo(bx - sz * 0.6, y0 - hh * 0.85, bx + sz * 0.02, y0 - hh); g.quadraticCurveTo(bx + sz * 0.3, y0 - hh * 0.72, bx + sz * 0.36, y0 + 10); g.fill();
+        g.globalCompositeOperation = "lighter"; g.strokeStyle = "rgba(206,230,230," + 0.55 * k + ")"; g.lineWidth = 2; g.beginPath(); g.moveTo(bx - sz * 0.5, y0 - hh * 0.72); g.quadraticCurveTo(bx - sz * 0.2, y0 - hh * 0.98, bx + sz * 0.02, y0 - hh); g.quadraticCurveTo(bx + sz * 0.22, y0 - hh * 0.9, bx + sz * 0.3, y0 - hh * 0.55); g.stroke();
+        for (const p of SP) { const f = (t * 0.35 + p[2]) % 1, x = bx + (p[0] - 0.25) * sz * 0.9 + f * sz * 0.2, y = y0 - hh * (0.75 + p[1] * 0.5) - Math.sin(f * Math.PI) * sz * 0.22; g.fillStyle = "rgba(214,234,234," + 0.5 * k * (1 - f) + ")"; g.fillRect(x, y, 2, 2); } }
+      g.globalCompositeOperation = "source-over";
+    }
+    return { size, draw };
+  }
+
+  /* ---------- the inside of a church in a thunderstorm ---------- */
+  function church(cv) {
+    const g = cv.getContext("2d"); let W, H; const hash = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    function size(w, h) { W = w; H = h; }
+    function draw(s, t) {
+      const storm = s.storm || 0, dog = s.dog || 0, cand = s.candles == null ? 1 : s.candles, folk = s.folk == null ? 1 : s.folk, k = Math.floor(t * 1.3), fr = t * 1.3 - k;
+      let fl = hash(k) < storm * 0.55 ? Math.exp(-fr * 4.5) * (0.5 + 0.5 * Math.pow(Math.sin(fr * 34), 2)) : 0; fl = Math.max(fl, s.flash || 0);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#020304"; g.fillRect(0, 0, W, H);
+      const cx = W * 0.5, ww = Math.min(W * 0.17, H * 0.1), wt = H * 0.17, wb = H * 0.47, hz = H * 0.53, day = s.day || 0;
+      /* the east window */
+      const arch = () => { g.beginPath(); g.moveTo(cx - ww, wb); g.lineTo(cx - ww, wt + ww * 1.1); g.quadraticCurveTo(cx - ww * 0.95, wt + ww * 0.15, cx, wt - ww * 0.25); g.quadraticCurveTo(cx + ww * 0.95, wt + ww * 0.15, cx + ww, wt + ww * 1.1); g.lineTo(cx + ww, wb); g.closePath(); };
+      const wa = 0.16 + 0.3 * day + 0.84 * fl, q = g.createLinearGradient(0, wt, 0, wb); q.addColorStop(0, "rgba(" + (60 + 150 * fl | 0) + "," + (84 + 140 * fl | 0) + "," + (120 + 135 * fl | 0) + "," + wa + ")"); q.addColorStop(1, "rgba(" + (34 + 150 * fl | 0) + "," + (46 + 150 * fl | 0) + "," + (70 + 160 * fl | 0) + "," + wa * 0.8 + ")"); g.fillStyle = q; arch(); g.fill();
+      g.strokeStyle = "#020304"; g.lineWidth = Math.max(2, ww * 0.07); for (const d of [-0.34, 0.34]) { g.beginPath(); g.moveTo(cx + d * ww, wb); g.lineTo(cx + d * ww, wt + ww * 0.5); g.stroke(); } g.beginPath(); g.arc(cx, wt + ww * 0.55, ww * 0.3, 0, TAU); g.stroke(); g.beginPath(); g.moveTo(cx - ww, wt + ww * 1.5); g.lineTo(cx + ww, wt + ww * 1.5); g.stroke();
+      if (storm > 0.05) { g.strokeStyle = "rgba(190,210,235," + (0.1 + 0.3 * fl) * storm + ")"; g.lineWidth = 1; g.save(); arch(); g.clip(); for (let i = 0; i < 26; i++) { const x = cx - ww + hash(i + 3) * ww * 2.2, y = wt + ((hash(i * 7) + t * (1.4 + hash(i) * 0.8)) % 1) * (wb - wt); g.beginPath(); g.moveTo(x, y); g.lineTo(x - ww * 0.05, y + ww * 0.22); g.stroke(); } g.restore(); }
+      g.globalCompositeOperation = "lighter"; glow(g, cx, (wt + wb) / 2, H * 0.4, "150,180,230", 0.1 + 0.5 * fl);
+      /* the floor, and the light that falls on it */
+      const fq = g.createLinearGradient(0, hz, 0, H); fq.addColorStop(0, "rgba(120,150,200," + (0.03 + 0.34 * fl) + ")"); fq.addColorStop(1, "rgba(120,150,200," + (0.01 + 0.1 * fl) + ")"); g.fillStyle = fq; g.beginPath(); g.moveTo(cx - ww * 1.2, hz); g.lineTo(cx + ww * 1.2, hz); g.lineTo(cx + W * 0.42, H); g.lineTo(cx - W * 0.42, H); g.fill();
+      g.globalCompositeOperation = "source-over";
+      /* pillars, the far ones first */
+      for (let i = 0; i < 5; i++) { const z = i / 4, zz = Math.pow(z, 1.5), off = ww * 1.7 + (W * 0.56 - ww * 1.7) * zz, pw = W * (0.028 + 0.1 * zz), top = H * (0.3 - 0.32 * zz), bot = hz + (H - hz) * (0.04 + 1.1 * zz), c = 5 + (fl * 46 * (1 - z * 0.6)) | 0; for (const d of [-1, 1]) { const x = cx + d * off, pq = g.createLinearGradient(x - d * pw / 2, 0, x + d * pw / 2, 0); pq.addColorStop(0, "rgb(" + (c + 4) + "," + (c + 7) + "," + (c + 12) + ")"); pq.addColorStop(1, "rgb(2,3,4)"); g.fillStyle = pq; g.fillRect(x - pw / 2, top, pw, bot - top); g.fillStyle = "#020304"; g.beginPath(); g.moveTo(x - d * pw / 2, top); g.quadraticCurveTo(x - d * pw * 0.5, top - H * 0.16 * (0.4 + zz), x - d * (pw * 0.5 + off * 0.5), top - H * 0.2 * (0.4 + zz)); g.lineTo(x + d * W, top - H * 0.2); g.lineTo(x + d * W, top); g.fill(); } }
+      /* the people, on their knees on either side of the aisle */
+      if (folk > 0.01) { g.fillStyle = "#010102"; g.globalAlpha = folk; for (let r = 0; r < 5; r++) { const z = Math.pow(r / 5, 1.4), y = hz + (H - hz) * (0.1 + 0.8 * z), hr = H * (0.008 + 0.017 * z), gap = ww * 0.75 + W * 0.2 * z; for (const d of [-1, 1]) for (let n = 0; n < 4; n++) { const x = cx + d * (gap + n * hr * 3.4 + hash(r * 9 + n) * hr), bob = Math.sin(t * 0.6 + r + n) * hr * 0.06; g.beginPath(); g.arc(x, y - hr * 1.9 + bob, hr * 0.78, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x - hr * 1.7, y + hr * 2.2); g.lineTo(x - hr * 1.6, y - hr * 0.6); g.quadraticCurveTo(x, y - hr * 2.1, x + hr * 1.6, y - hr * 0.6); g.lineTo(x + hr * 1.7, y + hr * 2.2); g.fill(); } } g.globalAlpha = 1; }
+      /* two candles on the altar */
+      if (cand > 0.01) { g.globalCompositeOperation = "lighter"; for (const d of [-0.6, 0.6]) { const f = 0.8 + 0.2 * Math.sin(t * 9 + d * 5) * Math.sin(t * 5.3); glow(g, cx + d * ww, wb + H * 0.02, H * 0.07, "255,180,90", 0.55 * cand * f); glow(g, cx + d * ww, wb + H * 0.02, H * 0.008, "255,236,190", cand); } g.globalCompositeOperation = "source-over"; }
+      /* the dog, coming down the middle */
+      if (dog > 0.01) { const z = Math.pow(clamp(dog, 0, 1), 1.5), u = H * (0.022 + 0.2 * z), x = cx + Math.sin(t * 2.3) * u * 0.08, y = hz + (H - hz) * (0.06 + 0.62 * z) - Math.abs(Math.sin(t * 8)) * u * 0.09, a = clamp(dog * 3, 0, 1);
+        g.globalAlpha = a; g.fillStyle = "#000"; const st = Math.sin(t * 8) * u * 0.07;
+        g.beginPath(); g.moveTo(x - u * 0.34, y + u * 0.1); g.quadraticCurveTo(x - u * 0.4, y - u * 0.52, x, y - u * 0.6); g.quadraticCurveTo(x + u * 0.4, y - u * 0.52, x + u * 0.34, y + u * 0.1); g.quadraticCurveTo(x, y + u * 0.3, x - u * 0.34, y + u * 0.1); g.fill();
+        for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x + d * u * 0.33, y - u * 0.1); g.lineTo(x + d * u * 0.3 + d * st, y + u * 0.95); g.lineTo(x + d * u * 0.17 + d * st, y + u * 0.95); g.lineTo(x + d * u * 0.14, y + u * 0.1); g.fill(); }
+        const hy = y - u * 0.3; g.beginPath(); g.moveTo(x - u * 0.2, hy - u * 0.2); g.quadraticCurveTo(x, hy - u * 0.3, x + u * 0.2, hy - u * 0.2); g.lineTo(x + u * 0.11, hy + u * 0.22); g.quadraticCurveTo(x, hy + u * 0.36, x - u * 0.11, hy + u * 0.22); g.fill();
+        for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x + d * u * 0.07, hy - u * 0.22); g.lineTo(x + d * u * 0.2, hy - u * 0.52); g.lineTo(x + d * u * 0.22, hy - u * 0.14); g.fill(); }
+        if (fl > 0.05) { g.strokeStyle = "rgba(170,195,235," + 0.5 * fl + ")"; g.lineWidth = Math.max(1, u * 0.02); g.beginPath(); g.moveTo(x - u * 0.36, y - u * 0.2); g.quadraticCurveTo(x - u * 0.36, y - u * 0.52, x, y - u * 0.6); g.quadraticCurveTo(x + u * 0.36, y - u * 0.52, x + u * 0.36, y - u * 0.2); g.stroke(); }
+        g.globalCompositeOperation = "lighter"; const ea = a * (s.eyes == null ? 1 : s.eyes) * (1 - 0.6 * fl) * ((t * 0.19) % 1 < 0.03 ? 0 : 1); for (const d of [-1, 1]) { glow(g, x + d * u * 0.085, hy - u * 0.04, u * 0.1, "255,84,40", 0.8 * ea); glow(g, x + d * u * 0.085, hy - u * 0.04, u * 0.022, "255,226,190", ea); }
+        g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
+      if (fl > 0.01) { g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(170,195,240," + 0.07 * fl + ")"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; }
+    }
+    return { size, draw };
+  }
+
+  /* ---------- a ridge at night, with two armies in the air over it ---------- */
+  function ridge(cv) {
+    const g = cv.getContext("2d"); let W, H, ST, A, C, land; const hash = (n) => { const x = Math.sin(n * 78.233) * 43758.5453; return x - Math.floor(x); };
+    function size(w, h) {
+      W = w; H = h; ST = stars(W, H * 0.7, 260, 31); const R = rng(1642);
+      A = [0, 1].map(() => Array.from({ length: 110 }, (_, i) => { const row = i % 5, col = (i / 5) | 0; return [(col + 0.5 + (R() - 0.5) * 0.5) / 22, (row + 0.5 + (R() - 0.5) * 0.3) / 5, 0.62 + row * 0.13, R() * TAU, R() < 0.07 ? 2 : (row === 4 && R() < 0.3) ? 1 : 0, (R() - 0.5) * 0.6]; }));
+      C = Array.from({ length: 17 }, (_, i) => [i < 3 ? 0.16 + i * 0.07 : 0.05 + R() * 0.9, 0.86 + R() * 0.09, 0.8 + R() * 0.5, R() < 0.4]);
+      let c; [land, c] = off(W, H); const hz = H * 0.72, top = (x) => hz - H * (0.045 + 0.03 * Math.sin(x / W * 2.6 + 0.4) + 0.006 * Math.sin(x / W * 23) + 0.005 * Math.max(0, Math.sin(x / W * 61)));
+      c.fillStyle = "#070b0f"; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += W / 90) c.lineTo(x, top(x)); c.lineTo(W, H); c.fill();
+      const q = c.createLinearGradient(0, hz, 0, H); q.addColorStop(0, "#05080a"); q.addColorStop(1, "#020304"); c.fillStyle = q; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += W / 40) c.lineTo(x, hz + H * (0.03 + 0.012 * Math.sin(x / W * 4 + 2))); c.lineTo(W, H); c.fill();
+      c.strokeStyle = "rgba(20,28,34,.9)"; c.lineWidth = 1.5; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(0, hz + H * (0.07 + i * 0.045)); c.quadraticCurveTo(W * 0.5, hz + H * (0.05 + i * 0.05), W, hz + H * (0.085 + i * 0.04)); c.stroke(); }
+    }
+    function draw(s, t) {
+      const army = s.army || 0, fight = s.fight || 0, crowd = s.crowd || 0, dawn = s.dawn || 0, near = s.near || 0, hz = H * 0.72;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+      const sk = g.createLinearGradient(0, 0, 0, hz); sk.addColorStop(0, "#03050a"); sk.addColorStop(0.75, "#0b131d"); sk.addColorStop(1, dawn > 0.3 ? "#2a2630" : "#131f2b"); g.fillStyle = sk; g.fillRect(0, 0, W, H);
+      g.globalAlpha = (1 - 0.55 * army) * (1 - 0.7 * dawn); g.drawImage(ST, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "lighter";
+      if (dawn > 0.01) glow(g, W * 0.82, hz, H * 0.5, "210,130,96", 0.3 * dawn);
+      if (army > 0.01) {
+        const y1 = H * (0.14 + 0.05 * near), bh = H * (0.3 + 0.08 * near), sway = Math.sin(t * 0.18) * W * 0.012, close = W * 0.05 * fight;
+        g.save(); g.translate(W * 0.5, y1 + bh * 0.5); g.scale(2.2, 1); glow(g, 0, 0, bh * 1.0, "120,140,160", 0.3 * army); g.restore();
+        for (let side = 0; side < 2; side++) for (const m of A[side]) {
+          const dir = side ? -1 : 1, x = (side ? W * 0.98 - m[0] * W * 0.44 : W * 0.02 + m[0] * W * 0.44) + dir * (sway + close) + Math.sin(t * 0.5 + m[3]) * 3, y = y1 + m[1] * bh + Math.sin(t * 0.7 + m[3]) * 2, u = H * 0.0058 * m[2] * (1 + 0.5 * near), a = army * (0.1 + 0.16 * m[2]) * (0.6 + 0.4 * Math.sin(t * 0.9 + m[3] * 3)), col = side ? "196,208,188" : "206,196,204";
+          g.fillStyle = "rgba(" + col + "," + a + ")"; g.strokeStyle = g.fillStyle; g.lineWidth = Math.max(1, u * 0.22);
+          if (m[4] === 1) { g.beginPath(); g.ellipse(x, y - u * 1.5, u * 1.6, u * 0.75, 0, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x + dir * u * 1.2, y - u * 1.9); g.lineTo(x + dir * u * 2.3, y - u * 3.1); g.lineTo(x + dir * u * 2.8, y - u * 2.6); g.lineTo(x + dir * u * 1.5, y - u * 1.2); g.fill(); g.beginPath(); g.moveTo(x - u * 1.2, y - u * 1.2); g.lineTo(x - u * 1.5, y + u * 0.3); g.moveTo(x + u * 1.1, y - u * 1.2); g.lineTo(x + u * 1.5, y + u * 0.3); g.stroke(); g.fillRect(x - u * 0.25, y - u * 3.6, u * 0.5, u * 1.8); g.beginPath(); g.arc(x, y - u * 4, u * 0.36, 0, TAU); g.fill(); }
+          else { g.fillRect(x - u * 0.28, y - u * 2.2, u * 0.56, u * 2.2); g.beginPath(); g.arc(x, y - u * 2.65, u * 0.36, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x + dir * u * 0.4, y - u * 0.4); g.lineTo(x + dir * u * (0.4 + m[5] + 1.2 * fight), y - u * (m[4] === 2 ? 7.5 : 5.2)); g.stroke(); if (m[4] === 2) { const fw = Math.sin(t * 2.2 + m[3]) * u * 0.5; g.fillStyle = "rgba(" + (side ? "150,170,210" : "214,150,130") + "," + a * 1.5 + ")"; g.beginPath(); g.moveTo(x + dir * u * 0.4, y - u * 7.5); g.lineTo(x + dir * u * 0.4 - dir * u * 2.8, y - u * 7 + fw); g.lineTo(x + dir * u * 0.4 - dir * u * 2.6, y - u * 5.6 + fw); g.lineTo(x + dir * u * 0.4, y - u * 5.8); g.fill(); } }
+        }
+        if (fight > 0.01) {
+          for (let i = 0; i < 7; i++) { const kk = Math.floor(t * 9) * 13 + i; if (hash(kk) < fight * 0.42) glow(g, W * (0.28 + 0.44 * hash(kk + 0.3)), y1 + bh * hash(kk + 0.7), H * 0.035, "255,226,170", 0.85 * army); }
+          for (let i = 0; i < 2; i++) { const tt = t * 0.55 + i * 0.5, kk = Math.floor(tt) * 7 + i * 3, fr = tt - Math.floor(tt); if (hash(kk + 0.11) < fight * 0.8) { const x = W * (0.15 + 0.7 * hash(kk + 0.5)), y = y1 + bh * (0.5 + 0.45 * hash(kk + 0.9)), a = Math.exp(-fr * 5) * army; glow(g, x, y, H * 0.2, "255,170,110", 0.6 * a); glow(g, x, y, H * 0.03, "255,240,210", a); } }
+          g.save(); g.translate(W * 0.5, y1 + bh * 0.55); g.scale(1.6, 1); glow(g, 0, 0, bh * 0.6, "150,150,150", 0.12 * fight * army); g.restore();
+        }
+        const fq = g.createLinearGradient(0, hz, 0, H); fq.addColorStop(0, "rgba(140,160,180," + 0.09 * army + ")"); fq.addColorStop(1, "rgba(140,160,180,0)"); g.fillStyle = fq; g.fillRect(0, hz - H * 0.08, W, H);
+      }
+      g.globalCompositeOperation = "source-over"; g.drawImage(land, 0, 0);
+      /* the people watching, from behind */
+      C.forEach((c, i) => { if (i >= 3 && (i - 3) / 14 >= crowd) return; const x = W * c[0], y = H * c[1], u = H * 0.017 * c[2] * (0.7 + (c[1] - 0.86) * 5); g.fillStyle = "#000"; g.beginPath(); g.ellipse(x, y, u * 0.62, u * 1.5, 0, 0, TAU); g.fill(); g.beginPath(); g.arc(x, y - u * 1.85, u * 0.42, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x - u * 0.62, y); g.lineTo(x - u * 0.8, y + u * 3.2); g.lineTo(x + u * 0.8, y + u * 3.2); g.lineTo(x + u * 0.62, y); g.fill();
+        if (i < 3) { g.strokeStyle = "#000"; g.lineWidth = Math.max(1, u * 0.12); g.beginPath(); g.moveTo(x + u * 0.9, y + u * 1.5); g.lineTo(x + u * 0.9, y - u * 2.8); g.quadraticCurveTo(x + u * 0.9, y - u * 3.4, x + u * 0.5, y - u * 3.2); g.stroke(); }
+        else if (c[3] && s.lamps) { g.globalCompositeOperation = "lighter"; glow(g, x + u * 0.9, y + u * 0.3, u * 3, "255,176,90", 0.5 * s.lamps * (0.85 + 0.15 * Math.sin(t * 6 + i))); glow(g, x + u * 0.9, y + u * 0.3, u * 0.3, "255,230,180", s.lamps); g.globalCompositeOperation = "source-over"; } });
+    }
+    return { size, draw };
+  }
+  return { forest, sea, fire, light, church, ridge, moor: (cv) => fire(cv, MOOR) };
 })();

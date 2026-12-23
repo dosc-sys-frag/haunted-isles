@@ -2,7 +2,7 @@
  "id": "bungay",
  "place": "blythburgh",
  "order": 5,
- "scene": "fire",
+ "scene": "church",
  "way": "tap",
  "title": "The dog in the church",
  "where": "Bungay, Suffolk",
@@ -13,21 +13,40 @@
  ],
  "begin": "What came in?",
  "layers": {
-  "hearth": {},
+  "choir": {
+   "often": 0.5,
+   "vowel": 0.4,
+   "voices": 0.5,
+   "high": 0.3
+  },
   "heart": {
-   "slow": 0.6,
-   "deep": 0.6,
-   "far": 0.5
+   "slow": 0.5,
+   "deep": 0.7,
+   "far": 0.3
+  },
+  "bells": {
+   "often": 0.15,
+   "high": 0.2,
+   "many": 0.2,
+   "far": 0.6
+  },
+  "whispers": {
+   "often": 0.6,
+   "far": 0.4,
+   "many": 0.6,
+   "soft": 0.7,
+   "drawn": 0.4,
+   "mixlong": 0.3
   }
  },
  "go": "St Mary's is in the middle of Bungay. Blythburgh church is open daily and free, and the door is in the north wall. The two are half an hour's drive apart.",
  "door": {
-  "fire": 0.7,
-  "wolf": 1,
-  "eyes": 0.4
+  "flash": 0.75,
+  "dog": 0.7,
+  "candles": 0.3
  },
  "door_t": 6,
- "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40",
+ "bed": "SA1|80.50.0|rain.55.0.30.0.85.60.35|thunder.72.0.50.0.75.25|wind.40.0.30.0.50.55.45.40|wolf.66.0.75.0.30.75.40",
  "last": "Where did all this happen?",
  "credits": [
   {
@@ -55,7 +74,7 @@
    "url": "https://bungay-suffolk.co.uk/?p=146"
   },
   {
-   "what": "Fire, thunder and the dog",
+   "what": "The storm, the bells, the people praying and the dog",
    "who": "James Easley, from Strange Advantages",
    "lic": "Made for this, not recorded in Bungay",
    "url": "https://strangeadvantages.com"
@@ -65,10 +84,11 @@
   {
    "id": "storm",
    "s": {
-    "fire": 0.8
+    "storm": 0.8,
+    "candles": 1
    },
    "m": {
-    "hearth": 0.55
+    "choir": 0.3
    },
    "bed": 0.9,
    "ask": "Was anybody hurt?",
@@ -86,16 +106,14 @@
   {
    "id": "dog",
    "s": {
-    "fire": 0.55,
-    "wolf": 1
+    "storm": 1,
+    "dog": 0.25,
+    "candles": 0.6
    },
    "m": {
-    "hearth": 0.45
+    "heart": 0.3
    },
    "bed": 1,
-   "poke": [
-    "wolf"
-   ],
    "ask": "What did it do?",
    "b": [
     {
@@ -106,20 +124,22 @@
      "t": "p",
      "x": "It was black, as far as anybody could make out, and it was coming down the middle of the building at a run, in among them all, faster than they could get out of its way."
     }
+   ],
+   "poke": [
+    "wolf"
    ]
   },
   {
    "id": "necks",
    "s": {
-    "fire": 0.35,
-    "wolf": 0.6,
-    "eyes": 0.5
+    "storm": 1,
+    "dog": 0.6,
+    "candles": 0.3
    },
    "m": {
-    "hearth": 0.35,
-    "heart": 0.3
+    "heart": 0.5
    },
-   "bed": 0.7,
+   "bed": 0.9,
    "ask": "Did it touch anyone else?",
    "b": [
     {
@@ -131,14 +151,15 @@
   {
    "id": "purse",
    "s": {
-    "fire": 0.4,
-    "eyes": 0.75
+    "storm": 0.9,
+    "dog": 1,
+    "candles": 0,
+    "folk": 0.6
    },
    "m": {
-    "hearth": 0.35,
-    "heart": 0.3
+    "heart": 0.6
    },
-   "bed": 0.7,
+   "bed": 0.8,
    "ask": "What was left afterwards?",
    "b": [
     {
@@ -150,13 +171,15 @@
   {
    "id": "clock",
    "s": {
-    "fire": 0.7,
-    "eyes": 0.25
+    "storm": 0.3,
+    "candles": 0.4,
+    "folk": 0.5
    },
    "m": {
-    "hearth": 0.5
+    "whispers": 0.35,
+    "bells": 0.15
    },
-   "bed": 0.9,
+   "bed": 0.6,
    "ask": "Where did it go?",
    "b": [
     {
@@ -172,18 +195,14 @@
   {
    "id": "blyth",
    "s": {
-    "fire": 0.5,
-    "wolf": 1,
-    "eyes": 0.5
+    "storm": 0.8,
+    "dog": 0.45,
+    "candles": 0.5
    },
    "m": {
-    "hearth": 0.42,
-    "heart": 0.2
+    "heart": 0.4
    },
    "bed": 0.85,
-   "poke": [
-    "wolf"
-   ],
    "ask": "Who wrote it down?",
    "b": [
     {
@@ -194,17 +213,21 @@
      "t": "p",
      "x": "People there will show you the north door, and the marks on it."
     }
+   ],
+   "poke": [
+    "wolf"
    ]
   },
   {
    "id": "print",
    "s": {
-    "fire": 0.8
+    "storm": 0.1,
+    "candles": 1,
+    "folk": 0,
+    "day": 0.6
    },
-   "m": {
-    "hearth": 0.55
-   },
-   "bed": 1,
+   "m": {},
+   "bed": 0.4,
    "ask": "Was there really a dog?",
    "b": [
     {
@@ -222,13 +245,15 @@
   {
    "id": "book",
    "s": {
-    "fire": 0.7,
-    "eyes": 0.25
+    "storm": 0.15,
+    "candles": 1,
+    "folk": 0,
+    "day": 0.4
    },
    "m": {
-    "hearth": 0.5
+    "bells": 0.2
    },
-   "bed": 1,
+   "bed": 0.4,
    "ask": "What became of it?",
    "b": [
     {
@@ -244,17 +269,13 @@
   {
    "id": "end",
    "s": {
-    "fire": 0.3,
-    "wolf": 1,
-    "eyes": 0.75
+    "storm": 0.2,
+    "candles": 0.6,
+    "folk": 0,
+    "dog": 0.12
    },
-   "m": {
-    "hearth": 0.3
-   },
-   "bed": 1,
-   "poke": [
-    "wolf"
-   ],
+   "m": {},
+   "bed": 0.6,
    "b": [
     {
      "t": "p",
@@ -264,6 +285,9 @@
      "t": "p",
      "x": "Since 2022 the town has held a festival for it every year on the fourth of August, the day that it came."
     }
+   ],
+   "poke": [
+    "wolf"
    ]
   }
  ]

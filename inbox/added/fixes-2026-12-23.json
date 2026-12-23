@@ -1,0 +1,60 @@
+[
+ {
+  "type": "edit",
+  "id": "edgehill",
+  "changes": {
+   "text": [
+    "The first great battle of the Civil War was fought below this ridge in October 1642, and when it was over there were a great many men lying dead in the fields. Two months later, after midnight on the Saturday at Christmas, some shepherds and other countrymen were out here when they heard drums. The drums came nearer. Then there were muskets, and horses, and when the shepherds looked up they saw the whole battle going on again in the sky above them, with the banners flying and men falling and crying out.",
+    "It lasted for hours, and when it had faded they ran to fetch the magistrate and the minister. The next night was Christmas night, and the people of Kineton and the parishes round it came out to see, and it was there again. Then there was nothing for a week. It came back on the following Saturday and Sunday, and on the same two nights the week after that.",
+    "All of this was in print by January 1643, in a pamphlet with their two names on the front. It says that the King sent officers of his own to see whether it was true. They stood there with everybody else, and they recognised some of the men who were fighting, because they had known them, and had seen them killed."
+   ],
+   "src": [
+    [
+     "A Great Wonder in Heaven, 1643, at the Oxford Text Archive",
+     "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Edge_Hill%2C_Warwickshire"
+    ]
+   ],
+   "claims": [
+    {
+     "says": "Shepherds, countrymen and travellers heard and saw it between twelve and one on the Saturday in Christmas time; it came again on Sunday, Christmas night, then on the next two Saturdays and Sundays",
+     "src": "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5"
+    },
+    {
+     "says": "Printed for Thomas Jackson, 23 January 1642 old style, which is 1643; the King sent Kirke, Dudley, Wainman and three others, who knew Sir Edmund Verney among the dead",
+     "src": "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5"
+    },
+    {
+     "says": "The battle was fought in October 1642",
+     "src": "https://en.wikipedia.org/wiki/Edge_Hill%2C_Warwickshire"
+    }
+   ],
+   "checked": "2026-12-23"
+  }
+ },
+ {
+  "type": "edit",
+  "id": "flannan",
+  "changes": {
+   "text": [
+    "The relief boat was late, because of the weather, and it was Boxing Day 1900 before she got out to the lighthouse on Eilean Mòr. There should have been a flag up, and men on the landing with the empty boxes. There was nobody. They blew the whistle and sent up a rocket. In the end Joseph Moore was put ashore, and he climbed the long steps to the lighthouse by himself.",
+    "The gate was shut and so was the door. Inside, the clock had stopped, the fire had been out for days and the beds were unmade. James Ducat, Thomas Marshall and Donald McArthur weren't in any of the rooms. The lamp was cleaned and filled and ready to be lit. Two of the men had taken their sea boots and waterproofs, but the third man's coat was still in the house, so he had gone out in December in his shirtsleeves.",
+    "People on Lewis hadn't ever liked the island. Shepherds who took their sheep out there in the summer would take off their hats when they landed, turn round with the sun and say their prayers before they did anything else, and they wouldn't sleep a night on it.",
+    "The superintendent, Robert Muirhead, went over it all himself. He found the iron railings at the west landing twisted out of place, and a box of ropes gone that had been kept a hundred and ten feet above the sea. He thought that the men had gone down to save their gear, and that one great wave had taken all three. No bodies were ever found."
+   ],
+   "src": [
+    [
+     "Northern Lighthouse Board: the telegram, Moore's letter and Muirhead's report",
+     "https://www.nlb.org.uk/history/flannan-isles/"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
+    ]
+   ]
+  }
+ }
+]
