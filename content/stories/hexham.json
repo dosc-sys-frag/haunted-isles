@@ -9,7 +9,9 @@
  "when": "1971",
  "tag": "Two small stone heads came out of a back garden, and something a good deal bigger came with them.",
  "inside": [
-  "The BBC film from 1976"
+  "The museum's drawing of the heads",
+  "The BBC film from 1976",
+  "Des Craigie and his heads"
  ],
  "begin": "What came with them?",
  "layers": {
@@ -22,76 +24,7 @@
  },
  "beats": [
   {
-   "id": "wolf",
-   "s": {
-    "fire": 0.8,
-    "wolf": 0
-   },
-   "m": {
-    "hearth": 0.56
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "Long before there were any heads, there was a wolf."
-    },
-    {
-     "t": "p",
-     "x": "Nobody in Northumberland had been troubled by a wolf for hundreds of years. But in the winter of 1904 something began coming down off the moors above Hexham in the dark and killing the sheep, and one week it had forty of them. The farmers took their animals indoors and burned lamps all night long, and in Allendale there were mothers who wouldn't let their children walk to school."
-    }
-   ],
-   "bed": 0.8,
-   "ask": "Did anybody see it?"
-  },
-  {
-   "id": "wall",
-   "s": {
-    "fire": 0.55,
-    "wolf": 1
-   },
-   "m": {
-    "hearth": 0.47
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "A shepherd was bringing his flock home one evening when it jumped up on to the wall. It stood there and looked the sheep over, like somebody choosing a cake. Then it noticed the shepherd, and it went back into the wood."
-    },
-    {
-     "t": "p",
-     "x": "So forty men took their guns and stood all the way round the trees, and waited for it. It came out past the worst shot of the lot of them."
-    }
-   ],
-   "bed": 0.9,
-   "ask": "Did they ever catch it?"
-  },
-  {
-   "id": "line",
-   "s": {
-    "fire": 0.8,
-    "eyes": 0.25
-   },
-   "m": {
-    "hearth": 0.55
-   },
-   "poke": [
-    "wolf"
-   ],
-   "b": [
-    {
-     "t": "p",
-     "x": "Just after Christmas a train ran over a wolf near Carlisle and cut it in half, and that ought to have been that. But there was a Captain Bain, who had been careless enough to lose a wolf in the autumn, and he came to look at the body and said that it wasn't his. His was only a cub. Then the hunters had a look, and it wasn't theirs either."
-    },
-    {
-     "t": "p",
-     "x": "So the one they were after was still out there somewhere, and nobody ever caught it."
-    }
-   ],
-   "bed": 0.95,
-   "ask": "What about the heads?"
-  },
-  {
-   "id": "heads",
+   "id": "box",
    "s": {
     "fire": 0.85,
     "heads": 1
@@ -99,65 +32,41 @@
    "m": {
     "hearth": 0.56
    },
+   "bed": 0.8,
+   "ask": "What was wrong with them?",
    "b": [
     {
      "t": "p",
-     "x": "Everybody had forgotten about the wolf by 1971, when two brothers went out to dig in the back garden. It was a council house in Hexham with an ordinary sort of garden, and they dug up two little stone heads, just the right size to hold in your hand. They did what anybody would do, and took them indoors."
+     "x": "A box came for Dr Anne Ross in Southampton with two stone heads in it. She was an expert on Celtic stone heads and had some of her own at home, and the museum in Newcastle wanted her to study this pair, which two boys had dug out of a back garden in Hexham. Each was a bit smaller than a tennis ball. They looked harmless enough, she said, but she disliked them straight away, and she left them in the box they'd come in, in her study. Nobody had told her anything else about them."
     },
     {
-     "t": "p",
-     "x": "The heads didn't care to be told which way to look. You'd put them down facing one way, and come back to find that they'd turned round. Then the bottles in the kitchen began to fly about."
+     "t": "img",
+     "f": "s_hexham_drawing",
+     "w": 900,
+     "h": 583,
+     "alt": "A pen drawing of two small stone heads. One is shown from the side, the front and the back, with a round face and hair in lines. The other is shown from the front and the side, with deep eyes and a heavy nose.",
+     "file": "hexhamfig"
     }
-   ],
-   "bed": 0.8,
-   "ask": "Did the neighbours notice?"
+   ]
   },
   {
-   "id": "next",
+   "id": "night",
    "s": {
-    "fire": 0.6,
-    "heads": 1,
-    "turn": 1,
-    "eyes": 0.5
-   },
-   "m": {
-    "hearth": 0.47
-   },
-   "b": [
-    {
-     "t": "p",
-     "x": "Next door there was a boy who couldn't sleep, because something was pulling his hair. His mother came and sat with him. And in the middle of the night it got up, whatever it was, and she saw that it was half a man and half a goat, and it walked out of the room and went down the stairs as if it lived there. Afterwards they found the front door open."
-    }
-   ],
-   "bed": 0.8,
-   "ask": "What did they do with them?"
-  },
-  {
-   "id": "ross",
-   "s": {
-    "fire": 0.45,
+    "fire": 0.4,
     "heads": 0.6,
-    "thing": 0.5
+    "thing": 0.6
    },
    "m": {
     "hearth": 0.39
    },
+   "bed": 0.7,
+   "ask": "Did anyone else see it?",
    "b": [
     {
      "t": "p",
-     "x": "The heads were sent to Southampton, to Dr Anne Ross, who knew more about the Celts than almost anybody, and knew that they had been very fond of heads. She didn't like these two at all. She covered them up."
-    },
-    {
-     "t": "p",
-     "x": "Not long after that she woke at two o'clock in the morning, very cold and very frightened, and something was going out of her bedroom. It was tall, and it was partly a wolf and partly a man. A sensible person would have stayed in bed. Dr Ross was a sensible person, but she found that she had to go after it, and she followed it all the way down to the kitchen, and there was nothing there."
-    },
-    {
-     "t": "p",
-     "x": "She decided that it had been a nightmare, and she didn't mention it to anybody."
+     "x": "Some nights later she woke in the early hours, very cold and badly frightened. Something tall was going out of the bedroom into the corridor. It was about six feet high and stooping a little, black against the white door, and the top half of it was a wolf and the rest was a man, with dark fur all over. She got out of bed and ran after it, which wasn't a thing she'd normally have done, she said, but she felt she had to. She heard it on the stairs and followed it down, and it made for the kitchen at the back of the house and was gone. Then she went back up and woke her husband. They searched the house and found nothing."
     }
-   ],
-   "bed": 0.7,
-   "ask": "Was it a nightmare?"
+   ]
   },
   {
    "id": "stairs",
@@ -173,32 +82,113 @@
    "poke": [
     "wolf"
    ],
+   "bed": 0.65,
+   "ask": "Where had the heads come from?",
    "b": [
     {
      "t": "p",
-     "x": "This was a pity, because a few days later her daughter came home from school, and let herself in, and it was on the stairs."
+     "x": "One afternoon after that the two of them got back from London and found their daughter Berenice badly shaken. She was in her teens, and she'd come home from school to an empty house and let herself in with her key, and there was something big and black coming down the stairs at a run. Halfway down it went over the banister and landed in the hall, and she heard it land, a soft heavy thud, like a large animal with padded feet. After that the hall was empty."
+    }
+   ]
+  },
+  {
+   "id": "heads",
+   "s": {
+    "fire": 0.85,
+    "heads": 1,
+    "turn": 1
+   },
+   "m": {
+    "hearth": 0.56
+   },
+   "bed": 0.8,
+   "ask": "Did the neighbours notice?",
+   "b": [
+    {
+     "t": "p",
+     "x": "It was only then that Dr Ross heard what had happened in Hexham."
     },
     {
      "t": "p",
-     "x": "It was enormous, and very nearly black. It came down towards her, and jumped over the banisters, and landed in the passage, and ran."
+     "x": "The boys were Colin and Leslie Robson, and they'd found the heads in 1971 and taken them indoors. The family called them the boy and the girl. The boy was grey-green with his hair in stripes. The girl had bulging eyes and a beak of a nose, and some people called her the witch. From the day they came in, the house wasn't right. The heads wouldn't stay facing the way they'd been put. You'd come back into the room and they'd turned round, and bottles were thrown across it with nobody near them."
+    },
+    {
+     "t": "img",
+     "f": "s_hexham_heads",
+     "w": 570,
+     "h": 280,
+     "alt": "A black and white photograph of two small stone heads side by side on a dark ground, with a two centimetre scale beneath them",
+     "cap": "The boy and the girl, photographed for Dr Ross's paper on them in 1973."
     }
-   ],
-   "bed": 0.65,
-   "ask": "Did anybody believe them?"
+   ]
   },
   {
-   "id": "film",
+   "id": "next",
    "s": {
-    "fire": 0.8,
+    "fire": 0.55,
+    "heads": 1,
+    "turn": 1,
+    "eyes": 0.5
+   },
+   "m": {
+    "hearth": 0.47
+   },
+   "bed": 0.8,
+   "ask": "What was it?",
+   "b": [
+    {
+     "t": "p",
+     "x": "Then there was the woman next door. Ellen Dodd was sleeping in her children's room one night because one of them was ill, and her ten-year-old, Brian, kept telling her that something was touching him. She told him not to be so silly. Then a shape came across the room towards her. She felt it touch her legs, and it left the bedroom on all fours. Afterwards she found her front door open, and she went to the council, and the council gave her another house."
+    }
+   ]
+  },
+  {
+   "id": "wolf",
+   "s": {
+    "fire": 0.55,
+    "wolf": 1,
     "eyes": 0.25
    },
    "m": {
     "hearth": 0.47
    },
+   "poke": [
+    "wolf"
+   ],
+   "bed": 0.9,
+   "ask": "What did Dr Ross do?",
    "b": [
     {
      "t": "p",
-     "x": "Dr Ross told the whole story on the BBC in February 1976, at teatime, with children watching, and some of those children are grandparents now and have never quite got over it. Afterwards the film was lost. It was gone for nearly fifty years, and in 2024 it turned up again."
+     "x": "It was half human, she said, and half like a sheep, though to the Robsons she called it a werewolf. People in Hexham put that together with the winter of 1904, when a wolf killed forty sheep in a week on the fells above the town and was never caught."
+    },
+    {
+     "t": "img",
+     "f": "s_hexham_woodcut",
+     "w": 700,
+     "h": 927,
+     "alt": "An old woodcut of a creature standing upright like a man, covered in fur, with a wolf's head and its arms held out in front of it",
+     "cap": "A werewolf, in a German woodcut of 1722."
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "s": {
+    "fire": 0.5,
+    "heads": 0.4,
+    "thing": 0.5,
+    "eyes": 0.25
+   },
+   "m": {
+    "hearth": 0.42
+   },
+   "bed": 0.75,
+   "ask": "Who made them?",
+   "b": [
+    {
+     "t": "p",
+     "x": "The heads were still in their box in the study. Dr Ross sent them back to Newcastle, but whatever was in her house stayed. She'd feel something cold beside her, or hear that soft thud again by the stairs, and several times the study door burst open with nobody there and no wind. In the end she got rid of every stone head she owned. In February 1976 she told the whole story on television, on the BBC's Nationwide."
     },
     {
      "t": "video",
@@ -207,31 +197,52 @@
      "by": "BBC Archive, on YouTube",
      "file": "hexham"
     }
-   ],
-   "bed": 0.75,
-   "ask": "Who made them?"
+   ]
   },
   {
    "id": "made",
    "s": {
-    "fire": 0.7,
+    "fire": 0.8,
     "heads": 1
    },
    "m": {
     "hearth": 0.55
    },
+   "bed": 0.8,
+   "ask": "So where are they now?",
    "b": [
     {
      "t": "p",
-     "x": "There was a man called Des Craigie who said that he could explain everything. He used to live in the brothers' house, and he worked with concrete, and in 1956 he had made the heads himself, as toys for his little girl. He did some more, to prove it, and they were a bit like the others but not the same. A professor at Newcastle looked at the old ones and said that they had come out of a mould, like a jelly."
+     "x": "A lorry driver called Des Craigie said he'd made them. He had lived in the Robsons' house before they did, and in 1956 he'd made three little heads out of concrete for his daughter to play with. One got broken, and the other two were lost in the garden. The experts who tested the pair couldn't agree whether they were old stone or modern cement, and when Craigie made some more to show how he'd done it, they didn't come out much like the first two."
     },
     {
-     "t": "p",
-     "x": "That still leaves the goat."
+     "t": "img",
+     "f": "s_hexham_craigie",
+     "w": 725,
+     "h": 500,
+     "alt": "A black and white press photograph of a man holding a small stone head up on either side of his face",
+     "cap": "Des Craigie with two heads of his own making."
     }
-   ],
-   "bed": 0.8,
-   "ask": "So where are they now?"
+   ]
+  },
+  {
+   "id": "robins",
+   "s": {
+    "fire": 0.55,
+    "heads": 0.7,
+    "eyes": 0.25
+   },
+   "m": {
+    "hearth": 0.45
+   },
+   "bed": 0.85,
+   "ask": "Did he get them back?",
+   "b": [
+    {
+     "t": "p",
+     "x": "The heads themselves ended up at Southampton University, where a chemist called Don Robins went to look at them in 1977 and was asked if he'd like to take them home. The offer nearly panicked him, he said, but he couldn't refuse it. He hid them under a tree in his garden the first night, and kept them in the shed for a couple of months before he'd have them indoors. Then he took them to Frank Hyde, an astrologer in Kilburn, who dowsed over them and asked if he could keep them for a while. Robins said yes."
+    }
+   ]
   },
   {
    "id": "end",
@@ -245,17 +256,13 @@
    "poke": [
     "wolf"
    ],
+   "bed": 1,
    "b": [
     {
      "t": "p",
-     "x": "Dr Ross got rid of the heads in the end, and when they went, it went too. They were given to a man who wanted to study them. After a while nobody could find the heads, and then nobody could find the man."
-    },
-    {
-     "t": "p",
-     "x": "They were only small. They might be in a shoebox in somebody's loft, or on a shelf in a charity shop, and whoever has them now probably thinks that they're rather sweet, and wonders why they won't stay facing the wall."
+     "x": "Not long after, Hyde was badly hurt in a car crash. Robins never managed to reach him again, and that's the last anyone knows of the two heads."
     }
-   ],
-   "bed": 1
+   ]
   }
  ],
  "go": "The house is private, so leave it alone. Hexham Abbey, in the middle of the town, has old carved heads of its own.",
@@ -267,28 +274,46 @@
    "url": "https://www.youtube.com/watch?v=J4WXop9q1lU"
   },
   {
-   "what": "The wolf on the wall",
+   "what": "The drawing and the photograph of the heads",
+   "who": "From Anne Ross's paper in <i>Archaeologia Aeliana</i>, 1973. The drawing is by Mary Hurrell of the Museum of Antiquities, Newcastle",
+   "lic": "Seen on Ian Jarvis's page about the heads",
+   "url": "https://www.ianjarviswriter.com/post/2019/09/04/if-you-want-to-get-a-head"
+  },
+  {
+   "what": "Des Craigie's photograph",
+   "who": "A press photograph. The paper it ran in has not been traced",
+   "lic": "Seen on Ian Jarvis's page about the heads",
+   "url": "https://www.ianjarviswriter.com/post/2019/09/04/if-you-want-to-get-a-head"
+  },
+  {
+   "what": "The woodcut",
+   "who": "German, 1722",
+   "lic": "Out of copyright",
+   "url": "https://en.wikipedia.org/wiki/Werewolf"
+  },
+  {
+   "what": "Dr Ross's own words, and her daughter on the stairs",
+   "who": "<i>The Wolves of Hexham</i>, h2g2, and the <i>Hexham Courant</i>",
+   "lic": "Read there",
+   "url": "https://h2g2.com/edited_entry/A11464715"
+  },
+  {
+   "what": "Ellen Dodd's night, Dr Ross's account and Don Robins's",
+   "who": "Quoted from Peter Brookesmith (1984), <i>Folklore, Myths and Legends of Britain</i> (1973) and Don Robins, <i>The Secret Language of Stone</i> (1988), on The Ghost in My Machine",
+   "lic": "Read there",
+   "url": "https://theghostinmymachine.com/2026/01/26/unresolved-what-happened-to-the-hexham-heads-and-just-what-were-they-in-the-first-place/"
+  },
+  {
+   "what": "The wolf of 1904",
    "who": "<i>The Spectator</i>, 17 December 1904",
    "lic": "Read there",
    "url": "https://archive.spectator.co.uk/article/17th-december-1904/12/t-he-children-of-allendale-and-of-the-fells-north-"
   },
   {
-   "what": "The wolf on the line",
-   "who": "Wikipedia contributors",
-   "lic": "Read there",
-   "url": "https://en.wikipedia.org/wiki/Hexham_wolf"
-  },
-  {
-   "what": "The heads",
+   "what": "The heads, Des Craigie and the tests",
    "who": "Wikipedia contributors",
    "lic": "Read there",
    "url": "https://en.wikipedia.org/wiki/Hexham_Heads"
-  },
-  {
-   "what": "Dr Ross's night",
-   "who": "<i>The Worker's Cauldron</i> podcast",
-   "lic": "Read there",
-   "url": "https://1263770.buzzsprout.com/1263770/episodes/5169010-hauntology-and-the-hexham-head-hex"
   },
   {
    "what": "Fire, wind and wolves",

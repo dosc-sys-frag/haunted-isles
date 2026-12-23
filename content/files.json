@@ -69,6 +69,18 @@
   "href": "pictures.html"
  },
  {
+  "id": "hexhamfig",
+  "f": "s_hexham_drawing",
+  "alt": "A pen drawing of two small stone heads seen from the front, side and back",
+  "when": "1973",
+  "where": "Museum of Antiquities, Newcastle",
+  "title": "Stone heads from Hexham",
+  "line": "The museum's drawing of the two heads, made for Dr Ross's paper on them.",
+  "href": "story-hexham.html",
+  "place": "hexham",
+  "story": "hexham"
+ },
+ {
   "id": "hexham",
   "f": "st_hexham",
   "alt": "A wolf on a wall behind a fire",
