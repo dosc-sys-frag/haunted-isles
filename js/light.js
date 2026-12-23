@@ -4,6 +4,7 @@
 window.Light = function (map, opt) {
   "use strict";
   const cv = document.createElement("canvas"); cv.id = "light"; cv.setAttribute("aria-hidden", "true"); document.getElementById("map").after(cv);
+  const fogs = window.Mist && Mist(matchMedia("(prefers-reduced-motion: reduce)").matches); if (fogs) document.getElementById("map").after(fogs.cv);
   const c = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = Math.PI * 2, R = Math.random, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   let W = 0, H = 0, D = 1, pts = [], leys = [], t0 = performance.now(), last = 0, raf = 0, moving = false, sel = null, selLey = null, spot = null, trail = [], z = 5, ws = 1, ox = 0, oy = 0;
   let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
@@ -34,12 +35,12 @@ window.Light = function (map, opt) {
     list.forEach((o) => { const h = Math.abs(Math.sin(o.lon * 91.7 + o.lat * 47.3) * 43758.5) % 1, h2 = (h * 97.13) % 1, h3 = (h * 641.7) % 1; pts.push({ sort, k: k || o.k, id: o.id, x: mx(o.lon), y: my(o.lat), n: o.w || 1, h, h2, h3, v: (h * 5) | 0, born: calm ? 0 : 300 + (58.5 - o.lat) * 90 + h2 * 1500, f: 0 }); });
     pts.forEach((p) => { let n = 0; for (const q of pts) if (q !== p && Math.abs(q.x - p.x) < 0.0009 && Math.abs(q.y - p.y) < 0.0009) n += q.sort === "witch" ? (p.sort === "witch" ? 0.5 : 0) : p.sort === "witch" ? 0 : q.sort === "crop" ? 0.35 : 1; p.c = n; }); pts.sort((a, b) => (a.sort === "place") - (b.sort === "place")); kick();
   }
-  function lines(L) { leys = L.map((l) => ({ id: l.id, k: l.k, bend: l.id === "apollo" || !!l.bend, road: l.k === "road" || l.k === "path", p: l.ll.map((q) => [mx(q[0]), my(q[1])]), h: R() })); }
+  function lines(L) { leys = L.map((l) => ({ id: l.id, k: l.k, bend: l.id === "apollo" || !!l.bend, road: l.k === "road" || l.k === "path", p: l.ll.map((q) => [mx(q[0]), my(q[1])]), h: R() })); if (fogs) fogs.activity(pts.filter((p) => p.sort === "place" || p.sort === "pin" || p.sort === "anc").map((p) => [p.x, p.y, p.sort === "place" ? 1 : 0.6]), leys.map((l) => l.bend ? l.p : [l.p[0], l.p[l.p.length - 1]])); }
   /* the mist: big slow clouds that belong to the map, thickest where the hauntings are */
   const FOG = [[-1.6, 52.2, 3.3, 0], [0.7, 51.3, 2.6, 0], [-3.9, 50.8, 2.8, 0], [-3.6, 52.4, 2.8, 0], [-1.6, 54.3, 3, 0], [-3.4, 56, 3.1, 0], [-4.6, 57.6, 3.4, 0], [-7.2, 54.2, 3.1, 0], [-8.4, 52.4, 3.3, 0], [-6.4, 53.1, 2.4, 0], [-2.8, 59.2, 2.4, 0],
     [-5, 53.6, 4.4, 1], [2.6, 54.6, 5.4, 1], [-10.5, 55.6, 5.6, 1], [-6.5, 50, 5, 1], [-0.4, 58, 5, 1], [-11.5, 51.6, 4.6, 1]].map((f, i) => ({ x: mx(f[0]), y: my(f[1]), r: f[2] / 360 * 1.5, s: f[3], i }));
 
-  function size() { D = Math.min(1.75, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + "px"; cv.style.height = H + "px"; draw(performance.now()); }
+  function size() { D = Math.min(1.75, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + "px"; cv.style.height = H + "px"; if (fogs) fogs.size(); draw(performance.now()); }
   function aim() { const q = map.getCenter(), a = map.project(q); z = map.getZoom(); ws = 512 * Math.pow(2, z); ox = a.x - mx(q.lng) * ws; oy = a.y - my(q.lat) * ws; }
   const X = (p) => p.x * ws + ox, Y = (p) => p.y * ws + oy;
   const put = (im, x, y, r, a) => { if (a < 0.004) return; c.globalAlpha = a > 1 ? 1 : a; c.drawImage(im, x - r, y - r, r * 2, r * 2); };
@@ -51,7 +52,7 @@ window.Light = function (map, opt) {
     const near = clamp((z - 4.4) / 6, 0, 1), rise = clamp(t / 2600, 0, 1);
 
     /* mist */
-    for (const f of FOG) { if (!f.s && !see.glow) continue; const r = f.r * ws * (1 + Math.sin(sec / 9 + f.i * 1.7) * 0.07), x = X(f) + Math.sin(sec / 13 + f.i * 2.1) * r * 0.1, y = Y(f) + Math.cos(sec / 17 + f.i) * r * 0.07; if (x + r < 0 || x - r > W || y + r < 0 || y - r > H) continue;
+    if (fogs && fogs.ok) fogs.draw(now, sec, ws, ox, oy, z, see.glow, rise); else for (const f of FOG) { if (!f.s && !see.glow) continue; const r = f.r * ws * (1 + Math.sin(sec / 9 + f.i * 1.7) * 0.07), x = X(f) + Math.sin(sec / 13 + f.i * 2.1) * r * 0.1, y = Y(f) + Math.cos(sec / 17 + f.i) * r * 0.07; if (x + r < 0 || x - r > W || y + r < 0 || y - r > H) continue;
       const a = (f.s ? 0.55 : 1) * (0.78 + Math.sin(sec / 7 + f.i * 2.3) * 0.2) * rise * clamp(1 - Math.max(0, z - 6) * 0.2, 0.18, 1), S2 = f.s ? SEA : MIST; turn(S2[f.i % 3], x, y, r, a, sec / 70 * (f.i % 2 ? 1 : -1) + f.i); turn(S2[(f.i + 1) % 3], x + r * 0.18, y - r * 0.08, r * 0.8, a * 0.7, -sec / 55 + f.i * 2); }
 
     /* ley lines: a thread of light that is brighter in some places than others, and the bright places move */
