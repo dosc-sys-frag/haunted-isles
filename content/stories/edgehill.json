@@ -10,7 +10,7 @@
  "tag": "Two months after the battle some shepherds watched it being fought again, and this time it was in the air.",
  "inside": [
   "A painting of the night before",
-  "The pamphlet of 1643"
+  "The front of the pamphlet of 1643"
  ],
  "begin": "What did they see?",
  "layers": {
@@ -280,6 +280,14 @@
     {
      "t": "p",
      "x": "Then they went to Oxford and swore to the King that it was so."
+    },
+    {
+     "t": "img",
+     "f": "s_edgehill_pamphlet",
+     "w": 688,
+     "h": 664,
+     "alt": "The wording of the pamphlet's title page: A Great Wonder in Heaven, shewing the late apparitions and prodigious noises of war and battles seen on Edge-Hill near Keinton in Northamptonshire, certified under the hands of William Wood Esquire and Samuel Marshall, London, printed for Thomas Jackson, January 23, 1642",
+     "cap": "The front of the pamphlet, as the Oxford Text Archive sets it out."
     },
     {
      "t": "link",
