@@ -78,7 +78,9 @@
   {
    "id": "king",
    "s": {},
-   "m": {},
+   "m": {
+    "drums": 0.3
+   },
    "bed": 1,
    "b": [
     {
@@ -100,7 +102,7 @@
    "clock": "The Saturday before Christmas",
    "s": {},
    "m": {
-    "drums": 0.45
+    "drums": 0.55
    },
    "bed": 0.85,
    "b": [
