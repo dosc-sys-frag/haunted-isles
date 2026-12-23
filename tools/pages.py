@@ -135,7 +135,7 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
 <p class="legal"><a href="privacy.html">Privacy and terms</a></p></div></div></section>'''
 page('about.html','about','About','Ghosts, strange lights and old stones in Britain and Ireland.',about)
-legal=sec('','Privacy and terms','Last changed on 23 December 2026.',''''
+legal=sec('','Privacy and terms','Last changed on 23 December 2026.','''
 <div class="sect"><h3>Who runs the site</h3>
 <p>The Haunted Isles is run by James Easley, in Kent, England. It is free to use, has no accounts and carries no advertising.</p></div>
 <div class="sect"><h3>What the site knows about you</h3>
