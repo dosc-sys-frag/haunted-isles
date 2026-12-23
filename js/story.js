@@ -10,9 +10,43 @@
   const Snd = (function () {
     let ac, out, bus, on = false, live = {}, want = {}, now = {}, whale, hold = 0, duck = 1, bed, bedG, bedWant = 1, bedNow = -1, tick = 0, wb = null, room = "";
     const rand = Math.random;
+    const samples = {}, BATTLE = {
+      drums: { gain: 0.6, wet: 0.8, open: 9 },
+      trumpets: { gain: 0.42, wet: 1.0, open: 8 },
+      muskets: { src: "audio/eh_musket.mp3", gain: 0.6, wet: 0.7, open: 14, every: [1.6, 5], rate: [0.82, 1.15], volley: 1, cuts: [[0.3, 0.9], [1.35, 1.1], [2.65, 2.0]] },
+      cannon: { src: "audio/eh_cannon.mp3", gain: 0.65, wet: 0.9, open: 10, every: [5, 13], rate: [0.6, 0.85], cuts: [[0, 1.75]] },
+      horses: { src: "audio/eh_horse.mp3", gain: 0.42, wet: 0.9, open: 12, every: [6, 15], rate: [0.88, 1.1], cuts: [[0, 1.95], [3.9, 4.7]] },
+      cries: { src: "audio/eh_battle.mp3", gain: 0.48, wet: 1.0, open: 9 },
+    };
     function special(n) {
       const g = ac.createGain(); g.gain.value = 0; g.connect(bus.input); const send = ac.createGain(); send.gain.value = 0.2; g.connect(send); send.connect(bus.send);
       const set = (v) => g.gain.setTargetAtTime(v * v * 1.6, ac.currentTime, 0.15); let stop = () => {};
+      /* ---------- the battle over Edge Hill: recordings and two made sounds, each a long way off until it is turned up ---------- */
+      if (BATTLE[n]) {
+        const c = BATTLE[n], lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.Q.value = 0.3; lp.connect(g); send.gain.value = c.wet; let alive = true, lvl = 0, buf = null, timer = 0;
+        const level = (v) => { lvl = v; set(v * c.gain); lp.frequency.setTargetAtTime(500 * Math.pow(c.open, clamp(v, 0, 1)), ac.currentTime, 0.8); };
+        const env = (t0, dur, peak, a, r) => { const e = ac.createGain(); e.gain.setValueAtTime(0, t0); e.gain.linearRampToValueAtTime(peak, t0 + a); e.gain.setValueAtTime(peak, Math.max(t0 + a, t0 + dur - r)); e.gain.linearRampToValueAtTime(0, t0 + dur); return e; };
+        const pan = (x) => { if (!ac.createStereoPanner) return lp; const p = ac.createStereoPanner(); p.pan.value = x; p.connect(lp); return p; };
+        const again = (f, lo, hi) => { timer = setTimeout(() => { if (alive) f(); }, (lo + rand() * (hi - lo)) * 1000 / (0.35 + lvl * 1.5)); };
+        if (c.src) (samples[c.src] || (samples[c.src] = fetch(c.src).then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))))).then((b) => { buf = b; if (alive) go(); }).catch(() => {});
+        const slice = (off, dur, rate, peak, x, a, r) => { const t0 = ac.currentTime + 0.03, s = ac.createBufferSource(); s.buffer = buf; s.playbackRate.value = rate; const e = env(t0, dur / rate, peak, a, r); s.connect(e); e.connect(pan(x)); s.start(t0, off, dur); };
+        const go = n === "cries" ? function loop() { if (!alive) return; const rate = 0.78 + rand() * 0.12, dur = buf.duration - 0.1; if (lvl > 0.02) slice(0.05, dur, rate, 1, rand() * 0.8 - 0.4, 0.9, 1.1); timer = setTimeout(loop, (dur / rate - 1.2) * 1000); }
+          : n === "drums" ? function beat() {
+            /* a big rope drum, beaten slowly: a thump, the skin, and the snares under it */
+            if (!alive) return; const step = 60 / 66 / 4, t0 = ac.currentTime + 0.08, pat = [1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0.5, 0, 0.8, 0, 0.6, 0.6];
+            if (lvl > 0.02) pat.forEach((v, i) => { if (!v) return; const t = t0 + i * step + (rand() - 0.5) * 0.012, o = ac.createOscillator(), og = ac.createGain(); o.frequency.setValueAtTime(128, t); o.frequency.exponentialRampToValueAtTime(74, t + 0.16); og.gain.setValueAtTime(0.9 * v, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.34); o.connect(og); og.connect(lp); o.start(t); o.stop(t + 0.4);
+              const nz = ac.createBufferSource(); nz.buffer = noise; const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 330 + rand() * 60; bp.Q.value = 0.9; const ng = ac.createGain(); ng.gain.setValueAtTime(0.7 * v, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.2); nz.connect(bp); bp.connect(ng); ng.connect(lp); nz.start(t, rand() * 0.5, 0.25);
+              const sn = ac.createBufferSource(); sn.buffer = noise; const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 2200; const sg = ac.createGain(); sg.gain.setValueAtTime(0.16 * v, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.13); sn.connect(hp); hp.connect(sg); sg.connect(lp); sn.start(t, rand() * 0.5, 0.16); });
+            timer = setTimeout(beat, step * 16 * 1000); }
+          : n === "trumpets" ? function call() {
+            /* a natural trumpet has only the notes of its own harmonics */
+            if (!alive) return; if (lvl > 0.02) { const f0 = 146.8, notes = [[3, 0.28], [4, 0.28], [3, 0.2], [4, 0.2], [5, 0.7], [4, 0.9]].slice(0, 3 + (rand() * 4 | 0)), x = pan(rand() * 1.4 - 0.7); let t = ac.currentTime + 0.1;
+              notes.forEach(([h, d]) => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f0 * h * 0.985, t); o.frequency.linearRampToValueAtTime(f0 * h, t + 0.05); const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(2100, t + 0.06); f.frequency.linearRampToValueAtTime(1200, t + d); const e = env(t, d, 0.22, 0.03, 0.08); o.connect(f); f.connect(e); e.connect(x); o.start(t); o.stop(t + d + 0.05); t += d + 0.03; }); }
+            again(call, 9, 20); }
+          : function shot() { if (!alive) return; if (lvl > 0.02) { const k = c.cuts[rand() * c.cuts.length | 0]; slice(k[0], k[1], c.rate[0] + rand() * (c.rate[1] - c.rate[0]), 0.55 + rand() * 0.45, rand() * 1.6 - 0.8, 0.012, 0.3); if (c.volley && rand() < 0.3 + lvl * 0.4) setTimeout(() => { if (alive && lvl > 0.02) { const k2 = c.cuts[rand() * c.cuts.length | 0]; slice(k2[0], k2[1], 0.85 + rand() * 0.3, 0.4 + rand() * 0.4, rand() * 1.6 - 0.8, 0.012, 0.3); } }, 180 + rand() * 500); } again(shot, c.every[0], c.every[1]); };
+        const noise = c.src ? null : SACore.noise(ac, "white", 2); if (!c.src) go();
+        return { set: level, stop: () => { alive = false; clearTimeout(timer); } };
+      }
       if (n === "hearth") { const f = FireSound(ac, g); send.gain.value = 0.05; stop = () => f.stop(); return { set, stop, pop: f.pop }; }
       if (n === "whale") {
         const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = 0.4; lp.connect(g); send.gain.value = 0.9; let s = null, dead = false;
@@ -27,7 +61,7 @@
     }
     function get(n) {
       if (live[n]) return live[n];
-      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss") return (live[n] = special(n));
+      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || BATTLE[n]) return (live[n] = special(n));
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
     /* the ground under everything: James's own Far Shore mix, at his levels, played whole */
@@ -113,7 +147,11 @@
 
   /* ---------- by the fire: one part at a time ---------- */
   function go(i) {
-    cur = i; els.forEach((e, k) => { e.hidden = k !== i; e.classList.toggle("in", k === i); }); place(); const b = beats[i]; if (i) { pop = 1; Snd.pop(); } (b.poke || []).forEach((x) => setTimeout(() => cur === i && Snd.poke(x), 2600));
+    const from = els[cur]; if (turning) return; if (from && cur !== i && !calm) { turning = true; from.classList.remove("in"); from.classList.add("out"); setTimeout(() => { turning = false; from.classList.remove("out"); show(i); }, 430); } else show(i);
+  }
+  let turning = false;
+  function show(i) {
+    cur = i; els.forEach((e, k) => { e.hidden = k !== i; e.classList.remove("in"); }); if (calm) els[i].classList.add("in"); else requestAnimationFrame(() => requestAnimationFrame(() => els[i].classList.add("in"))); place(); const b = beats[i]; if (i) { pop = 1; Snd.pop(); } (b.poke || []).forEach((x) => setTimeout(() => cur === i && Snd.poke(x), 2600));
     const end = i === beats.length - 1; $("#bnext").hidden = end; $("#bnext").textContent = b.ask || "Next"; $("#bafter").hidden = !end; $("#bprev").hidden = i === 0; $("#after").hidden = !end; $("#count").textContent = i + 1 + "/" + beats.length; scrollTo(0, 0); if (calm) { dirty = true; kick(); }
     const h = els[i].querySelector(".say"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
   }

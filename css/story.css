@@ -45,6 +45,8 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 /* by the fire: one part at a time, above the flames */
 .tap .beat{min-height:0;display:block;padding:78px 16px 0}
 .tap .beat[hidden]{display:none}
+.tap .say{transform:translateY(8px);transition:opacity 1.2s ease,transform 1.2s ease}
+.tap .beat.out .say{opacity:0;transition:opacity .4s ease}
 .tap .say p{font-size:1.16rem;line-height:1.52}
 .tap .say{background:rgba(3,5,8,.5)}
 .tap.begun .cover{display:none}

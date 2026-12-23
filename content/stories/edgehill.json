@@ -9,24 +9,17 @@
  "when": "Christmas 1642",
  "tag": "Two months after the battle some shepherds watched it being fought again, and this time it was in the air.",
  "inside": [
+  "A painting of the night before",
   "The pamphlet of 1643"
  ],
  "begin": "What did they see?",
  "layers": {
-  "heart": {
-   "slow": 0.55,
-   "deep": 0.9,
-   "far": 0.7
-  },
-  "ghost": {
-   "often": 0.5,
-   "far": 0.7,
-   "pack": 0.8
-  },
-  "thunder": {
-   "often": 0.9,
-   "far": 0.45
-  }
+  "drums": {},
+  "trumpets": {},
+  "muskets": {},
+  "cannon": {},
+  "horses": {},
+  "cries": {}
  },
  "go": "Much of the battlefield is Ministry of Defence land. The Castle Inn on the ridge has the view.",
  "door": {
@@ -35,7 +28,7 @@
   "near": 0.4
  },
  "door_t": 13.3,
- "bed": "SA1|80.50.0|wind.42.0.30.0.35.40.20.35|owl.40.0.99.0.25.85|thunder.50.0.70.0.30.90",
+ "bed": "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74",
  "credits": [
   {
    "what": "The pamphlet",
@@ -50,9 +43,33 @@
    "url": "https://www.historicmysteries.com/unexplained-mysteries/edgehill-ghost-battle-1642/40466/"
   },
   {
-   "what": "The drums, the guns and the voices",
-   "who": "James Easley, from Strange Advantages",
-   "lic": "Made for this, not recorded at Edge Hill",
+   "what": "The painting",
+   "who": "Charles Landseer, <i>The Eve of the Battle of Edge Hill</i>, 1845, Walker Art Gallery, from Wikimedia Commons",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Charles_Landseer_-_The_Eve_of_the_Battle_of_Edge_Hill,_1642_-_Google_Art_Project.jpg"
+  },
+  {
+   "what": "Musket fire, cannon and the shouting",
+   "who": "United States National Park Service, Natural Sounds and Night Skies Division, recorded at battle re-enactments",
+   "lic": "Public domain",
+   "url": "https://www.nps.gov/subjects/sound/sounds-battle.htm"
+  },
+  {
+   "what": "The horses",
+   "who": "Briefer, Maigrot, Mandel, Freymond, Bachmann and Hillmann, <i>Scientific Reports</i>, 2015, from Wikimedia Commons",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Segregation-of-information-about-emotional-arousal-and-valence-in-horse-whinnies-srep09989-s2.oga"
+  },
+  {
+   "what": "The drums and trumpets",
+   "who": "Made for this story",
+   "lic": "Not recorded at Edge Hill",
+   "url": "https://dosc-sys-frag.github.io/haunted-isles/story-edgehill.html"
+  },
+  {
+   "what": "The wind and the night under it",
+   "who": "James Easley, a Far Shore mix from Strange Advantages",
+   "lic": "Made for The Far Shore",
    "url": "https://strangeadvantages.com"
   }
  ],
@@ -66,6 +83,14 @@
     {
      "t": "p",
      "x": "The first great battle of the Civil War was fought in the fields under Edge Hill, near the village of Kineton, in October 1642. That year Christmas Eve fell on a Saturday."
+    },
+    {
+     "t": "img",
+     "f": "s_edgehill_eve",
+     "w": 1000,
+     "h": 646,
+     "alt": "A painting of King Charles the First seated at a table in a panelled room with his officers and two boys, a dog at his feet, and a man holding a furled standard behind them",
+     "cap": "The King and his officers on the night before the battle, as Charles Landseer painted it in 1845. The man with the standard is Sir Edmund Verney."
     }
    ]
   },
@@ -74,7 +99,7 @@
    "clock": "Saturday, after midnight",
    "s": {},
    "m": {
-    "heart": 0.35
+    "drums": 0.45
    },
    "bed": 0.85,
    "b": [
@@ -95,11 +120,13 @@
     "fight": 0.5
    },
    "m": {
-    "heart": 0.5,
-    "thunder": 0.3,
-    "ghost": 0.2
+    "drums": 0.7,
+    "muskets": 0.5,
+    "cannon": 0.4,
+    "horses": 0.45,
+    "cries": 0.35
    },
-   "bed": 0.7,
+   "bed": 0.6,
    "wide": 1,
    "b": [
     {
@@ -115,11 +142,14 @@
     "fight": 1
    },
    "m": {
-    "heart": 0.55,
-    "thunder": 0.45,
-    "ghost": 0.3
+    "drums": 0.6,
+    "muskets": 0.85,
+    "cannon": 0.7,
+    "horses": 0.5,
+    "cries": 0.7,
+    "trumpets": 0.4
    },
-   "bed": 0.7,
+   "bed": 0.5,
    "b": [
     {
      "t": "p",
@@ -160,11 +190,13 @@
     "lamps": 1
    },
    "m": {
-    "heart": 0.5,
-    "thunder": 0.35,
-    "ghost": 0.25
+    "drums": 0.6,
+    "muskets": 0.7,
+    "cannon": 0.5,
+    "horses": 0.4,
+    "cries": 0.6
    },
-   "bed": 0.75,
+   "bed": 0.55,
    "b": [
     {
      "t": "p",
@@ -186,11 +218,14 @@
     "lamps": 0.6
    },
    "m": {
-    "heart": 0.6,
-    "thunder": 0.5,
-    "ghost": 0.3
+    "drums": 0.7,
+    "muskets": 0.9,
+    "cannon": 0.8,
+    "horses": 0.6,
+    "cries": 0.8,
+    "trumpets": 0.5
    },
-   "bed": 0.7,
+   "bed": 0.5,
    "b": [
     {
      "t": "p",
@@ -211,7 +246,7 @@
     "lamps": 0.8
    },
    "m": {
-    "heart": 0.3
+    "drums": 0.3
    },
    "bed": 0.9,
    "b": [
@@ -236,10 +271,12 @@
     "lamps": 0.5
    },
    "m": {
-    "heart": 0.5,
-    "ghost": 0.45
+    "drums": 0.4,
+    "muskets": 0.4,
+    "horses": 0.3,
+    "cries": 0.85
    },
-   "bed": 0.6,
+   "bed": 0.5,
    "wide": 1,
    "b": [
     {

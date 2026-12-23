@@ -9,7 +9,7 @@
  "when": "4 August 1577",
  "tag": "It was a Sunday morning, and the whole town was at prayer when something black came running down the church.",
  "inside": [
-  "The pamphlet of 1577"
+  "The pamphlet of 1577, and its dog"
  ],
  "begin": "What came in?",
  "layers": {
@@ -54,6 +54,12 @@
    "who": "Abraham Fleming, <i>A Straunge and Terrible Wunder</i>, London, 1577, at the Oxford Text Archive",
    "lic": "Read there",
    "url": "https://ota.bodleian.ox.ac.uk/repository/xmlui/handle/20.500.12024/A00943?show=full"
+  },
+  {
+   "what": "The title page",
+   "who": "Abraham Fleming, 1577, from Wikimedia Commons",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:A_Staunge_and_terrible_Wunder.jpg"
   },
   {
    "what": "The same pamphlet, page by page",
@@ -233,6 +239,14 @@
     {
      "t": "p",
      "x": "A writer in London called Abraham Fleming had it in print within weeks, and said that he'd got it from people who were there. Nobody had given him leave to publish it. On the second of September the Bishop of London was told to find out how that had happened."
+    },
+    {
+     "t": "img",
+     "f": "s_wunder",
+     "w": 504,
+     "h": 954,
+     "alt": "The title page of a pamphlet in black-letter type, headed A straunge and terrible Wunder, with a woodcut below it of a shaggy black dog with long claws",
+     "cap": "The front of Fleming's pamphlet, 1577."
     },
     {
      "t": "link",

@@ -9,38 +9,27 @@
  "when": "December 1900",
  "tag": "Three men were put on a rock in the Atlantic to keep a lamp burning, and one night it wasn't lit.",
  "inside": [
+  "Photographs of the island",
   "The keeper's letter",
   "The superintendent's report"
  ],
  "begin": "Where had they gone?",
  "layers": {
   "sea": {
-   "rough": 0.85,
-   "far": 0.15,
-   "waves": 0.8
-  },
-  "wind": {
-   "strength": 0.9,
-   "gust": 0.8,
-   "wild": 0.7,
-   "pitch": 0.4
-  },
-  "drone": {
-   "pitch": 0.2,
-   "warm": 0.3,
-   "move": 0.2,
-   "mood": 0.2
+   "rough": 0.35,
+   "far": 0.4,
+   "waves": 0.35
   }
  },
  "go": "Twenty miles out in the Atlantic. Boat trips run from Lewis in summer when the weather allows.",
  "door": {
-  "near": 0.75,
+  "near": 0.8,
   "lamp": 0,
   "storm": 0.4,
   "tower": 1
  },
  "door_t": 9,
- "bed": "SA1|80.45.0|wind.50.0.30.0.60.60.45.40|sea.55.0.30.0.80.30.75|gull.14.0.60.0.12.85",
+ "bed": "SA1|65.45.0.99.66.22.6.0|wind.47.0.30.0.14.15.15.30|sparkles.29.0.99.0.15.21.32.50|chimes.22.0.93.0.45.21.15.50.16|cave.43.0.50.0.99.43.91|music.15.0.30.0.door.44.26.2",
  "credits": [
   {
    "what": "The telegram, Joseph Moore's letter and Robert Muirhead's report",
@@ -67,9 +56,21 @@
    "url": "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
   },
   {
-   "what": "The sea, the wind and the gulls",
-   "who": "James Easley, from Strange Advantages",
-   "lic": "Made for this, not recorded at the Flannans",
+   "what": "Photograph of St Flannan's cell",
+   "who": "JJM",
+   "lic": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St._Flannan%27s_Cell_and_Flannan_Isles_Lighthouse_-_geograph.org.uk_-_623920.jpg"
+  },
+  {
+   "what": "Photograph of the lighthouse",
+   "who": "Chris Downer",
+   "lic": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Flannan_Isles-_the_lighthouse_from_the_sea_to_the_south_(geograph_3201899).jpg"
+  },
+  {
+   "what": "The sea, and the sound under it",
+   "who": "James Easley, a Far Shore mix from Strange Advantages",
+   "lic": "Made for The Far Shore, not recorded at the Flannans",
    "url": "https://strangeadvantages.com"
   }
  ],
@@ -78,11 +79,12 @@
    "id": "wind",
    "s": {
     "tower": 0,
-    "near": 0.1,
-    "storm": 0.1
+    "near": 0.3,
+    "sail": 1,
+    "day": 0.5
    },
    "m": {
-    "sea": 0.25
+    "sea": 0.3
    },
    "bed": 1,
    "b": [
@@ -97,6 +99,14 @@
     {
      "t": "p",
      "x": "A man who was new to it was given a partner, to teach him all this before he had the chance to get it wrong. A traveller from Skye called Martin Martin wrote it down in the 1690s."
+    },
+    {
+     "t": "img",
+     "f": "flannan",
+     "w": 500,
+     "h": 338,
+     "alt": "A small beehive hut of piled stones on a grassy slope, with a white lighthouse on the skyline behind it",
+     "cap": "St Flannan's cell on Eilean Mòr, with the lighthouse above it."
     }
    ]
   },
@@ -104,16 +114,24 @@
    "id": "lit",
    "s": {
     "lamp": 1,
-    "near": 0.25
+    "near": 0.45
    },
    "m": {
-    "sea": 0.25
+    "sea": 0.3
    },
    "bed": 1,
    "b": [
     {
      "t": "p",
      "x": "Two hundred years later a lighthouse was built on the biggest of them, Eilean Mòr, and the lamp was lit for the first time on the seventh of December 1899. Three keepers lived out there, and a fourth took his turn ashore."
+    },
+    {
+     "t": "img",
+     "f": "s_flannan_light",
+     "w": 640,
+     "h": 480,
+     "alt": "A white lighthouse and low buildings inside a stone wall at the top of a grassy slope, with a path and a track running up to it",
+     "cap": "The lighthouse on Eilean Mòr."
     }
    ]
   },
@@ -122,15 +140,15 @@
    "clock": "15 December 1900",
    "s": {
     "lamp": 0,
-    "near": 0.2,
+    "near": 0.3,
     "storm": 0.6,
-    "boat": 1
+    "boat": 1,
+    "pass": 1
    },
    "m": {
-    "sea": 0.3,
-    "wind": 0.3
+    "sea": 0.4
    },
-   "bed": 0.9,
+   "bed": 1,
    "b": [
     {
      "t": "p",
@@ -147,21 +165,37 @@
    "clock": "Boxing Day, noon",
    "s": {
     "lamp": 0,
-    "near": 0.5,
+    "near": 0.7,
     "storm": 0.25,
     "boat": 1,
     "rocket": 1,
-    "flag": 1
+    "flag": 1,
+    "day": 0.6
    },
    "m": {
-    "sea": 0.4
+    "sea": 0.38
    },
    "bed": 1,
    "b": [
     {
      "t": "p",
      "x": "The relief boat was the <i>Hesperus</i>. She should have gone out on the twentieth, but the sea wouldn't let her, and it was noon on Boxing Day before she got there. She was bringing Joseph Moore back for his spell on the rock."
-    },
+    }
+   ]
+  },
+  {
+   "id": "up",
+   "s": {
+    "lamp": 0,
+    "near": 0.8,
+    "climb": 1,
+    "day": 0.6
+   },
+   "m": {
+    "sea": 0.42
+   },
+   "bed": 1,
+   "b": [
     {
      "t": "p",
      "x": "There ought to have been a flag on the pole, and the empty boxes set out on the landing, and somebody coming down the steps to meet them. Captain Harvie blew the whistle. Then he fired a rocket. Then they lowered a boat and put Moore ashore, and he went up by himself."
@@ -173,14 +207,12 @@
    "s": {
     "lamp": 0,
     "near": 1,
-    "storm": 0.1,
-    "flag": 1
+    "kitchen": 1
    },
    "m": {
-    "sea": 0.15,
-    "drone": 0.3
+    "sea": 0.12
    },
-   "bed": 0.6,
+   "bed": 0.55,
    "b": [
     {
      "t": "p",
@@ -190,22 +222,19 @@
      "t": "p",
      "x": "Moore went through every room. Then he ran back down to the landing, and he didn't go up again until he had company."
     }
-   ],
-   "wide": 1
+   ]
   },
   {
    "id": "slate",
    "s": {
     "lamp": 0,
     "near": 1,
-    "storm": 0.1,
-    "flag": 1
+    "lens": 1
    },
    "m": {
-    "sea": 0.12,
-    "drone": 0.35
+    "sea": 0.1
    },
-   "bed": 0.55,
+   "bed": 0.5,
    "b": [
     {
      "t": "p",
@@ -221,16 +250,13 @@
    "id": "coats",
    "s": {
     "lamp": 0,
-    "near": 0.9,
-    "storm": 0.3,
-    "flag": 1
+    "near": 1,
+    "pegs": 1
    },
    "m": {
-    "sea": 0.2,
-    "drone": 0.3,
-    "wind": 0.15
+    "sea": 0.14
    },
-   "bed": 0.6,
+   "bed": 0.55,
    "b": [
     {
      "t": "p",
@@ -246,13 +272,13 @@
    "id": "wire",
    "s": {
     "lamp": 1,
-    "near": 0.5,
+    "near": 0.6,
     "storm": 0.2,
     "boat": 1,
     "flag": 1
    },
    "m": {
-    "sea": 0.35
+    "sea": 0.36
    },
    "bed": 1,
    "b": [
@@ -274,11 +300,11 @@
     "lamp": 0,
     "near": 1,
     "storm": 1,
-    "wave": 1
+    "wave": 1,
+    "day": 0.3
    },
    "m": {
-    "sea": 0.7,
-    "wind": 0.6
+    "sea": 0.5
    },
    "bed": 1,
    "b": [
@@ -294,20 +320,19 @@
      "t": "p",
      "x": "He thought that the keepers had gone down there on the Saturday afternoon to make things fast, and that one wave, a great deal bigger than the others, had come up the rock and swept them off it."
     }
-   ],
-   "wide": 1
+   ]
   },
   {
    "id": "poem",
    "s": {
     "lamp": 1,
-    "near": 0.5,
-    "storm": 0.2
+    "near": 1,
+    "kitchen": 1
    },
    "m": {
-    "sea": 0.3
+    "sea": 0.12
    },
-   "bed": 1,
+   "bed": 0.6,
    "b": [
     {
      "t": "p",
@@ -319,11 +344,11 @@
    "id": "end",
    "s": {
     "lamp": 1,
-    "near": 0.2,
+    "near": 0.3,
     "storm": 0.15
    },
    "m": {
-    "sea": 0.35
+    "sea": 0.36
    },
    "bed": 1,
    "b": [
