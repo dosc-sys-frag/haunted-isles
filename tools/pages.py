@@ -133,8 +133,29 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <p><b>The map.</b> OpenFreeMap, drawn from OpenStreetMap.</p>
 <p><b>The sounds.</b> Made by James Easley for <a href="https://strangeadvantages.com">Strange Advantages</a>. The recordings in the stories are credited at the end of each one.</p></div></details>
 <details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
-</div></div></section>'''
+<p class="legal"><a href="privacy.html">Privacy and terms</a></p></div></div></section>'''
 page('about.html','about','About','Ghosts, strange lights and old stones in Britain and Ireland.',about)
+legal=sec('','Privacy and terms','Last changed on 23 December 2026.',''''
+<div class="sect"><h3>Who runs the site</h3>
+<p>The Haunted Isles is run by James Easley, in Kent, England. It is free to use, has no accounts and carries no advertising.</p></div>
+<div class="sect"><h3>What the site knows about you</h3>
+<p>Very little. There is nothing to sign up for, and the site uses no cookies, no analytics and no tracking.</p>
+<p><b>Where you are.</b> If you press Near me, your phone or browser asks whether to share your location. If you agree, it is used on your own device to put the nearest places first. It is not sent to the site and it is not kept.</p>
+<p><b>What is kept on your device.</b> Your browser remembers whether you turned the sound off, and that you have seen the cover on this visit. It also keeps copies of pages, pictures and sounds so that the site still works when the signal drops. All of this stays on your device, and clearing your browser's site data removes it.</p>
+<p><b>What you write.</b> The notes on the page about seeing something are never sent anywhere. They stay in your browser until you copy them or leave the page.</p></div>
+<div class="sect"><h3>Other companies</h3>
+<p>Like every website, this one is delivered by other services, and each of them sees the internet address of your device when it sends you something. They are GitHub, which hosts the site; Google Fonts, for the lettering; jsDelivr, for the map software; and OpenFreeMap, for the map itself.</p>
+<p>Some stories play a recording from Wikimedia Commons or a film from YouTube, and some pages link to other websites. Those services have their own privacy policies. The YouTube films load only when you press play.</p></div>
+<div class="sect"><h3>Your rights</h3>
+<p>UK data protection law gives you the right to ask what is held about you and to have it corrected or deleted. The site holds nothing that identifies you. If you think it has got something wrong, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p></div>
+<div class="sect"><h3>Using the site</h3>
+<p><b>Visiting places.</b> The visiting notes were right when they were written, and opening times, prices and access change, so check before you travel. Many of the places are on private land or are people's homes, and some are on roads, cliffs, moors and water. A place being on the map does not mean you may go there. You visit at your own risk, and nothing here is advice about safety or the law.</p>
+<p><b>The stories.</b> They are told as people have told them. Care has been taken over names, dates and sources, but mistakes are possible, and nothing on the site should be relied on as a statement of fact about a living person.</p>
+<p><b>Whose work it is.</b> The words, the design and the sounds are &copy; James Easley unless a credit says otherwise. The pictures, recordings and films belong to the people credited beside them and on the About page, and are used under the licences named there. You are welcome to share links to any page. Please ask before copying the words or the sounds anywhere else.</p>
+<p><b>If something here is yours.</b> If a picture, a recording or a story is yours and you would like it credited differently or taken down, say so and it will be put right.</p>
+<p><b>Changes.</b> The site and this page may change at any time. English law applies to these terms.</p></div>''')
+page('privacy.html','privacy','Privacy and terms','How The Haunted Isles treats your privacy, and the terms for using it.',legal)
+
 
 def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
 places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
