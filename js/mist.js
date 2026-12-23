@@ -15,12 +15,12 @@ void main(){
   vec2 px=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y);
   float d=mix(16.,60.,near);float a=A(px),ax=A(px+vec2(d,0.))-A(px-vec2(d,0.)),ay=A(px+vec2(0.,d))-A(px-vec2(0.,d));
   /* the wind, and a turning round wherever there is more going on */
-  vec2 wind=vec2(26.,-7.)+9.*vec2(sin(t*.016+px.y*.006),cos(t*.02+px.x*.005));
+  vec2 wind=vec2(26.,-7.)+9.*vec2(sin(t*.032+px.y*.006),cos(t*.04+px.x*.005));
   vec2 flow=wind+vec2(-ay,ax)*190.-vec2(ax,ay)*34.;
-  float T=36.,p0=fract(t/T),p1=fract(t/T+.5),m=abs(1.-2.*p0);
-  vec2 slow=vec2(t*1.3,-t*.4);
+  float T=20.,p0=fract(t/T),p1=fract(t/T+.5),m=abs(1.-2.*p0);
+  vec2 slow=vec2(t*2.9,-t*.85);
   vec2 bend=(vec2(fog(px*.6,slow*.4+vec2(40.,7.)),fog(px*.6,slow*.4+vec2(-90.,130.)))-.5)*150.;
-  float f=mix(fog(px+bend,-slow-flow*(p0-.5)*T*.075),fog(px+bend,-slow-flow*(p1-.5)*T*.075+vec2(311.,97.)),m);
+  float f=mix(fog(px+bend,-slow-flow*(p0-.5)*T*.17),fog(px+bend,-slow-flow*(p1-.5)*T*.17+vec2(311.,97.)),m);
   f=clamp((f-.5)*2.1+.5,0.,1.);a=min(a*1.25,1.)*mix(1.,.62,near);
   float bank=smoothstep(.36-.16*a,.92-.16*a,f);
   /* wisps: the thin bright edges where two banks meet */
