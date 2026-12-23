@@ -10,7 +10,8 @@
  "tag": "Two months after the battle some shepherds watched it being fought again, and this time it was in the air.",
  "inside": [
   "A painting of the night before",
-  "The front of the pamphlet of 1643"
+  "The front of the pamphlet of 1643",
+  "Van Dyck's portrait of Sir Edmund Verney"
  ],
  "begin": "What did they see?",
  "layers": {
@@ -41,6 +42,12 @@
    "who": "Charles Landseer, <i>The Eve of the Battle of Edge Hill</i>, 1845, Walker Art Gallery, from Wikimedia Commons",
    "lic": "Public domain",
    "url": "https://commons.wikimedia.org/wiki/File:Charles_Landseer_-_The_Eve_of_the_Battle_of_Edge_Hill,_1642_-_Google_Art_Project.jpg"
+  },
+  {
+   "what": "The portrait of Sir Edmund Verney",
+   "who": "Anthony van Dyck, about 1640. Private collection, on long-term loan to the National Portrait Gallery, from Wikimedia Commons",
+   "lic": "Out of copyright",
+   "url": "https://commons.wikimedia.org/wiki/File:EdmundVerney.jpg"
   },
   {
    "what": "Musket fire, cannon and the shouting",
@@ -179,6 +186,14 @@
     {
      "t": "p",
      "x": "The officers waited for Saturday night and went up to the field, and they saw it and heard it for themselves, as they afterwards swore to the King. On the Sunday they went back, and this time they knew some of the men who were fighting by their faces. One was Sir Edmund Verney, who had carried the King's standard on that field in October and been killed there."
+    },
+    {
+     "t": "img",
+     "f": "s_edgehill_verney",
+     "w": 473,
+     "h": 590,
+     "alt": "An oil portrait of a man with long hair and a moustache, in dark armour, one hand on a helmet and a staff in the other",
+     "cap": "Sir Edmund Verney, painted by Anthony van Dyck in about 1640."
     }
    ]
   }
