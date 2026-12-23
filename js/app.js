@@ -429,7 +429,7 @@
     const show = () => { st.where = "me"; const c = { center: st.me, zoom: Math.max(map.getZoom(), 9.2) }; if (snap === "peek") setSnap("half"); renderList(); map.easeTo(Object.assign(c, { offset: offs(), duration: 900 })); };
     if (st.me) return show(); if (!navigator.geolocation) return toast("This browser can't share where you are");
     toast("Finding you", 2500);
-    navigator.geolocation.getCurrentPosition((pos) => { st.me = [pos.coords.longitude, pos.coords.latitude]; if (map.getSource("me")) map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }])); show(); }, () => toast("Your phone didn't share where you are. Search for a town instead.", 5000), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+    navigator.geolocation.getCurrentPosition((pos) => { st.me = [pos.coords.longitude, pos.coords.latitude]; if (map.getSource("me")) map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }])); show(); }, (err) => toast(err && err.code === 1 ? "Location is switched off for this site. Turn it on for your browser in your phone's settings, then press this again. Or search for a town." : "Couldn't find where you are this time. Try again, or search for a town.", err && err.code === 1 ? 9000 : 5000), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   }
   $("#b-locate").addEventListener("click", locate);
   addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
