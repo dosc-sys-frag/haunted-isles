@@ -97,7 +97,7 @@
   $("#minelist").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.ch) { const t = Trips.get(b.dataset.ch); if (!t) return; D = copy(t); store(); fill(); src = "themes"; theme = near = null; draw(); go("#yours"); }
-    else if (b.dataset.rm && confirm("Delete this trip, and anything in its diary?")) { Trips.remove(b.dataset.rm); if (window.Diary) Diary.forget(b.dataset.rm); if (D.k === b.dataset.rm) { D = blank(); at(); fill(); } draw(); }
+    else if (b.dataset.rm && confirm("Delete this trip, with any notes and pictures you added to it?")) { Trips.remove(b.dataset.rm); if (window.Diary) Diary.forget(b.dataset.rm); if (D.k === b.dataset.rm) { D = blank(); at(); fill(); } draw(); }
   });
   addEventListener("pageshow", (e) => { if (e.persisted) again(); });
   addEventListener("hi-synced", again);

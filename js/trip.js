@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s), box = $("#trip");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const T = Trips.parse(location.hash), kept = history.state && history.state.trip && Trips.get(history.state.trip), toDiary = /(^|[#&])at=diary/.test(location.hash);
+  const T = Trips.parse(location.hash), kept = history.state && history.state.trip && Trips.get(history.state.trip), toDiary = /(^|[#&])at=diary/.test(location.hash), toStop = (location.hash.match(/[#&]at=diary\.([\w-]+)/) || [])[1];
   /* coming back to a trip that has been changed since: show it as it is now, not as the address remembers it */
   if (kept && kept.s.length && Trips.link(kept) !== Trips.link(T)) { Object.assign(T, { n: kept.n || "", d: kept.d || "", w: kept.w || "", s: kept.s.slice() }); history.replaceState(history.state, "", Trips.link(T)); }
   addEventListener("pageshow", (e) => { const t = e.persisted && mine && Trips.get(mine.k); if (t && Trips.link(t) !== Trips.link(T)) location.reload(); });
@@ -63,7 +63,7 @@
     $("#tshort").hidden = S.length < 4; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
   }
 
-  h += '<section class="tp-diary"><h2>Your ghost diary</h2><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to have your ghost diary on your other devices</a></p></section>';
+  h += '<section class="tp-diary"><h2>Your notes for this trip</h2><div class="tp-book"><a href="diary.html" id="tbook"></a><p>Your notes and pictures are saved in your ghost diary.<br><a href="diary.html">Open your ghost diary</a></p></div><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to see your ghost diary on your other devices</a></p></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
   const olds = S.filter((p) => p.et).map((p) => esc(p.et.cap) + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a>");
   if (olds.length) h += '<p class="cred tp-cred">Old pictures. ' + olds.join(". ") + ".</p>";
@@ -83,7 +83,7 @@
   });
   $("#tdone").addEventListener("click", () => ordering(false)); $("#tshort").addEventListener("click", () => { const s = Trips.shortest(S).map((p) => p.id); $("#tstops").dispatchEvent(new CustomEvent("order", { detail: s })); });
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="sightings.html#diary">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 
@@ -110,10 +110,11 @@
   $("#tprint").addEventListener("click", () => print());
   $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt(); say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "You'll find it in Your trips."; $("#tend").appendChild(m); });
 
+  $("#tbook").innerHTML = Diary.book();
   Diary.name = (id) => (by[id] ? by[id].n : "Another stop");
   const openDiary = () => Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
   const jump = () => $(".tp-diary").scrollIntoView({ block: "start" });
-  const ready = openDiary(); if (toDiary) ready.then(() => { if (S.length === 1) $("#diary details").open = true; jump(); }); $("#dsign").hidden = Account.has();
+  const ready = openDiary(); if (toDiary) ready.then(() => { const li = toStop && $('#diary .di[data-id="' + toStop + '"]'); if (li || S.length === 1) (li || $("#diary")).querySelector("details").open = true; if (li) li.scrollIntoView({ block: "center" }); else jump(); }); $("#dsign").hidden = Account.has();
   $("#dsign").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} });
   addEventListener("hi-synced", () => { if (!mine && (mine = find())) ending(); if (!$("#diary").contains(document.activeElement)) openDiary(); });
 

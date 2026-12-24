@@ -2,7 +2,7 @@
 
 Ghosts, stone circles, ley lines and strange places across Britain and Ireland. Live at https://thehauntedisles.co.uk/
 
-- `index.html` is the map. `places.html`, `trails.html`, `sightings.html`, `patterns.html`, `pictures.html` and `about.html` are the other pages. `js/nav.js` draws the same navigation on all of them.
+- `index.html` is the map. `places.html`, `trails.html`, `sightings.html` (what to do if you see a ghost), `diary.html` (the ghost diary), `patterns.html`, `pictures.html` and `about.html` are the other pages. `js/nav.js` draws the same navigation on all of them.
 - Plain HTML, CSS and JavaScript with no keys, served by GitHub Pages from `main`.
 - To add or change a story, read [ADDING.md](ADDING.md). Everything is built from `content/` by the scripts in `tools/`.
 - The map is [MapLibre GL JS](https://maplibre.org/) on [OpenFreeMap](https://openfreemap.org/) tiles.
