@@ -227,7 +227,7 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .ab-h{font-size:1.9rem;margin:34px 0 14px}
 .files{list-style:none;margin:0 -16px;padding:0 16px 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .files li{flex:none;width:236px;scroll-snap-align:start;scroll-margin-left:16px}
-.files a{display:block;height:100%;padding:10px 10px 16px;background:#cfc6ae;color:#1b1813;text-decoration:none;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.files a{display:flex;flex-direction:column;height:100%;padding:10px 10px 16px;background:#cfc6ae;color:#1b1813;text-decoration:none;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .files img{width:100%;height:170px;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05) sepia(.25);margin-bottom:10px}
 .files span{display:block;font-size:.95rem;line-height:1.4}
 .files .fd{font-family:var(--caps);letter-spacing:.05em;color:#7a2a1a;font-size:.88rem}
@@ -313,8 +313,11 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
   .ab-in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0 56px}
   .ab-t{order:-1;margin:0;padding:56px 0 34px}
   .ab-t h1{font-size:clamp(3.6rem,5.2vw,5rem)}
-  .ab-pic{height:auto;min-height:0;margin:0 calc(-1*max(24px,(100vw - 1120px)/2)) 0 0}
+  .ab-pic{height:auto;min-height:0;margin:0 calc(-16px - max(0px,(100vw - 1120px)/2)) 0 0}
   .ab-pic::after{background:linear-gradient(90deg,var(--peat),rgba(13,16,15,.35) 26%,transparent 50%),linear-gradient(180deg,transparent 70%,var(--peat))}
   .ab-pic img{object-position:46% 50%}.ab-pic .cred{top:auto;bottom:14px}
 }
 .legal{margin:22px 0 0}
+
+/* where each file goes, along the foot of its card */
+.files .fgo{margin-top:auto;padding-top:14px;color:#7a2a1a;font:400 .92rem/1.2 var(--caps);letter-spacing:.05em;text-decoration:underline;text-underline-offset:3px}.files .fgo::after{content:" \2192"}
