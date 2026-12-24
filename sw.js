@@ -1,8 +1,8 @@
 /* Keeps pictures and sounds that have been seen or heard. Pages, words and code always come from the site first, so changes show straight away; the last copy is used only when the site cannot be reached or takes over a second and a half.
    If a picture is replaced under the same name, change the number. */
-const KEEP = "hi-pics-6", LAST = "hi-last";
+const KEEP = "hi-pics-7", LAST = "hi-last";
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("hi-pics-6") && x !== KEEP).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("hi-pics-7") && x !== KEEP).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin || e.request.headers.has("range")) return;
   if (!/\/(img|audio)\//.test(u.pathname)) {

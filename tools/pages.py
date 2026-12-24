@@ -129,12 +129,15 @@ page('patterns.html','patterns','Patterns','Witches and haunted castles, lights 
 
 def _file(x): return f'<li><a href="{x.get("href") or ("story-"+x["story"]+".html" if x.get("story") else "index.html#p-"+x["place"])}"><img loading="lazy" src="img/{x["f"]}.jpg" alt="{x["alt"]}"><span class="fd">{x["when"]} &middot; {x["where"]}</span><b>{x["title"]}</b><span>{x["line"]}</span></a></li>'
 FILES='<div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">\n'+'\n'.join(_file(x) for x in json.load(open('content/files.json',encoding='utf8')) if x.get('shelf',1))+'\n</ul>'
-about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="900" height="600"><i class="mist"></i><div class="wrap"><h1>The Haunted <em>Isles</em></h1>
-<p class="by">A homage to <a href="https://openlibrary.org/works/OL2679442W" rel="noopener"><i>The Secret Country</i></a> by Janet and Colin Bord. By James Easley.</p></div><span class="cred" id="hero-cred"></span></header>
-<section class="ab"><div class="wrap ab-t">
+about='''<section class="ab ab-top"><div class="wrap ab-in">
+<figure class="ab-pic"><img src="img/ab_wood.webp" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="1280" height="960"><i class="mist"></i><figcaption class="cred" id="hero-cred"></figcaption></figure>
+<div class="ab-t"><h1>The Haunted <em>Isles</em></h1>
+<p class="by">A homage to <a href="https://openlibrary.org/works/OL2679442W" rel="noopener"><i>The Secret Country</i></a> by Janet and Colin Bord. By James Easley.</p>
 <p>The hills above Dover are full of old fortifications, most of them dug when Napoleon was expected, with gun positions and pillboxes from the last war built over them. As children we spent a lot of our time up there. The ways in had mostly been bricked up or covered with metal plates, so you got in through a broken window or a hole in a wall, and inside there were spiral stairs, drawbridges, storerooms and tunnels going further into the hill. We had our own names for the parts we knew: Pigeon Street, Troglodyte Alley, Crawler's Tunnel, and Smoky, after the smoke that was said to rise from the islands in its moat.</p>
-<p>Around that time I was given a book called <i>The Secret Country</i>. Janet and Colin Bord had gone round Britain to standing stones, wells and hills, photographed them, and written down what was told about each one. I used to pore over it, working out where everything was. The Haunted Isles is made in the same spirit.</p>
-</div>
+<p>Around that time I was given a book called <i>The Secret Country</i>. Janet and Colin Bord had gone round Britain to standing stones, wells and hills, photographed them, and written down what was told about each one. I used to pore over it, working out where everything was, and it changed how I looked at the places around me. A hill could have a story in it, and you had to look differently to see it, and go and explore to find it.</p>
+<p>We were already doing that in the tunnels, with our heads full of games and films and ghosts. The Haunted Isles is made in the same spirit, and is a way of seeing the country like that again, with what's really there and what you imagine laid over each other.</p>
+</div></div></section>
+<section class="ab">
 '''+FILES+'''
 <div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="stories.html">Hear a story</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
 <div class="acc">
