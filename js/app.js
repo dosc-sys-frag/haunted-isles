@@ -23,7 +23,7 @@
   const J = (u) => Get(u);
   const [G, T, style] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => []), J("https://tiles.openfreemap.org/styles/dark")]);
   G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
-  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
+  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
 
@@ -57,7 +57,7 @@
   { const wi = style.layers.findIndex((l) => l.type === "fill" && l["source-layer"] === "water"); if (wi >= 0) { const w = style.layers[wi], base = { type: "line", source: w.source, "source-layer": "water", filter: ["match", ["get", "class"], ["ocean", "sea"], true, false] };
     style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
   /* A link to one place opens on that place. It doesn't start with the whole country and travel. */
-  const first = (() => { const h = location.hash.slice(1), p = h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
+  const first = (() => { const h = location.hash.slice(1), p = h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("s-") ? H.find((x) => x.id === h.slice(2)) : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
   const map = new maplibregl.Map({ container: "map", style, center: first ? [first.lon, first.lat] : [-3.6, 54.6], zoom: first ? 9 : 4.6, fadeDuration: 150, minZoom: 4, maxZoom: 17, maxBounds: [[-40, 30], [30, 68]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
   window.__map = map; Object.defineProperty(window, "__light", { get: () => lights });
@@ -187,7 +187,7 @@
     d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
     d.querySelector('[data-a="back"]').addEventListener("click", () => { if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next); d.querySelector('[data-a="share"]').addEventListener("click", onShare);
-    const fb = d.querySelector('[data-a="fav"]'); if (fb) fb.addEventListener("click", () => { const on = Trips.setFav(fav, !Trips.isFav(fav)); fb.setAttribute("aria-pressed", on); toast(on ? "Kept in your favourites" : "Taken out of your favourites", 1800); });
+    favButton(d, fav);
     return d;
   }
   function openPlace(id, fromHash) {
@@ -214,9 +214,7 @@
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";
     const c = el("div", null, h); w.appendChild(c);
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
-    const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => { const r = Trips.addStop(id); if (r === "full") { toast("A trip holds 24 stops at most"); return; } const box = tb.parentNode;
-      const shown = (word, alone) => { const d = Trips.draft(), n = d.s.length, own = !word || (n === 1 && !d.n && word === "Added to"); box.innerHTML = '<a href="plan.html">' + ICON.trip + "<span>" + (own ? "Added to a new trip" : word + " your trip: " + esc(Trips.title(d, d.s.map((x) => byId[x]).filter(Boolean)))) + " (" + n + (n === 1 ? " stop" : " stops") + ")</span></a>" + (alone && !own ? '<button type="button" class="alone">Put it in a new trip instead</button>' : ""); const a = box.querySelector(".alone"); if (a) a.addEventListener("click", () => { Trips.addAlone(id, r === "added"); shown("", false); }); };
-      shown(r === "there" ? "Already on" : "Added to", true); });
+    tripButton(c, id);
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap === "peek") setSnap("half");
     highlight(id, null);
@@ -225,20 +223,32 @@
     setTimeout(() => { if (st.cur !== id) return; const q = byId[order[(i + 1) % order.length]]; if (q && q.im) new Image().src = "img/" + q.im.f + ".webp"; }, 1200);
     map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 700 });
   }
-  function openSimple(kind, x, eyebrow, text, link) {
+  function favButton(d, fav) {
+    const fb = d.querySelector('[data-a="fav"]'); if (fb) fb.addEventListener("click", () => { const on = Trips.setFav(fav, !Trips.isFav(fav)); fb.setAttribute("aria-pressed", on); toast(on ? "Kept in your favourites" : "Taken out of your favourites", 1800); });
+  }
+  /* a place or an ancient site, by its id */
+  const anyPlace = (x) => byId[x] || A.find((a) => a.id === x) || H.find((h) => h.id === x);
+  const TRIPLINK = '<p class="golink"><button type="button" data-a="trip">';
+  function tripButton(c, id) {
+    const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => { const r = Trips.addStop(id); if (r === "full") { toast("A trip holds 24 stops at most"); return; } const box = tb.parentNode;
+      const shown = (word, alone) => { const d = Trips.draft(), n = d.s.length, own = !word || (n === 1 && !d.n && word === "Added to"); box.innerHTML = '<a href="plan.html">' + ICON.trip + "<span>" + (own ? "Added to a new trip" : word + " your trip: " + esc(Trips.title(d, d.s.map(anyPlace).filter(Boolean)))) + " (" + n + (n === 1 ? " stop" : " stops") + ")</span></a>" + (alone && !own ? '<button type="button" class="alone">Put it in a new trip instead</button>' : ""); const a = box.querySelector(".alone"); if (a) a.addEventListener("click", () => { Trips.addAlone(id, r === "added"); shown("", false); }); };
+      shown(r === "there" ? "Already on" : "Added to", true); });
+  }
+  function openSimple(kind, x, eyebrow, text, link, keep) {
     st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search);
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + eyebrow + "</small></span>";
-    const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; List</button>');
+    const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; List</button>' + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
     top.firstChild.addEventListener("click", () => { spot(null); renderList(); }); w.appendChild(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
-    const c = el("div", null, text + (link ? '<p class="golink"><a href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>");
+    const c = el("div", null, text + (link ? '<p class="golink"><a href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + (keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>");
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); w.appendChild(c);
+    if (keep && window.Trips) { tripButton(c, keep); favButton(top, keep); }
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half"); highlight(null, null); spot(x);
     map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 600 });
   }
   const spot = (x) => { if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
   function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : ""), h.u); }
+  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : ""), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
   let CF = [], CC = [];
   function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
   const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -252,14 +262,17 @@
     openSimple("crop2", c, esc(c.cty) + " &middot; " + (n === 1 ? "crop circle" : n + " crop circles"), say + '<ul class="cards">' + c.d.map((x) => { let h = ""; try { h = SITE[new URL(x[1]).hostname] || ""; } catch (e) {} const t = "<b>" + esc(x[0]) + "</b><small>" + (h ? (x[2] ? "Photographs" : "Page") + " at " + h : "No page for this one") + "</small>"; return "<li>" + (h ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + t + '<i aria-hidden="true">&rarr;</i></a>' : "<span>" + t + "</span>") + "</li>"; }).join("") + "</ul>" + (c.field ? "" : '<p class="pl">The light is on the village. The field was close by.</p>'));
   }
 
-  function openAncient(i) { const a = A[i]; openSimple("anc1", a, ANC[a.g], "<p>" + esc(a.s) + "</p>", a.w); }
+  function openAncient(i) {
+    const a = A[i], old = a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
+    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), "<p>" + esc(a.s) + "</p>" + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
+  }
   function openLey(id, fromHash) {
     const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
     if (!fromHash) history.replaceState(null, "", "#l-" + id);
     const i = L.indexOf(l);
     head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + miles(l.km) + "</small></span>";
     const w = el("div", "detail");
-    w.appendChild(detailTop(() => openLey(L[(i - 1 + L.length) % L.length].id), () => openLey(L[(i + 1) % L.length].id)));
+    w.appendChild(detailTop(() => openLey(L[(i - 1 + L.length) % L.length].id), () => openLey(L[(i + 1) % L.length].id), () => share(l.n, l.note), window.Trips && Trips.lineId(id)));
     /* a place on the line that is also on the map can be opened: it has to be close by and share its name */
     const spotOf = (n, q) => { if (!q || /^West /.test(n)) return null; const w = plainText(n).split(/[^a-z0-9]+/).filter((x) => x.length > 3 && !/^(church|castle|hill|stone|stones|standing|circle|camp|barrow|with|near|abbey|priory|village|down|north|south|east|west|long|london|bridge|york|leicester|gloucester|cathedral)$/.test(x)); let best = null, bd = 1.2; const see = (x, go) => { const d = kmBetween(q, [x.lon, x.lat]); if (d < bd && w.some((k) => plainText(x.n).split(/[^a-z0-9]+/).includes(k))) { bd = d; best = go; } }; P.forEach((x) => see(x, () => openPlace(x.id))); A.forEach((x) => see(x, () => openAncient(x.i))); H.forEach((x) => see(x, () => openHaunt(x.i))); return best; };
     const stops = l.m.map((n, i) => (l.m.length === l.ll.length ? spotOf(n, l.ll[i]) : null));
@@ -388,7 +401,7 @@
       map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF)); if (lights) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     }).catch(() => {});
     map.addLayer({ id: "spot", type: "circle", source: "spot", paint: { "circle-radius": 14, "circle-color": "rgba(233,226,208,.15)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
-    Get("data/ancient.json").then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (lights) lights.add("anc", "stones", A); if (st.view === "list") renderList(); }).catch(() => {});
+    Get("data/ancient.json").then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5], id: a[6], pl: a[7], et: a[8] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (lights) lights.add("anc", "stones", A); if (!location.hash.startsWith("#a-") || !route()) { if (st.view === "list") renderList(); } }).catch(() => {});
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 17], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     map.addLayer({ id: "places", type: "circle", source: "places", paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
@@ -469,6 +482,6 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
 
   /* ---------- deep links ---------- */
-  function route() { const h = location.hash.slice(1); if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
+  function route() { const h = location.hash.slice(1); if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
 })();

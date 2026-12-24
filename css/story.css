@@ -147,3 +147,5 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 
 /* the featured ghost's first screen: snow (js/featured.js), far flakes behind the words and the near ones in front */
 .cv-snow{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:1}.cv-snow.near{z-index:3}.cv-snow[hidden]{display:none}
+
+.st-heart{display:flex;align-items:center;gap:9px;min-height:44px;margin:10px 0 0;padding:0;border:0;background:none;color:#a9d8d2;font:400 1rem 'Spectral',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.st-heart svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}.st-heart[aria-pressed=true] svg{fill:#ff4f7d;stroke:#ff4f7d}

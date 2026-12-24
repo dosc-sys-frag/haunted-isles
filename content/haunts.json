@@ -1,5 +1,6 @@
 [
  {
+  "id": "cloisters",
   "n": "The Cloisters",
   "lat": 51.9683,
   "lon": -0.2253,
@@ -8,6 +9,7 @@
   "what": ""
  },
  {
+  "id": "flaskhighgate",
   "n": "The Flask, Highgate",
   "lat": 51.5697,
   "lon": -0.1511,
@@ -16,6 +18,7 @@
   "what": "Grade II listed public house in Highgate, London"
  },
  {
+  "id": "shardendlake",
   "n": "Shard End Lake",
   "lat": 52.4924,
   "lon": -1.7716,
@@ -24,6 +27,7 @@
   "what": "lake in the United Kingdom"
  },
  {
+  "id": "ringlestoneinn",
   "n": "Ringlestone Inn",
   "lat": 51.27,
   "lon": 0.6924,
@@ -32,6 +36,7 @@
   "what": "pub in Wormshill, Maidstone, Kent, England"
  },
  {
+  "id": "royallyceumtheatre",
   "n": "Royal Lyceum Theatre",
   "lat": 55.947,
   "lon": -3.2043,
@@ -40,6 +45,7 @@
   "what": "theatre in Edinburgh, Scotland"
  },
  {
+  "id": "saltounhall",
   "n": "Saltoun Hall",
   "lat": 55.9061,
   "lon": -2.8643,
@@ -48,6 +54,7 @@
   "what": "castle in East Lothian, Scotland"
  },
  {
+  "id": "newcollegelane",
   "n": "New College Lane",
   "lat": 51.7544,
   "lon": -1.2533,
@@ -56,6 +63,7 @@
   "what": "street in Oxford, England"
  },
  {
+  "id": "oldfarmhousesouthamp",
   "n": "Old Farmhouse, Southampton",
   "lat": 50.9148,
   "lon": -1.3925,
@@ -64,6 +72,7 @@
   "what": ""
  },
  {
+  "id": "meldrumhouse",
   "n": "Meldrum House",
   "lat": 57.3516,
   "lon": -2.3124,
@@ -72,6 +81,7 @@
   "what": "house in Aberdeenshire, Scotland"
  },
  {
+  "id": "punchbowllancashire",
   "n": "Punch Bowl, Lancashire",
   "lat": 53.836,
   "lon": -2.4969,
@@ -80,6 +90,7 @@
   "what": ""
  },
  {
+  "id": "menacuddle",
   "n": "Menacuddle",
   "lat": 50.3457,
   "lon": -4.796,
@@ -88,6 +99,7 @@
   "what": "historic location in St Austell, Cornwall"
  },
  {
+  "id": "lowerbell",
   "n": "Lower Bell",
   "lat": 51.3181,
   "lon": 0.5078,
@@ -96,6 +108,7 @@
   "what": "pub in Kent, England"
  },
  {
+  "id": "lochlevencastle",
   "n": "Lochleven Castle",
   "lat": 56.2008,
   "lon": -3.3918,
@@ -104,6 +117,7 @@
   "what": ""
  },
  {
+  "id": "lochnellcastle",
   "n": "Lochnell Castle",
   "lat": 56.4952,
   "lon": -5.4361,
@@ -112,6 +126,7 @@
   "what": ""
  },
  {
+  "id": "knockcastle",
   "n": "Knock Castle",
   "lat": 57.1102,
   "lon": -5.8472,
@@ -120,6 +135,7 @@
   "what": ""
  },
  {
+  "id": "macduffscastle",
   "n": "Macduff's Castle",
   "lat": 56.1627,
   "lon": -3.0579,
@@ -128,6 +144,7 @@
   "what": "castle in Fife, Scotland"
  },
  {
+  "id": "lennoxtower",
   "n": "Lennox Tower",
   "lat": 55.89,
   "lon": -3.3226,
@@ -136,6 +153,7 @@
   "what": "tower house in Edinburgh, Scotland"
  },
  {
+  "id": "northambridge",
   "n": "Northam Bridge",
   "lat": 50.915,
   "lon": -1.386,
@@ -144,6 +162,7 @@
   "what": "bridge in United Kingdom"
  },
  {
+  "id": "garletoncastle",
   "n": "Garleton Castle",
   "lat": 55.9809,
   "lon": -2.7874,
@@ -152,6 +171,7 @@
   "what": "scheduled monument in East Lothian, Scotland"
  },
  {
+  "id": "owainglyndwrhotel",
   "n": "Owain Glyndwr Hotel",
   "lat": 52.9806,
   "lon": -3.3731,
@@ -160,6 +180,7 @@
   "what": "hotel in Corwen, Denbighshire, Wales"
  },
  {
+  "id": "ardblaircastle",
   "n": "Ardblair Castle",
   "lat": 56.5852,
   "lon": -3.3634,
@@ -168,6 +189,7 @@
   "what": "castle in Perth and Kinross, Scotland"
  },
  {
+  "id": "brimscastle",
   "n": "Brims Castle",
   "lat": 58.6165,
   "lon": -3.6487,
@@ -176,6 +198,7 @@
   "what": "tower house in Highland, Scotland"
  },
  {
+  "id": "duckerson",
   "n": "Ducker & Son",
   "lat": 51.7536,
   "lon": -1.2564,
@@ -184,6 +207,7 @@
   "what": "shop in Oxford, Oxfordshire, England"
  },
  {
+  "id": "glasshayes",
   "n": "Glasshayes",
   "lat": 50.872,
   "lon": -1.5717,
@@ -192,6 +216,7 @@
   "what": "country house hotel in Lyndhurst, New Forest, England"
  },
  {
+  "id": "gulliverstavern",
   "n": "Gulliver's Tavern",
   "lat": 50.7689,
   "lon": -1.9026,
@@ -200,6 +225,7 @@
   "what": ""
  },
  {
+  "id": "craigcrookcastle",
   "n": "Craigcrook Castle",
   "lat": 55.955,
   "lon": -3.2657,
@@ -208,6 +234,7 @@
   "what": "castle in City of Edinburgh, Scotland"
  },
  {
+  "id": "dornochcastle",
   "n": "Dornoch Castle",
   "lat": 57.8798,
   "lon": -4.0299,
@@ -216,6 +243,7 @@
   "what": "castle in Highland, Scotland"
  },
  {
+  "id": "eastgatehotel",
   "n": "Eastgate Hotel",
   "lat": 51.7521,
   "lon": -1.2494,
@@ -224,6 +252,7 @@
   "what": "hotel in Oxford, Oxfordshire, England"
  },
  {
+  "id": "chirtonhall",
   "n": "Chirton Hall",
   "lat": 55.0076,
   "lon": -1.4613,
@@ -232,6 +261,7 @@
   "what": "country house in Chirton, Tyne and Wear"
  },
  {
+  "id": "clonbeithcastle",
   "n": "Clonbeith Castle",
   "lat": 55.675,
   "lon": -4.6439,
@@ -240,6 +270,7 @@
   "what": "country house ruins in North Ayrshire, Scotland"
  },
  {
+  "id": "elthampalace",
   "n": "Eltham Palace",
   "lat": 51.4471,
   "lon": 0.0484,
@@ -248,6 +279,7 @@
   "what": "historic house museum"
  },
  {
+  "id": "carbisdalecastle",
   "n": "Carbisdale Castle",
   "lat": 57.9256,
   "lon": -4.4086,
@@ -256,6 +288,7 @@
   "what": "castle in Highland, Scotland"
  },
  {
+  "id": "bursledon",
   "n": "Bursledon",
   "lat": 50.8847,
   "lon": -1.3117,
@@ -264,6 +297,7 @@
   "what": "village and civil parish in Hampshire"
  },
  {
+  "id": "abingdonbridge",
   "n": "Abingdon Bridge",
   "lat": 51.6684,
   "lon": -1.2791,
@@ -272,6 +306,7 @@
   "what": "bridge over the River Thames at the town of Abingdon-on-Thames, England"
  },
  {
+  "id": "ardrossancastle",
   "n": "Ardrossan Castle",
   "lat": 55.6419,
   "lon": -4.8101,
@@ -280,6 +315,7 @@
   "what": "castle in North Ayrshire, Scotland"
  },
  {
+  "id": "portlickcastle",
   "n": "Portlick Castle",
   "lat": 53.4952,
   "lon": -7.9121,
@@ -288,6 +324,7 @@
   "what": "medieval castle in Westmeath, Ireland"
  },
  {
+  "id": "kilgobbincastle",
   "n": "Kilgobbin Castle",
   "lat": 53.2597,
   "lon": -6.2131,

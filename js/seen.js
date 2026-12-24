@@ -60,6 +60,6 @@
     const o = parts(x.t); F.forEach((f) => { $(f[1]).value = o[f[0]] || ""; }); editing = x; say(""); form.scrollIntoView({ block: "start", behavior: "smooth" });
   });
   addEventListener("hi-synced", draw); addEventListener("pageshow", (e) => { if (e.persisted) draw(); });
-  try { by = Object.fromEntries((await Get("data/guide.json")).places.map((p) => [p.id, p])); } catch (e) { /* the names of places are extra */ }
+  try { by = Object.fromEntries((await Trips.world(await Get("data/guide.json"))).map((p) => [p.id, p])); } catch (e) { /* the names of places are extra */ }
   await draw(); if (location.hash === "#diary") (box.firstChild ? box : $("main")).scrollIntoView();
 })();

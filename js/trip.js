@@ -8,7 +8,7 @@
   let G, N = {};
   try { G = await Get("data/guide.json"); } catch (e) { return; }
   try { N = await Get("data/nights.json"); } catch (e) { /* the calendar notes are extra */ }
-  const by = Object.fromEntries(G.places.map((p) => [p.id, p])), S = T.s.map((x) => by[x]).filter(Boolean), gone = T.s.length - S.length;
+  const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), S = T.s.map((x) => by[x]).filter(Boolean), gone = T.s.length - S.length;
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html">Plan another</a></p></div>'; return; }
 
   const name = Trips.title(T, S), lead = S.find((p) => p.et && p.et.w >= p.et.h) || S.find((p) => p.im), etched = !!(lead && lead.et && lead.et.w >= lead.et.h), mi = Trips.total(S), last = S[S.length - 1];
@@ -40,13 +40,13 @@
   h += '<h2 class="tp-h">The stops</h2><ol class="tp-stops">';
   S.forEach((p, i) => {
     const nights = when ? (N[p.id] || []).filter((n) => n[0] === when.getUTCMonth() + 1 && (n[1] === when.getUTCDate() || n[2] === "All month")) : [];
-    h += '<li class="tp-stop"><div class="tp-no">' + (i + 1) + "</div>" + (p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="index.html#p-' + p.id + '"><img decoding="async" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "") +
-      '<div class="tp-text"><h3>' + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + '</p><p class="tag">' + esc(p.tag) + "</p>" +
+    h += '<li class="tp-stop"><div class="tp-no">' + (i + 1) + "</div>" + (p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="' + Trips.onMap(p) + '"><img decoding="async" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "") +
+      '<div class="tp-text"><h3>' + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + '</p><p class="tag">' + esc(p.tag) + "</p>" + (p.more ? '<p class="tp-say">' + esc(p.more) + "</p>" : "") +
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
       (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
       (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") +
-      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="index.html#p-' + p.id + '">Read the story</a></p></div></li>';
+      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '">' + (p.anc || p.short ? "See it on the map" : "Read the story") + '</a></p></div></li>';
     if (S[i + 1]) h += '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1])) + "</li>";
   });
   h += "</ol>";

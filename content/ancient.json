@@ -1,150 +1,1334 @@
 [
-{"n": "Adam's Grave", "lon": -1.84, "lat": 51.3694, "g": "tomb", "text": "A long barrow on a hill above the Vale of Pewsey. It's said to be the grave of a giant, and people have reported seeing his ghost. There were parts of several skeletons in the chamber when it was dug.", "src": "https://en.wikipedia.org/wiki/Adam%27s_Grave"},
-{"n": "Arthur's Stone, Dorstone", "lon": -2.9954, "lat": 52.0822, "g": "tomb", "text": "A tomb on the ridge above the Golden Valley, built between three and four thousand years before Christ. In one story King Arthur killed a giant here, and the giant fell across the stones and left the dents in them. In another it marks the place of one of Arthur's battles.", "src": "https://en.wikipedia.org/wiki/Arthur%27s_Stone,_Herefordshire"},
-{"n": "Badshot Lea Long Barrow", "lon": -0.7687, "lat": 51.2241, "g": "tomb", "text": "Surrey's only long barrow, near Farnham. Ploughing had nearly flattened it and a chalk pit had eaten into it before anybody realised what it was, and there were no bones left in it at all.", "src": "https://en.wikipedia.org/wiki/Badshot_Lea_Long_Barrow"},
-{"n": "Ballinran Court Tomb", "lon": -6.1757, "lat": 54.0737, "g": "tomb", "text": "A court tomb looking over Carlingford Lough. It was dug in 1976 because a road was going to be widened, and there was very little left in it but a few flakes of flint and some burnt bone.", "src": "https://en.wikipedia.org/wiki/Ballinran_Court_Tomb"},
-{"n": "Ballylumford Dolmen", "lon": -5.7739, "lat": 54.8417, "g": "tomb", "text": "A tomb in the front garden of a house on Islandmagee, four thousand years old or more. People there call it the Druid's Altar.", "src": "https://en.wikipedia.org/wiki/Ballylumford_Dolmen"},
-{"n": "Battlegore Burial Chamber", "lon": -3.3258, "lat": 51.1661, "g": "tomb", "text": "A few mounds and big stones on the edge of Williton in Somerset. The Devil and a giant had a quarrel, and this is where the stones came down. The name goes back to at least the 1300s, and people have always said that the Danes fought a battle here.", "src": "https://en.wikipedia.org/wiki/Battlegore_Burial_Chamber"},
-{"n": "Beltany stone circle", "lon": -7.5996, "lat": 54.8509, "g": "circle", "text": "Sixty-four stones round the top of a hill near Raphoe in Donegal. The name may come from Beltane, the fires on the first of May. A carved stone head was found near here that might have been used as a mask, or as a mould to make masks of gold.", "src": "https://en.wikipedia.org/wiki/Beltany_stone_circle"},
-{"n": "Boscawen-Un", "lon": -5.6193, "lat": 50.0898, "g": "circle", "text": "Nineteen stones in a ring in the bracken near St Buryan, and one of them is a lump of white quartz. The stone in the middle leans over so far that it looks as if it must fall. William Stukeley thought in 1749 that somebody had been digging under it for treasure.", "src": "https://en.wikipedia.org/wiki/Boscawen-Un"},
-{"n": "Breeny More Stone Circle", "lon": -9.3751, "lat": 51.7421, "g": "circle", "text": "A few big stones on a hill above Bantry Bay. The name means the great dwellings of the fairies.", "src": "https://en.wikipedia.org/wiki/Breeny_More_Stone_Circle"},
-{"n": "Broch of Clickimin", "lon": -1.1655, "lat": 60.1494, "g": "fort", "text": "A stone tower in the middle of Lerwick, on a spit of land that used to be an island. You walk out to it on the old causeway with the houses all round.", "src": "https://en.wikipedia.org/wiki/Broch_of_Clickimin"},
-{"n": "Broch of Cullingsburgh", "lon": -1.0632, "lat": 60.1619, "g": "fort", "text": "There's very little of this broch left, because the church below it was probably built out of the stones. A carved Pictish slab was dug up by the church in 1852 with writing on it in memory of a chieftain's daughter. The one there now is a copy.", "src": "https://en.wikipedia.org/wiki/Broch_of_Cullingsburgh"},
-{"n": "Broch of Mousa", "lon": -1.1821, "lat": 59.9953, "g": "fort", "text": "The tallest broch there is, on an island in Shetland that nobody lives on. In one of the sagas a couple who were running away together from Norway were shipwrecked, and sheltered in it. In another an earl laid siege to it, because his mother was inside. After dark in the summer, storm petrels come in from the sea to their nests in the walls.", "src": "https://en.wikipedia.org/wiki/Broch_of_Mousa"},
-{"n": "Brownshill Dolmen", "lon": -6.8811, "lat": 52.8375, "g": "tomb", "text": "A capstone near Carlow that weighs something like a hundred and fifty tons, and is said to be the heaviest in Europe. One end of it slopes down to the ground.", "src": "https://en.wikipedia.org/wiki/Brownshill_dolmen"},
-{"n": "Carntierna", "lon": -8.2829, "lat": 52.115, "g": "fort", "text": "A hill above Fermoy with a ringfort and a huge cairn on it. A king of Munster called Tigernach is supposed to be buried under the cairn.", "src": "https://en.wikipedia.org/wiki/Carntierna"},
-{"n": "Carreg Samson", "lon": -5.133, "lat": 51.9583, "g": "tomb", "text": "A great flat stone held up on three others, in a field near the sea at Abercastle in Pembrokeshire. St Samson lifted it into place with his little finger. It was used for sheltering sheep later on.", "src": "https://en.wikipedia.org/wiki/Carreg_Samson"},
-{"n": "Carricknagat tombs", "lon": -8.0045, "lat": 54.3348, "g": "tomb", "text": "A group of tombs outside Ballysadare in County Sligo. The name means the stone of the cats, or of the pine martens. One of the tombs is called the Giant's Grave.", "src": "https://en.wikipedia.org/wiki/Carricknagat_Megalithic_Tombs"},
-{"n": "Carrigaphooca Stone Circle", "lon": -9.025, "lat": 51.9096, "g": "circle", "text": "A small ring of stones near Macroom in County Cork. The name means the stone of the púca, which is a kind of ghost or fairy.", "src": "https://en.wikipedia.org/wiki/Carrigaphooca_Stone_Circle"},
-{"n": "Carwynnen Quoit", "lon": -5.2933, "lat": 50.1882, "g": "tomb", "text": "Three legs and a capstone near Camborne, and a good many names: the Giant's Quoit, the Giant's Frying Pan. It fell down in 1966, and the people who live round here put it up again in 2014.", "src": "https://en.wikipedia.org/wiki/Carwynnen_Quoit"},
-{"n": "Castletimon Ogham Stone", "lon": -6.0702, "lat": 52.9043, "g": "stone", "text": "A stone beside a lane near Brittas Bay with ogham writing along its edge. A giant picked it up and threw it down the hill, and the scratches are from his fingernails. A man took it home once to use as a hearthstone, and the fairies were so angry that they made his knives and forks dance.", "src": "https://en.wikipedia.org/wiki/Castletimon_Ogham_Stone"},
-{"n": "Cat Stane", "lon": -3.3645, "lat": 55.9548, "g": "stone", "text": "A boulder in the grounds of Edinburgh Airport with Latin cut in it, from the fifth or sixth century. It's the gravestone of somebody called Vetta, and there were stone-lined graves all round it. In 1977 the airport tried to have it moved, and lost.", "src": "https://en.wikipedia.org/wiki/Cat_Stane"},
-{"n": "Chûn Quoit", "lon": -5.6377, "lat": 50.1486, "g": "tomb", "text": "A mushroom of stone on the open moor above Pendeen, with its roof still on. A giant called Denbras the Hurler lived in the castle on the hill behind it. He was killed in a wrestling match by a young man named Tom, who kept the castle on condition that he buried the giant sitting in his favourite place, looking out to sea.", "src": "https://en.wikipedia.org/wiki/Ch%C3%BBn_Quoit"},
-{"n": "Clach an Trushal", "lon": -6.4929, "lat": 58.3934, "g": "stone", "text": "The tallest standing stone in Scotland, nearly twenty feet of it, between the houses at Ballantrushal on Lewis. They say that it marks the last battle between the Macaulays and the Morrisons. It had been standing there for thousands of years before either family.", "src": "https://en.wikipedia.org/wiki/Clach_an_Trushal"},
-{"n": "Cohaw Tomb", "lon": -7.028, "lat": 54.0539, "g": "tomb", "text": "Two tombs built end to end near Cootehill. It's called the Giant's Grave, but the bones that they found in it were a child's.", "src": "https://en.wikipedia.org/wiki/Cohaw"},
-{"n": "Corracloona Court Tomb", "lon": -8.0046, "lat": 54.3348, "g": "tomb", "text": "A tomb in the north of Leitrim that people call Prince Connell's Grave. The most likely man is Conall Gulban, who founded a great northern family in the fifth century, although the tomb was already about two thousand years old by then. There's a hole at the bottom of the slab inside it, big enough for a dog. It may be damage, or it may be where people spoke to the dead.", "src": "https://en.wikipedia.org/wiki/Corracloona_Court_Tomb"},
-{"n": "Creech Hill", "lon": -2.4785, "lat": 51.1282, "g": "fort", "text": "A hillfort above Bruton with something on it that they call the Bullbeggar. In the 1880s two bodies were dug up by men quarrying the hill, and after that people saw a black shape up here and heard footsteps with nobody making them. A man who was attacked crossing it at night had to hold it off from midnight until morning with an ash stick.", "src": "https://en.wikipedia.org/wiki/Creech_Hill"},
-{"n": "Crosskirk Broch", "lon": -3.6799, "lat": 58.6082, "g": "fort", "text": "There isn't anything left to see on this headland in Caithness. The sea was taking the cliff, so the broch was dug and then demolished in 1972. In the middle of one of the buildings they found a man who had been buried sitting up.", "src": "https://en.wikipedia.org/wiki/Crosskirk_Broch"},
-{"n": "Denbury Hill", "lon": -3.65, "lat": 50.5, "g": "fort", "text": "A hillfort on a hill in south Devon with trees on the top of it. There's gold under it. The rhyme says that whoever digs between Denbury and the next fort is sure to find a golden crown, enough of it for England to plough with golden shares.", "src": "https://en.wikipedia.org/wiki/Denbury_Hill"},
-{"n": "Devil's Arrows", "lon": -1.4035, "lat": 54.093, "g": "stone", "text": "A line of enormous stones beside the A1 at Boroughbridge, the tallest of them more than twenty feet high and all of them grooved by the rain. The Devil threw them at the next town, Aldborough, and missed. One was pulled down centuries ago by people who thought that there was treasure under it.", "src": "https://en.wikipedia.org/wiki/Devil%27s_Arrows"},
-{"n": "Devil's Quoits", "lon": -1.4059, "lat": 51.7399, "g": "circle", "text": "The Devil sat on top of Wytham Hill and played quoits with a beggar for his soul, and he won it by throwing these enormous stones across to Stanton Harcourt. The henge is four or five thousand years old. A wartime airfield and a gravel pit did a great deal of damage to it, and the ring has since been put up again.", "src": "https://en.wikipedia.org/wiki/Devil%27s_Quoits"},
-{"n": "Doll Tor", "lon": -1.645, "lat": 53.1625, "g": "circle", "text": "Six small stones in a ring beside Stanton Moor. The burnt bones of several grown-ups and children were buried here, some of them in urns with beads. Offerings are still tied to the trees round about. Somebody pulled the stones around in 1993, and again in 2020.", "src": "https://en.wikipedia.org/wiki/Doll_Tor"},
-{"n": "Dolmen of the Four Maols", "lon": -9.1657, "lat": 54.107, "g": "tomb", "text": "A capstone on three legs on a hill above Ballina. In the story four brothers called Maol murdered a bishop who had been their own teacher. They were put to death across the river at Ardnaree, and buried up here.", "src": "https://en.wikipedia.org/wiki/Dolmen_of_the_Four_Maols"},
-{"n": "Drombeg stone circle", "lon": -9.087, "lat": 51.5646, "g": "circle", "text": "Thirteen stones on a hillside above the sea in west Cork, where there used to be seventeen. On the shortest day the sun goes down in line with the flat one. A pot was buried upside down in the middle with the burnt bones of a teenager in it, wrapped in thick cloth.", "src": "https://en.wikipedia.org/wiki/Drombeg_stone_circle"},
-{"n": "Duntryleague", "lon": -8.3224, "lat": 52.4065, "g": "tomb", "text": "A tomb on the top of a hill in County Limerick. It's called Diarmuid and Gráinne's Bed, after the two who ran away from Finn McCool and slept somewhere different every night. Other people say that it's the grave of Oilill Olum, a king of Munster.", "src": "https://en.wikipedia.org/wiki/Duntryleague_passage_tomb"},
-{"n": "Dwarfie Stane", "lon": -3.3128, "lat": 58.8847, "g": "tomb", "text": "A block of sandstone as big as a bus, lying by itself in an empty valley on Hoy, with a door cut in it and a room inside. A dwarf called Trollid lived in it, or else giants made it. William Mounsey camped here in 1850, and he carved a line in Persian on the outside: he had sat for two nights and learned patience.", "src": "https://en.wikipedia.org/wiki/Dwarfie_Stane"},
-{"n": "Dún Ailinne", "lon": -6.775, "lat": 53.115, "g": "fort", "text": "A great round bank on a hilltop in County Kildare. This is where the kings of Leinster were made. It's on private land and you can't go in, but there's a good view of it from the old churchyard at Old Kilcullen.", "src": "https://en.wikipedia.org/wiki/D%C3%BAn_Ailinne"},
-{"n": "Edin's Hall Broch", "lon": -2.3656, "lat": 55.8356, "g": "fort", "text": "One of the very few brochs in the south of Scotland, on a hillside above the Whiteadder near Duns. It has the name of a giant with three heads, the Red Ettin, who comes into old tales and ballads. Some lumps of copper that were found here may have been what made the people in it rich.", "src": "https://en.wikipedia.org/wiki/Edin%27s_Hall_Broch"},
-{"n": "Fairy Toot", "lon": -2.6899, "lat": 51.3533, "g": "tomb", "text": "A long mound in the Somerset hills with trees growing out of the top. Two clergymen dug into it between 1787 and 1835 and more or less destroyed it, and they found two rows of stone cells inside. One of the skulls is in the museum in Bristol.", "src": "https://en.wikipedia.org/wiki/Fairy_Toot"},
-{"n": "Finn McCool's Fingers", "lon": -7.2914, "lat": 54.0176, "g": "stone", "text": "Five stones in a row on a hillside in County Cavan. Finn McCool lost his hand in a battle, and these are the fingers.", "src": "https://en.wikipedia.org/wiki/Finn_McCools_Fingers"},
-{"n": "Five Wells", "lon": -1.816, "lat": 53.2362, "g": "tomb", "text": "A ruined tomb on Taddington Moor in Derbyshire. Thomas Bateman found at least twelve skeletons in it when he dug here in the 1840s, and other people found more after him.", "src": "https://en.wikipedia.org/wiki/Five_Wells"},
-{"n": "Forteviot Bronze Age tomb", "lon": -3.5303, "lat": 56.3404, "g": "tomb", "text": "In 2009 a crane lifted a four-ton slab in a field near Perth. There was very little left of the person under it. But they could still see the bed of white pebbles and birch bark, a leather bag, and a dagger with a gold band round its hilt, and somebody had put flowers in.", "src": "https://en.wikipedia.org/wiki/Forteviot_Bronze_Age_tomb"},
-{"n": "Gaulstown Portal Tomb", "lon": -7.2108, "lat": 52.2058, "g": "tomb", "text": "A tomb outside Waterford, at the foot of the Hill of the Hag. It's more than five thousand years old, and the capstone is still up on its stones.", "src": "https://en.wikipedia.org/wiki/Gaulstown_Portal_Tomb"},
-{"n": "Giant's Grave, Black Combe", "lon": -3.3263, "lat": 54.2183, "g": "stone", "text": "Two standing stones in a field by the level crossing at the foot of Black Combe in Cumbria. The smaller one has three carved rings on it and the taller one has just one.", "src": "https://en.wikipedia.org/wiki/Giant%27s_Grave,_Cumbria"},
-{"n": "Glencullen Standing Stone", "lon": -6.2174, "lat": 53.2198, "g": "stone", "text": "A lump of quartz as white as a tooth, standing in a field at Glencullen above Dublin. It's supposed that the Vikings used it to play a game of rings. Some people call it Queen Mab.", "src": "https://en.wikipedia.org/wiki/Glencullen_Standing_Stone"},
-{"n": "Goward Dolmen", "lon": -6.0913, "lat": 54.2146, "g": "tomb", "text": "A granite boulder that has slid off its legs, in a farmer's field between Hilltown and Castlewellan. People call it Pat Kearney's Big Stone.", "src": "https://en.wikipedia.org/wiki/Goward_Dolmen"},
-{"n": "Granny Kempock Stone", "lon": -4.8198, "lat": 55.9614, "g": "stone", "text": "A grey stone on the cliff behind the shops in Gourock, which looks rather like an old woman. Sailors walked round it seven times before a long voyage, and so did couples who were getting married. In 1662 Marie Lamont and other women from the town were burned, after it was said that they had danced round it on the sabbath to sink the ships going past.", "src": "https://en.wikipedia.org/wiki/Granny_Kempock_Stone"},
-{"n": "Grey Wethers", "lon": -3.9258, "lat": 50.6317, "g": "circle", "text": "Two circles side by side on the bare moor north of Postbridge. A farmer who was new to Dartmoor was rude about the sheep at Tavistock market. Some men in the Warren House Inn bought him cider and offered him a much better flock, and he looked at them through the mist and bought them. When he came back in the morning he found that he'd paid for two rings of stones.", "src": "https://en.wikipedia.org/wiki/Grey_Wethers"},
-{"n": "Halliggye Fogou", "lon": -5.1973, "lat": 50.0714, "g": "tomb", "text": "A long stone tunnel under a field on the Lizard, leading to three chambers, dug in the Iron Age. Nobody knows what fogous were for. Treasure hunters broke into this one in Victorian times. Bring a torch.", "src": "https://en.wikipedia.org/wiki/Halliggye_Fogou"},
-{"n": "Hawk Stone", "lon": -1.5083, "lat": 51.9094, "g": "stone", "text": "A standing stone in a field in the Cotswolds, on what's now Jeremy Clarkson's farm. There's a cleft in the top of it. People said that it was worn by the chains when witches were tied to the stone and burned.", "src": "https://en.wikipedia.org/wiki/Hawk_Stone"},
-{"n": "Hell Stone", "lon": -2.5593, "lat": 50.6786, "g": "tomb", "text": "A tomb on the hill above Portesham in Dorset. It was a ruin when eight men put it up again in 1866, and they got it wrong, and arranged the stones like the slices of a cake.", "src": "https://en.wikipedia.org/wiki/Hell_Stone"},
-{"n": "Hetty Pegler's Tump", "lon": -2.306, "lat": 51.6986, "g": "tomb", "text": "Hetty Pegler's Tump, in a field above Uley in Gloucestershire. You crawl in under a great stone lintel, and there's a passage with chambers opening off it in the dark. They found fifteen skeletons when they dug it in 1821. Hetty Pegler was only the woman whose family owned the field. Bring a torch.", "src": "https://en.wikipedia.org/wiki/Uley_Long_Barrow"},
-{"n": "Julliberrie's Grave", "lon": 0.9749, "lat": 51.2405, "g": "tomb", "text": "A long barrow above the River Stour at Chilham. People in the village said that a giant was buried in it. Or it was a hundred men and a hundred horses, killed in a battle and too many for the churchyard. When it was dug the graves they found were Roman, more than three thousand years younger than the mound.", "src": "https://en.wikipedia.org/wiki/Julliberrie%27s_Grave"},
-{"n": "Labbacallee wedge tomb", "lon": -8.3345, "lat": 52.1742, "g": "tomb", "text": "The biggest wedge tomb in Ireland, and its name means the hag's bed. In one telling her husband, the druid Mogh Ruith, fell in love with her sister. She chased him to the river and threw a boulder that knocked him down and pinned him under the water. When the tomb was opened they found the skeleton of a woman in one chamber and her skull in the other.", "src": "https://en.wikipedia.org/wiki/Labbacallee_wedge_tomb"},
-{"n": "Leechwell", "lon": -3.6905, "lat": 50.4292, "g": "well", "text": "Three springs in a narrow lane in Totnes, called Toad, Long Crippler and Snake. A long crippler is a slow-worm. People came here with skin troubles and sore eyes, and the town says that the lepers walked up the lane between its high walls to wash, though nobody seems to have said so before the 1800s.", "src": "https://en.wikipedia.org/wiki/Leechwell"},
-{"n": "Legananny Dolmen", "lon": -6.02, "lat": 54.323, "g": "tomb", "text": "A long capstone held up on three thin legs, on the side of Slieve Croob, five thousand years old. Some urns were found underneath it.", "src": "https://en.wikipedia.org/wiki/Legananny_Dolmen"},
-{"n": "Lesquite Quoit", "lon": -4.7179, "lat": 50.4329, "g": "tomb", "text": "A capstone leaning against a single upright near Lanivet, which is what's left of a tomb. The Devil was playing quoits up on Helman Tor, and this is where one of them came down.", "src": "https://en.wikipedia.org/wiki/Lesquite_Quoit"},
-{"n": "Listoghil", "lon": -8.5185, "lat": 54.2489, "g": "tomb", "text": "The cairn in the middle of the great cemetery at Carrowmore, with smaller tombs in a ring round it, most of them facing it. It's about five and a half thousand years old. At the end of October the rising sun lights up the chamber.", "src": "https://en.wikipedia.org/wiki/Listoghil"},
-{"n": "Lochmaben Stone", "lon": -3.076, "lat": 54.9837, "g": "stone", "text": "A great boulder standing on its own in a field above the Solway shore near Gretna. There may once have been a ring of nine. For centuries it was the place where people from either side of the border met to settle their quarrels, and it's sometimes said that Merlin held his ceremonies here.", "src": "https://en.wikipedia.org/wiki/Lochmaben_Stone"},
-{"n": "Longstone of Minchinhampton", "lon": -2.17, "lat": 51.6979, "g": "stone", "text": "A stone on the edge of Minchinhampton Common with holes worn right through it. Mothers passed their babies through the biggest one to cure them of measles and whooping cough. Children used to tell each other that it ran round the field when it heard the clock strike midnight.", "src": "https://en.wikipedia.org/wiki/Longstone_of_Minchinhampton"},
-{"n": "Lugbury Long Barrow", "lon": -2.2453, "lat": 51.5057, "g": "tomb", "text": "A long barrow in a field near Castle Combe with three great stones at one end. A young man was found under it, curled up on his side, and there were twenty-six more people in the chambers, grown-ups and children.", "src": "https://en.wikipedia.org/wiki/Lugbury_Long_Barrow"},
-{"n": "Maen Llia", "lon": -3.5636, "lat": 51.8608, "g": "stone", "text": "A great flat diamond of stone on the moor beside the mountain road in the Brecon Beacons, twice as high as a man. On some nights it goes down to the river for a drink.", "src": "https://en.wikipedia.org/wiki/Maen_Llia"},
-{"n": "Magheraghanrush Court Tomb", "lon": -8.3811, "lat": 54.2793, "g": "tomb", "text": "A long tomb in the forest east of Sligo, with a court in the middle and chambers at both ends. People have called it the Giant's Grave and the Druid's Altar, and said that Eoghan Bél was buried here, a King of Connacht who died in 542. From above it's the shape of a man.", "src": "https://en.wikipedia.org/wiki/Magheraghanrush_Court_Tomb"},
-{"n": "Mayburgh Henge", "lon": -2.7466, "lat": 54.6487, "g": "circle", "text": "A bank of cobbles as high as a house, in a great ring beside the M6 at Penrith, with one tall stone left in the middle. All the cobbles were carried up from the river. King Arthur's Round Table, which is another henge, is only a few minutes' walk away.", "src": "https://en.wikipedia.org/wiki/Mayburgh_Henge"},
-{"n": "Monk's Well, Wavertree", "lon": -2.9147, "lat": 53.3997, "g": "well", "text": "A sandstone well in Wavertree in Liverpool, with a cross on top. The Latin cut into it is dated 1414. It says that if you give nothing here, the Devil is laughing at you from below.", "src": "https://en.wikipedia.org/wiki/Monk%27s_Well"},
-{"n": "Mount Venus", "lon": -6.3105, "lat": 53.2613, "g": "stone", "text": "A huge capstone among the bushes near a road outside Dublin, about forty-four tons of it, partly fallen off the stones that held it up.", "src": "https://en.wikipedia.org/wiki/Mount_Venus"},
-{"n": "Moylisha Wedge Tomb", "lon": -6.6222, "lat": 52.7513, "g": "tomb", "text": "A wedge tomb on the side of a hill near Shillelagh. People living near by call it the bed of the fairies. The old Irish name could also mean the bed of the arrow, and a mould for making spearheads was found when it was dug.", "src": "https://en.wikipedia.org/wiki/Moylisha_Wedge_Tomb"},
-{"n": "Moytirra East Court Tomb", "lon": -8.2838, "lat": 54.0758, "g": "tomb", "text": "A court tomb above Lough Arrow that people called the Giant's Grave. He was killed in the Battle of Moytura, when the gods of Ireland fought the Fomorians on this ground.", "src": "https://en.wikipedia.org/wiki/Moytirra_East_Court_Tomb"},
-{"n": "Mên Scryfa", "lon": -5.6041, "lat": 50.1618, "g": "stone", "text": "A stone standing in the middle of a field not far from Mên-an-Tol, with a name cut in it: Rialobranus, son of Cunovalus. The story is that he was killed in a battle here and buried beside the stone, and that it's exactly as tall as he was. People looking for his treasure dug it up in 1849.", "src": "https://en.wikipedia.org/wiki/M%C3%AAn_Scryfa"},
-{"n": "Nine Maidens", "lon": -4.9093, "lat": 50.4716, "g": "stone", "text": "A row of stones on the open ground north of St Columb Major. They were nine sisters who danced on a Sunday. A bigger stone further off, called the Fiddler, was the man who played for them.", "src": "https://en.wikipedia.org/wiki/Nine_Maidens_stone_row"},
-{"n": "Nine Stones Close", "lon": -1.6644, "lat": 53.1605, "g": "circle", "text": "Four tall stones on Harthill Moor in Derbyshire, which are all that's left of a bigger ring. They're also called the Grey Ladies. The antiquarian Hayman Rooke wrote about them in 1782 and took them for a temple of the druids.", "src": "https://en.wikipedia.org/wiki/Nine_Stones_Close"},
-{"n": "Our Lady's Well", "lon": -2.2708, "lat": 51.8542, "g": "well", "text": "A little stone well house in a field at Hempsted, outside Gloucester, looking down on the Severn. On the back of it there's a worn carving of St Anne with her daughter Mary and an angel. Pilgrims came here to be cured.", "src": "https://en.wikipedia.org/wiki/Our_Lady%27s_Well,_Hempsted"},
-{"n": "Ousdale Broch", "lon": -3.5793, "lat": 58.1484, "g": "fort", "text": "A broch on a terrace above a burn, just off the A9 in Caithness, mended by local people so that you can walk in under the original roof of the passage. A skeleton was found by the door to the stairs, buried face down.", "src": "https://en.wikipedia.org/wiki/Ousdale_Broch"},
-{"n": "Parc le Breos Chambered Tomb", "lon": -4.1127, "lat": 51.5885, "g": "tomb", "text": "A long stone tomb in a quiet green valley on Gower, with a passage that you can walk into. It was opened in 1869 by men looking for road stone. The bones of at least forty people were inside, and they'd been put there over many generations.", "src": "https://en.wikipedia.org/wiki/Parc_Cwm_long_cairn"},
-{"n": "Porlock Stone Circle", "lon": -3.6538, "lat": 51.1894, "g": "circle", "text": "A ring of small stones in the heather above Porlock. Nobody noticed it until the 1920s, and stones have been moved and added since then, so what you see now is partly old and partly new.", "src": "https://en.wikipedia.org/wiki/Porlock_Stone_Circle"},
-{"n": "Poulnabrone dolmen", "lon": -9.14, "lat": 53.0487, "g": "tomb", "text": "The best-known tomb in Ireland, standing by itself on the bare limestone of the Burren. When it was dug in the 1980s there were thirty-three people in it, and hardly any had lived past thirty. One of the men had the tip of a stone weapon still in his hip.", "src": "https://en.wikipedia.org/wiki/Poulnabrone_dolmen"},
-{"n": "Proleek Dolmen", "lon": -6.3479, "lat": 54.0372, "g": "tomb", "text": "An enormous capstone balanced on three stones, just outside Dundalk. A Scottish giant carried it here, and he's buried in the other tomb close by. If you can throw three pebbles so that they stay up on top, you'll be granted a wish, or be married within the year.", "src": "https://en.wikipedia.org/wiki/Proleek_Dolmen"},
-{"n": "Rempstone Stone Circle", "lon": -2.009, "lat": 50.6384, "g": "circle", "text": "A stone circle hidden in a wood near Corfe Castle, with only part of its ring left. The Devil is supposed to have been aiming at the castle when he threw them, and they fell short.", "src": "https://en.wikipedia.org/wiki/Rempstone_Stone_Circle"},
-{"n": "Rudston Monolith", "lon": -0.3226, "lat": 54.0939, "g": "stone", "text": "The tallest standing stone in Britain is in a churchyard, in the village of Rudston. It's nearly twenty-six feet high, and the church was built next to it. William Stukeley dug here and found a lot of skulls, and he thought that they might have been sacrifices.", "src": "https://en.wikipedia.org/wiki/Rudston_Monolith"},
-{"n": "Scorhill", "lon": -3.9054, "lat": 50.6706, "g": "circle", "text": "One of the finest circles on Dartmoor, out on the common beyond Gidleigh. In the story, women who had been unfaithful had to wash in a pool, run round the ring three times, climb through the hole in a rock called the Tolmen, and then come and pray in front of the stones. It's also said that horses won't walk through the middle.", "src": "https://en.wikipedia.org/wiki/Scorhill"},
-{"n": "Slievenaglasha Wedge Tomb", "lon": -9.0517, "lat": 53.0173, "g": "tomb", "text": "A wedge tomb high on the limestone in County Clare, where a smith kept a magical sea-green cow that he had stolen from Spain. She gave so much milk that it ran down the mountain in rivers. A hag milked her into a sieve, and the cow either died of grief or went away for ever.", "src": "https://en.wikipedia.org/wiki/Slievenaglasha_Wedge_Tomb"},
-{"n": "Sperris Quoit", "lon": -5.5445, "lat": 50.1902, "g": "tomb", "text": "A ruined tomb on the moor near Zennor, the furthest north of all the Cornish quoits. Sperris is a Cornish word for a spirit or a hobgoblin.", "src": "https://en.wikipedia.org/wiki/Sperris_Quoit"},
-{"n": "St Gwenfaen's Well", "lon": -4.61, "lat": 53.247, "g": "well", "text": "A holy well on the cliffs of Holy Island in Anglesey, with stone steps and seats cut round it. People came here for troubles of the mind and dropped two white quartz pebbles into the water. St Gwenfaen herself is said to have been chased by druids, and climbed a stack of rock in the sea, and been carried off it by angels when the tide came in.", "src": "https://en.wikipedia.org/wiki/St_Gwenfaen%27s_Well"},
-{"n": "St Lythans Chambered Tomb", "lon": -3.2951, "lat": 51.4426, "g": "tomb", "text": "One huge capstone resting on three others, in a field near Dyffryn Gardens, six thousand years old. On Midsummer's Eve the capstone is said to spin round three times, and then all the stones go down to the river to bathe. An older Welsh name for it means the kennel of the greyhound bitch.", "src": "https://en.wikipedia.org/wiki/St_Lythans_burial_chamber"},
-{"n": "St. Blaise's Well", "lon": 0.022, "lat": 51.403, "g": "well", "text": "A spring in the grounds of the old Bishop's Palace in Bromley, with iron in the water. People came here to be healed, and pilgrims who prayed at the chapel were let off forty days of their penance. It was buried and forgotten after the Reformation, and in 1754 the bishop's chaplain noticed a rusty yellow trickle and found it again.", "src": "https://en.wikipedia.org/wiki/St._Blaise%27s_Well"},
-{"n": "St. Cuan's Well", "lon": -8.3161, "lat": 53.4153, "g": "well", "text": "A holy well in the east of County Galway, with St Cuan's church in ruins next to it. People came here to be cured. It was said that you could never get the water to boil.", "src": "https://en.wikipedia.org/wiki/St._Cuan%27s_Well"},
-{"n": "St. Patrick's Well, Clonmel", "lon": -7.7523, "lat": 52.3576, "g": "well", "text": "A lake in a green hollow near Clonmel, fed by a spring, with a ruined church beside it and a rough stone cross standing out in the water. St Patrick is said to have come here, and it's still a place where people come to pray.", "src": "https://en.wikipedia.org/wiki/St._Patrick%27s_Well,_Clonmel"},
-{"n": "Strichen Stone Circle", "lon": -2.1074, "lat": 57.5804, "g": "circle", "text": "A circle on a hill near Strichen, with a great stone lying on its side between two others. Boswell brought Dr Johnson to see it in 1773, because he wanted to look at a druid's temple. It has been knocked down twice since then, and put back.", "src": "https://en.wikipedia.org/wiki/Strichen_stone_circle"},
-{"n": "Swinside", "lon": -3.2738, "lat": 54.2825, "g": "circle", "text": "Fifty-five stones on a shelf under Black Combe, standing nearly shoulder to shoulder. People were building a church here, and every night the Devil pulled down what they had put up in the day, until all that was left was this ring. That's why it is also called Sunkenkirk.", "src": "https://en.wikipedia.org/wiki/Swinside"},
-{"n": "The Calf House", "lon": -7.8852, "lat": 54.2649, "g": "tomb", "text": "A tomb in the Burren Forest in County Cavan. People called it the Druid's Altar, and also the Calf House. Another tomb, the Giant's Leap, is close by.", "src": "https://en.wikipedia.org/wiki/Calf_House"},
-{"n": "The Devil's Den", "lon": -1.7826, "lat": 51.4257, "g": "tomb", "text": "A great slab on two stones, standing in a dry valley near Marlborough. People said that if you poured water into the hollows on top of it, a demon would come in the night and drink it.", "src": "https://en.wikipedia.org/wiki/The_Devil%27s_Den"},
-{"n": "The Longstone, Mottistone", "lon": -1.4255, "lat": 50.6563, "g": "tomb", "text": "A tall pillar of stone at the edge of a wood above Mottistone on the Isle of Wight, with a smaller one lying at its foot. People have said that the small one was for sacrifices, but it was only moved there in the 1850s, when a landowner turned it over to look underneath. Pagans still meet here.", "src": "https://en.wikipedia.org/wiki/The_Longstone,_Mottistone"},
-{"n": "The Merry Maidens", "lon": -5.5888, "lat": 50.0651, "g": "circle", "text": "Nineteen stones in a perfect ring in a field near St Buryan. They were nineteen girls who went dancing on a Sunday, and they were turned to stone for it. Two tall stones in the fields to the north-east are the pipers who had been playing for them.", "src": "https://en.wikipedia.org/wiki/The_Merry_Maidens"},
-{"n": "The Nine Stones", "lon": -2.5526, "lat": 50.7122, "g": "circle", "text": "Nine stones in a ring under the trees, right beside the main road at Winterbourne Abbas. People have called them the Devil's Nine Stones, and the Nine Ladies, and in one telling they are children who were turned to stone. Another name for them is Lady Williams and her Dog. Druids still hold ceremonies here.", "src": "https://en.wikipedia.org/wiki/Nine_Stones,_Winterbourne_Abbas"},
-{"n": "The Piper's Stones", "lon": -6.6128, "lat": 53.0719, "g": "circle", "text": "Sixteen granite boulders on a rise in County Wicklow. They were people who were caught dancing here on a Sunday, and the big stone standing by itself outside the ring was the piper. There's an old hawthorn growing at the edge, and it belongs to the fairies.", "src": "https://en.wikipedia.org/wiki/Piper%27s_Stones"},
-{"n": "The Pipers, Bodmin Moor", "lon": -4.4599, "lat": 50.5155, "g": "stone", "text": "Two stones on Bodmin Moor, a little way off from the three rings of the Hurlers. The Hurlers were men who were playing on a Sunday, and these two were the pipers who were playing for them.", "src": "https://en.wikipedia.org/wiki/The_Pipers"},
-{"n": "The Pipers, St Buryan", "lon": -5.5855, "lat": 50.0678, "g": "stone", "text": "Two very tall stones in separate fields near the Merry Maidens. They were the pipers who played for the girls to dance on a Sunday. When they heard the clock in St Buryan strike midnight they ran for it, and this is how far they got.", "src": "https://en.wikipedia.org/wiki/The_Pipers,_St_Buryan"},
-{"n": "The Poind and his Man", "lon": -1.8983, "lat": 55.1334, "g": "stone", "text": "The Poind and his Man are a burial mound and a tall stone in Northumberland. There used to be two stones. The other one is in the gardens at Wallington, a few miles away.", "src": "https://en.wikipedia.org/wiki/The_Poind_and_his_Man"},
-{"n": "The Twelve Apostles, Dumfries", "lon": -3.6517, "lat": 55.0979, "g": "circle", "text": "The biggest stone circle in Scotland, in a field near Dumfries. The stones were said to be the twelve apostles, and there are only eleven now. The one that was taken away was Judas.", "src": "https://en.wikipedia.org/wiki/Twelve_Apostles_Stone_Circle"},
-{"n": "The Twelve Apostles, Ilkley Moor", "lon": -1.8095, "lat": 53.9016, "g": "circle", "text": "Twelve stones up on the moor between Ilkley and Burley. There were as many as twenty once, and every one of them had fallen by the middle of the last century. Some people tried to put them up again without asking in 1971, and they soon fell over.", "src": "https://en.wikipedia.org/wiki/Twelve_Apostles,_West_Yorkshire"},
-{"n": "The White Lady", "lon": -7.0461, "lat": 52.1377, "g": "stone", "text": "A standing stone in a field above the sea near Dunmore East, shaped like a figure. It may have been painted white once. It could be very old, or it could have been put up to guide the fishing boats home.", "src": "https://en.wikipedia.org/wiki/The_White_Lady_(Ireland)"},
-{"n": "Tomb of the Eagles", "lon": -2.922, "lat": 58.74, "g": "tomb", "text": "A farmer called Ronald Simison found this tomb on the cliffs of South Ronaldsay in 1958. There were sixteen thousand human bones in it, from more than three hundred people, and among the bones were the claws of sea eagles. You used to go in lying on a trolley and pull yourself along by a rope.", "src": "https://en.wikipedia.org/wiki/Tomb_of_the_Eagles"},
-{"n": "Torhouse Stone Circle", "lon": -4.5226, "lat": 54.8775, "g": "circle", "text": "Nineteen boulders in a field near Wigtown, with three more in a line in the middle. They were said to be the tomb of Galdus, a king who fought the Romans.", "src": "https://en.wikipedia.org/wiki/Torhouse"},
-{"n": "Torwood Broch", "lon": -3.8744, "lat": 56.0435, "g": "fort", "text": "A broch in thick woodland above Torwood near Falkirk, where the trees come right up to the walls. A colonel called Joseph Dundas dug it out in 1864. You go down a passage through a wall twenty feet thick into a round stone room open to the sky, and there are steps that go up inside the wall and stop.", "src": "https://en.wikipedia.org/wiki/Tappoch_Broch"},
-{"n": "Trencrom Hill", "lon": -5.4776, "lat": 50.1738, "g": "fort", "text": "A giant called Trecobben lived on this hill above the Hayle estuary. He was throwing a hammer across to the giant of St Michael's Mount when he hit the other giant's wife and killed her. You can still walk round the walls of the fort on the top, and the well on its western side is called the Giant's Well.", "src": "https://en.wikipedia.org/wiki/Trencrom_Hill"},
-{"n": "Unstan Chambered Cairn", "lon": -3.2494, "lat": 58.9866, "g": "tomb", "text": "A grassy mound by the loch at Stenness that you go into on your hands and knees. Two people had been put in the side chamber sitting up, and there were others all along the tomb with a great many broken pots.", "src": "https://en.wikipedia.org/wiki/Unstan_Chambered_Cairn"},
-{"n": "Uragh Stone Circle", "lon": -9.6938, "lat": 51.8117, "g": "circle", "text": "Four low stones and one ten feet high, in a tiny ring between two lakes in Kerry. Somebody has dug a hole in the middle looking for treasure.", "src": "https://en.wikipedia.org/wiki/Uragh_Stone_Circle"},
-{"n": "Waulud's Bank", "lon": -0.4582, "lat": 51.9099, "g": "circle", "text": "A curved bank beside a park in Luton, about five thousand years old, close to where the River Lea comes up out of the ground. In the old story a god called Lug, or Lud, looked after the springs.", "src": "https://en.wikipedia.org/wiki/Waulud%27s_Bank"},
-{"n": "Waun Mawn", "lon": -4.7929, "lat": 51.9713, "g": "stone", "text": "One tall stone and three that have fallen, on a Pembrokeshire hillside. They might be what is left of a big ring that was taken down and carried off to Stonehenge, which is very like the old story of Merlin bringing it from the west. Other people have looked at the rock since and don't agree.", "src": "https://en.wikipedia.org/wiki/Waun_Mawn"},
-{"n": "Withypool Stone Circle", "lon": -3.6604, "lat": 51.0963, "g": "circle", "text": "A ring of little stones out on Withypool Hill on Exmoor, about thirty of them, and hardly any of them taller than the heather. There were probably a hundred once.", "src": "https://en.wikipedia.org/wiki/Withypool_Stone_Circle"},
-{"n": "Woodhenge", "lon": -1.7867, "lat": 51.1896, "g": "circle", "text": "A henge two miles from Stonehenge that was made of timber, with concrete posts now to show where the trees stood. A small child was buried in the middle with a split skull. Maud Cunnington, who dug here in the 1920s, believed that it was a sacrifice. Other people think that the weight of the earth did it.", "src": "https://en.wikipedia.org/wiki/Woodhenge"},
-{"n": "Wormy Hillock Henge", "lon": -2.9163, "lat": 57.3641, "g": "circle", "text": "The Dragon's Grave. A dragon had been attacking the villages round here, and the people got together and killed it, and this is where they buried it. The mound is really a very small henge, deep in the Clashindarroch Forest.", "src": "https://en.wikipedia.org/wiki/Wormy_Hillock_Henge"},
-{"n": "Zennor Quoit", "lon": -5.5474, "lat": 50.1879, "g": "tomb", "text": "A ruined tomb on the moor above Zennor, with a capstone that has slid down at one end. It used to be said that if you took any of the stones away they'd find their own way back in the night. In 1861 a farmer started turning it into a cattle shed, and the vicar gave him five shillings to build it somewhere else.", "src": "https://en.wikipedia.org/wiki/Zennor_Quoit"},
-{"n": "Silbury Hill", "lon": -1.8574, "lat": 51.4157, "g": "mound", "text": "The tallest man-made mound of its age in Europe, built of chalk beside the road near Avebury, and nobody knows what it was for. King Sil is supposed to be buried inside it, sitting on a golden horse. In another story the Devil was carrying the earth to drop on Marlborough and the priests of Avebury stopped him. Miners sank a shaft from the top in 1776, and in 2002 it fell in and left a hole in the summit.", "src": "https://en.wikipedia.org/wiki/Silbury_Hill"},
-{"n": "Skara Brae", "lon": -3.3417, "lat": 59.0487, "g": "fort", "text": "A village about five thousand years old on the Bay of Skaill in Orkney, with its stone furniture still in the houses. It lay under a grassy mound until the winter of 1850, when a great storm stripped the earth off it. The laird's son dug out four houses and then gave up. Another storm in 1924 carried part of one away.", "src": "https://en.wikipedia.org/wiki/Skara_Brae"},
-{"n": "Standing Stones of Stenness", "lon": -3.2081, "lat": 58.994, "g": "circle", "text": "Standing stones five miles from Stromness, in what may be the oldest henge in the British Isles. In the next field stood the Odin Stone, which had a hole through it. Couples held hands through the hole to be engaged, and a promise made there was called the Vow of Odin. In December 1814 Captain Mackay, who farmed the land and was tired of people crossing it, smashed it.", "src": "https://en.wikipedia.org/wiki/Standing_Stones_of_Stenness"},
-{"n": "Knowth", "lon": -6.4916, "lat": 53.701, "g": "tomb", "text": "A great mound above the Boyne with seventeen smaller tombs round it, built about 3200 BC. More than two hundred of its stones are carved, which is over a third of all the megalithic art in western Europe. Two passages run into it, one from the east and one from the west, and each ends in a chamber of its own. Centuries later the kings of Northern Brega built their house on top.", "src": "https://en.wikipedia.org/wiki/Knowth"},
-{"n": "Dowth", "lon": -6.4502, "lat": 53.7037, "g": "tomb", "text": "The third of the great tombs on the Boyne, and the one that has been left a ruin. The Royal Irish Academy dug into it in 1847 and left a crater that has never been filled. In the old story a king made the men of Ireland build a tower to heaven in one day, and his sister held the sun still for them. When her spell broke the sun went down, and the place was named Dubhadh, the darkening. On winter evenings the sun still reaches into the southern chamber.", "src": "https://en.wikipedia.org/wiki/Dowth"},
-{"n": "Carrowmore", "lon": -8.5192, "lat": 54.2509, "g": "tomb", "text": "Thirty tombs on a low plateau west of Sligo, and another twenty-five have been destroyed since 1800. They stand round the largest of them, Listoghil. Over all of it is Knocknarea, with the great cairn on its top.", "src": "https://en.wikipedia.org/wiki/Carrowmore"},
-{"n": "Carrowkeel", "lon": -8.3778, "lat": 54.0533, "g": "tomb", "text": "Passage tombs on the Bricklieve Hills, the speckled hills, above Lough Arrow. R. A. S. Macalister dug them in 1911. Most of the bones went to Cambridge, where his father was a professor.", "src": "https://en.wikipedia.org/wiki/Carrowkeel_Megalithic_Cemetery"},
-{"n": "Giant's Ring", "lon": -5.95, "lat": 54.5403, "g": "circle", "text": "A henge near Shaw's Bridge on the edge of Belfast, with a small tomb standing off-centre inside the bank. It was built about 2700 BC. In the 18th century it was used for horse racing, and in 1837 Viscount Dungannon had a wall put round it to protect it.", "src": "https://en.wikipedia.org/wiki/Giant%27s_Ring"},
-{"n": "Navan Fort", "lon": -6.6972, "lat": 54.3481, "g": "fort", "text": "Emain Macha, where the kings of Ulster have their hall in the old tales. On the hill a huge round timber building was filled with stones, burnt on purpose and then buried under the mound that stands there now. Among the things found here was the skull of a Barbary monkey.", "src": "https://en.wikipedia.org/wiki/Navan_Fort"},
-{"n": "Grianán of Aileach", "lon": -7.4276, "lat": 55.0238, "g": "fort", "text": "A stone ringfort on top of Greenan Mountain in Inishowen. In the stories the Dagda built it round the grave of his son Aedh, who had been killed out of jealousy. The King of Munster destroyed it in 1101, and most of what stands now was rebuilt in 1870.", "src": "https://en.wikipedia.org/wiki/Grianan_of_Aileach"},
-{"n": "Hill of Uisneach", "lon": -7.562, "lat": 53.49, "g": "mound", "text": "The hill said to be the centre of Ireland. The provinces met at a great boulder called the Stone of the Divisions, and people call it the Cat Stone because it looks like a cat sitting. Lugh and the Dagda are said to be buried on the hill, and the druids met here at Bealtaine. Diggers found a place where fires had been lit and then suddenly put out.", "src": "https://en.wikipedia.org/wiki/Hill_of_Uisneach"},
-{"n": "Dún Aonghasa", "lon": -9.7681, "lat": 53.1258, "g": "fort", "text": "Four rings of dry stone wall on the Aran Islands, ending at the edge of a cliff a hundred metres above the sea. Part of the fort has already fallen in. Nobody knows exactly when it was built.", "src": "https://en.wikipedia.org/wiki/D%C3%BAn_Aonghasa"},
-{"n": "Long Man of Wilmington", "lon": 0.188, "lat": 50.81, "g": "mound", "text": "A giant outlined on the steep side of Windover Hill, with a staff in each hand. It used to be said that the monks of Wilmington Priory cut him. The oldest drawing of him was made in 1710, and a dig in 2003 suggested that he is no older than the 16th or 17th century. His outline was marked out in bricks in 1874, and it is painted blocks now.", "src": "https://en.wikipedia.org/wiki/Long_Man_of_Wilmington"},
-{"n": "Maiden Castle", "lon": -2.47, "lat": 50.695, "g": "fort", "text": "The largest hillfort in Britain, just outside Dorchester. Mortimer and Tessa Wheeler dug here in the 1930s and found a cemetery at the east gate. Fourteen of the people in it had died violently, and one had a Roman catapult bolt in the back.", "src": "https://en.wikipedia.org/wiki/Maiden_Castle,_Dorset"},
-{"n": "Old Sarum", "lon": -1.8047, "lat": 51.0933, "g": "fort", "text": "The hill where Salisbury used to be: an Iron Age fort with a castle and a cathedral built inside it. The sheriff and the bishop quarrelled, and in the 13th century the cathedral was moved down to the plain and the old town was taken apart for its stone. Hardly anybody lived here by the 17th century, but it went on sending members to Parliament until 1832.", "src": "https://en.wikipedia.org/wiki/Old_Sarum"},
-{"n": "Cadbury Castle", "lon": -2.5318, "lat": 51.0241, "g": "fort", "text": "A hillfort above South Cadbury. In 1542 John Leland wrote down that the people round about said it was King Arthur's Camelot. It was dug in the 1960s, and somebody had come back to the hill and built a great hall on it in about 470.", "src": "https://en.wikipedia.org/wiki/Cadbury_Castle,_Somerset"},
-{"n": "The Hurlers", "lon": -4.458, "lat": 50.5164, "g": "circle", "text": "Three stone circles on Bodmin Moor, half a mile from Minions. They were men who played hurling on a Sunday and were turned to stone for it, and the two stones standing to the west are pipers who played on a Sunday. It's said that nobody can count them. John Norden came to see them about 1584.", "src": "https://en.wikipedia.org/wiki/The_Hurlers"},
-{"n": "Lanyon Quoit", "lon": -5.5992, "lat": 50.1475, "g": "tomb", "text": "A great slab on stone legs two miles from Morvah. In the 18th century it stood on four of them, high enough for a man on horseback to ride under. It fell in a storm on 19 October 1815 and was put up again nine years later, and it doesn't look as it did.", "src": "https://en.wikipedia.org/wiki/Lanyon_Quoit"},
-{"n": "Trethevy Quoit", "lon": -4.4554, "lat": 50.4932, "g": "tomb", "text": "Five standing stones with a huge slab on top, between St Cleer and Darite. Local people call it the giant's house. There is a hole right through the upper end of the capstone.", "src": "https://en.wikipedia.org/wiki/Trethevy_Quoit"},
-{"n": "Merrivale stone rows", "lon": -4.0509, "lat": 50.5583, "g": "stone", "text": "Double rows of stones on Dartmoor, with a stone circle and a tall standing stone near them. One row is 263 metres long and has what is left of a barrow in the middle of it. People called it the Plague Market, because food for Tavistock is supposed to have been left here when the town had the plague.", "src": "https://en.wikipedia.org/wiki/Merrivale,_Devon"},
-{"n": "Belas Knap", "lon": -1.9708, "lat": 51.9272, "g": "tomb", "text": "A long barrow on Cleeve Hill above Winchcombe. The grand doorway at the end is a false one, and the real chambers are in the sides. In the rubble behind the false door the diggers of the 1860s found five children and the skull of a young man. A dig in 1963 found thirty-eight skeletons.", "src": "https://en.wikipedia.org/wiki/Belas_Knap"},
-{"n": "Stoney Littleton Long Barrow", "lon": -2.3817, "lat": 51.3133, "g": "tomb", "text": "A long barrow near Wellow, built about 3500 BC, with a gallery and seven chambers opening off it. The print of a fossil ammonite is on the left-hand doorpost. The entrance faces roughly towards the midwinter sunrise.", "src": "https://en.wikipedia.org/wiki/Stoney_Littleton_Long_Barrow"},
-{"n": "Sutton Hoo", "lon": 1.3389, "lat": 52.0897, "g": "tomb", "text": "The burial mounds near Woodbridge where a ship was found in 1939 with a king's things in it: a helmet, a sword, a shield, a lyre and silver from the Eastern Roman Empire. He was most likely Rædwald, king of the East Angles. Edith Pretty owned the land, and Basil Brown, who had taught himself, did the digging. Elsewhere on the site were people who had been hanged or beheaded, and only their shapes were left in the sand.", "src": "https://en.wikipedia.org/wiki/Sutton_Hoo"},
-{"n": "Seahenge", "lon": 0.5214, "lat": 52.9681, "g": "circle", "text": "A ring of fifty-five split oak trunks round an oak stump set upside down, which the sea uncovered on the beach at Holme. The trees were felled in the spring or summer of 2049 BC. It was dug up in 1999, while local people and pagans protested. A reconstruction is in the Lynn Museum.", "src": "https://en.wikipedia.org/wiki/Seahenge"},
-{"n": "Thornborough Henges", "lon": -1.5639, "lat": 54.21, "g": "circle", "text": "Three henges in a row on the plain above the River Ure, with a kink in the line. Their banks may once have been coated with white gypsum, so that they could be seen for miles. It has been called the Stonehenge of the North.", "src": "https://en.wikipedia.org/wiki/Thornborough_Henges"},
-{"n": "Dunadd", "lon": -5.4786, "lat": 56.0861, "g": "fort", "text": "The rock fort of the kings of Dál Riata, beside the River Add. A footprint is cut into the rock below the top, with a basin near it, and the kings are thought to have used it when they were made. A boar and a line of ogham are carved on the same slab.", "src": "https://en.wikipedia.org/wiki/Dunadd"},
-{"n": "Clava Cairns", "lon": -4.0744, "lat": 57.4737, "g": "tomb", "text": "Three cairns in a line east of Inverness. The passages of the tombs point south-west, towards the midwinter sunset. From the middle cairn three paths of stone run out like rays to three of the standing stones. Stones with cups and rings on them were built into the cairns, and they had been carved before that.", "src": "https://en.wikipedia.org/wiki/Clava_cairn"},
-{"n": "Machrie Moor", "lon": -5.3137, "lat": 55.5408, "g": "circle", "text": "Six stone circles on a moor on Arran, some of granite boulders and some of tall red sandstone pillars. One of them, a double ring, is called Fingal's Cauldron Seat.", "src": "https://en.wikipedia.org/wiki/Machrie_Moor_Stone_Circles"},
-{"n": "Cairnpapple Hill", "lon": -3.6225, "lat": 55.9281, "g": "tomb", "text": "A hilltop near Bathgate with a view from coast to coast, used for about four thousand years. First there was a henge, then a grave, then a cairn over the grave and a much bigger cairn over that. It was hidden under trees until Stuart Piggott dug it in 1947.", "src": "https://en.wikipedia.org/wiki/Cairnpapple_Hill"},
-{"n": "Grey Cairns of Camster", "lon": -3.2662, "lat": 58.3793, "g": "tomb", "text": "Two cairns about five thousand years old in the peat of Caithness, one of them long with horns at each end. Narrow passages lead in to the chambers. This was good farmland when they were built, and the peat came later.", "src": "https://en.wikipedia.org/wiki/Grey_Cairns_of_Camster"},
-{"n": "Easter Aquhorthies", "lon": -2.4456, "lat": 57.277, "g": "circle", "text": "A stone circle near Inverurie with every one of its stones still standing. Nine are in the ring, eight of grey granite and one of red jasper. A block of red granite, flecked with crystals, lies on its side between two grey pillars.", "src": "https://en.wikipedia.org/wiki/Easter_Aquhorthies_stone_circle"},
-{"n": "Loanhead of Daviot", "lon": -2.421, "lat": 57.3494, "g": "circle", "text": "A stone circle with one huge stone lying on its side between two pillars, the way they were built in Aberdeenshire. All of its stones are still in place. Beside it is a cemetery of about the same age, where the dead were burnt.", "src": "https://en.wikipedia.org/wiki/Loanhead_of_Daviot_stone_circle"},
-{"n": "Barclodiad y Gawres", "lon": -4.5013, "lat": 53.2075, "g": "tomb", "text": "A passage tomb in Anglesey. Five of its stones are carved with spirals, zigzags and lozenges. In the middle of the chamber somebody had poured a stew over a fire, made of wrasse, eel, frog, toad, grass snake, mouse, shrew and hare, and covered it with limpet shells and pebbles.", "src": "https://en.wikipedia.org/wiki/Barclodiad_y_Gawres"},
-{"n": "Tinkinswood", "lon": -3.3081, "lat": 51.4514, "g": "tomb", "text": "A tomb near Cardiff under a capstone of about forty tons, thought to be the largest in Britain. There were 920 human bones inside, nearly all of them broken. Anyone who spends the night here before May Day, St John's Day or Midwinter Day will die, go mad or become a poet. The boulders nearby are women who danced on the Sabbath.", "src": "https://en.wikipedia.org/wiki/Tinkinswood"},
-{"n": "King Arthur's Round Table", "lon": -2.7403, "lat": 54.6483, "g": "circle", "text": "A henge about ninety metres across in the village of Eamont Bridge. A road and the Crown Hotel cover its northern side. Mayburgh Henge is four hundred metres to the west.", "src": "https://en.wikipedia.org/wiki/King_Arthur%27s_Round_Table"},
-{"n": "Duddo Five Stones", "lon": -2.112, "lat": 55.6868, "g": "circle", "text": "Five stones of soft pink sandstone near the Scottish border, deeply grooved by the weather. There were seven once. They were called the Four Stones until 1903, when the fifth was stood up again to improve the skyline.", "src": "https://en.wikipedia.org/wiki/Duddo_Five_Stones"},
-{"n": "Durrington Walls", "lon": -1.7875, "lat": 51.1925, "g": "circle", "text": "A huge henge near Stonehenge. Seven houses were found here between 2004 and 2006, and there may have been as many as a thousand, which would have made it the largest settlement in northern Europe for a while. In 2020 a survey found great pits in a ring round it.", "src": "https://en.wikipedia.org/wiki/Durrington_Walls"}
+ {
+  "id": "adamsgrave",
+  "n": "Adam's Grave",
+  "lon": -1.84,
+  "lat": 51.3694,
+  "g": "tomb",
+  "text": "A long barrow on a hill above the Vale of Pewsey. It's said to be the grave of a giant, and people have reported seeing his ghost. There were parts of several skeletons in the chamber when it was dug.",
+  "src": "https://en.wikipedia.org/wiki/Adam%27s_Grave"
+ },
+ {
+  "id": "arthursstonedorstone",
+  "n": "Arthur's Stone, Dorstone",
+  "lon": -2.9954,
+  "lat": 52.0822,
+  "g": "tomb",
+  "text": "A tomb on the ridge above the Golden Valley, built between three and four thousand years before Christ. In one story King Arthur killed a giant here, and the giant fell across the stones and left the dents in them. In another it marks the place of one of Arthur's battles.",
+  "src": "https://en.wikipedia.org/wiki/Arthur%27s_Stone,_Herefordshire"
+ },
+ {
+  "id": "badshotlealongbarrow",
+  "n": "Badshot Lea Long Barrow",
+  "lon": -0.7687,
+  "lat": 51.2241,
+  "g": "tomb",
+  "text": "Surrey's only long barrow, near Farnham. Ploughing had nearly flattened it and a chalk pit had eaten into it before anybody realised what it was, and there were no bones left in it at all.",
+  "src": "https://en.wikipedia.org/wiki/Badshot_Lea_Long_Barrow"
+ },
+ {
+  "id": "ballinrancourttomb",
+  "n": "Ballinran Court Tomb",
+  "lon": -6.1757,
+  "lat": 54.0737,
+  "g": "tomb",
+  "text": "A court tomb looking over Carlingford Lough. It was dug in 1976 because a road was going to be widened, and there was very little left in it but a few flakes of flint and some burnt bone.",
+  "src": "https://en.wikipedia.org/wiki/Ballinran_Court_Tomb"
+ },
+ {
+  "id": "ballylumforddolmen",
+  "n": "Ballylumford Dolmen",
+  "lon": -5.7739,
+  "lat": 54.8417,
+  "g": "tomb",
+  "text": "A tomb in the front garden of a house on Islandmagee, four thousand years old or more. People there call it the Druid's Altar.",
+  "src": "https://en.wikipedia.org/wiki/Ballylumford_Dolmen"
+ },
+ {
+  "id": "battlegoreburialcham",
+  "n": "Battlegore Burial Chamber",
+  "lon": -3.3258,
+  "lat": 51.1661,
+  "g": "tomb",
+  "text": "A few mounds and big stones on the edge of Williton in Somerset. The Devil and a giant had a quarrel, and this is where the stones came down. The name goes back to at least the 1300s, and people have always said that the Danes fought a battle here.",
+  "src": "https://en.wikipedia.org/wiki/Battlegore_Burial_Chamber"
+ },
+ {
+  "id": "beltanystonecircle",
+  "n": "Beltany stone circle",
+  "lon": -7.5996,
+  "lat": 54.8509,
+  "g": "circle",
+  "text": "Sixty-four stones round the top of a hill near Raphoe in Donegal. The name may come from Beltane, the fires on the first of May. A carved stone head was found near here that might have been used as a mask, or as a mould to make masks of gold.",
+  "src": "https://en.wikipedia.org/wiki/Beltany_stone_circle"
+ },
+ {
+  "id": "boscawenun",
+  "n": "Boscawen-Un",
+  "lon": -5.6193,
+  "lat": 50.0898,
+  "g": "circle",
+  "text": "Nineteen stones in a ring in the bracken near St Buryan, and one of them is a lump of white quartz. The stone in the middle leans over so far that it looks as if it must fall. William Stukeley thought in 1749 that somebody had been digging under it for treasure.",
+  "src": "https://en.wikipedia.org/wiki/Boscawen-Un"
+ },
+ {
+  "id": "breenymorestonecircl",
+  "n": "Breeny More Stone Circle",
+  "lon": -9.3751,
+  "lat": 51.7421,
+  "g": "circle",
+  "text": "A few big stones on a hill above Bantry Bay. The name means the great dwellings of the fairies.",
+  "src": "https://en.wikipedia.org/wiki/Breeny_More_Stone_Circle"
+ },
+ {
+  "id": "brochofclickimin",
+  "n": "Broch of Clickimin",
+  "lon": -1.1655,
+  "lat": 60.1494,
+  "g": "fort",
+  "text": "A stone tower in the middle of Lerwick, on a spit of land that used to be an island. You walk out to it on the old causeway with the houses all round.",
+  "src": "https://en.wikipedia.org/wiki/Broch_of_Clickimin"
+ },
+ {
+  "id": "brochofcullingsburgh",
+  "n": "Broch of Cullingsburgh",
+  "lon": -1.0632,
+  "lat": 60.1619,
+  "g": "fort",
+  "text": "There's very little of this broch left, because the church below it was probably built out of the stones. A carved Pictish slab was dug up by the church in 1852 with writing on it in memory of a chieftain's daughter. The one there now is a copy.",
+  "src": "https://en.wikipedia.org/wiki/Broch_of_Cullingsburgh"
+ },
+ {
+  "id": "brochofmousa",
+  "n": "Broch of Mousa",
+  "lon": -1.1821,
+  "lat": 59.9953,
+  "g": "fort",
+  "text": "The tallest broch there is, on an island in Shetland that nobody lives on. In one of the sagas a couple who were running away together from Norway were shipwrecked, and sheltered in it. In another an earl laid siege to it, because his mother was inside. After dark in the summer, storm petrels come in from the sea to their nests in the walls.",
+  "src": "https://en.wikipedia.org/wiki/Broch_of_Mousa"
+ },
+ {
+  "id": "brownshilldolmen",
+  "n": "Brownshill Dolmen",
+  "lon": -6.8811,
+  "lat": 52.8375,
+  "g": "tomb",
+  "text": "A capstone near Carlow that weighs something like a hundred and fifty tons, and is said to be the heaviest in Europe. One end of it slopes down to the ground.",
+  "src": "https://en.wikipedia.org/wiki/Brownshill_dolmen"
+ },
+ {
+  "id": "carntierna",
+  "n": "Carntierna",
+  "lon": -8.2829,
+  "lat": 52.115,
+  "g": "fort",
+  "text": "A hill above Fermoy with a ringfort and a huge cairn on it. A king of Munster called Tigernach is supposed to be buried under the cairn.",
+  "src": "https://en.wikipedia.org/wiki/Carntierna"
+ },
+ {
+  "id": "carregsamson",
+  "n": "Carreg Samson",
+  "lon": -5.133,
+  "lat": 51.9583,
+  "g": "tomb",
+  "text": "A great flat stone held up on three others, in a field near the sea at Abercastle in Pembrokeshire. St Samson lifted it into place with his little finger. It was used for sheltering sheep later on.",
+  "src": "https://en.wikipedia.org/wiki/Carreg_Samson"
+ },
+ {
+  "id": "carricknagattombs",
+  "n": "Carricknagat tombs",
+  "lon": -8.0045,
+  "lat": 54.3348,
+  "g": "tomb",
+  "text": "A group of tombs outside Ballysadare in County Sligo. The name means the stone of the cats, or of the pine martens. One of the tombs is called the Giant's Grave.",
+  "src": "https://en.wikipedia.org/wiki/Carricknagat_Megalithic_Tombs"
+ },
+ {
+  "id": "carrigaphoocastoneci",
+  "n": "Carrigaphooca Stone Circle",
+  "lon": -9.025,
+  "lat": 51.9096,
+  "g": "circle",
+  "text": "A small ring of stones near Macroom in County Cork. The name means the stone of the púca, which is a kind of ghost or fairy.",
+  "src": "https://en.wikipedia.org/wiki/Carrigaphooca_Stone_Circle"
+ },
+ {
+  "id": "carwynnenquoit",
+  "n": "Carwynnen Quoit",
+  "lon": -5.2933,
+  "lat": 50.1882,
+  "g": "tomb",
+  "text": "Three legs and a capstone near Camborne, and a good many names: the Giant's Quoit, the Giant's Frying Pan. It fell down in 1966, and the people who live round here put it up again in 2014.",
+  "src": "https://en.wikipedia.org/wiki/Carwynnen_Quoit"
+ },
+ {
+  "id": "castletimonoghamston",
+  "n": "Castletimon Ogham Stone",
+  "lon": -6.0702,
+  "lat": 52.9043,
+  "g": "stone",
+  "text": "A stone beside a lane near Brittas Bay with ogham writing along its edge. A giant picked it up and threw it down the hill, and the scratches are from his fingernails. A man took it home once to use as a hearthstone, and the fairies were so angry that they made his knives and forks dance.",
+  "src": "https://en.wikipedia.org/wiki/Castletimon_Ogham_Stone"
+ },
+ {
+  "id": "catstane",
+  "n": "Cat Stane",
+  "lon": -3.3645,
+  "lat": 55.9548,
+  "g": "stone",
+  "text": "A boulder in the grounds of Edinburgh Airport with Latin cut in it, from the fifth or sixth century. It's the gravestone of somebody called Vetta, and there were stone-lined graves all round it. In 1977 the airport tried to have it moved, and lost.",
+  "src": "https://en.wikipedia.org/wiki/Cat_Stane"
+ },
+ {
+  "id": "chunquoit",
+  "n": "Chûn Quoit",
+  "lon": -5.6377,
+  "lat": 50.1486,
+  "g": "tomb",
+  "text": "A mushroom of stone on the open moor above Pendeen, with its roof still on. A giant called Denbras the Hurler lived in the castle on the hill behind it. He was killed in a wrestling match by a young man named Tom, who kept the castle on condition that he buried the giant sitting in his favourite place, looking out to sea.",
+  "src": "https://en.wikipedia.org/wiki/Ch%C3%BBn_Quoit"
+ },
+ {
+  "id": "clachantrushal",
+  "n": "Clach an Trushal",
+  "lon": -6.4929,
+  "lat": 58.3934,
+  "g": "stone",
+  "text": "The tallest standing stone in Scotland, nearly twenty feet of it, between the houses at Ballantrushal on Lewis. They say that it marks the last battle between the Macaulays and the Morrisons. It had been standing there for thousands of years before either family.",
+  "src": "https://en.wikipedia.org/wiki/Clach_an_Trushal"
+ },
+ {
+  "id": "cohawtomb",
+  "n": "Cohaw Tomb",
+  "lon": -7.028,
+  "lat": 54.0539,
+  "g": "tomb",
+  "text": "Two tombs built end to end near Cootehill. It's called the Giant's Grave, but the bones that they found in it were a child's.",
+  "src": "https://en.wikipedia.org/wiki/Cohaw"
+ },
+ {
+  "id": "corracloonacourttomb",
+  "n": "Corracloona Court Tomb",
+  "lon": -8.0046,
+  "lat": 54.3348,
+  "g": "tomb",
+  "text": "A tomb in the north of Leitrim that people call Prince Connell's Grave. The most likely man is Conall Gulban, who founded a great northern family in the fifth century, although the tomb was already about two thousand years old by then. There's a hole at the bottom of the slab inside it, big enough for a dog. It may be damage, or it may be where people spoke to the dead.",
+  "src": "https://en.wikipedia.org/wiki/Corracloona_Court_Tomb"
+ },
+ {
+  "id": "creechhill",
+  "n": "Creech Hill",
+  "lon": -2.4785,
+  "lat": 51.1282,
+  "g": "fort",
+  "text": "A hillfort above Bruton with something on it that they call the Bullbeggar. In the 1880s two bodies were dug up by men quarrying the hill, and after that people saw a black shape up here and heard footsteps with nobody making them. A man who was attacked crossing it at night had to hold it off from midnight until morning with an ash stick.",
+  "src": "https://en.wikipedia.org/wiki/Creech_Hill"
+ },
+ {
+  "id": "crosskirkbroch",
+  "n": "Crosskirk Broch",
+  "lon": -3.6799,
+  "lat": 58.6082,
+  "g": "fort",
+  "text": "There isn't anything left to see on this headland in Caithness. The sea was taking the cliff, so the broch was dug and then demolished in 1972. In the middle of one of the buildings they found a man who had been buried sitting up.",
+  "src": "https://en.wikipedia.org/wiki/Crosskirk_Broch"
+ },
+ {
+  "id": "denburyhill",
+  "n": "Denbury Hill",
+  "lon": -3.65,
+  "lat": 50.5,
+  "g": "fort",
+  "text": "A hillfort on a hill in south Devon with trees on the top of it. There's gold under it. The rhyme says that whoever digs between Denbury and the next fort is sure to find a golden crown, enough of it for England to plough with golden shares.",
+  "src": "https://en.wikipedia.org/wiki/Denbury_Hill"
+ },
+ {
+  "id": "devilsarrows",
+  "n": "Devil's Arrows",
+  "lon": -1.4035,
+  "lat": 54.093,
+  "g": "stone",
+  "text": "A line of enormous stones beside the A1 at Boroughbridge, the tallest of them more than twenty feet high and all of them grooved by the rain. The Devil threw them at the next town, Aldborough, and missed. One was pulled down centuries ago by people who thought that there was treasure under it.",
+  "src": "https://en.wikipedia.org/wiki/Devil%27s_Arrows"
+ },
+ {
+  "id": "devilsquoits",
+  "n": "Devil's Quoits",
+  "lon": -1.4059,
+  "lat": 51.7399,
+  "g": "circle",
+  "text": "The Devil sat on top of Wytham Hill and played quoits with a beggar for his soul, and he won it by throwing these enormous stones across to Stanton Harcourt. The henge is four or five thousand years old. A wartime airfield and a gravel pit did a great deal of damage to it, and the ring has since been put up again.",
+  "src": "https://en.wikipedia.org/wiki/Devil%27s_Quoits"
+ },
+ {
+  "id": "dolltor",
+  "n": "Doll Tor",
+  "lon": -1.645,
+  "lat": 53.1625,
+  "g": "circle",
+  "text": "Six small stones in a ring beside Stanton Moor. The burnt bones of several grown-ups and children were buried here, some of them in urns with beads. Offerings are still tied to the trees round about. Somebody pulled the stones around in 1993, and again in 2020.",
+  "src": "https://en.wikipedia.org/wiki/Doll_Tor"
+ },
+ {
+  "id": "dolmenofthefourmaols",
+  "n": "Dolmen of the Four Maols",
+  "lon": -9.1657,
+  "lat": 54.107,
+  "g": "tomb",
+  "text": "A capstone on three legs on a hill above Ballina. In the story four brothers called Maol murdered a bishop who had been their own teacher. They were put to death across the river at Ardnaree, and buried up here.",
+  "src": "https://en.wikipedia.org/wiki/Dolmen_of_the_Four_Maols"
+ },
+ {
+  "id": "drombegstonecircle",
+  "n": "Drombeg stone circle",
+  "lon": -9.087,
+  "lat": 51.5646,
+  "g": "circle",
+  "text": "Thirteen stones on a hillside above the sea in west Cork, where there used to be seventeen. On the shortest day the sun goes down in line with the flat one. A pot was buried upside down in the middle with the burnt bones of a teenager in it, wrapped in thick cloth.",
+  "src": "https://en.wikipedia.org/wiki/Drombeg_stone_circle"
+ },
+ {
+  "id": "duntryleague",
+  "n": "Duntryleague",
+  "lon": -8.3224,
+  "lat": 52.4065,
+  "g": "tomb",
+  "text": "A tomb on the top of a hill in County Limerick. It's called Diarmuid and Gráinne's Bed, after the two who ran away from Finn McCool and slept somewhere different every night. Other people say that it's the grave of Oilill Olum, a king of Munster.",
+  "src": "https://en.wikipedia.org/wiki/Duntryleague_passage_tomb"
+ },
+ {
+  "id": "dwarfiestane",
+  "n": "Dwarfie Stane",
+  "lon": -3.3128,
+  "lat": 58.8847,
+  "g": "tomb",
+  "text": "A block of sandstone as big as a bus, lying by itself in an empty valley on Hoy, with a door cut in it and a room inside. A dwarf called Trollid lived in it, or else giants made it. William Mounsey camped here in 1850, and he carved a line in Persian on the outside: he had sat for two nights and learned patience.",
+  "src": "https://en.wikipedia.org/wiki/Dwarfie_Stane"
+ },
+ {
+  "id": "dunailinne",
+  "n": "Dún Ailinne",
+  "lon": -6.775,
+  "lat": 53.115,
+  "g": "fort",
+  "text": "A great round bank on a hilltop in County Kildare. This is where the kings of Leinster were made. It's on private land and you can't go in, but there's a good view of it from the old churchyard at Old Kilcullen.",
+  "src": "https://en.wikipedia.org/wiki/D%C3%BAn_Ailinne"
+ },
+ {
+  "id": "edinshallbroch",
+  "n": "Edin's Hall Broch",
+  "lon": -2.3656,
+  "lat": 55.8356,
+  "g": "fort",
+  "text": "One of the very few brochs in the south of Scotland, on a hillside above the Whiteadder near Duns. It has the name of a giant with three heads, the Red Ettin, who comes into old tales and ballads. Some lumps of copper that were found here may have been what made the people in it rich.",
+  "src": "https://en.wikipedia.org/wiki/Edin%27s_Hall_Broch"
+ },
+ {
+  "id": "fairytoot",
+  "n": "Fairy Toot",
+  "lon": -2.6899,
+  "lat": 51.3533,
+  "g": "tomb",
+  "text": "A long mound in the Somerset hills with trees growing out of the top. Two clergymen dug into it between 1787 and 1835 and more or less destroyed it, and they found two rows of stone cells inside. One of the skulls is in the museum in Bristol.",
+  "src": "https://en.wikipedia.org/wiki/Fairy_Toot"
+ },
+ {
+  "id": "finnmccoolsfingers",
+  "n": "Finn McCool's Fingers",
+  "lon": -7.2914,
+  "lat": 54.0176,
+  "g": "stone",
+  "text": "Five stones in a row on a hillside in County Cavan. Finn McCool lost his hand in a battle, and these are the fingers.",
+  "src": "https://en.wikipedia.org/wiki/Finn_McCools_Fingers"
+ },
+ {
+  "id": "fivewells",
+  "n": "Five Wells",
+  "lon": -1.816,
+  "lat": 53.2362,
+  "g": "tomb",
+  "text": "A ruined tomb on Taddington Moor in Derbyshire. Thomas Bateman found at least twelve skeletons in it when he dug here in the 1840s, and other people found more after him.",
+  "src": "https://en.wikipedia.org/wiki/Five_Wells"
+ },
+ {
+  "id": "forteviotbronzeageto",
+  "n": "Forteviot Bronze Age tomb",
+  "lon": -3.5303,
+  "lat": 56.3404,
+  "g": "tomb",
+  "text": "In 2009 a crane lifted a four-ton slab in a field near Perth. There was very little left of the person under it. But they could still see the bed of white pebbles and birch bark, a leather bag, and a dagger with a gold band round its hilt, and somebody had put flowers in.",
+  "src": "https://en.wikipedia.org/wiki/Forteviot_Bronze_Age_tomb"
+ },
+ {
+  "id": "gaulstownportaltomb",
+  "n": "Gaulstown Portal Tomb",
+  "lon": -7.2108,
+  "lat": 52.2058,
+  "g": "tomb",
+  "text": "A tomb outside Waterford, at the foot of the Hill of the Hag. It's more than five thousand years old, and the capstone is still up on its stones.",
+  "src": "https://en.wikipedia.org/wiki/Gaulstown_Portal_Tomb"
+ },
+ {
+  "id": "giantsgraveblackcomb",
+  "n": "Giant's Grave, Black Combe",
+  "lon": -3.3263,
+  "lat": 54.2183,
+  "g": "stone",
+  "text": "Two standing stones in a field by the level crossing at the foot of Black Combe in Cumbria. The smaller one has three carved rings on it and the taller one has just one.",
+  "src": "https://en.wikipedia.org/wiki/Giant%27s_Grave,_Cumbria"
+ },
+ {
+  "id": "glencullenstandingst",
+  "n": "Glencullen Standing Stone",
+  "lon": -6.2174,
+  "lat": 53.2198,
+  "g": "stone",
+  "text": "A lump of quartz as white as a tooth, standing in a field at Glencullen above Dublin. It's supposed that the Vikings used it to play a game of rings. Some people call it Queen Mab.",
+  "src": "https://en.wikipedia.org/wiki/Glencullen_Standing_Stone"
+ },
+ {
+  "id": "gowarddolmen",
+  "n": "Goward Dolmen",
+  "lon": -6.0913,
+  "lat": 54.2146,
+  "g": "tomb",
+  "text": "A granite boulder that has slid off its legs, in a farmer's field between Hilltown and Castlewellan. People call it Pat Kearney's Big Stone.",
+  "src": "https://en.wikipedia.org/wiki/Goward_Dolmen"
+ },
+ {
+  "id": "grannykempockstone",
+  "n": "Granny Kempock Stone",
+  "lon": -4.8198,
+  "lat": 55.9614,
+  "g": "stone",
+  "text": "A grey stone on the cliff behind the shops in Gourock, which looks rather like an old woman. Sailors walked round it seven times before a long voyage, and so did couples who were getting married. In 1662 Marie Lamont and other women from the town were burned, after it was said that they had danced round it on the sabbath to sink the ships going past.",
+  "src": "https://en.wikipedia.org/wiki/Granny_Kempock_Stone"
+ },
+ {
+  "id": "greywethers",
+  "n": "Grey Wethers",
+  "lon": -3.9258,
+  "lat": 50.6317,
+  "g": "circle",
+  "text": "Two circles side by side on the bare moor north of Postbridge. A farmer who was new to Dartmoor was rude about the sheep at Tavistock market. Some men in the Warren House Inn bought him cider and offered him a much better flock, and he looked at them through the mist and bought them. When he came back in the morning he found that he'd paid for two rings of stones.",
+  "src": "https://en.wikipedia.org/wiki/Grey_Wethers"
+ },
+ {
+  "id": "halliggyefogou",
+  "n": "Halliggye Fogou",
+  "lon": -5.1973,
+  "lat": 50.0714,
+  "g": "tomb",
+  "text": "A long stone tunnel under a field on the Lizard, leading to three chambers, dug in the Iron Age. Nobody knows what fogous were for. Treasure hunters broke into this one in Victorian times. Bring a torch.",
+  "src": "https://en.wikipedia.org/wiki/Halliggye_Fogou"
+ },
+ {
+  "id": "hawkstone",
+  "n": "Hawk Stone",
+  "lon": -1.5083,
+  "lat": 51.9094,
+  "g": "stone",
+  "text": "A standing stone in a field in the Cotswolds, on what's now Jeremy Clarkson's farm. There's a cleft in the top of it. People said that it was worn by the chains when witches were tied to the stone and burned.",
+  "src": "https://en.wikipedia.org/wiki/Hawk_Stone"
+ },
+ {
+  "id": "hellstone",
+  "n": "Hell Stone",
+  "lon": -2.5593,
+  "lat": 50.6786,
+  "g": "tomb",
+  "text": "A tomb on the hill above Portesham in Dorset. It was a ruin when eight men put it up again in 1866, and they got it wrong, and arranged the stones like the slices of a cake.",
+  "src": "https://en.wikipedia.org/wiki/Hell_Stone"
+ },
+ {
+  "id": "hettypeglerstump",
+  "n": "Hetty Pegler's Tump",
+  "lon": -2.306,
+  "lat": 51.6986,
+  "g": "tomb",
+  "text": "Hetty Pegler's Tump, in a field above Uley in Gloucestershire. You crawl in under a great stone lintel, and there's a passage with chambers opening off it in the dark. They found fifteen skeletons when they dug it in 1821. Hetty Pegler was only the woman whose family owned the field. Bring a torch.",
+  "src": "https://en.wikipedia.org/wiki/Uley_Long_Barrow"
+ },
+ {
+  "id": "julliberriesgrave",
+  "n": "Julliberrie's Grave",
+  "lon": 0.9749,
+  "lat": 51.2405,
+  "g": "tomb",
+  "text": "A long barrow above the River Stour at Chilham. People in the village said that a giant was buried in it. Or it was a hundred men and a hundred horses, killed in a battle and too many for the churchyard. When it was dug the graves they found were Roman, more than three thousand years younger than the mound.",
+  "src": "https://en.wikipedia.org/wiki/Julliberrie%27s_Grave"
+ },
+ {
+  "id": "labbacalleewedgetomb",
+  "n": "Labbacallee wedge tomb",
+  "lon": -8.3345,
+  "lat": 52.1742,
+  "g": "tomb",
+  "text": "The biggest wedge tomb in Ireland, and its name means the hag's bed. In one telling her husband, the druid Mogh Ruith, fell in love with her sister. She chased him to the river and threw a boulder that knocked him down and pinned him under the water. When the tomb was opened they found the skeleton of a woman in one chamber and her skull in the other.",
+  "src": "https://en.wikipedia.org/wiki/Labbacallee_wedge_tomb"
+ },
+ {
+  "id": "leechwell",
+  "n": "Leechwell",
+  "lon": -3.6905,
+  "lat": 50.4292,
+  "g": "well",
+  "text": "Three springs in a narrow lane in Totnes, called Toad, Long Crippler and Snake. A long crippler is a slow-worm. People came here with skin troubles and sore eyes, and the town says that the lepers walked up the lane between its high walls to wash, though nobody seems to have said so before the 1800s.",
+  "src": "https://en.wikipedia.org/wiki/Leechwell"
+ },
+ {
+  "id": "leganannydolmen",
+  "n": "Legananny Dolmen",
+  "lon": -6.02,
+  "lat": 54.323,
+  "g": "tomb",
+  "text": "A long capstone held up on three thin legs, on the side of Slieve Croob, five thousand years old. Some urns were found underneath it.",
+  "src": "https://en.wikipedia.org/wiki/Legananny_Dolmen"
+ },
+ {
+  "id": "lesquitequoit",
+  "n": "Lesquite Quoit",
+  "lon": -4.7179,
+  "lat": 50.4329,
+  "g": "tomb",
+  "text": "A capstone leaning against a single upright near Lanivet, which is what's left of a tomb. The Devil was playing quoits up on Helman Tor, and this is where one of them came down.",
+  "src": "https://en.wikipedia.org/wiki/Lesquite_Quoit"
+ },
+ {
+  "id": "listoghil",
+  "n": "Listoghil",
+  "lon": -8.5185,
+  "lat": 54.2489,
+  "g": "tomb",
+  "text": "The cairn in the middle of the great cemetery at Carrowmore, with smaller tombs in a ring round it, most of them facing it. It's about five and a half thousand years old. At the end of October the rising sun lights up the chamber.",
+  "src": "https://en.wikipedia.org/wiki/Listoghil"
+ },
+ {
+  "id": "lochmabenstone",
+  "n": "Lochmaben Stone",
+  "lon": -3.076,
+  "lat": 54.9837,
+  "g": "stone",
+  "text": "A great boulder standing on its own in a field above the Solway shore near Gretna. There may once have been a ring of nine. For centuries it was the place where people from either side of the border met to settle their quarrels, and it's sometimes said that Merlin held his ceremonies here.",
+  "src": "https://en.wikipedia.org/wiki/Lochmaben_Stone"
+ },
+ {
+  "id": "longstoneofminchinha",
+  "n": "Longstone of Minchinhampton",
+  "lon": -2.17,
+  "lat": 51.6979,
+  "g": "stone",
+  "text": "A stone on the edge of Minchinhampton Common with holes worn right through it. Mothers passed their babies through the biggest one to cure them of measles and whooping cough. Children used to tell each other that it ran round the field when it heard the clock strike midnight.",
+  "src": "https://en.wikipedia.org/wiki/Longstone_of_Minchinhampton"
+ },
+ {
+  "id": "lugburylongbarrow",
+  "n": "Lugbury Long Barrow",
+  "lon": -2.2453,
+  "lat": 51.5057,
+  "g": "tomb",
+  "text": "A long barrow in a field near Castle Combe with three great stones at one end. A young man was found under it, curled up on his side, and there were twenty-six more people in the chambers, grown-ups and children.",
+  "src": "https://en.wikipedia.org/wiki/Lugbury_Long_Barrow"
+ },
+ {
+  "id": "maenllia",
+  "n": "Maen Llia",
+  "lon": -3.5636,
+  "lat": 51.8608,
+  "g": "stone",
+  "text": "A great flat diamond of stone on the moor beside the mountain road in the Brecon Beacons, twice as high as a man. On some nights it goes down to the river for a drink.",
+  "src": "https://en.wikipedia.org/wiki/Maen_Llia"
+ },
+ {
+  "id": "magheraghanrushcourt",
+  "n": "Magheraghanrush Court Tomb",
+  "lon": -8.3811,
+  "lat": 54.2793,
+  "g": "tomb",
+  "text": "A long tomb in the forest east of Sligo, with a court in the middle and chambers at both ends. People have called it the Giant's Grave and the Druid's Altar, and said that Eoghan Bél was buried here, a King of Connacht who died in 542. From above it's the shape of a man.",
+  "src": "https://en.wikipedia.org/wiki/Magheraghanrush_Court_Tomb"
+ },
+ {
+  "id": "mayburghhenge",
+  "n": "Mayburgh Henge",
+  "lon": -2.7466,
+  "lat": 54.6487,
+  "g": "circle",
+  "text": "A bank of cobbles as high as a house, in a great ring beside the M6 at Penrith, with one tall stone left in the middle. All the cobbles were carried up from the river. King Arthur's Round Table, which is another henge, is only a few minutes' walk away.",
+  "src": "https://en.wikipedia.org/wiki/Mayburgh_Henge"
+ },
+ {
+  "id": "monkswellwavertree",
+  "n": "Monk's Well, Wavertree",
+  "lon": -2.9147,
+  "lat": 53.3997,
+  "g": "well",
+  "text": "A sandstone well in Wavertree in Liverpool, with a cross on top. The Latin cut into it is dated 1414. It says that if you give nothing here, the Devil is laughing at you from below.",
+  "src": "https://en.wikipedia.org/wiki/Monk%27s_Well"
+ },
+ {
+  "id": "mountvenus",
+  "n": "Mount Venus",
+  "lon": -6.3105,
+  "lat": 53.2613,
+  "g": "stone",
+  "text": "A huge capstone among the bushes near a road outside Dublin, about forty-four tons of it, partly fallen off the stones that held it up.",
+  "src": "https://en.wikipedia.org/wiki/Mount_Venus"
+ },
+ {
+  "id": "moylishawedgetomb",
+  "n": "Moylisha Wedge Tomb",
+  "lon": -6.6222,
+  "lat": 52.7513,
+  "g": "tomb",
+  "text": "A wedge tomb on the side of a hill near Shillelagh. People living near by call it the bed of the fairies. The old Irish name could also mean the bed of the arrow, and a mould for making spearheads was found when it was dug.",
+  "src": "https://en.wikipedia.org/wiki/Moylisha_Wedge_Tomb"
+ },
+ {
+  "id": "moytirraeastcourttom",
+  "n": "Moytirra East Court Tomb",
+  "lon": -8.2838,
+  "lat": 54.0758,
+  "g": "tomb",
+  "text": "A court tomb above Lough Arrow that people called the Giant's Grave. He was killed in the Battle of Moytura, when the gods of Ireland fought the Fomorians on this ground.",
+  "src": "https://en.wikipedia.org/wiki/Moytirra_East_Court_Tomb"
+ },
+ {
+  "id": "menscryfa",
+  "n": "Mên Scryfa",
+  "lon": -5.6041,
+  "lat": 50.1618,
+  "g": "stone",
+  "text": "A stone standing in the middle of a field not far from Mên-an-Tol, with a name cut in it: Rialobranus, son of Cunovalus. The story is that he was killed in a battle here and buried beside the stone, and that it's exactly as tall as he was. People looking for his treasure dug it up in 1849.",
+  "src": "https://en.wikipedia.org/wiki/M%C3%AAn_Scryfa"
+ },
+ {
+  "id": "ninemaidens",
+  "n": "Nine Maidens",
+  "lon": -4.9093,
+  "lat": 50.4716,
+  "g": "stone",
+  "text": "A row of stones on the open ground north of St Columb Major. They were nine sisters who danced on a Sunday. A bigger stone further off, called the Fiddler, was the man who played for them.",
+  "src": "https://en.wikipedia.org/wiki/Nine_Maidens_stone_row"
+ },
+ {
+  "id": "ninestonesclose",
+  "n": "Nine Stones Close",
+  "lon": -1.6644,
+  "lat": 53.1605,
+  "g": "circle",
+  "text": "Four tall stones on Harthill Moor in Derbyshire, which are all that's left of a bigger ring. They're also called the Grey Ladies. The antiquarian Hayman Rooke wrote about them in 1782 and took them for a temple of the druids.",
+  "src": "https://en.wikipedia.org/wiki/Nine_Stones_Close"
+ },
+ {
+  "id": "ourladyswell",
+  "n": "Our Lady's Well",
+  "lon": -2.2708,
+  "lat": 51.8542,
+  "g": "well",
+  "text": "A little stone well house in a field at Hempsted, outside Gloucester, looking down on the Severn. On the back of it there's a worn carving of St Anne with her daughter Mary and an angel. Pilgrims came here to be cured.",
+  "src": "https://en.wikipedia.org/wiki/Our_Lady%27s_Well,_Hempsted"
+ },
+ {
+  "id": "ousdalebroch",
+  "n": "Ousdale Broch",
+  "lon": -3.5793,
+  "lat": 58.1484,
+  "g": "fort",
+  "text": "A broch on a terrace above a burn, just off the A9 in Caithness, mended by local people so that you can walk in under the original roof of the passage. A skeleton was found by the door to the stairs, buried face down.",
+  "src": "https://en.wikipedia.org/wiki/Ousdale_Broch"
+ },
+ {
+  "id": "parclebreoschambered",
+  "n": "Parc le Breos Chambered Tomb",
+  "lon": -4.1127,
+  "lat": 51.5885,
+  "g": "tomb",
+  "text": "A long stone tomb in a quiet green valley on Gower, with a passage that you can walk into. It was opened in 1869 by men looking for road stone. The bones of at least forty people were inside, and they'd been put there over many generations.",
+  "src": "https://en.wikipedia.org/wiki/Parc_Cwm_long_cairn"
+ },
+ {
+  "id": "porlockstonecircle",
+  "n": "Porlock Stone Circle",
+  "lon": -3.6538,
+  "lat": 51.1894,
+  "g": "circle",
+  "text": "A ring of small stones in the heather above Porlock. Nobody noticed it until the 1920s, and stones have been moved and added since then, so what you see now is partly old and partly new.",
+  "src": "https://en.wikipedia.org/wiki/Porlock_Stone_Circle"
+ },
+ {
+  "id": "poulnabronedolmen",
+  "n": "Poulnabrone dolmen",
+  "lon": -9.14,
+  "lat": 53.0487,
+  "g": "tomb",
+  "text": "The best-known tomb in Ireland, standing by itself on the bare limestone of the Burren. When it was dug in the 1980s there were thirty-three people in it, and hardly any had lived past thirty. One of the men had the tip of a stone weapon still in his hip.",
+  "src": "https://en.wikipedia.org/wiki/Poulnabrone_dolmen"
+ },
+ {
+  "id": "proleekdolmen",
+  "n": "Proleek Dolmen",
+  "lon": -6.3479,
+  "lat": 54.0372,
+  "g": "tomb",
+  "text": "An enormous capstone balanced on three stones, just outside Dundalk. A Scottish giant carried it here, and he's buried in the other tomb close by. If you can throw three pebbles so that they stay up on top, you'll be granted a wish, or be married within the year.",
+  "src": "https://en.wikipedia.org/wiki/Proleek_Dolmen"
+ },
+ {
+  "id": "rempstonestonecircle",
+  "n": "Rempstone Stone Circle",
+  "lon": -2.009,
+  "lat": 50.6384,
+  "g": "circle",
+  "text": "A stone circle hidden in a wood near Corfe Castle, with only part of its ring left. The Devil is supposed to have been aiming at the castle when he threw them, and they fell short.",
+  "src": "https://en.wikipedia.org/wiki/Rempstone_Stone_Circle"
+ },
+ {
+  "id": "rudstonmonolith",
+  "n": "Rudston Monolith",
+  "lon": -0.3226,
+  "lat": 54.0939,
+  "g": "stone",
+  "text": "The tallest standing stone in Britain is in a churchyard, in the village of Rudston. It's nearly twenty-six feet high, and the church was built next to it. William Stukeley dug here and found a lot of skulls, and he thought that they might have been sacrifices.",
+  "src": "https://en.wikipedia.org/wiki/Rudston_Monolith"
+ },
+ {
+  "id": "scorhill",
+  "n": "Scorhill",
+  "lon": -3.9054,
+  "lat": 50.6706,
+  "g": "circle",
+  "text": "One of the finest circles on Dartmoor, out on the common beyond Gidleigh. In the story, women who had been unfaithful had to wash in a pool, run round the ring three times, climb through the hole in a rock called the Tolmen, and then come and pray in front of the stones. It's also said that horses won't walk through the middle.",
+  "src": "https://en.wikipedia.org/wiki/Scorhill"
+ },
+ {
+  "id": "slievenaglashawedget",
+  "n": "Slievenaglasha Wedge Tomb",
+  "lon": -9.0517,
+  "lat": 53.0173,
+  "g": "tomb",
+  "text": "A wedge tomb high on the limestone in County Clare, where a smith kept a magical sea-green cow that he had stolen from Spain. She gave so much milk that it ran down the mountain in rivers. A hag milked her into a sieve, and the cow either died of grief or went away for ever.",
+  "src": "https://en.wikipedia.org/wiki/Slievenaglasha_Wedge_Tomb"
+ },
+ {
+  "id": "sperrisquoit",
+  "n": "Sperris Quoit",
+  "lon": -5.5445,
+  "lat": 50.1902,
+  "g": "tomb",
+  "text": "A ruined tomb on the moor near Zennor, the furthest north of all the Cornish quoits. Sperris is a Cornish word for a spirit or a hobgoblin.",
+  "src": "https://en.wikipedia.org/wiki/Sperris_Quoit"
+ },
+ {
+  "id": "stgwenfaenswell",
+  "n": "St Gwenfaen's Well",
+  "lon": -4.61,
+  "lat": 53.247,
+  "g": "well",
+  "text": "A holy well on the cliffs of Holy Island in Anglesey, with stone steps and seats cut round it. People came here for troubles of the mind and dropped two white quartz pebbles into the water. St Gwenfaen herself is said to have been chased by druids, and climbed a stack of rock in the sea, and been carried off it by angels when the tide came in.",
+  "src": "https://en.wikipedia.org/wiki/St_Gwenfaen%27s_Well"
+ },
+ {
+  "id": "stlythanschamberedto",
+  "n": "St Lythans Chambered Tomb",
+  "lon": -3.2951,
+  "lat": 51.4426,
+  "g": "tomb",
+  "text": "One huge capstone resting on three others, in a field near Dyffryn Gardens, six thousand years old. On Midsummer's Eve the capstone is said to spin round three times, and then all the stones go down to the river to bathe. An older Welsh name for it means the kennel of the greyhound bitch.",
+  "src": "https://en.wikipedia.org/wiki/St_Lythans_burial_chamber"
+ },
+ {
+  "id": "stblaiseswell",
+  "n": "St. Blaise's Well",
+  "lon": 0.022,
+  "lat": 51.403,
+  "g": "well",
+  "text": "A spring in the grounds of the old Bishop's Palace in Bromley, with iron in the water. People came here to be healed, and pilgrims who prayed at the chapel were let off forty days of their penance. It was buried and forgotten after the Reformation, and in 1754 the bishop's chaplain noticed a rusty yellow trickle and found it again.",
+  "src": "https://en.wikipedia.org/wiki/St._Blaise%27s_Well"
+ },
+ {
+  "id": "stcuanswell",
+  "n": "St. Cuan's Well",
+  "lon": -8.3161,
+  "lat": 53.4153,
+  "g": "well",
+  "text": "A holy well in the east of County Galway, with St Cuan's church in ruins next to it. People came here to be cured. It was said that you could never get the water to boil.",
+  "src": "https://en.wikipedia.org/wiki/St._Cuan%27s_Well"
+ },
+ {
+  "id": "stpatrickswellclonme",
+  "n": "St. Patrick's Well, Clonmel",
+  "lon": -7.7523,
+  "lat": 52.3576,
+  "g": "well",
+  "text": "A lake in a green hollow near Clonmel, fed by a spring, with a ruined church beside it and a rough stone cross standing out in the water. St Patrick is said to have come here, and it's still a place where people come to pray.",
+  "src": "https://en.wikipedia.org/wiki/St._Patrick%27s_Well,_Clonmel"
+ },
+ {
+  "id": "strichenstonecircle",
+  "n": "Strichen Stone Circle",
+  "lon": -2.1074,
+  "lat": 57.5804,
+  "g": "circle",
+  "text": "A circle on a hill near Strichen, with a great stone lying on its side between two others. Boswell brought Dr Johnson to see it in 1773, because he wanted to look at a druid's temple. It has been knocked down twice since then, and put back.",
+  "src": "https://en.wikipedia.org/wiki/Strichen_stone_circle"
+ },
+ {
+  "id": "swinside",
+  "n": "Swinside",
+  "lon": -3.2738,
+  "lat": 54.2825,
+  "g": "circle",
+  "text": "Fifty-five stones on a shelf under Black Combe, standing nearly shoulder to shoulder. People were building a church here, and every night the Devil pulled down what they had put up in the day, until all that was left was this ring. That's why it is also called Sunkenkirk.",
+  "src": "https://en.wikipedia.org/wiki/Swinside"
+ },
+ {
+  "id": "calfhouse",
+  "n": "The Calf House",
+  "lon": -7.8852,
+  "lat": 54.2649,
+  "g": "tomb",
+  "text": "A tomb in the Burren Forest in County Cavan. People called it the Druid's Altar, and also the Calf House. Another tomb, the Giant's Leap, is close by.",
+  "src": "https://en.wikipedia.org/wiki/Calf_House"
+ },
+ {
+  "id": "devilsden",
+  "n": "The Devil's Den",
+  "lon": -1.7826,
+  "lat": 51.4257,
+  "g": "tomb",
+  "text": "A great slab on two stones, standing in a dry valley near Marlborough. People said that if you poured water into the hollows on top of it, a demon would come in the night and drink it.",
+  "src": "https://en.wikipedia.org/wiki/The_Devil%27s_Den"
+ },
+ {
+  "id": "longstonemottistone",
+  "n": "The Longstone, Mottistone",
+  "lon": -1.4255,
+  "lat": 50.6563,
+  "g": "tomb",
+  "text": "A tall pillar of stone at the edge of a wood above Mottistone on the Isle of Wight, with a smaller one lying at its foot. People have said that the small one was for sacrifices, but it was only moved there in the 1850s, when a landowner turned it over to look underneath. Pagans still meet here.",
+  "src": "https://en.wikipedia.org/wiki/The_Longstone,_Mottistone"
+ },
+ {
+  "id": "merrymaidens",
+  "n": "The Merry Maidens",
+  "lon": -5.5888,
+  "lat": 50.0651,
+  "g": "circle",
+  "text": "Nineteen stones in a perfect ring in a field near St Buryan. They were nineteen girls who went dancing on a Sunday, and they were turned to stone for it. Two tall stones in the fields to the north-east are the pipers who had been playing for them.",
+  "src": "https://en.wikipedia.org/wiki/The_Merry_Maidens"
+ },
+ {
+  "id": "ninestones",
+  "n": "The Nine Stones",
+  "lon": -2.5526,
+  "lat": 50.7122,
+  "g": "circle",
+  "text": "Nine stones in a ring under the trees, right beside the main road at Winterbourne Abbas. People have called them the Devil's Nine Stones, and the Nine Ladies, and in one telling they are children who were turned to stone. Another name for them is Lady Williams and her Dog. Druids still hold ceremonies here.",
+  "src": "https://en.wikipedia.org/wiki/Nine_Stones,_Winterbourne_Abbas"
+ },
+ {
+  "id": "pipersstones",
+  "n": "The Piper's Stones",
+  "lon": -6.6128,
+  "lat": 53.0719,
+  "g": "circle",
+  "text": "Sixteen granite boulders on a rise in County Wicklow. They were people who were caught dancing here on a Sunday, and the big stone standing by itself outside the ring was the piper. There's an old hawthorn growing at the edge, and it belongs to the fairies.",
+  "src": "https://en.wikipedia.org/wiki/Piper%27s_Stones"
+ },
+ {
+  "id": "pipersbodminmoor",
+  "n": "The Pipers, Bodmin Moor",
+  "lon": -4.4599,
+  "lat": 50.5155,
+  "g": "stone",
+  "text": "Two stones on Bodmin Moor, a little way off from the three rings of the Hurlers. The Hurlers were men who were playing on a Sunday, and these two were the pipers who were playing for them.",
+  "src": "https://en.wikipedia.org/wiki/The_Pipers"
+ },
+ {
+  "id": "pipersstburyan",
+  "n": "The Pipers, St Buryan",
+  "lon": -5.5855,
+  "lat": 50.0678,
+  "g": "stone",
+  "text": "Two very tall stones in separate fields near the Merry Maidens. They were the pipers who played for the girls to dance on a Sunday. When they heard the clock in St Buryan strike midnight they ran for it, and this is how far they got.",
+  "src": "https://en.wikipedia.org/wiki/The_Pipers,_St_Buryan"
+ },
+ {
+  "id": "poindandhisman",
+  "n": "The Poind and his Man",
+  "lon": -1.8983,
+  "lat": 55.1334,
+  "g": "stone",
+  "text": "The Poind and his Man are a burial mound and a tall stone in Northumberland. There used to be two stones. The other one is in the gardens at Wallington, a few miles away.",
+  "src": "https://en.wikipedia.org/wiki/The_Poind_and_his_Man"
+ },
+ {
+  "id": "twelveapostlesdumfri",
+  "n": "The Twelve Apostles, Dumfries",
+  "lon": -3.6517,
+  "lat": 55.0979,
+  "g": "circle",
+  "text": "The biggest stone circle in Scotland, in a field near Dumfries. The stones were said to be the twelve apostles, and there are only eleven now. The one that was taken away was Judas.",
+  "src": "https://en.wikipedia.org/wiki/Twelve_Apostles_Stone_Circle"
+ },
+ {
+  "id": "twelveapostlesilkley",
+  "n": "The Twelve Apostles, Ilkley Moor",
+  "lon": -1.8095,
+  "lat": 53.9016,
+  "g": "circle",
+  "text": "Twelve stones up on the moor between Ilkley and Burley. There were as many as twenty once, and every one of them had fallen by the middle of the last century. Some people tried to put them up again without asking in 1971, and they soon fell over.",
+  "src": "https://en.wikipedia.org/wiki/Twelve_Apostles,_West_Yorkshire"
+ },
+ {
+  "id": "whitelady",
+  "n": "The White Lady",
+  "lon": -7.0461,
+  "lat": 52.1377,
+  "g": "stone",
+  "text": "A standing stone in a field above the sea near Dunmore East, shaped like a figure. It may have been painted white once. It could be very old, or it could have been put up to guide the fishing boats home.",
+  "src": "https://en.wikipedia.org/wiki/The_White_Lady_(Ireland)"
+ },
+ {
+  "id": "tomboftheeagles",
+  "n": "Tomb of the Eagles",
+  "lon": -2.922,
+  "lat": 58.74,
+  "g": "tomb",
+  "text": "A farmer called Ronald Simison found this tomb on the cliffs of South Ronaldsay in 1958. There were sixteen thousand human bones in it, from more than three hundred people, and among the bones were the claws of sea eagles. You used to go in lying on a trolley and pull yourself along by a rope.",
+  "src": "https://en.wikipedia.org/wiki/Tomb_of_the_Eagles"
+ },
+ {
+  "id": "torhousestonecircle",
+  "n": "Torhouse Stone Circle",
+  "lon": -4.5226,
+  "lat": 54.8775,
+  "g": "circle",
+  "text": "Nineteen boulders in a field near Wigtown, with three more in a line in the middle. They were said to be the tomb of Galdus, a king who fought the Romans.",
+  "src": "https://en.wikipedia.org/wiki/Torhouse"
+ },
+ {
+  "id": "torwoodbroch",
+  "n": "Torwood Broch",
+  "lon": -3.8744,
+  "lat": 56.0435,
+  "g": "fort",
+  "text": "A broch in thick woodland above Torwood near Falkirk, where the trees come right up to the walls. A colonel called Joseph Dundas dug it out in 1864. You go down a passage through a wall twenty feet thick into a round stone room open to the sky, and there are steps that go up inside the wall and stop.",
+  "src": "https://en.wikipedia.org/wiki/Tappoch_Broch"
+ },
+ {
+  "id": "trencromhill",
+  "n": "Trencrom Hill",
+  "lon": -5.4776,
+  "lat": 50.1738,
+  "g": "fort",
+  "text": "A giant called Trecobben lived on this hill above the Hayle estuary. He was throwing a hammer across to the giant of St Michael's Mount when he hit the other giant's wife and killed her. You can still walk round the walls of the fort on the top, and the well on its western side is called the Giant's Well.",
+  "src": "https://en.wikipedia.org/wiki/Trencrom_Hill"
+ },
+ {
+  "id": "unstanchamberedcairn",
+  "n": "Unstan Chambered Cairn",
+  "lon": -3.2494,
+  "lat": 58.9866,
+  "g": "tomb",
+  "text": "A grassy mound by the loch at Stenness that you go into on your hands and knees. Two people had been put in the side chamber sitting up, and there were others all along the tomb with a great many broken pots.",
+  "src": "https://en.wikipedia.org/wiki/Unstan_Chambered_Cairn"
+ },
+ {
+  "id": "uraghstonecircle",
+  "n": "Uragh Stone Circle",
+  "lon": -9.6938,
+  "lat": 51.8117,
+  "g": "circle",
+  "text": "Four low stones and one ten feet high, in a tiny ring between two lakes in Kerry. Somebody has dug a hole in the middle looking for treasure.",
+  "src": "https://en.wikipedia.org/wiki/Uragh_Stone_Circle"
+ },
+ {
+  "id": "wauludsbank",
+  "n": "Waulud's Bank",
+  "lon": -0.4582,
+  "lat": 51.9099,
+  "g": "circle",
+  "text": "A curved bank beside a park in Luton, about five thousand years old, close to where the River Lea comes up out of the ground. In the old story a god called Lug, or Lud, looked after the springs.",
+  "src": "https://en.wikipedia.org/wiki/Waulud%27s_Bank"
+ },
+ {
+  "id": "waunmawn",
+  "n": "Waun Mawn",
+  "lon": -4.7929,
+  "lat": 51.9713,
+  "g": "stone",
+  "text": "One tall stone and three that have fallen, on a Pembrokeshire hillside. They might be what is left of a big ring that was taken down and carried off to Stonehenge, which is very like the old story of Merlin bringing it from the west. Other people have looked at the rock since and don't agree.",
+  "src": "https://en.wikipedia.org/wiki/Waun_Mawn"
+ },
+ {
+  "id": "withypoolstonecircle",
+  "n": "Withypool Stone Circle",
+  "lon": -3.6604,
+  "lat": 51.0963,
+  "g": "circle",
+  "text": "A ring of little stones out on Withypool Hill on Exmoor, about thirty of them, and hardly any of them taller than the heather. There were probably a hundred once.",
+  "src": "https://en.wikipedia.org/wiki/Withypool_Stone_Circle"
+ },
+ {
+  "id": "woodhenge",
+  "n": "Woodhenge",
+  "lon": -1.7867,
+  "lat": 51.1896,
+  "g": "circle",
+  "text": "A henge two miles from Stonehenge that was made of timber, with concrete posts now to show where the trees stood. A small child was buried in the middle with a split skull. Maud Cunnington, who dug here in the 1920s, believed that it was a sacrifice. Other people think that the weight of the earth did it.",
+  "src": "https://en.wikipedia.org/wiki/Woodhenge"
+ },
+ {
+  "id": "wormyhillockhenge",
+  "n": "Wormy Hillock Henge",
+  "lon": -2.9163,
+  "lat": 57.3641,
+  "g": "circle",
+  "text": "The Dragon's Grave. A dragon had been attacking the villages round here, and the people got together and killed it, and this is where they buried it. The mound is really a very small henge, deep in the Clashindarroch Forest.",
+  "src": "https://en.wikipedia.org/wiki/Wormy_Hillock_Henge"
+ },
+ {
+  "id": "zennorquoit",
+  "n": "Zennor Quoit",
+  "lon": -5.5474,
+  "lat": 50.1879,
+  "g": "tomb",
+  "text": "A ruined tomb on the moor above Zennor, with a capstone that has slid down at one end. It used to be said that if you took any of the stones away they'd find their own way back in the night. In 1861 a farmer started turning it into a cattle shed, and the vicar gave him five shillings to build it somewhere else.",
+  "src": "https://en.wikipedia.org/wiki/Zennor_Quoit"
+ },
+ {
+  "id": "silburyhill",
+  "n": "Silbury Hill",
+  "lon": -1.8574,
+  "lat": 51.4157,
+  "g": "mound",
+  "text": "The tallest man-made mound of its age in Europe, built of chalk beside the road near Avebury, and nobody knows what it was for. King Sil is supposed to be buried inside it, sitting on a golden horse. In another story the Devil was carrying the earth to drop on Marlborough and the priests of Avebury stopped him. Miners sank a shaft from the top in 1776, and in 2002 it fell in and left a hole in the summit.",
+  "src": "https://en.wikipedia.org/wiki/Silbury_Hill"
+ },
+ {
+  "id": "skarabrae",
+  "n": "Skara Brae",
+  "lon": -3.3417,
+  "lat": 59.0487,
+  "g": "fort",
+  "text": "A village about five thousand years old on the Bay of Skaill in Orkney, with its stone furniture still in the houses. It lay under a grassy mound until the winter of 1850, when a great storm stripped the earth off it. The laird's son dug out four houses and then gave up. Another storm in 1924 carried part of one away.",
+  "src": "https://en.wikipedia.org/wiki/Skara_Brae"
+ },
+ {
+  "id": "standingstonesofsten",
+  "n": "Standing Stones of Stenness",
+  "lon": -3.2081,
+  "lat": 58.994,
+  "g": "circle",
+  "text": "Standing stones five miles from Stromness, in what may be the oldest henge in the British Isles. In the next field stood the Odin Stone, which had a hole through it. Couples held hands through the hole to be engaged, and a promise made there was called the Vow of Odin. In December 1814 Captain Mackay, who farmed the land and was tired of people crossing it, smashed it.",
+  "src": "https://en.wikipedia.org/wiki/Standing_Stones_of_Stenness"
+ },
+ {
+  "id": "knowth",
+  "n": "Knowth",
+  "lon": -6.4916,
+  "lat": 53.701,
+  "g": "tomb",
+  "text": "A great mound above the Boyne with seventeen smaller tombs round it, built about 3200 BC. More than two hundred of its stones are carved, which is over a third of all the megalithic art in western Europe. Two passages run into it, one from the east and one from the west, and each ends in a chamber of its own. Centuries later the kings of Northern Brega built their house on top.",
+  "src": "https://en.wikipedia.org/wiki/Knowth"
+ },
+ {
+  "id": "dowth",
+  "n": "Dowth",
+  "lon": -6.4502,
+  "lat": 53.7037,
+  "g": "tomb",
+  "text": "The third of the great tombs on the Boyne, and the one that has been left a ruin. The Royal Irish Academy dug into it in 1847 and left a crater that has never been filled. In the old story a king made the men of Ireland build a tower to heaven in one day, and his sister held the sun still for them. When her spell broke the sun went down, and the place was named Dubhadh, the darkening. On winter evenings the sun still reaches into the southern chamber.",
+  "src": "https://en.wikipedia.org/wiki/Dowth"
+ },
+ {
+  "id": "carrowmore",
+  "n": "Carrowmore",
+  "lon": -8.5192,
+  "lat": 54.2509,
+  "g": "tomb",
+  "text": "Thirty tombs on a low plateau west of Sligo, and another twenty-five have been destroyed since 1800. They stand round the largest of them, Listoghil. Over all of it is Knocknarea, with the great cairn on its top.",
+  "src": "https://en.wikipedia.org/wiki/Carrowmore"
+ },
+ {
+  "id": "carrowkeel",
+  "n": "Carrowkeel",
+  "lon": -8.3778,
+  "lat": 54.0533,
+  "g": "tomb",
+  "text": "Passage tombs on the Bricklieve Hills, the speckled hills, above Lough Arrow. R. A. S. Macalister dug them in 1911. Most of the bones went to Cambridge, where his father was a professor.",
+  "src": "https://en.wikipedia.org/wiki/Carrowkeel_Megalithic_Cemetery"
+ },
+ {
+  "id": "giantsring",
+  "n": "Giant's Ring",
+  "lon": -5.95,
+  "lat": 54.5403,
+  "g": "circle",
+  "text": "A henge near Shaw's Bridge on the edge of Belfast, with a small tomb standing off-centre inside the bank. It was built about 2700 BC. In the 18th century it was used for horse racing, and in 1837 Viscount Dungannon had a wall put round it to protect it.",
+  "src": "https://en.wikipedia.org/wiki/Giant%27s_Ring"
+ },
+ {
+  "id": "navanfort",
+  "n": "Navan Fort",
+  "lon": -6.6972,
+  "lat": 54.3481,
+  "g": "fort",
+  "text": "Emain Macha, where the kings of Ulster have their hall in the old tales. On the hill a huge round timber building was filled with stones, burnt on purpose and then buried under the mound that stands there now. Among the things found here was the skull of a Barbary monkey.",
+  "src": "https://en.wikipedia.org/wiki/Navan_Fort"
+ },
+ {
+  "id": "griananofaileach",
+  "n": "Grianán of Aileach",
+  "lon": -7.4276,
+  "lat": 55.0238,
+  "g": "fort",
+  "text": "A stone ringfort on top of Greenan Mountain in Inishowen. In the stories the Dagda built it round the grave of his son Aedh, who had been killed out of jealousy. The King of Munster destroyed it in 1101, and most of what stands now was rebuilt in 1870.",
+  "src": "https://en.wikipedia.org/wiki/Grianan_of_Aileach"
+ },
+ {
+  "id": "hillofuisneach",
+  "n": "Hill of Uisneach",
+  "lon": -7.562,
+  "lat": 53.49,
+  "g": "mound",
+  "text": "The hill said to be the centre of Ireland. The provinces met at a great boulder called the Stone of the Divisions, and people call it the Cat Stone because it looks like a cat sitting. Lugh and the Dagda are said to be buried on the hill, and the druids met here at Bealtaine. Diggers found a place where fires had been lit and then suddenly put out.",
+  "src": "https://en.wikipedia.org/wiki/Hill_of_Uisneach"
+ },
+ {
+  "id": "dunaonghasa",
+  "n": "Dún Aonghasa",
+  "lon": -9.7681,
+  "lat": 53.1258,
+  "g": "fort",
+  "text": "Four rings of dry stone wall on the Aran Islands, ending at the edge of a cliff a hundred metres above the sea. Part of the fort has already fallen in. Nobody knows exactly when it was built.",
+  "src": "https://en.wikipedia.org/wiki/D%C3%BAn_Aonghasa"
+ },
+ {
+  "id": "longmanofwilmington",
+  "n": "Long Man of Wilmington",
+  "lon": 0.188,
+  "lat": 50.81,
+  "g": "mound",
+  "text": "A giant outlined on the steep side of Windover Hill, with a staff in each hand. It used to be said that the monks of Wilmington Priory cut him. The oldest drawing of him was made in 1710, and a dig in 2003 suggested that he is no older than the 16th or 17th century. His outline was marked out in bricks in 1874, and it is painted blocks now.",
+  "src": "https://en.wikipedia.org/wiki/Long_Man_of_Wilmington"
+ },
+ {
+  "id": "maidencastle",
+  "n": "Maiden Castle",
+  "lon": -2.47,
+  "lat": 50.695,
+  "g": "fort",
+  "text": "The largest hillfort in Britain, just outside Dorchester. Mortimer and Tessa Wheeler dug here in the 1930s and found a cemetery at the east gate. Fourteen of the people in it had died violently, and one had a Roman catapult bolt in the back.",
+  "src": "https://en.wikipedia.org/wiki/Maiden_Castle,_Dorset"
+ },
+ {
+  "id": "oldsarum",
+  "n": "Old Sarum",
+  "lon": -1.8047,
+  "lat": 51.0933,
+  "g": "fort",
+  "text": "The hill where Salisbury used to be: an Iron Age fort with a castle and a cathedral built inside it. The sheriff and the bishop quarrelled, and in the 13th century the cathedral was moved down to the plain and the old town was taken apart for its stone. Hardly anybody lived here by the 17th century, but it went on sending members to Parliament until 1832.",
+  "src": "https://en.wikipedia.org/wiki/Old_Sarum"
+ },
+ {
+  "id": "cadburycastle",
+  "n": "Cadbury Castle",
+  "lon": -2.5318,
+  "lat": 51.0241,
+  "g": "fort",
+  "text": "A hillfort above South Cadbury. In 1542 John Leland wrote down that the people round about said it was King Arthur's Camelot. It was dug in the 1960s, and somebody had come back to the hill and built a great hall on it in about 470.",
+  "src": "https://en.wikipedia.org/wiki/Cadbury_Castle,_Somerset"
+ },
+ {
+  "id": "hurlers",
+  "n": "The Hurlers",
+  "lon": -4.458,
+  "lat": 50.5164,
+  "g": "circle",
+  "text": "Three stone circles on Bodmin Moor, half a mile from Minions. They were men who played hurling on a Sunday and were turned to stone for it, and the two stones standing to the west are pipers who played on a Sunday. It's said that nobody can count them. John Norden came to see them about 1584.",
+  "src": "https://en.wikipedia.org/wiki/The_Hurlers"
+ },
+ {
+  "id": "lanyonquoit",
+  "n": "Lanyon Quoit",
+  "lon": -5.5992,
+  "lat": 50.1475,
+  "g": "tomb",
+  "text": "A great slab on stone legs two miles from Morvah. In the 18th century it stood on four of them, high enough for a man on horseback to ride under. It fell in a storm on 19 October 1815 and was put up again nine years later, and it doesn't look as it did.",
+  "src": "https://en.wikipedia.org/wiki/Lanyon_Quoit"
+ },
+ {
+  "id": "trethevyquoit",
+  "n": "Trethevy Quoit",
+  "lon": -4.4554,
+  "lat": 50.4932,
+  "g": "tomb",
+  "text": "Five standing stones with a huge slab on top, between St Cleer and Darite. Local people call it the giant's house. There is a hole right through the upper end of the capstone.",
+  "src": "https://en.wikipedia.org/wiki/Trethevy_Quoit"
+ },
+ {
+  "id": "merrivalestonerows",
+  "n": "Merrivale stone rows",
+  "lon": -4.0509,
+  "lat": 50.5583,
+  "g": "stone",
+  "text": "Double rows of stones on Dartmoor, with a stone circle and a tall standing stone near them. One row is 263 metres long and has what is left of a barrow in the middle of it. People called it the Plague Market, because food for Tavistock is supposed to have been left here when the town had the plague.",
+  "src": "https://en.wikipedia.org/wiki/Merrivale,_Devon"
+ },
+ {
+  "id": "belasknap",
+  "n": "Belas Knap",
+  "lon": -1.9708,
+  "lat": 51.9272,
+  "g": "tomb",
+  "text": "A long barrow on Cleeve Hill above Winchcombe. The grand doorway at the end is a false one, and the real chambers are in the sides. In the rubble behind the false door the diggers of the 1860s found five children and the skull of a young man. A dig in 1963 found thirty-eight skeletons.",
+  "src": "https://en.wikipedia.org/wiki/Belas_Knap"
+ },
+ {
+  "id": "stoneylittletonlongb",
+  "n": "Stoney Littleton Long Barrow",
+  "lon": -2.3817,
+  "lat": 51.3133,
+  "g": "tomb",
+  "text": "A long barrow near Wellow, built about 3500 BC, with a gallery and seven chambers opening off it. The print of a fossil ammonite is on the left-hand doorpost. The entrance faces roughly towards the midwinter sunrise.",
+  "src": "https://en.wikipedia.org/wiki/Stoney_Littleton_Long_Barrow"
+ },
+ {
+  "id": "suttonhoo",
+  "n": "Sutton Hoo",
+  "lon": 1.3389,
+  "lat": 52.0897,
+  "g": "tomb",
+  "text": "The burial mounds near Woodbridge where a ship was found in 1939 with a king's things in it: a helmet, a sword, a shield, a lyre and silver from the Eastern Roman Empire. He was most likely Rædwald, king of the East Angles. Edith Pretty owned the land, and Basil Brown, who had taught himself, did the digging. Elsewhere on the site were people who had been hanged or beheaded, and only their shapes were left in the sand.",
+  "src": "https://en.wikipedia.org/wiki/Sutton_Hoo"
+ },
+ {
+  "id": "seahenge",
+  "n": "Seahenge",
+  "lon": 0.5214,
+  "lat": 52.9681,
+  "g": "circle",
+  "text": "A ring of fifty-five split oak trunks round an oak stump set upside down, which the sea uncovered on the beach at Holme. The trees were felled in the spring or summer of 2049 BC. It was dug up in 1999, while local people and pagans protested. A reconstruction is in the Lynn Museum.",
+  "src": "https://en.wikipedia.org/wiki/Seahenge"
+ },
+ {
+  "id": "thornboroughhenges",
+  "n": "Thornborough Henges",
+  "lon": -1.5639,
+  "lat": 54.21,
+  "g": "circle",
+  "text": "Three henges in a row on the plain above the River Ure, with a kink in the line. Their banks may once have been coated with white gypsum, so that they could be seen for miles. It has been called the Stonehenge of the North.",
+  "src": "https://en.wikipedia.org/wiki/Thornborough_Henges"
+ },
+ {
+  "id": "dunadd",
+  "n": "Dunadd",
+  "lon": -5.4786,
+  "lat": 56.0861,
+  "g": "fort",
+  "text": "The rock fort of the kings of Dál Riata, beside the River Add. A footprint is cut into the rock below the top, with a basin near it, and the kings are thought to have used it when they were made. A boar and a line of ogham are carved on the same slab.",
+  "src": "https://en.wikipedia.org/wiki/Dunadd"
+ },
+ {
+  "id": "clavacairns",
+  "n": "Clava Cairns",
+  "lon": -4.0744,
+  "lat": 57.4737,
+  "g": "tomb",
+  "text": "Three cairns in a line east of Inverness. The passages of the tombs point south-west, towards the midwinter sunset. From the middle cairn three paths of stone run out like rays to three of the standing stones. Stones with cups and rings on them were built into the cairns, and they had been carved before that.",
+  "src": "https://en.wikipedia.org/wiki/Clava_cairn"
+ },
+ {
+  "id": "machriemoor",
+  "n": "Machrie Moor",
+  "lon": -5.3137,
+  "lat": 55.5408,
+  "g": "circle",
+  "text": "Six stone circles on a moor on Arran, some of granite boulders and some of tall red sandstone pillars. One of them, a double ring, is called Fingal's Cauldron Seat.",
+  "src": "https://en.wikipedia.org/wiki/Machrie_Moor_Stone_Circles"
+ },
+ {
+  "id": "cairnpapplehill",
+  "n": "Cairnpapple Hill",
+  "lon": -3.6225,
+  "lat": 55.9281,
+  "g": "tomb",
+  "text": "A hilltop near Bathgate with a view from coast to coast, used for about four thousand years. First there was a henge, then a grave, then a cairn over the grave and a much bigger cairn over that. It was hidden under trees until Stuart Piggott dug it in 1947.",
+  "src": "https://en.wikipedia.org/wiki/Cairnpapple_Hill"
+ },
+ {
+  "id": "greycairnsofcamster",
+  "n": "Grey Cairns of Camster",
+  "lon": -3.2662,
+  "lat": 58.3793,
+  "g": "tomb",
+  "text": "Two cairns about five thousand years old in the peat of Caithness, one of them long with horns at each end. Narrow passages lead in to the chambers. This was good farmland when they were built, and the peat came later.",
+  "src": "https://en.wikipedia.org/wiki/Grey_Cairns_of_Camster"
+ },
+ {
+  "id": "easteraquhorthies",
+  "n": "Easter Aquhorthies",
+  "lon": -2.4456,
+  "lat": 57.277,
+  "g": "circle",
+  "text": "A stone circle near Inverurie with every one of its stones still standing. Nine are in the ring, eight of grey granite and one of red jasper. A block of red granite, flecked with crystals, lies on its side between two grey pillars.",
+  "src": "https://en.wikipedia.org/wiki/Easter_Aquhorthies_stone_circle"
+ },
+ {
+  "id": "loanheadofdaviot",
+  "n": "Loanhead of Daviot",
+  "lon": -2.421,
+  "lat": 57.3494,
+  "g": "circle",
+  "text": "A stone circle with one huge stone lying on its side between two pillars, the way they were built in Aberdeenshire. All of its stones are still in place. Beside it is a cemetery of about the same age, where the dead were burnt.",
+  "src": "https://en.wikipedia.org/wiki/Loanhead_of_Daviot_stone_circle"
+ },
+ {
+  "id": "barclodiadygawres",
+  "n": "Barclodiad y Gawres",
+  "lon": -4.5013,
+  "lat": 53.2075,
+  "g": "tomb",
+  "text": "A passage tomb in Anglesey. Five of its stones are carved with spirals, zigzags and lozenges. In the middle of the chamber somebody had poured a stew over a fire, made of wrasse, eel, frog, toad, grass snake, mouse, shrew and hare, and covered it with limpet shells and pebbles.",
+  "src": "https://en.wikipedia.org/wiki/Barclodiad_y_Gawres"
+ },
+ {
+  "id": "tinkinswood",
+  "n": "Tinkinswood",
+  "lon": -3.3081,
+  "lat": 51.4514,
+  "g": "tomb",
+  "text": "A tomb near Cardiff under a capstone of about forty tons, thought to be the largest in Britain. There were 920 human bones inside, nearly all of them broken. Anyone who spends the night here before May Day, St John's Day or Midwinter Day will die, go mad or become a poet. The boulders nearby are women who danced on the Sabbath.",
+  "src": "https://en.wikipedia.org/wiki/Tinkinswood"
+ },
+ {
+  "id": "kingarthursroundtabl",
+  "n": "King Arthur's Round Table",
+  "lon": -2.7403,
+  "lat": 54.6483,
+  "g": "circle",
+  "text": "A henge about ninety metres across in the village of Eamont Bridge. A road and the Crown Hotel cover its northern side. Mayburgh Henge is four hundred metres to the west.",
+  "src": "https://en.wikipedia.org/wiki/King_Arthur%27s_Round_Table"
+ },
+ {
+  "id": "duddofivestones",
+  "n": "Duddo Five Stones",
+  "lon": -2.112,
+  "lat": 55.6868,
+  "g": "circle",
+  "text": "Five stones of soft pink sandstone near the Scottish border, deeply grooved by the weather. There were seven once. They were called the Four Stones until 1903, when the fifth was stood up again to improve the skyline.",
+  "src": "https://en.wikipedia.org/wiki/Duddo_Five_Stones"
+ },
+ {
+  "id": "durringtonwalls",
+  "n": "Durrington Walls",
+  "lon": -1.7875,
+  "lat": 51.1925,
+  "g": "circle",
+  "text": "A huge henge near Stonehenge. Seven houses were found here between 2004 and 2006, and there may have been as many as a thousand, which would have made it the largest settlement in northern Europe for a while. In 2020 a survey found great pits in a ring round it.",
+  "src": "https://en.wikipedia.org/wiki/Durrington_Walls"
+ }
 ]

@@ -109,5 +109,18 @@ window.Trips = (function () {
   const clock = (t) => { try { return t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "").toLowerCase(); } catch (e) { return ""; } };
 
   const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.600 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800c0 5.900-8 10.800-8 10.800z"/></svg>';
-  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, addStop, addAlone, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  /* every place that can be on a trip: the ones with a page of their own, and the ancient sites, made to look like them */
+  const KINDS = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
+  const site = (a) => { const cut = a[4].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? a[4] : a[4].slice(0, cut + 1); return { id: a[6], n: a[2], pl: a[7], nat: "", k: "stones", anc: 1, g6: a[3], kind: KINDS[a[3]], tag: tag.replace(/\.$/, ""), story: a[4], more: a[4].slice(tag.length).trim(), visit: "Look up the way in before you go. It may be on private land.", lon: a[0], lat: a[1], w: a[5], et: a[8] || null, near: [] }; };
+  async function world(G) { let A = []; try { A = await Get("data/ancient.json"); } catch (e) { /* the main places are still there */ } return G.places.concat(A.map(site), G.haunts.map(short)); }
+  /* the short hauntings: a line each, and the spot on the map */
+  const short = (h) => { const cut = h[3].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? h[3] : h[3].slice(0, cut + 1); return { id: h[6], n: h[2], pl: h[7], nat: "", k: "haunt", short: 1, tag: tag.replace(/\.$/, ""), story: h[3], more: h[3].slice(tag.length).trim(), visit: "Look it up before you go. It may be private, or shut.", lon: h[0], lat: h[1], near: [] }; };
+  /* things that can be a favourite but not a stop: the old roads and lines, and the told stories */
+  const LINE = { road: "Old road", sky: "Sun line", path: "Corpse road", built: "Built line", long: "Long line" };
+  const extras = (G) => G.leys.map((l) => ({ id: lineId(l.id), n: l.n, pl: (LINE[l.k] || "Ley line") + ", " + say(l.km * 0.621371), nat: "", k: "line", tag: l.note, story: "", href: "index.html#l-" + l.id })).concat(G.stories.map((s) => ({ id: "story" + s.id, n: s.n, pl: "Told story. " + s.pl, nat: "", k: "told", tag: s.tag, story: "", href: "story-" + s.id + ".html", pic: s.img })));
+  const lineId = (id) => "line" + id.replace(/[^a-z0-9]/g, "");
+  /* a heart in the page itself, on a told story */
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-heart]").forEach((b) => { const id = b.dataset.heart, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
+  const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
+  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, addStop, addAlone, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

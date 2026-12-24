@@ -22,16 +22,22 @@ def build():
     old = {e['place']: {k: e[k] for k in ('f', 'w', 'h', 'cap', 'by', 'when', 'book', 'u')} for e in J('content/etchings.json')}
     for p in P:
         if p['id'] in old: p['et'] = old.pop(p['id'])
+    ANCIENT = J('content/ancient.json'); assert len({x['id'] for x in ANCIENT} | {p['id'] for p in P}) == len(ANCIENT) + len(P), 'an ancient site has no id of its own'
+    anc_et = {a['id']: old.pop(a['id']) for a in ANCIENT if a['id'] in old}
     assert not old, f'etchings for places that are not on the map: {list(old)}'
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:3]]
-    H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what']] for h in J('content/haunts.json')]
+    towns = J('data/towns.json')
+    def beside(a):   # the nearest town or village, for the line under the name
+        t = min(towns, key=lambda t: km(a, dict(lon=t[1], lat=t[2]))); return t[0] if km(a, dict(lon=t[1], lat=t[2])) < 1.3 else 'near ' + t[0]
+    HS = J('content/haunts.json'); H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what'], h['id'], beside(h)] for h in HS]
+    ids = [p['id'] for p in P] + [a['id'] for a in ANCIENT] + [h['id'] for h in HS]; assert len(set(ids)) == len(ids), 'two places have the same id'
     glow = [[h[0], h[1]] for h in H] + [[p['lon'], p['lat']] for p in P if p['k'] != 'stones']
     S = J('content/site.json')
-    out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], hero=S['hero'], crop=S['crop'])
+    out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], hero=S['hero'], crop=S['crop'], stories=[dict(id=s['id'], n=s['title'], tag=s['tag'], pl=s['where'], img=s.get('still', 'st_' + s['id'])) for s in sorted((J(f) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])])
     json.dump(out, open('data/guide.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     KIND = ['circle', 'stone', 'tomb', 'well', 'fort', 'mound']
-    json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src']] for a in J('content/ancient.json')], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src'], a['id'], a.get('pl') or beside(a)] + ([anc_et[a['id']]] if a['id'] in anc_et else []) for a in ANCIENT], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     nights = {}
     for e in J('content/calendar.json'):
         if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text']])

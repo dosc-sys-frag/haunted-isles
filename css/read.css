@@ -301,3 +301,4 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .dy-p{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.dy-p img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .dy-q{display:flex;flex-wrap:wrap;gap:0 22px;margin:4px 0 0}.dy-q a,.dy-q button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #dyline{margin:4px 0 18px}
+.glyph.line{background:linear-gradient(115deg,transparent 47%,rgba(180,160,230,.75) 49.5%,rgba(180,160,230,.75) 50.5%,transparent 53%),linear-gradient(180deg,#0b0f0e,#151d1a)}

@@ -157,3 +157,4 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 #signup[hidden]{display:none}#mine h3{margin-top:22px}#picktitle{margin:34px 0 0}
 .tp-jump{margin:4px 0 0!important}.tp-diary{scroll-margin-top:8px}
 .tp-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.tp-say{margin:0 0 10px;font-size:.98rem;color:#d6cfbd}
