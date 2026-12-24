@@ -58,7 +58,7 @@ window.Trips = (function () {
   }
   function card(t, by) {
     const S = t.s.map(by).filter(Boolean), a = S.find((p) => p.im) || S.find((p) => p.et), n = S.length;
-    return '<a class="fh-trip" href="' + esc(link(t)) + '"><span class="ph">' + (a ? '<img loading="lazy" src="img/' + (a.im ? a.im.f + ".webp" : a.et.f + ".jpg") + '" alt="">' : "") + route(S) + "</span><b>" + esc(title(t, S)) + "</b><small>" + [t.d ? longDate(t.d) : "", stops(n), n > 1 ? say(total(S)) : ""].filter(Boolean).map(esc).join(" &middot; ") + '</small><span class="see">Open the trip</span></a>';
+    return '<a class="fh-trip" href="' + esc(link(t)) + '"><span class="ph">' + (a ? '<img loading="lazy" src="img/' + (a.im ? a.im.f + ".webp" : a.et.f + ".jpg") + '" alt="">' : "") + route(S) + "</span><b>" + esc(title(t, S)) + "</b><small>" + [t.d ? longDate(t.d) : "", stops(n), n > 1 ? "about " + say(total(S) * ROAD) : ""].filter(Boolean).map(esc).join(" &middot; ") + '</small><span class="see">Open the trip</span></a>';
   }
 
   /* a trip as a link, and back again. Stops that are no longer on the map are left out by whoever opens it. */
@@ -79,6 +79,8 @@ window.Trips = (function () {
     const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lon - a.lon) * r, h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
     return 7917.5 * Math.asin(Math.sqrt(h));
   }
+  /* roads wind: over a day out in Britain and Ireland they come to about a third more than the straight lines */
+  const ROAD = 1.3;
   const total = (st) => st.slice(1).reduce((m, p, i) => m + miles(st[i], p), 0);
   const say = (m) => { const r = round(m); return r + (r === 1 ? " mile" : " miles"); };
   const round = (m) => (m < 20 ? Math.max(1, Math.round(m)) : 5 * Math.round(m / 5));
@@ -140,10 +142,10 @@ window.Trips = (function () {
   const short = (h) => { const cut = h[3].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? h[3] : h[3].slice(0, cut + 1); return { id: h[6], n: h[2], pl: h[7], nat: "", k: "haunt", short: 1, tag: tag.replace(/\.$/, ""), story: h[3], more: h[3].slice(tag.length).trim(), visit: "Look it up before you go. It may be private, or shut.", lon: h[0], lat: h[1], im: h[9] || null, et: h[8] || null, src: h[4] ? [["Read about it", h[4]]] : [], near: [] }; };
   /* things that can be a favourite but not a stop: the old roads and lines, and the told stories */
   const LINE = { road: "Old road", sky: "Sun line", path: "Corpse road", built: "Built line", long: "Long line" };
-  const extras = (G) => G.leys.map((l) => ({ id: lineId(l.id), n: l.n, pl: (LINE[l.k] || "Ley line") + ", " + say(l.km * 0.621371), nat: "", k: "line", tag: l.note, story: "", href: "index.html#l-" + l.id })).concat(G.stories.map((s) => ({ id: "story" + s.id, n: s.n, pl: "Told story. " + s.pl, nat: "", k: "told", tag: s.tag, story: "", href: "story-" + s.id + ".html", pic: s.img })));
+  const extras = (G) => G.leys.map((l) => ({ id: lineId(l.id), n: l.n, pl: (LINE[l.k] || "Ley line") + ", " + say(l.km * 0.621371), nat: "", k: "line", tag: l.note, story: "", href: "index.html#l-" + l.id })).concat(G.stories.map((s) => ({ id: "story" + s.id, n: s.n, pl: "Fireside tale. " + s.pl, nat: "", k: "told", tag: s.tag, story: "", href: "story-" + s.id + ".html", pic: s.img })));
   const lineId = (id) => "line" + id.replace(/[^a-z0-9]/g, "");
   /* a heart in the page itself, on a told story */
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-heart]").forEach((b) => { const id = b.dataset.heart, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
-  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

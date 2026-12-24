@@ -1,5 +1,5 @@
 """Writes the pages that are generated: patterns, about, places, trails, calendar, sightings, gradings. Run by build.py."""
-import re,os,sys
+import re,os,sys,glob
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json,math,html
@@ -8,7 +8,7 @@ CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CRO
 TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
 from head import head as HEAD_, sitemap
 def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
-    for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
+    for a,v in (('@TALES@',{8:'Eight',9:'Nine',10:'Ten',11:'Eleven',12:'Twelve'}.get(len(glob.glob('content/stories/*.json')),len(glob.glob('content/stories/*.json')))),('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
     open(name,'w').write('''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -130,20 +130,21 @@ pat='''<div class="finds">
 </div>'''
 page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
 
-def _cta(x): h=x.get("href") or ''; return 'Go to the story' if x.get('story') or h.startswith('story-') else 'See more old pictures' if h=='pictures.html' else 'See it on the map'
+def _cta(x): h=x.get("href") or ''; return 'Fireside tale' if x.get('story') or h.startswith('story-') else 'See more old pictures' if h=='pictures.html' else 'See it on the map'
 def _file(x): return f'<li><a href="{x.get("href") or ("story-"+x["story"]+".html" if x.get("story") else "index.html#p-"+x["place"])}"><img loading="lazy" src="img/{x["f"]}.jpg" alt="{x["alt"]}"><span class="fd">{x["when"]} &middot; {x["where"]}</span><b>{x["title"]}</b><span>{x["line"]}</span><span class="fgo">{_cta(x)}</span></a></li>'
 FILES='<div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">\n'+'\n'.join(_file(x) for x in json.load(open('content/files.json',encoding='utf8')) if x.get('shelf',1))+'\n</ul>'
 about='''<section class="ab ab-top"><div class="wrap ab-in">
 <figure class="ab-pic"><img src="img/ab_wood.webp" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="1280" height="960"><i class="mist"></i><figcaption class="cred" id="hero-cred"></figcaption></figure>
 <div class="ab-t"><h1>The Haunted <em>Isles</em></h1>
 <p class="by">A homage to <a href="https://openlibrary.org/works/OL2679442W" rel="noopener"><i>The Secret Country</i></a> by Janet and Colin Bord. By James Easley.</p>
-<p>The hills above Dover are full of old fortifications, most of them dug when Napoleon was expected, with gun positions and pillboxes from the last war built over them. As children we spent a lot of our time up there. The ways in had mostly been bricked up or covered with metal plates, so you got in through a broken window or a hole in a wall, and inside there were spiral stairs, drawbridges, storerooms and tunnels going further into the hill. We had our own names for the parts we knew: Pigeon Street, Troglodyte Alley, Crawler's Tunnel, and Smoky, after the smoke that was said to rise from the islands in its moat.</p>
-<p>Around that time I was given a book called <i>The Secret Country</i>. Janet and Colin Bord had gone round Britain to standing stones, wells and hills, photographed them, and written down what was told about each one. I used to pore over it, working out where everything was, and it changed how I looked at the places around me. A hill could have a story in it, and you had to look differently to see it, and go and explore to find it.</p>
-<p>We'd been doing much the same in the tunnels, where our heads were full of games, films and ghosts. I made The Haunted Isles to get that feeling back, of looking at an ordinary hill and wondering what might be up there.</p>
+<p>The Haunted Isles is a map of the stranger side of Britain and Ireland: the ghosts, the standing stones, the black dogs and the lights in the sky.</p>
+<p>Growing up in Dover, I was given a book called <i>The Secret Country</i> by Janet and Colin Bord, and I'd pore over it, working out where everything was. The hills above the town were already full of forts and tunnels that we'd climbed into and given our own names. The book made the rest of the country seem like that too.</p>
+<p>I've never quite lost the habit of looking at a hill, or a pub, or a bend in the road, and wondering what's supposed to have happened there. This map is my attempt to find out.</p>
 </div></div></section>
 <section class="ab">
 '''+FILES+'''
-<div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="stories.html">Hear a story</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
+<a class="ab-fire" href="stories.html"><img loading="lazy" src="img/hub_moor.jpg" alt=""><span><b>Fireside tales</b><span>@TALES@ hauntings told slowly in the dark, with the wind getting up behind you.</span><i class="btn">Come and sit by the fire</i></span></a>
+<div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
 <div class="acc">
 <details><summary>About James Easley</summary><div><p>James Easley spends his working life helping businesses make sense of themselves and much of his spare time doing things that probably make less sense to other people. Growing up on the edge of Dover, he developed a fascination with things that sit just outside the ordinary.</p><p>He's a strategist who loves frameworks but is fascinated by outliers, someone who seeks clarity and order, yet is drawn to ambiguity, complexity and the unknown.</p><p>He is the author of <a href="https://strangeadvantages.com" rel="noopener">Strange Advantages</a>, a book about how the things that make us different are often the things that make us valuable. He is also on <a href="https://www.linkedin.com/in/jameseasley001" rel="noopener">LinkedIn</a>.</p></div></details>
 <details><summary>Before you go</summary><div><p>Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div></details>
@@ -155,7 +156,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 <p><b>Crop circles.</b> @CROPS@ reports from the Crop Circle Connector archive, gathered by <a href="https://github.com/digitaleuan/gce_predictor">DigitalEuan</a> and used under the MIT licence.</p>
 <p><b>Lights in the sky.</b> Reports to the <a href="https://blog.nationalarchives.gov.uk/guest-blog-ufo-desk-closed/">Ministry of Defence</a>, the American centre NUFORC and the French office GEIPAN.</p>
 <p><b>The map.</b> OpenFreeMap, drawn from OpenStreetMap. The towns and villages in the search are from <a href="https://www.geonames.org">GeoNames</a>, under CC BY 4.0.</p>
-<p><b>The sounds.</b> Made by James Easley for <a href="https://strangeadvantages.com">Strange Advantages</a>. The recordings in the stories are credited at the end of each one.</p></div></details>
+<p><b>The sounds.</b> Made by James Easley for <a href="https://strangeadvantages.com">Strange Advantages</a>. The recordings in the fireside tales are credited at the end of each one.</p></div></details>
 <details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
 <p class="legal"><a href="privacy.html">Privacy and terms</a></p></div></div></section>'''
 page('about.html','about','About','Ghosts, strange lights and old stones in Britain and Ireland.',about)
@@ -195,10 +196,10 @@ def trails():
     e=lambda x:html.escape(str(x),quote=True).replace('&#x27;',"'"); by={x['id']:x for x in json.load(open('data/guide.json'))['places']}; J=['<button type="button" data-t="" aria-pressed="true">All</button>']; O=[]
     for t in json.load(open('data/trails.json')):
         st=[by[x] for x in t['stops']]; im=by[t['lead']].get('im'); c=im and im.get('c')
-        mi=sum(math.hypot((a['lat']-b['lat'])*69.1,(a['lon']-b['lon'])*69.1*math.cos(math.radians((a['lat']+b['lat'])/2))) for a,b in zip(st,st[1:])); mi=max(1,round(mi)) if mi<20 else 5*round(mi/5)
+        mi=sum(math.hypot((a['lat']-b['lat'])*69.1,(a['lon']-b['lon'])*69.1*math.cos(math.radians((a['lat']+b['lat'])/2))) for a,b in zip(st,st[1:])); mi*=1.3; mi=max(1,round(mi)) if mi<20 else 5*round(mi/5)
         pt=[f"{x['lat']},{x['lon']}" for x in st]; d='https://www.google.com/maps/dir/?api=1&amp;origin='+pt[0]+'&amp;destination='+pt[-1]+('&amp;waypoints='+'%7C'.join(pt[1:-1]) if len(pt)>2 else '')
         J.append(f'<button type="button" data-t="{t["id"]}" aria-pressed="false">'+e(re.sub('^Kent: the haunted ','Kent ',t['n']) if t['n'].startswith('Kent') else t['n'].split(':')[0])+'</button>')
-        O.append(f'<article class="trail" id="{t["id"]}"><div class="top">'+(f'<img loading="lazy" src="img/{im["f"]}.webp" alt="{e(by[t["lead"]]["n"])}">' if im else '')+f'<div><h3>{e(t["n"])}</h3></div></div><div class="in"><ul class="facts"><li>{e(t["how"])}</li><li>{len(st)} stops</li><li>{mi} mile{"s" if mi>1 else ""} in a straight line</li><li>Best time: {e(t["when"])}</li></ul><p>{e(t["intro"])}</p><ol class="tstops">'
+        O.append(f'<article class="trail" id="{t["id"]}"><div class="top">'+(f'<img loading="lazy" src="img/{im["f"]}.webp" alt="{e(by[t["lead"]]["n"])}">' if im else '')+f'<div><h3>{e(t["n"])}</h3></div></div><div class="in"><ul class="facts"><li>{e(t["how"])}</li><li>{len(st)} stops</li><li>About {mi} mile{"s" if mi>1 else ""}</li><li>Best time: {e(t["when"])}</li></ul><p>{e(t["intro"])}</p><ol class="tstops">'
           +''.join(f'<li><a href="index.html#p-{x["id"]}">'+(f'<img loading="lazy" src="img/{x["im"]["f"]}_t.jpg" alt="">' if x.get('im') else f'<span class="ph"><i class="glyph {x["k"]}"></i></span>')+f'<span><b>{e(x["n"])}</b><small>{e(x["tag"])}</small><small>{e(x["visit"])}</small></span></a></li>' for x in st)
           +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a><a class="btn" href="plan.html#from={t["id"]}" data-from="{t["id"]}">Make this a road trip</a></div>'
           +(f'<p class="cred" style="margin:12px 0 0">Top photo: <a href="{e(c["u"])}" rel="noopener">{e("Unknown author" if c["a"]=="Unknown" else c["a"])}</a>, {e(c["l"])}</p>' if c else '')+'</div></article>')

@@ -34,10 +34,10 @@
   }
   function drawStops() {
     const S = stops(), n = S.length;
-    $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", " + Trips.say(Trips.total(S)) + " in a straight line. Allow more by road." : "");
+    $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", about " + Trips.say(Trips.total(S) * Trips.ROAD) + "." : "");
     list(); $("#yname").textContent = n ? Trips.title(D, S) : "";
     $("#picktitle").textContent = n ? "Add more places" : Trips.list().length ? "Plan another" : ""; $("#picktitle").hidden = !$("#picktitle").textContent;
-    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 " + Trips.say(Trips.total(S)) + "" : ""); $("#sort").hidden = n < 4;
+    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : ""); $("#sort").hidden = n < 4;
   }
   /* about one trip: its stops, then more places, then the others. About all of them: the trips, then the places. */
   function arrange() { const bar = $("#bar"), want = D.s.length ? ["#yours", "#pick", "#mine"] : ["#mine", "#pick", "#yours"], now = [...bar.parentNode.children].filter((x) => want.includes("#" + x.id)).map((x) => "#" + x.id); if (now.join() !== want.join()) want.forEach((x) => bar.before($(x))); }

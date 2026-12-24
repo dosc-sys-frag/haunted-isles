@@ -53,11 +53,11 @@ def write():
             beats += f"<section class=\"beat{' wide' if b.get('wide') else ''}\" id=\"{b['id']}\"{' hidden' if tap else ''}><div class=\"say\">{ck}{''.join(block(x) for x in b['b'])}</div></section>\n"
         after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div>{FIN}<h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a><button type="button" class="st-heart" data-heart="story{s['id']}"><span></span></button>
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul></div>
-<h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
+<h2>More fireside tales</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag']), head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article')) + f'''<body class="st {'tap' if tap else 'scroll'}" data-page="stories">
 {f'<img class="still" src="img/{s["still"]}.jpg" alt="">' if s.get('still') else ''}<canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
-<header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
+<header class="st-top"><a href="stories.html">&larr; Fireside tales</a>{SND}</header>
 <main>
 <section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>
 {beats}{after}
@@ -75,11 +75,11 @@ def write():
 </body>
 </html>
 ''')
-    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Stories', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.', head.head('stories.html', 'Stories told by the fire', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.')) + f'''<body class="st page" data-page="stories">
+    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Fireside tales', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.', head.head('stories.html', 'Fireside tales', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.')) + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <div class="st-top hub-snd">{SND}</div>
 <main>
-<header class="hub-top"><h1>Stories</h1><p>Come and sit down. There's room on this side, out of the smoke, and the fire will last until morning if we keep feeding it.</p><p>Don't mind the eyes, out past the light. They're here most nights, and they don't usually come any closer.</p><p>Now, where were we?</p></header>
+<header class="hub-top"><h1>Fireside tales</h1><p>Come and sit down. There's room on this side, out of the smoke, and the fire will last until morning if we keep feeding it.</p><p>Don't mind the eyes, out past the light. They're here most nights, and they don't usually come any closer.</p><p>Now, where were we?</p></header>
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
 <p class="hub-end">A new one goes up each month.</p>
 </main>
