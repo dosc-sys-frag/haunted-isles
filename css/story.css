@@ -132,3 +132,14 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .beat:has(.say:empty){padding:0;height:12vh;height:12svh}
 /* the sound button on the list of stories: top right, under the bar on a big screen */
 .hub-snd{position:absolute;left:auto}@media(min-width:900px){.hub-snd{top:var(--navh)}}
+
+/* two small lights that go slowly round the first button, so that it is the thing to press */
+.st #go{position:relative;overflow:visible;box-shadow:0 0 26px rgba(255,176,104,.16);animation:lure 5.5s ease-in-out infinite}
+@keyframes lure{50%{box-shadow:0 0 40px rgba(255,190,122,.4)}}
+@supports (offset-path:inset(0 round 99px)){
+.st #go::before,.st #go::after{content:"";position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#fff6df;box-shadow:0 0 8px 3px rgba(255,214,150,.85),0 0 22px 9px rgba(255,170,90,.4);offset-path:inset(0 round 99px);offset-rotate:0deg;pointer-events:none;animation:wisp 9s cubic-bezier(.45,.2,.55,.8) infinite,wisp2 3.7s ease-in-out infinite}
+.st #go::after{width:5px;height:5px;background:#e6fffb;box-shadow:0 0 7px 2px rgba(169,216,210,.85),0 0 18px 7px rgba(169,216,210,.35);animation:wisp 13s cubic-bezier(.35,.3,.65,.7) -5s infinite reverse,wisp2 5.1s ease-in-out -2s infinite}}
+@keyframes wisp{to{offset-distance:100%}}
+@keyframes wisp2{0%,100%{opacity:1;scale:1}45%{opacity:.35;scale:.7}70%{opacity:.9;scale:1.25}}
+.begun #go,.begun #go::before,.begun #go::after{animation:none}.begun #go::before,.begun #go::after{opacity:0}
+@media(prefers-reduced-motion:reduce){.st #go,.st #go::before,.st #go::after{animation:none}.st #go::before,.st #go::after{display:none}}
