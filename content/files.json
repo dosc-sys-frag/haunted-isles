@@ -161,5 +161,22 @@
    "Newcastle University Special Collections",
    "https://blogs.ncl.ac.uk/speccoll/2016/10/26/the-haunted-house-at-willington/"
   ]
+ },
+ {
+  "id": "oxneycourt",
+  "f": "s_oxney_court",
+  "alt": "A drawing of a long white house with battlements and a tall round turret, and goats on the grass in front",
+  "when": "1838",
+  "where": "Oxney, Kent",
+  "title": "Oxney Court",
+  "line": "The house in the wood at Oxney Bottom, drawn while there were still people living in it.",
+  "place": "oxney",
+  "story": "oxney",
+  "shelf": 0,
+  "open": [
+   "See the print",
+   "Rostron & Edwards",
+   "https://www.rostronandedwards.com/shop/Antique_Print/All_Prints/oxney-court-the-seat-of-richard-roffey-esq"
+  ]
  }
 ]
