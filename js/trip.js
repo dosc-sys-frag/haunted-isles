@@ -11,12 +11,13 @@
   const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean);
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html">Plan another</a></p></div>'; return; }
 
-  let name = Trips.title(T, S); const lead = S.find((p) => p.et && p.et.w >= p.et.h) || S.find((p) => p.im), etched = !!(lead && lead.et && lead.et.w >= lead.et.h);
+  /* the picture at the top is square, like the ones at the stops: an old print if one is near enough to square, or else a photograph from further along the way, so that it isn't the first stop's twice over */
+  let name = Trips.title(T, S); const nearly = (p) => p.et && p.et.w / p.et.h > 0.72 && p.et.w / p.et.h < 1.4, lead = S.find(nearly) || S.slice(1).find((p) => p.im) || S.find((p) => p.im || p.et), etched = !!lead && (nearly(lead) || !lead.im);
   document.title = name + " | The Haunted Isles";
   const find = () => Trips.list().find((t) => Trips.link(t) === Trips.link(T)); let mine = find();
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
 
-  let h = '<header class="tp-cover' + (etched ? " et" : "") + '"' + (lead ? ' style="background-image:url(img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + ')"' : "") + '><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
+  let h = '<header class="tp-cover">' + (lead ? '<span class="tp-cpic"><img src="img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + '"' + (etched ? "" : Trips.at(lead.im)) + ' alt=""></span>' : "") + '<div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
     '<ul class="facts" id="tfacts"></ul></div></header>';
   h += '<div class="wrap tp-body">';
@@ -42,14 +43,13 @@
   function stop(p, i) {
     const brief = p.anc || p.short, no = '<div class="tp-no">' + (i + 1) + "</div>", nights = when ? (N[p.id] || []).filter((n) => n[0] === when.getUTCMonth() + 1 && (n[1] === when.getUTCDate() || n[2] === "All month")) : [];
     /* an old picture stands in the photograph's place when there is no photograph */
-    const pic = p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="' + Trips.onMap(p) + '" data-open="' + p.id + '"><img decoding="async" loading="lazy" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "";
+    const pic = p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="' + Trips.onMap(p) + '" data-open="' + p.id + '"><img decoding="async" loading="lazy" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '"' + Trips.at(p.im) + ' alt="' + esc(p.n) + '"></a>' : "";
     return '<li class="tp-stop' + (pic ? "" : " bare") + '">' + (pic ? no + pic : "") + '<div class="tp-text">' + (pic ? "" : no) + "<h3>" + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + "</p>" +
       (brief ? '<p class="tp-say">' + esc(p.story) + "</p>" : '<p class="tag">' + esc(p.tag) + "</p>") +
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
       (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
-      (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") +
-      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read about it') + "</a></p></div></li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1]) * Trips.ROAD) + "</li>" : "");
+      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read about it') + "</a></p></div>" + (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") + "</li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1]) * Trips.ROAD) + "</li>" : "");
   }
   function paint() {
     name = Trips.title(T, S); document.title = name + " | The Haunted Isles"; box.querySelector("h1").textContent = name;
@@ -68,7 +68,7 @@
   box.innerHTML = h; paint();
   /* the order of the stops, changed here on the trip itself, with the route on the map above moving as they do */
   let fit = () => {};
-  const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>');
+  const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
   const list = Order($("#tstops"), { last: true, stops: () => S, thumb, esc, open: (p) => Entry.open(p), move: (ids) => {
     const k = keepIt(); S = ids.map((x) => by[x]); T.s = ids; const t = Trips.get(k); Trips.save({ k, n: t.n, d: t.d, w: t.w, s: ids }); history.replaceState(history.state, "", Trips.link(T)); mine = Trips.get(k); list(); paint(); fit(); openDiary();
   } });

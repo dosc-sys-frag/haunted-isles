@@ -56,9 +56,11 @@ window.Trips = (function () {
     const pt = S.map((p, i) => [150 + ((X[i] - x0) / z - w / 2) * 230, 70 + ((Y[i] - y0) / z - h / 2) * 170]), d = "M" + pt.map((q) => q.map((n) => n.toFixed(1)).join(" ")).join("L");
     return '<svg viewBox="0 0 300 140" aria-hidden="true"><path class="gl" d="' + d + '"/><path d="' + d + '"/>' + pt.map((q) => '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.500"/>').join("") + "</svg>";
   }
+  /* the part of a picture to keep when it is cropped */
+  const at = (im) => (im && im.p ? ' style="object-position:' + im.p + '"' : "");
   function card(t, by) {
     const S = t.s.map(by).filter(Boolean), a = S.find((p) => p.im) || S.find((p) => p.et), n = S.length;
-    return '<a class="fh-trip" href="' + esc(link(t)) + '"><span class="ph">' + (a ? '<img loading="lazy" src="img/' + (a.im ? a.im.f + ".webp" : a.et.f + ".jpg") + '" alt="">' : "") + route(S) + "</span><b>" + esc(title(t, S)) + "</b><small>" + [t.d ? longDate(t.d) : "", stops(n), n > 1 ? "about " + say(total(S) * ROAD) : ""].filter(Boolean).map(esc).join(" &middot; ") + '</small><span class="see">Open the trip</span></a>';
+    return '<a class="fh-trip" href="' + esc(link(t)) + '"><span class="ph">' + (a ? '<img loading="lazy" src="img/' + (a.im ? a.im.f + ".webp" : a.et.f + ".jpg") + '"' + at(a.im) + ' alt="">' : "") + route(S) + "</span><b>" + esc(title(t, S)) + "</b><small>" + [t.d ? longDate(t.d) : "", stops(n), n > 1 ? "about " + say(total(S) * ROAD) : ""].filter(Boolean).map(esc).join(" &middot; ") + '</small><span class="see">Open the trip</span></a>';
   }
 
   /* a trip as a link, and back again. Stops that are no longer on the map are left out by whoever opens it. */
@@ -147,5 +149,5 @@ window.Trips = (function () {
   /* a heart in the page itself, on a told story */
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-heart]").forEach((b) => { const id = b.dataset.heart, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
-  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

@@ -139,7 +139,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 <p class="by">A homage to <a href="https://openlibrary.org/works/OL2679442W" rel="noopener"><i>The Secret Country</i></a> by Janet and Colin Bord. By James Easley.</p>
 <p>The Haunted Isles is a map of the stranger side of Britain and Ireland: the ghosts, the standing stones, the black dogs and the lights in the sky.</p>
 <p>Growing up in Dover, I was given a book called <i>The Secret Country</i> by Janet and Colin Bord, and I'd pore over it, working out where everything was. The hills above the town were already full of forts and tunnels that we'd climbed into and given our own names. The book made the rest of the country seem like that too.</p>
-<p>I've never quite lost the habit of looking at a hill, or a pub, or a bend in the road, and wondering what's supposed to have happened there. This map is my attempt to find out.</p>
+<p>I've never quite lost the habit of looking at a hill, or a pub, or a bend in the road, and wondering what's supposed to have happened there. This site is my attempt to find out.</p>
 </div></div></section>
 <section class="ab">
 '''+FILES+'''
