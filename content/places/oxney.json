@@ -52,26 +52,33 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "oxney_arch",
-  "w": 459,
-  "h": 755,
+  "f": "oxney_ruin",
+  "w": 854,
+  "h": 650,
   "c": {
-   "a": "John Everett, 1960s",
+   "a": "photographer not known, from Conservation News",
    "l": "",
-   "u": "https://oxney.wordpress.com/ghosts-of-oxney-bottom/",
-   "p": "From inside the ruined church"
+   "u": "https://www.conservationnews.co.uk/oxney-court/",
+   "p": "Oxney Court in ruins"
   }
  },
- "ex": {
-  "f": "oxney_sky",
-  "w": 876,
-  "h": 900,
-  "by": "Chris Johnson took some photographs at Oxney Bottom",
-  "cap": "One of Chris Johnson's photographs, taken on 22 December 2023",
-  "c": {
-   "a": "Chris Johnson, on KentOnline",
-   "l": "",
-   "u": "https://www.kentonline.co.uk/deal/news/ghostly-grey-lady-pictured-over-abandoned-kent-village-299201/"
+ "ex": null,
+ "hear": [
+  {
+   "by": "looking out through the arch",
+   "cap": "John Everett's photograph, 1960s",
+   "to": [
+    "See the photograph",
+    "https://oxney.wordpress.com/ghosts-of-oxney-bottom/"
+   ]
+  },
+  {
+   "by": "Chris Johnson took some photographs at Oxney Bottom",
+   "cap": "Chris Johnson's photographs, 22 December 2023, are at KentOnline",
+   "to": [
+    "See the photographs",
+    "https://www.kentonline.co.uk/deal/news/ghostly-grey-lady-pictured-over-abandoned-kent-village-299201/"
+   ]
   }
- }
+ ]
 }

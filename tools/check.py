@@ -101,8 +101,8 @@ def place(c, P, new=False):
             if y not in t and not any(y in x['says'] for x in c['claims']): (E if new else W).append(f'last seen says {y}, which is not in the story or a claim')
         if g['last'].startswith('Still') and new and not any(re.search(r'still|recent|20[12]\d', x['says']) for x in c['claims']): E.append('"Still seen" needs a claim that says so')
         for k in ('ex', 'hear'):
-            w = (c.get(k) or {}).get('by')
-            if w and sum(w in x for x in c['text']) != 1: E.append(f'"{k}" should come after the words "{w}", which are not in the text once')
+            for w in [x.get('by') for x in (c[k] if isinstance(c.get(k), list) else [c.get(k) or {}])]:
+                if w and sum(w in x for x in c['text']) != 1: E.append(f'"{k}" should come after the words "{w}", which are not in the text once')
         private = re.search(r'\b(private (home|house)|not open|leave the house alone|closed to visitors|family still lives)\b', c['visit'], re.I)
         if private and g['nerve'] and not re.search(r'show\w* (people|visitors) round', c['visit']): W.append('private place, but it has candles: nerve should be 0')
     if re.search(r'\btrunk road|dual carriageway|fast (dual|trunk)|A\d+\b', c['visit']) and not re.search(r"(never|don't|not) stop", c['visit'], re.I) and re.search(r'fast|trunk', c['visit']): W.append('on a fast road, but the note does not say not to stop')
