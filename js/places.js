@@ -16,7 +16,7 @@
     const list = P.filter((p) => (fav ? fav.has(p.id) : st.k === "all" || p.k === st.k) && (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.tag, p.story].join(" "))).sort(sorters[st.sort]);
     const hs = st.nat || (st.k !== "all" && st.k !== "haunt") ? [] : H.filter((h) => hit([h[2], h[3], h[5]].join(" ")));
     $("#pcount").textContent = list.length ? list.length + (list.length === 1 ? " place" : " places") : hs.length ? "" : fav && !fav.size ? "No favourites yet. Open any place on the map and tap the heart at the top to keep it." : "Nothing matches. Try another word.";
-    $("#cards").innerHTML = list.map((p) => '<li><a href="index.html#p-' + p.id + '"><span class="ph">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '_t.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>").join("");
+    $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map((p) => '<li><a href="index.html#p-' + p.id + '"><span class="ph">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '_t.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>").join("");
     $("#hwrap").hidden = !hs.length; $("#themes").hidden = !!(words.length || st.nat || st.k !== "all"); $("#allh").textContent = $("#themes").hidden ? "" : "Every place";
     $("#hlist").innerHTML = hs.map((h) => '<li><b><a href="' + esc(h[4]) + '" rel="noopener">' + esc(h[2]) + "</a></b>" + (h[5] ? '<span class="pl2">' + esc(h[5].charAt(0).toUpperCase() + h[5].slice(1)) + "</span> " : "") + esc(h[3]) + "</li>").join("");
   }
@@ -24,5 +24,7 @@
   $("#pn").addEventListener("change", (e) => { st.nat = e.target.value; draw(); });
   $("#ps").addEventListener("change", (e) => { st.sort = e.target.value; draw(); });
   document.querySelectorAll("#pk button").forEach((b) => b.addEventListener("click", () => { st.k = b.dataset.k; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+  $("#favin a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#fav"); } catch (e) {} });
+  addEventListener("hi-synced", draw);
   if (location.hash === "#fav") document.querySelector('#pk [data-k="fav"]').click(); else draw();
 })();

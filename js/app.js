@@ -214,7 +214,9 @@
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";
     const c = el("div", null, h); w.appendChild(c);
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
-    const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => { const r = Trips.addStop(id); if (r === "full") { toast("A trip holds 24 stops at most"); return; } const n = Trips.draft().s.length; tb.parentNode.innerHTML = '<a href="plan.html">' + ICON.trip + (r === "there" ? "Already on your trip. " : "Added. ") + "Open the trip (" + n + (n === 1 ? " stop" : " stops") + ")</a>"; });
+    const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => { const r = Trips.addStop(id); if (r === "full") { toast("A trip holds 24 stops at most"); return; } const box = tb.parentNode;
+      const shown = (word, alone) => { const d = Trips.draft(), n = d.s.length, own = !word || (n === 1 && !d.n && word === "Added to"); box.innerHTML = '<a href="plan.html">' + ICON.trip + "<span>" + (own ? "Added to a new trip" : word + " your trip: " + esc(Trips.title(d, d.s.map((x) => byId[x]).filter(Boolean)))) + " (" + n + (n === 1 ? " stop" : " stops") + ")</span></a>" + (alone && !own ? '<button type="button" class="alone">Put it in a new trip instead</button>' : ""); const a = box.querySelector(".alone"); if (a) a.addEventListener("click", () => { Trips.addAlone(id, r === "added"); shown("", false); }); };
+      shown(r === "there" ? "Already on" : "Added to", true); });
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap === "peek") setSnap("half");
     highlight(id, null);

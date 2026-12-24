@@ -29,7 +29,7 @@
 </head>
 <body class="page" data-page="sightings">
 <main>
-<section class="view"><div class="wrap"><h2>Seen a ghost?</h2><p class="lede">Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.</p>
+<div id="diary"></div><section class="view"><div class="wrap"><h2>Seen a ghost?</h2><p class="lede">Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.</p>
 <div class="sect" style="margin-top:10px"><h3>While it is happening</h3>
 <ol class="steps">
 <li><b>Look at your watch.</b> Say the time out loud if someone is with you.</li>
@@ -46,8 +46,8 @@
 <label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
 <label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
 <label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
-<div class="acts2"><button type="submit" class="btn go">Copy my account</button><button type="button" class="btn" id="n-share">Send it to someone</button></div>
-<p class="note" id="n-msg" aria-live="polite">Copy it before you leave the page.</p>
+<div class="acts2"><button type="submit" class="btn go">Keep it in your diary</button></div><p class="dy-q"><button type="button" id="n-copy">Copy it</button><button type="button" id="n-share">Send it to someone</button></p>
+<p class="note" id="n-msg" aria-live="polite"></p>
 </form></div>
 <div class="sect"><h3>What people say it is</h3>
 <ul class="causes">
@@ -68,6 +68,9 @@
 </main>
 <script src="js/pics.js"></script>
 <script src="js/nav.js"></script>
-<script src="js/read.js"></script>
+<script src="js/trips.js"></script>
+<script src="js/diary.js"></script>
+<script src="js/account.js"></script>
+<script src="js/seen.js"></script>
 </body>
 </html>

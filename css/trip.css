@@ -149,3 +149,11 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
   .di{background:none;border-color:#999;break-inside:avoid}.di-h b,.di-h .no,.di-print{color:#111}.di-print{display:block;white-space:pre-wrap;margin:6pt 0}.di-print:empty{height:84px;background:repeating-linear-gradient(#fff 0 27px,#999 27px 28px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:#111}
 }
+
+/* ---------- where the pieces join: your trips on the planner, the way down to the diary ---------- */
+.pl-mine li{grid-template-columns:1fr;gap:0;padding:12px 14px 2px}.pl-mine li>span{gap:22px}.pl-mine li>span a{display:inline-flex;align-items:center;min-height:44px;color:var(--wisp);font-size:.94rem;text-decoration:underline;text-underline-offset:4px}
+.pl-mine li>a b{font-size:1.24rem}
+@media(min-width:760px){.pl-mine{grid-template-columns:1fr 1fr}}
+#signup[hidden]{display:none}#mine h3{margin-top:22px}#picktitle{margin:34px 0 0}
+.tp-jump{margin:4px 0 0!important}.tp-diary{scroll-margin-top:8px}
+.tp-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}

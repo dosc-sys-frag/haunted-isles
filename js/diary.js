@@ -52,5 +52,7 @@ window.Diary = (function () {
       li.querySelector(".di-p").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b || !confirm("Take this picture out of your diary?")) return; e.p.splice(+b.dataset.x, 1); pics(li, e); keep(li, e); });
     });
   }
-  return { open, all, every, set, clear, forget, name: (id) => id };
+  /* the diary's own mark: a closed notebook with a ribbon */
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>';
+  return { ICON, open, all, put, every, set, clear, forget, name: (id) => id };
 })();

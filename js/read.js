@@ -1,4 +1,4 @@
-/* The Haunted Isles: fills the gallery, charts, credits and the write-it-down form. */
+/* The Haunted Isles: fills the gallery, charts and credits. */
 (async function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -6,14 +6,6 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const credit = (c) => { if (!c) return "Wikimedia Commons"; const w = esc(!c.a || c.a === "Unknown" || c.a === "See file page" ? "maker not known" : c.a); return (c.u ? '<a href="' + esc(c.u) + '" rel="noopener">' + w + "</a>" : w) + (c.l ? ", " + esc(c.l) : ""); };
 
-  if ($("#notes")) {
-    const text = () => [["Where", "#n-where"], ["When", "#n-when"], ["Who else was there", "#n-who"], ["What happened", "#n-what"], ["What I saw, heard, smelt or felt", "#n-like"], ["Stories I had heard about the place", "#n-story"]].map((x) => [x[0], $(x[1]).value.trim()]).filter((x) => x[1]).map((x) => x[0] + ":\n" + x[1]).join("\n\n") + "\n\nWritten " + new Date().toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
-    const say = (m) => { $("#n-msg").textContent = m; };
-    const empty = () => !document.querySelectorAll("#notes input,#notes textarea").length || [...document.querySelectorAll("#notes input,#notes textarea")].every((e) => !e.value.trim());
-    const copy = async () => { if (empty()) return say("Write something first."); try { await navigator.clipboard.writeText(text()); say("Copied. Paste it into a message or a note and keep it."); } catch (e) { say("Your browser would not copy it. Select the text and copy it by hand."); } };
-    $("#notes").addEventListener("submit", (e) => { e.preventDefault(); copy(); });
-    $("#n-share").addEventListener("click", async () => { if (empty()) return say("Write something first."); if (!navigator.share) return copy(); try { await navigator.share({ title: "What I saw", text: text() }); } catch (e) { /* cancelled */ } });
-  }
   if (!$("#gal") && !$("#typebars") && !$("#credits")) return;
 
   const G = await Get("data/guide.json"), S = G.places;
