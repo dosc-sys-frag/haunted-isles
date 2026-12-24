@@ -46,7 +46,7 @@
         timer = setTimeout(sigh, 600); return { set: (v) => set(v), stop: () => { alive = false; clearTimeout(timer); } };
       }
       const BELL = [[1, 1, 1], [2.76, 0.3, 0.55], [5.4, 0.08, 0.3], [0.5, 0.18, 1.1]], CAR = [[1, 1, 1], [2, 0.16, 0.6]];
-      const ring = () => { if (!alive) return; if (lvl > 0.05) { const t = ac.currentTime + 0.05; if (n === "bell") { if (!rung) { ding(t, 1480, 0.095, 1.5, BELL); ding(t + 0.42, 1480, 0.085, 1.7, BELL); rung = true; } } else { const k = 3 + (rand() * 2 | 0); for (let i = 0; i < k; i++) ding(t + i * 0.92, 784, 0.12, 0.9, CAR); } } else rung = false; timer = setTimeout(ring, n === "bell" ? 500 : lvl > 0.05 ? 9000 + rand() * 9000 : 500); };
+      const ring = () => { if (!alive) return; if (lvl > 0.05) { const t = ac.currentTime + 0.05; if (n === "bell") { if (!rung) { ding(t, 1480, 0.034, 1.5, BELL); ding(t + 0.42, 1480, 0.031, 1.7, BELL); rung = true; } } else { const k = 3 + (rand() * 2 | 0); for (let i = 0; i < k; i++) ding(t + i * 0.92, 784, 0.072, 0.9, CAR); } } else rung = false; timer = setTimeout(ring, n === "bell" ? 500 : lvl > 0.05 ? 9000 + rand() * 9000 : 500); };
       timer = setTimeout(ring, 200); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
     }
     const HOUSE = { patter: 1, knock: 1, tread: 1, drag: 1, air: 1 };
@@ -253,12 +253,15 @@
   $$("audio").forEach((a) => { a.addEventListener("play", () => { Snd.tapeDone(); Snd.duck(0.12); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => Snd.duck(1))); const src = a.querySelectorAll("source"); if (src.length) src[src.length - 1].addEventListener("error", () => { a.hidden = true; a.parentNode.querySelector(".gone").hidden = false; }); });
   $$(".vid").forEach((v) => v.querySelector("button").addEventListener("click", () => { Snd.duck(0); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.yt + "?autoplay=1&rel=0&playsinline=1"; f.title = v.dataset.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; v.querySelector(".vf").replaceChildren(f); }));
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
+  /* the list of stories is a tap away the whole time, so it is fetched first: going back to it then waits for nothing */
+  setTimeout(() => ["stories.html", "js/stories.js", "js/nav.js", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src"))).forEach((u) => fetch(u).catch(() => {})), 300);
   /* the map is the next stop: fetch it while the story is being read */
   setTimeout(() => ["data/guide.json", "data/trails.json", "js/app.js", "js/light.js", "js/nav.js", "js/grades.js", "css/app.css", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css", "https://tiles.openfreemap.org/styles/dark"].forEach((u) => fetch(u, { priority: "low" }).catch(() => {})), 4000);
   /* Back: stop the scene and the sound first, so that the phone has nothing else to do, and go back to the list as it was left */
   let late = 0; const quiet = () => { gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } Snd.cut(); };
   const back = $(".st-top a"); ["pointerdown", "touchstart"].forEach((n) => back.addEventListener(n, () => back.classList.add("down"), { passive: true }));
-  back.addEventListener("click", (e) => { quiet(); if (/stories\.html$/.test(document.referrer.split(/[?#]/)[0]) && history.length > 1) { e.preventDefault(); history.back(); late = setTimeout(() => { location.href = back.href; }, 900); } });
+  const home = (e) => { if (/stories\.html$/.test(document.referrer.split(/[?#]/)[0]) && history.length > 1) { e.preventDefault(); history.back(); late = setTimeout(() => { location.href = back.href; }, 500); } };
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest(".st-top a,.site-nav a,.sn-menu a"); if (!a || e.metaKey || e.ctrlKey) return; quiet(); if (/stories\.html$/.test(a.getAttribute("href"))) home(e); });
   $$(".door, #after a.go").forEach((a) => a.addEventListener("click", quiet)); addEventListener("pagehide", () => { clearTimeout(late); quiet(); }); addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; if (loud && begun) Snd.start(); kick(); } });
   window.Story = { st: () => st, go, begin, Snd, held: (v) => { holding = v; } };
 })();

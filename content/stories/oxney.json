@@ -20,18 +20,19 @@
   "warn": {},
   "moan": {}
  },
- "go": "The A258 between Dover and Deal is fast, and there is nowhere safe to stop on it. The wood, the church and the house are private. The buses still go through.",
+ "go": "The A258 between Dover and Deal is fast, and there is nowhere safe to stop on it. The wood, the church and the house are private. The buses still go through. Try one, if you dare.",
  "door": {
+  "at": 5.6,
   "go": 0,
-  "up": 0.36,
-  "lady": 1,
-  "man": 0,
-  "zoom": 0.12,
-  "fx": 12,
-  "fy": -10,
+  "gone": -1,
+  "wait": 1,
+  "zoom": 1.55,
+  "fx": 60,
+  "fy": -6,
   "clear": 1,
-  "lift": 0.12
+  "lift": 0.1
  },
+ "door_snow": 1,
  "door_t": 7,
  "bed": "SA1|80.45.0|wind.62.0.45.0.30.60.45.34|owl.66.0.99.0.30.88|ghost.44.0.95.0.42.92.25",
  "credits": [
@@ -64,6 +65,18 @@
    "who": "T. J. Rawlins, for C. Greenwood's Epitome of the History of Kent, 1838",
    "lic": "Out of copyright. From a print sold by Rostron & Edwards",
    "url": "https://www.rostronandedwards.com/shop/Antique_Print/All_Prints/oxney-court-the-seat-of-richard-roffey-esq"
+  },
+  {
+   "what": "The photograph of Oxney Court in ruins",
+   "who": "Conservation News, 2019",
+   "lic": "Photographer not known",
+   "url": "https://www.conservationnews.co.uk/oxney-court/"
+  },
+  {
+   "what": "The photograph from inside the church",
+   "who": "John Everett, 1960s, on Oxney Bottom",
+   "lic": "Read about it there",
+   "url": "https://oxney.wordpress.com/ghosts-of-oxney-bottom/"
   },
   {
    "what": "The wind and the owl",
@@ -342,6 +355,39 @@
      "h": 916,
      "alt": "A drawing of a long white house with battlements and a tall round turret, two people walking up to the door, and goats on the grass in front",
      "cap": "Oxney Court in 1838, while there were still people living in it."
+    },
+    {
+     "t": "img",
+     "f": "s_oxney_ruin",
+     "w": 854,
+     "h": 650,
+     "alt": "A black and white photograph of the same house as a shell, with its tall tower standing, no roof, empty windows and a bare tree behind",
+     "cap": "The same house after the fire."
+    }
+   ]
+  },
+  {
+   "id": "church",
+   "s": {
+    "at": 5.6,
+    "go": 5.6,
+    "gone": 1,
+    "zoom": 0.25,
+    "fy": -6,
+    "clear": 0.7
+   },
+   "m": {
+    "moan": 0.33
+   },
+   "bed": 1.2,
+   "b": [
+    {
+     "t": "img",
+     "f": "oxney_arch",
+     "w": 459,
+     "h": 755,
+     "alt": "A dark old photograph looking out through a flint arch into a wood, with a black shape among the tree trunks",
+     "cap": "John Everett took this in the sixties from inside the ruined church in the wood. People say that the dark shape among the trees is a highwayman."
     }
    ]
   },
@@ -417,7 +463,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The buses still go down through the wood. They don't have conductors now, so there's nobody to go up and look."
+     "x": "The buses still go down through the wood. They don't have conductors now, so there's nobody to go up and look…"
     }
    ]
   },
@@ -443,7 +489,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Not so long ago somebody was driving through there on their own, and the car began to warn them that there was a person in the passenger seat. They had to pull over, down there among the trees. The seat beside them was empty. The car still said that there was somebody in it…"
+     "x": "…but not so long ago somebody was driving through there on their own, and the car began to warn them that there was a person in the passenger seat. They had to pull over, down there among the trees. The seat beside them was empty. The car still said that there was somebody in it…"
     }
    ]
   }

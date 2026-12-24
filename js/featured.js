@@ -4,6 +4,27 @@
    the title screen opens; `snowTo` is the part of the story where the snow stops, as the view moves on to the next part. */
 window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
 
+/* The row at the top of Places while the featured ghost is up: [place, when, a line about it, another picture if the usual one is wrong for the season]. The lines are the calendar's. */
+window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
+  ["oxney", "Christmas 1958", "A ghostly figure got on the bus to Deal and went up to the top deck. Nobody saw her come down."],
+  ["hever", "Christmas Eve", "Anne Boleyn crosses the bridge over the Eden, going home."],
+  ["cobdens", "Every Christmas", "Every Christmas all the lights went out at once at Cobden's Hotel, and the cook said that it was only the Christmas ghost."],
+  ["wemyss", "Christmas Day", "Two girls were sitting by the fire at Wemyss Castle on Christmas afternoon when a lady in green came out from behind the curtain with a lamp."],
+  ["edgehill", "Christmas 1642", "Shepherds saw the battle fought again in the night sky above the field."],
+  ["beaulieu", "Christmas Eve", "At midnight the old vicar of Beaulieu lit the candles and held a service for the dead monks."],
+  ["bramshill", "Christmas", "A bride hid in an oak chest on her wedding night. It was fifty years before anybody opened it."],
+  ["flannan", "Boxing Day 1900", "The relief boat came out to the lighthouse and nobody came down to meet it."],
+  ["highgate", "Christmas Eve 1969", "David Farrant was passing the gates when he saw a tall grey figure inside."],
+  ["bradley", "Christmas Eve", "Call out three times that you have stolen her baby, and the Black Lady will come for it."],
+  ["leithhall", "Christmas Day 1763", "John Leith was shot in the head. He was seen by a guest's bed two hundred years later."],
+  ["rochester", "Christmas Eve", "Charles Dickens comes back to the moat, near the graveyard where he once hoped to be buried."],
+  ["prestbury", "Christmas", "The Black Abbot walks out of the church."],
+  ["warminster", "Christmas morning 1964", "People woke to a sound like chains being dragged over their roofs."],
+  ["rendlesham", "After Christmas 1980", "American airmen went into the pines after strange lights, and some of them went back two nights later."],
+  ["knighton", "New Year's Eve", "Lights and music in an empty field at Knighton Gorges, where a house was pulled down two hundred years ago."],
+  ["arthurstone", "New Year's Eve", "The stone gets up and goes down to the sea to drink."]
+] };
+
 (function () {
   "use strict";
   const F = window.HI_FEATURED, d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -14,6 +35,8 @@ window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady
     const A = document.getElementById(F.snowTo), B = A && A.nextElementSibling, mid = (e) => { const q = e.getBoundingClientRect(); return q.top + q.height / 2; };
     Snow(document.body, () => { if (!B) return Math.max(0, 1 - scrollY / (innerHeight * 0.55)); const a = mid(A), k = (innerHeight * 0.55 - a) / (mid(B) - a); return Math.min(1, Math.max(0, 1 - (k - 0.1) / 0.35)); });
   } return; }
+  /* Places: the same snow over the top of the page, gone by the time the reader is past the first row */
+  if (document.body.dataset.page === "places") { if (F.snow) { document.body.classList.add("snowy"); Snow(document.body, () => { const t = document.getElementById("themes"); return t && t.hidden ? 0 : Math.max(0, Math.min(1, 1.5 - scrollY / (innerHeight * 0.6))); }); } return; }
   const cover = document.getElementById("cover"); if (!cover) return;
   const a = document.createElement("a"); a.className = "cv-feat"; a.href = F.story; a.draggable = false;
   const s = document.createElement("small"), b = document.createElement("b"); s.textContent = F.when; b.textContent = F.name; a.append(s, b); cover.querySelector(".cv-frame").append(a); cover.classList.add("has-feat");

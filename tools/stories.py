@@ -42,6 +42,8 @@ def block(b):
     raise ValueError(t)
 def door(s): return f'<li><a class="door {s["id"]}" href="story-{s["id"]}.html"><img src="img/st_{s["id"]}.jpg" alt=""><i class="fx"></i><span><small class="eyebrow">{e(s["where"])}</small><b>{e(s["title"])}</b><span class="tg">{e(s["tag"])}</span><span class="ins">{" &middot; ".join(e(x) for x in s["inside"])}</span></span></a></li>'
 SND = '<button type="button" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path class="wv" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg><span>Sound on</span></button>'
+# the mark that closes a story: a line, a skull, a line
+FIN = '<div class="fin" aria-hidden="true"><i></i><svg viewBox="0 0 48 56"><path fill-rule="evenodd" d="M24 2C11 2 3 11 3 23c0 6 2 10.500 5.500 13.500 1.700 1.500 2.300 3 2.300 5.200v2.300c0 1.700 1.200 2.800 2.800 2.800h1.600v5.200c0 1.100.9 2 2 2h13.600c1.100 0 2-.9 2-2v-5.200h1.600c1.600 0 2.800-1.100 2.800-2.800v-2.300c0-2.200.6-3.700 2.300-5.200C43 33.500 45 29 45 23 45 11 37 2 24 2zM15.200 21.500c4 0 6.600 2.300 6.600 6s-2.900 6.800-6.900 6.800-6.300-2.600-6.300-6.200 2.600-6.600 6.600-6.600zM32.800 21.500c4 0 6.600 3 6.600 6.600s-2.300 6.200-6.300 6.200-6.900-3.100-6.900-6.800 2.600-6 6.600-6zM24 34.500c1.200 1.700 2.900 4.300 2.900 5.700 0 1-.9 1.300-1.600.8L24 40l-1.300 1c-.7.500-1.600.2-1.600-.8 0-1.400 1.700-4 2.900-5.700zM19 47h1.500v5.500H19zM23.250 47h1.500v5.500h-1.500zM27.500 47H29v5.500h-1.500z"/></svg><i></i></div>'
 def write():
     S = sorted((json.load(open(f, encoding='utf8')) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])
     for s in S:
@@ -49,12 +51,12 @@ def write():
         for b in s['beats']:
             ck = f"<span class=\"clock{' long' if len(b['clock']) > 6 else ''}\">{b['clock']}</span>" if b.get('clock') else ''
             beats += f"<section class=\"beat{' wide' if b.get('wide') else ''}\" id=\"{b['id']}\"{' hidden' if tap else ''}><div class=\"say\">{ck}{''.join(block(x) for x in b['b'])}</div></section>\n"
-        after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div><h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a><button type="button" class="st-heart" data-heart="story{s['id']}"><span></span></button>
+        after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div>{FIN}<h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a><button type="button" class="st-heart" data-heart="story{s['id']}"><span></span></button>
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul></div>
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
-        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag']), head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article')) + f'''<body class="st {'tap' if tap else 'scroll'}">
-<img class="still" src="img/{s.get('still','st_'+s['id'])}.jpg" alt=""><canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
+        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag']), head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article')) + f'''<body class="st {'tap' if tap else 'scroll'}" data-page="stories">
+{f'<img class="still" src="img/{s["still"]}.jpg" alt="">' if s.get('still') else ''}<canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
 <main>
 <section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>
@@ -68,6 +70,7 @@ def write():
 <script src="js/scenes.js"></script>
 <script src="js/story.js"></script>
 <script src="js/featured.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>
 ''')

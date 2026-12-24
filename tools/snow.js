@@ -1,0 +1,4 @@
+/* Paints still, falling snow over a finished picture. Used by posters.py for a story with "door_snow" in its file. */
+window.snowOver=(c,W,H,seed,dens)=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';let s=seed;const R=()=>(s=s*16807%2147483647)/2147483647,U=Math.sqrt(W*H/ (390*800)),C='214,226,246';
+const put=(n,r0,r1,a0,a1,soft)=>{for(;n-->0;){const X=R()*W,Y=R()*H,r=(r0+R()*(r1-r0))*U,a=a0+R()*(a1-a0);if(soft){const q=r*2.4,g=x.createRadialGradient(X,Y,0,X,Y,q);g.addColorStop(0,`rgba(${C},${a})`);g.addColorStop(.35,`rgba(${C},${a*.7})`);g.addColorStop(1,`rgba(${C},0)`);x.fillStyle=g;x.fillRect(X-q,Y-q,2*q,2*q)}else{x.fillStyle=`rgba(${C},${a})`;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}}};
+put(200*dens,.6,1.1,.4,.7);put(110*dens,1.2,1.9,.5,.85);put(26*dens,2.4,4.6,.3,.55,1)};
