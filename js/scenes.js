@@ -535,7 +535,7 @@ window.Scenes = (function () {
     /* she is drawn very small and enlarged, so that she has no edges. x and y are where her feet are */
     function lady(c, x, y, h, a, t, sit) {
       if (a < 0.01) return; const [b, q] = lady.b || (lady.b = off(64, 110)), sw = Math.sin(t * 0.8) * 0.9; q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = "source-over"; q.clearRect(0, 0, 64, 110); q.setTransform(1, 0, 0, 1, 34, 106);
-      q.fillStyle = lg(q, -98, 0, [[0, "rgba(168,180,188,.85)"], [0.3, "rgba(140,154,164,.85)"], [0.65, "rgba(100,114,124,.6)"], [1, "rgba(70,84,94,0)"]]);
+      q.fillStyle = lg(q, -98, 0, [[0, "rgba(138,152,162,.86)"], [0.3, "rgba(112,126,138,.86)"], [0.65, "rgba(82,96,108,.62)"], [1, "rgba(60,74,86,0)"]]);
       q.beginPath(); q.moveTo(-9, -95); q.bezierCurveTo(-2, -101, 6, -96, 7, -87); q.bezierCurveTo(12, -78, 13, -58, 14, -40); q.bezierCurveTo(16, -22, 17 + sw, -8, 18 + sw, 0); q.lineTo(-15 + sw, 0); q.bezierCurveTo(-13, -22, -12, -44, -10, -60); q.bezierCurveTo(-13, -70, -13, -76, -10, -80); q.bezierCurveTo(-14, -85, -13, -92, -9, -95); q.fill();
       { const f = q.createRadialGradient(-7.5, -86, 0, -7.5, -86, 7); f.addColorStop(0, "rgba(0,0,0,.92)"); f.addColorStop(0.55, "rgba(0,0,0,.6)"); f.addColorStop(1, "rgba(0,0,0,0)"); q.globalCompositeOperation = "destination-out"; q.fillStyle = f; q.fillRect(-16, -95, 18, 18); q.globalCompositeOperation = "source-over"; }
       const k = h / 100; c.save(); c.imageSmoothingQuality = "high"; for (const [dx, o] of [[0, 0.62], [-1.4, 0.22], [1.6, 0.2]]) { c.globalAlpha = Math.min(1, a * o * (0.85 + 0.15 * nz(t, dx))); c.drawImage(b, x + (dx - 34) * k, y - 106 * k, 64 * k, 110 * k); } c.restore();
@@ -559,7 +559,7 @@ window.Scenes = (function () {
       /* rows of seats, and the people who were already there */
       for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? "#3a1710" : "#4a2015"; c.beginPath(); c.roundRect(-45 + i * 6.55, -38.2, 1.6, 9, 0.6); c.fill(); if (i > 1 && i < 12) { c.beginPath(); c.roundRect(-43 + i * 6.55, -16.8, 1.6, 9, 0.6); c.fill(); } }
       const sits = (x, y, z) => { c.fillStyle = "#170c0a"; c.beginPath(); c.arc(x, y, 1.45 * z, 0, TAU); c.fill(); c.beginPath(); c.ellipse(x + 0.5, y + 4.7 * z, 2.7 * z, 3.6 * z, 0, 0, TAU); c.fill(); };
-      sits(3.2, -40.2, 1.06); c.fillStyle = "#0e0807"; c.fillRect(1.2, -41.5, 4, 0.7); c.fillRect(1.9, -42.9, 2.6, 1.6); sits(-29.6, -39.8, 0.95); sits(-16.3, -40, 1); [-28, -13, 9].forEach((x, i) => sits(x, -18.6 + i * 0.25, 0.95));
+      sits(3.2, -40.2, 1.06); sits(-29.6, -39.8, 0.95); sits(-16.3, -40, 1); [-28, -13, 9].forEach((x, i) => sits(x, -18.6 + i * 0.25, 0.95));
       if (o.man != null) { const [x, y] = along(o.man); if (o.man > 0.72) person(c, x, y - 0.3, 14.6, "#100909", 1); }
       if (o.sat > 0.01) { c.globalCompositeOperation = "source-over"; const q = c.createRadialGradient(11.4, -38, 0.5, 11.4, -38, 8); q.addColorStop(0, "rgba(20,28,34," + 0.75 * o.sat + ")"); q.addColorStop(1, "rgba(20,28,34,0)"); c.fillStyle = q; c.fillRect(2, -47, 20, 16); lady(c, 11.6, -26.4, 15.6, o.sat, t); }
       if (o.up != null && o.up > 0.72) { const [x, y] = along(o.up); lady(c, x, y, 15.6, o.a, t); }
@@ -567,7 +567,7 @@ window.Scenes = (function () {
       /* the platform at the back, open to the road, with the stairs going up from it */
       c.fillStyle = "#0a0606"; c.fillRect(35.6, -25, 11.4, 20.6); { const q = c.createLinearGradient(0, -25, 0, -5); q.addColorStop(0, warm(0.62)); q.addColorStop(1, "rgba(120,74,34,.5)"); c.fillStyle = q; c.fillRect(35.6, -25, 11.4, 20.6); }
       c.fillStyle = "#26110d"; for (let i = 0; i < 6; i++) c.fillRect(45.6 - i * 1.7, -9 - i * 2.8, 2.4, 2.9 + 0.2); c.strokeStyle = "#cbbf9a"; c.lineWidth = 0.45; c.beginPath(); c.moveTo(47.2, -5); c.lineTo(47.2, -25); c.stroke();
-      if (o.man != null && o.man <= 0.72) { const [x, y] = along(Math.max(o.man, 0.3)); c.save(); c.beginPath(); c.rect(35.6, -25, 11.4, 20.6); c.clip(); person(c, x - 3, y + 1, 14.6, "#100909", 1); c.restore(); }
+      if (o.man > 0.01 && o.man <= 0.72) { const [x, y] = along(Math.max(o.man, 0.3)); c.save(); c.beginPath(); c.rect(35.6, -25, 11.4, 20.6); c.clip(); person(c, x - 3, y + 1, 14.6, "#100909", 1); c.restore(); }
       if (o.up != null && o.up <= 0.72) { const [x, y] = along(o.up); if (o.up > 0.3) { c.save(); c.beginPath(); c.rect(35.6, -25, 12, 22); c.clip(); } lady(c, x, y, 15.8, o.a, t); if (o.up > 0.3) c.restore(); }
       /* panels */
       c.fillStyle = "#3b1112"; c.fillRect(-37, -12.9, 72.6, 8.6); c.fillStyle = "#45161650"; c.fillRect(-37, -12.9, 72.6, 1); c.fillStyle = "#33100f"; c.fillRect(-48, -33.6, 96, 6.4); c.fillStyle = "#8b7f62"; c.fillRect(-48.2, -27.4, 96.5, 1.6); c.fillRect(-48.6, -34.4, 97, 0.8); c.fillStyle = "#0d0707"; c.fillRect(-37, -4.8, 86, 1.1);
@@ -583,9 +583,9 @@ window.Scenes = (function () {
     }
     /* the house in the wood, with its roof gone */
     function court(c, x, y, u, a) {
-      c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(u, u); c.fillStyle = "#111b22"; const bat = (x0, x1, y0) => { for (let q = x0; q < x1 - 1; q += 5) c.fillRect(q, y0 - 3, 2.8, 3.2); };
-      c.fillRect(-14, -96, 24, 120); bat(-14, 10, -96); c.fillRect(8, -112, 9, 136); bat(8, 17, -112); c.fillRect(-34, -66, 22, 90); bat(-34, -12, -66); poly(c, "#111b22", [[14, 24], [14, -48], [40, -48], [46, -41], [60, -43], [68, -30], [84, -34], [92, -46], [104, -46], [104, 24]]); c.fillRect(100, -70, 15, 94); bat(100, 115, -70);
-      c.fillStyle = "#2c3b44"; for (const [wx, wy, w, h] of [[-7, -86, 7, 11], [-7, -62, 7, 11], [-28, -52, 7, 13], [22, -38, 6, 11], [36, -38, 6, 11], [50, -34, 6, 9], [74, -24, 6, 8], [104, -58, 6, 10]]) { c.beginPath(); c.moveTo(wx, wy + h); c.lineTo(wx, wy + 3); c.quadraticCurveTo(wx + w / 2, wy - 3, wx + w, wy + 3); c.lineTo(wx + w, wy + h); c.fill(); } c.restore();
+      c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(u, u); c.fillStyle = "#0c141a"; const bat = (x0, x1, y0) => { for (let q = x0; q < x1 - 1; q += 5) c.fillRect(q, y0 - 3, 2.8, 3.2); };
+      c.fillRect(-14, -96, 24, 120); bat(-14, 10, -96); c.fillRect(8, -112, 9, 136); bat(8, 17, -112); c.fillRect(-34, -66, 22, 90); bat(-34, -12, -66); poly(c, "#0c141a", [[14, 24], [14, -48], [40, -48], [46, -41], [60, -43], [68, -30], [84, -34], [92, -46], [104, -46], [104, 24]]); c.fillRect(100, -70, 15, 94); bat(100, 115, -70);
+      c.fillStyle = "#3b4e59"; for (const [wx, wy, w, h] of [[-7, -86, 7, 11], [-7, -62, 7, 11], [-28, -52, 7, 13], [22, -38, 6, 11], [36, -38, 6, 11], [50, -34, 6, 9], [74, -24, 6, 8], [104, -58, 6, 10]]) { c.beginPath(); c.moveTo(wx, wy + h); c.lineTo(wx, wy + 3); c.quadraticCurveTo(wx + w / 2, wy - 3, wx + w, wy + 3); c.lineTo(wx + w, wy + h); c.fill(); } c.restore();
     }
     function town(c, x, y, u, a, t) {
       c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(u, u); const R = rng(5); let q = -190; while (q < 190) { const w = 22 + R() * 14, h = 40 + R() * 22; c.fillStyle = "#0d1317"; c.fillRect(q, -h, w + 0.5, h + 20); poly(c, "#0a0f13", [[q - 1, -h], [q + w / 2, -h - 11], [q + w + 1, -h]]); c.fillRect(q + w * 0.7, -h - 14, 4, 10); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const on = R() < 0.42; c.fillStyle = on ? "rgba(232,182,104," + (0.7 + 0.1 * nz(t, q + i)) + ")" : "#1a2329"; c.fillRect(q + w * (0.18 + i * 0.4), -h + 9 + j * 19, 5, 8); } q += w; }
@@ -615,12 +615,14 @@ window.Scenes = (function () {
       const ax = (at, sp) => cx + (go - at) * W * sp;
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = lg(g, 0, H * 0.66, [[0, "#04070c"], [0.55, "#0c1720"], [1, "#24343b"]]); g.fillRect(0, 0, W, H); g.globalAlpha = 0.75; g.drawImage(ST, 0, 0); g.globalAlpha = 1;
       const mx = W * (W > H ? 0.86 : 0.8), my = H * 0.17; g.globalCompositeOperation = "lighter"; glow(g, mx, my, H * 0.3, "150,176,190", 0.24); g.globalCompositeOperation = "source-over"; g.fillStyle = "#c9d0cc"; g.beginPath(); g.arc(mx, my, H * 0.018, 0, TAU); g.fill();
+      /* on a phone the words are in the middle, so the road can be lifted to sit above them */
+      const up = (s.lift || 0) * H * (W > H ? 0.12 : 1); g.save(); g.translate(0, -up);
       /* what stands still in the wood goes by as you go; the trees go by faster the nearer they are */
       const bz = 1 + (z - 1) * 0.32, tile = (c, sp, a) => { if (a < 0.01) return; const x = ((D * sp) % TW + TW) % TW; g.globalAlpha = a; for (let q = x - TW; q < W * 1.3; q += TW) g.drawImage(c, q, 0); g.globalAlpha = 1; };
       g.save(); g.translate(cx, hz); g.scale(bz, bz); g.translate(-cx, -hz);
-      const hy = hz + H * 0.01, cu = H * 0.0031; { const x = ax(s.at || 3, 0.42); if (x > -W * 0.6 && x < W * 1.7) court(g, x, hy - H * 0.05, cu, 1); }
-      g.fillStyle = lg(g, hz - H * 0.03, H, [[0, "#111b1f"], [0.3, "#0a1012"], [1, "#050809"]]); g.fillRect(-W, hz - H * 0.004, W * 3, H);
-      tile(far, 0.22, 1 - tw); if (tw > 0.01) town(g, cx, hz + H * 0.012, H * 0.0028, tw, t);
+      const hy = hz + H * 0.01, cu = H * 0.0032; { const x = ax(s.at || 3, 0.42); if (x > -W * 0.6 && x < W * 1.7) { g.globalCompositeOperation = "lighter"; glow(g, x + 10 * cu, hy - H * 0.27, H * 0.3, "130,160,176", 0.3 * (1 - tw)); g.globalCompositeOperation = "source-over"; court(g, x, hy - H * 0.1, cu, 1 - tw); } }
+      g.fillStyle = lg(g, hz - H * 0.03, H, [[0, "#111b1f"], [0.3, "#0a1012"], [1, "#050809"]]); g.fillRect(-W, hz - H * 0.004, W * 3, H * 1.4);
+      tile(far, 0.22, 1 - tw); if (tw > 0.01) town(g, cx, hz + H * 0.012, H * 0.0043, tw, t);
       { const m = lg(g, H * 0.46, H * 0.66, [[0, "rgba(130,152,158,0)"], [0.75, "rgba(130,152,158,.17)"], [1, "rgba(130,152,158,.05)"]]); g.fillStyle = m; g.fillRect(-W, H * 0.46, W * 3, H * 0.2); }
       tile(mid, 0.5, 1 - tw); g.restore();
       /* the road and everything on it, with the camera closing in on one part of the bus */
@@ -631,14 +633,15 @@ window.Scenes = (function () {
       put(-(s.gone || 0) * 2.6, { up: s.up || 0, a: s.lady || 0, sat: s.sat || 0, man: s.man || 0 });
       if (s.next) put((1 - s.next) * 2.6, { sat: s.sat2 || 0, man: s.man2 || 0 });
       /* on foot at the side of the road, in somebody's headlights */
-      if (s.verge) { const a = s.verge, x = -L * 0.24 - Math.sin(t * 0.11) * L * 0.05, sway = Math.abs(Math.sin(t * 1.5)) * u * 0.7, sw = 0.5 + 0.5 * Math.sin(t * 0.42 - 0.8), hx = L * 0.78 + (1 - a) * L; g.globalCompositeOperation = "lighter"; const q = g.createLinearGradient(hx, 0, -L, 0); q.addColorStop(0, "rgba(255,232,182," + 0.5 * a + ")"); q.addColorStop(0.6, "rgba(255,226,170," + 0.16 * a + ")"); q.addColorStop(1, "rgba(255,226,170,0)"); g.fillStyle = q; g.beginPath(); g.moveTo(hx, -u * 9); g.lineTo(-L * 1.2, -u * 34); g.lineTo(-L * 1.2, u * 9); g.lineTo(hx, -u * 6); g.fill(); glow(g, hx, -u * 8, L * 0.2, "255,236,190", 0.9 * a); glow(g, hx + u * 7, -u * 8, L * 0.14, "255,236,190", 0.6 * a); glow(g, x, -u * 9, L * 0.17, "200,206,206", 0.14 * a); g.globalCompositeOperation = "source-over"; lady(g, x, u * 1.5 - sway, L * 0.2, a * (0.62 + 0.38 * sw), t); }
+      if (s.verge) { const a = s.verge, x = -L * 0.24 - Math.sin(t * 0.11) * L * 0.05, sway = Math.abs(Math.sin(t * 1.5)) * u * 0.7, sw = 0.5 + 0.5 * Math.sin(t * 0.42 - 0.8), hx = L * 0.78 + (1 - a) * L; g.globalCompositeOperation = "lighter"; const q = g.createLinearGradient(hx, 0, -L, 0); q.addColorStop(0, "rgba(255,232,182," + 0.13 * a + ")"); q.addColorStop(0.6, "rgba(255,226,170," + 0.05 * a + ")"); q.addColorStop(1, "rgba(255,226,170,0)"); g.fillStyle = q; for (let i = 0; i < 6; i++) { const e = i / 5; g.beginPath(); g.moveTo(hx, -u * 9); g.lineTo(-L * 1.2, -u * (14 + 24 * e)); g.lineTo(-L * 1.2, u * (1 + 10 * e)); g.lineTo(hx, -u * 6); g.fill(); } glow(g, hx, -u * 8, L * 0.2, "255,236,190", 0.9 * a); glow(g, hx + u * 7, -u * 8, L * 0.14, "255,236,190", 0.6 * a); glow(g, x, -u * 9, L * 0.17, "200,206,206", 0.14 * a); g.globalCompositeOperation = "source-over"; lady(g, x, u * 1.5 - sway, L * 0.2, a * (0.8 + 0.2 * sw), t); if (a > 0.3) { g.globalCompositeOperation = "lighter"; lady(g, x, u * 1.5 - sway, L * 0.2, a * 0.5, t); g.globalCompositeOperation = "source-over"; } }
       { const x = -(go - (s.sg || 6)) * W * 1.35 + Math.sin(t * 0.5) * W * 0.03; if (s.coach) stage(g, x, -u * 1.5 - Math.abs(Math.sin(t * 5)) * u * 0.6, Math.min(W * 0.0041, L * 0.0043), s.coach, t); }
       if (s.car) car(g, (1 - s.car) * W * 1.5, u * 1.2, u * 0.72, s, t);
       g.restore();
       /* mist lying in the bottom, then the nearest trees */
       g.globalCompositeOperation = "lighter"; for (let i = 0; i < 5; i++) { const w = W * (0.7 + i * 0.16), x = ((i * 0.31 * W + t * W * 0.011 * (i % 2 ? 1 : 1.7) + D * 0.35) % (W * 1.9)) - W * 0.45, y = H * (0.63 + i * 0.022); g.save(); g.translate(x, y); g.scale(1, 0.13); glow(g, 0, 0, w * 0.62, "146,168,174", 0.13 * (0.7 + 0.3 * Math.sin(t * 0.2 + i)) * (1 - 0.6 * tw) / Math.sqrt(z)); g.restore(); } g.globalCompositeOperation = "source-over";
-      { const a = clamp(1 - (z - 1) * 0.9, 0, 1) * (1 - tw); g.save(); g.globalAlpha = 1; tile(near, 1.25, a * 0.96); g.restore(); }
-      g.fillStyle = lg(g, H * 0.76, H, [[0, "rgba(3,5,6,0)"], [0.45, "rgba(3,5,6,.86)"], [1, "#030506"]]); g.fillRect(0, H * 0.76, W, H * 0.24);
+      { const a = clamp(1 - (z - 1) * 0.9, 0, 1) * (1 - tw) * (1 - (s.clear || 0)); g.save(); g.globalAlpha = 1; tile(near, 1.25, a * 0.96); g.restore(); }
+      g.restore();
+      g.fillStyle = lg(g, H * 0.76 - up, H - up, [[0, "rgba(3,5,6,0)"], [0.45, "rgba(3,5,6,.86)"], [1, "#030506"]]); g.fillRect(0, H * 0.76 - up, W, H * 0.24 + up + 1);
     }
     return { size, draw };
   }

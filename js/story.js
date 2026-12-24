@@ -21,6 +21,23 @@
       cries: { src: "audio/eh_battle.mp3", gain: 0.48, wet: 1.0, open: 9 },
     };
     /* the noises of a house at night, made here: bare feet, knuckles on a board, somebody walking overhead, boxes going down the stairs. Nothing keeps time and nothing repeats. */
+    /* the sounds of the bus: the conductor's bell, the engine pulling and easing, and at the end a car telling its driver something. The two bells are made the same way. */
+    const ROAD = { bell: 1, engine: 1, warn: 1 };
+    function roadNoise(n, g, send, set) {
+      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5 }[n];
+      const ding = (t, f, a, d, parts) => parts.forEach(([r, v, k]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * r; e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a * v, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0002, t + d * k); o.connect(e); e.connect(g); o.start(t); o.stop(t + d * k + 0.05); });
+      if (n === "engine") {
+        /* an old diesel a little way off: it never holds one note, it pulls, eases and drops */
+        const s = ac.createOscillator(), s2 = ac.createOscillator(), nz = ac.createBufferSource(), f = ac.createBiquadFilter(), nf = ac.createBiquadFilter(), m = ac.createGain(), ng = ac.createGain(), am = ac.createGain(), lfo = ac.createOscillator(), ld = ac.createGain();
+        s.type = "sawtooth"; s2.type = "sawtooth"; s.frequency.value = 46; s2.frequency.value = 69.6; f.type = "lowpass"; f.frequency.value = 520; f.Q.value = 0.8; nz.buffer = SACore.noise(ac, "brown", 3); nz.loop = true; nf.type = "bandpass"; nf.frequency.value = 480; nf.Q.value = 0.7; m.gain.value = 0.1; ng.gain.value = 0.5; am.gain.value = 0.7; lfo.type = "triangle"; lfo.frequency.value = 23; ld.gain.value = 0.3; lfo.connect(ld); ld.connect(am.gain);
+        s.connect(f); s2.connect(f); f.connect(m); m.connect(am); nz.connect(nf); nf.connect(ng); ng.connect(am); am.connect(g); [s, s2, nz, lfo].forEach((x) => x.start());
+        const go = () => { if (!alive) return; const t = ac.currentTime, k = 0.8 + rand() * 0.55, d = 1.2 + rand() * 2.4; s.frequency.setTargetAtTime(46 * k, t, d * 0.4); s2.frequency.setTargetAtTime(69.6 * k, t, d * 0.4); lfo.frequency.setTargetAtTime(23 * k, t, d * 0.4); f.frequency.setTargetAtTime(380 + 420 * (k - 0.8) / 0.55, t, d * 0.4); ng.gain.setTargetAtTime(0.25 + rand() * 0.4, t, d * 0.5); timer = setTimeout(go, d * 1000); }; go();
+        return { set, stop: () => { alive = false; clearTimeout(timer); [s, s2, nz, lfo].forEach((x) => { try { x.stop(); } catch (e) {} }); } };
+      }
+      const BELL = [[1, 1, 1], [2.76, 0.42, 0.55], [5.4, 0.2, 0.3], [0.5, 0.18, 1.1]], CAR = [[1, 1, 1], [2, 0.16, 0.6]];
+      const ring = () => { if (!alive) return; if (lvl > 0.05) { const t = ac.currentTime + 0.05; if (n === "bell") { if (!rung) { ding(t, 1480, 0.2, 1.5, BELL); ding(t + 0.42, 1480, 0.18, 1.7, BELL); rung = true; } } else { const k = 3 + (rand() * 2 | 0); for (let i = 0; i < k; i++) ding(t + i * 0.92, 784, 0.12, 0.9, CAR); } } else rung = false; timer = setTimeout(ring, n === "bell" ? 500 : lvl > 0.05 ? 9000 + rand() * 9000 : 500); };
+      timer = setTimeout(ring, 200); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
+    }
     const HOUSE = { patter: 1, knock: 1, tread: 1, drag: 1, air: 1 };
     function houseNoise(n, g, send, set) {
       let alive = true, lvl = 0, timer = 0; const nz = SACore.noise(ac, "white", 2), bn = SACore.noise(ac, "brown", 3); send.gain.value = { patter: 0.9, knock: 0.6, tread: 0.7, drag: 0.7, air: 0.5 }[n];
@@ -61,6 +78,7 @@
     function special(n) {
       const g = ac.createGain(); g.gain.value = 0; g.connect(bus.input); const send = ac.createGain(); send.gain.value = 0.2; g.connect(send); send.connect(bus.send);
       const set = (v) => g.gain.setTargetAtTime(v * v * 1.6, ac.currentTime, 0.15); let stop = () => {};
+      if (ROAD[n]) return roadNoise(n, g, send, set);
       if (HOUSE[n]) return houseNoise(n, g, send, set);
       /* the real tape, streamed from where it is kept and played very low under the last screens. A phone ignores a volume set on a
          recording, so it goes through the same desk as everything else. It was started once, silently, on the first tap, or a phone would refuse it later. */
@@ -118,7 +136,7 @@
       const q = el.play(); if (q) q.then(() => { if (!live.tape) el.pause(); }).catch(() => {}); } catch (e) { tapeEl = null; tapeSrc = null; } }
     function get(n) {
       if (live[n]) return live[n];
-      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || n === "tape" || HOUSE[n] || BATTLE[n]) return (live[n] = special(n));
+      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || n === "tape" || HOUSE[n] || ROAD[n] || BATTLE[n]) return (live[n] = special(n));
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
     /* the ground under everything: James's own Far Shore mix, at his levels, played whole */
@@ -143,7 +161,7 @@
       if (D.layers.whale) whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
       SACore.decode(D.bed).rows.forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
-      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
+      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n] && !ROAD[n] && !BATTLE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
       const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
     }
     return {

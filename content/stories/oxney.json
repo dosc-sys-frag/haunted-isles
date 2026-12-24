@@ -1,0 +1,385 @@
+{
+ "id": "oxney",
+ "place": "oxney",
+ "order": 6.5,
+ "scene": "road",
+ "way": "scroll",
+ "title": "The Grey Lady of Oxney Bottom",
+ "where": "Between Dover and Deal, Kent",
+ "when": "Christmas 1958",
+ "tag": "A bus conductor saw a woman get on and go upstairs, and he went up after her for the fare.",
+ "inside": [
+  "The conductor's own account",
+  "The house in the wood, drawn in 1838"
+ ],
+ "begin": "Where did she go?",
+ "layers": {
+  "engine": {},
+  "bell": {},
+  "horses": {},
+  "warn": {}
+ },
+ "go": "The A258 between Dover and Deal is fast, and there is nowhere safe to stop on it. The wood, the church and the house are private. The buses still go through.",
+ "door": {
+  "go": 0.3,
+  "up": 0.36,
+  "lady": 1,
+  "man": 0.31,
+  "zoom": 0.12,
+  "fx": 12,
+  "fy": -10,
+  "clear": 1,
+  "lift": 0.12
+ },
+ "door_t": 7,
+ "bed": "SA1|80.45.0|wind.56.0.40.0.24.60.45.40|owl.73.0.99.0.45.80",
+ "credits": [
+  {
+   "what": "Tom Relf's account, the 1967 bus, Martin Husk and the stagecoach",
+   "who": "Robert Banning, Ghosts of Oxney Bottom, from the East Kent Mercury and the Kent Messenger",
+   "lic": "Read them there",
+   "url": "https://oxney.wordpress.com/ghosts-of-oxney-bottom/"
+  },
+  {
+   "what": "The school bus, the ruined house and the church",
+   "who": "Robert Banning, My Experiences of Oxney",
+   "lic": "Read it there",
+   "url": "https://oxney.wordpress.com/my-experiences/"
+  },
+  {
+   "what": "The coach from Deal and the police search",
+   "who": "James Clague, Conservation News, 2019",
+   "lic": "Read it there",
+   "url": "https://www.conservationnews.co.uk/oxney-court/"
+  },
+  {
+   "what": "The car",
+   "who": "Grimsby Live, from Kent Live",
+   "lic": "Read it there",
+   "url": "https://www.grimsbytelegraph.co.uk/news/uk-world-news/ghost-stories-one-dovers-most-3554775"
+  },
+  {
+   "what": "The drawing of Oxney Court",
+   "who": "T. J. Rawlins, for C. Greenwood's Epitome of the History of Kent, 1838",
+   "lic": "Out of copyright. From a print sold by Rostron & Edwards",
+   "url": "https://www.rostronandedwards.com/shop/Antique_Print/All_Prints/oxney-court-the-seat-of-richard-roffey-esq"
+  },
+  {
+   "what": "The wind and the owl",
+   "who": "James Easley, from a Far Shore mix in Strange Advantages",
+   "lic": "The bus, its bell and the car were made for this story",
+   "url": "https://strangeadvantages.com"
+  }
+ ],
+ "beats": [
+  {
+   "id": "stop",
+   "clock": "Christmas 1958",
+   "s": {
+    "go": 0,
+    "up": 0.36,
+    "lady": 1,
+    "man": 0,
+    "clear": 0.7,
+    "zoom": 0.12,
+    "fx": 12,
+    "fy": -10,
+    "at": 4.1,
+    "lift": 0.24
+   },
+   "m": {
+    "engine": 0.3
+   },
+   "bed": 1,
+   "b": [
+    {
+     "t": "p",
+     "x": "The bus to Deal stopped at Oxney Bottom, where the road from Dover runs down through a wood, and a woman in dark clothes got on."
+    }
+   ]
+  },
+  {
+   "id": "stairs",
+   "s": {
+    "go": 0.6,
+    "run": 1,
+    "up": 0.85,
+    "lady": 1,
+    "man": 0.31,
+    "zoom": 0.5,
+    "fx": 14,
+    "fy": -24,
+    "at": 4.1,
+    "lift": 0.2
+   },
+   "m": {
+    "engine": 0.5,
+    "bell": 0.75
+   },
+   "bed": 0.7,
+   "b": [
+    {
+     "t": "p",
+     "x": "Tom Relf, the conductor, was on the lower deck and watched her go up the stairs. Then he went up after her for the fare."
+    }
+   ]
+  },
+  {
+   "id": "sits",
+   "s": {
+    "go": 1.1,
+    "run": 1,
+    "sat": 1,
+    "man": 0.76,
+    "zoom": 1.7,
+    "fx": 12,
+    "fy": -36,
+    "up": 1,
+    "at": 4.1,
+    "lift": 0
+   },
+   "m": {
+    "engine": 0.45
+   },
+   "bed": 0.6,
+   "b": []
+  },
+  {
+   "id": "upstairs",
+   "s": {
+    "go": 1.3,
+    "run": 1,
+    "sat": 1,
+    "man": 0.86,
+    "zoom": 1.7,
+    "fx": 12,
+    "fy": -36,
+    "up": 1,
+    "at": 4.1,
+    "lift": 0.16
+   },
+   "m": {
+    "engine": 0.45
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "Everybody on the top deck had been on the bus since before the stop. He told one of the passengers that he was sure he'd seen a woman come up. The man said that he'd seen her too, and that she was in the seat behind his."
+    }
+   ]
+  },
+  {
+   "id": "seat",
+   "s": {
+    "go": 1.6,
+    "run": 1,
+    "man": 0.86,
+    "zoom": 2.3,
+    "fx": 12,
+    "fy": -37,
+    "up": 1,
+    "at": 4.1,
+    "lift": 0.04
+   },
+   "m": {
+    "engine": 0.35
+   },
+   "bed": 0.45,
+   "b": [
+    {
+     "t": "p",
+     "x": "There was nobody in the seat behind his."
+    }
+   ]
+  },
+  {
+   "id": "deal",
+   "s": {
+    "go": 2.7,
+    "town": 1,
+    "zoom": -0.18,
+    "at": 3,
+    "fy": -14,
+    "lift": 0.3
+   },
+   "m": {
+    "engine": 0.25
+   },
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "When they got to Deal, Relf went and asked his driver. The driver said yes, he'd stopped at Oxney for a passenger, somebody in dark clothes. He hadn't stopped anywhere else along there."
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "s": {
+    "go": 3.9,
+    "run": 0.6,
+    "at": 4.1,
+    "zoom": -0.22,
+    "fx": 0,
+    "fy": -22,
+    "clear": 0.75,
+    "lift": 0
+   },
+   "m": {
+    "engine": 0.25
+   },
+   "bed": 1.1,
+   "b": []
+  },
+  {
+   "id": "wood",
+   "s": {
+    "go": 4.1,
+    "run": 0.6,
+    "at": 4.1,
+    "zoom": -0.22,
+    "fx": 0,
+    "fy": -22,
+    "clear": 0.75,
+    "lift": 0.1
+   },
+   "m": {
+    "engine": 0.25
+   },
+   "bed": 1.1,
+   "b": [
+    {
+     "t": "p",
+     "x": "Robert Banning was one of the children who went through Oxney on the school bus a few years later, and he'd heard the stories. From the top deck you could catch sight of a tower over the trees. One weekend he and a friend went in to find it. It was a big old house, burned out around the time of the First World War, and the rooms were open to the sky. There were weeds growing in the fireplaces, high up on the walls."
+    },
+    {
+     "t": "img",
+     "f": "s_oxney_court",
+     "w": 1004,
+     "h": 916,
+     "alt": "A drawing of a long white house with battlements and a tall round turret, two people walking up to the door, and goats on the grass in front",
+     "cap": "Oxney Court in 1838, while there were still people living in it."
+    }
+   ]
+  },
+  {
+   "id": "meet",
+   "s": {
+    "go": 5.0,
+    "gone": 1,
+    "verge": 1,
+    "zoom": 0.25,
+    "fx": -10,
+    "fy": -8,
+    "clear": 0.8,
+    "at": 4.1,
+    "lift": 0
+   },
+   "m": {
+    "engine": 0.12
+   },
+   "bed": 1.1,
+   "b": []
+  },
+  {
+   "id": "water",
+   "s": {
+    "go": 5.2,
+    "gone": 1,
+    "verge": 1,
+    "zoom": 0.25,
+    "fx": -10,
+    "fy": -8,
+    "clear": 0.6,
+    "at": 4.1,
+    "lift": 0.1
+   },
+   "m": {
+    "engine": 0.12
+   },
+   "bed": 1.1,
+   "b": [
+    {
+     "t": "p",
+     "x": "They call her the Grey Lady. The story is that she'd gone out to fetch water, and a horse and cart ran her down. It's mostly drivers who have met her since. One of them passed an old woman in a dark grey cloak, hobbling along at the side of the road, and she went into the undergrowth. Then there was a coach, bringing people home to Deal after a day out. The driver couldn't avoid her, and he went straight through her. The police came and searched, and there was nobody there."
+    }
+   ]
+  },
+  {
+   "id": "coach",
+   "s": {
+    "go": 6.4,
+    "gone": 1,
+    "sg": 6.4,
+    "coach": 1,
+    "clear": 0.8,
+    "at": 4.1,
+    "lift": 0.33
+   },
+   "m": {
+    "horses": 0.5
+   },
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "Some American soldiers met something else there, just before D-Day. They were driving back to their base when a stagecoach and horses came careering across in front of them and went in among the trees. There used to be a road there."
+    }
+   ]
+  },
+  {
+   "id": "again",
+   "clock": "1967",
+   "s": {
+    "go": 7.6,
+    "run": 1,
+    "gone": 1,
+    "next": 1,
+    "sat2": 0.85,
+    "zoom": 0.8,
+    "fx": 8,
+    "fy": -30,
+    "at": 4.1,
+    "lift": 0.22
+   },
+   "m": {
+    "engine": 0.5,
+    "bell": 0.7
+   },
+   "bed": 0.65,
+   "b": [
+    {
+     "t": "p",
+     "x": "This time it was in the <i>Kent Messenger</i>. A woman had got on a double-decker and people had seen her climb the stairs. It was a conductress who went up for the fare, and there was nobody there. The bus hadn't stopped since she got on."
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "s": {
+    "go": 9,
+    "gone": 1,
+    "next": 2,
+    "car": 1,
+    "rider": 0.8,
+    "zoom": 0.35,
+    "fx": 0,
+    "fy": -14,
+    "clear": 0.8,
+    "at": 4.1,
+    "lift": 0.31
+   },
+   "m": {
+    "warn": 0.6
+   },
+   "bed": 0.8,
+   "b": [
+    {
+     "t": "p",
+     "x": "There's no conductor on the buses now. But not so long ago somebody was driving through the wood, alone, and had to pull over, because the car kept telling them that there was a person in the passenger seat."
+    }
+   ]
+  }
+ ]
+}
