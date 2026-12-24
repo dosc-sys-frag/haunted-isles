@@ -1,4 +1,4 @@
-/* The Haunted Isles: the way round a trip. Threads of amber light that wander round each other from stop to stop, thick in some places and thin in others, and a glow behind each number. Stops whose numbers would cover each other share one marker, such as 2–5; seen(groups) is told which they are. */
+/* The Haunted Isles: the way round a trip. Threads of amber light that wander round each other from stop to stop, thick in some places and thin in others, and a glow behind each number. Stops whose numbers would cover each other share one marker, such as 2–5; seen(groups, fresh) is told which they are and where, every time the map moves; fresh is true when the markers themselves have changed. */
 window.Threads = function (box, points, map, seen) {
   "use strict";
   const cv = document.createElement("canvas"), c = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches; cv.className = "tp-thread"; box.appendChild(cv);
@@ -12,7 +12,7 @@ window.Threads = function (box, points, map, seen) {
     G = Q.map((p, i) => make([i])); let again = true;
     while (again) { again = false; for (let a = 0; a < G.length && !again; a++) for (let b = a + 1; b < G.length; b++) if (Math.abs(G[a].x - G[b].x) < 24 + G[a].w + G[b].w && Math.abs(G[a].y - G[b].y) < 24) { const m = make(G[a].i.concat(G[b].i).sort((x, y) => x - y)); G.splice(b, 1); G.splice(a, 1, m); again = true; break; } }
     P = Q.map((p, i) => G.find((g) => g.i.includes(i)));
-    const now = G.map((g) => g.t).join("|"); if (seen && now !== was) { was = now; seen(G); }
+    const now = G.map((g) => g.t).join("|"); if (seen) { const fresh = now !== was; was = now; seen(G, fresh); }
   }
   const path = (pt) => { c.beginPath(); pt.forEach((p, q) => (q ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); };
   function thread(a, b, no, sec) {

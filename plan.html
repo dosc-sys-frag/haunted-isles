@@ -26,17 +26,17 @@
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css?v=ec9bb47e" rel="stylesheet">
 <link href="css/read.css?v=0513025f" rel="stylesheet">
-<link href="css/trip.css?v=de511bdf" rel="stylesheet">
+<link href="css/trip.css?v=cf7e7577" rel="stylesheet">
 </head>
 <body class="page" data-page="trips">
 <main>
 <section class="view"><div class="wrap"><h2>Haunted road trips</h2><p class="lede">Pick the places you want to see, put them in order, and send the trip to whoever is coming with you.</p><section id="mine" hidden><h3 id="mineh">Your trips</h3><ul class="pl-mine" id="minelist"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup"><a href="account.html">Sign in to have them on your other devices</a></span></p></section>
-<section id="pick"><h3 id="picktitle" hidden></h3><div class="fchips" id="src" role="group" aria-label="Ways to choose"><button type="button" data-s="themes" aria-pressed="true">Interests</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="near" aria-pressed="false" hidden>Nearby</button><button type="button" data-s="trail" aria-pressed="false">Trails</button><button type="button" data-s="fav" aria-pressed="false">Favourites</button></div>
+<section id="pick"><h3 id="picktitle" hidden></h3><p class="count pl-onto" id="onto"></p><p class="pl-quiet pl-swap"><button type="button" id="swap" hidden>Add to a different trip</button></p><div class="fchips" id="src" role="group" aria-label="Ways to choose"><button type="button" data-s="themes" aria-pressed="true">Interests</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="near" aria-pressed="false" hidden>Nearby</button><button type="button" data-s="trail" aria-pressed="false">Trails</button><button type="button" data-s="fav" aria-pressed="false">Favourites</button></div>
 <label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="A town, a county or a ghost" autocomplete="off" hidden>
 <div class="pl-in" id="inside" hidden><button type="button" id="back">&larr; All interests</button><h3 id="inname"></h3></div>
 <p class="count" id="addnote" aria-live="polite" hidden></p><ul class="pl-themes" id="themes"></ul><ul class="pl-add" id="add"></ul></section>
 <section id="yours" hidden><h3 id="yname"></h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
-<p class="pl-quiet"><button type="button" id="another">Add more places</button><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear">Start another trip</button></p>
+<p class="pl-quiet"><button type="button" id="another">Add more places</button><button type="button" id="sort" hidden>Put them in the shortest order</button></p><p class="pl-new"><button type="button" class="btn" id="clear">Start another trip</button></p>
 <details class="pl-det"><summary>Name, date and who's going</summary>
 <div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">For sunset, the moon, and any ghost due back that night.</p><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></details></section>
 <div class="pl-bar" id="bar" hidden><button type="button" id="barsum"></button><button type="button" class="btn go" id="see">See the trip</button></div>
@@ -52,6 +52,6 @@
 <script src="js/account.js?v=6482b7bf"></script>
 <script src="js/entry.js?v=37687db6"></script>
 <script src="js/order.js?v=8ec95819"></script>
-<script src="js/plan.js?v=0df3c335"></script>
+<script src="js/plan.js?v=28d92f58"></script>
 </body>
 </html>
