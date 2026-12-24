@@ -37,10 +37,10 @@
     });
     A.sort((a, b) => b.last - a.last);
     const write = rest.slice(0, 2).map((t) => '<a href="' + at(t) + '">Write about ' + esc(title(t)) + "</a>").join(""), sign = Account.has() ? "" : '<a id="dyin" href="account.html">Sign in to keep your diary</a>';
-    box.innerHTML = A.length ? '<section class="view"><div class="wrap"><div class="dy-top"><h2>Your diary</h2>' + (whole ? A : A.slice(0, 2)).map((x) => x.h).join("") + '<p class="dy-q" style="margin-top:16px">' + (!whole && A.length > 2 ? '<button type="button" id="dyall">The whole diary (' + A.length + ")</button>" : "") + write + '<button type="button" id="dynew">Write down something you saw</button>' + sign + "</p></div></div></section>" : "";
+    box.innerHTML = A.length ? '<section class="view"><div class="wrap"><div class="dy-top"><h2>Your diary</h2>' + (whole ? A : A.slice(0, 2)).map((x) => x.h).join("") + '<p class="dy-q" style="margin-top:16px">' + '<button type="button" class="dbtn" id="dynew">' + Diary.ICON + 'Write in your diary</button>' + (!whole && A.length > 2 ? '<button type="button" id="dyall">The whole diary (' + A.length + ")</button>" : "") + write + sign + "</p></div></div></section>" : "";
     /* nothing written yet: one line under the opening words */
     let line = $("#dyline"); if (!line) { line = document.createElement("p"); line.id = "dyline"; line.className = "dy-q"; form.closest(".wrap").querySelector(".lede").after(line); }
-    line.hidden = !!A.length; line.style.display = A.length ? "none" : ""; line.innerHTML = '<button type="button" id="dynew2">Write in your diary</button>' + write;
+    line.hidden = !!A.length; line.style.display = A.length ? "none" : ""; line.innerHTML = '<button type="button" class="dbtn" id="dynew2">' + Diary.ICON + 'Write in your diary</button>' + write;
   }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("#dyall,#dynew,#dynew2,#dyin,#diary [data-ch],#diary [data-rm]"); if (!b) return;

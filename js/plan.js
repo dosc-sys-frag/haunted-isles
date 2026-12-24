@@ -30,7 +30,7 @@
 
   function drawMine() {
     const L = Trips.list(), few = !all && L.length > 2; $("#mine").hidden = !L.length; $("#allmine").hidden = !few; $("#allmine").textContent = "All your trips (" + L.length + ")";
-    $("#minelist").innerHTML = (few ? L.slice(0, 2) : L).map((t) => { const n = t.s.filter((x) => by[x]).length; return '<li><a href="' + esc(Trips.link(t)) + '"><b>' + esc(Trips.title(t, t.s.map((x) => by[x]).filter(Boolean))) + "</b><small>" + esc(dateText(t.d)) + " &middot; " + n + (n === 1 ? " stop" : " stops") + '</small></a><span><a href="' + esc(Trips.link(t)) + '&amp;at=diary">Diary</a><button type="button" data-ch="' + t.k + '">Change</button><button type="button" data-rm="' + t.k + '">Delete</button></span></li>'; }).join("");
+    $("#minelist").innerHTML = (few ? L.slice(0, 2) : L).map((t) => { const n = t.s.filter((x) => by[x]).length; return '<li><a href="' + esc(Trips.link(t)) + '"><b>' + esc(Trips.title(t, t.s.map((x) => by[x]).filter(Boolean))) + "</b><small>" + esc(dateText(t.d)) + " &middot; " + n + (n === 1 ? " stop" : " stops") + '</small></a><span><a href="' + esc(Trips.link(t)) + '&amp;at=diary" class="dbtn sm">' + Diary.ICON + 'Diary</a><button type="button" data-ch="' + t.k + '">Change</button><button type="button" data-rm="' + t.k + '">Delete</button></span></li>'; }).join("");
   }
   function drawStops() {
     const S = stops(), n = S.length;

@@ -95,3 +95,9 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
 img.bad{visibility:hidden}
 
 .legal{margin:34px 0 0;text-align:center;font-size:.82rem;opacity:.6}.legal a{color:var(--ash)}
+
+/* the diary's button, wherever it appears */
+button.dbtn,a.dbtn,.dy-q button.dbtn,.pl-mine li>span a.dbtn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 0 14px;border:1px solid #e9a24a;border-radius:99px;background:rgba(58,40,18,.55);color:#ffe0b0;font:400 .95rem var(--caps);letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.dbtn svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dy-q .dbtn{margin:4px 0}.pl-mine li>span a.dbtn.sm{min-height:36px;margin:5px 0 7px;padding:0 14px 0 10px;gap:7px;font-size:.86rem;position:relative}.dbtn.sm svg{width:17px;height:17px}.dbtn.sm::after{content:"";position:absolute;inset:-5px}
+@media print{.dbtn{display:none!important}}
