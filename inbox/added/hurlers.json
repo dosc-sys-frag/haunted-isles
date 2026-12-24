@@ -1,0 +1,66 @@
+{
+ "type": "place",
+ "id": "hurlers",
+ "n": "The Hurlers and the Cheesewring",
+ "pl": "near Minions, Cornwall",
+ "nat": "England",
+ "k": "stones",
+ "era": "2000 BC",
+ "lat": 50.5164,
+ "lon": -4.458,
+ "tag": "He swore he would drink the druid's cup dry",
+ "text": [
+  "Three rings of stones stand in a line on the edge of Bodmin Moor, and people say that they were men once. They were hurling, which is a rough old Cornish ball game, and they were doing it on a Sunday. Further up the moor is the Cheesewring, a stack of great flat rocks above a drop, and beside that there's a block of granite with a seat worn in it. An old druid used to sit there. When hunters came by he offered them all a drink out of a gold cup, and fifty of them could drink from it, one after another, and it would still be full.",
+  "One day some men were out after wild boar on the marsh below, and one of them swore that if the druid was there he would drink the cup dry. Then they saw white hair blowing about in the wind, up among the rocks. He rode up and took the cup, and he drank until he couldn't drink any more, and there was still wine in it. He was so angry that he threw what was left in the druid's face and rode off with the cup in his hand, and his horse went over the edge of the rocks. The fall broke his neck. He was still holding on to the cup when they found him, so they buried him with it.",
+  "In 1837 some workmen who were looking for stone broke into a mound a little way from the Hurlers. There was a grave inside, with bones in it, and a cup made of gold. It was sent to the King, and it stayed in the family for a hundred years, and George V is said to have kept his collar studs in it. In the 1890s a party of visitors was taken to see the mound by Mr Harris, who ran the railway up there. The story about the druid's cup was an old one, he told them. People had been telling it since before anybody opened the grave."
+ ],
+ "visit": "Free, always open. The stones are a short walk from the car park at Minions, and the Cheesewring is about a mile further on, beside a quarry with a steep drop. The gold cup is in the British Museum.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A man out hunting boar, who drank from the druid's cup and couldn't empty it",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Journal of the Royal Institution of Cornwall, 1895, at Strange History",
+   "https://strangehistory.net/2014/07/28/golden-ghost-mold-6-cornish-parallel"
+  ],
+  [
+   "Sabine Baring-Gould, at the University of Pittsburgh",
+   "https://sites.pitt.edu/~dash/type6045.html"
+  ],
+  [
+   "Popular Romances of the West of England, Robert Hunt",
+   "https://archive.org/details/cu31924029890609"
+  ],
+  [
+   "The Rillaton Cup, The Cornish Bird",
+   "https://cornishbirdblog.com/a-king-and-our-lost-cornish-gold/"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Mr Harris of the Caradon Railway in the 1890s; the chair, the forty or fifty hunters, the marsh, the hair in the air, the wine thrown; the legend was told before 1837",
+   "src": "https://strangehistory.net/2014/07/28/golden-ghost-mold-6-cornish-parallel"
+  },
+  {
+   "says": "The horse over the rocks, the broken neck, the cup buried with him; the Druid's Chair",
+   "src": "https://sites.pitt.edu/~dash/type6045.html"
+  },
+  {
+   "says": "The men who were hurling on a Sunday",
+   "src": "https://archive.org/details/cu31924029890609"
+  },
+  {
+   "says": "George V and his collar studs",
+   "src": "https://cornishbirdblog.com/a-king-and-our-lost-cornish-gold/"
+  }
+ ],
+ "credit": {
+  "a": "Murgatroyd49",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Hurlers_2017.jpg"
+ }
+}

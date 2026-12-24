@@ -1,0 +1,71 @@
+{
+ "id": "griananofaileach",
+ "n": "Grianán of Aileach",
+ "pl": "Burt, County Donegal",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "1101",
+ "lat": 55.0238,
+ "lon": -7.4276,
+ "tag": "He went in to hide, and there were five thousand men asleep in there",
+ "text": [
+  "The stone fort on top of Greenan Mountain was pulled down in 1101 by the King of Munster, and he made the men that he'd beaten carry the stones home for him. Most of what's up there now was put back in the 1870s. The army that belongs to it is still underneath.",
+  "A man went up there once to get away from some English soldiers, and when he looked round they were on every side of the hill. He was hunting for somewhere to hide when a door opened, and he went in. The soldiers searched every step of the place and had to go away without him. By that time he was a long way down a dark passage, and he could see lights. They were in a great hall. There was a king sitting asleep in his chair, and a bard asleep on the other side, and five thousand riders, as quiet as if they were dead. Rise up, he told them, the English soldiers are raiding the country. The king opened his eyes and said that the time hadn't come yet, and went back to sleep.",
+  "A girl called Kathleen Mac Fadden wrote that down for the school there in the 1930s. In another telling it was a farm worker, and he found his way in through one of the caves at the foot of the hill, by a hole that nobody had seen before. The men inside were asleep beside their horses, and each of them had a hand on his horse's side. The nearest one lifted his head and asked him in Irish if it was time yet. He was too frightened to answer, and he ran for it, and the soldier put his head down again. Nobody has ever found the hole since."
+ ],
+ "visit": "Free, open in daylight. A narrow road goes up to a car park just below the fort.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A man hiding from soldiers, who walked in on a king and five thousand riders, all asleep",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "The Schools' Collection, Grianán Ailigh school",
+   "https://duchas.ie/en/cbes/4462381/4415961/4463227"
+  ],
+  [
+   "The Schools' Collection, St Columb's, Moville",
+   "https://www.duchas.ie/en/cbes/4493791/4420794"
+  ],
+  [
+   "Tuatha",
+   "https://www.tuatha.ie/grianan-of-aileach/"
+  ],
+  [
+   "Heritage Ireland",
+   "https://www.heritageireland.ie/unguidedsites/grianan-of-aileach/"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "The man and the soldiers, the door, the passage, the king, the bard and the five thousand riders; collected by Kathleen Mac Fadden",
+   "src": "https://duchas.ie/en/cbes/4462381/4415961/4463227"
+  },
+  {
+   "says": "The other telling, with a hand on the horse's side and the question in Irish; the opening never known before or since",
+   "src": "https://www.duchas.ie/en/cbes/4493791/4420794"
+  },
+  {
+   "says": "Pulled down in 1101, the stones carried to Munster, and restored in the 1870s",
+   "src": "https://www.tuatha.ie/grianan-of-aileach/"
+  },
+  {
+   "says": "Open in daylight",
+   "src": "https://www.heritageireland.ie/unguidedsites/grianan-of-aileach/"
+  }
+ ],
+ "im": {
+  "f": "griananofaileach",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Silyba",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Grianan_of_Aileach_Donegal.jpg"
+  }
+ },
+ "ex": null
+}

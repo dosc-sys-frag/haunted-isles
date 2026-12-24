@@ -1,0 +1,73 @@
+{
+ "type": "place",
+ "id": "cadburycastle",
+ "n": "Cadbury Castle",
+ "pl": "South Cadbury, Somerset",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1890",
+ "lat": 51.0241,
+ "lon": -2.5318,
+ "tag": "The king is under the hill, and at Christmas he comes down to water his horses",
+ "text": [
+  "The hill at South Cadbury has four great banks round it, and it's supposed to be hollow. King Arthur lives inside with his men. A parson called James Bennett went round asking people about it, and wrote down what they said in 1890. One woman told him that her father had seen the way in when he was a boy. It was on the western side, and the top corner of a pair of iron gates was sticking up out of the ground.",
+  "There was a farmer who remembered a stack of barley being built on the top. You could see it from the fields when they made it, and by the time they came to thresh it, it had sunk out of sight. Bennett had some digging done up there himself, and one of his men hit a flat stone that rang hollow, and was certain that he'd found the way down. There was only another stone underneath. When some archaeologists came to look at the hill, an old man asked them if they'd come to take the king away.",
+  "The horses have silver shoes. On the night of a full moon they all go round and round the hill, and on Christmas Eve they ride down to Sutton Montis and drink from the spring by the church. There's an old track near by that people call King Arthur's Lane. A labourer who lived a couple of miles away told Bennett that on rough winter nights he'd heard the king go past along it, with his hounds."
+ ],
+ "visit": "Free, always open. A steep, stony path goes up from the lane by South Cadbury church, and there is a car park just past it.",
+ "grade": {
+  "last": "In 1890, or some time before it",
+  "by": "A labourer who lived near the old track, and heard the king and his hounds go by on rough winter nights",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "James Bennett, Camelot, Somerset Archaeological Society, 1890",
+   "https://sanhs.org/09bennett-2"
+  ],
+  [
+   "Have You Come to Take the King Away?, Tina Paphitis",
+   "https://student-journals.ucl.ac.uk/pia/article/id/50"
+  ],
+  [
+   "The Modern Antiquarian",
+   "https://www.themodernantiquarian.com/post/5422/folklore/cadbury-castle-south-cadbury"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Cadbury_Castle,_Somerset"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Written in 1890: the iron gates, the barley stack, the hollow stone, the silver shoes, the full moon, Christmas Eve at Sutton Montis, and the labourer who heard the king and his hounds on King Arthur's Lane",
+   "src": "https://sanhs.org/09bennett-2"
+  },
+  {
+   "says": "The old man who asked if they had come to take the king away",
+   "src": "https://student-journals.ucl.ac.uk/pia/article/id/50"
+  },
+  {
+   "says": "The four banks",
+   "src": "https://en.wikipedia.org/wiki/Cadbury_Castle,_Somerset"
+  }
+ ],
+ "calendar": [
+  {
+   "month": 12,
+   "day": 24,
+   "label": "Christmas Eve",
+   "kind": "back",
+   "where": "Cadbury Castle",
+   "link": "cadburycastle",
+   "text": "King Arthur and his men ride down the hill to water their horses at the spring by Sutton Montis church."
+  }
+ ],
+ "credit": {
+  "a": "Joe D, modified by JimChampion",
+  "l": "CC BY-SA 2.5",
+  "u": "https://commons.wikimedia.org/wiki/File:Somerset_cadbury_castle_modified.jpg"
+ }
+}

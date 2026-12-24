@@ -1,16 +1,5 @@
 [
  {
-  "place": "adamsgrave",
-  "f": "an_adamsgrave",
-  "w": 500,
-  "h": 351,
-  "c": {
-   "a": "Maurice Pullin",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Cattle_on_the_side_of_Woodborough_Hill_-_geograph.org.uk_-_1411953.jpg"
-  }
- },
- {
   "place": "arthursstonedorstone",
   "f": "an_arthursstonedorstone",
   "w": 960,
@@ -759,17 +748,6 @@
   }
  },
  {
-  "place": "tomboftheeagles",
-  "f": "an_tomboftheeagles",
-  "w": 960,
-  "h": 640,
-  "c": {
-   "a": "Unukorno",
-   "l": "CC BY 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Isbister_Cairn_Tomb_of_the_Eagles_04.jpg"
-  }
- },
- {
   "place": "torhousestonecircle",
   "f": "an_torhousestonecircle",
   "w": 960,
@@ -789,17 +767,6 @@
    "a": "Lairich Rig",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Tappoch_Broch_-_southern_side_-_geograph.org.uk_-_1024967.jpg"
-  }
- },
- {
-  "place": "trencromhill",
-  "f": "an_trencromhill",
-  "w": 500,
-  "h": 334,
-  "c": {
-   "a": "Tony Atkin",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Trencrom_Hill_-_geograph.org.uk_-_540483.jpg"
   }
  },
  {
@@ -937,28 +904,6 @@
   }
  },
  {
-  "place": "navanfort",
-  "f": "an_navanfort",
-  "w": 500,
-  "h": 330,
-  "c": {
-   "a": "Patrick Brown",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Navan_Fort%2C_County_Armagh_-_geograph.org.uk_-_43871.jpg"
-  }
- },
- {
-  "place": "griananofaileach",
-  "f": "an_griananofaileach",
-  "w": 960,
-  "h": 720,
-  "c": {
-   "a": "Silyba",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Grianan_of_Aileach_Donegal.jpg"
-  }
- },
- {
   "place": "hillofuisneach",
   "f": "an_hillofuisneach",
   "w": 720,
@@ -1011,28 +956,6 @@
    "a": "MARKEDWARDS",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Old_Sarum_site%2C_on_departure_from_Old_Sarum_airfield.jpg"
-  }
- },
- {
-  "place": "cadburycastle",
-  "f": "an_cadburycastle",
-  "w": 500,
-  "h": 375,
-  "c": {
-   "a": "Joe D, modified by JimChampion",
-   "l": "CC BY-SA 2.5",
-   "u": "https://commons.wikimedia.org/wiki/File:Somerset_cadbury_castle_modified.jpg"
-  }
- },
- {
-  "place": "hurlers",
-  "f": "an_hurlers",
-  "w": 500,
-  "h": 334,
-  "c": {
-   "a": "Murgatroyd49",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Hurlers_2017.jpg"
   }
  },
  {

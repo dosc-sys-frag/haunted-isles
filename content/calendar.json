@@ -682,5 +682,14 @@
   "where": "Cobden's Hotel",
   "link": "cobdens",
   "text": "Every Christmas all the lights went out at once at Cobden's Hotel, and the cook said that it was only the Christmas ghost."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve",
+  "kind": "back",
+  "where": "Cadbury Castle",
+  "link": "cadburycastle",
+  "text": "King Arthur and his men ride down the hill to water their horses at the spring by Sutton Montis church."
  }
 ]

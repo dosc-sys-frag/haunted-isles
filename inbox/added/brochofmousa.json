@@ -1,0 +1,75 @@
+{
+ "type": "place",
+ "id": "brochofmousa",
+ "n": "The Broch of Mousa",
+ "pl": "Mousa, Shetland",
+ "nat": "Scotland",
+ "k": "stones",
+ "era": "100 BC",
+ "lat": 59.9953,
+ "lon": -1.1821,
+ "tag": "Two men ran off with the woman they wanted, and both of them came here",
+ "text": [
+  "Bjorn had asked for Thora, and her brother had said no, so he waited until her brother was out and took her away with him. His father wouldn't have them married in his house. He told Bjorn that Thora was to be treated like his own daughter, and in the spring he gave him a ship and told him to go trading. When Bjorn was ready to sail he rowed in to the house with twelve men. His mother was sitting there with Thora and the other women, and she let him take her, and told them all not to dare say a word about it in the hall.",
+  "They stayed as far off Norway as they could, and the weather drove them on to Mousa and damaged the ship. There was a stone tower on the shore, forty feet high and already hundreds of years old. They carried everything they had into it, and had their wedding there, and stayed for the winter while the ship was mended. By then they had heard that the King of Norway wanted Bjorn killed wherever he was found.",
+  "About two hundred and fifty years later a man called Erlend wanted to marry the mother of the Earl of Orkney, and the earl wouldn't allow it. He took her to the same tower. The earl went after them, meaning to kill him, and put men all round it so that no food could get in, but the walls are fifteen feet thick at the bottom and there was no way to break them down. In the end people talked him round, and he let them marry.",
+  "The tower is empty now in the day. In summer there are boats that go across late in the evening, when it's nearly dark, and people stand beside the wall and wait. After a while they hear it start, a sort of purring and croaking that comes from right inside the stones, all the way up. It's storm petrels. Hundreds of them nest in there, and they only come in off the sea when it's dark."
+ ],
+ "visit": "Historic Environment Scotland, free, but you can only get there on the boat from Sandwick, which runs from April to September. The late evening trips for the birds are around midsummer and need booking.",
+ "grade": {
+  "last": "Never",
+  "by": "People on the late boat in summer, who stand by the wall in the dark and hear the birds inside it",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Egil's Saga",
+   "https://sagadb.org/egils_saga.en"
+  ],
+  [
+   "The Orkneyinga Saga",
+   "https://www.gutenberg.org/ebooks/57723"
+  ],
+  [
+   "NorthLink Ferries",
+   "https://www.northlinkferries.co.uk/shetland-blog/storm-petrels-in-mousa-broch/"
+  ],
+  [
+   "NatureScot",
+   "https://www.nature.scot/naturescot-advises-mousa-public-landings-stop"
+  ],
+  [
+   "Historic Environment Scotland",
+   "https://www.historicenvironment.scot/visit/all/mousa-broch/plan-your-visit/"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Bjorn and Thora, the brother, the father, the night at Aurland, the wreck, the wedding, the winter and the king's order",
+   "src": "https://sagadb.org/egils_saga.en"
+  },
+  {
+   "says": "Erlend and Margaret, the siege and the marriage; the walls fifteen feet thick",
+   "src": "https://www.gutenberg.org/ebooks/57723"
+  },
+  {
+   "says": "The night trips and the noise in the walls",
+   "src": "https://www.northlinkferries.co.uk/shetland-blog/storm-petrels-in-mousa-broch/"
+  },
+  {
+   "says": "Several hundred pairs of storm petrels in the walls; over 13 metres high",
+   "src": "https://www.nature.scot/naturescot-advises-mousa-public-landings-stop"
+  },
+  {
+   "says": "Boats from Sandwick, open April to September",
+   "src": "https://www.historicenvironment.scot/visit/all/mousa-broch/plan-your-visit/"
+  }
+ ],
+ "credit": {
+  "a": "Langus",
+  "l": "Public domain",
+  "u": "https://commons.wikimedia.org/wiki/File:Mousa_broch.jpg"
+ }
+}
