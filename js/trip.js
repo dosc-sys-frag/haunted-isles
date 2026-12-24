@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s), box = $("#trip");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const T = Trips.parse(location.hash);
+  const T = Trips.parse(location.hash), toDiary = /(^|[#&])at=diary/.test(location.hash);
   if (!T.s.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">There is no trip at this address.</p><p><a class="btn" href="plan.html">Plan one</a></p></div>'; return; }
   let G, N = {};
   try { G = await Get("data/guide.json"); } catch (e) { return; }
@@ -23,7 +23,7 @@
 
   let h = '<header class="tp-cover' + (etched ? " et" : "") + '"' + (lead ? ' style="background-image:url(img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + ')"' : "") + '><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
-    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(mi) + " in a straight line</li>" : "") + "</ul></div></header>";
+    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(mi) + " in a straight line</li>" : "") + '</ul><p class="tp-quiet tp-jump"><button type="button" id="todiary">Your diary</button></p></div></header>';
   h += '<div class="wrap tp-body">';
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
@@ -63,12 +63,12 @@
   h += '<div class="tp-end" id="tend"></div></div>';
   box.innerHTML = h;
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const ending = () => { $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 
   const say = (m) => { $("#tmsg").textContent = m; };
-  const url = location.href;
+  const url = location.href.replace(/#.*/, "").replace(/[^/]*$/, "") + Trips.link(T);
   const sendLink = async () => {
     try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url }); return; } await navigator.clipboard.writeText(url); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
   };
@@ -92,7 +92,9 @@
 
   Diary.name = (id) => (by[id] ? by[id].n : "Another stop");
   const openDiary = () => Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
-  openDiary(); $("#dsign").hidden = Account.has();
+  const jump = (smooth) => $(".tp-diary").scrollIntoView({ block: "start", behavior: smooth && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "auto" });
+  $("#todiary").addEventListener("click", () => jump(true));
+  const ready = openDiary(); if (toDiary) ready.then(() => jump(false)); $("#dsign").hidden = Account.has();
   $("#dsign").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} });
   addEventListener("hi-synced", () => { if (!mine && (mine = find())) ending(); if (!$("#diary").contains(document.activeElement)) openDiary(); });
 

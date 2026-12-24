@@ -46,12 +46,14 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
   .sn-brand em{color:var(--wisp)}
   .sn-links{display:flex;gap:2px;height:auto;align-items:center}
   .sn-links>a{flex-direction:row;font-size:.98rem;padding:0 14px;min-height:40px;border-radius:10px}
-  .sn-links>a svg,.sn-more{display:none}
+  .sn-links>a svg,.sn-more svg{display:none}
+  .sn-more{flex-direction:row;font-size:.98rem;padding:0 14px;min-height:40px}
+  .sn-menu{top:calc(var(--navh) + 6px);bottom:auto;right:14px}
   .sn-links>a[aria-current="page"]{background:rgba(169,216,210,.08)}
-  .sn-wide{display:flex!important}
-  .sn-menu,.sn-shade{display:none!important}
   body.page{padding-top:var(--navh);padding-bottom:40px}
 }
+/* room for every link in the bar. Narrower than this, the rest are under More, as they are on a phone */
+@media(min-width:1240px){.sn-more{display:none}.sn-wide{display:flex!important}.sn-links>a{padding:0 12px}.sn-menu,.sn-shade{display:none!important}}
 .glyph{display:block;width:100%;height:100%;background:radial-gradient(60% 50% at 50% 62%,rgba(169,216,210,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.stones{background:radial-gradient(60% 50% at 50% 62%,rgba(207,186,92,.25),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.strange{background:radial-gradient(60% 50% at 50% 62%,rgba(212,143,102,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}

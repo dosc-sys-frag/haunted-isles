@@ -1,4 +1,4 @@
-/* The Haunted Isles: favourites and road trips. Everything is kept on the phone or computer it was made on, and a whole trip travels in its own link, so nothing here needs a sign-in. */
+/* The Haunted Isles: favourites and road trips. Kept on the phone or computer it was made on, and with the account of anybody signed in. A whole trip travels in its own link. */
 window.Trips = (function () {
   "use strict";
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } };
@@ -13,19 +13,30 @@ window.Trips = (function () {
 
   /* trips: [{ k, n, d, w, s: [ids], t, gone }] */
   const all = () => { const v = read("hi-trips", []); return Array.isArray(v) ? v : []; };
-  const list = () => all().filter((t) => !t.gone).sort((a, b) => b.t - a.t);
-  const get = (k) => list().find((t) => t.k === k) || null;
+  /* a trip whose last stop has been taken out is kept, but not listed */
+  const list = () => all().filter((t) => !t.gone && t.s.length).sort((a, b) => b.t - a.t);
+  const get = (k) => all().find((t) => t.k === k && !t.gone) || null;
   const key = () => now().toString(36) + Math.random().toString(36).slice(2, 7);
   function save(t) {
     const a = all(), x = { k: t.k || key(), n: String(t.n || "").slice(0, 60), d: /^\d{4}-\d\d-\d\d$/.test(t.d || "") ? t.d : "", w: String(t.w || "").slice(0, 60), s: (t.s || []).slice(0, 24), t: now() };
-    const i = a.findIndex((y) => y.k === x.k); if (i < 0) a.push(x); else a[i] = x; write("hi-trips", a); tell(); return x;
+    const i = a.findIndex((y) => y.k === x.k);
+    /* nothing changed: leave its time alone, or opening an old copy here would put it over a newer one made somewhere else */
+    if (i >= 0 && !a[i].gone && ["n", "d", "w"].every((f) => (a[i][f] || "") === x[f]) && a[i].s.join() === x.s.join()) return a[i];
+    if (i < 0) a.push(x); else a[i] = x; write("hi-trips", a); tell(); return x;
   }
   const remove = (k) => { const a = all(), x = a.find((y) => y.k === k); if (x) { x.gone = 1; x.t = now(); x.s = []; write("hi-trips", a); tell(); } };
 
-  /* the trip being put together, so that a place can be added from the map and found again on the planner */
-  const draft = () => { const d = read("hi-draft", {}); return { k: d.k || "", n: d.n || "", d: d.d || "", w: d.w || "", s: Array.isArray(d.s) ? d.s : [] }; };
-  const setDraft = (d) => write("hi-draft", d);
+  /* the trip being put together, so that a place can be added from the map and found again on the planner. It is kept from its first stop, and what is remembered here is only which trip it is. */
+  const draft = () => {
+    const d = read("hi-draft", null), t = d ? (d.k ? get(d.k) : d) : list()[0]; if (!t) return { k: "", n: "", d: "", w: "", s: [] };
+    return { k: t.k || "", n: t.n || "", d: t.d || "", w: t.w || "", s: Array.isArray(t.s) ? t.s.slice() : [] };
+  };
+  const setDraft = (d) => { if (d.k || d.s.length) { d.k = save(d).k; write("hi-draft", { k: d.k }); } else write("hi-draft", { k: "", n: d.n, d: d.d, w: d.w, s: [] }); return d; };
+  /* a ready-made trail, once: asking for it again opens the one already kept */
+  const startFrom = (n, s) => { const o = list().find((t) => t.n === n && t.s.join() === s.join()); return setDraft(o ? { k: o.k, n: o.n, d: o.d, w: o.w, s: o.s.slice() } : { k: "", n, d: "", w: "", s }); };
   const addStop = (id) => { const d = draft(); if (d.s.includes(id)) return "there"; if (d.s.length >= 24) return "full"; d.s.push(id); setDraft(d); return "added"; };
+  /* the same place, in a trip of its own instead */
+  const addAlone = (id, undo) => { if (undo) { const d = draft(); d.s = d.s.filter((x) => x !== id); setDraft(d); } return setDraft({ k: "", n: "", d: "", w: "", s: [id] }); };
 
   /* a trip as a link, and back again. Stops that are no longer on the map are left out by whoever opens it. */
   function link(t) {
@@ -98,5 +109,5 @@ window.Trips = (function () {
   const clock = (t) => { try { return t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "").toLowerCase(); } catch (e) { return ""; } };
 
   const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.600 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800c0 5.900-8 10.800-8 10.800z"/></svg>';
-  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, addStop, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, addStop, addAlone, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

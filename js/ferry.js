@@ -36,26 +36,30 @@
 
   /* ---- signing in ---- */
   let email = "";
+  /* people leave for their email to fetch the code, and a phone may load this page afresh when they come back */
+  const sent = (v) => { try { if (v === undefined) { const c = JSON.parse(localStorage.getItem("hi-code")); return c && Date.now() - c.at < 36e5 ? c.email : ""; } if (v) localStorage.setItem("hi-code", JSON.stringify({ email: v, at: Date.now() })); else localStorage.removeItem("hi-code"); } catch (e) {} return ""; };
   function start() {
     box.innerHTML = '<h1>The ferryman\'s waiting</h1><p>Sign in to see your favourites, trips and diary on any device.</p><form><label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" inputmode="email" required value="' + esc(email) + '"><button class="btn" type="submit">Send me a code</button></form><p class="fy-m" id="fym" role="status"></p>';
     box.querySelector("form").addEventListener("submit", async (e) => { e.preventDefault(); email = $("#fe").value.trim(); const b = box.querySelector(".btn"); b.disabled = true; say("Sending"); const r = await Account.ask(email); if (r.ok) return code(); b.disabled = false; say(why(r.error)); if (r.error === "wait") later(); });
   }
   const later = () => { const p = document.createElement("div"); p.className = "fy-q"; p.innerHTML = '<button type="button">I have a code</button>'; p.firstChild.addEventListener("click", code); box.appendChild(p); };
   function code() {
+    sent(email);
     box.innerHTML = '<h1>Check your email</h1><p>The ferryman has sent you a code. Look in your junk folder if it hasn\'t come.</p><form><label for="fc">Your code</label><input id="fc" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required><button class="btn" type="submit">Sign in</button></form><p class="fy-m" id="fym" role="status"></p><div class="fy-q"><button type="button" id="again">Send it again</button><button type="button" id="other">Use another address</button></div>';
     const f = box.querySelector("form"); let going = false; $("#fc").focus();
     const go = async () => { const c = $("#fc").value.replace(/\D/g, ""); if (going || c.length < 6) return; going = true; box.querySelector(".btn").disabled = true; say("One moment"); let ok = false; try { ok = await Account.enter(email, c); } catch (e) { say(WHY.offline); } if (ok) return done(true); going = false; box.querySelector(".btn").disabled = false; if (!/signal/.test($("#fym").textContent)) say("That isn't the code. Check the latest email."); };
     f.addEventListener("submit", (e) => { e.preventDefault(); go(); });
-    $("#again").addEventListener("click", async () => { say("Sending"); const r = await Account.ask(email); say(r.ok ? "Sent again." : why(r.error)); }); $("#other").addEventListener("click", start);
+    $("#again").addEventListener("click", async () => { say("Sending"); const r = await Account.ask(email); say(r.ok ? "Sent again." : why(r.error)); }); $("#other").addEventListener("click", () => { sent(""); start(); });
   }
   async function done(fresh) {
+    sent("");
     let back = ""; try { back = sessionStorage.getItem("hi-back") || ""; sessionStorage.removeItem("hi-back"); } catch (e) {}
     if (fresh && back.startsWith(location.origin + "/")) { location.href = back; return; }
     const u = await Account.who().catch(() => null); if (!u && !Account.has()) return start(); const n = Trips.list().length, fv = Trips.favIds().length;
-    box.innerHTML = "<h1>You're across</h1><p>" + (u ? "Signed in as " + esc(u.email) + "." : "You're signed in.") + '</p><div class="fy-q"><a href="plan.html' + (n ? "#mine" : "") + '">' + (n ? "Your trips (" + n + ")" : "Plan a trip") + '</a><a href="places.html#fav">Your favourites' + (fv ? " (" + fv + ")" : "") + '</a></div><div class="fy-q"><button type="button" id="fo">Sign out</button><button type="button" id="fd">Delete my account</button></div><p class="fy-m" id="fym" role="status"></p>';
+    box.innerHTML = "<h1>You're across</h1><p>" + (u ? "Signed in as " + esc(u.email) + "." : "You're signed in.") + '</p><div class="fy-q"><a href="plan.html' + (n ? "#mine" : "") + '">' + (n ? "Your trips (" + n + ")" : "Plan a trip") + '</a><a href="diary.html">Your diary</a><a href="places.html#fav">Your favourites' + (fv ? " (" + fv + ")" : "") + '</a></div><div class="fy-q"><button type="button" id="fo">Sign out</button><button type="button" id="fd">Delete my account</button></div><p class="fy-m" id="fym" role="status"></p>';
     $("#fo").addEventListener("click", async () => { say("One moment"); try { await Account.out(); start(); } catch (e) { say(WHY.offline); } });
     $("#fd").addEventListener("click", async () => { if (!confirm("Delete your account, your favourites, your trips and your diary? They can't be brought back.")) return; say("One moment"); let ok = false; try { ok = await Account.gone(); } catch (e) {} if (ok) { email = ""; start(); say("It's all gone."); } else say(why()); });
   }
-  Account.has() ? done(false) : start();
+  if (Account.has()) done(false); else if ((email = sent())) code(); else start();
   addEventListener("hi-synced", () => { if ($("#fo")) done(false); });
 })();
