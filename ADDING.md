@@ -205,3 +205,5 @@ The ghost face and candles on a place page are information, not links.
 
 - **Drawn woodcuts of places** (no caption): `wood_stones`, `_mound`, `_fort`, `_well`, `_tower`, `_inn`, `_house`, `_church`, `_wood` (a road through a wood), `_bridge`. For a short haunting put the last word in `wood`, as in `"wood": "inn"`.
 - **Real old prints on the same parchment** (always with a caption, who made it, when and the book): `content/oldprints.json`. Witches, fairies, a goblin, the devil, a dragon, a giant, a hag and Death. To use one, copy its line into a place's entry in `content/etchings.json`. `tools/woodcuts/lay.py` lays any other old print on the parchment.
+
+**Every caption stands by itself** (James, 24 December). Whoever reads it may not have seen the one beside it, and may not know the story. Say who the people are, where it happened and what story it belongs to. Never "the same witches", "again", "another one" or "there was already a second part", which only make sense to somebody who knows the rest.

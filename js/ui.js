@@ -28,7 +28,7 @@
   const words = (f) => {
     if (!f) return ""; if (f.matches(".d-img")) { const c = f.querySelector(".cred"); return c ? c.innerHTML : ""; }
     if (f.matches(".filecard")) { const b = f.querySelector("b"), s = b && b.nextElementSibling; return (b ? "<b>" + b.innerHTML + "</b>" : "") + (s ? s.innerHTML : ""); }
-    const c = f.querySelector("figcaption") || f.querySelector("small"); if (!c) return ""; if (f.closest(".gal")) return "<b>" + c.querySelector("b").innerHTML + "</b>" + c.querySelector(".cred").innerHTML; return c.innerHTML;
+    const c = f.querySelector("figcaption") || f.querySelector("small"); if (!c) return ""; if (f.closest(".gal")) return "<b>" + c.querySelector("b").innerHTML + "</b>" + (c.querySelector("p") ? c.querySelector("p").innerHTML + "<br>" : "") + "<small>" + c.querySelector(".cred").innerHTML + "</small>"; return c.innerHTML;
   };
   function show(img) {
     const a = img.closest("a[href^='img/']"), src = a ? a.getAttribute("href") : img.currentSrc || img.src, f = img.closest("figure,.d-img"), cap = words(f);
