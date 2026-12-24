@@ -145,6 +145,11 @@ def connected():
         if not URL.match(h['src'] or ''): W.append(f"credit: no link for {h['n']}")
     for f in ('patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html'):
         if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
+    S = J('content/slugs.json')
+    for p in P:
+        f = f"places/{S.get(p['id'])}/index.html"
+        if not os.path.exists(f): E.append(f"{p['id']}: no page of its own, so run build.py")
+    if len(set(S.values())) != len(S): E.append('two places have the same address in content/slugs.json')
     return E, W
 COMMON = set('about after again always another anybody anything around because before could every first found going having might nobody never other people people\'s right should something somebody still their there these thing things those three through under until where which while would years'.split())
 def repeats(t):
@@ -196,7 +201,7 @@ def main():
             k = re.sub(r':.*|\d+(\.\d+)?', '', w).strip(); kinds.setdefault(k, []).append(c['id'])
             if not brief: print('look at', c['id'] + ':', w)
     import hashlib
-    for p in glob.glob('*.html'):
+    for p in glob.glob('*.html') + glob.glob('places/*/index.html'):
         for f, v in re.findall(r'"((?:js|css)/[\w.-]+)(\?v=\w+)?"', open(p, encoding='utf8').read()):
             if v != '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]: ne += 1; print('ERROR  ', p, 'asks for an old copy of', f + ': run tools/build.py')
     E, W = connected(); e, w = stories(); E += e; W += w; e, w = ancient(); E += e; W += w; ne += len(E)

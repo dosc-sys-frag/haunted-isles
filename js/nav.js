@@ -44,4 +44,7 @@
   });
   /* every page on the menu, fetched quietly once this one is up, so that the first visit to it doesn't wait on the line */
   addEventListener("load", () => setTimeout(() => { if (window.Ahead) Ahead(MAIN.concat(MORE).filter((p) => p[0] !== here).map((p) => p[2]).concat(["trip.html"])); }, 3000));
+
+  /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
 })();

@@ -6,18 +6,20 @@ import json,math,html
 _c=json.load(open('data/crops.json')); _N=[(x[0],x[1],d[0]) for x in _c['c'] for d in x[5]]; CROPS=len(_N)
 CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CROPY=[int(d[-4:]) for _,_,d in _N]
 TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
-from head import head as HEAD_, sitemap
+from head import head as HEAD_, seen, crumbs, NOSCRIPT, SLUG
 def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
     for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
+    body=re.sub(r'index\.html#p-([\w-]+)"',lambda m:f'places/{SLUG[m[1]]}/" data-p="{m[1]}"',body)  # the page for a place; js/nav.js opens it on the map when it is tapped
+    st,sd=seen(name,title,desc)
     open(name,'w').write('''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>'''+title+''' | The Haunted Isles</title>
-<meta name="description" content="'''+desc+'''">
+<title>'''+st+'''</title>
+<meta name="description" content="'''+sd+'''">
 <meta name="theme-color" content="#0d100f">
-'''+HEAD_(name,title,desc)+'''
+'''+HEAD_(name,title,desc)+crumbs(name,title)+'''
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css" rel="stylesheet">
@@ -27,6 +29,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 <main>
 '''+body+'''
 </main>
+'''+NOSCRIPT+'''
 <script src="js/pics.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/nav.js"></script>
@@ -34,7 +37,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 </html>
 ''')
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
-def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
+def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h1>{h2}</h1>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
 see='''<p class="dy-q"><a class="dbtn" href="diary.html#write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>Write in your ghost diary</a></p>
 <div class="sect"><h3>Tell the ferryman</h3>
@@ -195,12 +198,14 @@ legal=sec('','Privacy and terms','Last changed on 24 December 2026.','''
 page('privacy.html','privacy','Privacy and terms','How The Haunted Isles treats your privacy, and the terms for using it.',legal)
 
 
-def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
+from places import reels,cards,shorter   # written in for search engines; js/places.js draws the same again
+_R=reels()
+def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}">{_R[i]}</ol></div>'
 places='''<p class="toscary"><a href="scariest.html">See the scariest places</a></p><div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
 <div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button><button type="button" data-k="fav" aria-pressed="false">Favourites</button></div>
 <div class="r"><label class="vh" for="pn">Country</label><select id="pn"><option value="">Every country</option></select><label class="vh" for="ps">Sort</label><select id="ps"><option value="az">A to Z</option><option value="north">North to south</option></select></div></div>
-<div id="themes">'''+reel('r-seen','The famous ones')+reel('r-dusk','Good at dusk')+reel('r-road','Haunted roads')+reel('r-stay','Stay the night')+reel('r-heard','Heard, not seen')+reel('r-water','Lakes, rivers and coast')+reel('r-sea','Mermaids and seal people')+reel('r-wells','Holy wells')+reel('r-little','Fairies')+reel('r-beasts','Big cats, dragons and black dogs')+reel('r-sky','Lights in the sky')+reel('r-sleep','Sleeping kings and knights')+reel('r-devil','The Devil')+reel('r-witch','Witches')+'''</div><h3 class="allh" id="allh">Every place</h3><p class="count" id="pcount" aria-live="polite"></p><p class="count" id="favin" hidden><a href="account.html">Sign in to have them on your other devices</a></p><ul class="cards" id="cards"></ul>
-<div id="owrap" hidden><h3 style="margin-top:34px">Other old stones and places</h3><ul class="cards" id="ocards"></ul></div><div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
+<div id="themes">'''+reel('r-seen','The famous ones')+reel('r-dusk','Good at dusk')+reel('r-road','Haunted roads')+reel('r-stay','Stay the night')+reel('r-heard','Heard, not seen')+reel('r-water','Lakes, rivers and coast')+reel('r-sea','Mermaids and seal people')+reel('r-wells','Holy wells')+reel('r-little','Fairies')+reel('r-beasts','Big cats, dragons and black dogs')+reel('r-sky','Lights in the sky')+reel('r-sleep','Sleeping kings and knights')+reel('r-devil','The Devil')+reel('r-witch','Witches')+'''</div><h3 class="allh" id="allh">Every place</h3><p class="count" id="pcount" aria-live="polite">'''+str(len(json.load(open('data/guide.json'))['places']))+''' places</p><p class="count" id="favin" hidden><a href="account.html">Sign in to have them on your other devices</a></p><ul class="cards" id="cards">'''+cards()+'''</ul>
+<div id="owrap" hidden><h3 style="margin-top:34px">Other old stones and places</h3><ul class="cards" id="ocards"></ul></div><div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist">'''+shorter()+'''</ul></div></div>'''
 page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/rows.js','js/trips.js','js/account.js','js/featured.js','js/places.js'))
 def trails():
     e=lambda x:html.escape(str(x),quote=True).replace('&#x27;',"'"); by={x['id']:x for x in json.load(open('data/guide.json'))['places']}; J=['<button type="button" data-t="" aria-pressed="true">All</button>']; O=[]
@@ -253,5 +258,5 @@ GN={0:'Private, leave it be',1:'Easy to visit',2:'Bring a friend',3:'Be gone by 
 _G=[p['g'] for p in json.load(open('data/guide.json'))['places'] if p['g'][0]]; _H=sum(g[2]==5 for g in _G)
 _W=['','one','two','three','four','five','six','seven','eight','nine']; _T={2:'twenty',3:'thirty',4:'forty',5:'fifty',6:'sixty',7:'seventy',8:'eighty',9:'ninety'}
 _n=_T[_H//10]+('-'+_W[_H%10] if _H%10 else '') if 20<=_H<100 else str(_H)
-page('scariest.html','scariest','The scariest places','A hundred and seventy haunted and strange places in Britain and Ireland, from the ones that keep to themselves to the ones that mean you harm.','<section class="view scary"><div class="wrap"><h2>How scary is it?</h2><p class="lede">Most of them don\'t want anything from you. They go along the same passage every night, minding their own business, and you could share a house with one for years. Some of them would like the company. Some hide your keys. And there are a few that will follow you home, and '+_n+' that would hurt you if they could.</p><div id="gtop"></div><div class="gbar" id="gbar"><div id="gfaces" class="gfaces" role="group" aria-label="What it is like"></div><div class="gsel"><button type="button" class="gpick" id="gn" aria-haspopup="dialog" aria-expanded="false"></button><button type="button" class="gpick" id="gs" aria-haspopup="dialog" aria-expanded="false"></button></div><div class="gmenu" id="gm" role="dialog" hidden></div></div><div class="gsel"><input id="gq" type="search" placeholder="Search a place or who saw it" aria-label="Search"></div><p class="pcount"><span id="gcount" role="status"></span><button type="button" id="gall" hidden>Show them all</button><small>The more candles are out, the harder the place is to visit.</small></p><ul class="glist" id="gl"></ul></div></section>',('js/grades.js','js/gradings.js'))
+page('scariest.html','scariest','The scariest places',str(len(_G))+' haunted and strange places in Britain and Ireland, from the ones that keep to themselves to the ones that mean you harm.','<section class="view scary"><div class="wrap"><h1>How scary is it?</h1><p class="lede">Most of them don\'t want anything from you. They go along the same passage every night, minding their own business, and you could share a house with one for years. Some of them would like the company. Some hide your keys. And there are a few that will follow you home, and '+_n+' that would hurt you if they could.</p><div id="gtop"></div><div class="gbar" id="gbar"><div id="gfaces" class="gfaces" role="group" aria-label="What it is like"></div><div class="gsel"><button type="button" class="gpick" id="gn" aria-haspopup="dialog" aria-expanded="false"></button><button type="button" class="gpick" id="gs" aria-haspopup="dialog" aria-expanded="false"></button></div><div class="gmenu" id="gm" role="dialog" hidden></div></div><div class="gsel"><input id="gq" type="search" placeholder="Search a place or who saw it" aria-label="Search"></div><p class="pcount"><span id="gcount" role="status"></span><button type="button" id="gall" hidden>Show them all</button><small>The more candles are out, the harder the place is to visit.</small></p><ul class="glist" id="gl"></ul></div></section>',('js/grades.js','js/gradings.js'))
 open('gradings.html','w').write('<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0;url=scariest.html"><a href="scariest.html">The scariest places</a>')

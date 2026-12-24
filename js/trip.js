@@ -137,6 +137,9 @@
   const near = (g) => { only = g.i.map((i) => S[i]); buttons(); view(ms); };
   const buttons = () => { const say = (a) => (a.length > 2 && a[a.length - 1] - a[0] === a.length - 1 ? a[0] + 1 + " to " + (a[a.length - 1] + 1) : a.slice(0, -1).map((i) => i + 1).join(", ") + " and " + (a[a.length - 1] + 1)); $("#tnear").innerHTML = (only ? '<button type="button" data-all>See the whole trip</button>' : "") + marks.map((g, n) => (g.i.length > 1 && !(only && g.i.length === only.length) ? '<button type="button" data-g="' + n + '">Zoom in on stops ' + say(g.i) + "</button>" : "")).join(""); };
   $("#tnear").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.g) return near(marks[b.dataset.g]); only = null; buttons(); view(ms); });
-  $("#tmap").addEventListener("click", (e) => { const r = $("#tmap").getBoundingClientRect(), g = marks.find((q) => q.i.length > 1 && Math.abs(q.x - (e.clientX - r.left)) < 24 + q.w && Math.abs(q.y - (e.clientY - r.top)) < 24); if (g) near(g); });
+  /* a number on the map goes down the page to that stop. One that several stops share zooms in on them first, unless it is already as close as it goes */
+  const hit = (e) => { const r = $("#tmap").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, off = (q) => Math.hypot(Math.max(0, Math.abs(q.x - x) - (q.w || 0)), q.y - y); return marks.filter((q) => off(q) < 24).sort((a, b) => off(a) - off(b))[0]; };
+  $("#tmap").addEventListener("click", (e) => { const g = hit(e); if (!g) return; if (g.i.length > 1 && !(only && g.i.length === only.length)) return near(g); const li = $("#tlist").querySelectorAll(".tp-stop")[g.i[0]], h = li.querySelector("h3"); li.scrollIntoView({ block: "start", behavior: ms ? "smooth" : "auto" }); h.tabIndex = -1; h.focus({ preventScroll: true }); });
+  $("#tmap").addEventListener("mousemove", (e) => { $("#tmap").style.cursor = hit(e) ? "pointer" : ""; });
   map.on("load", () => window.Threads($("#tmap"), () => S.map((p) => map.project([p.lon, p.lat])), map, (g) => { marks = g; if (!map.isMoving()) buttons(); })); map.on("moveend", () => setTimeout(buttons, 60));
 })();

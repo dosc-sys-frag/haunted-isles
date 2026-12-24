@@ -1,0 +1,39 @@
+/* The Haunted Isles: a place's own page. The same pieces as the panel on the map (css/app.css), laid out as a page. */
+.pp{max-width:1120px;margin:0 auto;padding:6px 16px 20px}
+.pp-back{margin:0 0 6px}.pp-back a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--caps);letter-spacing:.06em;text-decoration:none}
+.pp .d-img{position:relative;margin:0 0 16px;border-radius:12px;overflow:hidden;background:#070908 center/cover}
+.pp .d-img img{width:100%;height:auto;max-height:52vh;object-fit:cover;filter:saturate(.85)}
+.pp .d-img.small img{width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+.pp .d-img:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,transparent,rgba(5,7,7,.78));pointer-events:none}
+.pp .d-img .cred{position:absolute;right:8px;bottom:6px;z-index:1;text-shadow:0 1px 2px #000}
+.pp h1{font-size:clamp(2.3rem,10vw,3.6rem);line-height:1.02;margin:.12em 0 .1em}
+.pp .pl{color:var(--ash);margin:0 0 10px}
+.pp .tag{font:italic 400 1.3rem/1.3 var(--display);color:var(--wisp);margin:0 0 16px}
+.pp p{margin:0 0 14px}
+.pp h2{font-family:var(--caps);font-size:.95rem;letter-spacing:.14em;color:var(--ash);margin:26px 0 8px;text-transform:lowercase}
+.pp-go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:22px 0 26px!important}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--wisp);border-radius:99px;text-decoration:none;font-family:var(--caps);letter-spacing:.06em;color:var(--wisp)}
+.pp-dir{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.near{display:grid;gap:8px}
+.near a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;padding:6px 12px;border:1px solid var(--moss);border-radius:10px;background:var(--bog);color:var(--bone);text-decoration:none}
+.near small{color:var(--ash);white-space:nowrap}
+.links{padding:0;margin:0;list-style:none}.links a{display:flex;align-items:center;min-height:44px}
+.ex{margin:16px 0}.ex img{border-radius:10px;width:auto;height:auto;max-width:100%;max-height:56vh}.ex figcaption{font-size:.82rem;color:var(--ash);margin-top:5px}
+.ex .fo{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;padding:0 14px;border:1px solid rgba(169,216,210,.4);border-radius:99px;color:var(--wisp);text-decoration:none}
+.hear{border:1px solid var(--moss);border-radius:12px;padding:12px 14px}.hear figcaption{margin:0;font-size:.95rem;color:var(--bone)}.hear audio{display:block;width:100%;margin-top:10px}
+.filecard{display:block;max-width:260px;margin:6px 0 18px;padding:10px 10px 16px;background:#cfc6ae;color:#1b1813;text-decoration:none;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5);transform:rotate(-.6deg)}
+.filecard img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05) sepia(.25);margin-bottom:10px}
+.filecard span{display:block;font-size:.95rem;line-height:1.4}
+.filecard .fd{font-family:var(--caps);letter-spacing:.05em;color:#7a2a1a;font-size:.88rem}
+.filecard b{display:block;font:400 1.35rem/1.12 var(--display);margin:3px 0 6px}
+figure.filecard{max-width:300px}
+figure.filecard img{height:auto;max-height:260px}
+.filecard small{display:block;margin-top:8px;font-size:.76rem;color:#5d5546}
+.filecard small a{color:inherit}
+@media(min-width:900px){
+  .pp{padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:56px;align-items:start}
+  .pp-back,.pp .d-img{grid-column:1/-1}
+  .pp .d-img img{max-height:440px}
+  .pp-main{max-width:40em}
+  .pp-side>:first-child{margin-top:4px}
+}

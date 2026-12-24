@@ -7,7 +7,7 @@
 body[data-page=trips] .view{position:relative;padding-top:0}
 body[data-page=trips] .view::before{content:"";position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(13,16,15,.15) 0%,rgba(13,16,15,.35) 45%,var(--peat) 100%),url(../img/trips_top.jpg) center 12%/cover no-repeat}
 body[data-page=trips] .view>.wrap{position:relative;z-index:1;padding-top:168px}
-body[data-page=trips] .view>.wrap>h2{text-shadow:0 2px 16px rgba(0,0,0,.8)}
+body[data-page=trips] .view>.wrap>h1,body[data-page=trips] .view>.wrap>h2{text-shadow:0 2px 16px rgba(0,0,0,.8)}
 body[data-page=trips] main::after{content:"";position:fixed;right:-70px;bottom:calc(var(--navh) + 10px);width:min(86vw,460px);aspect-ratio:700/927;background:url(../img/trips_wolf.webp) center/contain no-repeat;opacity:.055;pointer-events:none;z-index:0}
 .pl-cred{margin-top:34px;line-height:1.5}
 @media(min-width:760px){body[data-page=trips] .view::before{height:420px}body[data-page=trips] .view>.wrap{padding-top:230px}}
@@ -91,7 +91,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .tp-night .gr-dl{margin-top:12px}
 .tp-moon{display:flex;align-items:center;gap:8px}.moon{width:22px;height:22px;flex:none}
 .tp-stops{list-style:none;padding:0;margin:0;display:grid}
-.tp-stop{position:relative;border:1px solid var(--moss);border-radius:16px;overflow:hidden;background:var(--bog)}
+.tp-stop{scroll-margin-top:16px;position:relative;border:1px solid var(--moss);border-radius:16px;overflow:hidden;background:var(--bog)}
 .tp-no{position:absolute;left:12px;top:12px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(26,18,8,.86);border:1px solid var(--rose);color:#ffe9c4;box-shadow:0 0 14px rgba(233,162,74,.35);font:400 1.2rem/1 var(--display)}
 .tp-pic{display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e0d center/cover no-repeat}
 .tp-pic img.bad{visibility:hidden}
@@ -205,3 +205,6 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 @media print{.tp-book{display:none}}
 .tp-near{margin:0}.tp-near:empty{display:none}
 @media print{.tp-near{display:none}}
+
+.tp-stop h3:focus{outline:none}
+@media(min-width:900px){.tp-stop{scroll-margin-top:76px}}

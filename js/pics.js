@@ -40,7 +40,7 @@
   addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]"); if (!a || sure || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute("download")) return;
     const u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname + u.search === location.pathname + location.search) return;
-    if (e.defaultPrevented && !a.closest(".sn-menu")) return;
+    if (e.defaultPrevented && !a.closest(".sn-menu") && !a.dataset.p) return;
     a.classList.add("going"); sure = true; held = held || []; clearTimeout(back); dispatchEvent(new Event("hi-leaving")); back = setTimeout(free, 6000);
   });
   addEventListener("pageshow", free);
