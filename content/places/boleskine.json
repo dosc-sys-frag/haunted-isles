@@ -46,6 +46,15 @@
  "lon": -4.4748,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "boleskine",
+  "w": 900,
+  "h": 565,
+  "c": {
+   "a": "Aleister Crowley",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Boleskine_house.png"
+  }
+ },
  "ex": null
 }

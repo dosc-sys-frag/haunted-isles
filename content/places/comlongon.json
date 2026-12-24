@@ -46,6 +46,15 @@
  "lon": -3.4409,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "comlongon",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Jay Wingfield",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Comlongon_Castle_-_geograph.org.uk_-_4894279.jpg"
+  }
+ },
  "ex": null
 }

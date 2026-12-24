@@ -54,6 +54,15 @@
  ],
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "eastbridge",
+  "w": 900,
+  "h": 799,
+  "c": {
+   "a": "Meganbatterbee",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:20May2017_Eastbridge_0010.jpg"
+  }
+ },
  "ex": null
 }

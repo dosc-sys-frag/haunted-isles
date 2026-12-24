@@ -45,6 +45,15 @@
  "lon": -0.4691,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "talbot",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Ben",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:New_Street,_Oundle_(geograph_3076899).jpg"
+  }
+ },
  "ex": null
 }

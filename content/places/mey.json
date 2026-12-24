@@ -41,6 +41,15 @@
  "lon": -3.2245,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "mey",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Orikrin1998",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Mey_castle_2.JPG"
+  }
+ },
  "ex": null
 }

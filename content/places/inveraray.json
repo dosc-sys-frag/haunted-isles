@@ -50,6 +50,15 @@
  "lon": -5.0736,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "inveraray",
+  "w": 900,
+  "h": 554,
+  "c": {
+   "a": "DeFacto",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_-_south-west_facade.jpg"
+  }
+ },
  "ex": null
 }

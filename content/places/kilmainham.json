@@ -46,6 +46,15 @@
  "lon": -6.3094,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "kilmainham",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "Colin",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Kilmainham_Gaol_Main_Hall_2016-06-03.jpg"
+  }
+ },
  "ex": null
 }
