@@ -19,3 +19,20 @@
   document.addEventListener("load", (e) => { if (e.target && e.target.tagName === "IMG") e.target.classList.remove("bad"); }, true);
   if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
+/* The moment somebody taps a link to another page, everything that is being drawn here stops, so that the phone has nothing else to do but open it. */
+(function () {
+  "use strict";
+  const raf = window.requestAnimationFrame.bind(window); let held = null, back = 0, sure = false;
+  window.requestAnimationFrame = (f) => (held ? (held.push(f), 0) : raf(f));
+  const free = () => { clearTimeout(back); sure = false; if (!held) return; const h = held; held = null; h.forEach(raf); document.querySelectorAll(".going").forEach((a) => a.classList.remove("going")); };
+  /* a finger on a link is enough to stop the drawing. If it turns out to be a scroll, it starts again. */
+  const touch = (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a && !held) { held = []; sure = false; clearTimeout(back); back = setTimeout(free, 1500); } }, not = () => { if (held && !sure) free(); };
+  addEventListener("touchstart", touch, { passive: true }); addEventListener("touchmove", not, { passive: true }); addEventListener("touchcancel", not); addEventListener("touchend", () => setTimeout(not, 350));
+  addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || sure || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute("download")) return;
+    const u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname + u.search === location.pathname + location.search) return;
+    if (e.defaultPrevented && !a.closest(".sn-menu")) return;
+    a.classList.add("going"); sure = true; held = held || []; clearTimeout(back); dispatchEvent(new Event("hi-leaving")); back = setTimeout(free, 6000);
+  });
+  addEventListener("pageshow", free);
+})();

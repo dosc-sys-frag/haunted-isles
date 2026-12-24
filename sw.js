@@ -1,4 +1,4 @@
-/* Keeps pictures and sounds that have been seen or heard. Pages, words and code always come from the site first, so changes show straight away; the last copy is used only when the site cannot be reached or takes over six seconds.
+/* Keeps pictures and sounds that have been seen or heard. Pages, words and code always come from the site first, so changes show straight away; the last copy is used only when the site cannot be reached or takes over a second and a half.
    If a picture is replaced under the same name, change the number. */
 const KEEP = "hi-pics-4", LAST = "hi-last";
 self.addEventListener("install", () => self.skipWaiting());
@@ -11,7 +11,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(caches.open(LAST).then(async (c) => {
       const net = fetch(e.request).then((r) => { if (r.status === 200 && r.type === "basic" && !r.redirected) c.put(k, r.clone()).catch(() => {}); return r; });
       net.catch(() => {}); const old = await c.match(k); if (!old) return net;
-      return Promise.race([net.then((r) => (r.status < 500 && r.status !== 429 ? r : old), () => old), new Promise((ok) => setTimeout(() => ok(old), 6000))]);
+      return Promise.race([net.then((r) => (r.status < 500 && r.status !== 429 ? r : old), () => old), new Promise((ok) => setTimeout(() => ok(old), 1500))]);
     })); return;
   }
   const key = u.origin + u.pathname;

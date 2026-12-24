@@ -139,8 +139,11 @@ window.Scenes = (function () {
       const dt = Math.min(0.06, Math.max(0, t - last)); last = t; const pic = im && B, fx = pic ? B.fx : W * 0.5, fy = pic ? B.fy : H * 0.835, u = pic ? B.u : Math.min(W, H) * 0.115, lv = s.fire == null ? 0.8 : s.fire, fk = 0.7 + 0.22 * NZ(t * 3.1, 1) + 0.12 * NZ(t * 9.3, 2) + 0.06 * NZ(t * 21, 3);
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
       if (im) {
-        g.fillStyle = "#04070c"; g.fillRect(0, 0, W, H); if (!B) return; g.drawImage(im, B.x, B.y, B.w, B.h); if (up) { /* the grass carries on below the picture */ g.save(); g.translate(0, 2 * (B.y + B.h) - 1); g.scale(1, -1); g.drawImage(im, B.x, B.y, B.w, B.h); g.restore(); } g.globalCompositeOperation = "lighter";
-        if (B.sky > 1) { g.drawImage(ST, 0, 0); TW.forEach(([a, b, z, o, c, k]) => { const q = o * (0.45 + 0.55 * NZ(t * 1.5 + k, 8)); glow(g, a, b, z * 3.4, c, 0.4 * q); g.fillStyle = "rgba(" + c + "," + q + ")"; g.beginPath(); g.arc(a, b, z * 0.72, 0, TAU); g.fill(); }); }
+        if (!B) { g.fillStyle = "#04070c"; g.fillRect(0, 0, W, H); return; }
+        /* the picture, the grass under it and the stars that keep still: put together once, not every frame, which was slow enough on a phone to hold up a tap */
+        if (!B.still) { const [o, c] = off(W, H); c.fillStyle = "#04070c"; c.fillRect(0, 0, W, H); c.drawImage(im, B.x, B.y, B.w, B.h); if (up) { /* the grass carries on below the picture */ c.save(); c.translate(0, 2 * (B.y + B.h) - 1); c.scale(1, -1); c.drawImage(im, B.x, B.y, B.w, B.h); c.restore(); } if (B.sky > 1) { c.globalCompositeOperation = "lighter"; c.drawImage(ST, 0, 0); } B.still = o; }
+        g.drawImage(B.still, 0, 0); g.globalCompositeOperation = "lighter";
+        if (B.sky > 1) { TW.forEach(([a, b, z, o, c, k]) => { const q = o * (0.45 + 0.55 * NZ(t * 1.5 + k, 8)); glow(g, a, b, z * 3.4, c, 0.4 * q); g.fillStyle = "rgba(" + c + "," + q + ")"; g.beginPath(); g.arc(a, b, z * 0.72, 0, TAU); g.fill(); }); }
         /* mist moving along the dips behind the wall */
         for (let i = 0; i < 4; i++) { g.save(); g.translate(((t * (0.006 + i * 0.002) + i * 0.31) % 1.6 - 0.3) * W, B.y + B.h * (0.59 + i * 0.018)); g.scale(1, 0.13); glow(g, 0, 0, B.w * 0.36, "96,122,134", 0.085 + 0.03 * Math.sin(t * 0.3 + i)); g.restore(); }
         g.globalAlpha = Math.min(1, 0.62 * lv * (0.2 + fk)); g.drawImage(lit, fx - lit.r, fy - lit.r * 0.85); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";

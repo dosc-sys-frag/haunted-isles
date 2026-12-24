@@ -103,3 +103,5 @@ button.dbtn,a.dbtn,.dy-q button.dbtn,.pl-mine li>span a.dbtn{display:inline-flex
 /* on the trips pages it is small, with the same room to tap */
 button.dbtn.sm,.pl-mine li>span a.dbtn.sm{min-height:30px;margin:7px 0;padding:0 11px 0 8px;gap:6px;font-size:.8rem;position:relative;border-color:rgba(233,162,74,.6)}.dbtn.sm svg{width:15px;height:15px}.dbtn.sm::after{content:"";position:absolute;inset:-7px}
 @media print{.dbtn{display:none!important}}
+/* tapped, and on its way */
+.site-nav a.going,.sn-menu a.going{color:var(--wisp)}.site-nav a.going svg{filter:drop-shadow(0 0 6px rgba(169,216,210,.7))}
