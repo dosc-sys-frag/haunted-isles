@@ -8,7 +8,7 @@ CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CRO
 TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
 from head import head as HEAD_, sitemap
 def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
-    for a,v in (('@TALES@',{8:'Eight',9:'Nine',10:'Ten',11:'Eleven',12:'Twelve'}.get(len(glob.glob('content/stories/*.json')),len(glob.glob('content/stories/*.json')))),('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
+    for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
     open(name,'w').write('''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -143,7 +143,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 </div></div></section>
 <section class="ab">
 '''+FILES+'''
-<a class="ab-fire" href="stories.html"><img loading="lazy" src="img/hub_moor.jpg" alt=""><span><b>Fireside tales</b><span>@TALES@ hauntings told slowly in the dark, with the wind getting up behind you.</span><i class="btn">Come and sit by the fire</i></span></a>
+<a class="ab-fire" href="stories.html"><img loading="lazy" src="img/hub_moor.jpg" alt=""><span><b>Fireside tales</b><i class="btn">Come and sit by the fire</i></span></a>
 <div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
 <div class="acc">
 <details><summary>About James Easley</summary><div><p>James Easley spends his working life helping businesses make sense of themselves and much of his spare time doing things that probably make less sense to other people. Growing up on the edge of Dover, he developed a fascination with things that sit just outside the ordinary.</p><p>He's a strategist who loves frameworks but is fascinated by outliers, someone who seeks clarity and order, yet is drawn to ambiguity, complexity and the unknown.</p><p>He is the author of <a href="https://strangeadvantages.com" rel="noopener">Strange Advantages</a>, a book about how the things that make us different are often the things that make us valuable. He is also on <a href="https://www.linkedin.com/in/jameseasley001" rel="noopener">LinkedIn</a>.</p></div></details>
