@@ -7,7 +7,7 @@
  "title": "The Grey Lady of Oxney Bottom",
  "where": "Between Dover and Deal, Kent",
  "when": "Christmas 1958",
- "tag": "At Christmas in 1958 a ghostly figure got on the bus to Deal and went up to the top deck. Nobody saw her come down.",
+ "tag": "At Christmas in 1958 a ghostly figure got on the bus to Deal, went up to the top deck and never came back down.",
  "inside": [
   "The conductor's own account",
   "The house in the wood, drawn in 1838"
@@ -220,7 +220,7 @@
    "b": [
     {
      "t": "p",
-     "x": "There was nobody there."
+     "x": "But the seat was empty."
     }
    ]
   },
@@ -284,7 +284,7 @@
    "b": [
     {
      "t": "p",
-     "x": "They call her the Grey Lady. She'd gone out to fetch water, they say, back in the days of horses and carts, and one of them ran her down. You can be driving through there at night and see an old woman in a dark grey cloak, hobbling along at the edge of the trees. As you go by she turns off into the undergrowth. Other times she comes straight out in front of you. There have been a lot of crashes on those bends."
+     "x": "They call her the Grey Lady. The story is that she'd gone out to fetch water, back when it was all horses and carts on that road, and a cart ran her down. You can be driving through there at night and see an old woman in a dark grey cloak, hobbling along at the edge of the trees. As you go by she turns off into the undergrowth. Other times she comes straight out in front of you, and people have crashed trying to miss her."
     }
    ]
   },
@@ -309,7 +309,7 @@
    "b": [
     {
      "t": "p",
-     "x": "One man had a coach full of people, coming home to Deal after a day out. He couldn't stop in time, and he drove straight through her. He didn't hit anything. The police came out and searched, and they found nobody."
+     "x": "One man was bringing a coach party home to Deal after a day out. He couldn't stop in time, and he drove straight through her. He didn't hit anything. The police came out and searched, and they found no body."
     }
    ]
   },
@@ -382,10 +382,14 @@
    "bed": 1.2,
    "b": [
     {
+     "t": "p",
+     "x": "And she isn't the only one in there. Further into the wood there's a ruined church, and people say that a highwayman haunts it. In the sixties a man called John Everett took a photograph from inside, looking out through the arch, and there's a dark figure standing among the trees."
+    },
+    {
      "t": "link",
      "x": "See the photograph",
      "u": "https://oxney.wordpress.com/ghosts-of-oxney-bottom/",
-     "by": "John Everett took it in the sixties, from inside the ruined church in the wood. People say that the dark shape among the trees is a highwayman."
+     "by": "John Everett's photograph, taken in the sixties from inside the ruined church at Oxney Bottom."
     }
    ]
   },
@@ -408,7 +412,7 @@
    "b": [
     {
      "t": "p",
-     "x": "And there are others in there with her. Just before D-Day some American soldiers were driving back to their base when a stagecoach and horses came careering out in front of them. It wasn't on the road that they were on. It was following an older one, which hadn't been there for years, and it went straight across and away into the trees."
+     "x": "Just before D-Day some American soldiers were driving back to their base when a stagecoach and horses came careering out in front of them. It wasn't on the road that they were on. It was following an older one, which hadn't been there for years, and it went straight across and away into the trees."
     }
    ]
   },
