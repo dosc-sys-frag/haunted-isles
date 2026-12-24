@@ -10,7 +10,7 @@ window.Light = function (map, opt) {
   let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
 
   /* ---------- sprites, painted once ---------- */
-  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], bone: [255, 244, 222], mist: [74, 146, 146], sea: [48, 96, 124] };
+  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], bone: [255, 244, 222], snow: [214, 226, 246], mist: [74, 146, 146], sea: [48, 96, 124] };
   const rgba = (k, a) => "rgba(" + COL[k].join(",") + "," + a + ")";
   const page = (s) => { const x = document.createElement("canvas"); x.width = x.height = s; return [x, x.getContext("2d")]; };
   function blob(g, x, y, r, k, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(k, a)); q.addColorStop(0.35, rgba(k, a * 0.42)); q.addColorStop(0.7, rgba(k, a * 0.1)); q.addColorStop(1, rgba(k, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
@@ -24,6 +24,15 @@ window.Light = function (map, opt) {
     for (let i = 0; i < 34; i++) { const u = i / 34, a = gap + tw * u * TAU * 1.6, d = 4 + u * (r0 - 6); blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 4 + S() * 5, "crop", 0.05 + S() * 0.1); } blob(g, 64, 64, 26, "crop", 0.12); return x; });
   const SWIRL = swirl();
   const HALO = {}, CORE = {}, RING = {}; for (const k of ["haunt", "stones", "strange", "crop", "witch"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
+  /* the featured ghost (js/featured.js): a paler, wider light than her neighbours, and snow coming down round her */
+  const FT = window.HI_FEATURED, SNOWH = FT && halo("snow"), FLAKE = FT && (() => { const [x, g] = page(32); blob(g, 16, 16, 15, "snow", 1); return x; })();
+  const flakes = FT && FT.snow ? Array.from({ length: 74 }, (_, i) => ({ li: i % 8 ? i % 3 ? 0 : 1 : 2, x: R() * 2 - 1, y: R() * 2 - 1, v: 0.75 + R() * 0.5, ph: R() * TAU, sw: 0.5 + R() * 1.1, a: 0.5 + R() * 0.5 })) : []; let gust = 0, gustT = 0, gustN = 5, snowT = 0;
+  function snowRound(p, sec, near) {
+    const r = 58 + near * 140, dt = clamp(sec - snowT, 0, 0.06); snowT = sec;
+    if (sec > gustN) { gustT = gustT ? 0 : 0.55 + R() * 0.45; gustN = sec + (gustT ? 3 + R() * 3.5 : 9 + R() * 13); } gust += (gustT - gust) * Math.min(1, dt * (gustT ? 0.9 : 0.5));
+    for (const f of flakes) { const s = [13, 22, 38][f.li] * f.v * (0.6 + near * 0.9) / r; f.ph += dt * f.sw; f.y += s * (1 + 0.3 * gust) * dt; f.x += (Math.cos(f.ph) * 4 + 3 + gust * (26 + 34 * f.li)) / r * dt; if (f.y > 1) { f.y = -1; f.x = R() * 2 - 1; } if (f.x > 1) f.x -= 2; if (f.x < -1) f.x += 2;
+      const e = clamp(1.05 - Math.hypot(f.x, f.y), 0, 1), k = [1.9, 2.9, 5.4][f.li] * (0.95 + near * 0.55); put(FLAKE, p.sx + f.x * r, p.sy + f.y * r, k, Math.min(1, e * 2.2) * f.a * [0.95, 1, 0.55][f.li] * p.f); }
+  }
   const MIST = cloud("mist"), SEA = cloud("sea"); RING.bone = ring("bone"); CORE.bone = core("bone");
 
   /* ---------- where things are ---------- */
@@ -75,6 +84,7 @@ window.Light = function (map, opt) {
       const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
       const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1);
       if (p.sort !== "crop" || z > 9) turn(HALO[p.k][p.v], x, y, rh, a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin, p.h * TAU + sec * (p.h2 - 0.5) * 0.35);
+      if (FT && p.sort === "place" && p.id === FT.id) { const s = 0.5 + 0.5 * Math.sin(sec * 0.42); turn(SNOWH[p.v], x, y, rh * (1.9 + 0.5 * s), a * (0.34 + 0.3 * s), sec * 0.12); put(RING.bone, x, y, rh * (0.75 + 0.12 * s), a * (0.1 + 0.12 * s)); }
       if ((p.sort === "crop" || p.sort === "cropf") && z > 7.4) turn(SWIRL[(p.h2 * 6) | 0], x, y, (5 + near * 11) * big * (0.75 + p.h3 * 0.55) * (0.95 + 0.06 * br), a * (0.75 + 0.5 * br) * clamp((z - 7.4) / 1.2, 0, 1), p.h * TAU + sec * (p.h - 0.5) * 0.25);
       put(CORE[p.k], x, y, cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1), a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin));
       if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
@@ -88,6 +98,7 @@ window.Light = function (map, opt) {
           for (let q = 1; q <= n; q++) { const u = q / n, v = 0.5 + 0.5 * Math.sin(u * L / 23 + h * 40 + k * 3 - A * 0.5) * Math.sin(u * L / 61 + k * 5 + A * 0.13); c.strokeStyle = rgba("trail", 1); c.globalAlpha = (k ? 0.3 + 0.45 * v : 0.8 + 0.2 * v) * rise; c.lineWidth = k ? 0.8 + 1.5 * v : 2.1 + 2.7 * v; c.beginPath(); c.moveTo(pt[q - 1][0], pt[q - 1][1]); c.lineTo(pt[q][0], pt[q][1]); c.stroke(); } } } }
     if (spot) { const x = X(spot), y = Y(spot), q = (sec % 2.6) / 2.6; put(CORE.bone, x, y, 13, 0.7); put(RING.bone, x, y, 16 + q * 26, (1 - q) * 0.75); }
     if (sel && !calm) { const p = pts.find((o) => o.sort === "place" && o.id === sel); if (p && !p.off) { const q = (sec % 2.8) / 2.8; put(RING[p.k], p.sx, p.sy, 14 + q * 34, (1 - q) * 0.7); } }
+    if (FT && flakes.length) { const p = pts.find((o) => o.sort === "place" && o.id === FT.id); if (p && !p.off && p.f > 0.05) snowRound(p, sec, near); }
     if (calm) return;
 
     embers = embers.filter((e) => { const p = (t - e.t) / e.d; if (p >= 1) return false; if (!e.p.off && e.p.f > 0.5) { const x = e.p.sx + e.x + e.s * p + Math.sin(p * 9 + e.w) * 2.4, y = e.p.sy - e.u * p; put(CORE.strange, x, y, 2.5 * (1 - p * 0.5), Math.sin(Math.PI * Math.min(1, p * 1.3)) * 0.9 * (1 - p * 0.4)); } return true; });

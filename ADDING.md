@@ -153,6 +153,8 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 `js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
 
+`js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there, and the paler light and snow round that place on the map. Change the few lines at its top for the next ghost. It all goes by itself after its `until` date.
+
 ## The two controls on the map
 
 The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, mist). A new kind of place goes in the row, never in the panel.

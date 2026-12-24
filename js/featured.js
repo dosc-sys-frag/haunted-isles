@@ -1,0 +1,58 @@
+/* The Haunted Isles: the featured ghost. One at a time, dressed for the time of year.
+   To change her for the next one, change the few lines below. After `until` the line on the title screen, the snow and the
+   different light on the map all go by themselves. `id` is the place on the map; `story` is the page the title screen opens. */
+window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, from: "2026-12-24", until: "2027-01-06" };
+
+(function () {
+  "use strict";
+  const F = window.HI_FEATURED, d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  if (!F || today < F.from || today > F.until) { window.HI_FEATURED = null; return; }
+  const cover = document.getElementById("cover"); if (!cover) return;
+  const a = document.createElement("a"); a.className = "cv-feat"; a.href = F.story; a.draggable = false;
+  const s = document.createElement("small"), b = document.createElement("b"); s.textContent = F.when; b.textContent = F.name; a.append(s, b); cover.querySelector(".cv-frame").append(a); cover.classList.add("has-feat");
+  /* so that coming back from the story lands on the map */
+  a.addEventListener("click", () => { try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} });
+  if (F.snow) Snow(cover);
+
+  /* Snow, made the way it is made on the Far Shore: three depths of flake, each with its own size and speed, swaying as they come down;
+     gusts that rise, carry them sideways and die away; and snowfall that thickens and thins. The nearest are large, soft and out of focus,
+     and pass in front of the title. The rest fall behind it. */
+  function Snow(box) {
+    const R = Math.random, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = Math.PI * 2, COL = "214,226,246";
+    const sheet = (c) => { const x = document.createElement("canvas"); x.className = "cv-snow " + c; x.setAttribute("aria-hidden", "true"); return x; };
+    const back = sheet("far"), front = sheet("near"); box.prepend(back); box.append(front);
+    const LAY = [[0.56, 0.55, 1.1, 15, 25, 0.4, 0.65], [0.34, 1.2, 1.9, 29, 45, 0.45, 0.75], [0.1, 2.6, 5.2, 54, 88, 0.26, 0.5]]; /* share, size, speed, strength */
+    const soft = document.createElement("canvas"); soft.width = soft.height = 32; { const x = soft.getContext("2d"), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "rgba(" + COL + ",1)"); g.addColorStop(0.35, "rgba(" + COL + ",.7)"); g.addColorStop(1, "rgba(" + COL + ",0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32); }
+    let W = 0, H = 0, fl = [], I = 0.62, tgt = 0.7, next = 0, w = 0, wt = 0, wnext = 0, last = 0;
+    const cb = back.getContext("2d"), cf = front.getContext("2d");
+    function size() {
+      W = innerWidth; H = innerHeight; const D = Math.min(1.75, devicePixelRatio || 1), D2 = Math.min(1, D);
+      back.width = W * D; back.height = H * D; front.width = W * D2; front.height = H * D2; cb.setTransform(D, 0, 0, D, 0, 0); cf.setTransform(D2, 0, 0, D2, 0, 0);
+      const n = Math.min(620, W * H / 1250); fl = [];
+      LAY.forEach(([sh, r0, r1, v0, v1, a0, a1], li) => { for (let k = Math.round(n * sh); k--;) fl.push({ li, x: R() * W, y: R() * H, r: r0 + R() * (r1 - r0), v: v0 + R() * (v1 - v0), a: a0 + R() * (a1 - a0), ph: R() * TAU, sw: 0.5 + R() * 1.1, amp: 5 + R() * 10 * (li + 1), th: R() }); });
+    }
+    function weather(now, dt) {
+      if (!next) { next = now + 14000; wnext = now + 3500; }
+      if (now > next) { const q = R(); tgt = q < 0.25 ? 0.25 + R() * 0.15 : q < 0.7 ? 0.5 + R() * 0.2 : 0.85 + R() * 0.15; next = now + 12000 + R() * 18000; }
+      I += (tgt - I) * Math.min(1, dt * 0.12);
+      if (now > wnext) { wt = wt > 0 ? 0 : 0.55 + R() * 0.45; wnext = now + (wt > 0 ? 3000 + R() * 3500 : 7000 + R() * 11000); }
+      w += (wt - w) * Math.min(1, dt * (wt > 0 ? 0.9 : 0.5));
+    }
+    function draw(dt) {
+      cb.clearRect(0, 0, W, H); cf.clearRect(0, 0, W, H); const on = 0.15 + 0.85 * I;
+      for (const f of fl) {
+        f.ph += dt * f.sw; f.x += (Math.cos(f.ph) * f.amp * 0.7 + w * (50 + 90 * f.li) + 6) * dt; f.y += f.v * (1 + 0.3 * w) * dt;
+        if (f.y > H + 14) { f.y = -14 - R() * 30; f.x = R() * W; } if (f.x > W + 20) f.x -= W + 40; if (f.x < -20) f.x += W + 40;
+        if (f.th > on) continue;
+        if (f.li === 2) { const r = f.r * 2.4; cf.globalAlpha = f.a; cf.drawImage(soft, f.x - r, f.y - r, r * 2, r * 2); }
+        else { cb.fillStyle = "rgba(" + COL + "," + f.a + ")"; cb.beginPath(); cb.arc(f.x, f.y, f.r, 0, TAU); cb.fill(); }
+      }
+    }
+    function frame(now) {
+      if (!box.isConnected) { removeEventListener("resize", again); return; }
+      requestAnimationFrame(frame); if (now - last < 30) return; const dt = last ? Math.min(0.06, (now - last) / 1000) : 0; last = now; weather(now, dt); draw(dt);
+    }
+    const again = () => { if (innerWidth !== W || Math.abs(innerHeight - H) > 120) { size(); draw(0); } };
+    size(); draw(0); addEventListener("resize", again); if (!calm) requestAnimationFrame(frame);
+  }
+})();
