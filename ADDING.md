@@ -98,9 +98,11 @@ The checker still points at short closers, clipped drafts and stock phrases. Tre
 
 ## The gradings
 
-**Last seen.** "No single date" and "Only in the story" are notes for the file and are not shown: the row is left off the page (James, 24 December). The latest date a source gives. Otherwise "No single date", "Only in the story" or "Never". "Still reported" needs a claim that says so.
+**Last seen.** The latest date a source gives, said the way you would say it: "In the 1970s", "Some time before 1946, when she wrote it down". If people still see it, say who: "Guests still report her" (this needs a claim that says so). "No single date", "Only in the story" and "Never" are notes for the file, and the row is left off the page.
 
-**Seen by.** Who, in a few words, and whether they were alone.
+**Seen by.** One whole phrase that makes sense to somebody who hasn't read the entry: who they were, and what they were doing or where they were. "Harry Martindale, an apprentice who was working up a ladder in the cellar", never "One man, up a ladder". If they heard it or felt it, say that. Never clip it down to a label (James, 24 December: "make it sound like human language, not like some weird chopped up thing"). Up to about 105 letters.
+
+**Square pictures on trips.** `content/focus.json` says which part of each picture to keep when it is cut square, as [across, down] in per cent. `tools/focus.py` guesses for a new picture; look at it, and put it right by hand if a tower or a face is cut off.
 
 **Temper**
 
