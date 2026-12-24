@@ -337,3 +337,4 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .ab-fire>span{position:relative;z-index:1;margin-top:auto;padding:20px}.ab-fire b{display:block;font:400 2.1rem/1.1 var(--display);margin-bottom:14px}.ab-fire span span{display:block;max-width:26rem;margin:6px 0 14px;font-size:1.08rem;line-height:1.45}.ab-fire .btn{font-style:normal;border-color:#e9a24a;background:rgba(60,26,10,.6);color:#ffdcb8}
 @media(min-width:900px){.ab-fire{min-height:340px}.ab-fire::after{background:linear-gradient(90deg,rgba(4,6,8,.75),transparent 55%)}.ab-fire>span{margin:auto 0;padding:34px 40px}}
 @media(max-width:899px){.ab-fire{min-height:380px}.ab-fire>span{margin:0;padding:22px 20px}.ab-fire::after{background:linear-gradient(180deg,rgba(4,6,8,.8),transparent 55%)}}
+#gal2 .im img{filter:none}

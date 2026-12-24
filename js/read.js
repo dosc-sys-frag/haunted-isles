@@ -11,8 +11,8 @@
   const G = await Get("data/guide.json"), S = G.places;
   if (G.hero && G.hero.c && $("#hero-cred")) $("#hero-cred").innerHTML = "Wistman's Wood. Photo: " + credit(G.hero.c);
 
-  if ($("#gal")) G.gal.forEach((g) => { const li = el("li");
-    li.innerHTML = '<figure><div class="im"><img loading="lazy" src="img/' + g.f + '.jpg" width="' + g.w + '" height="' + g.h + '" alt="' + esc(g.t) + '"></div><figcaption><b>' + esc(g.t) + '</b><span class="yr">' + esc(g.y) + "</span><p>" + esc(g.cap) + '</p><div class="cred" style="margin-top:8px">' + credit(g.c) + "</div></figcaption></figure>"; $("#gal").appendChild(li); });
+  [["#gal", G.gal], ["#gal2", G.prints || []]].forEach(([ul, list]) => { if ($(ul)) list.forEach((g) => { const li = el("li");
+    li.innerHTML = '<figure><div class="im"><img loading="lazy" src="img/' + g.f + '.jpg" width="' + g.w + '" height="' + g.h + '" alt="' + esc(g.t) + '"></div><figcaption><b>' + esc(g.t) + '</b><span class="yr">' + esc(g.y) + "</span><p>" + esc(g.cap) + '</p><div class="cred" style="margin-top:8px">' + credit(g.c) + "</div></figcaption></figure>"; $(ul).appendChild(li); }); });
 
   if ($("#typebars")) (function () { const tot = G.types.reduce((a, t) => a + t[1], 0), mx = G.types[0][1];
     G.types.forEach((t) => $("#typebars").appendChild(el("div", "bar", "<span>" + esc(t[0]) + '</span><span class="tr"><i style="width:' + (100 * t[1] / mx).toFixed(0) + '%"></i></span><span class="v">' + Math.round(100 * t[1] / tot) + "%</span>"))); })();
@@ -22,7 +22,7 @@
 
   const A = $("#credits") ? await Get("data/ancient.json").catch(() => []) : [];
   if ($("#credits")) (function () { const ul = $("#credits"), add = (label, c) => { if (c) ul.appendChild(el("li", null, esc(label) + ": " + credit(c))); };
-    add("Wistman's Wood", G.hero && G.hero.c); S.forEach((s) => { if (s.im) add(s.n, s.im.c); if (s.ex) add(s.ex.cap, s.ex.c); }); G.gal.forEach((g) => add(g.t, g.c)); [...G.haunts.map((h) => [h[2], h[9]]), ...A.map((a) => [a[2], a[9]])].forEach(([n, m]) => { if (m) { add(n, m.c); (m.x || []).forEach((x) => add(n + ", " + x.cap.charAt(0).toLowerCase() + x.cap.slice(1), x.c)); } });
+    add("Wistman's Wood", G.hero && G.hero.c); S.forEach((s) => { if (s.im) add(s.n, s.im.c); if (s.ex) add(s.ex.cap, s.ex.c); }); G.gal.concat(G.prints || []).forEach((g) => add(g.t, g.c)); [...G.haunts.map((h) => [h[2], h[9]]), ...A.map((a) => [a[2], a[9]])].forEach(([n, m]) => { if (m) { add(n, m.c); (m.x || []).forEach((x) => add(n + ", " + x.cap.charAt(0).toLowerCase() + x.cap.slice(1), x.c)); } });
     const L = [...ul.children].sort((a, b) => a.textContent.localeCompare(b.textContent)); L.forEach((x) => ul.appendChild(x)); if ($("#crn")) $("#crn").textContent = L.length;
     if ($("#crq")) $("#crq").addEventListener("input", (e) => { const q = e.target.value.trim().toLowerCase(); L.forEach((x) => { x.hidden = !x.textContent.toLowerCase().includes(q); }); }); })();
 })();

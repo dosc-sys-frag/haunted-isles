@@ -1,17 +1,18 @@
 [
  {
-  "f": "old_witchdance",
+  "f": "old_witchflight",
   "kind": [
-   "witches",
-   "fairies"
+   "witches"
   ],
   "w": 960,
-  "h": 896,
-  "cap": "The witches' dance, from The Witch of the Woodlands",
+  "h": 792,
+  "cap": "Witches flying with the devil, from The History of Mother Shipton",
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "Witches flying with the Devil",
+  "say": "A woman hands something up to the witches as they set off. It was printed in a little book about Mother Shipton, the Yorkshire prophetess, who is said to have died in 1561."
  },
  {
   "f": "old_witchcat",
@@ -24,20 +25,25 @@
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "Two witches and their beast",
+  "say": "From The Witch of the Woodlands, a comic story about a cobbler called Robin. Witches turn him into a fox, a horse, an owl and a swan before they let him be a man again."
  },
  {
-  "f": "old_witchflight",
+  "f": "old_witchdance",
   "kind": [
-   "witches"
+   "witches",
+   "fairies"
   ],
   "w": 960,
-  "h": 792,
-  "cap": "Witches flying with the devil, from The History of Mother Shipton",
+  "h": 896,
+  "cap": "The witches' dance, from The Witch of the Woodlands",
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "The witches' dance",
+  "say": "The same witches, dancing in a ring under the moon while they decide what to do with the cobbler."
  },
  {
   "f": "old_devil",
@@ -50,7 +56,9 @@
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "The Devil among the witches",
+  "say": "Also from the story of the cobbler. The Devil and the witches are passing small figures between them, and things with wings are going over."
  },
  {
   "f": "old_faustus",
@@ -63,7 +71,9 @@
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "The end of Doctor Faustus",
+  "say": "Faustus had sold himself to the Devil, and his time was up. About midnight the house shook, the windows broke and there was a hissing like a house full of snakes. When it stopped, there was nothing in the hall but blood."
  },
  {
   "f": "old_dragon",
@@ -76,7 +86,9 @@
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "The Northumbrian dragon",
+  "say": "The dragon had been killing people in Northumberland, and its eyes were like flaming fire. It bit Guy of Warwick's lance in two, so he used his sword. A picture of it thirty feet long was said to hang in Warwick Castle."
  },
  {
   "f": "old_giant",
@@ -89,7 +101,9 @@
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "A giant at his gate",
+  "say": "From The History of Jack and the Giants. There was already a second part to it in 1711."
  },
  {
   "f": "old_death",
@@ -102,7 +116,9 @@
   "by": "maker not known",
   "when": "1700s",
   "book": "Chap-books of the Eighteenth Century",
-  "u": "https://www.gutenberg.org/ebooks/48800"
+  "u": "https://www.gutenberg.org/ebooks/48800",
+  "t": "Death and the blind man",
+  "say": "Death calls on a blind man, who asks him his name and then tries to get away. They talk it over, and Death agrees to come back another time."
  },
  {
   "f": "old_fairyring",
@@ -115,7 +131,9 @@
   "by": "T. H. Thomas",
   "when": "1880",
   "book": "British Goblins",
-  "u": "https://www.gutenberg.org/ebooks/34704"
+  "u": "https://www.gutenberg.org/ebooks/34704",
+  "t": "Plucked from the fairy circle",
+  "say": "Twm and Iago fell asleep under a yew tree in mid Wales, and when Twm woke up Iago had gone. A year later to the day Twm went back, saw him dancing with the fairies and pulled him out. Iago thought it was still the same afternoon."
  },
  {
   "f": "old_fairystone",
@@ -129,7 +147,9 @@
   "by": "T. H. Thomas",
   "when": "1880",
   "book": "British Goblins",
-  "u": "https://www.gutenberg.org/ebooks/34704"
+  "u": "https://www.gutenberg.org/ebooks/34704",
+  "t": "The fairies at the old stones",
+  "say": "A shepherd at Frenni Fawr in Pembrokeshire watched the fairies dancing round a stone tomb, playing the harp and chasing each other."
  },
  {
   "f": "old_fairycrowd",
@@ -142,7 +162,9 @@
   "by": "T. H. Thomas",
   "when": "1880",
   "book": "British Goblins",
-  "u": "https://www.gutenberg.org/ebooks/34704"
+  "u": "https://www.gutenberg.org/ebooks/34704",
+  "t": "Shui Rhys and the fairies",
+  "say": "A girl in Cardiganshire kept coming home late, and said little men in green coats had been dancing round her in the woods. One night she didn't come home at all."
  },
  {
   "f": "old_oldwoman",
@@ -155,7 +177,9 @@
   "by": "T. H. Thomas",
   "when": "1880",
   "book": "British Goblins",
-  "u": "https://www.gutenberg.org/ebooks/34704"
+  "u": "https://www.gutenberg.org/ebooks/34704",
+  "t": "The Old Woman of the Mountain",
+  "say": "She walked ahead of people on Llanhilleth Mountain in Monmouthshire, in a four-cornered hat, with a milk can in her hand. Anybody who saw her lost their way, however well they knew the road."
  },
  {
   "f": "old_pwca",
@@ -168,6 +192,8 @@
   "by": "T. H. Thomas",
   "when": "1880",
   "book": "British Goblins",
-  "u": "https://www.gutenberg.org/ebooks/34704"
+  "u": "https://www.gutenberg.org/ebooks/34704",
+  "t": "The Pwca",
+  "say": "A Welsh goblin. Somebody asked a countryman what the Pwca looked like, and he drew this with a bit of coal."
  }
 ]

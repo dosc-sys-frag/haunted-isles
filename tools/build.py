@@ -42,7 +42,7 @@ def build():
     ids = [p['id'] for p in P] + [a['id'] for a in ANCIENT] + [h['id'] for h in HS]; assert len(set(ids)) == len(ids), 'two places have the same id'
     glow = [[h[0], h[1]] for h in H] + [[p['lon'], p['lat']] for p in P if p['k'] != 'stones']
     S = J('content/site.json')
-    out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], hero=S['hero'], crop=S['crop'], stories=[dict(id=s['id'], n=s['title'], tag=s['tag'], pl=s['where'], img=s.get('still', 'st_' + s['id'])) for s in sorted((J(f) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])])
+    out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], prints=[dict(f=x['f'], w=x['w'], h=x['h'], t=x['t'], y=x['when'], cap=x['say'], c=dict(a='Unknown' if x['by'] == 'maker not known' else x['by'], l=x['book'], u=x['u'])) for x in J('content/oldprints.json')], hero=S['hero'], crop=S['crop'], stories=[dict(id=s['id'], n=s['title'], tag=s['tag'], pl=s['where'], img=s.get('still', 'st_' + s['id'])) for s in sorted((J(f) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])])
     json.dump(out, open('data/guide.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     KIND = ['circle', 'stone', 'tomb', 'well', 'fort', 'mound']
     json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src'], a['id'], a.get('pl') or beside(a)] + more(a['id'], anc_et, dict(circle='stones', stone='stones', tomb='mound', mound='mound', fort='fort', well='well')[a['g']]) for a in ANCIENT], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
