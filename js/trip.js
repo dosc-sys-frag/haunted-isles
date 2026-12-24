@@ -13,7 +13,7 @@
 
   const name = Trips.title(T, S), lead = S.find((p) => p.et && p.et.w >= p.et.h) || S.find((p) => p.im), etched = !!(lead && lead.et && lead.et.w >= lead.et.h), mi = Trips.total(S), last = S[S.length - 1];
   document.title = name + " | The Haunted Isles";
-  let mine = Trips.list().find((t) => Trips.link(t) === Trips.link(T));
+  const find = () => Trips.list().find((t) => Trips.link(t) === Trips.link(T)); let mine = find();
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
 
   /* the whole trip, read from its grades */
@@ -64,7 +64,7 @@
   box.innerHTML = h;
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
   const ending = () => { $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
-  const keepIt = () => { if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
+  const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 
   const say = (m) => { $("#tmsg").textContent = m; };
@@ -94,7 +94,7 @@
   const openDiary = () => Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
   openDiary(); $("#dsign").hidden = Account.has();
   $("#dsign").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} });
-  addEventListener("hi-synced", () => { if (!$("#diary").contains(document.activeElement)) openDiary(); });
+  addEventListener("hi-synced", () => { if (!mine && (mine = find())) ending(); if (!$("#diary").contains(document.activeElement)) openDiary(); });
 
   /* the route, on the same dark map as the rest of the site */
   if (!window.maplibregl) return;
