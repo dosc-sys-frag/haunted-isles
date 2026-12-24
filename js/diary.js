@@ -1,0 +1,52 @@
+/* The Haunted Isles: the diary on a road trip. A page of notes and pictures for each stop, kept in this browser and sent nowhere. */
+window.Diary = (function () {
+  "use strict";
+  const MAX = 6;
+  let base = null;
+  const db = () => base || (base = new Promise((ok, no) => {
+    const r = indexedDB.open("hi-diary", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("e", { keyPath: "key" });
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  }));
+  const run = (mode, f) => db().then((d) => new Promise((ok, no) => { const t = d.transaction("e", mode), q = f(t.objectStore("e")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }));
+  /* one entry: { key: "trip/place", k: trip, id: place, t: words, p: [pictures], at } */
+  const range = (k) => IDBKeyRange.bound(k + "/", k + "/\uffff");
+  const all = (k) => run("readonly", (s) => s.getAll(range(k))).catch(() => []);
+  const put = (e) => { e.key = e.k + "/" + e.id; e.at = Date.now(); return e.t || e.p.length ? run("readwrite", (s) => s.put(e)) : run("readwrite", (s) => s.delete(e.key)); };
+  const forget = (k) => run("readwrite", (s) => s.delete(range(k))).catch(() => {});
+  /* a picture is made smaller before it is kept, which also drops where it was taken */
+  function shrink(file) {
+    return new Promise((ok, no) => {
+      const u = URL.createObjectURL(file), i = new Image();
+      i.onload = () => { const s = Math.min(1, 1400 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); const d = c.toDataURL("image/jpeg", 0.8); d.length > 100 ? ok(d) : no(); };
+      i.onerror = () => { URL.revokeObjectURL(u); no(); }; i.src = u;
+    });
+  }
+
+  /* box: where it goes. stops: the places. trip(): the kept trip's key, keeping the trip first if it isn't yet. k: that key, if there is one already. */
+  async function open(box, stops, k, trip, esc) {
+    const E = {}; if (k) (await all(k)).forEach((e) => { E[e.id] = e; });
+    const lost = Object.keys(E).filter((id) => !stops.some((p) => p.id === id));
+    const row = (p, i) => '<li class="di" data-id="' + p.id + '"><div class="di-h"><span class="no">' + (i == null ? "" : i + 1) + "</span><b>" + esc(p.n) + '</b></div><textarea rows="2" aria-label="Notes for ' + esc(p.n) + '" placeholder="What happened?"></textarea><p class="di-print" aria-hidden="true"></p><div class="di-p"></div><label class="di-add">Add a picture<input type="file" accept="image/*" multiple></label><span class="di-m" role="status"></span></li>';
+    box.innerHTML = stops.map(row).join("") + lost.map((id) => row({ id, n: Diary.name(id) }, null)).join("");
+    const get = (id) => E[id] || (E[id] = { id, t: "", p: [] });
+    const pics = (li, e) => { li.querySelector(".di-p").innerHTML = e.p.map((d, i) => '<figure><img src="' + d + '" alt="Your picture"><button type="button" data-x="' + i + '" aria-label="Take this picture out">&#x2715;</button></figure>').join(""); li.querySelector(".di-add").hidden = e.p.length >= MAX; };
+    const grow = (t) => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
+    const keep = async (li, e) => { const m = li.querySelector(".di-m"); try { e.k = trip(); await put(e); m.textContent = "Kept"; clearTimeout(li.tm); li.tm = setTimeout(() => { m.textContent = ""; }, 1600); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return true; } catch (x) { m.textContent = "Your browser would not keep that. It may be out of room."; return false; } };
+    box.querySelectorAll(".di").forEach((li) => {
+      const e = get(li.dataset.id), t = li.querySelector("textarea"), pr = li.querySelector(".di-print"); let wait = 0;
+      t.value = pr.textContent = e.t; pics(li, e); requestAnimationFrame(() => grow(t));
+      const now = () => { if (!wait) return; clearTimeout(wait); wait = 0; keep(li, e); };
+      t.addEventListener("input", () => { e.t = pr.textContent = t.value; grow(t); clearTimeout(wait); wait = setTimeout(now, 500); });
+      t.addEventListener("blur", now); addEventListener("pagehide", now); document.addEventListener("visibilitychange", () => { if (document.hidden) now(); });
+      li.querySelector("input").addEventListener("change", async (ev) => {
+        const m = li.querySelector(".di-m"), files = [...ev.target.files], had = e.p.length; ev.target.value = ""; m.textContent = "Adding"; let bad = 0;
+        for (const f of files.slice(0, MAX - had)) { try { e.p.push(await shrink(f)); } catch (x) { bad++; } }
+        if (await keep(li, e)) { if (bad) m.textContent = "One of those could not be opened."; else if (files.length > MAX - had) m.textContent = "A stop holds six pictures."; } else e.p.length = had;
+        pics(li, e);
+      });
+      li.querySelector(".di-p").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b || !confirm("Take this picture out of your diary?")) return; e.p.splice(+b.dataset.x, 1); pics(li, e); keep(li, e); });
+    });
+  }
+  return { open, all, forget, name: (id) => id };
+})();

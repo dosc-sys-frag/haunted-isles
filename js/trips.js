@@ -63,7 +63,8 @@ window.Trips = (function () {
   }
   /* Google's map takes three stops between the start and the end when it is opened on a phone, so a long trip is given in legs of five */
   function legs(st) {
-    const out = []; if (st.length < 2) return out;
+    const out = []; if (!st.length) return out;
+    if (st.length === 1) return [{ from: 1, to: 1, url: "https://www.google.com/maps/dir/?api=1&destination=" + st[0].lat + "," + st[0].lon }];
     for (let i = 0; i < st.length - 1; i += 4) {
       const leg = st.slice(i, i + 5), pt = leg.map((p) => p.lat + "," + p.lon);
       out.push({ from: i + 1, to: i + leg.length, url: "https://www.google.com/maps/dir/?api=1&origin=" + pt[0] + "&destination=" + pt[pt.length - 1] + (pt.length > 2 ? "&waypoints=" + pt.slice(1, -1).join("%7C") : "") });

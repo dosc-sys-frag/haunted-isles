@@ -13,7 +13,7 @@
 
   const name = Trips.title(T, S), lead = S.find((p) => p.im), mi = Trips.total(S), last = S[S.length - 1];
   document.title = name + " | The Haunted Isles";
-  const mine = Trips.list().find((t) => Trips.link(t) === Trips.link(T));
+  let mine = Trips.list().find((t) => Trips.link(t) === Trips.link(T));
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
 
   /* the whole trip, read from its grades */
@@ -52,14 +52,17 @@
 
   const legs = Trips.legs(S);
   h += '<div class="tp-acts">' + legs.map((l) => '<a class="btn go" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") +
-    '<span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button>' +
-    (mine ? '<a href="plan.html#k=' + mine.k + '">Change it</a>' : '<button type="button" id="tkeep">Keep this trip</button>') + '</span></div><p class="count" id="tmsg" role="status"></p>';
+    '<span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><p class="count" id="tmsg" role="status"></p>';
 
-  h += '<section class="tp-notes"><h2>On the night</h2><label for="tn">What happened, where and at what time. It is kept on this phone and nowhere else.</label><textarea id="tn" rows="7"></textarea><div class="tp-rule" aria-hidden="true"></div></section>';
+  h += '<section class="tp-diary"><h2>Your diary</h2><p>Write a few lines and add your pictures at each stop. They are kept in this browser and sent nowhere, so print the trip or save it as a PDF if you want a copy.</p><ol id="diary"></ol></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
   if (creds.length) h += '<p class="cred tp-cred">Photos. ' + creds.join(". ") + ".</p>";
-  h += '<p class="onward"><a href="plan.html">Plan a trip of your own</a><a href="index.html">Open the map</a></p></div>';
+  h += '<div class="tp-end" id="tend"></div></div>';
   box.innerHTML = h;
+  /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
+  const ending = () => { $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const keepIt = () => { if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
+  ending();
 
   const say = (m) => { $("#tmsg").textContent = m; };
   const url = location.href;
@@ -67,12 +70,10 @@
     try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url }); return; } await navigator.clipboard.writeText(url); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
   });
   $("#tprint").addEventListener("click", () => print());
-  if ($("#tkeep")) $("#tkeep").addEventListener("click", () => { const t = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); $("#tkeep").outerHTML = '<a href="plan.html#k=' + t.k + '">Change it</a>'; say("Kept on this phone. You'll find it under Road trips."); });
+  $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt(); say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "Kept on this phone, under Your trips."; $("#tend").appendChild(m); });
 
-  /* notes for the night, kept under this trip's own stops and date */
-  const nk = "hi-note-" + T.s.join(".") + (T.d ? "-" + T.d : ""), ta = $("#tn");
-  try { ta.value = localStorage.getItem(nk) || ""; } catch (e) {}
-  ta.addEventListener("input", () => { try { if (ta.value) localStorage.setItem(nk, ta.value); else localStorage.removeItem(nk); } catch (e) {} });
+  Diary.name = (id) => (by[id] ? by[id].n : "Another stop");
+  Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
 
   /* the route, on the same dark map as the rest of the site */
   if (!window.maplibregl) return;

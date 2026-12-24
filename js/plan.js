@@ -10,7 +10,7 @@
   /* interests, in the order somebody planning a day out is likely to want them */
   const THEMES = [["r-road", "Haunted roads"], ["r-stay", "Stay the night"], ["r-dusk", "Good at dusk"], ["r-seen", "The famous ones"], ["r-beasts", "Big cats, dragons and black dogs"], ["r-sky", "Lights in the sky"], ["r-witch", "Witches"], ["r-little", "Fairies"], ["r-heard", "Heard, not seen"], ["r-devil", "The Devil"], ["r-water", "Lakes, rivers and coast"], ["r-sea", "Mermaids and seal people"], ["r-wells", "Holy wells"], ["r-sleep", "Sleeping kings and knights"]]
     .map(([id, n]) => ({ id, n, p: (window.Rows["#" + id] || []).map((x) => by[x]).filter(Boolean) })).filter((t) => t.p.length);
-  let src = "themes", q = "", theme = null, from = null, near = null, asked = null, landed = false, towns = null;
+  let src = "themes", q = "", theme = null, from = null, near = null, asked = null, landed = false, toMine = false, towns = null;
 
   /* arriving with something to open: a kept trip, a ready-made trail, or a trip from a link */
   const keepLoose = () => { if (!D.k && D.s.length > 1) Trips.save(D); };
@@ -18,8 +18,9 @@
     const h = location.hash.slice(1); if (!h) return;
     if (h.startsWith("k=")) { const t = Trips.get(h.slice(2)); if (t && t.k !== D.k) { keepLoose(); D = { k: t.k, n: t.n, d: t.d, w: t.w, s: t.s.filter((x) => by[x]) }; } }
     else if (h.startsWith("from=")) { const t = TR.find((x) => x.id === h.slice(5)); if (t) { keepLoose(); D = { k: "", n: t.n, d: "", w: "", s: t.stops.filter((x) => by[x]) }; } }
+    else if (h === "mine") toMine = true;
     else if (h === "new") { keepLoose(); D = { k: "", n: "", d: "", w: "", s: [] }; }
-    landed = D.s.length > 0; Trips.setDraft(D); history.replaceState(null, "", location.pathname);
+    landed = D.s.length > 0 && !toMine; Trips.setDraft(D); history.replaceState(null, "", location.pathname);
   })();
 
   const stops = () => D.s.map((x) => by[x]);
@@ -110,8 +111,8 @@
   $("#minelist").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.ch) { const t = Trips.get(b.dataset.ch); if (!t) return; keepLoose(); D = { k: t.k, n: t.n, d: t.d, w: t.w, s: t.s.filter((x) => by[x]) }; Trips.setDraft(D); $("#pn").value = D.n; $("#pd").value = D.d; $("#pw").value = D.w; draw(); go("#yours"); }
-    else if (b.dataset.rm && confirm("Delete this trip?")) { Trips.remove(b.dataset.rm); if (D.k === b.dataset.rm) { D.k = ""; Trips.setDraft(D); } draw(); }
+    else if (b.dataset.rm && confirm("Delete this trip, and anything in its diary?")) { Trips.remove(b.dataset.rm); if (window.Diary) Diary.forget(b.dataset.rm); if (D.k === b.dataset.rm) { D.k = ""; Trips.setDraft(D); } draw(); }
   });
   addEventListener("pageshow", (e) => { if (e.persisted) { D = Trips.draft(); D.s = D.s.filter((x) => by[x]); draw(); } });
-  draw(); if (landed) $("#yours").scrollIntoView();
+  draw(); if (toMine && !$("#mine").hidden) $("#mine").scrollIntoView(); if (landed) $("#yours").scrollIntoView();
 })();
