@@ -40,7 +40,7 @@
   h += '<h2 class="tp-h">The stops</h2><ol class="tp-stops">';
   S.forEach((p, i) => {
     const nights = when ? (N[p.id] || []).filter((n) => n[0] === when.getUTCMonth() + 1 && (n[1] === when.getUTCDate() || n[2] === "All month")) : [];
-    h += '<li class="tp-stop"><div class="tp-no">' + (i + 1) + "</div>" + (p.im ? '<a class="tp-pic" href="index.html#p-' + p.id + '"><img loading="lazy" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "") +
+    h += '<li class="tp-stop"><div class="tp-no">' + (i + 1) + "</div>" + (p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="index.html#p-' + p.id + '"><img decoding="async" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "") +
       '<div class="tp-text"><h3>' + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + '</p><p class="tag">' + esc(p.tag) + "</p>" +
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
       (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
