@@ -1,0 +1,115 @@
+import numpy as np,sys,random,math
+from PIL import Image,ImageDraw,ImageFilter
+from scipy.ndimage import gaussian_filter as G,zoom,map_coordinates as mc,binary_dilation
+W,H=1600,1200
+def noise(r,s,o=4):
+    a=np.zeros((H,W));k=1
+    for i in range(o):
+        n=max(2,int(H/s*2**i));g=r.random((n+3,int(n*W/H)+4));z=zoom(g,(H/(n+1),W/(g.shape[1]-2)),order=3)[:H,:W];a+=z*k;k*=.5
+    a-=a.min();return a/a.max()
+def branch(d,x,y,a,l,w,r,leaves=None,bend=0):
+    if l<9: return
+    n=5;px,py=x,y
+    for i in range(n):
+        a+=r.uniform(-.17,.17)+bend;nx,ny=px+math.cos(a)*l/n,py-math.sin(a)*l/n;ww=max(2,w*(1-i/n*.35));d.line([px,py,nx,ny],fill=255,width=int(ww));d.ellipse([nx-ww/2,ny-ww/2,nx+ww/2,ny+ww/2],fill=255);px,py=nx,ny
+        if i>=2 and r.random()<.75: branch(d,px,py,a+r.choice([-1,1])*r.uniform(.45,1.),l*r.uniform(.42,.62),w*.5,r,leaves,bend)
+    if leaves is not None: leaves.append((px,py))
+    branch(d,px,py,a+r.uniform(-.4,.4),l*.66,w*.6,r,leaves,bend)
+def cut(S,name,seed):
+    R=np.random.default_rng(seed);rr=random.Random(seed)
+    g=np.asarray(Image.open(f'g{S}_0.png').convert('RGB')).astype(float)/255;N=np.asarray(Image.open(f'g{S}_1.png').convert('RGB')).astype(float)/255*2-1
+    L,M,Z=g[...,0].copy(),np.round(g[...,1]*8),g[...,2]*40;sky=M==0
+    yy,xx=np.mgrid[0:H,0:W].astype(float)
+    j1=(noise(R,160)-.5)*2;j2=(noise(R,42)-.5)*2;j3=(noise(R,12,2)-.5)*2
+    # how dark
+    Lb=G(L,1.6);dark=1-np.clip((Lb-.1)/.78,0,1)**.8
+    fade=np.clip((Z-14)/22,0,1)*(~sky);dark=np.where(sky,0,dark*(1-.55*fade))
+    dark=np.where(M==1,dark*.9+.06,dark)
+    if S==4: dark=np.where(M==2,dark*.86,dark)
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96)}[S]
+    dm=np.hypot(xx-mx,yy-my)
+    cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
+    top=1-yy/H
+    sd=.30+.42*top+.25*(cl-.5)+.12*j2;sd*=np.clip((dm-mr-14)/170,.0,1)**.55;sd=np.where(cl>.62,sd*.35,sd)
+    # lines: each thing is cut in its own direction, and the cuts bend with its surface
+    def tri(c,sp): f=(c/sp)%1;return np.abs(f-.5)*2
+    nx,ny=G(N[...,0],3),G(N[...,1],3);w=9*j1+3.2*j2
+    ground=yy*1.0+w*1.2+34*ny-26*nx*.5+ .04*xx
+    rock=xx*.80+yy*.60+w-44*nx+30*ny
+    rock2=xx*.78-yy*.62+w+36*nx+10
+    skyl=yy+16*j1+46*(cl-.5)+7*np.sin(xx/170.+cl*7)
+    ring=dm+7*j2
+    sp=12.5
+    t=np.where(M==1,tri(ground,sp+1),tri(rock,sp-1));
+    ink=(t<dark*1.12-.05+.1*j3)
+    if S==2:
+        g2=np.asarray(Image.open('g2_2.png').convert('RGB')).astype(float)/255;rad=G(g2[...,0]*16,1.2);ang=(np.round(g2[...,1]*255)+g2[...,2])/255*2-1
+        # hachures: short cuts running down the outside of each bank, the way old maps show a slope, and a dark ditch at the foot
+        n=170;hz=np.abs(((ang*n+.10*j2)%1)-.5)*2;h2=np.abs(((ang*105+.12*j2)%1)-.5)*2
+        ink=np.zeros_like(ink);sh=np.clip(.55+1.25*ang+.12*j1,.2,1)      # darker on the side away from the moon
+        for a0,a1 in((2.12,2.62),(3.12,3.62),(4.12,4.75)):
+            q=np.clip((rad-a0)/(a1-a0),0,1);on=(rad>a0)&(rad<a1);ink|=on&(hz<(.22+.72*sh)*(1-.5*q))
+            ink|=np.abs(rad-a0)<.018+.008*j2
+            ink|=(np.abs(rad-a1-.03)<.035*sh+.012)
+        low=(rad>4.8)&(M==1);q=np.clip((rad-4.8)/5.,0,1);ink|=low&(h2<(.55*sh+.06)*np.clip(1.15-2.1*q,0,1)*(.5+.9*noise(R,90,3)))
+        ink|=low&(tri(ground,17)<.30*q*sh+.02)
+        top=(rad<2.0)&(M==1);ink|=top&(tri(yy+w,15)<.16+.22*sh)
+    cr=(9 if S==2 else 0)+tri(np.where(M==1,xx*.62+yy*.78+w,rock2),sp);ink|=(cr<(dark-.62)*1.75+.08*j3)&(dark>.6)&~sky
+    
+    if S!=2: ink|=(dark>.9)&~sky; ink&=~((dark<.17)&~sky)
+    if S==4 or S==3: ink|=(M==3)
+    s_l=tri(skyl,15);near=dm<mr*3.3
+    ink=np.where(sky,(s_l<sd+.05*j3)&(sd>.1),ink)
+    halo=sky&near&(dm>mr+16);ink=np.where(halo,(tri(ring,17)<.32*np.clip((dm-mr)/(mr*2.2),.15,1)+.18+.08*j3),ink)
+    ink=np.where(sky&(dm<mr+16),False,ink);ink|=sky&(np.abs(dm-mr-1.5*j2)<3.4)
+    # the moon's face: a few cuts down one side
+    ink|=sky&(dm<mr-3)&(tri(ring,11)<.42)&((xx-mx)*.8+(yy-my)*.5>mr*.42)
+    # outlines, where one thing stops in front of another
+    Zg=np.log(np.where(sky,60,Z)+1);e=np.maximum(np.abs(np.roll(Zg,2,1)-np.roll(Zg,-2,1)),np.abs(np.roll(Zg,2,0)-np.roll(Zg,-2,0)))>.075
+    e|=(np.roll(M,2,1)!=np.roll(M,-2,1))|(np.roll(M,2,0)!=np.roll(M,-2,0))
+    cre=(1-np.clip((N*np.roll(N,3,1)).sum(-1),0,1)+1-np.clip((N*np.roll(N,3,0)).sum(-1),0,1));e|=(cre>.62)&~sky&(M==2)
+    ink|=binary_dilation(e,iterations=2)
+    # what is drawn on top by hand: a bent tree, ferns, rags, ivy, tufts of grass
+    A=Image.new('L',(W,H));d=ImageDraw.Draw(A);white=Image.new('L',(W,H));dw=ImageDraw.Draw(white)
+    if S==2: branch(d,300,1060,1.25,150,22,rr,None,-.045);d.polygon([(266,1072),(291,1010),(311,1010),(346,1074)],fill=255)
+    if S==3:
+        tips=[];branch(d,1255,520,2.0,175,24,rr,tips,.04);d.polygon([(1216,548),(1243,478),(1266,478),(1312,552)],fill=255)
+        for x,y in rr.sample(tips,min(8,len(tips))):
+            l=rr.uniform(48,84);k=rr.uniform(-12,12);P=[(x-5,y),(x+5,y),(x+9+k,y+l),(x+k,y+l-9),(x-8+k,y+l)];dw.polygon(P,fill=255);d.line(P+[P[0]],fill=255,width=3)
+        for x0,y0 in [(330,985),(395,1040),(1265,1010),(1330,1060),(250,1050)]:
+            for i in range(9):
+                a=math.pi*(.12+.76*i/8);ln=rr.uniform(75,125);px,py=x0,y0
+                for q in range(9):
+                    a2=a+(q/8)**2*(-.9 if a<math.pi/2 else .9);qx,qy=px+math.cos(a2)*ln/9,py-math.sin(a2)*ln/9;d.line([px,py,qx,qy],fill=255,width=4);lf=(1-q/9)*17+3
+                    for s in(-1,1): d.line([qx,qy,qx+math.cos(a2+s*1.05)*lf,qy-math.sin(a2+s*1.05)*lf],fill=255,width=3)
+                    px,py=qx,qy
+    if S==4:
+        for _ in range(330):
+            t0=rr.random();x=930+rr.gauss(0,26)*(1.7-t0)+t0*18;y=760-t0*330+rr.gauss(0,14);xi,yi=int(min(W-1,max(0,x))),int(min(H-1,max(0,y)))
+            if M[yi,xi]!=2: continue
+            q=rr.uniform(5,9);d.polygon([(x+q*math.cos(k*1.2566+rr.uniform(-.2,.2)),y+q*math.sin(k*1.2566)) for k in range(5)],fill=255)
+    G1=np.where(M==1)
+    for _ in range(60 if S==2 else 130):
+        k=rr.randrange(len(G1[0]));y,x=G1[0][k],G1[1][k]
+        if Z[y,x]>17: continue
+        s=min(1.5,10/max(3,Z[y,x]))
+        for i in range(rr.randint(3,6)): d.line([x+i*4*s,y,x+i*4*s+rr.uniform(-9,9)*s,y-rr.uniform(12,30)*s],fill=255,width=3)
+    ink&=~(np.asarray(white)>0);ink|=np.asarray(A)>0
+    # cut by hand: soften, warp, and sharpen again
+    I=G(ink.astype(float),1.7);I=mc(I,[yy+2.4*j2+1.2*j3,xx+2.4*np.roll(j2,300,1)+1.2*np.roll(j3,90,0)],order=1,mode='nearest')
+    I=np.clip((I-.44+.05*j3)/.12,0,1)
+    # a block that isn't quite square on the sheet, with paper left round it
+    m=58;eb=np.minimum.reduce([xx-m-7*j1,W-m-xx+6*j1,yy-m-6*j1,H-m-yy+7*np.roll(j1,200,0)]);I*=np.clip(eb/2.5,0,1)
+    worn=noise(R,190,4);speck=noise(R,7,1);I*=np.where(speck>.80+.16*(1-worn),.0,1);I*=1-.42*np.clip((worn-.56)/.3,0,1)
+    # parchment
+    a,b,c=noise(R,700,5),noise(R,240,5),noise(R,14,3);fib=mc(noise(R,9,2),[yy*.28,xx*1.0],order=1,mode='wrap')
+    edge=np.clip(np.minimum.reduce([xx,W-xx,yy,H-yy])/230+.55*(b-.5),0,1)
+    p=np.stack([np.full((H,W),v) for v in(203.,178.,133.)],-1);k=(1+.20*(a-.5)+.13*(b-.5)+.05*(c-.5)+.05*(fib-.5));k*=.60+.40*edge**.7;p*=k[...,None];p[...,2]*=(.80+.2*edge);p[...,1]*=(.93+.07*edge)
+    for _ in range(4):
+        x0,y0,r0=R.uniform(0,W),R.uniform(0,H),R.uniform(120,300);q=np.hypot(xx-x0,(yy-y0)*1.15)+46*j1+15*j2;s=.07*np.exp(-((q-r0)/7)**2)+.05*(q<r0);p*=(1-s)[...,None]*np.array([1,.985,.95])
+    for (ax,ay,ex,ey) in [(W*.5+R.uniform(-60,60),0,W*.5+R.uniform(-60,60),H),(0,H*.52+R.uniform(-60,60),W,H*.5+R.uniform(-60,60))]:
+        nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
+    inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
+    im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
+for S,n,sd in [(0,'stones',5),(1,'mound',11),(2,'fort',23),(3,'well',31),(4,'tower',47)]:
+    if len(sys.argv)<2 or n in sys.argv[1]: cut(S,n,sd)

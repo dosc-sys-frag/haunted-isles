@@ -74,7 +74,7 @@ see='''<section class="dy-top" id="diary"><h3>Your ghost diary</h3><p class="dy-
 <li><b>Your local archive or history society</b> They may know who lived in the house, and whether anyone has seen it before you.</li>
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
-page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/trips.js','js/diary.js','js/account.js','js/seen.js'))
+page('sightings.html','sightings','Seen a ghost?','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/trips.js','js/diary.js','js/account.js','js/seen.js'))
 
 
 pat='''<div class="finds">
@@ -144,7 +144,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 <section class="ab">
 '''+FILES+'''
 <a class="ab-fire" href="stories.html"><img loading="lazy" src="img/fireside.jpg" alt=""><span><b>Fireside tales</b><i class="btn">Come and sit by the fire</i></span></a>
-<div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
+<div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="sightings.html">Seen a ghost?</a></div>
 <div class="acc">
 <details><summary>About James Easley</summary><div><p>James Easley spends his working life helping businesses make sense of themselves and much of his spare time doing things that probably make less sense to other people. Growing up on the edge of Dover, he developed a fascination with things that sit just outside the ordinary.</p><p>He's a strategist who loves frameworks but is fascinated by outliers, someone who seeks clarity and order, yet is drawn to ambiguity, complexity and the unknown.</p><p>He is the author of <a href="https://strangeadvantages.com" rel="noopener">Strange Advantages</a>, a book about how the things that make us different are often the things that make us valuable. He is also on <a href="https://www.linkedin.com/in/jameseasley001" rel="noopener">LinkedIn</a>.</p></div></details>
 <details><summary>Before you go</summary><div><p>Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div></details>

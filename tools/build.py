@@ -31,20 +31,21 @@ def build():
     hs_et = {h['id']: old.pop(h['id']) for h in J('content/haunts.json') if h['id'] in old}
     assert not old, f'etchings for places that are not on the map: {list(old)}'
     # photographs of the ancient sites and the short hauntings, which have no file of their own: content/photos.json
-    ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; more = lambda i, e: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i]] if i in e else []
+    ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; wood = lambda k: dict(f='wood_' + k, w=960, h=720)   # a plain woodcut of the kind of place, until a real picture turns up (tools/woodcuts)
+    more = lambda i, e, k: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i]] if i in e else [0, wood(k)]
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:3]]
     towns = J('data/towns.json')
     def beside(a):   # the nearest town or village, for the line under the name
         t = min(towns, key=lambda t: km(a, dict(lon=t[1], lat=t[2]))); return t[0] if km(a, dict(lon=t[1], lat=t[2])) < 1.3 else 'near ' + t[0]
-    HS = J('content/haunts.json'); H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what'], h['id'], beside(h)] + more(h['id'], hs_et) for h in HS]
+    HS = J('content/haunts.json'); H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what'], h['id'], beside(h)] + more(h['id'], hs_et, h.get('wood', 'tower')) for h in HS]
     ids = [p['id'] for p in P] + [a['id'] for a in ANCIENT] + [h['id'] for h in HS]; assert len(set(ids)) == len(ids), 'two places have the same id'
     glow = [[h[0], h[1]] for h in H] + [[p['lon'], p['lat']] for p in P if p['k'] != 'stones']
     S = J('content/site.json')
     out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], hero=S['hero'], crop=S['crop'], stories=[dict(id=s['id'], n=s['title'], tag=s['tag'], pl=s['where'], img=s.get('still', 'st_' + s['id'])) for s in sorted((J(f) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])])
     json.dump(out, open('data/guide.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     KIND = ['circle', 'stone', 'tomb', 'well', 'fort', 'mound']
-    json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src'], a['id'], a.get('pl') or beside(a)] + more(a['id'], anc_et) for a in ANCIENT], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src'], a['id'], a.get('pl') or beside(a)] + more(a['id'], anc_et, dict(circle='stones', stone='stones', tomb='mound', mound='mound', fort='fort', well='well')[a['g']]) for a in ANCIENT], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     assert not ph, f'photographs for places that are not on the map: {list(ph)}'
     nights = {}
     for e in J('content/calendar.json'):

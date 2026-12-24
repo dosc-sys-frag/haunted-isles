@@ -19,7 +19,7 @@ window.Entry = (function () {
     if (p.ex && !p.ex.by) h += extra();
     return h;
   }
-  const photo = (p) => p.im ? '<div class="d-img' + (p.im.w < 480 || p.im.h > p.im.w ? " small" : "") + '" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">' + (p.im.c.p || "Photo") + ": " + credit(p.im.c) + "</span></div>" : "";
+  const photo = (p) => p.im ? '<div class="d-img' + (p.im.w < 480 || p.im.h > p.im.w ? " small" : "") + '" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '">' + (p.im.c ? '<span class="cred">' + (p.im.c.p || "Photo") + ": " + credit(p.im.c) + "</span>" : "") + "</div>" : "";
   /* a second or third photograph of a short place, under its words */
   const rest = (p) => ((p.im && p.im.x) || []).map((x) => '<figure class="ex"><img loading="lazy" src="img/' + x.f + '.webp" width="' + x.w + '" height="' + x.h + '" alt="' + esc(x.cap) + '"><figcaption>' + esc(x.cap) + ". " + credit(x.c) + "</figcaption></figure>").join("");
   const old = (p) => p.et ? '<figure class="ex"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a></figcaption></figure>" : "";
