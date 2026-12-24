@@ -18,7 +18,7 @@ def build():
         for p in P:
             if p['id'] == x.get('place') and 'file' not in p:
                 to = 'story-' + x['story'] + '.html' if x.get('story') else x['href'] if str(x.get('href', '')).startswith('story-') else None
-                p['file'] = dict(f=x['f'], alt=x['alt'], when=x['when'], where=x['where'], title=x['title'], line=x['line'], to=to, c=(p.get('ex') or {}).get('c') if (p.get('ex') or {}).get('f') == x['f'] else None)
+                p['file'] = dict(f=x['f'], alt=x['alt'], when=x['when'], where=x['where'], title=x['title'], line=x['line'], to=to, c=x['c'] if x.get('c') else (p.get('ex') or {}).get('c') if (p.get('ex') or {}).get('f') == x['f'] else None)
     old = {e['place']: {k: e[k] for k in ('f', 'w', 'h', 'cap', 'by', 'when', 'book', 'u')} for e in J('content/etchings.json')}
     for p in P:
         if p['id'] in old: p['et'] = old.pop(p['id'])
@@ -26,6 +26,9 @@ def build():
         t = J(f)
         for p in P:
             if p['id'] == t['place']: p['tale'] = dict(id=t['id'], n=t['title'])
+    # a place with a tale has one way into it, the picture card. Its document opens large instead of going to the same tale
+    for p in P:
+        if p.get('tale') and p.get('file') and p['file']['to'] == 'story-' + p['tale']['id'] + '.html': p['file']['to'] = None
     ANCIENT = J('content/ancient.json'); assert len({x['id'] for x in ANCIENT} | {p['id'] for p in P}) == len(ANCIENT) + len(P), 'an ancient site has no id of its own'
     anc_et = {a['id']: old.pop(a['id']) for a in ANCIENT if a['id'] in old}
     hs_et = {h['id']: old.pop(h['id']) for h in J('content/haunts.json') if h['id'] in old}
