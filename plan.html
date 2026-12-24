@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haunted road trips | The Haunted Isles</title>
+<meta name="description" content="Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.">
+<meta name="theme-color" content="#0d100f">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://thehauntedisles.co.uk/plan.html">
+<meta property="og:site_name" content="The Haunted Isles">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thehauntedisles.co.uk/plan.html">
+<meta property="og:title" content="Haunted road trips">
+<meta property="og:description" content="Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.">
+<meta property="og:image" content="https://thehauntedisles.co.uk/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Britain and Ireland at night, drawn in points of light">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="css/base.css" rel="stylesheet">
+<link href="css/read.css" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link href="css/trip.css" rel="stylesheet">
+</head>
+<body class="page" data-page="trips">
+<main>
+<section class="view"><div class="wrap"><h2>Haunted road trips</h2><p class="lede">Choose the places you want to see, put them in order, and send the trip to whoever is coming with you.</p><div id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="minelist"></ul></div>
+<h3 id="mk">Plan a trip</h3>
+<div class="pl-form"><label for="pn">What it's called</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">The date</label><input id="pd" type="date"><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div>
+<h3>The stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
+<p class="pl-quiet"><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear" hidden>Start again</button></p>
+<h3>Add a stop</h3>
+<div class="fchips" id="src" role="group" aria-label="Where to choose from"><button type="button" data-s="fav" aria-pressed="false">Favourites</button><button type="button" data-s="near" aria-pressed="false">Near the last stop</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="trail" aria-pressed="false">Start from a trail</button></div>
+<label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a town or a county" autocomplete="off" hidden>
+<p class="count" id="addnote" hidden></p><ul class="pl-add" id="add"></ul>
+<div class="pl-bar"><span id="barsum"></span><button type="button" class="btn go" id="see" disabled>See the trip</button></div></div></section>
+</main>
+<script src="js/pics.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/trips.js"></script>
+<script src="js/plan.js"></script>
+</body>
+</html>

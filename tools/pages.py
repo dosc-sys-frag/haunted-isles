@@ -7,7 +7,7 @@ _c=json.load(open('data/crops.json')); _N=[(x[0],x[1],d[0]) for x in _c['c'] for
 CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CROPY=[int(d[-4:]) for _,_,d in _N]
 TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
 from head import head as HEAD_, sitemap
-def page(name,key,title,desc,body,scripts=('js/read.js',)):
+def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
     for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
     open(name,'w').write('''<!DOCTYPE html>
 <html lang="en-GB">
@@ -22,7 +22,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',)):
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css" rel="stylesheet">
 <link href="css/read.css" rel="stylesheet">
-</head>
+'''+extra+'''</head>
 <body class="page" data-page="'''+key+'''">
 <main>
 '''+body+'''
@@ -176,11 +176,11 @@ page('privacy.html','privacy','Privacy and terms','How The Haunted Isles treats 
 
 def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
 places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
-<div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button></div>
+<div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button><button type="button" class="pv" data-k="fav" aria-pressed="false">Favourites</button></div>
 <div class="r"><label class="vh" for="pn">Country</label><select id="pn"><option value="">Every country</option></select><label class="vh" for="ps">Sort</label><select id="ps"><option value="az">A to Z</option><option value="north">North to south</option></select></div></div>
 <div id="themes">'''+reel('r-seen','The famous ones')+reel('r-dusk','Good at dusk')+reel('r-road','Haunted roads')+reel('r-stay','Stay the night')+reel('r-heard','Heard, not seen')+reel('r-water','Lakes, rivers and coast')+reel('r-sea','Mermaids and seal people')+reel('r-wells','Holy wells')+reel('r-little','Fairies')+reel('r-beasts','Big cats, dragons and black dogs')+reel('r-sky','Lights in the sky')+reel('r-sleep','Sleeping kings and knights')+reel('r-devil','The Devil')+reel('r-witch','Witches')+'''</div><h3 class="allh" id="allh">Every place</h3><p class="count" id="pcount" aria-live="polite"></p><ul class="cards" id="cards"></ul>
 <div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
-page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/places.js',))
+page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/trips.js','js/places.js'))
 def trails():
     e=lambda x:html.escape(str(x),quote=True).replace('&#x27;',"'"); by={x['id']:x for x in json.load(open('data/guide.json'))['places']}; J=['<button type="button" data-t="" aria-pressed="true">All</button>']; O=[]
     for t in json.load(open('data/trails.json')):
@@ -190,10 +190,23 @@ def trails():
         J.append(f'<button type="button" data-t="{t["id"]}" aria-pressed="false">'+e(re.sub('^Kent: the haunted ','Kent ',t['n']) if t['n'].startswith('Kent') else t['n'].split(':')[0])+'</button>')
         O.append(f'<article class="trail" id="{t["id"]}"><div class="top">'+(f'<img loading="lazy" src="img/{im["f"]}.webp" alt="{e(by[t["lead"]]["n"])}">' if im else '')+f'<div><h3>{e(t["n"])}</h3></div></div><div class="in"><ul class="facts"><li>{e(t["how"])}</li><li>{len(st)} stops</li><li>{mi} mile{"s" if mi>1 else ""} in a straight line</li><li>Best time: {e(t["when"])}</li></ul><p>{e(t["intro"])}</p><ol class="tstops">'
           +''.join(f'<li><a href="index.html#p-{x["id"]}">'+(f'<img loading="lazy" src="img/{x["im"]["f"]}_t.jpg" alt="">' if x.get('im') else f'<span class="ph"><i class="glyph {x["k"]}"></i></span>')+f'<span><b>{e(x["n"])}</b><small>{e(x["tag"])}</small><small>{e(x["visit"])}</small></span></a></li>' for x in st)
-          +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a></div>'
+          +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a><a class="btn pv" href="plan.html#from={t["id"]}">Make it your own</a></div>'
           +(f'<p class="cred" style="margin:12px 0 0">Top photo: <a href="{e(c["u"])}" rel="noopener">{e("Unknown author" if c["a"]=="Unknown" else c["a"])}</a>, {e(c["l"])}</p>' if c else '')+'</div></article>')
     return '<div id="ttop"></div><div class="gbar" id="tbar"><div class="fchips" id="tjump" role="group" aria-label="Trail">'+''.join(J)+'</div></div><div id="trails">'+''.join(O)+'</div>'
 page('trails.html','trails','Trails','Ghost-hunting days out in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails','Edinburgh can be done on foot in an afternoon, provided you save the graveyard until it is dark. Dartmoor and Cornwall take a weekend. In Kent you can meet the girl on Blue Bell Hill and still be in Pluckley, with its twelve ghosts, in time for a drink.',trails()),('js/trails.js',))
+plan='''<div id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="minelist"></ul></div>
+<h3 id="mk">Plan a trip</h3>
+<div class="pl-form"><label for="pn">What it's called</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">The date</label><input id="pd" type="date"><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div>
+<h3>The stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
+<p class="pl-quiet"><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear" hidden>Start again</button></p>
+<h3>Add a stop</h3>
+<div class="fchips" id="src" role="group" aria-label="Where to choose from"><button type="button" data-s="fav" aria-pressed="false">Favourites</button><button type="button" data-s="near" aria-pressed="false">Near the last stop</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="trail" aria-pressed="false">Start from a trail</button></div>
+<label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a town or a county" autocomplete="off" hidden>
+<p class="count" id="addnote" hidden></p><ul class="pl-add" id="add"></ul>
+<div class="pl-bar"><span id="barsum"></span><button type="button" class="btn go" id="see" disabled>See the trip</button></div>'''
+TRIPCSS='<link href="css/trip.css" rel="stylesheet">\n'
+page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Choose the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/trips.js','js/plan.js'),'<meta name="robots" content="noindex">\n'+TRIPCSS)
+page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in Britain and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)
 CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
 import json as J,unicodedata,html
 g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}

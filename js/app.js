@@ -180,13 +180,14 @@
   }
 
   /* ---------- detail views ---------- */
-  const ICON = { share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>' };
+  const ICON = { share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>', trip: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>' };
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;destination=" + x.lat + "," + x.lon);
-  function detailTop(prev, next, onShare) {
+  function detailTop(prev, next, onShare, fav) {
     const d = el("div", "d-top");
-    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span><button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
+    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span>' + (fav && window.Trips && window.HIPreview ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
     d.querySelector('[data-a="back"]').addEventListener("click", () => { if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next); d.querySelector('[data-a="share"]').addEventListener("click", onShare);
+    const fb = d.querySelector('[data-a="fav"]'); if (fb) fb.addEventListener("click", () => { const on = Trips.setFav(fav, !Trips.isFav(fav)); fb.setAttribute("aria-pressed", on); toast(on ? "Kept in your favourites" : "Taken out of your favourites", 1800); });
     return d;
   }
   function openPlace(id, fromHash) {
@@ -196,7 +197,7 @@
     const order = st.order.includes(id) ? st.order : P.slice().sort(sorters.az).map((x) => x.id), i = order.indexOf(id);
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
     const w = el("div", "detail");
-    w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length]), () => share(p.n, p.tag)));
+    w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length]), () => share(p.n, p.tag), p.id));
     let h = p.im ? '<div class="d-img" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">' + (p.im.c.p || "Photo") + ': ' + credit(p.im.c) + "</span></div>" : "";
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
@@ -208,11 +209,12 @@
     if (p.ex && !(p.file && p.file.f === p.ex.f)) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
 
     if (window.Grades) h += Grades.facts(p.g, esc);
-    h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p);
+    h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p) + (window.Trips && window.HIPreview ? '<p class="golink"><button type="button" data-a="trip">' + ICON.trip + "Add to a road trip</button></p>" : "");
     h += '<h3>Read more</h3><ul class="links">' + (p.src.length ? p.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") : "<li>Source not known</li>") + "</ul>";
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";
     const c = el("div", null, h); w.appendChild(c);
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
+    const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => { const r = Trips.addStop(id); if (r === "full") { toast("A trip holds 24 stops at most"); return; } const n = Trips.draft().s.length; tb.parentNode.innerHTML = '<a href="plan.html">' + ICON.trip + (r === "there" ? "Already on your trip. " : "Added. ") + "Open the trip (" + n + (n === 1 ? " stop" : " stops") + ")</a>"; });
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
     if (snap === "peek") setSnap("half");
     highlight(id, null);

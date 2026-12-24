@@ -180,3 +180,7 @@ figure.filecard img{height:auto;max-height:260px}
 .lk{background:none;border:0;padding:6px 0;margin:-6px 0;font:inherit;color:var(--wisp);text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
 
 .rows.briefs{gap:0;border-top:1px solid var(--moss)}.rows.briefs li{border-bottom:1px solid var(--moss)}.row.brief{display:block;background:none;border:0;border-radius:0;padding:12px 4px}.row.brief b{font-size:1.08rem}.row.brief .pl{display:block;margin:1px 0 0}.row.brief .tg{display:block;-webkit-line-clamp:none;overflow:visible;margin-top:2px;color:var(--ash)}
+
+/* favourites and road trips */
+.d-top .fav[aria-pressed="true"]{color:#ff6b93;border-color:#7a2a44}.d-top .fav[aria-pressed="true"] svg{fill:#ff3f74;stroke:#ff3f74}
+.golink button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
