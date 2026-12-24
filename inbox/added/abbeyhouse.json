@@ -1,0 +1,61 @@
+{
+ "id": "abbeyhouse",
+ "n": "Abbey House",
+ "pl": "Barnwell, Cambridge",
+ "nat": "England",
+ "era": "1903 to 1980",
+ "tag": "It's the smallest children in the house who see it",
+ "text": [
+  "John Lawson was three when he said, \"Where's it gone, Mummy?\" It was early in 1904, and the family had only been in the house a few months. She wrote in her diary that he looked puzzled, but he wasn't frightened.",
+  "Later on the rest of them saw it too, his father and his sister Jane as well. It was about as big as a large rabbit but its ears were too short, and it ran about on its back legs. They called it Wolfie.",
+  "There was a woman in the house as well. She wore a long dark robe and looked about thirty, and she came between midnight and four in the morning. She walked from the bedroom door to the foot of the bed, turned, and went out at the window. Jane said that she used to come in and stare at her in her cot, and then hide in the curtains. Mr Lawson once woke up to find her touching his foot. In the summer of 1907, when Mrs Lawson was ill, she stood at the end of the bed and kept on sighing, until Mrs Lawson sat up, made the sign of the cross, and asked the poor soul to rest in peace. She never saw her again.",
+  "The house was built out of what was left of Barnwell Priory. People said that she was a nun from across the town who used to come through a tunnel to meet one of the canons, and that when she was caught the others had bricked her up in it.",
+  "The Lawsons moved out in 1911. Nine years afterwards the new owner's little girl, who was two and slept in what had been their room, pointed into the corner and asked, \"Will it hurt me?\" She said that it was an animal. In 1947 there was another family there, and they had taken care that their boy shouldn't hear a word about any of it. He was two as well. \"Oh, look!\" he said. \"Tiny doggie!\""
+ ],
+ "visit": "Home to a Buddhist community, and not open every day. There is usually an open day in September for the Heritage Open Days, with tours. Please don't call otherwise.",
+ "grade": {
+  "last": "June 1980",
+  "by": "Children, and most of the Lawson family",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "The Haunting of Abbey House, by James M. Deem",
+   "https://jamesmdeem.com/stories.ghost7.html"
+  ],
+  [
+   "Capturing Cambridge",
+   "https://capturingcambridge.org/barnwell/abbey-road/abbey-house/"
+  ],
+  [
+   "Pembroke College, Cambridge",
+   "https://www.pem.cam.ac.uk/kit-smarts-blog/spooky-stories"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The Lawsons from October 1903 to 1911, John and Wolfie in early 1904, the nun, summer 1907, the 1920 and 1947 children, the lodger of June 1980",
+   "src": "https://jamesmdeem.com/stories.ghost7.html"
+  },
+  {
+   "says": "Lawson of Pembroke; the nun, the passage and her lover",
+   "src": "https://www.pem.cam.ac.uk/kit-smarts-blog/spooky-stories"
+  },
+  {
+   "says": "Open day 13 September 2025 with tours and ghost stories",
+   "src": "https://www.heritageopendays.org.uk/submission-event/abbey-house-open-day-2025-1.html"
+  }
+ ],
+ "lat": 52.2091,
+ "lon": 0.1385,
+ "credit": {
+  "a": "Cmglee",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Abbey_House_sign.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

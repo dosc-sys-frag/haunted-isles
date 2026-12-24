@@ -112,14 +112,6 @@
   "what": ""
  },
  {
-  "n": "Preston Manor, Brighton",
-  "lat": 50.8425,
-  "lon": -0.15,
-  "line": "The White Lady told a guest in 1896 that she had been a nun, thrown out of the Church and buried without its blessing. Early in 1897 builders found a woman's skeleton behind the house. The family had it buried quietly in the churchyard, and she was hardly seen again.",
-  "src": "https://en.wikipedia.org/wiki/Preston_Manor,_Brighton",
-  "what": ""
- },
- {
   "n": "Queensberry House",
   "lat": 55.952,
   "lon": -3.176,
@@ -304,14 +296,6 @@
   "what": "castle in Stirling, Scotland"
  },
  {
-  "n": "Netley Abbey",
-  "lat": 50.8789,
-  "lon": -1.3575,
-  "line": "A builder called Walter Taylor was hired to pull the church down for its stone. He dreamed that he would be punished for it, and went ahead. The tracery of the west window fell and killed him.",
-  "src": "https://en.wikipedia.org/wiki/Netley_Abbey",
-  "what": "abbey in Hampshire"
- },
- {
   "n": "Inveraray Castle",
   "lat": 56.2375,
   "lon": -5.0736,
@@ -398,14 +382,6 @@
   "line": "Lady Alice jumped from the house to get away from a cruel husband. In 1823 the maids said she stamped about at night in boots.",
   "src": "https://en.wikipedia.org/wiki/Kinneil_House",
   "what": "castle in Falkirk, Scotland"
- },
- {
-  "n": "Knighton, Isle of Wight",
-  "lat": 50.678,
-  "lon": -1.1998,
-  "line": "The old house was pulled down two hundred years ago. On New Year's Eve it comes back, and people stand in the lane to watch for the lights.",
-  "src": "https://en.wikipedia.org/wiki/Knighton,_Isle_of_Wight",
-  "what": ""
  },
  {
   "n": "Leicester Guildhall",
@@ -542,14 +518,6 @@
   "line": "An old basket chair appears in the room above the shop, stays for a few seconds, and fades.",
   "src": "https://en.wikipedia.org/wiki/Ducker_%26_Son",
   "what": "shop in Oxford, Oxfordshire, England"
- },
- {
-  "n": "Abbey House, Cambridge",
-  "lat": 52.2091,
-  "lon": 0.1385,
-  "line": "Between 1904 and 1910 a professor's family shared the house with a nun in a dark robe, who stood at the foot of the bed and sighed. There is also a tall man with a dog.",
-  "src": "https://en.wikipedia.org/wiki/Abbey_House,_Cambridge",
-  "what": ""
  },
  {
   "n": "Glasshayes",
@@ -888,14 +856,6 @@
   "what": "castle in Fife, Scotland"
  },
  {
-  "n": "Ballechin House",
-  "lat": 56.6617,
-  "lon": -3.7385,
-  "line": "Major Steuart said he would come back as one of his dogs, so when he died the family shot them all. The Society for Psychical Research rented the house in 1897. It has been pulled down.",
-  "src": "https://en.wikipedia.org/wiki/Ballechin_House",
-  "what": "Georgian estate home demolished about 1963, near Grandtully, Perth and Kinross, Scotland"
- },
- {
   "n": "Barnbougle Castle",
   "lat": 55.9925,
   "lon": -3.3342,
@@ -966,14 +926,6 @@
   "line": "The medium Sybil Leek woke at twenty past two in the morning to hear a child crying that she was frightened. She told it to climb up on the bed, and it did. It said its name was Mary Masters.",
   "src": "https://en.wikipedia.org/wiki/Shelbourne_Hotel",
   "what": "hotel on St. Stephen's Green in Dublin, Ireland"
- },
- {
-  "n": "St. Kevin's Church, Camden Row, Dublin",
-  "lat": 53.3364,
-  "lon": -6.2669,
-  "line": "Archbishop Dermot O'Hurley was hanged in 1584 and buried here in secret. On stormy nights people going past have seen him in black vestments, saying Mass over his own grave.",
-  "src": "https://en.wikipedia.org/wiki/St._Kevin%27s_Church,_Camden_Row,_Dublin",
-  "what": "church in Dublin, Ireland"
  },
  {
   "n": "Wicklow Gaol",

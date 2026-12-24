@@ -1,0 +1,68 @@
+{
+ "id": "netley",
+ "n": "Netley Abbey",
+ "pl": "near Southampton, Hampshire",
+ "nat": "England",
+ "era": "About 1704",
+ "tag": "The builder dreamed about the stone before it fell on him",
+ "text": [
+  "Walter Taylor bought Netley Abbey to break it up. He was a Southampton builder, it was soon after 1700, and there was a great deal of good stone in it. His friends told him that they would never lay a hand on a holy place themselves, and it began to trouble him. He dreamed that he was taking down the church when the keystone dropped out of the arch over a window and killed him.",
+  "He told the dream to a Mr Watts, whose son Isaac grew up to write the hymns. Mr Watts said that he should have nothing to do with it. Taylor thought it over and went to work all the same.",
+  "He was pulling some boards out from under the big east window when a stone came down on his head. It cracked his skull, though nobody thought at first that it would kill him. Then a surgeon went in after a splinter of bone, and his instrument slipped into the brain. The rest of the abbey was left alone, and it's still there.",
+  "Taylor wasn't the last to come looking for something. The monks were supposed to have hidden their treasure, and a hooded one that people call Blind Peter is said to guard it. A man named Slown dug about in the ruins for years until he found a way down under the ground. He was only gone for a few moments. He came up screaming, \"In the name of God, block it up!\" and fell dead."
+ ],
+ "visit": "English Heritage, free, open in daylight. Check the times before you go. It is a short walk from Southampton Water, with a small car park.",
+ "grade": {
+  "last": "No single date",
+  "by": "Slown, underground and alone",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "An account of 1845, on From Old Books",
+   "https://fromoldbooks.org/r/3/pages/1027-Ruins-of-Netley-Abbey"
+  ],
+  [
+   "English Heritage: history of the abbey",
+   "https://www.english-heritage.org.uk/visit/places/netley-abbey/history/"
+  ],
+  [
+   "Hampshire Life: legend and lore",
+   "https://www.magzter.com/stories/Culture/Hampshire-Life/Legend-Lore"
+  ],
+  [
+   "Netley Abbey on Wikipedia",
+   "https://en.wikipedia.org/wiki/Netley_Abbey"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Bought soon after 1700; Taylor, his friends' warning, the dream, Watts's father, the boards, the skull and the surgeon",
+   "src": "https://fromoldbooks.org/r/3/pages/1027-Ruins-of-Netley-Abbey"
+  },
+  {
+   "says": "Sold for materials in 1704; work stopped when a demolition worker was killed",
+   "src": "https://www.english-heritage.org.uk/visit/places/netley-abbey/history/"
+  },
+  {
+   "says": "The hooded monk who guards the treasure; chanting and bells at night",
+   "src": "https://www.magzter.com/stories/Culture/Hampshire-Life/Legend-Lore"
+  },
+  {
+   "says": "Slown and his words",
+   "src": "https://en.wikipedia.org/wiki/Netley_Abbey"
+  }
+ ],
+ "lat": 50.8789,
+ "lon": -1.3575,
+ "credit": {
+  "a": "Geni",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Netley_abbey_drone.JPG"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -616,17 +616,17 @@
   "day": 31,
   "label": "New Year's Eve",
   "kind": "back",
-  "where": "Knighton",
-  "link": "h:Knighton, Isle of Wight",
-  "text": "The old house was pulled down two hundred years ago. Tonight it comes back."
+  "where": "Arthur's Stone",
+  "link": "arthurstone",
+  "text": "The stone gets up and goes down to the sea to drink."
  },
  {
   "month": 12,
   "day": 31,
   "label": "New Year's Eve",
   "kind": "back",
-  "where": "Arthur's Stone",
-  "link": "arthurstone",
-  "text": "The stone gets up and goes down to the sea to drink."
+  "where": "Isle of Wight",
+  "link": "knighton",
+  "text": "Lights and music in an empty field at Knighton Gorges, where a house was pulled down two hundred years ago."
  }
 ]

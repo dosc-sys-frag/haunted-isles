@@ -1,0 +1,52 @@
+{
+ "id": "ballechin",
+ "n": "Ballechin House",
+ "pl": "Strathtay, Perthshire",
+ "nat": "Scotland",
+ "era": "1876 to 1897",
+ "lat": 56.662,
+ "lon": -3.738,
+ "tag": "The Major said that he'd come back as one of his dogs",
+ "text": [
+  "Major Robert Steuart had come home from India sure that a soul could move out of one body and into another. He lived at Ballechin with a great many dogs, and he told people more than once that when he died he would go into his black spaniel. He told the gardener to keep the garden up properly, because he meant to come back as a mole and haunt him.",
+  "He died in 1876, and there were fourteen dogs in the house. Every one of them was shot, the spaniel as well, so that he couldn't.",
+  "Twenty years later the house was let to a family for the shooting season, and they were hardly in before the nights started. The butler, Harold Sanders, thought that it was the hot-water pipes and laughed at them for three weeks. Then he sat up on the back stairs one night in September to settle it, and heard knocking, and two groans like somebody being stabbed. He went to bed, and something lifted his blankets from the feet upwards while he held on to them. He could feel it breathing on him. When he reached for his matches his hand was held back.",
+  "In 1897 some ghost hunters took the house and brought their own dog, a Pomeranian called Spooks. They heard paws pattering along the passages at night, a tail knocking against a door, and the thump of a big dog throwing itself at the bottom of it from the outside. Ada Goodrich Freer, who kept their journal, was putting her camera to rights in the Major's old smoking room when a black dog ran across the floor. She thought it was Spooks until she saw Spooks go running over to meet it.",
+  "A few weeks after that she woke early because the Pomeranian was crying. There were two black paws resting on the edge of the bedside table, and there was no more of it than that."
+ ],
+ "visit": "The house was pulled down in 1963 and the ground is private.",
+ "grade": {
+  "last": "4 May 1897",
+  "by": "Ada Goodrich Freer, and her dog",
+  "temper": 4,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "The Alleged Haunting of B—— House, edited by Ada Goodrich Freer and the Marquess of Bute, 1899",
+   "https://www.gutenberg.org/ebooks/16538"
+  ],
+  [
+   "Canmore, the national record of the historic environment",
+   "https://canmore.org.uk/site/161503/ballechin"
+  ],
+  [
+   "Ballechin House on Wikipedia",
+   "https://en.wikipedia.org/wiki/Ballechin_House"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The Major's beliefs, the spaniel, the mole, fourteen dogs killed, died 1876; Sanders's letter; Freer's journal of 8 April and 4 May 1897",
+   "src": "https://www.gutenberg.org/ebooks/16538"
+  },
+  {
+   "says": "Demolished 1963; NN 9350 5352",
+   "src": "https://canmore.org.uk/site/161503/ballechin"
+  }
+ ],
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

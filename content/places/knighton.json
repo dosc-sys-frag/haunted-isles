@@ -1,0 +1,65 @@
+{
+ "id": "knighton",
+ "n": "Knighton Gorges",
+ "pl": "near Newchurch, Isle of Wight",
+ "nat": "England",
+ "era": "1721 to now",
+ "tag": "On New Year's Eve a house that was pulled down comes back",
+ "text": [
+  "A young man was walking to Newchurch one New Year's Eve when a coach and horses came by so fast that it nearly knocked him down. He saw it turn in at a gateway. There was a big house beyond it with every window lit, so he went up and knocked, and nobody came. When he looked in at the window there was a party going on, and all the guests were in old-fashioned dress. He told the people that he was staying with about it. They got out the map and showed him that there was no house there.",
+  "There used to be one. It was called Knighton Gorges, and it came down in about 1821. The story is that the last owner had fallen out with his family and had the place demolished so that his heir should never set foot in it. The two stone gateposts were left standing beside the lane.",
+  "A writer called Ethel Hargrove went to wait beside them on the last night of 1915. Shortly before midnight she heard dance music coming from the empty field, a harpsichord, and then a man and a woman singing together. At twelve o'clock the party seemed to break up. There was a shot, and dogs baying, and the sound of carriage wheels going away.",
+  "The shot is usually put down to Sir Tristram Dillington, who lost his wife and children to smallpox and died by his own hand in July 1721. His steward was afraid that the family would lose everything if it was known, so he strapped his master to his horse, Thunderbolt, and drove them both into the lake. Every July he is said to drive a coach and four horses round the grounds, with a hound running behind.",
+  "People still go out to the gateposts on New Year's Eve. In 1972 a man called Edwin Perry wrote to the local paper to ask what had become of the stone animals that used to be on top of them, and a woman in Shanklin wrote back to say that she thought they were lions. The tops of those posts have been bare since at least 1916."
+ ],
+ "visit": "The gateposts stand beside the lane and can be seen from it. Everything behind them is private, so stay on the road. There is only room for a car or so.",
+ "grade": {
+  "last": "Still reported",
+  "by": "People on the lane, mostly on New Year's Eve",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Island Echo: the history and hauntings",
+   "https://www.islandecho.co.uk/the-history-and-hauntings-of-knighton-gorges-the-isle-of-wights-most-cursed-spot/"
+  ],
+  [
+   "Island Echo: the Christmas encounters",
+   "https://www.islandecho.co.uk/the-ghostly-encounters-at-knighton-gorges-a-century-ago/"
+  ],
+  [
+   "Curious Archive",
+   "https://www.curiousarchive.com/knighton-gorges-most-haunted-isle-of-wight/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The young man; Hargrove at New Year 1915; Dillington 7 July 1721, the steward and Thunderbolt; Edwin Perry's letter of 1972 and the reply about lions",
+   "src": "https://www.islandecho.co.uk/the-history-and-hauntings-of-knighton-gorges-the-isle-of-wights-most-cursed-spot/"
+  },
+  {
+   "says": "Demolished so that the heir should never enter it; revels reported at Christmas 1924",
+   "src": "https://www.islandecho.co.uk/the-ghostly-encounters-at-knighton-gorges-a-century-ago/"
+  },
+  {
+   "says": "Similar sights are still reported by many others; pulled down in 1821; the pillars empty since at least 1916; private land, one car",
+   "src": "https://www.curiousarchive.com/knighton-gorges-most-haunted-isle-of-wight/"
+  }
+ ],
+ "lat": 50.678,
+ "lon": -1.1998,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": {
+  "f": "knighton",
+  "w": 900,
+  "h": 664,
+  "c": {
+   "a": "Mypix",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Knighton,_Isle_of_Wight,_UK.jpg"
+  }
+ },
+ "ex": null
+}

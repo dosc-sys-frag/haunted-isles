@@ -1,0 +1,69 @@
+{
+ "id": "prestonmanor",
+ "n": "Preston Manor",
+ "pl": "Brighton, East Sussex",
+ "nat": "England",
+ "era": "1896 to now",
+ "tag": "Lily put her arms round the ghost and told her not to go",
+ "text": [
+  "Lily Macdonald was in the drawing room at Preston Manor in the autumn of 1896, trying a new shade on a lamp, when the White Lady came in and walked right up to her. The family were used to seeing her by then, a woman with long fair hair. Lily's mother had met her so often that she was spoken of as a friend.",
+  "She turned and went out through the billiard room, and Lily went after her. At the foot of the stairs she caught up, and put her arms round her. \"No,\" she said, \"you don't go now.\" Her arms went straight through, and there was nobody there.",
+  "That November they sat down with a medium and asked who she was. The answer came that she was a nun called Sister Agnes, that she had been thrown out of the Church for something that she hadn't done, and that she wouldn't rest until she was given a Christian burial.",
+  "By Christmas there was such a smell in the house that the family had to move out, and they sent for workmen to see to the drains. On 29 January, under the terrace outside the dining room, the men dug up the skeleton of a woman. A doctor thought that she'd been in the ground for four hundred years. The family are said to have had her buried quietly in the churchyard next door.",
+  "After that the White Lady was hardly seen, though they say that she came to Lily's mother in 1903, when she was dying in the blue bedroom, and said goodbye to her. The night nurse was badly frightened. There is another one now, on the servants' side of the house. She is in black, and she has been seen on their staircase and in one of the maids' rooms. A few years ago a visitor came across her by the servants' hall."
+ ],
+ "visit": "Run by Brighton & Hove Museums, ticketed. Closed for the winter. It opens Friday to Sunday from 26 March to 28 November 2027, with extra days in the busy months.",
+ "grade": {
+  "last": "About 2018",
+  "by": "A visitor, near the servants' hall",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Lily MacDonald, Brighton & Hove Museums",
+   "https://brightonmuseums.org.uk/discovery/history-stories/lily-macdonald-a-ghost-seeing-enigma-at-preston-manor"
+  ],
+  [
+   "The House of Ghosts, Brighton & Hove Museums",
+   "https://brightonmuseums.org.uk/discovery/history-stories/the-house-of-ghosts-comparing-preston-manor-with-borley-rectory/"
+  ],
+  [
+   "Brighton & Hove News, 2017",
+   "https://www.brightonandhovenews.org/2017/01/23/archaeologists-attempt-to-solve-120-year-old-mystery-of-womans-bones-found-at-preston-manor/"
+  ],
+  [
+   "Preston Manor on Wikipedia",
+   "https://en.wikipedia.org/wiki/Preston_Manor,_Brighton"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Lily, the lampshade, the billiard room, her words; October or November 1896",
+   "src": "https://brightonmuseums.org.uk/discovery/history-stories/lily-macdonald-a-ghost-seeing-enigma-at-preston-manor"
+  },
+  {
+   "says": "Séance, Sister Agnes, the smells, bones found 29 January 1897 under the terrace, about 400 years old",
+   "src": "https://www.brightonandhovenews.org/2017/01/23/archaeologists-attempt-to-solve-120-year-old-mystery-of-womans-bones-found-at-preston-manor/"
+  },
+  {
+   "says": "Eleanor Macdonald's farewell in 1903, the night nurse; the Lady in Black seen by a visitor the summer before the 2019 article, so about 2018",
+   "src": "https://brightonmuseums.org.uk/discovery/history-stories/the-house-of-ghosts-comparing-preston-manor-with-borley-rectory/"
+  },
+  {
+   "says": "Opening in 2027",
+   "src": "https://brightonmuseums.org.uk/preston-manor-gardens/plan-your-visit/"
+  }
+ ],
+ "lat": 50.8425,
+ "lon": -0.15,
+ "credit": {
+  "a": "The Voice of Hassocks",
+  "l": "Public domain",
+  "u": "https://commons.wikimedia.org/wiki/File:Preston_Manor,_Preston_Village,_Brighton_(IoE_Code_481074).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}
