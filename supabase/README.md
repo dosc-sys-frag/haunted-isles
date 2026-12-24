@@ -1,0 +1,1 @@
+The Haunted Isles keeps favourites and road trips for signed-in people in its own Supabase project, `the-haunted-isles` (ref `oyshorvqybvrrwtydket`, London). Only the public key ever goes in this repository. The migrations here have been applied through the Supabase connector.
