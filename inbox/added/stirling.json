@@ -1,0 +1,52 @@
+{
+ "id": "stirling",
+ "n": "Stirling Castle",
+ "pl": "Stirling",
+ "nat": "Scotland",
+ "era": "1561 to now",
+ "tag": "She had a bad feeling about the Queen, and she was right",
+ "text": [
+  "On the night of 13 September 1561 a servant girl at Stirling Castle sat up with Mary, Queen of Scots. She was a Highland girl, and she'd had a feeling that the Queen was going to be hurt by fire. So she kept watch beside the bed with a candle burning, and at some point in the night she fell asleep. The candle caught the bed curtains. They got Mary out of the smoke alive, and the girl died.",
+  "She comes back in a green dress, and it isn't thought to be good news when she does. She is taken for a warning, and most often it's of a fire.",
+  "One of those who met her was a young soldier, when the Argyll and Sutherland Highlanders were still living there. He was standing at the top of the steps outside their building when she came gliding down towards him, all in green. He didn't get out of the way in time. She went through him and carried on.",
+  "The others keep to the ground outside the walls. There's a pink glow among the graves by the church that leaves people feeling as if they had lost somebody, and a woman in black on the path that goes round below the rock. People on that path at night feel that something bad is about to happen. Indoors, at the foot of the Prince's Tower, somebody who wrote down the castle's ghost stories saw the handle of a door go round by itself."
+ ],
+ "visit": "Historic Environment Scotland, ticketed, open all year. The Back Walk below the rock and the old graveyard are free and always open.",
+ "grade": {
+  "last": "No single date",
+  "by": "A soldier on the steps, and many visitors",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Historic Environment Scotland: ghost stories from the castle",
+   "https://blog.historicenvironment.scot/2023/10/ghost-stories-from-stirling-castle/"
+  ],
+  [
+   "Stirling Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Stirling_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "13 September 1561, the servant, the candle; the soldier; the pink and black ladies; Laurie Risk's door handle, told in 2023",
+   "src": "https://blog.historicenvironment.scot/2023/10/ghost-stories-from-stirling-castle/"
+  },
+  {
+   "says": "The Green Lady as a warning, often of fire",
+   "src": "https://en.wikipedia.org/wiki/Stirling_Castle"
+  }
+ ],
+ "lat": 56.1239,
+ "lon": -3.9478,
+ "credit": {
+  "a": "John McPake",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Stirling_Castle_Aerial_Photo.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

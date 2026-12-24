@@ -1,0 +1,47 @@
+{
+ "id": "beaulieu",
+ "n": "Beaulieu Abbey",
+ "pl": "New Forest, Hampshire",
+ "nat": "England",
+ "era": "1886 to now",
+ "tag": "The vicar knew the dead monks by name",
+ "text": [
+  "Robert Powles was the vicar of Beaulieu for more than fifty years, and he used to say that the monks came to his services along with everybody else, in white robes or brown ones, and that they brought a smell of incense in with them. There hadn't been any at Beaulieu since Henry VIII sent them away. Powles knew them one from another and called them by their names. Every Christmas Eve at midnight he lit the candles and held a service for them.",
+  "Other people have only heard them. Elizabeth Varley, whose father was Lord Montagu, heard a lot of voices singing, the same few notes over and over, now louder and now fainter, like something coming through on an old wireless. She found out later that what they were singing was a very old chant. Michael Sedgwick, who looked after the cars in the motor museum, heard it in 1959 and thought that somebody had left a radio on. He went to look for it and there wasn't one. In the village the singing is taken as a sign that something is coming.",
+  "Some boys were caught in a storm once and ran into an empty boathouse down by the river. From in there they saw a rowing boat pulling in towards the shore, and it was monks who were in it.",
+  "There's a grey lady as well, in Palace House, which was the monks' gatehouse. She comes and goes through the walls of the family's own rooms. They think that she is Lady Isabella, who died in 1786."
+ ],
+ "visit": "Part of the Beaulieu estate, with Palace House and the motor museum. One ticket covers all of it. The church is the monks' old dining hall, and it is still in use.",
+ "grade": {
+  "last": "No single date",
+  "by": "The vicar, the family and the man from the motor museum",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Psi Encyclopedia, Society for Psychical Research",
+   "https://psi-encyclopedia.spr.ac.uk/articles/beaulieu-abbey/"
+  ],
+  [
+   "Beaulieu Abbey on Wikipedia",
+   "https://en.wikipedia.org/wiki/Beaulieu_Abbey"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Powles vicar 1886 to 1939, the monks by name at services; Varley's words; Sedgwick in 1959; Lady Isabella died 1786",
+   "src": "https://psi-encyclopedia.spr.ac.uk/articles/beaulieu-abbey/"
+  },
+  {
+   "says": "Candlelit mass every Christmas Eve for them; chanting an omen; the boys in the boathouse",
+   "src": "https://en.wikipedia.org/wiki/Beaulieu_Abbey"
+  }
+ ],
+ "lat": 50.8218,
+ "lon": -1.4502,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

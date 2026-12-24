@@ -288,14 +288,6 @@
   "what": ""
  },
  {
-  "n": "Stirling Castle",
-  "lat": 56.1239,
-  "lon": -3.9478,
-  "line": "A man in full Highland dress was photographed walking away under an arch in 1935. People ask him the way.",
-  "src": "https://en.wikipedia.org/wiki/Stirling_Castle",
-  "what": "castle in Stirling, Scotland"
- },
- {
   "n": "Inveraray Castle",
   "lat": 56.2375,
   "lon": -5.0736,
@@ -422,22 +414,6 @@
   "line": "A man killed his wife and cut her in two. The top half is upstairs, and the bottom half is on the ground floor.",
   "src": "https://en.wikipedia.org/wiki/Meggernie_Castle",
   "what": "castle in Perth and Kinross, Scotland"
- },
- {
-  "n": "Minsden Chapel",
-  "lat": 51.9069,
-  "lon": -0.2596,
-  "line": "Reginald Hine, a local historian, loved this ruin so much that he promised to haunt it after his death and see off anyone who did it harm. He died in 1949.",
-  "src": "https://en.wikipedia.org/wiki/Minsden_Chapel",
-  "what": "ruined chapel in Langley, Hertfordshire, England"
- },
- {
-  "n": "Newton House, Llandeilo",
-  "lat": 51.8841,
-  "lon": -4.0147,
-  "line": "Lady Elinor Cavendish was strangled here in the 1720s by a man she had turned down, and visitors on the stairs have felt hands round their necks. Walter the butler is still about, and you can smell his tobacco.",
-  "src": "https://en.wikipedia.org/wiki/Newton_House,_Llandeilo",
-  "what": ""
  },
  {
   "n": "Northam Bridge",
@@ -720,14 +696,6 @@
   "what": "castle in Highland, Scotland"
  },
  {
-  "n": "Beaulieu Abbey",
-  "lat": 50.8218,
-  "lon": -1.4502,
-  "line": "Robert Powles, who was vicar here until 1939, knew the monks well and talked to them. Other people have heard them singing.",
-  "src": "https://en.wikipedia.org/wiki/Beaulieu_Abbey",
-  "what": "abbey in Beaulieu, Hampshire, England"
- },
- {
   "n": "Duntrune Castle",
   "lat": 56.1019,
   "lon": -5.5493,
@@ -742,14 +710,6 @@
   "line": "A grey lady, and Cardinal Beaton, who was murdered in 1546.",
   "src": "https://en.wikipedia.org/wiki/Ethie_Castle",
   "what": "castle in Angus, Scotland"
- },
- {
-  "n": "Bramshill House",
-  "lat": 51.3317,
-  "lon": -0.9117,
-  "line": "A bride hid in a chest during a game of hide and seek on her wedding night, and the lid locked. They found her fifty years later.",
-  "src": "https://en.wikipedia.org/wiki/Bramshill_House",
-  "what": "Grade I listed country house in Hampshire, England"
  },
  {
   "n": "Culzean Castle",
@@ -782,14 +742,6 @@
   "line": "Aleister Crowley came here to call up spirits, and left before he had finished sending them away. The house burned in 2015 and is being restored.",
   "src": "https://en.wikipedia.org/wiki/Boleskine_House",
   "what": "Manor on the south-east side of Loch Ness in the Scottish Highlands"
- },
- {
-  "n": "Furness Abbey",
-  "lat": 54.1365,
-  "lon": -3.1979,
-  "line": "One monk climbs a staircase and walks into the wall. A squire's daughter still comes to meet a lover who went away and didn't return.",
-  "src": "https://en.wikipedia.org/wiki/Furness_Abbey",
-  "what": "abbey in Cumbria, England"
  },
  {
   "n": "Cortachy Castle",
@@ -878,14 +830,6 @@
   "line": "A horse and carriage goes by in the lane beside the house. The family mausoleum was so troubled that it was moved to a cemetery.",
   "src": "https://en.wikipedia.org/wiki/Bedlay_Castle",
   "what": "castle in North Lanarkshire, Scotland"
- },
- {
-  "n": "Belgrave Hall",
-  "lat": 52.6594,
-  "lon": -1.1251,
-  "line": "In 1999 the security cameras filmed two pale figures outside the hall. Ghost hunters who studied it decided it was a falling leaf, and then found several cold spots indoors.",
-  "src": "https://en.wikipedia.org/wiki/Belgrave_Hall",
-  "what": "Queen Anne-style Grade II* listed building in Belgrave, Leicester, England"
  },
  {
   "n": "Duckett's Grove",

@@ -1,0 +1,55 @@
+{
+ "id": "belgrave",
+ "n": "Belgrave Hall",
+ "pl": "Belgrave, Leicester",
+ "nat": "England",
+ "era": "1998 to now",
+ "tag": "The camera behind the house caught her for five seconds",
+ "text": [
+  "One night in December 1998, some time before dawn, the security camera behind Belgrave Hall recorded a tall white figure standing outside one of the back windows. It was there for five seconds.",
+  "An American team came over to see what it was, and they said that it was a leaf on the lens. They also said that the corner where the camera points was the quietest part of the whole place, and that the rest of the house was full of people. They found children in it, and servants, and some who had been there before it was built.",
+  "A woman in a long Victorian dress is the one who is seen most, on the stairs at the bottom of the house, looking out of the window into the garden. There are footsteps on the top floors, and smells of cooking that nobody can account for. The figure on the film is said to be Charlotte Ellis, one of seven sisters who lived there. There is a second one, in black. She smiles at people very pleasantly before she walks into the wall."
+ ],
+ "visit": "Owned by the city and open on certain days only, mostly in summer. Ghost nights are held there. Check with Leicester Museums before you go.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Staff, visitors and one camera",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "BBC Leicester, 2007",
+   "https://bbctodays.pages.dev/leicester/content/articles/2007/03/05/haunted_leicester_belgrave_hall_feature.shtml"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=98262"
+  ],
+  [
+   "Belgrave Hall on Wikipedia",
+   "https://en.wikipedia.org/wiki/Belgrave_Hall"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "December 1998, six-foot white figure at a rear window, five seconds; the leaf; least haunted spot; the Victorian lady on the lower staircase; cooking smells and footsteps; visitors still report experiences",
+   "src": "https://bbctodays.pages.dev/leicester/content/articles/2007/03/05/haunted_leicester_belgrave_hall_feature.shtml"
+  },
+  {
+   "says": "Before dawn; the woman in black who smiles and walks through a wall",
+   "src": "https://www.spookyisles.com/?p=98262"
+  }
+ ],
+ "lat": 52.6594,
+ "lon": -1.1251,
+ "credit": {
+  "a": "Ashley Dace",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Belgrave_Hall_-_geograph.org.uk_-_2408591.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

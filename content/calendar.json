@@ -628,5 +628,23 @@
   "where": "Isle of Wight",
   "link": "knighton",
   "text": "Lights and music in an empty field at Knighton Gorges, where a house was pulled down two hundred years ago."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve",
+  "kind": "back",
+  "where": "Hampshire",
+  "link": "beaulieu",
+  "text": "At midnight the old vicar of Beaulieu lit the candles and held a service for the dead monks."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "Halloween",
+  "kind": "back",
+  "where": "Hertfordshire",
+  "link": "minsden",
+  "text": "At midnight a monk climbs a staircase at Minsden Chapel that fell down long ago."
  }
 ]

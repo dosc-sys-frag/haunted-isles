@@ -1,0 +1,59 @@
+{
+ "id": "furness",
+ "n": "Furness Abbey",
+ "pl": "Barrow-in-Furness, Cumbria",
+ "nat": "England",
+ "era": "1300s to now",
+ "tag": "Something walks with whoever is locking up",
+ "text": [
+  "Locking up at Furness Abbey in winter means walking the length of the ruins by yourself as it gets dark. A groundskeeper was doing it when she became sure that there was somebody with her, following along on her left. A man who used to do jobs there has said the same, and it was in the same place.",
+  "The abbey is built of dark red stone and lies down in a narrow valley outside Barrow. Monks lived there for four hundred years. One of them has been seen climbing a staircase, and he goes on towards the gatehouse and into the wall. Another comes along the road on a horse, very fast, and he hasn't got a head. The Scots came over the sands in 1316 to raid the place, and he's supposed to have been riding to warn the others when they caught him. When he gets to the sandstone arch he swings down out of the saddle, and he's gone before his feet reach the ground.",
+  "The woman they see came later. She was a squire's daughter, and after the monks were turned out she used to meet a young man in the ruins at night. He went off to sea, and he said that he'd marry her when he got back. She walked up there every day to wait for him, for as long as she lived. The path is called My Lady's Walk, and she can be heard on it, crying, until she comes to the abbey."
+ ],
+ "visit": "English Heritage, ticketed, with fewer open days in winter. The road runs under the old arch beside it.",
+ "grade": {
+  "last": "No single date",
+  "by": "A groundskeeper, alone, locking up",
+  "temper": 4,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "English Heritage: staff ghost stories",
+   "https://www.english-heritage.org.uk/about/search-news/pr-ghosts-at-english-heritage-sites/"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=76152"
+  ],
+  [
+   "Furness Abbey on Wikipedia",
+   "https://en.wikipedia.org/wiki/Furness_Abbey"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The groundskeeper in winter, a presence on her left; a former contractor the same, in the same spot",
+   "src": "https://www.english-heritage.org.uk/about/search-news/pr-ghosts-at-english-heritage-sites/"
+  },
+  {
+   "says": "The headless rider, the arch, the dismount; the monk on the stairs; the squire's daughter sobbing on My Lady's Walk",
+   "src": "https://www.spookyisles.com/?p=76152"
+  },
+  {
+   "says": "The rider linked to the Scots in 1316; the daughter went every day until her death",
+   "src": "https://en.wikipedia.org/wiki/Furness_Abbey"
+  }
+ ],
+ "lat": 54.1365,
+ "lon": -3.1979,
+ "credit": {
+  "a": "Geni",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Barrow-in-Furness_-_Furness_Abbey_-_20281224192239.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -1,0 +1,51 @@
+{
+ "id": "newtonhouse",
+ "n": "Newton House",
+ "pl": "Dinefwr, Llandeilo, Carmarthenshire",
+ "nat": "Wales",
+ "era": "1720s to now",
+ "tag": "Visitors on the stairs feel hands round their throats",
+ "text": [
+  "In the 1720s a young woman called Elinor Cavendish came to stay with her cousin at Newton House. In one telling she had been made to marry a man she couldn't bear, and she had run away from him. In another he was only the man she'd turned down. He followed her there, and he strangled her.",
+  "People going up and down the big staircase have felt that they were being choked. A television crew came to film in the 1980s, and one of the cameramen was in the room where she died when he felt a pair of hands close round his neck. After that they all fell ill, one after the other. A beautiful girl was seen to cross the room and go in at the door of a cupboard.",
+  "There's a man in the house too, down in the basement where the servants worked. He's called Walter, and he was the butler. The lights go on and off down there, and there are low voices that nobody can quite make out, and when he's about there is a smell of tobacco."
+ ],
+ "visit": "National Trust, in the park at Dinefwr. Ticketed. Check which floors are open before you go.",
+ "grade": {
+  "last": "No single date",
+  "by": "Visitors, on the stairs and in the basement",
+  "temper": 5,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Brecon & Radnor Express",
+   "https://www.brecon-radnor.co.uk/property/get-into-the-halloween-spirit-and-discover-the-spooky-history-of-this-haunted-mansion-566927"
+  ],
+  [
+   "Newton House on Wikipedia",
+   "https://en.wikipedia.org/wiki/Newton_House,_Llandeilo"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Elinor in the 1720s, the husband, the cameraman's neck, the illness, Walter, tobacco, lights and voices",
+   "src": "https://www.brecon-radnor.co.uk/property/get-into-the-halloween-spirit-and-discover-the-spooky-history-of-this-haunted-mansion-566927"
+  },
+  {
+   "says": "The rejected lover; choking on the staircase; the girl who went through the cupboard door",
+   "src": "https://en.wikipedia.org/wiki/Newton_House,_Llandeilo"
+  }
+ ],
+ "lat": 51.8841,
+ "lon": -4.0147,
+ "credit": {
+  "a": "Clint Budd from About 15 miles North of Swansea, Wales",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Newton_House,_Dynefwr_Parc_-_Feb_2019_-_EXPLORED_-_Flickr_-_Clint_Budd.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}
