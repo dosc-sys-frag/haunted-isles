@@ -22,9 +22,9 @@
     };
     /* the noises of a house at night, made here: bare feet, knuckles on a board, somebody walking overhead, boxes going down the stairs. Nothing keeps time and nothing repeats. */
     /* the sounds of the bus: the conductor's bell, the engine pulling and easing, and at the end a car telling its driver something. The two bells are made the same way. */
-    const ROAD = { bell: 1, engine: 1, warn: 1 };
+    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1 };
     function roadNoise(n, g, send, set) {
-      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5 }[n];
+      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1 }[n];
       const ding = (t, f, a, d, parts) => parts.forEach(([r, v, k]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * r; e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a * v, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0002, t + d * k); o.connect(e); e.connect(g); o.start(t); o.stop(t + d * k + 0.05); });
       if (n === "engine") {
         /* an old diesel a little way off: it never holds one note, it pulls, eases and drops */
@@ -33,6 +33,17 @@
         s.connect(f); s2.connect(f); f.connect(m); m.connect(am); nz.connect(nf); nf.connect(ng); ng.connect(am); am.connect(g); [s, s2, nz, lfo].forEach((x) => x.start());
         const go = () => { if (!alive) return; const t = ac.currentTime, k = 0.8 + rand() * 0.55, d = 1.2 + rand() * 2.4; s.frequency.setTargetAtTime(46 * k, t, d * 0.4); s2.frequency.setTargetAtTime(69.6 * k, t, d * 0.4); lfo.frequency.setTargetAtTime(23 * k, t, d * 0.4); f.frequency.setTargetAtTime(380 + 420 * (k - 0.8) / 0.55, t, d * 0.4); ng.gain.setTargetAtTime(0.25 + rand() * 0.4, t, d * 0.5); timer = setTimeout(go, d * 1000); }; go();
         return { set, stop: () => { alive = false; clearTimeout(timer); [s, s2, nz, lfo].forEach((x) => { try { x.stop(); } catch (e) {} }); } };
+      }
+      if (n === "moan") {
+        /* somebody a long way off in the trees: one low breath, let out slowly, that rises a little and sinks. Some have a voice in them and some are only air. Long gaps, and never the same one twice */
+        const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1050; lp.Q.value = 0.3; lp.connect(g); const pk = SACore.noise(ac, "pink", 7);
+        const sigh = () => { if (!alive) return; const t = ac.currentTime + 0.05, d = 6 + rand() * 6, f = 150 + rand() * 75, voiced = rand() < 0.62, e = ac.createGain(), out = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (out.pan) { const x = rand() * 1.5 - 0.75; out.pan.setValueAtTime(x, t); out.pan.linearRampToValueAtTime(x * 0.3, t + d); }
+          e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(1, t + d * 0.38); e.gain.linearRampToValueAtTime(0.7, t + d * 0.62); e.gain.linearRampToValueAtTime(0.0001, t + d); e.connect(out); out.connect(lp);
+          const air = ac.createBufferSource(); air.buffer = pk; air.loop = true; [[430, 5, 1], [820, 7, 0.42]].forEach(([v, q, a]) => { const b = ac.createBiquadFilter(), k = ac.createGain(); b.type = "bandpass"; b.Q.value = q; b.frequency.setValueAtTime(v * 0.82, t); b.frequency.linearRampToValueAtTime(v * 1.12, t + d * 0.4); b.frequency.linearRampToValueAtTime(v * 0.72, t + d); k.gain.value = a * (voiced ? 0.32 : 0.75); air.connect(b); b.connect(k); k.connect(e); }); air.start(t, rand() * 5); air.stop(t + d + 0.1);
+          if (voiced) { const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 3.4 + rand() * 1.3; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(f * 0.014, t + d * 0.6); vib.connect(vg); vib.start(t); vib.stop(t + d + 0.1);
+            [[1, 0.05], [2, 0.06], [3, 0.032], [4, 0.012]].forEach(([m, a]) => { const o = ac.createOscillator(), k = ac.createGain(), z = o.frequency; z.setValueAtTime(f * m * 0.8, t); z.linearRampToValueAtTime(f * m * 1.05, t + d * 0.36); z.linearRampToValueAtTime(f * m * 0.98, t + d * 0.62); z.linearRampToValueAtTime(f * m * 0.7, t + d); vg.connect(z); k.gain.value = a; o.connect(k); k.connect(e); o.start(t); o.stop(t + d + 0.1); }); }
+          timer = setTimeout(sigh, (d * (0.75 + rand() * 0.5) + 2 + rand() * 7) * 1000); };
+        timer = setTimeout(sigh, 600); return { set: (v) => set(v), stop: () => { alive = false; clearTimeout(timer); } };
       }
       const BELL = [[1, 1, 1], [2.76, 0.42, 0.55], [5.4, 0.2, 0.3], [0.5, 0.18, 1.1]], CAR = [[1, 1, 1], [2, 0.16, 0.6]];
       const ring = () => { if (!alive) return; if (lvl > 0.05) { const t = ac.currentTime + 0.05; if (n === "bell") { if (!rung) { ding(t, 1480, 0.2, 1.5, BELL); ding(t + 0.42, 1480, 0.18, 1.7, BELL); rung = true; } } else { const k = 3 + (rand() * 2 | 0); for (let i = 0; i < k; i++) ding(t + i * 0.92, 784, 0.12, 0.9, CAR); } } else rung = false; timer = setTimeout(ring, n === "bell" ? 500 : lvl > 0.05 ? 9000 + rand() * 9000 : 500); };

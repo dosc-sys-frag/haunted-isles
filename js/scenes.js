@@ -516,7 +516,7 @@ window.Scenes = (function () {
   }
   /* ---------- a wood at night with a road through it, seen from the side. Everything travels: the bus heads left, so the wood goes by to the right ---------- */
   function road(cv) {
-    const g = cv.getContext("2d"); let W, H, ST, cx, L, hz, gy, far, mid, near, TW, S = 0, lt = 0;
+    const g = cv.getContext("2d"); let W, H, ST, cx, L, hz, gy, far, mid, near, TW, S = 0, lt = 0, rid = 0;
     const poly = (c, col, p) => { c.fillStyle = col; c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); };
     const nz = (t, k) => Math.sin(t * 1.7 + k) * 0.5 + Math.sin(t * 2.9 + k * 2.3) * 0.3 + Math.sin(t * 5.3 + k * 1.1) * 0.2;
     const lg = (c, y0, y1, st) => { const q = c.createLinearGradient(0, y0, 0, y1); st.forEach(([k, v]) => q.addColorStop(k, v)); return q; };
@@ -633,9 +633,10 @@ window.Scenes = (function () {
       put(-(s.gone || 0) * 2.6, { up: s.up || 0, a: s.lady || 0, sat: s.sat || 0, man: s.man || 0 });
       if (s.next) put((1 - s.next) * 2.6, { sat: s.sat2 || 0, man: s.man2 || 0 });
       /* on foot at the side of the road, in somebody's headlights */
+      if (s.wait) { g.globalCompositeOperation = "lighter"; glow(g, u * 56, -u * 9, L * 0.2, "150,170,182", 0.13 * s.wait); g.globalCompositeOperation = "source-over"; lady(g, u * 55, u * 0.8, L * 0.17, s.wait * (0.78 + 0.22 * nz(t * 0.4, 2)), t); }
       if (s.verge) { const a = s.verge, x = -L * 0.24 - Math.sin(t * 0.11) * L * 0.05, sway = Math.abs(Math.sin(t * 1.5)) * u * 0.7, sw = 0.5 + 0.5 * Math.sin(t * 0.42 - 0.8), hx = L * 0.78 + (1 - a) * L; g.globalCompositeOperation = "lighter"; const q = g.createLinearGradient(hx, 0, -L, 0); q.addColorStop(0, "rgba(255,232,182," + 0.13 * a + ")"); q.addColorStop(0.6, "rgba(255,226,170," + 0.05 * a + ")"); q.addColorStop(1, "rgba(255,226,170,0)"); g.fillStyle = q; for (let i = 0; i < 6; i++) { const e = i / 5; g.beginPath(); g.moveTo(hx, -u * 9); g.lineTo(-L * 1.2, -u * (14 + 24 * e)); g.lineTo(-L * 1.2, u * (1 + 10 * e)); g.lineTo(hx, -u * 6); g.fill(); } glow(g, hx, -u * 8, L * 0.2, "255,236,190", 0.9 * a); glow(g, hx + u * 7, -u * 8, L * 0.14, "255,236,190", 0.6 * a); glow(g, x, -u * 9, L * 0.17, "200,206,206", 0.14 * a); g.globalCompositeOperation = "source-over"; lady(g, x, u * 1.5 - sway, L * 0.2, a * (0.8 + 0.2 * sw), t); if (a > 0.3) { g.globalCompositeOperation = "lighter"; lady(g, x, u * 1.5 - sway, L * 0.2, a * 0.5, t); g.globalCompositeOperation = "source-over"; } }
       { const x = -(go - (s.sg || 6)) * W * 1.35 + Math.sin(t * 0.5) * W * 0.03; if (s.coach) stage(g, x, -u * 1.5 - Math.abs(Math.sin(t * 5)) * u * 0.6, Math.min(W * 0.0041, L * 0.0043), s.coach, t); }
-      if (s.car) car(g, (1 - s.car) * W * 1.5, u * 1.2, u * 0.72, s, t);
+      rid = (s.car || 0) > 0.93 ? Math.min(1, rid + dt / 11) : Math.max(0, rid - dt); if (s.car) car(g, (1 - s.car) * W * 1.5, u * 1.2, u * 0.72, { rider: (s.rider || 0) * clamp((rid - 0.35) / 0.65, 0, 1) }, t);
       g.restore();
       /* mist lying in the bottom, then the nearest trees */
       g.globalCompositeOperation = "lighter"; for (let i = 0; i < 5; i++) { const w = W * (0.7 + i * 0.16), x = ((i * 0.31 * W + t * W * 0.011 * (i % 2 ? 1 : 1.7) + D * 0.35) % (W * 1.9)) - W * 0.45, y = H * (0.63 + i * 0.022); g.save(); g.translate(x, y); g.scale(1, 0.13); glow(g, 0, 0, w * 0.62, "146,168,174", 0.13 * (0.7 + 0.3 * Math.sin(t * 0.2 + i)) * (1 - 0.6 * tw) / Math.sqrt(z)); g.restore(); } g.globalCompositeOperation = "source-over";
