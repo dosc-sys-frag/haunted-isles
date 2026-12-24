@@ -5,7 +5,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const [G, TR] = await Promise.all([Get("data/guide.json"), Get("data/trails.json").catch(() => [])]);
   const P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
-  const I = { up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' };
+  const I = { up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', grip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg>' };
   let D = Trips.draft(); D.s = D.s.filter((x) => by[x]);
   let src = Trips.favIds().some((x) => by[x]) ? "fav" : "find", q = "";
 
@@ -31,7 +31,7 @@
   function drawStops() {
     const S = stops(), n = S.length;
     $("#pcount").textContent = !n ? "No stops yet. Add the first one below." : n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", " + Trips.round(Trips.total(S)) + " miles in a straight line. Allow more by road." : "");
-    $("#stops").innerHTML = S.map((p, i) => '<li><span class="no">' + (i + 1) + '</span><span class="ph">' + thumb(p) + "</span><span class=\"tx\"><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small>" + (p.g && p.g[3] === 0 ? '<small class="priv">Private. Leave it be</small>' : "") + '</span><span class="mv"><button type="button" data-up="' + i + '" aria-label="Move ' + esc(p.n) + ' earlier"' + (i ? "" : " disabled") + ">" + I.up + '</button><button type="button" data-dn="' + i + '" aria-label="Move ' + esc(p.n) + ' later"' + (i < n - 1 ? "" : " disabled") + ">" + I.down + '</button><button type="button" data-out="' + i + '" aria-label="Take out ' + esc(p.n) + '">' + I.out + "</button></span></li>").join("");
+    $("#stops").innerHTML = S.map((p, i) => '<li>' + (n > 1 ? '<span class="grip" title="Drag to move">' + I.grip + "</span>" : "<span></span>") + '<span class="no">' + (i + 1) + '</span><span class="ph">' + thumb(p) + "</span><span class=\"tx\"><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small>" + (p.g && p.g[3] === 0 ? '<small class="priv">Private. Leave it be</small>' : "") + '</span><span class="mv"><button type="button" data-up="' + i + '" aria-label="Move ' + esc(p.n) + ' earlier"' + (i ? "" : " disabled") + ">" + I.up + '</button><button type="button" data-dn="' + i + '" aria-label="Move ' + esc(p.n) + ' later"' + (i < n - 1 ? "" : " disabled") + ">" + I.down + '</button><button type="button" data-out="' + i + '" aria-label="Take out ' + esc(p.n) + '">' + I.out + "</button></span></li>").join("");
     $("#barsum").textContent = !n ? "No stops yet" : n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 " + Trips.round(Trips.total(S)) + " miles" : ""); $("#sort").hidden = n < 4; $("#see").disabled = !n; $("#clear").hidden = !n && !D.n && !D.d && !D.w;
   }
   function card(p, far) {
@@ -66,6 +66,25 @@
     if (b.dataset.up) { const i = +b.dataset.up; s.splice(i - 1, 0, s.splice(i, 1)[0]); } else if (b.dataset.dn) { const i = +b.dataset.dn; s.splice(i + 1, 0, s.splice(i, 1)[0]); } else if (b.dataset.out) s.splice(+b.dataset.out, 1); else return;
     store(); draw();
   });
+  /* dragging a stop by its grip. The arrows do the same job for anybody who would sooner tap. */
+  (function dragging() {
+    const list = $("#stops"); let g = null;
+    list.addEventListener("pointerdown", (e) => {
+      const grip = e.target.closest(".grip"); if (!grip || g) return; const li = grip.closest("li"), items = [...list.children], i = items.indexOf(li), rects = items.map((x) => x.getBoundingClientRect());
+      g = { id: e.pointerId, li, i, to: i, y: e.clientY, s: scrollY, items, rects, step: rects[i].height + 8 };
+      try { grip.setPointerCapture(e.pointerId); } catch (x) {} li.classList.add("drag"); list.classList.add("dragging"); e.preventDefault();
+    });
+    list.addEventListener("pointermove", (e) => {
+      if (!g || e.pointerId !== g.id) return;
+      if (e.clientY < 90) scrollBy(0, -10); else if (e.clientY > innerHeight - 150) scrollBy(0, 10);
+      const dy = e.clientY - g.y + scrollY - g.s, r = g.rects[g.i], c = r.top + r.height / 2 + dy; let to = g.i;
+      g.rects.forEach((q, j) => { const m = q.top + q.height / 2; if (j < g.i && c < m) to = Math.min(to, j); if (j > g.i && c > m) to = Math.max(to, j); });
+      g.to = to; g.li.style.transform = "translateY(" + dy + "px)";
+      g.items.forEach((x, j) => { if (j !== g.i) x.style.transform = j >= to && j < g.i ? "translateY(" + g.step + "px)" : j <= to && j > g.i ? "translateY(-" + g.step + "px)" : ""; });
+    });
+    const end = (e) => { if (!g || e.pointerId !== g.id) return; const a = g.i, b = g.to; g = null; list.classList.remove("dragging"); if (a !== b) { D.s.splice(b, 0, D.s.splice(a, 1)[0]); store(); } draw(); };
+    list.addEventListener("pointerup", end); list.addEventListener("pointercancel", end);
+  })();
   $("#sort").addEventListener("click", () => { D.s = Trips.shortest(stops()).map((p) => p.id); store(); draw(); });
   $("#see").addEventListener("click", () => { if (!D.s.length) return; const t = Trips.save(D); D.k = t.k; Trips.setDraft(D); location.href = Trips.link(t); });
   $("#clear").addEventListener("click", () => { keepLoose(); D = { k: "", n: "", d: "", w: "", s: [] }; Trips.setDraft(D); $("#pn").value = $("#pd").value = $("#pw").value = ""; draw(); });
