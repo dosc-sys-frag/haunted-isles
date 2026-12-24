@@ -53,7 +53,7 @@ def write():
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul></div>
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
-        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag']), head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article')) + f'''<body class="st {'tap' if tap else 'scroll'}">
+        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag']), head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article')) + f'''<body class="st {'tap' if tap else 'scroll'}" data-page="stories">
 {f'<img class="still" src="img/{s["still"]}.jpg" alt="">' if s.get('still') else ''}<canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
 <main>
@@ -66,6 +66,7 @@ def write():
 <script src="js/scenes.js"></script>
 <script src="js/story.js"></script>
 <script src="js/featured.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>
 ''')
