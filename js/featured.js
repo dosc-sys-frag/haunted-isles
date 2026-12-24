@@ -6,7 +6,7 @@ window.HI_FEATURED = { id: "oxney", edition: "Christmas Edition", when: "Start w
 
 /* The row at the top of Places while the featured ghost is up: [place, when, a line about it, another picture if the usual one is wrong for the season]. The lines are the calendar's. */
 window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
-  ["oxney", "Christmas 1958", "A ghostly figure got on the bus to Deal and went up to the top deck. Nobody saw her come down."],
+  ["oxney", "Christmas 1958", "A ghostly figure got on the bus to Deal, went up to the top deck and never came back down."],
   ["hever", "Christmas Eve", "Anne Boleyn crosses the bridge over the Eden, going home."],
   ["cobdens", "Every Christmas", "Every Christmas all the lights went out at once at Cobden's Hotel, and the cook said that it was only the Christmas ghost."],
   ["wemyss", "Christmas Day", "Two girls were sitting by the fire at Wemyss Castle on Christmas afternoon when a lady in green came out from behind the curtain with a lamp."],
