@@ -85,6 +85,7 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .find.wide{grid-column:1/-1}
 .find h3{font-size:1.45rem;margin-bottom:6px}
 .find p{margin:0 0 10px;font-size:.98rem}
+.find .ex{margin:10px 0 14px}.find .ex img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;cursor:zoom-in}.find.wide .ex{max-width:620px}.find .ex figcaption{font-size:.82rem;color:var(--ash);margin-top:6px}
 .find .src{font-size:.82rem;color:var(--ash);margin:8px 0 0}
 .bars{display:grid;gap:7px;margin:12px 0 4px}
 #wdec .bar{grid-template-columns:4.2em 1fr auto}
