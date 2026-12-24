@@ -1,0 +1,54 @@
+{
+ "type": "place",
+ "checked": "2026-12-24",
+ "id": "farthingloe",
+ "n": "Farthingloe",
+ "pl": "near Dover, Kent",
+ "nat": "England",
+ "era": "the time of King Arthur",
+ "lat": 51.1141,
+ "lon": 1.269,
+ "tag": "She found her husband's head on the battlefield, and afterwards he came to her",
+ "text": [
+  "Sir Gawain was on his way home from France when he met the Lady of Farthingloe, who lived in the valley behind the cliffs. She was very beautiful, and he said that he'd come back and marry her. He'd said the same to other women. She believed him, and it was seven years before he came.",
+  "She had been ill by then, and her face was badly scarred. He told her that he loved her still, and they were married and lived quietly in the valley until the King's war took him away. There was a battle on Barham Downs. She went out afterwards to look for him among the dead, and all she found was his head. She carried it back to the priests in Dover.",
+  "Then he came to her, dead as he was, to warn her that Mordred meant to turn on the King. She went all the way to Camelot to tell them. When they saw her face they wouldn't believe that she was Gawain's wife, and they didn't let her in.",
+  "In 1485 William Caxton wrote that you could still see Gawain's skull in Dover Castle."
+ ],
+ "visit": "The valley runs beside the Folkestone Road on the west side of Dover, and you can look down it from the road. The farms are private.",
+ "grade": {
+  "last": "After the battle on Barham Downs",
+  "by": "His widow",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "The Dover Historian: Farthingloe",
+   "https://doverhistorian.com/2014/11/29/farthingloe-the-historic-valley-of-legends-and-outstanding-natural-beauty/"
+  ],
+  [
+   "Caxton's preface to Le Morte d'Arthur",
+   "https://www.gutenberg.org/ebooks/1251"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The Lady, the seven years, the scars, the battle, the head, the warning and Camelot",
+   "src": "https://doverhistorian.com/2014/11/29/farthingloe-the-historic-valley-of-legends-and-outstanding-natural-beauty/"
+  },
+  {
+   "says": "Caxton, 1485: \"in the castle of Dover ye may see Gawaine's skull\"",
+   "src": "https://www.gutenberg.org/ebooks/1251"
+  }
+ ],
+ "k": "haunt",
+ "credit": {
+  "a": "Howard Pyle, 1903",
+  "l": "Out of copyright",
+  "u": "https://www.gutenberg.org/ebooks/60184",
+  "by": "Howard Pyle, 1903",
+  "lic": "Out of copyright",
+  "url": "https://www.gutenberg.org/ebooks/60184"
+ }
+}

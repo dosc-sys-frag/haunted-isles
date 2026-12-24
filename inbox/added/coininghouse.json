@@ -1,0 +1,57 @@
+{
+ "type": "place",
+ "checked": "2026-12-24",
+ "id": "coininghouse",
+ "n": "The Coining House",
+ "pl": "Round Down Cliff, near Dover, Kent",
+ "nat": "England",
+ "era": "1669 on",
+ "lat": 51.1056,
+ "lon": 1.27,
+ "tag": "There's a voice inside the cliff, and it's calling for Susanne",
+ "text": [
+  "There were two square rooms cut into the chalk in the middle of Round Down Cliff, one behind the other, and people called them the Coining House. The cliff was more than four hundred feet high, and it was very hard to get to them. Hardly anybody tried, because there was a voice in there that called out a woman's name.",
+  "In 1669 Richard Carter came to Dover to catch the men who were smuggling wool to France. He fell in love with a girl from Hougham called Susanne. He was on his way to meet her one day, along the top of the cliff in the mist, when he tripped over an iron bar with a rope tied to it. The mist cleared, and he saw that the rope only went down thirty feet or so, and that there was a path where it stopped.",
+  "He went down to look, and he found the two rooms full of sacks of wool. It's his ghost that's in there. The name that he calls is Susanne."
+ ],
+ "visit": "The path along the top of the cliffs from Dover to Folkestone goes over Round Down. Keep well back from the edge, which falls away, and don't try to find the rooms.",
+ "grade": {
+  "last": "Before the 1790s",
+  "by": "People who went near the cave",
+  "temper": 1,
+  "nerve": 5
+ },
+ "src": [
+  [
+   "The Dover Historian: Farthingloe",
+   "https://doverhistorian.com/2014/11/29/farthingloe-the-historic-valley-of-legends-and-outstanding-natural-beauty/"
+  ],
+  [
+   "Edward Hasted, History of Kent: Hougham",
+   "https://www.british-history.ac.uk/survey-kent/vol9/pp451-462"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The voice, Richard Carter, Susanne, the rope and the wool, 1669",
+   "src": "https://doverhistorian.com/2014/11/29/farthingloe-the-historic-valley-of-legends-and-outstanding-natural-beauty/"
+  },
+  {
+   "says": "Two large square rooms cut out of the chalk, one within the other; the cliff upwards of four hundred feet high",
+   "src": "https://www.british-history.ac.uk/survey-kent/vol9/pp451-462"
+  },
+  {
+   "says": "The cliff path from Dover to Folkestone",
+   "src": "https://kentdowns.org.uk/activities/dover-to-folkestone-north-downs-way-rail-trail/"
+  }
+ ],
+ "k": "haunt",
+ "credit": {
+  "a": "An engraving of 1843, Dover Museum",
+  "l": "Out of copyright",
+  "u": "https://doverhistorian.com/2014/01/31/south-eastern-railway-company-the-blowing-up-of-round-down-hill/",
+  "by": "An engraving of 1843, Dover Museum",
+  "lic": "Out of copyright",
+  "url": "https://doverhistorian.com/2014/01/31/south-eastern-railway-company-the-blowing-up-of-round-down-hill/"
+ }
+}
