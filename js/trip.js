@@ -1,0 +1,97 @@
+/* The Haunted Isles: one road trip, read from its own link. Nothing is fetched about the person: the stops, the name and the date are all in the address. */
+(async function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s), box = $("#trip");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const T = Trips.parse(location.hash);
+  if (!T.s.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">There is no trip at this address.</p><p><a class="btn" href="plan.html">Plan one</a></p></div>'; return; }
+  let G, N = {};
+  try { G = await Get("data/guide.json"); } catch (e) { return; }
+  try { N = await Get("data/nights.json"); } catch (e) { /* the calendar notes are extra */ }
+  const by = Object.fromEntries(G.places.map((p) => [p.id, p])), S = T.s.map((x) => by[x]).filter(Boolean), gone = T.s.length - S.length;
+  if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html">Plan another</a></p></div>'; return; }
+
+  const name = T.n || "A haunted road trip", lead = S.find((p) => p.im), mi = Trips.total(S), last = S[S.length - 1];
+  document.title = name + " | The Haunted Isles";
+  const mine = Trips.list().find((t) => Trips.link(t) === Trips.link(T));
+  const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
+
+  /* the whole trip, read from its grades */
+  const graded = S.filter((p) => p.g && p.g[0]);
+  const worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], nerve = graded.slice().sort((a, b) => b.g[3] - a.g[3])[0];
+  const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null;
+
+  let h = '<header class="tp-cover"' + (lead ? ' style="background-image:url(img/' + lead.im.f + '.webp)"' : "") + '><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
+    (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
+    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.round(mi) + " miles in a straight line</li>" : "") + "</ul></div></header>";
+  h += '<div class="wrap tp-body">';
+  if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One stop on this trip is no longer on the map and has been left out." : gone + " stops on this trip are no longer on the map and have been left out.") + "</p>";
+  h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
+
+  if (worst || nerve || sun) {
+    h += '<section class="tp-night"><h2>The night ahead</h2><div class="tp-tiles">';
+    if (worst) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<b>" + Grades.TEMPER[worst.g[2]] + "</b><small>The worst-tempered on the way, at " + esc(worst.n) + "</small></div>";
+    if (nerve && nerve.g[3]) h += '<div class="gr-tile gr-n' + nerve.g[3] + '">' + Grades.candles(nerve.g[3]) + "<b>" + esc(Grades.NERVE[nerve.g[3]]) + "</b><small>The most nerve is needed at " + esc(nerve.n) + "</small></div>";
+    h += "</div>";
+    if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
+    h += "</section>";
+  }
+
+  h += '<h2 class="tp-h">The stops</h2><ol class="tp-stops">';
+  S.forEach((p, i) => {
+    const nights = when ? (N[p.id] || []).filter((n) => n[0] === when.getUTCMonth() + 1 && (n[1] === when.getUTCDate() || n[2] === "All month")) : [];
+    h += '<li class="tp-stop"><div class="tp-no">' + (i + 1) + "</div>" + (p.im ? '<a class="tp-pic" href="index.html#p-' + p.id + '"><img loading="lazy" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "") +
+      '<div class="tp-text"><h3>' + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + '</p><p class="tag">' + esc(p.tag) + "</p>" +
+      (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
+      (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
+      nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
+      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="index.html#p-' + p.id + '">Read the story</a></p></div></li>';
+    if (S[i + 1]) h += '<li class="tp-gap" aria-hidden="true">' + Trips.round(Trips.miles(p, S[i + 1])) + " miles</li>";
+  });
+  h += "</ol>";
+
+  const legs = Trips.legs(S);
+  h += '<div class="tp-acts">' + legs.map((l) => '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") +
+    '<button type="button" class="btn" id="tshare">Send it to a friend</button><button type="button" class="btn" id="tprint">Print</button>' +
+    (mine ? '<a class="btn" href="plan.html#k=' + mine.k + '">Change it</a>' : '<button type="button" class="btn" id="tkeep">Keep this trip</button>') + '</div><p class="count" id="tmsg" role="status"></p>';
+
+  h += '<section class="tp-notes"><h2>On the night</h2><label for="tn">What happened, where and at what time. It is kept on this phone and nowhere else.</label><textarea id="tn" rows="7"></textarea><div class="tp-rule" aria-hidden="true"></div></section>';
+  const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
+  if (creds.length) h += '<p class="cred tp-cred">Photos. ' + creds.join(". ") + ".</p>";
+  h += '<p class="onward"><a href="plan.html">Plan a trip of your own</a><a href="index.html">Open the map</a></p></div>';
+  box.innerHTML = h;
+
+  const say = (m) => { $("#tmsg").textContent = m; };
+  const url = location.href;
+  $("#tshare").addEventListener("click", async () => {
+    try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url }); return; } await navigator.clipboard.writeText(url); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
+  });
+  $("#tprint").addEventListener("click", () => print());
+  if ($("#tkeep")) $("#tkeep").addEventListener("click", () => { const t = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); $("#tkeep").outerHTML = '<a class="btn" href="plan.html#k=' + t.k + '">Change it</a>'; say("Kept on this phone. You'll find it under Road trips."); });
+
+  /* notes for the night, kept under this trip's own stops and date */
+  const nk = "hi-note-" + T.s.join(".") + (T.d ? "-" + T.d : ""), ta = $("#tn");
+  try { ta.value = localStorage.getItem(nk) || ""; } catch (e) {}
+  ta.addEventListener("input", () => { try { if (ta.value) localStorage.setItem(nk, ta.value); else localStorage.removeItem(nk); } catch (e) {} });
+
+  /* the route, on the same dark map as the rest of the site */
+  if (!window.maplibregl) return;
+  let style; try { style = await Get("https://tiles.openfreemap.org/styles/dark"); } catch (e) { return; }
+  for (const l of style.layers) {
+    const p = (l.paint = l.paint || {}), id = l.id;
+    if (l.type === "background") p["background-color"] = "#101917";
+    else if (l.type === "fill") { if (/water/.test(id)) p["fill-color"] = "#04080b"; else if (/wood|park|landcover/.test(id)) { p["fill-color"] = "#141c18"; p["fill-opacity"] = 0.7; } else if (/building/.test(id)) p["fill-color"] = "#1a201d"; else if (/residential/.test(id)) p["fill-color"] = "#151b18"; }
+    else if (l.type === "line") { if (/waterway/.test(id)) p["line-color"] = "#04080b"; else if (/motorway/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#3b4741"; else if (/highway|road/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#28312d"; else if (/railway/.test(id)) p["line-color"] = "#1d2421"; else if (/boundary/.test(id)) (l.layout = l.layout || {}).visibility = "none"; }
+    else if (l.type === "symbol") { p["text-color"] = /city|country|state/.test(id) ? "#b8b3a2" : "#7f7c70"; p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2; if (/country|state|continent/.test(id)) (l.layout = l.layout || {}).visibility = "none"; }
+  }
+  const map = new maplibregl.Map({ container: "tmap", style, center: [S[0].lon, S[0].lat], zoom: 8, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0 });
+  const fit = () => { if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: 10 }); return; } const b = new maplibregl.LngLatBounds(); S.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: 44, maxZoom: 12, duration: 0 }); };
+  fit(); addEventListener("resize", () => { map.resize(); fit(); });
+  map.on("load", () => {
+    map.addSource("trip", { type: "geojson", data: { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "LineString", coordinates: S.map((p) => [p.lon, p.lat]) }, properties: {} }].concat(S.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i: String(i + 1) } }))) } });
+    map.addLayer({ id: "trip-glow", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff3f74", "line-width": 12, "line-opacity": 0.22, "line-blur": 8 } });
+    map.addLayer({ id: "trip-line", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff3f74", "line-width": 2.5 } });
+    map.addLayer({ id: "trip-dot", type: "circle", source: "trip", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 11, "circle-color": "#a02648", "circle-stroke-color": "#ffd3df", "circle-stroke-width": 1.2 } });
+    map.addLayer({ id: "trip-no", type: "symbol", source: "trip", filter: ["==", ["geometry-type"], "Point"], layout: { "text-field": ["get", "i"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#fff6e2" } });
+  });
+})();

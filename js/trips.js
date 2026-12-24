@@ -1,0 +1,97 @@
+/* The Haunted Isles: favourites and road trips. Everything is kept on the phone or computer it was made on, and a whole trip travels in its own link, so nothing here needs a sign-in. */
+window.Trips = (function () {
+  "use strict";
+  const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const now = () => Date.now();
+
+  /* favourites: { id: [when, 1 or 0] }. One taken off is kept as 0, so that it stays off when devices are joined up later. */
+  const favs = () => read("hi-favs", {});
+  const isFav = (id) => { const f = favs()[id]; return !!(f && f[1]); };
+  const setFav = (id, on) => { const f = favs(); f[id] = [now(), on ? 1 : 0]; write("hi-favs", f); return on; };
+  const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1]).sort((a, b) => f[b][0] - f[a][0]); };
+
+  /* trips: [{ k, n, d, w, s: [ids], t, gone }] */
+  const all = () => { const v = read("hi-trips", []); return Array.isArray(v) ? v : []; };
+  const list = () => all().filter((t) => !t.gone).sort((a, b) => b.t - a.t);
+  const get = (k) => list().find((t) => t.k === k) || null;
+  const key = () => now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function save(t) {
+    const a = all(), x = { k: t.k || key(), n: String(t.n || "").slice(0, 60), d: /^\d{4}-\d\d-\d\d$/.test(t.d || "") ? t.d : "", w: String(t.w || "").slice(0, 60), s: (t.s || []).slice(0, 24), t: now() };
+    const i = a.findIndex((y) => y.k === x.k); if (i < 0) a.push(x); else a[i] = x; write("hi-trips", a); return x;
+  }
+  const remove = (k) => { const a = all(), x = a.find((y) => y.k === k); if (x) { x.gone = 1; x.t = now(); x.s = []; write("hi-trips", a); } };
+
+  /* the trip being put together, so that a place can be added from the map and found again on the planner */
+  const draft = () => { const d = read("hi-draft", {}); return { k: d.k || "", n: d.n || "", d: d.d || "", w: d.w || "", s: Array.isArray(d.s) ? d.s : [] }; };
+  const setDraft = (d) => write("hi-draft", d);
+  const addStop = (id) => { const d = draft(); if (d.s.includes(id)) return "there"; if (d.s.length >= 24) return "full"; d.s.push(id); setDraft(d); return "added"; };
+
+  /* a trip as a link, and back again. Stops that are no longer on the map are left out by whoever opens it. */
+  function link(t) {
+    const q = ["s=" + (t.s || []).join(".")]; if (t.n) q.push("n=" + encodeURIComponent(t.n)); if (t.d) q.push("d=" + t.d); if (t.w) q.push("w=" + encodeURIComponent(t.w));
+    return "trip.html#" + q.join("&");
+  }
+  function parse(hash) {
+    const o = {}; String(hash || "").replace(/^#/, "").split("&").forEach((p) => { const i = p.indexOf("="); if (i > 0) { try { o[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, " ")); } catch (e) { /* a broken part is left out */ } } });
+    return { n: (o.n || "").slice(0, 60), d: /^\d{4}-\d\d-\d\d$/.test(o.d || "") ? o.d : "", w: (o.w || "").slice(0, 60), s: (o.s || "").split(".").filter((x) => /^[a-z0-9]{1,24}$/.test(x)).slice(0, 24) };
+  }
+
+  /* distance in miles as the crow flies */
+  function miles(a, b) {
+    const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lon - a.lon) * r, h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return 7917.5 * Math.asin(Math.sqrt(h));
+  }
+  const total = (st) => st.slice(1).reduce((m, p, i) => m + miles(st[i], p), 0);
+  const round = (m) => (m < 20 ? Math.max(1, Math.round(m)) : 5 * Math.round(m / 5));
+  /* the shortest way round, keeping the first stop first: nearest next, then untangle any crossings */
+  function shortest(st) {
+    if (st.length < 4) return st.slice();
+    const left = st.slice(1), out = [st[0]];
+    while (left.length) { const last = out[out.length - 1]; let b = 0; left.forEach((p, i) => { if (miles(last, p) < miles(last, left[b])) b = i; }); out.push(left.splice(b, 1)[0]); }
+    for (let again = true, n = 0; again && n < 40; n++) {
+      again = false;
+      for (let i = 1; i < out.length - 1; i++) for (let j = i + 1; j < out.length; j++) {
+        const a = out[i - 1], b = out[i], c = out[j], d = out[j + 1];
+        if (miles(a, c) + (d ? miles(b, d) : 0) + 0.01 < miles(a, b) + (d ? miles(c, d) : 0)) { out.splice(i, j - i + 1, ...out.slice(i, j + 1).reverse()); again = true; }
+      }
+    }
+    return out;
+  }
+  /* Google's map takes three stops between the start and the end when it is opened on a phone, so a long trip is given in legs of five */
+  function legs(st) {
+    const out = []; if (st.length < 2) return out;
+    for (let i = 0; i < st.length - 1; i += 4) {
+      const leg = st.slice(i, i + 5), pt = leg.map((p) => p.lat + "," + p.lon);
+      out.push({ from: i + 1, to: i + leg.length, url: "https://www.google.com/maps/dir/?api=1&origin=" + pt[0] + "&destination=" + pt[pt.length - 1] + (pt.length > 2 ? "&waypoints=" + pt.slice(1, -1).join("%7C") : "") });
+    }
+    return out;
+  }
+
+  /* sunset, to the minute, for a date and a place. Null where the sun does not set that day. */
+  function sunset(date, lat, lon) {
+    const r = Math.PI / 180, d = new Date(date + "T12:00:00Z"), n = Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5);
+    const g = (2 * Math.PI / 365) * (n - 1 + 0.5);
+    const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const c = (Math.cos(90.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec)); if (c < -1 || c > 1) return null;
+    const mins = 720 - 4 * (lon - Math.acos(c) / r) - eq;
+    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) + Math.round(mins) * 6e4);
+  }
+  /* the moon that evening: how far through its month it is (0 new, .5 full), and what that is called */
+  function moon(date) {
+    const days = (new Date(date + "T21:00:00Z") - Date.UTC(2000, 0, 6, 18, 14)) / 864e5, p = ((days / 29.530588853) % 1 + 1) % 1;
+    const names = [[0.03, "New moon"], [0.22, "Waxing crescent"], [0.28, "First quarter"], [0.47, "Waxing gibbous"], [0.53, "Full moon"], [0.72, "Waning gibbous"], [0.78, "Last quarter"], [0.97, "Waning crescent"], [1.01, "New moon"]];
+    return { p, name: names.find((x) => p < x[0])[1], lit: Math.round((1 - Math.cos(2 * Math.PI * p)) * 50) };
+  }
+  function moonSvg(p) {
+    const k = Math.cos(2 * Math.PI * p), rx = Math.abs(k) * 40, wax = p < 0.5;
+    const lit = "M50 10A40 40 0 0 " + (wax ? 1 : 0) + " 50 90A" + rx.toFixed(1) + " 40 0 0 " + ((k > 0) === wax ? 0 : 1) + " 50 10Z";
+    return '<svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#161c1a" stroke="#2b3733" stroke-width="1.5"/><path d="' + lit + '" fill="#e9e2d0"/></svg>';
+  }
+  const longDate = (d) => { try { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return d; } };
+  const clock = (t) => { try { return t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "").toLowerCase(); } catch (e) { return ""; } };
+
+  const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.600 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800c0 5.900-8 10.800-8 10.800z"/></svg>';
+  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, addStop, link, parse, miles, total, round, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+})();
