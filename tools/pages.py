@@ -36,7 +36,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
 def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
-see='''<p class="dy-q"><a class="dbtn" href="diary.html#write">Write in your ghost diary</a></p>
+see='''<p class="dy-q"><a class="dbtn" href="diary.html#write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>Write in your ghost diary</a></p>
 <div class="sect"><h3>Tell the ferryman</h3>
 <p class="lede">If you've seen something, I'd love to hear about it. Tell me where you were, when it was and what happened, and send a picture if you took one.</p>
 <p class="fm-go"><button type="button" class="btn go fm">Write to the ferryman</button></p>
