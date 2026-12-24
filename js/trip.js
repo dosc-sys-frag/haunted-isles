@@ -23,7 +23,7 @@
 
   let h = '<header class="tp-cover' + (etched ? " et" : "") + '"' + (lead ? ' style="background-image:url(img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + ')"' : "") + '><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
-    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(mi) + " in a straight line</li>" : "") + '</ul><p class="tp-jump"><button type="button" class="dbtn" id="todiary">' + Diary.ICON + 'Your diary</button></p></div></header>';
+    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(mi) + " in a straight line</li>" : "") + '</ul><p class="tp-jump"><button type="button" class="dbtn sm" id="todiary">' + Diary.ICON + 'Your diary</button></p></div></header>';
   h += '<div class="wrap tp-body">';
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
