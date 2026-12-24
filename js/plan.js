@@ -26,12 +26,11 @@
   const stops = () => D.s.map((x) => by[x]);
   const store = () => { D = Trips.setDraft(D); at(); };
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>');
-  const dateText = (d) => (d ? Trips.longDate(d) : "No date yet");
 
   function drawMine() {
     const on = D.s.length > 0, L = Trips.list().filter((t) => !on || t.k !== D.k), few = !all && L.length > (on ? 2 : 4); $("#mineh").textContent = on ? "Your other trips" : "Your trips";
     $("#mine").hidden = !L.length; $("#allmine").hidden = !few; $("#allmine").textContent = "All your trips (" + L.length + ")";
-    $("#minelist").innerHTML = (few ? L.slice(0, on ? 2 : 4) : L).map((t) => { const n = t.s.filter((x) => by[x]).length; return '<li><a href="' + esc(Trips.link(t)) + '"><b>' + esc(Trips.title(t, t.s.map((x) => by[x]).filter(Boolean))) + "</b><small>" + esc(dateText(t.d)) + " &middot; " + n + (n === 1 ? " stop" : " stops") + '</small></a><span><a href="' + esc(Trips.link(t)) + '&amp;at=diary" class="dbtn sm">' + Diary.ICON + 'Ghost diary</a><button type="button" data-ch="' + t.k + '">Change</button><button type="button" data-rm="' + t.k + '">Delete</button></span></li>'; }).join("");
+    $("#minelist").innerHTML = (few ? L.slice(0, on ? 2 : 4) : L).map((t) => "<li>" + Trips.card(t, (x) => by[x]) + '<span class="ch"><button type="button" data-ch="' + t.k + '">Change it</button><button type="button" data-rm="' + t.k + '">Delete it</button></span></li>').join("");
   }
   function drawStops() {
     const S = stops(), n = S.length;

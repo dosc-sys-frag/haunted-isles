@@ -50,6 +50,17 @@ window.Trips = (function () {
     l.body.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; if (!b.dataset.t) return fresh(); const t = get(b.dataset.t), was = t.s.slice(), add = ids.filter((x) => !was.includes(x)).slice(0, MAX - was.length); const d = setDraft({ k: t.k, n: t.n, d: t.d, w: t.w, s: was.concat(add) }); done(get(d.k), add, was); };
   }
 
+  /* a trip as a card: a picture from it with the way round drawn over it, its name, when it is and how long. The whole of it opens the trip. */
+  function route(S) {
+    if (S.length < 2) return ""; const k = Math.cos((S[0].lat * Math.PI) / 180), X = S.map((p) => p.lon * k), Y = S.map((p) => -p.lat), x0 = Math.min(...X), y0 = Math.min(...Y), z = Math.max(Math.max(...X) - x0, (Math.max(...Y) - y0) * 1.7) || 1, w = (Math.max(...X) - x0) / z, h = (Math.max(...Y) - y0) / z;
+    const pt = S.map((p, i) => [150 + ((X[i] - x0) / z - w / 2) * 230, 70 + ((Y[i] - y0) / z - h / 2) * 170]), d = "M" + pt.map((q) => q.map((n) => n.toFixed(1)).join(" ")).join("L");
+    return '<svg viewBox="0 0 300 140" aria-hidden="true"><path class="gl" d="' + d + '"/><path d="' + d + '"/>' + pt.map((q) => '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.500"/>').join("") + "</svg>";
+  }
+  function card(t, by) {
+    const S = t.s.map(by).filter(Boolean), a = S.find((p) => p.im) || S.find((p) => p.et), n = S.length;
+    return '<a class="fh-trip" href="' + esc(link(t)) + '"><span class="ph">' + (a ? '<img loading="lazy" src="img/' + (a.im ? a.im.f + ".webp" : a.et.f + ".jpg") + '" alt="">' : "") + route(S) + "</span><b>" + esc(title(t, S)) + "</b><small>" + [t.d ? longDate(t.d) : "", stops(n), n > 1 ? say(total(S)) : ""].filter(Boolean).map(esc).join(" &middot; ") + '</small><span class="see">Open the trip</span></a>';
+  }
+
   /* a trip as a link, and back again. Stops that are no longer on the map are left out by whoever opens it. */
   function link(t) {
     const q = ["s=" + (t.s || []).join(".")]; if (t.n) q.push("n=" + encodeURIComponent(t.n)); if (t.d) q.push("d=" + t.d); if (t.w) q.push("w=" + encodeURIComponent(t.w));
@@ -134,5 +145,5 @@ window.Trips = (function () {
   /* a heart in the page itself, on a told story */
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-heart]").forEach((b) => { const id = b.dataset.heart, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
-  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

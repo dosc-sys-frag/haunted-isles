@@ -182,3 +182,7 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 .di summary .di-e{width:44px;height:44px;margin:0;transform:none;border-radius:8px;filter:none}.di summary .di-e[hidden]{display:none}.di-o{padding:0 14px 8px}
 .tp-diary ol{gap:8px}
 @media print{.di summary::after,.di-n small,.di summary .di-e,.tp-ord,.tp-hh .tp-quiet{display:none!important}.di summary .no,.di-n b{color:#111}}
+
+/* the trips on the planner: the card is the trip, and what can be done to it sits quietly under it */
+.pl-mine{gap:18px}.pl-mine li{display:block;padding:0;border:0;background:none;border-radius:0}.pl-mine .fh-trip b{font-size:1.5rem}.pl-mine .ch{display:flex;gap:20px;padding:0 4px}.pl-mine .ch button{min-height:40px;color:var(--ash);font-size:.88rem}
+@media(min-width:760px){.pl-mine{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}

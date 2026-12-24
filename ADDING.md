@@ -98,7 +98,7 @@ The checker still points at short closers, clipped drafts and stock phrases. Tre
 
 ## The gradings
 
-**Last seen.** The latest date a source gives. Otherwise "No single date", "Only in the story" or "Never". "Still reported" needs a claim that says so.
+**Last seen.** "No single date" and "Only in the story" are notes for the file and are not shown: the row is left off the page (James, 24 December). The latest date a source gives. Otherwise "No single date", "Only in the story" or "Never". "Still reported" needs a claim that says so.
 
 **Seen by.** Who, in a few words, and whether they were alone.
 

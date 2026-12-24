@@ -33,11 +33,13 @@ window.Grades = (function () {
   }
   /* on a place's page: one slim line under the opening, and who saw it further down */
   function strip(g, esc) { return !g || !g[0] ? "" : '<div class="gr-strip">' + (g[2] ? face(g[2]) + "<b>" + TEMPER[g[2]] + "</b>" : "") + candles(g[3]) + "<b>" + esc(NERVE[g[3]]) + "</b></div>"; }
-  function facts(g, esc) { return !g || !g[0] ? "" : '<dl class="gr-dl"><div><dt>Last seen</dt><dd>' + esc(g[0]) + "</dd></div><div><dt>Seen by</dt><dd>" + esc(g[1]) + "</dd></div></dl>"; }
+  /* "Last seen" is only shown when there is a when to show. The files also say "No single date" and "Only in the story", which are notes for whoever writes them and mean nothing to a reader (James, 24 December) */
+  const when = (g) => { const at = /^(No single date|Only in the story)$/.test(g[0]) ? "" : g[0], by = !at && g[1] === "Nobody living" ? "" : g[1]; return [["Last seen", at], ["Seen by", by]].filter((x) => x[1]); };
+  function facts(g, esc) { const L = g && g[0] ? when(g) : []; return L.length ? '<dl class="gr-dl">' + L.map((x) => "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>").join("") + "</dl>" : ""; }
   function panel(g, esc) {
     if (!g || !g[0]) return "";
     const tiles = (g[2] ? '<div class="gr-tile gr-h' + g[2] + '">' + face(g[2]) + "<b>" + TEMPER[g[2]] + "</b></div>" : "") + '<div class="gr-tile gr-n' + g[3] + '">' + candles(g[3]) + "<b>" + esc(NERVE[g[3]]) + "</b></div>";
-    return '<div class="gr">' + '<div class="gr-tiles">' + tiles + '</div><dl class="gr-dl"><div><dt>Last seen</dt><dd>' + esc(g[0]) + "</dd></div><div><dt>Seen by</dt><dd>" + esc(g[1]) + "</dd></div></dl></div>";
+    return '<div class="gr">' + '<div class="gr-tiles">' + tiles + '</div>' + facts(g, esc) + "</div>";
   }
-  return { strip, facts, panel, face, candles, TEMPER, NERVE };
+  return { strip, facts, when, panel, face, candles, TEMPER, NERVE };
 })();
