@@ -39,12 +39,19 @@
    "u": "https://commons.wikimedia.org/wiki/File:Raynham_Hall.jpg"
   }
  },
- "ex": null,
- "hear": {
+ "ex": {
+  "f": "raynham_inside",
+  "w": 757,
+  "h": 960,
   "by": "The photograph ran in Country Life",
-  "cap": "The photograph is at Country Life",
+  "cap": "The entrance hall at Raynham, in a book of 1909",
+  "c": {
+   "a": "Charles Latham",
+   "l": "Out of copyright",
+   "u": "https://commons.wikimedia.org/wiki/File:In_English_Homes_Vol_3_Rainham_Hall_Norfolk_the_entrance_hall_31295005735708_0139.jpg"
+  },
   "to": [
-   "See the photograph",
+   "See the ghost photograph at Country Life",
    "https://www.countrylife.co.uk/nature/the-day-a-country-life-photographer-captured-an-image-of-a-ghost-234642"
   ]
  }

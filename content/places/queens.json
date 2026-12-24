@@ -42,12 +42,19 @@
    "u": "https://commons.wikimedia.org/wiki/File:Greenwich_London.jpg"
   }
  },
- "ex": null,
- "hear": {
+ "ex": {
+  "f": "queens_tulip",
+  "w": 640,
+  "h": 960,
   "by": "A figure in what looks like a shroud",
-  "cap": "The photograph is at Royal Museums Greenwich",
+  "cap": "The Tulip Stairs with nobody on them",
+  "c": {
+   "a": "Tilman2007",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:National_Maritime_Museum%2C_The_Queen%27s_House%2C_The_tulip_staircase_Greenwich_1211481_20230819_0019.jpg"
+  },
   "to": [
-   "See the photograph",
+   "See the ghost photograph at Greenwich",
    "https://www.rmg.co.uk/queens-house/attractions/queens-house-ghost"
   ]
  }

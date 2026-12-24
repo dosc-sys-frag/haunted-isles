@@ -56,12 +56,19 @@
    "u": "https://commons.wikimedia.org/wiki/File:The_Burgage_and_Royal_Oak,_Prestbury_-_geograph.org.uk_-_36714.jpg"
   }
  },
- "ex": null,
- "hear": {
+ "ex": {
+  "f": "prestbury_yard",
+  "w": 960,
+  "h": 720,
   "by": "there was somebody standing in the last picture",
-  "cap": "Derek Stafford's last picture, 22 November 1990",
+  "cap": "The churchyard at Prestbury",
+  "c": {
+   "a": "Pauline Eccles",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Early_autumn%2C_St_Mary%27s_churchyard%2C_Prestbury_-_geograph.org.uk_-_1508566.jpg"
+  },
   "to": [
-   "See the photograph",
+   "See Derek Stafford's photograph",
    "https://mysticaltimesblog.com/the-black-abbot-of-prestbury-gloucestershire---spooky-sunday-01-08-2021/"
   ]
  }

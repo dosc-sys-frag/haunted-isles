@@ -39,12 +39,19 @@
    "u": "https://commons.wikimedia.org/wiki/File:St_Michael%27s_Church%2C_Burgh_by_Sands_-_geograph.org.uk_-_351846.jpg"
   }
  },
- "ex": null,
- "hear": {
+ "ex": {
+  "f": "solway_marsh",
+  "w": 960,
+  "h": 720,
   "by": "Behind his daughter's head there was a figure",
-  "cap": "Jim Templeton's photograph of Elizabeth, 23 May 1964",
+  "cap": "Burgh Marsh",
+  "c": {
+   "a": "Oliver Dixon",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Burgh_Marsh_and_the_Solway_Firth_-_geograph.org.uk_-_4805422.jpg"
+  },
   "to": [
-   "See the photograph",
+   "See Jim Templeton's photograph",
    "https://en.wikipedia.org/wiki/Solway_Firth_Spaceman"
   ]
  }

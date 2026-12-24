@@ -40,10 +40,17 @@
    "u": "https://commons.wikimedia.org/wiki/File:Cottingley_Beck_-_geograph.org.uk_-_4321051.jpg"
   }
  },
- "ex": null,
- "hear": {
-  "by": "four little dancers with wings",
-  "cap": "All five of the photographs are on Wikipedia",
+ "ex": {
+  "f": "cottingley_book",
+  "w": 960,
+  "h": 674,
+  "by": "They'd cut the figures out of card",
+  "cap": "The dancers the girls copied, from Princess Mary's Gift Book, 1914",
+  "c": {
+   "a": "Claude Shepperson",
+   "l": "Out of copyright",
+   "u": "https://commons.wikimedia.org/wiki/File:Cottingley_fairies_illustration.jpg"
+  },
   "to": [
    "See the photographs",
    "https://en.wikipedia.org/wiki/Cottingley_Fairies"
