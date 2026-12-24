@@ -2,7 +2,7 @@
 hidden=True keeps them out of the menu and out of search engines."""
 import glob, html, json, re
 FILES = {x['id']: x for x in __import__('json').load(open('content/files.json', encoding='utf8'))}
-ICON = re.search(r'<link rel="icon"[^>]+>', open('index.html', encoding='utf8').read()).group(0)
+import head
 HIDDEN = False
 e = lambda s: html.escape(str(s), quote=True)
 HEAD = '''<!DOCTYPE html>
@@ -13,7 +13,7 @@ HEAD = '''<!DOCTYPE html>
 <title>%s | The Haunted Isles</title>
 <meta name="description" content="%s">
 ''' + ('<meta name="robots" content="noindex">\n' if HIDDEN else '') + '''<meta name="theme-color" content="#04070a">
-''' + ICON.replace('%', '%%') + '''
+%s
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css" rel="stylesheet">
@@ -53,7 +53,7 @@ def write():
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul></div>
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
-        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag'])) + f'''<body class="st {'tap' if tap else 'scroll'}">
+        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag']), head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article')) + f'''<body class="st {'tap' if tap else 'scroll'}">
 <img class="still" src="img/{s.get('still','st_'+s['id'])}.jpg" alt=""><canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
 <main>
@@ -68,7 +68,7 @@ def write():
 </body>
 </html>
 ''')
-    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Stories', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.') + f'''<body class="st page" data-page="stories">
+    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Stories', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.', head.head('stories.html', 'Stories told by the fire', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.')) + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <div class="st-top hub-snd">{SND}</div>
 <main>

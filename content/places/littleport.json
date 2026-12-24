@@ -42,6 +42,15 @@
  "lon": 0.3046,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "littleport",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "David Gruar",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_George%27s_Church,_Littleport_-_geograph.org.uk_-_112543.jpg"
+  }
+ },
  "ex": null
 }

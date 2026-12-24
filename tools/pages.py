@@ -1,11 +1,12 @@
 """Writes the pages that are generated: patterns, about, places, trails, calendar, sightings, gradings. Run by build.py."""
-import re,os
+import re,os,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json,math,html
 _c=json.load(open('data/crops.json')); _N=[(x[0],x[1],d[0]) for x in _c['c'] for d in x[5]]; CROPS=len(_N)
 CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CROPY=[int(d[-4:]) for _,_,d in _N]
 TR=len(json.load(open('data/trails.json'))); NUM='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen'.split()[TR]
-ICON=re.search(r'<link rel="icon"[^>]+>',open('index.html').read()).group(0)
+from head import head as HEAD_, sitemap
 def page(name,key,title,desc,body,scripts=('js/read.js',)):
     for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
     open(name,'w').write('''<!DOCTYPE html>
@@ -16,7 +17,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',)):
 <title>'''+title+''' | The Haunted Isles</title>
 <meta name="description" content="'''+desc+'''">
 <meta name="theme-color" content="#0d100f">
-'''+ICON+'''
+'''+HEAD_(name,title,desc)+'''
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css" rel="stylesheet">

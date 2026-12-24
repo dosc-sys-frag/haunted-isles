@@ -50,6 +50,15 @@
  "lon": -3.1113,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "ackergill",
+  "w": 500,
+  "h": 374,
+  "c": {
+   "a": "LeeNapier at English Wikipedia",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Ackergill.JPG"
+  }
+ },
  "ex": null
 }

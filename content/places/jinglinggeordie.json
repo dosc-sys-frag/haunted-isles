@@ -50,6 +50,15 @@
  "lon": -1.417,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "jinglinggeordie",
+  "w": 900,
+  "h": 649,
+  "c": {
+   "a": "Oliver Dixon, Geograph",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Short_Sands_and_King_Edward%27s_Bay_(geograph_7751036).jpg"
+  }
+ },
  "ex": null
 }
