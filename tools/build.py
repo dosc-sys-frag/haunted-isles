@@ -19,6 +19,10 @@ def build():
             if p['id'] == x.get('place') and 'file' not in p:
                 to = 'story-' + x['story'] + '.html' if x.get('story') else x['href'] if str(x.get('href', '')).startswith('story-') else None
                 p['file'] = dict(f=x['f'], alt=x['alt'], when=x['when'], where=x['where'], title=x['title'], line=x['line'], to=to, c=(p.get('ex') or {}).get('c') if (p.get('ex') or {}).get('f') == x['f'] else None)
+    old = {e['place']: {k: e[k] for k in ('f', 'w', 'h', 'cap', 'by', 'when', 'book', 'u')} for e in J('content/etchings.json')}
+    for p in P:
+        if p['id'] in old: p['et'] = old.pop(p['id'])
+    assert not old, f'etchings for places that are not on the map: {list(old)}'
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:3]]
     H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what']] for h in J('content/haunts.json')]

@@ -34,13 +34,13 @@
   }
   function drawStops() {
     const S = stops(), n = S.length;
-    $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", " + Trips.round(Trips.total(S)) + " miles in a straight line. Allow more by road." : "");
+    $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", " + Trips.say(Trips.total(S)) + " in a straight line. Allow more by road." : "");
     $("#stops").innerHTML = S.map((p, i) => '<li>' + (n > 1 ? '<span class="grip" title="Drag to move">' + I.grip + "</span>" : "<span></span>") + '<span class="no">' + (i + 1) + '</span><span class="ph">' + thumb(p) + "</span><span class=\"tx\"><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small>" + (p.g && p.g[3] === 0 ? '<small class="priv">Private. Leave it be</small>' : "") + '</span><span class="mv"><button type="button" data-up="' + i + '" aria-label="Move ' + esc(p.n) + ' earlier"' + (i ? "" : " disabled") + ">" + I.up + '</button><button type="button" data-dn="' + i + '" aria-label="Move ' + esc(p.n) + ' later"' + (i < n - 1 ? "" : " disabled") + ">" + I.down + '</button><button type="button" data-out="' + i + '" aria-label="Take out ' + esc(p.n) + '">' + I.out + "</button></span></li>").join("");
-    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 " + Trips.round(Trips.total(S)) + " miles" : ""); $("#sort").hidden = n < 4;
+    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 " + Trips.say(Trips.total(S)) + "" : ""); $("#sort").hidden = n < 4;
   }
   function card(p, far) {
     const inn = D.s.includes(p.id);
-    return '<li><span class="ph">' + thumb(p) + '</span><span class="tx"><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + (far != null ? " &middot; " + Trips.round(far) + " miles away" : "") + '</span><span class="tg">' + esc(p.tag) + "</span>" + (p.g && p.g[3] === 0 ? '<span class="priv">Private. Leave it be</span>' : "") + '</span><button type="button" class="add" data-add="' + p.id + '"' + (inn ? " disabled" : "") + ">" + (inn ? "Added" : "Add") + "</button>" + (inn && asked === p.id ? '<button type="button" class="more" data-near="' + p.id + '">See what else is near here</button>' : "") + "</li>";
+    return '<li><span class="ph">' + thumb(p) + '</span><span class="tx"><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + (far != null ? " &middot; " + Trips.say(far) + " away" : "") + '</span><span class="tg">' + esc(p.tag) + "</span>" + (p.g && p.g[3] === 0 ? '<span class="priv">Private. Leave it be</span>' : "") + '</span><button type="button" class="add" data-add="' + p.id + '"' + (inn ? " disabled" : "") + ">" + (inn ? "Added" : "Add") + "</button>" + (inn && asked === p.id ? '<button type="button" class="more" data-near="' + p.id + '">See what else is near here</button>' : "") + "</li>";
   }
   function drawAdd() {
     document.querySelectorAll("#src button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === src));

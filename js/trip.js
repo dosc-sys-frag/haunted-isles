@@ -11,7 +11,7 @@
   const by = Object.fromEntries(G.places.map((p) => [p.id, p])), S = T.s.map((x) => by[x]).filter(Boolean), gone = T.s.length - S.length;
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html">Plan another</a></p></div>'; return; }
 
-  const name = Trips.title(T, S), lead = S.find((p) => p.im), mi = Trips.total(S), last = S[S.length - 1];
+  const name = Trips.title(T, S), lead = S.find((p) => p.et && p.et.w >= p.et.h) || S.find((p) => p.im), etched = !!(lead && lead.et && lead.et.w >= lead.et.h), mi = Trips.total(S), last = S[S.length - 1];
   document.title = name + " | The Haunted Isles";
   let mine = Trips.list().find((t) => Trips.link(t) === Trips.link(T));
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
@@ -21,9 +21,9 @@
   const worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], nerve = graded.slice().sort((a, b) => b.g[3] - a.g[3])[0];
   const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null;
 
-  let h = '<header class="tp-cover"' + (lead ? ' style="background-image:url(img/' + lead.im.f + '.webp)"' : "") + '><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
+  let h = '<header class="tp-cover' + (etched ? " et" : "") + '"' + (lead ? ' style="background-image:url(img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + ')"' : "") + '><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
-    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.round(mi) + " miles in a straight line</li>" : "") + "</ul></div></header>";
+    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(mi) + " in a straight line</li>" : "") + "</ul></div></header>";
   h += '<div class="wrap tp-body">';
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One stop on this trip is no longer on the map and has been left out." : gone + " stops on this trip are no longer on the map and have been left out.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
@@ -45,8 +45,9 @@
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
       (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
+      (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") +
       '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="index.html#p-' + p.id + '">Read the story</a></p></div></li>';
-    if (S[i + 1]) h += '<li class="tp-gap" aria-hidden="true">' + Trips.round(Trips.miles(p, S[i + 1])) + " miles</li>";
+    if (S[i + 1]) h += '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1])) + "</li>";
   });
   h += "</ol>";
 
@@ -56,6 +57,8 @@
 
   h += '<section class="tp-diary"><h2>Your diary</h2><p>Write a few lines and add your pictures at each stop. They are kept in this browser and sent nowhere, so print the trip or save it as a PDF if you want a copy.</p><ol id="diary"></ol></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
+  const olds = S.filter((p) => p.et).map((p) => esc(p.et.cap) + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a>");
+  if (olds.length) h += '<p class="cred tp-cred">Old pictures. ' + olds.join(". ") + ".</p>";
   if (creds.length) h += '<p class="cred tp-cred">Photos. ' + creds.join(". ") + ".</p>";
   h += '<div class="tp-end" id="tend"></div></div>';
   box.innerHTML = h;

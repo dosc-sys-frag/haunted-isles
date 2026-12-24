@@ -46,6 +46,7 @@ window.Trips = (function () {
     return 7917.5 * Math.asin(Math.sqrt(h));
   }
   const total = (st) => st.slice(1).reduce((m, p, i) => m + miles(st[i], p), 0);
+  const say = (m) => { const r = round(m); return r + (r === 1 ? " mile" : " miles"); };
   const round = (m) => (m < 20 ? Math.max(1, Math.round(m)) : 5 * Math.round(m / 5));
   /* the shortest way round, keeping the first stop first: nearest next, then untangle any crossings */
   function shortest(st) {
@@ -97,5 +98,5 @@ window.Trips = (function () {
   const clock = (t) => { try { return t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "").toLowerCase(); } catch (e) { return ""; } };
 
   const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.600 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800c0 5.900-8 10.800-8 10.800z"/></svg>';
-  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, addStop, link, parse, title, miles, total, round, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, addStop, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

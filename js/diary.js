@@ -27,7 +27,7 @@ window.Diary = (function () {
   async function open(box, stops, k, trip, esc) {
     const E = {}; if (k) (await all(k)).forEach((e) => { E[e.id] = e; });
     const lost = Object.keys(E).filter((id) => !stops.some((p) => p.id === id));
-    const row = (p, i) => '<li class="di" data-id="' + p.id + '"><div class="di-h"><span class="no">' + (i == null ? "" : i + 1) + "</span><b>" + esc(p.n) + '</b></div><textarea rows="2" aria-label="Notes for ' + esc(p.n) + '" placeholder="What happened?"></textarea><p class="di-print" aria-hidden="true"></p><div class="di-p"></div><label class="di-add">Add a picture<input type="file" accept="image/*" multiple></label><span class="di-m" role="status"></span></li>';
+    const row = (p, i) => '<li class="di" data-id="' + p.id + '"><div class="di-h"><span class="no">' + (i == null ? "" : i + 1) + "</span><b>" + esc(p.n) + '</b>' + (p.et ? '<img class="di-e" loading="lazy" src="img/' + p.et.f + '.jpg" alt="">' : "") + '</div><textarea rows="2" aria-label="Notes for ' + esc(p.n) + '" placeholder="What happened?"></textarea><p class="di-print" aria-hidden="true"></p><div class="di-p"></div><label class="di-add">Add a picture<input type="file" accept="image/*" multiple></label><span class="di-m" role="status"></span></li>';
     box.innerHTML = stops.map(row).join("") + lost.map((id) => row({ id, n: Diary.name(id) }, null)).join("");
     const get = (id) => E[id] || (E[id] = { id, t: "", p: [] });
     const pics = (li, e) => { li.querySelector(".di-p").innerHTML = e.p.map((d, i) => '<figure><img src="' + d + '" alt="Your picture"><button type="button" data-x="' + i + '" aria-label="Take this picture out">&#x2715;</button></figure>').join(""); li.querySelector(".di-add").hidden = e.p.length >= MAX; };

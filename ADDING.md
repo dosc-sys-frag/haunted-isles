@@ -43,6 +43,10 @@ This is a guide and James has said not to apply it rigidly. Use judgement.
 - They are all listed in `content/files.json`. That one list writes the shelf on the About page (`"shelf": 0` keeps one off it), the card inside a told story (`"file": "<id>"` on an `img`, `audio`, `video` or `link` block) and the card under a place's story (`place` in the list). Where the card uses the place's own extra picture, the card replaces it and carries its credit. Add a file there and nowhere else.
 - Left as ordinary pictures on purpose: the Pendle drawing (from an 1849 novel, not from the trials), the Landseer painting in Edge Hill, and the gallery on `pictures.html`, which has its own layout.
 
+## Old engravings
+
+`content/etchings.json` lists one old engraving or drawing for each place that has one: the picture (`img/e_<place>.jpg`, on the same paper tone), what it shows, who made it, when, and the book it is from. The road trips use them on the cover, at the stops and in the diary. All of them are out of copyright, taken from Project Gutenberg's copies of old illustrated books. Only add one that shows the place itself, or say plainly in `cap` what it shows, and only by somebody who died at least 70 years ago or whose name is lost.
+
 ## Credit
 
 Credit whoever made or told it, with a link, for every story, picture, sound and film. Go out of your way to find them.

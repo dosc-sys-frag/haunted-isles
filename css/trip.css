@@ -72,6 +72,11 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .trip .tr,.eyebrow.tr{color:var(--rose)}
 .tp-cover{position:relative;min-height:min(74vh,560px);display:flex;align-items:flex-end;background:#0a0d0c center/cover no-repeat;margin-bottom:0}
 .tp-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,15,.5) 0%,rgba(13,16,15,.12) 30%,rgba(13,16,15,.86) 72%,var(--peat) 100%)}
+/* an old engraving on the cover, as if by candlelight */
+.tp-cover.et{background-size:auto 72%;background-position:center top;background-color:#0d100f}.tp-cover.et::before{background:radial-gradient(90% 60% at 50% 32%,rgba(20,14,6,.18),rgba(13,16,15,.72) 78%),linear-gradient(180deg,rgba(13,16,15,.25) 0%,rgba(24,17,8,.3) 34%,rgba(13,16,15,.94) 66%,var(--peat) 74%)}
+@media(min-width:760px){.tp-cover.et{background-size:cover;background-position:center 30%}}
+/* the old picture at a stop */
+.tp-et{margin:14px 0 4px;padding:0}.tp-et img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:left;border-radius:3px;filter:brightness(.88)}.tp-et figcaption{margin-top:6px;color:var(--ash);font-size:.84rem;line-height:1.35}
 .tp-in{position:relative;width:100%;max-width:760px;margin:0 auto;padding:0 18px 6px}
 .tp-cover h1{font:400 clamp(2.5rem,11vw,4.4rem)/1.02 var(--display);margin:.12em 0 .2em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .tp-who{font:italic 400 1.2rem/1.35 var(--display);color:#e3dcc9;margin:0 0 12px}
@@ -107,7 +112,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 /* the diary */
 .tp-diary>p{color:#d6cfbd;max-width:36em}.tp-diary ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .di{border:1px solid var(--moss);border-left:2px solid var(--rose);border-radius:12px;background:var(--bog);padding:12px 14px 6px}
-.di-h{display:flex;gap:10px;align-items:baseline}.di-h .no{font:italic 400 1.3rem/1 var(--display);color:var(--rose)}.di-h .no:empty{display:none}.di-h b{font:400 1.24rem/1.2 var(--display)}
+.di-h{display:flex;gap:10px;align-items:center;min-height:44px}.di-e{margin-left:auto;width:78px;height:54px;object-fit:cover;border-radius:3px;filter:brightness(.82);flex:none;transform:rotate(1.2deg)}.di-h .no{font:italic 400 1.3rem/1 var(--display);color:var(--rose)}.di-h .no:empty{display:none}.di-h b{font:400 1.24rem/1.2 var(--display)}
 .di textarea{display:block;width:100%;margin:8px 0 0;padding:6px 0;border:0;border-bottom:1px solid var(--moss);border-radius:0;background:none;color:var(--bone);font:400 16px/1.6 var(--body);resize:none;overflow:hidden}
 .di textarea::placeholder{color:#7d7a6d}.di textarea:focus{outline:0;border-bottom-color:var(--rose)}
 .di-print{display:none}
@@ -133,6 +138,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
   .tp-map{height:230px;border-color:#999}
   .trip h2{margin-top:18pt;color:#111;break-after:avoid}.tp-stops,.tp-diary ol{display:block}.di{margin-bottom:8pt}
   .tp-stop{background:none;border-color:#999;break-inside:avoid}.tp-stop h3{color:#111}
+  .tp-et img{filter:none;max-height:150px;width:auto}.tp-et figcaption{color:#444}.di-e{filter:none}
   .tp-pic{aspect-ratio:auto;height:130px}.tp-pic img{filter:none}
   .tp-stop .pl,.gr-dl dt,.tp-gap,.cred{color:#444!important}.tp-tiles small{color:#c9c3b1!important}.gr-dl dd{color:#111}
   .gr-strip{background:#0d100f;-webkit-print-color-adjust:exact;print-color-adjust:exact}.gr-tile{-webkit-print-color-adjust:exact;print-color-adjust:exact}
