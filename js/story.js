@@ -46,7 +46,7 @@
         timer = setTimeout(sigh, 600); return { set: (v) => set(v), stop: () => { alive = false; clearTimeout(timer); } };
       }
       const BELL = [[1, 1, 1], [2.76, 0.3, 0.55], [5.4, 0.08, 0.3], [0.5, 0.18, 1.1]], CAR = [[1, 1, 1], [2, 0.16, 0.6]];
-      const ring = () => { if (!alive) return; if (lvl > 0.05) { const t = ac.currentTime + 0.05; if (n === "bell") { if (!rung) { ding(t, 1480, 0.057, 1.5, BELL); ding(t + 0.42, 1480, 0.051, 1.7, BELL); rung = true; } } else { const k = 3 + (rand() * 2 | 0); for (let i = 0; i < k; i++) ding(t + i * 0.92, 784, 0.12, 0.9, CAR); } } else rung = false; timer = setTimeout(ring, n === "bell" ? 500 : lvl > 0.05 ? 9000 + rand() * 9000 : 500); };
+      const ring = () => { if (!alive) return; if (lvl > 0.05) { const t = ac.currentTime + 0.05; if (n === "bell") { if (!rung) { ding(t, 1480, 0.034, 1.5, BELL); ding(t + 0.42, 1480, 0.031, 1.7, BELL); rung = true; } } else { const k = 3 + (rand() * 2 | 0); for (let i = 0; i < k; i++) ding(t + i * 0.92, 784, 0.072, 0.9, CAR); } } else rung = false; timer = setTimeout(ring, n === "bell" ? 500 : lvl > 0.05 ? 9000 + rand() * 9000 : 500); };
       timer = setTimeout(ring, 200); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
     }
     const HOUSE = { patter: 1, knock: 1, tread: 1, drag: 1, air: 1 };

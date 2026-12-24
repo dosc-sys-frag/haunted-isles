@@ -157,3 +157,9 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
   .st:not(.page) .cover{padding-bottom:34px}.st .fireside{bottom:0}.st:not(.page) .after{padding-bottom:70px}
 }
 @media(max-width:899px){.tap main{padding-bottom:calc(120px + var(--navh))}}
+
+/* the end of the story: a line, a skull and a line, halfway between the last words and "Where it happened" */
+.after>div{position:relative}
+.fin{position:absolute;left:0;right:0;top:calc((-190px - 25vh)/2);top:calc((-190px - 25svh)/2);transform:translateY(-50%);display:flex;align-items:center;gap:18px;pointer-events:none}
+.fin i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(233,226,208,.6))}.fin i:last-child{background:linear-gradient(270deg,transparent,rgba(233,226,208,.6))}
+.fin svg{width:30px;height:35px;fill:var(--bone);opacity:.88;filter:drop-shadow(0 0 10px rgba(169,216,210,.35))}
