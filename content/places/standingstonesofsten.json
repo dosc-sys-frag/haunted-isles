@@ -1,0 +1,64 @@
+{
+ "id": "standingstonesofsten",
+ "n": "The Stones of Stenness",
+ "pl": "near Stromness, Orkney",
+ "nat": "Scotland",
+ "k": "stones",
+ "era": "3000 BC",
+ "lat": 58.994,
+ "lon": -3.2081,
+ "tag": "She went all the way to London to take her promise back from a dead man",
+ "text": [
+  "Couples in Orkney used to go out to the stones at Stenness on summer evenings to get engaged. One stone, by itself in the next field, had a hole right through it, and they put their hands in from either side and held on while they made their promise. It was called the promise of Odin. Once, when a young man had left a girl who was expecting his child, the church elders came down on him so hard that the minister asked them why. You don't know what a bad man this is, they told him. He has broken the promise of Odin.",
+  "The farmer who had that field in 1814 was an outsider, Captain Mackay, and he was sick of people walking across his land to get to the stone. In December he smashed it. His neighbours tried more than once to burn his house down. He had started on the other stones by then, but he was made to stop, and the rest of them are still standing.",
+  "People in Orkney believed that a promise like that still held when one of you was dead. In January 1725 a ship with twenty-six guns came into Stromness, and her captain, John Gow, went ashore and gave dancing parties. He was a pirate, though nobody there knew it yet, and a young woman with some property of her own fell in love with him and gave him her word. Before the summer was out he had been caught and taken to London and hanged.",
+  "Walter Scott was told what she did next. She couldn't promise herself to anybody else while Gow still had her word, because his ghost would come for her if she did. So she set off for London to see him before he died, and she got there too late. She asked to be shown the body. Then she took hold of the dead man's hand and asked him for her promise back."
+ ],
+ "visit": "Historic Environment Scotland, free. The holed stone has gone, but the others are in the field beside the road to Brodgar.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A young woman from Stromness, who went to London to get her promise back from a dead man",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "County Folk-Lore: Orkney and Shetland, Black and Thomas",
+   "https://archive.org/details/examplesprinted00thomgoog"
+  ],
+  [
+   "The Pirate, Walter Scott, the introduction",
+   "https://archive.org/details/waverleynovels16scotgoog"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Standing_Stones_of_Stenness"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Couples joining hands through the stone, the promise of Odin and what the elders told the minister",
+   "src": "https://archive.org/details/examplesprinted00thomgoog"
+  },
+  {
+   "says": "John Gow, his ship and twenty-six guns, January 1725, the dancing parties, the young woman and the dead man's hand",
+   "src": "https://archive.org/details/waverleynovels16scotgoog"
+  },
+  {
+   "says": "Captain Mackay broke the Odin Stone in December 1814 and was stopped; the attempts to burn his house",
+   "src": "https://en.wikipedia.org/wiki/Standing_Stones_of_Stenness"
+  }
+ ],
+ "im": {
+  "f": "standingstonesofsten",
+  "w": 900,
+  "h": 526,
+  "c": {
+   "a": "Wilson44691",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Standing_Stones_of_Stenness_062015.jpg"
+  }
+ },
+ "ex": null
+}

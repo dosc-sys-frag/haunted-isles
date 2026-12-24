@@ -1,0 +1,64 @@
+{
+ "id": "dwarfiestane",
+ "n": "The Dwarfie Stane",
+ "pl": "Hoy, Orkney",
+ "nat": "Scotland",
+ "k": "stones",
+ "era": "3500 BC",
+ "lat": 58.8847,
+ "lon": -3.3128,
+ "tag": "Somebody shut the door on them from the outside",
+ "text": [
+  "There's a block of sandstone lying by itself in an empty valley on Hoy, twenty-eight feet long, and somebody has cut a doorway in the side of it. You have to get in on your hands and knees. There's a bed in the rock on either side of you, and neither of them is long enough for a grown man to lie down straight.",
+  "The oldest story about it was written down in the time of the first Elizabeth or soon after. A giant had made it for himself and his wife. Another giant hated him and wanted the island, so one time when they were asleep in there he cut a stone to the exact size of the doorway and pushed it in, and left the two of them to starve. The first giant woke up in the dark and couldn't get out. He took his hammer to the roof, and broke a hole in it, and climbed out through that. The hole was there for centuries, until somebody filled it with concrete, and the stone that fitted the door is still lying outside.",
+  "Later on people decided that it must have been a dwarf, with beds that size. Walter Scott put him in a book, sitting beside the stone at sunrise and at noon and when the sun goes down, and the shepherds keep away from it.",
+  "Then in 1850 some of the people of Hoy saw a figure in a long robe and Persian slippers come out of the doorway. William Mounsey had been a British spy in Persia and Afghanistan, and he had been sleeping in there. Before he left he cut a line of Persian writing into the outside of the rock, and it's there now. It says: I have sat two nights and so learned patience."
+ ],
+ "visit": "Historic Environment Scotland, free, always open. Take the ferry to Hoy. A boardwalk leads out to it from the Rackwick road.",
+ "grade": {
+  "last": "In 1850",
+  "by": "People on Hoy, who saw a figure in a long robe come out of the doorway",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Ness of Brodgar",
+   "https://www.nessofbrodgar.co.uk/dwarfie-stane"
+  ],
+  [
+   "British Folklore",
+   "https://britishfolklore.com/dwarfie-stane/"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Dwarfie_Stane"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "The giant and his wife shut in by another giant, the hole in the roof and the concrete, the doorway stone outside, the size of the rock and the beds",
+   "src": "https://www.nessofbrodgar.co.uk/dwarfie-stane"
+  },
+  {
+   "says": "Scott's dwarf at sunrise, noon and sunset, and the shepherds",
+   "src": "https://britishfolklore.com/dwarfie-stane/"
+  },
+  {
+   "says": "Major William Mounsey, a former spy, slept there in 1850 and carved a line of Persian; what it says; people who saw him in Persian dress",
+   "src": "https://en.wikipedia.org/wiki/Dwarfie_Stane"
+  }
+ ],
+ "im": {
+  "f": "dwarfiestane",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Grovel at English Wikipedia",
+   "l": "CC BY 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dwarfie_Stane,_Island_of_Hoy,_Orkney.jpg"
+  }
+ },
+ "ex": null
+}

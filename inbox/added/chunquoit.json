@@ -1,0 +1,50 @@
+{
+ "type": "place",
+ "id": "chunquoit",
+ "n": "Chûn Quoit",
+ "pl": "near Morvah, Cornwall",
+ "nat": "England",
+ "k": "stones",
+ "era": "3500 BC",
+ "lat": 50.1486,
+ "lon": -5.6377,
+ "tag": "The giant asked to be buried sitting up, where he could see the sea",
+ "text": [
+  "On the bare moor above Morvah there's a box made of stone slabs with a great domed lid on it. It's the only one of the old tombs in the far west of Cornwall that has never lost its lid. There's a giant in it, sitting up.",
+  "He was called Denbras the Hurler, and he lived in the castle on top of the hill until a young man named Tom came along and fought him. In the version that Robert Hunt had from a miner, the giant was down on the ground with blood pouring out of him, and Tom was cutting turf to stop it with and telling him that he'd be all right. The giant said that it was no good. He had no family near, and he liked Tom better than anybody he'd ever met, because he'd fought fair. So Tom could have the castle, and the gold in the vaults, and all the land from there to the sea. Two dogs guarded the gold, and he told Tom their names so that they would let him by. Then he asked to be buried properly, and he died.",
+  "The place he wanted was his own seat on the hill, looking out to sea. Tom and his wife Joan stood the slabs up round him there, and put his club and his sling on his knees, and Joan laid green oak branches and flowers about him. They worked right through the night, heaping up stones, until the mound was level with the tops of the slabs. Then they got the lid up on poles, and brought it down over his head, and shut him in with the dark."
+ ],
+ "visit": "Free, always open. It stands on the open moor just west of Chûn Castle, and the walk up is rough.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Tom and his wife Joan, who buried the giant and shut him in",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Popular Romances of the West of England, Robert Hunt",
+   "https://archive.org/details/cu31924029890609"
+  ],
+  [
+   "William Bottrell, quoted at Wikipedia",
+   "https://en.wikipedia.org/wiki/Ch%C3%BBn_Quoit"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "The fight between Tom and the giant, the turf, the dogs, the gold and the land; heard from a miner",
+   "src": "https://archive.org/details/cu31924029890609"
+  },
+  {
+   "says": "Denbras the Hurler, his seat on the hill, the slabs, the club and sling, the oak branches, the cairn raised through the night and the lid; the only one in West Penwith with its capstone still in place",
+   "src": "https://en.wikipedia.org/wiki/Ch%C3%BBn_Quoit"
+  }
+ ],
+ "credit": {
+  "a": "Jim Champion (treehouse1977)",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Chun_Quoit.jpg"
+ }
+}

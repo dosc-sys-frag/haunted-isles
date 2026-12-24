@@ -1,0 +1,56 @@
+{
+ "id": "tinkinswood",
+ "n": "Tinkinswood",
+ "pl": "near St Nicholas, Vale of Glamorgan",
+ "nat": "Wales",
+ "k": "stones",
+ "era": "4000 BC",
+ "lat": 51.4514,
+ "lon": -3.3081,
+ "tag": "Sleep here on the wrong night and you'll die, go mad or turn into a poet",
+ "text": [
+  "Old people in the Vale of Glamorgan said that there were three spirit nights in the year, and on any of them you should keep away from the big stone at Tinkinswood. In most tellings they're the night before May Day, the night before St John's Day, and midwinter. If you slept there on one of those you would die, or go raving mad, or turn into a poet.",
+  "The stone is the roof of a tomb, and it weighs about forty tons. The people underneath it had been there for thousands of years, and nearly all of their bones were broken. Some of the boulders lying near by were women once, and they were turned to stone for dancing on a Sunday. But what you had to look out for was the druids. They were dead as well, and they hadn't gone. They beat anybody wicked who came near the place, and they were hardest of all on drunks.",
+  "Marie Trevelyan heard about one of those when she was collecting stories in the Vale. He was fond of a drink, and he lay down there for the night. The druids beat him first. Then they whirled him up into the sky, so high that when he looked down he could see the moon and the stars thousands of miles below him, and they held him there by his hair until it began to get light, and then they let go.",
+  "Some farm labourers found him in the morning in Duffryn woods. He was up in the top of a great oak."
+ ],
+ "visit": "Cadw, free, open in the daytime. The path crosses fields from the lane and gets muddy.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A drunk man who lay down there for the night, and was found next morning at the top of an oak",
+  "temper": 5,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Folk-Lore and Folk-Stories of Wales, Marie Trevelyan",
+   "https://archive.org/details/afl2317.0001.001.umich.edu"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Tinkinswood"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "The three spirit nights, the druids, the drunk man whirled up by his hair and found in an oak in Duffryn woods",
+   "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+  },
+  {
+   "says": "The forty-ton capstone, the broken bones, the women turned to stone for dancing on a Sunday",
+   "src": "https://en.wikipedia.org/wiki/Tinkinswood"
+  }
+ ],
+ "im": {
+  "f": "tinkinswood",
+  "w": 900,
+  "h": 598,
+  "c": {
+   "a": "Nilfanion",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Tinkinswood_burial_chamber_%284787%29.jpg"
+  }
+ },
+ "ex": null
+}

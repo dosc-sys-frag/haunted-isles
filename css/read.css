@@ -348,3 +348,5 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .dy-page .ph{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.dy-page .ph img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #ece2c8;box-shadow:0 1px 5px rgba(0,0,0,.4);cursor:zoom-in}
 .dy-where{margin:22px 0 0;color:var(--ash);font-size:.95rem;max-width:34em}
 @media(min-width:900px){.dy-head.full{grid-template-columns:150px 1fr;gap:28px}.dy-head.full .bk{width:150px}.dy-page{margin-left:0;padding:10px 34px 26px 44px}}
+button.fm:not(.btn){display:inline;padding:0;border:0;background:none;color:var(--wisp);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fm-go{margin:14px 0 18px}.fm-go .fm-to{display:inline-flex;align-items:center;min-height:44px;font-size:1.1rem}.fm-to{overflow-wrap:anywhere;user-select:all}

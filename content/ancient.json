@@ -220,17 +220,6 @@
   "nat": "Scotland"
  },
  {
-  "id": "chunquoit",
-  "n": "Chûn Quoit",
-  "lon": -5.6377,
-  "lat": 50.1486,
-  "g": "tomb",
-  "text": "A mushroom of stone on the open moor above Pendeen, with its roof still on. A giant called Denbras the Hurler lived in the castle on the hill behind it. He was killed in a wrestling match by a young man named Tom, who kept the castle on condition that he buried the giant sitting in his favourite place, looking out to sea.",
-  "src": "https://en.wikipedia.org/wiki/Ch%C3%BBn_Quoit",
-  "cty": "Cornwall",
-  "nat": "England"
- },
- {
   "id": "clachantrushal",
   "n": "Clach an Trushal",
   "lon": -6.4929,
@@ -262,17 +251,6 @@
   "src": "https://en.wikipedia.org/wiki/Corracloona_Court_Tomb",
   "cty": "County Leitrim",
   "nat": "Ireland"
- },
- {
-  "id": "creechhill",
-  "n": "Creech Hill",
-  "lon": -2.4785,
-  "lat": 51.1282,
-  "g": "fort",
-  "text": "A hillfort above Bruton with something on it that they call the Bullbeggar. In the 1880s two bodies were dug up by men quarrying the hill, and after that people saw a black shape up here and heard footsteps with nobody making them. A man who was attacked crossing it at night had to hold it off from midnight until morning with an ash stick.",
-  "src": "https://en.wikipedia.org/wiki/Creech_Hill",
-  "cty": "Somerset",
-  "nat": "England"
  },
  {
   "id": "crosskirkbroch",
@@ -361,17 +339,6 @@
   "src": "https://en.wikipedia.org/wiki/Duntryleague_passage_tomb",
   "cty": "County Limerick",
   "nat": "Ireland"
- },
- {
-  "id": "dwarfiestane",
-  "n": "Dwarfie Stane",
-  "lon": -3.3128,
-  "lat": 58.8847,
-  "g": "tomb",
-  "text": "A block of sandstone as big as a bus, lying by itself in an empty valley on Hoy, with a door cut in it and a room inside. A dwarf called Trollid lived in it, or else giants made it. William Mounsey camped here in 1850, and he carved a line in Persian on the outside: he had sat for two nights and learned patience.",
-  "src": "https://en.wikipedia.org/wiki/Dwarfie_Stane",
-  "cty": "Orkney",
-  "nat": "Scotland"
  },
  {
   "id": "dunailinne",
@@ -484,17 +451,6 @@
   "nat": "N. Ireland"
  },
  {
-  "id": "grannykempockstone",
-  "n": "Granny Kempock Stone",
-  "lon": -4.8198,
-  "lat": 55.9614,
-  "g": "stone",
-  "text": "A grey stone on the cliff behind the shops in Gourock, which looks rather like an old woman. Sailors walked round it seven times before a long voyage, and so did couples who were getting married. In 1662 Marie Lamont and other women from the town were burned, after it was said that they had danced round it on the sabbath to sink the ships going past.",
-  "src": "https://en.wikipedia.org/wiki/Granny_Kempock_Stone",
-  "cty": "Inverclyde",
-  "nat": "Scotland"
- },
- {
   "id": "greywethers",
   "n": "Grey Wethers",
   "lon": -3.9258,
@@ -548,28 +504,6 @@
   "src": "https://en.wikipedia.org/wiki/Uley_Long_Barrow",
   "cty": "Gloucestershire",
   "nat": "England"
- },
- {
-  "id": "julliberriesgrave",
-  "n": "Julliberrie's Grave",
-  "lon": 0.9749,
-  "lat": 51.2405,
-  "g": "tomb",
-  "text": "A long barrow above the River Stour at Chilham. People in the village said that a giant was buried in it. Or it was a hundred men and a hundred horses, killed in a battle and too many for the churchyard. When it was dug the graves they found were Roman, more than three thousand years younger than the mound.",
-  "src": "https://en.wikipedia.org/wiki/Julliberrie%27s_Grave",
-  "cty": "Kent",
-  "nat": "England"
- },
- {
-  "id": "labbacalleewedgetomb",
-  "n": "Labbacallee wedge tomb",
-  "lon": -8.3345,
-  "lat": 52.1742,
-  "g": "tomb",
-  "text": "The biggest wedge tomb in Ireland, and its name means the hag's bed. In one telling her husband, the druid Mogh Ruith, fell in love with her sister. She chased him to the river and threw a boulder that knocked him down and pinned him under the water. When the tomb was opened they found the skeleton of a woman in one chamber and her skull in the other.",
-  "src": "https://en.wikipedia.org/wiki/Labbacallee_wedge_tomb",
-  "cty": "County Cork",
-  "nat": "Ireland"
  },
  {
   "id": "leechwell",
@@ -1221,40 +1155,6 @@
   "nat": "England"
  },
  {
-  "id": "silburyhill",
-  "n": "Silbury Hill",
-  "lon": -1.8574,
-  "lat": 51.4157,
-  "g": "mound",
-  "text": "The tallest man-made mound of its age in Europe, built of chalk beside the road near Avebury, and nobody knows what it was for. King Sil is supposed to be buried inside it, sitting on a golden horse. In another story the Devil was carrying the earth to drop on Marlborough and the priests of Avebury stopped him. Miners sank a shaft from the top in 1776, and in 2002 it fell in and left a hole in the summit.",
-  "src": "https://en.wikipedia.org/wiki/Silbury_Hill",
-  "pl": "near Avebury",
-  "cty": "Wiltshire",
-  "nat": "England"
- },
- {
-  "id": "skarabrae",
-  "n": "Skara Brae",
-  "lon": -3.3417,
-  "lat": 59.0487,
-  "g": "fort",
-  "text": "A village about five thousand years old on the Bay of Skaill in Orkney, with its stone furniture still in the houses. It lay under a grassy mound until the winter of 1850, when a great storm stripped the earth off it. The laird's son dug out four houses and then gave up. Another storm in 1924 carried part of one away.",
-  "src": "https://en.wikipedia.org/wiki/Skara_Brae",
-  "cty": "Orkney",
-  "nat": "Scotland"
- },
- {
-  "id": "standingstonesofsten",
-  "n": "Standing Stones of Stenness",
-  "lon": -3.2081,
-  "lat": 58.994,
-  "g": "circle",
-  "text": "Standing stones five miles from Stromness, in what may be the oldest henge in the British Isles. In the next field stood the Odin Stone, which had a hole through it. Couples held hands through the hole to be engaged, and a promise made there was called the Vow of Odin. In December 1814 Captain Mackay, who farmed the land and was tired of people crossing it, smashed it.",
-  "src": "https://en.wikipedia.org/wiki/Standing_Stones_of_Stenness",
-  "cty": "Orkney",
-  "nat": "Scotland"
- },
- {
   "id": "knowth",
   "n": "Knowth",
   "lon": -6.4916,
@@ -1262,17 +1162,6 @@
   "g": "tomb",
   "text": "A great mound above the Boyne with seventeen smaller tombs round it, built about 3200 BC. More than two hundred of its stones are carved, which is over a third of all the megalithic art in western Europe. Two passages run into it, one from the east and one from the west, and each ends in a chamber of its own. Centuries later the kings of Northern Brega built their house on top.",
   "src": "https://en.wikipedia.org/wiki/Knowth",
-  "cty": "County Meath",
-  "nat": "Ireland"
- },
- {
-  "id": "dowth",
-  "n": "Dowth",
-  "lon": -6.4502,
-  "lat": 53.7037,
-  "g": "tomb",
-  "text": "The third of the great tombs on the Boyne, and the one that has been left a ruin. The Royal Irish Academy dug into it in 1847 and left a crater that has never been filled. In the old story a king made the men of Ireland build a tower to heaven in one day, and his sister held the sun still for them. When her spell broke the sun went down, and the place was named Dubhadh, the darkening. On winter evenings the sun still reaches into the southern chamber.",
-  "src": "https://en.wikipedia.org/wiki/Dowth",
   "cty": "County Meath",
   "nat": "Ireland"
  },
@@ -1464,17 +1353,6 @@
   "nat": "England"
  },
  {
-  "id": "suttonhoo",
-  "n": "Sutton Hoo",
-  "lon": 1.3389,
-  "lat": 52.0897,
-  "g": "tomb",
-  "text": "The burial mounds near Woodbridge where a ship was found in 1939 with a king's things in it: a helmet, a sword, a shield, a lyre and silver from the Eastern Roman Empire. He was most likely Rædwald, king of the East Angles. Edith Pretty owned the land, and Basil Brown, who had taught himself, did the digging. Elsewhere on the site were people who had been hanged or beheaded, and only their shapes were left in the sand.",
-  "src": "https://en.wikipedia.org/wiki/Sutton_Hoo",
-  "cty": "Suffolk",
-  "nat": "England"
- },
- {
   "id": "seahenge",
   "n": "Seahenge",
   "lon": 0.5214,
@@ -1582,17 +1460,6 @@
   "text": "A passage tomb in Anglesey. Five of its stones are carved with spirals, zigzags and lozenges. In the middle of the chamber somebody had poured a stew over a fire, made of wrasse, eel, frog, toad, grass snake, mouse, shrew and hare, and covered it with limpet shells and pebbles.",
   "src": "https://en.wikipedia.org/wiki/Barclodiad_y_Gawres",
   "cty": "Anglesey",
-  "nat": "Wales"
- },
- {
-  "id": "tinkinswood",
-  "n": "Tinkinswood",
-  "lon": -3.3081,
-  "lat": 51.4514,
-  "g": "tomb",
-  "text": "A tomb near Cardiff under a capstone of about forty tons, thought to be the largest in Britain. There were 920 human bones inside, nearly all of them broken. Anyone who spends the night here before May Day, St John's Day or Midwinter Day will die, go mad or become a poet. The boulders nearby are women who danced on the Sabbath.",
-  "src": "https://en.wikipedia.org/wiki/Tinkinswood",
-  "cty": "Vale of Glamorgan",
   "nat": "Wales"
  },
  {

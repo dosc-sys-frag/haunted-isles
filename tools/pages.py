@@ -36,7 +36,23 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
 def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
-see='''<div class="sect" style="margin-top:10px"><h3>While it is happening</h3>
+see='''<section class="dy-top" id="diary"><h3>Your ghost diary</h3><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write down what you saw</button></p>
+<form class="notes" id="notes" autocomplete="off" hidden>
+<label for="n-where">Where were you?<input id="n-where" type="text" placeholder="Upstairs landing, facing the window"></label>
+<label for="n-when">What was the date and time?<input id="n-when" type="text" placeholder="Tuesday 22 December, about 4.10pm"></label>
+<label for="n-who">Who else was there, and what did they notice?<textarea id="n-who" rows="2"></textarea></label>
+<label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
+<label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
+<label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
+<div class="acts2"><button type="submit" class="btn go">Keep it in your ghost diary</button></div><p class="dy-q"><button type="button" id="n-no">Close this</button><button type="button" id="n-copy">Copy it</button><button type="button" id="n-share">Send it to someone</button></p>
+<p class="note" id="n-msg" aria-live="polite"></p>
+</form>
+<div id="dylist"></div></section>
+<div class="sect"><h3>Tell the ferryman</h3>
+<p class="lede">If you've seen something, I'd love to hear about it. Tell me where you were, when it was and what happened, and send a picture if you took one.</p>
+<p class="fm-go"><button type="button" class="btn go fm">Write to the ferryman</button></p>
+<p class="lede">I won't put your story on the site without asking you first. If you'd rather I left your name out, just say.</p></div>
+<div class="sect" style="margin-top:10px"><h3>While it is happening</h3>
 <ol class="steps">
 <li><b>Look at your watch.</b> Say the time out loud if someone is with you.</li>
 <li><b>Look for something to measure it by.</b> A doorway, a tree or a fence post beside it will tell you afterwards how tall it was and how far away.</li>
@@ -163,7 +179,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 page('about.html','about','About','Ghosts, strange lights and old stones in Britain and Ireland.',about)
 legal=sec('','Privacy and terms','Last changed on 24 December 2026.','''
 <div class="sect"><h3>Who runs the site</h3>
-<p>The Haunted Isles is run by James Easley, in Kent, England. It is free to use and carries no advertising. To get in touch about anything on this page, or anything on the site, write to <a href="mailto:ferryman@thehauntedisles.co.uk">ferryman@thehauntedisles.co.uk</a>.</p></div>
+<p>The Haunted Isles is run by James Easley, in Kent, England. It is free to use and carries no advertising. To get in touch about anything on this page, or anything on the site, <button type="button" class="fm">write to the ferryman</button>.</p></div>
 <div class="sect"><h3>What the site knows about you</h3>
 <p>Very little. You don't need an account, and the site uses no cookies, no analytics and no tracking.</p>
 <p><b>Where you are.</b> If you press Near me, your phone or browser asks whether to share your location. If you agree, it is used on your own device to put the nearest places first. It is not sent to the site and it is not kept.</p>
@@ -172,18 +188,18 @@ legal=sec('','Privacy and terms','Last changed on 24 December 2026.','''
 <p><b>If you sign in.</b> The site keeps your email address, your favourites, your trips and the words in your ghost diary, so that you can have them on more than one device. Nobody else can read them through the site. Pictures you add to the diary stay on the device you added them on. You can delete your account, and everything in it, from the account page at any time.</p>
 <p><b>If you send an invitation.</b> Your friend's address is used to send that one email and is not added to any list. A scrambled code made from it is kept for 90 days, to stop anybody being sent too many. If they ask for no more, that code is kept so that no more are sent. They see your name and the note you wrote, and a reply from them goes to your email address.</p>
 <p><b>If you write down something you saw.</b> It goes in your ghost diary, and nobody else sees it unless you send it to them.</p>
-<p><b>If you write to the ferryman.</b> Your email goes to James, and your address is used to write back to you and for nothing else. If you send a sighting or a picture, it doesn't go on the site unless you have said that it can, and you choose whether your name is beside it. Your email address is never shown. You can change your mind later and have it taken down. Emails are kept only for as long as they are needed, and you can ask for yours to be deleted.</p>
+<p><b>If you write to the ferryman.</b> Your email goes to James, and your address is used to write back to you and for nothing else. If you send a sighting or a picture, James will ask you before any of it goes on the site, and he will leave your name out if you would rather. Your email address is never shown. You can change your mind later and have it taken down. Emails are kept only for as long as they are needed, and you can ask for yours to be deleted.</p>
 <p>Please only send pictures that you took yourself or have permission to share, and ask anybody who can be recognised in them first.</p></div>
 <div class="sect"><h3>Other companies</h3>
 <p>Like every website, this one is delivered by other services, and each of them sees the internet address of your device when it sends you something. They are GitHub, which hosts the site; Supabase, which keeps the accounts, in London; Resend, which sends the emails; Cloudflare, which looks after the site's address and passes on the emails sent to the ferryman; Google Fonts, for the lettering; jsDelivr, for the map software; and OpenFreeMap, for the map itself.</p>
 <p>Some stories play a recording from Wikimedia Commons or a film from YouTube, and some pages link to other websites. Those services have their own privacy policies. The YouTube films load only when you press play.</p></div>
 <div class="sect"><h3>Your rights</h3>
-<p>UK data protection law gives you the right to ask what is held about you and to have it corrected or deleted. Unless you have signed in or written to the ferryman, the site holds nothing that identifies you. To ask about any of it, write to <a href="mailto:ferryman@thehauntedisles.co.uk">ferryman@thehauntedisles.co.uk</a>. If you aren't happy with the answer, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p></div>
+<p>UK data protection law gives you the right to ask what is held about you and to have it corrected or deleted. Unless you have signed in or written to the ferryman, the site holds nothing that identifies you. To ask about any of it, <button type="button" class="fm">write to the ferryman</button>. If you aren't happy with the answer, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p></div>
 <div class="sect"><h3>Using the site</h3>
 <p><b>Visiting places.</b> The visiting notes were right when they were written, and opening times, prices and access change, so check before you travel. Many of the places are on private land or are people's homes, and some are on roads, cliffs, moors and water. A place being on the map does not mean you may go there. You visit at your own risk, and nothing here is advice about safety or the law.</p>
 <p><b>The stories.</b> They are told as people have told them. Care has been taken over names, dates and sources, but mistakes are possible, and nothing on the site should be relied on as a statement of fact about a living person.</p>
 <p><b>Whose work it is.</b> The words, the design and the sounds are &copy; James Easley unless a credit says otherwise. The pictures, recordings and films belong to the people credited beside them and on the About page, and are used under the licences named there. You are welcome to share links to any page. Please ask before copying the words or the sounds anywhere else.</p>
-<p><b>If something here is yours.</b> If a picture, a recording or a story is yours and you would like it credited differently or taken down, write to <a href="mailto:ferryman@thehauntedisles.co.uk">ferryman@thehauntedisles.co.uk</a> and it will be put right.</p>
+<p><b>If something here is yours.</b> If a picture, a recording or a story is yours and you would like it credited differently or taken down, <button type="button" class="fm">write to the ferryman</button> and it will be put right.</p>
 <p><b>Changes.</b> The site and this page may change at any time. English law applies to these terms.</p></div>''')
 page('privacy.html','privacy','Privacy and terms','How The Haunted Isles treats your privacy, and the terms for using it.',legal)
 

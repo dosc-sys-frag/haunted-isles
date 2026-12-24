@@ -1,0 +1,55 @@
+{
+ "id": "creechhill",
+ "n": "Creech Hill",
+ "pl": "near Bruton, Somerset",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1880s",
+ "lat": 51.1282,
+ "lon": -2.4785,
+ "tag": "He stopped to help somebody who was lying in the road",
+ "text": [
+  "In the 1880s some men who were quarrying on Creech Hill dug up two bodies, lying one across the other. They fell to dust as soon as the air got to them. For some reason it was decided that one had been a Saxon and the other a Norman, and from then on people didn't like to be up there after dark. They would hear footsteps coming along behind them, and then something big and black would come over the hedge.",
+  "People called it the Bullbeggar. A man who was crossing the hill was set on by it at midnight, and all that he had with him was an ash stick. He hit out with that, and he was still hitting out with it when it got light. Somebody told Ruth Tongue about him in 1906, and she put it in her book of Somerset stories.",
+  "She had heard about a farmer too. He was on his way home late one night when he saw somebody lying in the road, and he went over to help. It got up, and it kept on getting up until it was far taller than a man ought to be. He ran, and it came after him all the way to his own front door. His family came running out, and they saw it going, away into the dark in great leaps, and it was laughing."
+ ],
+ "visit": "Farmland, on the ridge between Bruton and Evercreech. Keep to the footpaths.",
+ "grade": {
+  "last": "Some time before 1906, when somebody told Ruth Tongue about it",
+  "by": "A farmer on his way home, who stopped to help somebody lying in the road",
+  "temper": 5,
+  "nerve": 4
+ },
+ "src": [
+  [
+   "Ruth Tongue and Katharine Briggs, at The Modern Antiquarian",
+   "https://www.themodernantiquarian.com/post/34781"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Creech_Hill"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "The two bodies in the 1880s, the footsteps and the black shape, the ash stick, the farmer; told to Ruth Tongue in 1906",
+   "src": "https://www.themodernantiquarian.com/post/34781"
+  },
+  {
+   "says": "The Bullbeggar; the hill above Bruton",
+   "src": "https://en.wikipedia.org/wiki/Creech_Hill"
+  }
+ ],
+ "im": {
+  "f": "creechhill",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Jonathan Billinger",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Creech_Hill_%28geograph_1793954%29.jpg"
+  }
+ },
+ "ex": null
+}
