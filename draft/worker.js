@@ -12,6 +12,14 @@ export default {
       if ((await env.ASSETS.fetch(new Request(v, { method: "HEAD" }))).ok) { const to = new URL(req.url); to.pathname += "/"; return Response.redirect(to.href, 301); }
     }
     r = new Response(r.body, r); r.headers.set("X-Robots-Tag", "noindex, nofollow");
+    /* an iPhone asks for a sound a piece at a time and won't play one that comes whole */
+    const want = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get("range") || "");
+    if (want && r.status === 200 && /\/audio\//.test(u.pathname)) {
+      const all = await r.arrayBuffer(), from = +want[1], to = Math.min(want[2] ? +want[2] : all.byteLength - 1, all.byteLength - 1), h = new Headers(r.headers);
+      h.set("accept-ranges", "bytes"); h.delete("content-length");
+      if (from > to) { h.set("content-range", "bytes */" + all.byteLength); return new Response(null, { status: 416, headers: h }); }
+      h.set("content-range", "bytes " + from + "-" + to + "/" + all.byteLength); return new Response(all.slice(from, to + 1), { status: 206, headers: h });
+    }
     if (!(r.headers.get("content-type") || "").includes("text/html")) return r;
     return new HTMLRewriter().on("body", { element(e) { e.append(MARK, { html: true }); } }).on("title", { element(e) { e.prepend("DRAFT: "); } }).transform(r);
   }
