@@ -11,7 +11,7 @@
   "At Christmas in 1958 the bus to Deal stopped at Oxney Bottom, where the road from Dover dips down through the trees, and a woman in dark clothes got on and went up the stairs. The conductor, Tom Relf, went up after her for the fare. There was nobody new on the top deck. One of the passengers told him that he'd seen her too, sitting in the seat behind him. When they got to Deal, Relf asked the driver, who said that yes, he had pulled up at Oxney for a passenger in dark clothes.",
   "Nine years later she did it again. People watched her climb the stairs of a double-decker, and the conductress went up and found an empty seat. The bus hadn't stopped again to let her off.",
   "She's called the Grey Lady, and the story is that she was going across to fetch water when she was run down by a horse and cart. Most people meet her from behind the wheel. Martin Husk was driving through when he passed an old lady in a dark grey cloak hobbling along the side of the road, and she went into the undergrowth and was gone. A coach driver couldn't stop in time and drove straight through her.",
-  "There was a village here once. The ruin of its church is still in the wood, and other things have been seen near it, a monk, and a highwayman. Some American soldiers driving back to their base just before D-Day saw a stagecoach and horses come out of the trees, cross the road, and go in among them on the other side.",
+  "There was a village here once. The ruin of its church is still in the wood, and other things have been seen near it, a monk, and a highwayman. In the 1960s John Everett took a photograph from inside it, looking out through the arch, and there's a dark shape among the trees that people take to be the highwayman. Some American soldiers driving back to their base just before D-Day saw a stagecoach and horses come out of the trees, cross the road, and go in among them on the other side.",
   "Three days before Christmas in 2023, at half past nine at night, Chris Johnson took some photographs at Oxney Bottom. There's a grey woman in them. She is high up in the sky, above where the village used to be."
  ],
  "visit": "The A258 between Dover and Deal is fast. Do not stop on it. The wood, the church and Oxney Court are private. The buses still go through.",
@@ -52,13 +52,14 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "oxney",
-  "w": 900,
-  "h": 675,
+  "f": "oxney_arch",
+  "w": 459,
+  "h": 755,
   "c": {
-   "a": "Oast House Archive, Geograph",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Crop_Field_near_Oxney_Bottom_Wood_-_geograph.org.uk_-_1997329.jpg"
+   "a": "John Everett, 1960s",
+   "l": "",
+   "u": "https://oxney.wordpress.com/ghosts-of-oxney-bottom/",
+   "p": "From inside the ruined church"
   }
  },
  "ex": null
