@@ -55,5 +55,16 @@
    "u": "https://commons.wikimedia.org/wiki/File:Galleried_courtyard_of_the_New_Inn,_Gloucester_(geograph_5236897).jpg"
   }
  },
- "ex": null
+ "ex": {
+  "f": "newinn_pint",
+  "w": 682,
+  "h": 400,
+  "by": "a full pint of beer standing on a table",
+  "cap": "The table, from the security camera, 2010",
+  "c": {
+   "a": "The New Inn, on GhostTheory",
+   "l": "",
+   "u": "https://ghosttheory.com/?p=6309"
+  }
+ }
 }

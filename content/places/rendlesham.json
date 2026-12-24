@@ -38,5 +38,16 @@
    "u": "https://commons.wikimedia.org/wiki/File:Rendlesham_Forest_UFO_Sculpture_-_geograph.org.uk_-_8120767.jpg"
   }
  },
- "ex": null
+ "ex": null,
+ "hear": {
+  "by": "You can still listen to the tape",
+  "cap": "The tape, 28 December 1980",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Rendelsham.ogg/Rendelsham.ogg.mp3",
+  "alt": "https://upload.wikimedia.org/wikipedia/commons/6/64/Rendelsham.ogg",
+  "c": {
+   "a": "Lt Col Charles Halt, from Wikimedia Commons",
+   "l": "",
+   "u": "https://commons.wikimedia.org/wiki/File:Rendelsham.ogg"
+  }
+ }
 }

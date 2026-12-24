@@ -196,3 +196,5 @@ figure.filecard img{height:auto;max-height:260px}
 .golink a svg{flex:none}
 /* a little dark at the foot of a photograph, so that the credit can be read on a pale one */
 .d-img:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,transparent,rgba(5,7,7,.78));pointer-events:none}.d-img .cred{z-index:1}
+.ex{margin-bottom:16px}.ex .fo{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;padding:0 14px;border:1px solid rgba(169,216,210,.4);border-radius:99px;color:var(--wisp);text-decoration:none}
+.hear{border:1px solid var(--moss);border-radius:12px;padding:12px 14px}.hear figcaption{margin:0;font-size:.95rem;color:var(--bone)}.hear audio{display:block;width:100%;margin-top:10px}

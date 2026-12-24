@@ -202,11 +202,12 @@
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
     if (window.Grades) h += Grades.strip(p.g, esc);
-    h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
-
-    /* a second picture: at the foot, or straight after the words when it is what they are about ("by" in the place's file) */
-    const extra = () => p.file && p.file.f === p.ex.f ? "" : '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt="' + (p.ex.by ? esc(p.ex.cap) : "") + '"><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
-    if (p.ex && p.ex.by) h += extra();
+    /* a picture or a recording that the words are about goes straight after them. In the place's file, "by" on "ex" or "hear" holds a few of those words;
+       a picture without it goes at the foot */
+    const more = (x) => x.to ? '<a class="fo" href="' + esc(x.to[1]) + '" rel="noopener">' + esc(x.to[0]) + "</a>" : "";
+    const extra = () => p.file && p.file.f === p.ex.f ? "" : '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt="' + (p.ex.by ? esc(p.ex.cap) : "") + '"><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption>" + more(p.ex) + "</figure>";
+    const hear = () => '<figure class="ex hear"><figcaption>' + esc(p.hear.cap) + (p.hear.c ? ". " + credit(p.hear.c) : "") + "</figcaption>" + (p.hear.src ? '<audio controls preload="none"><source src="' + esc(p.hear.src) + '" type="audio/mpeg"><source src="' + esc(p.hear.alt) + '" type="audio/ogg"></audio>' : "") + more(p.hear) + "</figure>";
+    h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>" + (p.ex && p.ex.by && t.includes(p.ex.by) ? extra() : "") + (p.hear && t.includes(p.hear.by) ? hear() : "")).join("");
     if (p.file) { const f = p.file, inner = '<img loading="lazy" src="img/' + f.f + '.jpg" alt="' + esc(f.alt) + '"><span class="fd">' + esc(f.when) + " &middot; " + esc(f.where) + "</span><b>" + esc(f.title) + "</b><span>" + esc(f.line) + "</span>";
       h += "<h3>From the files</h3>" + (f.to ? '<a class="filecard" href="' + f.to + '">' + inner + "</a>" : '<figure class="filecard">' + inner + (f.c ? "<small>" + credit(f.c) + "</small>" : "") + "</figure>"); }
     if (p.ex && !p.ex.by) h += extra();
@@ -216,6 +217,8 @@
     h += '<h3>Read more</h3><ul class="links">' + (p.src.length ? p.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") : "<li>Source not known</li>") + "</ul>";
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";
     const c = el("div", null, h); w.appendChild(c);
+    /* the map goes quiet while a recording plays */
+    c.querySelectorAll("audio").forEach((a) => { let was = false; a.addEventListener("play", () => { was = !!(window.MapSound && MapSound.on()); if (was) MapSound.stop(); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => { if (was) { was = false; MapSound.start(); } })); });
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
     tripButton(c, id);
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;

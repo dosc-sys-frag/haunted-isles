@@ -40,6 +40,7 @@ This is a guide and James has said not to apply it rigidly. Use judgement.
 - **Usually one** in a story's part or on a place's page.
 - **No invented secrecy.** No stamps or markings the thing never had.
 - **A drawn copy says so** in its line, as the Flannan telegram does.
+- **If the words talk about a photograph, a film or a recording, show it beside them.** In the place's file, `ex` holds a second picture and `hear` a recording (`src` and `alt` to play it there, or `to: ["Hear it", "link"]`). `by` is a few of the words it belongs to, and it goes straight after that paragraph. `to` on a picture adds a button, such as "Watch the film".
 - They are all listed in `content/files.json`. That one list writes the shelf on the About page (`"shelf": 0` keeps one off it), the card inside a told story (`"file": "<id>"` on an `img`, `audio`, `video` or `link` block) and the card under a place's story (`place` in the list). Where the card uses the place's own extra picture, the card replaces it and carries its credit. Add a file there and nowhere else.
 - Left as ordinary pictures on purpose: the Pendle drawing (from an 1849 novel, not from the trials), the Landseer painting in Edge Hill, and the gallery on `pictures.html`, which has its own layout.
 
@@ -157,7 +158,7 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 `js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
 
-`js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light and snow round that place on the map. Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
+`js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place and the snow round every place in its row on the map. Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
 
 ## The two controls on the map
 

@@ -13,7 +13,7 @@ def build():
     for f in glob.glob('content/places/*.json'):
         c = J(f); g = c['grade']
         P.append(dict(id=c['id'], n=c['n'], pl=c['pl'], nat=c['nat'], k=c['k'], era=c['era'], tag=c['tag'], story='\n\n'.join(c['text'][:-1]), rec=c['text'][-1], visit=c['visit'],
-                      src=c['src'], lat=c['lat'], lon=c['lon'], im=c.get('im'), ex=c.get('ex'), g=[g['last'], g['by'], g['temper'], g['nerve']]))
+                      src=c['src'], lat=c['lat'], lon=c['lon'], im=c.get('im'), ex=c.get('ex'), g=[g['last'], g['by'], g['temper'], g['nerve']], **({'hear': c['hear']} if c.get('hear') else {})))
     for x in J('content/files.json'):
         for p in P:
             if p['id'] == x.get('place') and 'file' not in p:

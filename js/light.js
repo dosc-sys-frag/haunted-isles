@@ -26,12 +26,20 @@ window.Light = function (map, opt) {
   const HALO = {}, CORE = {}, RING = {}; for (const k of ["haunt", "stones", "strange", "crop", "witch"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
   /* the featured ghost (js/featured.js): a paler, wider light than her neighbours, and snow coming down round her */
   const FT = window.HI_FEATURED, SNOWH = FT && halo("snow"), FLAKE = FT && (() => { const [x, g] = page(32); blob(g, 16, 16, 15, "snow", 1); return x; })();
-  const flakes = FT && FT.snow ? Array.from({ length: 74 }, (_, i) => ({ li: i % 8 ? i % 3 ? 0 : 1 : 2, x: R() * 2 - 1, y: R() * 2 - 1, v: 0.75 + R() * 0.5, ph: R() * TAU, sw: 0.5 + R() * 1.1, a: 0.5 + R() * 0.5 })) : []; let gust = 0, gustT = 0, gustN = 5, snowT = 0;
-  function snowRound(p, sec, near) {
-    const r = 58 + near * 140, dt = clamp(sec - snowT, 0, 0.06); snowT = sec;
+  /* it snows round every place in her row (Places), and the nearer you go the thicker it falls. One set of flakes serves them all: each place sees it from a different corner. */
+  const SNOWY = new Set(FT && FT.snow ? [FT.id].concat(FT.row ? FT.row.list.map((x) => x[0]) : []) : []);
+  const flakes = SNOWY.size ? Array.from({ length: 620 }, (_, i) => ({ li: i % 8 ? i % 3 ? 0 : 1 : 2, x: R() * 2, y: R() * 2, v: 0.75 + R() * 0.5, ph: R() * TAU, sw: 0.5 + R() * 1.1, a: 0.5 + R() * 0.5 })) : []; let gust = 0, gustT = 0, gustN = 5, snowT = 0;
+  const DEPTH = [[0.95, 1.9, 13], [1, 2.9, 22], [0.55, 5.4, 38]]; /* strength, size, speed */
+  function snowAll(sec, near) {
+    const deep = clamp((z - 4.4) / 8.6, 0, 1), r = 26 + deep * 70 + deep * deep * 150, dt = clamp(sec - snowT, 0, 0.06); snowT = sec;
+    const here = pts.filter((p) => p.sort === "place" && SNOWY.has(p.id) && p.f > 0.05 && p.sx > -r && p.sx < W + r && p.sy > -r && p.sy < H + r); if (!here.length) return;
     if (sec > gustN) { gustT = gustT ? 0 : 0.55 + R() * 0.45; gustN = sec + (gustT ? 3 + R() * 3.5 : 9 + R() * 13); } gust += (gustT - gust) * Math.min(1, dt * (gustT ? 0.9 : 0.5));
-    for (const f of flakes) { const s = [13, 22, 38][f.li] * f.v * (0.6 + near * 0.9) / r; f.ph += dt * f.sw; f.y += s * (1 + 0.3 * gust) * dt; f.x += (Math.cos(f.ph) * 4 + 3 + gust * (26 + 34 * f.li)) / r * dt; if (f.y > 1) { f.y = -1; f.x = R() * 2 - 1; } if (f.x > 1) f.x -= 2; if (f.x < -1) f.x += 2;
-      const e = clamp(1.05 - Math.hypot(f.x, f.y), 0, 1), k = [1.9, 2.9, 5.4][f.li] * (0.95 + near * 0.55); put(FLAKE, p.sx + f.x * r, p.sy + f.y * r, k, Math.min(1, e * 2.2) * f.a * [0.95, 1, 0.55][f.li] * p.f); }
+    for (const f of flakes) { const s = DEPTH[f.li][2] * f.v * (0.6 + near * 0.9) / r; f.ph += dt * f.sw; f.y = (f.y + s * (1 + 0.3 * gust) * dt) % 2; f.x = (f.x + (Math.cos(f.ph) * 4 + 3 + gust * (26 + 34 * f.li)) / r * dt + 2) % 2; }
+    for (const p of here) {
+      const mine = p.id === FT.id, n = Math.round((mine ? 60 : 26) + 180 * deep + 400 * deep * deep), ox2 = p.h * 2, oy2 = p.h2 * 2, k0 = (p.h3 * 97) | 0;
+      for (let i = 0; i < n && i < flakes.length; i++) { const f = flakes[(i + k0) % flakes.length], D2 = DEPTH[f.li], x = ((f.x + ox2) % 2) - 1, y = ((f.y + oy2) % 2) - 1, e = clamp(1.05 - Math.hypot(x, y), 0, 1); if (e < 0.03) continue;
+        put(FLAKE, p.sx + x * r, p.sy + y * r, D2[1] * (mine ? 1.05 : 0.95) * (1 + deep * 0.5), Math.min(1, e * 2.6) * Math.min(1, f.a * 1.25) * D2[0] * p.f); }
+    }
   }
   const MIST = cloud("mist"), SEA = cloud("sea"); RING.bone = ring("bone"); CORE.bone = core("bone");
 
@@ -98,7 +106,7 @@ window.Light = function (map, opt) {
           for (let q = 1; q <= n; q++) { const u = q / n, v = 0.5 + 0.5 * Math.sin(u * L / 23 + h * 40 + k * 3 - A * 0.5) * Math.sin(u * L / 61 + k * 5 + A * 0.13); c.strokeStyle = rgba("trail", 1); c.globalAlpha = (k ? 0.3 + 0.45 * v : 0.8 + 0.2 * v) * rise; c.lineWidth = k ? 0.8 + 1.5 * v : 2.1 + 2.7 * v; c.beginPath(); c.moveTo(pt[q - 1][0], pt[q - 1][1]); c.lineTo(pt[q][0], pt[q][1]); c.stroke(); } } } }
     if (spot) { const x = X(spot), y = Y(spot), q = (sec % 2.6) / 2.6; put(CORE.bone, x, y, 13, 0.7); put(RING.bone, x, y, 16 + q * 26, (1 - q) * 0.75); }
     if (sel && !calm) { const p = pts.find((o) => o.sort === "place" && o.id === sel); if (p && !p.off) { const q = (sec % 2.8) / 2.8; put(RING[p.k], p.sx, p.sy, 14 + q * 34, (1 - q) * 0.7); } }
-    if (FT && flakes.length) { const p = pts.find((o) => o.sort === "place" && o.id === FT.id); if (p && !p.off && p.f > 0.05) snowRound(p, sec, near); }
+    if (flakes.length) snowAll(sec, near);
     if (calm) return;
 
     embers = embers.filter((e) => { const p = (t - e.t) / e.d; if (p >= 1) return false; if (!e.p.off && e.p.f > 0.5) { const x = e.p.sx + e.x + e.s * p + Math.sin(p * 9 + e.w) * 2.4, y = e.p.sy - e.u * p; put(CORE.strange, x, y, 2.5 * (1 - p * 0.5), Math.sin(Math.PI * Math.min(1, p * 1.3)) * 0.9 * (1 - p * 0.4)); } return true; });

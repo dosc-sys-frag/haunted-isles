@@ -39,5 +39,16 @@
    "u": "https://commons.wikimedia.org/wiki/File:Burton_Agnes_Hall_Gatehouse.jpg"
   }
  },
- "ex": null
+ "ex": {
+  "f": "burtonagnes_sisters",
+  "w": 600,
+  "h": 400,
+  "by": "with Anne in black",
+  "cap": "The three sisters, with Anne on the right",
+  "c": {
+   "a": "Photographed by Hedgehog Cycling",
+   "l": "",
+   "u": "https://hedgehogcycling.co.uk/burton-agnes.html"
+  }
+ }
 }

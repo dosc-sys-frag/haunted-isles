@@ -46,5 +46,20 @@
    "u": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_%283%29.jpg"
   }
  },
- "ex": null
+ "ex": {
+  "f": "hampton_door",
+  "w": 560,
+  "h": 412,
+  "by": "a figure in a long robe steps out",
+  "cap": "The figure at the fire doors, October 2003",
+  "c": {
+   "a": "Historic Royal Palaces",
+   "l": "",
+   "u": "https://www.hrp.org.uk/hampton-court-palace/history-and-stories/historic-hauntings-at-hampton-court-palace/"
+  },
+  "to": [
+   "Watch the film",
+   "https://www.youtube.com/watch?v=lne_ye2UYBo"
+  ]
+ }
 }

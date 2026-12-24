@@ -55,5 +55,20 @@
    "u": "https://commons.wikimedia.org/wiki/File:Belgrave_Hall_-_geograph.org.uk_-_2408591.jpg"
   }
  },
- "ex": null
+ "ex": {
+  "f": "belgrave_figure",
+  "w": 448,
+  "h": 270,
+  "by": "It was there for five seconds",
+  "cap": "The figure, at twelve minutes to five in the morning on 23 December 1998",
+  "c": {
+   "a": "Belgrave Hall, on YouTube",
+   "l": "",
+   "u": "https://www.youtube.com/watch?v=1yamrAdDZCU"
+  },
+  "to": [
+   "Watch the BBC News report",
+   "https://www.youtube.com/watch?v=JI3e229zu40"
+  ]
+ }
 }

@@ -39,5 +39,16 @@
    "u": "https://commons.wikimedia.org/wiki/File:Raynham_Hall.jpg"
   }
  },
- "ex": null
+ "ex": {
+  "f": "raynham_lady",
+  "w": 835,
+  "h": 960,
+  "by": "The photograph ran in Country Life",
+  "cap": "The photograph from Country Life, December 1936",
+  "c": {
+   "a": "Captain Provand and Indre Shira for Country Life",
+   "l": "",
+   "u": "https://www.countrylife.co.uk/nature/the-day-a-country-life-photographer-captured-an-image-of-a-ghost-234642"
+  }
+ }
 }

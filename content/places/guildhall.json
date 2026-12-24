@@ -59,5 +59,20 @@
    "u": "https://commons.wikimedia.org/wiki/File:Leicester_the_Guildhall_-_geograph.org.uk_-_2115336.jpg"
   }
  },
- "ex": null
+ "ex": {
+  "f": "guildhall_floor",
+  "w": 305,
+  "h": 273,
+  "by": "something crawling along the floor",
+  "cap": "The security camera in the Guildhall, 21 September 2006",
+  "c": {
+   "a": "Spotted: Ghosts, on YouTube",
+   "l": "",
+   "u": "https://www.youtube.com/watch?v=A_vR6ieHyS0"
+  },
+  "to": [
+   "Watch the film",
+   "https://www.youtube.com/watch?v=A_vR6ieHyS0"
+  ]
+ }
 }

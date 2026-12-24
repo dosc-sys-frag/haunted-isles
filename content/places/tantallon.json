@@ -60,5 +60,16 @@
    "u": "https://commons.wikimedia.org/wiki/File:Tantallon_Castle,_2015.JPG"
   }
  },
- "ex": null
+ "ex": {
+  "f": "tantallon_face",
+  "w": 648,
+  "h": 648,
+  "by": "The figure has a pale face",
+  "cap": "The opening in the gatehouse. The face is behind the railings, on the left",
+  "c": {
+   "a": "Christopher Aitchison",
+   "l": "",
+   "u": "https://www.foxnews.com/story/mysterious-figure-in-castle-window-has-photo-experts-stumped"
+  }
+ }
 }
