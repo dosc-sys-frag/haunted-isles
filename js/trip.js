@@ -63,7 +63,7 @@
   h += '<div class="tp-end" id="tend"></div></div>';
   box.innerHTML = h;
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const ending = () => { $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="sightings.html#diary">Your diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 

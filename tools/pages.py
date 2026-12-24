@@ -52,8 +52,8 @@ see='''
 <label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
 <label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
 <label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
-<div class="acts2"><button type="submit" class="btn go">Copy my account</button><button type="button" class="btn" id="n-share">Send it to someone</button></div>
-<p class="note" id="n-msg" aria-live="polite">Copy it before you leave the page.</p>
+<div class="acts2"><button type="submit" class="btn go">Keep it in your diary</button></div><p class="dy-q"><button type="button" id="n-copy">Copy it</button><button type="button" id="n-share">Send it to someone</button></p>
+<p class="note" id="n-msg" aria-live="polite"></p>
 </form></div>
 <div class="sect"><h3>What people say it is</h3>
 <ul class="causes">
@@ -71,7 +71,7 @@ see='''
 <li><b>Your local archive or history society</b> They may know who lived in the house, and whether anyone has seen it before you.</li>
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
-page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')))
+page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.','<div id="diary"></div>'+sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/trips.js','js/diary.js','js/account.js','js/seen.js'))
 
 
 pat='''<div class="finds">
@@ -162,7 +162,7 @@ legal=sec('','Privacy and terms','Last changed on 24 December 2026.','''
 <p><b>Favourites, road trips and the diary.</b> These are kept in your browser. If you send somebody a trip, its name, its date, its stops and who is going are all in the link, so anybody who has the link can read them. Your diary is not in it.</p>
 <p><b>If you sign in.</b> The site keeps your email address, your favourites, your trips and the words in your diary, so that you can have them on more than one device. Nobody else can read them through the site. Pictures you add to the diary stay on the device you added them on. You can delete your account, and everything in it, from the account page at any time.</p>
 <p><b>If you send an invitation.</b> Your friend's address is used to send that one email and is not added to any list. A scrambled code made from it is kept for 90 days, to stop anybody being sent too many. If they ask for no more, that code is kept so that no more are sent. They see your name and the note you wrote, and a reply from them goes to your email address.</p>
-<p><b>What you write.</b> The notes on the page about seeing something are never sent anywhere. They stay in your browser until you copy them or leave the page.</p></div>
+<p><b>If you write down something you saw.</b> It goes in your diary, and nobody else sees it unless you send it to them.</p></div>
 <div class="sect"><h3>Other companies</h3>
 <p>Like every website, this one is delivered by other services, and each of them sees the internet address of your device when it sends you something. They are GitHub, which hosts the site; Supabase, which keeps the accounts, in London; Resend, which sends the emails; Google Fonts, for the lettering; jsDelivr, for the map software; and OpenFreeMap, for the map itself.</p>
 <p>Some stories play a recording from Wikimedia Commons or a film from YouTube, and some pages link to other websites. Those services have their own privacy policies. The YouTube films load only when you press play.</p></div>
@@ -210,7 +210,6 @@ plan='''<section id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="min
 <p class="cred pl-cred">The Drummer of Tedworth, from <a href="https://commons.wikimedia.org/wiki/File:Devil_and_Drum_from_Saducismus_Triumphatus.png" rel="noopener">Joseph Glanvill</a>'s Saducismus Triumphatus, 1681. The werewolf, from a German woodcut of 1722.</p>'''
 TRIPCSS='<link href="css/trip.css" rel="stylesheet">\n'
 page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Pick the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/rows.js','js/trips.js','js/diary.js','js/account.js','js/plan.js'),TRIPCSS)
-page('diary.html','diary','Your diary','What happened on your haunted road trips.',sec('','Your diary','','<div id="dy"></div>'),('js/trips.js','js/diary.js','js/account.js','js/pages-diary.js'),'<meta name="robots" content="noindex">\n'+TRIPCSS)
 page('account.html','account','Sign in','Sign in to The Haunted Isles to have your favourites, trips and diary on any phone or computer.','<section class="ferry" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in" id="fyin"></div></section>',('js/trips.js','js/diary.js','js/account.js','js/ferry.js'),'<meta name="robots" content="noindex">\n<link href="css/ferry.css" rel="stylesheet">\n')
 page('no-more.html','','No more invitations','No more invitations from the ferryman.','<section class="ferry" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in" id="fyin" data-stop="1"></div></section>',('js/account.js','js/ferry.js'),'<meta name="robots" content="noindex">\n<link href="css/ferry.css" rel="stylesheet">\n')
 page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in Britain and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/diary.js','js/account.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)

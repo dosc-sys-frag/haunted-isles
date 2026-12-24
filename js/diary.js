@@ -52,5 +52,5 @@ window.Diary = (function () {
       li.querySelector(".di-p").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b || !confirm("Take this picture out of your diary?")) return; e.p.splice(+b.dataset.x, 1); pics(li, e); keep(li, e); });
     });
   }
-  return { open, all, every, set, clear, forget, name: (id) => id };
+  return { open, all, put, every, set, clear, forget, name: (id) => id };
 })();
