@@ -6,7 +6,9 @@
   "lon": -0.2253,
   "line": "Late at night the bar staff hear a woman call out a greeting. They think it is Miss Lawrence, who built the place.",
   "src": "https://en.wikipedia.org/wiki/The_Cloisters_(Letchworth)",
-  "what": ""
+  "what": "",
+  "cty": "Hertfordshire",
+  "nat": "England"
  },
  {
   "id": "flaskhighgate",
@@ -15,7 +17,9 @@
   "lon": -0.1511,
   "line": "A woman haunts the bar where Dick Turpin is said to have hidden in the stables and Hogarth to have drunk.",
   "src": "https://en.wikipedia.org/wiki/The_Flask,_Highgate",
-  "what": "Grade II listed public house in Highgate, London"
+  "what": "Grade II listed public house in Highgate, London",
+  "cty": "London",
+  "nat": "England"
  },
  {
   "id": "shardendlake",
@@ -24,7 +28,9 @@
   "lon": -1.7716,
   "line": "A man in a top hat walks beside the water.",
   "src": "https://en.wikipedia.org/wiki/Shard_End_Lake",
-  "what": "lake in the United Kingdom"
+  "what": "lake in the United Kingdom",
+  "cty": "West Midlands",
+  "nat": "England"
  },
  {
   "id": "ringlestoneinn",
@@ -33,7 +39,9 @@
   "lon": 0.6924,
   "line": "Footsteps come up from the cellar and stop just before the top. Barrels are heard being rolled about when nobody is down there.",
   "src": "https://en.wikipedia.org/wiki/Ringlestone_Inn",
-  "what": "pub in Wormshill, Maidstone, Kent, England"
+  "what": "pub in Wormshill, Maidstone, Kent, England",
+  "cty": "Kent",
+  "nat": "England"
  },
  {
   "id": "royallyceumtheatre",
@@ -42,7 +50,9 @@
   "lon": -3.2043,
   "line": "A blue lady, thought to be Ellen Terry, who acted in the first play put on here.",
   "src": "https://en.wikipedia.org/wiki/Royal_Lyceum_Theatre",
-  "what": "theatre in Edinburgh, Scotland"
+  "what": "theatre in Edinburgh, Scotland",
+  "cty": "Edinburgh",
+  "nat": "Scotland"
  },
  {
   "id": "saltounhall",
@@ -51,7 +61,9 @@
   "lon": -2.8643,
   "line": "A grey lady.",
   "src": "https://en.wikipedia.org/wiki/Saltoun_Hall",
-  "what": "castle in East Lothian, Scotland"
+  "what": "castle in East Lothian, Scotland",
+  "cty": "East Lothian",
+  "nat": "Scotland"
  },
  {
   "id": "newcollegelane",
@@ -60,7 +72,9 @@
   "lon": -1.2533,
   "line": "Hooves and men in armour, from a night in the Civil War when Prince Rupert's volunteers gathered here for a raid. In June 1968 a student paper reported a phantom horse and carriage.",
   "src": "https://en.wikipedia.org/wiki/New_College_Lane",
-  "what": "street in Oxford, England"
+  "what": "street in Oxford, England",
+  "cty": "Oxfordshire",
+  "nat": "England"
  },
  {
   "id": "oldfarmhousesouthamp",
@@ -69,7 +83,9 @@
   "lon": -1.3925,
   "line": "An Irish girl who lived here got pregnant and was never seen again. A skull was dug up in the cellar and kept behind the bar. If anyone goes into the attic, the jukebox plays up for days.",
   "src": "https://en.wikipedia.org/wiki/Old_Farmhouse,_Southampton",
-  "what": ""
+  "what": "",
+  "cty": "Hampshire",
+  "nat": "England"
  },
  {
   "id": "meldrumhouse",
@@ -78,7 +94,9 @@
   "lon": -2.3124,
   "line": "A white lady.",
   "src": "https://en.wikipedia.org/wiki/Meldrum_House",
-  "what": "house in Aberdeenshire, Scotland"
+  "what": "house in Aberdeenshire, Scotland",
+  "cty": "Aberdeenshire",
+  "nat": "Scotland"
  },
  {
   "id": "punchbowllancashire",
@@ -87,7 +105,9 @@
   "lon": -2.4969,
   "line": "Ned King, a highwayman, was hanged in 1741 and came back to the pub where he used to drink. It was pulled down in 2021 without permission, and the owners were told to build it again.",
   "src": "https://en.wikipedia.org/wiki/Punch_Bowl,_Lancashire",
-  "what": ""
+  "what": "",
+  "cty": "Lancashire",
+  "nat": "England"
  },
  {
   "id": "menacuddle",
@@ -96,7 +116,9 @@
   "lon": -4.796,
   "line": "A holy well in a wood, where people have met a huge black beast.",
   "src": "https://en.wikipedia.org/wiki/Menacuddle",
-  "what": "historic location in St Austell, Cornwall"
+  "what": "historic location in St Austell, Cornwall",
+  "cty": "Cornwall",
+  "nat": "England"
  },
  {
   "id": "lowerbell",
@@ -105,7 +127,9 @@
   "lon": 0.5078,
   "line": "In some tellings the girl on Blue Bell Hill asks for a lift outside this pub at the bottom of the road.",
   "src": "https://en.wikipedia.org/wiki/Lower_Bell",
-  "what": "pub in Kent, England"
+  "what": "pub in Kent, England",
+  "cty": "Kent",
+  "nat": "England"
  },
  {
   "id": "lochlevencastle",
@@ -114,7 +138,9 @@
   "lon": -3.3918,
   "line": "Mary, Queen of Scots, lost twins while she was a prisoner on this island. She is still waiting for them.",
   "src": "https://en.wikipedia.org/wiki/Lochleven_Castle",
-  "what": ""
+  "what": "",
+  "cty": "Perth and Kinross",
+  "nat": "Scotland"
  },
  {
   "id": "lochnellcastle",
@@ -123,7 +149,9 @@
   "lon": -5.4361,
   "line": "A brownie lives here, and people have heard music that nobody was playing.",
   "src": "https://en.wikipedia.org/wiki/Lochnell_Castle",
-  "what": ""
+  "what": "",
+  "cty": "Argyll and Bute",
+  "nat": "Scotland"
  },
  {
   "id": "knockcastle",
@@ -132,7 +160,9 @@
   "lon": -5.8472,
   "line": "A green lady who smiles when good news is on its way to the family and weeps when it is bad. A gruagach looked after the cattle.",
   "src": "https://en.wikipedia.org/wiki/Knock_Castle_(Isle_of_Skye)",
-  "what": ""
+  "what": "",
+  "cty": "Highland",
+  "nat": "Scotland"
  },
  {
   "id": "macduffscastle",
@@ -141,7 +171,9 @@
   "lon": -3.0579,
   "line": "Mary Sibbald was found guilty of theft and died here. She is the grey lady.",
   "src": "https://en.wikipedia.org/wiki/Macduff%27s_Castle",
-  "what": "castle in Fife, Scotland"
+  "what": "castle in Fife, Scotland",
+  "cty": "Fife",
+  "nat": "Scotland"
  },
  {
   "id": "lennoxtower",
@@ -150,7 +182,9 @@
   "lon": -3.3226,
   "line": "A young widow came to her husband's family for help, and they turned her away. She is the white lady by the river.",
   "src": "https://en.wikipedia.org/wiki/Lennox_Tower",
-  "what": "tower house in Edinburgh, Scotland"
+  "what": "tower house in Edinburgh, Scotland",
+  "cty": "Edinburgh",
+  "nat": "Scotland"
  },
  {
   "id": "northambridge",
@@ -159,7 +193,9 @@
   "lon": -1.386,
   "line": "The police picked up a girl who was soaked to the skin and drove her home. When they got there the car was empty. She had been dead for months.",
   "src": "https://en.wikipedia.org/wiki/Northam_Bridge",
-  "what": "bridge in United Kingdom"
+  "what": "bridge in United Kingdom",
+  "cty": "Hampshire",
+  "nat": "England"
  },
  {
   "id": "garletoncastle",
@@ -168,7 +204,9 @@
   "lon": -2.7874,
   "line": "A man, and heavy footsteps.",
   "src": "https://en.wikipedia.org/wiki/Garleton_Castle",
-  "what": "scheduled monument in East Lothian, Scotland"
+  "what": "scheduled monument in East Lothian, Scotland",
+  "cty": "East Lothian",
+  "nat": "Scotland"
  },
  {
   "id": "owainglyndwrhotel",
@@ -177,7 +215,9 @@
   "lon": -3.3731,
   "line": "A young woman who loved the local clergyman, which nobody would forgive.",
   "src": "https://en.wikipedia.org/wiki/Owain_Glyndwr_Hotel",
-  "what": "hotel in Corwen, Denbighshire, Wales"
+  "what": "hotel in Corwen, Denbighshire, Wales",
+  "cty": "Denbighshire",
+  "nat": "Wales"
  },
  {
   "id": "ardblaircastle",
@@ -186,7 +226,9 @@
   "lon": -3.3634,
   "line": "Lady Jean Drummond fell in love with one of the Blairs, though the families were at war. She died in the marsh, and now she goes from room to room in green silk, looking for something.",
   "src": "https://en.wikipedia.org/wiki/Ardblair_Castle",
-  "what": "castle in Perth and Kinross, Scotland"
+  "what": "castle in Perth and Kinross, Scotland",
+  "cty": "Perth and Kinross",
+  "nat": "Scotland"
  },
  {
   "id": "brimscastle",
@@ -195,7 +237,9 @@
   "lon": -3.6487,
   "line": "Patrick Sinclair got tired of his lover, killed her and hid the body in the castle. She is the white lady.",
   "src": "https://en.wikipedia.org/wiki/Brims_Castle",
-  "what": "tower house in Highland, Scotland"
+  "what": "tower house in Highland, Scotland",
+  "cty": "Caithness",
+  "nat": "Scotland"
  },
  {
   "id": "duckerson",
@@ -204,7 +248,9 @@
   "lon": -1.2564,
   "line": "An old basket chair appears in the room above the shop, stays for a few seconds, and fades.",
   "src": "https://en.wikipedia.org/wiki/Ducker_%26_Son",
-  "what": "shop in Oxford, Oxfordshire, England"
+  "what": "shop in Oxford, Oxfordshire, England",
+  "cty": "Oxfordshire",
+  "nat": "England"
  },
  {
   "id": "glasshayes",
@@ -213,7 +259,9 @@
   "lon": -1.5717,
   "line": "The first owner's wife died here in 1826 and hasn't left.",
   "src": "https://en.wikipedia.org/wiki/Glasshayes",
-  "what": "country house hotel in Lyndhurst, New Forest, England"
+  "what": "country house hotel in Lyndhurst, New Forest, England",
+  "cty": "Hampshire",
+  "nat": "England"
  },
  {
   "id": "gulliverstavern",
@@ -222,7 +270,9 @@
   "lon": -1.9026,
   "line": "Isaac Gulliver, the smuggler, still comes in.",
   "src": "https://en.wikipedia.org/wiki/Gulliver's_Tavern",
-  "what": ""
+  "what": "",
+  "cty": "Dorset",
+  "nat": "England"
  },
  {
   "id": "craigcrookcastle",
@@ -231,7 +281,9 @@
   "lon": -3.2657,
   "line": "Lord Jeffrey, a judge and a feared book reviewer, who loved the place.",
   "src": "https://en.wikipedia.org/wiki/Craigcrook_Castle",
-  "what": "castle in City of Edinburgh, Scotland"
+  "what": "castle in City of Edinburgh, Scotland",
+  "cty": "Edinburgh",
+  "nat": "Scotland"
  },
  {
   "id": "dornochcastle",
@@ -240,7 +292,9 @@
   "lon": -4.0299,
   "line": "Andrew McCornish was hanged for stealing sheep. Janet Horne, burned in Dornoch in 1727, was the last person executed for witchcraft in Britain.",
   "src": "https://en.wikipedia.org/wiki/Dornoch_Castle",
-  "what": "castle in Highland, Scotland"
+  "what": "castle in Highland, Scotland",
+  "cty": "Highland",
+  "nat": "Scotland"
  },
  {
   "id": "eastgatehotel",
@@ -249,7 +303,9 @@
   "lon": -1.2494,
   "line": "Royalist soldiers walk through the walls, where the old city gate used to be.",
   "src": "https://en.wikipedia.org/wiki/Eastgate_Hotel",
-  "what": "hotel in Oxford, Oxfordshire, England"
+  "what": "hotel in Oxford, Oxfordshire, England",
+  "cty": "Oxfordshire",
+  "nat": "England"
  },
  {
   "id": "chirtonhall",
@@ -258,7 +314,9 @@
   "lon": -1.4613,
   "line": "The Duke of Argyll's mistress lived here, and afterwards people went on hearing the rustle of her silk dress. The lane outside became Silkey's Lane.",
   "src": "https://en.wikipedia.org/wiki/Chirton_Hall",
-  "what": "country house in Chirton, Tyne and Wear"
+  "what": "country house in Chirton, Tyne and Wear",
+  "cty": "Tyne and Wear",
+  "nat": "England"
  },
  {
   "id": "clonbeithcastle",
@@ -267,7 +325,9 @@
   "lon": -4.6439,
   "line": "A servant girl was riding to meet her sweetheart when she and her horse went down an old mine shaft. She is out in the fields round Auchentiber.",
   "src": "https://en.wikipedia.org/wiki/Clonbeith_Castle",
-  "what": "country house ruins in North Ayrshire, Scotland"
+  "what": "country house ruins in North Ayrshire, Scotland",
+  "cty": "North Ayrshire",
+  "nat": "Scotland"
  },
  {
   "id": "elthampalace",
@@ -276,7 +336,9 @@
   "lon": 0.0484,
   "line": "A member of staff died the week after he retired. Since then he has taken visitors round the palace on a day when it was meant to be empty.",
   "src": "https://en.wikipedia.org/wiki/Eltham_Palace",
-  "what": "historic house museum"
+  "what": "historic house museum",
+  "cty": "London",
+  "nat": "England"
  },
  {
   "id": "carbisdalecastle",
@@ -285,7 +347,9 @@
   "lon": -4.4086,
   "line": "It was a youth hostel for more than sixty years, and the ghost was called Betty.",
   "src": "https://en.wikipedia.org/wiki/Carbisdale_Castle",
-  "what": "castle in Highland, Scotland"
+  "what": "castle in Highland, Scotland",
+  "cty": "Highland",
+  "nat": "Scotland"
  },
  {
   "id": "bursledon",
@@ -294,7 +358,9 @@
   "lon": -1.3117,
   "line": "Polly Crook liked her cider and her pipe, and one night on the railway bridge she set light to herself.",
   "src": "https://en.wikipedia.org/wiki/Bursledon",
-  "what": "village and civil parish in Hampshire"
+  "what": "village and civil parish in Hampshire",
+  "cty": "Hampshire",
+  "nat": "England"
  },
  {
   "id": "abingdonbridge",
@@ -303,7 +369,9 @@
   "lon": -1.2791,
   "line": "A woman's head and arms, under the water.",
   "src": "https://en.wikipedia.org/wiki/Abingdon_Bridge",
-  "what": "bridge over the River Thames at the town of Abingdon-on-Thames, England"
+  "what": "bridge over the River Thames at the town of Abingdon-on-Thames, England",
+  "cty": "Oxfordshire",
+  "nat": "England"
  },
  {
   "id": "ardrossancastle",
@@ -312,7 +380,9 @@
   "lon": -4.8101,
   "line": "William Wallace threw the garrison into the dungeon and left them, and comes back to the ruin on stormy nights.",
   "src": "https://en.wikipedia.org/wiki/Ardrossan_Castle",
-  "what": "castle in North Ayrshire, Scotland"
+  "what": "castle in North Ayrshire, Scotland",
+  "cty": "North Ayrshire",
+  "nat": "Scotland"
  },
  {
   "id": "portlickcastle",
@@ -321,7 +391,9 @@
   "lon": -7.9121,
   "line": "A blue lady.",
   "src": "https://en.wikipedia.org/wiki/Portlick_Castle",
-  "what": "medieval castle in Westmeath, Ireland"
+  "what": "medieval castle in Westmeath, Ireland",
+  "cty": "County Westmeath",
+  "nat": "Ireland"
  },
  {
   "id": "kilgobbincastle",
@@ -330,6 +402,8 @@
   "lon": -6.2131,
   "line": "A man in armour, and a woman carrying a bucket of water with coins rattling in her apron.",
   "src": "https://en.wikipedia.org/wiki/Kilgobbin_Castle_(Dublin)",
-  "what": ""
+  "what": "",
+  "cty": "County Dublin",
+  "nat": "Ireland"
  }
 ]

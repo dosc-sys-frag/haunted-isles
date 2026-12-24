@@ -3,7 +3,10 @@
   "use strict";
   const $ = (s) => document.querySelector(s), box = $("#trip");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const T = Trips.parse(location.hash), toDiary = /(^|[#&])at=diary/.test(location.hash);
+  const T = Trips.parse(location.hash), kept = history.state && history.state.trip && Trips.get(history.state.trip), toDiary = /(^|[#&])at=diary/.test(location.hash);
+  /* coming back to a trip that has been changed since: show it as it is now, not as the address remembers it */
+  if (kept && kept.s.length && Trips.link(kept) !== Trips.link(T)) { Object.assign(T, { n: kept.n || "", d: kept.d || "", w: kept.w || "", s: kept.s.slice() }); history.replaceState(history.state, "", Trips.link(T)); }
+  addEventListener("pageshow", (e) => { const t = e.persisted && mine && Trips.get(mine.k); if (t && Trips.link(t) !== Trips.link(T)) location.reload(); });
   if (!T.s.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">There is no trip at this address.</p><p><a class="btn" href="plan.html">Plan one</a></p></div>'; return; }
   let G, N = {};
   try { G = await Get("data/guide.json"); } catch (e) { return; }
@@ -29,13 +32,14 @@
 
   /* the parts that depend on the stops and their order, written again whenever that changes */
   function night() {
+    const one = S.length < 2;   /* with a single stop there is nothing to compare, and its own card says the rest */
     /* the whole trip, read from its grades */
     const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], nerve = graded.slice().sort((a, b) => b.g[3] - a.g[3])[0];
-    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (!worst && !nerve && !sun) return "";
-    let h = '<section class="tp-night"><h2>The night ahead</h2><div class="tp-tiles">';
-    if (worst) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<b>" + Grades.TEMPER[worst.g[2]] + "</b><small>" + esc(worst.n) + (worst.g[2] > 2 ? " is where you're most likely to run into trouble on this trip." : " is the nearest you'll come to trouble on this trip.") + "</small></div>";
-    if (nerve && nerve.g[3]) h += '<div class="gr-tile gr-n' + nerve.g[3] + '">' + Grades.candles(nerve.g[3]) + "<b>" + esc(Grades.NERVE[nerve.g[3]]) + "</b><small>" + esc(nerve.n) + (nerve.g[3] > 2 ? " is the scariest place to visit on this trip." : " is the hardest place to visit on this trip, and it isn't very hard.") + "</small></div>";
-    h += "</div>";
+    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (one ? !sun && !moon : !worst && !nerve && !sun) return "";
+    let h = '<section class="tp-night"><h2>The night ahead</h2>' + (one ? "" : '<div class="tp-tiles">');
+    if (worst && !one) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<b>" + Grades.TEMPER[worst.g[2]] + "</b><small>" + esc(worst.n) + (worst.g[2] > 2 ? " is where you're most likely to run into trouble on this trip." : " is the nearest you'll come to trouble on this trip.") + "</small></div>";
+    if (nerve && nerve.g[3] && !one) h += '<div class="gr-tile gr-n' + nerve.g[3] + '">' + Grades.candles(nerve.g[3]) + "<b>" + esc(Grades.NERVE[nerve.g[3]]) + "</b><small>" + esc(nerve.n) + (nerve.g[3] > 2 ? " is the scariest place to visit on this trip." : " is the hardest place to visit on this trip, and it isn't very hard.") + "</small></div>";
+    if (!one) h += "</div>";
     if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
     return h + "</section>";
   }
@@ -59,7 +63,7 @@
     $("#tshort").hidden = S.length < 4; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
   }
 
-  h += '<section class="tp-diary"><h2>Your ghost diary</h2><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to keep your ghost diary</a></p></section>';
+  h += '<section class="tp-diary"><h2>Your ghost diary</h2><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to have your ghost diary on your other devices</a></p></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
   const olds = S.filter((p) => p.et).map((p) => esc(p.et.cap) + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a>");
   if (olds.length) h += '<p class="cred tp-cred">Old pictures. ' + olds.join(". ") + ".</p>";
@@ -79,7 +83,7 @@
   });
   $("#tdone").addEventListener("click", () => ordering(false)); $("#tshort").addEventListener("click", () => { const s = Trips.shortest(S).map((p) => p.id); $("#tstops").dispatchEvent(new CustomEvent("order", { detail: s })); });
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="sightings.html#diary">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="sightings.html#diary">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 

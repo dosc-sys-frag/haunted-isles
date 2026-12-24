@@ -338,3 +338,6 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 @media(min-width:900px){.ab-fire{min-height:340px}.ab-fire::after{background:linear-gradient(90deg,rgba(4,6,8,.75),transparent 55%)}.ab-fire>span{margin:auto 0;padding:34px 40px}}
 @media(max-width:899px){.ab-fire{min-height:380px}.ab-fire>span{margin:0;padding:22px 20px}.ab-fire::after{background:linear-gradient(180deg,rgba(4,6,8,.8),transparent 55%)}}
 #gal2 .im img{filter:none}
+
+/* on a computer the trails and the months are all in view, on as many lines as they need */
+@media(min-width:900px){#tjump,#mjump{flex-wrap:wrap;overflow:visible;row-gap:8px}}

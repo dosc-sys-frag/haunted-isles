@@ -61,7 +61,7 @@
     style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
   }
   /* A link to one place opens on that place. It doesn't start with the whole country and travel. */
-  const first = (() => { const h = location.hash.slice(1), p = h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("s-") ? H.find((x) => x.id === h.slice(2)) : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
+  const first = (() => { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h), p = way ? byId[way[2]] : h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("s-") ? H.find((x) => x.id === h.slice(2)) : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
   /* until the map is here, this stands in for it: it remembers what is to be listened for, and lets the rest go by */
   const later = [], C0 = first ? { lng: first.lon, lat: first.lat } : { lng: -3.6, lat: 54.6 }, FAKE = { on: (...a) => { later.push(["on", a]); }, once: (...a) => { later.push(["once", a]); }, getZoom: () => (first ? 9 : 4.6), getCenter: () => C0, unproject: () => C0, project: () => ({ x: innerWidth / 2, y: innerHeight / 3 }), getCanvas: () => document.createElement("canvas"), querySourceFeatures: () => [], queryRenderedFeatures: () => [] };
   let map = new Proxy({}, { get: (o, k) => FAKE[k] || (() => undefined) });
@@ -102,7 +102,9 @@
   /* towns and villages, so that a search for one can say what is near it. Fetched the first time somebody goes to search. */
   let GAZ = null; const getTowns = () => { if (GAZ) return; GAZ = []; Get("data/towns.json").then((d) => { GAZ = d.map((t) => [plainText(t[0]), t[0], t[1], t[2]]); if (st.q) { renderList(); goTown(); } }).catch(() => { GAZ = null; }); };
   const townQ = () => { const q = plainText(st.q).replace(/\s+/g, " ").trim(); return (q.length > 2 && GAZ && GAZ.find((t) => t[0] === q)) || null; };
-  let townT = 0; const goTown = () => { clearTimeout(townT); townT = setTimeout(() => { const t = st.q && townQ(); if (t && st.view === "list") map.easeTo({ center: [t[2], t[3]], zoom: 9.6, offset: offs(), duration: 900 }); }, 700); };
+  let townT = 0; const goTown = () => { clearTimeout(townT); townT = setTimeout(() => { const t = st.q && townQ(); if (t && st.view === "list") map.easeTo({ center: [t[2], t[3]], zoom: 9.6, offset: offs(), duration: 900 }); else if (!t && st.view === "list" && st.q.length > 2 && st.hits && st.hits.length) goHits(st.hits); }, 700); };
+  /* a search that isn't for a town goes to what it found: straight there for one, and out far enough to see them all for more */
+  function goHits(l) { if (l.length === 1) return map.easeTo({ center: [l[0].lon, l[0].lat], zoom: 9.6, offset: offs(), duration: 900 }); const b = new maplibregl.LngLatBounds(); l.forEach((o) => b.extend([o.lon, o.lat])); map.fitBounds(b, { padding: padding(), maxZoom: 9.6, duration: 900 }); }
   const sorters = { az: (a, b) => a.n.localeCompare(b.n) };
   /* The row at the top decides WHAT is on the map and in the list: everything, or any mix of kinds. The panel only decides how the map looks. */
   const want = (k) => !st.on.size || st.on.has(k), only = (k) => st.on.size === 1 && st.on.has(k);
@@ -152,7 +154,7 @@
       const ok = { p: (x) => x.n + " " + x.pl + " " + x.nat + " " + x.tag + " " + x.story, h: (x) => x.n + " " + x.t + " " + x.d, a: (x) => x.n + " " + x.s, f: (x) => x.n + " " + x.cty + " crop circle" };
       const tw = townQ(), good = tw ? matchWhole : matchQ, where = (o) => o.x.n + " " + (o.x.pl || o.x.cty || "");
       const all = things(), hit = all.filter((o) => good(ok[o.t](o.x))); hit.forEach((o) => { o.r = matchWhole(o.x.n) ? 0 : matchQ(o.x.n) ? 1 : matchWhole(where(o)) ? 2 : matchQ(where(o)) ? 3 : 4; }); hit.sort((a, b) => a.r - b.r);
-      items = hit.filter((o) => o.r < 4); said = hit.filter((o) => o.r === 4); { const ws = plainText(st.q).split(/[^a-z0-9]+/).filter(Boolean); if (ws.length > 1) { const ph = new RegExp("(^|[^a-z0-9])" + ws.join("[^a-z0-9]+")), as = said.filter((o) => ph.test(plainText(ok[o.t](o.x)))); if (as.length || items.length) said = as; } } cc = CC.filter((c) => good(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x }));
+      items = st.hits = hit.filter((o) => o.r < 4); said = hit.filter((o) => o.r === 4); { const ws = plainText(st.q).split(/[^a-z0-9]+/).filter(Boolean); if (ws.length > 1) { const ph = new RegExp("(^|[^a-z0-9])" + ws.join("[^a-z0-9]+")), as = said.filter((o) => ph.test(plainText(ok[o.t](o.x)))); if (as.length || items.length) said = as; } } cc = CC.filter((c) => good(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x }));
       if (tw) { const at = [tw[2], tw[3]], seen = new Set(items.map((o) => o.x)); near = all.filter((o) => !seen.has(o.x)).map((o) => Object.assign(o, { km: kmBetween(at, [o.lon, o.lat]) })).filter((o) => o.km < 25).sort((a, b) => a.km - b.km).slice(0, 25); const nx = new Set(near.map((o) => o.x)); said = said.filter((o) => !nx.has(o.x)); nearName = tw[1]; leys = leys.filter((l) => matchWhole(l.n + " " + l.note + " " + l.m.join(" "))); }
       const n = items.length + near.length + said.length + leys.length + cc.length; title = tw ? tw[1] : n + (n === 1 ? " match" : " matches"); sub = tw ? n + (n === 1 ? " place or line" : " places and lines") + " here, nearby or that mention it" : "for \u201c" + esc(st.q) + "\u201d";
     } else if (only("ley")) { title = leys.length + " lines"; sub = "leys, sun lines and built lines"; }
@@ -180,7 +182,7 @@
     put("", items.filter((o) => !isBrief(o)), 400); put("Near " + esc(nearName), near.filter((o) => !isBrief(o)), 25);
     const low = items.concat(near).filter(isBrief); putBrief("Also said to be haunted", low.filter((o) => o.t === "h"), 200); putBrief("Other old stones and places", low.filter((o) => o.t === "a"), 200);
     if (leys.length) { if (sch) body.appendChild(el("h3", "more", "Lines and old roads")); const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley' + (isRoad(l) ? " road" : "") + '">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
-    put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8); put("Mentioned in the story", said, 40);
+    put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8); put("Also mentioned in", said, 40);
     if (sch && !items.length && !near.length && !said.length && !leys.length && !cc.length) body.appendChild(el("p", "empty", "Nothing matches. Try another word."));
     body.scrollTop = 0; highlight(null, null);
   }
@@ -303,11 +305,12 @@
     w.appendChild(top);
     const pts = stops.map((p) => p.lat + "," + p.lon);
     const dir = "https://www.google.com/maps/dir/?api=1&origin=" + pts[0] + "&destination=" + pts[pts.length - 1] + (pts.length > 2 ? "&waypoints=" + pts.slice(1, -1).join("%7C") : "");
-    const c = el("div", null, '<div class="eyebrow tr">trail</div><h2>' + esc(t.n) + '</h2><p class="pl">' + esc(t.how) + ". Best time: " + esc(t.when) + '.</p><p>' + esc(t.intro) + '</p><div class="acts"><a href="' + dir + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div><h3>The stops</h3><ol class="stops">' +
+    const c = el("div", null, '<div class="eyebrow tr">trail</div><h2>' + esc(t.n) + '</h2><p class="pl">' + esc(t.how) + ". Best time: " + esc(t.when) + '.</p><p>' + esc(t.intro) + '</p><div class="acts"><a href="' + dir + '" rel="noopener">Directions</a><button type="button" data-a="trip">Make this a road trip</button><button type="button" data-a="share">Share</button></div><h3>The stops</h3><ol class="stops">' +
       stops.map((p) => '<li><button type="button" data-go="' + p.id + '"><span><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.visit) + "</small></span></button></li>").join("") + "</ol><p>" + esc(t.tip) + '</p><p class="pl" style="font-size:.9rem">About ' + Trips.say(km * 0.621371 * Trips.ROAD) + " in all.</p>");
     w.appendChild(c);
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
     c.querySelector('[data-a="share"]').addEventListener("click", () => share(t.n, t.intro));
+    c.querySelector('[data-a="trip"]').addEventListener("click", () => Trips.choose({ ids: t.stops, n: t.n, by: anyPlace }));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half");
     st.trail = t.id; highlight(null, null); setTrail(t);
     const b = new maplibregl.LngLatBounds(); stops.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: padding(), maxZoom: 14, duration: 800 });
@@ -448,7 +451,7 @@
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     layerVis(); placeFilter();
     /* a place opened before the map was here is left as it is being read; the map only goes to it */
-    if (early) { const x = st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null; if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
+    if (early) { const x = st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null; if (!x) { renderList(); return; } if (st.trail) setTrail(trailById[st.trail]); highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
     setSnap(wide() ? "half" : "peek");
     if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
@@ -488,7 +491,10 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
 
   /* ---------- deep links ---------- */
-  function route() { const h = location.hash.slice(1); if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
+  function route() { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h);
+    /* a stop opened from the Trails page keeps its trail */
+    if (way && trailById[way[1]] && byId[way[2]]) { if (window.maplibregl) openTrail(way[1]); else { st.trail = way[1]; st.order = trailById[way[1]].stops.slice(); } openPlace(way[2], true); return true; }
+    if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
   if (first) { early = true; if (wide()) setSnap("half"); route(); }
 

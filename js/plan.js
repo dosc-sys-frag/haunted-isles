@@ -12,13 +12,13 @@
   /* interests, in the order somebody planning a day out is likely to want them */
   const THEMES = [["r-road", "Haunted roads"], ["r-stay", "Stay the night"], ["r-dusk", "Good at dusk"], ["r-seen", "The famous ones"], ["r-beasts", "Big cats, dragons and black dogs"], ["r-sky", "Lights in the sky"], ["r-witch", "Witches"], ["r-little", "Fairies"], ["r-heard", "Heard, not seen"], ["r-devil", "The Devil"], ["r-water", "Lakes, rivers and coast"], ["r-sea", "Mermaids and seal people"], ["r-wells", "Holy wells"], ["r-sleep", "Sleeping kings and knights"]]
     .map(([id, n]) => ({ id, n, p: (window.Rows["#" + id] || []).map((x) => by[x]).filter(Boolean) })).concat([["Stone circles and standing stones", (p) => (p.anc && p.g6 < 2) || ["avebury", "stonehenge", "rollright", "castlerigg", "longmeg", "stanton", "brodgar", "callanish", "nineladies", "menantol"].includes(p.id)], ["Tombs, forts and mounds", (p) => (p.anc && p.g6 > 1) || ["newgrange", "loughcrew", "kitscoty", "coldrum", "pentreifan", "bryncelli", "wayland", "arthurstone"].includes(p.id)]].map(([n, f], i) => ({ id: "anc" + i, n, p: P.filter(f).sort((a, b) => !!a.anc - !!b.anc || a.n.localeCompare(b.n)) }))).filter((t) => t.p.length);
-  let src = "themes", q = "", theme = null, from = null, near = null, asked = null, landed = false, adding = false, all = false, towns = null;
+  let src = "themes", q = "", theme = null, from = null, near = null, asked = null, landed = false, adding = false, naming = false, all = false, towns = null;
 
   function at() { history.replaceState(history.state, "", location.pathname + (D.k && D.s.length ? "#k=" + D.k : "")); }
   /* arriving with something to open: a kept trip, a ready-made trail, or a trip from a link */
   (function arrive() {
     const h = location.hash.slice(1); if (!h) return;
-    if (h.startsWith("k=")) { const t = Trips.get(h.slice(2).split("&")[0]); if (t) D = copy(t); adding = /&add$/.test(h); }
+    if (h.startsWith("k=")) { const t = Trips.get(h.slice(2).split("&")[0]); if (t) D = copy(t); adding = /&add$/.test(h); naming = /&name$/.test(h); }
     else if (h.startsWith("from=")) { const t = TR.find((x) => x.id === h.slice(5)); if (t) D = Trips.startFrom(t.n, t.stops.filter((x) => by[x])); }
     landed = D.s.length > 0; if (landed) D = Trips.setDraft(D); at();
   })();
@@ -103,4 +103,5 @@
   addEventListener("hi-synced", again);
   if (window.Account && Account.has()) $("#signup").hidden = true;
   draw(); if (landed) $(adding ? "#pick" : "#yours").scrollIntoView();
+  if (landed && naming) { const d = $(".pl-det"); d.open = true; d.scrollIntoView({ block: "center" }); $("#pn").focus({ preventScroll: true }); }
 })();

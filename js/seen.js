@@ -45,7 +45,7 @@
       const d = new Date(x.day), m = d.toLocaleDateString("en-GB", { month: "long", year: "numeric" }), head = m !== month ? '<h3 class="dy-m">' + m + "</h3>" : ""; month = m;
       return head + '<details class="dy-r" data-id="' + esc(x.id) + '"' + (opened.has(x.id) ? " open" : "") + '><summary><span class="dy-d"><b>' + d.getDate() + "</b>" + d.toLocaleDateString("en-GB", { weekday: "short" }) + '</span><span class="dy-n"><b>' + esc(x.n) + "</b><small>" + esc(x.first.trim().replace(/\s+/g, " ").slice(0, 90)) + "</small></span>" + (x.pic ? '<img src="' + x.pic + '" alt="">' : "") + '</summary><div class="dy-in">' + x.h + "</div></details>";
     }).join("");
-    const write = rest.slice(0, 2).map((t) => '<a href="' + at(t) + '">Write about ' + esc(title(t)) + "</a>").join(""), sign = Account.has() ? "" : '<a id="dyin" href="account.html">Sign in to keep your ghost diary</a>';
+    const write = rest.slice(0, 2).map((t) => '<a href="' + at(t) + '">Write about ' + esc(title(t)) + "</a>").join(""), sign = Account.has() ? "" : '<a id="dyin" href="account.html">Sign in to have your ghost diary on your other devices</a>';
     box.innerHTML = rows + '<p class="dy-q" style="margin-top:10px">' + (A.length > shown.length ? '<button type="button" id="dyall">The whole diary (' + A.length + ")</button>" : "") + write + sign + "</p>";
   }
   box.addEventListener("toggle", (e) => { const id = e.target.dataset && e.target.dataset.id; if (id) opened[e.target.open ? "add" : "delete"](id); }, true);

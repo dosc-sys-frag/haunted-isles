@@ -21,15 +21,18 @@
   [...new Set(P.map((p) => p.nat))].sort().forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("#pn").appendChild(o); });
   const sorters = { az: (a, b) => a.n.replace(/^The /, "").localeCompare(b.n.replace(/^The /, "")), north: (a, b) => b.lat - a.lat };
   const H = G.haunts.filter((h) => h[3]).sort((a, b) => a[2].replace(/^The /, "").localeCompare(b[2].replace(/^The /, "")));
-  let ANC = []; Trips.world(G).then((w) => { ANC = w.slice(P.length).concat(Trips.extras(G)); if (st.k === "fav") draw(); }).catch(() => {});
+  /* the old stones and mounds with only a few lines each: found by a search, and under Stones */
+  let ANC = [], OLD = []; const world = Trips.world(G).then((w) => { ANC = w.slice(P.length).concat(Trips.extras(G)); OLD = w.filter((x) => x.anc); }).catch(() => {});
+  const line = (p) => '<li><a href="' + (p.href || Trips.onMap(p)) + '"><span class="ph">' + (p.im || p.et || p.pic ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et ? p.et.f : p.pic) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>";
   function draw() {
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?"))), hit = (t) => words.every((w) => w.test(t.toLowerCase()));
     const fav = st.k === "fav" && window.Trips ? new Set(Trips.favIds()) : null;
     const list = (fav ? P.concat(ANC) : P).filter((p) => (fav ? fav.has(p.id) : st.k === "all" || p.k === st.k) && (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.tag, p.story].join(" "))).sort(sorters[st.sort]);
-    const hs = st.nat || (st.k !== "all" && st.k !== "haunt") ? [] : H.filter((h) => hit([h[2], h[3], h[5]].join(" ")));
-    $("#pcount").textContent = list.length ? list.length + (fav ? (list.length === 1 ? " favourite" : " favourites") : list.length === 1 ? " place" : " places") : hs.length ? "" : fav && !fav.size ? "No favourites yet. Open anything on the map and tap the heart at the top to keep it." : "Nothing matches. Try another word.";
-    $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map((p) => '<li><a href="' + (p.href || Trips.onMap(p)) + '"><span class="ph">' + (p.im || p.et || p.pic ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et ? p.et.f : p.pic) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>").join("");
-    $("#hwrap").hidden = !hs.length; $("#themes").hidden = !!(words.length || st.nat || st.k !== "all"); $("#allh").textContent = $("#themes").hidden ? "" : "Every place";
+    const hs = st.k !== "all" && st.k !== "haunt" ? [] : H.filter((h) => (!st.nat || h[10] === st.nat) && hit([h[2], h[3], h[5], h[7], h[10]].join(" ")));
+    const old = st.k === "stones" || (st.k === "all" && words.length) ? OLD.filter((p) => (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.story].join(" "))).sort(sorters[st.sort]) : [], all = list.length + (words.length || st.k === "stones" ? old.length + hs.length : 0);
+    $("#pcount").textContent = all ? all + (fav ? (all === 1 ? " favourite" : " favourites") : all === 1 ? " place" : " places") : hs.length ? "" : fav && !fav.size ? "No favourites yet. Open anything on the map and tap the heart at the top to keep it." : "Nothing matches. Try another word.";
+    $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map(line).join("");
+    $("#owrap").hidden = !old.length; $("#ocards").innerHTML = old.map(line).join(""); $("#hwrap").hidden = !hs.length; $("#themes").hidden = !!(words.length || st.nat || st.k !== "all"); $("#allh").textContent = $("#themes").hidden ? "" : "Every place";
     $("#hlist").innerHTML = hs.map((h) => '<li><b><a href="index.html#s-' + esc(h[6]) + '">' + esc(h[2]) + "</a></b>" + (h[5] ? '<span class="pl2">' + esc(h[5].charAt(0).toUpperCase() + h[5].slice(1)) + "</span> " : "") + esc(h[3]) + "</li>").join("");
   }
   $("#pq").addEventListener("input", (e) => { st.q = e.target.value.trim(); draw(); });
@@ -38,5 +41,12 @@
   document.querySelectorAll("#pk button").forEach((b) => b.addEventListener("click", () => { st.k = b.dataset.k; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
   $("#favin a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#fav"); } catch (e) {} });
   addEventListener("hi-synced", draw);
-  if (location.hash === "#fav") document.querySelector('#pk [data-k="fav"]').click(); else draw();
+  /* coming back from a place: the same search, the same buttons and the same spot */
+  const K = "hi-places", nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; let was = null; try { was = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); } catch (e) {}
+  addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("main a[href]"); if (a) try { sessionStorage.setItem(K, JSON.stringify({ st, y: scrollY })); } catch (x) {} });
+  if (was && nav && nav.type === "back_forward") {
+    Object.assign(st, was.st); $("#pq").value = st.q; $("#pn").value = st.nat; $("#ps").value = st.sort; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === st.k));
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual"; await world; draw(); scrollTo({ top: was.y, behavior: "instant" });
+    if (document.fonts) document.fonts.ready.then(() => { if (Math.abs(scrollY - was.y) > 4) scrollTo({ top: was.y, behavior: "instant" }); });
+  } else { if (location.hash === "#fav") document.querySelector('#pk [data-k="fav"]').click(); else draw(); world.then(() => { if (st.k !== "all" || st.q) draw(); }); }
 })();
