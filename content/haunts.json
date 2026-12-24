@@ -88,28 +88,12 @@
   "what": "theatre in Edinburgh, Scotland"
  },
  {
-  "n": "Rufford Old Hall",
-  "lat": 53.6379,
-  "lon": -2.8137,
-  "line": "A grey lady, a man in Elizabethan clothes, and Queen Elizabeth I herself.",
-  "src": "https://en.wikipedia.org/wiki/Rufford_Old_Hall",
-  "what": "Grade I listed historic house museum in Lancashire, England"
- },
- {
   "n": "Saltoun Hall",
   "lat": 55.9061,
   "lon": -2.8643,
   "line": "A grey lady.",
   "src": "https://en.wikipedia.org/wiki/Saltoun_Hall",
   "what": "castle in East Lothian, Scotland"
- },
- {
-  "n": "Neidpath Castle",
-  "lat": 55.6519,
-  "lon": -3.2154,
-  "line": "The Maid of Neidpath fell ill for love of a man her father would not have. When he came back he rode past and didn't know her.",
-  "src": "https://en.wikipedia.org/wiki/Neidpath_Castle",
-  "what": "castle in Scottish Borders, Scotland"
  },
  {
   "n": "New College Lane",
@@ -192,14 +176,6 @@
   "what": ""
  },
  {
-  "n": "Newark Castle, Selkirkshire",
-  "lat": 55.5553,
-  "lon": -2.9186,
-  "line": "After the battle of Philiphaugh in 1645, hundreds of women and children were killed here. Their cries are heard on 13 September.",
-  "src": "https://en.wikipedia.org/wiki/Newark_Castle,_Selkirkshire",
-  "what": ""
- },
- {
   "n": "Knock Castle",
   "lat": 57.1102,
   "lon": -5.8472,
@@ -214,14 +190,6 @@
   "line": "Mary Sibbald was found guilty of theft and died here. She is the grey lady.",
   "src": "https://en.wikipedia.org/wiki/Macduff%27s_Castle",
   "what": "castle in Fife, Scotland"
- },
- {
-  "n": "Jingling Geordie's Hole",
-  "lat": 55.018,
-  "lon": -1.417,
-  "line": "Geordie was a robber who had broken out of prison with the fetters still on his legs. On some evenings the chains can be heard along the cliffs.",
-  "src": "https://en.wikipedia.org/wiki/Jingling_Geordie%27s_Hole",
-  "what": "cave in Tynemouth, Tyne and Wear, England"
  },
  {
   "n": "Lennox Tower",
@@ -312,22 +280,6 @@
   "what": ""
  },
  {
-  "n": "Craig House, Edinburgh",
-  "lat": 55.9229,
-  "lon": -3.2264,
-  "line": "A weird-looking mansion, a guidebook said in the 1880s, and alleged to be haunted. It was a hospital for a hundred years after that.",
-  "src": "https://en.wikipedia.org/wiki/Craig_House,_Edinburgh",
-  "what": ""
- },
- {
-  "n": "Craigdarroch",
-  "lat": 55.1963,
-  "lon": -3.9788,
-  "line": "John Fergusson was killed at Killiecrankie in 1689, and his servant brought home his horse and saddle. His wife would not believe he was dead. She haunted the saddle at the top of the stairs until 1920, when a Jesuit laid her with bell, book and candle.",
-  "src": "https://en.wikipedia.org/wiki/Craigdarroch",
-  "what": "architectural structure in Dumfries and Galloway, Scotland"
- },
- {
   "n": "Craigcrook Castle",
   "lat": 55.955,
   "lon": -3.2657,
@@ -344,36 +296,12 @@
   "what": "castle in Highland, Scotland"
  },
  {
-  "n": "Durdham Down",
-  "lat": 51.4734,
-  "lon": -2.6181,
-  "line": "Shenkin Prothero was hanged up in chains here in 1783. People said he climbed down at night and walked about Clifton, so the body was taken away.",
-  "src": "https://en.wikipedia.org/wiki/Durdham_Down",
-  "what": "area of open space in Bristol, England"
- },
- {
   "n": "Eastgate Hotel",
   "lat": 51.7521,
   "lon": -1.2494,
   "line": "Royalist soldiers walk through the walls, where the old city gate used to be.",
   "src": "https://en.wikipedia.org/wiki/Eastgate_Hotel",
   "what": "hotel in Oxford, Oxfordshire, England"
- },
- {
-  "n": "Goodrich Castle",
-  "lat": 51.8767,
-  "lon": -2.6157,
-  "line": "Alice Birch and her lover rode out of the besieged castle in the Civil War, and drowned trying to cross the Wye.",
-  "src": "https://en.wikipedia.org/wiki/Goodrich_Castle",
-  "what": "Grade I listed castle in Goodrich, Herefordshire, England"
- },
- {
-  "n": "Dead Man's Walk, Oxford",
-  "lat": 51.7507,
-  "lon": -1.251,
-  "line": "Francis Windebank was shot against the city wall in 1645. He is seen from the knees up, because the path has risen since.",
-  "src": "https://en.wikipedia.org/wiki/Dead_Man's_Walk,_Oxford",
-  "what": ""
  },
  {
   "n": "Dolphin Hotel, Southampton",
@@ -406,14 +334,6 @@
   "line": "A servant girl was riding to meet her sweetheart when she and her horse went down an old mine shaft. She is out in the fields round Auchentiber.",
   "src": "https://en.wikipedia.org/wiki/Clonbeith_Castle",
   "what": "country house ruins in North Ayrshire, Scotland"
- },
- {
-  "n": "Castle Coeffin",
-  "lat": 56.5361,
-  "lon": -5.4933,
-  "line": "A Danish prince's sister died here of grief for her lover. She haunted the castle until they took her bones to Norway and buried them beside him.",
-  "src": "https://en.wikipedia.org/wiki/Castle_Coeffin",
-  "what": ""
  },
  {
   "n": "Eltham Palace",
@@ -512,14 +432,6 @@
   "what": "castle in North Ayrshire, Scotland"
  },
  {
-  "n": "Barnbougle Castle",
-  "lat": 55.9925,
-  "lon": -3.3342,
-  "line": "When the lord of Barnbougle is about to die, a man and a hound appear out on the point and he blows a last call on his bugle.",
-  "src": "https://en.wikipedia.org/wiki/Barnbougle_Castle",
-  "what": "castle in City of Edinburgh, Scotland"
- },
- {
   "n": "Bear Hotel, Woodstock",
   "lat": 51.8474,
   "lon": -1.3566,
@@ -534,14 +446,6 @@
   "line": "A horse and carriage goes by in the lane beside the house. The family mausoleum was so troubled that it was moved to a cemetery.",
   "src": "https://en.wikipedia.org/wiki/Bedlay_Castle",
   "what": "castle in North Lanarkshire, Scotland"
- },
- {
-  "n": "Duckett's Grove",
-  "lat": 52.8575,
-  "lon": -6.8128,
-  "line": "William Duckett left a woman who loved him, and she put a banshee on the family. People hear it screaming in the ruins.",
-  "src": "https://en.wikipedia.org/wiki/Duckett's_Grove",
-  "what": ""
  },
  {
   "n": "Portlick Castle",

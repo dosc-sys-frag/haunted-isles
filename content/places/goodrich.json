@@ -1,0 +1,55 @@
+{
+ "id": "goodrich",
+ "n": "Goodrich Castle",
+ "pl": "near Ross-on-Wye, Herefordshire",
+ "nat": "England",
+ "era": "1646",
+ "tag": "They got through the soldiers, and then they came to the river",
+ "text": [
+  "Alice Birch was on the wrong side of the walls. In the summer of 1646 her uncle, Colonel Birch, was outside Goodrich with the army of Parliament and an enormous mortar that he'd had made on purpose to knock it down, and she was inside it with a Royalist called Charles Clifford.",
+  "When the stone began to come down round them they made up their minds to go. They got up on one horse in the dark and rode straight at the soldiers, and they came out on the other side of them. It had been raining for days. The Wye was right up its banks and going very fast. Charles put the horse at it, and in the middle it lost its footing.",
+  "On rough nights they're seen down at the river. They're both soaked to the skin, and they are trying to get a horse to go into the water. Other people, passing late, have looked up at the castle and seen two of them at the top of the broken wall, looking out. The mortar is still there too, inside the gate. They call it Roaring Meg."
+ ],
+ "visit": "English Heritage, ticketed, with fewer open days in winter. The river is a walk below, and it floods. Keep back from it.",
+ "grade": {
+  "last": "No single date",
+  "by": "People passing late, on stormy nights",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Haunted Britain",
+   "https://www.haunted-britain.com/goodrich-castle.htm"
+  ],
+  [
+   "Goodrich Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Goodrich_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Alice, Clifford, the ride through the lines, the swollen Wye; the wraiths urging a horse into the river on stormy nights; the figures on the ramparts",
+   "src": "https://www.haunted-britain.com/goodrich-castle.htm"
+  },
+  {
+   "says": "The siege of 1646, Colonel Birch, the mortar Roaring Meg",
+   "src": "https://en.wikipedia.org/wiki/Goodrich_Castle"
+  }
+ ],
+ "lat": 51.8767,
+ "lon": -2.6157,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": {
+  "f": "goodrich",
+  "w": 900,
+  "h": 683,
+  "c": {
+   "a": "Scribwik",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Goodrich_above.jpg"
+  }
+ },
+ "ex": null
+}

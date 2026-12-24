@@ -1,0 +1,63 @@
+{
+ "id": "neidpath",
+ "n": "Neidpath Castle",
+ "pl": "near Peebles, Scottish Borders",
+ "nat": "Scotland",
+ "era": "1700s to now",
+ "tag": "He rode right under her window and didn't know who she was",
+ "text": [
+  "Jean Douglas was the Earl of March's youngest daughter, and she had set her heart on the son of a neighbour, the laird of Tushielaw. Her father thought that he wasn't good enough and had him sent abroad. She said nothing about it. She stopped eating, and she got so thin and so ill that the Earl was frightened, and sent word that he could come home after all.",
+  "She was at Peebles when she heard that he was on the road. She had herself carried out to where she would see him go by. She could make out the sound of his horse when it was still a long way off, and nobody else could. He came along at a good pace and he looked straight at her, and he rode on. She had changed so much that he hadn't known her. She died of it.",
+  "The woman at Neidpath is tall and pale, in a long brown dress with a big white collar. She stands at the windows that look towards the archway. When there's a party in the castle she can't bear it, and people have heard her cry out."
+ ],
+ "visit": "Privately owned, on a steep bank above the Tweed. It opens for some events and tours, so check. The path by the river below it is free and always open.",
+ "grade": {
+  "last": "No single date",
+  "by": "People in the castle",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Mysterious Britain",
+   "https://mysteriousbritain.co.uk/?p=3300"
+  ],
+  [
+   "Walter Scott's poem and his note, from Neidpath Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Neidpath_Castle"
+  ],
+  [
+   "Amy's Crypt",
+   "https://amyscrypt.com/neidpath-castle-haunted-by-the-maid-of-neidpath"
+  ],
+  [
+   "The Castles of Scotland",
+   "https://www.thecastlesofscotland.co.uk/the-best-castles/grand-castles/neidpath-castle/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Jean, the laird of Tushielaw, sent away, wasted away, not recognised, the brown dress with a white collar",
+   "src": "https://mysteriousbritain.co.uk/?p=3300"
+  },
+  {
+   "says": "Watching from the windows towards the archway; upset by merrymaking; cries",
+   "src": "https://amyscrypt.com/neidpath-castle-haunted-by-the-maid-of-neidpath"
+  },
+  {
+   "says": "Youngest daughter of William Douglas, Earl of March; Scott's poem",
+   "src": "https://en.wikipedia.org/wiki/Neidpath_Castle"
+  }
+ ],
+ "lat": 55.6519,
+ "lon": -3.2154,
+ "credit": {
+  "a": "Colin",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Neidpath_Castle_2014_1.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -1,0 +1,55 @@
+{
+ "id": "jinglinggeordie",
+ "n": "Jingling Geordie's Hole",
+ "pl": "Tynemouth, Tyne and Wear",
+ "nat": "England",
+ "era": "1600s to 1847",
+ "tag": "They climbed down inside the cliff, and there was a door at the bottom",
+ "text": [
+  "Under the priory at Tynemouth, on the side that faces King Edward's Bay, there was a hole in the cliff with an arch built round it. Two lots of people went in to look, in about 1778 and again in 1847, and they told the same story. A little way in the floor dropped twelve feet. Below that there was a square room, cut out by somebody, and then another one. In the far wall there was a doorway. It had been blocked up with stone, and they couldn't get any further.",
+  "The man who gave it his name wore chains on his legs. Some say he was a pirate who had broken out of prison with them still on him. He lit fires at the mouth of the cave to bring ships in on to the rocks, and he had to be careful how he moved, because you could hear him coming.",
+  "What was behind the door is an older story. A young knight called Walter went in there on St John's Eve with a sword and a lamp. There were spirits in the passage, and he jumped over a hole that he couldn't see the bottom of. At the end he came to a great door, with a bugle hanging beside it on a gold chain. He blew it three times. The door opened, and inside there were twelve lamps burning on pillars of crystal, and more gold than he could carry.",
+  "The cliff came down across the entrance in the 1880s. On some evenings people on the beach can still hear the chains."
+ ],
+ "visit": "The priory and castle above are English Heritage, ticketed. King Edward's Bay is free. The cave can't be entered, and the cliff is loose, so keep back from it.",
+ "grade": {
+  "last": "No single date",
+  "by": "People on the beach in the evening",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Icy Sedgwick: the Wizard's Cave",
+   "https://icysedgwick.com/wizards-cave"
+  ],
+  [
+   "Northumberland Archives",
+   "https://northumberlandarchives.com/2020/04/24/jingling-geordies-hole/"
+  ],
+  [
+   "Jingling Geordie's Hole on Wikipedia",
+   "https://en.wikipedia.org/wiki/Jingling_Geordie%27s_Hole"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Entered about 1778 and 1847, the arch, the 12 ft drop, two square rooms, the blocked doorway; the chained 17th-century pirate",
+   "src": "https://northumberlandarchives.com/2020/04/24/jingling-geordies-hole/"
+  },
+  {
+   "says": "Walter, the gap, the bugle on a golden chain, three blasts, twelve lamps on crystal pillars; wreckers' fires; the landslip of the 1880s",
+   "src": "https://icysedgwick.com/wizards-cave"
+  },
+  {
+   "says": "The Eve of St John; the chains still heard on some evenings",
+   "src": "https://en.wikipedia.org/wiki/Jingling_Geordie%27s_Hole"
+  }
+ ],
+ "lat": 55.018,
+ "lon": -1.417,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

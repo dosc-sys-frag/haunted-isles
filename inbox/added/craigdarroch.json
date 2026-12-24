@@ -1,0 +1,52 @@
+{
+ "id": "craigdarroch",
+ "n": "Craigdarroch House",
+ "pl": "near Moniaive, Dumfriesshire",
+ "nat": "Scotland",
+ "era": "1689 to 1920",
+ "tag": "The horse came home without him, and she never left the saddle",
+ "text": [
+  "John Fergusson of Craigdarroch was killed at Killiecrankie in July 1689. His servant came home with the horse, and they took off the saddle and put it at the top of the stairs.",
+  "It was there for more than two hundred years, and there was a woman beside it. Elizabeth had refused to believe that he was dead. She waited for him until she died, and then she went on waiting, by the saddle or out in the stables. In another telling it isn't his wife, who married again, but his mother, and she was called Elizabeth as well.",
+  "The servant's name was Williamson. It came out afterwards that he hadn't stayed to see whether his master was alive. He had been left lying there wounded, and Williamson had taken the horse and gone. One of the two Elizabeths cursed him for it, and said that nobody in his family should ever see a horse again. His children's children were born blind, or went blind while they were young.",
+  "In 1918 the saddle was sent away to another house, Caprington, and she went with it. A Jesuit was called in there in 1920, and he did what he could with a bell, a book and a candle. She hasn't been seen by it since. In the family they used to say that when all the bells in the house rang together, with nobody touching them, one of them was going to die."
+ ],
+ "visit": "A private house. It can be seen from the road up the glen west of Moniaive. Please don't go up the drive.",
+ "grade": {
+  "last": "1920",
+  "by": "The family, at the top of the stairs",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Mysterious Britain: the haunted saddle",
+   "https://www.mysteriousbritain.co.uk/?p=18997"
+  ],
+  [
+   "Craigdarroch on Wikipedia",
+   "https://en.wikipedia.org/wiki/Craigdarroch"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Killiecrankie in 1689, the saddle at the top of the stairs, seen near it and in the stables, wife or mother, Williamson and the curse, Caprington in 1918, the exorcism of 1920, the bells",
+   "src": "https://www.mysteriousbritain.co.uk/?p=18997"
+  },
+  {
+   "says": "A Jesuit with bell, book and candle; she refused to believe he was dead; the widow married again",
+   "src": "https://en.wikipedia.org/wiki/Craigdarroch"
+  }
+ ],
+ "lat": 55.1963,
+ "lon": -3.9788,
+ "credit": {
+  "a": "Frglee at English Wikipedia",
+  "l": "Public domain",
+  "u": "https://commons.wikimedia.org/wiki/File:Craigdarroch_House.jpeg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

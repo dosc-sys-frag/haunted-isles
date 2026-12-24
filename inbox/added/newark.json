@@ -1,0 +1,51 @@
+{
+ "id": "newark",
+ "n": "Newark Castle",
+ "pl": "near Selkirk, Scottish Borders",
+ "nat": "Scotland",
+ "era": "13 September 1645",
+ "tag": "They are heard on the same night every year",
+ "text": [
+  "It was 13 September 1645, and Montrose's little army had been caught at Philiphaugh. Most of the Irishmen who fought for him were killed where they stood, and about fifty gave themselves up when they were promised their lives.",
+  "The army had its families with it, as armies did. There were some three hundred of them, with the wounded and the people who cooked and saw to the horses, and they were brought up the Yarrow to the tower at Newark and put in the yard. They were all killed there. So were the men who'd been promised that they wouldn't be. On the road back to Edinburgh eighty more women and children were thrown off a bridge into the Avon.",
+  "The tower is still standing up above the river, four walls and no roof, on a green bank with woods round it. Every year on the thirteenth of September there is crying in the yard, and it's women and children."
+ ],
+ "visit": "On the Bowhill estate, west of Selkirk. You can walk up to it free, but the inside is locked. It is a quiet place, and a grave.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "The Reformation: Philiphaugh, 13 September 1645",
+   "https://thereformation.info/?p=5869"
+  ],
+  [
+   "Newark Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Newark_Castle,_Selkirkshire"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "300 camp followers killed in the courtyard; about 50 men who had been given quarter; 80 women and children thrown into the Avon",
+   "src": "https://thereformation.info/?p=5869"
+  },
+  {
+   "says": "Cries heard every year on 13 September",
+   "src": "https://en.wikipedia.org/wiki/Newark_Castle,_Selkirkshire"
+  }
+ ],
+ "lat": 55.5553,
+ "lon": -2.9186,
+ "credit": {
+  "a": "Walter Baxter",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Newark_Castle_-_geograph.org.uk_-_1127867.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

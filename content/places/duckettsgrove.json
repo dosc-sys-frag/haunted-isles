@@ -1,0 +1,47 @@
+{
+ "id": "duckettsgrove",
+ "n": "Duckett's Grove",
+ "pl": "near Carlow",
+ "nat": "Ireland",
+ "era": "1830 to 1933",
+ "tag": "She was heard screaming for two days, and then the house burned",
+ "text": [
+  "A man was riding home past the gates of Duckett's Grove one night when his horse stopped and wouldn't go on. He took his rosary and hung it round the horse's neck, and then it would walk.",
+  "William Duckett had a girl on the estate that his wife didn't know about. She was out riding in the grounds when she fell from her horse and was killed. Her mother came to the house and cursed it, and there has been a banshee there from then on.",
+  "In April 1933 the people who lived round about heard her screaming, and it went on for two days and two nights. On the twentieth the house caught fire, and some of those who had come to watch said that they could see a woman dancing in the flames. They say as well that somebody who walked by it that week was dead within a few days.",
+  "It has been a shell ever since, all towers and chimneys, with the walled gardens planted up behind it. You can still hear knives and forks from the kitchen. There's a rough-haired dog with red eyes that goes round the outside, and a man on a white horse, who is taken for William Duckett."
+ ],
+ "visit": "Free, and open in daylight. The walled gardens are looked after by Carlow County Council. The ruin is fenced off and is not safe to climb about in.",
+ "grade": {
+  "last": "April 1933",
+  "by": "The people who lived round about",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/ducketts-grove/"
+  ],
+  [
+   "Tourism Ireland: banshees",
+   "https://www.ireland.com/en/magazine/culture/banshees/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The horse and the rosary; the affair and the fall; screaming for two days before the fire of 20 April 1933; dancing in the flames; the woman who died; cutlery, the dog, Duckett on a white horse",
+   "src": "https://www.spookyisles.com/ducketts-grove/"
+  },
+  {
+   "says": "Built 1830; the mother's curse; the banshee",
+   "src": "https://www.ireland.com/en/magazine/culture/banshees/"
+  }
+ ],
+ "lat": 52.8575,
+ "lon": -6.8128,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

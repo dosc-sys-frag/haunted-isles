@@ -1,0 +1,55 @@
+{
+ "id": "durdhamdown",
+ "n": "Durdham Down",
+ "pl": "Clifton, Bristol",
+ "nat": "England",
+ "era": "1783",
+ "tag": "He got down from the gibbet at midnight and walked about the town",
+ "text": [
+  "The road that goes up from Clifton to the Downs is called Pembroke Road. It used to be Gallows Acre Lane. At the top there was a quarry, with a gibbet beside it, and in 1783 they hung up a man called Shenkin Protheroe there, who had murdered a cattle drover on the road. He was very small, and he had lain in wait for travellers along there for some time. They put him in chains and left him.",
+  "It wasn't long before people were saying that he didn't stay up there. At midnight he climbed down. He'd been seen walking about all over Clifton in the dark.",
+  "Nobody would go out. There was so much fuss about it that an order had to be got, and he was cut down and buried. It doesn't seem to have settled him. On a misty evening he can still be seen up there, letting himself down off the gallows."
+ ],
+ "visit": "The Downs are free and always open. The spot is near the top of Pembroke Road, where it comes out on to the grass.",
+ "grade": {
+  "last": "No single date",
+  "by": "The people of Clifton, at midnight",
+  "temper": 4,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Bristol City Council: Durdham Down history trail",
+   "https://www.bristol.gov.uk/files/documents/3655-durdham-down-history-trail/file"
+  ],
+  [
+   "Bristol 24/7",
+   "https://www.bristol247.com/news-and-features/features/bristols-most-haunted/"
+  ],
+  [
+   "Durdham Down on Wikipedia",
+   "https://en.wikipedia.org/wiki/Durdham_Down"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Gallows Acre Lane, the gibbet by the quarry, Protheroe in 1783 for murdering a drover, down at midnight, stalked Clifton, cut down and buried",
+   "src": "https://www.bristol.gov.uk/files/documents/3655-durdham-down-history-trail/file"
+  },
+  {
+   "says": "Very small; a highwayman; still seen climbing down on misty evenings",
+   "src": "https://www.bristol247.com/news-and-features/features/bristols-most-haunted/"
+  }
+ ],
+ "lat": 51.4734,
+ "lon": -2.6181,
+ "credit": {
+  "a": "The original uploader was Rbrwr at English Wikipedia.",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Durdham_Down_(750px).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -1,0 +1,52 @@
+{
+ "id": "barnbougle",
+ "n": "Barnbougle Castle and Hound Point",
+ "pl": "Dalmeny, near Edinburgh",
+ "nat": "Scotland",
+ "era": "The Crusades to now",
+ "tag": "The dog began to howl, and it was because he had just been killed",
+ "text": [
+  "Sir Roger Mowbray went away from Barnbougle to the Crusades, and he left his dog behind. One day it began to howl, and nothing that anybody did would stop it. It howled until it died. That was the moment when he had been killed, on the other side of the world.",
+  "The rocks below the castle are called Hound Point, and it can still be heard there when there's a wind at night.",
+  "There is another way of telling it. When the lord of Barnbougle is going to die a dark man comes out on the point with a hound beside him, and he puts a horn to his mouth and blows. That was written down in 1851, and it was an old story then.",
+  "The Mowbrays are gone, and the castle was a ruin until a Prime Minister had it rebuilt to keep his books in. The path along the shore goes right by the point."
+ ],
+ "visit": "The castle is private. The shore path between South Queensferry and Cramond passes it and Hound Point. Free, and open all year.",
+ "grade": {
+  "last": "No single date",
+  "by": "People on the shore at night",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Barnbougle Castle on Wikipedia, quoting William Wallace Fyfe, 1851",
+   "https://en.wikipedia.org/wiki/Barnbougle_Castle"
+  ],
+  [
+   "Blipfoto: Hound Point",
+   "https://blipfoto.com/entry/2912367"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Fyfe in 1851: the dark man, the hound and the bugle before the death of a lord; Sir Roger Mowbray and his dog",
+   "src": "https://en.wikipedia.org/wiki/Barnbougle_Castle"
+  },
+  {
+   "says": "The dog howling at the moment of his death and dying of grief; still heard on dark windy nights",
+   "src": "https://blipfoto.com/entry/2912367"
+  }
+ ],
+ "lat": 55.9925,
+ "lon": -3.3342,
+ "credit": {
+  "a": "Jonathan Oldenbuck",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Barnbougle02.JPG"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

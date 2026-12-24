@@ -1,0 +1,60 @@
+{
+ "id": "burford",
+ "n": "Burford Bridge",
+ "pl": "Burford, Oxfordshire",
+ "nat": "England",
+ "lat": 51.8107,
+ "lon": -1.6363,
+ "era": "1625 to the 1700s",
+ "tag": "They put her in a bottle under the bridge, and one summer the river dried up",
+ "text": [
+  "Lady Tanfield said once that she'd like to grind the people of Burford to powder under the wheels of her carriage. She and her husband the judge had got hold of the town, and they squeezed everything out of it that they could. When he died in 1625 the people burned the pair of them in effigy, and they did it again every year for two hundred years.",
+  "It didn't keep them away. A coach on fire came over the roofs with the two of them inside it, up one side of the High Street and down the other, and anybody who looked up and saw it hadn't long to live.",
+  "So seven clergymen were sent for. They stood in the church with a bell and a book and a candle, and called Lady Tanfield to them. When she came they got her into a glass bottle and corked it. They carried it down to the river and put it under the first arch of the bridge, where the water would always be over it.",
+  "There was a very dry summer in the 1700s. The Windrush went down and down until you could see the mud under that arch, and the mud began to hiss, and bubbles came up through it. The whole town ran down there with buckets. They took water from further along and poured it in, and they went on until it was covered."
+ ],
+ "visit": "Free. The old bridge is at the bottom of the High Street, narrow and busy with traffic. The Tanfields' tomb is in the church, with the two of them lying on it.",
+ "grade": {
+  "last": "A dry summer in the 1700s",
+  "by": "The whole town",
+  "temper": 5,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Dark Oxfordshire",
+   "https://www.darkoxfordshire.co.uk/explore/the-wicked-tanfields-of-burford/"
+  ],
+  [
+   "Murrey and Blue, from Christine Bloxham's Folklore of Oxfordshire",
+   "https://murreyandblue.co.uk/2024/07/21/the-evil-spirits-of-lord-and-lady-tanfield"
+  ],
+  [
+   "Burford on Wikipedia",
+   "https://en.wikipedia.org/wiki/Burford"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Her words, the effigies for 200 years, the coach over the rooftops, death to those who saw it, the bottle under the first arch, the 18th-century drought, the hissing mud and the water poured in",
+   "src": "https://www.darkoxfordshire.co.uk/explore/the-wicked-tanfields-of-burford/"
+  },
+  {
+   "says": "Seven clergymen, bell, book and candle, the glass bottle",
+   "src": "https://murreyandblue.co.uk/2024/07/21/the-evil-spirits-of-lord-and-lady-tanfield"
+  },
+  {
+   "says": "Sir Lawrence Tanfield, died 1625",
+   "src": "https://en.wikipedia.org/wiki/Lawrence_Tanfield"
+  }
+ ],
+ "credit": {
+  "a": "Ettlz at English Wikipedia",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Main_Street_in_BurfordOxfordshire,_UK.jpeg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

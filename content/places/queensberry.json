@@ -46,6 +46,15 @@
  "lon": -3.176,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "queensberry",
+  "w": 900,
+  "h": 686,
+  "c": {
+   "a": "Chabe01",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Maison_Queensberry_Parlement_%C3%89cosse_%C3%89dimbourg_4.jpg"
+  }
+ },
  "ex": null
 }

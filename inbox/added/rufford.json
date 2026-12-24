@@ -1,0 +1,52 @@
+{
+ "id": "rufford",
+ "n": "Rufford Old Hall",
+ "pl": "near Ormskirk, Lancashire",
+ "nat": "England",
+ "era": "1500s to now",
+ "tag": "She said that she would stay until he came home",
+ "text": [
+  "They were still at the wedding feast at Rufford when somebody came to call the bridegroom away. There was a war, and he had to go to it. Elizabeth Hesketh was left with the tables laid and the guests still there.",
+  "He didn't come back. She wouldn't eat, and as time went by it was plain that she was going to die of it. Before she did she told them that her ghost would stay in the house until he came home.",
+  "She's a grey lady now, and a good many people have seen her there, and she has been waiting for more than four hundred years.",
+  "There are two others. One is a man in the clothes of Queen Elizabeth's time. The other, they say, is the Queen."
+ ],
+ "visit": "National Trust, ticketed, by the canal between Ormskirk and Preston. Check the winter days.",
+ "grade": {
+  "last": "No single date",
+  "by": "Visitors to the house",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Haunted Places",
+   "https://hauntedplaces.co.uk/ruffordoldhall.htm"
+  ],
+  [
+   "Rufford Old Hall on Wikipedia",
+   "https://en.wikipedia.org/wiki/Rufford_Old_Hall"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Elizabeth Hesketh, the husband called away during the wedding celebrations, refused to eat, said her ghost would stay until he came home; quite a few people have seen her",
+   "src": "https://hauntedplaces.co.uk/ruffordoldhall.htm"
+  },
+  {
+   "says": "Three ghosts: a grey lady, a man in Elizabethan clothes, and Elizabeth I",
+   "src": "https://en.wikipedia.org/wiki/Rufford_Old_Hall"
+  }
+ ],
+ "lat": 53.6379,
+ "lon": -2.8137,
+ "credit": {
+  "a": "George Hopkins",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Rufford_Old_Hall_-_geograph.org.uk_-_2042985.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

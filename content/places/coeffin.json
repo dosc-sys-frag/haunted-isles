@@ -1,0 +1,51 @@
+{
+ "id": "coeffin",
+ "n": "Castle Coeffin",
+ "pl": "Isle of Lismore, Argyll",
+ "nat": "Scotland",
+ "era": "Viking times",
+ "tag": "They took her bones home to Norway, and still she wouldn't be quiet",
+ "text": [
+  "When Lismore belonged to the Norsemen there was a girl called Beothail in this castle, with yellow hair, and people were fond of her. She was in love with one of the young men. He went back to Norway to fight and was killed there. She faded away after she heard about it, and she died, and they buried her on the island.",
+  "A crying began, all along the shore, whenever the wind blew. It came round the walls at night. She wanted to be with him. Her brother was called Caifen, and the castle has his name, and in the end he had her dug up. They washed her bones in the holy well at Clachan, and they took them over the sea and laid them beside him.",
+  "The crying went on just the same.",
+  "Caifen went back to the well and looked again. There was one small bone at the bottom that they had missed, and it was from her toe. He sailed all the way back to Norway with it, and put it in with the rest, and after that it was quiet. The well is still called the Well of Beothail's Bones. There isn't much left of the castle, only some walls on a rock with ivy on them, and people who go there say that when the wind gets up it's very like somebody sighing."
+ ],
+ "visit": "Free and always open, down a steep grassy track on the west side of the island. Ferries go to Lismore from Oban and Port Appin. Keep away from the edge.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Her brother, and everybody on the island",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Old Appin: Beothail the Viking princess",
+   "https://oldappin.com/beothail-the-viking-princess/"
+  ],
+  [
+   "The Hazel Tree: guarding a broken heart",
+   "https://thehazeltree.co.uk/2014/05/24/castle-coeffin-guarding-a-broken-heart/"
+  ],
+  [
+   "Castle Coeffin on Wikipedia",
+   "https://en.wikipedia.org/wiki/Castle_Coeffin"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Beothail, the warrior, buried on Lismore, the wailing, the well at Clachan, the toe bone, the quiet after",
+   "src": "https://oldappin.com/beothail-the-viking-princess/"
+  },
+  {
+   "says": "Her plea to be taken to her lover, the Well of Beothail's Bones, the sigh in the ruins",
+   "src": "https://thehazeltree.co.uk/2014/05/24/castle-coeffin-guarding-a-broken-heart/"
+  }
+ ],
+ "lat": 56.5361,
+ "lon": -5.4933,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

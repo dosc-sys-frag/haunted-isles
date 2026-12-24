@@ -347,7 +347,7 @@
   "label": "13 September",
   "kind": "back",
   "where": "Newark Castle",
-  "link": "h:Newark Castle, Selkirkshire",
+  "link": "newark",
   "text": "The women and children killed after the battle of Philiphaugh in 1645 are heard crying."
  },
  {
@@ -655,5 +655,14 @@
   "where": "Cambridgeshire",
   "link": "ferryboat",
   "text": "Juliet Tewsley gets up out of the river at Holywell and goes to her gravestone, which is in the floor of the pub."
+ },
+ {
+  "month": 6,
+  "day": 23,
+  "label": "St John's Eve",
+  "kind": "back",
+  "where": "Tynemouth",
+  "link": "jinglinggeordie",
+  "text": "The night that Walter went down into the cave under Tynemouth Priory and found a door with a bugle beside it."
  }
 ]

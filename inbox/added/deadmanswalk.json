@@ -1,0 +1,55 @@
+{
+ "id": "deadmanswalk",
+ "n": "Dead Man's Walk",
+ "pl": "Merton College, Oxford",
+ "nat": "England",
+ "era": "1645",
+ "tag": "He walks along the wall, and you can only see him from the knees up",
+ "text": [
+  "There was a dance at Bletchingdon the night that Cromwell came. Colonel Windebank was holding the house for the King, and he was newly married, with a baby. When he looked out there were soldiers all round it. He could have fought. Some say that it was his wife and the child he was thinking of when he opened the doors. Cromwell let everybody go.",
+  "So he rode back to Oxford, eight miles, to tell the King that he had given up the house without a shot. They tried him for it straight away. They took him out to the old city wall behind Merton College and stood him against it, and he called out \"God save the King\" before they fired. It was the spring of 1645.",
+  "The path under that wall is where the Jews of Oxford once carried their dead out to be buried. He walks along it now. He's quite clear as far down as the knees, and then there isn't any more of him. The ground has been built up since, and he is still on the old path."
+ ],
+ "visit": "Free, between Merton College and Christ Church Meadow. The gates are shut at dusk.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Dark Oxfordshire",
+   "https://www.darkoxfordshire.co.uk/explore/civil-war-ghosts-in-dead-mans-walk/"
+  ],
+  [
+   "Dead Man's Walk on Wikipedia",
+   "https://en.wikipedia.org/wiki/Dead_Man%27s_Walk,_Oxford"
+  ],
+  [
+   "Francis Windebank on Wikipedia",
+   "https://en.wikipedia.org/wiki/Francis_Windebank_(Royalist_soldier)"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The ball at Bletchingdon, newly married, the surrender, the court martial, God Save the King, seen from the knee up, the funeral route",
+   "src": "https://www.darkoxfordshire.co.uk/explore/civil-war-ghosts-in-dead-mans-walk/"
+  },
+  {
+   "says": "Shot in 1645 against the wall",
+   "src": "https://en.wikipedia.org/wiki/Dead_Man%27s_Walk,_Oxford"
+  }
+ ],
+ "lat": 51.7507,
+ "lon": -1.251,
+ "credit": {
+  "a": "David Elvin",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Merton_and_Magdalen_Colleges,_Christ_Church_Meadow_-_geograph.org.uk_-_427396.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}
