@@ -189,3 +189,10 @@ The ghost face and candles on a place page are information, not links.
 - When he asks a question, answer it and think it through before building anything.
 - A change of voice is tried on one or two pieces in the chat before it goes near the rest.
 - When he changes a rule, change it here in the same turn, and take out the one it replaces.
+
+## Pages for search engines
+
+- `build.py` writes a page for every place at `places/<address>/` (`tools/places.py`), with the same words as the panel on the map. Never edit those pages by hand.
+- `content/slugs.json` holds each place's address. A new place gets one by itself. Never change one that is live, even if the name changes, because other sites link to it.
+- `content/titles.json` holds the titles (and a few descriptions) that search results show for the other pages. They are not the headings on the page. A new told story needs a line there, or it uses its own title.
+- A link to a place in a list goes to its page and carries `data-p`, and `js/nav.js` opens it on the map when it is tapped.

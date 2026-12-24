@@ -1,0 +1,57 @@
+{
+ "index.html": {
+  "title": "The Haunted Isles: haunted places map of Britain and Ireland"
+ },
+ "places.html": {
+  "title": "Haunted places in Britain and Ireland, A to Z"
+ },
+ "scariest.html": {
+  "title": "The scariest haunted places in Britain and Ireland"
+ },
+ "stories.html": {
+  "title": "True ghost stories from Britain and Ireland, told with sound"
+ },
+ "trails.html": {
+  "title": "Ghost-hunting trails in Britain and Ireland"
+ },
+ "calendar.html": {
+  "title": "Ghost calendar: the nights they come back"
+ },
+ "patterns.html": {
+  "title": "Patterns: ghosts, witches, ley lines and crop circles"
+ },
+ "pictures.html": {
+  "title": "Ghosts in pictures: old ghost photographs and woodcuts"
+ },
+ "sightings.html": {
+  "title": "What to do if you see a ghost"
+ },
+ "about.html": {
+  "title": "About James Easley and The Haunted Isles",
+  "desc": "The Haunted Isles is James Easley's map of ghosts, strange lights and old stones in Britain and Ireland, a homage to The Secret Country by Janet and Colin Bord."
+ },
+ "story-oxney.html": {
+  "title": "The Grey Lady of Oxney Bottom: a Kent ghost story"
+ },
+ "story-rendlesham.html": {
+  "title": "The Rendlesham tape: lights in Rendlesham Forest, 1980"
+ },
+ "story-blaskets.html": {
+  "title": "The fairies' tune: Port na bPúcaí and the Blasket Islands"
+ },
+ "story-hexham.html": {
+  "title": "The Hexham Heads: the story of the two stone heads"
+ },
+ "story-flannan.html": {
+  "title": "The Flannan light: the lighthouse keepers who vanished in 1900"
+ },
+ "story-bungay.html": {
+  "title": "Black Shuck at Bungay: the dog in the church, 1577"
+ },
+ "story-edgehill.html": {
+  "title": "The battle over Edge Hill: the ghost battle of 1642"
+ },
+ "story-willington.html": {
+  "title": "The night at Willington Mill: a haunted house in 1840"
+ }
+}

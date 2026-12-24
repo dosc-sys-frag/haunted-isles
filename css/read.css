@@ -21,7 +21,7 @@
 .hero .cred{position:absolute;right:10px;bottom:6px}
 
 .view{padding:30px 0 20px}
-.view>.wrap>h2{font-size:clamp(1.9rem,7vw,2.8rem);margin:.2em 0 .35em}
+.view>.wrap>h1,.view>.wrap>h2{font-size:clamp(1.9rem,7vw,2.8rem);margin:.2em 0 .35em}
 .lede{max-width:36em;color:#d6cfbd;margin:0 0 22px}
 .note{font-size:.86rem;color:var(--ash);max-width:44em;margin:10px 0 0}
 .sect{margin-top:40px}
@@ -255,7 +255,7 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .crl li[hidden]{display:none}
 @media(min-width:900px){.files{flex-wrap:wrap;overflow:visible}.files li{width:calc(25% - 9px)}}
 
-.scary h2{font-size:clamp(2.6rem,11.5vw,4.4rem);line-height:1}
+.scary h1{font-size:clamp(2.6rem,11.5vw,4.4rem);line-height:1}
 .scary .lede{font-size:1.18rem;line-height:1.6}
 .gfaces{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 -8px 8px}
 .gfaces button{display:grid;justify-items:center;align-content:start;gap:4px;padding:0 0 7px;border:1px solid transparent;border-radius:12px;background:none;color:var(--bone);cursor:pointer;overflow:hidden}

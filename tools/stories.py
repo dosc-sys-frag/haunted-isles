@@ -10,7 +10,7 @@ HEAD = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>%s | The Haunted Isles</title>
+<title>%s</title>
 <meta name="description" content="%s">
 ''' + ('<meta name="robots" content="noindex">\n' if HIDDEN else '') + '''<meta name="theme-color" content="#04070a">
 %s
@@ -53,13 +53,14 @@ def write():
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}<small>{c['lic']}</small></li>' for c in s['credits'])}</ul></div>
 <h2>More stories</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
-        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (e(s['title']), e(s['tag']), head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article')) + f'''<body class="st {'tap' if tap else 'scroll'}">
+        open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (*[e(x) for x in head.seen(f"story-{s['id']}.html", s['title'], s['tag'] + ' ' + s['where'] + ', ' + (s['when'][0].lower() + s['when'][1:] if s['when'].startswith('Recorded') else s['when']) + '.')], head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article') + head.story(s)) + f'''<body class="st {'tap' if tap else 'scroll'}">
 <img class="still" src="img/{s.get('still','st_'+s['id'])}.jpg" alt=""><canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Stories</a>{SND}</header>
 <main>
 <section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>
 {beats}{after}
 </main>
+{head.NOSCRIPT}
 ''' + (f'<div class="fireside"><button type="button" class="soft" id="bprev" hidden>Back</button><button type="button" class="go" id="bnext">{e(s["beats"][0].get("ask","Next"))}</button><a class="go" id="bafter" href="#after" hidden>{e(s.get("last","See where it happened"))}</a><span id="count"></span></div>\n' if tap else '') + f'''<script type="application/json" id="story">{json.dumps(run, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>
 <script src="js/pics.js"></script>
 <script src="js/sounds.js"></script>
@@ -68,7 +69,7 @@ def write():
 </body>
 </html>
 ''')
-    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % ('Stories', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.', head.head('stories.html', 'Stories told by the fire', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.')) + f'''<body class="st page" data-page="stories">
+    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % (*[e(x) for x in head.seen('stories.html', 'Stories', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.')], head.head('stories.html', 'Stories told by the fire', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.') + head.crumbs('stories.html', 'Stories')) + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <div class="st-top hub-snd">{SND}</div>
 <main>
@@ -76,6 +77,7 @@ def write():
 <ul class="doors">{''.join(door(s) for s in S)}</ul>
 <p class="hub-end">A new one goes up each month.</p>
 </main>
+{head.NOSCRIPT}
 <script src="js/pics.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/sounds.js"></script>
