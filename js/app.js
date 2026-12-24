@@ -19,9 +19,11 @@
   const kmBetween = (a, b) => Math.hypot((a[1] - b[1]) * 111.2, (a[0] - b[0]) * 111.2 * Math.cos(((a[1] + b[1]) / 2) * Math.PI / 180));
   const wide = () => matchMedia("(min-width:900px)").matches;
 
-  /* everything at once, not one after another */
+  /* everything at once, not one after another. The words and the pictures wait only for the guide; the map, which comes from other people's servers, is put in behind them when it lands. */
   const J = (u) => Get(u);
-  const [G, T, style] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => []), J("https://tiles.openfreemap.org/styles/dark")]);
+  const styleOn = J("https://tiles.openfreemap.org/styles/dark"); styleOn.catch(() => {});
+  const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
+  const [G, T] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => [])]);
   G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
@@ -29,6 +31,7 @@
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
   const FONT = ["Noto Sans Regular"];
+  function dress(style) {
   for (const l of style.layers) {
     const p = (l.paint = l.paint || {}), id = l.id;
     if (l.type === "background") p["background-color"] = "#101917";
@@ -56,11 +59,14 @@
   /* moonlight on the coast */
   { const wi = style.layers.findIndex((l) => l.type === "fill" && l["source-layer"] === "water"); if (wi >= 0) { const w = style.layers[wi], base = { type: "line", source: w.source, "source-layer": "water", filter: ["match", ["get", "class"], ["ocean", "sea"], true, false] };
     style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
+  }
   /* A link to one place opens on that place. It doesn't start with the whole country and travel. */
   const first = (() => { const h = location.hash.slice(1), p = h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("s-") ? H.find((x) => x.id === h.slice(2)) : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
-  const map = new maplibregl.Map({ container: "map", style, center: first ? [first.lon, first.lat] : [-3.6, 54.6], zoom: first ? 9 : 4.6, fadeDuration: 150, minZoom: 4, maxZoom: 17, maxBounds: [[-40, 30], [30, 68]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
-  map.touchZoomRotate.disableRotation();
-  window.__map = map; Object.defineProperty(window, "__light", { get: () => lights });
+  /* until the map is here, this stands in for it: it remembers what is to be listened for, and lets the rest go by */
+  const later = [], C0 = first ? { lng: first.lon, lat: first.lat } : { lng: -3.6, lat: 54.6 }, FAKE = { on: (...a) => { later.push(["on", a]); }, once: (...a) => { later.push(["once", a]); }, getZoom: () => (first ? 9 : 4.6), getCenter: () => C0, unproject: () => C0, project: () => ({ x: innerWidth / 2, y: innerHeight / 3 }), getCanvas: () => document.createElement("canvas"), querySourceFeatures: () => [], queryRenderedFeatures: () => [] };
+  let map = new Proxy({}, { get: (o, k) => FAKE[k] || (() => undefined) });
+  const makeMap = (style) => new maplibregl.Map({ container: "map", style, center: first ? [first.lon, first.lat] : [-3.6, 54.6], zoom: first ? 9 : 4.6, fadeDuration: 150, minZoom: 4, maxZoom: 17, maxBounds: [[-40, 30], [30, 68]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  Object.defineProperty(window, "__light", { get: () => lights });
 
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
@@ -333,7 +339,7 @@
   /* ---------- map layers ---------- */
   const fc = (features) => ({ type: "FeatureCollection", features });
   const circlePoly = (c, km, n = 72) => { const pts = []; for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; pts.push([c[0] + (km / (111.2 * Math.cos(c[1] * Math.PI / 180))) * Math.cos(a), c[1] + (km / 111.2) * Math.sin(a)]); } return pts; };
-  let lights = null;
+  let lights = null, early = false;
   function highlight(pid, lid) {
     if (lights) lights.select(pid, lid);
     if (!map.getLayer("places-sel")) return;
@@ -451,7 +457,10 @@
     map.on("moveend", (e) => { if (e.originalEvent && st.where === "me") st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
     /* town names arrive with the map's own pieces, sometimes just after it has stopped */
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
-    layerVis(); placeFilter(); setSnap(wide() ? "half" : "peek");
+    layerVis(); placeFilter();
+    /* a place opened before the map was here is left as it is being read; the map only goes to it */
+    if (early) { const x = st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null; if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
+    setSnap(wide() ? "half" : "peek");
     if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
   });
@@ -466,7 +475,7 @@
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
-  const TOWNS = map.getStyle ? style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id) : [];
+  let TOWNS = [];
   lp.addEventListener("change", (e) => {
     const t = e.target;
     if (t.name === "look") { setHeat(t.value === "heat"); if (st.heat) { if (st.view !== "list" || snap !== "peek") closeSheet(); if (map.getZoom() > 7.5) map.easeTo({ zoom: 6, duration: 700 }); toggleLayers(false); } }
@@ -492,4 +501,15 @@
   /* ---------- deep links ---------- */
   function route() { const h = location.hash.slice(1); if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("p-") && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
+  if (first) { early = true; if (wide()) setSnap("half"); route(); }
+
+  /* ---------- the map itself ---------- */
+  const [style] = await Promise.all([styleOn, libOn]);
+  if (early) await new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 200); });   /* the place is on the screen before the phone is given the map to draw */
+  dress(style); TOWNS = style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id);
+  map = makeMap(style); map.touchZoomRotate.disableRotation(); window.__map = map; later.forEach(([k, a]) => map[k](...a));
+
+  /* what people open next from here, fetched once the map has settled: the featured ghost and Places while the title is up, then the first of its pictures */
+  map.once("idle", () => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 4).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : [];
+    Ahead((F ? [F.story, "css/story.css", "js/story.js", "js/scenes.js"] : []).concat(["places.html", "css/read.css", "js/rows.js", "js/places.js"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "js/stories.js", "img/hub_moor.jpg"])); });
 })();

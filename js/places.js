@@ -5,10 +5,17 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
   const ROWS = window.Rows;
-  for (const id in ROWS) $(id).innerHTML = ROWS[id].map((x) => by[x]).filter(Boolean).map((p) => '<li><a href="index.html#p-' + p.id + '">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.tag) + "</small></span></a></li>").join("");
+  /* the small picture shows at once and the full one goes over it. It is the same file the place opens with, so it is already there when somebody taps. */
+  const pic = (f) => '<img loading="lazy" src="img/' + f + '.webp" style="background:url(img/' + f + '_t.jpg) center/cover" alt="">';
+  for (const id in ROWS) $(id).innerHTML = ROWS[id].map((x) => by[x]).filter(Boolean).map((p) => '<li><a href="index.html#p-' + p.id + '">' + (p.im ? pic(p.im.f) : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.tag) + "</small></span></a></li>").join("");
   /* the row for the time of year, at the top, while there is a featured ghost (js/featured.js) */
   const X = window.HI_FEATURED && window.HI_FEATURED.row;
-  if (X) $("#themes").insertAdjacentHTML("afterbegin", '<div class="sect listhead seasonal"><h3>' + esc(X.title) + '</h3><ol class="reel">' + X.list.filter((x) => by[x[0]]).map(([id, when, line, pic]) => { const p = by[id]; return '<li><a href="index.html#p-' + id + '">' + (p.im ? '<img loading="lazy" src="img/' + (pic || p.im.f) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><i class="when">' + esc(when) + "</i><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(line) + "</small></span></a></li>"; }).join("") + "</ol></div>");
+  if (X) $("#themes").insertAdjacentHTML("afterbegin", '<div class="sect listhead seasonal"><h3>' + esc(X.title) + '</h3><ol class="reel">' + X.list.filter((x) => by[x[0]]).map(([id, when, line, own]) => { const p = by[id]; return '<li><a href="index.html#p-' + id + '">' + (p.im ? pic(own || p.im.f) : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><i class="when">' + esc(when) + "</i><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(line) + "</small></span></a></li>"; }).join("") + "</ol></div>");
+  /* a row that is on the screen keeps four pictures ahead of the thumb, instead of starting each one when it is already in view */
+  const io = window.IntersectionObserver && new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const r = e.target, im = [...r.querySelectorAll("img")]; io.unobserve(r); const go = () => { const n = Math.ceil((r.scrollLeft + r.clientWidth) / ((r.firstElementChild || r).offsetWidth + 12)) + 3; im.slice(0, n).forEach((i) => { i.loading = "eager"; }); }; go(); r.addEventListener("scroll", go, { passive: true }); }), { rootMargin: "250px 0px" });
+  if (io) document.querySelectorAll("#themes .reel").forEach((r) => io.observe(r));
+  /* every card here opens on the map, so the map is fetched while the page is being looked at */
+  setTimeout(() => Ahead(MAPPARTS), 1200);
   const st = { k: "all", q: "", nat: "", sort: "az" };
   [...new Set(P.map((p) => p.nat))].sort().forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("#pn").appendChild(o); });
   const sorters = { az: (a, b) => a.n.replace(/^The /, "").localeCompare(b.n.replace(/^The /, "")), north: (a, b) => b.lat - a.lat };

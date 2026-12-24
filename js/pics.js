@@ -19,6 +19,14 @@
   document.addEventListener("load", (e) => { if (e.target && e.target.tagName === "IMG") e.target.classList.remove("bad"); }, true);
   if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
+/* Ahead([...]): the next pages, fetched in the background. One at a time, behind everything else, dropped as soon as somebody goes somewhere, and not at all on a very slow line or when the phone is saving data. */
+(function () {
+  "use strict";
+  const off = new AbortController(), had = new Set(), net = navigator.connection || {}; let line = Promise.resolve();
+  addEventListener("hi-leaving", () => off.abort());
+  window.MAPPARTS = ["data/guide.json", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "js/app.js", "css/app.css", "js/light.js", "js/mist.js", "js/grades.js", "js/mapsound.js", "js/sounds.js", "data/trails.json", "index.html", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css", "https://tiles.openfreemap.org/styles/dark", "data/ancient.json"];
+  window.Ahead = (list) => { if (net.saveData || /2g/.test(net.effectiveType || "")) return; for (const u of list) if (u && !had.has(u)) { had.add(u); line = line.then(() => off.signal.aborted ? 0 : fetch(u, { priority: "low", signal: off.signal }).then((r) => r.arrayBuffer()).catch(() => {})); } };
+})();
 /* The moment somebody taps a link to another page, everything that is being drawn here stops, so that the phone has nothing else to do but open it. */
 (function () {
   "use strict";
