@@ -47,6 +47,16 @@
  ],
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "ballechin",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "from the ghost hunters' own book, 1899",
+   "l": "Out of copyright",
+   "u": "https://www.gutenberg.org/ebooks/16538",
+   "p": "Plan of the house"
+  }
+ },
  "ex": null
 }

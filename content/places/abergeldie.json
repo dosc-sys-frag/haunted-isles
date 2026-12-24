@@ -42,6 +42,15 @@
  "lon": -3.1765,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "abergeldie",
+  "w": 500,
+  "h": 334,
+  "c": {
+   "a": "Nigel Corby",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Abergeldie_Castle_after_the_flood_-_geograph.org.uk_-_4801607.jpg"
+  }
+ },
  "ex": null
 }

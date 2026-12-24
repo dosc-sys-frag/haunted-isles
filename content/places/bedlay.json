@@ -41,6 +41,15 @@
  "lon": -4.0939,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "bedlay",
+  "w": 900,
+  "h": 636,
+  "c": {
+   "a": "Thomas Annan, 1870, Glasgow University Library",
+   "l": "Out of copyright",
+   "u": "https://www.theglasgowstory.com/image/?inum=TGSB00237"
+  }
+ },
  "ex": null
 }

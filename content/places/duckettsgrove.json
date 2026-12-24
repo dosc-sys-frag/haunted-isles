@@ -42,6 +42,15 @@
  "lon": -6.8128,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "duckettsgrove",
+  "w": 500,
+  "h": 339,
+  "c": {
+   "a": "Irlandahijo",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ducketts_Grove.png"
+  }
+ },
  "ex": null
 }

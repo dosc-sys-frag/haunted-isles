@@ -46,6 +46,15 @@
  "lon": -0.0318,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "ferryboat",
+  "w": 500,
+  "h": 334,
+  "c": {
+   "a": "David Bartlett",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Ferry_Boat_Inn_and_Public_House,_Holywell_-_geograph.org.uk_-_309886.jpg"
+  }
+ },
  "ex": null
 }

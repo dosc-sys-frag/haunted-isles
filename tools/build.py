@@ -30,5 +30,6 @@ def build():
     json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src']] for a in J('content/ancient.json')], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
+    import head; head.sitemap()
     return dict(places=len(P), haunts=len(H), glow=len(glow))
 if __name__ == '__main__': print(build())
