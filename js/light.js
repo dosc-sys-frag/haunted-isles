@@ -10,7 +10,7 @@ window.Light = function (map, opt) {
   let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
 
   /* ---------- sprites, painted once ---------- */
-  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], bone: [255, 244, 222], snow: [214, 226, 246], mist: [74, 146, 146], sea: [48, 96, 124] };
+  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], road: [206, 170, 252], bone: [255, 244, 222], snow: [214, 226, 246], mist: [74, 146, 146], sea: [48, 96, 124] };
   const rgba = (k, a) => "rgba(" + COL[k].join(",") + "," + a + ")";
   const page = (s) => { const x = document.createElement("canvas"); x.width = x.height = s; return [x, x.getContext("2d")]; };
   function blob(g, x, y, r, k, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(k, a)); q.addColorStop(0.35, rgba(k, a * 0.42)); q.addColorStop(0.7, rgba(k, a * 0.1)); q.addColorStop(1, rgba(k, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
@@ -73,10 +73,10 @@ window.Light = function (map, opt) {
       const a = (f.s ? 0.55 : 1) * (0.78 + Math.sin(sec / 7 + f.i * 2.3) * 0.2) * rise * clamp(1 - Math.max(0, z - 6) * 0.2, 0.18, 1), S2 = f.s ? SEA : MIST; turn(S2[f.i % 3], x, y, r, a, sec / 70 * (f.i % 2 ? 1 : -1) + f.i); turn(S2[(f.i + 1) % 3], x + r * 0.18, y - r * 0.08, r * 0.8, a * 0.7, -sec / 55 + f.i * 2); }
 
     /* ley lines: a thread of light that is brighter in some places than others, and the bright places move */
-    if (see.ley || see.road) for (const l of leys) { if (l.road ? !see.road : !see.ley) continue; const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.road ? "witch" : l.k === "built" ? "bone" : "stones";
+    if (see.ley || see.road) for (const l of leys) { if (l.road ? !see.road : !see.ley) continue; const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.road ? "road" : l.k === "built" ? "bone" : "stones", B = l.road ? 1.5 : 1.3;   /* how strong: James, 24 December, about 30% up, and the purple more, because the mist swallows it */
       for (let i = 1; i < l.p.length; i++) { if (!l.bend && i > 1) break; const a = l.p[i - 1], b = l.bend ? l.p[i] : l.p[l.p.length - 1], x0 = a[0] * ws + ox, y0 = a[1] * ws + oy, x1 = b[0] * ws + ox, y1 = b[1] * ws + oy; if (Math.max(x0, x1) < -40 || Math.min(x0, x1) > W + 40 || Math.max(y0, y1) < -40 || Math.min(y0, y1) > H + 40) continue;
         const far = see.leyOnly ? 1.3 : 0.62 + 0.38 * clamp((z - 5.2) / 2.2, 0, 1), long = l.id === "apollo" && !on ? 0.55 : 1, lit = on ? 1 : far * long;
-        const g = c.createLinearGradient(x0, y0, x1, y1); for (let q = 0; q <= 14; q++) { const u = q / 14, e = Math.sin(u * Math.PI), s = 0.5 + 0.5 * Math.sin(u * 13 - sec * 0.55 + l.h * 40) * Math.sin(u * 5 + sec * 0.23 + l.h * 9); g.addColorStop(u, rgba(k, (0.03 + 0.62 * s * s) * (0.12 + 0.88 * e))); }
+        const g = c.createLinearGradient(x0, y0, x1, y1); for (let q = 0; q <= 14; q++) { const u = q / 14, e = Math.sin(u * Math.PI), s = 0.5 + 0.5 * Math.sin(u * 13 - sec * 0.55 + l.h * 40) * Math.sin(u * 5 + sec * 0.23 + l.h * 9); g.addColorStop(u, rgba(k, Math.min(1, B * (0.06 + 0.6 * s * s) * (0.12 + 0.88 * e)))); }
         c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.75) * rise * dim * lit; c.lineWidth = on ? 2.4 : 0.8; c.stroke(); } }
     for (const r of runs) { const l = r.l, a = l.p[0], b = l.p[l.p.length - 1], p = (t - r.t) / r.d; if (p > 1 || p < 0) continue; for (let k = 0; k < 9; k++) { const u = clamp(r.back ? 1 - p + k * 0.012 : p - k * 0.012, 0, 1), x = (a[0] + (b[0] - a[0]) * u) * ws + ox, y = (a[1] + (b[1] - a[1]) * u) * ws + oy; put(CORE.stones, x, y, (k ? 4.5 : 8) - k * 0.35, (1 - k / 9) * 0.7 * Math.sin(Math.PI * p)); } }
 
