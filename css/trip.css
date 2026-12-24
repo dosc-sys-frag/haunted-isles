@@ -3,6 +3,14 @@
 /* candle light, not the trails' pink: James, 24 December */
 
 /* ---------- the planner ---------- */
+/* the top: the Drummer of Tedworth (Glanvill, 1681) by candlelight, and the werewolf woodcut of 1722 standing faintly behind the page */
+body[data-page=trips] .view{position:relative;padding-top:0}
+body[data-page=trips] .view::before{content:"";position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(13,16,15,.15) 0%,rgba(13,16,15,.35) 45%,var(--peat) 100%),url(../img/trips_top.jpg) center 12%/cover no-repeat}
+body[data-page=trips] .view>.wrap{position:relative;z-index:1;padding-top:168px}
+body[data-page=trips] .view>.wrap>h2{text-shadow:0 2px 16px rgba(0,0,0,.8)}
+body[data-page=trips] main::after{content:"";position:fixed;right:-70px;bottom:calc(var(--navh) + 10px);width:min(86vw,460px);aspect-ratio:700/927;background:url(../img/trips_wolf.webp) center/contain no-repeat;opacity:.055;pointer-events:none;z-index:0}
+.pl-cred{margin-top:34px;line-height:1.5}
+@media(min-width:760px){body[data-page=trips] .view::before{height:420px}body[data-page=trips] .view>.wrap{padding-top:230px}}
 .pl-form{display:grid;gap:6px;margin:10px 0 26px;max-width:520px}
 .pl-form label{font-family:var(--caps);letter-spacing:.06em;color:var(--ash);font-size:.92rem;text-transform:lowercase;margin-top:6px}
 .pl-form input,#pq{height:48px;border-radius:12px;border:1px solid var(--moss);background:var(--bog);color:var(--bone);padding:0 12px;font:400 16px var(--body);min-width:0;width:100%;color-scheme:dark}
