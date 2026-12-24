@@ -77,7 +77,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .grid6 .tot{grid-column:1/-1;border-top:1px solid var(--moss);padding-top:8px;display:flex;justify-content:space-between;font-family:var(--display);font-size:1.15rem}
 .ours{border-left:2px solid var(--lichen);padding:8px 12px;background:rgba(207,186,92,.07);border-radius:0 8px 8px 0;font-size:.95rem;margin:10px 0}
 .ours b{font-family:var(--caps);font-weight:400;letter-spacing:.08em;color:var(--lichen);display:block}
-.ex{margin:12px 0 0}.ex img{border-radius:10px}.ex figcaption{font-size:.82rem;color:var(--ash);margin-top:5px}
+.ex{margin:12px 0 0}.ex img{border-radius:10px;width:auto;height:auto;max-width:100%;max-height:42vh}.ex figcaption{font-size:.82rem;color:var(--ash);margin-top:5px}
 .links{padding:0;margin:0;list-style:none}.links a{display:flex;align-items:center;min-height:44px}
 .near{display:grid;gap:8px}
 .near button{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;padding:6px 12px;border:1px solid var(--moss);border-radius:10px;background:var(--bog);cursor:pointer;text-align:left}
