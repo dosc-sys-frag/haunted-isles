@@ -32,22 +32,6 @@
   "what": ""
  },
  {
-  "n": "The Grenadier",
-  "lat": 51.5014,
-  "lon": -0.1549,
-  "line": "A young soldier was caught cheating at cards and flogged to death in the cellar. He is worst in September. Visitors stick banknotes to the ceiling to pay his debt.",
-  "src": "https://en.wikipedia.org/wiki/The_Grenadier",
-  "what": "tavern in Belgravia, London, England"
- },
- {
-  "n": "The Mermaid Inn, Rye",
-  "lat": 50.95,
-  "lon": 0.7314,
-  "line": "Smugglers drank here with loaded pistols on the table. Two men in old clothes have been seen fighting a duel in one of the bedrooms, and the winner drops the body through a trapdoor.",
-  "src": "https://en.wikipedia.org/wiki/The_Mermaid_Inn,_Rye",
-  "what": ""
- },
- {
   "n": "The New Inn, Gloucester",
   "lat": 51.8654,
   "lon": -2.245,
@@ -104,14 +88,6 @@
   "what": ""
  },
  {
-  "n": "The Old Ferry Boat Inn",
-  "lat": 52.3174,
-  "lon": -0.0318,
-  "line": "Juliet Tewsley killed herself for love of a woodcutter almost a thousand years ago. Her gravestone is in the floor of the bar, and the staff walk round it. She rises on the day she died.",
-  "src": "https://en.wikipedia.org/wiki/The_Old_Ferry_Boat_Inn",
-  "what": ""
- },
- {
   "n": "Queensberry House",
   "lat": 55.952,
   "lon": -3.176,
@@ -150,14 +126,6 @@
   "line": "Footsteps come up from the cellar and stop just before the top. Barrels are heard being rolled about when nobody is down there.",
   "src": "https://en.wikipedia.org/wiki/Ringlestone_Inn",
   "what": "pub in Wormshill, Maidstone, Kent, England"
- },
- {
-  "n": "Royal Castle Hotel",
-  "lat": 50.3516,
-  "lon": -3.5785,
-  "line": "In the small hours of autumn mornings a coach and horses is heard drawing up at the door. Steps cross the cobbles, a door shuts, and it drives away.",
-  "src": "https://en.wikipedia.org/wiki/Royal_Castle_Hotel",
-  "what": "pub in Dartmouth, Devon, England"
  },
  {
   "n": "Royal Lyceum Theatre",
@@ -272,28 +240,12 @@
   "what": ""
  },
  {
-  "n": "Linlithgow Palace",
-  "lat": 55.9785,
-  "lon": -3.601,
-  "line": "Mary of Guise is still waiting for James V to come home.",
-  "src": "https://en.wikipedia.org/wiki/Linlithgow_Palace",
-  "what": "ruined palace in West Lothian, Scotland"
- },
- {
   "n": "Hill House, Helensburgh",
   "lat": 56.017,
   "lon": -4.728,
   "line": "Walter Blackie, the publisher who had the house built, still walks about in it. People see a tall figure in a black cape and smell cigar smoke.",
   "src": "https://en.wikipedia.org/wiki/Hill_House,_Helensburgh",
   "what": ""
- },
- {
-  "n": "Inveraray Castle",
-  "lat": 56.2375,
-  "lon": -5.0736,
-  "line": "A harper was killed in 1644 when Montrose's men sacked the old castle. People hear him playing in the library.",
-  "src": "https://en.wikipedia.org/wiki/Inveraray_Castle",
-  "what": "country house near Inveraray in the county of Argyll, in western Scotland"
  },
  {
   "n": "Lochnell Castle",
@@ -352,14 +304,6 @@
   "what": "tower house in Edinburgh, Scotland"
  },
  {
-  "n": "Lumley Castle",
-  "lat": 54.8533,
-  "lon": -1.5541,
-  "line": "The Lily of Lumley was thrown down the well by two priests, who told her husband she had gone to be a nun. Visiting cricketers have refused to sleep in the hotel.",
-  "src": "https://en.wikipedia.org/wiki/Lumley_Castle",
-  "what": "Grade I listed quadrangular castle in County Durham, England"
- },
- {
   "n": "Northam Bridge",
   "lat": 50.915,
   "lon": -1.386,
@@ -390,14 +334,6 @@
   "line": "A young woman who loved the local clergyman, which nobody would forgive.",
   "src": "https://en.wikipedia.org/wiki/Owain_Glyndwr_Hotel",
   "what": "hotel in Corwen, Denbighshire, Wales"
- },
- {
-  "n": "Prestbury, Gloucestershire",
-  "lat": 51.9139,
-  "lon": -2.0417,
-  "line": "A black abbot walks out of the church at Christmas, Easter and All Souls. A headless horseman uses the main street.",
-  "src": "https://en.wikipedia.org/wiki/Prestbury,_Gloucestershire",
-  "what": ""
  },
  {
   "n": "Borthwick Castle",
@@ -632,14 +568,6 @@
   "what": "castle in Caithness, Scotland"
  },
  {
-  "n": "Boleskine House",
-  "lat": 57.2653,
-  "lon": -4.4748,
-  "line": "Aleister Crowley came here to call up spirits, and left before he had finished sending them away. The house burned in 2015 and is being restored.",
-  "src": "https://en.wikipedia.org/wiki/Boleskine_House",
-  "what": "Manor on the south-east side of Loch Ness in the Scottish Highlands"
- },
- {
   "n": "Bursledon",
   "lat": 50.8847,
   "lon": -1.3117,
@@ -726,22 +654,6 @@
   "line": "William Duckett left a woman who loved him, and she put a banshee on the family. People hear it screaming in the ruins.",
   "src": "https://en.wikipedia.org/wiki/Duckett's_Grove",
   "what": ""
- },
- {
-  "n": "Kilmainham Gaol",
-  "lat": 53.3417,
-  "lon": -6.3094,
-  "line": "The leaders of the Easter Rising were shot in the yard. The lights in the chapel go on and off by themselves.",
-  "src": "https://en.wikipedia.org/wiki/Kilmainham_Gaol",
-  "what": "former prison in Ireland"
- },
- {
-  "n": "Charleville Castle",
-  "lat": 53.2604,
-  "lon": -7.5279,
-  "line": "Harriet, the third Earl's daughter, fell from the stairs in 1861. She is heard at night, laughing and singing.",
-  "src": "https://en.wikipedia.org/wiki/Charleville_Castle",
-  "what": "castle in County Offaly, Ireland"
  },
  {
   "n": "Portlick Castle",

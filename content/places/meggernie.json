@@ -38,6 +38,15 @@
  "lon": -4.3563,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "meggernie",
+  "w": 900,
+  "h": 565,
+  "c": {
+   "a": "Thomas Hosmer Shepherd",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:MA(1829)_p.296_-_Meggernie_-_John_Preston_Neale.jpg"
+  }
+ },
  "ex": null
 }

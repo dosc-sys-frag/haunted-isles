@@ -1,0 +1,60 @@
+{
+ "id": "inveraray",
+ "n": "Inveraray Castle",
+ "pl": "Loch Fyne, Argyll",
+ "nat": "Scotland",
+ "era": "1644 to 1949",
+ "tag": "They heard a harp in the passage, and when they went back in the Duke was dead",
+ "text": [
+  "In 1949 the Duke of Argyll was dying at Inveraray, and the doctor and the minister had come out of his room for a moment when they heard somebody playing a harp. It was coming from along the passage. They went to look. There was no one there, and no harp either. When they got back to the bedroom he had gone.",
+  "The harper had been left behind once before. In 1644 Montrose's men came down on the town, and the Marquess of Argyll got away down the loch in a boat. His harper didn't. The soldiers found him in the house and hanged him. That was the old castle, and when it was knocked down and a new one was built close by he moved into it.",
+  "The family are used to him. Mostly he is in the library, where for more than a hundred years people have heard what sounds like a whole shelf of books coming down, and have run in to find every one of them in its place. It's hardly ever a visitor who hears it. The women see him more often than the men do.",
+  "There's also a ship. When the head of the family dies an old-fashioned galley is seen on Loch Fyne, and when it comes to the end of the water it keeps going, over the land."
+ ],
+ "visit": "Ticketed, open from spring to autumn. The Duke's family still live in part of it. The town and the loch shore are a short walk away.",
+ "grade": {
+  "last": "1949",
+  "by": "The doctor and the minister",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles: the harpist",
+   "https://www.spookyisles.com/?p=15830"
+  ],
+  [
+   "Great Castles",
+   "https://great-castles.com/inverarayghost.html"
+  ],
+  [
+   "The Hazel Tree",
+   "https://thehazeltree.co.uk/2015/10/09/six-more-of-scotlands-haunted-castles"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "1644, Montrose's soldiers, the harper left behind and hanged; the library and the falling books; the Duchesses see him more; 1949, the doctor and minister",
+   "src": "https://www.spookyisles.com/?p=15830"
+  },
+  {
+   "says": "The phantom galley after a Duke's death",
+   "src": "https://great-castles.com/inverarayghost.html"
+  },
+  {
+   "says": "The ship crosses land",
+   "src": "https://thehazeltree.co.uk/2015/10/09/six-more-of-scotlands-haunted-castles"
+  }
+ ],
+ "lat": 56.2375,
+ "lon": -5.0736,
+ "credit": {
+  "a": "DeFacto",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_-_south-west_facade.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -1,0 +1,56 @@
+{
+ "id": "prestbury",
+ "n": "Prestbury",
+ "pl": "near Cheltenham, Gloucestershire",
+ "nat": "England",
+ "era": "1471 to 1990",
+ "tag": "The hoofbeats come down the street and stop in the same place every time",
+ "text": [
+  "You can hear a horse at night on the Burgage, which is the oldest street in Prestbury. It comes down at a gallop, close enough to make people step back, and then in the middle of a stride it stops. A messenger was riding for the King in the Civil War, and the other side had stretched a rope across the road for him in the dark. They killed him for what he was carrying. Nobody has ever seen him.",
+  "On Shaw Green Lane they do. He's older, and his horse is white. He was on his way to Edward IV's camp before the battle of Tewkesbury in 1471 when an archer got him, and he goes by on misty mornings in the spring with the arrow in his back. When the road was dug up some years ago the workmen found a skeleton, and there was an arrow between its ribs.",
+  "The one everybody knows is the Black Abbot. He comes out of the church at Christmas, at Easter and on All Souls' Day, crosses the churchyard and the old priory ground, and goes into the wall of a cottage on the High Street. Then the people in it can hear him moving things about in the attic.",
+  "In November 1990 a man called Derek Stafford was in the churchyard after dark, taking photographs of the gravestones under the floodlights. He didn't see anybody. When the film came back there was somebody standing in the last picture, in black, with a hood up."
+ ],
+ "visit": "Free to walk round. The church, the Burgage and the High Street are all close together. People live in the cottages, so please keep your voice down after dark.",
+ "grade": {
+  "last": "22 November 1990",
+  "by": "A photographer, alone in the churchyard",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Haunted Britain",
+   "https://www.haunted-britain.com/prestbury.htm"
+  ],
+  [
+   "BBC Gloucestershire, 2003",
+   "https://bbctodays.pages.dev/gloucestershire/focus/2003/05/ghost/ghosts_prestbury.shtml"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/prestbury-village-ghosts"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The Abbot's days and route and the attic; Stafford on 22 November 1990; the white horse and the messenger of 1471; the Burgage rope, hoofbeats that end abruptly, never seen",
+   "src": "https://www.haunted-britain.com/prestbury.htm"
+  },
+  {
+   "says": "The skeleton with an arrow between the ribs; a hooded figure on Stafford's last slide",
+   "src": "https://bbctodays.pages.dev/gloucestershire/focus/2003/05/ghost/ghosts_prestbury.shtml"
+  }
+ ],
+ "lat": 51.9139,
+ "lon": -2.0417,
+ "credit": {
+  "a": "Terry Jacombs",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:The_Burgage_and_Royal_Oak,_Prestbury_-_geograph.org.uk_-_36714.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

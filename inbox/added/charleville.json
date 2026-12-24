@@ -1,0 +1,52 @@
+{
+ "id": "charleville",
+ "n": "Charleville Castle",
+ "pl": "Tullamore, County Offaly",
+ "nat": "Ireland",
+ "era": "1861 to now",
+ "tag": "The little boy said that a girl had helped him down the stairs",
+ "text": [
+  "Bridget Vance's little boy went missing one day at Charleville, and it's a very big house to lose a child in. He turned up in the end at the bottom of the great staircase. He said that a boy and a girl had helped him down.",
+  "Harriet Bury was eight. She was the youngest daughter of the Earl, and in April 1861 she was sent upstairs to wash her hands. On the way back she slid down the banister, and she fell, and it killed her.",
+  "People going up those stairs feel it turn cold, and something brushes past them. She sings, and she laughs, and sometimes she screams. The ones who have seen her say that she's got golden ringlets and a blue and white dress. Visitors have begun to leave toys for her on the steps. Nobody knows who the boy is.",
+  "Mrs Vance's mother slept in the bedroom in the tower. She woke in the night to find a whole procession going round and round her bed, men in robes, most of them, like monks. They were blessing her."
+ ],
+ "visit": "Restored by volunteers and open for tours on certain days. Check before you travel. The old oak by the drive is called the King Oak, and when it loses a branch one of the family is supposed to die.",
+ "grade": {
+  "last": "Still reported",
+  "by": "A small boy, and visitors on the stairs",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=9316"
+  ],
+  [
+   "Tourism Ireland",
+   "https://www.ireland.com/en/magazine/built-heritage/ghoulish-tales-at-charleville-castle/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Harriet, April 1861, aged 8, washing her hands, the banister; the Vance boy; the mother's procession; cold spots; toys; visitors still report her",
+   "src": "https://www.spookyisles.com/?p=9316"
+  },
+  {
+   "says": "Golden ringlets; the King Oak",
+   "src": "https://www.ireland.com/en/magazine/built-heritage/ghoulish-tales-at-charleville-castle/"
+  }
+ ],
+ "lat": 53.2604,
+ "lon": -7.5279,
+ "credit": {
+  "a": "User:Jgillett",
+  "l": "Public domain",
+  "u": "https://commons.wikimedia.org/wiki/File:Charleville_Castle.png"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

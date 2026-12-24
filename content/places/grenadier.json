@@ -1,0 +1,51 @@
+{
+ "id": "grenadier",
+ "n": "The Grenadier",
+ "pl": "Wilton Row, Belgravia, London",
+ "nat": "England",
+ "era": "1818 to now",
+ "tag": "The ceiling is covered in money to pay off a dead man's debt",
+ "text": [
+  "The Grenadier is at the end of a mews behind Hyde Park Corner, and the officers of the Foot Guards used to drink in it. In 1818 a young one was caught cheating at cards. The others took hold of him and flogged him, and he fell down the cellar steps, or was thrown down them, and died. They call him Cedric, though nobody wrote down who he was.",
+  "It was in September, and that's when he is worst. The place goes icy cold and stays like it for days. There are footsteps in rooms with nobody in them, chairs and tables rattle, and something down in the cellar sighs.",
+  "A Chief Superintendent from Scotland Yard was sitting over a drink there when he noticed cigarette smoke drifting round him. No one near him was smoking. He put out his hand to where it was coming from and pulled it back with a burn on it.",
+  "People who drink there have taken to sticking money on the ceiling. It's to pay back what he owed, so that he can go."
+ ],
+ "visit": "A small working pub down a cobbled mews, a few minutes from Hyde Park Corner. Free to walk in. It gets busy early in the evening.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Staff, and a Chief Superintendent",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Culture Trip",
+   "https://theculturetrip.com/europe/united-kingdom/england/london/articles/inside-the-grenadier-londons-most-haunted-pub"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/grenadier-pub/"
+  ],
+  [
+   "The Grenadier on Wikipedia",
+   "https://en.wikipedia.org/wiki/The_Grenadier"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Cedric, 1818, cards; September; the chill, footsteps, sighs from the cellar; the Chief Superintendent's burn; objects still move, the pub says",
+   "src": "https://theculturetrip.com/europe/united-kingdom/england/london/articles/inside-the-grenadier-londons-most-haunted-pub"
+  },
+  {
+   "says": "An officer flogged by the other gamblers, the cellar stairs, the money on the ceiling to pay his debt",
+   "src": "https://www.spookyisles.com/grenadier-pub/"
+  }
+ ],
+ "lat": 51.5014,
+ "lon": -0.1549,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

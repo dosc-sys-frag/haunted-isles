@@ -1,0 +1,56 @@
+{
+ "id": "kilmainham",
+ "n": "Kilmainham Gaol",
+ "pl": "Kilmainham, Dublin",
+ "nat": "Ireland",
+ "era": "1960s",
+ "tag": "He switched off the chapel lights, and he watched them come back on",
+ "text": [
+  "When they were putting the old gaol back together in the 1960s Dan McGill lived in it with his family. They had rooms over the yard, and from the window he could see across to the chapel. One night the lights were on in there. He went all the way down and across and found nobody, turned them off, and climbed back up to his rooms. He looked out, and they were on. He did that again and again before it got light.",
+  "It had been empty since 1924. Men had been shot in the yards after the Easter Rising, and Joseph Plunkett was married to Grace Gifford in that chapel a few hours before they came for him. Before that there had been a hundred years of thieves and debtors, and a great many children.",
+  "The volunteers who worked on it got used to footsteps, and to voices along the corridors when everybody was accounted for. They could hear soldiers marching. One man was painting down in the dungeon when he was picked up by what he called a wind and thrown against the wall, and it held him there. He fought his way out of it in the end. He put down his brush and went home and he couldn't be got to come back.",
+  "It's a museum now, and there are always a few children who are brought as far as the door and won't go in."
+ ],
+ "visit": "A museum, by guided tour only, and it sells out days ahead, so book. About three and a half kilometres west of the middle of Dublin.",
+ "grade": {
+  "last": "The 1960s",
+  "by": "Dan McGill, and the men who restored it",
+  "temper": 4,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/kilmainham-gaol-dublins-haunted-prison/"
+  ],
+  [
+   "Irish Central",
+   "https://www.irishcentral.com/roots/history/Haunted-Dublin---where-to-find-the-ghosts-of-Irelands-1916-Easter-Rising.html"
+  ],
+  [
+   "Kilmainham Gaol on Wikipedia",
+   "https://en.wikipedia.org/wiki/Kilmainham_Gaol"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "McGill and his family above the courtyard; the chapel lights many times in one night; footsteps, voices, marching; the painter thrown and held; closed 1924, restoration from 1960; children who won't go in",
+   "src": "https://www.spookyisles.com/kilmainham-gaol-dublins-haunted-prison/"
+  },
+  {
+   "says": "Plunkett and Gifford married in the chapel hours before his execution",
+   "src": "https://www.irishcentral.com/roots/history/Haunted-Dublin---where-to-find-the-ghosts-of-Irelands-1916-Easter-Rising.html"
+  }
+ ],
+ "lat": 53.3417,
+ "lon": -6.3094,
+ "credit": {
+  "a": "Colin",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Kilmainham_Gaol_Main_Hall_2016-06-03.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

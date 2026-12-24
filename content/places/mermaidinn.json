@@ -1,0 +1,50 @@
+{
+ "id": "mermaidinn",
+ "n": "The Mermaid Inn",
+ "pl": "Rye, East Sussex",
+ "nat": "England",
+ "era": "1500s to now",
+ "tag": "They took the rocking chair out of the room, and she still came",
+ "text": [
+  "Two men fight with swords in one of the bedrooms at the Mermaid. They're in doublet and hose, and they have been seen going at it all round the room until one of them runs the other through. The one who is left drags him over to the corner and drops him through a trapdoor.",
+  "A man with a scowl on his face comes out of the bathroom wall in room 10 and goes across the bedroom, and people are left feeling angry without knowing why. An American lady woke and found a gentleman sitting on her bed. She finished the night in the room next door. In room 1 there's a lady in grey who sits in the chair beside the fire and looks into it, and she doesn't seem to know that anybody else is there.",
+  "The guests in room 17 used to be woken up by a chair rocking. It went by itself, and the air round it was very cold. She is said to have been the wife of George Gray, who was in the Hawkhurst Gang, the smugglers who drank here in the 1740s. In the end the owner had the chair taken away. After that people in the same bed woke up and she was standing at the end of it."
+ ],
+ "visit": "A hotel, bar and restaurant on Mermaid Street, open all year. The street is steep and cobbled. Room 16, the Elizabethan Chamber, is the one with the duel.",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests, waking in the night",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=45397"
+  ],
+  [
+   "Haunted Rooms",
+   "https://www.hauntedrooms.co.uk/?p=2705"
+  ],
+  [
+   "The Mermaid Inn on Wikipedia",
+   "https://en.wikipedia.org/wiki/The_Mermaid_Inn,_Rye"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Room 17, the rocking chair removed, George Gray's wife; room 16, the duel and the trapdoor; room 10; the American guest; room 1",
+   "src": "https://www.spookyisles.com/?p=45397"
+  },
+  {
+   "says": "Rocking chair moving by itself, cold spots, the lady in grey or white by the fire",
+   "src": "https://www.hauntedrooms.co.uk/?p=2705"
+  }
+ ],
+ "lat": 50.95,
+ "lon": 0.7314,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

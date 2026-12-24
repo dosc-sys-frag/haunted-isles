@@ -1,0 +1,60 @@
+{
+ "id": "linlithgow",
+ "n": "Linlithgow Palace",
+ "pl": "Linlithgow, West Lothian",
+ "nat": "Scotland",
+ "era": "1500s to about 2006",
+ "tag": "She was locking up when somebody crossed the courtyard",
+ "text": [
+  "The last visitors had gone home, and Tace Dorris ran back through the cellars to fetch her bag while the others waited for her at the door. The passage goes round the courtyard, with stone arches that you can see out through. As she went by the first one there was a woman out there walking past the fountain.",
+  "She was a solid grey-blue. She had a long dress on with a bustle at the back, and her hair was pinned up, and she'd folded her hands inside her big sleeves. Below the knee there was nothing. Tace thought for a second that they had left somebody behind. A pillar came between them, and by the next arch the woman was nearly at the main door, and then she wasn't there. One of the others asked if she was all right, and she said that she thought she had just seen a ghost. It was only afterwards that she looked it up and found that she wasn't the first.",
+  "In 1973 one of the custodians was at the entrance with his wife and some visitors. They all watched a woman in a bluish dress come out and walk towards the church next door, and disappear when she was a few feet from the wall. It's usually in April, at about nine in the morning, and there's a rustle of skirts.",
+  "Some say that she is Mary of Guise and some say Margaret Tudor. Margaret went up to the little room at the top of the highest tower and waited there for James IV to come home. He was at Flodden."
+ ],
+ "visit": "Historic Environment Scotland, ticketed, above the loch in the middle of the town. The palace has no roof. The park round it is free and always open.",
+ "grade": {
+  "last": "A summer evening, about 2006",
+  "by": "A steward, locking up",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Tace Dorris's own account, Spooky Isles",
+   "https://www.spookyisles.com/?p=51170"
+  ],
+  [
+   "Spooky Isles: royal phantoms",
+   "https://www.spookyisles.com/?p=38509"
+  ],
+  [
+   "The Hazel Tree",
+   "https://thehazeltree.co.uk/2013/10/10/scotlands-haunted-castles-would-you-be-spooked/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Hired in 2006; the summer evening, the bag, the arches, the figure and its dress, nothing below the knee, the main door",
+   "src": "https://www.spookyisles.com/?p=51170"
+  },
+  {
+   "says": "1973, the custodian, his wife and visitors, bluish gown, a few feet from the wall; April, nine in the morning, rustling",
+   "src": "https://www.spookyisles.com/?p=38509"
+  },
+  {
+   "says": "Queen Margaret's Bower and Flodden",
+   "src": "https://thehazeltree.co.uk/2013/10/10/scotlands-haunted-castles-would-you-be-spooked/"
+  }
+ ],
+ "lat": 55.9785,
+ "lon": -3.601,
+ "credit": {
+  "a": "AlistairMcMillan",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Am_linlithgow_palace_south.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

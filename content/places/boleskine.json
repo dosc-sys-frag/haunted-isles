@@ -1,0 +1,51 @@
+{
+ "id": "boleskine",
+ "n": "Boleskine House",
+ "pl": "Foyers, Loch Ness",
+ "nat": "Scotland",
+ "era": "1899 to the 1970s",
+ "tag": "Something was outside the bedroom door all night, snorting",
+ "text": [
+  "Aleister Crowley bought Boleskine in 1899 because it was lonely. He was going to spend six months there shut up by himself, calling on his guardian angel, and for that he had to call up all the devils first and make them swear to serve him. He didn't finish. The house and the terrace, he said, filled up with shadowy shapes, and it got so dark in the rooms that he needed lamps in the middle of the day. The man at the lodge, who had never touched a drink, went on a three-day spree and tried to kill his family.",
+  "He used to say as well that there was a head. A lord had lost his in London after the '45 rising, and it could be heard at Boleskine, rolling along the floor.",
+  "Jimmy Page of Led Zeppelin bought it in 1971, and he put in an old friend called Malcolm Dent to look after it. Dent said that he didn't believe in any of that. Then the building work began, and the house didn't like it. Doors banged all night, and in the morning the rugs were rolled up. One evening he and some friends watched a little statue of the Devil go up off the mantelpiece to the ceiling, and come down and smash.",
+  "The worst was a night when he was woken by something on the other side of his bedroom door. It was snorting and snuffling and banging against the wood, and it was big. He sat there until daylight and then he opened the door, and there was nothing in the passage."
+ ],
+ "visit": "Private. It burned in 2015 and again in 2019, and a trust has been rebuilding it. Look for its open days, and don't go up the drive without one. The graveyard across the road is open.",
+ "grade": {
+  "last": "The 1970s",
+  "by": "Malcolm Dent, the caretaker",
+  "temper": 4,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=61729"
+  ],
+  [
+   "Far Out Magazine",
+   "https://faroutmagazine.co.uk/when-jimmy-page-purchased-an-occultists-mansion-in-1971/"
+  ],
+  [
+   "Boleskine House on Wikipedia",
+   "https://en.wikipedia.org/wiki/Boleskine_House"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Shadowy shapes; the lodge-keeper; Dent on the doors, rugs and the Devil statue; the snorting outside the bedroom door",
+   "src": "https://www.spookyisles.com/?p=61729"
+  },
+  {
+   "says": "Page bought it in 1971; the head rolling; the 1745 rising; fires of 2015 and 2019",
+   "src": "https://faroutmagazine.co.uk/when-jimmy-page-purchased-an-occultists-mansion-in-1971/"
+  }
+ ],
+ "lat": 57.2653,
+ "lon": -4.4748,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

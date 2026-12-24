@@ -1,0 +1,47 @@
+{
+ "id": "royalcastle",
+ "n": "The Royal Castle Hotel",
+ "pl": "Dartmouth, Devon",
+ "nat": "England",
+ "era": "1688 to now",
+ "tag": "A coach pulls up at two in the morning, and somebody gets in",
+ "text": [
+  "It's usually in the autumn, and it's always just before two in the morning. People asleep at the Royal Castle in Dartmouth are woken up by horses on cobbles. A coach comes in and stops. There are footsteps, and a carriage door is opened and then slammed, and after that a whip cracks and the whole thing goes off again at speed. A clock strikes two in the street at the back. There isn't a clock there.",
+  "In 1688 King James had run away to France, and his daughter Mary and her husband William were on their way over from Holland to be King and Queen. Mary was the first of them to get in. She was put up here for the night, and a coach was sent to fetch her to him, just before two.",
+  "The last real carriage called at the hotel in 1910. The other one still comes, and whoever gets into it shuts the door behind them."
+ ],
+ "visit": "A hotel, bar and restaurant on the quay, open all year. ",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests and staff, in bed",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Haunted Britain",
+   "https://www.haunted-britain.com/royal_castle_hotel.htm"
+  ],
+  [
+   "The Royal Castle Hotel on Wikipedia",
+   "https://en.wikipedia.org/wiki/Royal_Castle_Hotel"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Autumn, shortly before 2am, hooves, footsteps, door, whip, the invisible clock; Mary in 1688",
+   "src": "https://www.haunted-britain.com/royal_castle_hotel.htm"
+  }
+ ],
+ "lat": 50.3516,
+ "lon": -3.5785,
+ "credit": {
+  "a": "Jim Linwood",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:The_Royal_Castle_Hotel,_Dartmouth.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}
