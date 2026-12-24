@@ -16,14 +16,6 @@
   "what": "Grade II listed public house in Highgate, London"
  },
  {
-  "n": "The Red Lion, Southampton",
-  "lat": 50.899,
-  "lon": -1.4035,
-  "line": "Three lords who plotted against Henry V in 1415 are supposed to have been tried upstairs. A procession is seen leaving the inn. A barmaid is seen too, but only from the knees up.",
-  "src": "https://en.wikipedia.org/wiki/The_Red_Lion,_Southampton",
-  "what": ""
- },
- {
   "n": "Shard End Lake",
   "lat": 52.4924,
   "lon": -1.7716,
@@ -232,14 +224,6 @@
   "what": "hotel in Oxford, Oxfordshire, England"
  },
  {
-  "n": "Dolphin Hotel, Southampton",
-  "lat": 50.9001,
-  "lon": -1.4036,
-  "line": "Molly was a maid, and she glides across the ground floor with her feet out of sight. Jane Austen danced here on her eighteenth birthday.",
-  "src": "https://en.wikipedia.org/wiki/Dolphin_Hotel,_Southampton",
-  "what": ""
- },
- {
   "n": "Chirton Hall",
   "lat": 55.0076,
   "lon": -1.4613,
@@ -280,14 +264,6 @@
   "what": "village and civil parish in Hampshire"
  },
  {
-  "n": "Airth Castle",
-  "lat": 56.0617,
-  "lon": -3.7681,
-  "line": "A nanny with two small children, who died in a fire, and a dog that bites ankles.",
-  "src": "https://en.wikipedia.org/wiki/Airth_Castle",
-  "what": "castle in Falkirk, Scotland"
- },
- {
   "n": "Abingdon Bridge",
   "lat": 51.6684,
   "lon": -1.2791,
@@ -302,14 +278,6 @@
   "line": "William Wallace threw the garrison into the dungeon and left them, and comes back to the ruin on stormy nights.",
   "src": "https://en.wikipedia.org/wiki/Ardrossan_Castle",
   "what": "castle in North Ayrshire, Scotland"
- },
- {
-  "n": "Bedlay Castle",
-  "lat": 55.9058,
-  "lon": -4.0939,
-  "line": "A horse and carriage goes by in the lane beside the house. The family mausoleum was so troubled that it was moved to a cemetery.",
-  "src": "https://en.wikipedia.org/wiki/Bedlay_Castle",
-  "what": "castle in North Lanarkshire, Scotland"
  },
  {
   "n": "Portlick Castle",

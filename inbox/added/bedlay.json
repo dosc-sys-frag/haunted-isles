@@ -1,0 +1,46 @@
+{
+ "id": "bedlay",
+ "n": "Bedlay Castle",
+ "pl": "near Chryston, north of Glasgow",
+ "nat": "Scotland",
+ "era": "1300s to the 1970s",
+ "tag": "They sent the family tomb away, and it was haunted where it went",
+ "text": [
+  "The Bishop who had the first house at Bedlay was found lying on his face in the loch. That was more than six hundred years ago, and nobody ever said who had put him there. He came back, and he groaned, and for a very long time the people who lived in the house had to put up with it. Priests were called in to him in the late 1800s and he took no notice. In the 1970s he was still going from room to room at night, up and down, and the family of the day had seen him as well as heard him.",
+  "The Campbells had the castle for a time, and they built themselves a tomb in the grounds. There was so much trouble with ghosts round it that they had it taken down, stone by stone, and put up again in a cemetery on the edge of Glasgow.",
+  "The old Stirling road goes past the gate. At night you can hear a coach and horses on it, coming on fast. A girl walks out into the road. There's a scream, and then it's quiet, and there is nothing there."
+ ],
+ "visit": "A private house, close to the A80. The lane outside is a public road, narrow and dark. Please don't go in at the gate.",
+ "grade": {
+  "last": "The 1970s",
+  "by": "The families who have lived there",
+  "temper": 1,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Haunted Castles of Scotland",
+   "https://www.medieval-castle.com/haunted_castles_scotland/bedlay_castle.htm"
+  ],
+  [
+   "Bedlay Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Bedlay_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Bishop Cameron found face down in the loch around 1350; the late 19th-century exorcism; the 1970s; the coach, the girl and the scream",
+   "src": "https://www.medieval-castle.com/haunted_castles_scotland/bedlay_castle.htm"
+  },
+  {
+   "says": "The haunted Campbell mausoleum moved to a cemetery",
+   "src": "https://en.wikipedia.org/wiki/Bedlay_Castle"
+  }
+ ],
+ "lat": 55.9058,
+ "lon": -4.0939,
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -43,6 +43,15 @@
  "lon": -6.2561,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "shelbourne",
+  "w": 900,
+  "h": 851,
+  "c": {
+   "a": "Type17",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Shelbourne,-Dublin.jpg"
+  }
+ },
  "ex": null
 }

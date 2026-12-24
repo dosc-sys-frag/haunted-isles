@@ -1,0 +1,52 @@
+{
+ "id": "airth",
+ "n": "Airth Castle",
+ "pl": "near Falkirk",
+ "nat": "Scotland",
+ "era": "1600s to 2024",
+ "tag": "She left the children by themselves, and she's still looking for them",
+ "text": [
+  "There were two small children at Airth Castle in the 1600s, and a woman who was paid to look after them. One night she wasn't doing it. There was a fire, and by the time she got back to them they were dead.",
+  "She goes from room to room, looking for them. The children haven't gone far. When it was a hotel, people staying there heard children playing when there weren't any in the building. It was always in the same few rooms, 3, 4, 9 and 23.",
+  "There's a dog in the corridors too. It goes for people's ankles.",
+  "In September 2024 part of the hotel caught fire in the early hours of the morning."
+ ],
+ "visit": "The hotel has had building work and closures since the fire of 2024, so check before you go.",
+ "grade": {
+  "last": "No single date",
+  "by": "Hotel guests, kept awake",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "The Castles of Scotland",
+   "https://www.thecastlesofscotland.co.uk/the-best-castles/grand-castles/airth-castle"
+  ],
+  [
+   "Airth Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Airth_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The 17th-century housekeeper who neglected two children; the fire; she still searches",
+   "src": "https://www.thecastlesofscotland.co.uk/the-best-castles/grand-castles/airth-castle"
+  },
+  {
+   "says": "Children heard playing in rooms 3, 4, 9 and 23; the dog that bites ankles; the fire of 23 September 2024",
+   "src": "https://en.wikipedia.org/wiki/Airth_Castle"
+  }
+ ],
+ "lat": 56.0617,
+ "lon": -3.7681,
+ "credit": {
+  "a": "Derek Rankine from Glasgow, Scotland",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Airth_Castle_(16936033915).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

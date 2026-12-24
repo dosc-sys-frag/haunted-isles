@@ -46,6 +46,15 @@
  "lon": -4.9325,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "carleton",
+  "w": 900,
+  "h": 601,
+  "c": {
+   "a": "Rosser1954",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Carleton_Castle_tower_ruins_from_the_south-east,_Little_Carleton_Farm,_Lendalfoot,_South_Ayrshire.jpg"
+  }
+ },
  "ex": null
 }

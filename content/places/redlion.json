@@ -1,0 +1,57 @@
+{
+ "id": "redlion",
+ "apart": [
+  "dolphin"
+ ],
+ "n": "The Red Lion",
+ "pl": "High Street, Southampton",
+ "nat": "England",
+ "era": "1415 to now",
+ "tag": "Three men are marched out of the door and up the street",
+ "text": [
+  "In August 1415 Henry V was at Southampton with his army, ready to sail for France, when he found out that three of his own friends had been planning to kill him. One of them, Lord Scrope, had shared his room. They were tried in a hurry, and the story has always been that it was done in the upstairs hall that's now the Red Lion. They were taken out to the Bargate and their heads were cut off, and the King sailed for Agincourt.",
+  "People have seen them leave. A sad sort of procession comes out of the pub into the High Street and goes up towards the Bargate, and then it's gone.",
+  "Inside there's a woman of about sixty who goes along behind the bar. You can only see her from the knees up. Heavy boots go backwards and forwards down in the cellar, which is older than the rest and dates from 1148. The landlords have counted twenty-one of them altogether, and they put things on and off at the switch."
+ ],
+ "visit": "A pub on the High Street, below the Bargate. Ask to see the half-timbered hall. The Bargate is a few minutes' walk up the road.",
+ "grade": {
+  "last": "No single date",
+  "by": "Customers, and people in the High Street",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=27779"
+  ],
+  [
+   "Culture Trip",
+   "https://theculturetrip.com/europe/united-kingdom/england/articles/the-truth-behind-southamptons-urban-myths-and-legends"
+  ],
+  [
+   "The Red Lion on Wikipedia",
+   "https://en.wikipedia.org/wiki/Red_Lion_Inn,_Southampton"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The trial of 1415, the procession to the Bargate, the woman in her sixties, the boots, the cellar of 1148",
+   "src": "https://www.spookyisles.com/?p=27779"
+  },
+  {
+   "says": "Twenty-one ghosts; electrical things switching on and off",
+   "src": "https://theculturetrip.com/europe/united-kingdom/england/articles/the-truth-behind-southamptons-urban-myths-and-legends"
+  },
+  {
+   "says": "The barmaid visible only above the knees; historians question the trial being here",
+   "src": "https://en.wikipedia.org/wiki/Red_Lion_Inn,_Southampton"
+  }
+ ],
+ "lat": 50.899,
+ "lon": -1.4035,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

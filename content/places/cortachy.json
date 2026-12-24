@@ -38,6 +38,15 @@
  "lon": -2.985,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "cortachy",
+  "w": 900,
+  "h": 602,
+  "c": {
+   "a": "Peter van der Wielen",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Cortachy_Castle.jpg"
+  }
+ },
  "ex": null
 }

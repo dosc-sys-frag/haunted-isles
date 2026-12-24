@@ -46,6 +46,15 @@
  "lon": -5.4933,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "coeffin",
+  "w": 640,
+  "h": 434,
+  "c": {
+   "a": "Colin Smith",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:CastleCoeffinLismore-ARuinedMacDougallStronghold(ColinSmith)Aug1995.jpg"
+  }
+ },
  "ex": null
 }

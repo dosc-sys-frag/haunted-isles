@@ -1,0 +1,55 @@
+{
+ "id": "dolphin",
+ "n": "The Dolphin Hotel",
+ "pl": "High Street, Southampton",
+ "nat": "England",
+ "era": "1750 to now",
+ "tag": "She goes along the hall with her feet under the floor",
+ "text": [
+  "Molly was a chambermaid at the Dolphin, and she died there after a young man had let her down. Guests see her gliding across the ground floor, and when they look down she stops at the shins. The floor was lower in her day, and she's still walking on that one.",
+  "The hotel is one of the oldest in the country, and there are vaults underneath that go back to the 1100s. An old man and a boy have been met down there. They're thought to have been a barrelman and his apprentice, and people hear them talking to each other.",
+  "Upstairs, in the big bow window of the ballroom, there's a large gentleman in the clothes of the 1700s. He has been looking out into the High Street, and looking sad about it, since at least 1750. He was waiting for somebody, they say, who never got there."
+ ],
+ "visit": "On the High Street, in the old town. It has been closed as a hotel and there were plans to turn it into student rooms. The bow windows can be seen from the street.",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests and staff",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles: the Dolphin",
+   "https://www.spookyisles.com/southampton-dolphin-hotel/"
+  ],
+  [
+   "Spooky Isles: Southampton pubs",
+   "https://www.spookyisles.com/?p=76011"
+  ],
+  [
+   "The Dolphin Hotel on Wikipedia",
+   "https://en.wikipedia.org/wiki/Dolphin_Hotel,_Southampton"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Molly, her legs below the floor; the old man and boy in the 12th-century vaults; the Georgian man in the ballroom window since at least 1750",
+   "src": "https://www.spookyisles.com/southampton-dolphin-hotel/"
+  },
+  {
+   "says": "Plans of April 2024 for student rooms",
+   "src": "https://en.wikipedia.org/wiki/Dolphin_Hotel,_Southampton"
+  }
+ ],
+ "lat": 50.9001,
+ "lon": -1.4036,
+ "credit": {
+  "a": "Colin Smith",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:The_Dolphin_Hotel_-_geograph.org.uk_-_621098.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -50,6 +50,15 @@
  "lon": -5.4369,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "dunstaffnage",
+  "w": 900,
+  "h": 900,
+  "c": {
+   "a": "Raibeart MacAoidh",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dunstaffnage_Castle_-_geograph.org.uk_-_7933659.jpg"
+  }
+ },
  "ex": null
 }
