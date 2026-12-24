@@ -49,7 +49,7 @@ def add(d, pic):
         if m: E.append(f'talks about itself or judges the story: "{m[0]}"')
         if not (check.BOX[0] < d['lon'] < check.BOX[2] and check.BOX[1] < d['lat'] < check.BOX[3]): E.append('outside Britain and Ireland')
         if E: return E, [], T
-        save('content/haunts.json', H + [{k: d[k] for k in ('n', 'lat', 'lon', 'line', 'src', 'what', 'looked') if k in d}]); return [], W, ['shorter hauntings: one more', 'heat map: one more point']
+        save('content/haunts.json', H + [{k: d[k] for k in ('n', 'lat', 'lon', 'line', 'src', 'what', 'looked', 'cty', 'nat', 'ask') if k in d}]); return [], W, ['shorter hauntings: one more', 'heat map: one more point']
     if t == 'crop':
         E = [f'missing {k}' for k in ('n', 'cty', 'lat', 'lon', 'date') if k not in d]
         W = [] if check.URL.match(d.setdefault('src', '')) else ['credit: no link for the source']

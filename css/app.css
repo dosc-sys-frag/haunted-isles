@@ -30,6 +30,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 
 #sheet{position:fixed;left:0;right:0;bottom:var(--navh);z-index:6;height:calc(92dvh - var(--navh));background:var(--peat);border:1px solid var(--moss);border-bottom:0;border-radius:18px 18px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.45);touch-action:none}
 #sheet.drag{transition:none}
+#shbody::after{content:"";display:block;height:var(--under,0px)}   /* what hangs below the screen when the tray is half up, so that the end can still be scrolled to */
 #sheet.shut{visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
 .sh-x{position:absolute;right:8px;top:18px;width:44px;height:44px;border:0;background:transparent;color:var(--ash);font-size:1.05rem;cursor:pointer;z-index:1}
 .listbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navh) + 14px);z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;border:1px solid var(--moss);background:rgba(13,16,15,.94);color:var(--bone);font:400 1.05rem/1 var(--caps);letter-spacing:.05em;cursor:pointer}

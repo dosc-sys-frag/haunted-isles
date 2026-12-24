@@ -8,7 +8,8 @@
   "src": "https://en.wikipedia.org/wiki/The_Cloisters_(Letchworth)",
   "what": "",
   "cty": "Hertfordshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the woman who calls out at the Cloisters"
  },
  {
   "id": "flaskhighgate",
@@ -19,7 +20,8 @@
   "src": "https://en.wikipedia.org/wiki/The_Flask,_Highgate",
   "what": "Grade II listed public house in Highgate, London",
   "cty": "London",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the woman who haunts the Flask in Highgate"
  },
  {
   "id": "shardendlake",
@@ -30,7 +32,8 @@
   "src": "https://en.wikipedia.org/wiki/Shard_End_Lake",
   "what": "lake in the United Kingdom",
   "cty": "West Midlands",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the man in the top hat at Shard End Lake"
  },
  {
   "id": "ringlestoneinn",
@@ -41,7 +44,8 @@
   "src": "https://en.wikipedia.org/wiki/Ringlestone_Inn",
   "what": "pub in Wormshill, Maidstone, Kent, England",
   "cty": "Kent",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the footsteps on the cellar stairs at the Ringlestone Inn"
  },
  {
   "id": "royallyceumtheatre",
@@ -52,7 +56,8 @@
   "src": "https://en.wikipedia.org/wiki/Royal_Lyceum_Theatre",
   "what": "theatre in Edinburgh, Scotland",
   "cty": "Edinburgh",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the blue lady at the Royal Lyceum"
  },
  {
   "id": "saltounhall",
@@ -63,7 +68,8 @@
   "src": "https://en.wikipedia.org/wiki/Saltoun_Hall",
   "what": "castle in East Lothian, Scotland",
   "cty": "East Lothian",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the grey lady of Saltoun Hall"
  },
  {
   "id": "newcollegelane",
@@ -74,7 +80,8 @@
   "src": "https://en.wikipedia.org/wiki/New_College_Lane",
   "what": "street in Oxford, England",
   "cty": "Oxfordshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the horses and the men in armour in New College Lane"
  },
  {
   "id": "oldfarmhousesouthamp",
@@ -85,7 +92,8 @@
   "src": "https://en.wikipedia.org/wiki/Old_Farmhouse,_Southampton",
   "what": "",
   "cty": "Hampshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the Irish girl at the Old Farmhouse"
  },
  {
   "id": "meldrumhouse",
@@ -96,7 +104,8 @@
   "src": "https://en.wikipedia.org/wiki/Meldrum_House",
   "what": "house in Aberdeenshire, Scotland",
   "cty": "Aberdeenshire",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the white lady of Meldrum House"
  },
  {
   "id": "punchbowllancashire",
@@ -107,7 +116,8 @@
   "src": "https://en.wikipedia.org/wiki/Punch_Bowl,_Lancashire",
   "what": "",
   "cty": "Lancashire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "Ned King and the Punch Bowl"
  },
  {
   "id": "menacuddle",
@@ -118,7 +128,8 @@
   "src": "https://en.wikipedia.org/wiki/Menacuddle",
   "what": "historic location in St Austell, Cornwall",
   "cty": "Cornwall",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the black beast at Menacuddle"
  },
  {
   "id": "lowerbell",
@@ -129,7 +140,8 @@
   "src": "https://en.wikipedia.org/wiki/Lower_Bell",
   "what": "pub in Kent, England",
   "cty": "Kent",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the girl who asks for a lift outside the Lower Bell"
  },
  {
   "id": "lochlevencastle",
@@ -140,7 +152,8 @@
   "src": "https://en.wikipedia.org/wiki/Lochleven_Castle",
   "what": "",
   "cty": "Perth and Kinross",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the ghost of Mary, Queen of Scots, at Lochleven Castle"
  },
  {
   "id": "lochnellcastle",
@@ -151,7 +164,8 @@
   "src": "https://en.wikipedia.org/wiki/Lochnell_Castle",
   "what": "",
   "cty": "Argyll and Bute",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the brownie and the music at Lochnell Castle"
  },
  {
   "id": "knockcastle",
@@ -162,7 +176,8 @@
   "src": "https://en.wikipedia.org/wiki/Knock_Castle_(Isle_of_Skye)",
   "what": "",
   "cty": "Highland",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the green lady of Knock Castle"
  },
  {
   "id": "macduffscastle",
@@ -173,7 +188,8 @@
   "src": "https://en.wikipedia.org/wiki/Macduff%27s_Castle",
   "what": "castle in Fife, Scotland",
   "cty": "Fife",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the grey lady of Macduff's Castle"
  },
  {
   "id": "lennoxtower",
@@ -184,7 +200,8 @@
   "src": "https://en.wikipedia.org/wiki/Lennox_Tower",
   "what": "tower house in Edinburgh, Scotland",
   "cty": "Edinburgh",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the white lady at Lennox Tower"
  },
  {
   "id": "northambridge",
@@ -195,7 +212,8 @@
   "src": "https://en.wikipedia.org/wiki/Northam_Bridge",
   "what": "bridge in United Kingdom",
   "cty": "Hampshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the girl on Northam Bridge"
  },
  {
   "id": "garletoncastle",
@@ -206,7 +224,8 @@
   "src": "https://en.wikipedia.org/wiki/Garleton_Castle",
   "what": "scheduled monument in East Lothian, Scotland",
   "cty": "East Lothian",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the man at Garleton Castle and the footsteps"
  },
  {
   "id": "owainglyndwrhotel",
@@ -217,7 +236,8 @@
   "src": "https://en.wikipedia.org/wiki/Owain_Glyndwr_Hotel",
   "what": "hotel in Corwen, Denbighshire, Wales",
   "cty": "Denbighshire",
-  "nat": "Wales"
+  "nat": "Wales",
+  "ask": "the young woman at the Owain Glyndwr Hotel"
  },
  {
   "id": "ardblaircastle",
@@ -228,7 +248,8 @@
   "src": "https://en.wikipedia.org/wiki/Ardblair_Castle",
   "what": "castle in Perth and Kinross, Scotland",
   "cty": "Perth and Kinross",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "Lady Jean Drummond at Ardblair Castle"
  },
  {
   "id": "brimscastle",
@@ -239,7 +260,8 @@
   "src": "https://en.wikipedia.org/wiki/Brims_Castle",
   "what": "tower house in Highland, Scotland",
   "cty": "Caithness",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the white lady of Brims Castle"
  },
  {
   "id": "duckerson",
@@ -250,7 +272,8 @@
   "src": "https://en.wikipedia.org/wiki/Ducker_%26_Son",
   "what": "shop in Oxford, Oxfordshire, England",
   "cty": "Oxfordshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the basket chair that appears at Ducker & Son"
  },
  {
   "id": "glasshayes",
@@ -261,7 +284,8 @@
   "src": "https://en.wikipedia.org/wiki/Glasshayes",
   "what": "country house hotel in Lyndhurst, New Forest, England",
   "cty": "Hampshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the ghost at Glasshayes"
  },
  {
   "id": "gulliverstavern",
@@ -272,7 +296,8 @@
   "src": "https://en.wikipedia.org/wiki/Gulliver's_Tavern",
   "what": "",
   "cty": "Dorset",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the ghost of Isaac Gulliver at Gulliver's Tavern"
  },
  {
   "id": "craigcrookcastle",
@@ -283,7 +308,8 @@
   "src": "https://en.wikipedia.org/wiki/Craigcrook_Castle",
   "what": "castle in City of Edinburgh, Scotland",
   "cty": "Edinburgh",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the ghost of Lord Jeffrey at Craigcrook Castle"
  },
  {
   "id": "dornochcastle",
@@ -294,7 +320,8 @@
   "src": "https://en.wikipedia.org/wiki/Dornoch_Castle",
   "what": "castle in Highland, Scotland",
   "cty": "Highland",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the ghosts at Dornoch Castle"
  },
  {
   "id": "eastgatehotel",
@@ -305,7 +332,8 @@
   "src": "https://en.wikipedia.org/wiki/Eastgate_Hotel",
   "what": "hotel in Oxford, Oxfordshire, England",
   "cty": "Oxfordshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the soldiers who walk through the walls at the Eastgate Hotel"
  },
  {
   "id": "chirtonhall",
@@ -316,7 +344,8 @@
   "src": "https://en.wikipedia.org/wiki/Chirton_Hall",
   "what": "country house in Chirton, Tyne and Wear",
   "cty": "Tyne and Wear",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the rustling silk dress at Chirton Hall"
  },
  {
   "id": "clonbeithcastle",
@@ -327,7 +356,8 @@
   "src": "https://en.wikipedia.org/wiki/Clonbeith_Castle",
   "what": "country house ruins in North Ayrshire, Scotland",
   "cty": "North Ayrshire",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the girl and her horse at Clonbeith Castle"
  },
  {
   "id": "elthampalace",
@@ -338,7 +368,8 @@
   "src": "https://en.wikipedia.org/wiki/Eltham_Palace",
   "what": "historic house museum",
   "cty": "London",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the ghost at Eltham Palace"
  },
  {
   "id": "carbisdalecastle",
@@ -349,7 +380,8 @@
   "src": "https://en.wikipedia.org/wiki/Carbisdale_Castle",
   "what": "castle in Highland, Scotland",
   "cty": "Highland",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "Betty, the ghost at Carbisdale Castle"
  },
  {
   "id": "bursledon",
@@ -360,7 +392,8 @@
   "src": "https://en.wikipedia.org/wiki/Bursledon",
   "what": "village and civil parish in Hampshire",
   "cty": "Hampshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the ghost of Polly Crook at Bursledon"
  },
  {
   "id": "abingdonbridge",
@@ -371,7 +404,8 @@
   "src": "https://en.wikipedia.org/wiki/Abingdon_Bridge",
   "what": "bridge over the River Thames at the town of Abingdon-on-Thames, England",
   "cty": "Oxfordshire",
-  "nat": "England"
+  "nat": "England",
+  "ask": "the woman under the water at Abingdon Bridge"
  },
  {
   "id": "ardrossancastle",
@@ -382,7 +416,8 @@
   "src": "https://en.wikipedia.org/wiki/Ardrossan_Castle",
   "what": "castle in North Ayrshire, Scotland",
   "cty": "North Ayrshire",
-  "nat": "Scotland"
+  "nat": "Scotland",
+  "ask": "the ghost of William Wallace at Ardrossan Castle"
  },
  {
   "id": "portlickcastle",
@@ -393,7 +428,8 @@
   "src": "https://en.wikipedia.org/wiki/Portlick_Castle",
   "what": "medieval castle in Westmeath, Ireland",
   "cty": "County Westmeath",
-  "nat": "Ireland"
+  "nat": "Ireland",
+  "ask": "the blue lady of Portlick Castle"
  },
  {
   "id": "kilgobbincastle",
@@ -404,6 +440,7 @@
   "src": "https://en.wikipedia.org/wiki/Kilgobbin_Castle_(Dublin)",
   "what": "",
   "cty": "County Dublin",
-  "nat": "Ireland"
+  "nat": "Ireland",
+  "ask": "the man in armour and the woman with the bucket at Kilgobbin Castle"
  }
 ]

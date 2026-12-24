@@ -25,7 +25,7 @@
   const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
   const [G, T] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => [])]);
   G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
-  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
+  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9], ask: h[11] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
 
@@ -73,7 +73,7 @@
   let snap = "peek";
   const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
-  function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
+  function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. A trail stays drawn, so its stops can be walked on the map. */
   function closeSheet() { if (st.trail) { st.view = "trail"; highlight(null, null); spot(null); history.replaceState(null, "", "#t-" + st.trail); } else { history.replaceState(null, "", location.pathname + location.search); renderList(); } setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" ? 64 : 30 });
@@ -242,7 +242,7 @@
     const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; List</button>' + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
     top.firstChild.addEventListener("click", () => { spot(null); renderList(); }); w.appendChild(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
-    const c = el("div", null, text + (link ? '<p class="golink"><a href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + (keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>");
+    const c = el("div", null, text + (link ? '<p class="golink"><a href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + (keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + Entry.ask(x) + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>");
     const pi = c.querySelector(".d-img img"); if (pi) { const ok = () => pi.classList.remove("in"); if (pi.complete && pi.naturalWidth) ok(); else pi.addEventListener("load", ok); }
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); w.appendChild(c);
     if (keep && window.Trips) { tripButton(c, keep); favButton(top, keep); }

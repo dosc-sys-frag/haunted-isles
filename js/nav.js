@@ -40,7 +40,7 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button.fm"); if (!b) return;
     const to = ["ferryman", ["thehauntedisles", "co", "uk"].join(".")].join(String.fromCharCode(64)), a = document.createElement("a");
-    a.href = "mail" + "to:" + to; a.textContent = to; a.className = "fm-to"; if (!b.classList.contains("btn")) b.before("write to "); b.replaceWith(a); a.focus({ preventScroll: true }); location.href = a.href;
+    a.href = "mail" + "to:" + to + (b.dataset.about ? "?subject=" + encodeURIComponent(b.dataset.about) : ""); a.textContent = to; a.className = "fm-to"; if (!b.classList.contains("btn")) b.before("write to "); b.replaceWith(a); a.focus({ preventScroll: true }); location.href = a.href;
   });
   /* every page on the menu, fetched quietly once this one is up, so that the first visit to it doesn't wait on the line */
   addEventListener("load", () => setTimeout(() => { if (window.Ahead) Ahead(MAIN.concat(MORE).filter((p) => p[0] !== here).map((p) => p[2]).concat(["css/read.css", "js/trips.js", "js/ui.js", "js/entry.js", "js/grades.js", "js/rows.js", "js/plan.js", "css/trip.css", "trip.html", "js/trip.js"])); }, 3000));

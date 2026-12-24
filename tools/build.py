@@ -32,7 +32,7 @@ def build():
     assert not old, f'etchings for places that are not on the map: {list(old)}'
     # photographs of the ancient sites and the short hauntings, which have no file of their own: content/photos.json
     ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; wood = lambda k: dict(f='wood_' + k, w=960, h=720)   # a plain woodcut of the kind of place, until a real picture turns up (tools/woodcuts)
-    more = lambda i, e, k: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i]] if i in e else [0, wood(k)]
+    more = lambda i, e, k: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i], 0] if i in e else [0, wood(k)]
     # where each picture is cropped when it is shown square (tools/focus.py)
     foc = J('content/focus.json'); at = lambda im: im.update(p='%d%% %d%%' % tuple(foc[im['f']])) if im['f'] in foc and foc[im['f']] != [50, 50] else None
     for p in P:
@@ -43,7 +43,7 @@ def build():
     towns = J('data/towns.json')
     def beside(a):   # the nearest town or village, for the line under the name
         t = min(towns, key=lambda t: km(a, dict(lon=t[1], lat=t[2]))); return (t[0] if km(a, dict(lon=t[1], lat=t[2])) < 1.3 else 'near ' + t[0]) + (', ' + a['cty'] if a.get('cty') and a['cty'] != t[0] else '')
-    HS = J('content/haunts.json'); H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what'], h['id'], beside(h)] + more(h['id'], hs_et, h.get('wood', 'tower')) + [h.get('nat', '')] for h in HS]
+    HS = J('content/haunts.json'); H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what'], h['id'], beside(h)] + more(h['id'], hs_et, h.get('wood', 'tower')) + [h.get('nat', ''), h.get('ask') or h['n']] for h in HS]
     ids = [p['id'] for p in P] + [a['id'] for a in ANCIENT] + [h['id'] for h in HS]; assert len(set(ids)) == len(ids), 'two places have the same id'
     glow = [[h[0], h[1]] for h in H] + [[p['lon'], p['lat']] for p in P if p['k'] != 'stones']
     S = J('content/site.json')
