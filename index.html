@@ -52,7 +52,7 @@
   var c = document.getElementById("cover"), seen = false; try { seen = sessionStorage.getItem("hi-cover") === "1"; } catch (e) {}
   if (seen || location.hash.length > 1) { c.remove(); return; }
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, y0 = null, dy = 0, t0 = 0, gone = false;
-  function leave() { if (gone) return; gone = true; try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} c.style.transition = calm ? "opacity .2s" : "transform .55s cubic-bezier(.3,.7,.2,1)"; if (calm) c.style.opacity = "0"; else c.style.transform = "translateY(-102%)"; setTimeout(function () { c.remove(); }, 600); removeEventListener("keydown", key); }
+  function leave() { if (gone) return; gone = true; try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} window.HI_OPENED = true; if (window.MapSound) MapSound.start(); c.style.transition = calm ? "opacity .2s" : "transform .55s cubic-bezier(.3,.7,.2,1)"; if (calm) c.style.opacity = "0"; else c.style.transform = "translateY(-102%)"; setTimeout(function () { c.remove(); }, 600); removeEventListener("keydown", key); }
   function key(e) { if (["Enter", " ", "ArrowDown", "PageDown", "Escape"].indexOf(e.key) > -1) { e.preventDefault(); leave(); } }
   c.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); c.style.transition = "none"; }, { passive: true });
   c.addEventListener("touchmove", function (e) { if (y0 == null) return; dy = Math.min(0, e.touches[0].clientY - y0); c.style.transform = "translateY(" + dy + "px)"; e.preventDefault(); }, { passive: false });
@@ -80,6 +80,7 @@
 
 <div class="fabs">
   <button type="button" class="fab" id="b-layers" aria-label="Map view" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button type="button" class="fab" id="b-sound" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.500v-11L7 10z"/><path class="wv" d="M14.500 9.500a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg></button>
 </div>
 
 <div class="panel" id="layers" hidden>
@@ -108,6 +109,8 @@
 <script src="js/grades.js"></script>
 <script src="js/mist.js"></script>
 <script src="js/light.js"></script>
+<script src="js/sounds.js" defer></script>
+<script src="js/mapsound.js" defer></script>
 <script src="js/app.js"></script>
 </body>
 </html>
