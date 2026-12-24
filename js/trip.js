@@ -111,11 +111,5 @@
   const map = new maplibregl.Map({ container: "tmap", style, center: [S[0].lon, S[0].lat], zoom: 8, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0 });
   const fit = () => { if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: 10 }); return; } const b = new maplibregl.LngLatBounds(); S.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: 44, maxZoom: 12, duration: 0 }); };
   fit(); addEventListener("resize", () => { map.resize(); fit(); });
-  map.on("load", () => {
-    map.addSource("trip", { type: "geojson", data: { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "LineString", coordinates: S.map((p) => [p.lon, p.lat]) }, properties: {} }].concat(S.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i: String(i + 1) } }))) } });
-    map.addLayer({ id: "trip-glow", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#e9a24a", "line-width": 12, "line-opacity": 0.22, "line-blur": 8 } });
-    map.addLayer({ id: "trip-line", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#f0b565", "line-width": 2.5 } });
-    map.addLayer({ id: "trip-dot", type: "circle", source: "trip", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 11, "circle-color": "#3a2812", "circle-stroke-color": "#e9a24a", "circle-stroke-width": 1.2 } });
-    map.addLayer({ id: "trip-no", type: "symbol", source: "trip", filter: ["==", ["geometry-type"], "Point"], layout: { "text-field": ["get", "i"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#ffe9c4" } });
-  });
+  map.on("load", () => window.Threads($("#tmap"), () => S.map((p) => map.project([p.lon, p.lat])), map));
 })();
