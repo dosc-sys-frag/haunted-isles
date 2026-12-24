@@ -25,7 +25,7 @@
   const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
   const [G, T] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => [])]);
   G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
-  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
+  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
 
@@ -172,7 +172,7 @@
       b.innerHTML = '<span class="ph">' + (x.im ? '<img loading="lazy" src="img/' + x.im.f + '_t.jpg" alt="">' : '<i class="lt big ' + (k === "crop" ? "crop" : "") + '" style="--c:' + { haunt: "#a9d8d2", stones: "#e8c868", strange: "#ff9a62", crop: "#f0d27a" }[k] + '"></i>') + "</span><span><b>" + esc(x.n) + '</b><span class="pl">' + (o.km != null ? "<em>" + miles(o.km) + "</em> &middot; " : "") + esc(pl) + '</span><span class="tg">' + esc(tg || "") + "</span></span>";
       b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li;
     };
-    const brief = (o) => { const x = o.x, li = el("li"), b = el("button", "row brief"); b.type = "button"; b.innerHTML = "<span><b>" + esc(x.n) + "</b>" + (o.km != null ? ' <span class="pl"><em>' + miles(o.km) + "</em></span>" : "") + '<span class="tg">' + esc(o.t === "a" ? x.s : x.t) + "</span></span>"; b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li; };
+    const brief = (o) => { const x = o.x, li = el("li"), b = el("button", "row brief"); b.type = "button"; const pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : ""; b.innerHTML = (pc ? '<span class="ph"><img loading="lazy" src="img/' + pc + '.jpg" alt=""></span>' : "") + "<span><b>" + esc(x.n) + "</b>" + (o.km != null ? ' <span class="pl"><em>' + miles(o.km) + "</em></span>" : "") + '<span class="tg">' + esc(o.t === "a" ? x.s : x.t) + "</span></span>"; b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li; };
     const isBrief = (o) => o.t === "h" || o.t === "a";
     const putBrief = (h, list, cap) => { if (!list.length) return; body.appendChild(el("h3", "more", h)); const ul = el("ul", "rows briefs"); list.slice(0, cap).forEach((o) => ul.appendChild(brief(o))); body.appendChild(ul); };
     const put = (h, list, cap) => { if (!list.length) return; if (h) body.appendChild(el("h3", "more", h)); const ul = el("ul", "rows"); list.slice(0, cap).forEach((o) => ul.appendChild(row(o))); body.appendChild(ul); if (list.length > cap) body.appendChild(el("p", "empty", (list.length - cap) + " more. Zoom in to see them.")); };
@@ -241,6 +241,7 @@
     top.firstChild.addEventListener("click", () => { spot(null); renderList(); }); w.appendChild(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
     const c = el("div", null, text + (link ? '<p class="golink"><a href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + (keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>");
+    const pi = c.querySelector(".d-img img"); if (pi) { const ok = () => pi.classList.remove("in"); if (pi.complete && pi.naturalWidth) ok(); else pi.addEventListener("load", ok); }
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); w.appendChild(c);
     if (keep && window.Trips) { tripButton(c, keep); favButton(top, keep); }
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half"); highlight(null, null); spot(x);
@@ -249,8 +250,8 @@
   const spot = (x) => { if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
   function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   /* an old engraving or photograph of it, where there is one */
-  const oldPic = (a) => a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" style="height:auto" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
-  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
+  const newPic = (a) => a.im ? Entry.photo(a) : "", oldPic = (a) => a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" style="height:auto" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
+  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", newPic(h) + (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
   let CF = [], CC = [];
   function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
   const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -266,7 +267,7 @@
 
   function openAncient(i) {
     const a = A[i], old = oldPic(a);
-    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), "<p>" + esc(a.s) + "</p>" + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
+    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
   }
   function openLey(id, fromHash) {
     const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
@@ -403,7 +404,7 @@
       map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF)); if (lights) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     }).catch(() => {});
     map.addLayer({ id: "spot", type: "circle", source: "spot", paint: { "circle-radius": 14, "circle-color": "rgba(233,226,208,.15)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
-    Get("data/ancient.json").then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5], id: a[6], pl: a[7], et: a[8] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (lights) lights.add("anc", "stones", A); if (!location.hash.startsWith("#a-") || !route()) { if (st.view === "list") renderList(); } }).catch(() => {});
+    Get("data/ancient.json").then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5], id: a[6], pl: a[7], et: a[8], im: a[9] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (lights) lights.add("anc", "stones", A); if (!location.hash.startsWith("#a-") || !route()) { if (st.view === "list") renderList(); } }).catch(() => {});
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 17], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     map.addLayer({ id: "places", type: "circle", source: "places", paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
