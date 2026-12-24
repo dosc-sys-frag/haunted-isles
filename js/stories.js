@@ -2,10 +2,8 @@
 (function () {
   "use strict";
   /* Fetch the map and every story once the list is on the screen, so that opening one doesn't wait for anything. */
-  const off = new AbortController(), get = (u) => fetch(u, { priority: "low", signal: off.signal }).then((r) => r.arrayBuffer()).catch(() => {});
-  /* one at a time, and dropped as soon as somebody goes somewhere else */
-  setTimeout(async () => { for (const u of ["js/app.js", "js/light.js", "data/guide.json", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "js/sounds.js", "js/story.js", "css/story.css"].concat([...document.querySelectorAll(".door")].map((a) => a.getAttribute("href")), "audio/humpback.mp3")) { if (off.signal.aborted) return; await get(u); } }, 1200);
-  addEventListener("hi-leaving", () => { off.abort(); stop(true); });
+  setTimeout(() => Ahead(["index.html", "data/guide.json", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"].concat([...document.querySelectorAll(".door")].map((a) => a.getAttribute("href")), "audio/humpback.mp3")), 1200);
+  addEventListener("hi-leaving", () => { stop(true); });
   const cv = document.getElementById("scene"), sc = Scenes.moor(cv, innerWidth < 900 && innerHeight > innerWidth ? 0.05 : 0), calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let W = 0, H = 0, last = 0, on = true;
   const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); if (innerWidth === W && Math.abs(innerHeight - H) < 120) return; W = innerWidth; H = Math.max(innerHeight, cv.clientHeight); cv.width = W * d; cv.height = H * d; sc.size(cv.width, cv.height); };
   const f = (n) => { const see = !document.hidden && scrollY < innerHeight * 0.9; if (see && n - last > 31) { last = n; sc.draw({ fire: 0.75, eyes: 0.5 }, n / 1000); } if (!calm && !document.hidden) requestAnimationFrame(f); };

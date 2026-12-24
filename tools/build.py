@@ -59,5 +59,6 @@ def build():
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
     import head; head.sitemap()
+    import stamp; stamp.stamp()
     return dict(places=len(P), haunts=len(H), glow=len(glow))
 if __name__ == '__main__': print(build())

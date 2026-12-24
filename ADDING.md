@@ -213,3 +213,7 @@ The ghost face and candles on a place page are information, not links.
 - **Real old prints on the same parchment** (always with a caption, who made it, when and the book): `content/oldprints.json`. Witches, fairies, a goblin, the devil, a dragon, a giant, a hag and Death. To use one, copy its line into a place's entry in `content/etchings.json`. `tools/woodcuts/lay.py` lays any other old print on the parchment.
 
 **Every caption stands by itself** (James, 24 December). Whoever reads it may not have seen the one beside it, and may not know the story. Say who the people are, where it happened and what story it belongs to. Never "the same witches", "again", "another one" or "there was already a second part", which only make sense to somebody who knows the rest.
+
+## Files and their marks
+
+`tools/build.py` ends by marking every script and style sheet a page asks for with what is in it (`js/nav.js?v=1a2b3c4d`, from `tools/stamp.py`). The mark keeps a page and its scripts together on phones that have an older copy. So: change a script, then run `python3 tools/build.py` before publishing, even if nothing else changed. Never write a `?v=` by hand. `tools/check.py` says if a page is out of step.

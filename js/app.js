@@ -506,5 +506,5 @@
 
   /* what people open next from here, fetched once the map has settled: the featured ghost and Places while the title is up, then the first of its pictures */
   map.once("idle", () => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 4).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : [];
-    Ahead((F ? [F.story, "css/story.css", "js/story.js", "js/scenes.js"] : []).concat(["places.html", "css/read.css", "js/rows.js", "js/places.js"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "js/stories.js", "img/hub_moor.jpg"])); });
+    Ahead((F ? [F.story] : []).concat(["places.html"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "img/hub_moor.jpg"])); });
 })();

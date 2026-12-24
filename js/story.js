@@ -257,9 +257,9 @@
   $$(".vid").forEach((v) => v.querySelector("button").addEventListener("click", () => { Snd.duck(0); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.yt + "?autoplay=1&rel=0&playsinline=1"; f.title = v.dataset.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; v.querySelector(".vf").replaceChildren(f); }));
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
   /* the list of stories is a tap away the whole time, so it is fetched first: going back to it then waits for nothing */
-  setTimeout(() => ["stories.html", "js/stories.js", "js/nav.js", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src"))).forEach((u) => fetch(u).catch(() => {})), 300);
+  setTimeout(() => Ahead(["stories.html", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src")))), 300);
   /* the map is the next stop: fetch it while the story is being read */
-  setTimeout(() => ["data/guide.json", "data/trails.json", "js/app.js", "js/light.js", "js/nav.js", "js/grades.js", "css/app.css", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css", "https://tiles.openfreemap.org/styles/dark"].forEach((u) => fetch(u, { priority: "low" }).catch(() => {})), 4000);
+  setTimeout(() => Ahead(MAPPARTS), 4000);
   /* Back: stop the scene and the sound first, so that the phone has nothing else to do, and go back to the list as it was left */
   let late = 0; const quiet = () => { gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } Snd.cut(); };
   const back = $(".st-top a"); ["pointerdown", "touchstart"].forEach((n) => back.addEventListener(n, () => back.classList.add("down"), { passive: true }));
