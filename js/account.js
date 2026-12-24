@@ -17,7 +17,7 @@ window.Account = (function () {
   }
   const ask = (email) => call({ do: "code", email });
   async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); return true; }
-  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
+  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
   /* signing out leaves everything where it is. If somebody else then signs in here, they start with a clean page. */
   async function own(id) { let was = ""; try { was = localStorage.getItem("hi-owner") || ""; } catch (e) {} if (was && was !== id) await wipe(); try { localStorage.setItem("hi-owner", id); } catch (e) {} }
   async function out() { const c = await client(); await sync(); try { await c.auth.signOut({ scope: "local" }); } catch (e) {} try { localStorage.removeItem(AUTH); } catch (e) {} user = null; }

@@ -67,16 +67,19 @@ see='''<div class="sect"><h3>Tell the ferryman</h3>
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
 page('sightings.html','diary','Seen a ghost?','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/diary.js',),extra='<script>if(/^#(diary|write)$/.test(location.hash))location.replace("diary.html"+(location.hash==="#write"?"#write":""))</script>\n')
-diary='''<section id="diary"><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>There's nothing in your ghost diary yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write down what you saw</button><a href="sightings.html">What to do if you see a ghost</a></p></div></div>
-<form class="notes" id="notes" autocomplete="off" hidden>
-<label for="n-where">Where were you?<input id="n-where" type="text" placeholder="Upstairs landing, facing the window"></label>
-<label for="n-when">What was the date and time?<input id="n-when" type="text" placeholder="Tuesday 22 December, about 4.10pm"></label>
-<label for="n-who">Who else was there, and what did they notice?<textarea id="n-who" rows="2"></textarea></label>
-<label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
-<label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
-<label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
-<div class="acts2"><button type="submit" class="btn go">Save it in your ghost diary</button></div><p class="dy-q"><button type="button" id="n-no">Cancel</button><button type="button" id="n-copy">Copy it</button><button type="button" id="n-share">Send it to someone</button></p>
-<p class="note" id="n-msg" aria-live="polite"></p>
+diary='''<section id="diary"><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>There's nothing in your ghost diary yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write in your ghost diary</button><a href="sightings.html">What to do if you see a ghost</a></p></div></div>
+<form class="dy-page dy-write" id="notes" autocomplete="off" hidden>
+<h3 id="n-date"></h3>
+<label for="n-what">What happened?</label><textarea id="n-what" rows="7"></textarea>
+<label for="n-where">Where were you?</label><input id="n-where" type="text">
+<div class="ph" id="n-pics"></div>
+<label class="dy-add" id="n-add">Add a picture<input type="file" accept="image/*" multiple></label>
+<details id="n-more"><summary>Add more details</summary>
+<label for="n-when">What was the date and time?</label><input id="n-when" type="text">
+<label for="n-who">Who else was there, and what did they notice?</label><textarea id="n-who" rows="2"></textarea>
+<label for="n-like">What did you see, hear, smell or feel?</label><textarea id="n-like" rows="2"></textarea>
+<label for="n-story">Had you heard any stories about the place?</label><textarea id="n-story" rows="2"></textarea></details>
+<p class="dy-done"><button type="submit" class="ok">Done</button><button type="button" id="n-share">Send it to someone</button><span id="n-msg" role="status"></span></p>
 </form>
 <div id="dylist"></div></section>'''
 page('diary.html','diary','Your ghost diary','Your notes and pictures from haunted road trips, and what you have written about anything you have seen.',sec('','Your ghost diary','',diary),('js/trips.js','js/diary.js','js/account.js','js/seen.js'),extra='<meta name="robots" content="noindex">\n')

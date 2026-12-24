@@ -128,7 +128,7 @@ html.ly-on{overflow:hidden}
 .ly-pic.big{display:block;overflow:auto;-webkit-overflow-scrolling:touch}.ly-pic.big img{max-width:none;max-height:none;cursor:zoom-out;margin:0 auto}
 .ly-cap{flex:none;max-width:46rem;margin:12px auto 0;text-align:center;color:#cfc8b6;font-size:.95rem;line-height:1.45}.ly-cap p{margin:0}.ly-cap b{display:block;font:400 1.25rem/1.2 var(--display);color:var(--bone);margin-bottom:3px}
 .ly-z{min-height:44px;padding:0 10px;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.say figure img,.ex:not(.hear) img,figure.filecard img,.tp-et img,.di-p img,.dy-p img,.gal .im img,.d-img img{cursor:zoom-in}
+.say figure img,.ex:not(.hear) img,figure.filecard img,.tp-et img,.di-p img,.dy-page .ph img,.gal .im img,.d-img img{cursor:zoom-in}
 /* everything about a place */
 .ly.entry .ly-in{width:min(620px,100vw);height:100dvh;background:var(--peat);border:solid var(--moss);border-width:0 1px;display:flex;flex-direction:column;overflow:hidden}
 .ly.entry .ly-b{flex:1;min-height:0;display:flex;flex-direction:column}.ly.entry .detail{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 34px}

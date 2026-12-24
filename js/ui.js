@@ -24,7 +24,7 @@
   }, true);
 
   /* ---- a picture, large ---- */
-  const PIC = ".say figure img,.say a[href^='img/'],.ex:not(.hear) img,.d-img img,figure.filecard img,.tp-et img,.di-p img,.dy-p img,.gal .im img";
+  const PIC = ".say figure img,.say a[href^='img/'],.ex:not(.hear) img,.d-img img,figure.filecard img,.tp-et img,.di-p img,.dy-page .ph img,.gal .im img";
   const words = (f) => {
     if (!f) return ""; if (f.matches(".d-img")) { const c = f.querySelector(".cred"); return c ? c.innerHTML : ""; }
     if (f.matches(".filecard")) { const b = f.querySelector("b"), s = b && b.nextElementSibling; return (b ? "<b>" + b.innerHTML + "</b>" : "") + (s ? s.innerHTML : ""); }

@@ -1,63 +1,85 @@
-/* The Haunted Isles: the ghost diary. Everything somebody has written, on their trips and at home, in one book, and the form for writing down something they saw. */
+/* The Haunted Isles: the ghost diary. A blank page to write on, saved as it is written, and under it everything somebody has written, here and on their trips, month by month. */
 (async function () {
   "use strict";
-  const $ = (s) => document.querySelector(s), box = $("#dylist"), form = $("#notes"), K = "sighting";
+  const $ = (s) => document.querySelector(s), box = $("#dylist"), form = $("#notes"), K = "sighting", LONG = 700;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* an entry is kept as its answers, one under another. js/ferry.js reads "Where" and "What happened" out of it */
   const F = [["Where", "#n-where"], ["When", "#n-when"], ["Who else was there", "#n-who"], ["What happened", "#n-what"], ["What I saw, heard, smelt or felt", "#n-like"], ["Stories I had heard about the place", "#n-story"]];
-  const say = (m) => { $("#n-msg").textContent = m; };
-  const opened = new Set();
-  $("#dybook").innerHTML = Diary.book();
-  let by = {}, whole = false, editing = null, items = [];
-
-  /* ---- the form ---- */
-  const text = () => F.map((x) => [x[0], $(x[1]).value.trim()]).filter((x) => x[1]).map((x) => x[0] + ":\n" + x[1]).join("\n\n") + "\n\nWritten " + new Date().toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
-  const empty = () => F.every((x) => !$(x[1]).value.trim());
-  /* a kept account, back into its answers */
   const parts = (t) => { const o = {}; t.replace(/\n\nWritten [^\n]*$/, "").split(/\n\n(?=[A-Z][^\n]*:\n)/).forEach((b) => { const i = b.indexOf(":\n"), n = b.slice(0, i); if (F.some((x) => x[0] === n)) { o[n] = b.slice(i + 2); o.last = n; } else if (o.last) o[o.last] += "\n\n" + b; }); return o; };
-  const copy = async () => { if (empty()) return say("Write something first."); try { await navigator.clipboard.writeText(text()); say("Copied."); } catch (e) { say("That couldn't be copied. Select the words and copy them yourself."); } };
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault(); if (empty()) return say("Write something first.");
-    const x = editing || { k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), p: [] }; x.t = text();
-    try { await Diary.put(x); } catch (err) { return say("That couldn't be saved. Copy it so that you don't lose it."); }
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    editing = null; opened.add("s" + x.id); form.reset(); say(""); writing(false); await draw(); $("#diary").scrollIntoView({ block: "start" });
-  });
-  $("#n-copy").addEventListener("click", copy);
-  $("#n-share").addEventListener("click", async () => { if (empty()) return say("Write something first."); if (!navigator.share) return copy(); try { await navigator.share({ title: "What I saw", text: text() }); } catch (e) { /* cancelled */ } });
+  const some = (e) => (e.t || "").trim() || (e.p || []).length, day = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const made = (e) => { const t = parseInt(String(e.id).slice(0, 8), 36); return t > 16e11 && t < 4e12 ? t : e.at || Date.now(); };
+  $("#dybook").innerHTML = Diary.book();
+  let by = {}, items = [], now = null, wait = 0, told = 0; const months = new Set(), read = new Set();
 
-  /* the form opens straight under the book, and closes again when it is saved */
-  function writing(on) { form.hidden = !on; $("#dyform").hidden = on; $("#dylist").hidden = on; if (on) { form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); $("#n-where").focus({ preventScroll: true }); } }
-  /* ---- the pages. Every stop of every trip and everything seen is an entry of its own, newest first ---- */
-  const some = (e) => (e.t || "").trim() || (e.p || []).length, SHOW = 12, TRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>';
-  async function draw() {
-    const E = (await Diary.every()).filter(some), L = Trips.list(), title = (t) => Trips.title(t, t.s.map((x) => by[x]).filter(Boolean));
-    items = E.filter((e) => e.k === K);
-    const A = items.map((e) => { const o = parts(e.t), made = parseInt(String(e.id).slice(0, 8), 36), all = F.slice(2).filter((x) => o[x[0]]);
-      return { id: "s" + e.id, day: made > 16e11 && made < 4e12 ? made : e.at, n: (o.Where || "Something you saw").split("\n")[0], first: o["What happened"] || (all.length ? o[all[0][0]] : ""), when: o.When || "", p: e.p || [],
-        h: all.map((x) => (x[0] === "What happened" ? "" : "<b>" + esc(x[0]) + "</b>") + "<p>" + esc(o[x[0]]) + "</p>").join(""), end: '<button type="button" data-ch="' + esc(e.id) + '">Change</button><button type="button" data-rm="' + esc(e.id) + '">Delete</button>' }; });
-    L.forEach((t) => t.s.map((id) => E.find((x) => x.k === t.k && x.id === id)).concat(E.filter((x) => x.k === t.k && !t.s.includes(x.id))).filter(Boolean).forEach((x, i) => A.push({ id: "t" + t.k + x.id, day: (t.d ? Date.parse(t.d + "T12:00:00") : x.at || 0) - i, n: by[x.id] ? by[x.id].n : "A stop on your trip", first: x.t || "", trip: title(t), p: x.p || [], h: (x.t || "").trim() ? "<p>" + esc(x.t.trim()) + "</p>" : "", end: '<a href="' + esc(Trips.link(t)) + '&amp;at=diary.' + esc(x.id) + '">Change your notes</a>' })));
-    A.sort((a, b) => b.day - a.day);
-    let month = ""; const shown = whole ? A : A.slice(0, SHOW), rows = shown.map((x) => {
-      const d = new Date(x.day), m = d.toLocaleDateString("en-GB", { month: "long", year: "numeric" }), head = m !== month ? "<h3>" + m + "</h3>" : ""; month = m;
-      return head + '<details data-id="' + esc(x.id) + '"' + (opened.has(x.id) ? " open" : "") + '><summary><span class="d"><b>' + d.getDate() + "</b>" + d.toLocaleDateString("en-GB", { weekday: "short" }) + '</span><span class="m"><b>' + esc(x.n) + "</b>" + (x.first.trim() ? '<span class="w">' + esc(x.first.trim()) + "</span>" : "") + (x.trip ? "<small>" + TRIP + '<span class="vh">Road trip: </span>' + esc(x.trip) + "</small>" : x.when ? "<small>" + esc(x.when) + "</small>" : "") + "</span>" + (x.p[0] ? '<img src="' + x.p[0] + '" alt="">' : "") + '</summary><div class="in">' + x.h + (x.p.length ? '<div class="ph">' + x.p.map((s) => '<img src="' + s + '" alt="Your picture">').join("") + "</div>" : "") + "<p>" + x.end + "</p></div></details>";
-    }).join("");
-    $("#dynone").hidden = !!A.length; $(".dy-head").classList.toggle("full", !!A.length);
-    const pics = A.some((x) => x.p.length);
-    box.innerHTML = (A.length ? '<div class="dy-page">' + rows + (A.length > shown.length ? '<button type="button" id="dyall">Show all ' + A.length + " entries</button>" : "") + "</div>" : "") +
-      '<p class="dy-where">' + (Account.has() ? (pics ? "Your pictures are saved on the device you added them on. Your words are on every device you sign in on." : "") : 'Your ghost diary is saved on this device. <a id="dyin" href="account.html">Sign in</a> to see it on your other devices.') + "</p>";
+  /* ---- writing ---- */
+  const say = (m, stay) => { $("#n-msg").textContent = m; clearTimeout(told); if (m && !stay) told = setTimeout(() => { $("#n-msg").textContent = ""; }, 3500); };
+  const text = () => F.map((x) => [x[0], $(x[1]).value.trim()]).filter((x) => x[1]).map((x) => x[0] + ":\n" + x[1]).join("\n\n");
+  const grow = (t) => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
+  const pics = () => { $("#n-pics").innerHTML = now.p.map((d, i) => '<figure><img src="' + d + '" alt="Your picture"><button type="button" data-x="' + i + '" aria-label="Delete this picture">&#x2715;</button></figure>').join(""); $("#n-add").hidden = now.p.length >= Diary.MAX; };
+  /* the words go down at every key as well, in the one place that is certain to finish if the page is closed half way through a sentence */
+  const spare = (v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem("hi-page") || "null"); if (v) localStorage.setItem("hi-page", JSON.stringify(v)); else localStorage.removeItem("hi-page"); } catch (e) {} return null; };
+  async function save() {
+    clearTimeout(wait); wait = 0; const e = now; if (!e) return true; const t = text(); if (!t && !e.p.length && !e.at) return true; e.t = t;
+    try { await Diary.put(e); if (!wait) spare(null); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); say(some(e) ? "Saved in your ghost diary" : ""); return true; } catch (x) { say("That couldn't be saved. Your device may be out of space.", true); return false; }
   }
-  box.addEventListener("toggle", (e) => { const id = e.target.dataset && e.target.dataset.id; if (id) opened[e.target.open ? "add" : "delete"](id); }, true);
-  document.addEventListener("click", async (e) => {
-    const b = e.target.closest("#dyall,#dynew,#dyin,#n-no,#diary [data-ch],#diary [data-rm]"); if (!b) return;
-    if (b.id === "dyin") { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (x) {} return; }
-    if (b.id === "dyall") { whole = true; return draw(); }
-    if (b.id === "dynew") { editing = null; form.reset(); say(""); return writing(true); }
-    if (b.id === "n-no") { editing = null; form.reset(); say(""); return writing(false); }
-    const x = items.find((i) => i.id === (b.dataset.ch || b.dataset.rm)); if (!x) return;
-    if (b.dataset.rm) { if (!confirm("Delete this from your ghost diary?")) return; x.t = ""; x.p = []; await Diary.put(x); if (editing && editing.id === x.id) { editing = null; form.reset(); writing(false); } return draw(); }
-    const o = parts(x.t); F.forEach((f) => { $(f[1]).value = o[f[0]] || ""; }); editing = x; say(""); writing(true);
+  function write(e) {
+    now = e || { k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: "", p: [] }; now.p = now.p || [];
+    const o = parts(now.t || ""); F.forEach((f) => { $(f[1]).value = o[f[0]] || ""; }); $("#n-date").textContent = day(made(now)); $("#n-more").open = ["When", "Who else was there", F[4][0], F[5][0]].some((n) => o[n]); say(""); pics();
+    form.hidden = false; $(".dy-head").hidden = $("#dylist").hidden = true; form.querySelectorAll("textarea").forEach(grow);
+    scrollTo(0, 0); $("#n-what").focus({ preventScroll: true });
+  }
+  async function done() { const e = now; if (!(await save())) return; now = null; form.hidden = true; $(".dy-head").hidden = $("#dylist").hidden = false; if (location.hash) history.replaceState(null, "", location.pathname); if (some(e)) months.add(month(made(e))); await draw(); const a = some(e) && box.querySelector('[data-id="s' + e.id + '"]'); (a || $("#diary")).scrollIntoView({ block: a ? "center" : "start" }); }
+  form.addEventListener("submit", (e) => { e.preventDefault(); done(); });
+  form.addEventListener("input", (e) => { if (e.target.type === "file") return; if (e.target.tagName === "TEXTAREA") grow(e.target); spare({ id: now.id, t: text() }); clearTimeout(wait); wait = setTimeout(save, 500); });
+  $("#n-more").addEventListener("toggle", () => form.querySelectorAll("#n-more textarea").forEach(grow));
+  const quick = () => { if (wait) save(); }; addEventListener("pagehide", quick); document.addEventListener("visibilitychange", () => { if (document.hidden) quick(); });
+  $("#n-add input").addEventListener("change", async (ev) => {
+    const files = [...ev.target.files], had = now.p.length, room = Diary.MAX - had; ev.target.value = ""; say("Adding", true); let bad = 0;
+    for (const f of files.slice(0, room)) { try { now.p.push(await Diary.shrink(f)); } catch (x) { bad++; } }
+    if (await save()) { if (bad) say("One of those pictures couldn't be opened."); else if (files.length > room) say("You can add up to six pictures to each entry."); } else now.p.length = had; pics();
   });
-  addEventListener("hi-synced", draw); addEventListener("pageshow", (e) => { if (e.persisted) draw(); });
+  $("#n-pics").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !confirm("Delete this picture from your ghost diary?")) return; now.p.splice(+b.dataset.x, 1); pics(); save(); });
+  $("#n-share").addEventListener("click", async () => {
+    const t = text(); if (!t) return say("Write something first.");
+    if (navigator.share) { try { await navigator.share({ title: "From my ghost diary", text: t }); } catch (e) { /* cancelled */ } return; }
+    try { await navigator.clipboard.writeText(t); say("Copied. Paste it into a message."); } catch (e) { say("That couldn't be copied. Select the words and copy them yourself."); }
+  });
+
+  /* ---- reading ---- */
+  const TRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>', month = (t) => new Date(t).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  function entry(x) {
+    const d = new Date(x.day), size = x.main.length + x.rest.reduce((n, r) => n + r[1].length, 0), cut = size > LONG && !read.has(x.id);
+    return '<article data-id="' + esc(x.id) + '"><span class="d"><b>' + d.getDate() + "</b>" + d.toLocaleDateString("en-GB", { weekday: "short" }) + "</span><div><h4>" + esc(x.n) + "</h4>" + (x.trip ? "<small>" + TRIP + '<span class="vh">Road trip: </span>' + esc(x.trip) + "</small>" : x.when ? "<small>" + esc(x.when) + "</small>" : "") +
+      '<div class="w' + (cut ? " cut" : "") + '">' + (x.main ? "<p>" + esc(x.main) + "</p>" : "") + x.rest.map((r) => "<b>" + esc(r[0]) + "</b><p>" + esc(r[1]) + "</p>").join("") + "</div>" + (cut ? '<button type="button" data-more="' + esc(x.id) + '">Read more</button>' : "") +
+      (x.p.length ? '<div class="ph n' + Math.min(2, x.p.length) + '">' + x.p.map((s) => '<img src="' + s + '" alt="Your picture">').join("") + "</div>" : "") + '<p class="do">' + x.end + "</p></div></article>";
+  }
+  let groups = [];
+  async function draw() {
+    const E = (await Diary.every()).filter(some), title = (t) => Trips.title(t, t.s.map((x) => by[x]).filter(Boolean)); items = E.filter((e) => e.k === K);
+    const A = items.map((e) => { const o = parts(e.t || ""); return { id: "s" + e.id, day: made(e), n: (o.Where || "Something you saw").split("\n")[0], when: o.When || "", main: o["What happened"] || "", rest: [F[2], F[4], F[5]].filter((f) => o[f[0]]).map((f) => [f[0], o[f[0]]]), p: e.p || [], end: '<button type="button" data-ch="' + esc(e.id) + '">Change</button><button type="button" data-rm="' + esc(e.id) + '">Delete</button>' }; });
+    Trips.list().forEach((t) => t.s.map((id) => E.find((x) => x.k === t.k && x.id === id)).concat(E.filter((x) => x.k === t.k && !t.s.includes(x.id))).filter(Boolean).forEach((x, i) => A.push({ id: "t" + t.k + x.id, day: (t.d ? Date.parse(t.d + "T12:00:00") : x.at || 0) - i, n: by[x.id] ? by[x.id].n : "A stop on your trip", trip: title(t), main: (x.t || "").trim(), rest: [], p: x.p || [], end: '<a href="' + esc(Trips.link(t)) + "&amp;at=diary." + esc(x.id) + '">Change</a>' })));
+    A.sort((a, b) => b.day - a.day); groups = [];
+    A.forEach((x) => { const m = month(x.day); if (!groups.length || groups[groups.length - 1].m !== m) groups.push({ m, a: [] }); groups[groups.length - 1].a.push(x); });
+    if (groups.length && !months.size) months.add(groups[0].m);
+    $("#dynone").hidden = !!A.length; $(".dy-head").classList.toggle("full", !!A.length);
+    /* a month that is shut has nothing in it until it is opened, so that years of pictures don't slow the page */
+    box.innerHTML = (A.length ? '<div class="dy-page">' + groups.map((g, i) => '<details class="mo" data-g="' + i + '"' + (months.has(g.m) ? " open" : "") + "><summary><h3>" + g.m + "</h3></summary><div>" + (months.has(g.m) ? g.a.map(entry).join("") : "") + "</div></details>").join("") + "</div>" : "") +
+      '<p class="dy-where">' + (Account.has() ? (A.some((x) => x.p.length) ? "Your pictures are saved on the device you added them on. Your words are on every device you sign in on." : "") : 'Your ghost diary is saved on this device. <a id="dyin" href="account.html">Sign in</a> to see it on your other devices.') + "</p>";
+  }
+  box.addEventListener("toggle", (e) => { const d = e.target; if (!d.classList.contains("mo")) return; const g = groups[d.dataset.g]; if (!g) return; if (!d.open) { months.delete(g.m); return; } months.add(g.m); const b = d.lastElementChild; if (!b.firstChild) b.innerHTML = g.a.map(entry).join(""); }, true);
+  $("#dynew").addEventListener("click", () => write());
+  box.addEventListener("click", async (e) => {
+    const b = e.target.closest("#dyin,[data-more],[data-ch],[data-rm]"); if (!b) return;
+    if (b.id === "dyin") { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (x) {} return; }
+    if (b.dataset.more) { read.add(b.dataset.more); b.previousElementSibling.classList.remove("cut"); b.remove(); return; }
+    const x = items.find((i) => i.id === (b.dataset.ch || b.dataset.rm)); if (!x) return;
+    if (b.dataset.ch) return write(x);
+    if (!confirm("Delete this from your ghost diary?")) return; x.t = ""; x.p = []; await Diary.put(x); draw();
+  });
+  addEventListener("hi-synced", () => { if (!now) draw(); }); addEventListener("pageshow", (e) => { if (e.persisted && !now) draw(); });
+  $("#dynew").insertAdjacentHTML("afterbegin", Diary.ICON); 
+  { const v = spare(); if (v && v.id) { const e = (await Diary.every()).find((x) => x.k === K && x.id === v.id) || { k: K, id: v.id, p: [] }; if ((e.t || "") !== v.t) { e.t = v.t; try { await Diary.put(e); spare(null); } catch (x) { /* it is still in the spare */ } } else spare(null); } }
+  const asked = () => { if (location.hash === "#write" && !now) write(); }; asked(); addEventListener("hashchange", asked);
   try { by = Object.fromEntries((await Trips.world(await Get("data/guide.json"))).map((p) => [p.id, p])); } catch (e) { /* the names of places are extra */ }
-  await draw(); $("#dynew").insertAdjacentHTML("afterbegin", Diary.ICON); if (location.hash === "#write") writing(true);
+  await draw();
 })();
