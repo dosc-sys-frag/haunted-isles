@@ -37,6 +37,15 @@
  "lon": -1.6402,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "burfordpriory",
+  "w": 900,
+  "h": 606,
+  "c": {
+   "a": "User:Angr",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Burford_Priory.jpg"
+  }
+ },
  "ex": null
 }

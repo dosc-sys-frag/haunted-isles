@@ -46,6 +46,15 @@
  "lon": -0.0006,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "eastkirkby",
+  "w": 640,
+  "h": 401,
+  "c": {
+   "a": "gary radford",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Memorial_to_Number_57_and_630_Sqn,_East_Kirkby._-_geograph.org.uk_-_1554151.jpg"
+  }
+ },
  "ex": null
 }

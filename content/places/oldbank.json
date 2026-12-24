@@ -41,6 +41,15 @@
  "lon": -1.2531,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "oldbank",
+  "w": 900,
+  "h": 593,
+  "c": {
+   "a": "Martin Addison",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:High_Street,_Oxford_-_geograph.org.uk_-_2010547.jpg"
+  }
+ },
  "ex": null
 }

@@ -58,6 +58,15 @@
  "lon": -3.1999,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "edinburghcastle",
+  "w": 900,
+  "h": 676,
+  "c": {
+   "a": "Unknown",
+   "l": "",
+   "u": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_-_aerial_-_2025-04-19_01_(cropped).jpg"
+  }
+ },
  "ex": null
 }

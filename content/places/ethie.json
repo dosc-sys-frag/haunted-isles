@@ -50,6 +50,15 @@
  "lon": -2.5109,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "ethie",
+  "w": 900,
+  "h": 529,
+  "c": {
+   "a": "chdphd",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ethie_Castle_(August_2021).jpg"
+  }
+ },
  "ex": null
 }
