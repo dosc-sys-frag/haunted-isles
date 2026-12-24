@@ -73,6 +73,12 @@
    "url": "https://www.conservationnews.co.uk/oxney-court/"
   },
   {
+   "what": "The photograph from inside the church",
+   "who": "John Everett, 1960s, on Oxney Bottom",
+   "lic": "Read about it there",
+   "url": "https://oxney.wordpress.com/ghosts-of-oxney-bottom/"
+  },
+  {
    "what": "The wind and the owl",
    "who": "James Easley, from a Far Shore mix in Strange Advantages",
    "lic": "The bus, its bell and the car were made for this story",
@@ -357,6 +363,31 @@
      "h": 650,
      "alt": "A black and white photograph of the same house as a shell, with its tall tower standing, no roof, empty windows and a bare tree behind",
      "cap": "The same house after the fire."
+    }
+   ]
+  },
+  {
+   "id": "church",
+   "s": {
+    "at": 5.6,
+    "go": 5.6,
+    "gone": 1,
+    "zoom": 0.25,
+    "fy": -6,
+    "clear": 0.7
+   },
+   "m": {
+    "moan": 0.33
+   },
+   "bed": 1.2,
+   "b": [
+    {
+     "t": "img",
+     "f": "oxney_arch",
+     "w": 459,
+     "h": 755,
+     "alt": "A dark old photograph looking out through a flint arch into a wood, with a black shape among the tree trunks",
+     "cap": "John Everett took this in the sixties from inside the ruined church in the wood. People say that the dark shape among the trees is a highwayman."
     }
    ]
   },
