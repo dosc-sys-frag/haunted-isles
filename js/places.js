@@ -6,6 +6,9 @@
   const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
   const ROWS = window.Rows;
   for (const id in ROWS) $(id).innerHTML = ROWS[id].map((x) => by[x]).filter(Boolean).map((p) => '<li><a href="index.html#p-' + p.id + '">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.tag) + "</small></span></a></li>").join("");
+  /* the row for the time of year, at the top, while there is a featured ghost (js/featured.js) */
+  const X = window.HI_FEATURED && window.HI_FEATURED.row;
+  if (X) $("#themes").insertAdjacentHTML("afterbegin", '<div class="sect listhead seasonal"><h3>' + esc(X.title) + '</h3><ol class="reel">' + X.list.filter((x) => by[x[0]]).map(([id, when, line, pic]) => { const p = by[id]; return '<li><a href="index.html#p-' + id + '">' + (p.im ? '<img loading="lazy" src="img/' + (pic || p.im.f) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><i class="when">' + esc(when) + "</i><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(line) + "</small></span></a></li>"; }).join("") + "</ol></div>");
   const st = { k: "all", q: "", nat: "", sort: "az" };
   [...new Set(P.map((p) => p.nat))].sort().forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("#pn").appendChild(o); });
   const sorters = { az: (a, b) => a.n.replace(/^The /, "").localeCompare(b.n.replace(/^The /, "")), north: (a, b) => b.lat - a.lat };
