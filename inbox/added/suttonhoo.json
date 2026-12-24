@@ -1,0 +1,63 @@
+{
+ "type": "place",
+ "id": "suttonhoo",
+ "n": "Sutton Hoo",
+ "pl": "near Woodbridge, Suffolk",
+ "nat": "England",
+ "k": "haunt",
+ "era": "600s",
+ "lat": 52.0897,
+ "lon": 1.3389,
+ "tag": "Her friend kept seeing soldiers, walking round one of the mounds",
+ "text": [
+  "Edith Pretty's house stood above the River Deben, near a field with some low grassy mounds in it. Her husband Frank had died in 1934, on his birthday, and she'd begun to go up to London to see a medium. Then a friend of hers called Dorothy Cox came to stay, and saw soldiers walking in a line round one of the mounds. She saw them again every time she came.",
+  "In another telling it was Mrs Pretty herself, looking out of the drawing-room window one evening, and there were warriors standing on top of the mounds. She dreamed about it as well, people said. There was a rider in a helmet on a white horse, and then his funeral, and gold flashing as it went into the ground beside him.",
+  "Everybody thought that the mounds had been robbed long ago. She found Basil Brown, who had taught himself archaeology, and in the early summer of 1939 he began on the biggest one and came to iron rivets in the sand, row after row of them. The wood had rotted away, but it had been a ship, nearly ninety feet long, dragged up from the river and buried whole. There was gold in it, and a sword, and a helmet with a face.",
+  "It was a king's grave, as far as anybody can tell, and everything he owned was laid out round the place where he should have been. They never found him. There was only a stain in the sand."
+ ],
+ "visit": "National Trust, ticketed. What came out of the ship is in the British Museum.",
+ "grade": {
+  "last": "In the 1930s, before the dig",
+  "by": "Dorothy Cox, a friend staying at the house, who saw soldiers walking round one of the mounds",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "East Anglian Daily Times, Weird Suffolk",
+   "https://eadt.co.uk/news/weird-suffolk-sutton-hoo-treasure-ghosts-2672586"
+  ],
+  [
+   "The Historical Association",
+   "https://www.history.org.uk/historian/resource/7003/my-favourite-history-place-sutton-hoo"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Sutton_Hoo"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Dorothy Cox and the soldiers, in the 1930s; Mrs Pretty at the window; the dream of the rider and his funeral",
+   "src": "https://eadt.co.uk/news/weird-suffolk-sutton-hoo-treasure-ghosts-2672586"
+  },
+  {
+   "says": "Frank Pretty's death in 1934, the medium",
+   "src": "https://eadt.co.uk/news/weird-suffolk-sutton-hoo-treasure-ghosts-2672586"
+  },
+  {
+   "says": "Basil Brown in 1939, the rivets, the ship hauled from the river up the hill",
+   "src": "https://en.wikipedia.org/wiki/Sutton_Hoo"
+  },
+  {
+   "says": "The stain in the sand and the missing body",
+   "src": "https://en.wikipedia.org/wiki/Sutton_Hoo"
+  }
+ ],
+ "credit": {
+  "a": "Alex Healing",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_burial_site.jpg"
+ }
+}

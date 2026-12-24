@@ -1,0 +1,67 @@
+{
+ "type": "place",
+ "id": "julliberriesgrave",
+ "n": "Julliberrie's Grave",
+ "pl": "Chilham, Kent",
+ "nat": "England",
+ "k": "stones",
+ "era": "4000 BC",
+ "lat": 51.2405,
+ "lon": 0.9749,
+ "tag": "A giant is buried here, or a witch, and people have been in to look",
+ "text": [
+  "Above the river at Chilham there's a long green mound in the shape of a grave, nearly fifty yards from one end to the other. When William Camden wrote about it, more than four hundred years ago, people told him that somebody called Jullaber was in there. Some of them said that Jullaber had been a giant, and others said a witch. In another telling it's a hundred men and a hundred horses who were killed in a battle, and there were too many of them for the churchyard.",
+  "In 1702 a man called Heneage Finch had a shaft sunk in the middle of it. Just under the turf there were some big bones that he took for a horse's. The chalk went down for about five feet, and then it stopped and he came to dark earth, soft and damp, like the earth you turn up in a churchyard when you dig into an old grave. There were more bones in it, so rotten that they went to pieces in his hands, and he couldn't tell whether they had been people or animals.",
+  "In 1936 a detective novel came out with this mound in it, The Penrose Mystery by R. Austin Freeman. Some archaeologists have come to dig, and a young woman is rolling back the turf when she sees the toe of a boot sticking out of the chalk. There's a man in a raincoat underneath. Freeman had been helped with the details by an archaeologist called Ronald Jessup, and that July Jessup came up the hill himself, with real spades, and started to dig.",
+  "He found four people in the ditch along the side, but they were only put there in Roman times, when the mound was already more than three thousand years old. The oldest grave would have been at the north end. Somebody had been cutting chalk out of the hill, long before, and had taken that end of the mound away with whoever was in it."
+ ],
+ "visit": "Free, always open. A public path runs above the River Stour, about half a mile south-east of Chilham church.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Heneage Finch, who found bones here in 1702 that crumbled in his hands",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Archaeologia Cantiana, volume 116",
+   "https://kentarchaeology.org.uk/journal/116/julliberries-grave-chilham-retrospection-and-perception"
+  ],
+  [
+   "Kent Historic Environment Record",
+   "https://heritage.kent.gov.uk/Monument/MKE4034"
+  ],
+  [
+   "The Penrose Mystery, R. Austin Freeman",
+   "https://www.gutenberg.net.au/ebooks07/0700801h.html"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Julliberrie%27s_Grave"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Camden on Jullaber the giant or witch; Heneage Finch's letter about his shaft in 1702; the horse bones, the dark damp earth and the rotten bones",
+   "src": "https://kentarchaeology.org.uk/journal/116/julliberries-grave-chilham-retrospection-and-perception"
+  },
+  {
+   "says": "Jessup dug in July 1936 with the novel in mind, and found four Roman burials in the ditch",
+   "src": "https://heritage.kent.gov.uk/Monument/MKE4034"
+  },
+  {
+   "says": "The boot under the turf and the man in the raincoat",
+   "src": "https://www.gutenberg.net.au/ebooks07/0700801h.html"
+  },
+  {
+   "says": "A hundred men and a hundred horses; the north end lost to chalk digging; free public path beside the river",
+   "src": "https://en.wikipedia.org/wiki/Julliberrie%27s_Grave"
+  }
+ ],
+ "credit": {
+  "a": "Ethan Doyle White",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Julliberrie%27s_Grave_in_September_2012.jpg"
+ }
+}

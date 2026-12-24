@@ -1,0 +1,64 @@
+{
+ "id": "silburyhill",
+ "n": "Silbury Hill",
+ "pl": "near Avebury, Wiltshire",
+ "nat": "England",
+ "k": "stones",
+ "era": "2400 BC",
+ "lat": 51.4157,
+ "lon": -1.8574,
+ "tag": "There's a king inside it on a golden horse, and people have dug for him",
+ "text": [
+  "King Sil is inside Silbury Hill, sitting on his horse, and both of them are made of gold. That was the story round Avebury. The hill is nearly a hundred feet high and every bit of it was put there by hand, out of chalk, more than four thousand years ago, and nobody has ever found out what it was for.",
+  "In 1723 some men were planting trees on the top when they dug up a skeleton and a horse's bridle, but there was no gold on them. In 1849 a tunnel was driven in from the side, right to the middle. The BBC filmed it being opened up again in 1968, and there was still no sign of the king.",
+  "Edward Drax had tried it from above. In 1776 he paid a gang of miners to sink a shaft from the top of the hill to the bottom, and for ninety-five feet there was nothing but chalk and bits of deer's antler. Then they broke into a hole. It was only six inches across, and it went straight down. They followed it for twenty feet, and let a line down to see how much more of it there was, and it went on for another eleven.",
+  "It was empty. Something must have stood in there once, Drax wrote, or the hole wouldn't have stayed open. Whatever it was, they had built the whole hill round it."
+ ],
+ "visit": "English Heritage. You can look at it for free from the viewing area beside the A4, but nobody is allowed to climb it. Parking is £2 if you aren't a member.",
+ "grade": {
+  "last": "Never",
+  "by": "Nobody. People have dug for him three times",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "English Heritage",
+   "https://www.english-heritage.org.uk/visit/places/silbury-hill/history/"
+  ],
+  [
+   "Gazette and Herald",
+   "https://www.gazetteandherald.co.uk/news/4884791.long-lost-theory-on-silbury-hill-is-uncovered/"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Silbury_Hill"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "The size and age of the hill; the skeleton and bridle in 1723; the shaft of 1776, the tunnel of 1849 and the BBC dig of 1968",
+   "src": "https://www.english-heritage.org.uk/visit/places/silbury-hill/history/"
+  },
+  {
+   "says": "Edward Drax's letters: ninety-five feet of chalk, the six-inch hole, twenty feet and another eleven, and what must have stood in it",
+   "src": "https://www.gazetteandherald.co.uk/news/4884791.long-lost-theory-on-silbury-hill-is-uncovered/"
+  },
+  {
+   "says": "King Sil on a golden horse",
+   "src": "https://en.wikipedia.org/wiki/Silbury_Hill"
+  }
+ ],
+ "im": {
+  "f": "silburyhill",
+  "w": 900,
+  "h": 577,
+  "c": {
+   "a": "Immanuel Giel",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Silbury_1.jpg"
+  }
+ },
+ "ex": null
+}

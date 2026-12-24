@@ -1,0 +1,63 @@
+{
+ "id": "skarabrae",
+ "n": "Skara Brae",
+ "pl": "Bay of Skaill, Orkney",
+ "nat": "Scotland",
+ "k": "stones",
+ "era": "3180 BC",
+ "lat": 59.0487,
+ "lon": -3.3417,
+ "tag": "She broke her necklace in the doorway and didn't stop for the beads",
+ "text": [
+  "In the winter of 1850 a storm came in off the Atlantic and tore the grass and the sand from a mound called Skara Brae, beside the Bay of Skaill. There were stone walls underneath, and doorways, and passages running from one house to the next.",
+  "A lot of the digging was done by William Watt, who lived at the big house near by. People called him Black Willie, and two little girls who knew him were frightened of his beard. He cleared the sand out of the houses with his own hands, and the furniture was still in them. There were beds, and a hearth in the middle of the floor, and a dresser that faced you as you came in, and all of it was made of stone. Nobody had lived there for more than four thousand years.",
+  "They may have left a few at a time, and the sand may have come afterwards. Gordon Childe, who dug here at the end of the 1920s, was sure that it was quicker than that, because of some beads in the seventh house. They were lying in the narrow doorway and on along the passage outside. He thought that a woman had squeezed through there in such a hurry that her necklace broke, and that she had kept on running."
+ ],
+ "visit": "Historic Environment Scotland, ticketed, with a visitor centre. You look down into the houses from the path.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Nobody living",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "About Orkney, A Skara Brae Whodunnit",
+   "https://www.aboutorkney.com/2020/06/17/a-skara-brae-whodunnit/"
+  ],
+  [
+   "Ness of Brodgar",
+   "https://www.nessofbrodgar.co.uk/skara-brae"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Skara_Brae"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "William Watt, called Black Willie, his beard and the two girls",
+   "src": "https://www.aboutorkney.com/2020/06/17/a-skara-brae-whodunnit/"
+  },
+  {
+   "says": "The storm of 1850, the houses, and Childe on the scattered beads",
+   "src": "https://www.nessofbrodgar.co.uk/skara-brae"
+  },
+  {
+   "says": "The beds, hearth and dresser; people leaving slowly or all at once",
+   "src": "https://en.wikipedia.org/wiki/Skara_Brae"
+  }
+ ],
+ "im": {
+  "f": "skarabrae",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "Bewahrerderwerte",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2018_07_12_Schottland_%2894%29.jpg"
+  }
+ },
+ "ex": null
+}

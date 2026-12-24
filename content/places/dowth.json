@@ -1,0 +1,64 @@
+{
+ "id": "dowth",
+ "n": "Dowth",
+ "pl": "near Slane, County Meath",
+ "nat": "Ireland",
+ "k": "stones",
+ "era": "3200 BC",
+ "lat": 53.7037,
+ "lon": -6.4502,
+ "tag": "The king wanted a tower that reached to heaven, and he had one day to build it",
+ "text": [
+  "A sickness had gone through the cattle, and when it was over there were seven cows and one bull left in the whole of Ireland. The king, Bresal, called all the men in the country together and told them to build him a tower that would go up to heaven. They told him that they would give him one day.",
+  "His sister said that she could make the day last. She went off by herself to work her spell, and the sun stopped over her head, and it would have stayed there until the tower was finished. But the king went after her. He lay with her, his own sister, and the spell was broken.",
+  "Then the night came down on all of them. The men said that they had only promised him a day, and the day was over, and they went home. His sister said that the place would be called Darkness for ever, and it has been. That's what Dowth means.",
+  "So the mound was never finished, and it has had a hard time since. The Vikings broke into it. Lord Netterville put a tea house on the top, and in 1847 the Royal Irish Academy dug a great hole in the side that nobody has ever filled in. But there are still two small rooms inside, near the edge. On the shortest day of the year, in the middle of the afternoon, the sun comes in through the door of one of them and gets as far as the stones at the back. Then it goes down, and it's dark."
+ ],
+ "visit": "The mound is a mile or so from Newgrange. The tours from the Brú na Bóinne visitor centre go to Newgrange and Knowth, and not here.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "The men of Ireland, who were still building when it went dark",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "The Metrical Dindshenchas",
+   "https://celt.ucc.ie/published/T106500D.html"
+  ],
+  [
+   "The Beauties of the Boyne, William Wilde",
+   "https://archive.org/details/beautiesofboyne00wild"
+  ],
+  [
+   "Knowth.com",
+   "https://www.knowth.com/dowth.htm"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Bresal, the seven cows and the bull, the tower, the sister who stopped the sun, and the name",
+   "src": "https://celt.ucc.ie/published/T106500D.html"
+  },
+  {
+   "says": "Lord Netterville's tea house and the dig of 1847",
+   "src": "https://archive.org/details/beautiesofboyne00wild"
+  },
+  {
+   "says": "The Vikings, the two chambers and the midwinter sun",
+   "src": "https://www.knowth.com/dowth.htm"
+  }
+ ],
+ "im": {
+  "f": "dowth",
+  "w": 900,
+  "h": 598,
+  "c": {
+   "a": "Yvonne Ní Mhuiregán",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dowth.jpg"
+  }
+ },
+ "ex": null
+}

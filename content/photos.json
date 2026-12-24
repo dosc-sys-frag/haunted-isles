@@ -132,17 +132,6 @@
   }
  },
  {
-  "place": "creechhill",
-  "f": "an_creechhill",
-  "w": 500,
-  "h": 375,
-  "c": {
-   "a": "Jonathan Billinger",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Creech_Hill_%28geograph_1793954%29.jpg"
-  }
- },
- {
   "place": "crosskirkbroch",
   "f": "an_crosskirkbroch",
   "w": 500,
@@ -308,17 +297,6 @@
   }
  },
  {
-  "place": "grannykempockstone",
-  "f": "an_grannykempockstone",
-  "w": 710,
-  "h": 960,
-  "c": {
-   "a": "User:Dave souza",
-   "l": "CC BY-SA 2.5",
-   "u": "https://commons.wikimedia.org/wiki/File:Gourock_Kempock_stone2.jpg"
-  }
- },
- {
   "place": "greywethers",
   "f": "an_greywethers",
   "w": 960,
@@ -371,28 +349,6 @@
    "a": "Martinevans123",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Uley_Long_Barrow.jpg"
-  }
- },
- {
-  "place": "julliberriesgrave",
-  "f": "an_julliberriesgrave",
-  "w": 960,
-  "h": 575,
-  "c": {
-   "a": "Ethan Doyle White",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Julliberrie%27s_Grave_in_September_2012.jpg"
-  }
- },
- {
-  "place": "labbacalleewedgetomb",
-  "f": "an_labbacalleewedgetomb",
-  "w": 960,
-  "h": 720,
-  "c": {
-   "a": "VisionsofthePast",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:11._Labbacallee_Wedge_Tomb%2C_Co._Cork.jpg"
   }
  },
  {
@@ -937,17 +893,6 @@
   }
  },
  {
-  "place": "skarabrae",
-  "f": "an_skarabrae",
-  "w": 960,
-  "h": 720,
-  "c": {
-   "a": "Bewahrerderwerte",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:2018_07_12_Schottland_%2894%29.jpg"
-  }
- },
- {
   "place": "knowth",
   "f": "an_knowth",
   "w": 768,
@@ -1124,41 +1069,6 @@
   }
  },
  {
-  "place": "suttonhoo",
-  "f": "an_suttonhoo",
-  "w": 960,
-  "h": 359,
-  "c": {
-   "a": "Alex Healing",
-   "l": "CC BY 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_burial_site.jpg"
-  },
-  "x": [
-   {
-    "f": "an_suttonhoo_ship",
-    "w": 500,
-    "h": 340,
-    "c": {
-     "a": "Harold John Phillips",
-     "l": "Public domain",
-     "u": "https://commons.wikimedia.org/wiki/File:SHIP_MED.jpg"
-    },
-    "cap": "Digging out the ship in 1939"
-   },
-   {
-    "f": "an_suttonhoo_helmet",
-    "w": 722,
-    "h": 960,
-    "c": {
-     "a": "Gernot Keller",
-     "l": "CC BY-SA 2.5",
-     "u": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_helmet_reconstructed.jpg"
-    },
-    "cap": "The helmet from the ship, as it would have looked when it was new"
-   }
-  ]
- },
- {
   "place": "seahenge",
   "f": "an_seahenge",
   "w": 960,
@@ -1267,17 +1177,6 @@
    "a": "Rhion",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:BarclodiadyGawres.JPG"
-  }
- },
- {
-  "place": "tinkinswood",
-  "f": "an_tinkinswood",
-  "w": 960,
-  "h": 638,
-  "c": {
-   "a": "Nilfanion",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Tinkinswood_burial_chamber_%284787%29.jpg"
   }
  },
  {
