@@ -1,0 +1,173 @@
+[
+ {
+  "f": "old_witchdance",
+  "kind": [
+   "witches",
+   "fairies"
+  ],
+  "w": 960,
+  "h": 896,
+  "cap": "The witches' dance, from The Witch of the Woodlands",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_witchcat",
+  "kind": [
+   "witches"
+  ],
+  "w": 960,
+  "h": 826,
+  "cap": "Two witches and a beast on a chain, from The Witch of the Woodlands",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_witchflight",
+  "kind": [
+   "witches"
+  ],
+  "w": 960,
+  "h": 792,
+  "cap": "Witches flying with the devil, from The History of Mother Shipton",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_devil",
+  "kind": [
+   "devil"
+  ],
+  "w": 960,
+  "h": 851,
+  "cap": "The devil among the witches, from The Witch of the Woodlands",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_faustus",
+  "kind": [
+   "devil"
+  ],
+  "w": 960,
+  "h": 659,
+  "cap": "The devil carries off Dr Faustus",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_dragon",
+  "kind": [
+   "dragon"
+  ],
+  "w": 960,
+  "h": 821,
+  "cap": "Guy of Warwick and the Northumbrian dragon",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_giant",
+  "kind": [
+   "giant"
+  ],
+  "w": 960,
+  "h": 754,
+  "cap": "A giant, from The History of Jack and the Giants",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_death",
+  "kind": [
+   "death"
+  ],
+  "w": 960,
+  "h": 747,
+  "cap": "Death, from A Dialogue between a Blind Man and Death",
+  "by": "maker not known",
+  "when": "1700s",
+  "book": "Chap-books of the Eighteenth Century",
+  "u": "https://www.gutenberg.org/ebooks/48800"
+ },
+ {
+  "f": "old_fairyring",
+  "kind": [
+   "fairies"
+  ],
+  "w": 960,
+  "h": 636,
+  "cap": "Plucked from the fairy circle",
+  "by": "T. H. Thomas",
+  "when": "1880",
+  "book": "British Goblins",
+  "u": "https://www.gutenberg.org/ebooks/34704"
+ },
+ {
+  "f": "old_fairystone",
+  "kind": [
+   "fairies",
+   "stones"
+  ],
+  "w": 960,
+  "h": 695,
+  "cap": "The fairies at the cromlech",
+  "by": "T. H. Thomas",
+  "when": "1880",
+  "book": "British Goblins",
+  "u": "https://www.gutenberg.org/ebooks/34704"
+ },
+ {
+  "f": "old_fairycrowd",
+  "kind": [
+   "fairies"
+  ],
+  "w": 804,
+  "h": 960,
+  "cap": "Shui Rhys and the fairies",
+  "by": "T. H. Thomas",
+  "when": "1880",
+  "book": "British Goblins",
+  "u": "https://www.gutenberg.org/ebooks/34704"
+ },
+ {
+  "f": "old_oldwoman",
+  "kind": [
+   "hag"
+  ],
+  "w": 643,
+  "h": 960,
+  "cap": "The Old Woman of the Mountain",
+  "by": "T. H. Thomas",
+  "when": "1880",
+  "book": "British Goblins",
+  "u": "https://www.gutenberg.org/ebooks/34704"
+ },
+ {
+  "f": "old_pwca",
+  "kind": [
+   "goblin"
+  ],
+  "w": 768,
+  "h": 960,
+  "cap": "The Pwca, a Welsh goblin",
+  "by": "T. H. Thomas",
+  "when": "1880",
+  "book": "British Goblins",
+  "u": "https://www.gutenberg.org/ebooks/34704"
+ }
+]

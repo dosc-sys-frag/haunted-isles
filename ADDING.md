@@ -200,3 +200,8 @@ The ghost face and candles on a place page are information, not links.
 ## Photographs of the ancient sites and short hauntings
 
 `content/photos.json`, one line each: `place` (the site's id), `f` (the file's name, `an_<id>`, kept three ways like any other), `w`, `h`, `c` (who, licence, link) and, where there is more than one, `x`: a list of further ones with a `cap`. Until a real one turns up, a place shows a woodcut of its kind (`img/wood_stones`, `_mound`, `_fort`, `_well`, `_tower`; drawn by `tools/woodcuts/scene.js` and then `cut.py`), with no caption or credit, which is how it is told from the real old pictures. A short haunting that isn't a castle can say which in `wood`. Fifteen have only that: Badshot Lea, Ballinran, Battlegore, Breeny More, Carntierna, Carricknagat, Carrigaphooca, Castletimon, Dún Ailinne, Forteviot, Moytirra East, Slievenaglasha, Sperris Quoit, St Cuan's Well and Portlick Castle.
+
+## Pictures kept ready
+
+- **Drawn woodcuts of places** (no caption): `wood_stones`, `_mound`, `_fort`, `_well`, `_tower`, `_inn`, `_house`, `_church`, `_wood` (a road through a wood), `_bridge`. For a short haunting put the last word in `wood`, as in `"wood": "inn"`.
+- **Real old prints on the same parchment** (always with a caption, who made it, when and the book): `content/oldprints.json`. Witches, fairies, a goblin, the devil, a dragon, a giant, a hag and Death. To use one, copy its line into a place's entry in `content/etchings.json`. `tools/woodcuts/lay.py` lays any other old print on the parchment.

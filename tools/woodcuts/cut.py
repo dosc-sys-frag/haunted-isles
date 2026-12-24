@@ -26,7 +26,8 @@ def cut(S,name,seed):
     fade=np.clip((Z-14)/22,0,1)*(~sky);dark=np.where(sky,0,dark*(1-.55*fade))
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96)}[S]
+    if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84)}[S]
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -57,7 +58,9 @@ def cut(S,name,seed):
     cr=(9 if S==2 else 0)+tri(np.where(M==1,xx*.62+yy*.78+w,rock2),sp);ink|=(cr<(dark-.62)*1.75+.08*j3)&(dark>.6)&~sky
     
     if S!=2: ink|=(dark>.9)&~sky; ink&=~((dark<.17)&~sky)
-    if S==4 or S==3: ink|=(M==3)
+    if S>=3: ink|=(M==3)|(M==7);ink&=~(M==5)
+    if S in(5,6,7): ink=np.where(M==4,(tri(yy+.12*xx+w*.6,15)<.42+.5*dark)|(tri(xx+np.floor((yy+.12*xx+w*.6)/15)*11+3*j2,24)<.13),ink)
+    if S==9: ink=np.where(M==6,(tri(yy+5*j2+3*np.sin(xx/60),13+(yy-600)/70)<np.clip(.16+.75*dark+.35*(noise(R,120,2)-.5),0,.95))&(noise(R,60,2)>.33),ink)
     s_l=tri(skyl,15);near=dm<mr*3.3
     ink=np.where(sky,(s_l<sd+.05*j3)&(sd>.1),ink)
     halo=sky&near&(dm>mr+16);ink=np.where(halo,(tri(ring,17)<.32*np.clip((dm-mr)/(mr*2.2),.15,1)+.18+.08*j3),ink)
@@ -83,6 +86,22 @@ def cut(S,name,seed):
                     a2=a+(q/8)**2*(-.9 if a<math.pi/2 else .9);qx,qy=px+math.cos(a2)*ln/9,py-math.sin(a2)*ln/9;d.line([px,py,qx,qy],fill=255,width=4);lf=(1-q/9)*17+3
                     for s in(-1,1): d.line([qx,qy,qx+math.cos(a2+s*1.05)*lf,qy-math.sin(a2+s*1.05)*lf],fill=255,width=3)
                     px,py=qx,qy
+    if S==8:
+        # the wood: trunks each side of the road, the near ones black and the far ones thin
+        for k in range(26):
+            z=1-k/26;sd=-1 if k%2 else 1;far=(k/25)**.75;x=800+sd*(150+610*(1-(1-far)**1.0)*1.12+rr.uniform(-30,40));yb=655+ far**1.5*390+rr.uniform(-8,8);wd=5+far**1.6*62;ht=170+far*480
+            px,py=x,yb;a=math.pi/2+rr.uniform(-.07,.07)-sd*.05;P=[(px,py)]
+            d.polygon([(x-wd*1.15,yb+wd*.25),(x-wd*.42,yb-wd*1.3),(x+wd*.42,yb-wd*1.3),(x+wd*1.2,yb+wd*.3)],fill=255)
+            for i in range(9):
+                a+=rr.uniform(-.09,.09);nx2,ny2=px+math.cos(a)*ht/9,py-math.sin(a)*ht/9;ww=wd*(1-.065*i);d.line([px,py,nx2,ny2],fill=255,width=int(max(3,ww)));d.ellipse([nx2-ww/2,ny2-ww/2,nx2+ww/2,ny2+ww/2],fill=255);px,py=nx2,ny2
+                if i>=3 and rr.random()<.8: branch(d,px,py,a+rr.choice([-1,1])*rr.uniform(.6,1.15),ht*.17+20,ww*.42,rr,None,0)
+            branch(d,px,py,a,ht*.2,wd*.45,rr,None,0)
+            if wd>26:   # a few cuts of light down the side the moon is on
+                for i in range(int(wd*1.3)):
+                    t=rr.random();yy0=yb-wd-t*(ht-wd*2);xx0=x-sd*wd*(.12+.24*rr.random());dw.line([xx0,yy0,xx0+rr.uniform(-3,3),yy0-rr.uniform(16,44)],fill=255,width=rr.choice([2,3,4]))
+    if S==7: branch(d,1430,900,1.75,215,30,rr,None,.03);d.polygon([(1384,934),(1415,850),(1445,850),(1500,940)],fill=255)
+    if S==6: branch(d,190,930,1.35,235,32,rr,None,-.02);d.polygon([(140,966),(174,880),(207,880),(262,972)],fill=255)
+    if S==9: branch(d,1400,700,2.05,200,26,rr,None,.05);d.polygon([(1362,730),(1387,655),(1413,655),(1460,735)],fill=255)
     if S==4:
         for _ in range(330):
             t0=rr.random();x=930+rr.gauss(0,26)*(1.7-t0)+t0*18;y=760-t0*330+rr.gauss(0,14);xi,yi=int(min(W-1,max(0,x))),int(min(H-1,max(0,y)))
@@ -94,7 +113,8 @@ def cut(S,name,seed):
         if Z[y,x]>17: continue
         s=min(1.5,10/max(3,Z[y,x]))
         for i in range(rr.randint(3,6)): d.line([x+i*4*s,y,x+i*4*s+rr.uniform(-9,9)*s,y-rr.uniform(12,30)*s],fill=255,width=3)
-    ink&=~(np.asarray(white)>0);ink|=np.asarray(A)>0
+    if S==8: ink|=np.asarray(A)>0;ink&=~(np.asarray(white)>0)
+    else: ink&=~(np.asarray(white)>0);ink|=np.asarray(A)>0
     # cut by hand: soften, warp, and sharpen again
     I=G(ink.astype(float),1.7);I=mc(I,[yy+2.4*j2+1.2*j3,xx+2.4*np.roll(j2,300,1)+1.2*np.roll(j3,90,0)],order=1,mode='nearest')
     I=np.clip((I-.44+.05*j3)/.12,0,1)
@@ -111,5 +131,5 @@ def cut(S,name,seed):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-for S,n,sd in [(0,'stones',5),(1,'mound',11),(2,'fort',23),(3,'well',31),(4,'tower',47)]:
+for S,n,sd in [(5,'inn',61),(6,'house',73),(7,'church',89),(8,'wood',97),(9,'bridge',103)]:
     if len(sys.argv)<2 or n in sys.argv[1]: cut(S,n,sd)
