@@ -2,7 +2,7 @@
    It begins when the cover is opened. After that it comes back with the first touch each time the map is opened in the same visit. */
 (function () {
   "use strict";
-  const MIX = "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40|ghost.58.0.85.0.46.78.40|whispers.34.0.85.0.24.82.20.45.60.30";
+  const MIX = "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40|ghost.58.0.85.0.46.78.40|whispers.22.0.95.0.18.95.10.95.99.99";
   const b = document.getElementById("b-sound"); let loud = true, want = false, going = false, ac = null, out = null, bus = null, rows = [], timers = [];
   try { loud = localStorage.getItem("hi-sound") !== "off"; } catch (e) {}
   const opened = () => { try { return sessionStorage.getItem("hi-cover") === "1"; } catch (e) { return false; } };
