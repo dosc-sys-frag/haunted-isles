@@ -63,7 +63,7 @@ window.Diary = (function () {
   addEventListener("afterprint", () => { shut.forEach((d) => { d.open = false; }); shut = []; setTimeout(() => lists().forEach((b) => { b.printing = false; }), 60); });
   /* the diary's own mark: a closed notebook with a ribbon */
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>';
-  /* the diary itself: the tan leather notebook from Strange Advantages, with its name on the front */
-  const book = () => '<span class="bk"><img src="img/diary_cover.webp" width="480" height="720" alt=""><span>Ghost<br>Diary</span></span>';
+  /* the diary itself: the tan leather notebook from Strange Advantages, with a seven-pointed star in a ring of runes pressed into it (tools/seal.py) */
+  const book = () => '<span class="bk"><img src="img/diary_cover2.webp" width="480" height="703" alt=""></span>';
   return { ICON, book, shrink, MAX, open, all, put, every, set, clear, forget, name: (id) => id };
 })();

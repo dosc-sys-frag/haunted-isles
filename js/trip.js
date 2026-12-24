@@ -63,7 +63,7 @@
     $("#tshort").hidden = S.length < 4; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
   }
 
-  h += '<section class="tp-diary"><h2>Your notes for this trip</h2><div class="tp-book"><a href="diary.html" id="tbook"></a><p>Your notes and pictures are saved in your ghost diary.<br><a href="diary.html">Open your ghost diary</a></p></div><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to see your ghost diary on your other devices</a></p></section>';
+  h += '<section class="tp-diary"><h2>Your notes for this trip</h2><div class="tp-book"><a href="diary.html" id="tbook" aria-label="Open your ghost diary"></a><p>Your notes and pictures are saved in your ghost diary.<br><a href="diary.html">Open your ghost diary</a></p></div><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to see your ghost diary on your other devices</a></p></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
   const olds = S.filter((p) => p.et).map((p) => esc(p.et.cap) + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a>");
   if (olds.length) h += '<p class="cred tp-cred">Old pictures. ' + olds.join(". ") + ".</p>";

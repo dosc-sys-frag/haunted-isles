@@ -36,7 +36,8 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
 def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
-see='''<div class="sect"><h3>Tell the ferryman</h3>
+see='''<p class="dy-q"><a class="dbtn" href="diary.html#write">Write in your ghost diary</a></p>
+<div class="sect"><h3>Tell the ferryman</h3>
 <p class="lede">If you've seen something, I'd love to hear about it. Tell me where you were, when it was and what happened, and send a picture if you took one.</p>
 <p class="fm-go"><button type="button" class="btn go fm">Write to the ferryman</button></p>
 <p class="lede">I won't put your story on the site without asking you first. If you'd rather I left your name out, just say.</p></div>
@@ -47,9 +48,6 @@ see='''<div class="sect"><h3>Tell the ferryman</h3>
 <li><b>Take a picture, then put the phone down.</b> Pictures in the dark come out badly, and you will remember more by watching.</li>
 <li><b>Notice the ordinary things.</b> Whether the dog heard it, whether the lights dipped, how cold it was, which way the wind blew.</li>
 </ol></div>
-<div class="sect"><h3>As soon as it is over</h3>
-<p class="lede">Write it down before you talk about it. Two people who compare notes in the car end up with one story between them. If each of you writes your own first, there are two. The Wesleys did that at Epworth in 1717, and people are still reading their letters.</p>
-<p class="dy-q"><a class="dbtn" href="diary.html#write">Write it in your ghost diary</a></p></div>
 <div class="sect"><h3>What people say it is</h3>
 <ul class="causes">
 <li><b>The visitor in the bedroom.</b> You wake and can't move. There is a weight on your chest and someone is in the room. Doctors call it sleep paralysis. In Newfoundland it is the Old Hag, and the mare in nightmare was a spirit that sat on sleepers. The medical name describes what the body is doing. People who have been through it still disagree about who was in the room.</li>
@@ -66,7 +64,7 @@ see='''<div class="sect"><h3>Tell the ferryman</h3>
 <li><b>Your local archive or history society</b> They may know who lived in the house, and whether anyone has seen it before you.</li>
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
-page('sightings.html','diary','Seen a ghost?','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/diary.js',),extra='<script>if(/^#(diary|write)$/.test(location.hash))location.replace("diary.html"+(location.hash==="#write"?"#write":""))</script>\n')
+page('sightings.html','diary','Seen a ghost?','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?',"If you've seen a ghost, write down what happened while you still remember it. You can keep it in your ghost diary, or send it to the ferryman.",see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/diary.js',),extra='<script>if(/^#(diary|write)$/.test(location.hash))location.replace("diary.html"+(location.hash==="#write"?"#write":""))</script>\n')
 diary='''<section id="diary"><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>There's nothing in your ghost diary yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write in your ghost diary</button><a href="sightings.html">What to do if you see a ghost</a></p></div></div>
 <form class="dy-page dy-write" id="notes" autocomplete="off" hidden>
 <h3 id="n-date"></h3>

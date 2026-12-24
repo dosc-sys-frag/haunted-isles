@@ -157,5 +157,4 @@ html.ly-on{overflow:hidden}
 .d-img.small{isolation:isolate}.d-img.small::before{content:"";position:absolute;inset:-20px;z-index:-1;background:inherit;background-size:cover;filter:blur(16px) brightness(.45)}.detail .d-img.small img,.ly.entry .d-img.small img{width:auto;max-width:100%;max-height:52vh;margin:0 auto;object-fit:contain}
 .ly-cap small{color:var(--ash)}.ly.pic .ly-cap{max-height:38vh;overflow:auto}
 /* the ghost diary's leather cover, at any size */
-.bk{position:relative;display:block;container-type:inline-size;filter:drop-shadow(0 14px 18px rgba(0,0,0,.75))}.bk img{width:100%;height:auto;filter:brightness(.82) saturate(.92)}
-.bk>span{position:absolute;left:9%;right:0;top:33.3%;transform:translateY(-50%);text-align:center;font:400 17cqw/1.02 var(--display);color:#f2d49d;opacity:.92;text-shadow:0 -1px 0 rgba(50,18,4,.85),0 1px 0 rgba(255,205,150,.16)}
+.bk{position:relative;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.75))}.bk img{width:100%;height:auto}
