@@ -34,12 +34,12 @@
 <h3 id="mk">Plan a trip</h3>
 <div class="pl-form"><label for="pn">What it's called</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">The date</label><input id="pd" type="date"><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div>
 <h3>The stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
-<p><button type="button" class="btn" id="sort" hidden>Put them in the shortest order</button></p>
+<p class="pl-quiet"><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear" hidden>Start again</button></p>
 <h3>Add a stop</h3>
 <div class="fchips" id="src" role="group" aria-label="Where to choose from"><button type="button" data-s="fav" aria-pressed="false">Favourites</button><button type="button" data-s="near" aria-pressed="false">Near the last stop</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="trail" aria-pressed="false">Start from a trail</button></div>
 <label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a town or a county" autocomplete="off" hidden>
 <p class="count" id="addnote" hidden></p><ul class="pl-add" id="add"></ul>
-<div class="pl-bar"><button type="button" class="btn go" id="see" disabled>See the trip</button><button type="button" class="btn" id="clear" hidden>Start again</button></div></div></section>
+<div class="pl-bar"><span id="barsum"></span><button type="button" class="btn go" id="see" disabled>See the trip</button></div></div></section>
 </main>
 <script src="js/pics.js"></script>
 <script src="js/nav.js"></script>

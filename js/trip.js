@@ -51,9 +51,9 @@
   h += "</ol>";
 
   const legs = Trips.legs(S);
-  h += '<div class="tp-acts">' + legs.map((l) => '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") +
-    '<button type="button" class="btn" id="tshare">Send it to a friend</button><button type="button" class="btn" id="tprint">Print</button>' +
-    (mine ? '<a class="btn" href="plan.html#k=' + mine.k + '">Change it</a>' : '<button type="button" class="btn" id="tkeep">Keep this trip</button>') + '</div><p class="count" id="tmsg" role="status"></p>';
+  h += '<div class="tp-acts">' + legs.map((l) => '<a class="btn go" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") +
+    '<span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button>' +
+    (mine ? '<a href="plan.html#k=' + mine.k + '">Change it</a>' : '<button type="button" id="tkeep">Keep this trip</button>') + '</span></div><p class="count" id="tmsg" role="status"></p>';
 
   h += '<section class="tp-notes"><h2>On the night</h2><label for="tn">What happened, where and at what time. It is kept on this phone and nowhere else.</label><textarea id="tn" rows="7"></textarea><div class="tp-rule" aria-hidden="true"></div></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
@@ -67,7 +67,7 @@
     try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url }); return; } await navigator.clipboard.writeText(url); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
   });
   $("#tprint").addEventListener("click", () => print());
-  if ($("#tkeep")) $("#tkeep").addEventListener("click", () => { const t = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); $("#tkeep").outerHTML = '<a class="btn" href="plan.html#k=' + t.k + '">Change it</a>'; say("Kept on this phone. You'll find it under Road trips."); });
+  if ($("#tkeep")) $("#tkeep").addEventListener("click", () => { const t = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); $("#tkeep").outerHTML = '<a href="plan.html#k=' + t.k + '">Change it</a>'; say("Kept on this phone. You'll find it under Road trips."); });
 
   /* notes for the night, kept under this trip's own stops and date */
   const nk = "hi-note-" + T.s.join(".") + (T.d ? "-" + T.d : ""), ta = $("#tn");
@@ -89,9 +89,9 @@
   fit(); addEventListener("resize", () => { map.resize(); fit(); });
   map.on("load", () => {
     map.addSource("trip", { type: "geojson", data: { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "LineString", coordinates: S.map((p) => [p.lon, p.lat]) }, properties: {} }].concat(S.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i: String(i + 1) } }))) } });
-    map.addLayer({ id: "trip-glow", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff3f74", "line-width": 12, "line-opacity": 0.22, "line-blur": 8 } });
-    map.addLayer({ id: "trip-line", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff3f74", "line-width": 2.5 } });
-    map.addLayer({ id: "trip-dot", type: "circle", source: "trip", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 11, "circle-color": "#a02648", "circle-stroke-color": "#ffd3df", "circle-stroke-width": 1.2 } });
-    map.addLayer({ id: "trip-no", type: "symbol", source: "trip", filter: ["==", ["geometry-type"], "Point"], layout: { "text-field": ["get", "i"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#fff6e2" } });
+    map.addLayer({ id: "trip-glow", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#e9a24a", "line-width": 12, "line-opacity": 0.22, "line-blur": 8 } });
+    map.addLayer({ id: "trip-line", type: "line", source: "trip", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#f0b565", "line-width": 2.5 } });
+    map.addLayer({ id: "trip-dot", type: "circle", source: "trip", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 11, "circle-color": "#3a2812", "circle-stroke-color": "#e9a24a", "circle-stroke-width": 1.2 } });
+    map.addLayer({ id: "trip-no", type: "symbol", source: "trip", filter: ["==", ["geometry-type"], "Point"], layout: { "text-field": ["get", "i"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#ffe9c4" } });
   });
 })();

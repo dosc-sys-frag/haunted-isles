@@ -32,7 +32,7 @@
     const S = stops(), n = S.length;
     $("#pcount").textContent = !n ? "No stops yet. Add the first one below." : n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", " + Trips.round(Trips.total(S)) + " miles in a straight line. Allow more by road." : "");
     $("#stops").innerHTML = S.map((p, i) => '<li><span class="no">' + (i + 1) + '</span><span class="ph">' + thumb(p) + "</span><span class=\"tx\"><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small>" + (p.g && p.g[3] === 0 ? '<small class="priv">Private. Leave it be</small>' : "") + '</span><span class="mv"><button type="button" data-up="' + i + '" aria-label="Move ' + esc(p.n) + ' earlier"' + (i ? "" : " disabled") + ">" + I.up + '</button><button type="button" data-dn="' + i + '" aria-label="Move ' + esc(p.n) + ' later"' + (i < n - 1 ? "" : " disabled") + ">" + I.down + '</button><button type="button" data-out="' + i + '" aria-label="Take out ' + esc(p.n) + '">' + I.out + "</button></span></li>").join("");
-    $("#sort").hidden = n < 4; $("#see").disabled = !n; $("#clear").hidden = !n && !D.n && !D.d && !D.w;
+    $("#barsum").textContent = !n ? "No stops yet" : n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 " + Trips.round(Trips.total(S)) + " miles" : ""); $("#sort").hidden = n < 4; $("#see").disabled = !n; $("#clear").hidden = !n && !D.n && !D.d && !D.w;
   }
   function card(p, far) {
     const inn = D.s.includes(p.id);

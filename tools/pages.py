@@ -188,12 +188,12 @@ plan='''<div id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="minelis
 <h3 id="mk">Plan a trip</h3>
 <div class="pl-form"><label for="pn">What it's called</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">The date</label><input id="pd" type="date"><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div>
 <h3>The stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
-<p><button type="button" class="btn" id="sort" hidden>Put them in the shortest order</button></p>
+<p class="pl-quiet"><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear" hidden>Start again</button></p>
 <h3>Add a stop</h3>
 <div class="fchips" id="src" role="group" aria-label="Where to choose from"><button type="button" data-s="fav" aria-pressed="false">Favourites</button><button type="button" data-s="near" aria-pressed="false">Near the last stop</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="trail" aria-pressed="false">Start from a trail</button></div>
 <label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a town or a county" autocomplete="off" hidden>
 <p class="count" id="addnote" hidden></p><ul class="pl-add" id="add"></ul>
-<div class="pl-bar"><button type="button" class="btn go" id="see" disabled>See the trip</button><button type="button" class="btn" id="clear" hidden>Start again</button></div>'''
+<div class="pl-bar"><span id="barsum"></span><button type="button" class="btn go" id="see" disabled>See the trip</button></div>'''
 TRIPCSS='<link href="css/trip.css" rel="stylesheet">\n'
 page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Choose the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/trips.js','js/plan.js'),TRIPCSS)
 page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in Britain and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)
