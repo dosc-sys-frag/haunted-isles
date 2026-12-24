@@ -8,6 +8,8 @@
     "#r-seen": ["epworth", "stocksbridge", "edgehill", "rendlesham", "borley", "enfield", "hinton", "woolpit"],
     "#r-dusk": ["castlerigg", "coldrum", "westkennet", "wayland", "chanctonbury", "reculver", "callanish", "maggiewall", "avebury"],
     "#r-road": ["bluebell", "oxney", "a75", "stocksbridge", "littleport", "wistman", "plasteg", "prestbury", "bonnybridge", "overtoun"],
+    "#r-stay": ["mermaidinn", "goldenfleece", "skirrid", "lumley", "ballygally", "ferryboat", "shelbourne", "royalcastle", "talbot", "tulloch", "bearhotel", "schooner", "brocketarms", "ram"],
+    "#r-heard": ["ethie", "culzean", "cortachy", "edinburghcastle", "inveraray", "epworth", "prestbury", "duntrune", "dunstaffnage", "beaulieu", "cocklane"],
     "#r-water": ["shipwrights", "ferryboat", "pointofayr", "goodrich", "goodwin", "llynfan", "borth", "lir", "dunwich", "semerwater", "corryvreckan", "flannan", "northberwick", "whitby", "stmichael"],
     "#r-sea": ["slyne", "suleskerry", "reay", "eynhallow", "zennor", "sandwood"],
     "#r-wells": ["winefride", "doonwell", "brigidwell", "munlochy", "menantol", "biddy"],

@@ -52,6 +52,15 @@
  "lon": -1.4035,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "redlion",
+  "w": 500,
+  "h": 749,
+  "c": {
+   "a": "N Chadwick",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Red_Lion_Inn_-_geograph.org.uk_-_7625742.jpg"
+  }
+ },
  "ex": null
 }
