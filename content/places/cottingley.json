@@ -40,16 +40,13 @@
    "u": "https://commons.wikimedia.org/wiki/File:Cottingley_Beck_-_geograph.org.uk_-_4321051.jpg"
   }
  },
- "ex": {
-  "f": "cottingley_1",
-  "w": 500,
-  "h": 400,
+ "ex": null,
+ "hear": {
   "by": "four little dancers with wings",
-  "cap": "Frances and the dancers, 1917",
-  "c": {
-   "a": "Elsie Wright",
-   "l": "",
-   "u": "https://en.wikipedia.org/wiki/Cottingley_Fairies"
-  }
+  "cap": "All five of the photographs are on Wikipedia",
+  "to": [
+   "See the photographs",
+   "https://en.wikipedia.org/wiki/Cottingley_Fairies"
+  ]
  }
 }

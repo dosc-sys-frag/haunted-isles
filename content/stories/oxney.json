@@ -382,12 +382,10 @@
    "bed": 1.2,
    "b": [
     {
-     "t": "img",
-     "f": "oxney_arch",
-     "w": 459,
-     "h": 755,
-     "alt": "A dark old photograph looking out through a flint arch into a wood, with a black shape among the tree trunks",
-     "cap": "John Everett took this in the sixties from inside the ruined church in the wood. People say that the dark shape among the trees is a highwayman."
+     "t": "link",
+     "x": "See the photograph",
+     "u": "https://oxney.wordpress.com/ghosts-of-oxney-bottom/",
+     "by": "John Everett took it in the sixties, from inside the ruined church in the wood. People say that the dark shape among the trees is a highwayman."
     }
    ]
   },

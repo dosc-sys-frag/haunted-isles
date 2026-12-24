@@ -39,16 +39,13 @@
    "u": "https://commons.wikimedia.org/wiki/File:LochNessUrquhart.jpg"
   }
  },
- "ex": {
-  "f": "lochness_1934",
-  "w": 960,
-  "h": 850,
+ "ex": null,
+ "hear": {
   "by": "The best-known photographs have been argued over",
-  "cap": "The best known of them all, from 1934. Sixty years later one of the men behind it said that it was a model on a toy submarine",
-  "c": {
-   "a": "Printed in the Daily Mail",
-   "l": "",
-   "u": "https://en.wikipedia.org/wiki/Loch_Ness_Monster"
-  }
+  "cap": "The best known of them all is from 1934. Sixty years later one of the men behind it said that it was a model on a toy submarine",
+  "to": [
+   "See the photograph",
+   "https://en.wikipedia.org/wiki/Loch_Ness_Monster#%22Surgeon's_photograph%22_(1934)"
+  ]
  }
 }

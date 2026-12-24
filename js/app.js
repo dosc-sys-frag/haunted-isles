@@ -206,8 +206,8 @@
        a picture without it goes at the foot */
     const more = (x) => x.to ? '<a class="fo" href="' + esc(x.to[1]) + '" rel="noopener">' + esc(x.to[0]) + "</a>" : "";
     const extra = () => p.file && p.file.f === p.ex.f ? "" : '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt="' + (p.ex.by ? esc(p.ex.cap) : "") + '"><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption>" + more(p.ex) + "</figure>";
-    const hear = () => '<figure class="ex hear"><figcaption>' + esc(p.hear.cap) + (p.hear.c ? ". " + credit(p.hear.c) : "") + "</figcaption>" + (p.hear.src ? '<audio controls preload="none"><source src="' + esc(p.hear.src) + '" type="audio/mpeg"><source src="' + esc(p.hear.alt) + '" type="audio/ogg"></audio>' : "") + more(p.hear) + "</figure>";
-    h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>" + (p.ex && p.ex.by && t.includes(p.ex.by) ? extra() : "") + (p.hear && t.includes(p.hear.by) ? hear() : "")).join("");
+    const hears = [].concat(p.hear || []), hear = (x) => '<figure class="ex hear"><figcaption>' + esc(x.cap) + (x.c ? ". " + credit(x.c) : "") + "</figcaption>" + (x.src ? '<audio controls preload="none"><source src="' + esc(x.src) + '" type="audio/mpeg"><source src="' + esc(x.alt) + '" type="audio/ogg"></audio>' : "") + more(x) + "</figure>";
+    h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>" + (p.ex && p.ex.by && t.includes(p.ex.by) ? extra() : "") + hears.filter((x) => t.includes(x.by)).map(hear).join("")).join("");
     if (p.file) { const f = p.file, inner = '<img loading="lazy" src="img/' + f.f + '.jpg" alt="' + esc(f.alt) + '"><span class="fd">' + esc(f.when) + " &middot; " + esc(f.where) + "</span><b>" + esc(f.title) + "</b><span>" + esc(f.line) + "</span>";
       h += "<h3>From the files</h3>" + (f.to ? '<a class="filecard" href="' + f.to + '">' + inner + "</a>" : '<figure class="filecard">' + inner + (f.c ? "<small>" + credit(f.c) + "</small>" : "") + "</figure>"); }
     if (p.ex && !p.ex.by) h += extra();

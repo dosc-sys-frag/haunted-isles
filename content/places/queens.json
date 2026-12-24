@@ -42,16 +42,13 @@
    "u": "https://commons.wikimedia.org/wiki/File:Greenwich_London.jpg"
   }
  },
- "ex": {
-  "f": "queens_stairs",
-  "w": 497,
-  "h": 596,
+ "ex": null,
+ "hear": {
   "by": "A figure in what looks like a shroud",
-  "cap": "The Tulip Stairs, 19 June 1966",
-  "c": {
-   "a": "Ralph Hardy",
-   "l": "",
-   "u": "https://www.rmg.co.uk/queens-house/attractions/queens-house-ghost"
-  }
+  "cap": "The photograph is at Royal Museums Greenwich",
+  "to": [
+   "See the photograph",
+   "https://www.rmg.co.uk/queens-house/attractions/queens-house-ghost"
+  ]
  }
 }

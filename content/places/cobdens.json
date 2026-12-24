@@ -47,16 +47,13 @@
    "u": "https://commons.wikimedia.org/wiki/File:Cobdens_Hotel_(geograph_3183697).jpg"
   }
  },
- "ex": {
-  "f": "cobdens_bar",
-  "w": 960,
-  "h": 540,
+ "ex": null,
+ "hear": {
   "by": "two old men in flat caps",
-  "cap": "The bar at Cobden's, through the window. The bench is at the back, in the dark",
-  "c": {
-   "a": "Laurie Pett, in the Daily Post",
-   "l": "",
-   "u": "https://www.dailypost.co.uk/news/north-wales-news/notoriously-haunted-snowdonia-hotel-christmas-17258905"
-  }
+  "cap": "Laurie Pett's photograph is in the Daily Post",
+  "to": [
+   "See the photograph",
+   "https://www.dailypost.co.uk/news/north-wales-news/notoriously-haunted-snowdonia-hotel-christmas-17258905"
+  ]
  }
 }

@@ -39,16 +39,13 @@
    "u": "https://commons.wikimedia.org/wiki/File:St_Michael%27s_Church%2C_Burgh_by_Sands_-_geograph.org.uk_-_351846.jpg"
   }
  },
- "ex": {
-  "f": "solway_man",
-  "w": 643,
-  "h": 960,
+ "ex": null,
+ "hear": {
   "by": "Behind his daughter's head there was a figure",
-  "cap": "Elizabeth on Burgh Marsh, 23 May 1964",
-  "c": {
-   "a": "Jim Templeton, from the National Archives",
-   "l": "",
-   "u": "https://www.theparisreview.org/blog/?p=122338"
-  }
+  "cap": "Jim Templeton's photograph of Elizabeth, 23 May 1964",
+  "to": [
+   "See the photograph",
+   "https://en.wikipedia.org/wiki/Solway_Firth_Spaceman"
+  ]
  }
 }
