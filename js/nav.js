@@ -11,11 +11,7 @@
     more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
   };
   const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["stories", "Stories", "stories.html"], ["scariest", "Scariest", "scariest.html"]];
-  const MORE = [["trails", "Trails", "trails.html"], ["sightings", "Seen one?", "sightings.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
-  /* Road trips are being tried out before everybody sees them: the address ?preview=on turns them on for this phone, ?preview=off turns them off. */
-  let pv = false; try { const q = location.search; if (/[?&]preview=on\b/.test(q)) localStorage.setItem("hi-preview", "1"); if (/[?&]preview=off\b/.test(q)) localStorage.removeItem("hi-preview"); pv = localStorage.getItem("hi-preview") === "1"; } catch (e) {}
-  window.HIPreview = pv; if (pv) document.documentElement.classList.add("pv-on");
-  if (pv) MORE.splice(1, 0, ["trips", "Road trips", "plan.html"]);
+  const MORE = [["trails", "Trails", "trails.html"], ["trips", "Road trips", "plan.html"], ["sightings", "Seen one?", "sightings.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = document.body.dataset.page || "";
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";

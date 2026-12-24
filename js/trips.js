@@ -37,6 +37,9 @@ window.Trips = (function () {
     return { n: (o.n || "").slice(0, 60), d: /^\d{4}-\d\d-\d\d$/.test(o.d || "") ? o.d : "", w: (o.w || "").slice(0, 60), s: (o.s || "").split(".").filter((x) => /^[a-z0-9]{1,24}$/.test(x)).slice(0, 24) };
   }
 
+  /* what a trip is called when nobody has named it: its first stop to its last */
+  const title = (t, st) => t.n || (st.length > 1 ? st[0].n + " to " + st[st.length - 1].n.replace(/^The /, "the ") : st.length ? st[0].n : "A haunted road trip");
+
   /* distance in miles as the crow flies */
   function miles(a, b) {
     const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lon - a.lon) * r, h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
@@ -93,5 +96,5 @@ window.Trips = (function () {
   const clock = (t) => { try { return t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "").toLowerCase(); } catch (e) { return ""; } };
 
   const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.600 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800c0 5.900-8 10.800-8 10.800z"/></svg>';
-  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, addStop, link, parse, miles, total, round, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { isFav, setFav, favIds, list, get, save, remove, draft, setDraft, addStop, link, parse, title, miles, total, round, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

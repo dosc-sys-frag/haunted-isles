@@ -4,22 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
-  const ROWS = {
-    "#r-seen": ["epworth", "stocksbridge", "edgehill", "rendlesham", "borley", "enfield", "hinton", "woolpit"],
-    "#r-dusk": ["castlerigg", "coldrum", "westkennet", "wayland", "chanctonbury", "reculver", "callanish", "maggiewall", "avebury"],
-    "#r-road": ["bluebell", "oxney", "a75", "stocksbridge", "littleport", "wistman", "plasteg", "prestbury", "bonnybridge", "overtoun"],
-    "#r-stay": ["mermaidinn", "goldenfleece", "skirrid", "lumley", "ballygally", "ferryboat", "shelbourne", "royalcastle", "talbot", "tulloch", "bearhotel", "schooner", "brocketarms", "ram"],
-    "#r-heard": ["ethie", "culzean", "cortachy", "edinburghcastle", "inveraray", "epworth", "prestbury", "duntrune", "dunstaffnage", "beaulieu", "cocklane"],
-    "#r-water": ["shipwrights", "ferryboat", "pointofayr", "goodrich", "goodwin", "llynfan", "borth", "lir", "dunwich", "semerwater", "corryvreckan", "flannan", "northberwick", "whitby", "stmichael"],
-    "#r-sea": ["slyne", "suleskerry", "reay", "eynhallow", "zennor", "sandwood"],
-    "#r-wells": ["winefride", "doonwell", "brigidwell", "munlochy", "menantol", "biddy"],
-    "#r-little": ["knockma", "latoon", "doonhill", "eildon", "dunvegan", "simonside", "schiehallion", "cottingley", "woolpit", "pentreifan", "haltadans", "blaskets"],
-    "#r-beasts": ["exmoorbeast", "bodminbeast", "formby", "lochness", "morar", "lambton", "mordiford", "mawnan", "annis", "littleport", "barnbougle", "dinasemrys", "blythburgh"],
-    "#r-sky": ["broadhaven", "dechmont", "soutra", "rendlesham", "berwyn", "todmorden", "warminster", "edgehill"],
-    "#r-sleep": ["alderley", "loughgur", "odonoghue", "richmond", "stiperstones", "knocknarea"],
-    "#r-devil": ["loftus", "hellfire", "glamis", "chanctonbury", "brentor", "hoofmarks", "dyke", "devilsbridge", "tarr", "stanton", "blythburgh", "northberwick"],
-    "#r-witch": ["warboys", "kyteler", "canewdon", "alloway", "pendle", "northberwick", "maggiewall", "byards"],
-  };
+  const ROWS = window.Rows;
   for (const id in ROWS) $(id).innerHTML = ROWS[id].map((x) => by[x]).filter(Boolean).map((p) => '<li><a href="index.html#p-' + p.id + '">' + (p.im ? '<img loading="lazy" src="img/' + p.im.f + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.tag) + "</small></span></a></li>").join("");
   const st = { k: "all", q: "", nat: "", sort: "az" };
   [...new Set(P.map((p) => p.nat))].sort().forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("#pn").appendChild(o); });

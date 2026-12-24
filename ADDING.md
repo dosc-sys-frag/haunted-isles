@@ -23,7 +23,7 @@ The live site is https://thehauntedisles.co.uk. Where the project stands, and wh
 | Places page | One more card | Built |
 | Calendar | Added if the draft has `calendar` entries | Built |
 | Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
-| Themed rows on the Places page | | By hand, `ROWS` in `js/places.js` |
+| Themed rows on the Places page | | By hand, `js/rows.js`, which the road trip planner uses too |
 | Picture and credit | `--photo`, with `credit` in the draft if it is known | Built |
 | A shorter haunting at the same spot | `add.py` warns, and it should come out | By hand, `content/haunts.json` |
 | Crop circle totals on Patterns and About | Counted from `data/crops.json` | Built |

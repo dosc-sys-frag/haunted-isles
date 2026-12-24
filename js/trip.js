@@ -11,7 +11,7 @@
   const by = Object.fromEntries(G.places.map((p) => [p.id, p])), S = T.s.map((x) => by[x]).filter(Boolean), gone = T.s.length - S.length;
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html">Plan another</a></p></div>'; return; }
 
-  const name = T.n || "A haunted road trip", lead = S.find((p) => p.im), mi = Trips.total(S), last = S[S.length - 1];
+  const name = Trips.title(T, S), lead = S.find((p) => p.im), mi = Trips.total(S), last = S[S.length - 1];
   document.title = name + " | The Haunted Isles";
   const mine = Trips.list().find((t) => Trips.link(t) === Trips.link(T));
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;

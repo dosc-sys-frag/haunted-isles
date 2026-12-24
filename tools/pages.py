@@ -152,13 +152,14 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
 <p class="legal"><a href="privacy.html">Privacy and terms</a></p></div></div></section>'''
 page('about.html','about','About','Ghosts, strange lights and old stones in Britain and Ireland.',about)
-legal=sec('','Privacy and terms','Last changed on 23 December 2026.','''
+legal=sec('','Privacy and terms','Last changed on 24 December 2026.','''
 <div class="sect"><h3>Who runs the site</h3>
 <p>The Haunted Isles is run by James Easley, in Kent, England. It is free to use, has no accounts and carries no advertising.</p></div>
 <div class="sect"><h3>What the site knows about you</h3>
 <p>Very little. There is nothing to sign up for, and the site uses no cookies, no analytics and no tracking.</p>
 <p><b>Where you are.</b> If you press Near me, your phone or browser asks whether to share your location. If you agree, it is used on your own device to put the nearest places first. It is not sent to the site and it is not kept.</p>
 <p><b>What is kept on your device.</b> Your browser remembers whether you turned the sound off, and that you have seen the cover on this visit. It also keeps copies of pages, pictures and sounds so that the site still works when the signal drops. All of this stays on your device, and clearing your browser's site data removes it.</p>
+<p><b>Favourites and road trips.</b> The places you mark, the trips you plan and any notes you write on a trip are kept in your browser and are not sent to the site. If you send somebody a trip, its name, its date, its stops and who is going are all in the link, so anybody who has the link can read them. Your notes are not in it.</p>
 <p><b>What you write.</b> The notes on the page about seeing something are never sent anywhere. They stay in your browser until you copy them or leave the page.</p></div>
 <div class="sect"><h3>Other companies</h3>
 <p>Like every website, this one is delivered by other services, and each of them sees the internet address of your device when it sends you something. They are GitHub, which hosts the site; Google Fonts, for the lettering; jsDelivr, for the map software; and OpenFreeMap, for the map itself.</p>
@@ -176,11 +177,11 @@ page('privacy.html','privacy','Privacy and terms','How The Haunted Isles treats 
 
 def reel(i,h): return f'<div class="sect listhead"><h3>{h}</h3><ol class="reel" id="{i}"></ol></div>'
 places='''<div id="all"><div class="tools"><label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a county or a ghost" autocomplete="off">
-<div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button><button type="button" class="pv" data-k="fav" aria-pressed="false">Favourites</button></div>
+<div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button><button type="button" data-k="fav" aria-pressed="false">Favourites</button></div>
 <div class="r"><label class="vh" for="pn">Country</label><select id="pn"><option value="">Every country</option></select><label class="vh" for="ps">Sort</label><select id="ps"><option value="az">A to Z</option><option value="north">North to south</option></select></div></div>
 <div id="themes">'''+reel('r-seen','The famous ones')+reel('r-dusk','Good at dusk')+reel('r-road','Haunted roads')+reel('r-stay','Stay the night')+reel('r-heard','Heard, not seen')+reel('r-water','Lakes, rivers and coast')+reel('r-sea','Mermaids and seal people')+reel('r-wells','Holy wells')+reel('r-little','Fairies')+reel('r-beasts','Big cats, dragons and black dogs')+reel('r-sky','Lights in the sky')+reel('r-sleep','Sleeping kings and knights')+reel('r-devil','The Devil')+reel('r-witch','Witches')+'''</div><h3 class="allh" id="allh">Every place</h3><p class="count" id="pcount" aria-live="polite"></p><ul class="cards" id="cards"></ul>
 <div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist"></ul></div></div>'''
-page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/trips.js','js/places.js'))
+page('places.html','places','Places','Haunted houses, stone circles and strange places across Britain and Ireland, and what people have seen there.',sec('','Places','',places),('js/rows.js','js/trips.js','js/places.js'))
 def trails():
     e=lambda x:html.escape(str(x),quote=True).replace('&#x27;',"'"); by={x['id']:x for x in json.load(open('data/guide.json'))['places']}; J=['<button type="button" data-t="" aria-pressed="true">All</button>']; O=[]
     for t in json.load(open('data/trails.json')):
@@ -190,23 +191,24 @@ def trails():
         J.append(f'<button type="button" data-t="{t["id"]}" aria-pressed="false">'+e(re.sub('^Kent: the haunted ','Kent ',t['n']) if t['n'].startswith('Kent') else t['n'].split(':')[0])+'</button>')
         O.append(f'<article class="trail" id="{t["id"]}"><div class="top">'+(f'<img loading="lazy" src="img/{im["f"]}.webp" alt="{e(by[t["lead"]]["n"])}">' if im else '')+f'<div><h3>{e(t["n"])}</h3></div></div><div class="in"><ul class="facts"><li>{e(t["how"])}</li><li>{len(st)} stops</li><li>{mi} mile{"s" if mi>1 else ""} in a straight line</li><li>Best time: {e(t["when"])}</li></ul><p>{e(t["intro"])}</p><ol class="tstops">'
           +''.join(f'<li><a href="index.html#p-{x["id"]}">'+(f'<img loading="lazy" src="img/{x["im"]["f"]}_t.jpg" alt="">' if x.get('im') else f'<span class="ph"><i class="glyph {x["k"]}"></i></span>')+f'<span><b>{e(x["n"])}</b><small>{e(x["tag"])}</small><small>{e(x["visit"])}</small></span></a></li>' for x in st)
-          +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a><a class="btn pv" href="plan.html#from={t["id"]}">Make it your own</a></div>'
+          +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a><a class="btn" href="plan.html#from={t["id"]}">Make it your own</a></div>'
           +(f'<p class="cred" style="margin:12px 0 0">Top photo: <a href="{e(c["u"])}" rel="noopener">{e("Unknown author" if c["a"]=="Unknown" else c["a"])}</a>, {e(c["l"])}</p>' if c else '')+'</div></article>')
     return '<div id="ttop"></div><div class="gbar" id="tbar"><div class="fchips" id="tjump" role="group" aria-label="Trail">'+''.join(J)+'</div></div><div id="trails">'+''.join(O)+'</div>'
 page('trails.html','trails','Trails','Ghost-hunting days out in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails','Edinburgh can be done on foot in an afternoon, provided you save the graveyard until it is dark. Dartmoor and Cornwall take a weekend. In Kent you can meet the girl on Blue Bell Hill and still be in Pluckley, with its twelve ghosts, in time for a drink.',trails()),('js/trails.js',))
-plan='''<div id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="minelist"></ul></div>
-<h3 id="mk">Plan a trip</h3>
-<div class="pl-form"><label for="pn">What it's called</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">The date</label><input id="pd" type="date"><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div>
-<h3>The stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
-<p class="pl-quiet"><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear" hidden>Start again</button></p>
-<h3>Add a stop</h3>
-<div class="fchips" id="src" role="group" aria-label="Where to choose from"><button type="button" data-s="fav" aria-pressed="false">Favourites</button><button type="button" data-s="near" aria-pressed="false">Near the last stop</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="trail" aria-pressed="false">Start from a trail</button></div>
-<label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="Search a name, a town or a county" autocomplete="off" hidden>
-<p class="count" id="addnote" hidden></p><ul class="pl-add" id="add"></ul>
-<div class="pl-bar"><span id="barsum"></span><button type="button" class="btn go" id="see" disabled>See the trip</button></div>
+plan='''<p class="pl-quiet" id="tomine" hidden><button type="button">Your trips</button></p>
+<section id="pick"><div class="fchips" id="src" role="group" aria-label="Ways to choose"><button type="button" data-s="themes" aria-pressed="true">Interests</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="near" aria-pressed="false" hidden>Nearby</button><button type="button" data-s="trail" aria-pressed="false">Trails</button><button type="button" data-s="fav" aria-pressed="false">Favourites</button></div>
+<label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="A town, a county or a ghost" autocomplete="off" hidden>
+<div class="pl-in" id="inside" hidden><button type="button" id="back">&larr; All interests</button><h3 id="inname"></h3></div>
+<p class="count" id="addnote" aria-live="polite" hidden></p><ul class="pl-themes" id="themes"></ul><ul class="pl-add" id="add"></ul></section>
+<section id="yours" hidden><h3>Your stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
+<p class="pl-quiet"><button type="button" id="another">Add another place</button><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear">Start again</button></p>
+<h3>Name and date, if you like</h3>
+<div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">Add a date and the trip will show when the sun sets, what the moon is doing, and any ghost said to come back that night.</p><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></section>
+<section id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="minelist"></ul></section>
+<div class="pl-bar" id="bar" hidden><button type="button" id="barsum"></button><button type="button" class="btn go" id="see">See the trip</button></div>
 <p class="cred pl-cred">At the top, the Drummer of Tedworth, from <a href="https://commons.wikimedia.org/wiki/File:Devil_and_Drum_from_Saducismus_Triumphatus.png" rel="noopener">Joseph Glanvill</a>'s Saducismus Triumphatus, 1681. Behind the page, a werewolf from a German woodcut of 1722. Both public domain.</p>'''
 TRIPCSS='<link href="css/trip.css" rel="stylesheet">\n'
-page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Choose the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/trips.js','js/plan.js'),'<meta name="robots" content="noindex">\n'+TRIPCSS)
+page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Pick the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/rows.js','js/trips.js','js/plan.js'),TRIPCSS)
 page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in Britain and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)
 CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
 import json as J,unicodedata,html

@@ -93,6 +93,3 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
 img.bad{visibility:hidden}
 
 .legal{margin:34px 0 0;text-align:center;font-size:.82rem;opacity:.6}.legal a{color:var(--ash)}
-
-/* things being tried out before everybody sees them (js/nav.js) */
-.pv{display:none!important}.pv-on .pv{display:inline-flex!important}
