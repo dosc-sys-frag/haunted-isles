@@ -67,6 +67,12 @@
    "url": "https://www.rostronandedwards.com/shop/Antique_Print/All_Prints/oxney-court-the-seat-of-richard-roffey-esq"
   },
   {
+   "what": "The photograph of Oxney Court in ruins",
+   "who": "Conservation News, 2019",
+   "lic": "Photographer not known",
+   "url": "https://www.conservationnews.co.uk/oxney-court/"
+  },
+  {
    "what": "The wind and the owl",
    "who": "James Easley, from a Far Shore mix in Strange Advantages",
    "lic": "The bus, its bell and the car were made for this story",
@@ -343,6 +349,14 @@
      "h": 916,
      "alt": "A drawing of a long white house with battlements and a tall round turret, two people walking up to the door, and goats on the grass in front",
      "cap": "Oxney Court in 1838, while there were still people living in it."
+    },
+    {
+     "t": "img",
+     "f": "s_oxney_ruin",
+     "w": 854,
+     "h": 650,
+     "alt": "A black and white photograph of the same house as a shell, with its tall tower standing, no roof, empty windows and a bare tree behind",
+     "cap": "The same house after the fire."
     }
    ]
   },
