@@ -285,3 +285,4 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .gmenu button:disabled{opacity:.35;cursor:default}
 .ab-hero p.by{font-size:1rem;line-height:1.5}
 .ab-hero p.by a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.toscary{margin:0}.toscary a{display:inline-flex;align-items:center;min-height:44px}
