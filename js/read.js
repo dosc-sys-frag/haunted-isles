@@ -20,8 +20,9 @@
   if ($("#wdec")) (function () { const mx = Math.max(...G.wdec.map((d) => d[1]));
     G.wdec.forEach((d) => { if (d[0] < 1560 || d[0] > 1720) return; $("#wdec").appendChild(el("div", "bar", "<span>" + d[0] + 's</span><span class="tr"><i style="width:' + (100 * d[1] / mx).toFixed(1) + '%;background:var(--heather)"></i></span><span class="v">' + d[1] + "</span>")); }); })();
 
+  const A = $("#credits") ? await Get("data/ancient.json").catch(() => []) : [];
   if ($("#credits")) (function () { const ul = $("#credits"), add = (label, c) => { if (c) ul.appendChild(el("li", null, esc(label) + ": " + credit(c))); };
-    add("Wistman's Wood", G.hero && G.hero.c); S.forEach((s) => { if (s.im) add(s.n, s.im.c); if (s.ex) add(s.ex.cap, s.ex.c); }); G.gal.forEach((g) => add(g.t, g.c));
+    add("Wistman's Wood", G.hero && G.hero.c); S.forEach((s) => { if (s.im) add(s.n, s.im.c); if (s.ex) add(s.ex.cap, s.ex.c); }); G.gal.forEach((g) => add(g.t, g.c)); [...G.haunts.map((h) => [h[2], h[9]]), ...A.map((a) => [a[2], a[9]])].forEach(([n, m]) => { if (m) { add(n, m.c); (m.x || []).forEach((x) => add(n + ", " + x.cap.charAt(0).toLowerCase() + x.cap.slice(1), x.c)); } });
     const L = [...ul.children].sort((a, b) => a.textContent.localeCompare(b.textContent)); L.forEach((x) => ul.appendChild(x)); if ($("#crn")) $("#crn").textContent = L.length;
     if ($("#crq")) $("#crq").addEventListener("input", (e) => { const q = e.target.value.trim().toLowerCase(); L.forEach((x) => { x.hidden = !x.textContent.toLowerCase().includes(q); }); }); })();
 })();

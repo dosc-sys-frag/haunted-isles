@@ -31,7 +31,7 @@ def build():
     hs_et = {h['id']: old.pop(h['id']) for h in J('content/haunts.json') if h['id'] in old}
     assert not old, f'etchings for places that are not on the map: {list(old)}'
     # photographs of the ancient sites and the short hauntings, which have no file of their own: content/photos.json
-    ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c')} for x in J('content/photos.json')}; more = lambda i, e: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i]] if i in e else []
+    ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; more = lambda i, e: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i]] if i in e else []
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:3]]
     towns = J('data/towns.json')

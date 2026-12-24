@@ -251,7 +251,7 @@
   function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   /* an old engraving or photograph of it, where there is one */
   const newPic = (a) => a.im ? Entry.photo(a) : "", oldPic = (a) => a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" style="height:auto" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
-  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", newPic(h) + (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
+  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", newPic(h) + (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + Entry.rest(h) + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
   let CF = [], CC = [];
   function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
   const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -267,7 +267,7 @@
 
   function openAncient(i) {
     const a = A[i], old = oldPic(a);
-    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
+    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + Entry.rest(a) + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
   }
   function openLey(id, fromHash) {
     const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;

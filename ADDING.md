@@ -196,3 +196,7 @@ The ghost face and candles on a place page are information, not links.
 - When he asks a question, answer it and think it through before building anything.
 - A change of voice is tried on one or two pieces in the chat before it goes near the rest.
 - When he changes a rule, change it here in the same turn, and take out the one it replaces.
+
+## Photographs of the ancient sites and short hauntings
+
+`content/photos.json`, one line each: `place` (the site's id), `f` (the file's name, `an_<id>`, kept three ways like any other), `w`, `h`, `c` (who, licence, link) and, where there is more than one, `x`: a list of further ones with a `cap`. Fifteen have none yet: Badshot Lea, Ballinran, Battlegore, Breeny More, Carntierna, Carricknagat, Carrigaphooca, Castletimon, Dún Ailinne, Forteviot, Moytirra East, Slievenaglasha, Sperris Quoit, St Cuan's Well and Portlick Castle.

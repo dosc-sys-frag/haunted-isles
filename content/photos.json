@@ -1,1 +1,1694 @@
-[]
+[
+ {
+  "place": "adamsgrave",
+  "f": "an_adamsgrave",
+  "w": 500,
+  "h": 351,
+  "c": {
+   "a": "Maurice Pullin",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Cattle_on_the_side_of_Woodborough_Hill_-_geograph.org.uk_-_1411953.jpg"
+  }
+ },
+ {
+  "place": "arthursstonedorstone",
+  "f": "an_arthursstonedorstone",
+  "w": 960,
+  "h": 730,
+  "c": {
+   "a": "UKgeofan",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Arthur%27s_Stone.JPG"
+  }
+ },
+ {
+  "place": "ballylumforddolmen",
+  "f": "an_ballylumforddolmen",
+  "w": 500,
+  "h": 427,
+  "c": {
+   "a": "Don McCluney",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:BallylumfordDolmen%28DonMcCluney%29Jul2007.jpg"
+  }
+ },
+ {
+  "place": "beltanystonecircle",
+  "f": "an_beltanystonecircle",
+  "w": 960,
+  "h": 539,
+  "c": {
+   "a": "Mark McGaughey",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Beltony_stone_circle_at_sunset.jpg"
+  }
+ },
+ {
+  "place": "boscawenun",
+  "f": "an_boscawenun",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Pasicles",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Boscawen-Un_stone_circle_2011.jpg"
+  }
+ },
+ {
+  "place": "brochofclickimin",
+  "f": "an_brochofclickimin",
+  "w": 500,
+  "h": 318,
+  "c": {
+   "a": "Otter",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Clickimin_Broch_20080820_04.jpg"
+  }
+ },
+ {
+  "place": "brochofcullingsburgh",
+  "f": "an_brochofcullingsburgh",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Rob Farrow",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Traces_of_an_ancient_broch%2C_Cullingsburgh_-_geograph.org.uk_-_2707627.jpg"
+  }
+ },
+ {
+  "place": "carregsamson",
+  "f": "an_carregsamson",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Verbcatcher",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Carreg_Samson.jpg"
+  }
+ },
+ {
+  "place": "carwynnenquoit",
+  "f": "an_carwynnenquoit",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Rod Allday",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Carwynnen_Quoit_-_geograph.org.uk_-_4187153.jpg"
+  }
+ },
+ {
+  "place": "clachantrushal",
+  "f": "an_clachantrushal",
+  "w": 330,
+  "h": 480,
+  "c": {
+   "a": "F Leask",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Clach_an_Truiseal_-_geograph.org.uk_-_602150.jpg"
+  }
+ },
+ {
+  "place": "cohawtomb",
+  "f": "an_cohawtomb",
+  "w": 960,
+  "h": 638,
+  "c": {
+   "a": "Qbit warrior",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:View_towards_road_entrance.JPG"
+  }
+ },
+ {
+  "place": "corracloonacourttomb",
+  "f": "an_corracloonacourttomb",
+  "w": 500,
+  "h": 374,
+  "c": {
+   "a": "Kenneth Allen",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Prince_Connell%27s_Grave_-_geograph.org.uk_-_1119120.jpg"
+  }
+ },
+ {
+  "place": "creechhill",
+  "f": "an_creechhill",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Jonathan Billinger",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Creech_Hill_%28geograph_1793954%29.jpg"
+  }
+ },
+ {
+  "place": "crosskirkbroch",
+  "f": "an_crosskirkbroch",
+  "w": 500,
+  "h": 371,
+  "c": {
+   "a": "Otter",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Crosskirk_Broch_Memorial_Cairn_20090614.jpg"
+  }
+ },
+ {
+  "place": "denburyhill",
+  "f": "an_denburyhill",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Derek Harper",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Towards_Denbury_Down_from_Blackwell_Cross_-_geograph.org.uk_-_944739.jpg"
+  }
+ },
+ {
+  "place": "devilsquoits",
+  "f": "an_devilsquoits",
+  "w": 960,
+  "h": 540,
+  "c": {
+   "a": "Bwwjohnson",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Devils_quoits_aerial.jpg"
+  }
+ },
+ {
+  "place": "dolltor",
+  "f": "an_dolltor",
+  "w": 960,
+  "h": 639,
+  "c": {
+   "a": "Elfmeterschiessen",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Doll_tor_stone_circle.jpg"
+  }
+ },
+ {
+  "place": "dolmenofthefourmaols",
+  "f": "an_dolmenofthefourmaols",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Mike-kinsella",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:County_Mayo_-_Dolmen_of_the_Four_Maols_-_20150308141035.jpg"
+  }
+ },
+ {
+  "place": "drombegstonecircle",
+  "f": "an_drombegstonecircle",
+  "w": 960,
+  "h": 540,
+  "c": {
+   "a": "David Kernan",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Drombeg_Stone_Circle%2C_Cork.jpg"
+  }
+ },
+ {
+  "place": "duntryleague",
+  "f": "an_duntryleague",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "Neil Theasby",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Megalithic_Tomb%2C_Duntryleague_%28geograph_2544297%29.jpg"
+  }
+ },
+ {
+  "place": "edinshallbroch",
+  "f": "an_edinshallbroch",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Richard Strathie",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Edin%27s_Hall_Broch_-_geograph.org.uk_-_4446973.jpg"
+  }
+ },
+ {
+  "place": "fairytoot",
+  "f": "an_fairytoot",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Chris Andrews",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Fairy_Toot_Field_-_geograph.org.uk_-_2655676.jpg"
+  }
+ },
+ {
+  "place": "finnmccoolsfingers",
+  "f": "an_finnmccoolsfingers",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Agsmaoineamh1",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Finn_McCool_Fingers.jpg"
+  }
+ },
+ {
+  "place": "fivewells",
+  "f": "an_fivewells",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Chris Wimbush",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Fivewells_Chambered_Cairn_-_geograph.org.uk_-_1213011.jpg"
+  }
+ },
+ {
+  "place": "gaulstownportaltomb",
+  "f": "an_gaulstownportaltomb",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "TheCraftyCailleach",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Gaulstown_Portal_Tomb_showing_portal_stones%2C_door_stone_and_capstone.jpg"
+  }
+ },
+ {
+  "place": "giantsgraveblackcomb",
+  "f": "an_giantsgraveblackcomb",
+  "w": 500,
+  "h": 541,
+  "c": {
+   "a": "Humphrey Bolton",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Standing_stones_-_geograph.org.uk_-_42227.jpg"
+  }
+ },
+ {
+  "place": "glencullenstandingst",
+  "f": "an_glencullenstandingst",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "Sheila1988",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Glencullen_Standing_Stone_NW_face.jpg"
+  }
+ },
+ {
+  "place": "gowarddolmen",
+  "f": "an_gowarddolmen",
+  "w": 768,
+  "h": 960,
+  "c": {
+   "a": "Tony Bowden",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Goward_Dolmen.jpg"
+  }
+ },
+ {
+  "place": "grannykempockstone",
+  "f": "an_grannykempockstone",
+  "w": 710,
+  "h": 960,
+  "c": {
+   "a": "User:Dave souza",
+   "l": "CC BY-SA 2.5",
+   "u": "https://commons.wikimedia.org/wiki/File:Gourock_Kempock_stone2.jpg"
+  }
+ },
+ {
+  "place": "greywethers",
+  "f": "an_greywethers",
+  "w": 960,
+  "h": 639,
+  "c": {
+   "a": "Myself - Herby talk thyme",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Grey_Wethers_5%281%29.JPG"
+  }
+ },
+ {
+  "place": "halliggyefogou",
+  "f": "an_halliggyefogou",
+  "w": 500,
+  "h": 333,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Main_chamber_of_Halliggye_fogou_Trelowarren_Cornwall.jpg"
+  }
+ },
+ {
+  "place": "hawkstone",
+  "f": "an_hawkstone",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Simon Burchell",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Spelsbury_-_Hawk_Stone_standing_stone_700m_south_of_Claridges_Barn_-_20240921102441.jpg"
+  }
+ },
+ {
+  "place": "hellstone",
+  "f": "an_hellstone",
+  "w": 500,
+  "h": 335,
+  "c": {
+   "a": "Chris Downer",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Portesham%2C_Hell_Stone_-_geograph.org.uk_-_521836.jpg"
+  }
+ },
+ {
+  "place": "hettypeglerstump",
+  "f": "an_hettypeglerstump",
+  "w": 500,
+  "h": 667,
+  "c": {
+   "a": "Martinevans123",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Uley_Long_Barrow.jpg"
+  }
+ },
+ {
+  "place": "julliberriesgrave",
+  "f": "an_julliberriesgrave",
+  "w": 960,
+  "h": 575,
+  "c": {
+   "a": "Ethan Doyle White",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Julliberrie%27s_Grave_in_September_2012.jpg"
+  }
+ },
+ {
+  "place": "labbacalleewedgetomb",
+  "f": "an_labbacalleewedgetomb",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "VisionsofthePast",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:11._Labbacallee_Wedge_Tomb%2C_Co._Cork.jpg"
+  }
+ },
+ {
+  "place": "leechwell",
+  "f": "an_leechwell",
+  "w": 960,
+  "h": 661,
+  "c": {
+   "a": "Smalljim",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Leechwell%2C_Totnes.jpg"
+  }
+ },
+ {
+  "place": "lesquitequoit",
+  "f": "an_lesquitequoit",
+  "w": 500,
+  "h": 340,
+  "c": {
+   "a": "Michael Murray",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Lesquite_Quoit_-_geograph.org.uk_-_960058.jpg"
+  }
+ },
+ {
+  "place": "listoghil",
+  "f": "an_listoghil",
+  "w": 960,
+  "h": 638,
+  "c": {
+   "a": "Logopin",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Listoghil_Carrowmore.JPG"
+  }
+ },
+ {
+  "place": "lochmabenstone",
+  "f": "an_lochmabenstone",
+  "w": 640,
+  "h": 960,
+  "c": {
+   "a": "Unknown",
+   "l": "CC BY 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Gretna_0003.jpg"
+  }
+ },
+ {
+  "place": "longstoneofminchinha",
+  "f": "an_longstoneofminchinha",
+  "w": 500,
+  "h": 639,
+  "c": {
+   "a": "Rick Crowley",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Long_Stone_-_geograph.org.uk_-_1735932.jpg"
+  }
+ },
+ {
+  "place": "lugburylongbarrow",
+  "f": "an_lugburylongbarrow",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Ethan Doyle White",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_chamber_of_Lugbury_Long_Barrow_from_the_south.jpg"
+  }
+ },
+ {
+  "place": "maenllia",
+  "f": "an_maenllia",
+  "w": 960,
+  "h": 664,
+  "c": {
+   "a": "Immanuel Giel",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Menhir_Brecon_Beacon_02.JPG"
+  }
+ },
+ {
+  "place": "magheraghanrushcourt",
+  "f": "an_magheraghanrushcourt",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Oliver Dixon",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Deer_Park_Court_Tomb_-_geograph.org.uk_-_985472.jpg"
+  }
+ },
+ {
+  "place": "mayburghhenge",
+  "f": "an_mayburghhenge",
+  "w": 500,
+  "h": 334,
+  "c": {
+   "a": "Craig Allan",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Mayburgh_Henge_-_geograph.org.uk_-_740022.jpg"
+  }
+ },
+ {
+  "place": "monkswellwavertree",
+  "f": "an_monkswellwavertree",
+  "w": 330,
+  "h": 440,
+  "c": {
+   "a": "Sue Adair",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Monks_Well%2C_Wavertree_-_geograph.org.uk_-_64742.jpg"
+  }
+ },
+ {
+  "place": "moylishawedgetomb",
+  "f": "an_moylishawedgetomb",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Andreas F. Borchert",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Moylisha_Wedge_Tomb_2016_09_13.jpg"
+  }
+ },
+ {
+  "place": "menscryfa",
+  "f": "an_menscryfa",
+  "w": 330,
+  "h": 495,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Men_Scryfa_-_geograph.org.uk_-_1071474.jpg"
+  }
+ },
+ {
+  "place": "ninestonesclose",
+  "f": "an_ninestonesclose",
+  "w": 960,
+  "h": 540,
+  "c": {
+   "a": "Douglal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Nine_Stones_Close_stone_circle_on_Harthill_Moor.jpg"
+  }
+ },
+ {
+  "place": "ourladyswell",
+  "f": "an_ourladyswell",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "D Eaketts",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Our_Lady%27s_Well%2C_Hempsted.jpg"
+  }
+ },
+ {
+  "place": "ousdalebroch",
+  "f": "an_ousdalebroch",
+  "w": 857,
+  "h": 960,
+  "c": {
+   "a": "Caithness Broch Project",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:OusdaleBroch-aerial.jpg"
+  }
+ },
+ {
+  "place": "parclebreoschambered",
+  "f": "an_parclebreoschambered",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Daicaregos",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Parc_le_Breos%2C_Gwyr_o%27r_dwyrain.JPG"
+  }
+ },
+ {
+  "place": "porlockstonecircle",
+  "f": "an_porlockstonecircle",
+  "w": 960,
+  "h": 575,
+  "c": {
+   "a": "Ethan Doyle White",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Porlock_Stone_Circle_II.jpg"
+  }
+ },
+ {
+  "place": "poulnabronedolmen",
+  "f": "an_poulnabronedolmen",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "User Kglavin on en.wikipedia",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Paulnabrone.jpg"
+  }
+ },
+ {
+  "place": "rempstonestonecircle",
+  "f": "an_rempstonestonecircle",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Part_of_the_Rempstone_stone_circle_in_birch_woodland%2C_Purbeck_-_geograph.org.uk_-_25149.jpg"
+  }
+ },
+ {
+  "place": "rudstonmonolith",
+  "f": "an_rudstonmonolith",
+  "w": 705,
+  "h": 960,
+  "c": {
+   "a": "Angela Findlay",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Rudston_Monolith.JPG"
+  }
+ },
+ {
+  "place": "scorhill",
+  "f": "an_scorhill",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Paul Bedson",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Scorhill.jpg"
+  }
+ },
+ {
+  "place": "stgwenfaenswell",
+  "f": "an_stgwenfaenswell",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Eirian Evans",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Gwenfaens_Well_%28geograph_4585281%29.jpg"
+  }
+ },
+ {
+  "place": "stlythanschamberedto",
+  "f": "an_stlythanschamberedto",
+  "w": 960,
+  "h": 638,
+  "c": {
+   "a": "Nilfanion",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:St_Lythans_burial_chamber_%284794%29_%28cropped%29.jpg"
+  }
+ },
+ {
+  "place": "stblaiseswell",
+  "f": "an_stblaiseswell",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "w:User:KerryFHood",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2014feb15_4578_st_blaises_well_palace-park.jpg"
+  }
+ },
+ {
+  "place": "stpatrickswellclonme",
+  "f": "an_stpatrickswellclonme",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Hywel Williams",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Patrickswell%2C_Clonmel_-_geograph.org.uk_-_3098665.jpg"
+  }
+ },
+ {
+  "place": "strichenstonecircle",
+  "f": "an_strichenstonecircle",
+  "w": 250,
+  "h": 187,
+  "c": {
+   "a": "Chris Lodge",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Strichen_Stone_Circle.jpg"
+  }
+ },
+ {
+  "place": "swinside",
+  "f": "an_swinside",
+  "w": 960,
+  "h": 540,
+  "c": {
+   "a": "AdamMIbbotson",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Swinside_Stone_Circle%2C_Adam_Morgan_Ibbotson.jpg"
+  }
+ },
+ {
+  "place": "calfhouse",
+  "f": "an_calfhouse",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Cilian Mac Liam",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:County_Cavan_-_The_Calf_House_-_20170621152040.jpg"
+  }
+ },
+ {
+  "place": "longstonemottistone",
+  "f": "an_longstonemottistone",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "Mypix",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Longstone%2C_Mottistone%2C_IW%2C_UK.jpg"
+  }
+ },
+ {
+  "place": "ninestones",
+  "f": "an_ninestones",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Winterbourne_Abbas_Nine_Stones_-_geograph.org.uk_-_25044.jpg"
+  }
+ },
+ {
+  "place": "pipersstones",
+  "f": "an_pipersstones",
+  "w": 960,
+  "h": 608,
+  "c": {
+   "a": "Rob Hurson",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Piper%27s_Stones_at_Athgreany%2C_Co._Wicklow.jpg"
+  }
+ },
+ {
+  "place": "pipersbodminmoor",
+  "f": "an_pipersbodminmoor",
+  "w": 330,
+  "h": 495,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Pipers_-_standing_stones_near_the_Hurlers_-_geograph.org.uk_-_525811.jpg"
+  }
+ },
+ {
+  "place": "pipersstburyan",
+  "f": "an_pipersstburyan",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:%22The_Pipers%22_standing_stones_near_Boleigh_Farm_-_geograph.org.uk_-_41054.jpg"
+  }
+ },
+ {
+  "place": "poindandhisman",
+  "f": "an_poindandhisman",
+  "w": 960,
+  "h": 721,
+  "c": {
+   "a": "Andrew Curtis",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Poind_And_His_Man_-_geograph.org.uk_-_1941567.jpg"
+  }
+ },
+ {
+  "place": "twelveapostlesdumfri",
+  "f": "an_twelveapostlesdumfri",
+  "w": 960,
+  "h": 641,
+  "c": {
+   "a": "August Schwerdfeger",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Twelve_Apostles_Stone_Circle_2017-05-16_-_2.jpg"
+  }
+ },
+ {
+  "place": "twelveapostlesilkley",
+  "f": "an_twelveapostlesilkley",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Adam Guy",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_of_Ilkley_Moor_Stone_Circle_-_geograph.org.uk_-_12971.jpg"
+  }
+ },
+ {
+  "place": "whitelady",
+  "f": "an_whitelady",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "JackStonePGD",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:WhiteLadyDunmoreCloseup.jpg"
+  }
+ },
+ {
+  "place": "tomboftheeagles",
+  "f": "an_tomboftheeagles",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Unukorno",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Isbister_Cairn_Tomb_of_the_Eagles_04.jpg"
+  }
+ },
+ {
+  "place": "torhousestonecircle",
+  "f": "an_torhousestonecircle",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Billy McCrorie",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Stone_Circle_-_geograph.org.uk_-_2979829.jpg"
+  }
+ },
+ {
+  "place": "torwoodbroch",
+  "f": "an_torwoodbroch",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Lairich Rig",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Tappoch_Broch_-_southern_side_-_geograph.org.uk_-_1024967.jpg"
+  }
+ },
+ {
+  "place": "trencromhill",
+  "f": "an_trencromhill",
+  "w": 500,
+  "h": 334,
+  "c": {
+   "a": "Tony Atkin",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Trencrom_Hill_-_geograph.org.uk_-_540483.jpg"
+  }
+ },
+ {
+  "place": "unstanchamberedcairn",
+  "f": "an_unstanchamberedcairn",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "Bruce McAdam",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Unstan_chambered_cairn_entrance_by_Bruce_McAdam.jpg"
+  }
+ },
+ {
+  "place": "uraghstonecircle",
+  "f": "an_uraghstonecircle",
+  "w": 500,
+  "h": 682,
+  "c": {
+   "a": "mozzercork",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Uragh_Stone_Circle.jpg"
+  }
+ },
+ {
+  "place": "wauludsbank",
+  "f": "an_wauludsbank",
+  "w": 960,
+  "h": 643,
+  "c": {
+   "a": "GazMan7",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Leagrave1889.jpg",
+   "p": "Picture"
+  }
+ },
+ {
+  "place": "waunmawn",
+  "f": "an_waunmawn",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Hansjoerg Lipp",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Standing_stone_and_lying_stone_near_Cnwc_yr_Hydd_-_geograph.org.uk_-_4213876.jpg"
+  }
+ },
+ {
+  "place": "withypoolstonecircle",
+  "f": "an_withypoolstonecircle",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Richard Mascall",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Stone_Circle_on_Withypool_Hill_-_geograph.org.uk_-_53966.jpg"
+  }
+ },
+ {
+  "place": "woodhenge",
+  "f": "an_woodhenge",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Dickbauch",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Woodhenge_4_DB.jpg"
+  }
+ },
+ {
+  "place": "wormyhillockhenge",
+  "f": "an_wormyhillockhenge",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "jake williams",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Wormyhillockhenge-mound.jpg"
+  }
+ },
+ {
+  "place": "zennorquoit",
+  "f": "an_zennorquoit",
+  "w": 500,
+  "h": 333,
+  "c": {
+   "a": "Cyrus Redding",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Zennorquoitredding.jpg",
+   "p": "Picture"
+  }
+ },
+ {
+  "place": "skarabrae",
+  "f": "an_skarabrae",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Bewahrerderwerte",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2018_07_12_Schottland_%2894%29.jpg"
+  }
+ },
+ {
+  "place": "knowth",
+  "f": "an_knowth",
+  "w": 768,
+  "h": 960,
+  "c": {
+   "a": "Markiemcg1",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:County_Meath_-_Knowth_-_20210930145613.jpg"
+  }
+ },
+ {
+  "place": "carrowmore",
+  "f": "an_carrowmore",
+  "w": 960,
+  "h": 544,
+  "c": {
+   "a": "Andreas F. Borchert",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Carrowmore_Megalithic_Cemetery_P7_2015_09_08.jpg"
+  }
+ },
+ {
+  "place": "carrowkeel",
+  "f": "an_carrowkeel",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Jon Sullivan",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:CarrowkeelIreland.jpg"
+  }
+ },
+ {
+  "place": "giantsring",
+  "f": "an_giantsring",
+  "w": 960,
+  "h": 643,
+  "c": {
+   "a": "robertpaulyoung",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Northern_Ireland_Belfast_Giants_Ring_001.jpg"
+  }
+ },
+ {
+  "place": "navanfort",
+  "f": "an_navanfort",
+  "w": 500,
+  "h": 330,
+  "c": {
+   "a": "Patrick Brown",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Navan_Fort%2C_County_Armagh_-_geograph.org.uk_-_43871.jpg"
+  }
+ },
+ {
+  "place": "griananofaileach",
+  "f": "an_griananofaileach",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Silyba",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Grianan_of_Aileach_Donegal.jpg"
+  }
+ },
+ {
+  "place": "hillofuisneach",
+  "f": "an_hillofuisneach",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "Abi Skipp",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Site_of_Celtic_Festival_of_Bealtaine.jpg"
+  }
+ },
+ {
+  "place": "dunaonghasa",
+  "f": "an_dunaonghasa",
+  "w": 960,
+  "h": 459,
+  "c": {
+   "a": "Ronan Mac Giollapharaic",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dun_Aonghasa_%28cropped%29.JPG"
+  }
+ },
+ {
+  "place": "longmanofwilmington",
+  "f": "an_longmanofwilmington",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "User:Cupcakekid at en.wikipedia",
+   "l": "CC BY 2.5",
+   "u": "https://commons.wikimedia.org/wiki/File:Long_Man_of_Wilmington.jpg"
+  }
+ },
+ {
+  "place": "maidencastle",
+  "f": "an_maidencastle",
+  "w": 960,
+  "h": 600,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Maiden_castle_dorset_ramparts.jpg"
+  }
+ },
+ {
+  "place": "oldsarum",
+  "f": "an_oldsarum",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "MARKEDWARDS",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Old_Sarum_site%2C_on_departure_from_Old_Sarum_airfield.jpg"
+  }
+ },
+ {
+  "place": "cadburycastle",
+  "f": "an_cadburycastle",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Joe D, modified by JimChampion",
+   "l": "CC BY-SA 2.5",
+   "u": "https://commons.wikimedia.org/wiki/File:Somerset_cadbury_castle_modified.jpg"
+  }
+ },
+ {
+  "place": "hurlers",
+  "f": "an_hurlers",
+  "w": 500,
+  "h": 334,
+  "c": {
+   "a": "Murgatroyd49",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hurlers_2017.jpg"
+  }
+ },
+ {
+  "place": "merrivalestonerows",
+  "f": "an_merrivalestonerows",
+  "w": 639,
+  "h": 960,
+  "c": {
+   "a": "Herbythyme",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Merrivale_rows-17.jpg"
+  }
+ },
+ {
+  "place": "belasknap",
+  "f": "an_belasknap",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "QuagSwag",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Belas-knap.jpg"
+  }
+ },
+ {
+  "place": "stoneylittletonlongb",
+  "f": "an_stoneylittletonlongb",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Mike Peel",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Stoney_Littleton_Long_Barrow_2015_11.jpg"
+  }
+ },
+ {
+  "place": "suttonhoo",
+  "f": "an_suttonhoo",
+  "w": 960,
+  "h": 359,
+  "c": {
+   "a": "Alex Healing",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_burial_site.jpg"
+  },
+  "x": [
+   {
+    "f": "an_suttonhoo_ship",
+    "w": 500,
+    "h": 340,
+    "c": {
+     "a": "Harold John Phillips",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:SHIP_MED.jpg"
+    },
+    "cap": "Digging out the ship in 1939"
+   },
+   {
+    "f": "an_suttonhoo_helmet",
+    "w": 722,
+    "h": 960,
+    "c": {
+     "a": "Gernot Keller",
+     "l": "CC BY-SA 2.5",
+     "u": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_helmet_reconstructed.jpg"
+    },
+    "cap": "The helmet from the ship, as it would have looked when it was new"
+   }
+  ]
+ },
+ {
+  "place": "seahenge",
+  "f": "an_seahenge",
+  "w": 960,
+  "h": 552,
+  "c": {
+   "a": "-JvL-",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Seahenge.jpg"
+  }
+ },
+ {
+  "place": "thornboroughhenges",
+  "f": "an_thornboroughhenges",
+  "w": 500,
+  "h": 404,
+  "c": {
+   "a": "Tony Newbould",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Thornborough_Henge.jpg"
+  }
+ },
+ {
+  "place": "dunadd",
+  "f": "an_dunadd",
+  "w": 500,
+  "h": 298,
+  "c": {
+   "a": "Otter",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dunadd_Fort_20080427.jpg"
+  }
+ },
+ {
+  "place": "clavacairns",
+  "f": "an_clavacairns",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Daveahern",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Ring_Cairn.jpg"
+  }
+ },
+ {
+  "place": "machriemoor",
+  "f": "an_machriemoor",
+  "w": 500,
+  "h": 334,
+  "c": {
+   "a": "Bob Jones",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Standing_stones_on_Machrie_Moor_-_geograph.org.uk_-_799916.jpg"
+  }
+ },
+ {
+  "place": "cairnpapplehill",
+  "f": "an_cairnpapplehill",
+  "w": 500,
+  "h": 335,
+  "c": {
+   "a": "User:JeremyA",
+   "l": "CC BY-SA 2.5",
+   "u": "https://commons.wikimedia.org/wiki/File:CairnpappleHill.jpg"
+  }
+ },
+ {
+  "place": "greycairnsofcamster",
+  "f": "an_greycairnsofcamster",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "David Shand",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:A_Neolithic_burial_long_cairn_at_Camster.jpg"
+  }
+ },
+ {
+  "place": "easteraquhorthies",
+  "f": "an_easteraquhorthies",
+  "w": 500,
+  "h": 331,
+  "c": {
+   "a": "Frederick Coles (1854-1929)",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Easter_Aquhorthies_stone_circle%2C_Fred._Coles_1900.png",
+   "p": "Picture"
+  }
+ },
+ {
+  "place": "loanheadofdaviot",
+  "f": "an_loanheadofdaviot",
+  "w": 960,
+  "h": 638,
+  "c": {
+   "a": "Bill Harrison",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Loanhead_of_Daviot_stone_circle_%28geograph_5485201%29.jpg"
+  }
+ },
+ {
+  "place": "barclodiadygawres",
+  "f": "an_barclodiadygawres",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Rhion",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:BarclodiadyGawres.JPG"
+  }
+ },
+ {
+  "place": "tinkinswood",
+  "f": "an_tinkinswood",
+  "w": 960,
+  "h": 638,
+  "c": {
+   "a": "Nilfanion",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Tinkinswood_burial_chamber_%284787%29.jpg"
+  }
+ },
+ {
+  "place": "duddofivestones",
+  "f": "an_duddofivestones",
+  "w": 960,
+  "h": 540,
+  "c": {
+   "a": "Andrew Curtis",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Duddo_Stone_Circle_-_geograph.org.uk_-_1729405.jpg"
+  }
+ },
+ {
+  "place": "durringtonwalls",
+  "f": "an_durringtonwalls",
+  "w": 960,
+  "h": 540,
+  "c": {
+   "a": "Ethan Doyle White",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Southern_Wall_of_Durrington_Walls.jpg"
+  }
+ },
+ {
+  "place": "cloisters",
+  "f": "an_cloisters",
+  "w": 330,
+  "h": 283,
+  "c": {
+   "a": "Jack1956",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Thecloistersletchworth2.jpg"
+  },
+  "x": [
+   {
+    "f": "an_cloisters_n",
+    "w": 960,
+    "h": 720,
+    "c": {
+     "a": "Jack1956",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Cloistersletchworth1b.JPG"
+    },
+    "cap": "Inside the Cloisters"
+   }
+  ]
+ },
+ {
+  "place": "flaskhighgate",
+  "f": "an_flaskhighgate",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Ewan Munro",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Flask%2C_Highgate%2C_N6_%282883805442%29.jpg"
+  }
+ },
+ {
+  "place": "shardendlake",
+  "f": "an_shardendlake",
+  "w": 960,
+  "h": 721,
+  "c": {
+   "a": "Sean C Sweetman",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Shard_End_Lake_Birmingham1.JPG"
+  }
+ },
+ {
+  "place": "ringlestoneinn",
+  "f": "an_ringlestoneinn",
+  "w": 500,
+  "h": 380,
+  "c": {
+   "a": "rob bishop",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:RinglestoneInn.jpg"
+  }
+ },
+ {
+  "place": "royallyceumtheatre",
+  "f": "an_royallyceumtheatre",
+  "w": 720,
+  "h": 960,
+  "c": {
+   "a": "Supergolden",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Royal_Lyceum_Theatre.jpg"
+  }
+ },
+ {
+  "place": "saltounhall",
+  "f": "an_saltounhall",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "kim traynor",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Saltoun_Hall_-_geograph.org.uk_-_2009801.jpg"
+  }
+ },
+ {
+  "place": "newcollegelane",
+  "f": "an_newcollegelane",
+  "w": 330,
+  "h": 219,
+  "c": {
+   "a": "Kaihsu",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Bridge_of_Sighs_Oxford_20040124.jpg"
+  }
+ },
+ {
+  "place": "oldfarmhousesouthamp",
+  "f": "an_oldfarmhousesouthamp",
+  "w": 960,
+  "h": 646,
+  "c": {
+   "a": "Wayland Smith",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Old_Farmhouse_-_geograph.org.uk_-_6441127.jpg"
+  }
+ },
+ {
+  "place": "meldrumhouse",
+  "f": "an_meldrumhouse",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "Sagaciousphil",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Meldrum_House_01.JPG"
+  }
+ },
+ {
+  "place": "punchbowllancashire",
+  "f": "an_punchbowllancashire",
+  "w": 960,
+  "h": 514,
+  "c": {
+   "a": "Ian Greig",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Punch_Bowl_-_geograph.org.uk_-_4477514.jpg"
+  }
+ },
+ {
+  "place": "menacuddle",
+  "f": "an_menacuddle",
+  "w": 330,
+  "h": 480,
+  "c": {
+   "a": "Michael Murray",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Menacuddle_Well_-_geograph.org.uk_-_983964.jpg"
+  }
+ },
+ {
+  "place": "lowerbell",
+  "f": "an_lowerbell",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Chris Whippet",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Lower_Bell_Inn_-_geograph.org.uk_-_1084059.jpg"
+  }
+ },
+ {
+  "place": "lochnellcastle",
+  "f": "an_lochnellcastle",
+  "w": 960,
+  "h": 720,
+  "c": {
+   "a": "IJA",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Lochnell_Castle_2025.jpg"
+  }
+ },
+ {
+  "place": "knockcastle",
+  "f": "an_knockcastle",
+  "w": 960,
+  "h": 640,
+  "c": {
+   "a": "Nealwhitehousepiper",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Knock_Castle%2C_Isle_of_Skye.jpg"
+  }
+ },
+ {
+  "place": "macduffscastle",
+  "f": "an_macduffscastle",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Kevin Rae",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Macduff%27s_Castle_and_the_Wemyss_Caves.jpg"
+  }
+ },
+ {
+  "place": "lennoxtower",
+  "f": "an_lennoxtower",
+  "w": 500,
+  "h": 380,
+  "c": {
+   "a": "not known",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Lennox_Tower.png",
+   "p": "Picture"
+  }
+ },
+ {
+  "place": "northambridge",
+  "f": "an_northambridge",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "David Dixon",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:River_Itchen%2C_Northam_Bridge_%28geograph_5049896%29.jpg"
+  }
+ },
+ {
+  "place": "garletoncastle",
+  "f": "an_garletoncastle",
+  "w": 500,
+  "h": 336,
+  "c": {
+   "a": "Lisa Jarvis",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Garleton_Castle.jpg"
+  }
+ },
+ {
+  "place": "owainglyndwrhotel",
+  "f": "an_owainglyndwrhotel",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Eirian Evans",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Owain_Glyndwr_Hotel.jpg"
+  }
+ },
+ {
+  "place": "ardblaircastle",
+  "f": "an_ardblaircastle",
+  "w": 960,
+  "h": 601,
+  "c": {
+   "a": "Alan Reid",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ardblair_Castle_and_drive_-_geograph.org.uk_-_5783870.jpg"
+  }
+ },
+ {
+  "place": "brimscastle",
+  "f": "an_brimscastle",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Bill Henderson",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Derelict_Farm%2C_Port_of_Brims_-_geograph.org.uk_-_574622.jpg"
+  }
+ },
+ {
+  "place": "duckerson",
+  "f": "an_duckerson",
+  "w": 500,
+  "h": 333,
+  "c": {
+   "a": "Kamyar Adl",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ducker_%26_Son.jpg"
+  }
+ },
+ {
+  "place": "glasshayes",
+  "f": "an_glasshayes",
+  "w": 960,
+  "h": 520,
+  "c": {
+   "a": "Anonymous - Public Domain",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Glasshayes.jpg"
+  }
+ },
+ {
+  "place": "gulliverstavern",
+  "f": "an_gulliverstavern",
+  "w": 500,
+  "h": 375,
+  "c": {
+   "a": "Mike Faherty",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Kinson%2C_Gulliver%27s_Tavern_-_geograph.org.uk_-_1109253.jpg"
+  }
+ },
+ {
+  "place": "craigcrookcastle",
+  "f": "an_craigcrookcastle",
+  "w": 500,
+  "h": 379,
+  "c": {
+   "a": "kim traynor",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Craigcrook_Castle_%28geograph_2418198%29.jpg"
+  }
+ },
+ {
+  "place": "dornochcastle",
+  "f": "an_dornochcastle",
+  "w": 500,
+  "h": 341,
+  "c": {
+   "a": "Tom Pennington",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Dornoch_Castle.jpg"
+  }
+ },
+ {
+  "place": "eastgatehotel",
+  "f": "an_eastgatehotel",
+  "w": 960,
+  "h": 713,
+  "c": {
+   "a": "APK",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Eastgate_Hotel%2C_Oxford.jpg"
+  }
+ },
+ {
+  "place": "chirtonhall",
+  "f": "an_chirtonhall",
+  "w": 960,
+  "h": 674,
+  "c": {
+   "a": "Tosborn2",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Chirton_House.jpg"
+  }
+ },
+ {
+  "place": "clonbeithcastle",
+  "f": "an_clonbeithcastle",
+  "w": 500,
+  "h": 312,
+  "c": {
+   "a": "Rosser1954 at en.wikipedia",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Clonbeith.jpg"
+  }
+ },
+ {
+  "place": "carbisdalecastle",
+  "f": "an_carbisdalecastle",
+  "w": 960,
+  "h": 540,
+  "c": {
+   "a": "Anthony Round",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Carbisdale_Castle_drone_%2825592663297%29.jpg"
+  }
+ },
+ {
+  "place": "bursledon",
+  "f": "an_bursledon",
+  "w": 330,
+  "h": 495,
+  "c": {
+   "a": "Wyrdlight",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Burlesdon2-windmill.jpg"
+  }
+ },
+ {
+  "place": "abingdonbridge",
+  "f": "an_abingdonbridge",
+  "w": 960,
+  "h": 721,
+  "c": {
+   "a": "Motmit",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:AbingdonBrAb01.JPG"
+  }
+ },
+ {
+  "place": "ardrossancastle",
+  "f": "an_ardrossancastle",
+  "w": 960,
+  "h": 736,
+  "c": {
+   "a": "Raibeart MacAoidh",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ardrossan_Castle_-_geograph.org.uk_-_5679112.jpg"
+  }
+ },
+ {
+  "place": "kilgobbincastle",
+  "f": "an_kilgobbincastle",
+  "w": 960,
+  "h": 586,
+  "c": {
+   "a": "Gabriel Beranger (ca.1729-1817)",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:View_of_Kilgoben_%28Kilgobbin%29_Castle%2C_5_miles_from_Dublin_-_RIA_MS_3_C_3115_-_From_Watercolour_by_Gabriel_Beranger_-_ca.1729-1817.jpg",
+   "p": "Picture"
+  }
+ }
+]

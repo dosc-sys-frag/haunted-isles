@@ -19,17 +19,19 @@ window.Entry = (function () {
     if (p.ex && !p.ex.by) h += extra();
     return h;
   }
-  const photo = (p) => p.im ? '<div class="d-img" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">' + (p.im.c.p || "Photo") + ": " + credit(p.im.c) + "</span></div>" : "";
+  const photo = (p) => p.im ? '<div class="d-img' + (p.im.w < 480 || p.im.h > p.im.w ? " small" : "") + '" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">' + (p.im.c.p || "Photo") + ": " + credit(p.im.c) + "</span></div>" : "";
+  /* a second or third photograph of a short place, under its words */
+  const rest = (p) => ((p.im && p.im.x) || []).map((x) => '<figure class="ex"><img loading="lazy" src="img/' + x.f + '.webp" width="' + x.w + '" height="' + x.h + '" alt="' + esc(x.cap) + '"><figcaption>' + esc(x.cap) + ". " + credit(x.c) + "</figcaption></figure>").join("");
   const old = (p) => p.et ? '<figure class="ex"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a></figcaption></figure>" : "";
   const visit = (p) => "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>";
   const src = (p) => p.src && p.src.length ? '<h3>Read more</h3><ul class="links">' + p.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul>" : "";
   /* the whole of it over another page. o.button: what the button at the foot says, or nothing; o.press: what it does */
   function open(p, o) {
     o = o || {}; const brief = p.anc || p.short;
-    const l = Layer('<div class="detail">' + (photo(p) || (brief ? old(p) : "")) + '<div class="eyebrow">' + (p.kind || KIND[p.k] || "") + (p.era ? " &middot; " + esc(p.era) : "") + "</div><h2>" + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + "</p>" + (brief ? "" : '<p class="tag">' + esc(p.tag) + "</p>") + (p.g && window.Grades ? Grades.strip(p.g, esc) : "") + story(p) + (brief && !p.im ? "" : old(p)) + (p.g && window.Grades ? Grades.facts(p.g, esc) : "") + visit(p) + go(p) + '<p class="golink"><a href="' + Trips.onMap(p) + '">See it on the map</a></p>' + src(p) + "</div>" + (o.button ? '<div class="ly-foot"><button type="button" class="btn go">' + esc(o.button) + "</button></div>" : ""), { cls: "entry", label: p.n });
+    const l = Layer('<div class="detail">' + (photo(p) || (brief ? old(p) : "")) + '<div class="eyebrow">' + (p.kind || KIND[p.k] || "") + (p.era ? " &middot; " + esc(p.era) : "") + "</div><h2>" + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + "</p>" + (brief ? "" : '<p class="tag">' + esc(p.tag) + "</p>") + (p.g && window.Grades ? Grades.strip(p.g, esc) : "") + story(p) + rest(p) + (brief && !p.im ? "" : old(p)) + (p.g && window.Grades ? Grades.facts(p.g, esc) : "") + visit(p) + go(p) + '<p class="golink"><a href="' + Trips.onMap(p) + '">See it on the map</a></p>' + src(p) + "</div>" + (o.button ? '<div class="ly-foot"><button type="button" class="btn go">' + esc(o.button) + "</button></div>" : ""), { cls: "entry", label: p.n });
     const i = l.body.querySelector(".d-img img"); if (i) { const ok = () => i.classList.remove("in"); if (i.complete && i.naturalWidth) ok(); else i.addEventListener("load", ok); }
     const b = l.body.querySelector(".ly-foot .btn"); if (b) b.addEventListener("click", () => { l.close(); o.press(); });
     return l;
   }
-  return { open, photo, story, old, visit, src, credit };
+  return { open, photo, rest, story, old, visit, src, credit };
 })();
