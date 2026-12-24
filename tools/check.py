@@ -195,7 +195,7 @@ def main():
         for w in W:
             k = re.sub(r':.*|\d+(\.\d+)?', '', w).strip(); kinds.setdefault(k, []).append(c['id'])
             if not brief: print('look at', c['id'] + ':', w)
-    import hashlib, glob
+    import hashlib
     for p in glob.glob('*.html'):
         for f, v in re.findall(r'"((?:js|css)/[\w.-]+)(\?v=\w+)?"', open(p, encoding='utf8').read()):
             if v != '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]: ne += 1; print('ERROR  ', p, 'asks for an old copy of', f + ': run tools/build.py')
