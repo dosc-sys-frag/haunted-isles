@@ -1,16 +1,5 @@
 [
  {
-  "id": "adamsgrave",
-  "n": "Adam's Grave",
-  "lon": -1.84,
-  "lat": 51.3694,
-  "g": "tomb",
-  "text": "A long barrow on a hill above the Vale of Pewsey. It's said to be the grave of a giant, and people have reported seeing his ghost. There were parts of several skeletons in the chamber when it was dug.",
-  "src": "https://en.wikipedia.org/wiki/Adam%27s_Grave",
-  "cty": "Wiltshire",
-  "nat": "England"
- },
- {
   "id": "arthursstonedorstone",
   "n": "Arthur's Stone, Dorstone",
   "lon": -2.9954,
@@ -117,17 +106,6 @@
   "g": "fort",
   "text": "There's very little of this broch left, because the church below it was probably built out of the stones. A carved Pictish slab was dug up by the church in 1852 with writing on it in memory of a chieftain's daughter. The one there now is a copy.",
   "src": "https://en.wikipedia.org/wiki/Broch_of_Cullingsburgh",
-  "cty": "Shetland",
-  "nat": "Scotland"
- },
- {
-  "id": "brochofmousa",
-  "n": "Broch of Mousa",
-  "lon": -1.1821,
-  "lat": 59.9953,
-  "g": "fort",
-  "text": "The tallest broch there is, on an island in Shetland that nobody lives on. In one of the sagas a couple who were running away together from Norway were shipwrecked, and sheltered in it. In another an earl laid siege to it, because his mother was inside. After dark in the summer, storm petrels come in from the sea to their nests in the walls.",
-  "src": "https://en.wikipedia.org/wiki/Broch_of_Mousa",
   "cty": "Shetland",
   "nat": "Scotland"
  },
@@ -1023,17 +1001,6 @@
   "nat": "Ireland"
  },
  {
-  "id": "tomboftheeagles",
-  "n": "Tomb of the Eagles",
-  "lon": -2.922,
-  "lat": 58.74,
-  "g": "tomb",
-  "text": "A farmer called Ronald Simison found this tomb on the cliffs of South Ronaldsay in 1958. There were sixteen thousand human bones in it, from more than three hundred people, and among the bones were the claws of sea eagles. You used to go in lying on a trolley and pull yourself along by a rope.",
-  "src": "https://en.wikipedia.org/wiki/Tomb_of_the_Eagles",
-  "cty": "Orkney",
-  "nat": "Scotland"
- },
- {
   "id": "torhousestonecircle",
   "n": "Torhouse Stone Circle",
   "lon": -4.5226,
@@ -1054,17 +1021,6 @@
   "src": "https://en.wikipedia.org/wiki/Tappoch_Broch",
   "cty": "Falkirk",
   "nat": "Scotland"
- },
- {
-  "id": "trencromhill",
-  "n": "Trencrom Hill",
-  "lon": -5.4776,
-  "lat": 50.1738,
-  "g": "fort",
-  "text": "A giant called Trecobben lived on this hill above the Hayle estuary. He was throwing a hammer across to the giant of St Michael's Mount when he hit the other giant's wife and killed her. You can still walk round the walls of the fort on the top, and the well on its western side is called the Giant's Well.",
-  "src": "https://en.wikipedia.org/wiki/Trencrom_Hill",
-  "cty": "Cornwall",
-  "nat": "England"
  },
  {
   "id": "unstanchamberedcairn",
@@ -1199,28 +1155,6 @@
   "nat": "N. Ireland"
  },
  {
-  "id": "navanfort",
-  "n": "Navan Fort",
-  "lon": -6.6972,
-  "lat": 54.3481,
-  "g": "fort",
-  "text": "Emain Macha, where the kings of Ulster have their hall in the old tales. On the hill a huge round timber building was filled with stones, burnt on purpose and then buried under the mound that stands there now. Among the things found here was the skull of a Barbary monkey.",
-  "src": "https://en.wikipedia.org/wiki/Navan_Fort",
-  "cty": "County Armagh",
-  "nat": "N. Ireland"
- },
- {
-  "id": "griananofaileach",
-  "n": "Grianán of Aileach",
-  "lon": -7.4276,
-  "lat": 55.0238,
-  "g": "fort",
-  "text": "A stone ringfort on top of Greenan Mountain in Inishowen. In the stories the Dagda built it round the grave of his son Aedh, who had been killed out of jealousy. The King of Munster destroyed it in 1101, and most of what stands now was rebuilt in 1870.",
-  "src": "https://en.wikipedia.org/wiki/Grianan_of_Aileach",
-  "cty": "County Donegal",
-  "nat": "Ireland"
- },
- {
   "id": "hillofuisneach",
   "n": "Hill of Uisneach",
   "lon": -7.562,
@@ -1273,28 +1207,6 @@
   "text": "The hill where Salisbury used to be: an Iron Age fort with a castle and a cathedral built inside it. The sheriff and the bishop quarrelled, and in the 13th century the cathedral was moved down to the plain and the old town was taken apart for its stone. Hardly anybody lived here by the 17th century, but it went on sending members to Parliament until 1832.",
   "src": "https://en.wikipedia.org/wiki/Old_Sarum",
   "cty": "Wiltshire",
-  "nat": "England"
- },
- {
-  "id": "cadburycastle",
-  "n": "Cadbury Castle",
-  "lon": -2.5318,
-  "lat": 51.0241,
-  "g": "fort",
-  "text": "A hillfort above South Cadbury. In 1542 John Leland wrote down that the people round about said it was King Arthur's Camelot. It was dug in the 1960s, and somebody had come back to the hill and built a great hall on it in about 470.",
-  "src": "https://en.wikipedia.org/wiki/Cadbury_Castle,_Somerset",
-  "cty": "Somerset",
-  "nat": "England"
- },
- {
-  "id": "hurlers",
-  "n": "The Hurlers",
-  "lon": -4.458,
-  "lat": 50.5164,
-  "g": "circle",
-  "text": "Three stone circles on Bodmin Moor, half a mile from Minions. They were men who played hurling on a Sunday and were turned to stone for it, and the two stones standing to the west are pipers who played on a Sunday. It's said that nobody can count them. John Norden came to see them about 1584.",
-  "src": "https://en.wikipedia.org/wiki/The_Hurlers",
-  "cty": "Cornwall",
   "nat": "England"
  },
  {

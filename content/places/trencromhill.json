@@ -1,0 +1,55 @@
+{
+ "id": "trencromhill",
+ "n": "Trencrom Hill",
+ "pl": "near Lelant, Cornwall",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1865",
+ "lat": 50.1738,
+ "lon": -5.4776,
+ "tag": "He went up by moonlight to dig for the giants' gold, and something came out of the rocks",
+ "text": [
+  "There were giants on Trencrom Hill, and there was another one across the bay on St Michael's Mount, and they got on very well. They had one hammer between them, and when either of them needed it he shouted, and it was thrown across. One day the giant on the Mount called out for it. His wife was short-sighted, and she came running out of the cave to watch. She couldn't see much in the bright light, and she never saw the hammer. It hit her between the eyes. The two giants sat down on either side of her and cried, and they sighed so hard that it blew up a storm.",
+  "When their enemies were getting the better of them, the giants of Trencrom hid their gold in the hill, and it's still there. The spriggans look after it. They're the ghosts of the giants, some people say, although they're very small.",
+  "One fine night a man went up with a pick and a spade. He thought that he knew the exact place, and he'd been digging for a good while, and was sure he was getting close, when clouds came over the moon and he couldn't see his own hands. The wind got up. Then there was thunder, one crash after another, and by the light of the lightning he saw them. They were coming out of all the rocks at once, more of them than he could count. They were small when he first saw them, but they were growing as they came, until they were nearly as big as giants. He got home somehow and took to his bed, and it was a long time before he could go back to work. They had looked, he said, as ugly as if they would eat him."
+ ],
+ "visit": "National Trust, free, always open. A short climb from the small car park on the lane between Lelant and Nancledra.",
+ "grade": {
+  "last": "Not many years before 1865, when it was written down",
+  "by": "A man who went up by moonlight to dig for the giants' gold",
+  "temper": 4,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Popular Romances of the West of England, Robert Hunt",
+   "https://archive.org/details/cu31924029890609"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Trencrom_Hill"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "First published in 1865: the hammer and the giant's wife, the hidden gold, the spriggans and the man who dug by moonlight",
+   "src": "https://archive.org/details/cu31924029890609"
+  },
+  {
+   "says": "The hill and who looks after it",
+   "src": "https://en.wikipedia.org/wiki/Trencrom_Hill"
+  }
+ ],
+ "im": {
+  "f": "trencromhill",
+  "w": 500,
+  "h": 334,
+  "c": {
+   "a": "Tony Atkin",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Trencrom_Hill_-_geograph.org.uk_-_540483.jpg"
+  }
+ },
+ "ex": null
+}

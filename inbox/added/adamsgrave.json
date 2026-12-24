@@ -1,0 +1,50 @@
+{
+ "type": "place",
+ "id": "adamsgrave",
+ "n": "Adam's Grave",
+ "pl": "Walkers Hill, near Alton Barnes, Wiltshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1960s",
+ "lat": 51.3694,
+ "lon": -1.84,
+ "tag": "The sheep took no notice, but she could hear an army coming",
+ "text": [
+  "There's supposed to be a giant in the long mound on the top of Walkers Hill, and if you run round it seven times you'll wake him up. The Saxons thought that it belonged to Woden, who was the chief of their gods, and they fought two battles beside it, more than a hundred years apart. People who are up there early have heard hounds. Horses take fright on that part of the hill, too, when there's nothing for them to be frightened of.",
+  "Muriel Cobern was walking back to her car from another mound along the ridge, in the summer of 1965, or it might have been the year after. It was cloudy and rather cold. She had gone about fifty yards when she began to feel uneasy, and she looked round, but there was nobody else on the hill. She was in the middle of a flock of sheep and they weren't bothered by anything, so she kept going.",
+  "Then she heard horses. It sounded as if a whole army was coming at her at full gallop, and she could hear the hooves hitting the ground, and there wasn't a horse anywhere on the hill. She walked a good deal faster after that. They kept on coming, and they didn't stop until she'd got past Adam's Grave."
+ ],
+ "visit": "Free, always open. Park at the top of the hill on the road between Alton Barnes and Lockeridge, and it's a short steep walk up.",
+ "grade": {
+  "last": "In the summer of 1965 or 1966",
+  "by": "Muriel Cobern, who was walking back to her car when she heard an army of horses that wasn't there",
+  "temper": 1,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "Haunted Wiltshire, quoting Kathleen Wiltshire's Ghosts and Legends of the Wiltshire Countryside",
+   "https://hauntedwiltshire.blogspot.com/2011/11/adams-grave_03.html"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Adam%27s_Grave"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "Muriel Cobern in the summer of 1965 or 1966, the sheep, the cold and cloud, the hooves; the giant and the seven times round; the hounds and the frightened horses",
+   "src": "https://hauntedwiltshire.blogspot.com/2011/11/adams-grave_03.html"
+  },
+  {
+   "says": "Woden's Barrow, and the battles of 592 and 715",
+   "src": "https://en.wikipedia.org/wiki/Adam%27s_Grave"
+  }
+ ],
+ "credit": {
+  "a": "Maurice Pullin",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Cattle_on_the_side_of_Woodborough_Hill_-_geograph.org.uk_-_1411953.jpg"
+ }
+}

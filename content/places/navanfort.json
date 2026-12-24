@@ -1,0 +1,71 @@
+{
+ "id": "navanfort",
+ "n": "Navan Fort",
+ "pl": "near Armagh, County Armagh",
+ "nat": "N. Ireland",
+ "k": "stones",
+ "era": "95 BC",
+ "lat": 54.3481,
+ "lon": -6.6972,
+ "tag": "She asked them to wait until the baby was born, and they made her run",
+ "text": [
+  "Crunniuc's wife had died, and he was living in the mountains with his sons when a woman walked into the house and began on the work, as if she had always been there. She cooked, and milked the cow, and at night when everything had been put straight she lay down beside him, and after that she was his wife. She only asked for one thing. He was going to the great fair, and she told him not to say a word about her to anybody.",
+  "The king's horses won every race that day, and people were saying that there was nothing in Ireland that could beat them. Crunniuc said that his wife could. So he was held there, and they sent for her, and the king told her to run or her husband would be killed. Her baby was almost due. She turned to the people who were standing round and asked them to help her, because every one of them had had a mother, and all she wanted was for them to wait until it was born. They wouldn't wait. She ran against the horses and she beat them, and at the end of the field she screamed and gave birth to twins.",
+  "She told them that her name was Macha. For nine generations, she said, whenever Ulster was in its worst danger, its men would be as weak as a woman in labour, and it would last for five days and four nights. The hill has been called after her and her twins ever since. Under the big mound on the top of it there was once a building a hundred and thirty feet across, held up by rings of oak posts. It was hardly finished when people filled it with stones, nearly ten feet deep from wall to wall, and set fire to it, and buried what was left, and nobody has ever found out why."
+ ],
+ "visit": "Free, always open. The Navan Centre near by has an exhibition, and there's a charge for that.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "The men of Ulster, who made a woman run against horses when her baby was due",
+  "temper": 5,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Myths and Legends of the Celtic Race, T. W. Rolleston",
+   "https://www.gutenberg.org/ebooks/34081"
+  ],
+  [
+   "The pangs of Ulster, from the Táin",
+   "https://pressbooks.txst.edu/irishmythology/chapter/the-tain/"
+  ],
+  [
+   "The Metrical Dindshenchas",
+   "https://celt.ucc.ie/published/T106500D/text112.html"
+  ],
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Navan_Fort"
+  ]
+ ],
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "says": "The woman, the work, the warning, the fair, the plea to the crowd, the race and the scream",
+   "src": "https://www.gutenberg.org/ebooks/34081"
+  },
+  {
+   "says": "Five days and four nights, nine generations, the twins and the name",
+   "src": "https://pressbooks.txst.edu/irishmythology/chapter/the-tain/"
+  },
+  {
+   "says": "Emain Macha named from the twins",
+   "src": "https://celt.ucc.ie/published/T106500D/text112.html"
+  },
+  {
+   "says": "The oak building about 40 metres across, dated to 95 BC, filled with stones to nearly 3 metres, burned and covered over",
+   "src": "https://en.wikipedia.org/wiki/Navan_Fort"
+  }
+ ],
+ "im": {
+  "f": "navanfort",
+  "w": 500,
+  "h": 330,
+  "c": {
+   "a": "Patrick Brown",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Navan_Fort%2C_County_Armagh_-_geograph.org.uk_-_43871.jpg"
+  }
+ },
+ "ex": null
+}
