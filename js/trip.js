@@ -25,7 +25,7 @@
     '<ul class="facts" id="tfacts"></ul></div></header>';
   h += '<div class="wrap tp-body">';
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
-  h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
+  h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
   h += '<div class="tp-ord"><p class="tp-quiet" id="tedit"></p><div id="torder" hidden><ol class="pl-stops" id="tstops"></ol><p class="tp-quiet"><button type="button" id="tshort">Put them in the shortest order</button></p><p><button type="button" class="btn go" id="tdone">Done</button></p></div></div>';
   h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2><p class="tp-quiet"><button type="button" class="reorder">Change the order</button></p></div><ol class="tp-stops" id="tlist"></ol>';
@@ -129,7 +129,14 @@
     else if (l.type === "symbol") { p["text-color"] = /city|country|state/.test(id) ? "#b8b3a2" : "#7f7c70"; p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2; if (/country|state|continent/.test(id)) (l.layout = l.layout || {}).visibility = "none"; }
   }
   const map = new maplibregl.Map({ container: "tmap", style, center: [S[0].lon, S[0].lat], zoom: 8, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0 });
-  fit = () => { map.resize(); if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: 10 }); return; } const b = new maplibregl.LngLatBounds(); S.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: 44, maxZoom: 12, duration: 0 }); };
-  fit(); addEventListener("resize", () => { map.resize(); fit(); });
-  map.on("load", () => window.Threads($("#tmap"), () => S.map((p) => map.project([p.lon, p.lat])), map));
+  /* the whole trip, or only the stops that are close together when somebody asks for them */
+  let only = null; const view = (ms) => { const L = (only || S).filter((p) => S.includes(p)); map.resize(); if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: 10 }); return; } const b = new maplibregl.LngLatBounds(); L.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: 44, maxZoom: only ? 16 : 12, duration: ms || 0 }); };
+  fit = () => { only = null; view(); };
+  fit(); addEventListener("resize", () => view());
+  let marks = []; const ms = matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 900;
+  const near = (g) => { only = g.i.map((i) => S[i]); buttons(); view(ms); };
+  const buttons = () => { const say = (a) => (a.length > 2 && a[a.length - 1] - a[0] === a.length - 1 ? a[0] + 1 + " to " + (a[a.length - 1] + 1) : a.slice(0, -1).map((i) => i + 1).join(", ") + " and " + (a[a.length - 1] + 1)); $("#tnear").innerHTML = (only ? '<button type="button" data-all>See the whole trip</button>' : "") + marks.map((g, n) => (g.i.length > 1 && !(only && g.i.length === only.length) ? '<button type="button" data-g="' + n + '">Zoom in on stops ' + say(g.i) + "</button>" : "")).join(""); };
+  $("#tnear").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.g) return near(marks[b.dataset.g]); only = null; buttons(); view(ms); });
+  $("#tmap").addEventListener("click", (e) => { const r = $("#tmap").getBoundingClientRect(), g = marks.find((q) => q.i.length > 1 && Math.abs(q.x - (e.clientX - r.left)) < 24 + q.w && Math.abs(q.y - (e.clientY - r.top)) < 24); if (g) near(g); });
+  map.on("load", () => window.Threads($("#tmap"), () => S.map((p) => map.project([p.lon, p.lat])), map, (g) => { marks = g; if (!map.isMoving()) buttons(); })); map.on("moveend", () => setTimeout(buttons, 60));
 })();

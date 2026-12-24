@@ -203,3 +203,5 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 @media(min-width:760px){.tp-stop:not(.bare){grid-template-rows:auto 1fr}.tp-stop:not(.bare)>.tp-text{grid-column:2;grid-row:1/3}.tp-stop:not(.bare)>.tp-et{grid-column:1;grid-row:2;padding:14px}.tp-stop.bare>.tp-et{padding-left:74px}}
 .tp-book{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:center;margin-top:12px}.tp-book p{margin:0;color:#d6cfbd}.tp-book p a{display:inline-flex;align-items:center;min-height:40px}
 @media print{.tp-book{display:none}}
+.tp-near{margin:0}.tp-near:empty{display:none}
+@media print{.tp-near{display:none}}

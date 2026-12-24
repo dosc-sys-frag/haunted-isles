@@ -1,9 +1,19 @@
-/* The Haunted Isles: the way round a trip. Threads of amber light that wander round each other from stop to stop, thick in some places and thin in others, and a glow behind each number. */
-window.Threads = function (box, points, map) {
+/* The Haunted Isles: the way round a trip. Threads of amber light that wander round each other from stop to stop, thick in some places and thin in others, and a glow behind each number. Stops whose numbers would cover each other share one marker, such as 2–5; seen(groups) is told which they are. */
+window.Threads = function (box, points, map, seen) {
   "use strict";
   const cv = document.createElement("canvas"), c = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches; cv.className = "tp-thread"; box.appendChild(cv);
-  let W = 0, H = 0, P = [], on = true, last = 0;
-  const size = () => { const D = Math.min(3, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; cv.width = W * D; cv.height = H * D; c.setTransform(D, 0, 0, D, 0, 0); P = points(); };
+  let W = 0, H = 0, P = [], G = [], was = "", on = true, last = 0;
+  const size = () => { const D = Math.min(3, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; cv.width = W * D; cv.height = H * D; c.setTransform(D, 0, 0, D, 0, 0); gather(points()); };
+  const FONT = "500 13.5px Spectral,Georgia,serif";
+  /* 2, 3, 4, 7 is written 2–4, 7 */
+  const label = (a) => { const o = []; for (let i = 0; i < a.length; i++) { let j = i; while (a[j + 1] === a[j] + 1) j++; o.push(j > i ? a[i] + 1 + (j > i + 1 ? "–" : ", ") + (a[j] + 1) : String(a[i] + 1)); i = j; } const t = o.join(", "); return t.length > 9 ? a.length + " stops" : t; };
+  function gather(Q) {
+    c.font = FONT; const make = (i) => { const t = label(i), x = i.reduce((n, k) => n + Q[k].x, 0) / i.length, y = i.reduce((n, k) => n + Q[k].y, 0) / i.length; return { i, t, x, y, w: Math.max(0, c.measureText(t).width / 2 - 5) }; };
+    G = Q.map((p, i) => make([i])); let again = true;
+    while (again) { again = false; for (let a = 0; a < G.length && !again; a++) for (let b = a + 1; b < G.length; b++) if (Math.abs(G[a].x - G[b].x) < 24 + G[a].w + G[b].w && Math.abs(G[a].y - G[b].y) < 24) { const m = make(G[a].i.concat(G[b].i).sort((x, y) => x - y)); G.splice(b, 1); G.splice(a, 1, m); again = true; break; } }
+    P = Q.map((p, i) => G.find((g) => g.i.includes(i)));
+    const now = G.map((g) => g.t).join("|"); if (seen && now !== was) { was = now; seen(G); }
+  }
   const path = (pt) => { c.beginPath(); pt.forEach((p, q) => (q ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); };
   function thread(a, b, no, sec) {
     const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy); if (L < 2) return;
@@ -22,12 +32,12 @@ window.Threads = function (box, points, map) {
   }
   function draw(sec) {
     c.clearRect(0, 0, W, H); c.lineCap = c.lineJoin = "round";
-    P.forEach((p, i) => { const b = 0.86 + 0.14 * Math.sin(sec * 0.9 + i * 1.9), R = 40, g = c.createRadialGradient(p.x, p.y, 6, p.x, p.y, R); g.addColorStop(0, "rgba(255,184,96," + 0.34 * b + ")"); g.addColorStop(0.3, "rgba(245,158,72," + 0.17 * b + ")"); g.addColorStop(0.6, "rgba(233,140,60," + 0.055 * b + ")"); g.addColorStop(1, "rgba(233,140,60,0)"); c.fillStyle = g; c.fillRect(p.x - R, p.y - R, R * 2, R * 2); });
-    for (let i = 1; i < P.length; i++) thread(P[i - 1], P[i], i, sec);
-    P.forEach((p, i) => {
-      const f = (i * 2.4) % 6, ring = (turn) => { c.beginPath(); for (let k = 0; k <= 48 * turn; k++) { const t = (k / 48) * Math.PI * 2 + f, r = 11 + Math.sin(t * 2 + f) * 0.5 + Math.sin(t * 3 + f * 2) * 0.3 + (k / 48) * 0.5; c[k ? "lineTo" : "moveTo"](p.x + Math.cos(t) * r, p.y + Math.sin(t) * r); } };
-      ring(1); c.fillStyle = "rgba(38,26,11,.95)"; c.fill(); ring(1.12); c.strokeStyle = "rgba(240,184,108,.95)"; c.lineWidth = 1.3; c.stroke();
-      c.fillStyle = "#ffe9c4"; c.font = "italic " + (i > 8 ? 14 : 16) + "px 'IM Fell English',Georgia,serif"; c.textAlign = "center"; c.fillText(String(i + 1), p.x - 0.5, p.y + 5);
+    G.forEach((p, i) => { const b = 0.86 + 0.14 * Math.sin(sec * 0.9 + i * 1.9), R = 40, g = c.createRadialGradient(p.x, p.y, 6, p.x, p.y, R); g.addColorStop(0, "rgba(255,184,96," + 0.34 * b + ")"); g.addColorStop(0.3, "rgba(245,158,72," + 0.17 * b + ")"); g.addColorStop(0.6, "rgba(233,140,60," + 0.055 * b + ")"); g.addColorStop(1, "rgba(233,140,60,0)"); c.fillStyle = g; c.fillRect(p.x - R, p.y - R, R * 2, R * 2); });
+    for (let i = 1; i < P.length; i++) if (P[i] !== P[i - 1]) thread(P[i - 1], P[i], i, sec);
+    G.forEach((g) => {
+      const i = g.i[0], f = (i * 2.4) % 6, w = g.w, pt = (t) => { const r = 11 + Math.sin(t * 2 + f) * 0.5 + Math.sin(t * 3 + f * 2) * 0.3, x = Math.cos(t) * r; return [g.x + x + (x > 0 ? w : -w), g.y + Math.sin(t) * r]; };
+      c.beginPath(); for (let k = 0; k <= 48; k++) { const q = pt((k / 48) * Math.PI * 2 + f); c[k ? "lineTo" : "moveTo"](q[0], q[1]); } c.closePath(); c.fillStyle = "rgba(38,26,11,.95)"; c.fill(); c.strokeStyle = "rgba(240,184,108,.95)"; c.lineWidth = 1.3; c.stroke();
+      c.fillStyle = "#ffe9c4"; c.font = FONT; c.textAlign = "center"; const m = c.measureText(g.t); c.fillText(g.t, g.x, g.y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
     });
   }
   const now = () => { size(); draw(still ? 3 : performance.now() / 1000); };
