@@ -2,7 +2,7 @@
    To change her for the next one, change the few lines below. After `until` the line on the title screen, the snow (there and on
    the first screen of the story) and the different light on the map all go by themselves. `id` is the place on the map; `story` is the page
    the title screen opens; `snowTo` is the part of the story where the snow stops, as the view moves on to the next part. */
-window.HI_FEATURED = { id: "oxney", edition: "The Christmas Edition", when: "A ghost story for Christmas", more: "more are waiting in Places", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
+window.HI_FEATURED = { id: "oxney", edition: "Christmas Edition", when: "Start with", more: "Then meet the other # in Places", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
 
 /* The row at the top of Places while the featured ghost is up: [place, when, a line about it, another picture if the usual one is wrong for the season]. The lines are the calendar's. */
 window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
@@ -43,7 +43,7 @@ window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
   /* which edition it is, under the title, and the way to the rest of the row on Places */
   if (F.edition) { const p = document.createElement("p"); p.className = "cv-ed"; p.textContent = F.edition; frame.querySelector("h1").after(p); }
   const left = F.row ? F.row.list.length - 1 : 0, NUM = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
-  const m = document.createElement("a"); if (F.more && left > 1) { m.className = "cv-more"; m.href = "places.html"; m.draggable = false; m.textContent = (NUM[left] || left) + " " + F.more; frame.append(m); }
+  const m = document.createElement("a"); if (F.more && left > 1) { m.className = "cv-more"; m.href = "places.html"; m.draggable = false; m.textContent = F.more.replace("#", (NUM[left] || String(left)).toLowerCase()); frame.append(m); }
   /* so that coming back from the story lands on the map */
   [a, m].forEach((x) => x.addEventListener("click", () => { try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} }));
   if (F.snow) Snow(cover);
