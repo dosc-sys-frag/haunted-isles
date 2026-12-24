@@ -54,7 +54,7 @@
   if (seen || location.hash.length > 1) { c.remove(); return; }
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, y0 = null, dy = 0, t0 = 0, gone = false;
   function leave() { if (gone) return; gone = true; try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} window.HI_OPENED = true; if (window.MapSound) MapSound.start(); c.style.transition = calm ? "opacity .2s" : "transform .55s cubic-bezier(.3,.7,.2,1)"; if (calm) c.style.opacity = "0"; else c.style.transform = "translateY(-102%)"; setTimeout(function () { c.remove(); }, 600); removeEventListener("keydown", key); }
-  function feat(e) { return e.target.closest && e.target.closest(".cv-feat"); } /* the featured ghost: a tap on it opens the story, a push still opens the map */
+  function feat(e) { return e.target.closest && e.target.closest(".cv-feat,.cv-more"); } /* the featured ghost: a tap on it opens the story, a push still opens the map */
   function key(e) { if (e.key === "Enter" && feat(e)) return; if (["Enter", " ", "ArrowDown", "PageDown", "Escape"].indexOf(e.key) > -1) { e.preventDefault(); leave(); } }
   c.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); c.style.transition = "none"; }, { passive: true });
   c.addEventListener("touchmove", function (e) { if (y0 == null) return; dy = Math.min(0, e.touches[0].clientY - y0); c.style.transform = "translateY(" + dy + "px)"; e.preventDefault(); }, { passive: false });
