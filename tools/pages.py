@@ -143,7 +143,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 </div></div></section>
 <section class="ab">
 '''+FILES+'''
-<a class="ab-fire" href="stories.html"><img loading="lazy" src="img/hub_moor.jpg" alt=""><span><b>Fireside tales</b><i class="btn">Come and sit by the fire</i></span></a>
+<a class="ab-fire" href="stories.html"><img loading="lazy" src="img/fireside.jpg" alt=""><span><b>Fireside tales</b><i class="btn">Come and sit by the fire</i></span></a>
 <div class="ab-go"><a class="btn go" href="index.html">Open the map</a><a class="btn" href="sightings.html">Seen something yourself?</a></div>
 <div class="acc">
 <details><summary>About James Easley</summary><div><p>James Easley spends his working life helping businesses make sense of themselves and much of his spare time doing things that probably make less sense to other people. Growing up on the edge of Dover, he developed a fascination with things that sit just outside the ordinary.</p><p>He's a strategist who loves frameworks but is fascinated by outliers, someone who seeks clarity and order, yet is drawn to ambiguity, complexity and the unknown.</p><p>He is the author of <a href="https://strangeadvantages.com" rel="noopener">Strange Advantages</a>, a book about how the things that make us different are often the things that make us valuable. He is also on <a href="https://www.linkedin.com/in/jameseasley001" rel="noopener">LinkedIn</a>.</p></div></details>
