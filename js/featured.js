@@ -1,12 +1,16 @@
 /* The Haunted Isles: the featured ghost. One at a time, dressed for the time of year.
-   To change her for the next one, change the few lines below. After `until` the line on the title screen, the snow and the
-   different light on the map all go by themselves. `id` is the place on the map; `story` is the page the title screen opens. */
+   To change her for the next one, change the few lines below. After `until` the line on the title screen, the snow (there and on
+   the first screen of the story) and the different light on the map all go by themselves. `id` is the place on the map; `story` is the page
+   the title screen opens. */
 window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, from: "2026-12-24", until: "2027-01-06" };
 
 (function () {
   "use strict";
   const F = window.HI_FEATURED, d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   if (!F || today < F.from || today > F.until) { window.HI_FEATURED = null; return; }
+  /* the first screen of the story itself: the same snow, thinning to nothing as the reader scrolls into the telling */
+  const told = document.getElementById("story");
+  if (told) { let id = ""; try { id = JSON.parse(told.textContent).id; } catch (e) {} if (F.snow && F.story === "story-" + id + ".html") Snow(document.body, () => Math.max(0, 1 - scrollY / (innerHeight * 0.55))); return; }
   const cover = document.getElementById("cover"); if (!cover) return;
   const a = document.createElement("a"); a.className = "cv-feat"; a.href = F.story; a.draggable = false;
   const s = document.createElement("small"), b = document.createElement("b"); s.textContent = F.when; b.textContent = F.name; a.append(s, b); cover.querySelector(".cv-frame").append(a); cover.classList.add("has-feat");
@@ -17,7 +21,7 @@ window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady
   /* Snow, made the way it is made on the Far Shore: three depths of flake, each with its own size and speed, swaying as they come down;
      gusts that rise, carry them sideways and die away; and snowfall that thickens and thins. The nearest are large, soft and out of focus,
      and pass in front of the title. The rest fall behind it. */
-  function Snow(box) {
+  function Snow(box, much) {
     const R = Math.random, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = Math.PI * 2, COL = "214,226,246";
     const sheet = (c) => { const x = document.createElement("canvas"); x.className = "cv-snow " + c; x.setAttribute("aria-hidden", "true"); return x; };
     const back = sheet("far"), front = sheet("near"); box.prepend(back); box.append(front);
@@ -50,8 +54,11 @@ window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady
     }
     function frame(now) {
       if (!box.isConnected) { removeEventListener("resize", again); return; }
-      requestAnimationFrame(frame); if (now - last < 30) return; const dt = last ? Math.min(0.06, (now - last) / 1000) : 0; last = now; weather(now, dt); draw(dt);
+      requestAnimationFrame(frame); if (now - last < 30 || !fade()) return; const dt = last ? Math.min(0.06, (now - last) / 1000) : 0; last = now; weather(now, dt); draw(dt);
     }
+    /* how much of it shows: all of it, unless the page says otherwise */
+    let shown = 1; function fade() { const m = much ? much() : 1; if (m !== shown) { shown = m; back.style.opacity = front.style.opacity = m; back.hidden = front.hidden = !m; } return m > 0; }
+    if (much) { fade(); addEventListener("scroll", fade, { passive: true }); }
     const again = () => { if (innerWidth !== W || Math.abs(innerHeight - H) > 120) { size(); draw(0); } };
     size(); draw(0); addEventListener("resize", again); if (!calm) requestAnimationFrame(frame);
   }

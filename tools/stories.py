@@ -65,6 +65,7 @@ def write():
 <script src="js/sounds.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/story.js"></script>
+<script src="js/featured.js"></script>
 </body>
 </html>
 ''')
