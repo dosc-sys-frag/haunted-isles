@@ -36,19 +36,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
 def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
-see='''<section class="dy-top" id="diary"><h3>Your ghost diary</h3><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write down what you saw</button></p>
-<form class="notes" id="notes" autocomplete="off" hidden>
-<label for="n-where">Where were you?<input id="n-where" type="text" placeholder="Upstairs landing, facing the window"></label>
-<label for="n-when">What was the date and time?<input id="n-when" type="text" placeholder="Tuesday 22 December, about 4.10pm"></label>
-<label for="n-who">Who else was there, and what did they notice?<textarea id="n-who" rows="2"></textarea></label>
-<label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
-<label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
-<label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
-<div class="acts2"><button type="submit" class="btn go">Keep it in your ghost diary</button></div><p class="dy-q"><button type="button" id="n-no">Close this</button><button type="button" id="n-copy">Copy it</button><button type="button" id="n-share">Send it to someone</button></p>
-<p class="note" id="n-msg" aria-live="polite"></p>
-</form>
-<div id="dylist"></div></section>
-<div class="sect"><h3>Tell the ferryman</h3>
+see='''<div class="sect"><h3>Tell the ferryman</h3>
 <p class="lede">If you've seen something, I'd love to hear about it. Tell me where you were, when it was and what happened, and send a picture if you took one.</p>
 <p class="fm-go"><button type="button" class="btn go fm">Write to the ferryman</button></p>
 <p class="lede">I won't put your story on the site without asking you first. If you'd rather I left your name out, just say.</p></div>
