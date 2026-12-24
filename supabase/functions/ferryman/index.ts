@@ -1,0 +1,53 @@
+// The ferryman: everything the site sends by email. { do: "code" | "invite" | "stop" }
+// Open to anybody, so codes are held back by address, by connection and by day. Invitations are only for somebody who is signed in, and only a few a day.
+import { admin, cors, isEmail, json, scramble, send } from "./send.ts";
+import { codeMail, inviteMail, SITE } from "./mail.ts";
+const clean = (s: unknown, n: number) => String(s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, n);
+const linky = (s: string) => /https?:|www\.|\b[a-z0-9-]+\.(com|co|net|org|io|uk|ru|xyz|info|biz|shop|top|link|me|ly|app|site|online)\b/i.test(s);
+// deno-lint-ignore no-explicit-any
+type Any = any;
+let guide: Any[] | null = null, got = 0;
+
+async function code(req: Request, b: Any) {
+  if (!isEmail(b.email)) return json(req, { error: "email" }, 400);
+  if (!Deno.env.get("RESEND_API_KEY")) return json(req, { error: "off" }, 503);
+  const sb = admin(), email = b.email.trim().toLowerCase(), ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  const { data: ok, error: e1 } = await sb.rpc("mail_may_send", { p_kind: "code", p_to: await scramble(email), p_ip: ip ? await scramble("ip " + ip) : "", p_user: null });
+  if (e1) throw e1; if (!ok) return json(req, { error: "wait" }, 429);
+  const { data, error } = await sb.auth.admin.generateLink({ type: "magiclink", email });
+  if (error || !data?.properties?.email_otp) throw error || new Error("no code");
+  return (await send(email, codeMail(data.properties.email_otp))) ? json(req, { ok: true }) : json(req, { error: "send" }, 502);
+}
+
+async function invite(req: Request, b: Any) {
+  const sb = admin(), { data: { user } } = await sb.auth.getUser((req.headers.get("authorization") || "").replace(/^Bearer /i, ""));
+  if (!user?.email) return json(req, { error: "sign-in" }, 401);
+  if (!isEmail(b.to)) return json(req, { error: "email" }, 400);
+  const from = clean(b.from, 40), name = clean(b.name, 60), note = clean(b.note, 240), who = clean(b.who, 60), date = /^\d{4}-\d\d-\d\d$/.test(b.date || "") ? b.date : "";
+  if (!from) return json(req, { error: "from" }, 400);
+  if ([from, name, note, who].some(linky)) return json(req, { error: "link" }, 400);
+  if (!guide || Date.now() - got > 36e5) { guide = (await (await fetch(SITE + "data/guide.json")).json()).places; got = Date.now(); }
+  const by = Object.fromEntries(guide!.map((x) => [x.id, x])), stops = (Array.isArray(b.stops) ? b.stops : []).slice(0, 24).map((i: string) => by[i]).filter(Boolean);
+  if (!stops.length) return json(req, { error: "stops" }, 400);
+  if (!Deno.env.get("RESEND_API_KEY")) return json(req, { error: "off" }, 503);
+  const { data: id, error } = await sb.rpc("mail_may_send", { p_kind: "invite", p_to: await scramble(b.to), p_ip: "", p_user: user.id });
+  if (error) throw error; if (!id) return json(req, { error: "wait" }, 429);
+  const q = ["s=" + stops.map((x: Any) => x.id).join(".")]; if (name) q.push("n=" + encodeURIComponent(name)); if (date) q.push("d=" + date); if (who) q.push("w=" + encodeURIComponent(who));
+  const stop = SITE + "no-more.html#" + id;
+  return (await send(b.to.trim(), inviteMail({ from, name, date, note, stops, link: SITE + "trip.html#" + q.join("&"), stop }), user.email)) ? json(req, { ok: true }) : json(req, { error: "send" }, 502);
+}
+
+async function stop(req: Request, b: Any) {
+  if (!/^[0-9a-f-]{36}$/.test(b.id || "")) return json(req, { error: "id" }, 400);
+  const sb = admin(), { data } = await sb.from("mail_log").select("to_code").eq("id", b.id).eq("kind", "invite").maybeSingle();
+  if (!data) return json(req, { error: "id" }, 404);
+  const { error } = await sb.from("mail_stop").upsert({ to_code: data.to_code }); if (error) throw error;
+  return json(req, { ok: true });
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors(req) });
+  if (req.method !== "POST") return json(req, { error: "post" }, 405);
+  try { const b = await req.json(), f = { code, invite, stop }[b.do as "code"]; return f ? await f(req, b) : json(req, { error: "do" }, 400); }
+  catch (e) { console.error(e); return json(req, { error: "broken" }, 500); }
+});

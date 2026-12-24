@@ -114,5 +114,7 @@
     else if (b.dataset.rm && confirm("Delete this trip, and anything in its diary?")) { Trips.remove(b.dataset.rm); if (window.Diary) Diary.forget(b.dataset.rm); if (D.k === b.dataset.rm) { D.k = ""; Trips.setDraft(D); } draw(); }
   });
   addEventListener("pageshow", (e) => { if (e.persisted) { D = Trips.draft(); D.s = D.s.filter((x) => by[x]); draw(); } });
+  addEventListener("hi-synced", () => { drawMine(); drawAdd(); });
+  if (window.Account && Account.has()) $("#signup").hidden = true;
   draw(); if (toMine && !$("#mine").hidden) $("#mine").scrollIntoView(); if (landed) $("#yours").scrollIntoView();
 })();

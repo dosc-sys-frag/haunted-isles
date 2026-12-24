@@ -24,5 +24,5 @@
   $("#pn").addEventListener("change", (e) => { st.nat = e.target.value; draw(); });
   $("#ps").addEventListener("change", (e) => { st.sort = e.target.value; draw(); });
   document.querySelectorAll("#pk button").forEach((b) => b.addEventListener("click", () => { st.k = b.dataset.k; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
-  draw();
+  if (location.hash === "#fav") document.querySelector('#pk [data-k="fav"]').click(); else draw();
 })();

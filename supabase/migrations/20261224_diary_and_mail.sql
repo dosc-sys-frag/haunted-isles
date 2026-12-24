@@ -1,0 +1,5 @@
+-- Applied through the Supabase connector on 24 December 2026.
+-- diary: the words for each stop of each trip, readable only by whose it is (row security, "own diary").
+-- mail_log and mail_stop: what has been sent and who wants no more, with addresses only as scrambled codes. Nobody but the ferryman function can read them.
+-- mail_may_send(kind, to, ip, user): counts and writes down in one step. 90 emails a day in all (Resend's free limit is 100); codes: one every 40 seconds and five an hour to an address, ten an hour from one connection; invitations: six a day from one person, three a day to one address.
+-- The full SQL is in the project's own migration list (diary_and_mail).

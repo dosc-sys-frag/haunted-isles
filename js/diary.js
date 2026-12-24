@@ -12,7 +12,11 @@ window.Diary = (function () {
   /* one entry: { key: "trip/place", k: trip, id: place, t: words, p: [pictures], at } */
   const range = (k) => IDBKeyRange.bound(k + "/", k + "/\uffff");
   const all = (k) => run("readonly", (s) => s.getAll(range(k))).catch(() => []);
-  const put = (e) => { e.key = e.k + "/" + e.id; e.at = Date.now(); return e.t || e.p.length ? run("readwrite", (s) => s.put(e)) : run("readwrite", (s) => s.delete(e.key)); };
+  const put = (e) => { e.key = e.k + "/" + e.id; e.at = Date.now(); if (window.Account) Account.nudge(); return e.t || e.p.length || (window.Account && Account.has()) ? run("readwrite", (s) => s.put(e)) : run("readwrite", (s) => s.delete(e.key)); };
+  const every = () => run("readonly", (s) => s.getAll()).catch(() => []);
+  /* words that came from another device. The pictures added on this one stay. */
+  const set = (k, id, t, at) => run("readonly", (s) => s.get(k + "/" + id)).then((m) => run("readwrite", (s) => s.put({ key: k + "/" + id, k, id, t, p: (m && m.p) || [], at })));
+  const clear = () => run("readwrite", (s) => s.clear()).catch(() => {});
   const forget = (k) => run("readwrite", (s) => s.delete(range(k))).catch(() => {});
   /* a picture is made smaller before it is kept, which also drops where it was taken */
   function shrink(file) {
@@ -48,5 +52,5 @@ window.Diary = (function () {
       li.querySelector(".di-p").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b || !confirm("Take this picture out of your diary?")) return; e.p.splice(+b.dataset.x, 1); pics(li, e); keep(li, e); });
     });
   }
-  return { open, all, forget, name: (id) => id };
+  return { open, all, every, set, clear, forget, name: (id) => id };
 })();

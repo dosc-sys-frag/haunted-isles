@@ -45,7 +45,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .pl-mine button{min-height:44px;border:0;background:none;color:var(--wisp);font:inherit;font-size:.94rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
 .pl-quiet[hidden],.pl-quiet [hidden]{display:none!important}
 .pl-quiet{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 0}
-.pl-quiet button,.tp-quiet button,.tp-quiet a{min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center}
+.pl-quiet button,.pl-quiet a,.tp-quiet button,.tp-quiet a{min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center}
 .pl-bar{position:sticky;bottom:calc(var(--navh) + 8px);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 0;padding:7px 7px 7px 16px;border:1px solid var(--moss);border-radius:14px;background:rgba(13,16,15,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pl-bar[hidden]{display:none}.pl-bar #barsum{min-height:44px;padding:0;border:0;background:none;color:var(--bone);font:400 .95rem var(--body);text-decoration:underline;text-decoration-color:var(--ash);text-underline-offset:4px;cursor:pointer}
 /* choosing by interest */
@@ -109,6 +109,9 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .tp-more{margin:10px 0 0}.tp-more a{display:inline-flex;align-items:center;min-height:44px}
 .tp-gap{justify-self:start;margin-left:28px;padding:10px 0 10px 16px;border-left:1px dashed rgba(233,162,74,.5);color:var(--ash);font-size:.86rem;font-family:var(--caps);letter-spacing:.06em}
 .tp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px}.tp-quiet{display:flex;flex-wrap:wrap;gap:0 20px;flex-basis:100%}
+/* sending an invitation */
+.tp-send{margin-top:16px;padding:16px;border:1px solid var(--moss);border-radius:14px;background:var(--bog);max-width:520px}.tp-send h3{margin:0 0 8px!important;font-size:1.5rem}.tp-send p{margin:0 0 4px}
+.tp-send form{display:grid;gap:6px}.tp-send label{font-family:var(--caps);letter-spacing:.06em;color:var(--ash);font-size:.92rem;text-transform:lowercase;margin-top:6px}.tp-send input,.tp-send textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--moss);background:var(--peat);color:var(--bone);padding:10px 12px;font:400 16px/1.4 var(--body);resize:vertical}.tp-send .tp-acts{margin-top:12px}
 /* the diary */
 .tp-diary>p{color:#d6cfbd;max-width:36em}.tp-diary ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .di{border:1px solid var(--moss);border-left:2px solid var(--rose);border-radius:12px;background:var(--bog);padding:12px 14px 6px}
@@ -129,7 +132,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 /* ---------- on paper ---------- */
 @media print{
   html,body{background:#fff!important;color:#111!important}
-  .site-nav,.sn-menu,.sn-shade,.tp-acts,#tmsg,.tp-end,.tp-more,.tp-diary>p,.di textarea,.di-add,.di-m,.di-p button,.maplibregl-ctrl{display:none!important}
+  .site-nav,.sn-menu,.sn-shade,.tp-acts,#tmsg,.tp-end,.tp-send,#dsign,.tp-more,.tp-diary>p,.di textarea,.di-add,.di-m,.di-p button,.maplibregl-ctrl{display:none!important}
   body.page{padding:0}
   .tp-cover{min-height:0;background:none!important;display:block}.tp-cover::before{display:none}
   .tp-cover h1{text-shadow:none;font-size:34pt;color:#111}.tp-who,.tp-stop .tag,.tp-visit,.tp-cal{color:#222}

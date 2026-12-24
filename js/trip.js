@@ -53,9 +53,9 @@
 
   const legs = Trips.legs(S);
   h += '<div class="tp-acts">' + legs.map((l) => '<a class="btn go" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") +
-    '<span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><p class="count" id="tmsg" role="status"></p>';
+    '<span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p>';
 
-  h += '<section class="tp-diary"><h2>Your diary</h2><ol id="diary"></ol></section>';
+  h += '<section class="tp-diary"><h2>Your diary</h2><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to keep your diary</a></p></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
   const olds = S.filter((p) => p.et).map((p) => esc(p.et.cap) + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a>");
   if (olds.length) h += '<p class="cred tp-cred">Old pictures. ' + olds.join(". ") + ".</p>";
@@ -69,14 +69,32 @@
 
   const say = (m) => { $("#tmsg").textContent = m; };
   const url = location.href;
-  $("#tshare").addEventListener("click", async () => {
+  const sendLink = async () => {
     try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url }); return; } await navigator.clipboard.writeText(url); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
+  };
+  /* the ferryman takes an invitation to a friend */
+  const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; };
+  $("#tshare").addEventListener("click", () => {
+    const f = $("#tsend"); if (!f.hidden) { f.hidden = true; return; } f.hidden = false;
+    f.innerHTML = Account.has() ? '<h3>Send an invitation</h3><form id="tform"><label for="si">Your friend\'s email</label><input id="si" type="email" autocomplete="off" required><label for="sf">Your name</label><input id="sf" type="text" maxlength="40" autocomplete="given-name" required><label for="sn">A note, if you like</label><textarea id="sn" rows="2" maxlength="240"></textarea><div class="tp-acts"><button type="submit" class="btn go">Send it</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Copy a link instead</button></span></div><p class="count" id="smsg" role="status"></p></form>'
+      : '<h3>Send an invitation</h3><p>Sign in and the ferryman will take it to them.</p><div class="tp-acts"><button type="button" class="btn go" id="sgo">Sign in</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Send a link instead</button></span></div>';
+    $("#slink").addEventListener("click", sendLink);
+    if ($("#sgo")) $("#sgo").addEventListener("click", () => { keepIt(); try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} location.href = "account.html"; });
+    if ($("#tform")) { $("#sf").value = mem("hi-name"); $("#tform").addEventListener("submit", async (e) => {
+      e.preventDefault(); const m = $("#smsg"), b = $("#tform .btn"), to = $("#si").value.trim(); b.disabled = true; m.textContent = "Sending"; mem("hi-name", $("#sf").value.trim());
+      const r = await Account.invite({ to, from: $("#sf").value.trim(), note: $("#sn").value.trim(), name: T.n, date: T.d, who: T.w, stops: S.map((p) => p.id) }); b.disabled = false;
+      m.textContent = r.ok ? "It's on its way to " + to + "." : { email: "That email address doesn't look right.", wait: "That's enough for today. Try again tomorrow, or send a link.", link: "Take the web address out of the name or the note, and try again.", "sign-in": "Sign in again, then send it.", offline: "There's no signal. Try again in a minute." }[r.error] || "That didn't go. Try again in a minute, or send a link.";
+      if (r.ok) { $("#si").value = ""; $("#sn").value = ""; }
+    }); }
   });
   $("#tprint").addEventListener("click", () => print());
   $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt(); say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "You'll find it in Your trips."; $("#tend").appendChild(m); });
 
   Diary.name = (id) => (by[id] ? by[id].n : "Another stop");
-  Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
+  const openDiary = () => Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
+  openDiary(); $("#dsign").hidden = Account.has();
+  $("#dsign").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} });
+  addEventListener("hi-synced", () => { if (!$("#diary").contains(document.activeElement)) openDiary(); });
 
   /* the route, on the same dark map as the rest of the site */
   if (!window.maplibregl) return;

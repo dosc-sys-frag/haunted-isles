@@ -3,12 +3,12 @@ window.Trips = (function () {
   "use strict";
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-  const now = () => Date.now();
+  const now = () => Date.now(), tell = () => { if (window.Account) Account.nudge(); };
 
   /* favourites: { id: [when, 1 or 0] }. One taken off is kept as 0, so that it stays off when devices are joined up later. */
   const favs = () => read("hi-favs", {});
   const isFav = (id) => { const f = favs()[id]; return !!(f && f[1]); };
-  const setFav = (id, on) => { const f = favs(); f[id] = [now(), on ? 1 : 0]; write("hi-favs", f); return on; };
+  const setFav = (id, on) => { const f = favs(); f[id] = [now(), on ? 1 : 0]; write("hi-favs", f); tell(); return on; };
   const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1]).sort((a, b) => f[b][0] - f[a][0]); };
 
   /* trips: [{ k, n, d, w, s: [ids], t, gone }] */
@@ -18,9 +18,9 @@ window.Trips = (function () {
   const key = () => now().toString(36) + Math.random().toString(36).slice(2, 7);
   function save(t) {
     const a = all(), x = { k: t.k || key(), n: String(t.n || "").slice(0, 60), d: /^\d{4}-\d\d-\d\d$/.test(t.d || "") ? t.d : "", w: String(t.w || "").slice(0, 60), s: (t.s || []).slice(0, 24), t: now() };
-    const i = a.findIndex((y) => y.k === x.k); if (i < 0) a.push(x); else a[i] = x; write("hi-trips", a); return x;
+    const i = a.findIndex((y) => y.k === x.k); if (i < 0) a.push(x); else a[i] = x; write("hi-trips", a); tell(); return x;
   }
-  const remove = (k) => { const a = all(), x = a.find((y) => y.k === k); if (x) { x.gone = 1; x.t = now(); x.s = []; write("hi-trips", a); } };
+  const remove = (k) => { const a = all(), x = a.find((y) => y.k === k); if (x) { x.gone = 1; x.t = now(); x.s = []; write("hi-trips", a); tell(); } };
 
   /* the trip being put together, so that a place can be added from the map and found again on the planner */
   const draft = () => { const d = read("hi-draft", {}); return { k: d.k || "", n: d.n || "", d: d.d || "", w: d.w || "", s: Array.isArray(d.s) ? d.s : [] }; };

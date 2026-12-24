@@ -1,0 +1,70 @@
+// The Haunted Isles: the ferryman's emails. One look, made of tables and plain styles so that it holds up in every mail program.
+export const SITE = "https://thehauntedisles.co.uk/";
+export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+const DISPLAY = "'IM Fell English',Georgia,'Times New Roman',serif", CAPS = "'IM Fell English SC','IM Fell English',Georgia,serif", BODY = "Spectral,Georgia,'Times New Roman',serif";
+// Gmail's dark mode turns colours over; the two wrappers keep light words light
+const keep = (h: string) => `<span class="gm-s"><span class="gm-d">${h}</span></span>`;
+export const h1 = (t: string) => `<h1 class="h" style="margin:0 0 12px;font-family:${DISPLAY};font-weight:400;font-size:34px;line-height:1.1;color:#e9e2d0">${keep(esc(t))}</h1>`;
+export const p = (t: string, x = "") => `<p style="margin:0 0 16px;font-family:${BODY};font-size:17px;line-height:1.55;color:#d6cfbd;${x}">${keep(t)}</p>`;
+export const eyebrow = (t: string) => `<p style="margin:0 0 8px;font-family:${CAPS};font-size:14px;letter-spacing:2px;color:#e9a24a">${keep(esc(t))}</p>`;
+export const button = (t: string, u: string) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 6px"><tr><td bgcolor="#e9a24a" style="background:#e9a24a;border-radius:99px"><a href="${esc(u)}" style="display:inline-block;padding:14px 28px;font-family:${CAPS};font-size:17px;letter-spacing:1px;color:#1a1208;text-decoration:none">${esc(t)}</a></td></tr></table>`;
+
+export function shell(o: { title: string; pre: string; top: string; body: string; foot: string }) {
+  return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>${esc(o.title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:wght@400&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;supported-color-schemes:dark}body{margin:0;padding:0;background:#0d100f}u + .body .gm-s{background:#000;mix-blend-mode:screen}u + .body .gm-d{background:#000;mix-blend-mode:difference}a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}img{border:0;outline:none}@media (max-width:480px){.pad{padding-left:20px!important;padding-right:20px!important}.h{font-size:30px!important}}</style></head>
+<body class="body" bgcolor="#0d100f" style="margin:0;padding:0;background:#0d100f">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(o.pre)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d100f" style="background:#0d100f;background-image:linear-gradient(#0d100f,#0d100f)"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
+<tr><td style="line-height:0">${o.top}</td></tr>
+<tr><td class="pad" style="padding:26px 34px 30px">${o.body}</td></tr>
+<tr><td class="pad" style="padding:18px 34px 44px;border-top:1px solid #232c28"><p style="margin:0;font-family:${BODY};font-size:13px;line-height:1.55;color:#a8a494">${o.foot}</p></td></tr>
+</table></td></tr></table></body></html>`;
+}
+export const lantern = `<img src="${SITE}email/lantern.gif" width="600" alt="A lantern on a post, with dark water behind it" style="display:block;width:100%;max-width:600px;height:auto">`;
+const home = `<a href="${SITE}" style="color:#a8a494">The Haunted Isles</a>`;
+
+export function codeMail(code: string) {
+  return {
+    subject: `${code} is your code for The Haunted Isles`,
+    html: shell({
+      title: "Your code", pre: "The ferryman has kept the light on for you.", top: lantern,
+      body: h1("The ferryman's waiting") + p("Tell him these numbers and he'll take you across.") +
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 20px"><tr><td align="center" bgcolor="#151a18" style="background:#151a18;background-image:linear-gradient(#151a18,#151a18);border:1px solid #3a2f1c;border-radius:12px;padding:20px 8px 18px;font-family:${DISPLAY};font-size:42px;line-height:1;letter-spacing:9px;color:#f3c27a">${keep(esc(code))}</td></tr></table>` +
+        p("They're good for an hour.", "margin-bottom:0"),
+      foot: `If you didn't ask for a code, you can ignore this.<br>${home}`,
+    }),
+    text: `The ferryman's waiting.\n\nTell him these numbers and he'll take you across:\n\n${code}\n\nThey're good for an hour. If you didn't ask for a code, you can ignore this.\n\nThe Haunted Isles\n${SITE}`,
+  };
+}
+
+const TEMPER = ["", "Keeps to itself", "Wants company", "Plays tricks", "Follows you", "Means you harm"];
+const NERVE = ["Private. Leave it be", "Easy to visit", "Bring a friend", "Be gone by dark", "Don't go alone", "Think again"];
+// deno-lint-ignore no-explicit-any
+type Place = any;
+export function inviteMail(o: { from: string; name: string; date: string; note: string; stops: Place[]; link: string; stop: string }) {
+  const S = o.stops, lead = S.find((x) => x.et && x.et.w >= x.et.h) || S[0];
+  const pic = (x: Place) => SITE + "img/" + (x.et && x.et.w >= x.et.h ? x.et.f + ".jpg" : x.im.f + ".jpg"), alt = (x: Place) => (x.et && x.et.w >= x.et.h ? x.et.cap : x.n);
+  const day = o.date ? new Date(o.date + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  const top = `<img src="${pic(lead)}" width="600" alt="${esc(alt(lead))}" style="display:block;width:100%;max-width:600px;height:auto">`;
+  const cell = (src: string, w: number, h: number, t: string) => `<td valign="middle" width="50%" style="padding:8px 6px 8px 10px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td><img src="${SITE}email/${src}" width="${w}" height="${h}" alt="" style="display:block"></td><td style="padding-left:9px;font-family:${DISPLAY};font-size:16px;line-height:1.2;color:#e9e2d0">${keep(esc(t))}</td></tr></table></td>`;
+  const stops = S.slice(0, 8).map((x, i) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#151a18" style="margin:0 0 14px;background:#151a18;background-image:linear-gradient(#151a18,#151a18);border:1px solid #232c28;border-radius:12px;border-collapse:separate;overflow:hidden">
+${x === lead ? "" : `<tr><td style="line-height:0"><img src="${pic(x)}" width="530" alt="${esc(alt(x))}" style="display:block;width:100%;height:auto;border-radius:12px 12px 0 0"></td></tr>`}
+<tr><td style="padding:16px 18px 14px"><p style="margin:0 0 2px;font-family:${DISPLAY};font-size:24px;line-height:1.15;color:#e9e2d0">${keep(`<span style="color:#e9a24a">${i + 1}.</span> ${esc(x.n)}`)}</p><p style="margin:0 0 8px;font-family:${BODY};font-size:14px;color:#a8a494">${keep(esc(x.pl))}</p><p style="margin:0 0 12px;font-family:${DISPLAY};font-style:italic;font-size:18px;line-height:1.35;color:#d6cfbd">${keep(esc(x.tag))}</p>
+${x.g && x.g[0] ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0e0d" style="background:#0a0e0d;background-image:linear-gradient(#0a0e0d,#0a0e0d);border-radius:8px"><tr>${x.g[2] ? cell(`ghost${x.g[2]}.png`, 44, 44, TEMPER[x.g[2]]) : ""}${cell(`candles${x.g[3]}.png`, 54, 45, NERVE[x.g[3]])}</tr></table>` : ""}
+</td></tr></table>`).join("") + (S.length > 8 ? p(`And ${S.length - 8} more.`) : "");
+  const title = o.name || (S.length > 1 ? S[0].n + " to " + S[S.length - 1].n : S[0].n);
+  return {
+    subject: `${o.from} wants you to come: ${title}`,
+    html: shell({
+      title, pre: `${day ? day + ". " : ""}${S.map((x) => x.n).join(", ")}`, top,
+      body: eyebrow("a haunted road trip") + h1(title) + (day ? p(esc(day), `font-family:${DISPLAY};font-style:italic;font-size:20px;color:#e3dcc9;margin-bottom:12px`) : "") +
+        p(`${esc(o.from)} is going, and wants you to come too.`) +
+        (o.note ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px"><tr><td style="border-left:2px solid #e9a24a;padding:2px 0 2px 14px;font-family:${DISPLAY};font-style:italic;font-size:19px;line-height:1.4;color:#e9e2d0">${keep(esc(o.note))}</td></tr></table>` : "") +
+        button("See the trip", o.link) + `<div style="height:26px;line-height:26px">&nbsp;</div>` + stops + button("See the trip", o.link),
+      foot: `${esc(o.from)} asked the ferryman to bring you this. <a href="${esc(o.stop)}" style="color:#a8a494">Don't bring me any more</a><br>${home}`,
+    }),
+    text: `${o.from} is going on a haunted road trip, and wants you to come too.\n\n${title}${day ? "\n" + day : ""}${o.note ? `\n\n"${o.note}"` : ""}\n\n${S.map((x, i) => `${i + 1}. ${x.n}, ${x.pl}\n   ${x.tag}`).join("\n")}\n\nSee the trip: ${o.link}\n\nDon't bring me any more: ${o.stop}\n\nThe Haunted Isles\n${SITE}`,
+  };
+}

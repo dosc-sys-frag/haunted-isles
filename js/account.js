@@ -1,0 +1,58 @@
+/* The Haunted Isles: signing in, and keeping favourites, trips and the words in a diary the same on every device.
+   Nothing is loaded from Supabase unless somebody is signed in or is signing in. Newest wins, and something taken off on one device stays off. */
+window.Account = (function () {
+  "use strict";
+  const URL_ = "https://oyshorvqybvrrwtydket.supabase.co", KEY = "sb_publishable_GOV57XBHduENIm6fT5_TnA_dDSKDLx3", AUTH = "hi-auth";   /* both are public: the database's own rules decide who sees what */
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const has = () => { try { return !!localStorage.getItem(AUTH); } catch (e) { return false; } };
+  let sb = null, load = null, user = null, busy = null, later = 0;
+  const client = () => load || (load = new Promise((ok, no) => {
+    const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"; s.onload = () => { sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: AUTH } }); ok(sb); }; s.onerror = () => { load = null; no(new Error("offline")); }; document.head.appendChild(s);
+  }));
+  async function who() { if (user) return user; if (!has()) return null; const c = await client(), { data } = await c.auth.getSession(); return (user = data.session ? data.session.user : null); }
+  async function call(body) {
+    const h = { "Content-Type": "application/json", apikey: KEY }; if (user && sb) { const { data } = await sb.auth.getSession(); if (data.session) h.Authorization = "Bearer " + data.session.access_token; }
+    let r; try { r = await fetch(URL_ + "/functions/v1/ferryman", { method: "POST", headers: h, body: JSON.stringify(body) }); } catch (e) { return { error: "offline" }; }
+    return r.json().catch(() => ({ error: "broken" }));
+  }
+  const ask = (email) => call({ do: "code", email });
+  async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); return true; }
+  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
+  /* signing out leaves everything where it is. If somebody else then signs in here, they start with a clean page. */
+  async function own(id) { let was = ""; try { was = localStorage.getItem("hi-owner") || ""; } catch (e) {} if (was && was !== id) await wipe(); try { localStorage.setItem("hi-owner", id); } catch (e) {} }
+  async function out() { const c = await client(); await sync(); try { await c.auth.signOut({ scope: "local" }); } catch (e) {} try { localStorage.removeItem(AUTH); } catch (e) {} user = null; }
+  async function gone() { const c = await client(), { error } = await c.rpc("delete_me"); if (error) return false; try { await c.auth.signOut({ scope: "local" }); localStorage.removeItem(AUTH); localStorage.removeItem("hi-owner"); } catch (e) {} user = null; await wipe(); return true; }
+
+  const ms = (s) => new Date(s).getTime(), iso = (n) => new Date(n).toISOString();
+  async function sync() {
+    if (busy) return busy; if (!(await who())) return false;
+    return (busy = (async () => {
+      let changed = false; const uid = user.id;
+      const [F, T, D] = await Promise.all([sb.from("favourites").select("place_id,kept,updated_at"), sb.from("trips").select("k,name,trip_date,who,stops,gone,updated_at"), sb.from("diary").select("k,place_id,words,updated_at")]);
+      for (const r of [F, T, D]) if (r.error) throw r.error;
+      /* favourites */
+      const f = read("hi-favs", {}), up = [], seen = new Set();
+      F.data.forEach((r) => { seen.add(r.place_id); const m = f[r.place_id], t = ms(r.updated_at); if (!m || t > m[0]) { if (!m || !!m[1] !== r.kept) changed = true; f[r.place_id] = [t, r.kept ? 1 : 0]; } else if (m[0] > t) up.push(r.place_id); });
+      Object.keys(f).forEach((id) => { if (!seen.has(id)) up.push(id); }); write("hi-favs", f);
+      if (up.length) { const { error } = await sb.from("favourites").upsert(up.map((id) => ({ user_id: uid, place_id: id, kept: !!f[id][1], updated_at: iso(f[id][0]) }))); if (error) throw error; }
+      /* trips */
+      let t = read("hi-trips", []); if (!Array.isArray(t)) t = []; const by = Object.fromEntries(t.map((x) => [x.k, x])), tu = [], ts = new Set();
+      T.data.forEach((r) => { ts.add(r.k); const m = by[r.k], at = ms(r.updated_at); if (!m || at > m.t) { by[r.k] = { k: r.k, n: r.name, d: r.trip_date || "", w: r.who, s: r.stops, t: at }; if (r.gone) by[r.k].gone = 1; changed = true; } else if (m.t > at) tu.push(r.k); });
+      Object.keys(by).forEach((k) => { if (!ts.has(k)) tu.push(k); }); write("hi-trips", Object.values(by));
+      if (tu.length) { const { error } = await sb.from("trips").upsert(tu.map((k) => { const x = by[k]; return { user_id: uid, k, name: x.n || "", trip_date: x.d || null, who: x.w || "", stops: x.s || [], gone: !!x.gone, updated_at: iso(x.t) }; })); if (error) throw error; }
+      /* the words in the diary. Pictures stay where they were added. */
+      if (window.Diary) {
+        const mine = Object.fromEntries((await Diary.every()).map((e) => [e.k + "/" + e.id, e])), du = [], ds = new Set();
+        for (const r of D.data) { const key = r.k + "/" + r.place_id, m = mine[key], at = ms(r.updated_at); ds.add(key); if (by[r.k] && by[r.k].gone) continue; if (!m || at > m.at) { if ((m ? m.t : "") !== r.words) { await Diary.set(r.k, r.place_id, r.words, at); changed = true; } } else if (m.at > at && m.t !== r.words) du.push(m); }
+        Object.keys(mine).forEach((key) => { if (!ds.has(key) && mine[key].t) du.push(mine[key]); });
+        if (du.length) { const { error } = await sb.from("diary").upsert(du.map((e) => ({ user_id: uid, k: e.k, place_id: e.id, words: e.t.slice(0, 20000), updated_at: iso(e.at) }))); if (error) throw error; }
+        const dead = Object.values(by).filter((x) => x.gone && D.data.some((r) => r.k === x.k)).map((x) => x.k); if (dead.length) { await sb.from("diary").delete().in("k", dead); }
+      }
+      if (changed) dispatchEvent(new Event("hi-synced")); return true;
+    })().catch((e) => { console.warn("sync", e && e.message); return false; }).finally(() => { busy = null; }));
+  }
+  /* something was changed here: send it on in a moment */
+  const nudge = () => { if (!has()) return; clearTimeout(later); later = setTimeout(sync, 1200); };
+  if (has()) { sync(); document.addEventListener("visibilitychange", () => { if (document.hidden) { if (later) { clearTimeout(later); sync(); } } else sync(); }); }
+  return { has, who, ask, enter, out, gone, sync, nudge, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
+})();
