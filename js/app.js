@@ -23,7 +23,7 @@
   const J = (u) => Get(u);
   const [G, T, style] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => []), J("https://tiles.openfreemap.org/styles/dark")]);
   G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
-  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
+  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
 
@@ -248,7 +248,9 @@
   }
   const spot = (x) => { if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
   function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : ""), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
+  /* an old engraving or photograph of it, where there is one */
+  const oldPic = (a) => a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" style="height:auto" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
+  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
   let CF = [], CC = [];
   function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
   const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -263,7 +265,7 @@
   }
 
   function openAncient(i) {
-    const a = A[i], old = a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
+    const a = A[i], old = oldPic(a);
     openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), "<p>" + esc(a.s) + "</p>" + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
   }
   function openLey(id, fromHash) {

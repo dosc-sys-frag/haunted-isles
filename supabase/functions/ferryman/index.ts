@@ -29,7 +29,7 @@ async function invite(req: Request, b: Any) {
   if (!guide || Date.now() - got > 36e5) { const all = await (await fetch(SITE + "data/guide.json")).json(); guide = all.places;
     /* the short hauntings and the ancient sites, in the same shape. One with no id or no place is an older copy, and is left out */
     const short = (t: string) => t.split(/(?<=[.!?]) (?=[A-Z])/)[0].replace(/\.$/, "");
-    guide!.push(...(all.haunts || []).filter((h: Any) => h[6]).map((h: Any) => ({ id: h[6], n: h[2], pl: h[7], tag: short(h[3]) })));
+    guide!.push(...(all.haunts || []).filter((h: Any) => h[6]).map((h: Any) => ({ id: h[6], n: h[2], pl: h[7], tag: short(h[3]), et: h[8] })));
     try { guide!.push(...(await (await fetch(SITE + "data/ancient.json")).json()).filter((a: Any) => a[6]).map((a: Any) => ({ id: a[6], n: a[2], pl: a[7], tag: short(a[4]), et: a[8] }))); } catch (_) { /* the main places are still there */ } got = Date.now(); }
   const by = Object.fromEntries(guide!.map((x) => [x.id, x])), stops = (Array.isArray(b.stops) ? b.stops : []).slice(0, 24).map((i: string) => by[i]).filter(Boolean);
   if (!stops.length) return json(req, { error: "stops" }, 400);

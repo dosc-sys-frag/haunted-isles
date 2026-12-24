@@ -45,7 +45,7 @@ This is a guide and James has said not to apply it rigidly. Use judgement.
 
 ## Old engravings
 
-`content/etchings.json` lists one old engraving or drawing for each place that has one: the picture (`img/e_<place>.jpg`, on the same paper tone), what it shows, who made it, when, and the book it is from. The road trips use them on the cover, at the stops and in the diary. All of them are out of copyright, taken from Project Gutenberg's copies of old illustrated books. Only add one that shows the place itself, or say plainly in `cap` what it shows, and only by somebody who died at least 70 years ago or whose name is lost.
+`content/etchings.json` lists one old engraving or drawing for each place that has one: the picture (`img/e_<place>.jpg`, on the same paper tone), what it shows, who made it, when, and the book it is from. The road trips use them on the cover, at the stops and in the diary, and the ancient sites and short hauntings show theirs on the map as well. `place` can be the id of any of those. A few ancient sites have an old photograph instead, and `by` says so. Check that it is the right place: the first search found the wrong Prestbury, the wrong Newark and Salisbury labelled as Old Sarum. All of them are out of copyright, taken from Project Gutenberg's copies of old illustrated books. Only add one that shows the place itself, or say plainly in `cap` what it shows, and only by somebody who died at least 70 years ago or whose name is lost.
 
 ## Credit
 
