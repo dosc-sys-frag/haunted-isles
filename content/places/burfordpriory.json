@@ -1,0 +1,42 @@
+{
+ "id": "burfordpriory",
+ "n": "Burford Priory",
+ "pl": "Burford, Oxfordshire",
+ "nat": "England",
+ "era": "1600s to now",
+ "tag": "A bell rings at two in the morning, when the monks used to get up",
+ "text": [
+  "Nuns lived at Burford Priory for much of the last century, and they weren't by themselves. A monk in brown went about the house. He'd be in the entrance hall, or going along the path to the chapel, and he walked down the corridor to the rooms where the sisters slept. Sometimes at two in the morning a bell rang that wasn't one of theirs. Two in the morning was when the monks had been called out of bed to pray, four hundred years before.",
+  "The man in the kitchen garden was another matter. He carried an old-fashioned gun and he was seen regularly, walking among the vegetables. In the 1690s a man named John Pryor had been found dead in the grounds. The lady of the house had an earl for a husband, and it was the earl who was put on trial for it and let off. They hanged the gamekeeper instead, and there wasn't much to say that he'd done it.",
+  "The nuns prayed for him, and he hasn't been seen in the garden since. The bell and the monk are another thing, and so is the screaming that comes from the ground where the monks were buried."
+ ],
+ "visit": "A private house again now, and not open. The gates are on Priory Lane in the town.",
+ "grade": {
+  "last": "No single date",
+  "by": "The nuns who lived there",
+  "temper": 1,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Dark Oxfordshire",
+   "https://www.darkoxfordshire.co.uk/explore/haunted-burford-priory/"
+  ],
+  [
+   "Burford Priory on Wikipedia",
+   "https://en.wikipedia.org/wiki/Burford_Priory"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The brown monk and where he is seen, the 2am bell, screams and singing by the old graveyard, the gamekeeper in the vegetable garden until the nuns prayed, Pryor's death, the Earl of Abercorn's trial",
+   "src": "https://www.darkoxfordshire.co.uk/explore/haunted-burford-priory/"
+  }
+ ],
+ "lat": 51.8093,
+ "lon": -1.6389,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

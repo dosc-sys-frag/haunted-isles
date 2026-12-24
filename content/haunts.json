@@ -304,36 +304,12 @@
   "what": ""
  },
  {
-  "n": "Scarborough Castle",
-  "lat": 54.2869,
-  "lon": -0.388,
-  "line": "Three ghosts, and one of them is a Roman soldier. Piers Gaveston, the favourite of Edward II, was besieged here in 1312 and killed soon after.",
-  "src": "https://en.wikipedia.org/wiki/Scarborough_Castle",
-  "what": "medieval castle overlooking Scarborough, North Yorkshire, England"
- },
- {
-  "n": "Littleport",
-  "lat": 52.4568,
-  "lon": 0.3046,
-  "line": "A great black dog died saving a girl from a friar, and still walks the fen road.",
-  "src": "https://en.wikipedia.org/wiki/Littleport",
-  "what": "village and civil parish in Cambridgeshire, England"
- },
- {
   "n": "Newark Castle, Selkirkshire",
   "lat": 55.5553,
   "lon": -2.9186,
   "line": "After the battle of Philiphaugh in 1645, hundreds of women and children were killed here. Their cries are heard on 13 September.",
   "src": "https://en.wikipedia.org/wiki/Newark_Castle,_Selkirkshire",
   "what": ""
- },
- {
-  "n": "Huntingtower Castle",
-  "lat": 56.4094,
-  "lon": -3.4883,
-  "line": "Lady Greensleeves jumped from one tower to the other to keep her mother from finding her with her lover. The gap is still called the Maiden's Leap.",
-  "src": "https://en.wikipedia.org/wiki/Huntingtower_Castle",
-  "what": "castle in Perth and Kinross, Scotland"
  },
  {
   "n": "Knock Castle",
@@ -352,14 +328,6 @@
   "what": "castle in Fife, Scotland"
  },
  {
-  "n": "Jay's Grave",
-  "lat": 50.6051,
-  "lon": -3.7927,
-  "line": "Kitty Jay killed herself and was buried at the crossroads, some time around 1800. There are always fresh flowers on the grave, and nobody owns up to putting them there.",
-  "src": "https://en.wikipedia.org/wiki/Jay%27s_Grave",
-  "what": "archaeological site in Manaton, Teignbridge, England"
- },
- {
   "n": "Jingling Geordie's Hole",
   "lat": 55.018,
   "lon": -1.417,
@@ -368,28 +336,12 @@
   "what": "cave in Tynemouth, Tyne and Wear, England"
  },
  {
-  "n": "Kinneil House",
-  "lat": 56.0071,
-  "lon": -3.6342,
-  "line": "Lady Alice jumped from the house to get away from a cruel husband. In 1823 the maids said she stamped about at night in boots.",
-  "src": "https://en.wikipedia.org/wiki/Kinneil_House",
-  "what": "castle in Falkirk, Scotland"
- },
- {
   "n": "Leicester Guildhall",
   "lat": 52.6347,
   "lon": -1.1377,
   "line": "Five ghosts have been counted here, more than in any other building in Leicester.",
   "src": "https://en.wikipedia.org/wiki/Leicester_Guildhall",
   "what": "Grade I listed seat of local government, and museum, in Leicester"
- },
- {
-  "n": "Leith Hall",
-  "lat": 57.3563,
-  "lon": -2.7647,
-  "line": "John Leith was shot in the head on Christmas Day 1763. A guest woke in 1968 to find him by the bed, with a dirty bandage over his eyes.",
-  "src": "https://en.wikipedia.org/wiki/Leith_Hall",
-  "what": "country house in Kennethmont, Aberdeenshire, Scotland"
  },
  {
   "n": "Lennox Tower",
@@ -406,14 +358,6 @@
   "line": "The Lily of Lumley was thrown down the well by two priests, who told her husband she had gone to be a nun. Visiting cricketers have refused to sleep in the hotel.",
   "src": "https://en.wikipedia.org/wiki/Lumley_Castle",
   "what": "Grade I listed quadrangular castle in County Durham, England"
- },
- {
-  "n": "Meggernie Castle",
-  "lat": 56.5839,
-  "lon": -4.3563,
-  "line": "A man killed his wife and cut her in two. The top half is upstairs, and the bottom half is on the ground floor.",
-  "src": "https://en.wikipedia.org/wiki/Meggernie_Castle",
-  "what": "castle in Perth and Kinross, Scotland"
  },
  {
   "n": "Northam Bridge",
@@ -520,14 +464,6 @@
   "what": ""
  },
  {
-  "n": "Comlongon Castle",
-  "lat": 55.0066,
-  "lon": -3.4409,
-  "line": "Marion Carruthers took refuge here from a marriage she didn't want, and fell from the tower. She is heard more often than she is seen.",
-  "src": "https://en.wikipedia.org/wiki/Comlongon_Castle",
-  "what": "castle in Dumfries and Galloway, Scotland"
- },
- {
   "n": "Craig House, Edinburgh",
   "lat": 55.9229,
   "lon": -3.2264,
@@ -584,28 +520,12 @@
   "what": "theatre and music venue in Edinburgh, Scotland, a former cinema"
  },
  {
-  "n": "Golden Fleece, York",
-  "lat": 53.9587,
-  "lon": -1.0797,
-  "line": "Lady Alice Peckett, whose husband once owned the house, still walks about in it.",
-  "src": "https://en.wikipedia.org/wiki/Golden_Fleece,_York",
-  "what": ""
- },
- {
   "n": "Goodrich Castle",
   "lat": 51.8767,
   "lon": -2.6157,
   "line": "Alice Birch and her lover rode out of the besieged castle in the Civil War, and drowned trying to cross the Wye.",
   "src": "https://en.wikipedia.org/wiki/Goodrich_Castle",
   "what": "Grade I listed castle in Goodrich, Herefordshire, England"
- },
- {
-  "n": "Hellfire Caves",
-  "lat": 51.646,
-  "lon": -0.8027,
-  "line": "Sukie was a young maid who was killed by accident when some men played a joke on her. Paul Whitehead, who was steward of the Hell-Fire Club, is down there as well.",
-  "src": "https://en.wikipedia.org/wiki/Hellfire_Caves",
-  "what": "network of man-made caverns in West Wycombe, Buckinghamshire, England"
  },
  {
   "n": "Dead Man's Walk, Oxford",
@@ -622,14 +542,6 @@
   "line": "Molly was a maid, and she glides across the ground floor with her feet out of sight. Jane Austen danced here on her eighteenth birthday.",
   "src": "https://en.wikipedia.org/wiki/Dolphin_Hotel,_Southampton",
   "what": ""
- },
- {
-  "n": "Burford Priory",
-  "lat": 51.8093,
-  "lon": -1.6389,
-  "line": "A small brown monk who walks through walls, and bells at two in the morning. In October a gamekeeper with an old flintlock comes out by the vegetable garden.",
-  "src": "https://en.wikipedia.org/wiki/Burford_Priory",
-  "what": "former priory at Burford in West Oxfordshire, England"
  },
  {
   "n": "Castle Grant",
@@ -667,7 +579,7 @@
   "n": "Eltham Palace",
   "lat": 51.4471,
   "lon": 0.0484,
-  "line": "A member of staff who died has gone on giving tours when the palace is empty.",
+  "line": "A member of staff died the week after he retired. Since then he has taken visitors round the palace on a day when it was meant to be empty.",
   "src": "https://en.wikipedia.org/wiki/Eltham_Palace",
   "what": "historic house museum"
  },
@@ -712,22 +624,6 @@
   "what": "castle in Angus, Scotland"
  },
  {
-  "n": "Culzean Castle",
-  "lat": 55.3546,
-  "lon": -4.7893,
-  "line": "A piper was sent into the caves below the castle to prove that they were not haunted. He was never seen again, but he has been heard.",
-  "src": "https://en.wikipedia.org/wiki/Culzean_Castle",
-  "what": "country house incorporating earlier castle and tower house fabric, near Maybole, South Ayrshire, Scotland"
- },
- {
-  "n": "Bruce Castle",
-  "lat": 51.5992,
-  "lon": -0.0753,
-  "line": "Lady Constantia Coleraine died young in 1680, and people said she had jumped. She haunted the castle for the next two centuries, and has not been seen lately.",
-  "src": "https://en.wikipedia.org/wiki/Bruce_Castle",
-  "what": "manor house in London"
- },
- {
   "n": "Castle of Mey",
   "lat": 58.647,
   "lon": -3.2245,
@@ -742,14 +638,6 @@
   "line": "Aleister Crowley came here to call up spirits, and left before he had finished sending them away. The house burned in 2015 and is being restored.",
   "src": "https://en.wikipedia.org/wiki/Boleskine_House",
   "what": "Manor on the south-east side of Loch Ness in the Scottish Highlands"
- },
- {
-  "n": "Cortachy Castle",
-  "lat": 56.7236,
-  "lon": -2.985,
-  "line": "A drummer was stuffed into his own drum and thrown from the tower. He plays when an Ogilvy is going to die.",
-  "src": "https://en.wikipedia.org/wiki/Cortachy_Castle",
-  "what": "castle in Angus, Scotland"
  },
  {
   "n": "Bursledon",

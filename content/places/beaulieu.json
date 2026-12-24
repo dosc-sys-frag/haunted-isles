@@ -42,6 +42,15 @@
  "lon": -1.4502,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "beaulieu",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "This photo was taken by Przemysław JahrAutorem zdjęcia jest ",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:BeaulieuAbbey5.JPG"
+  }
+ },
  "ex": null
 }

@@ -1,0 +1,43 @@
+{
+ "id": "meggernie",
+ "n": "Meggernie Castle",
+ "pl": "Glen Lyon, Perthshire",
+ "nat": "Scotland",
+ "era": "About 1870 to 1928",
+ "tag": "He was woken by a kiss, and it burned",
+ "text": [
+  "A clergyman called Simmons was staying at Meggernie for the shooting when something kissed him on the cheek in the night, and it was so hot that it woke him up. He sat up and saw a woman going away from the bed towards the wall. There was only the top half of her. She went into the room next door, where his friend Beaumont Featherstone was asleep, so he got up and tried the door between them. It was locked. His face went on hurting as though it had been burned, but when he held a light to the glass there wasn't a mark on it.",
+  "Featherstone had had a night of it too. At about half past two his room had filled with a pink light and there was a woman standing at the end of the bed. She leaned right over him. He said that she would have been beautiful if it hadn't been for the look of despair on her face. She backed away into the little closet between the two rooms, and when he followed her in there was only a towel rail.",
+  "The story in the glen is that one of the Menzies lairds had killed his young wife in that tower because he was jealous of her. He cut the body in two so that it would be easier to hide, and gave out that she had been drowned on their travels. He hadn't finished getting rid of her when he was found dead himself.",
+  "A kitchen maid met the other half in a passage downstairs. In 1928 a doctor from Aberfeldy was sleeping in one of the lower rooms when he heard footsteps and looked up, and the woman was above him, close to the ceiling, with the pink light coming off her."
+ ],
+ "visit": "A private house at the far end of a long glen. You can see it from the road, but don't go up to it.",
+ "grade": {
+  "last": "1928",
+  "by": "Guests, asleep in the old tower",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Meggernie, from Scotland's Ghastly Ghosts by Martin Coventry",
+   "https://www.goblinshead.co.uk/bogles/meggernie/"
+  ],
+  [
+   "Meggernie Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Meggernie_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Simmons's letter of January 1882, Featherstone's of January 1883, the visit in about 1869 or 1870, the locked door, the towel rail, the kitchen servant, Dr MacKay in 1928, the legend",
+   "src": "https://www.goblinshead.co.uk/bogles/meggernie/"
+  }
+ ],
+ "lat": 56.5839,
+ "lon": -4.3563,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

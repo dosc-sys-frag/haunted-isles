@@ -49,6 +49,15 @@
  "lon": -3.1979,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "furness",
+  "w": 900,
+  "h": 424,
+  "c": {
+   "a": "Geni",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Barrow-in-Furness_-_Furness_Abbey_-_20281224192239.jpg"
+  }
+ },
  "ex": null
 }

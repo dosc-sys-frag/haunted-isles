@@ -1,0 +1,55 @@
+{
+ "id": "jaysgrave",
+ "n": "Jay's Grave",
+ "pl": "near Hound Tor, Dartmoor",
+ "nat": "England",
+ "era": "About 1790 to now",
+ "tag": "There are always flowers on it, and nobody sees who brings them",
+ "text": [
+  "Beside a lane on Dartmoor, where a green track goes off across the fields, there's a small mound with a stone at its head. The girl under it had been given the name Jay at the poorhouse in Newton Abbot, because she was an orphan and they had to call her something. People call her Kitty. When she was old enough to work she was sent to a farm near Manaton. The farmer's son took notice of her, and when it was found that she was going to have a baby they turned her out. She ended her life in one of the barns.",
+  "A person who had done that couldn't be buried in the churchyard. They put her out at the edge of the parish, where the road and the track cross, so that if she got up again she wouldn't know which way to go.",
+  "In about 1850 a man called James Bryant opened the mound. Everybody told him that it was only an animal. It was the skull and bones of a young woman, and he had them put into a box and buried again in the same place, with a stone to mark it.",
+  "There have been flowers on the grave for as long as anybody can remember, and they are fresh. A writer who lived nearby used to be given the credit for it, but she died in 1955 and they still came. Drivers going by at night have caught somebody in their headlights, and there are people who've seen it by moonlight as well, a figure in a dark hood kneeling beside the mound with its face in its hands."
+ ],
+ "visit": "Free and always open, on the lane between Heatree Cross and Hound Tor. There is a little room to pull in. People leave coins, shells and candles.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Legendary Dartmoor",
+   "https://www.legendarydartmoor.co.uk/?p=3065"
+  ],
+  [
+   "Dartmoor National Park",
+   "https://www.dartmoor.gov.uk/learning/dartmoor-legends/the-legend-of-jays-grave"
+  ],
+  [
+   "Jay's Grave on Wikipedia",
+   "https://en.wikipedia.org/wiki/Jay%27s_Grave"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The poorhouse and the name, Canna farm near Manaton, the farmer's son, some say 1790; the crossroads; Bryant, animal bones, a newspaper report of 1851, the box; Beatrice Chase died 1955; the cloaked figure on moonlit nights with its head in its hands",
+   "src": "https://www.legendarydartmoor.co.uk/?p=3065"
+  },
+  {
+   "says": "Motorists have glimpsed figures in their headlights; a dark hooded figure kneeling",
+   "src": "https://en.wikipedia.org/wiki/Jay%27s_Grave"
+  },
+  {
+   "says": "Fresh flowers, no one knows who leaves them",
+   "src": "https://www.dartmoor.gov.uk/learning/dartmoor-legends/the-legend-of-jays-grave"
+  }
+ ],
+ "lat": 50.6051,
+ "lon": -3.7927,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

@@ -1,0 +1,59 @@
+{
+ "id": "leithhall",
+ "n": "Leith Hall",
+ "pl": "near Huntly, Aberdeenshire",
+ "nat": "Scotland",
+ "era": "1763 to now",
+ "tag": "He stood at the end of the bed with his head bandaged",
+ "text": [
+  "Three days before Christmas in 1763 they brought John Leith home from Aberdeen with a bullet in his head. He had been drinking in a tavern there when another man said that the meal he sold from Leith Hall had been mixed with something to make it go further. It finished with pistols. He lived until Christmas Day.",
+  "Two hundred years later a novelist called Elizabeth Byrd rented part of the house with her husband. She woke up one night in 1968 and there was a man standing at the foot of the bed in Highland dress. His head was wrapped in bandages and the blood had come through them.",
+  "Others have seen him since, in dark green trousers and a shirt, with the bandage down over his eyes. He looks as though he is in a great deal of pain. People hear children playing in the house as well, and there's a dog that belonged to the family."
+ ],
+ "visit": "National Trust for Scotland. The gardens and grounds are open all year. The house is by tour and shuts for the winter.",
+ "grade": {
+  "last": "No single date",
+  "by": "Elizabeth Byrd, waking in the night",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "National Trust for Scotland: ghost stories, part 2",
+   "https://nts.org.uk/stories/scottish-ghost-stories-witches-murder-and-folklore-part-2"
+  ],
+  [
+   "National Trust for Scotland: a tale of two duels",
+   "https://nts.org.uk/stories/facing-our-past-leith-halls-tale-of-two-duels"
+  ],
+  [
+   "Leith Hall on Wikipedia",
+   "https://en.wikipedia.org/wiki/Leith_Hall"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Shot in a drunken brawl in Aberdeen in 1763; died on Christmas Day, three days after being brought home; green trousers and bandage; dog and children",
+   "src": "https://nts.org.uk/stories/scottish-ghost-stories-witches-murder-and-folklore-part-2"
+  },
+  {
+   "says": "Killed by Abernethy of Mayen, 21 December 1763",
+   "src": "https://nts.org.uk/stories/facing-our-past-leith-halls-tale-of-two-duels"
+  },
+  {
+   "says": "Accused of adulterating the grain; Elizabeth Byrd in 1968, highland dress, bloody bandages, foot of the bed",
+   "src": "https://en.wikipedia.org/wiki/Leith_Hall"
+  }
+ ],
+ "lat": 57.3563,
+ "lon": -2.7647,
+ "credit": {
+  "a": "Anne Burgess",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Leith_Hall_-_geograph.org.uk_-_7713690.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

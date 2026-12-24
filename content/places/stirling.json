@@ -4,12 +4,12 @@
  "pl": "Stirling",
  "nat": "Scotland",
  "era": "1561 to now",
- "tag": "She had a bad feeling about the Queen, and she was right",
+ "tag": "She had a feeling that the Queen would be hurt by fire",
  "text": [
   "On the night of 13 September 1561 a servant girl at Stirling Castle sat up with Mary, Queen of Scots. She was a Highland girl, and she'd had a feeling that the Queen was going to be hurt by fire. So she kept watch beside the bed with a candle burning, and at some point in the night she fell asleep. The candle caught the bed curtains. They got Mary out of the smoke alive, and the girl died.",
   "She comes back in a green dress, and it isn't thought to be good news when she does. She is taken for a warning, and most often it's of a fire.",
   "One of those who met her was a young soldier, when the Argyll and Sutherland Highlanders were still living there. He was standing at the top of the steps outside their building when she came gliding down towards him, all in green. He didn't get out of the way in time. She went through him and carried on.",
-  "The others keep to the ground outside the walls. There's a pink glow among the graves by the church that leaves people feeling as if they had lost somebody, and a woman in black on the path that goes round below the rock. People on that path at night feel that something bad is about to happen. Indoors, at the foot of the Prince's Tower, somebody who wrote down the castle's ghost stories saw the handle of a door go round by itself."
+  "There is a man in a bright kilt who looks so solid that visitors take him for one of the guides and go over to ask him something. He walks off through a doorway that was bricked up years ago. And there are footsteps on the roof when nobody is up there. In 1820 the man on guard didn't come down when his turn was over, and they went up and found him dead, with a look of terror on his face. Nobody ever knew what he had seen."
  ],
  "visit": "Historic Environment Scotland, ticketed, open all year. The Back Walk below the rock and the old graveyard are free and always open.",
  "grade": {
@@ -24,6 +24,10 @@
    "https://blog.historicenvironment.scot/2023/10/ghost-stories-from-stirling-castle/"
   ],
   [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=71143"
+  ],
+  [
    "Stirling Castle on Wikipedia",
    "https://en.wikipedia.org/wiki/Stirling_Castle"
   ]
@@ -36,12 +40,25 @@
   {
    "says": "The Green Lady as a warning, often of fire",
    "src": "https://en.wikipedia.org/wiki/Stirling_Castle"
+  },
+  {
+   "says": "The Highland warrior taken for a guide, the bricked-up doorway, the guardsman found dead in 1820 and the footsteps",
+   "src": "https://www.spookyisles.com/?p=71143"
   }
  ],
  "lat": 56.1239,
  "lon": -3.9478,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "stirling",
+  "w": 900,
+  "h": 610,
+  "c": {
+   "a": "John McPake",
+   "l": "CC BY 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Stirling_Castle_Aerial_Photo.jpg"
+  }
+ },
  "ex": null
 }

@@ -1,0 +1,47 @@
+{
+ "id": "littleport",
+ "n": "Littleport",
+ "pl": "the Fens, near Ely, Cambridgeshire",
+ "nat": "England",
+ "era": "1800s to 1906",
+ "tag": "You can hear it trotting behind you, and then you feel its breath",
+ "text": [
+  "There was a stretch of the main road between Littleport and Brandon Creek that people didn't like to walk after dark. They'd hear something trotting along behind them, and when they walked faster it did too, until they could feel hot breath on the backs of their legs. On black nights the people who lived out there were kept awake by it howling.",
+  "It was a big black dog, and it was waiting for its master. He'd been drowned in the Ouse beside that road in the early 1800s, and it went up and down that road for the best part of a hundred years.",
+  "In 1906 a man from the village was driving his car along there when he ran into something solid. They never found what it was. It was right beside the place where the dog's master had gone into the river. Nobody has heard it since.",
+  "Another one is buried a few miles off towards Shippea Hill. A girl was sent out to pick mint by the mere when a friar caught hold of her, and a huge black dog came out of nowhere and went for him. They killed each other. The men of the village threw the friar into the water, and they buried the dog with honours. That one still walks."
+ ],
+ "visit": "The road is the A10, fast and narrow, with the river close beside it. Do not stop on it. There is a riverside path at Brandon Creek.",
+ "grade": {
+  "last": "1906",
+  "by": "People walking home, and one motorist",
+  "temper": 4,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "The Littleport Society: haunted Littleport",
+   "https://www.littleportsociety.org.uk/local-history/haunted-littleport/"
+  ],
+  [
+   "Littleport on Wikipedia, from W. H. Barrett and Enid Porter",
+   "https://en.wikipedia.org/wiki/Littleport"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The A10 dog, howling, hot breath, the drowned owner, the car of 1906; the girl, the friar and the dog buried with honour",
+   "src": "https://en.wikipedia.org/wiki/Littleport"
+  },
+  {
+   "says": "The Bulldog Bridge dog near Shippea Hill, the maid picking mint and the man in monk's robes",
+   "src": "https://www.littleportsociety.org.uk/local-history/haunted-littleport/"
+  }
+ ],
+ "lat": 52.4568,
+ "lon": 0.3046,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

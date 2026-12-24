@@ -1,0 +1,42 @@
+{
+ "id": "comlongon",
+ "n": "Comlongon Castle",
+ "pl": "Clarencefield, near Dumfries",
+ "nat": "Scotland",
+ "era": "1570 to now",
+ "tag": "No grass will grow where she fell",
+ "text": [
+  "Marion Carruthers and her sister had been left all their father's land, and her guardian wanted her half of it, so he chose his own nephew for her to marry. She wouldn't have him, and she held out for years. They ordered her to be kept at Borthwick Castle, on the other side of the country, and she got away to her uncle's tower at Comlongon and thought that she was safe.",
+  "On 25 September 1570 she was found on the ground at the foot of it. People were told that she had thrown herself off the lookout, and because of that she wasn't allowed a proper burial. There were others who said that the men who wanted her land had got in, and that they threw her from the roof.",
+  "She has been seen crying in the grounds, and inside the castle too. People have felt somebody push past them where there wasn't anyone. The place where she landed is still bare. No grass has grown there since."
+ ],
+ "visit": "Private. It was a hotel for some years. Check whether it is open before you go.",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests, indoors and in the grounds",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Comlongon, from Scotland's Ghastly Ghosts by Martin Coventry",
+   "https://www.goblinshead.co.uk/bogles/comlongon/"
+  ],
+  [
+   "Comlongon Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Comlongon_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Marion Carruthers, the match, Borthwick in 1563, her uncle Sir William Murray, 25 September 1570, thrown from the roof in another account, no grass, the sobbing girl, pushing past",
+   "src": "https://www.goblinshead.co.uk/bogles/comlongon/"
+  }
+ ],
+ "lat": 55.0066,
+ "lon": -3.4409,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

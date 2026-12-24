@@ -50,6 +50,15 @@
  "lon": -0.2596,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "minsden",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "AnemoneProjectors (talk)",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Minsden_Chapel_2_(4648214892).jpg"
+  }
+ },
  "ex": null
 }

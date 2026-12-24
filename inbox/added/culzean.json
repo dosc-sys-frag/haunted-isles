@@ -1,0 +1,51 @@
+{
+ "id": "culzean",
+ "n": "Culzean Castle",
+ "pl": "near Maybole, Ayrshire",
+ "nat": "Scotland",
+ "era": "1700s to now",
+ "tag": "They could hear the pipes under the floor, and then they stopped",
+ "text": [
+  "There are caves in the cliff underneath Culzean, and at one time nobody would go into them. A piper was sent in to show that there was nothing to be afraid of. He took his dog, and he was told to keep playing, so that the people in the castle could follow him by the sound. They listened to him going along below them, a little fainter all the time, with the dog barking now and then. All at once there was nothing. A search party went in after him and they didn't find the man, or the dog, or the pipes.",
+  "On stormy nights you can hear him playing down there. He plays on the night before a Kennedy gets married as well, whatever the weather is doing, and there has been a man standing by himself on the bank that's called Piper's Brae.",
+  "Guests have seen something grey or black going up the big staircase ahead of them. One of the guides has noticed that when the house is quiet a mist will come across the oval stairs from one side to the other. It always starts in the same place, in front of the portrait of Margaret Erskine."
+ ],
+ "visit": "National Trust for Scotland, ticketed. The park is open all year and the castle shuts for the winter. The caves can only be seen on a guided walk.",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests and guides, on the stairs",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "National Trust for Scotland: the ghosts of Culzean",
+   "https://nts.org.uk/stories/the-ghosts-of-culzean-castle"
+  ],
+  [
+   "VisitScotland ghost trail",
+   "https://static.visitscotland.com/pdf/ghost-trail.pdf"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The piper and dog in the caves, the search party, the eve of a Kennedy wedding, Piper's Brae, the grey or black shape, the mist from the portrait of Margaret Erskine",
+   "src": "https://nts.org.uk/stories/the-ghosts-of-culzean-castle"
+  },
+  {
+   "says": "Stormy nights",
+   "src": "https://static.visitscotland.com/pdf/ghost-trail.pdf"
+  }
+ ],
+ "lat": 55.3546,
+ "lon": -4.7893,
+ "credit": {
+  "a": "Jamesx12345",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Culzean_Castle_house_and_gardens_01.JPG"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -1,0 +1,56 @@
+{
+ "id": "huntingtower",
+ "n": "Huntingtower Castle",
+ "pl": "near Perth",
+ "nat": "Scotland",
+ "era": "1580s to now",
+ "tag": "She jumped nine feet across the dark to get back to her own bed",
+ "text": [
+  "There used to be two towers at Huntingtower, standing side by side with a gap of nine feet between them and a wooden bridge across it. The family slept in one and the servants in the other. Dorothea was the Earl of Gowrie's daughter, and there was a young man on the servants' side, so she used to go over the bridge at night when everybody was asleep.",
+  "One night somebody told her mother. Dorothea heard her coming up the stairs, and the bridge was the only way back. She went up on to the roof instead and jumped. When the Countess had searched the servants' tower and come home again she found her daughter in bed. The next night the two of them ran away together. The space between the towers was called the Maiden's Leap from then on.",
+  "Somebody in a green dress has been seen there ever since, often in broad daylight, and they call her Lady Greensleeves. She came to a little boy once when he was very ill, and stroked his forehead, and he got well. Another time some thieves were in an old man's cottage beating him to make him say where his money was, when they looked up and saw her at the window with her eyes burning. They ran for it.",
+  "She has another side to her. There are people who've met her who say that it was a warning, and that something terrible came afterwards."
+ ],
+ "visit": "Historic Environment Scotland, ticketed, just off the A85 west of Perth. The gap between the towers was built over long ago. Check the winter days.",
+ "grade": {
+  "last": "No single date",
+  "by": "A sick child, and thieves at a cottage",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Hidden Scotland: the Maiden's Leap",
+   "https://hiddenscotland.com/stories/the-maiden%E2%80%99s-leap"
+  ],
+  [
+   "Spooky Isles: Scottish green ladies",
+   "https://www.spookyisles.com/five-scottish-green-lady-stories-and-one-from-wales/"
+  ],
+  [
+   "Huntingtower Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Huntingtower_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The bridge, the servant, the mother on the stairs, the leap of about three metres, the elopement next day, seen in daylight, an omen",
+   "src": "https://hiddenscotland.com/stories/the-maiden%E2%80%99s-leap"
+  },
+  {
+   "says": "The sick boy; the thieves and the fiery eyes at the window",
+   "src": "https://www.spookyisles.com/five-scottish-green-lady-stories-and-one-from-wales/"
+  }
+ ],
+ "lat": 56.4094,
+ "lon": -3.4883,
+ "credit": {
+  "a": "PaulT (Gunther Tschuch)",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Perth_and_Kinross_Huntingtower_Castle.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

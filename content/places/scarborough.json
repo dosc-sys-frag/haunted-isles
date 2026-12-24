@@ -1,0 +1,46 @@
+{
+ "id": "scarborough",
+ "n": "Scarborough Castle",
+ "pl": "Scarborough, North Yorkshire",
+ "nat": "England",
+ "era": "1312 to now",
+ "tag": "A pair of legs walked past him in the fog",
+ "text": [
+  "It was about six o'clock and the fog had come in off the sea so thickly that the man closing up the castle could hardly see across the grass. There was one family still on the headland. He was looking out for them when he saw a pair of legs going by, heading towards the cliff, and there was nothing above them but fog. He called up his colleague on the radio. She had the family with her already, indoors.",
+  "He watched the legs drift down towards the gate in the wall that opens over the sea, and when they got there they were gone. The path was empty. Anybody who had come back by the other way would have had to walk past the other member of staff.",
+  "Some years later he told an old custodian about it, who said that it would have been Piers Gaveston. He was the King's favourite, and he was besieged in the castle in 1312 and gave himself up when the food ran out. They'd promised that he would be safe, and they took off his head. He tries to get people to follow him over the edge."
+ ],
+ "visit": "English Heritage, ticketed, on a headland with cliffs on three sides. Open most of the year, on fewer days in winter.",
+ "grade": {
+  "last": "No single date",
+  "by": "A member of staff, closing up in fog",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "English Heritage: staff ghost stories",
+   "https://www.english-heritage.org.uk/about/search-news/english-heritage-unveils-mysterious-cctv-image-and-haunting-new-tales-from-historic-sites/"
+  ],
+  [
+   "Scarborough Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Scarborough_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "6pm in fog, one family on site, the legs, the radio, the Sally Port gate, the empty path, the custodian's joke about Gaveston luring people off the cliff",
+   "src": "https://www.english-heritage.org.uk/about/search-news/english-heritage-unveils-mysterious-cctv-image-and-haunting-new-tales-from-historic-sites/"
+  },
+  {
+   "says": "Gaveston besieged and surrendered in 1312, then killed",
+   "src": "https://en.wikipedia.org/wiki/Scarborough_Castle"
+  }
+ ],
+ "lat": 54.2869,
+ "lon": -0.388,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

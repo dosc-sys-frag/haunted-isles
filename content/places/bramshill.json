@@ -50,6 +50,15 @@
  "lon": -0.9117,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "bramshill",
+  "w": 640,
+  "h": 478,
+  "c": {
+   "a": "Andrew Smith",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:BramshillHouse(AndrewSmith)Jun2006.jpg"
+  }
+ },
  "ex": null
 }

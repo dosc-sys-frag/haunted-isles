@@ -1,0 +1,42 @@
+{
+ "id": "hellfirecaves",
+ "n": "The Hellfire Caves",
+ "pl": "West Wycombe, Buckinghamshire",
+ "nat": "England",
+ "era": "1774 to now",
+ "tag": "He left his heart to a friend, and somebody stole it",
+ "text": [
+  "Paul Whitehead was the steward of Sir Francis Dashwood's club, whose members dressed up as monks to drink, and met, so it's said, a quarter of a mile down inside this hill. When he died in 1774 he left Sir Francis his heart, and fifty pounds for an urn to put it in. It was put in the mausoleum on top of the hill, and in 1829 an Australian soldier stole it.",
+  "The urn was moved down into the caves, empty, and Whitehead has been seen in the passages. He is looking for it.",
+  "There is a girl down there as well, called Sukie, who worked at the George and Dragon in the village. She had hopes of a gentleman who had been stopping there. Three of the local men were jealous, and they got word to her that he was waiting in the caves and that the two of them were going to run away. She came in her wedding dress. It was the three men who were there, and they threw stones at her. She died of it afterwards, though in another telling it had only been meant as a joke. She is still down there in the dress."
+ ],
+ "visit": "Open to visitors, ticketed, mostly at weekends in winter. It's cold and wet underfoot. The George and Dragon is a few minutes away in the village.",
+ "grade": {
+  "last": "No single date",
+  "by": "Visitors, underground",
+  "temper": 2,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Curious Archive",
+   "https://www.curiousarchive.com/?p=87"
+  ],
+  [
+   "The Hellfire Caves on Wikipedia",
+   "https://en.wikipedia.org/wiki/Hellfire_Caves"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Whitehead's £50, the urn, the theft in 1829 by an Australian soldier, his ghost searching; Sukie, the George and Dragon, the wedding dress, three men and the stones",
+   "src": "https://www.curiousarchive.com/?p=87"
+  }
+ ],
+ "lat": 51.646,
+ "lon": -0.8027,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

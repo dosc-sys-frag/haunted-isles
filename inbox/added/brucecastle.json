@@ -1,0 +1,60 @@
+{
+ "id": "brucecastle",
+ "n": "Bruce Castle",
+ "pl": "Tottenham, north London",
+ "nat": "England",
+ "era": "1680 to now",
+ "tag": "He locked his wife in a little room under the clock",
+ "text": [
+  "Lord Coleraine kept his wife at the top of the house. Her name was Constantia Lucy, and the room was a small one directly under the clock in the tower. One night in November about 1680 she got out through the window on to the balcony over the front door. That was the last that anybody saw of her alive. People in Tottenham say that she was expecting a baby.",
+  "Her husband said that she had been buried at the church across the park. Her name isn't in the register.",
+  "Every November as the night comes round again there is somebody up there, and a wailing that carries across the park. A local paper was writing about it as far back as 1858. At other times there's only a shape at the top window, and people have noticed the clock miss out one in the morning.",
+  "It's the local museum now. Sixty years ago or more somebody who worked there kept a note of the odd things that happened, the noises, and the dummies in their old costumes that kept falling over."
+ ],
+ "visit": "A free museum in a public park, close to Bruce Grove station. Check the days it is open. There are ghost walks about her at Halloween.",
+ "grade": {
+  "last": "No single date",
+  "by": "People in the park in November",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Bruce Castle Museum: ghostly goings-on",
+   "https://brucecastle.org/unlock-castle-secrets/ghostly-goings"
+  ],
+  [
+   "Haringey Community Press, 2023",
+   "https://haringeycommunitypress.co.uk/2023/10/31/the-overlooked-story-of-the-bruce-castle-ghost/"
+  ],
+  [
+   "Bruce Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Bruce_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The room below the clock, the window and balcony, her husband's word on the burial and the missing record, seen every November",
+   "src": "https://brucecastle.org/unlock-castle-secrets/ghostly-goings"
+  },
+  {
+   "says": "Locked up; wailing; the shape in the top window; the clock not chiming at 1am; a staff member's log over 60 years ago, costume dummies falling; her unborn child; visitors in 2023 still speak of a presence",
+   "src": "https://haringeycommunitypress.co.uk/2023/10/31/the-overlooked-story-of-the-bruce-castle-ghost/"
+  },
+  {
+   "says": "First recorded in 1858",
+   "src": "https://en.wikipedia.org/wiki/Bruce_Castle"
+  }
+ ],
+ "lat": 51.5992,
+ "lon": -0.0753,
+ "credit": {
+  "a": "The wub",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Bruce_Castle_front_2024-02-24_(2).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

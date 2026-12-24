@@ -428,7 +428,7 @@
   "label": "All month",
   "kind": "back",
   "where": "Burford Priory",
-  "link": "h:Burford Priory",
+  "link": "burfordpriory",
   "text": "A gamekeeper with an old flintlock comes out by the vegetable garden."
  },
  {
@@ -590,7 +590,7 @@
   "label": "Christmas Day 1763",
   "kind": "was",
   "where": "Leith Hall",
-  "link": "h:Leith Hall",
+  "link": "leithhall",
   "text": "John Leith was shot in the head. He was seen by a guest's bed two hundred years later."
  },
  {

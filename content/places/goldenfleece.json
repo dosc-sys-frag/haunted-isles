@@ -1,0 +1,50 @@
+{
+ "id": "goldenfleece",
+ "n": "The Golden Fleece",
+ "pl": "Pavement, York",
+ "nat": "England",
+ "era": "1700s to now",
+ "tag": "Somebody in uniform stands over the bed in room four",
+ "text": [
+  "Geoff Monroe was a Canadian airman, and one night during the war he went out of a third-floor window at the Golden Fleece and was killed. He'd had a great deal to drink. Some say that he fell and some say that he was pushed. It was the window of room four, and people who take that room have woken up to find a man in full uniform standing over them. Now and then he touches them, and his hand is freezing.",
+  "Just inside the door from the street there's a little boy in Victorian clothes. He ran out into the road and went under the hooves of a dray horse. In the bar at the back there is a man in a red coat and a three-cornered hat who walks up and down with a pistol in his hand, and an old grey one squeezed into the alcove who grumbles to himself, and stops when the staff come near.",
+  "Lady Peckett has been there longest. Her husband was the Lord Mayor and the yard behind is still called after her. She's on the stairs in the early hours, and she moves the furniture if she doesn't care for where they've put it."
+ ],
+ "visit": "A working pub on Pavement, close to the Shambles, with rooms to stay in.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Guests, waking up in room four",
+  "temper": 4,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Jorvik: the Golden Fleece",
+   "https://www.jorvik.co.uk/golden-fleece/"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=46450"
+  ],
+  [
+   "The Golden Fleece on Wikipedia",
+   "https://en.wikipedia.org/wiki/Golden_Fleece_Inn,_York"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Geoff Monroe and room four, icy touches, One Eyed Jack, the grumpy old man in the alcove, the child and the dray horse, Lady Peckett's footsteps; guests still report them",
+   "src": "https://www.jorvik.co.uk/golden-fleece/"
+  },
+  {
+   "says": "Lady Peckett rearranges furniture",
+   "src": "https://www.spookyisles.com/?p=46450"
+  }
+ ],
+ "lat": 53.9587,
+ "lon": -1.0797,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}
