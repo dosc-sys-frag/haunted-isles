@@ -8,7 +8,12 @@
   "title": "Unexplained Lights",
   "line": "A memo to the Ministry of Defence from the deputy commander of an air base.",
   "place": "rendlesham",
-  "story": "rendlesham"
+  "story": "rendlesham",
+  "c": {
+   "a": "Lt Col Charles Halt, US Air Force",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Halt_Memorandum.jpg"
+  }
  },
  {
   "id": "wunder",
@@ -24,7 +29,12 @@
    "Read the pamphlet",
    "Oxford Text Archive",
    "https://ota.bodleian.ox.ac.uk/repository/xmlui/handle/20.500.12024/A00943?show=full"
-  ]
+  ],
+  "c": {
+   "a": "Abraham Fleming, 1577",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:A_Staunge_and_terrible_Wunder.jpg"
+  }
  },
  {
   "id": "wonder",
@@ -40,7 +50,12 @@
    "Read the pamphlet",
    "Oxford Text Archive",
    "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5"
-  ]
+  ],
+  "c": {
+   "a": "Printed for Thomas Jackson, London, 1643",
+   "l": "words from the Oxford Text Archive",
+   "u": "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/A85647/A85647.html?sequence=5"
+  }
  },
  {
   "id": "telegram",
@@ -56,7 +71,12 @@
    "Read it with the keeper's letter and the superintendent's report",
    "Northern Lighthouse Board",
    "https://www.nlb.org.uk/history/flannan-isles/"
-  ]
+  ],
+  "c": {
+   "a": "Northern Lighthouse Board",
+   "l": "the words of the telegram, drawn again",
+   "u": "https://www.nlb.org.uk/history/flannan-isles/"
+  }
  },
  {
   "id": "mowing",
@@ -78,7 +98,12 @@
   "line": "The museum's drawing of the two heads, made for Dr Ross's paper on them.",
   "href": "story-hexham.html",
   "place": "hexham",
-  "story": "hexham"
+  "story": "hexham",
+  "c": {
+   "a": "Mary Hurrell, Museum of Antiquities, Newcastle",
+   "l": "from Archaeologia Aeliana, 1973",
+   "u": "https://www.ianjarviswriter.com/post/2019/09/04/if-you-want-to-get-a-head"
+  }
  },
  {
   "id": "hexham",
@@ -160,7 +185,12 @@
    "See it at the library",
    "Newcastle University Special Collections",
    "https://blogs.ncl.ac.uk/speccoll/2016/10/26/the-haunted-house-at-willington/"
-  ]
+  ],
+  "c": {
+   "a": "Newcastle University Special Collections",
+   "l": "out of copyright",
+   "u": "https://blogs.ncl.ac.uk/speccoll/2016/10/26/the-haunted-house-at-willington/"
+  }
  },
  {
   "id": "oxneycourt",
@@ -177,6 +207,11 @@
    "See the print",
    "Rostron & Edwards",
    "https://www.rostronandedwards.com/shop/Antique_Print/All_Prints/oxney-court-the-seat-of-richard-roffey-esq"
-  ]
+  ],
+  "c": {
+   "a": "T. J. Rawlins, 1838",
+   "l": "from a print sold by Rostron & Edwards",
+   "u": "https://www.rostronandedwards.com/shop/Antique_Print/All_Prints/oxney-court-the-seat-of-richard-roffey-esq"
+  }
  }
 ]
