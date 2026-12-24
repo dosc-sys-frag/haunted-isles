@@ -1,0 +1,55 @@
+{
+ "id": "pointofayr",
+ "n": "Point of Ayr Lighthouse",
+ "pl": "Talacre, Flintshire",
+ "nat": "Wales",
+ "era": "1883 to now",
+ "tag": "There is a keeper on the balcony, and there hasn't been a light since 1883",
+ "text": [
+  "The lighthouse at Talacre stands by itself out on the sand, and when the tide is in there's water all the way round it. It was put up in 1776 after some bad wrecks, and it hasn't been lit since 1883. The door is locked. People walking their dogs along the beach have looked up and seen a man on the balcony at the top, in old-fashioned clothes, looking out to sea.",
+  "He's supposed to be called Raymond, and they say that he died in there of a broken heart. The ones who think they can feel these things say that there's a great sadness round the tower. Others only know that they came over ill when they got close to it, and felt perfectly well again as soon as they were back among the dunes.",
+  "In about 2010 the owner had an artist make a keeper seven feet high out of steel and stood him up there on the balcony. The wind blew through him, and he whistled. He's been taken down since. There is still somebody up there now and then."
+ ],
+ "visit": "Free to walk to across the beach from Talacre, but not to go in. The tide comes in quickly round it. Check the times, and don't go out in fog.",
+ "grade": {
+  "last": "No single date",
+  "by": "People walking on the beach",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Myths, Legends and Oddities of North-East Wales",
+   "https://www.mythslegendsodditiesnorth-east-wales.co.uk/talacre-lighthouse"
+  ],
+  [
+   "Weirdness and Wonderment",
+   "https://weirdnessandwonderment.blogspot.com/2016/05/point-of-ayr-haunted-lighthouse.html"
+  ],
+  [
+   "Point of Ayr Lighthouse on Wikipedia",
+   "https://en.wikipedia.org/wiki/Point_of_Ayr_Lighthouse"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The keeper on the balcony in 18th-century clothes, Raymond, the sculpture since removed, the sadness",
+   "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/talacre-lighthouse"
+  },
+  {
+   "says": "Built 1776, out of use since 1883; feeling unwell near it; the broken heart; the sculpture of about 2010 and its whistling",
+   "src": "https://weirdnessandwonderment.blogspot.com/2016/05/point-of-ayr-haunted-lighthouse.html"
+  }
+ ],
+ "lat": 53.3569,
+ "lon": -3.3222,
+ "credit": {
+  "a": "Mattcoxonline at English Wikipedia",
+  "l": "Public domain",
+  "u": "https://commons.wikimedia.org/wiki/File:Talacre-lighthouse2.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

@@ -53,6 +53,15 @@
  "lon": -1.5541,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "lumley",
+  "w": 426,
+  "h": 640,
+  "c": {
+   "a": "Paul Robson",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Lumley_Castle_Hotel_-_geograph.org.uk_-_1188877.jpg"
+  }
+ },
  "ex": null
 }

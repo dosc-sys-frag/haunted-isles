@@ -1,0 +1,52 @@
+{
+ "id": "wicklowgaol",
+ "n": "Wicklow Gaol",
+ "pl": "Wicklow",
+ "nat": "Ireland",
+ "era": "1700s to 2010",
+ "tag": "They asked whether Grace was there, and something knocked three times",
+ "text": [
+  "Mike Fallon used to take people round the cells at night. He'd been a boiler engineer, and he said that very little frightened him. The first time that he met Grace he only felt something pulling at the edge of his clothes, low down, where a child would. He called out for her one Saturday in 2010 with a group of visitors standing round him in the dark. There were three knocks, very light.",
+  "She was seven. Her mother was locked up here, probably in the famine, and Grace was brought in with her. She broke her leg in a fall. It went bad, and it killed her.",
+  "Visitors on the upper floors have felt the same thing, a tug on the coat or a poke in the leg, and heard crying further along. A woman in a black cloak goes about the schoolroom. She's taken for the matron. Down in the old cells a man comes out of number 19 and walks away up the corridor. There's a horrible smell in number 5, and on other days, in the same cell, there is a smell of roses.",
+  "One of the exhibits is built like the deck of a convict ship. A little boy told his parents about the nice man who had been talking to him up there, in the old clothes. They said so to the staff, and were told that no actor works there."
+ ],
+ "visit": "A museum in the middle of the town, ticketed, with night tours. The cells are cold and some of the stairs are steep.",
+ "grade": {
+  "last": "2010",
+  "by": "Visitors on the upper floors",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Irish Examiner, 3 June 2010",
+   "https://www.irishexaminer.com/news/arid-20121429.html"
+  ],
+  [
+   "Moon Mausoleum",
+   "https://moonmausoleum.com/wicklow-gaol-and-its-haunting-gates-of-hell/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Mike Fallon, the boiler engineer; Grace, aged seven, gangrene, probably famine times; something pulled at his clothes; three light knocks; 2010",
+   "src": "https://www.irishexaminer.com/news/arid-20121429.html"
+  },
+  {
+   "says": "Tugging and poking on the upper floors; the matron Mary Morris; cell 19; cell 5; the friendly man on the ship and no actor",
+   "src": "https://moonmausoleum.com/wicklow-gaol-and-its-haunting-gates-of-hell/"
+  }
+ ],
+ "lat": 52.9788,
+ "lon": -6.0371,
+ "credit": {
+  "a": "瑞丽江的河水",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Wicklow_Gaol_-_aerial_-_2025-03-09_03.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

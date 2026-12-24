@@ -1,0 +1,55 @@
+{
+ "id": "borthwick",
+ "n": "Borthwick Castle",
+ "pl": "near Gorebridge, Midlothian",
+ "nat": "Scotland",
+ "era": "1400s to now",
+ "tag": "It's the men who get hurt in the Red Room",
+ "text": [
+  "Guests at Borthwick used to ask for the Red Room. It's on the third floor of the tower, up a stair that turns, and it's cold in patches. There are footsteps and crying in it, and there have been scratches down the inside of the door. When the door slams it's usually on somebody's fingers, and it is always a man's.",
+  "Ann Grant was a servant in the castle and she was going to have a child. It was the laird's. He had her brought up to that room before it could be born, and she was killed there, both of them were, with a sword. People have woken in the night and seen it done.",
+  "A man who had the castle later on asked a priest in to clear the room. She stayed. In another telling the ghost is Mary, Queen of Scots, who was trapped here in June 1567 with her enemies all round the walls. On the night of the eleventh she got out of a window dressed as a page boy and rode away. She has been seen here since, and she's still in the boy's clothes."
+ ],
+ "visit": "Hired out for weddings and house parties, and not open otherwise. The church beside it is open some days, and the tower can be seen well from the lane.",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests in the Red Room",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Spooky Isles: Scottish green ladies",
+   "https://www.spookyisles.com/five-scottish-green-lady-stories-and-one-from-wales/"
+  ],
+  [
+   "Slate, 2007: a night at Borthwick",
+   "https://slate.com/human-interest/2007/10/my-scooby-doo-vacation.html"
+  ],
+  [
+   "Borthwick Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Borthwick_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Ann Grant, the laird, the Red Room, the re-enactment, footsteps, cold, wailing, the exorcism, hates men",
+   "src": "https://www.spookyisles.com/five-scottish-green-lady-stories-and-one-from-wales/"
+  },
+  {
+   "says": "Third floor; scratch marks, cries, doors slammed on men's fingers; Mary's escape on 11 June 1567 as a page boy through a window",
+   "src": "https://slate.com/human-interest/2007/10/my-scooby-doo-vacation.html"
+  }
+ ],
+ "lat": 55.8267,
+ "lon": -3.0074,
+ "credit": {
+  "a": "Kim Traynor",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Borthwick_Castle,_Midlothian.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

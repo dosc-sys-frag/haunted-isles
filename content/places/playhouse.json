@@ -45,6 +45,15 @@
  "lon": -3.1848,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "playhouse",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "kim traynor",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Playhouse,_Greenside_Place_-_geograph.org.uk_-_1346792.jpg"
+  }
+ },
  "ex": null
 }

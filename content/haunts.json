@@ -1,13 +1,5 @@
 [
  {
-  "n": "Tantallon Castle",
-  "lat": 56.0564,
-  "lon": -2.6506,
-  "line": "Two visitors' photographs, taken more than thirty years apart, seem to show someone in old-fashioned clothes at the same high window.",
-  "src": "https://en.wikipedia.org/wiki/Tantallon_Castle",
-  "what": "mid-14th-century fortress east of North Berwick, in East Lothian, Scotland"
- },
- {
   "n": "The Brocket Arms",
   "lat": 51.8375,
   "lon": -0.2659,
@@ -48,14 +40,6 @@
   "what": "hotel in Oxford, Oxfordshire"
  },
  {
-  "n": "Tulloch Castle",
-  "lat": 57.6093,
-  "lon": -4.4332,
-  "line": "A green lady. In 2008 a boy of fourteen took a photograph on the stairs and found a hand on the banister that belonged to nobody.",
-  "src": "https://en.wikipedia.org/wiki/Tulloch_Castle",
-  "what": "castle in Highland, Scotland"
- },
- {
   "n": "Wemyss Castle",
   "lat": 56.1443,
   "lon": -3.081,
@@ -78,22 +62,6 @@
   "line": "Three lords who plotted against Henry V in 1415 are supposed to have been tried upstairs. A procession is seen leaving the inn. A barmaid is seen too, but only from the knees up.",
   "src": "https://en.wikipedia.org/wiki/The_Red_Lion,_Southampton",
   "what": ""
- },
- {
-  "n": "RAF East Kirkby",
-  "lat": 53.1389,
-  "lon": -0.0006,
-  "line": "The old control tower is the place where the airmen are. The museum around it has a Lancaster that still runs its engines.",
-  "src": "https://en.wikipedia.org/wiki/RAF_East_Kirkby",
-  "what": "airfield in Lincolnshire, England"
- },
- {
-  "n": "RAF Elsham Wolds",
-  "lat": 53.6064,
-  "lon": -0.4219,
-  "line": "The control tower was turned into a house after the war, and the people who lived there did not have it to themselves.",
-  "src": "https://en.wikipedia.org/wiki/RAF_Elsham_Wolds",
-  "what": "airport in Lincolnshire, England"
  },
  {
   "n": "Shard End Lake",
@@ -142,14 +110,6 @@
   "line": "The Maid of Neidpath fell ill for love of a man her father would not have. When he came back he rode past and didn't know her.",
   "src": "https://en.wikipedia.org/wiki/Neidpath_Castle",
   "what": "castle in Scottish Borders, Scotland"
- },
- {
-  "n": "Point of Ayr Lighthouse",
-  "lat": 53.3569,
-  "lon": -3.3222,
-  "line": "People on the beach see a keeper standing up on the balcony, though the light has been out for well over a century. For a few years the owner put a steel one there too.",
-  "src": "https://en.wikipedia.org/wiki/Point_of_Ayr_Lighthouse",
-  "what": "lighthouse at Point of Ayr, near Talacre, Flintshire, Wales"
  },
  {
   "n": "New College Lane",
@@ -294,14 +254,6 @@
   "line": "A young woman who loved the local clergyman, which nobody would forgive.",
   "src": "https://en.wikipedia.org/wiki/Owain_Glyndwr_Hotel",
   "what": "hotel in Corwen, Denbighshire, Wales"
- },
- {
-  "n": "Borthwick Castle",
-  "lat": 55.8267,
-  "lon": -3.0074,
-  "line": "Mary, Queen of Scots, got away from here in 1567 dressed as a man. She is one of the ghosts.",
-  "src": "https://en.wikipedia.org/wiki/Borthwick_Castle",
-  "what": "castle in Midlothian, Scotland"
  },
  {
   "n": "Ardblair Castle",
@@ -560,14 +512,6 @@
   "what": "castle in North Ayrshire, Scotland"
  },
  {
-  "n": "Balgonie Castle",
-  "lat": 56.1939,
-  "lon": -3.1095,
-  "line": "Green Jeanie, who has been seen walking past the windows since at least 1842.",
-  "src": "https://en.wikipedia.org/wiki/Balgonie_Castle",
-  "what": "castle in Fife, Scotland"
- },
- {
   "n": "Barnbougle Castle",
   "lat": 55.9925,
   "lon": -3.3342,
@@ -606,14 +550,6 @@
   "line": "A blue lady.",
   "src": "https://en.wikipedia.org/wiki/Portlick_Castle",
   "what": "medieval castle in Westmeath, Ireland"
- },
- {
-  "n": "Wicklow Gaol",
-  "lat": 52.9788,
-  "lon": -6.0371,
-  "line": "Prisoners from the rising of 1798 were held here. It calls itself one of the most haunted buildings in the world.",
-  "src": "https://en.wikipedia.org/wiki/Wicklow_Gaol",
-  "what": "prison in Wicklow, County Wicklow"
  },
  {
   "n": "Kilgobbin Castle",

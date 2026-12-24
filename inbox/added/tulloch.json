@@ -1,0 +1,56 @@
+{
+ "id": "tulloch",
+ "n": "Tulloch Castle",
+ "pl": "Dingwall, Ross-shire",
+ "nat": "Scotland",
+ "era": "1700s to 2012",
+ "tag": "He went through two hundred photographs, and there was a hand in one of them",
+ "text": [
+  "Connor Bond was fourteen, and he was at a wedding at Tulloch Castle in 2008 with a camera, taking pictures of everything. He took about two hundred. His father was going through them on the computer afterwards when he came to one of the staircase. There was a hand on the banister, and behind the hand there was only a sort of mist. Connor said that there had been nobody on the stairs.",
+  "His father didn't believe in ghosts. The family got out all the other photographs they had of that night and looked for somebody who might have been standing there.",
+  "The Davidsons bought the castle in 1762, and Elizabeth was the daughter of the house. She opened a door and found her father with one of the maids. She ran, and she fell on the stairs and broke her neck. She's the Green Lady, and dozens of people have seen her since. Her portrait is in the Great Hall, and the eyes go with you as you cross the room. The maid has been met there as well, walking up and down.",
+  "It's a hotel, and the room that people talk about is number 8. A man woke up in there with a weight on his chest and couldn't get his breath. There were two little girls sitting on him. Others have heard somebody knock at the window, and it's three floors up."
+ ],
+ "visit": "A hotel on the hill above Dingwall. The bar is called the Green Lady. Check that it is open before you travel.",
+ "grade": {
+  "last": "2012",
+  "by": "Wedding guests, and people in room 8",
+  "temper": 4,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Mysterious Britain",
+   "https://www.mysteriousbritain.co.uk/hauntings/tulloch-castle-hotel"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/tulloch-castle-ghosts"
+  ],
+  [
+   "Tulloch Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Tulloch_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Connor Bond, 14, about 200 photographs, the hand and the mist, his father's words, May 2008; seen by dozens; the portrait; the bar",
+   "src": "https://www.mysteriousbritain.co.uk/hauntings/tulloch-castle-hotel"
+  },
+  {
+   "says": "Bought in 1762; Elizabeth, her father and the maid, the broken neck; the maid in the Great Hall and Pink Room; room 8, two girls on a guest's chest, the knocking three storeys up; another photograph in 2012",
+   "src": "https://www.spookyisles.com/tulloch-castle-ghosts"
+  }
+ ],
+ "lat": 57.6093,
+ "lon": -4.4332,
+ "credit": {
+  "a": "Peter Moore",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Tulloch_Castle_(geograph_3548404).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

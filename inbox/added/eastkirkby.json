@@ -1,0 +1,56 @@
+{
+ "id": "eastkirkby",
+ "n": "RAF East Kirkby",
+ "pl": "near Spilsby, Lincolnshire",
+ "nat": "England",
+ "era": "1944 to now",
+ "tag": "The telephones ring, and they aren't connected to anything",
+ "text": [
+  "The control tower at East Kirkby has been put back the way that it was in the war, with the telephones on the desks. They were cut off long ago, and people have heard them ring.",
+  "The men and women who look after it don't like being up there by themselves. They feel that they're being watched, and there are feet on the stairs. At night there have been green lights out on the grass.",
+  "In April 1945 a bomb went off while the armourers were getting the aircraft ready, and it set off the rest. An American was lost there as well, when a Flying Fortress came down close by the year before. He's seen coming in from the runway towards the tower, and he is still dragging his parachute behind him.",
+  "In one of the hangars they have the wreck of a Spitfire. It was fifty years before anyone found it, and the pilot was in it. They say that at night he walks round it."
+ ],
+ "visit": "The Lincolnshire Aviation Heritage Centre, ticketed, closed on Sundays. On some days they run a Lancaster along the grass. Check the winter opening.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Volunteers in the control tower",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles: six haunted airfields",
+   "https://www.spookyisles.com/haunted-airfields-england"
+  ],
+  [
+   "Going Postal: military ghosts of Lincolnshire",
+   "https://going-postal.com/?p=94300"
+  ],
+  [
+   "RAF East Kirkby on Wikipedia",
+   "https://en.wikipedia.org/wiki/RAF_East_Kirkby"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Green lights, disconnected telephones still ringing, staff feeling watched, footsteps; the 1945 bomb accident; the Spitfire pilot found about 50 years later",
+   "src": "https://www.spookyisles.com/haunted-airfields-england"
+  },
+  {
+   "says": "The American officer dragging his parachute to the tower, the Flying Fortress of 1944",
+   "src": "https://going-postal.com/?p=94300"
+  }
+ ],
+ "lat": 53.1389,
+ "lon": -0.0006,
+ "credit": {
+  "a": "gary radford",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Memorial_to_Number_57_and_630_Sqn,_East_Kirkby._-_geograph.org.uk_-_1554151.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

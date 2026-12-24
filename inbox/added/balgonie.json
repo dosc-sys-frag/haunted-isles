@@ -1,0 +1,55 @@
+{
+ "id": "balgonie",
+ "n": "Balgonie Castle",
+ "pl": "near Markinch, Fife",
+ "nat": "Scotland",
+ "era": "1842 to now",
+ "tag": "There's a chair in the chapel that they don't sit in any more",
+ "text": [
+  "Somebody writing about Balgonie in 1842 mentioned Green Jeanie as though everybody already knew about her. She was, they said, a well-known phantom. She has been seen going past the windows ever since.",
+  "A family moved in and began to put the old tower right, and lived in it for years, so they came to know the rest of them. There was a tall man whom they couldn't place until they saw a portrait of Alexander Leslie, the Earl of Leven, a general who died in the house in 1661. There was a soldier in the courtyard. There was a child. There was a head that went through the air by itself, and a dog, and people talking in low voices in the Great Hall when there was nobody in it.",
+  "The chapel is worse. There's something in it that is very dark and doesn't like women. The people who spend nights there looking for ghosts keep away from one of the chairs, near the altar. They sat in it once, one of them said, and they won't sit in it again."
+ ],
+ "visit": "A private home, with weddings and ghost nights by booking. Don't turn up without one. The path by the River Leven passes close below it.",
+ "grade": {
+  "last": "Still reported",
+  "by": "The family who lived there",
+  "temper": 5,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=31847"
+  ],
+  [
+   "The Courier",
+   "https://thecourier.co.uk/fp/lifestyle/4999293/a-paranormal-investigation-at-balgonie-castle"
+  ],
+  [
+   "Balgonie Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Balgonie_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Green Jeanie in 1842; Leslie known from his portrait, died there in 1661; the soldier, the head, the hooded figure, the dog, the whispers that guests still report",
+   "src": "https://www.spookyisles.com/?p=31847"
+  },
+  {
+   "says": "The family's child, floating head and dark presence in the chapel; the chair; doesn't like females",
+   "src": "https://thecourier.co.uk/fp/lifestyle/4999293/a-paranormal-investigation-at-balgonie-castle"
+  }
+ ],
+ "lat": 56.1939,
+ "lon": -3.1095,
+ "credit": {
+  "a": "No machine-readable author provided. Supergolden assumed (ba",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:BalgonieCastle04.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}
