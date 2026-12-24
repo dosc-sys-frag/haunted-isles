@@ -1,0 +1,54 @@
+{
+ "id": "holyrood",
+ "apart": [
+  "queensberry"
+ ],
+ "n": "The Palace of Holyroodhouse",
+ "pl": "Edinburgh",
+ "nat": "Scotland",
+ "era": "1591 to 2014",
+ "tag": "She was at the end of a well-lit corridor, and she was coming towards him",
+ "text": [
+  "Agnes Sampson was a midwife from East Lothian, and people went to her when they were ill. In 1590 King James was nearly drowned coming home across the North Sea, and he wanted to know which witches had done it. She was brought to Holyrood, and he questioned her himself. They shaved off all her hair to look for the Devil's mark, and she was tortured until she said what he wanted. She was strangled and burned on the Castle Hill in January 1591.",
+  "A young German diplomat was staying in the palace in the 1990s when he came running out of his room. He said that there was a woman in there with no clothes on and no hair, and that she was walking towards him.",
+  "In 2014 a man was doing some repairs after the visitors had gone. He looked up, and she was at the far end of the corridor, in good light. She'd been badly hurt. She was limping, and she had both her arms held out to him. He screamed, and she wasn't there."
+ ],
+ "visit": "A royal palace, ticketed, at the bottom of the Royal Mile. It closes when the King is there. Agnes's memorial, the Witches' Well, is at the other end, by the castle.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "The Little House of Horrors",
+   "https://thelittlehouseofhorrors.com/holyrood-palace/"
+  ],
+  [
+   "Agnes Sampson on Wikipedia",
+   "https://en.wikipedia.org/wiki/Agnes_Sampson"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The German diplomat in the 1990s; the maintenance man in 2014, the lit corridor, limping with her arms out; executed in 1591",
+   "src": "https://thelittlehouseofhorrors.com/holyrood-palace/"
+  },
+  {
+   "says": "The King's voyage of 1590, questioned at Holyrood, shaved, tortured, executed 28 January 1591",
+   "src": "https://en.wikipedia.org/wiki/Agnes_Sampson"
+  }
+ ],
+ "lat": 55.9527,
+ "lon": -3.1723,
+ "credit": {
+  "a": "瑞丽江的河水",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Holyrood_Palace_-_aerial_-_2025-04-19_01_(cropped).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

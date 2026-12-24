@@ -1,51 +1,11 @@
 [
  {
-  "n": "The Brocket Arms",
-  "lat": 51.8375,
-  "lon": -0.2659,
-  "line": "A priest was tried and hanged in this pub. Others say it was a monk who hanged himself.",
-  "src": "https://en.wikipedia.org/wiki/The_Brocket_Arms",
-  "what": "pub in Ayot St. Lawrence, Welwyn Hatfield, Hertfordshire, England"
- },
- {
   "n": "The Cloisters",
   "lat": 51.9683,
   "lon": -0.2253,
   "line": "Late at night the bar staff hear a woman call out a greeting. They think it is Miss Lawrence, who built the place.",
   "src": "https://en.wikipedia.org/wiki/The_Cloisters_(Letchworth)",
   "what": ""
- },
- {
-  "n": "The George Hotel, Crawley",
-  "lat": 51.1147,
-  "lon": -0.1911,
-  "line": "Mark Hurston was the nightwatchman, and he liked to finish off the guests' wine. One night it was poisoned. Lights go on and off, and a locked broom cupboard is found open.",
-  "src": "https://en.wikipedia.org/wiki/The_George_Hotel,_Crawley",
-  "what": ""
- },
- {
-  "n": "The New Inn, Gloucester",
-  "lat": 51.8654,
-  "lon": -2.245,
-  "line": "In 2010 a camera in the bar caught a glass throwing itself off a table.",
-  "src": "https://en.wikipedia.org/wiki/The_New_Inn,_Gloucester",
-  "what": ""
- },
- {
-  "n": "The Old Bank Hotel",
-  "lat": 51.7526,
-  "lon": -1.2531,
-  "line": "Prudence Burcote was a Puritan who died for love of a Cavalier. A couple who lived here saw her in a long brown dress. When it was a bank, the clerks heard her skirts.",
-  "src": "https://en.wikipedia.org/wiki/The_Old_Bank_Hotel",
-  "what": "hotel in Oxford, Oxfordshire"
- },
- {
-  "n": "Wemyss Castle",
-  "lat": 56.1443,
-  "lon": -3.081,
-  "line": "A young woman in a green silk dress that rustles as she goes along the passages.",
-  "src": "https://en.wikipedia.org/wiki/Wemyss_Castle",
-  "what": "castle in Fife, Scotland"
  },
  {
   "n": "The Flask, Highgate",
@@ -144,27 +104,11 @@
   "what": "pub in Kent, England"
  },
  {
-  "n": "Holyrood Palace",
-  "lat": 55.9527,
-  "lon": -3.1723,
-  "line": "Agnes Sampson, burned as a witch in 1591, is said to walk here as Bald Agnes. A stain on the floor is shown as the blood of David Rizzio, stabbed beside Mary, Queen of Scots.",
-  "src": "https://en.wikipedia.org/wiki/Holyrood_Palace",
-  "what": "official residence of the British monarch in Scotland"
- },
- {
   "n": "Lochleven Castle",
   "lat": 56.2008,
   "lon": -3.3918,
   "line": "Mary, Queen of Scots, lost twins while she was a prisoner on this island. She is still waiting for them.",
   "src": "https://en.wikipedia.org/wiki/Lochleven_Castle",
-  "what": ""
- },
- {
-  "n": "Hill House, Helensburgh",
-  "lat": 56.017,
-  "lon": -4.728,
-  "line": "Walter Blackie, the publisher who had the house built, still walks about in it. People see a tall figure in a black cape and smell cigar smoke.",
-  "src": "https://en.wikipedia.org/wiki/Hill_House,_Helensburgh",
   "what": ""
  },
  {
@@ -240,14 +184,6 @@
   "what": "tower house in Highland, Scotland"
  },
  {
-  "n": "Carleton Castle",
-  "lat": 55.1647,
-  "lon": -4.9325,
-  "line": "Sir John Cathcart threw seven rich wives off the cliff, one after another. The eighth asked him to look away while she undressed, and pushed him. The screams have not stopped.",
-  "src": "https://en.wikipedia.org/wiki/Carleton_Castle",
-  "what": "castle in South Ayrshire, Scotland"
- },
- {
   "n": "Ducker & Son",
   "lat": 51.7536,
   "lon": -1.2564,
@@ -269,14 +205,6 @@
   "lon": -1.9026,
   "line": "Isaac Gulliver, the smuggler, still comes in.",
   "src": "https://en.wikipedia.org/wiki/Gulliver's_Tavern",
-  "what": ""
- },
- {
-  "n": "Cobden's Hotel",
-  "lat": 53.1007,
-  "lon": -3.8965,
-  "line": "Evelyn Cobden, the owner's daughter. Guests met her in the room with the balcony, and nobody seems to have minded her.",
-  "src": "https://en.wikipedia.org/wiki/Cobden's_Hotel",
   "what": ""
  },
  {
@@ -312,14 +240,6 @@
   "what": ""
  },
  {
-  "n": "Castle Grant",
-  "lat": 57.3519,
-  "lon": -3.5947,
-  "line": "Barbara Grant was locked in a cupboard by her father for loving the wrong man, and died there.",
-  "src": "https://en.wikipedia.org/wiki/Castle_Grant",
-  "what": "castle in Highland, Scotland"
- },
- {
   "n": "Chirton Hall",
   "lat": 55.0076,
   "lon": -1.4613,
@@ -344,22 +264,6 @@
   "what": "historic house museum"
  },
  {
-  "n": "Dunstaffnage Castle",
-  "lat": 56.4547,
-  "lon": -5.4369,
-  "line": "The Ell-maid, a small spirit in green, laughs before good news and sobs before bad.",
-  "src": "https://en.wikipedia.org/wiki/Dunstaffnage_Castle",
-  "what": "castle in Argyll and Bute, Scotland"
- },
- {
-  "n": "Abergeldie Castle",
-  "lat": 57.0433,
-  "lon": -3.1765,
-  "line": "French Kate was a servant who was burned as a witch on the hill opposite. She is seen in the cellars and in the clock tower.",
-  "src": "https://en.wikipedia.org/wiki/Abergeldie_Castle",
-  "what": "four-floor tower house located near Crathie, Aberdeenshire, Scotland"
- },
- {
   "n": "Carbisdale Castle",
   "lat": 57.9256,
   "lon": -4.4086,
@@ -368,44 +272,12 @@
   "what": "castle in Highland, Scotland"
  },
  {
-  "n": "Ethie Castle",
-  "lat": 56.6124,
-  "lon": -2.5109,
-  "line": "A grey lady, and Cardinal Beaton, who was murdered in 1546.",
-  "src": "https://en.wikipedia.org/wiki/Ethie_Castle",
-  "what": "castle in Angus, Scotland"
- },
- {
-  "n": "Castle of Mey",
-  "lat": 58.647,
-  "lon": -3.2245,
-  "line": "Lady Fanny, a daughter of the Earl of Caithness, is the green lady here. The Queen Mother bought the castle in 1952.",
-  "src": "https://en.wikipedia.org/wiki/Castle_of_Mey",
-  "what": "castle in Caithness, Scotland"
- },
- {
   "n": "Bursledon",
   "lat": 50.8847,
   "lon": -1.3117,
   "line": "Polly Crook liked her cider and her pipe, and one night on the railway bridge she set light to herself.",
   "src": "https://en.wikipedia.org/wiki/Bursledon",
   "what": "village and civil parish in Hampshire"
- },
- {
-  "n": "Burford",
-  "lat": 51.808,
-  "lon": -1.637,
-  "line": "A coach on fire goes through the sky over the town, with Sir Lawrence Tanfield and his wife inside it. Anyone who sees it is cursed.",
-  "src": "https://en.wikipedia.org/wiki/Burford",
-  "what": "town and civil parish in West Oxfordshire, Oxfordshire, England"
- },
- {
-  "n": "Ackergill Tower",
-  "lat": 58.4754,
-  "lon": -3.1113,
-  "line": "Helen Gunn was carried off for her beauty by one of the Keiths, and jumped or fell from the top of the tower. She is seen in a long red dress.",
-  "src": "https://en.wikipedia.org/wiki/Ackergill_Tower",
-  "what": "castle in Highland, Scotland"
  },
  {
   "n": "Airth Castle",
@@ -432,14 +304,6 @@
   "what": "castle in North Ayrshire, Scotland"
  },
  {
-  "n": "Bear Hotel, Woodstock",
-  "lat": 51.8474,
-  "lon": -1.3566,
-  "line": "In room 16 a woman turns the lights on and off. The staff don't like being alone in the cellar.",
-  "src": "https://en.wikipedia.org/wiki/Bear_Hotel,_Woodstock",
-  "what": ""
- },
- {
   "n": "Bedlay Castle",
   "lat": 55.9058,
   "lon": -4.0939,
@@ -462,13 +326,5 @@
   "line": "A man in armour, and a woman carrying a bucket of water with coins rattling in her apron.",
   "src": "https://en.wikipedia.org/wiki/Kilgobbin_Castle_(Dublin)",
   "what": ""
- },
- {
-  "n": "Edinburgh Castle",
-  "lat": 55.9486,
-  "lon": -3.1999,
-  "line": "A piper boy was sent down a tunnel under the Royal Mile, playing as he went so that people above could follow him. Halfway down the street the music stopped.",
-  "src": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
-  "what": "castle in Edinburgh, Scotland"
  }
 ]

@@ -1,0 +1,50 @@
+{
+ "id": "newinn",
+ "n": "The New Inn",
+ "pl": "Northgate Street, Gloucester",
+ "nat": "England",
+ "era": "1400s to 2010",
+ "tag": "The camera was running when the pint went over",
+ "text": [
+  "It was quiz night at the New Inn, in the spring of 2010, and there was a full pint of beer standing on a table. It lifted, and it went off the edge on to the floor. Four people saw it go, and so did the security camera, and the glass didn't break.",
+  "There were new managers, and everything had been worse since they came. The barman heard feet in the cellar when he was the only one down there. The restaurant door shook as if somebody wanted to get in. Their dog watched its own bowl turn over, and it wouldn't go near that corner for the rest of the night. Their little girl had made a friend, and nobody else could see her. Her mother used to hear another child's voice in the bedroom at night, and when she opened the door it stopped.",
+  "The inn was built round a courtyard for people coming to pray at the tomb of Edward II, and there have been children playing in the yard when it was empty. One man was asleep in the best bedroom when somebody got into bed beside him. He was half awake and thought that it was his wife. Then he remembered that he wasn't at home."
+ ],
+ "visit": "An old galleried inn in the middle of Gloucester. Check that it is open. The courtyard can usually be seen from the street.",
+ "grade": {
+  "last": "May 2010",
+  "by": "A quiz night, and the camera",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Mysterious Britain, from BBC Gloucestershire, 27 May 2010",
+   "https://www.mysteriousbritain.co.uk/?p=4339"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/the-new-inn-great-british-ghosts/"
+  ],
+  [
+   "The New Inn on Wikipedia",
+   "https://en.wikipedia.org/wiki/The_New_Inn,_Gloucester"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The pint at the quiz, four witnesses, the glass unbroken; new managers in 2010; the cellar, the door, the dog's bowl, the daughter and the girl; published May 2010",
+   "src": "https://www.mysteriousbritain.co.uk/?p=4339"
+  },
+  {
+   "says": "The camera; the child's voice at night; children in the courtyard; the man who felt somebody get into bed",
+   "src": "https://www.spookyisles.com/the-new-inn-great-british-ghosts/"
+  }
+ ],
+ "lat": 51.8654,
+ "lon": -2.245,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

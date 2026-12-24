@@ -1,0 +1,58 @@
+{
+ "id": "wemyss",
+ "n": "Wemyss Castle",
+ "pl": "near Kirkcaldy, Fife",
+ "nat": "Scotland",
+ "era": "1800s",
+ "tag": "She walked beside the ghost for the length of the passage and couldn't say a word",
+ "text": [
+  "It was Christmas afternoon, and pouring with rain, and two girls were sitting over the fire at Wemyss Castle talking about the play that they were going to do that night. A stage had been put up at the end of the room with a curtain across it. There weren't any candles lit yet. They heard something rustle behind the curtain, and then it was pushed gently to one side and a tall, pale lady in green came out, holding up a small lamp.",
+  "She took no notice of them. She went across in front of the curtain, with her long dress swishing after her, to the door of a little room where the butler kept the glasses. She opened it, went in, and shut it behind her. One of the girls ran and got hold of the handle and shouted to the other to fetch a light, because there was no other way out of there. When they opened it the room was empty.",
+  "The mistress of the house, Millicent Wemyss, told them to keep quiet about it. She didn't want the servants frightened and the evening spoiled. Everybody in the castle knew about Green Jean, but if you asked who she had been they talked about something else.",
+  "Not long afterwards Mrs Wemyss came out of her son's room and there was a lady in green walking towards her down the long gallery. She knew who it was. She made up her mind to wait, and to walk along beside her and see what she would say. Green Jean came level with her, and turned her head away. They went the whole length of the gallery side by side like that. Mrs Wemyss found that she couldn't speak, and at the end of it there was nobody with her."
+ ],
+ "visit": "Private, and still the family's home. The gardens open by appointment in spring and summer. The Fife Coastal Path runs along the shore below.",
+ "grade": {
+  "last": "The late 1800s",
+  "by": "Two girls, and the mistress of the house",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "My Memories and Miscellanies, by the Countess of Munster, 1904 (her sister was Mrs Wemyss)",
+   "https://archive.org/details/mymemoriesmiscel00munsuoft"
+  ],
+  [
+   "Wemyss Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Wemyss_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Everything told here, from what Millicent Wemyss told her sister; in the late 1800s",
+   "src": "https://archive.org/details/mymemoriesmiscel00munsuoft"
+  }
+ ],
+ "calendar": [
+  {
+   "month": 12,
+   "day": 25,
+   "label": "Christmas Day",
+   "kind": "back",
+   "where": "Fife",
+   "link": "wemyss",
+   "text": "Two girls were sitting by the fire at Wemyss Castle on Christmas afternoon when a lady in green came out from behind the curtain with a lamp."
+  }
+ ],
+ "lat": 56.1443,
+ "lon": -3.081,
+ "credit": {
+  "a": "Jim Bain",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Wemyss_Castle_-_geograph.org.uk_-_100210.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24"
+}

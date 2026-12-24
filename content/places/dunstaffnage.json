@@ -1,0 +1,55 @@
+{
+ "id": "dunstaffnage",
+ "n": "Dunstaffnage Castle",
+ "pl": "near Oban, Argyll",
+ "nat": "Scotland",
+ "era": "Told in 1900",
+ "tag": "A woman in green, with footsteps like a heavy man's",
+ "text": [
+  "Somebody who didn't know the castle went home with one of the servants to Dunstaffnage and stayed the night. He hadn't been in bed long when the covers were pulled off him. He got them back, and they were pulled off again. After that there was somebody walking about the room, and out along the passages, and in again, and it went on until morning. The feet were as heavy as a man's.",
+  "It was a woman, though. They call her the Ell-maid, and she wears green, and she's thought to be more of a fairy than a ghost. She belongs to the family who keep the castle. When something good is going to happen to them she can be heard laughing and shouting for joy about the place. When it's something bad she cries.",
+  "She was fond of the children. She used to play with them, and they'd talk about her as they would about anybody else in the house.",
+  "Nobody lives in it now. It's four high walls standing up on a lump of rock beside the sea."
+ ],
+ "visit": "Historic Environment Scotland, ticketed, three miles north of Oban. There's a ruined chapel in the wood behind it. Check the winter days.",
+ "grade": {
+  "last": "Told in 1900",
+  "by": "A stranger, trying to sleep",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Superstitions of the Highlands and Islands of Scotland, by J. G. Campbell, 1900",
+   "https://www.gutenberg.org/ebooks/61730"
+  ],
+  [
+   "Spooky Isles: Scottish green ladies",
+   "https://www.spookyisles.com/five-scottish-green-lady-stories-and-one-from-wales/"
+  ],
+  [
+   "Great Castles",
+   "https://great-castles.com/dunstaffnageghost.html"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The stranger, the bedclothes twice, walking all night, footsteps heavy like a man's; joy or sorrow; published in 1900",
+   "src": "https://www.gutenberg.org/ebooks/61730"
+  },
+  {
+   "says": "Played with the children",
+   "src": "https://www.spookyisles.com/five-scottish-green-lady-stories-and-one-from-wales/"
+  },
+  {
+   "says": "A lady in a green dress, a gruagach, fairy or spirit woman",
+   "src": "https://great-castles.com/dunstaffnageghost.html"
+  }
+ ],
+ "lat": 56.4547,
+ "lon": -5.4369,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

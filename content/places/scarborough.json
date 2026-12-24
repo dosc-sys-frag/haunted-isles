@@ -41,6 +41,15 @@
  "lon": -0.388,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "scarborough",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Benjamin Smith",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Scarborough_-_Castle_-_3.jpg"
+  }
+ },
  "ex": null
 }

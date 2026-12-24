@@ -1,0 +1,68 @@
+{
+ "id": "edinburghcastle",
+ "n": "Edinburgh Castle",
+ "pl": "Edinburgh",
+ "nat": "Scotland",
+ "era": "1650 to now",
+ "tag": "They could follow him by the sound as far as the Tron, and there it stopped",
+ "text": [
+  "Somebody found the mouth of a tunnel under the castle, and it seemed to go off downhill towards Holyrood. So they sent a boy in with his pipes and told him to keep playing, and they walked down the Royal Mile above him, listening to it come up through the stones. About half-way, near the Tron Kirk, it stopped. They called down and there was no answer. The men who went in after him came back without him, and the tunnel was closed up. On quiet days people hear pipes under the street, going down the hill.",
+  "In 1650 the sentries on the wall kept seeing a drummer at night. He marched along beating an old Scottish war tune, and he had no head. The governor didn't believe a word of it and went up to look for himself. He didn't see anybody. He heard a drum coming towards him, and marching feet, a whole company of them, and it all went right past him in the dark. Before the year was out Cromwell's army was round the castle.",
+  "They say that he only comes when it's going to be attacked. A sentry reported him in 1960.",
+  "There's a small graveyard under the wall where the soldiers buried their dogs, and a black one goes about in it. In 2003, when the rooms that used to hold French prisoners were being repaired, some of the workmen wouldn't stay down there alone."
+ ],
+ "visit": "Historic Environment Scotland, ticketed, and it sells out in summer. The dogs' graves can be seen from above, by St Margaret's Chapel.",
+ "grade": {
+  "last": "2003",
+  "by": "Sentries, a governor and some builders",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Great Castles",
+   "https://great-castles.com/edinburghghost.html"
+  ],
+  [
+   "Wilderness Scotland",
+   "https://www.wildernessscotland.com/blog/edinburgh-castle-ghosts/"
+  ],
+  [
+   "The Hazel Tree",
+   "https://thehazeltree.co.uk/2013/10/10/scotlands-haunted-castles-would-you-be-spooked/"
+  ],
+  [
+   "Haunted Rooms",
+   "https://www.hauntedrooms.co.uk/edinburgh-castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The tunnel and piper; the drummer of 1650, the governor, the drum and feet passing him; Cromwell; the workers of 2003",
+   "src": "https://great-castles.com/edinburghghost.html"
+  },
+  {
+   "says": "The sentry of 1960",
+   "src": "https://thehazeltree.co.uk/2013/10/10/scotlands-haunted-castles-would-you-be-spooked/"
+  },
+  {
+   "says": "The Tron Kirk; only when it is about to be attacked",
+   "src": "https://www.hauntedrooms.co.uk/edinburgh-castle"
+  },
+  {
+   "says": "The black dog in the pet cemetery",
+   "src": "https://www.wildernessscotland.com/blog/edinburgh-castle-ghosts/"
+  }
+ ],
+ "lat": 55.9486,
+ "lon": -3.1999,
+ "credit": {
+  "a": "Unknown",
+  "l": "",
+  "u": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_-_aerial_-_2025-04-19_01_(cropped).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

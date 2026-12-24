@@ -1,0 +1,46 @@
+{
+ "id": "oldbank",
+ "apart": [
+  "deadmanswalk"
+ ],
+ "n": "Magpie Lane and the Old Bank",
+ "pl": "High Street, Oxford",
+ "nat": "England",
+ "era": "1640s to the 1900s",
+ "tag": "Somebody was moving the sherry glasses from one room to another",
+ "text": [
+  "The people who lived in the house on the corner of Magpie Lane used to put their sherry glasses down in one room and find them in another. The lights would be on when they'd left them off. Now and again they saw who did it. She was middling tall, in a long brown dress with a white kerchief at the neck, and she had a very sallow face.",
+  "Her name was Prudence Burcote. She lived there in the 1640s, when the King had his court in Oxford and the town was full of his soldiers. She was a Puritan, and on the other side. She fell in love with one of his officers.",
+  "Nobody knows how it finished. Some say that he went away, and she died of it.",
+  "Later on the house was a bank. The clerks heard footsteps on the floor over their heads, and the rustle of a long skirt, when there was nobody up there."
+ ],
+ "visit": "A hotel and restaurant now, on the High Street, open to anybody for coffee. Magpie Lane runs down beside it.",
+ "grade": {
+  "last": "No single date",
+  "by": "The people who lived there, and bank staff",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Dark Oxfordshire: Puritan ghosts on Magpie Lane",
+   "https://www.darkoxfordshire.co.uk/explore/puritan-ghosts-on-magpie-lane/"
+  ],
+  [
+   "The Old Bank Hotel on Wikipedia",
+   "https://en.wikipedia.org/wiki/The_Old_Bank_Hotel"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Prudence, a Puritan, the Royalist officer, medium height, sallow, the brown dress and white fichu, the lights and sherry glasses, footsteps and rustling skirts in the bank",
+   "src": "https://www.darkoxfordshire.co.uk/explore/puritan-ghosts-on-magpie-lane/"
+  }
+ ],
+ "lat": 51.7526,
+ "lon": -1.2531,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

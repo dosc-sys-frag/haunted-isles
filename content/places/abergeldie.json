@@ -1,0 +1,47 @@
+{
+ "id": "abergeldie",
+ "n": "Abergeldie Castle",
+ "pl": "near Balmoral, Aberdeenshire",
+ "nat": "Scotland",
+ "era": "1600s to now",
+ "tag": "The lady asked her what she could see in the water",
+ "text": [
+  "The laird of Abergeldie had been abroad a long time, and his wife had begun to wonder what was keeping him. There was a French servant in the castle called Kitty Rankie, and it was said that she could see things. So the lady had a basin of water brought and told her to look into it and find him.",
+  "Kitty would have done better to say that she couldn't see anything. She told the truth, which was that he was with other women. The lady was beside herself. She ordered Kitty to raise a storm and drown him. Kitty told her that she had no idea how to do that, and it made no difference, because a storm got up without her. His ship went down as it was coming home, and everybody on it was lost.",
+  "Then she was sorry, and she had to have somebody to blame. Kitty was put in the cellar, and they called her a witch. They took her up the hill that stands over the castle and burned her there.",
+  "The hill is called Craig-na-Ban, the rock of the women. She has been seen down in the cellars since, and up in the clock tower. When there's a wind on the hill it makes a sound that people round there don't like, and they say that it's her."
+ ],
+ "visit": "A private house on the Dee. It can be seen across the river from the road between Ballater and Balmoral. Please leave it at that.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "The Press and Journal",
+   "https://www.pressandjournal.co.uk/fp/news/aberdeen-aberdeenshire/796446/long-noble-sometimes-terrifying-history-abergeldie-castle/"
+  ],
+  [
+   "Abergeldie Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Abergeldie_Castle"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Kitty Rankie, the basin, the other women, the storm and the ship, the cellars, Craig-na-Ban, the clock tower, the wind",
+   "src": "https://www.pressandjournal.co.uk/fp/news/aberdeen-aberdeenshire/796446/long-noble-sometimes-terrifying-history-abergeldie-castle/"
+  },
+  {
+   "says": "Rock of the Women",
+   "src": "https://en.wikipedia.org/wiki/Abergeldie_Castle"
+  }
+ ],
+ "lat": 57.0433,
+ "lon": -3.1765,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

@@ -42,6 +42,15 @@
  "lon": -6.0371,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "wicklowgaol",
+  "w": 900,
+  "h": 506,
+  "c": {
+   "a": "瑞丽江的河水",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Wicklow_Gaol_-_aerial_-_2025-03-09_03.jpg"
+  }
+ },
  "ex": null
 }

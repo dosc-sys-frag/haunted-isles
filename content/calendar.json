@@ -664,5 +664,23 @@
   "where": "Tynemouth",
   "link": "jinglinggeordie",
   "text": "The night that Walter went down into the cave under Tynemouth Priory and found a door with a bugle beside it."
+ },
+ {
+  "month": 12,
+  "day": 25,
+  "label": "Christmas Day",
+  "kind": "back",
+  "where": "Fife",
+  "link": "wemyss",
+  "text": "Two girls were sitting by the fire at Wemyss Castle on Christmas afternoon when a lady in green came out from behind the curtain with a lamp."
+ },
+ {
+  "month": 12,
+  "day": 25,
+  "label": "Christmas Day",
+  "kind": "back",
+  "where": "Snowdonia",
+  "link": "cobdens",
+  "text": "Every Christmas all the lights went out at once at Cobden's Hotel, and the cook said that it was only the Christmas ghost."
  }
 ]

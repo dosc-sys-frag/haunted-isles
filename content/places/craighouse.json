@@ -42,6 +42,15 @@
  "lon": -3.2264,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "craighouse",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Richard Webb",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Craighouse_Campus_-_geograph.org.uk_-_12528.jpg"
+  }
+ },
  "ex": null
 }

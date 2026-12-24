@@ -1,0 +1,55 @@
+{
+ "id": "ackergill",
+ "n": "Ackergill Tower",
+ "pl": "near Wick, Caithness",
+ "nat": "Scotland",
+ "era": "About 1400",
+ "tag": "There's a stone in the grass with the shape of her on it",
+ "text": [
+  "Helen Gunn was the beauty of Braemore, and she was going to marry her cousin. It was the night before the wedding when the Keiths came. Their chief wanted her for himself, and he had been told no. They took her out of her father's house and carried her across Caithness to his tower, which stands right at the edge of the sea.",
+  "He kept her in a room at the very top. She got away from him in the only way that there was, off the battlements. The stone that she came down on is still there, and people will show you the mark of her on it.",
+  "She walks through the rooms in a long red dress. In another telling the dress is green.",
+  "The two families fought about it for years. In the end they agreed to settle it, twelve horses on each side, at a chapel along the shore. The Gunns were there first. When the Keiths came over the hill there were twelve horses, and two men on every one of them."
+ ],
+ "visit": "A private house now, on Sinclair's Bay. The beach beside it is free and always open, and the tower can be seen well from there.",
+ "grade": {
+  "last": "No single date",
+  "by": "People staying in the tower",
+  "temper": 1,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "John O'Groat Journal: Caithness tower among the UK's spookiest",
+   "https://www.johnogroat-journal.co.uk/news/caithness-tower-is-among-uks-spookiest-138404"
+  ],
+  [
+   "John O'Groat Journal: two historic sites",
+   "https://www.johnogroat-journal.co.uk/news/two-historic-caithness-sites-that-were-the-scenes-of-tragic-deaths-225213"
+  ],
+  [
+   "Mysterious Britain",
+   "https://mysteriousbritain.co.uk/?p=3138"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Abducted from Braemore around her wedding, the leap from the battlements, the stone with her outline, the red gown",
+   "src": "https://www.johnogroat-journal.co.uk/news/caithness-tower-is-among-uks-spookiest-138404"
+  },
+  {
+   "says": "About 1400, promised to her cousin Alexander, twelve riders a side, two men on each Keith horse",
+   "src": "https://www.johnogroat-journal.co.uk/news/two-historic-caithness-sites-that-were-the-scenes-of-tragic-deaths-225213"
+  },
+  {
+   "says": "The Green Lady",
+   "src": "https://mysteriousbritain.co.uk/?p=3138"
+  }
+ ],
+ "lat": 58.4754,
+ "lon": -3.1113,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

@@ -145,6 +145,8 @@ Nothing is graded where something cruel really happened to real people: witch tr
 {"type": "edit", "id": "gunby", "changes": {"visit": "..."}}
 ```
 
+Two different places less than 300 m apart are stopped as the same place. If they really are two, name the other one in the draft: `"apart": ["id"]`.
+
 `inbox/added/` keeps the drafts that have gone in. `checked` is the day somebody last held the names and dates against the sources. If the text is edited it goes back to empty, and `check.py` counts how many are waiting.
 
 ## The light on the map

@@ -1,5 +1,8 @@
 {
  "id": "burford",
+ "apart": [
+  "burfordpriory"
+ ],
  "n": "Burford Bridge",
  "pl": "Burford, Oxfordshire",
  "nat": "England",

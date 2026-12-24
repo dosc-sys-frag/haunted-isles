@@ -69,7 +69,7 @@ def place(c, P, new=False):
     if new and any(q['id'] == c['id'] for q in P): E.append('that id is already on the map')
     for q in others:
         if q['n'].lower() == c['n'].lower(): E.append(f"same name as {q['id']}")
-        elif km(c, q) < 0.3: (E if new else W).append(f"{round(km(c, q) * 1000)} m from {q['n']}: is it the same place?")
+        elif km(c, q) < 0.3 and q['id'] not in c.get('apart', []) and c['id'] not in q.get('apart', []): (E if new else W).append(f"{round(km(c, q) * 1000)} m from {q['n']}: is it the same place?")
     # sources
     for s in c['src']:
         if not s or not s[0] or len(s) > 2 or (len(s) == 2 and s[1] and not URL.match(s[1])): E.append(f'bad source: {s}')

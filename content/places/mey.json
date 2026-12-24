@@ -1,0 +1,46 @@
+{
+ "id": "mey",
+ "n": "The Castle of Mey",
+ "pl": "near John o'Groats, Caithness",
+ "nat": "Scotland",
+ "era": "1800s to now",
+ "tag": "One of the top windows has been bricked up",
+ "text": [
+  "Lady Fanny Sinclair was the Earl of Caithness's only daughter, and she had fallen in love with one of the boys from the stables. Her father found out and sent him away. She had a room on the top floor. She sat at the window there and waited for him to come back, and he didn't.",
+  "In another telling they'd tried to run away together and had been caught, and her door was locked. Either way it was the window that she went out of in the end, and it was a long way down.",
+  "The Queen Mother bought the castle in 1952, when it was half falling to pieces, and stayed there every summer until she died. Lady Fanny was there before her and she's there now. She's the Green Lady. Doors shut on the top floor when there is no wind, and lights go off. Some of the people who work there won't go up."
+ ],
+ "visit": "Open to visitors from May to September, ticketed, with a walled garden. It closes for some days in the summer when the King comes to stay.",
+ "grade": {
+  "last": "Still reported",
+  "by": "Staff, on the top floor",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Royal Central",
+   "https://royalcentral.co.uk/interests/residences/queen-mothers-scottish-retreat-haunted-by-the-green-lady-55314/"
+  ],
+  [
+   "The Castle of Mey on Wikipedia",
+   "https://en.wikipedia.org/wiki/Castle_of_Mey"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Lady Fanny, only daughter of the 14th Earl, the stable hand, both versions, the window; staff still avoid the top floor; the bricked-up window; doors and lights",
+   "src": "https://royalcentral.co.uk/interests/residences/queen-mothers-scottish-retreat-haunted-by-the-green-lady-55314/"
+  },
+  {
+   "says": "Bought by the Queen Mother in 1952",
+   "src": "https://en.wikipedia.org/wiki/Castle_of_Mey"
+  }
+ ],
+ "lat": 58.647,
+ "lon": -3.2245,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

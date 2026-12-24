@@ -1,0 +1,51 @@
+{
+ "id": "carleton",
+ "n": "Carleton Castle",
+ "pl": "Lendalfoot, near Girvan, Ayrshire",
+ "nat": "Scotland",
+ "era": "An old ballad",
+ "tag": "He asked her to take off her dress first, because it was worth money",
+ "text": [
+  "Sir John of Carleton had been married seven times, always to somebody rich, and none of them had lasted very long. The eighth was called May Collean. He told her that they'd go for a ride along the shore. They went about two miles, to a place where the cliff drops straight into the sea, and there he told her to get down.",
+  "He said that this was where the other seven were, and she was going in after them. But her clothes were silk with gold on them, and it would be a pity to spoil them in the salt water. She'd have to take them off.",
+  "She said that she would. Only it wasn't decent, she said, for a man to watch, so would he turn his back? He turned round and looked out to sea. She took him round the waist and threw him over.",
+  "She rode home on her father's horse and was back before it was light. The castle is a ruin by the road now, with one side fallen away. On some nights there's screaming, and people don't agree whether it's the seven of them or him."
+ ],
+ "visit": "The ruin stands above the A77 at Lendalfoot, on farmland. You can see it from the shore road. The walls are not safe, so keep away from the foot of them.",
+ "grade": {
+  "last": "No single date",
+  "by": "People living near the ruin",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Historical Tales and Legends of Ayrshire, on Electric Scotland",
+   "https://electricscotland.com/HISTORY/girvan/chapter19.htm"
+  ],
+  [
+   "Carleton Castle on Wikipedia",
+   "https://en.wikipedia.org/wiki/Carleton_Castle"
+  ],
+  [
+   "The English and Scottish Popular Ballads: May Collean",
+   "https://www.gutenberg.org/ebooks/63116"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The lord of Carleton, the rich wives drowned at Gamesloup two miles along the shore, May Collean, the trick, her father's horse",
+   "src": "https://electricscotland.com/HISTORY/girvan/chapter19.htm"
+  },
+  {
+   "says": "The screams of Sir John or his wives",
+   "src": "https://en.wikipedia.org/wiki/Carleton_Castle"
+  }
+ ],
+ "lat": 55.1647,
+ "lon": -4.9325,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

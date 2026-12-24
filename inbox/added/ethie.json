@@ -1,0 +1,60 @@
+{
+ "id": "ethie",
+ "n": "Ethie Castle",
+ "pl": "near Arbroath, Angus",
+ "nat": "Scotland",
+ "era": "1500s to the 1800s",
+ "tag": "They heard a toy cart going up and down in a locked room, and one of its wheels squeaked",
+ "text": [
+  "There was a room at Ethie that had been shut for so long that nobody living had been in it. The door was screwed up, and there were heavy wooden shutters fastened over the windows from the outside. The people who slept in the rooms above and below it heard small feet running about in there at night, and a child's cart being pulled up and down. You could tell that it was the same cart every time, because one of the wheels squeaked.",
+  "What they said was that a lady of the house had killed her young child in that room, a very long time ago.",
+  "When Lord Northesk came into the castle he decided to have it out. He got the shutters taken down and the screws drawn, and with his family standing round him he had the door forced. There wasn't any furniture. There were some grey ashes on the hearth, and beside it was a child's wooden cart with four solid wheels. He asked his daughter to push it across the floor. One of the wheels squeaked.",
+  "After that the feet weren't heard again. But there are others. Cardinal Beaton had this house before he was murdered at St Andrews in 1546, and he's still on the old stone stair, going up slowly and dragging a bad leg."
+ ],
+ "visit": "A private house that has taken guests. It is down a lane near Inverkeilor. Please don't go up to it without a booking.",
+ "grade": {
+  "last": "The 1800s",
+  "by": "People in the rooms above and below",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Chats in the Book-Room, by Horace N. Pym, 1896: a true family ghost story",
+   "https://www.gutenberg.org/ebooks/44810"
+  ],
+  [
+   "Scottish Paranormal: Ethie Castle",
+   "https://www.scottish-paranormal.co.uk/castle-guides/ethie"
+  ],
+  [
+   "Spooky Scotland: Cardinal Beaton",
+   "https://spookyscotland.net/cardinal-beaton/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The room, the shutters, the feet and the cart, Lord Northesk, the ashes, his daughter and the squeaking wheel, the end of it",
+   "src": "https://www.gutenberg.org/ebooks/44810"
+  },
+  {
+   "says": "Beaton's footsteps on the old stone stair, recorded in 1867; murdered in 1546",
+   "src": "https://www.scottish-paranormal.co.uk/castle-guides/ethie"
+  },
+  {
+   "says": "Dragging his gouty leg",
+   "src": "https://spookyscotland.net/cardinal-beaton/"
+  }
+ ],
+ "lat": 56.6124,
+ "lon": -2.5109,
+ "credit": {
+  "a": "chdphd",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Ethie_Castle_(August_2021).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

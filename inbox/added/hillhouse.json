@@ -1,0 +1,56 @@
+{
+ "id": "hillhouse",
+ "looked": "Wikimedia Commons, where the photographer is not named",
+ "n": "The Hill House",
+ "pl": "Helensburgh, Argyll",
+ "nat": "Scotland",
+ "era": "1953 to 2020",
+ "tag": "The clock's chime didn't work, and at a quarter to twelve it struck",
+ "text": [
+  "Walter Blackie had the Hill House built for him in 1904 by Charles Rennie Mackintosh, who designed all of it, down to the spoons. The Blackies lived in it for fifty years. He died in 1953, when he was ninety-two.",
+  "He comes out of the dressing room and goes into the big white bedroom, or he's on the upstairs landing, a very tall man in a long black cape. He smoked a pipe, and there are days when the whole house smells of it.",
+  "In March 2020 some people were allowed to spend the night there. One of them asked whether anybody else could smell smoke, and she hadn't been told about him. They saw a shadow under one of the doors. It got wider and wider until it had blocked out all the light. At a quarter to twelve the grandfather clock chimed. The manager had told them that the chimes didn't work."
+ ],
+ "visit": "National Trust for Scotland, ticketed. The whole house stands inside a huge open cage that keeps the rain off it. Check which months it is open.",
+ "grade": {
+  "last": "March 2020",
+  "by": "People spending the night there",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles: the haunting of Hill House",
+   "https://www.spookyisles.com/haunting-of-hill-house-helensburgh/"
+  ],
+  [
+   "National Trust for Scotland: ghost stories, part 1",
+   "https://nts.org.uk/stories/scottish-ghost-stories-witches-murder-and-folklore"
+  ],
+  [
+   "The Hill House on Wikipedia",
+   "https://en.wikipedia.org/wiki/Hill_House,_Helensburgh"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Blackie died in 1953 aged 92; dressing room to bedroom, the landing, cape and pipe; March 2020, the smoke, the shadow, the clock at 23:45",
+   "src": "https://www.spookyisles.com/haunting-of-hill-house-helensburgh/"
+  },
+  {
+   "says": "The upper landing, the black cape, pipe smoke",
+   "src": "https://nts.org.uk/stories/scottish-ghost-stories-witches-murder-and-folklore"
+  }
+ ],
+ "lat": 56.017,
+ "lon": -4.728,
+ "credit": {
+  "a": "Unknown",
+  "l": "CC BY-SA 2.5",
+  "u": "https://commons.wikimedia.org/wiki/File:HillHouse.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

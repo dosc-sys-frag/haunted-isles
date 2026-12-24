@@ -1,0 +1,47 @@
+{
+ "id": "brocketarms",
+ "n": "The Brocket Arms",
+ "pl": "Ayot St Lawrence, Hertfordshire",
+ "nat": "England",
+ "era": "1300s to now",
+ "tag": "He's usually in the bar, by the chair under the beam",
+ "text": [
+  "He is very short, and he wears a brown robe with the hood pulled so far down that nobody has seen his face. People who come into the Brocket Arms and find him there tend to think that somebody's having a joke. They go over to speak to him, and there isn't anyone to speak to.",
+  "There were monks in this building in the 1300s. The story is that one of them did something so bad that the others tried him for it themselves, and hanged him from a beam. That's the bar now. There is a chair underneath, and it's beside that chair that he is seen most.",
+  "He gets about the rest of the house as well. Guests upstairs have been woken by great thumps and bangs along the landing, and by somebody going past the door with nothing on his feet. The landlord says that he's no trouble."
+ ],
+ "visit": "A village pub with rooms, across the road from the ruined church and close to Bernard Shaw's house. Check the opening hours.",
+ "grade": {
+  "last": "No single date",
+  "by": "People in the bar, and guests upstairs",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/brocket-arms/"
+  ],
+  [
+   "The Brocket Arms on Wikipedia",
+   "https://en.wikipedia.org/wiki/The_Brocket_Arms"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The short monk in a brown robe, taken for a joke, the trial and the beam over the chair, the bangs and bare feet, the landlord; monks' quarters in the 14th century",
+   "src": "https://www.spookyisles.com/brocket-arms/"
+  }
+ ],
+ "lat": 51.8375,
+ "lon": -0.2659,
+ "credit": {
+  "a": "AnemoneProjectors - Peter O'Connor (talk; Flickr)",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Brocket_Arms_sign,_Ayot_St_Lawrence.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

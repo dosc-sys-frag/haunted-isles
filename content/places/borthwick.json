@@ -45,6 +45,15 @@
  "lon": -3.0074,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "borthwick",
+  "w": 675,
+  "h": 900,
+  "c": {
+   "a": "Kim Traynor",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Borthwick_Castle,_Midlothian.jpg"
+  }
+ },
  "ex": null
 }

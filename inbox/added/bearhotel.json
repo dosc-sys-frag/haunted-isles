@@ -1,0 +1,51 @@
+{
+ "id": "bearhotel",
+ "n": "The Bear Hotel",
+ "pl": "Woodstock, Oxfordshire",
+ "nat": "England",
+ "era": "1600s to 1967",
+ "tag": "An actress woke up in room 16 because somebody had put the light on",
+ "text": [
+  "Maggie Blye was an American actress, and in November 1967 she was staying at the Bear while she made a film close by. They'd given her room 16. At night she heard footsteps on the boards. Once she woke up and the lamp on the dressing table had just come on by itself. A man from the film crew had one night in there and left. When she asked the manager about it he told her that there had been four other things in the last two years that he couldn't account for.",
+  "People who have slept in it have heard a baby crying. A lady was travelling up to Scotland with her maid, a long time ago, and her child came early, in that room, and died. They hid it in the wall, under the window. In another telling she was one of the servants, and it was the chimney.",
+  "There's a woman who walks in the passage outside. The staff don't care to be by themselves in the kitchen at night, or in the cellar."
+ ],
+ "visit": "A hotel in the middle of Woodstock, by the gates of Blenheim. You can go in for a drink. Room 16 can be asked for.",
+ "grade": {
+  "last": "November 1967",
+  "by": "Maggie Blye, alone in room 16",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Dark Oxfordshire: the ghost of room 16",
+   "https://www.darkoxfordshire.co.uk/explore/the-ghost-of-room-16/"
+  ],
+  [
+   "The Bear Hotel on Wikipedia",
+   "https://en.wikipedia.org/wiki/Bear_Hotel,_Woodstock"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Maggie Blye in November 1967, footsteps, the dressing-table light, the crew member, the manager's four incidents; the noblewoman and the baby under the window; the servant and the chimney; the crying and the lady in the corridors",
+   "src": "https://www.darkoxfordshire.co.uk/explore/the-ghost-of-room-16/"
+  },
+  {
+   "says": "Staff avoid the kitchen and cellar alone at night",
+   "src": "https://en.wikipedia.org/wiki/Bear_Hotel,_Woodstock"
+  }
+ ],
+ "lat": 51.8474,
+ "lon": -1.3566,
+ "credit": {
+  "a": "Steve Daniels",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:The_Bear_Hotel_in_Woodstock.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

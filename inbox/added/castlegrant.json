@@ -1,0 +1,47 @@
+{
+ "id": "castlegrant",
+ "n": "Castle Grant",
+ "pl": "Grantown-on-Spey, Moray",
+ "nat": "Scotland",
+ "era": "1500s to now",
+ "tag": "The builders heard somebody crying behind the wall",
+ "text": [
+  "There's a closet in one of the towers at Castle Grant that they used to call the Blackness. Barbara Grant was the chief's daughter, in the 1500s, and her father had picked out a husband for her. She wouldn't have him, because she'd already chosen somebody else. So he had her put in there and shut the door, and he told her that she could come out when she agreed to it.",
+  "She never did. She died in there in the dark, and the tower has been called Barbie's Tower ever since.",
+  "She comes out of the closet now. When the place was being worked on some of the men were still in the tower after dark, and they heard feet, and then somebody crying close by. They ran. There's another account, and in that one she gave in after a while, and he let her out, and she married. It doesn't say who it is that cries."
+ ],
+ "visit": "A private house. It can't be seen well from the road, and the drive is not open. The Dava Way path passes through the old estate.",
+ "grade": {
+  "last": "No single date",
+  "by": "Workmen in the tower at night",
+  "temper": 2,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Clan Grant Society",
+   "https://clangrant.org/directory/castle-grant/"
+  ],
+  [
+   "Castle Grant on Wikipedia",
+   "https://en.wikipedia.org/wiki/Castle_Grant"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Lady Barbara, the 16th century, the closet called the Blackness, the workmen who fled from footsteps and crying, Barbie's Tower, the other account in which she married",
+   "src": "https://clangrant.org/directory/castle-grant/"
+  }
+ ],
+ "lat": 57.3519,
+ "lon": -3.5947,
+ "credit": {
+  "a": "Ann Harrison",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Gatehouse_at_Castle_Grant_-_geograph.org.uk_-_1155150.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}
