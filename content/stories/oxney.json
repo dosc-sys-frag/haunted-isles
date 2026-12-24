@@ -352,7 +352,7 @@
     "go": 6.9,
     "gone": 1,
     "sg": 6.9,
-    "coach": 1,
+    "coach": 0.8,
     "clear": 0.8,
     "lift": 0.33
    },
@@ -443,7 +443,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Not so long ago somebody was driving through there on their own, and the car began to warn them that there was a person in the passenger seat. They had to pull over, down there among the trees. The seat beside them was empty. The car still said that there was somebody in it."
+     "x": "Not so long ago somebody was driving through there on their own, and the car began to warn them that there was a person in the passenger seat. They had to pull over, down there among the trees. The seat beside them was empty. The car still said that there was somebody in it…"
     }
    ]
   }
