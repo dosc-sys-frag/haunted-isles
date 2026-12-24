@@ -87,13 +87,13 @@
     "lift": 0.2
    },
    "m": {
-    "moan": 0.5
+    "moan": 0.33
    },
    "bed": 1.15,
    "b": [
     {
      "t": "p",
-     "x": "Between Dover and Deal the road goes down into a wood, and at the bottom, where it bends, the trees close in on both sides. It has always been a dark place. People who came through on the stagecoach used to write home about it, and when there's any mist that's where it lies. It's called Oxney Bottom. At Christmas in 1958 there was a woman standing down there by the side of the road."
+     "x": "Between Dover and Deal the road goes down into a wood, and at the bottom, where it bends, the trees close in on both sides. It has always been a dark place. People who came through on the stagecoach used to write about how dark it was, and when there's any mist that's where it lies. It's called Oxney Bottom. At Christmas in 1958 there was a woman standing down there by the side of the road."
     }
    ]
   },
@@ -111,7 +111,7 @@
    },
    "m": {
     "engine": 0.3,
-    "moan": 0.2
+    "moan": 0.13
    },
    "bed": 0.8,
    "b": []
@@ -138,7 +138,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The bus to Deal pulled up for her. She was in dark clothes, and she got on and climbed the stairs to the top deck. Tom Relf was the conductor. He was downstairs and saw her go, and there were people sitting up there already, so she wasn't going to be on her own."
+     "x": "The bus to Deal pulled up for her. She was in dark clothes, and she went up the stairs to the top deck, where there were people sitting already, so she wasn't going to be on her own. The conductor was downstairs, a man called Tom Relf, and he saw her go."
     }
    ]
   },
@@ -182,7 +182,7 @@
    "b": [
     {
      "t": "p",
-     "x": "When he came up for her fare he couldn't find her. He was sure that he'd seen her, and he said so to one of the passengers. The man was sure as well. He'd seen her come up the stairs, and he told Relf where she was. She was sitting right behind him."
+     "x": "When he came up for her fare he couldn't find her. He knew that he'd seen somebody, and he said so to a man who was sitting up there. The man had seen her too. She'd come up the stairs, he said, and she was sitting right behind him."
     }
    ]
   },
@@ -201,7 +201,7 @@
    },
    "m": {
     "engine": 0.22,
-    "moan": 0.35
+    "moan": 0.23
    },
    "bed": 0.5,
    "b": [
@@ -228,7 +228,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Relf had one more person to ask, and he asked him when they got to Deal. The driver remembered her. He'd stopped at Oxney for somebody in dark clothes, and he hadn't stopped anywhere else along there to let her off."
+     "x": "When they got to Deal, Relf asked his driver if he'd picked anybody up at Oxney Bottom. He had. It was somebody in dark clothes, and he hadn't stopped anywhere else along there to let her off."
     }
    ]
   },
@@ -246,7 +246,7 @@
    },
    "m": {
     "engine": 0.08,
-    "moan": 0.5
+    "moan": 0.33
    },
    "bed": 1.1,
    "b": []
@@ -265,13 +265,13 @@
     "lift": 0.12
    },
    "m": {
-    "moan": 0.45
+    "moan": 0.3
    },
    "bed": 1.1,
    "b": [
     {
      "t": "p",
-     "x": "They call her the Grey Lady. She'd gone out to fetch water, they say, and a horse and cart came down the road and killed her. You can be driving through there at night and see an old woman in a dark grey cloak, hobbling along at the edge of the trees. As you go by she turns off into the undergrowth. Other times she comes straight out in front of you. There have been a lot of crashes on those bends."
+     "x": "They call her the Grey Lady. She'd gone out to fetch water, they say, back in the days of horses and carts, and one of them ran her down. You can be driving through there at night and see an old woman in a dark grey cloak, hobbling along at the edge of the trees. As you go by she turns off into the undergrowth. Other times she comes straight out in front of you. There have been a lot of crashes on those bends."
     }
    ]
   },
@@ -279,24 +279,24 @@
    "id": "driver",
    "s": {
     "at": 5.6,
-    "go": 4.3,
+    "go": 4.2,
     "gone": 1,
     "verge": 1,
     "zoom": 0.7,
     "fx": -20,
     "fy": -9,
     "clear": 0.8,
-    "lift": 0.2
+    "lift": 0.27
    },
    "m": {
-    "moan": 0.4,
+    "moan": 0.26,
     "engine": 0.12
    },
    "bed": 0.9,
    "b": [
     {
      "t": "p",
-     "x": "One man had a coach full of people, coming home to Deal after a day out. He couldn't stop in time, and he drove straight through her. He didn't hit anything. The police came out and searched, and they had nothing to report."
+     "x": "One man had a coach full of people, coming home to Deal after a day out. He couldn't stop in time, and he drove straight through her. He didn't hit anything. The police came out and searched, and they found nobody."
     }
    ]
   },
@@ -311,7 +311,7 @@
     "clear": 0.8
    },
    "m": {
-    "moan": 0.55
+    "moan": 0.36
    },
    "bed": 1.2,
    "b": []
@@ -327,13 +327,13 @@
     "clear": 0.7
    },
    "m": {
-    "moan": 0.5
+    "moan": 0.33
    },
    "bed": 1.2,
    "b": [
     {
      "t": "p",
-     "x": "There used to be a village at Oxney, or so people say, and there's still a church in the wood without a roof. From upstairs on the school bus you could see the top of a tower as well. In the sixties two of the boys went in to look for it. It belonged to a great house that had burned around the time of the First World War, and trees were growing in through the windows. It was the middle of summer. When they got inside they could see their own breath."
+     "x": "There was a ruined house in that wood. The children on the school bus could see the top of its tower from upstairs, and in the sixties a boy called Robert Banning went in with a friend to find it. It had burned around the time of the First World War, and the trees were growing in through the windows. It was the middle of summer, and when they got inside they could see their own breath."
     },
     {
      "t": "img",
@@ -358,13 +358,13 @@
    },
    "m": {
     "horses": 0.42,
-    "moan": 0.25
+    "moan": 0.17
    },
    "bed": 0.9,
    "b": [
     {
      "t": "p",
-     "x": "Just before D-Day some American soldiers were driving back to their base when a stagecoach and horses came careering across the road in front of them and went in among the trees. There used to be a road there."
+     "x": "And there are others in there with her. Just before D-Day some American soldiers were driving back to their base when a stagecoach and horses came careering across the road in front of them and went in among the trees. There used to be a road there."
     }
    ]
   },
@@ -390,7 +390,34 @@
    "b": [
     {
      "t": "p",
-     "x": "And in 1967 she got on another bus. People watched her climb the stairs. The conductress went up for the fare and there was nobody there, and the bus hadn't stopped."
+     "x": "In 1967 she got on another bus. People watched her climb the stairs. The conductress went up for the fare and there was nobody there, and the bus hadn't stopped since she got on."
+    }
+   ]
+  },
+  {
+   "id": "buses",
+   "s": {
+    "at": 5.6,
+    "go": 8.9,
+    "run": 1,
+    "gone": 1,
+    "next": 1.35,
+    "sat2": 0,
+    "zoom": 0,
+    "fx": 0,
+    "fy": 0,
+    "lift": 0.2,
+    "man2": 0
+   },
+   "m": {
+    "engine": 0.25,
+    "moan": 0.26
+   },
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "The buses still go down through the wood. They don't have conductors now, so there's nobody to go up and look."
     }
    ]
   },
@@ -406,17 +433,17 @@
     "zoom": 0.35,
     "fy": -14,
     "clear": 0.8,
-    "lift": 0.31
+    "lift": 0.34
    },
    "m": {
     "warn": 0.55,
-    "moan": 0.4
+    "moan": 0.26
    },
    "bed": 0.9,
    "b": [
     {
      "t": "p",
-     "x": "The buses still go down through the wood. They don't have conductors now, so there's nobody to go up and look. But not so long ago somebody was driving through there on their own, and the car started to tell them that there was a person in the passenger seat. It wouldn't stop, and they had to pull over, down there among the trees. There was nobody with them. The car said that there was."
+     "x": "Not so long ago somebody was driving through there on their own, and the car began to warn them that there was a person in the passenger seat. They had to pull over, down there among the trees. The seat beside them was empty. The car still said that there was somebody in it."
     }
    ]
   }
