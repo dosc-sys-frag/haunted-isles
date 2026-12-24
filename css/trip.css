@@ -208,3 +208,13 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 
 .tp-stop h3:focus{outline:none}
 @media(min-width:900px){.tp-stop{scroll-margin-top:76px}}
+
+/* the trip bar on a computer: under the menu, as wide as the lists, and always in sight */
+@media(min-width:900px){.pl-bar{top:calc(var(--navh) + 10px);bottom:auto;max-width:none;margin:22px 0 0;padding:8px 8px 8px 20px;border-color:rgba(233,162,74,.45);box-shadow:0 10px 24px rgba(0,0,0,.45)}.pl-bar #barsum{font-size:1.05rem}#pick{scroll-margin-top:calc(var(--navh) + 78px)}}
+/* the name of the trip in its bar, and how long it is */
+.pl-bar #barsum{flex:1;min-width:0;text-align:left;text-decoration:none;line-height:1.3}.pl-bar .bn,.pl-bar .bc{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pl-bar .bn{text-decoration:underline;text-decoration-color:var(--ash);text-underline-offset:4px}.pl-bar .bn i{font-style:normal}.pl-bar .bc{color:var(--ash);font-size:.86rem}.pl-bar .btn{flex:none}
+@media(max-width:899px){.pl-bar .bn i{display:none}}
+@media(min-width:900px){.pl-bar #barsum{display:flex;align-items:center;gap:16px;font-size:1.08rem}.pl-bar .bc{flex:none;font-size:.95rem}}
+.pl-new{margin:14px 0 18px}.pl-new .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--wisp);border-radius:99px;background:none;color:var(--wisp);font:400 .92rem/1.2 var(--caps);letter-spacing:.06em;cursor:pointer}
+.pl-swap{margin:4px 0 0}.pl-swap:not(:has(button:not([hidden]))){display:none}
+.pl-onto{margin:4px 0 0}.pl-onto:empty{display:none}

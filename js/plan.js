@@ -12,12 +12,12 @@
   /* interests, in the order somebody planning a day out is likely to want them */
   const THEMES = [["r-road", "Haunted roads"], ["r-stay", "Stay the night"], ["r-dusk", "Good at dusk"], ["r-seen", "The famous ones"], ["r-beasts", "Big cats, dragons and black dogs"], ["r-sky", "Lights in the sky"], ["r-witch", "Witches"], ["r-little", "Fairies"], ["r-heard", "Heard, not seen"], ["r-devil", "The Devil"], ["r-water", "Lakes, rivers and coast"], ["r-sea", "Mermaids and seal people"], ["r-wells", "Holy wells"], ["r-sleep", "Sleeping kings and knights"]]
     .map(([id, n]) => ({ id, n, p: (window.Rows["#" + id] || []).map((x) => by[x]).filter(Boolean) })).concat([["Stone circles and standing stones", (p) => (p.anc && p.g6 < 2) || ["avebury", "stonehenge", "rollright", "castlerigg", "longmeg", "stanton", "brodgar", "callanish", "nineladies", "menantol"].includes(p.id)], ["Tombs, forts and mounds", (p) => (p.anc && p.g6 > 1) || ["newgrange", "loughcrew", "kitscoty", "coldrum", "pentreifan", "bryncelli", "wayland", "arthurstone"].includes(p.id)]].map(([n, f], i) => ({ id: "anc" + i, n, p: P.filter(f).sort((a, b) => !!a.anc - !!b.anc || a.n.localeCompare(b.n)) }))).filter((t) => t.p.length);
-  let src = "themes", q = "", theme = null, from = null, near = null, asked = null, landed = false, adding = false, naming = false, all = false, towns = null;
+  let src = "themes", q = "", theme = null, from = null, near = null, asked = null, landed = false, adding = false, afresh = false, naming = false, all = false, towns = null;
 
   function at() { history.replaceState(history.state, "", location.pathname + (D.k && D.s.length ? "#k=" + D.k : "")); }
   /* arriving with something to open: a kept trip, a ready-made trail, or a trip from a link */
   (function arrive() {
-    const h = location.hash.slice(1); if (!h) return;
+    const h = location.hash.slice(1); if (!h) return; if (h === "new") { afresh = true; at(); return; }
     if (h.startsWith("k=")) { const t = Trips.get(h.slice(2).split("&")[0]); if (t) D = copy(t); adding = /&add$/.test(h); naming = /&name$/.test(h); }
     else if (h.startsWith("from=")) { const t = TR.find((x) => x.id === h.slice(5)); if (t) D = Trips.startFrom(t.n, t.stops.filter((x) => by[x])); }
     landed = D.s.length > 0; if (landed) D = Trips.setDraft(D); at();
@@ -36,11 +36,14 @@
     const S = stops(), n = S.length;
     $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", about " + Trips.say(Trips.total(S) * Trips.ROAD) + "." : "");
     list(); $("#yname").textContent = n ? Trips.title(D, S) : "";
-    $("#picktitle").textContent = n ? "Add more places" : Trips.list().length ? "Plan another" : ""; $("#picktitle").hidden = !$("#picktitle").textContent;
-    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : ""); $("#sort").hidden = n < 4;
+    $("#picktitle").textContent = n ? "Add more places" : !Trips.list().length ? "" : afresh ? "Your new road trip" : "Choose places for a road trip"; $("#swap").hidden = !n; $("#onto").textContent = n ? "They'll go on your trip " + Trips.title(D, S) + "." : ""; $("#picktitle").hidden = !$("#picktitle").textContent;
+    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").innerHTML = '<span class="bn"><i>Your trip: </i>' + esc(Trips.title(D, S)) + '</span><span class="bc">' + n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : "") + "</span>"; $("#sort").hidden = n < 4;
   }
   /* about one trip: its stops, then more places, then the others. About all of them: the trips, then the places. */
-  function arrange() { const bar = $("#bar"), want = D.s.length ? ["#yours", "#pick", "#mine"] : ["#mine", "#pick", "#yours"], now = [...bar.parentNode.children].filter((x) => want.includes("#" + x.id)).map((x) => "#" + x.id); if (now.join() !== want.join()) want.forEach((x) => bar.before($(x))); }
+  /* on a phone the bar stays at the bottom, by the thumb. Where the menu is at the top, so is the bar: it sits under the trip's own stops and stays under the menu from there on */
+  const wide = matchMedia("(min-width:900px)");
+  function arrange() { const bar = $("#bar"), want = D.s.length ? ["#yours", "#pick", "#mine"] : ["#mine", "#pick", "#yours"]; if (D.s.length) want.splice(wide.matches ? 1 : 3, 0, "#bar"); else want.push("#bar"); const box = bar.parentNode, now = [...box.children].filter((x) => want.includes("#" + x.id)), end = now[now.length - 1].nextSibling; if (now.map((x) => "#" + x.id).join() !== want.join()) want.forEach((x) => box.insertBefore($(x), end)); }
+  wide.addEventListener("change", arrange);
   function card(p, far) {
     const inn = D.s.includes(p.id);
     return '<li><a class="op" href="' + Trips.onMap(p) + '" data-open="' + p.id + '"><span class="ph">' + thumb(p) + '</span><span class="tx"><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + (far != null ? " &middot; " + Trips.say(far) + " away" : "") + '</span><span class="tg">' + esc(p.tag) + "</span>" + (p.g && p.g[3] === 0 ? '<span class="priv">Private. Leave it be</span>' : "") + '<span class="rd">Read about it</span></span></a><button type="button" class="add" data-add="' + p.id + '"' + (inn ? " disabled" : "") + ">" + (inn ? "Added" : "Add") + "</button>" + (inn && asked === p.id ? '<button type="button" class="more" data-near="' + p.id + '">See what else is near here</button>' : "") + "</li>";
@@ -66,7 +69,15 @@
   }
   const draw = () => { arrange(); drawMine(); drawStops(); drawAdd(); };
   const list = Order($("#stops"), { stops, thumb, esc, move: (s) => { D.s = s; store(); draw(); if (!s.length) at(); }, open: (p) => Entry.open(p) });
-  const add = (id) => { if (D.s.includes(id)) return; if (D.s.length >= 24) { $("#addnote").hidden = false; $("#addnote").textContent = "A trip holds 24 stops at most."; return; } const b = $('#add [data-add="' + id + '"]'), y = b ? b.getBoundingClientRect().top : null; D.s.push(id); asked = id; store(); draw(); const n = $('#add [data-add="' + id + '"]'); if (n && y !== null) scrollBy({ top: n.getBoundingClientRect().top - y, behavior: "instant" }); };
+  /* the button somebody pressed stays under their finger when the page above it changes */
+  const top = (id) => { const b = $('#add [data-add="' + id + '"]'); return b ? b.getBoundingClientRect().top : null; }, back = (id, y) => { const z = top(id); if (y !== null && z !== null) scrollBy({ top: z - y, behavior: "instant" }); }, steady = (id, f) => { const y = top(id); f(); back(id, y); };
+  /* with a trip on the page, a place goes straight on it. With none, and trips already kept, ask which one, unless they have just said that they want a new one */
+  const add = (id) => { if (D.s.includes(id)) return; if (!D.s.length && !afresh && Trips.list().length) { const y = top(id); Trips.choose({ ids: [id], by: (x) => by[x], added: (t) => { D = copy(t); asked = id; at(); fill(); draw(); }, undone: () => { D = blank(); asked = null; at(); fill(); draw(); }, closed: () => requestAnimationFrame(() => back(id, y)) }); return; } if (D.s.length >= 24) { $("#addnote").hidden = false; $("#addnote").textContent = "A trip holds 24 stops at most."; return; } steady(id, () => { D.s.push(id); asked = id; afresh = false; store(); draw(); }); };
+  /* which trip the places are going on, changed without leaving the list */
+  function swap() {
+    const l = Layer("<h3>Which trip are you adding to?</h3>" + '<ul class="ly-trips"><li><button type="button" data-t=""><b>Start a new road trip</b></button></li>' + Trips.list().map((t) => { const S = t.s.map((x) => by[x]).filter(Boolean), me = t.k === D.k; return '<li><button type="button" data-t="' + t.k + '"' + (me ? " disabled" : "") + "><b>" + esc(Trips.title(t, S)) + "</b><small>" + (me ? "You're adding to this one now" : S.length + (S.length === 1 ? " stop" : " stops") + (t.d ? ", " + esc(Trips.longDate(t.d)) : "")) + "</small></button></li>"; }).join("") + "</ul>", { cls: "sheet", label: "Which trip are you adding to?" });
+    l.body.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const t = b.dataset.t && Trips.get(b.dataset.t); afresh = !t; D = t ? copy(t) : blank(); if (t) store(); else at(); asked = null; fill(); l.close(); draw(); go("#pick"); });
+  }
 
   const fill = () => [["#pn", D.n], ["#pd", D.d], ["#pw", D.w]].forEach(([s, v]) => { if (document.activeElement !== $(s)) $(s).value = v; });
   /* something changed on another device, or on another page: take the newest */
@@ -85,15 +96,16 @@
   $("#allmine").addEventListener("click", () => { all = true; drawMine(); });
   $("#signup a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (e) {} });
   $("#add").addEventListener("click", (e) => {
-    const a = e.target.closest("[data-open]"); if (a) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const id = a.dataset.open, inn = D.s.includes(id); Entry.open(by[id], inn ? {} : { button: D.s.length ? "Add it to " + Trips.title(D, stops()) : "Start a road trip here", press: () => add(id) }); return; }
+    const a = e.target.closest("[data-open]"); if (a) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const id = a.dataset.open, inn = D.s.includes(id); Entry.open(by[id], inn ? {} : { button: D.s.length ? "Add it to " + Trips.title(D, stops()) : !afresh && Trips.list().length ? "Add it to a road trip" : "Start a road trip here", press: () => add(id) }); return; }
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.near) { near = by[b.dataset.near]; src = "near"; drawAdd(); go("#pick"); }
     else if (b.dataset.add) add(b.dataset.add);
-    else if (b.dataset.trail) { const t = TR.find((x) => x.id === b.dataset.trail); Trips.choose({ ids: t.stops.filter((x) => by[x]), n: t.n, by: (x) => by[x], added: (x) => { D = copy(x); at(); fill(); draw(); }, undone: again }); }
+    else if (b.dataset.trail) { const t = TR.find((x) => x.id === b.dataset.trail); Trips.choose({ ids: t.stops.filter((x) => by[x]), n: t.n, by: (x) => by[x], added: (x) => { D = copy(x); afresh = false; at(); fill(); draw(); }, undone: again }); }
   });
   $("#sort").addEventListener("click", () => { D.s = Trips.shortest(stops()).map((p) => p.id); store(); draw(); });
   $("#see").addEventListener("click", () => { if (!D.s.length) return; store(); location.href = Trips.link(D); });
-  $("#clear").addEventListener("click", () => { D = blank(); at(); fill(); src = "themes"; theme = near = null; draw(); go("#pick"); });
+  $("#swap").addEventListener("click", swap);
+  $("#clear").addEventListener("click", () => { D = blank(); afresh = true; at(); fill(); src = "themes"; theme = near = null; draw(); go("#pick"); });
   $("#minelist").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.ch) { const t = Trips.get(b.dataset.ch); if (!t) return; D = copy(t); store(); fill(); src = "themes"; theme = near = null; draw(); go("#yours"); }

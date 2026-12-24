@@ -12,7 +12,7 @@
   try { G = await Get("data/guide.json"); } catch (e) { return; }
   try { N = await Get("data/nights.json"); } catch (e) { /* the calendar notes are extra */ }
   const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean);
-  if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html">Plan another</a></p></div>'; return; }
+  if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html#new">Plan another</a></p></div>'; return; }
 
   /* the picture at the top is square, like the ones at the stops: an old print if one is near enough to square, or else a photograph from further along the way, so that it isn't the first stop's twice over */
   let name = Trips.title(T, S); const nearly = (p) => p.et && p.et.w / p.et.h > 0.72 && p.et.w / p.et.h < 1.4, lead = S.find(nearly) || S.slice(1).find((p) => p.im) || S.find((p) => p.im || p.et), etched = !!lead && (nearly(lead) || !lead.im);
@@ -141,5 +141,5 @@
   const hit = (e) => { const r = $("#tmap").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, off = (q) => Math.hypot(Math.max(0, Math.abs(q.x - x) - (q.w || 0)), q.y - y); return marks.filter((q) => off(q) < 24).sort((a, b) => off(a) - off(b))[0]; };
   $("#tmap").addEventListener("click", (e) => { const g = hit(e); if (!g) return; if (g.i.length > 1 && !(only && g.i.length === only.length)) return near(g); const li = $("#tlist").querySelectorAll(".tp-stop")[g.i[0]], h = li.querySelector("h3"); li.scrollIntoView({ block: "start", behavior: ms ? "smooth" : "auto" }); h.tabIndex = -1; h.focus({ preventScroll: true }); });
   $("#tmap").addEventListener("mousemove", (e) => { $("#tmap").style.cursor = hit(e) ? "pointer" : ""; });
-  map.on("load", () => window.Threads($("#tmap"), () => S.map((p) => map.project([p.lon, p.lat])), map, (g) => { marks = g; if (!map.isMoving()) buttons(); })); map.on("moveend", () => setTimeout(buttons, 60));
+  map.on("load", () => window.Threads($("#tmap"), () => S.map((p) => map.project([p.lon, p.lat])), map, (g, fresh) => { marks = g; if (fresh && !map.isMoving()) buttons(); })); map.on("moveend", () => setTimeout(buttons, 60));
 })();
