@@ -1,0 +1,50 @@
+{
+ "id": "playhouse",
+ "n": "The Edinburgh Playhouse",
+ "pl": "Greenside Place, Edinburgh",
+ "nat": "Scotland",
+ "era": "1950s to now",
+ "tag": "The policeman found somebody in the building after all",
+ "text": [
+  "A policeman was sent to the Playhouse one night in the 1950s because it looked as though there had been a break-in. He went over the whole of it, and it's a very big theatre. Up on level six he met an elderly man in grey, who told him that he was Albert and that he was the stage doorkeeper. They had a word, and the policeman left him to it. When he called round the next day to talk to the staff, they told him that the place had been empty. There had been an Albert, but he was dead.",
+  "He has been seen up there ever since, sometimes only as a grey outline, and it goes cold when he comes. One story is that he was the nightwatchman, and another that he worked on the stage and had an accident when nobody else was in. New staff who have lost their way in the corridors have been shown where to go by a man in grey overalls. They look round to thank him and there's nobody behind them.",
+  "Keith Donald kept the stage door, and he did his rounds at night with a dog called Meg. One night she stopped at the bottom of the stairs to the South Tower and wouldn't put a foot on them. She whined and stared up into the dark. The South Tower, he said, didn't get checked that night."
+ ],
+ "visit": "A working theatre at the top of Leith Walk. You need a ticket for a show. One of the bars is named after Albert.",
+ "grade": {
+  "last": "No single date",
+  "by": "A policeman, and the staff at night",
+  "temper": 2,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles: Edinburgh's haunted theatres",
+   "https://www.spookyisles.com/?p=96741"
+  ],
+  [
+   "Edinburgh Live, on inkl",
+   "https://www.inkl.com/news/the-story-of-the-edinburgh-playhouse-ghost-who-staff-say-refuses-to-leave"
+  ],
+  [
+   "The Edinburgh Playhouse on Wikipedia",
+   "https://en.wikipedia.org/wiki/Edinburgh_Playhouse"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The constable in the 1950s, Albert on level six, the next day",
+   "src": "https://www.spookyisles.com/?p=96741"
+  },
+  {
+   "says": "The grey overalls, directions to lost staff, Keith Donald and Meg, the bar",
+   "src": "https://www.inkl.com/news/the-story-of-the-edinburgh-playhouse-ghost-who-staff-say-refuses-to-leave"
+  }
+ ],
+ "lat": 55.9568,
+ "lon": -3.1848,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

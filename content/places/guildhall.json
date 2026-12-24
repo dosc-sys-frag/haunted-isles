@@ -1,0 +1,54 @@
+{
+ "id": "guildhall",
+ "n": "Leicester Guildhall",
+ "pl": "Guildhall Lane, Leicester",
+ "nat": "England",
+ "era": "1600s to now",
+ "tag": "They shut the Bible at night, and in the morning it's open",
+ "text": [
+  "There's an old King James Bible at the Guildhall, and the staff close it when they lock up. When they come back in the morning it's open. They always find it at the same place, though people don't agree about which. One of the stories is that it's the Book of Psalms. The other is that it's the page in Deuteronomy that says there must be nobody among you who is a witch, or who calls up the dead.",
+  "It's in the library, where the white lady goes. She moves the heavy furniture. Doors that have been locked and bolted at night are standing open, and there are people who think that it isn't a lady at all but a monk in grey, from the friary that used to be over the road, and that it's him who stops and turns the pages.",
+  "There's a groan now and then from the Great Hall, where a soldier has been since the Civil War. A cat sits at the top of the stairs. A dog crosses the courtyard, and a policeman walks up and down in the Jury Room, very heavily, because the town police had their station here and their cells underneath. In 2006 the cameras were running at night with nobody in the building, and they filmed something crawling along the floor."
+ ],
+ "visit": "Free. A medieval hall next to the cathedral, run by Leicester Museums. Check the opening days.",
+ "grade": {
+  "last": "2006",
+  "by": "Staff in the morning, and a camera",
+  "temper": 3,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles, 2025",
+   "https://www.spookyisles.com/leicester-guildhall-haunting/"
+  ],
+  [
+   "Spooky Isles: the five ghosts",
+   "https://www.spookyisles.com/?p=71193"
+  ],
+  [
+   "True Paranormal",
+   "https://thetrueparanormal.blogspot.com/2025/01/leicester-guildhall.html"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The Bible closed each evening and found open at Psalms",
+   "src": "https://www.spookyisles.com/leicester-guildhall-haunting/"
+  },
+  {
+   "says": "Deuteronomy 18:10; the five ghosts",
+   "src": "https://www.spookyisles.com/?p=71193"
+  },
+  {
+   "says": "The furniture, the bolted doors, the monk in grey and the friary, the policeman in the Jury Room, the groaning soldier, cat and dog, the 2006 camera",
+   "src": "https://thetrueparanormal.blogspot.com/2025/01/leicester-guildhall.html"
+  }
+ ],
+ "lat": 52.6347,
+ "lon": -1.1377,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": null,
+ "ex": null
+}

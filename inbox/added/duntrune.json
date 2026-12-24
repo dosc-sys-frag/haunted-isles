@@ -1,0 +1,52 @@
+{
+ "id": "duntrune",
+ "n": "Duntrune Castle",
+ "pl": "Loch Crinan, Argyll",
+ "nat": "Scotland",
+ "era": "1644 to now",
+ "tag": "He played a tune that told them to keep away",
+ "text": [
+  "The MacDonalds had left their piper behind at Duntrune, and the Campbells had him. It was 1644. They had killed everybody else in the place and kept him alive to play, and now they were waiting behind the walls for his master to come back for him. One day the boats came in sight on Loch Crinan. The piper went up on the wall and began to play. It sounded like a welcome to anyone who didn't know the tune. The men in the boats knew it, and it was called \"Keep Away from the Castle\". They turned round and pulled for the open sea.",
+  "The Campbells cut off both his hands, and he bled to death.",
+  "His pipes were still heard in the castle a long time afterwards, when nobody was playing, and there were footsteps in the passages. More than one person met a man there who looked very sad, and he had no hands. It was only a story until some work was being done and they had to lift the stones of a path. There was a skeleton underneath, and the hands had been taken off it, very cleanly, with a sword or an axe.",
+  "They gave him a Christian burial. It was meant kindly, but it may have been the wrong church for him. He hasn't stopped."
+ ],
+ "visit": "The castle is the private home of the Malcolms. You can see it across the water from Crinan and from the shore path. There are cottages to rent on the estate.",
+ "grade": {
+  "last": "No single date",
+  "by": "People staying in the castle",
+  "temper": 1,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/duntrune-castle-ghost-piper/"
+  ],
+  [
+   "Coast that Shaped the World: Colla Mo Rún",
+   "https://coast.scot/stories/the-pibroch-colla-mo-run/"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The garrison killed, the piper spared, the tune, the hands; the skeleton under the path, cut cleanly; the wrong rites; footsteps, the sad handless man, the pipes",
+   "src": "https://www.spookyisles.com/duntrune-castle-ghost-piper/"
+  },
+  {
+   "says": "1644, the boats, the tune meaning Avoid the Castle",
+   "src": "https://coast.scot/stories/the-pibroch-colla-mo-run/"
+  }
+ ],
+ "lat": 56.1019,
+ "lon": -5.5493,
+ "credit": {
+  "a": "Robert Murray",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Duntrune_Castle_-_geograph.org.uk_-_4669295.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

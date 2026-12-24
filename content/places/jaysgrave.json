@@ -50,6 +50,15 @@
  "lon": -3.7927,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "jaysgrave",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Fiona Avis",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Jay%27s_Grave,_geograph.jpg"
+  }
+ },
  "ex": null
 }

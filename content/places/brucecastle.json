@@ -50,6 +50,15 @@
  "lon": -0.0753,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "brucecastle",
+  "w": 900,
+  "h": 563,
+  "c": {
+   "a": "The wub",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Bruce_Castle_front_2024-02-24_(2).jpg"
+  }
+ },
  "ex": null
 }

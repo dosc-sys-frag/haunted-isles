@@ -50,6 +50,15 @@
  "lon": -3.601,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "linlithgow",
+  "w": 900,
+  "h": 675,
+  "c": {
+   "a": "AlistairMcMillan",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Am_linlithgow_palace_south.jpg"
+  }
+ },
  "ex": null
 }

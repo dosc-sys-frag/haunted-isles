@@ -1,0 +1,64 @@
+{
+ "id": "ordsall",
+ "n": "Ordsall Hall",
+ "pl": "Ordsall, Salford",
+ "nat": "England",
+ "era": "1599 to now",
+ "tag": "There's a smell of roses when she's near",
+ "text": [
+  "Margaret Radclyffe was one of Queen Elizabeth's ladies, and she had a twin brother, Alexander. He went to the war in Ireland, and in 1599 the news came that he'd been killed. She stopped eating, and before the year was out she had died too. She is still at Ordsall, looking for him. Mostly she's a woman in white. Sometimes there's nobody to be seen, only a candle going along by itself at about the height that you would carry it.",
+  "There's a girl called Cecily who is fond of children. When a school party comes in, the smell of roses comes in after it. She'd been left on the morning of her wedding, and she died on the main staircase.",
+  "The Star Chamber is the one that people don't care for. It was Sir John's bedroom, and he doesn't like strangers in it. Men have been given a shove. Women have felt a good deal worse than that. There are children's voices in there as well, and a hand that comes down on your shoulder.",
+  "A member of staff was opening up by herself one morning when somebody called her by her name from across the gallery."
+ ],
+ "visit": "Free, and run by Salford council, with a café and gardens. Check the days it is open. There are overnight ghost evenings that you can book.",
+ "grade": {
+  "last": "No single date",
+  "by": "Staff, opening up alone",
+  "temper": 4,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Ordsall Hall",
+   "https://ordsallhall.com/?p=132"
+  ],
+  [
+   "Manchester's Finest",
+   "https://www.manchestersfinest.com/articles/haunted-manchester-ordsall-hall/"
+  ],
+  [
+   "Manchester Evening News, on inkl",
+   "https://www.inkl.com/news/is-this-the-most-haunted-place-in-greater-manchester-the-ghosts-stalking-ordsall-hall"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Margaret died in 1599 after her brother; Cecily, school groups and roses; Sir John's unwelcome advances in the Star Chamber",
+   "src": "https://ordsallhall.com/?p=132"
+  },
+  {
+   "says": "Grabbing and shoving, children's voices, hands on shoulders, the member of staff who heard her name",
+   "src": "https://www.manchestersfinest.com/articles/haunted-manchester-ordsall-hall/"
+  },
+  {
+   "says": "A maid of honour, the twin, starving herself, the floating candle; Cecily jilted",
+   "src": "https://www.inkl.com/news/is-this-the-most-haunted-place-in-greater-manchester-the-ghosts-stalking-ordsall-hall"
+  }
+ ],
+ "lat": 53.4693,
+ "lon": -2.2776,
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "im": {
+  "f": "ordsall",
+  "w": 900,
+  "h": 600,
+  "c": {
+   "a": "Photograph by Mike Peel (www.mikepeel.net).",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Ordsall_Hall_2014_01.jpg"
+  }
+ },
+ "ex": null
+}

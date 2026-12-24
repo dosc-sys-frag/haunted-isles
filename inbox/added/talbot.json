@@ -1,0 +1,55 @@
+{
+ "id": "talbot",
+ "n": "The Talbot Hotel",
+ "pl": "Oundle, Northamptonshire",
+ "nat": "England",
+ "era": "1587 to now",
+ "tag": "They bought the staircase, and she came with it",
+ "text": [
+  "The big oak staircase at the Talbot is said to have come out of Fotheringhay Castle, four miles up the river, when the castle was being pulled down and people were carting it away. If that's so, it's the one that Mary, Queen of Scots, walked down on the morning of 8 February 1587, on her way to the block.",
+  "Light footsteps go down it at night, and they're a woman's. She has been seen at the top of the stairs in a long white gown and a white cap. She stops at the window on the landing and stands looking out of it.",
+  "In one of the bedrooms on the top floor people have woken to find her at the foot of the bed, in black this time. On other nights they've been kept awake by a woman crying, and it goes on for hours. It tends to begin when there have been builders in."
+ ],
+ "visit": "A hotel in the middle of Oundle, open all year. You can go in for coffee and look at the stairs. The mound where the castle stood is a few miles away at Fotheringhay, free and open.",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests on the top floor",
+  "temper": 1,
+  "nerve": 1
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=75507"
+  ],
+  [
+   "Ghostblooms: the haunted staircase at Oundle",
+   "https://ghostblooms-van-asten.blogspot.com/2017/03/the-haunted-staircase-at-oundle.html"
+  ],
+  [
+   "The Talbot Hotel on Wikipedia",
+   "https://en.wikipedia.org/wiki/The_Talbot_Hotel_(Northamptonshire)"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "The woman in black at the foot of a bed, the hours of crying after building work, the window; Mary executed in 1587; the staircase disputed",
+   "src": "https://www.spookyisles.com/?p=75507"
+  },
+  {
+   "says": "The staircase from Fotheringhay, the light footsteps, the white gown and cap",
+   "src": "https://ghostblooms-van-asten.blogspot.com/2017/03/the-haunted-staircase-at-oundle.html"
+  }
+ ],
+ "lat": 52.4811,
+ "lon": -0.4691,
+ "credit": {
+  "a": "Ben",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:New_Street,_Oundle_(geograph_3076899).jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

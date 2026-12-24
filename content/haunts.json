@@ -48,14 +48,6 @@
   "what": "hotel in Oxford, Oxfordshire"
  },
  {
-  "n": "The Talbot Hotel",
-  "lat": 52.4811,
-  "lon": -0.4691,
-  "line": "The staircase is said to have come from Fotheringhay, where Mary, Queen of Scots, was beheaded in 1587. She came with it.",
-  "src": "https://en.wikipedia.org/wiki/The_Talbot_Hotel_(Northamptonshire)",
-  "what": ""
- },
- {
   "n": "Tulloch Castle",
   "lat": 57.6093,
   "lon": -4.4332,
@@ -86,14 +78,6 @@
   "line": "Three lords who plotted against Henry V in 1415 are supposed to have been tried upstairs. A procession is seen leaving the inn. A barmaid is seen too, but only from the knees up.",
   "src": "https://en.wikipedia.org/wiki/The_Red_Lion,_Southampton",
   "what": ""
- },
- {
-  "n": "Queensberry House",
-  "lat": 55.952,
-  "lon": -3.176,
-  "line": "On the day the Union was signed in 1707, the Duke's eldest son got loose, killed a kitchen boy and roasted him on the spit. It is part of the Scottish Parliament now.",
-  "src": "https://en.wikipedia.org/wiki/Queensberry_House",
-  "what": "house in City of Edinburgh, Scotland"
  },
  {
   "n": "RAF East Kirkby",
@@ -150,14 +134,6 @@
   "line": "A grey lady.",
   "src": "https://en.wikipedia.org/wiki/Saltoun_Hall",
   "what": "castle in East Lothian, Scotland"
- },
- {
-  "n": "Schooner Hotel",
-  "lat": 55.3872,
-  "lon": -1.6124,
-  "line": "Sixty ghosts, by the hotel's own count, and more than three thousand sightings.",
-  "src": "https://en.wikipedia.org/wiki/Schooner_Hotel",
-  "what": "historic coaching inn in Alnmouth, Northumberland, England"
  },
  {
   "n": "Neidpath Castle",
@@ -288,14 +264,6 @@
   "what": "cave in Tynemouth, Tyne and Wear, England"
  },
  {
-  "n": "Leicester Guildhall",
-  "lat": 52.6347,
-  "lon": -1.1377,
-  "line": "Five ghosts have been counted here, more than in any other building in Leicester.",
-  "src": "https://en.wikipedia.org/wiki/Leicester_Guildhall",
-  "what": "Grade I listed seat of local government, and museum, in Leicester"
- },
- {
   "n": "Lennox Tower",
   "lat": 55.89,
   "lon": -3.3226,
@@ -310,14 +278,6 @@
   "line": "The police picked up a girl who was soaked to the skin and drove her home. When they got there the car was empty. She had been dead for months.",
   "src": "https://en.wikipedia.org/wiki/Northam_Bridge",
   "what": "bridge in United Kingdom"
- },
- {
-  "n": "Ordsall Hall",
-  "lat": 53.4693,
-  "lon": -2.2776,
-  "line": "A white lady appears in the Great Hall. The museum used to keep a webcam running so that people could watch for her.",
-  "src": "https://en.wikipedia.org/wiki/Ordsall_Hall",
-  "what": "Grade I listed English country house museum in Ordsall, Greater Manchester"
  },
  {
   "n": "Garleton Castle",
@@ -448,14 +408,6 @@
   "what": "hotel in Oxford, Oxfordshire, England"
  },
  {
-  "n": "Edinburgh Playhouse",
-  "lat": 55.9568,
-  "lon": -3.1848,
-  "line": "The staff call him Albert. He wears a grey coat, and the sixth floor smells of his tobacco.",
-  "src": "https://en.wikipedia.org/wiki/Edinburgh_Playhouse",
-  "what": "theatre and music venue in Edinburgh, Scotland, a former cinema"
- },
- {
   "n": "Goodrich Castle",
   "lat": 51.8767,
   "lon": -2.6157,
@@ -542,14 +494,6 @@
   "line": "It was a youth hostel for more than sixty years, and the ghost was called Betty.",
   "src": "https://en.wikipedia.org/wiki/Carbisdale_Castle",
   "what": "castle in Highland, Scotland"
- },
- {
-  "n": "Duntrune Castle",
-  "lat": 56.1019,
-  "lon": -5.5493,
-  "line": "A piper was sent in as a spy, and played a warning to his friends outside. His hands were cut off. A skeleton without hands was found under the floor.",
-  "src": "https://en.wikipedia.org/wiki/Duntrune_Castle",
-  "what": "castle in Kilmartin, Argyll and Bute, Scotland"
  },
  {
   "n": "Ethie Castle",
@@ -662,14 +606,6 @@
   "line": "A blue lady.",
   "src": "https://en.wikipedia.org/wiki/Portlick_Castle",
   "what": "medieval castle in Westmeath, Ireland"
- },
- {
-  "n": "Shelbourne Hotel",
-  "lat": 53.3389,
-  "lon": -6.2561,
-  "line": "The medium Sybil Leek woke at twenty past two in the morning to hear a child crying that she was frightened. She told it to climb up on the bed, and it did. It said its name was Mary Masters.",
-  "src": "https://en.wikipedia.org/wiki/Shelbourne_Hotel",
-  "what": "hotel on St. Stephen's Green in Dublin, Ireland"
  },
  {
   "n": "Wicklow Gaol",

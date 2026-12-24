@@ -37,6 +37,15 @@
  "lon": -0.8027,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "hellfirecaves",
+  "w": 480,
+  "h": 640,
+  "c": {
+   "a": "Mark Percy",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hellfire_Caves_entrance_-_geograph.org.uk_-_707328.jpg"
+  }
+ },
  "ex": null
 }

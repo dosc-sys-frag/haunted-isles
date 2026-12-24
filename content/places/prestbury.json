@@ -46,6 +46,15 @@
  "lon": -2.0417,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "prestbury",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Terry Jacombs",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:The_Burgage_and_Royal_Oak,_Prestbury_-_geograph.org.uk_-_36714.jpg"
+  }
+ },
  "ex": null
 }

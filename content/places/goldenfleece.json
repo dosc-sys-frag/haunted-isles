@@ -45,6 +45,15 @@
  "lon": -1.0797,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "goldenfleece",
+  "w": 474,
+  "h": 900,
+  "c": {
+   "a": "Seasider53",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Golden_Fleece_York_2023.jpg"
+  }
+ },
  "ex": null
 }

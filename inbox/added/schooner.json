@@ -1,0 +1,48 @@
+{
+ "id": "schooner",
+ "n": "The Schooner Hotel",
+ "pl": "Alnmouth, Northumberland",
+ "nat": "England",
+ "era": "1600s to now",
+ "tag": "Somebody is talking quietly in the middle of the room",
+ "text": [
+  "Alnmouth is a small place on the edge of the sea, and the Schooner has been there since smugglers used it. The room they tell you about is number 28. A family was asleep in it, the story goes, when the smugglers came up in the night and killed them all.",
+  "People who are put in there hear children crying, and a woman begging not to be hurt. Some have packed and gone before morning. The staff don't care to go in. In the two rooms beyond it there's a knocking that goes along the wall, and then there are voices. They're quite low, and they come from the middle of the floor.",
+  "A little boy runs along the passage and beats on the doors of 16 and 17 with his fists to be let in. When you look out he isn't there. Those two were found to have a secret door between them, and the guests in both have seen somebody standing at the foot of the bed.",
+  "There's a soldier in uniform as well, and a maid going up and down the stairs with her work. The people who count such things have been given sixty different ghosts by those who've stayed there, and more than three thousand sightings."
+ ],
+ "visit": "A hotel and bar in the main street, close to the beach. Check that it is open before you travel.",
+ "grade": {
+  "last": "No single date",
+  "by": "Guests in room 28",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=46265"
+  ],
+  [
+   "The Schooner Hotel on Wikipedia",
+   "https://en.wikipedia.org/wiki/Schooner_Hotel"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "Room 28, the family and the smugglers, crying and begging, guests fleeing, staff refusing; 29 and 30, knocking and voices in the middle of the room; 16 and 17, the boy, the secret door; the soldier and the maid; 60 ghosts and 3,000 sightings",
+   "src": "https://www.spookyisles.com/?p=46265"
+  }
+ ],
+ "lat": 55.3872,
+ "lon": -1.6124,
+ "credit": {
+  "a": "EoRdE6",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Schooner_Hotel,_Northumberland.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

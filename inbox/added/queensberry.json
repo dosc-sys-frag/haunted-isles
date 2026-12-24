@@ -1,0 +1,56 @@
+{
+ "id": "queensberry",
+ "n": "Queensberry House",
+ "pl": "Canongate, Edinburgh",
+ "nat": "Scotland",
+ "era": "1707 to 1996",
+ "tag": "Somebody had left the boy's door unlocked",
+ "text": [
+  "The Duke of Queensberry was the man who got the Union through the Scottish Parliament in 1707, and on the day of the celebrations nearly everybody in his house went out to see them. A kitchen boy was left to mind the dinner. There was one other person at home. The Duke's eldest son was ten years old, and he was kept in a locked room on the ground floor. He was disturbed, and could be violent, and only a few of the servants were supposed to know that he was there at all.",
+  "His door hadn't been locked. When a servant came back he was in the kitchen. He had killed the other boy, and he'd put him on the spit.",
+  "Nobody was charged. Four years later the title was quietly passed to a younger brother. The boy was sent away to Yorkshire, and he had died by the time he was eighteen. There were always people who didn't believe it, and said that the Duke's enemies had made it up.",
+  "It belongs to the Scottish Parliament now, and the members have a bar in the old kitchen. But for most of two centuries it was a hospital, and the nurses heard a child screaming over by the fireplace. There was one part of the building where some of them had been held against the wall, and they couldn't see what was holding them."
+ ],
+ "visit": "Part of the Scottish Parliament, at the foot of the Royal Mile. You can see the house from the street, and there are free tours of the Parliament, though the old kitchen isn't on them.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=100558"
+  ],
+  [
+   "Edinburgh Live, on inkl",
+   "https://www.inkl.com/news/the-edinburgh-earl-s-son-who-ate-a-servant-and-became-the-canongate-cannibal"
+  ],
+  [
+   "Queensberry House on Wikipedia",
+   "https://en.wikipedia.org/wiki/Queensberry_House"
+  ]
+ ],
+ "claims": [
+  {
+   "says": "1707, the Union celebrations, the unlocked door, the kitchen boy, the spit; screams by the fireplace; hospital from the early 1800s to 1996; nurses pinned to the wall",
+   "src": "https://www.spookyisles.com/?p=100558"
+  },
+  {
+   "says": "Kept in a ground-floor room, aged ten, removed from the succession four years later, died in Yorkshire in 1715 at about 18; the story doubted",
+   "src": "https://www.inkl.com/news/the-edinburgh-earl-s-son-who-ate-a-servant-and-became-the-canongate-cannibal"
+  }
+ ],
+ "lat": 55.952,
+ "lon": -3.176,
+ "credit": {
+  "a": "Chabe01",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Maison_Queensberry_Parlement_%C3%89cosse_%C3%89dimbourg_4.jpg"
+ },
+ "type": "place",
+ "k": "haunt",
+ "checked": "2026-12-24",
+ "calendar": []
+}

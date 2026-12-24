@@ -42,6 +42,15 @@
  "lon": -7.5279,
  "k": "haunt",
  "checked": "2026-12-24",
- "im": null,
+ "im": {
+  "f": "charleville",
+  "w": 484,
+  "h": 900,
+  "c": {
+   "a": "User:Jgillett",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Charleville_Castle.png"
+  }
+ },
  "ex": null
 }
