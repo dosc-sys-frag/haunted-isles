@@ -1,16 +1,19 @@
 /* The Haunted Isles: the featured ghost. One at a time, dressed for the time of year.
    To change her for the next one, change the few lines below. After `until` the line on the title screen, the snow (there and on
    the first screen of the story) and the different light on the map all go by themselves. `id` is the place on the map; `story` is the page
-   the title screen opens. */
-window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, from: "2026-12-24", until: "2027-01-06" };
+   the title screen opens; `snowTo` is the part of the story where the snow stops, as the view moves on to the next part. */
+window.HI_FEATURED = { id: "oxney", when: "This Christmas", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
 
 (function () {
   "use strict";
   const F = window.HI_FEATURED, d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   if (!F || today < F.from || today > F.until) { window.HI_FEATURED = null; return; }
-  /* the first screen of the story itself: the same snow, thinning to nothing as the reader scrolls into the telling */
+  /* the story itself: the same snow, up to the moment the view closes in on the bus */
   const told = document.getElementById("story");
-  if (told) { let id = ""; try { id = JSON.parse(told.textContent).id; } catch (e) {} if (F.snow && F.story === "story-" + id + ".html") Snow(document.body, () => Math.max(0, 1 - scrollY / (innerHeight * 0.55))); return; }
+  if (told) { let id = ""; try { id = JSON.parse(told.textContent).id; } catch (e) {} if (F.snow && F.story === "story-" + id + ".html") {
+    const A = document.getElementById(F.snowTo), B = A && A.nextElementSibling, mid = (e) => { const q = e.getBoundingClientRect(); return q.top + q.height / 2; };
+    Snow(document.body, () => { if (!B) return Math.max(0, 1 - scrollY / (innerHeight * 0.55)); const a = mid(A), k = (innerHeight * 0.55 - a) / (mid(B) - a); return Math.min(1, Math.max(0, 1 - (k - 0.1) / 0.35)); });
+  } return; }
   const cover = document.getElementById("cover"); if (!cover) return;
   const a = document.createElement("a"); a.className = "cv-feat"; a.href = F.story; a.draggable = false;
   const s = document.createElement("small"), b = document.createElement("b"); s.textContent = F.when; b.textContent = F.name; a.append(s, b); cover.querySelector(".cv-frame").append(a); cover.classList.add("has-feat");
