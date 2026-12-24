@@ -53,7 +53,7 @@ see='''
 <label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
 <label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
 <div class="acts2"><button type="submit" class="btn go">Copy my account</button><button type="button" class="btn" id="n-share">Send it to someone</button></div>
-<p class="note" id="n-msg" aria-live="polite">Nothing you type here is sent or saved.</p>
+<p class="note" id="n-msg" aria-live="polite">Copy it before you leave the page.</p>
 </form></div>
 <div class="sect"><h3>What people say it is</h3>
 <ul class="causes">
@@ -142,8 +142,8 @@ about='''<header class="ab-hero"><img src="img/wistman.jpg" alt="Wistman's Wood 
 <details><summary>Before you go</summary><div><p>Opening times change, so check first. Some of these places are people's homes and some are fast roads. Stay out of the first and don't stop on the second. Shut gates, leave the stones alone, and take your candles home.</p></div></details>
 <details><summary>Where the stories come from</summary><div>
 <p><b>The stories.</b> Published accounts, from chronicles and pamphlets to local newspapers. Each place has its own links.</p>
-<p><b>Shorter hauntings.</b> Places on Wikipedia's lists of reportedly haunted locations. The short lines retell the story usually told there.</p>
-<p><b>Ancient sites.</b> @ANC@ stone circles, standing stones, tombs, holy wells, forts, brochs, mounds and hill figures, placed from Wikidata and written up from the article linked on each one. Many are on private land.</p>
+<p><b>Shorter hauntings.</b> Places on Wikipedia's lists of reportedly haunted locations.</p>
+<p><b>Ancient sites.</b> @ANC@ stone circles, standing stones, tombs, holy wells, forts, brochs, mounds and hill figures, from Wikidata and the article linked on each one. Many are on private land.</p>
 <p><b>Ley lines.</b> Lines published by Alfred Watkins, John Michell, Paul Devereux and others.</p>
 <p><b>Crop circles.</b> @CROPS@ reports from the Crop Circle Connector archive, gathered by <a href="https://github.com/digitaleuan/gce_predictor">DigitalEuan</a> and used under the MIT licence.</p>
 <p><b>Lights in the sky.</b> Reports to the <a href="https://blog.nationalarchives.gov.uk/guest-blog-ufo-desk-closed/">Ministry of Defence</a>, the American centre NUFORC and the French office GEIPAN.</p>
@@ -203,10 +203,10 @@ plan='''<p class="pl-quiet" id="tomine" hidden><button type="button">Your trips<
 <section id="yours" hidden><h3>Your stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
 <p class="pl-quiet"><button type="button" id="another">Add another place</button><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear">Start again</button></p>
 <h3>Name and date, if you like</h3>
-<div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">Add a date and the trip will show when the sun sets, what the moon is doing, and any ghost said to come back that night.</p><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></section>
+<div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">For sunset, the moon, and any ghost due back that night.</p><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></section>
 <section id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="minelist"></ul></section>
 <div class="pl-bar" id="bar" hidden><button type="button" id="barsum"></button><button type="button" class="btn go" id="see">See the trip</button></div>
-<p class="cred pl-cred">At the top, the Drummer of Tedworth, from <a href="https://commons.wikimedia.org/wiki/File:Devil_and_Drum_from_Saducismus_Triumphatus.png" rel="noopener">Joseph Glanvill</a>'s Saducismus Triumphatus, 1681. Behind the page, a werewolf from a German woodcut of 1722. Both public domain.</p>'''
+<p class="cred pl-cred">The Drummer of Tedworth, from <a href="https://commons.wikimedia.org/wiki/File:Devil_and_Drum_from_Saducismus_Triumphatus.png" rel="noopener">Joseph Glanvill</a>'s Saducismus Triumphatus, 1681. The werewolf, from a German woodcut of 1722.</p>'''
 TRIPCSS='<link href="css/trip.css" rel="stylesheet">\n'
 page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Pick the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/rows.js','js/trips.js','js/diary.js','js/plan.js'),TRIPCSS)
 page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in Britain and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/diary.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)

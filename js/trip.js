@@ -25,7 +25,7 @@
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
     '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(mi) + " in a straight line</li>" : "") + "</ul></div></header>";
   h += '<div class="wrap tp-body">';
-  if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One stop on this trip is no longer on the map and has been left out." : gone + " stops on this trip are no longer on the map and have been left out.") + "</p>";
+  if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
   if (worst || nerve || sun) {
@@ -55,7 +55,7 @@
   h += '<div class="tp-acts">' + legs.map((l) => '<a class="btn go" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") +
     '<span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><p class="count" id="tmsg" role="status"></p>';
 
-  h += '<section class="tp-diary"><h2>Your diary</h2><p>Write a few lines and add your pictures at each stop. They are kept in this browser and sent nowhere, so print the trip or save it as a PDF if you want a copy.</p><ol id="diary"></ol></section>';
+  h += '<section class="tp-diary"><h2>Your diary</h2><ol id="diary"></ol></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
   const olds = S.filter((p) => p.et).map((p) => esc(p.et.cap) + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a>");
   if (olds.length) h += '<p class="cred tp-cred">Old pictures. ' + olds.join(". ") + ".</p>";
@@ -73,7 +73,7 @@
     try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url }); return; } await navigator.clipboard.writeText(url); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
   });
   $("#tprint").addEventListener("click", () => print());
-  $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt(); say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "Kept on this phone, under Your trips."; $("#tend").appendChild(m); });
+  $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt(); say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "You'll find it in Your trips."; $("#tend").appendChild(m); });
 
   Diary.name = (id) => (by[id] ? by[id].n : "Another stop");
   Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
