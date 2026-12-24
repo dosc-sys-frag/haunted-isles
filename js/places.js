@@ -11,6 +11,7 @@
   /* the row for the time of year, at the top, while there is a featured ghost (js/featured.js) */
   const X = window.HI_FEATURED && window.HI_FEATURED.row;
   if (X) $("#themes").insertAdjacentHTML("afterbegin", '<div class="sect listhead seasonal"><h3>' + esc(X.title) + '</h3><ol class="reel">' + X.list.filter((x) => by[x[0]]).map(([id, when, line, own]) => { const p = by[id]; return '<li><a href="index.html#p-' + id + '">' + (p.im ? pic(own || p.im.f) : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><i class="when">' + esc(when) + "</i><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(line) + "</small></span></a></li>"; }).join("") + "</ol></div>");
+  if (window.Reels) Reels();
   /* a row that is on the screen keeps four pictures ahead of the thumb, instead of starting each one when it is already in view */
   const io = window.IntersectionObserver && new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const r = e.target, im = [...r.querySelectorAll("img")]; io.unobserve(r); const go = () => { const n = Math.ceil((r.scrollLeft + r.clientWidth) / ((r.firstElementChild || r).offsetWidth + 12)) + 3; im.slice(0, n).forEach((i) => { i.loading = "eager"; }); }; go(); r.addEventListener("scroll", go, { passive: true }); }), { rootMargin: "250px 0px" });
   if (io) document.querySelectorAll("#themes .reel").forEach((r) => io.observe(r));
@@ -29,7 +30,7 @@
     $("#pcount").textContent = list.length ? list.length + (fav ? (list.length === 1 ? " favourite" : " favourites") : list.length === 1 ? " place" : " places") : hs.length ? "" : fav && !fav.size ? "No favourites yet. Open anything on the map and tap the heart at the top to keep it." : "Nothing matches. Try another word.";
     $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map((p) => '<li><a href="' + (p.href || Trips.onMap(p)) + '"><span class="ph">' + (p.im || p.et || p.pic ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et ? p.et.f : p.pic) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>").join("");
     $("#hwrap").hidden = !hs.length; $("#themes").hidden = !!(words.length || st.nat || st.k !== "all"); $("#allh").textContent = $("#themes").hidden ? "" : "Every place";
-    $("#hlist").innerHTML = hs.map((h) => '<li><b><a href="' + esc(h[4]) + '" rel="noopener">' + esc(h[2]) + "</a></b>" + (h[5] ? '<span class="pl2">' + esc(h[5].charAt(0).toUpperCase() + h[5].slice(1)) + "</span> " : "") + esc(h[3]) + "</li>").join("");
+    $("#hlist").innerHTML = hs.map((h) => '<li><b><a href="index.html#s-' + esc(h[6]) + '">' + esc(h[2]) + "</a></b>" + (h[5] ? '<span class="pl2">' + esc(h[5].charAt(0).toUpperCase() + h[5].slice(1)) + "</span> " : "") + esc(h[3]) + "</li>").join("");
   }
   $("#pq").addEventListener("input", (e) => { st.q = e.target.value.trim(); draw(); });
   $("#pn").addEventListener("change", (e) => { st.nat = e.target.value; draw(); });

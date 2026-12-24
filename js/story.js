@@ -244,6 +244,9 @@
     const end = i === beats.length - 1; $("#bnext").hidden = end; $("#bnext").textContent = b.ask || "Next"; $("#bafter").hidden = !end; $("#bprev").hidden = i === 0; $("#after").hidden = !end; $("#count").textContent = i + 1 + "/" + beats.length; scrollTo(0, 0); if (calm) { dirty = true; kick(); }
     const h = els[i].querySelector(".say"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
   }
+  /* on a computer the buttons go under the words, wherever those end, and stay on the screen when the words are longer than it */
+  if (tap) { const bar = $(".fireside"), big = matchMedia("(min-width:900px)"), put = () => { const w = els[cur] && els[cur].querySelector(".say"); if (!big.matches || !w || !w.offsetHeight) { bar.style.removeProperty("--ft"); return; } let y = 0; for (let n = w; n; n = n.offsetParent) y += n.offsetTop; bar.style.setProperty("--ft", Math.min(y + w.offsetHeight - scrollY + 4, innerHeight - bar.offsetHeight - 10) + "px"); };
+    if (window.ResizeObserver) { const ro = new ResizeObserver(put); els.forEach((x) => ro.observe(x)); } addEventListener("resize", put); addEventListener("scroll", put, { passive: true }); }
   if (tap) { addEventListener("scroll", () => $(".fireside").classList.toggle("away", !$("#after").hidden && scrollY > 120), { passive: true }); $("#bafter").addEventListener("click", (e) => { e.preventDefault(); $("#after h2").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); }); $("#bnext").addEventListener("click", () => go(cur + 1)); $("#bprev").addEventListener("click", () => go(cur - 1)); }
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((L) => L.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { rootMargin: "-12% 0px -18% 0px" }); els.forEach((e) => io.observe(e)); } else els.forEach((e) => e.classList.add("in"));
 

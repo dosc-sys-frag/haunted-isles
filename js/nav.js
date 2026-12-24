@@ -36,4 +36,6 @@
   menu.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { e.preventDefault(); location.href = a.href; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
   addEventListener("pageshow", () => set(false));
+  /* every page on the menu, fetched quietly once this one is up, so that the first visit to it doesn't wait on the line */
+  addEventListener("load", () => setTimeout(() => { if (window.Ahead) Ahead(MAIN.concat(MORE).filter((p) => p[0] !== here).map((p) => p[2]).concat(["css/read.css", "js/trips.js", "js/ui.js", "js/entry.js", "js/grades.js", "js/rows.js", "js/plan.js", "css/trip.css", "trip.html", "js/trip.js"])); }, 3000));
 })();

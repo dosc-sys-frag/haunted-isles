@@ -1,4 +1,4 @@
-/* The Haunted Isles: the diary on a road trip. A page of notes and pictures for each stop, kept in this browser and sent nowhere. */
+/* The Haunted Isles: the diary on a road trip. A line for each stop, which opens into a page for notes and pictures. */
 window.Diary = (function () {
   "use strict";
   const MAX = 6;
@@ -29,29 +29,38 @@ window.Diary = (function () {
 
   /* box: where it goes. stops: the places. trip(): the kept trip's key, keeping the trip first if it isn't yet. k: that key, if there is one already. */
   async function open(box, stops, k, trip, esc) {
+    const was = [...box.querySelectorAll("details[open]")].map((d) => d.closest(".di").dataset.id);
     const E = {}; if (k) (await all(k)).forEach((e) => { E[e.id] = e; });
     const lost = Object.keys(E).filter((id) => !stops.some((p) => p.id === id));
-    const row = (p, i) => '<li class="di" data-id="' + p.id + '"><div class="di-h"><span class="no">' + (i == null ? "" : i + 1) + "</span><b>" + esc(p.n) + '</b>' + (p.et ? '<img class="di-e" loading="lazy" src="img/' + p.et.f + '.jpg" alt="">' : "") + '</div><textarea rows="2" aria-label="Notes for ' + esc(p.n) + '" placeholder="What happened?"></textarea><p class="di-print" aria-hidden="true"></p><div class="di-p"></div><label class="di-add">Add a picture<input type="file" accept="image/*" multiple></label><span class="di-m" role="status"></span></li>';
+    const row = (p, i) => '<li class="di" data-id="' + p.id + '"><details><summary><span class="no">' + (i == null ? "" : i + 1) + '</span><span class="di-n"><b>' + esc(p.n) + '</b><small></small></span><img class="di-e" alt="" hidden></summary><div class="di-o"><textarea rows="2" aria-label="Notes for ' + esc(p.n) + '" placeholder="What happened?"></textarea><p class="di-print" aria-hidden="true"></p><div class="di-p"></div><label class="di-add">Add a picture<input type="file" accept="image/*" multiple></label><span class="di-m" role="status"></span></div></details></li>';
     box.innerHTML = stops.map(row).join("") + lost.map((id) => row({ id, n: Diary.name(id) }, null)).join("");
     const get = (id) => E[id] || (E[id] = { id, t: "", p: [] });
     const pics = (li, e) => { li.querySelector(".di-p").innerHTML = e.p.map((d, i) => '<figure><img src="' + d + '" alt="Your picture"><button type="button" data-x="' + i + '" aria-label="Take this picture out">&#x2715;</button></figure>').join(""); li.querySelector(".di-add").hidden = e.p.length >= MAX; };
+    /* the line a stop is closed up to: how many pictures, and how the words begin */
+    const line = (li, e) => { const n = e.p.length, t = e.t.trim().replace(/\s+/g, " "); li.querySelector("small").textContent = [n ? n + (n === 1 ? " picture" : " pictures") : "", t.slice(0, 120)].filter(Boolean).join(" \u00b7 ") || "Write in your ghost diary"; li.classList.toggle("has", !!(n || t)); const i = li.querySelector(".di-e"); i.hidden = !n; if (n) i.src = e.p[0]; };
     const grow = (t) => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
     const keep = async (li, e) => { const m = li.querySelector(".di-m"); try { e.k = trip(); await put(e); m.textContent = "Kept"; clearTimeout(li.tm); li.tm = setTimeout(() => { m.textContent = ""; }, 1600); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return true; } catch (x) { m.textContent = "Your browser would not keep that. It may be out of room."; return false; } };
     box.querySelectorAll(".di").forEach((li) => {
       const e = get(li.dataset.id), t = li.querySelector("textarea"), pr = li.querySelector(".di-print"); let wait = 0;
-      t.value = pr.textContent = e.t; pics(li, e); requestAnimationFrame(() => grow(t));
+      t.value = pr.textContent = e.t; pics(li, e); line(li, e);
+      const d = li.querySelector("details"); if (was.includes(li.dataset.id)) { d.open = true; requestAnimationFrame(() => grow(t)); }
+      d.addEventListener("toggle", () => { if (!d.open || box.printing) return; grow(t); box.querySelectorAll("details[open]").forEach((x) => { if (x !== d) { const h = d.getBoundingClientRect().top; x.open = false; scrollBy({ top: d.getBoundingClientRect().top - h, behavior: "instant" }); } }); });
       const now = () => { if (!wait) return; clearTimeout(wait); wait = 0; keep(li, e); };
-      t.addEventListener("input", () => { e.t = pr.textContent = t.value; grow(t); clearTimeout(wait); wait = setTimeout(now, 500); });
+      t.addEventListener("input", () => { e.t = pr.textContent = t.value; grow(t); line(li, e); clearTimeout(wait); wait = setTimeout(now, 500); });
       t.addEventListener("blur", now); addEventListener("pagehide", now); document.addEventListener("visibilitychange", () => { if (document.hidden) now(); });
       li.querySelector("input").addEventListener("change", async (ev) => {
         const m = li.querySelector(".di-m"), files = [...ev.target.files], had = e.p.length; ev.target.value = ""; m.textContent = "Adding"; let bad = 0;
         for (const f of files.slice(0, MAX - had)) { try { e.p.push(await shrink(f)); } catch (x) { bad++; } }
         if (await keep(li, e)) { if (bad) m.textContent = "One of those could not be opened."; else if (files.length > MAX - had) m.textContent = "A stop holds six pictures."; } else e.p.length = had;
-        pics(li, e);
+        pics(li, e); line(li, e);
       });
-      li.querySelector(".di-p").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b || !confirm("Take this picture out of your diary?")) return; e.p.splice(+b.dataset.x, 1); pics(li, e); keep(li, e); });
+      li.querySelector(".di-p").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b || !confirm("Take this picture out of your ghost diary?")) return; e.p.splice(+b.dataset.x, 1); pics(li, e); line(li, e); keep(li, e); });
     });
   }
+  /* on paper every stop is open */
+  let shut = []; const lists = () => document.querySelectorAll("#diary");
+  addEventListener("beforeprint", () => { lists().forEach((b) => { b.printing = true; shut = [...b.querySelectorAll(".di details:not([open])")]; shut.forEach((d) => { d.open = true; }); }); });
+  addEventListener("afterprint", () => { shut.forEach((d) => { d.open = false; }); shut = []; setTimeout(() => lists().forEach((b) => { b.printing = false; }), 60); });
   /* the diary's own mark: a closed notebook with a ribbon */
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>';
   return { ICON, open, all, put, every, set, clear, forget, name: (id) => id };

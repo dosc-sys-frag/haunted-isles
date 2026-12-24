@@ -158,3 +158,27 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .tp-jump{margin:4px 0 0!important}.tp-diary{scroll-margin-top:8px}
 .tp-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .tp-say{margin:0 0 10px;font-size:.98rem;color:#d6cfbd}
+
+/* ---------- a stop or a place in a list opens over the page ---------- */
+.pl-stops .op{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;grid-column:3/5;color:inherit;text-decoration:none}
+.pl-stops li{grid-template-columns:22px 18px 48px minmax(0,1fr) auto}
+.pl-add .op{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;color:inherit;text-decoration:none}.pl-add li:has(.op){grid-template-columns:minmax(0,1fr) auto}
+.pl-add .rd{display:block;margin-top:5px;color:var(--wisp);font-size:.88rem;text-decoration:underline;text-underline-offset:3px}.op:hover b{color:var(--wisp)}
+/* the planner, when it is about one trip: its name at the top, then its stops, then more places */
+body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8rem);margin-top:22px}#picktitle{font-size:1.8rem}
+.pl-det{margin:14px 0 0;border:1px solid var(--moss);border-radius:12px;background:var(--bog);padding:0 14px}.pl-det summary{display:flex;align-items:center;min-height:48px;cursor:pointer;color:var(--wisp);list-style:none}.pl-det summary::-webkit-details-marker{display:none}.pl-det summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1}.pl-det[open] summary::after{content:"\2212"}.pl-det .pl-form{margin:0 0 18px}
+@media(min-width:760px){.pl-stops{max-width:760px}.pl-det{max-width:760px}}
+/* changing the order on the trip itself, under the route */
+.tp-ord{margin:4px 0 0}.tp-ord [hidden],.tp-hh [hidden],.tp-ord[hidden]{display:none!important}.tp-hh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px}.tp-hh .tp-quiet{flex-basis:auto;margin:0}.tp-hh h2{margin-bottom:4px}
+.tp-map{scroll-margin-top:calc(var(--navh) + 10px)}#torder .btn.go{margin-top:4px}
+.tp-legs{display:flex;flex-wrap:wrap;gap:8px 12px}
+/* a stop with no picture: its number beside its name, and the words across the whole card */
+.tp-stop.bare{display:block}.tp-stop.bare .tp-text{position:relative;padding:16px 16px 10px 62px!important}.tp-stop.bare .tp-no{left:14px;top:14px}
+@media(min-width:760px){.tp-stop.bare .tp-text{padding:20px 24px 12px 74px!important}.tp-stop.bare .tp-no{left:22px;top:20px}}
+/* the diary, a line for each stop until one is opened */
+.di{padding:0}.di summary{display:grid;grid-template-columns:22px minmax(0,1fr) auto 18px;gap:10px;align-items:center;min-height:62px;padding:8px 14px;cursor:pointer;list-style:none}.di summary::-webkit-details-marker{display:none}
+.di summary::after{content:"";width:9px;height:9px;border:solid var(--ash);border-width:0 1.5px 1.5px 0;rotate:45deg;translate:3px -3px;grid-column:4}.di details[open] summary::after{rotate:225deg;translate:3px 2px}
+.di summary .no{font:italic 400 1.3rem/1 var(--display);color:var(--rose);text-align:center}.di-n b{display:block;font:400 1.2rem/1.2 var(--display)}.di-n small{display:block;color:var(--wisp);font-size:.9rem;line-height:1.4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.di.has .di-n small{color:var(--ash)}.di details[open] .di-n small{display:none}
+.di summary .di-e{width:44px;height:44px;margin:0;transform:none;border-radius:8px;filter:none}.di summary .di-e[hidden]{display:none}.di-o{padding:0 14px 8px}
+.tp-diary ol{gap:8px}
+@media print{.di summary::after,.di-n small,.di summary .di-e,.tp-ord,.tp-hh .tp-quiet{display:none!important}.di summary .no,.di-n b{color:#111}}

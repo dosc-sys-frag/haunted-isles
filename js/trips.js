@@ -34,9 +34,21 @@ window.Trips = (function () {
   const setDraft = (d) => { if (d.k || d.s.length) { d.k = save(d).k; write("hi-draft", { k: d.k }); } else write("hi-draft", { k: "", n: d.n, d: d.d, w: d.w, s: [] }); return d; };
   /* a ready-made trail, once: asking for it again opens the one already kept */
   const startFrom = (n, s) => { const o = list().find((t) => t.n === n && t.s.join() === s.join()); return setDraft(o ? { k: o.k, n: o.n, d: o.d, w: o.w, s: o.s.slice() } : { k: "", n, d: "", w: "", s }); };
-  const addStop = (id) => { const d = draft(); if (d.s.includes(id)) return "there"; if (d.s.length >= 24) return "full"; d.s.push(id); setDraft(d); return "added"; };
-  /* the same place, in a trip of its own instead */
-  const addAlone = (id, undo) => { if (undo) { const d = draft(); d.s = d.s.filter((x) => x !== id); setDraft(d); } return setDraft({ k: "", n: "", d: "", w: "", s: [id] }); };
+  /* choose({ ids, n, by }): asks which trip these places are to go on, or a new one, adds them, says what happened, and can take it back. "by" finds a place from its id. */
+  const MAX = 24, esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), stops = (n) => n + (n === 1 ? " stop" : " stops");
+  function choose(o) {
+    const L = list(), ids = o.ids, by = o.by, named = (t) => title(t, t.s.map(by).filter(Boolean)), l = Layer("", { cls: "sheet", label: "Add to a road trip", closed: o.closed });
+    const done = (t, add, was) => {
+      const left = ids.length - add.length - ids.filter((x) => was && was.includes(x)).length, had = was ? ids.filter((x) => was.includes(x)).length : 0;
+      l.body.innerHTML = "<h3>" + (was ? "Added to " + esc(named(t)) : ids.length > 1 ? "Your road trip is ready" : "Your new road trip has started") + "</h3><p>" + (was ? stops(add.length) + " added." + (had ? " " + (had === 1 ? "One was" : had + " were") + " on it already." : "") + (left > 0 ? " There wasn't room for the other " + (left === 1 ? "one" : left) + ": a trip holds " + MAX + " stops." : "") : esc(named(t)) + ", " + stops(t.s.length) + ".") + '</p><div class="ly-acts"><a class="btn go" href="' + esc(link(t)) + '">Open the trip</a><button type="button" class="btn" data-x="close">Carry on looking</button><button type="button" class="quiet" data-x="undo">Undo</button></div>';
+      if (o.added) o.added(t);
+      l.body.onclick = (e) => { const x = e.target.dataset.x; if (x === "close") l.close(); if (x === "undo") { if (was) { const now = get(t.k); if (now) save({ k: now.k, n: now.n, d: now.d, w: now.w, s: was }); } else remove(t.k); if (o.undone) o.undone(); l.close(); } };
+    };
+    const fresh = () => { const d = setDraft({ k: "", n: ids.length > 1 ? o.n || "" : "", d: "", w: "", s: ids.slice(0, MAX) }); done(get(d.k), d.s, null); };
+    if (!L.length) { fresh(); return; }
+    l.body.innerHTML = "<h3>" + (ids.length > 1 ? "Where should these " + ids.length + " stops go?" : "Which road trip?") + '</h3><ul class="ly-trips"><li><button type="button" data-t=""><b>Start a new road trip</b></button></li>' + L.map((t) => { const all = ids.every((x) => t.s.includes(x)), full = !all && t.s.length >= MAX; return '<li><button type="button" data-t="' + t.k + '"' + (all || full ? " disabled" : "") + "><b>" + esc(named(t)) + "</b><small>" + (all ? "Already on this one" : full ? "Full. A trip holds " + MAX + " stops" : stops(t.s.length) + (t.d ? ", " + esc(longDate(t.d)) : "")) + "</small></button></li>"; }).join("") + "</ul>";
+    l.body.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; if (!b.dataset.t) return fresh(); const t = get(b.dataset.t), was = t.s.slice(), add = ids.filter((x) => !was.includes(x)).slice(0, MAX - was.length); const d = setDraft({ k: t.k, n: t.n, d: t.d, w: t.w, s: was.concat(add) }); done(get(d.k), add, was); };
+  }
 
   /* a trip as a link, and back again. Stops that are no longer on the map are left out by whoever opens it. */
   function link(t) {
@@ -114,7 +126,7 @@ window.Trips = (function () {
   const site = (a) => { const cut = a[4].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? a[4] : a[4].slice(0, cut + 1); return { id: a[6], n: a[2], pl: a[7], nat: "", k: "stones", anc: 1, g6: a[3], kind: KINDS[a[3]], tag: tag.replace(/\.$/, ""), story: a[4], more: a[4].slice(tag.length).trim(), visit: "Look up the way in before you go. It may be on private land.", lon: a[0], lat: a[1], w: a[5], et: a[8] || null, near: [] }; };
   async function world(G) { let A = []; try { A = await Get("data/ancient.json"); } catch (e) { /* the main places are still there */ } return G.places.concat(A.map(site), G.haunts.map(short)); }
   /* the short hauntings: a line each, and the spot on the map */
-  const short = (h) => { const cut = h[3].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? h[3] : h[3].slice(0, cut + 1); return { id: h[6], n: h[2], pl: h[7], nat: "", k: "haunt", short: 1, tag: tag.replace(/\.$/, ""), story: h[3], more: h[3].slice(tag.length).trim(), visit: "Look it up before you go. It may be private, or shut.", lon: h[0], lat: h[1], et: h[8] || null, near: [] }; };
+  const short = (h) => { const cut = h[3].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? h[3] : h[3].slice(0, cut + 1); return { id: h[6], n: h[2], pl: h[7], nat: "", k: "haunt", short: 1, tag: tag.replace(/\.$/, ""), story: h[3], more: h[3].slice(tag.length).trim(), visit: "Look it up before you go. It may be private, or shut.", lon: h[0], lat: h[1], et: h[8] || null, src: h[4] ? [["Read about it", h[4]]] : [], near: [] }; };
   /* things that can be a favourite but not a stop: the old roads and lines, and the told stories */
   const LINE = { road: "Old road", sky: "Sun line", path: "Corpse road", built: "Built line", long: "Long line" };
   const extras = (G) => G.leys.map((l) => ({ id: lineId(l.id), n: l.n, pl: (LINE[l.k] || "Ley line") + ", " + say(l.km * 0.621371), nat: "", k: "line", tag: l.note, story: "", href: "index.html#l-" + l.id })).concat(G.stories.map((s) => ({ id: "story" + s.id, n: s.n, pl: "Told story. " + s.pl, nat: "", k: "told", tag: s.tag, story: "", href: "story-" + s.id + ".html", pic: s.img })));
@@ -122,5 +134,5 @@ window.Trips = (function () {
   /* a heart in the page itself, on a told story */
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-heart]").forEach((b) => { const id = b.dataset.heart, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
-  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, addStop, addAlone, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, link, parse, title, miles, total, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

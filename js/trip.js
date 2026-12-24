@@ -8,69 +8,85 @@
   let G, N = {};
   try { G = await Get("data/guide.json"); } catch (e) { return; }
   try { N = await Get("data/nights.json"); } catch (e) { /* the calendar notes are extra */ }
-  const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), S = T.s.map((x) => by[x]).filter(Boolean), gone = T.s.length - S.length;
+  const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean);
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html">Plan another</a></p></div>'; return; }
 
-  const name = Trips.title(T, S), lead = S.find((p) => p.et && p.et.w >= p.et.h) || S.find((p) => p.im), etched = !!(lead && lead.et && lead.et.w >= lead.et.h), mi = Trips.total(S), last = S[S.length - 1];
+  let name = Trips.title(T, S); const lead = S.find((p) => p.et && p.et.w >= p.et.h) || S.find((p) => p.im), etched = !!(lead && lead.et && lead.et.w >= lead.et.h);
   document.title = name + " | The Haunted Isles";
   const find = () => Trips.list().find((t) => Trips.link(t) === Trips.link(T)); let mine = find();
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
 
-  /* the whole trip, read from its grades */
-  const graded = S.filter((p) => p.g && p.g[0]);
-  const worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], nerve = graded.slice().sort((a, b) => b.g[3] - a.g[3])[0];
-  const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null;
-
   let h = '<header class="tp-cover' + (etched ? " et" : "") + '"' + (lead ? ' style="background-image:url(img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + ')"' : "") + '><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
-    '<ul class="facts"><li>' + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(mi) + " in a straight line</li>" : "") + '</ul><p class="tp-jump"><button type="button" class="dbtn sm" id="todiary">' + Diary.ICON + 'Your diary</button></p></div></header>';
+    '<ul class="facts" id="tfacts"></ul></div></header>';
   h += '<div class="wrap tp-body">';
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
-  if (worst || nerve || sun) {
-    h += '<section class="tp-night"><h2>The night ahead</h2><div class="tp-tiles">';
+  h += '<div class="tp-ord"><p class="tp-quiet" id="tedit"></p><div id="torder" hidden><ol class="pl-stops" id="tstops"></ol><p class="tp-quiet"><button type="button" id="tshort">Put them in the shortest order</button></p><p><button type="button" class="btn go" id="tdone">Done</button></p></div></div>';
+  h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2><p class="tp-quiet"><button type="button" class="reorder">Change the order</button></p></div><ol class="tp-stops" id="tlist"></ol>';
+  h += '<div class="tp-acts"><span class="tp-legs" id="tlegs"></span><span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p>';
+
+  /* the parts that depend on the stops and their order, written again whenever that changes */
+  function night() {
+    /* the whole trip, read from its grades */
+    const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], nerve = graded.slice().sort((a, b) => b.g[3] - a.g[3])[0];
+    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (!worst && !nerve && !sun) return "";
+    let h = '<section class="tp-night"><h2>The night ahead</h2><div class="tp-tiles">';
     if (worst) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<b>" + Grades.TEMPER[worst.g[2]] + "</b><small>The worst-tempered on the way, at " + esc(worst.n) + "</small></div>";
     if (nerve && nerve.g[3]) h += '<div class="gr-tile gr-n' + nerve.g[3] + '">' + Grades.candles(nerve.g[3]) + "<b>" + esc(Grades.NERVE[nerve.g[3]]) + "</b><small>The most nerve is needed at " + esc(nerve.n) + "</small></div>";
     h += "</div>";
     if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
-    h += "</section>";
+    return h + "</section>";
   }
-
-  h += '<h2 class="tp-h">The stops</h2><ol class="tp-stops">';
-  S.forEach((p, i) => {
-    const nights = when ? (N[p.id] || []).filter((n) => n[0] === when.getUTCMonth() + 1 && (n[1] === when.getUTCDate() || n[2] === "All month")) : [];
-    h += '<li class="tp-stop"><div class="tp-no">' + (i + 1) + "</div>" + (p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="' + Trips.onMap(p) + '"><img decoding="async" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "") +
-      '<div class="tp-text"><h3>' + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + '</p><p class="tag">' + esc(p.tag) + "</p>" + (p.more ? '<p class="tp-say">' + esc(p.more) + "</p>" : "") +
+  function stop(p, i) {
+    const brief = p.anc || p.short, no = '<div class="tp-no">' + (i + 1) + "</div>", nights = when ? (N[p.id] || []).filter((n) => n[0] === when.getUTCMonth() + 1 && (n[1] === when.getUTCDate() || n[2] === "All month")) : [];
+    /* an old picture stands in the photograph's place when there is no photograph */
+    const pic = p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="' + Trips.onMap(p) + '" data-open="' + p.id + '"><img decoding="async" loading="lazy" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"></a>' : "";
+    return '<li class="tp-stop' + (pic ? "" : " bare") + '">' + (pic ? no + pic : "") + '<div class="tp-text">' + (pic ? "" : no) + "<h3>" + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + "</p>" +
+      (brief ? '<p class="tp-say">' + esc(p.story) + "</p>" : '<p class="tag">' + esc(p.tag) + "</p>") +
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
       (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
       (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") +
-      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '">' + (p.anc || p.short ? "See it on the map" : "Read the story") + '</a></p></div></li>';
-    if (S[i + 1]) h += '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1])) + "</li>";
-  });
-  h += "</ol>";
+      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read the story') + "</a></p></div></li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1])) + "</li>" : "");
+  }
+  function paint() {
+    name = Trips.title(T, S); document.title = name + " | The Haunted Isles"; box.querySelector("h1").textContent = name;
+    $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>" + Trips.say(Trips.total(S)) + " in a straight line</li>" : "");
+    $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
+    const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn go" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("");
+    $("#tshort").hidden = S.length < 4; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
+  }
 
-  const legs = Trips.legs(S);
-  h += '<div class="tp-acts">' + legs.map((l) => '<a class="btn go" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") +
-    '<span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p>';
-
-  h += '<section class="tp-diary"><h2>Your diary</h2><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to keep your diary</a></p></section>';
+  h += '<section class="tp-diary"><h2>Your ghost diary</h2><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to keep your ghost diary</a></p></section>';
   const creds = S.filter((p) => p.im && p.im.c).map((p) => esc(p.n) + ": " + (p.im.c.u ? '<a href="' + esc(p.im.c.u) + '" rel="noopener">' + esc(!p.im.c.a || p.im.c.a === "Unknown" ? "maker not known" : p.im.c.a) + "</a>" : esc(p.im.c.a || "maker not known")) + (p.im.c.l ? ", " + esc(p.im.c.l) : ""));
   const olds = S.filter((p) => p.et).map((p) => esc(p.et.cap) + ', from <a href="' + esc(p.et.u) + '" rel="noopener">' + esc(p.et.book) + "</a>");
   if (olds.length) h += '<p class="cred tp-cred">Old pictures. ' + olds.join(". ") + ".</p>";
   if (creds.length) h += '<p class="cred tp-cred">Photos. ' + creds.join(". ") + ".</p>";
   h += '<div class="tp-end" id="tend"></div></div>';
-  box.innerHTML = h;
+  box.innerHTML = h; paint();
+  /* the order of the stops, changed here on the trip itself, with the route on the map above moving as they do */
+  let fit = () => {};
+  const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>');
+  const list = Order($("#tstops"), { last: true, stops: () => S, thumb, esc, open: (p) => Entry.open(p), move: (ids) => {
+    const k = keepIt(); S = ids.map((x) => by[x]); T.s = ids; const t = Trips.get(k); Trips.save({ k, n: t.n, d: t.d, w: t.w, s: ids }); history.replaceState(history.state, "", Trips.link(T)); mine = Trips.get(k); list(); paint(); fit(); openDiary();
+  } });
+  const ordering = (on) => { $("#torder").hidden = !on; $("#tedit").hidden = on; if (on) { list(); $("#tmap").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); } };
+  box.addEventListener("click", (e) => {
+    if (e.target.closest(".reorder")) return ordering(true);
+    const a = e.target.closest("#tlist [data-open]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Entry.open(by[a.dataset.open]);
+  });
+  $("#tdone").addEventListener("click", () => ordering(false)); $("#tshort").addEventListener("click", () => { const s = Trips.shortest(S).map((p) => p.id); $("#tstops").dispatchEvent(new CustomEvent("order", { detail: s })); });
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="sightings.html#diary">Your diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const ending = () => { $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="sightings.html#diary">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 
   const say = (m) => { $("#tmsg").textContent = m; };
-  const url = location.href.replace(/#.*/, "").replace(/[^/]*$/, "") + Trips.link(T);
+  const url = () => location.href.replace(/#.*/, "").replace(/[^/]*$/, "") + Trips.link(T);
   const sendLink = async () => {
-    try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url }); return; } await navigator.clipboard.writeText(url); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
+    try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url: url() }); return; } await navigator.clipboard.writeText(url()); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }
   };
   /* the ferryman takes an invitation to a friend */
   const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; };
@@ -92,9 +108,8 @@
 
   Diary.name = (id) => (by[id] ? by[id].n : "Another stop");
   const openDiary = () => Diary.open($("#diary"), S, mine && mine.k, keepIt, esc);
-  const jump = (smooth) => $(".tp-diary").scrollIntoView({ block: "start", behavior: smooth && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "auto" });
-  $("#todiary").addEventListener("click", () => jump(true));
-  const ready = openDiary(); if (toDiary) ready.then(() => jump(false)); $("#dsign").hidden = Account.has();
+  const jump = () => $(".tp-diary").scrollIntoView({ block: "start" });
+  const ready = openDiary(); if (toDiary) ready.then(() => { if (S.length === 1) $("#diary details").open = true; jump(); }); $("#dsign").hidden = Account.has();
   $("#dsign").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} });
   addEventListener("hi-synced", () => { if (!mine && (mine = find())) ending(); if (!$("#diary").contains(document.activeElement)) openDiary(); });
 
@@ -109,7 +124,7 @@
     else if (l.type === "symbol") { p["text-color"] = /city|country|state/.test(id) ? "#b8b3a2" : "#7f7c70"; p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2; if (/country|state|continent/.test(id)) (l.layout = l.layout || {}).visibility = "none"; }
   }
   const map = new maplibregl.Map({ container: "tmap", style, center: [S[0].lon, S[0].lat], zoom: 8, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0 });
-  const fit = () => { if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: 10 }); return; } const b = new maplibregl.LngLatBounds(); S.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: 44, maxZoom: 12, duration: 0 }); };
+  fit = () => { map.resize(); if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: 10 }); return; } const b = new maplibregl.LngLatBounds(); S.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: 44, maxZoom: 12, duration: 0 }); };
   fit(); addEventListener("resize", () => { map.resize(); fit(); });
   map.on("load", () => window.Threads($("#tmap"), () => S.map((p) => map.project([p.lon, p.lat])), map));
 })();

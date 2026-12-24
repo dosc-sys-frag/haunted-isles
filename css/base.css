@@ -105,3 +105,41 @@ button.dbtn.sm,.pl-mine li>span a.dbtn.sm{min-height:30px;margin:7px 0;padding:0
 @media print{.dbtn{display:none!important}}
 /* tapped, and on its way */
 .site-nav a.going,.sn-menu a.going{color:var(--wisp)}.site-nav a.going svg{filter:drop-shadow(0 0 6px rgba(169,216,210,.7))}
+
+/* ---------- things that open over the page (js/ui.js) ---------- */
+html.ly-on{overflow:hidden}
+.ly{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(4,6,6,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:lyin .2s ease;font-family:var(--body);font-size:17px;line-height:1.55;text-shadow:none}
+@keyframes lyin{from{opacity:0}}
+.ly-in{position:relative;outline:0;max-width:100%}
+.ly-x{position:absolute;z-index:3;top:10px;right:10px;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border:1px solid rgba(233,226,208,.34);border-radius:99px;background:rgba(9,12,11,.9);color:var(--bone);font:400 .95rem/1 var(--caps);letter-spacing:.06em;cursor:pointer}
+.ly-x svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* a question, or a short answer */
+.ly.sheet .ly-in{width:min(460px,100vw - 28px);max-height:84vh;max-height:84svh;overflow:auto;padding:22px 20px 20px;border:1px solid var(--moss);border-radius:18px;background:var(--bog);box-shadow:0 24px 80px #000}
+.ly.sheet .ly-x span{display:none}.ly.sheet .ly-x{padding:0;width:44px;justify-content:center;border:0;background:none}
+.ly.sheet h3{font-size:1.6rem;margin:0 44px 12px 0}.ly.sheet p{margin:0 0 16px;color:#d6cfbd}
+.ly-trips{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ly-trips button{display:block;width:100%;min-height:56px;padding:10px 14px;text-align:left;border:1px solid var(--moss);border-left:2px solid #e9a24a;border-radius:12px;background:var(--peat);color:var(--bone);cursor:pointer}.ly-trips button:hover{border-color:#e9a24a}.ly-trips button:disabled{opacity:.5;cursor:default}
+.ly-trips b{display:block;font:400 1.2rem/1.2 var(--display)}.ly-trips small{color:var(--ash);font-size:.88rem}
+.ly-acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.ly .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--wisp);border-radius:99px;background:none;color:var(--wisp);font:400 .95rem/1.2 var(--caps);letter-spacing:.06em;text-decoration:none;cursor:pointer}.ly .btn.go{background:#e9a24a;border-color:#e9a24a;color:#1a1208}
+.ly-acts .quiet{min-height:44px;padding:0 4px;border:0;background:none;color:var(--wisp);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* a picture */
+.ly.pic{background:rgba(3,5,5,.94)}.ly.pic .ly-in{width:100vw;height:100vh;height:100dvh}.ly.pic .ly-x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px}
+.ly.pic .ly-b{height:100%;display:flex;flex-direction:column;padding:calc(66px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.ly-pic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}.ly-pic img{max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in;border-radius:3px;background:#111}
+.ly-pic.big{display:block;overflow:auto;-webkit-overflow-scrolling:touch}.ly-pic.big img{max-width:none;max-height:none;cursor:zoom-out;margin:0 auto}
+.ly-cap{flex:none;max-width:46rem;margin:12px auto 0;text-align:center;color:#cfc8b6;font-size:.95rem;line-height:1.45}.ly-cap p{margin:0}.ly-cap b{display:block;font:400 1.25rem/1.2 var(--display);color:var(--bone);margin-bottom:3px}
+.ly-z{min-height:44px;padding:0 10px;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.say figure img,.ex:not(.hear) img,figure.filecard img,.tp-et img,.di-p img,.dy-p img,#gal .im img,.d-img img{cursor:zoom-in}
+/* everything about a place */
+.ly.entry .ly-in{width:min(620px,100vw);height:100dvh;background:var(--peat);border:solid var(--moss);border-width:0 1px;display:flex;flex-direction:column;overflow:hidden}
+.ly.entry .ly-b{flex:1;min-height:0;display:flex;flex-direction:column}.ly.entry .detail{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 34px}
+.ly.entry .d-img{position:relative;margin:0 -20px 14px;background:#070908 center/cover;overflow:hidden}.ly.entry .d-img img{width:100%;height:auto;max-height:46vh;object-fit:cover;filter:saturate(.85);transition:opacity .35s}.ly.entry .d-img img.in{opacity:0}.ly.entry .d-img .cred{position:absolute;right:10px;bottom:7px;text-shadow:0 1px 2px #000}
+.ly.entry .detail>.eyebrow:first-child{padding-top:24px}
+.ly.entry h2{font-size:clamp(2rem,6vw,2.7rem);margin:.1em 0}.ly.entry .pl{color:var(--ash);margin:0 0 8px}.ly.entry .tag{font:italic 400 1.24rem/1.35 var(--display);color:var(--wisp);margin:0 0 14px}
+.ly.entry .detail p{margin-bottom:.85em}.ly.entry h3{font-family:var(--caps);font-size:.95rem;letter-spacing:.12em;color:var(--ash);margin:22px 0 6px;text-transform:lowercase}
+.ly.entry .ex{margin:14px 0 18px}.ly.entry .ex img{border-radius:10px;width:auto;height:auto;max-height:46vh}.ly.entry .ex figcaption{font-size:.84rem;color:var(--ash);margin-top:5px}.ly.entry .ex audio{width:100%;margin-top:6px}.ly.entry .fo{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;padding:0 14px;border:1px solid rgba(169,216,210,.4);border-radius:99px;text-decoration:none}
+.ly.entry .filecard{display:block;margin:0;padding:10px 10px 16px;background:#cfc6ae;color:#1b1813;text-decoration:none;border-radius:3px}.ly.entry .filecard img{width:100%;height:auto;max-height:50vh;object-fit:cover;object-position:top;margin-bottom:10px}.ly.entry .filecard span,.ly.entry .filecard b{display:block}.ly.entry .filecard b{font:400 1.35rem/1.15 var(--display)}.ly.entry .fd{color:#7a2a1a;font-family:var(--caps)}.ly.entry .filecard small a{color:inherit}
+.ly.entry .golink{margin:0!important}.ly.entry .golink a{display:inline-flex;align-items:center;gap:8px;min-height:44px}.ly.entry .golink svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ly.entry .links{list-style:none;margin:0;padding:0}.ly.entry .links a{display:flex;align-items:center;min-height:44px}
+.ly-foot{flex:none;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--moss);background:var(--bog)}.ly-foot .btn{width:100%;justify-content:center}
+@media print{.ly{display:none!important}}
+.ly.sheet{background:rgba(4,6,6,.62)}

@@ -9,8 +9,10 @@ self.addEventListener("fetch", (e) => {
     if (!/(\/|\.html|\.js|\.css|\.json)$/.test(u.pathname) || /sw\.js$/.test(u.pathname)) return;
     const k = u.origin + u.pathname;
     e.respondWith(caches.open(LAST).then(async (c) => {
-      const net = fetch(e.request).then((r) => { if (r.status === 200 && r.type === "basic" && !r.redirected) c.put(k, r.clone()).catch(() => {}); return r; });
-      net.catch(() => {}); const old = await c.match(k); if (!old) return net;
+      const ask = (q) => fetch(q).then((r) => { if (r.status === 200 && r.type === "basic" && !r.redirected) c.put(k, r.clone()).catch(() => {}); return r; }), net = ask(e.request);
+      net.catch(() => {}); const old = await c.match(k);
+      /* never seen before, and no answer after three seconds: ask again, and take whichever comes first */
+      if (!old) return Promise.any([net, new Promise((ok) => setTimeout(ok, 3000)).then(() => ask(new Request(k + u.search, { cache: "reload" })))]).catch(() => net);
       return Promise.race([net.then((r) => (r.status < 500 && r.status !== 429 ? r : old), () => old), new Promise((ok) => setTimeout(() => ok(old), 1500))]);
     })); return;
   }

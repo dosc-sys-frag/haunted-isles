@@ -331,13 +331,13 @@ window.Scenes = (function () {
     const g = cv.getContext("2d"); let W, H, ST, SP;
     function size(w, h) { W = w; H = h; ST = stars(W, H * 0.62, 240, 19); const R = rng(5); SP = Array.from({ length: 54 }, () => [R(), R(), R(), R() * TAU]); }
     function draw(s, t) {
-      const near = s.near || 0, storm = s.storm || 0, tower = s.tower == null ? 1 : s.tower, lamp = s.lamp || 0, y0 = H * (0.29 + 0.03 * near), day = s.day || 0;
+      const near = s.near || 0, storm = s.storm || 0, tower = s.tower == null ? 1 : s.tower, lamp = s.lamp || 0, wide = W > H, /* on a wide screen the rock is smaller and lower, so that the lighthouse is all on the picture */ y0 = H * ((wide ? 0.4 : 0.29) + 0.03 * near), day = s.day || 0;
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
       const sk = g.createLinearGradient(0, 0, 0, y0); sk.addColorStop(0, "#03060b"); sk.addColorStop(0.7, "#0b1722"); sk.addColorStop(1, "#18303b"); g.fillStyle = sk; g.fillRect(0, 0, W, H);
       g.globalAlpha = 0.9 * (1 - 0.8 * storm) * (1 - day); g.drawImage(ST, 0, 0); g.globalAlpha = 1; if (day > 0.01) { g.fillStyle = "rgba(96,118,130," + 0.5 * day + ")"; g.fillRect(0, 0, W, y0); }
       g.globalCompositeOperation = "lighter"; glow(g, W * 0.2, H * 0.08, H * 0.22, "150,176,190", 0.2 * (1 - storm)); g.globalCompositeOperation = "source-over";
       if (storm > 0.02) for (let i = 0; i < 5; i++) { const x = ((i * 0.27 + t * 0.012 * (1 + i * 0.2)) % 1.4 - 0.2) * W; g.save(); g.translate(x, H * (0.05 + 0.035 * i)); g.scale(2.6, 0.6); glow(g, 0, 0, H * 0.2, "26,36,46", 0.75 * storm); g.restore(); }
-      const cx = W * (0.57 - 0.05 * near), sz = Math.min(W * (0.16 + 0.2 * near), H * 0.4), top = y0 - sz * 0.6, tx = cx + sz * 0.1, th = sz * 0.36, ty = top - th;
+      const cx = W * (0.57 - 0.05 * near), sz = Math.min(W * (0.16 + 0.2 * near), H * (wide ? 0.3 : 0.4)), top = y0 - sz * 0.6, tx = cx + sz * 0.1, th = sz * 0.36, ty = top - th;
       /* the two beams, turning */
       if (lamp > 0.01 && tower > 0.5) {
         g.globalCompositeOperation = "lighter"; const a = t * 0.55;

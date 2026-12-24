@@ -40,7 +40,7 @@ def block(b):
     if t == 'audio': return f"<div class=\"media\"><b>{b['label']}</b><audio controls preload=\"none\"><source src=\"{e(b['src'])}\" type=\"audio/mpeg\"><source src=\"{e(b['alt'])}\" type=\"audio/ogg\"></audio><p class=\"gone\" hidden><a href=\"{e(b['page'])}\" rel=\"noopener\">Listen on Wikimedia Commons</a></p><small>{b['by']}. <a href=\"{e(b['page'])}\" target=\"_blank\" rel=\"noopener\">Listen there</a> if it won't play here.</small></div>"
     if t == 'video': return f"<div class=\"media vid\" data-yt=\"{b['yt']}\" data-label=\"{e(b['label'])}\"><b>{b['label']}</b><div class=\"vf\"><button type=\"button\" class=\"go\">Play the film</button></div><small>{b['by']}. <a href=\"https://www.youtube.com/watch?v={b['yt']}\" target=\"_blank\" rel=\"noopener\">Watch it there</a> if it won't play here.</small></div>"
     raise ValueError(t)
-def door(s): return f'<li><a class="door {s["id"]}" href="story-{s["id"]}.html"><img src="img/st_{s["id"]}.jpg" alt=""><i class="fx"></i><span><small class="eyebrow">{e(s["where"])}</small><b>{e(s["title"])}</b><span class="tg">{e(s["tag"])}</span><span class="ins">{" &middot; ".join(e(x) for x in s["inside"])}</span></span></a></li>'
+def door(s): return f'<li><a class="door {s["id"]}" href="story-{s["id"]}.html"><picture><source media="(min-width:900px)" srcset="img/st_{s["id"]}_w.jpg"><img src="img/st_{s["id"]}.jpg" alt=""></picture><i class="fx"></i><span><small class="eyebrow">{e(s["where"])}</small><b>{e(s["title"])}</b><span class="tg">{e(s["tag"])}</span><span class="ins">{" &middot; ".join(e(x) for x in s["inside"])}</span></span></a></li>'
 SND = '<button type="button" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path class="wv" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg><span>Sound on</span></button>'
 # the mark that closes a story: a line, a skull, a line
 FIN = '<div class="fin" aria-hidden="true"><i></i><svg viewBox="0 0 48 56"><path fill-rule="evenodd" d="M24 2C11 2 3 11 3 23c0 6 2 10.500 5.500 13.500 1.700 1.500 2.300 3 2.300 5.200v2.300c0 1.700 1.200 2.800 2.800 2.800h1.600v5.200c0 1.100.9 2 2 2h13.600c1.100 0 2-.9 2-2v-5.200h1.600c1.600 0 2.800-1.100 2.800-2.800v-2.300c0-2.200.6-3.700 2.300-5.200C43 33.500 45 29 45 23 45 11 37 2 24 2zM15.200 21.500c4 0 6.600 2.300 6.600 6s-2.900 6.800-6.900 6.800-6.300-2.600-6.300-6.200 2.600-6.600 6.600-6.600zM32.800 21.500c4 0 6.600 3 6.600 6.600s-2.300 6.200-6.300 6.200-6.900-3.100-6.900-6.800 2.600-6 6.600-6zM24 34.500c1.200 1.700 2.900 4.300 2.900 5.700 0 1-.9 1.300-1.600.8L24 40l-1.300 1c-.7.500-1.600.2-1.600-.8 0-1.400 1.700-4 2.900-5.700zM19 47h1.500v5.500H19zM23.250 47h1.500v5.500h-1.500zM27.500 47H29v5.500h-1.500z"/></svg><i></i></div>'
@@ -68,6 +68,7 @@ def write():
 <script src="js/account.js"></script>
 <script src="js/sounds.js"></script>
 <script src="js/scenes.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/story.js"></script>
 <script src="js/featured.js"></script>
 <script src="js/nav.js"></script>

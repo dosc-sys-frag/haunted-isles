@@ -28,6 +28,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 '''+body+'''
 </main>
 <script src="js/pics.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/nav.js"></script>
 '''+''.join('<script src="%s"></script>\n'%x for x in scripts)+'''</body>
 </html>
@@ -35,7 +36,18 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
 def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h2>{h2}</h2>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
-see='''
+see='''<section class="dy-top" id="diary"><h3>Your ghost diary</h3><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write down what you saw</button></p>
+<form class="notes" id="notes" autocomplete="off" hidden>
+<label for="n-where">Where were you?<input id="n-where" type="text" placeholder="Upstairs landing, facing the window"></label>
+<label for="n-when">What was the date and time?<input id="n-when" type="text" placeholder="Tuesday 22 December, about 4.10pm"></label>
+<label for="n-who">Who else was there, and what did they notice?<textarea id="n-who" rows="2"></textarea></label>
+<label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
+<label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
+<label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
+<div class="acts2"><button type="submit" class="btn go">Keep it in your ghost diary</button></div><p class="dy-q"><button type="button" id="n-no">Close this</button><button type="button" id="n-copy">Copy it</button><button type="button" id="n-share">Send it to someone</button></p>
+<p class="note" id="n-msg" aria-live="polite"></p>
+</form>
+<div id="dylist"></div></section>
 <div class="sect" style="margin-top:10px"><h3>While it is happening</h3>
 <ol class="steps">
 <li><b>Look at your watch.</b> Say the time out loud if someone is with you.</li>
@@ -45,16 +57,7 @@ see='''
 </ol></div>
 <div class="sect"><h3>As soon as it is over</h3>
 <p class="lede">Write it down before you talk about it. Two people who compare notes in the car end up with one story between them. If each of you writes your own first, there are two. The Wesleys did that at Epworth in 1717, and people are still reading their letters.</p>
-<form class="notes" id="notes" autocomplete="off">
-<label for="n-where">Where were you?<input id="n-where" type="text" placeholder="Upstairs landing, facing the window"></label>
-<label for="n-when">What was the date and time?<input id="n-when" type="text" placeholder="Tuesday 22 December, about 4.10pm"></label>
-<label for="n-who">Who else was there, and what did they notice?<textarea id="n-who" rows="2"></textarea></label>
-<label for="n-what">What happened, in the order it happened?<textarea id="n-what" rows="6" placeholder="Start a minute or two before anything was strange"></textarea></label>
-<label for="n-like">What did you see, hear, smell or feel?<textarea id="n-like" rows="3"></textarea></label>
-<label for="n-story">Had you heard any stories about the place?<textarea id="n-story" rows="2"></textarea></label>
-<div class="acts2"><button type="submit" class="btn go">Keep it in your diary</button></div><p class="dy-q"><button type="button" id="n-copy">Copy it</button><button type="button" id="n-share">Send it to someone</button></p>
-<p class="note" id="n-msg" aria-live="polite"></p>
-</form></div>
+<p class="dy-q"><button type="button" class="dbtn" id="dynew2">Write it in your ghost diary</button></p></div>
 <div class="sect"><h3>What people say it is</h3>
 <ul class="causes">
 <li><b>The visitor in the bedroom.</b> You wake and can't move. There is a weight on your chest and someone is in the room. Doctors call it sleep paralysis. In Newfoundland it is the Old Hag, and the mare in nightmare was a spirit that sat on sleepers. The medical name describes what the body is doing. People who have been through it still disagree about who was in the room.</li>
@@ -71,16 +74,10 @@ see='''
 <li><b>Your local archive or history society</b> They may know who lived in the house, and whether anyone has seen it before you.</li>
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
-page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.','<div id="diary"></div>'+sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/trips.js','js/diary.js','js/account.js','js/seen.js'))
+page('sightings.html','sightings','If you see something','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?','Nearly everything we know about ghosts we know because somebody wrote it down while it was still fresh.',see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/trips.js','js/diary.js','js/account.js','js/seen.js'))
 
 
 pat='''<div class="finds">
-<div class="find wide"><div class="eyebrow">witches and ghosts</div><h3>Scotland's haunted castles stand in witch country</h3>
-<p>Between 1563 and 1736 more than 3,000 people in Scotland were accused of witchcraft, and the Survey of Scottish Witchcraft knows where nearly all of them lived. Put them on the same map as the country's castles and the haunted ones stand out.</p>
-<div class="pair"><div><span class="bigfig">32</span><small>accused witches lived within 10 km of the typical haunted castle</small></div><div><span class="bigfig">6</span><small>lived within 10 km of the typical castle with no ghost</small></div></div>
-<p>The accusations came in waves, in 1597, 1629, 1649 and 1661. Whole parishes turned on their neighbours and then stopped. The bars show the number accused in each ten years.</p>
-<div class="bars" id="wdec"></div>
-<p class="src">816 castles, 37 of them listed as haunted. More people live near some castles than others, and the link still holds when that is allowed for. Haddington's count includes people recorded only by county.</p></div>
 <div class="find" id="oldfloor"><div class="eyebrow">ghosts</div><h3>They're still walking on the old floor</h3>
 <p>In 1953 an apprentice in a cellar in <a href="index.html#p-treasurer">York</a> watched Roman soldiers come out of the wall, and he could only see them from the knees up. Then they came to a place where the floor had been dug away, and he saw their feet. They were on the old road underneath.</p>
 <p>Colonel Windebank walks under the wall at <a href="index.html#p-deadmanswalk">Merton College</a> in Oxford, and he stops at the knees too. The path has been built up since they shot him there. At <a href="index.html#p-dolphin">the Dolphin</a> in Southampton the floor was lower when Molly was a chambermaid, and now she goes along the hall with her feet out of sight below it. At <a href="index.html#p-bramshill">Bramshill</a> it went the other way. They lowered the floor, and people have been seen going along two feet up in the air.</p></div>
@@ -124,6 +121,12 @@ pat='''<div class="finds">
 <div class="find"><div class="eyebrow">999</div><h3>People do ring the police</h3>
 <p>Between 2019 and 2024 the police in Northern Ireland logged 81 calls that mentioned ghosts, 104 that mentioned demons and six that mentioned poltergeists. Where the notes have been published, many of the callers were ill or very frightened.</p>
 <p class="src">Freedom of Information disclosures.</p></div>
+<div class="find wide"><div class="eyebrow">witches and ghosts</div><h3>Scotland's haunted castles stand in witch country</h3>
+<p>Between 1563 and 1736 more than 3,000 people in Scotland were accused of witchcraft, and the Survey of Scottish Witchcraft knows where nearly all of them lived. Put them on the same map as the country's castles and the haunted ones stand out.</p>
+<div class="pair"><div><span class="bigfig">32</span><small>accused witches lived within 10 km of the typical haunted castle</small></div><div><span class="bigfig">6</span><small>lived within 10 km of the typical castle with no ghost</small></div></div>
+<p>The accusations came in waves, in 1597, 1629, 1649 and 1661. Whole parishes turned on their neighbours and then stopped. The bars show the number accused in each ten years.</p>
+<div class="bars" id="wdec"></div>
+<p class="src">816 castles, 37 of them listed as haunted. More people live near some castles than others, and the link still holds when that is allowed for. Haddington's count includes people recorded only by county.</p></div>
 </div>'''
 page('patterns.html','patterns','Patterns','Witches and haunted castles, lights over stone circles, ley lines, crop circles and calls to the police about ghosts.',sec('','Patterns','',pat)+more(('index.html','Open the map'),('trails.html','Plan a day out')))
 
@@ -163,10 +166,10 @@ legal=sec('','Privacy and terms','Last changed on 24 December 2026.','''
 <p>Very little. You don't need an account, and the site uses no cookies, no analytics and no tracking.</p>
 <p><b>Where you are.</b> If you press Near me, your phone or browser asks whether to share your location. If you agree, it is used on your own device to put the nearest places first. It is not sent to the site and it is not kept.</p>
 <p><b>What is kept on your device.</b> Your browser remembers whether you turned the sound off, and that you have seen the cover on this visit. It also keeps copies of pages, pictures and sounds so that the site still works when the signal drops. All of this stays on your device, and clearing your browser's site data removes it.</p>
-<p><b>Favourites, road trips and the diary.</b> These are kept in your browser. If you send somebody a trip, its name, its date, its stops and who is going are all in the link, so anybody who has the link can read them. Your diary is not in it.</p>
-<p><b>If you sign in.</b> The site keeps your email address, your favourites, your trips and the words in your diary, so that you can have them on more than one device. Nobody else can read them through the site. Pictures you add to the diary stay on the device you added them on. You can delete your account, and everything in it, from the account page at any time.</p>
+<p><b>Favourites, road trips and your ghost diary.</b> These are kept in your browser. If you send somebody a trip, its name, its date, its stops and who is going are all in the link, so anybody who has the link can read them. Your diary is not in it.</p>
+<p><b>If you sign in.</b> The site keeps your email address, your favourites, your trips and the words in your ghost diary, so that you can have them on more than one device. Nobody else can read them through the site. Pictures you add to the diary stay on the device you added them on. You can delete your account, and everything in it, from the account page at any time.</p>
 <p><b>If you send an invitation.</b> Your friend's address is used to send that one email and is not added to any list. A scrambled code made from it is kept for 90 days, to stop anybody being sent too many. If they ask for no more, that code is kept so that no more are sent. They see your name and the note you wrote, and a reply from them goes to your email address.</p>
-<p><b>If you write down something you saw.</b> It goes in your diary, and nobody else sees it unless you send it to them.</p></div>
+<p><b>If you write down something you saw.</b> It goes in your ghost diary, and nobody else sees it unless you send it to them.</p></div>
 <div class="sect"><h3>Other companies</h3>
 <p>Like every website, this one is delivered by other services, and each of them sees the internet address of your device when it sends you something. They are GitHub, which hosts the site; Supabase, which keeps the accounts, in London; Resend, which sends the emails; Google Fonts, for the lettering; jsDelivr, for the map software; and OpenFreeMap, for the map itself.</p>
 <p>Some stories play a recording from Wikimedia Commons or a film from YouTube, and some pages link to other websites. Those services have their own privacy policies. The YouTube films load only when you press play.</p></div>
@@ -197,26 +200,26 @@ def trails():
         J.append(f'<button type="button" data-t="{t["id"]}" aria-pressed="false">'+e(re.sub('^Kent: the haunted ','Kent ',t['n']) if t['n'].startswith('Kent') else t['n'].split(':')[0])+'</button>')
         O.append(f'<article class="trail" id="{t["id"]}"><div class="top">'+(f'<img loading="lazy" src="img/{im["f"]}.webp" alt="{e(by[t["lead"]]["n"])}">' if im else '')+f'<div><h3>{e(t["n"])}</h3></div></div><div class="in"><ul class="facts"><li>{e(t["how"])}</li><li>{len(st)} stops</li><li>{mi} mile{"s" if mi>1 else ""} in a straight line</li><li>Best time: {e(t["when"])}</li></ul><p>{e(t["intro"])}</p><ol class="tstops">'
           +''.join(f'<li><a href="index.html#p-{x["id"]}">'+(f'<img loading="lazy" src="img/{x["im"]["f"]}_t.jpg" alt="">' if x.get('im') else f'<span class="ph"><i class="glyph {x["k"]}"></i></span>')+f'<span><b>{e(x["n"])}</b><small>{e(x["tag"])}</small><small>{e(x["visit"])}</small></span></a></li>' for x in st)
-          +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a><a class="btn" href="plan.html#from={t["id"]}">Make it your own</a></div>'
+          +f'</ol><p class="tip">{e(t["tip"])}</p><div class="acts"><a class="btn go" href="index.html#t-{t["id"]}">See it on the map</a><a class="btn" href="{d}" rel="noopener">Directions</a><a class="btn" href="plan.html#from={t["id"]}" data-from="{t["id"]}">Make this a road trip</a></div>'
           +(f'<p class="cred" style="margin:12px 0 0">Top photo: <a href="{e(c["u"])}" rel="noopener">{e("Unknown author" if c["a"]=="Unknown" else c["a"])}</a>, {e(c["l"])}</p>' if c else '')+'</div></article>')
     return '<div id="ttop"></div><div class="gbar" id="tbar"><div class="fchips" id="tjump" role="group" aria-label="Trail">'+''.join(J)+'</div></div><div id="trails">'+''.join(O)+'</div>'
-page('trails.html','trails','Trails','Ghost-hunting days out in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails','Edinburgh can be done on foot in an afternoon, provided you save the graveyard until it is dark. Dartmoor and Cornwall take a weekend. In Kent you can meet the girl on Blue Bell Hill and still be in Pluckley, with its twelve ghosts, in time for a drink.',trails()),('js/trails.js',))
-plan='''<section id="mine" hidden><h3>Your trips</h3><ul class="pl-mine" id="minelist"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup"><a href="account.html">Sign in to have them on your other devices</a></span></p></section>
+page('trails.html','trails','Trails','Ghost-hunting days out in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails','Edinburgh can be done on foot in an afternoon, provided you save the graveyard until it is dark. Dartmoor and Cornwall take a weekend. In Kent you can meet the girl on Blue Bell Hill and still be in Pluckley, with its twelve ghosts, in time for a drink.',trails()),('js/trips.js','js/account.js','js/trails.js'))
+plan='''<section id="mine" hidden><h3 id="mineh">Your trips</h3><ul class="pl-mine" id="minelist"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup"><a href="account.html">Sign in to have them on your other devices</a></span></p></section>
 <section id="pick"><h3 id="picktitle" hidden></h3><div class="fchips" id="src" role="group" aria-label="Ways to choose"><button type="button" data-s="themes" aria-pressed="true">Interests</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="near" aria-pressed="false" hidden>Nearby</button><button type="button" data-s="trail" aria-pressed="false">Trails</button><button type="button" data-s="fav" aria-pressed="false">Favourites</button></div>
 <label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="A town, a county or a ghost" autocomplete="off" hidden>
 <div class="pl-in" id="inside" hidden><button type="button" id="back">&larr; All interests</button><h3 id="inname"></h3></div>
 <p class="count" id="addnote" aria-live="polite" hidden></p><ul class="pl-themes" id="themes"></ul><ul class="pl-add" id="add"></ul></section>
-<section id="yours" hidden><h3>Your stops</h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
-<p class="pl-quiet"><button type="button" id="another">Add another place</button><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear">Start a new trip</button></p>
-<h3>Name and date, if you like</h3>
-<div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">For sunset, the moon, and any ghost due back that night.</p><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></section>
+<section id="yours" hidden><h3 id="yname"></h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
+<p class="pl-quiet"><button type="button" id="another">Add more places</button><button type="button" id="sort" hidden>Put them in the shortest order</button><button type="button" id="clear">Start another trip</button></p>
+<details class="pl-det"><summary>Name, date and who's going</summary>
+<div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">For sunset, the moon, and any ghost due back that night.</p><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></details></section>
 <div class="pl-bar" id="bar" hidden><button type="button" id="barsum"></button><button type="button" class="btn go" id="see">See the trip</button></div>
 <p class="cred pl-cred">The Drummer of Tedworth, from <a href="https://commons.wikimedia.org/wiki/File:Devil_and_Drum_from_Saducismus_Triumphatus.png" rel="noopener">Joseph Glanvill</a>'s Saducismus Triumphatus, 1681. The werewolf, from a German woodcut of 1722.</p>'''
 TRIPCSS='<link href="css/trip.css" rel="stylesheet">\n'
-page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Pick the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/rows.js','js/trips.js','js/diary.js','js/account.js','js/plan.js'),TRIPCSS)
-page('account.html','account','Sign in','Sign in to The Haunted Isles to have your favourites, trips and diary on any phone or computer.','<section class="ferry" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in" id="fyin"></div></section>',('js/trips.js','js/diary.js','js/account.js','js/ferry.js'),'<meta name="robots" content="noindex">\n<link href="css/ferry.css" rel="stylesheet">\n')
+page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and strange places in Britain and Ireland, put them in order and send the trip to whoever is coming with you.',sec('','Haunted road trips','Pick the places you want to see, put them in order, and send the trip to whoever is coming with you.',plan),('js/rows.js','js/grades.js','js/trips.js','js/diary.js','js/account.js','js/entry.js','js/order.js','js/plan.js'),TRIPCSS)
+page('account.html','account','Sign in','Sign in to The Haunted Isles to have your favourites, trips and ghost diary on any phone or computer.','<section class="ferry" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in" id="fyin"></div></section>',('js/trips.js','js/diary.js','js/account.js','js/ferry.js'),'<meta name="robots" content="noindex">\n<link href="css/ferry.css" rel="stylesheet">\n')
 page('no-more.html','','No more invitations','No more invitations from the ferryman.','<section class="ferry" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in" id="fyin" data-stop="1"></div></section>',('js/account.js','js/ferry.js'),'<meta name="robots" content="noindex">\n<link href="css/ferry.css" rel="stylesheet">\n')
-page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in Britain and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/diary.js','js/account.js','js/threads.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)
+page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in Britain and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/diary.js','js/account.js','js/entry.js','js/order.js','js/threads.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)
 CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
 import json as J,unicodedata,html
 g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}

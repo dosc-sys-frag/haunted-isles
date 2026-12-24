@@ -208,19 +208,9 @@
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
     if (window.Grades) h += Grades.strip(p.g, esc);
-    /* a picture or a recording that the words are about goes straight after them. In the place's file, "by" on "ex" or "hear" holds a few of those words;
-       a picture without it goes at the foot */
-    const more = (x) => x.to ? '<a class="fo" href="' + esc(x.to[1]) + '" rel="noopener">' + esc(x.to[0]) + "</a>" : "";
-    const extra = () => p.file && p.file.f === p.ex.f ? "" : '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt="' + (p.ex.by ? esc(p.ex.cap) : "") + '"><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption>" + more(p.ex) + "</figure>";
-    const hears = [].concat(p.hear || []), hear = (x) => '<figure class="ex hear"><figcaption>' + esc(x.cap) + (x.c ? ". " + credit(x.c) : "") + "</figcaption>" + (x.src ? '<audio controls preload="none"><source src="' + esc(x.src) + '" type="audio/mpeg"><source src="' + esc(x.alt) + '" type="audio/ogg"></audio>' : "") + more(x) + "</figure>";
-    h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>" + (p.ex && p.ex.by && t.includes(p.ex.by) ? extra() : "") + hears.filter((x) => t.includes(x.by)).map(hear).join("")).join("");
-    if (p.file) { const f = p.file, inner = '<img loading="lazy" src="img/' + f.f + '.jpg" alt="' + esc(f.alt) + '"><span class="fd">' + esc(f.when) + " &middot; " + esc(f.where) + "</span><b>" + esc(f.title) + "</b><span>" + esc(f.line) + "</span>";
-      h += "<h3>From the files</h3>" + (f.to ? '<a class="filecard" href="' + f.to + '">' + inner + "</a>" : '<figure class="filecard">' + inner + (f.c ? "<small>" + credit(f.c) + "</small>" : "") + "</figure>"); }
-    if (p.ex && !p.ex.by) h += extra();
-
+    h += Entry.story(p);
     if (window.Grades) h += Grades.facts(p.g, esc);
-    h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p) + (window.Trips ? '<p class="golink"><button type="button" data-a="trip">' + ICON.trip + "Add to a road trip</button></p>" : "");
-    h += '<h3>Read more</h3><ul class="links">' + (p.src.length ? p.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") : "<li>Source not known</li>") + "</ul>";
+    h += Entry.visit(p) + goTo(p) + (window.Trips ? '<p class="golink"><button type="button" data-a="trip">' + ICON.trip + "Add to a road trip</button></p>" : "") + Entry.src(p);
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";
     const c = el("div", null, h); w.appendChild(c);
     /* the map goes quiet while a recording plays */
@@ -242,9 +232,7 @@
   const anyPlace = (x) => byId[x] || A.find((a) => a.id === x) || H.find((h) => h.id === x);
   const TRIPLINK = '<p class="golink"><button type="button" data-a="trip">';
   function tripButton(c, id) {
-    const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => { const r = Trips.addStop(id); if (r === "full") { toast("A trip holds 24 stops at most"); return; } const box = tb.parentNode;
-      const shown = (word, alone) => { const d = Trips.draft(), n = d.s.length, own = !word || (n === 1 && !d.n && word === "Added to"); box.innerHTML = '<a href="plan.html">' + ICON.trip + "<span>" + (own ? "Added to a new trip" : word + " your trip: " + esc(Trips.title(d, d.s.map(anyPlace).filter(Boolean)))) + " (" + n + (n === 1 ? " stop" : " stops") + ")</span></a>" + (alone && !own ? '<button type="button" class="alone">Put it in a new trip instead</button>' : ""); const a = box.querySelector(".alone"); if (a) a.addEventListener("click", () => { Trips.addAlone(id, r === "added"); shown("", false); }); };
-      shown(r === "there" ? "Already on" : "Added to", true); });
+    const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => Trips.choose({ ids: [id], by: anyPlace }));
   }
   function openSimple(kind, x, eyebrow, text, link, keep) {
     st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search);

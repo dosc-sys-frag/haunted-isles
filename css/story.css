@@ -89,7 +89,7 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .door.hexham i.fx{left:0;right:0;top:35%;height:60%;background:radial-gradient(closest-side,rgba(240,120,40,.3),transparent);animation:flk 2.3s ease-in-out infinite alternate}
 @keyframes flk{0%{opacity:.55}30%{opacity:.95}55%{opacity:.65}100%{opacity:1}}
 .hub-end{position:relative;z-index:2;text-align:center;color:var(--ash);padding:0 20px 40px}
-@media(min-width:900px){.doors{grid-template-columns:repeat(3,1fr)}.door{min-height:78vh}}
+@media(min-width:900px){.doors{grid-template-columns:repeat(2,1fr)}.doors .door{min-height:0;aspect-ratio:1200/760}.doors .door i.fx{display:none}}
 .more .door{min-height:220px}
 .more .door b{font-size:1.7rem}
 @media(prefers-reduced-motion:reduce){.say{opacity:1;transform:none}}
@@ -162,3 +162,13 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .fin{position:absolute;left:0;right:0;top:calc((-190px - 25vh)/2);top:calc((-190px - 25svh)/2);transform:translateY(-50%);display:flex;align-items:center;gap:18px;pointer-events:none}
 .fin i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(233,226,208,.6))}.fin i:last-child{background:linear-gradient(270deg,transparent,rgba(233,226,208,.6))}
 .fin svg{width:30px;height:35px;fill:var(--bone);opacity:.88;filter:drop-shadow(0 0 10px rgba(169,216,210,.35))}
+
+/* on a computer: the first words of a story stand well up the screen on the left, and "Back" and the next button sit straight under the words instead of at the foot of the window (js/story.js places them) */
+@media(min-width:900px){
+  .st:not(.page) .cover{justify-content:center;padding-top:calc(var(--navh) + 20px);padding-bottom:16vh}
+  .st.tap .cover{justify-content:flex-start;padding-top:15vh}
+  .tap .fireside{top:var(--ft,auto);bottom:auto;padding:14px 20px;background:none;grid-template-columns:auto auto 1fr;gap:14px}
+  .tap .fireside .soft{min-height:42px;padding:0 18px;border:1px solid rgba(233,226,208,.3);border-radius:99px;background:rgba(5,8,10,.72);color:var(--bone);text-decoration:none;font:400 1.05rem/1 var(--display)}
+  .tap .fireside .soft[hidden]{display:none}.tap .fireside .soft[hidden]+.go,.tap .fireside .soft[hidden]~.go{grid-column:1}
+  .doors .door b{font-size:clamp(1.8rem,2.5vw,2.4rem);margin-bottom:5px}.doors .door .tg{font-size:1rem}.doors .door>span{padding:16px 22px 20px;max-width:30rem}.doors .door .ins{margin-top:6px;font-size:.9rem}.doors .door::after{background:linear-gradient(180deg,transparent 42%,rgba(3,6,8,.86) 86%)}
+}

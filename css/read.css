@@ -321,3 +321,14 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 
 /* where each file goes, along the foot of its card */
 .files .fgo{margin-top:auto;padding-top:14px;color:#7a2a1a;font:400 .92rem/1.2 var(--caps);letter-spacing:.05em;text-decoration:underline;text-underline-offset:3px}.files .fgo::after{content:" \2192"}
+
+/* ---------- rows of cards on a computer: the first card under its heading, soft ends, and arrows (js/ui.js) ---------- */
+.reel{scroll-padding-left:16px}
+@media(min-width:900px){
+  .reel-w{position:relative}.reel-w .reel{scrollbar-width:none;margin:0 -16px;--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--l),#000 calc(100% - var(--r)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--l),#000 calc(100% - var(--r)),transparent 100%)}
+  .reel-w .reel::-webkit-scrollbar{display:none}.reel-w .reel.fl{--l:130px}.reel-w .reel.fr{--r:130px}
+  .reel-b{position:absolute;top:50%;translate:0 -50%;z-index:3;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(233,226,208,.34);background:rgba(9,12,11,.88);color:var(--bone);cursor:pointer;padding:0}.reel-b.l{left:-14px}.reel-b.r{right:-14px}.reel-b:hover{border-color:var(--wisp);color:var(--wisp)}.reel-b[hidden]{display:none}
+  .reel-b svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}
+.notes[hidden],#dynew[hidden]{display:none!important}#dyform,#diary{scroll-margin-top:calc(var(--navh) + 12px)}#diary>h3{font-size:1.9rem;margin:0}
+.dy-top .notes{margin:6px 0 18px}
