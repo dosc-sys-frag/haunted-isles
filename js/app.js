@@ -204,9 +204,12 @@
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += (p.story + "\n\n" + p.rec).split("\n\n").map((t) => "<p>" + esc(t) + "</p>").join("");
 
+    /* a second picture: at the foot, or straight after the words when it is what they are about ("by" in the place's file) */
+    const extra = () => p.file && p.file.f === p.ex.f ? "" : '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt="' + (p.ex.by ? esc(p.ex.cap) : "") + '"><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
+    if (p.ex && p.ex.by) h += extra();
     if (p.file) { const f = p.file, inner = '<img loading="lazy" src="img/' + f.f + '.jpg" alt="' + esc(f.alt) + '"><span class="fd">' + esc(f.when) + " &middot; " + esc(f.where) + "</span><b>" + esc(f.title) + "</b><span>" + esc(f.line) + "</span>";
       h += "<h3>From the files</h3>" + (f.to ? '<a class="filecard" href="' + f.to + '">' + inner + "</a>" : '<figure class="filecard">' + inner + (f.c ? "<small>" + credit(f.c) + "</small>" : "") + "</figure>"); }
-    if (p.ex && !(p.file && p.file.f === p.ex.f)) h += '<figure class="ex"><img loading="lazy" src="img/' + p.ex.f + '.webp" width="' + p.ex.w + '" height="' + p.ex.h + '" alt=""><figcaption>' + esc(p.ex.cap) + ". " + credit(p.ex.c) + "</figcaption></figure>";
+    if (p.ex && !p.ex.by) h += extra();
 
     if (window.Grades) h += Grades.facts(p.g, esc);
     h += "<h3>Visiting</h3><p>" + esc(p.visit) + (/ticket|\btours?\b|opening|visitor centre|open days|set days/i.test(p.visit) && !/\bcheck\b/i.test(p.visit) ? " Check times before you travel." : "") + "</p>" + goTo(p) + (window.Trips ? '<p class="golink"><button type="button" data-a="trip">' + ICON.trip + "Add to a road trip</button></p>" : "");

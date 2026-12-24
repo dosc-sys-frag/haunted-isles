@@ -62,5 +62,16 @@
    "p": "From inside the ruined church"
   }
  },
- "ex": null
+ "ex": {
+  "f": "oxney_sky",
+  "w": 876,
+  "h": 900,
+  "by": 1,
+  "cap": "One of Chris Johnson's photographs, taken on 22 December 2023",
+  "c": {
+   "a": "Chris Johnson, on KentOnline",
+   "l": "",
+   "u": "https://www.kentonline.co.uk/deal/news/ghostly-grey-lady-pictured-over-abandoned-kent-village-299201/"
+  }
+ }
 }
