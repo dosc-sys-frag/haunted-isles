@@ -25,7 +25,7 @@
 
   const stops = () => D.s.map((x) => by[x]);
   const store = () => { D = Trips.setDraft(D); at(); };
-  const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg" alt="">' : '<i class="glyph ' + p.k + '"></i>');
+  const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
 
   function drawMine() {
     const on = D.s.length > 0, L = Trips.list().filter((t) => !on || t.k !== D.k), few = !all && L.length > (on ? 2 : 4); $("#mineh").textContent = on ? "Your other trips" : "Your trips";

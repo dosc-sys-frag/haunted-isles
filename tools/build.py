@@ -33,6 +33,11 @@ def build():
     # photographs of the ancient sites and the short hauntings, which have no file of their own: content/photos.json
     ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; wood = lambda k: dict(f='wood_' + k, w=960, h=720)   # a plain woodcut of the kind of place, until a real picture turns up (tools/woodcuts)
     more = lambda i, e, k: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i]] if i in e else [0, wood(k)]
+    # where each picture is cropped when it is shown square (tools/focus.py)
+    foc = J('content/focus.json'); at = lambda im: im.update(p='%d%% %d%%' % tuple(foc[im['f']])) if im['f'] in foc and foc[im['f']] != [50, 50] else None
+    for p in P:
+        if p.get('im'): at(p['im'])
+    for im in ph.values(): at(im)
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:3]]
     towns = J('data/towns.json')
