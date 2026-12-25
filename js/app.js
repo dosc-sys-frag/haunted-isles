@@ -236,7 +236,7 @@
     map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 700 });
   }
   function favButton(d, fav) {
-    const fb = d.querySelector('[data-a="fav"]'); if (fb) fb.addEventListener("click", () => { const on = Trips.setFav(fav, !Trips.isFav(fav)); fb.setAttribute("aria-pressed", on); toast(on ? "Kept in your favourites." : "Taken out of your favourites", on ? 5000 : 1800, on ? ' <a href="account.html">See them</a>' : ""); });
+    const fb = d.querySelector('[data-a="fav"]'); if (fb) fb.addEventListener("click", () => { const on = Trips.setFav(fav, !Trips.isFav(fav)); fb.setAttribute("aria-pressed", on); toast(on ? "Kept in" : "Taken out of your favourites", on ? 5000 : 1800, on ? ' <a href="account.html">Your Haunted Isles</a>' : ""); });
   }
   /* a place or an ancient site, by its id */
   const anyPlace = (x) => byId[x] || A.find((a) => a.id === x) || H.find((h) => h.id === x);

@@ -30,3 +30,4 @@ body.page[data-page=account],body.page[data-page=""]{background:#05070d}
 .fh-end.fh-in{gap:12px 20px}.fh-end.fh-in p{flex:1 1 16em;font-size:.95rem}
 /* one warm button on the page: the others are ways on, in blue */
 .ferry.home .fy-in section .btn{background:none;border-color:rgba(169,216,210,.5);color:var(--wisp)}
+.fy-in p.fh-top{margin:6px 0 0;font-size:.95rem;color:var(--ash)}
