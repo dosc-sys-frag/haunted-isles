@@ -211,5 +211,8 @@ def main():
     print(f'\n{len(P)} places, {ne} errors.')
     for k, v in sorted(kinds.items(), key=lambda x: -len(x[1])): print(f'  {len(v):3} {k}')
     print(f'  {len(W):3} mention a date and are not on the calendar')
+    if os.path.exists('content/ready.json') and os.path.basename(sys.argv[0]) == 'check.py':
+        import ready; D = ready.everything(); B = J(ready.BOOK); n = [k for k in D if ready.needs(D, B, k)]
+        print(f'  {len(n):3} new or changed and not finished: python3 tools/ready.py' + (' (' + ', '.join(n[:6]) + ')' if n else ''))
     return ne
 if __name__ == '__main__': sys.exit(1 if main() else 0)

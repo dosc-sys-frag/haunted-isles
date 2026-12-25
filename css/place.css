@@ -33,7 +33,9 @@ figure.filecard img{height:auto;max-height:260px}
 @media(min-width:900px){
   .pp{padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:56px;align-items:start}
   .pp-back,.pp .d-img{grid-column:1/-1}
-  .pp .d-img img{max-height:440px}
+  /* whole, however wide or tall it is, over a soft copy of itself */
+  .pp .d-img{isolation:isolate}.pp .d-img::before{content:"";position:absolute;inset:-20px;z-index:-1;background:inherit;background-size:cover;filter:blur(16px) brightness(.45)}
+  .pp .d-img img,.pp .d-img.small img{width:auto;max-width:100%;max-height:560px;margin:0 auto;object-fit:contain}
   .pp-main{max-width:40em}
   .pp-side>:first-child{margin-top:4px}
 }

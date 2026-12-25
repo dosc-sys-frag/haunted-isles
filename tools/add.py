@@ -98,6 +98,6 @@ def main():
             else: shutil.copy(f'{tmp}/{k}', k)
         for x in set(os.listdir('img')) - imgs: os.remove(f'img/{x}')
         print('\nNothing was changed.' if bad else '\nDry run. Nothing was changed.')
-    else: print('\nAdded.')
+    else: print('\nAdded. It is not finished yet. Next: python3 tools/ready.py ' + ' '.join({'haunt': 'haunt:'}.get(d.get('type'), '') + d['id'] for d in D if d.get('id')))
     shutil.rmtree(tmp); return bad
 if __name__ == '__main__': sys.exit(1 if main() else 0)
