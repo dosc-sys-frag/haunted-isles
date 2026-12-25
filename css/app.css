@@ -175,10 +175,10 @@ figure.filecard img{height:auto;max-height:260px}
 /* the featured ghost on the cover, and the snow (js/featured.js) */
 .cv-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cv-frame,.cv-go{z-index:1}.cv-frame{position:relative}.cv-snow.near{z-index:2}
-.cv-feat{display:inline-block;margin:1.9rem auto 0;padding:.7rem 1.35rem .8rem;border:1px solid rgba(233,162,74,.75);border-radius:999px;background:rgba(60,34,16,.5);color:#f3c9a0;text-decoration:none;box-shadow:0 0 26px rgba(190,210,245,.1);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.cv-feat{display:inline-block;margin:1.9rem auto 0;padding:.7rem 1.35rem .8rem;border:1px solid rgba(214,226,246,.34);border-radius:999px;background:rgba(13,16,20,.42);color:var(--bone);text-decoration:none;box-shadow:0 0 26px rgba(190,210,245,.1);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 .cv-feat small{display:block;font-family:var(--caps);letter-spacing:.14em;font-size:.86rem;line-height:1.3;color:#cbd8ee}
 .cv-feat b{display:block;font-family:var(--display);font-weight:400;font-style:italic;font-size:1.2rem;line-height:1.3}
-.cv-feat:hover,.cv-feat:focus-visible{border-color:rgba(233,162,74,1);background:rgba(70,40,18,.62)}
+.cv-feat:hover,.cv-feat:focus-visible{border-color:rgba(214,226,246,.7);background:rgba(28,34,44,.6)}
 @media (max-height:640px){.has-feat .cv-by{margin-top:1rem}.has-feat .cv-rule{margin:1rem auto}.cv-feat{margin-top:1.2rem}}
 @keyframes cvbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
 @media (prefers-reduced-motion:reduce){.cv-go{animation:none}}
@@ -207,3 +207,8 @@ figure.filecard img{height:auto;max-height:260px}
 .row.brief:has(.ph){display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}.row.brief .ph{width:64px;height:64px;border-radius:9px;overflow:hidden}.row.brief .ph img{width:100%;height:100%;object-fit:cover}
 
 .what{margin:18px 0 0;border-top:1px solid var(--moss);border-bottom:1px solid var(--moss)}.what summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;font:400 1.15rem/1.2 var(--display)}.what summary::-webkit-details-marker{display:none}.what summary::after{content:"";margin-left:auto;margin-right:4px;width:9px;height:9px;border:solid var(--ash);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}.what[open] summary::after{transform:rotate(-135deg)}.what>div{padding:0 0 12px}.what>div p:first-child{margin-top:0}
+
+/* the title screen says what the site holds, under the ways in (James, 25 December) */
+.cv-tease{margin:1rem auto 0;max-width:21em;font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.4;color:var(--ash);text-wrap:balance}
+.has-feat .cv-tease{margin-top:.35rem}
+.cv-more{font-size:.95rem}
