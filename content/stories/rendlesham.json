@@ -7,13 +7,13 @@
  "title": "The Rendlesham tape",
  "where": "Rendlesham Forest, Suffolk",
  "when": "December 1980",
- "tag": "A colonel went into a forest at night to put a stop to a silly story. At four in the morning he was still out there.",
+ "tag": "A colonel went into the forest to prove that there was nothing there. He had a pocket recorder running, and you can hear the moment he changes his mind.",
  "inside": [
   "The original tape",
   "Halt's memo",
   "Photographs of the gate, the forest and the lighthouse"
  ],
- "begin": "What did they see?",
+ "begin": "What's on the tape?",
  "layers": {
   "geiger": {},
   "hiss": {},
