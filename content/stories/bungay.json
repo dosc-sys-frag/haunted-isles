@@ -112,11 +112,34 @@
    "ask": "What did they see?"
   },
   {
+   "id": "dark",
+   "s": {
+    "storm": 0.8,
+    "candles": 0,
+    "mine": 1,
+    "folk": 1
+   },
+   "m": {
+    "rain": 0.2,
+    "whispers": 0.12,
+    "heart": 0.25
+   },
+   "bed": 0.7,
+   "b": [
+    {
+     "t": "flash",
+     "x": "Tap for lightning"
+    }
+   ],
+   "ask": "Go on"
+  },
+  {
    "id": "necks",
    "s": {
     "storm": 1,
     "dog": 0.6,
-    "candles": 0.3
+    "candles": 0.3,
+    "folk": 1
    },
    "m": {
     "heart": 0.5,

@@ -175,8 +175,16 @@
       Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n] && !ROAD[n] && !BATTLE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
       const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
     }
+    /* one clap of thunder for one flash. near, from 0 to 1, is how close it is: the nearer it is, the sooner it comes and the harder it breaks. No two are the same */
+    function clap(near) {
+      if (!on || !ac) return; const t = ac.currentTime + 0.05 + (1 - near) * 1.5, end = 3.2 + rand() * 1.6 + near, g = ac.createGain(), send = ac.createGain(); g.gain.value = 0.42 + 0.5 * near; send.gain.value = 1.1 - 0.5 * near; g.connect(bus.input); g.connect(send); send.connect(bus.send);
+      const roll = ac.createBufferSource(), f = ac.createBiquadFilter(), e = ac.createGain(); roll.buffer = SACore.noise(ac, "brown", 3); roll.loop = true; f.type = "lowpass"; f.Q.value = 0.4; f.frequency.setValueAtTime(420 + 900 * near, t); f.frequency.exponentialRampToValueAtTime(150, t + end); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(1.5, t + 0.05 + 0.25 * (1 - near));
+      let q = t + 0.35; while (q < t + end - 0.7) { const k = 1 - (q - t) / end; e.gain.linearRampToValueAtTime((0.25 + rand() * 0.95) * k * 1.4, q); q += 0.16 + rand() * 0.42; } e.gain.linearRampToValueAtTime(0.0001, t + end); roll.connect(f); f.connect(e); e.connect(g); roll.start(t, rand() * 2); roll.stop(t + end + 0.1);
+      const nz = SACore.noise(ac, "white", 2); let c = t; const cracks = near > 0.3 ? 2 + (rand() * 3 | 0) : 0; for (let i = 0; i < cracks; i++) { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain(), d = 0.09 + rand() * 0.2; s.buffer = nz; b.type = "bandpass"; b.frequency.value = 700 + rand() * 1700; b.Q.value = 0.5; v.gain.setValueAtTime(0.0001, c); v.gain.linearRampToValueAtTime((0.35 + rand() * 0.45) * near, c + 0.004); v.gain.exponentialRampToValueAtTime(0.001, c + d); s.connect(b); b.connect(v); v.connect(g); s.start(c, rand()); s.stop(c + d + 0.02); c += 0.03 + rand() * 0.12; }
+      setTimeout(() => { g.disconnect(); send.disconnect(); }, (end + 3) * 1000);
+    }
     return {
-      warm, get on() { return on; },
+      warm, clap, get on() { return on; },
       start() { ac = SACore.ctx(); if (!ac) return false; prep(); tapePrime(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
       cut() { on = false; clearInterval(tick); if (tapeEl) tapeEl.pause(); if (ac) ac.suspend(); },
       stop() { on = false; clearInterval(tick); if (tapeEl) setTimeout(() => { if (!on) tapeEl.pause(); }, 700); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
@@ -203,6 +211,9 @@
   /* ---------- the state of the scene ---------- */
   const KEYS = [...new Set(beats.flatMap((b) => Object.keys(b.s)))], st = {}; const val = (b, k) => (b && b.s[k]) || 0;
   let aim = {}, pop = 0, held = 0, holding = false;
+  /* a dark screen where each tap is a flash of lightning. at: when it struck. FLASHES: how near the dog is in each one, and how much of its eyes is left in the dark afterwards */
+  const FLASHES = [[0, 0], [0.17, 0], [0.5, 0.35], [0.86, 1], [1.95, 0]]; let bolt = null;
+  function lit(ms) { if (ms < 0) return 0; if (calm) return ms < 1100 ? 0.8 : 0; const s = ms / 1000, one = s < 0.1 ? 1 : Math.exp(-(s - 0.1) * 7), two = s < 0.27 ? 0 : s < 0.5 ? 0.92 : 0.92 * Math.exp(-(s - 0.5) * 4.5); return Math.max(one, two); }
   function place() {
     if (tap) { const b = beats[Math.max(0, cur)]; KEYS.forEach((k) => (aim[k] = val(b, k))); Snd.want(begun ? b.m : {}, b.bed); return; }
     /* where the middle of the screen is among the parts of the story */
@@ -222,7 +233,8 @@
     raf = 0; if (document.hidden) return; if (!calm) raf = requestAnimationFrame(frame); if (n - last < 31 && !dirty) return; const dt = Math.min(0.1, (n - last) / 1000); last = n; dirty = false;
     held += ((holding ? 1 : 0) - held) * Math.min(1, dt * 3); pop = Math.max(0, pop - dt * 0.7);
     KEYS.forEach((k) => { st[k] += ((aim[k] == null ? st[k] : aim[k]) - st[k]) * (calm ? 1 : Math.min(1, dt * (tap ? 1.3 : 5))); });
-    const s = Object.assign({}, st, { pop }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
+    const s = Object.assign({}, st, { pop }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (bolt) { const f = FLASHES[bolt.n - 1], l = f ? lit(n - bolt.at) : 0; s.flash = l; s.dog = f ? f[0] : 0; s.eyes = f ? Math.max(f[0] ? l : 0, n - bolt.at > 900 ? f[1] * clamp((n - bolt.at - 900) / 500, 0, 1) : 0) : 0; }
+    if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
     scene.draw(s, (n - t0) / 1000);
   }
   function kick() { if (!gone && !raf) raf = requestAnimationFrame(frame); }
@@ -240,6 +252,7 @@
   }
   let turning = false;
   function show(i) {
+    if (bolt) { clearTimeout(bolt.t); bolt = null; Snd.duck(1); } const fb = els[i].querySelector(".flash"); if (fb) { bolt = { n: 0, at: -1e9, b: fb }; fb.textContent = "Tap for lightning"; fb.classList.remove("used"); }
     cur = i; els.forEach((e, k) => { e.hidden = k !== i; e.classList.remove("in"); }); if (calm) els[i].classList.add("in"); else requestAnimationFrame(() => requestAnimationFrame(() => els[i].classList.add("in"))); place(); const b = beats[i]; if (i) { pop = 1; Snd.pop(); } (b.poke || []).forEach((x) => setTimeout(() => cur === i && Snd.poke(x), 2600));
     const end = i === beats.length - 1; $("#bnext").hidden = end; $("#bnext").textContent = b.ask || "Next"; $("#bafter").hidden = !end; $("#bprev").hidden = i === 0; $("#after").hidden = !end; $("#count").textContent = i + 1 + "/" + beats.length; scrollTo(0, 0); if (calm) { dirty = true; kick(); }
     const h = els[i].querySelector(".say"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
@@ -251,6 +264,10 @@
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((L) => L.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { rootMargin: "-12% 0px -18% 0px" }); els.forEach((e) => io.observe(e)); } else els.forEach((e) => e.classList.add("in"));
 
   /* ---------- things to press ---------- */
+  /* the lightning: anywhere on the dark screen, or its button. Never more than one flash in a second and a bit. The last one goes on to the words by itself */
+  document.addEventListener("click", (e) => { if (!bolt || turning || gone) return; const x = e.target.closest && e.target.closest("a,button"); if (x && x !== bolt.b) return; const now = performance.now(); if (now - bolt.at < 1250 || bolt.n >= FLASHES.length) return;
+    bolt.n++; bolt.at = now; const last = bolt.n === FLASHES.length, me = bolt; Snd.clap(bolt.n / FLASHES.length); bolt.b.textContent = last ? "" : "Tap again"; bolt.b.classList.add("used"); if (calm) { dirty = true; kick(); setTimeout(() => { dirty = true; kick(); }, 1150); setTimeout(() => { dirty = true; kick(); }, 1500); }
+    if (last) { setTimeout(() => Snd.duck(0.1), 1500); bolt.t = setTimeout(() => { if (bolt === me) go(cur + 1); }, 3000); } });
   $$(".hold").forEach((b) => { const on = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!Snd.on) { begun = true; setLoud(true); } holding = true; b.classList.add("down"); Snd.hold(1); Snd.room("under"); if (calm) { held = 1; dirty = true; kick(); } }, up = () => { if (!holding) return; holding = false; if (calm) { held = 0; dirty = true; kick(); } b.classList.remove("down"); Snd.hold(0); Snd.room((beats[cur] || {}).room); };
     b.addEventListener("pointerdown", (e) => { try { b.setPointerCapture(e.pointerId); } catch (x) {} on(e); }); b.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false }); ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"].forEach((n) => b.addEventListener(n, up)); b.addEventListener("keydown", on); b.addEventListener("contextmenu", (e) => e.preventDefault()); });
   $$("audio").forEach((a) => { a.addEventListener("play", () => { Snd.tapeDone(); Snd.duck(0.12); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => Snd.duck(1))); const src = a.querySelectorAll("source"); if (src.length) src[src.length - 1].addEventListener("error", () => { a.hidden = true; a.parentNode.querySelector(".gone").hidden = false; }); });
