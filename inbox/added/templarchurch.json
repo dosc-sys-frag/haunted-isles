@@ -1,0 +1,70 @@
+{
+ "type": "place",
+ "id": "templarchurch",
+ "n": "The Knights Templar Church",
+ "pl": "Western Heights, Dover, Kent",
+ "nat": "England",
+ "k": "strange",
+ "era": "1100s",
+ "lat": 51.11905,
+ "lon": 1.3035,
+ "tag": "King John is said to have given up his crown to the Pope in this little round chapel",
+ "text": [
+  "When the army was fortifying the Western Heights in the early 1800s, the men digging on the southern edge of the hill came down on the buried foundations of a chapel. It was very small, and it was round. The nave was a circle about eleven yards across, with a short square-ended chancel on one side of it.",
+  "That's the shape of the Church of the Holy Sepulchre in Jerusalem, and the Knights Templar built their own churches to match, as they did at the Temple Church in London. The order did have a house at Dover, the port that pilgrims sailed from, and gave it up before 1185. So the ruin has been called the Templar church ever since.",
+  "The name brought a story with it. In May 1213 King John gave up his crown to Pandulph, the Pope's legate, and the chronicler Matthew Paris put it at the Templars' church at Dover. For a long time people pointed to the round chapel on the hill.",
+  "It's more likely to have been at Temple Ewell, a few miles inland, where the Templars had gone by then. Edward Hasted, the historian of Kent, said that it was certainly there or at Swingfield, that the Templars had no house at Dover, and that the reader could take his choice. The chapel may only ever have been a shrine at the side of the old road to Folkestone.",
+  "What's left is a ring of flint a couple of feet high, with a gap on the west side where the door was."
+ ],
+ "visit": "English Heritage looks after it, and it's free to see at any reasonable time in daylight. It's beside Citadel Road on the Western Heights. The ground is uneven and there's a sheer drop close by.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "English Heritage: history of the Knights Templar Church",
+   "https://www.english-heritage.org.uk/visit/places/knights-templar-church-dover/history/"
+  ],
+  [
+   "Kent Historic Environment Record: Church of the Knights Templar",
+   "https://heritage.kent.gov.uk/Monument/MKE6968"
+  ],
+  [
+   "Edward Hasted, History of Kent: Ewell",
+   "https://www.british-history.ac.uk/survey-kent/vol9/pp426-436"
+  ]
+ ],
+ "checked": "2026-12-25",
+ "looked": "Written from English Heritage's history page, the Kent Historic Environment Record entry TR 34 SW 31 and Hasted's account of Ewell (History of Kent, volume 9). Matthew Paris was not opened: that he put the submission at the Templar church at Dover is as given by Wikipedia and repeated on Geograph. The year the foundations were found is 1806 in one source and 1854 in the county record, and English Heritage says the early 19th century, so no year is given. No ghost, tunnel or treasure story found.",
+ "credit": {
+  "a": "N Chadwick",
+  "l": "CC BY-SA 2.0",
+  "u": "https://www.geograph.org.uk/photo/6720561"
+ },
+ "claims": [
+  {
+   "says": "12th century; circular nave 10 metres across and rectangular chancel; mirrors the Church of the Holy Sepulchre; Temple Church in London; Templars believed to have left the town before 1185; links tenuous; perhaps a wayside shrine on the Dover to Folkestone road; buried foundations discovered in the early 19th century during the construction of the defences; Dover the chief departure point for pilgrimages",
+   "src": "https://www.english-heritage.org.uk/visit/places/knights-templar-church-dover/history/"
+  },
+  {
+   "says": "Nave 10.6 m in diameter; southern edge of the Heights; rubble core averages 0.7 m in height, a gap at the west end denotes a doorway; may have moved before 1185 to Temple Ewell",
+   "src": "https://heritage.kent.gov.uk/Monument/MKE6968"
+  },
+  {
+   "says": "King John resigned his crown to Pandulph, the pope's legate, 1213; others conjectured Dover, but the templars had no house there; at Swingfield or Ewell it certainly was; left to the reader's option",
+   "src": "https://www.british-history.ac.uk/survey-kent/vol9/pp426-436"
+  },
+  {
+   "says": "According to Matthew Paris the Templar church at Dover was the site of King John's submission to Pandulph in May 1213; almost certainly relates to Temple Ewell",
+   "src": "https://en.wikipedia.org/wiki/Knights_Templar_Church,_Dover"
+  },
+  {
+   "says": "Free entry; open any reasonable time during daylight hours; uneven surfaces; sheer drop",
+   "src": "https://www.english-heritage.org.uk/visit/places/knights-templar-church-dover/"
+  }
+ ],
+ "calendar": []
+}
