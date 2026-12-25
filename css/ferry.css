@@ -31,3 +31,8 @@ body.page[data-page=account],body.page[data-page=""]{background:#05070d}
 /* one warm button on the page: the others are ways on, in blue */
 .ferry.home .fy-in section .btn{background:none;border-color:rgba(169,216,210,.5);color:var(--wisp)}
 .fy-in p.fh-top{margin:6px 0 0;font-size:.95rem;color:var(--ash)}
+.fh-favs li{position:relative}
+.fh-x{position:absolute;top:0;right:0;z-index:1;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;text-shadow:0 0 6px #000,0 0 2px #000;opacity:.85}
+.fh-x:hover,.fh-x:focus-visible{opacity:1}
+.fy-in p.fh-undo{margin:0 0 10px;font-size:.92rem;color:var(--ash)}.fh-undo button{min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.fy-in p.fh-top::first-letter{text-transform:uppercase}

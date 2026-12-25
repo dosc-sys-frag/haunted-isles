@@ -35,6 +35,9 @@
   const btn = nav.querySelector(".sn-more");
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); };
   btn.addEventListener("click", () => set(menu.hidden));
+  /* a small light on More once anything has been kept, so that people who missed the message can find it (James, 25 December) */
+  const kept = () => { let on = false; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"); on = Object.keys(f).some((k) => f[k] && f[k][1]); } catch (e) {} if (on) btn.dataset.yours = "1"; else delete btn.dataset.yours; };
+  kept(); ["hi-kept", "hi-synced", "storage", "pageshow"].forEach((e) => addEventListener(e, kept));
   shade.addEventListener("click", () => set(false));
   menu.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { e.preventDefault(); location.href = a.href; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
