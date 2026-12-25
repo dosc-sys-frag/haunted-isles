@@ -22,6 +22,7 @@ The live site is https://thehauntedisles.co.uk. Where the project stands, and wh
 | Temper, nerve, last seen, seen by | Shown from its `grade` | Built |
 | Places page | One more card | Built |
 | Calendar | Added if the draft has `calendar` entries | Built |
+| Leys, sun lines, old roads and corpse roads | Every place, short haunting and old stone is measured against every line. A line lists what stands on it, and the place says which lines it is on. `add.py` says which | Built, `tools/lines.py` |
 | Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
 | Themed rows on the Places page | | By hand, `js/rows.js`, which the road trip planner uses too |
 | Picture and credit | `--photo`, with `credit` in the draft if it is known | Built |
@@ -29,6 +30,17 @@ The live site is https://thehauntedisles.co.uk. Where the project stands, and wh
 | Crop circle totals on Patterns and About | Counted from `data/crops.json` | Built |
 
 These do not change when a place is added, because they rest on fixed outside records: haunted castles and accused witches, repeat reports, lights near stone circles, the French files, the police calls. If one of those records is updated, run the comparison again before changing the words.
+
+## Leys and old roads
+
+`content/site.json` holds each line as it is drawn (`leys`). `content/lines.json` holds everything else about a line, by its id, and every part is optional:
+
+- `story`: its own paragraphs, shown under the note. Who found or built it, what is told about it, what has been met on it. Written from its sources like everything else. A line with nothing worth saying has none, and shows only its note.
+- `more`: further sources, as `["name", "link"]`, listed after the first one.
+- `im`: a picture, the same shape as a place's (`f`, `w`, `h`, `c` with `a`, `l`, `u`). A photograph of the road or of something on the line, or an old print. A line with no picture shows none.
+- `off`: ids of places the sums put on the line that are not truly on it.
+
+What stands on a line is never written by hand. `tools/lines.py` works it out each time the site is built: within 250 m of a ley, sun line or built line; within 500 m of a Roman road's surveyed course (`content/courses.json`, made by `tools/course.py` from the Itiner-e atlas of Roman roads, CC BY 4.0); within 800 m of a trackway or a road of Tara as drawn; within 200 m of a corpse road. So a new place, short haunting or old stone joins its line by itself, and `add.py` says so.
 
 ## Files
 

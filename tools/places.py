@@ -44,6 +44,8 @@ def page(p):
     h = head.head(url, f'{p["n"]}, {p["pl"]}', p['tag'], pic, p['n'], 'article').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
     S = {k: v.replace('<h3>', '<h2>').replace('</h3>', '</h2>') for k, v in SAY[p['id']].items()}
     near = ''.join(f'<a href="places/{BY[i]["u"]}/"><span>{e(BY[i]["n"])}</span><small>{miles(k)}</small></a>' for i, k in p['near'])
+    LK = dict(ley='Ley', long='Long line', built='Built alignment', sky='Sun line', path='Corpse road', road='Old road')
+    on = '<h2>This place is on</h2><div class="near">' + ''.join(f'<a href="index.html#l-{i}"><span>{e(n)}</span><small>{LK[k]}</small></a>' for i, n, k in p['on']) + '</div>' if p.get('on') else ''
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -73,7 +75,7 @@ def page(p):
 <aside class="pp-side">
 {S['facts']}
 {S['visit']}
-<h2>Nearby</h2><div class="near">{near}</div>
+{on}<h2>Nearby</h2><div class="near">{near}</div>
 {S['src']}
 </aside>
 </article>

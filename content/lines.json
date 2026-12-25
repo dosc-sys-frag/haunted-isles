@@ -1,0 +1,50 @@
+{
+ "r-stane": {
+  "off": [
+   "drury"
+  ]
+ },
+ "r-devil": {
+  "off": [
+   "drury",
+   "grenadier"
+  ]
+ },
+ "r-chualann": {
+  "off": [
+   "shelbourne",
+   "stkevins",
+   "hellfire"
+  ]
+ },
+ "r-oldfolk": {
+  "off": [
+   "dover"
+  ]
+ },
+ "r-stonestreet": {
+  "off": [
+   "eastbridge"
+  ]
+ },
+ "r-reculver": {
+  "off": [
+   "eastbridge"
+  ]
+ },
+ "r-deal": {
+  "off": [
+   "eastbridge"
+  ]
+ },
+ "r-richborough": {
+  "off": [
+   "eastbridge"
+  ]
+ },
+ "exp-bodmin": {
+  "off": [
+   "bodminbeast"
+  ]
+ }
+}
