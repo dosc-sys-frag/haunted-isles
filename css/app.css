@@ -14,7 +14,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 4px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--moss);background:rgba(13,16,15,.92);color:var(--bone);cursor:pointer;white-space:nowrap;font-size:.92rem;display:inline-flex;align-items:center;gap:7px}
-.chip[aria-pressed="true"]{background:var(--wisp);color:#0b0e0d;border-color:var(--wisp)}
+.chip[aria-pressed="true"]{background:rgba(169,216,210,.16);color:#eaf6f3;border-color:var(--wisp)}
 .fabs{position:fixed;right:12px;top:128px;z-index:5;display:grid;gap:8px}
 .fab{width:46px;height:46px;border-radius:12px;border:1px solid var(--moss);background:rgba(13,16,15,.92);cursor:pointer;display:grid;place-items:center}
 .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -175,10 +175,10 @@ figure.filecard img{height:auto;max-height:260px}
 /* the featured ghost on the cover, and the snow (js/featured.js) */
 .cv-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cv-frame,.cv-go{z-index:1}.cv-frame{position:relative}.cv-snow.near{z-index:2}
-.cv-feat{display:inline-block;margin:1.9rem auto 0;padding:.7rem 1.35rem .8rem;border:1px solid rgba(214,226,246,.34);border-radius:999px;background:rgba(13,16,20,.42);color:var(--bone);text-decoration:none;box-shadow:0 0 26px rgba(190,210,245,.1);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.cv-feat{display:inline-block;margin:1.9rem auto 0;padding:.7rem 1.35rem .8rem;border:1px solid rgba(233,162,74,.75);border-radius:999px;background:rgba(60,34,16,.5);color:#f3c9a0;text-decoration:none;box-shadow:0 0 26px rgba(190,210,245,.1);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 .cv-feat small{display:block;font-family:var(--caps);letter-spacing:.14em;font-size:.86rem;line-height:1.3;color:#cbd8ee}
 .cv-feat b{display:block;font-family:var(--display);font-weight:400;font-style:italic;font-size:1.2rem;line-height:1.3}
-.cv-feat:hover,.cv-feat:focus-visible{border-color:rgba(214,226,246,.7);background:rgba(28,34,44,.6)}
+.cv-feat:hover,.cv-feat:focus-visible{border-color:rgba(233,162,74,1);background:rgba(70,40,18,.62)}
 @media (max-height:640px){.has-feat .cv-by{margin-top:1rem}.has-feat .cv-rule{margin:1rem auto}.cv-feat{margin-top:1.2rem}}
 @keyframes cvbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
 @media (prefers-reduced-motion:reduce){.cv-go{animation:none}}

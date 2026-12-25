@@ -60,7 +60,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .pl-hint{margin:0 0 4px;color:var(--ash);font-size:.88rem;line-height:1.4}.pl-form input::placeholder{color:#7d7a6d}
 /* buttons on these two pages: one that leads, the rest quiet */
 .trip .btn,.pl-bar .btn{min-height:40px;padding:0 16px;font-size:.86rem;letter-spacing:.07em}
-.btn.go{background:var(--rose);border-color:var(--rose);color:#1a1208}.btn:disabled{opacity:.35;cursor:default}
+.btn.go{background:rgba(212,143,102,.16);border-color:rgba(233,162,74,.75);color:#f3c9a0}.btn:disabled{opacity:.35;cursor:default}
 @media(min-width:760px){.pl-bar{bottom:14px;max-width:520px}.pl-add{grid-template-columns:1fr 1fr}.pl-themes{grid-template-columns:repeat(4,1fr)}}
 
 .pl-stops .grip{align-self:stretch;margin:-8px -4px -8px -8px;width:34px;display:grid;place-items:center;color:var(--ash);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
