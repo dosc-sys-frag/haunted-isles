@@ -39,3 +39,6 @@ figure.filecard img{height:auto;max-height:260px}
   .pp-main{max-width:40em}
   .pp-side>:first-child{margin-top:4px}
 }
+
+/* the one warm thing on a place page */
+.pp-go .btn{border-color:rgba(233,162,74,.75);background:rgba(212,143,102,.16);color:#f3c9a0}

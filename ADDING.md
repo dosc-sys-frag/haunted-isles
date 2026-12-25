@@ -120,6 +120,18 @@ What happened on 25 December, for the pattern: Wikimedia refused everything for 
 
 What stands on a line is never written by hand. `tools/lines.py` works it out each time the site is built: within 250 m of a ley, sun line or built line; within 500 m of a Roman road's surveyed course (`content/courses.json`, made by `tools/course.py` from the Itiner-e atlas of Roman roads, CC BY 4.0); within 800 m of a trackway or a road of Tara as drawn; within 200 m of a corpse road. So a new place, short haunting or old stone joins its line by itself, and `add.py` says so.
 
+## Colour and order on a screen
+
+Agreed with James on 25 December 2026, after mock-ups. A screen is for reading the story first, going further second, and going there third.
+
+- **White is for reading.** Nothing that can be tapped is white.
+- **One warm thing on a screen** (class `warm`, amber outline on a dark amber tint, never filled solid: James found the solid one too loud). It is the way onward: the Fireside tale card if the place has one, otherwise "Add to a road trip"; "Show the whole line" on a ley or road; "Make this a road trip" on a trail; "See it on the map" on a place's own page.
+- **Blue is for everything else that can be tapped** and keeps you on the site or gets you there: Directions, Share, a place on a line.
+- **Grey with a small arrow leaves the site:** sources, "Read more about it".
+- **The line under the title is white,** because it is not a link.
+- **Order:** the words, then what it leads to (the lines it is on, what is nearby), then the sources. On a short haunting or old stone, the lines and nearby places come straight after the words. On a line, "What is a ley line?" is a closed fold-out below its places.
+- A place opened from a ley or road has "← The line" (or road, or path) at the top and goes back to it.
+
 ## Files
 
 A file card is the paper card first used on the About page: a picture or a recording, a red line with its date and place, its name, and one line saying what it is. James likes it as "a secret file" and wants it used sparingly (23 December 2026): "it can't just be splattered everywhere as a new style".
