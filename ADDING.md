@@ -233,6 +233,8 @@ The checker still points at short closers, clipped drafts and stock phrases. Tre
 | 5 | Think again. All of that, or real danger on the ground |
 | 0 | Private. A home, or shut |
 
+**Nothing is graded where there is no ghost and nothing is said to haunt the place** (James, 25 December 2026: "if the thing doesn't have a ghost and it's not haunted, then it shouldn't have that"). An old stone, a well or a ruin that only has its history gets `"last": "Never"`, an empty `by` and both numbers at 0, so no face, no candles and no "seen by" are shown and it stays off the gradings list. `check.py` stops anything else. A legend counts as a story (a giant buried sitting up, a king turned to stone), and those are graded as before with "Only in the story".
+
 Nothing is graded where something cruel really happened to real people: witch trials, murders, executions that are the story itself. Leave `last` and `by` empty and both numbers at 0. No face, no candles and no "seen by" are shown, and the place stays off the gradings list.
 
 ## A draft

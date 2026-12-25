@@ -90,13 +90,14 @@ def place(c, P, new=False):
         for y in sorted(set(re.findall(r'\b1[0-9]\d\d\b|\b20\d\d\b', t + ' ' + str(c['grade'].get('last', ''))))):
             if y not in said: W.append(f'{y} is in the story but no claim covers it')
     # gradings
-    if c['grade'].get('last') and not c['grade'].get('temper'): W.append('graded, but with no temper')
+    if c['grade'].get('last') not in ('', None, 'Never') and not c['grade'].get('temper'): W.append('graded, but with no temper')
     g = c['grade']
     if set(g) != {'last', 'by', 'temper', 'nerve'}: E.append('grade needs last, by, temper and nerve')
     else:
         if g['temper'] not in range(6): E.append('temper is 0 to 5')
         if g['nerve'] not in range(6): E.append('nerve is 0 to 5')
         if (g['temper'] or g['nerve']) and not (g['last'] and g['by']): E.append('graded, but last seen or seen by is empty')
+        if g['last'] == 'Never' and (g['temper'] or g['nerve'] or g['by']): E.append('last seen is "Never", so there is no ghost story: no temper, no nerve and no seen by (James, 25 December 2026)')
         for y in re.findall(r'\b\d{4}\b', g['last']):
             if y not in t and not any(y in x['says'] for x in c['claims']): (E if new else W).append(f'last seen says {y}, which is not in the story or a claim')
         if g['last'].startswith('Still') and new and not any(re.search(r'still|recent|20[12]\d', x['says']) for x in c['claims']): E.append('"Still seen" needs a claim that says so')
