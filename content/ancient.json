@@ -1406,5 +1406,138 @@
   "src": "https://en.wikipedia.org/wiki/Durrington_Walls",
   "cty": "Wiltshire",
   "nat": "England"
+ },
+ {
+  "id": "ninemaidensboskednan",
+  "n": "The Nine Maidens of Boskednan",
+  "lon": -5.5937,
+  "lat": 50.1606,
+  "g": "circle",
+  "text": "A ring of stones on the moor north-west of Penzance, which has always been called the Nine Maidens or the Nine Stones, though there may once have been as many as twenty-two. William Copeland Borlase dug beside the ring in the nineteenth century and found a stone box with a burial urn in it.",
+  "src": "https://en.wikipedia.org/wiki/Boskednan_stone_circle",
+  "cty": "Cornwall",
+  "nat": "England"
+ },
+ {
+  "id": "tregesealdancingstones",
+  "n": "The Dancing Stones, Tregeseal",
+  "lon": -5.6585,
+  "lat": 50.1337,
+  "g": "circle",
+  "text": "Nineteen granite stones in a ring on the hillside below Carn Kenidjack, a mile from St Just. They are called the Dancing Stones. Two more rings once stood beside this one in a row running east to west, and it is the only one of the three that is left.",
+  "src": "https://en.wikipedia.org/wiki/Tregeseal_East_stone_circle",
+  "cty": "Cornwall",
+  "nat": "England"
+ },
+ {
+  "id": "longstonesbeckhampton",
+  "n": "Adam and Eve, the Longstones",
+  "lon": -1.8734,
+  "lat": 51.4228,
+  "g": "stone",
+  "text": "Two great stones in a field at Beckhampton, near Avebury, called Adam and Eve. Adam is the last of a group that stood close together, and Eve is probably what is left of an avenue of stones that ran here from Avebury. Adam fell over in 1911, and was stood up again the next year.",
+  "src": "https://en.wikipedia.org/wiki/The_Longstones",
+  "cty": "Wiltshire",
+  "nat": "England",
+  "pl": "Beckhampton, near Avebury, Wiltshire"
+ },
+ {
+  "id": "mardenhenge",
+  "n": "Marden Henge",
+  "lon": -1.8711,
+  "lat": 51.3229,
+  "g": "circle",
+  "text": "The biggest henge found in Britain so far, in the Vale of Pewsey between Avebury and Stonehenge. There used to be a huge mound inside it called Hatfield Barrow. William Cunnington dug into the mound early in the nineteenth century, and afterwards it collapsed. Antlers and a human skeleton have been found here.",
+  "src": "https://en.wikipedia.org/wiki/Marden_Henge",
+  "cty": "Wiltshire",
+  "nat": "England"
+ },
+ {
+  "id": "falknerscircle",
+  "n": "Falkner's Circle",
+  "lon": -1.8435,
+  "lat": 51.4227,
+  "g": "circle",
+  "text": "A ring of twelve big sarsen stones once stood here, near Avebury, and one of them is still standing. In the Iron Age somebody made a hearth on the spot. In later centuries the other stones were pulled down and broken up by burning.",
+  "src": "https://en.wikipedia.org/wiki/Falkner%27s_Circle",
+  "cty": "Wiltshire",
+  "nat": "England"
+ },
+ {
+  "id": "cirencesteramphitheatre",
+  "n": "Cirencester Amphitheatre",
+  "lon": -1.9726,
+  "lat": 51.712,
+  "g": "mound",
+  "text": "The grass banks of a Roman amphitheatre at Cirencester, still twenty-five feet high round the arena. During the First World War some boys dug a tunnel into one of the mounds, and said afterwards that they had come to a well-built wall inside it.",
+  "src": "https://en.wikipedia.org/wiki/Cirencester_Amphitheatre",
+  "cty": "Gloucestershire",
+  "nat": "England"
+ },
+ {
+  "id": "coetanarthurstdavids",
+  "n": "Coetan Arthur, St Davids Head",
+  "lon": -5.3081,
+  "lat": 51.9045,
+  "g": "tomb",
+  "text": "Arthur's Quoit: a burial chamber about five thousand years old on the hillside at St Davids Head. The chamber has fallen in, and its huge capstone now rests on the ground at one end with a single upright stone holding up the other.",
+  "src": "https://en.wikipedia.org/wiki/Coetan_Arthur",
+  "cty": "Pembrokeshire",
+  "nat": "Wales"
+ },
+ {
+  "id": "carfurystone",
+  "n": "Carfury Standing Stone",
+  "lon": -5.5849,
+  "lat": 50.1506,
+  "g": "stone",
+  "text": "A stone about ten feet tall in the hills above Penzance, also called Cuckoo Rock. It was dug round over the New Year of 1958, and the diggers found that it had been stood in an oval pit and wedged upright with small stones.",
+  "src": "https://en.wikipedia.org/wiki/Carfury_Standing_Stone",
+  "cty": "Cornwall",
+  "nat": "England"
+ },
+ {
+  "id": "boswensmenhir",
+  "n": "Boswens Menhir",
+  "lon": -5.6399,
+  "lat": 50.139,
+  "g": "stone",
+  "text": "A tall stone standing by itself on Boswens Common, three kilometres from St Just, which can be seen from the road. It is also called the Long Stone. The stone circle at Tregeseal is a mile to the west.",
+  "src": "https://en.wikipedia.org/wiki/Boswens_Menhir",
+  "cty": "Cornwall",
+  "nat": "England"
+ },
+ {
+  "id": "westlanyonquoit",
+  "n": "West Lanyon Quoit",
+  "lon": -5.6084,
+  "lat": 50.148,
+  "g": "tomb",
+  "text": "What is left of a stone tomb near Madron, which once had a big mound of earth over it. It was dug out late in the eighteenth century, and most of it has been destroyed since. The better known Lanyon Quoit is close by.",
+  "src": "https://en.wikipedia.org/wiki/West_Lanyon_Quoit",
+  "cty": "Cornwall",
+  "nat": "England"
+ },
+ {
+  "id": "ladywellglasgow",
+  "n": "The Lady Well, Glasgow",
+  "lon": -6.2139,
+  "lat": 53.6155,
+  "g": "well",
+  "text": "A holy well below the Necropolis in Glasgow, also called Our Lady's Well, which is on the earliest maps of the city. It was the last public well in Glasgow. People say that it was dug for the poor, who were kept away from a Priest's Well near by, and that it was closed for fear of plague.",
+  "src": "",
+  "cty": "Glasgow",
+  "nat": "Scotland"
+ },
+ {
+  "id": "callevasilchester",
+  "n": "Calleva, the Roman town at Silchester",
+  "lon": -1.0829,
+  "lat": 51.3573,
+  "g": "fort",
+  "text": "The capital of the Atrebates before the Romans came, and afterwards a walled Roman town where the roads of the south met. The village of Silchester is a mile to the west, and its parish church stands just inside the old town walls.",
+  "src": "https://en.wikipedia.org/wiki/Calleva_Atrebatum",
+  "cty": "Hampshire",
+  "nat": "England"
  }
 ]
