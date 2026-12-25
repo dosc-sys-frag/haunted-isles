@@ -2,6 +2,15 @@
  "r-stane": {
   "off": [
    "drury"
+  ],
+  "story": [
+   "On Bignor Hill, where the road climbs over the South Downs, people say that a dragon once had its lair. The marks left by its coiled body can still be seen in the turf on the hillside, though some say that they are only sheep tracks."
+  ],
+  "more": [
+   [
+    "A Map of Folklore in Sussex and the South Downs, from Jacqueline Simpson's research",
+    "https://www.chi.ac.uk/app/uploads/2022/07/Folklore-Map-Interactive-compressed.pdf"
+   ]
   ]
  },
  "r-devil": {
@@ -245,6 +254,69 @@
  "thornborough": {
   "story": [
    "One of the lines that the henges are laid out on carries on by way of another henge, at Nunwick, and comes to the Devil's Arrows at Boroughbridge, eleven miles off."
+  ]
+ },
+ "path-lych": {
+  "story": [
+   "The people who had to use it lived on the old farms in the middle of the moor. All of Dartmoor lay in the parish of Lydford, and from the 1200s the dead had to be buried at their own parish church. In good weather the way to Lydford was about twelve miles, and in storms it came nearer to seventeen. Lych is an old English word for a body."
+  ],
+  "more": [
+   [
+    "Legendary Dartmoor, the Lych Way",
+    "https://www.legendarydartmoor.co.uk/?p=909"
+   ],
+   [
+    "Forestry England, the Lych Way at Bellever",
+    "https://www.forestryengland.uk/bellever-forest/the-lich-way-bellever-forest"
+   ]
+  ]
+ },
+ "path-rydal": {
+  "story": [
+   "There was no burial ground at Rydal or at Ambleside, so the dead were carried along this path to St Oswald's church at Grasmere. The coffin stone is a slab beside the path above Rydal Water, where the bearers put the coffin down and rested. In another telling the coffins went the other way, to be buried at Ambleside."
+  ],
+  "more": [
+   [
+    "Visit Lake District, Ambleside to Grasmere, the Coffin Route",
+    "https://www.visitlakedistrict.com/things-to-do/ambleside-to-grasmere-the-coffin-route-p1221211"
+   ],
+   [
+    "Discovering Britain, Rydal Water",
+    "https://www.discoveringbritain.org/activities/north-west-england/trails/rydal-water.html"
+   ]
+  ]
+ },
+ "r-harrow": {
+  "story": [
+   "Nobody is sure what the name means. It may be the army road, or the hoary road, which is to say the ancient one, or the road to the heathen shrine, and some people take the shrine to be Stonehenge. Weyhill, where eight old tracks and roads meet, had one of the great fairs of medieval England, and it was already well known in 1225."
+  ],
+  "more": [
+   [
+    "Hampshire History, Weyhill Fair",
+    "https://www.hampshire-history.com/?p=7469"
+   ]
+  ]
+ },
+ "r-akeman": {
+  "story": [
+   "The Saxons called Bath Acemannesceastre, a name that they had made out of the Roman one, Aquae Sulis, and Akeman Street seems to have been their name for the road that led there. Other people think that Akeman only meant oak man. No Roman name for the road is known."
+  ],
+  "more": [
+   [
+    "Roman Britain, Akeman Street",
+    "https://www.roman-britain.co.uk/places/akeman-street"
+   ]
+  ]
+ },
+ "r-stanegate": {
+  "story": [
+   "Stanegate is a medieval name, and what the Romans called the road is not known. Two of their milestones are still standing beside it near Vindolanda, where they were first set up. It went on being the road across this part of the country until a new Military Road was built, after the siege of Carlisle in the rising of 1745."
+  ],
+  "more": [
+   [
+    "The History Blog, the Stanegate found at Settlingstones",
+    "https://www.thehistoryblog.com/archives/date/2021/01/01"
+   ]
   ]
  }
 }
