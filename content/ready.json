@@ -214,6 +214,11 @@
 "said": "read afresh 25 December 2026, left as it is",
 "words": "e1f62e0edc"
 },
+"bredenstone": {
+"words": "ea94cfc8f6",
+"said": "Plain account of a lost lighthouse. The last paragraph said two lumps on a slab with railings, and the photograph shows them set up with a plaque, so it was changed to match. Ends on where the fort's name comes from.",
+"pictures": "16967f467b"
+},
 "brentor": {
 "pictures": "e6a330a5d8",
 "said": "read afresh 25 December 2026, left as it is",
@@ -1741,8 +1746,8 @@
 },
 "line:r-oldfolk": {
 "pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way",
-"words": "a4d134676f"
+"said": "Three short paragraphs: where the Roman road really went, the rooms in the cliff, Steddy Hole. Each points to a place on the line and none gives its story away.",
+"words": "6dcf553ccd"
 },
 "line:r-peddars": {
 "pictures": "97d170e155",
@@ -2448,6 +2453,11 @@
 "pictures": "04e67bb39f",
 "said": "read afresh 25 December 2026, left as it is",
 "words": "0f6cffc625"
+},
+"steddyhole": {
+"words": "35461bace3",
+"said": "A stranger wants to know what became of the three on the road; told in the fourth paragraph. Nothing said twice. 'Them' in the fourth paragraph was unclear, so it now says the sisters and that they had been stabbed. Ends on there being nothing to show the place, which is left alone.",
+"pictures": "ab80156a6d"
 },
 "stiperstones": {
 "pictures": "abe22d0948",

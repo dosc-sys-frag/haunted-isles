@@ -1,0 +1,64 @@
+{
+ "id": "bredenstone",
+ "n": "The Bredenstone",
+ "pl": "Western Heights, Dover, Kent",
+ "nat": "England",
+ "k": "stones",
+ "era": "About AD 100",
+ "lat": 51.1223,
+ "lon": 1.3081,
+ "tag": "What's left of Dover's other Roman lighthouse was called the Devil's Drop",
+ "text": [
+  "The Romans built two lighthouses at Dover, one on each side of the harbour. The one in the castle is still standing. The other was on the Western Heights, and four hundred years ago it was the better known of the two. Leland and Camden both wrote about it and left the castle's out, and a Canterbury man called Thomas Twyne told Camden that when he was young he had seen it nearly whole.",
+  "It came down a bit at a time. People called what was left the Bredenstone, or Caesar's Altar, and after that the Devil's Drop. From the middle of the 1600s every new Lord Warden of the Cinque Ports went up the hill to be sworn in beside it.",
+  "Then the army built a fort over the top. In 1861 the men who were putting up new barracks inside the fort came down on its foundations, a solid platform of flint and stone with a course of Roman tile, and part of that was taken away as the work went on. Two pieces of flint walling are left, each about a yard across and still held together with pink Roman mortar. They've been set up together inside the fort, with a plaque. The fort is called the Drop Redoubt, after the Devil's Drop."
+ ],
+ "visit": "English Heritage looks after the Drop Redoubt. You can walk round the outside at any time for nothing. The inside, where the stones are, is only open on the days when the Western Heights Preservation Society runs tours.",
+ "grade": {
+  "last": "Never",
+  "by": "Nobody. There's no ghost story here at all",
+  "temper": 1,
+  "nerve": 2
+ },
+ "src": [
+  [
+   "Kent Historic Environment Record: the western pharos",
+   "https://heritage.kent.gov.uk/Monument/MKE6953"
+  ],
+  [
+   "Victoria County History of Kent, volume 3",
+   "https://tedconnell.org.uk/LFH/VCH/01B/050.htm"
+  ],
+  [
+   "English Heritage: Western Heights",
+   "https://www.english-heritage.org.uk/visit/places/western-heights-dover/"
+  ]
+ ],
+ "checked": "2026-12-25",
+ "looked": "Written from the Kent Historic Environment Record entry TR 34 SW 16 and the Victoria County History of Kent, volume 3 (1932), page 50. Wheeler's full account in the Archaeological Journal 86 was not opened. No story was found behind the name Devil's Drop.",
+ "claims": [
+  {
+   "says": "Leland, Lambarde and Camden mention the western pharos and ignore the castle one; Thomas Twyne told Camden he had seen it nearly perfect in his youth; stood high until the end of the 17th century; Bredenstone or Devil's Drop; Lords Warden sworn in there from the middle of the 17th century; foundation buried in the redoubt in 1861",
+   "src": "https://tedconnell.org.uk/LFH/VCH/01B/050.htm"
+  },
+  {
+   "says": "Known as Bredenstone and Caesar's Altar in the 16th and 17th century and Devil's Drop in the 18th; the name is perpetuated in Drop Redoubt; 1861 platform of flint and ragstone with a bonding course of tile, face removed during the works; two fragments of flint walling each a metre square, pink Roman cement, on a concrete slab within railings; 1st to 2nd century AD",
+   "src": "https://heritage.kent.gov.uk/Monument/MKE6953"
+  },
+  {
+   "says": "Exterior any reasonable time; tours of the Drop Redoubt by the Western Heights Preservation Society on selected dates",
+   "src": "https://www.english-heritage.org.uk/visit/places/western-heights-dover/"
+  }
+ ],
+ "im": {
+  "f": "bredenstone",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Helmut Zozmann",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/4222665"
+  }
+ },
+ "ex": null
+}

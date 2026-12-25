@@ -45,6 +45,21 @@
   ]
  },
  "r-oldfolk": {
+  "story": [
+   "The Romans didn't come this way. Their road from Lympne kept to the next ridge inland and came down into Dover at the bottom of Elms Vale.",
+   "Halfway along, at Round Down, there were two rooms cut into the face of the cliff where smuggled goods were kept, and the climb down to them was bad enough to keep most people from looking.",
+   "At the Folkestone end it meets the newer road again at the top of the hill. There's a hollow there called Steddy Hole, and on a Sunday morning in August 1856 two sisters from Dover were found dead in it. The soldier who had walked out with them had gone."
+  ],
+  "more": [
+   [
+    "Ivan Margary on the Roman road, Archaeologia Cantiana",
+    "https://www.kentarchaeology.org.uk/journal/62/notes-probable-course-roman-road-lympne-dover"
+   ],
+   [
+    "The trial of Dedea Redanies, on Dover Kent Archives",
+    "http://dover-kent.com/Valiant-Sailor-Capel.html"
+   ]
+  ],
   "off": [
    "dover"
   ]
@@ -366,6 +381,9 @@
     "Wikipedia: Eanswith",
     "https://en.wikipedia.org/wiki/Eanswith"
    ]
+  ],
+  "off": [
+   "bredenstone"
   ]
  },
  "r-lewes": {
@@ -915,6 +933,9 @@
     "Early British Kingdoms, the princes of Eastry",
     "https://earlybritishkingdoms.com/adversaries/bios/aethelredeastry.html"
    ]
+  ],
+  "off": [
+   "bredenstone"
   ]
  },
  "sky-ballochroy-cara": {
