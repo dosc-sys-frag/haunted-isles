@@ -16,7 +16,7 @@ The live site is https://thehauntedisles.co.uk. Where the project stands, and wh
 
 This is the one flow for all of it, whichever chat is doing the work: a place, a short haunting, an old stone, a ley or road and its story, a told story, a Patterns piece, a trail, a calendar date, a picture. Changing the words or the picture of something that's already here counts too. (James, 25 December 2026: "a centralised source".)
 
-1. **Find it and write it.** Nothing below applies while it's being written. The skill `haunted-isles-write` has the method, and no check here is to be kept in mind while drafting.
+1. **Find it and write it.** If a source or a picture library refuses, don't stop: go down the lists under "When a source says no", and start every sitting with `python3 tools/picture.py wanted`, which fetches the pictures that couldn't be had last time. Nothing below applies while it's being written. The skill `haunted-isles-write` has the method, and no check here is to be kept in mind while drafting.
 2. **Put it in `content/`.** `tools/add.py` for places, short hauntings, crop circles and dates. By hand for the rest: `ancient.json`, `lines.json`, `stories/`, `data/trails.json`, and Patterns in `tools/pages.py`.
 3. **Run `python3 tools/ready.py ID`.** One command, four parts:
    - builds and checks the whole site
@@ -77,6 +77,8 @@ James, 25 December 2026: "if one thing stops, try another thing... think around 
 4. Other open collections: Openverse and Flickr (Creative Commons only; both want a registered key for more than a few requests), Europeana, the National Library of Scotland, the People's Collection Wales, Hugging Face's public domain sets.
 5. If the only good picture belongs to somebody: link to it with "See the photograph". Never copy it.
 6. For a place, the woodcut of its kind. For a ley or a road, nothing: a hundred lines with the same drawing is worse than none, and the pictures of the places on it do the work.
+
+**Pictures that are still wanted** are kept in `content/wanted.json`, each with the ways to try for it. Wikimedia refuses in bursts and lets up after an hour or so, so nothing is asked of it in bulk: `python3 tools/picture.py wanted` tries each once, twenty seconds apart, stops asking Wikimedia the moment it refuses and leaves the rest for next time. Add to the list whenever a picture can't be had.
 
 Look at every picture before it goes in. A dull one of an empty field is worse than the woodcut (Marden Henge, 25 December).
 

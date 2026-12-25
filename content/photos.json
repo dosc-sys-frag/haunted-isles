@@ -1578,5 +1578,27 @@
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/39846"
   }
+ },
+ {
+  "place": "longstonesbeckhampton",
+  "f": "an_longstonesbeckhampton",
+  "w": 640,
+  "h": 427,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1098223"
+  }
+ },
+ {
+  "place": "westlanyonquoit",
+  "f": "an_westlanyonquoit",
+  "w": 640,
+  "h": 429,
+  "c": {
+   "a": "Chris Andrews",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1964991"
+  }
  }
 ]
