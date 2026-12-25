@@ -10,13 +10,16 @@
     stories: '<path d="M12 3c3 3.600 5.500 6.200 5.500 10a5.500 5.500 0 0 1-11 0c0-2 1-3.700 2.400-5 .2 1.700.9 2.700 2 3C11 8.500 11 5.500 12 3z"/><path d="M6 21l12-2.500M6 18.500L18 21"/>',
     scariest: '<path d="M6 21c-.6-5 .3-8 2-10C7.500 6 9.500 3 12 3s4.500 3 4 8c1.700 2 2.600 5 2 10"/><path d="M12 6.500c-2 0-3 2-2.800 4.500.2 2.300 1.400 4 2.800 4s2.600-1.700 2.800-4c.2-2.500-.8-4.500-2.800-4.500z"/><path d="M10.700 10.300l.8.500M13.300 10.300l-.8.500"/>',
     more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+    /* a lantern, for the page that is the visitor's own */
+    account: '<path d="M9.5 6.5h5M10 6.5V5a2 2 0 0 1 4 0v1.5M8.5 9h7l1 9.5h-9zM7 18.5h10M12 12.2c1.2 1.3 1.6 2.3 1.6 3.1a1.6 1.6 0 0 1-3.2 0c0-.8.4-1.8 1.6-3.1z"/>',
   };
   const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
-  const MORE = [["scariest", "Scariest", "scariest.html"], ["trails", "Trails", "trails.html"], ["diary", "Ghost diary", "diary.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["account", signed ? "Your account" : "Sign in", "account.html"], ["about", "About", "about.html"]];
-  const here = (document.body.dataset.page || "").replace(/^trip$/, "trips");
+  /* the visitor's own page comes first in More, lit, with a lantern. The ghost diary is reached from it (James, 25 December) */
+  const MORE = [["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["trails", "Trails", "trails.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
-  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
+  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
   const inMore = MORE.some((p) => p[0] === here);
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");

@@ -167,3 +167,9 @@ html.ly-on{overflow:hidden}
 .detail .links a,.ly.entry .links a{display:block;min-height:0;padding:10px 0}
 .detail p.tag,.ly.entry p.tag,.pp p.tag{color:var(--bone)}
 .acts{align-items:center}
+
+/* the visitor's own page in the menu: a lit lantern, and warm where the rest are pale */
+.sn-menu a[data-you],.sn-links a[data-you]{color:#f3c9a0}
+.sn-menu a[data-you]{gap:10px;margin-bottom:4px;border-bottom:1px solid var(--moss);border-radius:10px 10px 0 0;padding-bottom:2px}
+.sn-menu a[data-you] svg,.sn-links a[data-you] svg{width:22px;height:22px;flex:none;fill:none;stroke:#e9a24a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(233,162,74,.75))}
+.sn-menu a[data-you][aria-current="page"]{color:#f3c9a0;background:rgba(212,143,102,.12)}
