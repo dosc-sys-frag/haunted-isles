@@ -59,7 +59,7 @@
     name = Trips.title(T, S); document.title = name + " | The Haunted Isles"; box.querySelector("h1").textContent = name;
     $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "");
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
-    const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn go" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("");
+    const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("");
     $("#tshort").hidden = S.length < 4; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
   }
 
@@ -83,7 +83,7 @@
   });
   $("#tdone").addEventListener("click", () => ordering(false)); $("#tshort").addEventListener("click", () => { const s = Trips.shortest(S).map((p) => p.id); $("#tstops").dispatchEvent(new CustomEvent("order", { detail: s })); });
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn go" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 
@@ -96,8 +96,8 @@
   const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; };
   $("#tshare").addEventListener("click", () => {
     const f = $("#tsend"); if (!f.hidden) { f.hidden = true; return; } f.hidden = false;
-    f.innerHTML = Account.has() ? '<h3>Send an invitation</h3><form id="tform"><label for="si">Your friend\'s email</label><input id="si" type="email" autocomplete="off" required><label for="sf">Your name</label><input id="sf" type="text" maxlength="40" autocomplete="given-name" required><label for="sn">A note, if you like</label><textarea id="sn" rows="2" maxlength="240"></textarea><div class="tp-acts"><button type="submit" class="btn go">Send it</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Copy a link instead</button></span></div><p class="count" id="smsg" role="status"></p></form>'
-      : '<h3>Send an invitation</h3><p>Sign in and the ferryman will take it to them.</p><div class="tp-acts"><button type="button" class="btn go" id="sgo">Sign in</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Send a link instead</button></span></div>';
+    f.innerHTML = Account.has() ? '<h3>Send an invitation</h3><form id="tform"><label for="si">Your friend\'s email</label><input id="si" type="email" autocomplete="off" required><label for="sf">Your name</label><input id="sf" type="text" maxlength="40" autocomplete="given-name" required><label for="sn">A note, if you like</label><textarea id="sn" rows="2" maxlength="240"></textarea><div class="tp-acts"><button type="submit" class="btn">Send it</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Copy a link instead</button></span></div><p class="count" id="smsg" role="status"></p></form>'
+      : '<h3>Send an invitation</h3><p>Sign in and the ferryman will take it to them.</p><div class="tp-acts"><button type="button" class="btn" id="sgo">Sign in</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Send a link instead</button></span></div>';
     $("#slink").addEventListener("click", sendLink);
     if ($("#sgo")) $("#sgo").addEventListener("click", () => { keepIt(); try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} location.href = "account.html"; });
     if ($("#tform")) { $("#sf").value = mem("hi-name"); $("#tform").addEventListener("submit", async (e) => {

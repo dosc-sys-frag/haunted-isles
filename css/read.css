@@ -131,7 +131,7 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .fchips::-webkit-scrollbar{display:none}
 .fchips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--moss);background:var(--bog);font-family:var(--caps);letter-spacing:.05em;cursor:pointer;color:var(--bone)}
-.fchips button[aria-pressed="true"]{background:var(--wisp);color:var(--peat);border-color:var(--wisp)}
+.fchips button[aria-pressed="true"]{background:rgba(169,216,210,.16);color:#eaf6f3;border-color:var(--wisp)}
 .cards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.cards{grid-template-columns:1fr 1fr 1fr}}
@@ -163,7 +163,7 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .tstops small{color:var(--ash);display:block;line-height:1.3}
 .trail .tip{border-left:2px solid var(--lichen);padding-left:12px;color:#d6cfbd;font-size:.96rem}
 .trail .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.trail .acts .go{background:var(--wisp);color:var(--peat)}
+.trail .acts{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.trail .acts a:not(.warm){display:inline-flex;align-items:center;min-height:44px;color:var(--wisp);text-decoration:underline;text-underline-offset:4px}
 .tjump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px}
 .tjump::-webkit-scrollbar{display:none}
 .tjump a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--moss);background:var(--bog);text-decoration:none;color:var(--bone);font-family:var(--caps);letter-spacing:.05em}
@@ -352,3 +352,11 @@ button.fm:not(.btn){display:inline;padding:0;border:0;background:none;color:var(
 
 #dyform,#diary{scroll-margin-top:16px}
 @media(max-width:369px){.dy-head.full{grid-template-columns:72px 1fr}.dy-head.full .bk{width:72px}.dy-head.full .dbtn{font-size:.8rem;padding:0 10px 0 8px}}
+
+/* colour and order on a screen (ADDING.md): one warm thing, blue for the rest that can be tapped, grey for what leaves the site */
+.btn.go,.onward a:first-child{background:rgba(212,143,102,.16);border-color:rgba(233,162,74,.75);color:#f3c9a0}
+.onward a:not(:first-child),.ab-go .btn:not(.go){border:0;padding:0;font-family:inherit;letter-spacing:0;text-decoration:underline;text-underline-offset:4px}
+.onward,.ab-go{align-items:center;gap:10px 20px}
+main a[href^="http"]:not(.btn):not(.warm):not(.dbtn):not([href*="google.com/maps"]){color:var(--ash)}
+main p>a[href^="http"]:not(.btn):not(.warm):not(.dbtn):not([href*="google.com/maps"])::after{content:"\00a0\2197";font-size:.8em}
+main .cred a::after,main figcaption a::after,main .acc li a::after,main .tp-cred a::after{content:none!important}
