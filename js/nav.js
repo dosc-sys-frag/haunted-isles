@@ -13,7 +13,7 @@
   };
   const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
-  const MORE = [["scariest", "Scariest", "scariest.html"], ["trails", "Trails", "trails.html"], ["diary", "Ghost diary", "diary.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["account", signed ? "Your account" : "Sign in", "account.html"], ["about", "About", "about.html"]];
+  const MORE = [["scariest", "Scariest", "scariest.html"], ["trails", "Trails", "trails.html"], ["diary", "Ghost diary", "diary.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["account", "Your Haunted Isles", "account.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";

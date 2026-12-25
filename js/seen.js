@@ -64,7 +64,7 @@
     $("#dynone").hidden = !!A.length; $(".dy-head").classList.toggle("full", !!A.length);
     /* a month that is shut has nothing in it until it is opened, so that years of pictures don't slow the page */
     box.innerHTML = (A.length ? '<div class="dy-page">' + groups.map((g, i) => '<details class="mo" data-g="' + i + '"' + (months.has(g.m) ? " open" : "") + "><summary><h3>" + g.m + "</h3></summary><div>" + (months.has(g.m) ? g.a.map(entry).join("") : "") + "</div></details>").join("") + "</div>" : "") +
-      '<p class="dy-where">' + (Account.has() ? (A.some((x) => x.p.length) ? "Your pictures are saved on the device you added them on. Your words are on every device you sign in on." : "") : 'Your ghost diary is saved on this device. <a id="dyin" href="account.html">Sign in</a> to see it on your other devices.') + "</p>";
+      '<p class="dy-where">' + (Account.has() ? (A.some((x) => x.p.length) ? "Your pictures are saved on the device you added them on. Your words are on every device you sign in on." : "") : 'Your ghost diary is saved on this device. <a id="dyin" href="account.html#in">Sign in</a> to see it on your other devices.') + "</p>";
   }
   box.addEventListener("toggle", (e) => { const d = e.target; if (!d.classList.contains("mo")) return; const g = groups[d.dataset.g]; if (!g) return; if (!d.open) { months.delete(g.m); return; } months.add(g.m); const b = d.lastElementChild; if (!b.firstChild) b.innerHTML = g.a.map(entry).join(""); }, true);
   $("#dynew").addEventListener("click", () => write());

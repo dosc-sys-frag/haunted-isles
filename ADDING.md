@@ -133,6 +133,10 @@ Agreed with James on 25 December 2026, after mock-ups. A screen is for reading t
 - **The other pages follow it too** (25 December, 14:30): "Make this a road trip" is the warm one on each trail of the Trails page; on a trip page it is Directions on your own trip and "Keep this trip" on one that was sent to you; "Send me a code" on the sign-in page; the first of the two links at the foot of a page. No button is filled solid, in amber or in blue. The chosen filter is a blue tint with an outline, not solid blue. The title screen has no amber button (James, 25 December, 14:36: "it draws too much attention to it... I want to give them jumping off points"): "Start with" is pale blue, then a link to Places, then one line saying what the site holds. The amber words on the Scariest list are gradings, not buttons, and stay.
 - A place opened from a ley or road has "← The line" (or road, or path) at the top and goes back to it.
 
+## A person's own page
+
+`account.html` is "Your Haunted Isles": favourites, road trips and the ghost diary, and the home for anything else that is personal, now or later (James, 25 December 2026: "you need your own place where you have favs, ghost diary, ghost hunts and adventures and anything else that's personalised now or in the future"). It shows what is kept on this phone without signing in, and offers signing in at the foot. A new personal thing gets a section there, never a page that only its own button leads to. Anything that keeps something for a person says where it went and links to this page, as the message after the heart does. A link that means "sign in" goes to `account.html#in`.
+
 ## Files
 
 A file card is the paper card first used on the About page: a picture or a recording, a red line with its date and place, its name, and one line saying what it is. James likes it as "a secret file" and wants it used sparingly (23 December 2026): "it can't just be splattered everywhere as a new style".

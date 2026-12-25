@@ -212,3 +212,4 @@ figure.filecard img{height:auto;max-height:260px}
 .cv-tease{margin:1rem auto 0;max-width:21em;font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.4;color:var(--ash);text-wrap:balance}
 .has-feat .cv-tease{margin-top:.35rem}
 .cv-more{font-size:.95rem}
+.toast a{color:var(--wisp);text-underline-offset:4px;margin-left:.2em}
