@@ -57,6 +57,40 @@ The lines at the top were often written after the piece, by summing it up, and t
 
 These do not change when a place is added, because they rest on fixed outside records: haunted castles and accused witches, repeat reports, lights near stone circles, the French files, the police calls. If one of those records is updated, run the comparison again before changing the words.
 
+## When a source says no
+
+James, 25 December 2026: "if one thing stops, try another thing... think around it and cascade it... make sure it doesn't stop, that it carries on, and that by the end of it, if we need to treat a few things individually, that's fine." So a refusal, a paywall or an empty search is never the end of a job. Go down the list, keep the rest of the batch moving, and come back to what is left at the end.
+
+**How to behave when something refuses**
+
+1. If it gives a time to wait, wait that long once. If it refuses again, leave it and take the next step down straight away.
+2. Try the same thing another way before giving up on it: a different address for the same file, a page instead of its API, WebFetch or the browser instead of the shell.
+3. Carry on with everything that does not need it. Never stop a batch for one source.
+4. At the end, go back up the list once for whatever is still missing.
+5. Tell James what is left, one line each, with what was tried. Write the same in `looked`.
+
+**For a picture, in this order**
+
+1. Wikimedia Commons: its search, or the file named in the place's Wikipedia article (open the article with `?action=raw` on its address and look for `File:` or `image =`).
+2. Geograph, for Britain: `python3 tools/picture.py near LAT LON` lists what was photographed in that square, and `take` fetches one with its photographer. Every picture is CC BY-SA 2.0. Its search has a robot check; the map squares do not. For Ireland, geograph.ie by hand.
+3. An old engraving or photograph from a book out of copyright: Project Gutenberg and the Internet Archive (`content/etchings.json`).
+4. Other open collections: Openverse and Flickr (Creative Commons only; both want a registered key for more than a few requests), Europeana, the National Library of Scotland, the People's Collection Wales, Hugging Face's public domain sets.
+5. If the only good picture belongs to somebody: link to it with "See the photograph". Never copy it.
+6. For a place, the woodcut of its kind. For a ley or a road, nothing: a hundred lines with the same drawing is worse than none, and the pictures of the places on it do the work.
+
+Look at every picture before it goes in. A dull one of an empty field is worse than the woodcut (Marden Henge, 25 December).
+
+**For the words, in this order**
+
+1. The oldest account that can be opened: Project Gutenberg, the Internet Archive (add `_djvu.txt`), the county journal, CELT for Irish texts, duchas.ie.
+2. The same book somewhere else: HathiTrust, Google Books, Wikisource, the National Library of Scotland. Some sites refuse the shell and open in WebFetch or the browser.
+3. A later writer who quotes it at length. Say that it is a retelling.
+4. Wikipedia, to find what to look for and for its references. Never the only source of a full entry.
+5. The official record: Historic England, Canmore, Coflein, the Irish monuments service.
+6. If there is still nothing worth telling, it stays short, or stays off. A short haunting asks readers to write to the ferryman. Nothing is padded and nothing is made up.
+
+What happened on 25 December, for the pattern: Wikimedia refused everything for an hour, so eight pictures came from Geograph by map square instead; Margary's book was members only, so the roads were written from Codrington (1903) on the Internet Archive; the Wikipedia API refused, and the same pages opened with `?action=raw`.
+
 ## Leys and old roads
 
 `content/site.json` holds each line as it is drawn (`leys`). `content/lines.json` holds everything else about a line, by its id, and every part is optional:
