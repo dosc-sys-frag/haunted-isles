@@ -1,0 +1,823 @@
+{
+ "r-stane": {
+  "off": [
+   "drury"
+  ],
+  "story": [
+   "On Bignor Hill, where the road climbs over the South Downs, people say that a dragon once had its lair. The marks left by its coiled body can still be seen in the turf on the hillside, though some say that they are only sheep tracks."
+  ],
+  "more": [
+   [
+    "A Map of Folklore in Sussex and the South Downs, from Jacqueline Simpson's research",
+    "https://www.chi.ac.uk/app/uploads/2022/07/Folklore-Map-Interactive-compressed.pdf"
+   ]
+  ]
+ },
+ "r-devil": {
+  "off": [
+   "drury",
+   "grenadier"
+  ],
+  "story": [
+   "West of Bagshot it crosses the heath in a straight line by Easthampstead Plain, Crowthorne and Finchampstead, and that is the stretch that local people call the Devil's Highway. Bishop Bennet described it there as a raised road with a trench along each side, ninety feet across. It was levelled early in the nineteenth century, when rides were being cut through the forest. A mile to the north of it on Easthampstead Plain is a big earthwork called Caesar's Camp, and Roman coins and pottery have been found at Wickham Bushes, between the camp and the road."
+  ],
+  "more": [
+   [
+    "Thomas Codrington, Roman Roads in Britain (1903)",
+    "https://archive.org/details/romanroadsinbrit00codrrich"
+   ]
+  ]
+ },
+ "r-chualann": {
+  "off": [
+   "shelbourne",
+   "stkevins",
+   "hellfire"
+  ],
+  "story": [
+   "An old poem about the roads of Tara says that all five of them lay hidden until the night that Conn of the Hundred Battles was born, and that each was found by a different man. The road through the country of Cualu was found by the son of Eogabal, who was skilled in bloody arts and famous for his courage. The poem calls it the road of old battle-weapons."
+  ],
+  "more": [
+   [
+    "The Metrical Dindshenchas, the poem on the roads of Tara (translated by Edward Gwynn)",
+    "https://celt.ucc.ie/published/T106500C/text052.html"
+   ]
+  ]
+ },
+ "r-oldfolk": {
+  "off": [
+   "dover"
+  ]
+ },
+ "r-stonestreet": {
+  "off": [
+   "eastbridge"
+  ],
+  "story": [
+   "At Saltwood, a few miles from the Lympne end, there's a house called Slaybrook Hall, and people tell a story about how it got its name. A tribe of Britons lived there, and they used to come out of the woods and rob the wagons on this road. The Romans sent soldiers, who killed everybody in the village and burned it, until the brook ran red. The chief put a curse on the place as he was dying. He said that the dead would always be there to remind people of what had been done.",
+   "There are lights among the trees round the house, people say, and December is the time to see them."
+  ],
+  "more": [
+   [
+    "Spooky Isles on Slaybrook Hall, a modern telling",
+    "https://www.spookyisles.com/?p=92051"
+   ]
+  ]
+ },
+ "r-reculver": {
+  "off": [
+   "eastbridge"
+  ],
+  "story": [
+   "The Romans who lived at the end of this road buried babies under their buildings. At least ten have been found inside the fort at Reculver, and five of those were in the foundations and the walls. Nobody knows whether they were dead already when they were put there. People have said since then that you can hear a baby crying in the grounds."
+  ],
+  "more": [
+   [
+    "Wikipedia: Reculver",
+    "https://en.wikipedia.org/wiki/Reculver"
+   ]
+  ]
+ },
+ "r-deal": {
+  "off": [
+   "eastbridge"
+  ]
+ },
+ "r-richborough": {
+  "off": [
+   "eastbridge"
+  ],
+  "story": [
+   "In the Middle Ages people said that St Augustine came ashore at Richborough in 597, on his way to meet Ethelbert, the King of Kent. There was a stone there with the marks of his feet in it. Pilgrims were taken to see it, and a chapel was put up over it to keep it safe. The remains of the chapel are still inside the walls of the Roman fort. When people dug beside it they found a graveyard, and a great many Saxon coins."
+  ],
+  "more": [
+   [
+    "Kent Historic Environment Record, the chapel at Richborough",
+    "https://heritage.kent.gov.uk/Monument/MKE8090"
+   ]
+  ]
+ },
+ "exp-bodmin": {
+  "off": [
+   "bodminbeast"
+  ],
+  "story": [
+   "Near the well at Roche there's a great crag with a ruined chapel on top of it, and people say that a leper lived up there, or else a monk. Jan Tregeagle was a crooked magistrate, and his ghost was set to work emptying Dozmary Pool. When he got away the demons came after him, and he ran here and hid in the chapel."
+  ],
+  "more": [
+   [
+    "Wikipedia: Roche, Cornwall",
+    "https://en.wikipedia.org/wiki/Roche,_Cornwall"
+   ]
+  ]
+ },
+ "r-watling": {
+  "story": [
+   "In the twelfth century Geoffrey of Monmouth wrote that a British king called Belinus had built four great roads across the island. Two hundred years later a monk of Chester, Ranulph Higden, took Watling Street to be one of them, and he had it carrying on from Wroxeter through the middle of Wales until it reached the sea at Cardigan, so that the king's road ran from coast to coast.",
+   "By then it had been a famous road for a long time. The laws of Edward the Confessor name four roads that were under the King's peace, which gave anybody travelling on them the king's own protection, and Watling Street is the first of the four."
+  ],
+  "more": [
+   [
+    "Thomas Codrington, Roman Roads in Britain (1903)",
+    "https://archive.org/details/romanroadsinbrit00codrrich"
+   ]
+  ]
+ },
+ "r-fosse": {
+  "story": [
+   "From Lincoln down to the south of Somerset it is never more than six miles away from a dead straight line a hundred and eighty-two miles long. People went on using it as a landmark long after anybody knew who had made it, and a charter of the year 744 names the Foss as the edge of an estate near Baltonborough in Somerset.",
+   "It was one of the four roads that the laws of Edward the Confessor put under the King's peace. Medieval writers said that those four had been built by a British king called Belinus, and the monk Ranulph Higden at first had this one starting at Totnes in Devon and ending in Caithness, at the far end of Scotland."
+  ],
+  "more": [
+   [
+    "Thomas Codrington, Roman Roads in Britain (1903)",
+    "https://archive.org/details/romanroadsinbrit00codrrich"
+   ]
+  ]
+ },
+ "r-ermine": {
+  "story": [
+   "Erming Street is one of the four roads that the laws of Edward the Confessor put under the King's peace, but in the Middle Ages people didn't agree about which road the name belonged to. Henry of Huntingdon, in the twelfth century, said that it ran from south to north through Huntingdon, which this one does, and an old charter uses the name for the road near Stilton. The monk Ranulph Higden, two hundred years later, said that Erming Street ran from St Davids to Southampton and had been made by King Belinus. The road he seems to have meant, through Gloucester and Cirencester, is still called the Ermin Way."
+  ],
+  "more": [
+   [
+    "Thomas Codrington, Roman Roads in Britain (1903)",
+    "https://archive.org/details/romanroadsinbrit00codrrich"
+   ]
+  ]
+ },
+ "r-ermin": {
+  "story": [
+   "In the fourteenth century the monk Ranulph Higden wrote about four great roads that a British king called Belinus was said to have made. One of them was Erming Street, and he said that it ran from St Davids in the west to Southampton. The road he seems to have been describing is this one, through Gloucester, Cirencester and Cricklade, and in Gloucestershire and north Wiltshire it has kept the name."
+  ],
+  "more": [
+   [
+    "Thomas Codrington, Roman Roads in Britain (1903)",
+    "https://archive.org/details/romanroadsinbrit00codrrich"
+   ]
+  ]
+ },
+ "r-icknield": {
+  "story": [
+   "The oldest charters call it Icenhilde Weg, and the name is generally supposed to have something to do with the Iceni. A charter of the tenth century uses it for the road that goes by Wayland's Smithy. It was one of the four roads that the laws of Edward the Confessor put under the King's peace. When the laws of William the Conqueror repeated the list there were only three roads on it, and this was the one that had been left off.",
+   "Edward Thomas walked it for a book that came out in 1913. He wrote that little-used old roads like this one are “known to lovers, thieves, smugglers, and ghosts”."
+  ],
+  "more": [
+   [
+    "Thomas Codrington, Roman Roads in Britain (1903)",
+    "https://archive.org/details/romanroadsinbrit00codrrich"
+   ],
+   [
+    "Edward Thomas, The Icknield Way (1913)",
+    "https://www.gutenberg.org/ebooks/57097"
+   ]
+  ]
+ },
+ "r-sarnhelen": {
+  "story": [
+   "In the old Welsh tale The Dream of Macsen Wledig, the emperor of Rome dreams of a girl sitting in a chair of gold in a castle at the mouth of a river, and sends men to look for her. They find the castle in Arfon, in the north of Wales. The emperor comes to Britain and marries her, and her name is Elen.",
+   "She has castles made for her at Caerleon and Carmarthen, and then she thinks of making high roads from one castle to another, right across the island. The tale says that they were called the roads of Elen of the Hosts because she was born here, and the men of Britain wouldn't have made such great roads for anybody else."
+  ],
+  "more": [
+   [
+    "The Dream of Maxen Wledig, in Lady Charlotte Guest's translation of the Mabinogion",
+    "https://www.gutenberg.org/ebooks/5160"
+   ]
+  ]
+ },
+ "r-slimhor": {
+  "story": [
+   "An old poem about the roads of Tara says that all five of them lay hidden, and nobody could find them, until the night that Conn of the Hundred Battles was born. On that night each road was found by a different man. The Great Road was found by Nár son of Oengus, who came from Umall in the west, a country strong in horse-chariots. It ran along the Esker Riada, and the poem calls it the rod that divides Ireland in two."
+  ],
+  "more": [
+   [
+    "The Metrical Dindshenchas, the poem on the roads of Tara (translated by Edward Gwynn)",
+    "https://celt.ucc.ie/published/T106500C/text052.html"
+   ]
+  ]
+ },
+ "r-midluachra": {
+  "story": [
+   "An old poem about the roads of Tara says that all five of them lay hidden until the night that Conn of the Hundred Battles was born, and that each was found by a different man. This one was found by Midluachair son of Damairne, the grandson of a king, and it was named after him. The poem calls it the road of the heroes of old."
+  ],
+  "more": [
+   [
+    "The Metrical Dindshenchas, the poem on the roads of Tara (translated by Edward Gwynn)",
+    "https://celt.ucc.ie/published/T106500C/text052.html"
+   ]
+  ]
+ },
+ "r-assail": {
+  "story": [
+   "An old poem about the roads of Tara says that all five of them lay hidden until the night that Conn of the Hundred Battles was born, and that each was found by a different man. Assal son of Dór Donn found this one with raiders from Meath riding after him on many horses, and the road has had his name ever since."
+  ],
+  "more": [
+   [
+    "The Metrical Dindshenchas, the poem on the roads of Tara (translated by Edward Gwynn)",
+    "https://celt.ucc.ie/published/T106500C/text052.html"
+   ]
+  ]
+ },
+ "blackwardine": {
+  "story": [
+   "“I knew nothing on June 30th last of what I now communicate, and had no theories,” Watkins wrote the following year. He had been to Blackwardine, and on the map he noticed a straight line that started at Croft Ambrey, lay along parts of Croft Lane, went through Blackwardine and over Risbury Camp, and came to the high ground at Stretton Grandison, where he supposed there had been a Roman station. He began looking for lines from hilltop to hilltop and found them in every district he tried, passing again and again through the same kinds of place."
+  ]
+ },
+ "r-dere": {
+  "story": [
+   "The name that the Romans had for this road is lost. Dere Street is an English name, from Deira, the Anglo-Saxon kingdom that the first part of it runs through. Further north it has sometimes been called Watling Street as well, like the road from Dover, and that is the name printed beside the village of Oxnam in the Borders on the Ordnance Survey map of the 1890s."
+  ]
+ },
+ "r-cade": {
+  "story": [
+   "It crossed the Tees near Middleton One Row on a stone bridge. The bridge has gone, but stones from it are built into houses and walls round about, and a road there called Pounteys Lane may still be carrying its Roman name, Pons Tees, the bridge of Tees."
+  ]
+ },
+ "r-high": {
+  "story": [
+   "In the eighteenth and nineteenth centuries local people held a fair every summer on the flat top of the fell, with games, wrestling and horse racing. The last one was in 1835. The summit is still called Racecourse Hill on the map."
+  ]
+ },
+ "r-maiden": {
+  "story": [
+   "After the Romans had gone it was used as a drovers' road. It was probably named after Maiden Castle, the small fort that guarded the Stainmore Pass."
+  ]
+ },
+ "r-peddars": {
+  "story": [
+   "People used to say that this was one of the roads walked by Black Shuck, the ghostly black dog of Norfolk, Suffolk and the Fens. In some tellings anybody who meets Shuck will hear of a death soon afterwards, and in others the dog just keeps a traveller company along the road."
+  ]
+ },
+ "r-ridgeway": {
+  "story": [
+   "After the Romans had gone, the Saxon and Viking armies used it. In the Middle Ages and for centuries afterwards it belonged to the drovers, who brought their animals along it from Wales and the West Country to the markets round London."
+  ]
+ },
+ "r-pilgrims": {
+  "story": [
+   "Things found along the track date it to between 600 and 450 BC, and it has probably been walked since the Stone Age. Pilgrims going to Thomas Becket's shrine could only have followed it as far as Chilham, where they would have had to turn off north along the Stour to reach Canterbury. Most people accept that Henry II came this way in July 1174, on his way from France to do penance for Becket's death, though some think that he went by London."
+  ]
+ },
+ "r-brighton": {
+  "story": [
+   "Nobody knew for certain that the road was there until the twentieth century, but there were clues. Streatham, Stanstreet near Godstone and Stratton are all Saxon names for a place beside a paved road, and people at Caterham, Croydon and Ardingly had always said that a Roman road ran by them. It was first called the London to Portslade Way. Ivan Margary thought that the Old Steine at Brighton was the likelier harbour, allowing for the land that the sea has taken since, and gave the road the name it has now."
+  ]
+ },
+ "sky-newgrange": {
+  "story": [
+   "In the old Irish stories the mound is a house of the gods, and the Dagda and his son Aengus are said to live inside it."
+  ]
+ },
+ "sky-dowth": {
+  "story": [
+   "The Irish name, Dubhadh, means darkening, and the old lore of Irish places has a story to explain it. King Bresal made the men of Ireland build him a tower that would reach heaven, and gave them one day to do it. A day wasn't long enough, so his sister cast a spell that made the sun stand still in the sky. Then Bresal committed incest with her, and that broke the spell. The sun went down, and the builders left."
+  ]
+ },
+ "sky-maeshowe": {
+  "story": [
+   "In the twelfth century Norsemen broke into the mound and got into the chamber. The Orkneyinga saga tells of it, and calls the place Orkahaugr. It says that the men were led by Harald Maddadsson and Earl Rognvald."
+  ]
+ },
+ "sky-loughcrew": {
+  "story": [
+   "The hills that the tombs stand on are called Slieve na Calliagh, the mountain of the Cailleach, who is the hag of the old Irish stories. People say that she was striding across the country with her apron full of big stones, and the tombs are where she dropped them."
+  ]
+ },
+ "sky-bryncelli": {
+  "story": [
+   "The name means the mound in the dark grove. The tomb was found by a farmer who was looking for stone that he could use. Inside the chamber a smooth, rounded pillar of stone stands by itself."
+  ]
+ },
+ "thornborough": {
+  "story": [
+   "One of the lines that the henges are laid out on carries on by way of another henge, at Nunwick, and comes to the Devil's Arrows at Boroughbridge, eleven miles off."
+  ]
+ },
+ "path-lych": {
+  "story": [
+   "The people who had to use it lived on the old farms in the middle of the moor. All of Dartmoor lay in the parish of Lydford, and from the 1200s the dead had to be buried at their own parish church. In good weather the way to Lydford was about twelve miles, and in storms it came nearer to seventeen. Lych is an old English word for a body."
+  ],
+  "more": [
+   [
+    "Legendary Dartmoor, the Lych Way",
+    "https://www.legendarydartmoor.co.uk/?p=909"
+   ],
+   [
+    "Forestry England, the Lych Way at Bellever",
+    "https://www.forestryengland.uk/bellever-forest/the-lich-way-bellever-forest"
+   ]
+  ]
+ },
+ "path-rydal": {
+  "story": [
+   "There was no burial ground at Rydal or at Ambleside, so the dead were carried along this path to St Oswald's church at Grasmere. The coffin stone is a slab beside the path above Rydal Water, where the bearers put the coffin down and rested. In another telling the coffins went the other way, to be buried at Ambleside."
+  ],
+  "more": [
+   [
+    "Visit Lake District, Ambleside to Grasmere, the Coffin Route",
+    "https://www.visitlakedistrict.com/things-to-do/ambleside-to-grasmere-the-coffin-route-p1221211"
+   ],
+   [
+    "Discovering Britain, Rydal Water",
+    "https://www.discoveringbritain.org/activities/north-west-england/trails/rydal-water.html"
+   ]
+  ]
+ },
+ "r-harrow": {
+  "story": [
+   "Nobody is sure what the name means. It may be the army road, or the hoary road, which is to say the ancient one, or the road to the heathen shrine, and some people take the shrine to be Stonehenge. Weyhill, where eight old tracks and roads meet, had one of the great fairs of medieval England, and it was already well known in 1225."
+  ],
+  "more": [
+   [
+    "Hampshire History, Weyhill Fair",
+    "https://www.hampshire-history.com/?p=7469"
+   ]
+  ]
+ },
+ "r-akeman": {
+  "story": [
+   "The Saxons called Bath Acemannesceastre, a name that they had made out of the Roman one, Aquae Sulis, and Akeman Street seems to have been their name for the road that led there. Other people think that Akeman only meant oak man. No Roman name for the road is known."
+  ],
+  "more": [
+   [
+    "Roman Britain, Akeman Street",
+    "https://www.roman-britain.co.uk/places/akeman-street"
+   ]
+  ]
+ },
+ "r-stanegate": {
+  "story": [
+   "Stanegate is a medieval name, and nobody knows what the Romans called the road. Two of their milestones are still standing beside it near Vindolanda, where they were first set up. It went on being the road across this part of the country until a new Military Road was built, after the siege of Carlisle in the rising of 1745."
+  ],
+  "more": [
+   [
+    "The History Blog, the Stanegate found at Settlingstones",
+    "https://www.thehistoryblog.com/archives/date/2021/01/01"
+   ]
+  ]
+ },
+ "r-lympne": {
+  "story": [
+   "The road goes through Folkestone, where Eanswith, the daughter of a king of Kent, had her convent in the seventh century. The sea took it, and in 1138 her bones were carried to a new church further inland. Then the Reformation came, and they disappeared.",
+   "In 1885 some workmen at the church opened up the north wall and found a lead box with a young woman's bones in it. They were tested in 2020. She had been between seventeen and twenty-one, and she'd died in the middle of the seventh century, so it may well be her."
+  ],
+  "more": [
+   [
+    "Wikipedia: Eanswith",
+    "https://en.wikipedia.org/wiki/Eanswith"
+   ]
+  ]
+ },
+ "r-lewes": {
+  "story": [
+   "On its way down to Lewes the road goes through Piltdown. In 1912 an amateur archaeologist called Charles Dawson said that workmen in a gravel pit there had given him a piece of a skull, which they'd broken up because they took it for a coconut that had turned to stone. With the jaw that was dug up beside it, it looked like something half way between an ape and a man, and people believed in it for forty years.",
+   "It was a human skull with the jaw of an orangutan. It was Dawson who had put them there."
+  ],
+  "more": [
+   [
+    "Wikipedia: Piltdown Man",
+    "https://en.wikipedia.org/wiki/Piltdown_Man"
+   ],
+   [
+    "Wikipedia: London to Lewes Way",
+    "https://en.wikipedia.org/wiki/London_to_Lewes_Way"
+   ]
+  ]
+ },
+ "r-greensand": {
+  "story": [
+   "The road went out of use so completely that some of what's known about it comes from the names of places. Streat is on it, and so is Stretham Manor beside the Adur, and both of them are called after the paved road that went by. At Stretham it crossed the river on a bridge that stood on wooden piles."
+  ],
+  "more": [
+   [
+    "Wikipedia: Sussex Greensand Way",
+    "https://en.wikipedia.org/wiki/Sussex_Greensand_Way"
+   ]
+  ]
+ },
+ "r-fen": {
+  "story": [
+   "Outside Peterborough it runs across Flag Fen, where there was already a causeway more than a thousand years before the Romans came. That one was made of timber, sixty thousand pieces of it, and it led out over the water to an island that somebody had built. All round it things had been put into the water. There were swords and spearheads, and gold earrings, and daggers that had been broken in half on purpose and laid one on top of the other."
+  ],
+  "more": [
+   [
+    "Wikipedia: Flag Fen",
+    "https://en.wikipedia.org/wiki/Flag_Fen"
+   ],
+   [
+    "Great Fen, a brief history",
+    "https://www.greatfen.org.uk/node/111"
+   ]
+  ]
+ },
+ "r-gask": {
+  "story": [
+   "In 1726 a man called Alexander Gordon wrote about a passage that was supposed to start under the Roman fort at Ardoch. It ran below the River Tay, people said, and came up in another fort on Grinnin Hill, and there was a great deal of treasure in it."
+  ],
+  "more": [
+   [
+    "Wikipedia: Ardoch Roman Fort",
+    "https://en.wikipedia.org/wiki/Ardoch_Roman_Fort"
+   ]
+  ]
+ },
+ "r-devana": {
+  "story": [
+   "A few miles out of Cambridge it goes by less than a mile from Wandlebury Ring. In the old story you could go up there alone by moonlight and call for a knight, and one would come out and fight you."
+  ],
+  "more": [
+   [
+    "Wikipedia: Via Devana",
+    "https://en.wikipedia.org/wiki/Via_Devana"
+   ]
+  ]
+ },
+ "r-ryknild": {
+  "story": [
+   "Nobody knows what the Romans called it. The name it has now comes from Ranulf Higden, a monk of Chester, who wrote in the fourteenth century that it started at St Davids in Wales and went all the way to the mouth of the Tyne. One of the oldest copies of his book spells the name Hikenil and the others Rikenild, so it has been mixed up with the Icknield Way ever since, which is a different road altogether. A stretch of it is still there to be seen in Sutton Park in Birmingham."
+  ],
+  "more": [
+   [
+    "Wikipedia: Icknield Street",
+    "https://en.wikipedia.org/wiki/Icknield_Street"
+   ]
+  ]
+ },
+ "r-portway": {
+  "story": [
+   "Port Way is a Saxon name, and it only means the road between one market town and the next. There are others in England. This one can be followed most of the way, but the end of it near Silchester has been lost for more than a hundred years, and the people who have gone looking for it don't agree about which gate of the town it went in at."
+  ],
+  "more": [
+   [
+    "Wikipedia: Port Way",
+    "https://en.wikipedia.org/wiki/Port_Way"
+   ]
+  ]
+ },
+ "path-aston": {
+  "story": [
+   "All over the country people used to believe that if a dead body was once carried across a piece of land, there was a right of way over it from then on."
+  ],
+  "more": [
+   [
+    "Wikipedia: Corpse road",
+    "https://en.wikipedia.org/wiki/Corpse_road"
+   ]
+  ]
+ },
+ "path-stretton": {
+  "story": [
+   "Ghosts were said to travel along the corpse roads too, in a straight line and close to the ground. So people were careful not to build anything across the way, or put up a wall or a fence that the dead would have to get past."
+  ],
+  "more": [
+   [
+    "Wikipedia: Corpse road",
+    "https://en.wikipedia.org/wiki/Corpse_road"
+   ]
+  ]
+ },
+ "cursus": {
+  "story": [
+   "One winter night in the 1920s an archaeologist called R. C. C. Clay was driving home across Bottlebush Down, beside the Cursus, when he saw somebody on a horse, out on the grass and going the same way as he was. The rider turned and galloped to get in front of him. He slowed down. Then the horseman swung round and rode along beside the car, about fifty yards off. He had bare legs and a long loose coat, and the horse had no bridle and no stirrups. He was waving something over his head, and he seemed to be threatening him with it.",
+   "After about a hundred yards the horse and the man were gone. Clay made a note of the place and went back the next day, and there was a low round burial mound just there.",
+   "Some years after that two girls who had been to a dance at Cranborne went to the policeman at Handley. A man on a horse had followed them over the down, they said, and frightened them. When people went round asking about it, there was an old shepherd who wanted to know if they meant the man on the horse who comes out of the opening in the pine wood."
+  ],
+  "more": [
+   [
+    "The Modern Antiquarian, Bottlebush Down, with Clay's account from L. V. Grinsell",
+    "https://www.themodernantiquarian.com/site/4755/bottlebush-down"
+   ]
+  ]
+ },
+ "kennetave": {
+  "story": [
+   "The far end of it was a ring of stones and timber posts on Overton Hill, called the Sanctuary. William Stukeley saw the stones there in the early 1700s and wrote about them, and he was only just in time, because the farmers broke them up in the 1720s. There are concrete posts now to show where everything stood."
+  ],
+  "more": [
+   [
+    "Wikipedia: The Sanctuary",
+    "https://en.wikipedia.org/wiki/The_Sanctuary"
+   ]
+  ]
+ },
+ "kilmartin": {
+  "story": [
+   "Canon William Greenwell opened the cairn at the north end in 1864. There were two rings of stones hidden underneath it, one inside the other, and two graves in the middle, and somebody had been buried there with a necklace made of jet."
+  ],
+  "more": [
+   [
+    "Wikipedia: Kilmartin Glen",
+    "https://en.wikipedia.org/wiki/Kilmartin_Glen"
+   ]
+  ]
+ },
+ "sky-boscawen": {
+  "story": [
+   "An old Welsh verse lists the three great meeting places of the bards of Britain, and one of them is called Beisgawen. People took that to be Boscawen-Un, and so when the bards of Cornwall began again in 1928, they held their first gathering at this ring."
+  ],
+  "more": [
+   [
+    "Wikipedia: Boscawen-Un",
+    "https://en.wikipedia.org/wiki/Boscawen-Un"
+   ]
+  ]
+ },
+ "apollo": {
+  "story": [
+   "The Irish end of the line is Skellig Michael, a rock out in the Atlantic where monks lived in stone huts at the top of a stairway they had made themselves. A German writer in the thirteenth century said that this was where St Patrick fought the last battle with the snakes of Ireland. In a story that's older than the monks, a man called Irr was coming over the sea with the first of the Irish when he was drowned, and he's buried on the rock."
+  ],
+  "more": [
+   [
+    "Wikipedia: Skellig Michael",
+    "https://en.wikipedia.org/wiki/Skellig_Michael"
+   ]
+  ]
+ },
+ "coldrum": {
+  "story": [
+   "People round here used to say that a battle was fought at Coldrum, and that a Black Prince is buried under the stones. And they said of these, as they did of all the old stones near the Medway, that nobody could ever count them and get it right."
+  ],
+  "more": [
+   [
+    "Wikipedia: Coldrum Long Barrow",
+    "https://en.wikipedia.org/wiki/Coldrum_Long_Barrow"
+   ]
+  ]
+ },
+ "winchester": {
+  "story": [
+   "There's a maze on the top of St Catherine's Hill, and it was cut into the turf at some time between 1647 and 1710. In the valley underneath are the pits that they dug for the dead in the Black Death."
+  ],
+  "more": [
+   [
+    "Wikipedia: St Catherine's Hill",
+    "https://en.wikipedia.org/wiki/St._Catherine%27s_Hill,_Hampshire"
+   ]
+  ]
+ },
+ "uffington": {
+  "story": [
+   "St George killed the dragon on Dragon Hill, on the flat top of it. There's a patch of bare chalk up there where the blood ran out, and grass has never grown on it."
+  ],
+  "more": [
+   [
+    "Wikipedia: Dragon Hill",
+    "https://en.wikipedia.org/wiki/Dragon_Hill,_Uffington"
+   ]
+  ]
+ },
+ "dinedor": {
+  "story": [
+   "There's a king buried at Hereford who came to get married. In 794 Ethelbert of East Anglia was promised a daughter of Offa, the King of Mercia, and then Offa changed his mind and had his head cut off. A monk is said to have brought the body to where the cathedral is now. People began to talk about miracles at the grave, and the church there was built again in stone."
+  ],
+  "more": [
+   [
+    "Wikipedia: Hereford Cathedral",
+    "https://en.wikipedia.org/wiki/Hereford_Cathedral"
+   ]
+  ]
+ },
+ "strand": {
+  "story": [
+   "At St Dunstan-in-the-West, on Fleet Street, two giants with clubs stand over the clock and strike the bells, and turn their heads as they do it. They may be meant for Gog and Magog. The story of Sweeney Todd, the barber who cut his customers' throats, is told about the same piece of street."
+  ],
+  "more": [
+   [
+    "Wikipedia: St Dunstan-in-the-West",
+    "https://en.wikipedia.org/wiki/St_Dunstan-in-the-West"
+   ]
+  ]
+ },
+ "stpauls": {
+  "story": [
+   "The Temple Church is round because the Church of the Holy Sepulchre in Jerusalem is. The Knights Templar built it, and it was consecrated in 1185 by the Patriarch of Jerusalem himself. There are stone knights lying on the floor of it."
+  ],
+  "more": [
+   [
+    "Wikipedia: Temple Church",
+    "https://en.wikipedia.org/wiki/Temple_Church"
+   ]
+  ]
+ },
+ "w4": {
+  "story": [
+   "Near St Ann's Well at Malvern there was once a hermit called Werstan. The Vikings had burned his monastery at Deerhurst, and he got away through the forest and made himself a cell on the hillside. He was murdered there, and the story is that the town of Great Malvern began on account of him."
+  ],
+  "more": [
+   [
+    "Wikipedia: St Ann's Well",
+    "https://en.wikipedia.org/wiki/St_Ann%27s_Well,_Malvern"
+   ]
+  ]
+ },
+ "w6": {
+  "story": [
+   "In the church at Llowes there's a great carved cross that people call Moll Walbee's Stone. Moll was their name for Maud, the wife of the lord of Hay, who was tremendously strong. She was building the castle at Hay, and carrying the stones for it in her apron, when one of them fell into her shoe. She pulled it out in a temper and flung it away over the Wye, and it came down in the churchyard at Llowes.",
+   "At Clyro there was a family called Baskerville, and people say that Arthur Conan Doyle was a friend of theirs and used to stay with them. He may have been thinking of their house when he wrote The Hound of the Baskervilles."
+  ],
+  "more": [
+   [
+    "Wikipedia: Llowes",
+    "https://en.wikipedia.org/wiki/Llowes"
+   ],
+   [
+    "Wikipedia: Clyro",
+    "https://en.wikipedia.org/wiki/Clyro"
+   ]
+  ]
+ },
+ "w8": {
+  "story": [
+   "If you walk round the old cross at Weobley seven times at midnight, saying the Lord's Prayer backwards, the Devil will come. The common to the east of the village was known for its witches."
+  ],
+  "more": [
+   [
+    "Wikipedia: Weobley",
+    "https://en.wikipedia.org/wiki/Weobley"
+   ]
+  ]
+ },
+ "gla-tinto": {
+  "story": [
+   "There's a huge heap of stones on the top of Tinto. The priests at St John's Kirk are said to have made people carry them up the hill to pay for their sins. One of the stones had a hole in it that was nearly always full of water. That was the mark of William Wallace's thumb, from the night before he beat the English at Boghall.",
+   "The hill is often covered in mist, and an old rhyme says that there's a chest hidden in it. Inside the chest there's a cup with a drop of something at the bottom, and you're told to drink it. A collector of old tales called John Francis Campbell heard in the 1860s that there was a story to go with it, and he couldn't get anybody to tell him what it was."
+  ],
+  "more": [
+   [
+    "The Modern Antiquarian, Tinto, with the old accounts",
+    "https://www.themodernantiquarian.com/site/9447/tinto"
+   ]
+  ]
+ },
+ "gla-walls": {
+  "story": [
+   "Mary, Queen of Scots, is said to have promised to marry Lord Darnley under a yew tree at Crookston Castle. He was murdered less than two years after the wedding. The tree was cut down in 1816, and somebody carved a model of the castle out of the wood."
+  ],
+  "more": [
+   [
+    "Wikipedia: Crookston Castle",
+    "https://en.wikipedia.org/wiki/Crookston_Castle"
+   ]
+  ]
+ },
+ "m-llangorse": {
+  "story": [
+   "There's supposed to be a city under Llangorse Lake. The people in it were so wicked that the water came up and covered them all, and the only one who was saved was a baby, floating in its cradle. Something else lives in there too. A Welsh poet called Lewys Glyn Cothi was already writing about the monster of the lake in the fifteenth century."
+  ],
+  "more": [
+   [
+    "Wikipedia: Llangorse Lake",
+    "https://en.wikipedia.org/wiki/Llangorse_Lake"
+   ]
+  ]
+ },
+ "m-cheshire": {
+  "story": [
+   "King Canute waded across the river at Knutsford, and he was shaking the sand out of his shoes when a wedding went by. He wished the two of them as many children as there were grains of it. People in the town still make patterns in the streets with coloured sand on May Day. A highwayman called Higgins lived there as well, and he's said to have had a tunnel under the Heath to hide what he'd stolen.",
+   "At the other end, at Hawkstone, there were giants in the Red Castle. A brother of theirs had caught Sir Gawain and was carrying him off across his saddle when Lancelot met him and killed him."
+  ],
+  "more": [
+   [
+    "Wikipedia: Knutsford",
+    "https://en.wikipedia.org/wiki/Knutsford"
+   ],
+   [
+    "Wikipedia: Hawkstone Park",
+    "https://en.wikipedia.org/wiki/Hawkstone_Park"
+   ]
+  ]
+ },
+ "m-arborlow": {
+  "story": [
+   "Two brothers climbed Oker Hill together, each with a young sycamore, and they planted the two trees side by side at the top. Then they went down on opposite sides, and they never saw one another again. Wordsworth wrote a poem about them. There's only one tree up there now."
+  ],
+  "more": [
+   [
+    "Derbyshire Archaeological Journal, 1912, A tradition about Oker Hill",
+    "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-2300-1/dissemination/pdf/034/DAJ_v034_1912_079-080.pdf"
+   ],
+   [
+    "Peak District Online, Oker",
+    "https://www.peakdistrictonline.co.uk/oker/"
+   ]
+  ]
+ },
+ "m-dorchester": {
+  "story": [
+   "On the green at Tolpuddle there's a very old sycamore. Six farm workers are said to have met under it and sworn to stand by one another, and for that they were sent to Australia as convicts."
+  ],
+  "more": [
+   [
+    "Wikipedia: Tolpuddle",
+    "https://en.wikipedia.org/wiki/Tolpuddle"
+   ]
+  ]
+ },
+ "m-essex": {
+  "story": [
+   "In 1582 a midwife called Ursula Kemp was hanged for a witch at the end of this line, in St Osyth. In 1921 the skeletons of two women were found in a garden in the village. One of them was in chains, and people said that it was her."
+  ],
+  "more": [
+   [
+    "Wikipedia: St Osyth",
+    "https://en.wikipedia.org/wiki/St_Osyth"
+   ]
+  ]
+ },
+ "m-ross": {
+  "story": [
+   "On the evening of 17 February 1575 the hill above Much Marcle began to move. It went on for three days, roaring, and carried whole trees down with it, and cattle, and the chapel at Kynaston. People called it the Wonder. The chapel bell was turned up by a plough nearly three hundred years afterwards."
+  ],
+  "more": [
+   [
+    "Wikipedia: Much Marcle",
+    "https://en.wikipedia.org/wiki/Much_Marcle"
+   ],
+   [
+    "Herefordshire Past, Much Marcle",
+    "https://herefordshirepast.co.uk/places/much-marcle/"
+   ]
+  ]
+ },
+ "m-llanthony": {
+  "story": [
+   "Jack o' Kent was a wizard, and he had made a bargain with the Devil. They built the bridge over the Monnow at Grosmont between them in a single night. The Devil was to have Jack's soul in return, whether he was buried inside the church or outside it. So when Jack was dying he told people to bury him under the church wall, where he'd be neither inside nor outside, and the Devil got nothing. Some people say that he's in the wall of Grosmont church, and others that he's across the river at Kentchurch."
+  ],
+  "more": [
+   [
+    "St Mary's, Kentchurch, on John o' Kent",
+    "https://stmaryskentchurch.org/history"
+   ],
+   [
+    "Mysterious Britain, the Monnow bridge",
+    "https://www.mysteriousbritain.co.uk/?p=3803"
+   ]
+  ]
+ },
+ "m-norfolk": {
+  "story": [
+   "There was a ghost at Happisburgh that had no legs. Its head hung down behind its back by a strip of skin. It was a smuggler who'd been murdered, and what was left of him was found in the well at Pump Hill."
+  ],
+  "more": [
+   [
+    "Wikipedia: Happisburgh",
+    "https://en.wikipedia.org/wiki/Happisburgh"
+   ]
+  ]
+ },
+ "m-tyne": {
+  "story": [
+   "Ovingham had two fairs a year. The Duke of Northumberland's pipers came to open them, in light blue coats with a silver moon on, and led everybody round the edge of the parish and back to the pub."
+  ],
+  "more": [
+   [
+    "Wikipedia: Ovingham",
+    "https://en.wikipedia.org/wiki/Ovingham"
+   ]
+  ]
+ },
+ "m-sinodun": {
+  "story": [
+   "There's a hollow on Sinodun Hill called the Money-Pit. Treasure is buried in it, and a raven guards it. The clump of trees near by is the Cuckoo Pen, because people believed that if you could shut a cuckoo in, the summer would never end."
+  ],
+  "more": [
+   [
+    "Wikipedia: Sinodun Hills",
+    "https://en.wikipedia.org/wiki/Sinodun_Hills"
+   ]
+  ]
+ },
+ "m-imber": {
+  "story": [
+   "The line goes through Imber, where nobody lives. In 1943 the Army told all hundred and fifty people in the village to leave, so that American soldiers could train there for the invasion of France. After the war they weren't allowed to come back. The church is still standing, and people are let in on a few days in the year."
+  ],
+  "more": [
+   [
+    "Wikipedia: Imber",
+    "https://en.wikipedia.org/wiki/Imber"
+   ]
+  ]
+ },
+ "m-clifford": {
+  "story": [
+   "Rosamund Clifford's father was lord of the castle, and one of its towers has her name. She was so beautiful that people called her Fair Rosamund, and King Henry II kept her as his mistress until she died, in about 1176."
+  ],
+  "more": [
+   [
+    "Wikipedia: Clifford Castle",
+    "https://en.wikipedia.org/wiki/Clifford_Castle"
+   ]
+  ]
+ },
+ "pen-b1a": {
+  "story": [
+   "There's a tunnel at the Chysauster end, under the old village. It was more than fifty feet long when it was first written about. It's one of the Cornish fogous, and nobody knows what they were for. This one has been blocked up."
+  ],
+  "more": [
+   [
+    "Wikipedia: Chysauster Ancient Village",
+    "https://en.wikipedia.org/wiki/Chysauster_Ancient_Village"
+   ]
+  ]
+ }
+}

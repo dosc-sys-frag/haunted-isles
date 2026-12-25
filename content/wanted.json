@@ -1,0 +1,70 @@
+[
+ {
+  "place": "ladywellglasgow",
+  "kind": "stone",
+  "try": [
+   [
+    "commons",
+    "The Lady Well.jpg"
+   ]
+  ]
+ },
+ {
+  "place": "falknerscircle",
+  "kind": "stone",
+  "try": [
+   [
+    "commons",
+    "Falkner's Circle from Trackway.jpg"
+   ]
+  ]
+ },
+ {
+  "place": "mardenhenge",
+  "kind": "stone",
+  "try": [
+   [
+    "commons",
+    "Marden Henge in Wiltshire.jpg"
+   ]
+  ],
+  "note": "the Geograph pictures of it are of an empty field"
+ },
+ {
+  "place": "carfurystone",
+  "kind": "stone",
+  "try": [],
+  "note": "no picture in its article; try Geograph square SW4434 again, it gave nothing on 25 December"
+ },
+ {
+  "place": "r-icknield",
+  "kind": "line",
+  "try": [
+   [
+    "commons",
+    "Icknield Way near Lewknor in Oxfordshire looking towards Shirburn Hill.jpg"
+   ]
+  ]
+ },
+ {
+  "place": "r-sarnhelen",
+  "kind": "line",
+  "try": [
+   [
+    "commons",
+    "Sarn Helen near Betws.jpg"
+   ]
+  ]
+ },
+ {
+  "place": "r-fosse",
+  "kind": "line",
+  "try": [
+   [
+    "commons",
+    "Fosse way from brinklow castle 6y07.JPG"
+   ]
+  ],
+  "note": "Geograph 7837319 is cars on a main road: not that one"
+ }
+]

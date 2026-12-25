@@ -1512,5 +1512,93 @@
    "u": "https://commons.wikimedia.org/wiki/File:View_of_Kilgoben_%28Kilgobbin%29_Castle%2C_5_miles_from_Dublin_-_RIA_MS_3_C_3115_-_From_Watercolour_by_Gabriel_Beranger_-_ca.1729-1817.jpg",
    "p": "Picture"
   }
+ },
+ {
+  "place": "ninemaidensboskednan",
+  "f": "an_ninemaidensboskednan",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Sharon Loxton",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/534066"
+  }
+ },
+ {
+  "place": "tregesealdancingstones",
+  "f": "an_tregesealdancingstones",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/230200"
+  }
+ },
+ {
+  "place": "cirencesteramphitheatre",
+  "f": "an_cirencesteramphitheatre",
+  "w": 640,
+  "h": 426,
+  "c": {
+   "a": "Rob Noble",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/3169512"
+  }
+ },
+ {
+  "place": "coetanarthurstdavids",
+  "f": "an_coetanarthurstdavids",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Alan Hughes",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/6679024"
+  }
+ },
+ {
+  "place": "boswensmenhir",
+  "f": "an_boswensmenhir",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Sheila Russell",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/75084"
+  }
+ },
+ {
+  "place": "callevasilchester",
+  "f": "an_callevasilchester",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Phil Smith",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/39846"
+  }
+ },
+ {
+  "place": "longstonesbeckhampton",
+  "f": "an_longstonesbeckhampton",
+  "w": 640,
+  "h": 427,
+  "c": {
+   "a": "Jim Champion",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1098223"
+  }
+ },
+ {
+  "place": "westlanyonquoit",
+  "f": "an_westlanyonquoit",
+  "w": 640,
+  "h": 429,
+  "c": {
+   "a": "Chris Andrews",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1964991"
+  }
  }
 ]

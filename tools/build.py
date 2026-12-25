@@ -50,6 +50,13 @@ def build():
     ids = [p['id'] for p in P] + [a['id'] for a in ANCIENT] + [h['id'] for h in HS]; assert len(set(ids)) == len(ids), 'two places have the same id'
     glow = [[h[0], h[1]] for h in H] + [[p['lon'], p['lat']] for p in P if p['k'] != 'stones']
     S = J('content/site.json')
+    # what stands on each ley and old road, and which of them each place is on (tools/lines.py)
+    # each line's own words, picture, further reading and what to leave off it: content/lines.json, by the line's id
+    MORE = J('content/lines.json'); known = {l['id'] for l in S['leys']}; assert not set(MORE) - known, f'content/lines.json has lines that are not on the map: {set(MORE) - known}'
+    for l in S['leys']: l.update(MORE.get(l['id'], {}))
+    import lines; ON = lines.join(S['leys'], [['p', p['id'], p['n'], p['lon'], p['lat']] for p in P] + [['a', a['id'], a['n'], a['lon'], a['lat']] for a in ANCIENT] + [['h', h['id'], h['n'], h['lon'], h['lat']] for h in HS])
+    for p in P:
+        if p['id'] in ON: p['on'] = ON[p['id']]
     out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], prints=[dict(f=x['f'], w=x['w'], h=x['h'], t=x['t'], y=x['when'], cap=x['say'], c=dict(a='Unknown' if x['by'] == 'maker not known' else x['by'], l=x['book'], u=x['u'])) for x in J('content/oldprints.json')], hero=S['hero'], crop=S['crop'], stories=[dict(id=s['id'], n=s['title'], tag=s['tag'], pl=s['where'], img=s.get('still', 'st_' + s['id'])) for s in sorted((J(f) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])])
     json.dump(out, open('data/guide.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     KIND = ['circle', 'stone', 'tomb', 'well', 'fort', 'mound']
