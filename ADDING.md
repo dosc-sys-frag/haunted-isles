@@ -205,7 +205,7 @@ The checker still points at short closers, clipped drafts and stock phrases. Tre
 
 ## The gradings
 
-**Last seen.** The latest date a source gives, said the way you would say it: "In the 1970s", "Some time before 1946, when she wrote it down". If people still see it, say who: "Guests still report her" (this needs a claim that says so). "No single date", "Only in the story" and "Never" are notes for the file, and the row is left off the page.
+**Last seen.** The latest date a source gives, said the way you would say it: "In the 1970s", "Some time before 1946, when she wrote it down". If people still see it, say who: "Guests still report her" (this needs a claim that says so). "No single date", "Only in the story" and "Never" are notes for the file, and the row is left off the page. Where it is "Never" there is no ghost story, so "Seen by" is left off the page as well (James, 25 December: "If there's no ghost story then seen by shouldn't show").
 
 **Seen by.** One whole phrase that makes sense to somebody who hasn't read the entry: who they were, and what they were doing or where they were. "Harry Martindale, an apprentice who was working up a ladder in the cellar", never "One man, up a ladder". If they heard it or felt it, say that. Never clip it down to a label (James, 24 December: "make it sound like human language, not like some weird chopped up thing"). Up to about 105 letters.
 
