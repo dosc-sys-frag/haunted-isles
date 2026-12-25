@@ -1,0 +1,74 @@
+{
+ "id": "bottlebush",
+ "n": "Bottlebush Down",
+ "pl": "near Sixpenny Handley, Dorset",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1927 on",
+ "lat": 50.9426,
+ "lon": -1.9768,
+ "tag": "A horseman rode beside an archaeologist's car, waving something over his head",
+ "text": [
+  "The road from Cranborne to Sixpenny Handley goes over Bottlebush Down, with old burial mounds in the grass beside it. People say that a man once lay down to rest on top of one of those mounds in the evening, and a crowd of little people in leather jerkins came and danced round him. It was put about afterwards that he was the curate of Handley.",
+  "Dr R. C. C. Clay drove home that way one night in the winter of 1927. He was an archaeologist, and he'd spent the day digging at a Bronze Age cemetery near the coast. A little way past Squirrel's Corner he saw a man on a horse, out on the down and going the same way as he was. The rider turned and came galloping towards the road, as if he meant to get there ahead of the car, and Clay slowed down to meet him. Then the horseman swung round again and rode along beside him instead, about fifty yards off.",
+  "The man had bare legs and a long loose coat. The horse had a long mane and tail, and there was no bridle on it and no stirrups. The rider's face was turned towards the car, though Clay couldn't make it out, and he was waving something over his head in his right hand, a thing on a shaft about two feet long, as if he was threatening him. It came to Clay that he was looking at a man from before history began.",
+  "They went on together like that for about a hundred yards, and then the horse and the man were gone. Clay took note of the place and came back in daylight, and there was a low round burial mound exactly there.",
+  "A few years later two girls who were on their way home from a dance at Cranborne went to the policeman at Handley. A man on a horse had followed them over the down, they said, and frightened them. Shepherds have met him since. When people went round asking about it, one old shepherd is said to have wanted to know if they meant the man on the horse who comes out of the opening in the pine wood."
+ ],
+ "visit": "The B3081 from Cranborne to Sixpenny Handley crosses the down. It's a fast road, and there's nowhere safe to stop on it. The mounds are on farmland beside the road.",
+ "grade": {
+  "last": "In the 1950s or before, by shepherds",
+  "by": "Dr R. C. C. Clay, an archaeologist who was driving home across the down at night",
+  "temper": 4,
+  "nerve": 3
+ },
+ "src": [
+  [
+   "The Modern Antiquarian, Bottlebush Down, with Clay's own account from L. V. Grinsell",
+   "https://www.themodernantiquarian.com/site/4755/bottlebush-down"
+  ],
+  [
+   "Fovant History, Dr Clay and his ghosts",
+   "https://fovanthistory.org/stories/ghosts/"
+  ]
+ ],
+ "checked": "2026-12-25",
+ "looked": "Clay's account as he gave it to L. V. Grinsell (The Archaeology of Wessex, 1958, p. 57), read as quoted on The Modern Antiquarian. Grinsell's book was not opened. Other tellings say 1924; Clay's own says the winter of 1927/8. The shepherd's words are from Kathleen Wiltshire (1984), who gives no source. The little people are from Aubrey Parke, Folklore 74 (1963), who had it second hand.",
+ "claims": [
+  {
+   "says": "Winter 1927/8, Clay excavating the Pokesdown urnfield, driving home to Fovant on the road from Cranborne to Handley, about 150 yards past Squirrel's Corner; horseman turned to reach the road ahead, Clay slowed, rider galloped parallel about 50 yards off; bare legs, long loose coat, long mane and tail, no bridle or stirrups; implement with a two-foot shaft waved in right hand; looked prehistoric; vanished after about 100 yards; low round barrow found at the spot next day",
+   "src": "https://www.themodernantiquarian.com/site/4755/bottlebush-down"
+  },
+  {
+   "says": "Alexander Keiller told Clay that two girls returning from a dance at Cranborne complained to the Handley policeman of a man on horseback who followed and frightened them; later reports from shepherds",
+   "src": "https://www.themodernantiquarian.com/site/4755/bottlebush-down"
+  },
+  {
+   "says": "An old shepherd asked whether they meant the horseman who comes out of the opening in the pine wood (Kathleen Wiltshire, 1984)",
+   "src": "https://www.themodernantiquarian.com/site/4755/bottlebush-down"
+  },
+  {
+   "says": "A man lay on a barrow on Bottlebush Down and saw little people in leather jerkins dance round him; said to be the curate of Handley, Rev. A. R. T. Bruce (Parke, Folklore, 1963)",
+   "src": "https://www.themodernantiquarian.com/site/4755/bottlebush-down"
+  },
+  {
+   "says": "Clay's Pokesdown urnfield paper, a Late Bronze Age urn-field, Antiquaries Journal 1927",
+   "src": "https://heritage.dorsetcouncil.gov.uk/Source/SDO20315"
+  },
+  {
+   "says": "Clay saw the Bronze Age horseman on Handley Downs and wrote about it",
+   "src": "https://fovanthistory.org/stories/ghosts/"
+  }
+ ],
+ "im": {
+  "f": "bottlebush",
+  "w": 640,
+  "h": 427,
+  "c": {
+   "a": "Simon Barnes",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/394357"
+  }
+ },
+ "ex": null
+}

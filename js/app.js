@@ -7,6 +7,7 @@
   const KIND = { haunt: ["Haunting", "#a9d8d2"], stones: ["Stones", "#cfba5c"], strange: ["Strange place", "#d48f66"] };
   const ANC = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
   const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment", sky: "Sun line", path: "Corpse road", road: "Old road" };
+  const ASK = { ley: "What is a ley line?", sky: "What is a sun line?", built: "What kind of line is this?", long: "What kind of line is this?" };
   const WHAT = {
     ley: "In the 1920s Alfred Watkins noticed that old places, such as mounds, stones, churches and castles, often seemed to stand in straight lines. He called the lines leys and thought they were the tracks of prehistoric travellers. Others have since said that they carry some kind of energy. Archaeologists don't accept either idea.",
     sky: "Some tombs and stone circles face the place where the sun rises or sets on a particular day, usually midsummer or midwinter. The line shows which way this one faces.",
@@ -190,10 +191,12 @@
   /* ---------- detail views ---------- */
   const ICON = { share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>', trip: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>' };
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;destination=" + x.lat + "," + x.lon);
-  function detailTop(prev, next, onShare, fav) {
+  /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
+  let viaLine = null; const BACKTO = { road: "The road", path: "The path" };
+  function detailTop(prev, next, onShare, fav, from) {
     const d = el("div", "d-top");
-    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (st.trail ? "Trail" : "List") + '</button><span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
-    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
+    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (from ? BACKTO[leyById[from].k] || "The line" : st.trail ? "Trail" : "List") + '</button><span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
+    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (from) { spot(null); openLey(from); return; } if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next); d.querySelector('[data-a="share"]').addEventListener("click", onShare);
     favButton(d, fav);
     return d;
@@ -204,21 +207,21 @@
   const wireLines = (c) => c.querySelectorAll("[data-ley]").forEach((b) => b.addEventListener("click", () => openLey(b.dataset.ley)));
   function openPlace(id, fromHash) {
     spot(null);
-    const p = byId[id]; if (!p) return; st.view = "place"; st.cur = id;
+    const p = byId[id]; if (!p) return; st.view = "place"; st.cur = id; const from = viaLine; viaLine = null;
     if (!fromHash) history.replaceState(null, "", "#p-" + id);
     const order = st.order.includes(id) ? st.order : P.slice().sort(sorters.az).map((x) => x.id), i = order.indexOf(id);
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
     const w = el("div", "detail");
-    w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length]), () => share(p.n, p.tag), p.id));
+    w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length]), () => share(p.n, p.tag), p.id, from));
     let h = Entry.photo(p);
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += Entry.story(p);
     if (window.Grades) h += Grades.facts(p.g, esc);
-    h += Entry.visit(p) + goTo(p) + (window.Trips ? '<p class="golink"><button type="button" data-a="trip">' + ICON.trip + "Add to a road trip</button></p>" : "") + Entry.src(p);
+    h += Entry.visit(p) + goTo(p) + (window.Trips ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "");
     h += onLines(p.id);
-    h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>";
+    h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>" + Entry.src(p);
     const c = el("div", null, h); w.appendChild(c);
     /* the map goes quiet while a recording plays */
     c.querySelectorAll("audio").forEach((a) => { let was = false; a.addEventListener("play", () => { was = !!(window.MapSound && MapSound.on()); if (was) MapSound.stop(); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => { if (was) { was = false; MapSound.start(); } })); });
@@ -237,17 +240,17 @@
   }
   /* a place or an ancient site, by its id */
   const anyPlace = (x) => byId[x] || A.find((a) => a.id === x) || H.find((h) => h.id === x);
-  const TRIPLINK = '<p class="golink"><button type="button" data-a="trip">';
+  const TRIPLINK = '<p class="golink"><button type="button" class="warm" data-a="trip">';
   function tripButton(c, id) {
     const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => Trips.choose({ ids: [id], by: anyPlace }));
   }
   function openSimple(kind, x, eyebrow, text, link, keep) {
-    st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search);
+    st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search); const from = viaLine; viaLine = null;
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + eyebrow + "</small></span>";
-    const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; List</button>' + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
-    top.firstChild.addEventListener("click", () => { spot(null); renderList(); }); w.appendChild(top);
+    const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; ' + (from ? BACKTO[leyById[from].k] || "The line" : "List") + "</button>" + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
+    top.firstChild.addEventListener("click", () => { spot(null); if (from) openLey(from); else renderList(); }); w.appendChild(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
-    const c = el("div", null, text + (link ? '<p class="golink"><a href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + (keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + Entry.ask(x) + onLines(x.id) + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>");
+    const c = el("div", null, text + onLines(x.id) + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>" + (link ? '<p class="golink"><a class="out" href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + (keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + Entry.ask(x));
     const pi = c.querySelector(".d-img img"); if (pi) { const ok = () => pi.classList.remove("in"); if (pi.complete && pi.naturalWidth) ok(); else pi.addEventListener("load", ok); }
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); c.querySelectorAll("[data-ley]").forEach((b) => b.addEventListener("click", () => { spot(null); openLey(b.dataset.ley); })); w.appendChild(c);
     if (keep && window.Trips) { tripButton(c, keep); favButton(top, keep); }
@@ -277,7 +280,7 @@
     openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + Entry.rest(a) + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
   }
   function openLey(id, fromHash) {
-    const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id;
+    const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id; viaLine = null;
     if (!fromHash) history.replaceState(null, "", "#l-" + id);
     const i = L.indexOf(l);
     head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + miles(l.km) + "</small></span>";
@@ -289,19 +292,18 @@
     /* what stands on it that is not already named as one of its places: worked out by tools/lines.py every time the site is built */
     const named = new Set(stops.filter(Boolean).map((f) => f.id)), also = (l.on || []).filter((o) => !named.has(o[1])), goOn = (o) => o[0] === "p" ? openPlace(o[1]) : o[0] === "a" ? (A.find((x) => x.id === o[1]) || {}).i != null && openAncient(A.find((x) => x.id === o[1]).i) : openHaunt(H.find((x) => x.id === o[1]).i);
     let h = (l.im ? Entry.photo({ im: l.im, n: l.n }) : "") + '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>" + (l.story || []).map((t) => "<p>" + esc(t) + "</p>").join("");
-    h += '<div class="acts"><button type="button" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
-    if (WHAT[l.k]) h += "<h3>What this is</h3><p>" + WHAT[l.k] + "</p>";
+    h += '<div class="acts"><button type="button" class="warm" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
     h += "<h3>" + (l.k === "sky" || l.k === "path" || l.k === "road" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m, i) => "<li>" + (stops[i] ? '<button type="button" class="lk" data-stop="' + i + '">' + esc(m) + "</button>" : esc(m)) + "</li>").join("") + "</ol>";
     /* each with its picture and its line, as in the list, so that a road or a ley can be followed from one thing to the next */
     const thing = (o) => o[0] === "p" ? byId[o[1]] : o[0] === "a" ? A.find((x) => x.id === o[1]) : H.find((x) => x.id === o[1]);
     const onRow = (o, i) => { const x = thing(o); if (!x) return ""; const pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : "", sub = o[0] === "p" ? x.tag : o[0] === "h" ? x.t : (x.s || "").split(". ")[0] + "."; return '<li><button type="button" class="row" data-on="' + i + '">' + (pc ? '<span class="ph"><img loading="lazy" src="img/' + pc + '.jpg"' + (window.Trips ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + "<span><b>" + esc(x.n) + '</b><span class="pl">' + esc(x.pl || "") + '</span><span class="tg">' + esc(sub) + "</span></span></button></li>"; };
     const rows = also.map(onRow).join("");   /* the old stones arrive a moment after the rest; the panel is drawn again when they do */
     if (rows) h += "<h3>" + (l.k === "road" ? "On or beside this road" : l.k === "path" ? "On this path" : named.size ? "Also on this line" : "On this line") + '</h3><ul class="rows onl">' + rows + "</ul>";
-    if (l.k !== "road" && l.k !== "path") h += '<p><a href="patterns.html#leys">More about ley lines</a></p>';
+    if (WHAT[l.k]) h += '<details class="what"><summary>' + ASK[l.k] + "</summary><div><p>" + WHAT[l.k] + '</p><p><a href="patterns.html#leys">More about ley lines</a></p></div></details>';
     h += "<h3>" + (l.more ? "Read more" : "Source") + '</h3><ul class="links">' + [l.src].concat(l.more || []).map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul>";
     const c = el("div", null, h); w.appendChild(c);
-    c.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => stops[+b.dataset.stop]()));
-    c.querySelectorAll("[data-on]").forEach((b) => b.addEventListener("click", () => goOn(also[+b.dataset.on])));
+    c.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => { viaLine = id; stops[+b.dataset.stop](); viaLine = null; }));
+    c.querySelectorAll("[data-on]").forEach((b) => b.addEventListener("click", () => { viaLine = id; goOn(also[+b.dataset.on]); viaLine = null; }));
     { const pic = c.querySelector(".d-img img"); if (pic) { const ok = () => pic.classList.remove("in"); if (pic.complete && pic.naturalWidth) ok(); else pic.addEventListener("load", ok); } }
     c.querySelector('[data-a="zoom"]').addEventListener("click", () => { if (!wide()) setSnap("slim"); fitLey(l); }); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
@@ -319,7 +321,7 @@
     w.appendChild(top);
     const pts = stops.map((p) => p.lat + "," + p.lon);
     const dir = "https://www.google.com/maps/dir/?api=1&origin=" + pts[0] + "&destination=" + pts[pts.length - 1] + (pts.length > 2 ? "&waypoints=" + pts.slice(1, -1).join("%7C") : "");
-    const c = el("div", null, '<div class="eyebrow tr">trail</div><h2>' + esc(t.n) + '</h2><p class="pl">' + esc(t.how) + ". Best time: " + esc(t.when) + '.</p><p>' + esc(t.intro) + '</p><div class="acts"><a href="' + dir + '" rel="noopener">Directions</a><button type="button" data-a="trip">Make this a road trip</button><button type="button" data-a="share">Share</button></div><h3>The stops</h3><ol class="stops">' +
+    const c = el("div", null, '<div class="eyebrow tr">trail</div><h2>' + esc(t.n) + '</h2><p class="pl">' + esc(t.how) + ". Best time: " + esc(t.when) + '.</p><p>' + esc(t.intro) + '</p><div class="acts"><button type="button" class="warm" data-a="trip">Make this a road trip</button><a href="' + dir + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div><h3>The stops</h3><ol class="stops">' +
       stops.map((p) => '<li><button type="button" data-go="' + p.id + '"><span><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.visit) + "</small></span></button></li>").join("") + "</ol><p>" + esc(t.tip) + '</p><p class="pl" style="font-size:.9rem">About ' + Trips.say(km * 0.621371 * Trips.ROAD) + " in all.</p>");
     w.appendChild(c);
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
