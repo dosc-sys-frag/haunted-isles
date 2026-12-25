@@ -2,7 +2,7 @@
    To change her for the next one, change the few lines below. After `until` the line on the title screen, the snow (there and on
    the first screen of the story) and the different light on the map all go by themselves. `id` is the place on the map; `story` is the page
    the title screen opens; `snowTo` is the part of the story where the snow stops, as the view moves on to the next part. */
-window.HI_FEATURED = { id: "oxney", edition: "Christmas Edition", when: "Start with", more: "Then meet the other # ghosts in Places", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
+window.HI_FEATURED = { id: "oxney", edition: "Christmas Edition", when: "Start with", more: "Then explore the other ‘Places’ around the country", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
 
 /* The row at the top of Places while the featured ghost is up: [place, when, a line about it, another picture if the usual one is wrong for the season]. The lines are the calendar's. */
 window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
@@ -39,11 +39,11 @@ window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
   if (document.body.dataset.page === "places") { if (F.snow) { document.body.classList.add("snowy"); Snow(document.body, () => { const t = document.getElementById("themes"); return t && t.hidden ? 0 : Math.max(0, Math.min(1, 1.5 - scrollY / (innerHeight * 0.6))); }); } return; }
   const cover = document.getElementById("cover"); if (!cover) return;
   const a = document.createElement("a"); a.className = "cv-feat"; a.href = F.story; a.draggable = false;
-  const s = document.createElement("small"), b = document.createElement("b"); s.textContent = F.when; b.textContent = F.name; a.append(s, b); const frame = cover.querySelector(".cv-frame"); frame.append(a); cover.classList.add("has-feat");
+  const s = document.createElement("small"), b = document.createElement("b"); s.textContent = F.when; b.textContent = F.name; a.append(s, b); const frame = cover.querySelector(".cv-frame"), tease = frame.querySelector(".cv-tease"); frame.insertBefore(a, tease); cover.classList.add("has-feat");
   /* which edition it is, under the title, and the way to the rest of the row on Places */
   if (F.edition) { const p = document.createElement("p"); p.className = "cv-ed"; p.textContent = F.edition; frame.querySelector("h1").after(p); }
   const left = F.row ? F.row.list.length - 1 : 0;
-  const m = document.createElement("a"); if (F.more && left > 1) { m.className = "cv-more"; m.href = "places.html"; m.draggable = false; m.textContent = F.more.replace("#", left); frame.append(m); }
+  const m = document.createElement("a"); if (F.more && left > 1) { m.className = "cv-more"; m.href = "places.html"; m.draggable = false; m.textContent = F.more.replace("#", left); frame.insertBefore(m, tease); }
   /* so that coming back from the story lands on the map */
   [a, m].forEach((x) => x.addEventListener("click", () => { try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} }));
   if (F.snow) Snow(cover);
