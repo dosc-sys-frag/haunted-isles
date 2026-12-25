@@ -1,0 +1,91 @@
+{
+ "id": "steddyhole",
+ "n": "Steddy Hole",
+ "pl": "Capel-le-Ferne, near Folkestone, Kent",
+ "nat": "England",
+ "k": "strange",
+ "era": "3 August 1856",
+ "lat": 51.0958,
+ "lon": 1.204,
+ "tag": "A soldier set out to walk two sisters from Dover to Folkestone. The next day he was seen alone, with their cloaks on",
+ "text": [
+  "Steddy Hole is a hollow at the top of the cliffs, a little way off the road from Dover just before it goes down the hill into Folkestone. A footpath runs through it to cut off a bend, and the Valiant Sailor is close by. Nobody going past on the road can see into it.",
+  "At five o'clock on the morning of Sunday 3 August 1856, a labourer called George Marsh was sitting on the bank about a mile short of there, lacing up his boots, when a soldier in a red jacket went by with a young woman on each arm. They were talking and laughing. The soldier asked him what time it was.",
+  "The young women were Caroline and Maria Back. Their mother took in washing for the officers of the British Swiss Legion, at 5 Albion Place in Dover, and the soldier was Dedea Redanies, a Serbian in the Legion who had been bringing the washing to the house for a year and courting Caroline for most of it. That Saturday evening she had given him back his portrait, and he had bought a knife from a cutler in the town. He asked to take her to the camp at Shorncliffe in the morning to meet his sister. Her mother said that Caroline was too poorly to walk so far, and that if she went, Maria must go as well.",
+  "A carpenter from Folkestone, Thomas Gurling, found the sisters in the hollow not long afterwards. They were lying a little way apart, and they had both been stabbed. The next morning a foreigner came into a grocer's shop at Lower Hardres, near Canterbury, with one woman's black cloak over his shoulder and another round his middle. He bought paper and pens and sat in the shop for an hour and a half, writing. One of his letters began \"Dearest Mother Back\". It said that he had asked the two of them to sit down, and they wouldn't, because the grass was wet.",
+  "A constable caught up with him that afternoon on the road outside Canterbury, and he stabbed himself in the chest and lived. He pleaded guilty to killing Caroline, and he wouldn't change it when the judge advised him to. They hanged him at Maidstone on New Year's Day 1857. A ballad about it was soon on sale, and it was still being sung in Kent a hundred years afterwards, and in Newfoundland.",
+  "There's nothing at Steddy Hole to show where it happened."
+ ],
+ "visit": "The hollow is in the rough ground of the Warren, below the top of Dover Hill on the Folkestone side of Capel-le-Ferne. The cliffs there slip, and paths down into the Warren are sometimes closed, so keep to the path along the top.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "nerve": 0
+ },
+ "src": [
+  [
+   "The trial, Maidstone Journal, 23 December 1856, as given on Dover Kent Archives",
+   "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  ],
+  [
+   "George Frampton in Bygone Kent",
+   "https://bygonekent.substack.com/p/how-the-murder-of-two-sisters-became"
+  ],
+  [
+   "Musical Traditions: George Spicer",
+   "https://mustrad.co.uk/articles/g_spicer.htm"
+  ]
+ ],
+ "checked": "2026-12-25",
+ "looked": "Written from the trial report in the Maidstone Journal of 23 December 1856 (the prosecution's opening, the evidence of John and Mary Back, George Marsh, Richard Kitham, Elizabeth Atwood and Constable Fryer, and the letter as read in court), read in the transcript on Dover Kent Archives. The newspaper itself was not opened. Ages differ: the mother said 19 and 17 in court, counsel said 18 and 16, so no ages are given. When they were found is seven in counsel's opening and eight in later retellings, so no hour is given. No ghost story found for the place in two searches.",
+ "claims": [
+  {
+   "says": "Marsh on the bank at five, lacing his boots; the soldier in a red jacket with a woman on each arm, talking and laughing, asked the time; about a mile from where they were found",
+   "src": "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  },
+  {
+   "says": "Kitham: Steady Hole; a short footpath which cuts off a little curve in the road. Counsel: a hollow a short distance from the road, removed from the observation of anyone passing",
+   "src": "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  },
+  {
+   "says": "John Back: 5 Albion Place; acquainted about a year; he brought the soldiers' washing; paying addresses seven or eight months. Mrs Back: Caroline poorly, Maria to go too; portrait given back on the Saturday evening",
+   "src": "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  },
+  {
+   "says": "John Green, cutler at Dover, sold him the knife on the Saturday evening",
+   "src": "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  },
+  {
+   "says": "Elizabeth Atwood, Lower Hardres: two capes, one over his shoulder and one round his middle; in the shop an hour and a half; the letter 'Dearest Mother Back'; 'the grass being wet, they refused'",
+   "src": "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  },
+  {
+   "says": "Bodies found at some little distance from one another; Gurling first found them",
+   "src": "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  },
+  {
+   "says": "Fryer took him near Milton Chapel outside Canterbury on the Monday afternoon; he stabbed himself; pleaded guilty to Caroline's murder and persisted against the judge's advice",
+   "src": "http://dover-kent.com/Valiant-Sailor-Capel.html"
+  },
+  {
+   "says": "Hanged at Maidstone on New Year's Day 1857; ballads published shortly afterwards; sung as far as Nova Scotia and Newfoundland",
+   "src": "https://bygonekent.substack.com/p/how-the-murder-of-two-sisters-became"
+  },
+  {
+   "says": "George Spicer (1906 to 1981) of Kent sang The Folkestone Murder; no memorial at Steddy Hole",
+   "src": "https://mustrad.co.uk/articles/g_spicer.htm"
+  }
+ ],
+ "im": {
+  "f": "steddyhole",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Robin Webster",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/3298583"
+  }
+ },
+ "ex": null
+}
