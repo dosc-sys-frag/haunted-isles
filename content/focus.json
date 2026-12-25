@@ -1,1750 +1,437 @@
-{
- "a75": [
-  58,
-  50
- ],
- "abbeyhouse": [
-  49,
-  50
- ],
- "abergeldie": [
-  82,
-  50
- ],
- "abhartach": [
-  38,
-  50
- ],
- "ackergill": [
-  46,
-  50
- ],
- "adamsgrave": [
-  50,
-  50
- ],
- "airth": [
-  48,
-  50
- ],
- "alderley": [
-  40,
-  50
- ],
- "alloway": [
-  46,
-  50
- ],
- "altonbarnes": [
-  50,
-  50
- ],
- "an_abingdonbridge": [
-  48,
-  50
- ],
- "an_ardblaircastle": [
-  53,
-  50
- ],
- "an_ardrossancastle": [
-  64,
-  50
- ],
- "an_arthursstonedorstone": [
-  35,
-  50
- ],
- "an_ballylumforddolmen": [
-  38,
-  50
- ],
- "an_barclodiadygawres": [
-  57,
-  50
- ],
- "an_belasknap": [
-  22,
-  50
- ],
- "an_beltanystonecircle": [
-  59,
-  50
- ],
- "an_boscawenun": [
-  43,
-  50
- ],
- "an_brimscastle": [
-  58,
-  50
- ],
- "an_brochofclickimin": [
-  60,
-  50
- ],
- "an_brochofcullingsburgh": [
-  50,
-  50
- ],
- "an_bursledon": [
-  50,
-  5
- ],
- "an_cairnpapplehill": [
-  73,
-  50
- ],
- "an_calfhouse": [
-  68,
-  50
- ],
- "an_carbisdalecastle": [
-  47,
-  50
- ],
- "an_carregsamson": [
-  36,
-  50
- ],
- "an_carrowkeel": [
-  40,
-  50
- ],
- "an_carrowmore": [
-  57,
-  50
- ],
- "an_carwynnenquoit": [
-  46,
-  50
- ],
- "an_chirtonhall": [
-  28,
-  50
- ],
- "an_clachantrushal": [
-  50,
-  58
- ],
- "an_clavacairns": [
-  40,
-  50
- ],
- "an_cloisters": [
-  54,
-  50
- ],
- "an_clonbeithcastle": [
-  37,
-  50
- ],
- "an_cohawtomb": [
-  46,
-  50
- ],
- "an_corracloonacourttomb": [
-  60,
-  50
- ],
- "an_craigcrookcastle": [
-  0,
-  50
- ],
- "an_crosskirkbroch": [
-  71,
-  50
- ],
- "an_denburyhill": [
-  58,
-  50
- ],
- "an_devilsquoits": [
-  45,
-  50
- ],
- "an_dolltor": [
-  40,
-  50
- ],
- "an_dolmenofthefourmaols": [
-  39,
-  50
- ],
- "an_dornochcastle": [
-  55,
-  50
- ],
- "an_drombegstonecircle": [
-  52,
-  50
- ],
- "an_duckerson": [
-  18,
-  50
- ],
- "an_duddofivestones": [
-  45,
-  50
- ],
- "an_dunadd": [
-  57,
-  50
- ],
- "an_dunaonghasa": [
-  45,
-  50
- ],
- "an_duntryleague": [
-  50,
-  72
- ],
- "an_durringtonwalls": [
-  39,
-  50
- ],
- "an_easteraquhorthies": [
-  51,
-  50
- ],
- "an_eastgatehotel": [
-  67,
-  50
- ],
- "an_edinshallbroch": [
-  58,
-  50
- ],
- "an_fairytoot": [
-  34,
-  50
- ],
- "an_finnmccoolsfingers": [
-  49,
-  50
- ],
- "an_fivewells": [
-  34,
-  50
- ],
- "an_flaskhighgate": [
-  60,
-  50
- ],
- "an_garletoncastle": [
-  58,
-  50
- ],
- "an_gaulstownportaltomb": [
-  56,
-  50
- ],
- "an_giantsgraveblackcomb": [
-  50,
-  47
- ],
- "an_giantsring": [
-  42,
-  50
- ],
- "an_glasshayes": [
-  85,
-  50
- ],
- "an_glencullenstandingst": [
-  50,
-  34
- ],
- "an_gowarddolmen": [
-  50,
-  35
- ],
- "an_greycairnsofcamster": [
-  58,
-  50
- ],
- "an_greywethers": [
-  51,
-  50
- ],
- "an_gulliverstavern": [
-  68,
-  50
- ],
- "an_halliggyefogou": [
-  42,
-  50
- ],
- "an_hawkstone": [
-  38,
-  50
- ],
- "an_hellstone": [
-  42,
-  50
- ],
- "an_hettypeglerstump": [
-  50,
-  42
- ],
- "an_hillofuisneach": [
-  50,
-  52
- ],
- "an_kilgobbincastle": [
-  100,
-  50
- ],
- "an_knockcastle": [
-  33,
-  50
- ],
- "an_knowth": [
-  50,
-  42
- ],
- "an_leechwell": [
-  69,
-  50
- ],
- "an_lennoxtower": [
-  40,
-  50
- ],
- "an_lesquitequoit": [
-  66,
-  50
- ],
- "an_listoghil": [
-  64,
-  50
- ],
- "an_loanheadofdaviot": [
-  66,
-  50
- ],
- "an_lochmabenstone": [
-  50,
-  45
- ],
- "an_lochnellcastle": [
-  78,
-  50
- ],
- "an_longmanofwilmington": [
-  50,
-  74
- ],
- "an_longstonemottistone": [
-  50,
-  82
- ],
- "an_longstoneofminchinha": [
-  50,
-  43
- ],
- "an_lowerbell": [
-  52,
-  50
- ],
- "an_lugburylongbarrow": [
-  50,
-  50
- ],
- "an_macduffscastle": [
-  54,
-  50
- ],
- "an_machriemoor": [
-  41,
-  50
- ],
- "an_maenllia": [
-  55,
-  50
- ],
- "an_magheraghanrushcourt": [
-  60,
-  50
- ],
- "an_maidencastle": [
-  60,
-  50
- ],
- "an_mayburghhenge": [
-  26,
-  50
- ],
- "an_meldrumhouse": [
-  78,
-  50
- ],
- "an_menacuddle": [
-  50,
-  73
- ],
- "an_menscryfa": [
-  50,
-  10
- ],
- "an_merrivalestonerows": [
-  50,
-  81
- ],
- "an_monkswellwavertree": [
-  50,
-  25
- ],
- "an_moylishawedgetomb": [
-  57,
-  50
- ],
- "an_newcollegelane": [
-  55,
-  50
- ],
- "an_ninestones": [
-  64,
-  50
- ],
- "an_ninestonesclose": [
-  69,
-  50
- ],
- "an_northambridge": [
-  32,
-  50
- ],
- "an_oldfarmhousesouthamp": [
-  49,
-  50
- ],
- "an_oldsarum": [
-  60,
-  50
- ],
- "an_ourladyswell": [
-  50,
-  40
- ],
- "an_ousdalebroch": [
-  50,
-  48
- ],
- "an_owainglyndwrhotel": [
-  60,
-  50
- ],
- "an_parclebreoschambered": [
-  36,
-  50
- ],
- "an_pipersbodminmoor": [
-  50,
-  22
- ],
- "an_pipersstburyan": [
-  48,
-  50
- ],
- "an_pipersstones": [
-  66,
-  50
- ],
- "an_poindandhisman": [
-  48,
-  50
- ],
- "an_porlockstonecircle": [
-  60,
-  50
- ],
- "an_poulnabronedolmen": [
-  54,
-  50
- ],
- "an_punchbowllancashire": [
-  86,
-  50
- ],
- "an_rempstonestonecircle": [
-  52,
-  50
- ],
- "an_ringlestoneinn": [
-  12,
-  50
- ],
- "an_royallyceumtheatre": [
-  50,
-  15
- ],
- "an_rudstonmonolith": [
-  50,
-  70
- ],
- "an_saltounhall": [
-  82,
-  50
- ],
- "an_scorhill": [
-  52,
-  50
- ],
- "an_seahenge": [
-  46,
-  50
- ],
- "an_shardendlake": [
-  86,
-  50
- ],
- "an_stblaiseswell": [
-  50,
-  20
- ],
- "an_stgwenfaenswell": [
-  50,
-  50
- ],
- "an_stlythanschamberedto": [
-  49,
-  50
- ],
- "an_stoneylittletonlongb": [
-  58,
-  50
- ],
- "an_stpatrickswellclonme": [
-  56,
-  50
- ],
- "an_strichenstonecircle": [
-  48,
-  50
- ],
- "an_swinside": [
-  66,
-  50
- ],
- "an_thornboroughhenges": [
-  50,
-  50
- ],
- "an_torhousestonecircle": [
-  54,
-  50
- ],
- "an_torwoodbroch": [
-  52,
-  50
- ],
- "an_twelveapostlesdumfri": [
-  61,
-  50
- ],
- "an_twelveapostlesilkley": [
-  58,
-  50
- ],
- "an_unstanchamberedcairn": [
-  50,
-  66
- ],
- "an_uraghstonecircle": [
-  50,
-  100
- ],
- "an_wauludsbank": [
-  50,
-  50
- ],
- "an_waunmawn": [
-  54,
-  50
- ],
- "an_whitelady": [
-  50,
-  50
- ],
- "an_withypoolstonecircle": [
-  46,
-  50
- ],
- "an_woodhenge": [
-  58,
-  50
- ],
- "an_wormyhillockhenge": [
-  52,
-  50
- ],
- "an_zennorquoit": [
-  43,
-  50
- ],
- "annis": [
-  50,
-  50
- ],
- "arthurstone": [
-  48,
-  50
- ],
- "avebury": [
-  58,
-  50
- ],
- "balgonie": [
-  38,
-  50
- ],
- "ballechin": [
-  78,
-  50
- ],
- "ballygally": [
-  5,
-  50
- ],
- "barnbougle": [
-  54,
-  50
- ],
- "beaghmore": [
-  54,
-  50
- ],
- "bearhotel": [
-  59,
-  50
- ],
- "beaulieu": [
-  50,
-  38
- ],
- "bedlay": [
-  37,
-  50
- ],
- "belgrave": [
-  28,
-  50
- ],
- "bella": [
-  85,
-  50
- ],
- "berkeley": [
-  50,
-  52
- ],
- "berry": [
-  17,
-  50
- ],
- "berwyn": [
-  18,
-  50
- ],
- "bettiscombe": [
-  60,
-  50
- ],
- "biddy": [
-  34,
-  50
- ],
- "bilsington": [
-  50,
-  57
- ],
- "blaskets": [
-  62,
-  50
- ],
- "blickling": [
-  46,
-  50
- ],
- "bluebell": [
-  46,
-  50
- ],
- "blythburgh": [
-  64,
-  50
- ],
- "bodmin": [
-  57,
-  50
- ],
- "bodminbeast": [
-  55,
-  50
- ],
- "boleskine": [
-  65,
-  50
- ],
- "bonnybridge": [
-  46,
-  50
- ],
- "borley": [
-  72,
-  50
- ],
- "borth": [
-  40,
-  50
- ],
- "borthwick": [
-  50,
-  0
- ],
- "bradley": [
-  0,
-  50
- ],
- "bramshill": [
-  37,
-  50
- ],
- "brentor": [
-  52,
-  50
- ],
- "brigidwell": [
-  50,
-  32
- ],
- "broadhaven": [
-  48,
-  50
- ],
- "brochofmousa": [
-  30,
-  50
- ],
- "brocketarms": [
-  40,
-  50
- ],
- "brodgar": [
-  50,
-  0
- ],
- "brucecastle": [
-  49,
-  50
- ],
- "bryncelli": [
-  37,
-  50
- ],
- "burford": [
-  46,
-  50
- ],
- "burfordpriory": [
-  45,
-  50
- ],
- "burtonagnes": [
-  55,
-  50
- ],
- "byards": [
-  39,
-  50
- ],
- "cadair": [
-  51,
-  50
- ],
- "cadburycastle": [
-  40,
-  50
- ],
- "callanish": [
-  37,
-  50
- ],
- "canewdon": [
-  50,
-  32
- ],
- "carleton": [
-  70,
-  50
- ],
- "castlegrant": [
-  68,
-  50
- ],
- "castlerigg": [
-  48,
-  50
- ],
- "causeway": [
-  29,
-  50
- ],
- "cerne": [
-  50,
-  36
- ],
- "chambercombe": [
-  44,
-  50
- ],
- "chanctonbury": [
-  38,
-  50
- ],
- "chanonry": [
-  57,
-  50
- ],
- "charlesfort": [
-  48,
-  50
- ],
- "charleville": [
-  50,
-  14
- ],
- "chillingham": [
-  40,
-  50
- ],
- "chislehurst": [
-  40,
-  50
- ],
- "chunquoit": [
-  94,
-  50
- ],
- "cleary": [
-  33,
-  50
- ],
- "cleyhill": [
-  68,
-  50
- ],
- "clophill": [
-  40,
-  50
- ],
- "cobdens": [
-  66,
-  50
- ],
- "cocklane": [
-  50,
-  50
- ],
- "coeffin": [
-  33,
-  50
- ],
- "coininghouse": [
-  49,
-  50
- ],
- "coldrum": [
-  60,
-  50
- ],
- "comlongon": [
-  64,
-  50
- ],
- "cooneen": [
-  50,
-  50
- ],
- "corryvreckan": [
-  46,
-  50
- ],
- "cortachy": [
-  41,
-  50
- ],
- "cottingley": [
-  46,
-  50
- ],
- "craigdarroch": [
-  58,
-  50
- ],
- "craighouse": [
-  54,
-  50
- ],
- "creechhill": [
-  60,
-  50
- ],
- "culzean": [
-  40,
-  50
- ],
- "dalby": [
-  58,
-  50
- ],
- "deadmanswalk": [
-  50,
-  56
- ],
- "dechmont": [
-  47,
-  50
- ],
- "devilsbridge": [
-  50,
-  58
- ],
- "dinasemrys": [
-  96,
-  50
- ],
- "dolphin": [
-  50,
-  50
- ],
- "doonhill": [
-  69,
-  50
- ],
- "doonwell": [
-  50,
-  50
- ],
- "dover": [
-  50,
-  50
- ],
- "dowth": [
-  66,
-  50
- ],
- "dozmary": [
-  94,
-  50
- ],
- "drury": [
-  52,
-  50
- ],
- "duckettsgrove": [
-  73,
-  50
- ],
- "dunluce": [
-  60,
-  50
- ],
- "dunstaffnage": [
-  50,
-  50
- ],
- "duntrune": [
-  48,
-  50
- ],
- "dunvegan": [
-  73,
-  50
- ],
- "dunwich": [
-  48,
-  50
- ],
- "durdhamdown": [
-  85,
-  50
- ],
- "dwarfiestane": [
-  52,
-  50
- ],
- "dyke": [
-  56,
-  50
- ],
- "eastbridge": [
-  50,
-  50
- ],
- "eastkirkby": [
-  35,
-  50
- ],
- "edgehill": [
-  60,
-  50
- ],
- "edinburghcastle": [
-  48,
-  50
- ],
- "eildon": [
-  46,
-  50
- ],
- "elsham": [
-  52,
-  50
- ],
- "enfield": [
-  49,
-  50
- ],
- "epworth": [
-  50,
-  50
- ],
- "ethie": [
-  60,
-  50
- ],
- "exmoorbeast": [
-  58,
-  50
- ],
- "eynhallow": [
-  70,
-  50
- ],
- "farthingloe": [
-  50,
-  0
- ],
- "ferryboat": [
-  65,
-  50
- ],
- "flannan": [
-  52,
-  50
- ],
- "formby": [
-  36,
-  50
- ],
- "furness": [
-  76,
-  50
- ],
- "fyvie": [
-  51,
-  50
- ],
- "galdenoch": [
-  51,
-  50
- ],
- "georgecrawley": [
-  0,
-  50
- ],
- "glamis": [
-  52,
-  50
- ],
- "glastonbury": [
-  50,
-  0
- ],
- "goldenfleece": [
-  50,
-  59
- ],
- "goodrich": [
-  46,
-  50
- ],
- "goodwin": [
-  50,
-  50
- ],
- "grannykempockstone": [
-  50,
-  63
- ],
- "grenadier": [
-  50,
-  48
- ],
- "greyfriars": [
-  48,
-  50
- ],
- "griananofaileach": [
-  54,
-  50
- ],
- "guildhall": [
-  43,
-  50
- ],
- "gullion": [
-  44,
-  50
- ],
- "gunby": [
-  76,
-  50
- ],
- "hagbeara": [
-  50,
-  45
- ],
- "haltadans": [
-  52,
-  50
- ],
- "hampton": [
-  22,
-  50
- ],
- "hellfire": [
-  57,
-  50
- ],
- "hellfirecaves": [
-  50,
-  78
- ],
- "hermitage": [
-  25,
-  50
- ],
- "herne": [
-  50,
-  46
- ],
- "herstmonceux": [
-  46,
-  50
- ],
- "hever": [
-  50,
-  68
- ],
- "hexham": [
-  62,
-  50
- ],
- "highgate": [
-  62,
-  50
- ],
- "hillhouse": [
-  62,
-  50
- ],
- "hinton": [
-  56,
-  50
- ],
- "holyrood": [
-  49,
-  50
- ],
- "hoofmarks": [
-  0,
-  50
- ],
- "huntingtower": [
-  42,
-  50
- ],
- "hurlers": [
-  38,
-  50
- ],
- "hylton": [
-  50,
-  50
- ],
- "inveraray": [
-  19,
-  50
- ],
- "jaysgrave": [
-  22,
-  50
- ],
- "jinglinggeordie": [
-  38,
-  50
- ],
- "julliberriesgrave": [
-  55,
-  50
- ],
- "kilmainham": [
-  50,
-  24
- ],
- "kinneil": [
-  58,
-  50
- ],
- "kitscoty": [
-  50,
-  50
- ],
- "knighton": [
-  52,
-  50
- ],
- "knock": [
-  50,
-  42
- ],
- "knockma": [
-  46,
-  50
- ],
- "knocknarea": [
-  60,
-  50
- ],
- "knowlton": [
-  40,
-  50
- ],
- "kyteler": [
-  65,
-  50
- ],
- "labbacalleewedgetomb": [
-  50,
-  50
- ],
- "lambton": [
-  50,
-  50
- ],
- "latoon": [
-  43,
-  50
- ],
- "leap": [
-  65,
-  50
- ],
- "leeds": [
-  64,
-  50
- ],
- "leithhall": [
-  69,
-  50
- ],
- "linlithgow": [
-  68,
-  50
- ],
- "lir": [
-  33,
-  50
- ],
- "littleport": [
-  70,
-  50
- ],
- "llancaiach": [
-  54,
-  50
- ],
- "llynfan": [
-  38,
-  50
- ],
- "lochness": [
-  99,
-  50
- ],
- "loftus": [
-  70,
-  50
- ],
- "longmeg": [
-  33,
-  50
- ],
- "loughcrew": [
-  46,
-  50
- ],
- "loughgur": [
-  48,
-  50
- ],
- "lud": [
-  50,
-  0
- ],
- "lumley": [
-  50,
-  25
- ],
- "macdui": [
-  53,
-  50
- ],
- "maggiewall": [
-  70,
-  50
- ],
- "marykings": [
-  50,
-  33
- ],
- "mawnan": [
-  42,
-  50
- ],
- "meggernie": [
-  24,
-  50
- ],
- "menantol": [
-  27,
-  50
- ],
- "mermaidinn": [
-  54,
-  50
- ],
- "mey": [
-  42,
-  50
- ],
- "minsden": [
-  34,
-  50
- ],
- "minster": [
-  68,
-  50
- ],
- "mitchells": [
-  40,
-  50
- ],
- "montrose": [
-  100,
-  50
- ],
- "morar": [
-  62,
-  50
- ],
- "mordiford": [
-  50,
-  49
- ],
- "muncaster": [
-  52,
-  50
- ],
- "munlochy": [
-  42,
-  50
- ],
- "navanfort": [
-  37,
-  50
- ],
- "neidpath": [
-  50,
-  22
- ],
- "netley": [
-  25,
-  50
- ],
- "newark": [
-  49,
-  50
- ],
- "newgrange": [
-  42,
-  50
- ],
- "newinn": [
-  50,
-  36
- ],
- "newstead": [
-  40,
-  50
- ],
- "newtonhouse": [
-  70,
-  50
- ],
- "nineladies": [
-  51,
-  50
- ],
- "northberwick": [
-  42,
-  50
- ],
- "odonoghue": [
-  60,
-  50
- ],
- "oldbank": [
-  69,
-  50
- ],
- "ordsall": [
-  55,
-  50
- ],
- "overtoun": [
-  48,
-  50
- ],
- "oweynagat": [
-  52,
-  50
- ],
- "oxney_ruin": [
-  38,
-  50
- ],
- "pendle": [
-  42,
-  50
- ],
- "pentreifan": [
-  10,
-  50
- ],
- "plasteg": [
-  55,
-  50
- ],
- "playhouse": [
-  56,
-  50
- ],
- "pluckley": [
-  0,
-  50
- ],
- "pointofayr": [
-  52,
-  50
- ],
- "prestbury": [
-  50,
-  50
- ],
- "prestonmanor": [
-  95,
-  50
- ],
- "queens": [
-  68,
-  50
- ],
- "queensberry": [
-  52,
-  50
- ],
- "ram": [
-  62,
-  50
- ],
- "raynham": [
-  58,
-  50
- ],
- "reay": [
-  41,
-  50
- ],
- "reculver": [
-  52,
-  50
- ],
- "redlion": [
-  50,
-  20
- ],
- "rendlesham": [
-  60,
-  50
- ],
- "rhossili": [
-  18,
-  50
- ],
- "richborough": [
-  32,
-  50
- ],
- "richmond": [
-  56,
-  50
- ],
- "rochester": [
-  91,
-  50
- ],
- "rollright": [
-  54,
-  50
- ],
- "royalcastle": [
-  24,
-  50
- ],
- "rufford": [
-  30,
-  50
- ],
- "sandwood": [
-  50,
-  50
- ],
- "sawney": [
-  63,
-  50
- ],
- "scarborough": [
-  5,
-  50
- ],
- "schiehallion": [
-  36,
-  50
- ],
- "schooner": [
-  60,
-  50
- ],
- "semerwater": [
-  45,
-  50
- ],
- "shelbourne": [
-  50,
-  50
- ],
- "shipwrights": [
-  58,
-  50
- ],
- "shrieking": [
-  44,
-  50
- ],
- "silburyhill": [
-  39,
-  50
- ],
- "simonside": [
-  56,
-  50
- ],
- "skarabrae": [
-  48,
-  50
- ],
- "skirrid": [
-  42,
-  50
- ],
- "slyne": [
-  31,
-  50
- ],
- "solway": [
-  62,
-  50
- ],
- "soutra": [
-  54,
-  50
- ],
- "springhill": [
-  38,
-  50
- ],
- "standingstonesofsten": [
-  54,
-  50
- ],
- "stanton": [
-  49,
-  50
- ],
- "stiperstones": [
-  42,
-  50
- ],
- "stirling": [
-  47,
-  50
- ],
- "stkevins": [
-  13,
-  50
- ],
- "stmichael": [
-  74,
-  50
- ],
- "stocksbridge": [
-  65,
-  50
- ],
- "stonehenge": [
-  26,
-  50
- ],
- "suleskerry": [
-  45,
-  50
- ],
- "suttonhoo": [
-  70,
-  50
- ],
- "talbot": [
-  56,
-  50
- ],
- "tantallon": [
-  60,
-  50
- ],
- "tara": [
-  50,
-  50
- ],
- "tarr": [
-  60,
-  50
- ],
- "tinkinswood": [
-  60,
-  50
- ],
- "todmorden": [
-  28,
-  50
- ],
- "tomboftheeagles": [
-  57,
-  50
- ],
- "tower": [
-  59,
-  50
- ],
- "treasurer": [
-  43,
-  50
- ],
- "trencromhill": [
-  55,
-  50
- ],
- "tulloch": [
-  47,
-  50
- ],
- "vaults": [
-  50,
-  60
- ],
- "wandlebury": [
-  16,
-  50
- ],
- "warboys": [
-  82,
-  50
- ],
- "wayland": [
-  56,
-  50
- ],
- "wemyss": [
-  42,
-  50
- ],
- "westkennet": [
-  47,
-  50
- ],
- "whitby": [
-  71,
-  50
- ],
- "wicklowgaol": [
-  39,
-  50
- ],
- "willington": [
-  50,
-  50
- ],
- "winefride": [
-  50,
-  50
- ],
- "wistman": [
-  62,
-  50
- ],
- "wood_fort": [
-  50,
-  50
- ],
- "wood_mound": [
-  54,
-  50
- ],
- "wood_stones": [
-  52,
-  50
- ],
- "wood_tower": [
-  58,
-  50
- ],
- "wood_well": [
-  42,
-  50
- ],
- "woolpit": [
-  50,
-  18
- ],
- "wymering": [
-  20,
-  50
- ],
- "zennor": [
-  51,
-  50
- ]
-}
+{"a75": [58, 50],
+ "abbeyhouse": [49, 50],
+ "abergeldie": [82, 50],
+ "abhartach": [38, 50],
+ "ackergill": [46, 50],
+ "adamsgrave": [50, 50],
+ "airth": [48, 50],
+ "alderley": [40, 50],
+ "alloway": [46, 50],
+ "altonbarnes": [50, 50],
+ "an_abingdonbridge": [48, 50],
+ "an_ardblaircastle": [53, 50],
+ "an_ardrossancastle": [64, 50],
+ "an_arthursstonedorstone": [35, 50],
+ "an_ballylumforddolmen": [38, 50],
+ "an_barclodiadygawres": [57, 50],
+ "an_belasknap": [22, 50],
+ "an_beltanystonecircle": [59, 50],
+ "an_boscawenun": [43, 50],
+ "an_brimscastle": [58, 50],
+ "an_brochofclickimin": [60, 50],
+ "an_brochofcullingsburgh": [50, 50],
+ "an_bursledon": [50, 5],
+ "an_cairnpapplehill": [73, 50],
+ "an_calfhouse": [68, 50],
+ "an_carbisdalecastle": [47, 50],
+ "an_carregsamson": [36, 50],
+ "an_carrowkeel": [40, 50],
+ "an_carrowmore": [57, 50],
+ "an_carwynnenquoit": [46, 50],
+ "an_chirtonhall": [28, 50],
+ "an_clachantrushal": [50, 58],
+ "an_clavacairns": [40, 50],
+ "an_cloisters": [54, 50],
+ "an_clonbeithcastle": [37, 50],
+ "an_cohawtomb": [46, 50],
+ "an_corracloonacourttomb": [60, 50],
+ "an_craigcrookcastle": [0, 50],
+ "an_crosskirkbroch": [71, 50],
+ "an_denburyhill": [58, 50],
+ "an_devilsquoits": [45, 50],
+ "an_dolltor": [40, 50],
+ "an_dolmenofthefourmaols": [39, 50],
+ "an_dornochcastle": [55, 50],
+ "an_drombegstonecircle": [52, 50],
+ "an_duckerson": [18, 50],
+ "an_duddofivestones": [45, 50],
+ "an_dunadd": [57, 50],
+ "an_dunaonghasa": [45, 50],
+ "an_duntryleague": [50, 72],
+ "an_durringtonwalls": [39, 50],
+ "an_easteraquhorthies": [51, 50],
+ "an_eastgatehotel": [67, 50],
+ "an_edinshallbroch": [58, 50],
+ "an_fairytoot": [34, 50],
+ "an_finnmccoolsfingers": [49, 50],
+ "an_fivewells": [34, 50],
+ "an_flaskhighgate": [60, 50],
+ "an_garletoncastle": [58, 50],
+ "an_gaulstownportaltomb": [56, 50],
+ "an_giantsgraveblackcomb": [50, 47],
+ "an_giantsring": [42, 50],
+ "an_glasshayes": [85, 50],
+ "an_glencullenstandingst": [50, 34],
+ "an_gowarddolmen": [50, 35],
+ "an_greycairnsofcamster": [58, 50],
+ "an_greywethers": [51, 50],
+ "an_gulliverstavern": [68, 50],
+ "an_halliggyefogou": [42, 50],
+ "an_hawkstone": [38, 50],
+ "an_hellstone": [42, 50],
+ "an_hettypeglerstump": [50, 42],
+ "an_hillofuisneach": [50, 52],
+ "an_kilgobbincastle": [100, 50],
+ "an_knockcastle": [33, 50],
+ "an_knowth": [50, 42],
+ "an_leechwell": [69, 50],
+ "an_lennoxtower": [40, 50],
+ "an_lesquitequoit": [66, 50],
+ "an_listoghil": [64, 50],
+ "an_loanheadofdaviot": [66, 50],
+ "an_lochmabenstone": [50, 45],
+ "an_lochnellcastle": [78, 50],
+ "an_longmanofwilmington": [50, 74],
+ "an_longstonemottistone": [50, 82],
+ "an_longstoneofminchinha": [50, 43],
+ "an_lowerbell": [52, 50],
+ "an_lugburylongbarrow": [50, 50],
+ "an_macduffscastle": [54, 50],
+ "an_machriemoor": [41, 50],
+ "an_maenllia": [55, 50],
+ "an_magheraghanrushcourt": [60, 50],
+ "an_maidencastle": [60, 50],
+ "an_mayburghhenge": [26, 50],
+ "an_meldrumhouse": [78, 50],
+ "an_menacuddle": [50, 73],
+ "an_menscryfa": [50, 10],
+ "an_merrivalestonerows": [50, 81],
+ "an_monkswellwavertree": [50, 25],
+ "an_moylishawedgetomb": [57, 50],
+ "an_newcollegelane": [55, 50],
+ "an_ninestones": [64, 50],
+ "an_ninestonesclose": [69, 50],
+ "an_northambridge": [32, 50],
+ "an_oldfarmhousesouthamp": [49, 50],
+ "an_oldsarum": [60, 50],
+ "an_ourladyswell": [50, 40],
+ "an_ousdalebroch": [50, 48],
+ "an_owainglyndwrhotel": [60, 50],
+ "an_parclebreoschambered": [36, 50],
+ "an_pipersbodminmoor": [50, 22],
+ "an_pipersstburyan": [48, 50],
+ "an_pipersstones": [66, 50],
+ "an_poindandhisman": [48, 50],
+ "an_porlockstonecircle": [60, 50],
+ "an_poulnabronedolmen": [54, 50],
+ "an_punchbowllancashire": [86, 50],
+ "an_rempstonestonecircle": [52, 50],
+ "an_ringlestoneinn": [12, 50],
+ "an_royallyceumtheatre": [50, 15],
+ "an_rudstonmonolith": [50, 70],
+ "an_saltounhall": [82, 50],
+ "an_scorhill": [52, 50],
+ "an_seahenge": [46, 50],
+ "an_shardendlake": [86, 50],
+ "an_stblaiseswell": [50, 20],
+ "an_stgwenfaenswell": [50, 50],
+ "an_stlythanschamberedto": [49, 50],
+ "an_stoneylittletonlongb": [58, 50],
+ "an_stpatrickswellclonme": [56, 50],
+ "an_strichenstonecircle": [48, 50],
+ "an_swinside": [66, 50],
+ "an_thornboroughhenges": [50, 50],
+ "an_torhousestonecircle": [54, 50],
+ "an_torwoodbroch": [52, 50],
+ "an_twelveapostlesdumfri": [61, 50],
+ "an_twelveapostlesilkley": [58, 50],
+ "an_unstanchamberedcairn": [50, 66],
+ "an_uraghstonecircle": [50, 100],
+ "an_wauludsbank": [50, 50],
+ "an_waunmawn": [54, 50],
+ "an_whitelady": [50, 50],
+ "an_withypoolstonecircle": [46, 50],
+ "an_woodhenge": [58, 50],
+ "an_wormyhillockhenge": [52, 50],
+ "an_zennorquoit": [43, 50],
+ "annis": [50, 50],
+ "arthurstone": [48, 50],
+ "avebury": [58, 50],
+ "balgonie": [38, 50],
+ "ballechin": [78, 50],
+ "ballygally": [5, 50],
+ "barnbougle": [54, 50],
+ "beaghmore": [54, 50],
+ "bearhotel": [59, 50],
+ "beaulieu": [50, 38],
+ "bedlay": [37, 50],
+ "belgrave": [28, 50],
+ "bella": [85, 50],
+ "berkeley": [50, 52],
+ "berry": [17, 50],
+ "berwyn": [18, 50],
+ "bettiscombe": [60, 50],
+ "biddy": [34, 50],
+ "bilsington": [50, 57],
+ "blaskets": [62, 50],
+ "blickling": [46, 50],
+ "bluebell": [46, 50],
+ "blythburgh": [64, 50],
+ "bodmin": [57, 50],
+ "bodminbeast": [55, 50],
+ "boleskine": [65, 50],
+ "bonnybridge": [46, 50],
+ "borley": [72, 50],
+ "borth": [40, 50],
+ "borthwick": [50, 0],
+ "bradley": [0, 50],
+ "bramshill": [37, 50],
+ "brentor": [52, 50],
+ "brigidwell": [50, 32],
+ "broadhaven": [48, 50],
+ "brochofmousa": [30, 50],
+ "brocketarms": [40, 50],
+ "brodgar": [50, 0],
+ "brucecastle": [49, 50],
+ "bryncelli": [37, 50],
+ "burford": [46, 50],
+ "burfordpriory": [45, 50],
+ "burtonagnes": [55, 50],
+ "byards": [39, 50],
+ "cadair": [51, 50],
+ "cadburycastle": [40, 50],
+ "callanish": [37, 50],
+ "canewdon": [50, 32],
+ "carleton": [70, 50],
+ "castlegrant": [68, 50],
+ "castlerigg": [48, 50],
+ "causeway": [29, 50],
+ "cerne": [50, 36],
+ "chambercombe": [44, 50],
+ "chanctonbury": [38, 50],
+ "chanonry": [57, 50],
+ "charlesfort": [48, 50],
+ "charleville": [50, 14],
+ "chillingham": [40, 50],
+ "chislehurst": [40, 50],
+ "chunquoit": [94, 50],
+ "cleary": [33, 50],
+ "cleyhill": [68, 50],
+ "clophill": [40, 50],
+ "cobdens": [66, 50],
+ "cocklane": [50, 50],
+ "coeffin": [33, 50],
+ "coininghouse": [49, 50],
+ "coldrum": [12, 50],
+ "comlongon": [64, 50],
+ "cooneen": [50, 50],
+ "corryvreckan": [46, 50],
+ "cortachy": [41, 50],
+ "cottingley": [46, 50],
+ "craigdarroch": [58, 50],
+ "craighouse": [54, 50],
+ "creechhill": [60, 50],
+ "culzean": [40, 50],
+ "dalby": [90, 50],
+ "deadmanswalk": [50, 56],
+ "dechmont": [47, 50],
+ "devilsbridge": [50, 58],
+ "dinasemrys": [96, 50],
+ "dolphin": [50, 50],
+ "doonhill": [69, 50],
+ "doonwell": [50, 50],
+ "dover": [50, 50],
+ "dowth": [66, 50],
+ "dozmary": [94, 50],
+ "drury": [52, 50],
+ "duckettsgrove": [73, 50],
+ "dunluce": [60, 50],
+ "dunstaffnage": [50, 50],
+ "duntrune": [48, 50],
+ "dunvegan": [73, 50],
+ "dunwich": [48, 50],
+ "durdhamdown": [85, 50],
+ "dwarfiestane": [52, 50],
+ "dyke": [56, 50],
+ "eastbridge": [50, 50],
+ "eastkirkby": [35, 50],
+ "edgehill": [60, 50],
+ "edinburghcastle": [48, 50],
+ "eildon": [46, 50],
+ "elsham": [52, 50],
+ "enfield": [49, 50],
+ "epworth": [50, 50],
+ "ethie": [60, 50],
+ "exmoorbeast": [58, 50],
+ "eynhallow": [70, 50],
+ "farthingloe": [50, 0],
+ "ferryboat": [65, 50],
+ "flannan": [52, 50],
+ "formby": [36, 50],
+ "furness": [76, 50],
+ "fyvie": [51, 50],
+ "galdenoch": [51, 50],
+ "georgecrawley": [0, 50],
+ "glamis": [52, 50],
+ "glastonbury": [50, 0],
+ "goldenfleece": [50, 59],
+ "goodrich": [46, 50],
+ "goodwin": [50, 50],
+ "grannykempockstone": [50, 63],
+ "grenadier": [50, 48],
+ "greyfriars": [48, 50],
+ "griananofaileach": [54, 50],
+ "guildhall": [43, 50],
+ "gullion": [44, 50],
+ "gunby": [76, 50],
+ "hagbeara": [50, 45],
+ "haltadans": [52, 50],
+ "hampton": [22, 50],
+ "hellfire": [57, 50],
+ "hellfirecaves": [50, 78],
+ "hermitage": [25, 50],
+ "herne": [50, 46],
+ "herstmonceux": [46, 50],
+ "hever": [50, 68],
+ "hexham": [62, 50],
+ "highgate": [62, 50],
+ "hillhouse": [62, 50],
+ "hinton": [56, 50],
+ "holyrood": [49, 50],
+ "hoofmarks": [0, 50],
+ "huntingtower": [42, 50],
+ "hurlers": [38, 50],
+ "hylton": [50, 50],
+ "inveraray": [19, 50],
+ "jaysgrave": [22, 50],
+ "jinglinggeordie": [38, 50],
+ "julliberriesgrave": [55, 50],
+ "kilmainham": [50, 24],
+ "kinneil": [58, 50],
+ "kitscoty": [50, 50],
+ "knighton": [52, 50],
+ "knock": [50, 42],
+ "knockma": [46, 50],
+ "knocknarea": [60, 50],
+ "knowlton": [40, 50],
+ "kyteler": [65, 50],
+ "labbacalleewedgetomb": [50, 50],
+ "lambton": [50, 50],
+ "latoon": [43, 50],
+ "leap": [65, 50],
+ "leeds": [64, 50],
+ "leithhall": [69, 50],
+ "linlithgow": [68, 50],
+ "lir": [33, 50],
+ "littleport": [45, 50],
+ "llancaiach": [54, 50],
+ "llynfan": [38, 50],
+ "lochness": [99, 50],
+ "loftus": [70, 50],
+ "longmeg": [33, 50],
+ "loughcrew": [46, 50],
+ "loughgur": [48, 50],
+ "lud": [50, 0],
+ "lumley": [50, 25],
+ "macdui": [53, 50],
+ "maggiewall": [70, 50],
+ "marykings": [50, 33],
+ "mawnan": [42, 50],
+ "meggernie": [24, 50],
+ "menantol": [27, 50],
+ "mermaidinn": [54, 50],
+ "mey": [42, 50],
+ "minsden": [34, 50],
+ "minster": [68, 50],
+ "mitchells": [40, 50],
+ "montrose": [100, 50],
+ "morar": [62, 50],
+ "mordiford": [50, 49],
+ "muncaster": [52, 50],
+ "munlochy": [42, 50],
+ "navanfort": [37, 50],
+ "neidpath": [50, 22],
+ "netley": [25, 50],
+ "newark": [49, 50],
+ "newgrange": [42, 50],
+ "newinn": [50, 36],
+ "newstead": [40, 50],
+ "newtonhouse": [70, 50],
+ "nineladies": [51, 50],
+ "northberwick": [42, 50],
+ "odonoghue": [60, 50],
+ "oldbank": [69, 50],
+ "ordsall": [55, 50],
+ "overtoun": [48, 50],
+ "oweynagat": [52, 50],
+ "oxney_ruin": [38, 50],
+ "pendle": [42, 50],
+ "pentreifan": [10, 50],
+ "plasteg": [55, 50],
+ "playhouse": [56, 50],
+ "pluckley": [0, 50],
+ "pointofayr": [52, 50],
+ "prestbury": [50, 50],
+ "prestonmanor": [95, 50],
+ "queens": [68, 50],
+ "queensberry": [52, 50],
+ "ram": [62, 50],
+ "raynham": [58, 50],
+ "reay": [41, 50],
+ "reculver": [52, 50],
+ "redlion": [50, 20],
+ "rendlesham": [60, 50],
+ "rhossili": [18, 50],
+ "richborough": [32, 50],
+ "richmond": [56, 50],
+ "rochester": [91, 50],
+ "rollright": [54, 50],
+ "royalcastle": [24, 50],
+ "rufford": [30, 50],
+ "sandwood": [50, 50],
+ "sawney": [63, 50],
+ "scarborough": [5, 50],
+ "schiehallion": [36, 50],
+ "schooner": [60, 50],
+ "semerwater": [45, 50],
+ "shelbourne": [50, 50],
+ "shipwrights": [58, 50],
+ "shrieking": [44, 50],
+ "silburyhill": [39, 50],
+ "simonside": [56, 50],
+ "skarabrae": [48, 50],
+ "skirrid": [42, 50],
+ "slyne": [31, 50],
+ "solway": [62, 50],
+ "soutra": [54, 50],
+ "springhill": [38, 50],
+ "standingstonesofsten": [54, 50],
+ "stanton": [14, 50],
+ "stiperstones": [42, 50],
+ "stirling": [47, 50],
+ "stkevins": [13, 50],
+ "stmichael": [74, 50],
+ "stocksbridge": [65, 50],
+ "stonehenge": [26, 50],
+ "suleskerry": [45, 50],
+ "suttonhoo": [70, 50],
+ "talbot": [56, 50],
+ "tantallon": [60, 50],
+ "tara": [50, 50],
+ "tarr": [60, 50],
+ "tinkinswood": [60, 50],
+ "todmorden": [28, 50],
+ "tomboftheeagles": [57, 50],
+ "tower": [59, 50],
+ "treasurer": [43, 50],
+ "trencromhill": [55, 50],
+ "tulloch": [47, 50],
+ "vaults": [50, 60],
+ "wandlebury": [16, 50],
+ "warboys": [82, 50],
+ "wayland": [56, 50],
+ "wemyss": [15, 50],
+ "westkennet": [47, 50],
+ "whitby": [71, 50],
+ "wicklowgaol": [39, 50],
+ "willington": [50, 50],
+ "winefride": [50, 50],
+ "wistman": [62, 50],
+ "wood_fort": [50, 50],
+ "wood_mound": [54, 50],
+ "wood_stones": [52, 50],
+ "wood_tower": [58, 50],
+ "wood_well": [42, 50],
+ "woolpit": [50, 18],
+ "wymering": [20, 50],
+ "zennor": [51, 50]}

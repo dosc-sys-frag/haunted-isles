@@ -57,7 +57,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .d-top{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:space-between;padding:0 0 10px;margin:0 -12px 2px;padding-left:12px;padding-right:12px;background:var(--peat);box-shadow:0 6px 10px -4px var(--peat)}
 .d-top button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--moss);background:var(--bog);cursor:pointer;font-family:var(--caps);letter-spacing:.06em;white-space:nowrap}
 .d-img{position:relative;border-radius:12px;overflow:hidden;background:#070908;margin-bottom:10px}
-.d-img img{width:100%;max-height:44vh;object-fit:cover;filter:saturate(.85)}
+.d-img img{width:100%;height:auto;max-height:52vh;object-fit:cover;filter:saturate(.85)}
 .d-img .cred{position:absolute;right:8px;bottom:6px;text-shadow:0 1px 2px #000}
 .d-none{border-radius:12px;aspect-ratio:16/7;display:grid;place-items:center;font:italic 400 1.05rem var(--display);color:var(--ash);background:repeating-linear-gradient(135deg,#101412 0 10px,#0c0f0e 10px 20px);margin-bottom:10px}
 .detail h2{font-size:clamp(1.8rem,7vw,2.5rem);margin:.1em 0}
