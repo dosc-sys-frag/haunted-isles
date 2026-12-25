@@ -1389,11 +1389,6 @@
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
-"line:blackwardine": {
-"words": "d1d2f2c403",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "line:bluestone": {
 "words": "8abdee5d86",
 "pictures": "97d170e155",
@@ -1664,11 +1659,6 @@
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
-"line:r-assail": {
-"words": "3382d2d5af",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "line:r-brighton": {
 "words": "1cf41f0303",
 "pictures": "97d170e155",
@@ -1676,11 +1666,6 @@
 },
 "line:r-cade": {
 "words": "d0014d7a61",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
-"line:r-chualann": {
-"words": "dfd30c86df",
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
@@ -1704,33 +1689,13 @@
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
-"line:r-devil": {
-"words": "35c5a98bc5",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "line:r-doverrich": {
 "words": "6921b0a190",
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
-"line:r-ermin": {
-"words": "76588a9b72",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
-"line:r-ermine": {
-"words": "2442db0526",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "line:r-fen": {
 "words": "bfebb18821",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
-"line:r-fosse": {
-"words": "1ed129d944",
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
@@ -1754,11 +1719,6 @@
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
-"line:r-icknield": {
-"words": "da80681973",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "line:r-lewes": {
 "words": "f5b4fd72a5",
 "pictures": "97d170e155",
@@ -1771,11 +1731,6 @@
 },
 "line:r-maiden": {
 "words": "79f105496f",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
-"line:r-midluachra": {
-"words": "9cfe9d16a8",
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
@@ -1819,16 +1774,6 @@
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
-"line:r-sarnhelen": {
-"words": "f2308fef65",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
-"line:r-slimhor": {
-"words": "679b075a9a",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "line:r-stane": {
 "words": "dc5cf2d0b9",
 "pictures": "97d170e155",
@@ -1841,11 +1786,6 @@
 },
 "line:r-stonestreet": {
 "words": "9fd3bc4757",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
-"line:r-watling": {
-"words": "6a484999f2",
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
@@ -2574,11 +2514,14 @@
 "pictures": "d065daffde",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:boswensmenhir": {
 "words": "f916cc6ef4",
 "pictures": "44731b024b",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:breenymorestonecircl": {
 "words": "ebf1ad6476",
 "pictures": "97d170e155",
@@ -2609,6 +2552,7 @@
 "pictures": "6e4fbd06dd",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:callevasilchester": {
 "words": "4cc7aca435",
 "pictures": "828d6b0bc2",
@@ -2619,6 +2563,8 @@
 "pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:carntierna": {
 "words": "da9f3db3a0",
 "pictures": "97d170e155",
@@ -2664,11 +2610,14 @@
 "pictures": "ab7331deb1",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:cirencesteramphitheatre": {
 "words": "976412e6d7",
 "pictures": "8b33fcffa0",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:clachantrushal": {
 "words": "397e1d4214",
 "pictures": "8023cb7428",
@@ -2679,11 +2628,14 @@
 "pictures": "8d0cffdebf",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:coetanarthurstdavids": {
 "words": "f74e6abf01",
 "pictures": "0f39819899",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:cohawtomb": {
 "words": "323f90a598",
 "pictures": "dd98853d3e",
@@ -2779,11 +2731,6 @@
 "pictures": "01c553cd9a",
 "said": "here before 25 December 2026, not read this way"
 },
-"stone:falknerscircle": {
-"words": "79e0ced64c",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "stone:finnmccoolsfingers": {
 "words": "1ad5ebd38e",
 "pictures": "c48946bb8d",
@@ -2869,11 +2816,6 @@
 "pictures": "4ee3b998b7",
 "said": "here before 25 December 2026, not read this way"
 },
-"stone:ladywellglasgow": {
-"words": "b853f5fe5b",
-"pictures": "97d170e155",
-"said": "here before 25 December 2026, not read this way"
-},
 "stone:lanyonquoit": {
 "words": "3b09a063c7",
 "pictures": "6dbb93611c",
@@ -2924,11 +2866,14 @@
 "pictures": "776d15d960",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:longstonesbeckhampton": {
 "words": "466d6f2f96",
 "pictures": "894b60a44c",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:lugburylongbarrow": {
 "words": "69fd2556ba",
 "pictures": "28e679d925",
@@ -2952,11 +2897,6 @@
 "stone:maidencastle": {
 "words": "24e70ed946",
 "pictures": "bf181030d1",
-"said": "here before 25 December 2026, not read this way"
-},
-"stone:mardenhenge": {
-"words": "ae72f1b3cb",
-"pictures": "97d170e155",
 "said": "here before 25 December 2026, not read this way"
 },
 "stone:mayburghhenge": {
@@ -3004,11 +2944,14 @@
 "pictures": "70f2e05c29",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:ninemaidensboskednan": {
 "words": "2bceded7c7",
 "pictures": "79524d1148",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:ninestones": {
 "words": "9064dff00a",
 "pictures": "08fe4d2ac2",
@@ -3159,11 +3102,14 @@
 "pictures": "3c9568a68b",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:tregesealdancingstones": {
 "words": "ee078cd6c3",
 "pictures": "7c8bfa9625",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:trethevyquoit": {
 "words": "a937e3e754",
 "pictures": "6579ae0021",
@@ -3199,11 +3145,14 @@
 "pictures": "acf71fade2",
 "said": "here before 25 December 2026, not read this way"
 },
+<<<<<<< HEAD
 "stone:westlanyonquoit": {
 "words": "c82052bd76",
 "pictures": "93cea5231c",
 "said": "here before 25 December 2026, not read this way"
 },
+=======
+>>>>>>> origin/draft
 "stone:whitelady": {
 "words": "21c2753b11",
 "pictures": "d74ad7f02b",
