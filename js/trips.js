@@ -3,7 +3,7 @@ window.Trips = (function () {
   "use strict";
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-  const now = () => Date.now(), tell = () => { if (window.Account) Account.nudge(); };
+  const now = () => Date.now(), tell = () => { if (window.Account) Account.nudge(); try { dispatchEvent(new Event("hi-kept")); } catch (e) {} }; /* hi-kept: the menu shows that something is being kept */
 
   /* favourites: { id: [when, 1 or 0] }. One taken off is kept as 0, so that it stays off when devices are joined up later. */
   const favs = () => read("hi-favs", {});
