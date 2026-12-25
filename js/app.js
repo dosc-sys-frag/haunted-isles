@@ -206,7 +206,7 @@
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
     const w = el("div", "detail");
     w.appendChild(detailTop(() => openPlace(order[(i - 1 + order.length) % order.length]), () => openPlace(order[(i + 1) % order.length]), () => share(p.n, p.tag), p.id));
-    let h = p.im ? '<div class="d-img" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.n) + '"><span class="cred">' + (p.im.c.p || "Photo") + ': ' + credit(p.im.c) + "</span></div>" : "";
+    let h = Entry.photo(p);
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
     if (window.Grades) h += Grades.strip(p.g, esc);
