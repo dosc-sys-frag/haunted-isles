@@ -178,6 +178,3 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 
 /* the first words of a tapped tale start below the buttons at the top */
 @media(min-width:900px){.tap .beat{padding-top:112px}}
-/* the dark screen where each tap is a flash of lightning */
-.flash{display:block;margin:6px auto 0;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid rgba(169,216,210,.45);background:rgba(3,5,8,.55);color:#dff4f0;font:400 1.2rem/1 var(--display);cursor:pointer;transition:opacity 1s ease,border-color 1s ease;-webkit-tap-highlight-color:transparent}
-.flash.used{border-color:transparent;background:none;opacity:.55}.tap .say:has(.flash){background:none}.tap main:has(.beat:not([hidden]) .flash){-webkit-user-select:none;user-select:none;touch-action:manipulation}

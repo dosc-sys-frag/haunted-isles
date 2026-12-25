@@ -24,7 +24,6 @@ def block(b):
     t = b['t']
     if t == 'p': return f"<p>{b['x']}</p>"
     if t == 'watch': return f"<p class=\"watch\">{b['x']}</p>"
-    if t == 'flash': return f"<button type=\"button\" class=\"flash\">{b['x']}</button>"
     if t == 'hold': return f"<button type=\"button\" class=\"hold\">{b['x']}</button>"
     if b.get('file') and t != 'img':
         x = FILES[b['file']]; head = f"<span class=\"fd\">{x['when']} &middot; {x['where']}</span><b>{x['title']}</b><span>{x.get('film') or x['line']}</span>"

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css?v=76334562" rel="stylesheet">
-<link href="css/story.css?v=bd4dfa75" rel="stylesheet">
+<link href="css/story.css?v=e1037fba" rel="stylesheet">
 </head>
 <body class="st tap" data-page="stories">
 <canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
@@ -34,7 +34,6 @@
 <main>
 <section class="cover"><div class="eyebrow">Bungay, Suffolk &middot; 4 August 1577</div><h1>The dog in the church</h1><p class="tag">It was a Sunday morning, and the whole town was at prayer when something black came running down the church.</p><button type="button" class="go" id="go">What came in?</button></section>
 <section class="beat" id="storm" hidden><div class="say"><p>On Sunday the fourth of August 1577, between nine and ten in the morning, the people of Bungay were at prayer in St Mary's when a storm came down on the town. It rained hard, and the thunder was so close that the church seemed to shake, and it went so dark inside that nobody could see the person next to them except when the lightning came.</p></div></section>
-<section class="beat" id="dark" hidden><div class="say"><button type="button" class="flash">Tap for lightning</button></div></section>
 <section class="beat" id="necks" hidden><div class="say"><p>In one of those flashes there was a black dog in the church. It was running down the length of the building, in among the people, and it went between two of them who were on their knees praying. As it passed it wrung both their necks backwards, and they died where they knelt.</p></div></section>
 <section class="beat" id="purse" hidden><div class="say"><p>Another man it caught by the back, and he didn't die, but he shrank and drew together, they said, like a piece of leather scorched in a hot fire, or like the mouth of a purse when the string is pulled. Weeks later he was said to be still alive.</p></div></section>
 <section class="beat" id="clock" hidden><div class="say"><p>The parish clerk was knocked flat by a clap of thunder and got up unhurt, and he said that he had seen the dog as well. The minister steadied the rest and set them to pray. When it was over they found the wires and wheels of the clock wrenched apart, and the stones and the church door torn with marks like the marks of claws.</p></div></section>
@@ -46,14 +45,14 @@
 </main>
 <noscript><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="trails.html">Trails</a> <a href="sightings.html">Seen a ghost?</a> <a href="calendar.html">Calendar</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
 <div class="fireside"><button type="button" class="soft" id="bprev" hidden>Back</button><button type="button" class="go" id="bnext">What did they see?</button><a class="go" id="bafter" href="#after" hidden>See where it happened</a><span id="count"></span></div>
-<script type="application/json" id="story">{"id":"bungay","scene":"church","way":"tap","layers":{"choir":{"often":0.5,"vowel":0.4,"voices":0.5,"high":0.3},"heart":{"slow":0.5,"deep":0.7,"far":0.3},"bells":{"often":0.15,"high":0.2,"many":0.2,"far":0.6},"whispers":{"often":0.5,"far":0.85,"many":0.7,"soft":0.95,"drawn":0.95,"mixlong":0.95},"rain":{"heavy":0.4,"close":0.15,"drips":0.15}},"bed":"SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40","beats":[{"id":"storm","s":{"storm":0.8,"candles":1},"m":{"choir":0.3,"rain":0.2,"whispers":0.1},"bed":0.9,"ask":"What did they see?"},{"id":"dark","s":{"storm":0.8,"candles":0,"mine":1,"folk":1},"m":{"rain":0.2,"whispers":0.12,"heart":0.25},"bed":0.7,"ask":"Go on"},{"id":"necks","s":{"storm":1,"dog":0.6,"candles":0.3,"folk":1},"m":{"heart":0.5,"rain":0.2,"whispers":0.16},"bed":0.9,"poke":["wolf"],"ask":"Did it touch anyone else?"},{"id":"purse","s":{"storm":0.9,"dog":1,"candles":0,"folk":0.6},"m":{"heart":0.6,"rain":0.18,"whispers":0.18},"bed":0.8,"ask":"What was left afterwards?"},{"id":"clock","s":{"storm":0.3,"candles":0.4,"folk":0.5},"m":{"whispers":0.18,"bells":0.15,"rain":0.1},"bed":0.6,"ask":"Who wrote it down?"},{"id":"print","s":{"storm":0.1,"candles":1,"folk":0,"day":0.6},"m":{"whispers":0.08},"bed":0.4,"ask":"Where did it go?"},{"id":"blyth","s":{"storm":0.8,"dog":0.45,"candles":0.5},"m":{"heart":0.4,"rain":0.18,"whispers":0.16},"bed":0.85,"poke":["wolf"]}]}</script>
+<script type="application/json" id="story">{"id":"bungay","scene":"church","way":"tap","layers":{"choir":{"often":0.5,"vowel":0.4,"voices":0.5,"high":0.3},"heart":{"slow":0.5,"deep":0.7,"far":0.3},"bells":{"often":0.15,"high":0.2,"many":0.2,"far":0.6},"whispers":{"often":0.5,"far":0.85,"many":0.7,"soft":0.95,"drawn":0.95,"mixlong":0.95},"rain":{"heavy":0.4,"close":0.15,"drips":0.15}},"bed":"SA1|80.45.0|wind.46.0.30.0.20.25.15.45|sparkles.29.0.99.0.15.13.48.50|chimes.22.0.93.0.50.29.37.50.21|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40","beats":[{"id":"storm","s":{"storm":0.8,"candles":1},"m":{"choir":0.3,"rain":0.2,"whispers":0.1},"bed":0.9,"ask":"What did they see?"},{"id":"necks","s":{"storm":1,"dog":0.6,"candles":0.3},"m":{"heart":0.5,"rain":0.2,"whispers":0.16},"bed":0.9,"poke":["wolf"],"ask":"Did it touch anyone else?"},{"id":"purse","s":{"storm":0.9,"dog":1,"candles":0,"folk":0.6},"m":{"heart":0.6,"rain":0.18,"whispers":0.18},"bed":0.8,"ask":"What was left afterwards?"},{"id":"clock","s":{"storm":0.3,"candles":0.4,"folk":0.5},"m":{"whispers":0.18,"bells":0.15,"rain":0.1},"bed":0.6,"ask":"Who wrote it down?"},{"id":"print","s":{"storm":0.1,"candles":1,"folk":0,"day":0.6},"m":{"whispers":0.08},"bed":0.4,"ask":"Where did it go?"},{"id":"blyth","s":{"storm":0.8,"dog":0.45,"candles":0.5},"m":{"heart":0.4,"rain":0.18,"whispers":0.16},"bed":0.85,"poke":["wolf"]}]}</script>
 <script src="js/pics.js?v=6d23a754"></script>
 <script src="js/trips.js?v=c0e0dfad"></script>
 <script src="js/account.js?v=6482b7bf"></script>
 <script src="js/sounds.js?v=943ca428"></script>
-<script src="js/scenes.js?v=68e34acb"></script>
+<script src="js/scenes.js?v=ed287f47"></script>
 <script src="js/ui.js?v=089bbc17"></script>
-<script src="js/story.js?v=06e52f2a"></script>
+<script src="js/story.js?v=e03dd794"></script>
 <script src="js/featured.js?v=d6098b09"></script>
 <script src="js/nav.js?v=f3272ad4"></script>
 </body>

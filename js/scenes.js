@@ -3,7 +3,7 @@ window.Scenes = (function () {
   "use strict";
   const rng = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
   const off = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return [c, c.getContext("2d")]; };
-  const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), TAU = Math.PI * 2, mix = (a, b, k) => a + (b - a) * k;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), TAU = Math.PI * 2;
   const glow = (g, x, y, r, col, a) => { if (a <= 0.004 || r <= 0) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, "rgba(" + col + "," + a + ")"); q.addColorStop(0.35, "rgba(" + col + "," + a * 0.35 + ")"); q.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
   const stars = (w, h, n, seed) => { const [c, g] = off(w, h), R = rng(seed); for (let i = 0; i < n; i++) { g.fillStyle = "rgba(226,232,240," + (0.12 + R() * 0.6) + ")"; const z = R() < 0.08 ? 2 : 1.1; g.fillRect(R() * w, Math.pow(R(), 1.3) * h, z, z); } return c; };
 
@@ -441,19 +441,18 @@ window.Scenes = (function () {
     const g = cv.getContext("2d"); let W, H; const hash = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
     function size(w, h) { W = w; H = h; }
     function draw(s, t) {
-      /* mine: every other light is out, and the only lightning is what the reader brings */
-      const storm = s.storm || 0, dog = s.dog || 0, cand = s.candles == null ? 1 : s.candles, folk = s.folk == null ? 1 : s.folk, mine = s.mine || 0, dim = 1 - 0.8 * mine, k = Math.floor(t * 1.3), fr = t * 1.3 - k;
-      let fl = hash(k) < storm * 0.55 * (1 - mine) ? Math.exp(-fr * 4.5) * (0.5 + 0.5 * Math.pow(Math.sin(fr * 34), 2)) : 0; fl = Math.max(fl, s.flash || 0);
+      const storm = s.storm || 0, dog = s.dog || 0, cand = s.candles == null ? 1 : s.candles, folk = s.folk == null ? 1 : s.folk, k = Math.floor(t * 1.3), fr = t * 1.3 - k;
+      let fl = hash(k) < storm * 0.55 ? Math.exp(-fr * 4.5) * (0.5 + 0.5 * Math.pow(Math.sin(fr * 34), 2)) : 0; fl = Math.max(fl, s.flash || 0);
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#020304"; g.fillRect(0, 0, W, H);
       const cx = W * 0.5, ww = Math.min(W * 0.17, H * 0.1), wt = H * 0.17, wb = H * 0.47, hz = H * 0.53, day = s.day || 0;
       /* the east window */
       const arch = () => { g.beginPath(); g.moveTo(cx - ww, wb); g.lineTo(cx - ww, wt + ww * 1.1); g.quadraticCurveTo(cx - ww * 0.95, wt + ww * 0.15, cx, wt - ww * 0.25); g.quadraticCurveTo(cx + ww * 0.95, wt + ww * 0.15, cx + ww, wt + ww * 1.1); g.lineTo(cx + ww, wb); g.closePath(); };
-      const wa = 0.16 * dim + 0.3 * day + 0.84 * fl, q = g.createLinearGradient(0, wt, 0, wb); q.addColorStop(0, "rgba(" + (60 + 150 * fl | 0) + "," + (84 + 140 * fl | 0) + "," + (120 + 135 * fl | 0) + "," + wa + ")"); q.addColorStop(1, "rgba(" + (34 + 150 * fl | 0) + "," + (46 + 150 * fl | 0) + "," + (70 + 160 * fl | 0) + "," + wa * 0.8 + ")"); g.fillStyle = q; arch(); g.fill();
+      const wa = 0.16 + 0.3 * day + 0.84 * fl, q = g.createLinearGradient(0, wt, 0, wb); q.addColorStop(0, "rgba(" + (60 + 150 * fl | 0) + "," + (84 + 140 * fl | 0) + "," + (120 + 135 * fl | 0) + "," + wa + ")"); q.addColorStop(1, "rgba(" + (34 + 150 * fl | 0) + "," + (46 + 150 * fl | 0) + "," + (70 + 160 * fl | 0) + "," + wa * 0.8 + ")"); g.fillStyle = q; arch(); g.fill();
       g.strokeStyle = "#020304"; g.lineWidth = Math.max(2, ww * 0.07); for (const d of [-0.34, 0.34]) { g.beginPath(); g.moveTo(cx + d * ww, wb); g.lineTo(cx + d * ww, wt + ww * 0.5); g.stroke(); } g.beginPath(); g.arc(cx, wt + ww * 0.55, ww * 0.3, 0, TAU); g.stroke(); g.beginPath(); g.moveTo(cx - ww, wt + ww * 1.5); g.lineTo(cx + ww, wt + ww * 1.5); g.stroke();
-      if (storm > 0.05) { g.strokeStyle = "rgba(190,210,235," + (0.1 * dim + 0.3 * fl) * storm + ")"; g.lineWidth = 1; g.save(); arch(); g.clip(); for (let i = 0; i < 26; i++) { const x = cx - ww + hash(i + 3) * ww * 2.2, y = wt + ((hash(i * 7) + t * (1.4 + hash(i) * 0.8)) % 1) * (wb - wt); g.beginPath(); g.moveTo(x, y); g.lineTo(x - ww * 0.05, y + ww * 0.22); g.stroke(); } g.restore(); }
-      g.globalCompositeOperation = "lighter"; glow(g, cx, (wt + wb) / 2, H * 0.4, "150,180,230", 0.1 * dim + 0.5 * fl);
+      if (storm > 0.05) { g.strokeStyle = "rgba(190,210,235," + (0.1 + 0.3 * fl) * storm + ")"; g.lineWidth = 1; g.save(); arch(); g.clip(); for (let i = 0; i < 26; i++) { const x = cx - ww + hash(i + 3) * ww * 2.2, y = wt + ((hash(i * 7) + t * (1.4 + hash(i) * 0.8)) % 1) * (wb - wt); g.beginPath(); g.moveTo(x, y); g.lineTo(x - ww * 0.05, y + ww * 0.22); g.stroke(); } g.restore(); }
+      g.globalCompositeOperation = "lighter"; glow(g, cx, (wt + wb) / 2, H * 0.4, "150,180,230", 0.1 + 0.5 * fl);
       /* the floor, and the light that falls on it */
-      const fq = g.createLinearGradient(0, hz, 0, H); fq.addColorStop(0, "rgba(120,150,200," + (0.03 * dim + 0.34 * fl) + ")"); fq.addColorStop(1, "rgba(120,150,200," + (0.01 * dim + 0.1 * fl) + ")"); g.fillStyle = fq; g.beginPath(); g.moveTo(cx - ww * 1.2, hz); g.lineTo(cx + ww * 1.2, hz); g.lineTo(cx + W * 0.42, H); g.lineTo(cx - W * 0.42, H); g.fill();
+      const fq = g.createLinearGradient(0, hz, 0, H); fq.addColorStop(0, "rgba(120,150,200," + (0.03 + 0.34 * fl) + ")"); fq.addColorStop(1, "rgba(120,150,200," + (0.01 + 0.1 * fl) + ")"); g.fillStyle = fq; g.beginPath(); g.moveTo(cx - ww * 1.2, hz); g.lineTo(cx + ww * 1.2, hz); g.lineTo(cx + W * 0.42, H); g.lineTo(cx - W * 0.42, H); g.fill();
       g.globalCompositeOperation = "source-over";
       /* pillars, the far ones first */
       for (let i = 0; i < 5; i++) { const z = i / 4, zz = Math.pow(z, 1.5), off = ww * 1.7 + (W * 0.56 - ww * 1.7) * zz, pw = W * (0.028 + 0.1 * zz), top = H * (0.3 - 0.32 * zz), bot = hz + (H - hz) * (0.04 + 1.1 * zz), c = 5 + (fl * 46 * (1 - z * 0.6)) | 0; for (const d of [-1, 1]) { const x = cx + d * off, pq = g.createLinearGradient(x - d * pw / 2, 0, x + d * pw / 2, 0); pq.addColorStop(0, "rgb(" + (c + 4) + "," + (c + 7) + "," + (c + 12) + ")"); pq.addColorStop(1, "rgb(2,3,4)"); g.fillStyle = pq; g.fillRect(x - pw / 2, top, pw, bot - top); g.fillStyle = "#020304"; g.beginPath(); g.moveTo(x - d * pw / 2, top); g.quadraticCurveTo(x - d * pw * 0.5, top - H * 0.16 * (0.4 + zz), x - d * (pw * 0.5 + off * 0.5), top - H * 0.2 * (0.4 + zz)); g.lineTo(x + d * W, top - H * 0.2); g.lineTo(x + d * W, top); g.fill(); } }
@@ -462,14 +461,14 @@ window.Scenes = (function () {
       /* two candles on the altar */
       if (cand > 0.01) { g.globalCompositeOperation = "lighter"; for (const d of [-0.6, 0.6]) { const f = 0.8 + 0.2 * Math.sin(t * 9 + d * 5) * Math.sin(t * 5.3); glow(g, cx + d * ww, wb + H * 0.02, H * 0.07, "255,180,90", 0.55 * cand * f); glow(g, cx + d * ww, wb + H * 0.02, H * 0.008, "255,236,190", cand); } g.globalCompositeOperation = "source-over"; }
       /* the dog, coming down the middle */
-      if (dog > 0.01) { const z = Math.pow(clamp(dog, 0, 1), 1.5), leap = clamp(dog - 1, 0, 1), u = H * (0.022 + 0.2 * z + 0.42 * leap), x = cx + Math.sin(t * 2.3) * u * 0.08, y = hz + (H - hz) * (0.06 + 0.62 * z) - H * 0.17 * leap - Math.abs(Math.sin(t * 8)) * u * 0.09, a = mix(clamp(dog * 3, 0, 1), clamp(fl * 4, 0, 1), mine);
+      if (dog > 0.01) { const z = Math.pow(clamp(dog, 0, 1), 1.5), u = H * (0.022 + 0.2 * z), x = cx + Math.sin(t * 2.3) * u * 0.08, y = hz + (H - hz) * (0.06 + 0.62 * z) - Math.abs(Math.sin(t * 8)) * u * 0.09, a = clamp(dog * 3, 0, 1);
         g.globalAlpha = a; g.fillStyle = "#000"; const st = Math.sin(t * 8) * u * 0.07;
         g.beginPath(); g.moveTo(x - u * 0.34, y + u * 0.1); g.quadraticCurveTo(x - u * 0.4, y - u * 0.52, x, y - u * 0.6); g.quadraticCurveTo(x + u * 0.4, y - u * 0.52, x + u * 0.34, y + u * 0.1); g.quadraticCurveTo(x, y + u * 0.3, x - u * 0.34, y + u * 0.1); g.fill();
         for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x + d * u * 0.33, y - u * 0.1); g.lineTo(x + d * u * 0.3 + d * st, y + u * 0.95); g.lineTo(x + d * u * 0.17 + d * st, y + u * 0.95); g.lineTo(x + d * u * 0.14, y + u * 0.1); g.fill(); }
         const hy = y - u * 0.3; g.beginPath(); g.moveTo(x - u * 0.2, hy - u * 0.2); g.quadraticCurveTo(x, hy - u * 0.3, x + u * 0.2, hy - u * 0.2); g.lineTo(x + u * 0.11, hy + u * 0.22); g.quadraticCurveTo(x, hy + u * 0.36, x - u * 0.11, hy + u * 0.22); g.fill();
         for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x + d * u * 0.07, hy - u * 0.22); g.lineTo(x + d * u * 0.2, hy - u * 0.52); g.lineTo(x + d * u * 0.22, hy - u * 0.14); g.fill(); }
-        if (fl > 0.05) { g.strokeStyle = "rgba(170,195,235," + 0.5 * fl + ")"; g.lineCap = "round"; g.lineWidth = clamp(u * 0.02, 1, H * 0.005); g.beginPath(); g.moveTo(x - u * 0.36, y - u * 0.2); g.quadraticCurveTo(x - u * 0.36, y - u * 0.52, x, y - u * 0.6); g.quadraticCurveTo(x + u * 0.36, y - u * 0.52, x + u * 0.36, y - u * 0.2); g.stroke(); }
-        g.globalCompositeOperation = "lighter"; g.globalAlpha = mix(a, 1, mine); const ea = mix(a * (s.eyes == null ? 1 : s.eyes), s.eyes || 0, mine) * (1 - 0.6 * fl) * ((t * 0.19) % 1 < 0.03 ? 0 : 1); for (const d of [-1, 1]) { glow(g, x + d * u * 0.085, hy - u * 0.04, u * 0.1, "255,84,40", 0.8 * ea); glow(g, x + d * u * 0.085, hy - u * 0.04, u * 0.022, "255,226,190", ea); }
+        if (fl > 0.05) { g.strokeStyle = "rgba(170,195,235," + 0.5 * fl + ")"; g.lineWidth = Math.max(1, u * 0.02); g.beginPath(); g.moveTo(x - u * 0.36, y - u * 0.2); g.quadraticCurveTo(x - u * 0.36, y - u * 0.52, x, y - u * 0.6); g.quadraticCurveTo(x + u * 0.36, y - u * 0.52, x + u * 0.36, y - u * 0.2); g.stroke(); }
+        g.globalCompositeOperation = "lighter"; const ea = a * (s.eyes == null ? 1 : s.eyes) * (1 - 0.6 * fl) * ((t * 0.19) % 1 < 0.03 ? 0 : 1); for (const d of [-1, 1]) { glow(g, x + d * u * 0.085, hy - u * 0.04, u * 0.1, "255,84,40", 0.8 * ea); glow(g, x + d * u * 0.085, hy - u * 0.04, u * 0.022, "255,226,190", ea); }
         g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
       if (fl > 0.01) { g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(170,195,240," + 0.07 * fl + ")"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; }
     }
