@@ -23,6 +23,8 @@
   const H = G.haunts.filter((h) => h[3]).sort((a, b) => a[2].replace(/^The /, "").localeCompare(b[2].replace(/^The /, "")));
   /* the old stones and mounds with only a few lines each: found by a search, and under Stones */
   let ANC = [], OLD = []; const world = Trips.world(G).then((w) => { ANC = w.slice(P.length).concat(Trips.extras(G)); OLD = w.filter((x) => x.anc); }).catch(() => {});
+  /* a heart on each card, so a place can be kept without leaving the list (James, 25 December) */
+  const heart = (p) => (window.Trips && p.id ? '<button type="button" class="pc-heart fav" data-fav="' + esc(p.id) + '" aria-pressed="' + Trips.isFav(p.id) + '" aria-label="' + (Trips.isFav(p.id) ? "Take " + esc(p.n) + " out of your favourites" : "Keep " + esc(p.n) + " in your favourites") + '">' + Trips.MARK + "</button>" : "");
   const line = (p) => '<li><a href="' + (p.u ? "places/" + p.u + '/" data-p="' + p.id : p.href || Trips.onMap(p)) + '"><span class="ph">' + (p.im || p.et || p.pic ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et ? p.et.f : p.pic) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>";
   function draw() {
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?"))), hit = (t) => words.every((w) => w.test(t.toLowerCase()));
@@ -31,7 +33,7 @@
     const hs = st.k !== "all" && st.k !== "haunt" ? [] : H.filter((h) => (!st.nat || h[10] === st.nat) && hit([h[2], h[3], h[5], h[7], h[10]].join(" ")));
     const old = st.k === "stones" || (st.k === "all" && words.length) ? OLD.filter((p) => (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.story].join(" "))).sort(sorters[st.sort]) : [], all = list.length + (words.length || st.k === "stones" ? old.length + hs.length : 0);
     $("#pcount").textContent = all ? all + (fav ? (all === 1 ? " favourite" : " favourites") : all === 1 ? " place" : " places") : hs.length ? "" : fav && !fav.size ? "No favourites yet. Open anything on the map and tap the heart at the top to keep it." : "Nothing matches. Try another word.";
-    $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map(line).join("");
+    $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map((p) => line(p).replace("<li>", "<li>" + heart(p))).join("");
     $("#owrap").hidden = !old.length; $("#ocards").innerHTML = old.map(line).join(""); $("#hwrap").hidden = !hs.length; $("#themes").hidden = !!(words.length || st.nat || st.k !== "all"); $("#allh").textContent = $("#themes").hidden ? "" : "Every place";
     $("#hlist").innerHTML = hs.map((h) => '<li><b><a href="index.html#s-' + esc(h[6]) + '">' + esc(h[2]) + "</a></b>" + (h[5] ? '<span class="pl2">' + esc(h[5].charAt(0).toUpperCase() + h[5].slice(1)) + "</span> " : "") + esc(h[3]) + "</li>").join("");
   }
@@ -39,6 +41,9 @@
   $("#pn").addEventListener("change", (e) => { st.nat = e.target.value; draw(); });
   $("#ps").addEventListener("change", (e) => { st.sort = e.target.value; draw(); });
   document.querySelectorAll("#pk button").forEach((b) => b.addEventListener("click", () => { st.k = b.dataset.k; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+  $("#cards").addEventListener("click", (e) => { const b = e.target.closest(".pc-heart"); if (!b) return; e.preventDefault(); const id = b.dataset.fav, on = Trips.setFav(id, !Trips.isFav(id)), n = (b.getAttribute("aria-label") || "").replace(/^(Take|Keep) | (out of|in) your favourites$/g, ""); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Take " + n + " out of" : "Keep " + n + " in") + " your favourites"); said(on); });
+  /* the same message as on the map, saying where it went */
+  let note = null; const said = (on) => { if (note) note.remove(); note = document.createElement("div"); note.className = "toast"; note.setAttribute("role", "status"); note.innerHTML = on ? 'Kept in <a href="account.html">Your Haunted Isles</a>' : "Taken out of your favourites"; document.body.appendChild(note); const mine = note; setTimeout(() => mine.remove(), on ? 5000 : 1800); };
   $("#favin a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#fav"); } catch (e) {} });
   addEventListener("hi-synced", draw);
   /* coming back from a place: the same search, the same buttons and the same spot */
