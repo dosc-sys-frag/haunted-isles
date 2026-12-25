@@ -38,6 +38,22 @@ So this is a reading, not a rule. It asks what the reader was waiting to find ou
 
 The lines at the top were often written after the piece, by summing it up, and that's how they come to give it away. Look there first, then at a last paragraph that explains where the story came from after the story has finished.
 
+### Changing a piece that is already finished
+
+On 25 December 2026 every entry was read afresh. 63 were changed because they gave themselves away or fizzled out, and most of the damage was done by the mending: 24 no longer made sense from one part to the next, about 25 had been squeezed, and 28 new top lines were awkward. None of this is to be kept in mind while writing. It is for a piece that is finished and is being changed.
+
+- **A fault is a reason to look, not an order to fix.** If the change reads worse than the fault did, the piece stays as it was. The counts and warnings from `check.py` are the same.
+- Change as little as possible, and leave alone what works.
+- If a sentence moves, read the ones on either side of where it was and where it went. "He", "it" and "there" must still point to the right thing.
+- Never fold two facts into one sentence to make them fit. Give each its own room, or move one to `visit`.
+- Put it beside the version before (`git show HEAD:content/places/ID.json`) and see what was lost or squeezed.
+- Read the whole piece again, not just the part that changed.
+- Any detail that is added is checked against a source.
+
+**The line at the top** is written last, once the story works. It has to make sense to somebody who hasn't read the story. "Its master was a long way off" didn't: James called it "so awkward and almost nonsensical". Don't pull a small detail out of the middle to avoid giving the ending away. It can give something away if that is what makes you want to read it ("They put her in a bottle under the bridge, and one summer the river dried up"). It doesn't repeat the first sentence of the story. If there is an old line, put the two side by side and keep the old one unless the new one is clearly better.
+
+**Last of all, single words.** "Is not" becomes "isn't" where a person would say it that way. Quotations and old phrases are left alone. The line at the top doesn't mix past and present ("Drivers hit a girl who is not there").
+
 ## What is joined to what
 
 | When a place is added | What changes | How |
