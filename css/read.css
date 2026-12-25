@@ -381,3 +381,5 @@ main .cred a::after,main figcaption a::after,main .acc li a::after,main .tp-cred
 .pc-heart[aria-pressed="true"] svg{fill:#ff3f74;stroke:#ff3f74}
 body[data-page="places"] .toast{position:fixed;left:50%;bottom:calc(var(--navh) + 16px);transform:translateX(-50%);z-index:9;background:var(--bog);border:1px solid var(--moss);border-radius:18px;padding:10px 16px;font-size:.92rem;width:max-content;max-width:calc(100vw - 24px)}
 body[data-page="places"] .toast a{color:var(--wisp);text-underline-offset:4px}
+/* the diary is reached from the visitor's own page, and this is the way back to it */
+.dy-back{margin:0}.dy-back a{display:inline-flex;align-items:center;min-height:44px;color:var(--wisp);text-underline-offset:4px}
