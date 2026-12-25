@@ -12,6 +12,32 @@ If any check fails, nothing is changed.
 
 The live site is https://thehauntedisles.co.uk. Where the project stands, and what comes next, is on the project page `claude/START-HERE-haunted-isles.md`.
 
+## Anything new comes in this way
+
+This is the one flow for all of it, whichever chat is doing the work: a place, a short haunting, an old stone, a ley or road and its story, a told story, a Patterns piece, a trail, a calendar date, a picture. Changing the words or the picture of something that's already here counts too. (James, 25 December 2026: "a centralised source".)
+
+1. **Find it and write it.** Nothing below applies while it's being written. The skill `haunted-isles-write` has the method, and no check here is to be kept in mind while drafting.
+2. **Put it in `content/`.** `tools/add.py` for places, short hauntings, crop circles and dates. By hand for the rest: `ancient.json`, `lines.json`, `stories/`, `data/trails.json`, and Patterns in `tools/pages.py`.
+3. **Run `python3 tools/ready.py ID`.** One command, four parts:
+   - builds and checks the whole site
+   - says which leys and old roads it stands on, and reminds you of the joins made by hand (the table below)
+   - opens its pictures on a phone and on a computer everywhere they are used (the map panel, its own page, a trip, the Places list and rows, Trails, Patterns, tales) and stops on anything cut in the wrong place, squashed, blurred, missing or with a pale strip down one side. It also makes one sheet of all of them. **Open the sheet and look.** Then `--looked`. If a head or a tower is lost, change its numbers in `content/focus.json`, run `tools/focus.py NAME`, and do it again
+   - prints the piece in the order a visitor meets it, with four questions
+4. **Read it once, as somebody who knows nothing about it,** and answer the questions. Then `--read "what you found"`. See "Reading it afterwards".
+5. **Push to `draft`.** James looks. It goes live when he says so.
+
+`python3 tools/ready.py` with nothing after it lists whatever is new or changed and not finished, in any chat's work. `check.py` gives the number. It should be nought before anything goes live. The record is `content/ready.json`: it holds a mark of the words and pictures, so a later change opens that piece again by itself.
+
+A new kind of content needs three lines in `everything()` in `tools/ready.py`: its words in the order they're met, its pictures, and the page it opens on. A new page that shows places' pictures goes in `LISTS` there.
+
+### Reading it afterwards
+
+James, 25 December 2026, on the Coining House: the line at the top named Susanne, the middle named her, and the piece ended on the name as if it were news. "Any kind of mystery that was being built throughout is no longer delivered in the payoff because it's been mentioned so many times." And: "every time I impose rules on you, it creates really crappy results."
+
+So this is a reading, not a rule. It asks what the reader was waiting to find out and when they were told. Nothing is counted and nothing fails by itself. Some of the best ones give the ending away in the first line, or say a thing twice on purpose, and those are left alone. Where something was spoiled, take out a few words or move them. The Coining House needed one name taken out of two places. Never rewrite a piece to satisfy the check, and never carry the questions back into the drafting.
+
+The lines at the top were often written after the piece, by summing it up, and that's how they come to give it away. Look there first, then at a last paragraph that explains where the story came from after the story has finished.
+
 ## What is joined to what
 
 | When a place is added | What changes | How |
