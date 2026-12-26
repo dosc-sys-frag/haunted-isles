@@ -358,7 +358,7 @@ button.fm:not(.btn){display:inline;padding:0;border:0;background:none;color:var(
 .onward a:not(:first-child),.ab-go .btn:not(.go){border:0;padding:0;font-family:inherit;letter-spacing:0;text-decoration:underline;text-underline-offset:4px}
 .onward,.ab-go{align-items:center;gap:10px 20px}
 main a[href^="http"]:not(.btn):not(.warm):not(.dbtn):not([href*="google.com/maps"]){color:var(--ash)}
-main p>a[href^="http"]:not(.btn):not(.warm):not(.dbtn):not([href*="google.com/maps"])::after{content:"\00a0\2197";font-size:.8em}
+main p>a[href^="http"]:not(.btn):not(.warm):not(.dbtn):not([href*="google.com/maps"])::after{content:"\00a0" url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='M2 9L9 2M3.500 2H9V7.500' fill='none' stroke='%23a8a494' stroke-width='1.300' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 main .cred a::after,main figcaption a::after,main .acc li a::after,main .tp-cred a::after{content:none!important}
 
 /* Patterns: small counts drawn as dots, and bars in pairs (James, 25 December: "more graphical devices to help people understand it") */
@@ -390,6 +390,10 @@ body[data-page="places"] .toast a{color:var(--wisp);text-underline-offset:4px}
 #year .yw{position:relative;aspect-ratio:1;margin:0 -8px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #year .yw:active{cursor:grabbing}
 #year canvas.yc{position:absolute;inset:0;width:100%;height:100%}
+#year{touch-action:manipulation}
+#year .yr{position:absolute;inset:-6px;border-radius:50%;touch-action:none;-webkit-touch-callout:none}
+#year .yz{position:absolute;inset:25%;border-radius:50%;touch-action:pan-y}
+#year .yb button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #year .yt{position:absolute;left:23%;right:23%;top:59.5%;pointer-events:none}
 #year .yt b{display:block;font:400 1.55rem/1.05 var(--display);color:var(--bone)}
 #year .yt span{display:block;margin-top:5px;font-size:.95rem;line-height:1.25;color:var(--ash)}
