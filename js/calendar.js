@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s), now = new Date(), M = [...document.querySelectorAll("#months .month")], u = new URLSearchParams(location.search);
-  const hash = M.findIndex((x) => "#" + x.id === location.hash) + 1, st = { m: hash || (u.has("month") ? +u.get("month") || 0 : now.getMonth() + 1), k: u.get("kind") || "" };
+  const hash = M.findIndex((x) => "#" + x.id === location.hash) + 1, st = { m: hash || (u.has("month") ? +u.get("month") || 0 : now.getMonth() + 1), k: u.get("kind") || "", at: u.get("at") };
   M[now.getMonth()].querySelectorAll("li").forEach((li) => { if (+li.dataset.d === now.getDate()) li.classList.add("today"); });
   $("#ck").value = st.k; if ($("#ck").value !== st.k) $("#ck").value = st.k = "";
   function draw() {
@@ -17,6 +17,6 @@
   $("#mjump").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { st.m = +b.dataset.m; change(); centre(); } });
   $("#ck").addEventListener("change", (e) => { st.k = e.target.value; change(); });
   /* turning the year turns the list below to that month */
-  const yr = $("#year"); let first = true; if (yr) yr.addEventListener("night", (e) => { st.at = e.detail.at; if (first) { first = false; if (hash || u.has("month")) { draw(); return; } } st.m = e.detail.m; draw(); centre(); });
+  const yr = $("#year"); if (yr) yr.addEventListener("night", (e) => { st.at = e.detail.at; if (e.detail.start && (hash || u.has("month"))) { draw(); return; } st.m = e.detail.m; draw(); centre(); });
   draw(); centre(); if (document.fonts) document.fonts.ready.then(centre);
 })();

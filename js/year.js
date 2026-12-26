@@ -36,8 +36,8 @@
     yt.querySelector("span").innerHTML = aw.say + "<br>" + moonName(x.p); yt.classList.toggle("hot", aw.n === 0);
     if (navigator.vibrate && drag) try { navigator.vibrate(6); } catch (e) { /* not on this phone */ }
   }
-  function cards() { ul.textContent = ""; cur.li.forEach((li) => { const c = li.cloneNode(true), a = c.querySelector("a"), pic = Night.tile(a.dataset.p, 40); c.hidden = false; c.classList.remove("today"); if (pic) { c.classList.add("has"); a.append(pic); } ul.append(c); }); box.dispatchEvent(new CustomEvent("night", { detail: { m: cur.m, at: cur.m + "-" + cur.d } })); }
-  let shown = null; const settle = () => { if (shown !== cur) { shown = cur; cards(); } };
+  function cards() { ul.textContent = ""; cur.li.forEach((li) => { const c = li.cloneNode(true), a = c.querySelector("a"), pic = Night.tile(a.dataset.p, 40); c.hidden = false; c.classList.remove("today"); if (pic) { c.classList.add("has"); a.append(pic); } ul.append(c); }); box.dispatchEvent(new CustomEvent("night", { detail: { m: cur.m, at: cur.m + "-" + cur.d, start: !turned } })); }
+  let turned = false, shown = null; const settle = () => { if (shown !== cur) { shown = cur; cards(); turned = true; } };
 
   function draw(n) {
     const c = S / 2, R = S * 0.395; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, S, S);
