@@ -9,5 +9,5 @@ with sync_playwright() as p:
     for i in ids:
         for w, h, d, n in ((390, 844, 2, ''), (1280, 1000, 1.5, '_w')):
             g = b.new_context(viewport=dict(width=w, height=h), device_scale_factor=d).new_page(); g.route('**/js/featured.js*', lambda r: r.fulfill(body='', content_type='text/javascript')); g.goto(f'{at}counties/{i}/')
-            g.add_style_tag(content='.site-nav,.co-kinds,.co-big,.co-card,#costill,.maplibregl-control-container{display:none!important}'); g.mouse.wheel(0, 1); g.wait_for_timeout(14000)
+            g.add_style_tag(content='.site-nav,.co-all,.co-big,.co-card,#costill,.maplibregl-control-container{display:none!important}'); g.mouse.wheel(0, 1); g.wait_for_timeout(14000)
             im = Image.open(io.BytesIO(g.locator('#comap').screenshot())).convert('RGB'); im.save(f'img/map_{i}{n}.webp', quality=72, method=6); print(i, n or 'phone', im.size, os.path.getsize(f'img/map_{i}{n}.webp'))

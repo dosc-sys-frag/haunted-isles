@@ -82,7 +82,7 @@ On 25 December 2026 every entry was read afresh. 63 were changed because they ga
 | Calendar, its wheel, the icon on the map and the date lit in the story | Needs a `calendar` entry, a drawing in `js/drawn.js` and the date in the words: see "If it has a date of its own" | Built from those |
 | Leys, sun lines, old roads and corpse roads | Every place, short haunting and old stone is measured against every line. A line lists what stands on it, and the place says which lines it is on. `add.py` says which | Built, `tools/lines.py` |
 | Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
-| Themed rows on the Places page | | By hand, `js/rows.js`, which the road trip planner uses too |
+| Theme tiles on the Places page, and the list behind each | | By hand, `js/rows.js`, which the road trip planner uses too. A new theme needs a name and a picture in `_TH` in `tools/pages.py`, a dark one |
 | The scariest row on the Places page | | By hand, the list beside `_SC` in `tools/pages.py`. Only temper 5, and the darkest pictures first |
 | The county's page, its count and its lights, on the page and on the map at the top of Places | One more | Built. The still of the map is by hand, `tools/still.py` |
 | What Google shows, and what is in the picture | | By hand, `content/search.json` and `content/alt.json`. `check.py` stops without them |
@@ -300,6 +300,12 @@ Two different places less than 300 m apart are stopped as the same place. If the
 `js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
 
 `js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place and the snow round every place in its row on the map. Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
+
+## The Places page
+
+James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible". It had grown to 67 screens, with seventeen rows the same size and four sets of controls on top. It has three faces now, each with an address, so that Back works: the front (search and Filter, the row for the season, the scariest, the counties, the theme tiles, one button), a theme (`places.html#t-road`), and the list of everything (`#every`), which a search or a filter opens as well. `face()` in `js/places.js` decides which one shows. All the words are in the page from the start, for search engines.
+
+**Before adding anything to a page:** say what it's for and what it replaces. One set of controls, next to the thing it controls. Pictures or a map on the first screen, not buttons. A row for the few things that matter most, tiles for the rest. A county's page follows the same idea: nothing lies over the map, the key under it is the filter, and a part of the county is shown from its own heading ("On the map").
 
 ## The two controls on the map
 

@@ -35,7 +35,7 @@ def groups(c):
     for p in P:
         if p['id'] not in named: g[min(range(len(g)), key=lambda n: (mid[n][0] - p['lat']) ** 2 + ((mid[n][1] - p['lon']) * .63) ** 2)].append(p)
     return g
-KINDS = (('all', 'Everything', ''), ('haunt', 'Hauntings', '#a9d8d2'), ('strange', 'Strange places', '#ff9a62'), ('stones', 'Stones and tombs', '#e8c868'), ('ley', 'Ley lines', '#cfba5c'), ('road', 'Old roads', '#b99bd8'), ('crop', 'Crop circles', '#f0d27a'))
+KINDS = (('haunt', 'Hauntings', '#a9d8d2'), ('strange', 'Strange places', '#ff9a62'), ('stones', 'Stones and tombs', '#e8c868'), ('ley', 'Ley lines', '#cfba5c'), ('road', 'Old roads', '#b99bd8'), ('crop', 'Crop circles', '#f0d27a'))
 def themap(c, S, g, T):
     """The same map as the front page (js/light.js), kept to the county. js/county.js draws it."""
     box = lambda P: [round(v, 4) for v in (min(p['lon'] for p in P), min(p['lat'] for p in P), max(p['lon'] for p in P), max(p['lat'] for p in P))]
@@ -43,18 +43,20 @@ def themap(c, S, g, T):
     if c.get('plain'):   # the whole of the county, unless its places are all in one corner of it, as they are in Edinburgh
         B = bulk(S['area']); X = [q[0] for r in B for q in r]; Y = [q[1] for r in B for q in r]
         if whole[2] - whole[0] > .2 * (max(X) - min(X)): whole = [round(v, 4) for v in (min(whole[0], *X), min(whole[1], *Y), max(whole[2], *X), max(whole[3], *Y))]
+    m = lambda la: math.degrees(math.log(math.tan(math.pi / 4 + math.radians(la) / 2))); tall = round(max(310, min(440, 346 * (m(whole[3]) - m(whole[1])) / (whole[2] - whole[0]) + 96)))   # on a phone the map is as tall as the county needs, and no taller
     data = dict(ends=c['ends'], lines=c['lines'], ids=[p["id"] for x in g for p in x], box=whole, groups=[box(x) for x in g], trails=trails, area=S['area'])
-    parts = '<button type="button" data-g="-1" aria-pressed="true">All of ' + e(c['n']) + '</button>' + ('' if c.get('plain') else ''.join(f'<button type="button" data-g="{n}" aria-pressed="false">{e(x["s"])}</button>' for n, x in enumerate(c['groups']))) + ''.join(f'<button type="button" class="tr" data-t="{t}" aria-pressed="false">{e(T[t]["n"].split(": ")[-1].capitalize())}</button>' for t in data['trails'])
-    kinds = ''.join(f'<button type="button" class="kd" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}"' + (f' style="--c:{col}"' if col else '') + '>' + (f'<i class="lt {"ley" if k in ("ley", "road") else k}"></i>' if col else '') + f'{n}</button>' for k, n, col in KINDS)
-    return f'''<div class="fchips" id="cochips" role="group" aria-label="Part of the map"{'' if data['trails'] or not c.get('plain') else ' hidden'}>{parts}</div>
-<div class="co-map" id="comap"><picture id="costill"><source media="(min-width:700px)" srcset="img/map_{c["id"]}_w.webp"><img src="img/map_{c["id"]}.webp" alt="A map of {e(c["n"])} at night, with a light on every haunted and strange place, and the old roads between them" fetchpriority="high"></picture><div id="map" role="region" aria-label="A map of {e(c["n"])}"></div><div class="co-kinds" id="cokinds" role="group" aria-label="What is on the map">{kinds}</div><button type="button" class="co-big" id="cobig" aria-label="Fill the screen with the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button><div class="co-card" id="cocard" aria-live="polite" hidden></div></div>
+    mine = lambda pl: pl.split(',')[-1].strip() in c['ends']; L = {l['id']: l['k'] in ('road', 'path') for l in G['leys']}   # only what the county has goes in the key
+    has = {p['k'] for x in g for p in x} | ({'haunt'} if any(mine(h[7]) for h in G['haunts']) else set()) | ({'stones'} if any(mine(a[7]) for a in J('data/ancient.json')) else set()) | {'road' if L[i] else 'ley' for i in c['lines'] if i in L} | ({'crop'} if any(mine(x[3]) for x in J('data/crops.json')['c']) else set())
+    kinds = ''.join(f'<button type="button" class="kd" data-k="{k}" aria-pressed="false" style="--c:{col}"><i class="lt {"ley" if k in ("ley", "road") else k}"></i>{n}</button>' for k, n, col in KINDS if k in has)
+    return f'''<div class="co-map" id="comap" style="--h:{tall}px"><picture id="costill"><source media="(min-width:700px)" srcset="img/map_{c["id"]}_w.webp"><img src="img/map_{c["id"]}.webp" alt="A map of {e(c["n"])} at night, with a light on every haunted and strange place, and the old roads between them" fetchpriority="high"></picture><div id="map" role="region" aria-label="A map of {e(c["n"])}"></div><button type="button" class="co-all" id="coall" hidden>&larr; All of {e(c["n"])}</button><button type="button" class="co-big" id="cobig" aria-label="Fill the screen with the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button><div class="co-card" id="cocard" aria-live="polite" hidden></div></div>
+<div class="co-key" id="cokinds" role="group" aria-label="Show one kind of thing on the map">{kinds}</div>
 <script type="application/json" id="codata">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>'''
 def page(c):
     S = J(f'content/counties/{c["id"]}.shape.json'); g = groups(c); url = f'counties/{c["id"]}/'; P = [p for x in g for p in x]; T = {t['id']: t for t in J('data/trails.json')}; L = {l['id']: l for l in G['leys']}
     card = lambda p: f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}">{pic(p["im"])}<span class="sh"></span><span class="tx"><b>{e(p["n"])}</b><small>{e(re.sub(", (" + "|".join(c["ends"]) + ")$", "", p["pl"]))}</small><small>{e(p["tag"])}</small></span></a></li>'
-    secs = ''.join(f'<section class="co-g" id="g{n}"><h2>{e(x["n"])}</h2><ol class="reel">{"".join(card(p) for p in g[n])}</ol></section>' for n, x in enumerate(c['groups']))
+    secs = ''.join(f'<section class="co-g" id="g{n}"><div class="rowhead"><h2>{e(x["n"])}</h2>{"" if c.get("plain") else f'<button type="button" class="co-on" data-g="{n}">On the map</button>'}</div><ol class="reel">{"".join(card(p) for p in g[n])}</ol></section>' for n, x in enumerate(c['groups']))
     t = T.get(c['trail']); st = [BY[i] for i in t['stops']] if t else []
-    trip = '' if not t else f'''<section class="co-trip"><h2>A day out: {e(t["n"].split(": ")[-1])}</h2><p>{e(t["intro"])}</p><ol class="co-stops">{"".join(f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg" alt=""' + (f' style="object-position:{p["im"]["p"]}"' if p["im"].get("p") else '') + f'><span>{e(p["n"])}</span></a></li>' for p in st)}</ol><p class="co-go"><a class="btn go" href="plan.html#from={t["id"]}" data-from="{t["id"]}">Make this a road trip</a>{"".join(f'<a href="trails.html#{i}">Another day out: {e(T[i]["n"].split(": ")[-1])}</a>' for i in c["trails"])}</p></section>'''
+    trip = '' if not t else f'''<section class="co-trip"><h2>A day out: {e(t["n"].split(": ")[-1])}</h2><p>{e(t["intro"])}</p><ol class="co-stops">{"".join(f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg" alt=""' + (f' style="object-position:{p["im"]["p"]}"' if p["im"].get("p") else '') + f'><span>{e(p["n"])}</span></a></li>' for p in st)}</ol><p class="co-go"><a class="btn go" href="plan.html#from={t["id"]}" data-from="{t["id"]}">Make this a road trip</a><button type="button" class="co-on" data-t="{t["id"]}">See it on the map</button>{"".join(f'<a href="trails.html#{i}">Another day out: {e(T[i]["n"].split(": ")[-1])}</a>' for i in c["trails"])}</p></section>'''
     tale = ''.join(f'<a class="tale" href="story-{s["id"]}.html"><img loading="lazy" src="img/{s["img"]}.jpg" alt=""><span><small>Fireside tale</small><b>{e(s["n"])}</b><em>{e(s["tag"])}</em><i>Read the tale</i></span></a>' for s in G['stories'] if s['id'] in c['tales'])
     first = lambda s: re.split(r'(?<=[.!?])\s+(?=[A-Z])', s)[0]
     fold = lambda n, k, body: f'<details><summary><h2>{n}</h2><small>{k}</small></summary>{body}</details>'
@@ -93,6 +95,7 @@ def page(c):
 <section class="view co"><div class="wrap">
 <p class="co-back"><a href="places.html">&larr; Places</a></p>
 <h1>{e(c["n"])}</h1>
+<p class="co-count">{len(P)} haunted and strange places</p>
 <div class="co-top"><p class="co-lead{" plain" if c.get("plain") else ""}">{e(c["open"][0])}</p>
 <div class="co-mapw">{themap(c, S, g, T)}</div>{'<div class="co-open">' + "".join(f"<p>{e(x)}</p>" for x in c["open"][1:]) + "</div>" if c["open"][1:] else ""}</div>
 {trip}{secs}{tale}{nights}{lines}

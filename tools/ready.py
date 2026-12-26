@@ -57,7 +57,7 @@ def needs(D, B, k):
     if ':' not in k: N += nights.wants(k)
     return N
 # ---------- pictures ----------
-LISTS = ['places.html', 'trails.html', 'patterns.html', 'stories.html', 'pictures.html', 'scariest.html', 'about.html']
+LISTS = ['places.html', 'places.html#every', 'trails.html', 'patterns.html', 'stories.html', 'pictures.html', 'scariest.html', 'about.html']
 FIND = '''async(F)=>{const hit=(s)=>F.find(f=>new RegExp('/'+f+'(_t)?\\\\.(webp|jpg|png)').test('/'+s));
 const L=[...document.images].filter(i=>hit(i.getAttribute('src')||''));L.forEach(i=>i.loading='eager');await Promise.all(L.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,6000)})));await new Promise(r=>setTimeout(r,500));
 return L.map((i,n)=>{i.dataset.rdy=n;const c=getComputedStyle(i),w=i.offsetWidth,h=i.offsetHeight,a=w/h,m=i.naturalWidth/i.naturalHeight,p=c.objectPosition.split(' ').map(parseFloat);

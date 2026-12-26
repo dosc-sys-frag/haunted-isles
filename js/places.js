@@ -4,10 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
-  const ROWS = window.Rows;
-  /* the small picture shows at once and a middle-sized one goes over it (made by tools/build.py) */
   const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" style="background:url(img/' + f + '_t.jpg) center/cover' + (at ? ";object-position:" + at : "") + '" alt="">';
-  for (const id in ROWS) if (!$(id).children.length) $(id).innerHTML = ROWS[id].map((x) => by[x]).filter(Boolean).map((p) => '<li><a href="places/' + p.u + '/" data-p="' + p.id + '">' + (p.im ? pic(p.im.f, p.im.p) : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.tag) + "</small></span></a></li>").join("");
   /* the row for the time of year, at the top, while there is a featured ghost (js/featured.js) */
   const X = window.HI_FEATURED && window.HI_FEATURED.row;
   const made = $("#themes .seasonal"); if (made && !X) made.remove(); else if (made) made.hidden = false;   /* it is in the page already (tools/places.py), and this only puts it right for ?on= */
@@ -38,33 +35,51 @@
   /* a star on each card, so a place can be kept without leaving the list (James, 25 December) */
   const star = (p) => (window.Trips && p.id ? '<button type="button" class="pc-star fav" data-fav="' + esc(p.id) + '" aria-pressed="' + Trips.isFav(p.id) + '" aria-label="' + (Trips.isFav(p.id) ? "Take " + esc(p.n) + " out of your favourites" : "Keep " + esc(p.n) + " in your favourites") + '">' + Trips.MARK + "</button>" : "");
   const line = (p) => '<li><a href="' + (p.u ? "places/" + p.u + '/" data-p="' + p.id : p.href || Trips.onMap(p)) + '"><span class="ph">' + (p.im || p.et || p.pic ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et ? p.et.f : p.pic) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>";
+  /* The page has three faces: the front of it, one theme (#t-road), and the list, which is there for #every, for a search and for a filter. Each has an address, so Back works. */
+  const H1 = $(".view h1"), TL = [...document.querySelectorAll(".tl")], TITLE = document.title; H1.before($("#pback")); let homeY = 0, inside = false, drawn = "";
+  const finding = () => !!(st.q || st.nat || st.k !== "all");
+  function face() {
+    const h = location.hash.slice(1), t = !finding() && TL.find((x) => "t-" + x.id.slice(2) === h), list = finding() || h === "every" || h === "fav";
+    $("#themes").hidden = !!t || list; TL.forEach((x) => (x.hidden = x !== t)); $("#plist").hidden = !list; $("#pf").hidden = !!t; $("#pf").classList.toggle("stuck", list); $("#pback").hidden = !t && !(list && !finding());
+    H1.textContent = t ? t.dataset.n : list && !finding() ? "Every place" : "Places"; document.title = t ? t.dataset.n + " | The Haunted Isles" : TITLE;
+    const n = (st.k !== "all") + !!st.nat; $("#pfb span").textContent = n ? "Filter (" + n + ")" : "Filter"; $("#pfb").classList.toggle("on", !!n);
+    if (list) draw(); else $("#cohit").hidden = true; return t || list;
+  }
   function draw() {
+    const now = JSON.stringify([st, ANC.length, st.k === "fav" && window.Trips ? Trips.favIds() : 0]); if (now === drawn) return; drawn = now;
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?"))), hit = (t) => words.every((w) => w.test(t.toLowerCase()));
     const fav = st.k === "fav" && window.Trips ? new Set(Trips.favIds()) : null;
     const list = (fav ? P.concat(ANC) : P).filter((p) => (fav ? fav.has(p.id) : st.k === "all" || p.k === st.k) && (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.tag, p.story].join(" "))).sort(sorters[st.sort]);
+    if (words.length) { const near = (p) => (hit(p.n) ? 0 : hit(p.n + " " + p.pl) ? 1 : 2); list.sort((a, b) => near(a) - near(b)); }   /* what it is called, then where it is, then what is said about it */
     const hs = st.k !== "all" && st.k !== "haunt" ? [] : H.filter((h) => (!st.nat || h[10] === st.nat) && hit([h[2], h[3], h[5], h[7], h[10]].join(" ")));
     const old = st.k === "stones" || (st.k === "all" && words.length) ? OLD.filter((p) => (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.story].join(" "))).sort(sorters[st.sort]) : [], all = list.length + (words.length || st.k === "stones" ? old.length + hs.length : 0);
     $("#pcount").textContent = all ? all + (fav ? (all === 1 ? " favourite" : " favourites") : all === 1 ? " place" : " places") : hs.length ? "" : fav && !fav.size ? "No favourites yet. Open anything on the map and tap the star at the top to keep it." : "Nothing matches. Try another word.";
     const co = words.length ? CO.filter((c) => words.every((w) => w.test(c.dataset.n.toLowerCase()))) : []; $("#cohit").hidden = !co.length; $("#cohit").innerHTML = co.map((c) => '<a href="' + c.getAttribute("href") + '"><b>' + esc(c.dataset.n) + "</b><small>" + c.querySelector("small").textContent + " on one page, with a map</small></a>").join("");
     $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map((p) => line(p).replace("<li>", "<li>" + star(p))).join("");
-    $("#owrap").hidden = !old.length; $("#ocards").innerHTML = old.map(line).join(""); $("#hwrap").hidden = !hs.length; $("#themes").hidden = !!(words.length || st.nat || st.k !== "all"); $("#allh").textContent = $("#themes").hidden ? "" : "Every place";
+    $("#owrap").hidden = !old.length; $("#ocards").innerHTML = old.map(line).join(""); $("#hwrap").hidden = !hs.length; 
     $("#hlist").innerHTML = hs.map((h) => '<li><b><a href="index.html#s-' + esc(h[6]) + '">' + esc(h[2]) + "</a></b>" + (h[5] ? '<span class="pl2">' + esc(h[5].charAt(0).toUpperCase() + h[5].slice(1)) + "</span> " : "") + esc(h[3]) + "</li>").join("");
   }
-  $("#pq").addEventListener("input", (e) => { st.q = e.target.value.trim(); draw(); });
-  $("#pn").addEventListener("change", (e) => { st.nat = e.target.value; draw(); });
-  $("#ps").addEventListener("change", (e) => { st.sort = e.target.value; draw(); });
-  document.querySelectorAll("#pk button").forEach((b) => b.addEventListener("click", () => { st.k = b.dataset.k; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
-  $("#cards").addEventListener("click", (e) => { const b = e.target.closest(".pc-star"); if (!b) return; e.preventDefault(); const id = b.dataset.fav, on = Trips.setFav(id, !Trips.isFav(id)), n = (b.getAttribute("aria-label") || "").replace(/^(Take|Keep) | (out of|in) your favourites$/g, ""); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Take " + n + " out of" : "Keep " + n + " in") + " your favourites"); said(on); });
+  $("#pq").addEventListener("input", (e) => { st.q = e.target.value.trim(); face(); });
+  $("#pn").addEventListener("change", (e) => { st.nat = e.target.value; face(); });
+  $("#ps").addEventListener("change", (e) => { st.sort = e.target.value; if (!$("#themes").hidden) location.hash = "every"; else face(); });
+  document.querySelectorAll("#pk button").forEach((b) => b.addEventListener("click", () => { st.k = b.dataset.k; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x === b)); if (st.k === "all" && location.hash === "#fav") history.replaceState(null, "", location.pathname); face(); }));
+  $("#pfb").addEventListener("click", () => { const p = $("#pfp"); p.hidden = !p.hidden; $("#pfb").setAttribute("aria-expanded", !p.hidden); });
+  addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="places.html#"]'); if (a && !$("#themes").hidden) { homeY = scrollY; inside = true; e.preventDefault(); location.hash = a.hash; } });
+  $("#pback a").addEventListener("click", (e) => { e.preventDefault(); if (inside) history.back(); else { history.pushState(null, "", location.pathname); turned(); } });
+  function turned() { if (location.hash === "#fav" && st.k !== "fav") document.querySelector('#pk [data-k="fav"]').click(); const deep = face(); if (!deep) inside = false; scrollTo({ top: deep ? 0 : homeY, behavior: "instant" }); if (deep) { H1.tabIndex = -1; H1.focus({ preventScroll: true }); } }
+  addEventListener("hashchange", turned);
+  TL.forEach((t) => t.querySelectorAll("a[data-p]").forEach((a) => { const p = by[a.dataset.p]; if (p) a.insertAdjacentHTML("beforebegin", star(p)); }));
+  $("#all").addEventListener("click", (e) => { const b = e.target.closest(".pc-star"); if (!b) return; e.preventDefault(); const id = b.dataset.fav, on = Trips.setFav(id, !Trips.isFav(id)), n = (b.getAttribute("aria-label") || "").replace(/^(Take|Keep) | (out of|in) your favourites$/g, ""); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Take " + n + " out of" : "Keep " + n + " in") + " your favourites"); said(on); });
   /* the same message as on the map, saying where it went */
   let note = null; const said = (on) => { if (note) note.remove(); note = document.createElement("div"); note.className = "toast"; note.setAttribute("role", "status"); note.innerHTML = on ? 'Kept in <a href="account.html">Your Haunted Isles</a>' : "Taken out of your favourites"; document.body.appendChild(note); const mine = note; setTimeout(() => mine.remove(), on ? 5000 : 1800); };
   $("#favin a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#fav"); } catch (e) {} });
-  addEventListener("hi-synced", draw);
+  addEventListener("hi-synced", () => { drawn = ""; face(); });
   /* coming back from a place: the same search, the same buttons and the same spot */
   const K = "hi-places", nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; let was = null; try { was = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); } catch (e) {}
-  addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("main a[href]"); if (a) try { sessionStorage.setItem(K, JSON.stringify({ st, y: scrollY })); } catch (x) {} });
+  addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("main a[href]"); if (a) try { sessionStorage.setItem(K, JSON.stringify({ st, y: scrollY, homeY, inside })); } catch (x) {} });
   if (was && nav && nav.type === "back_forward") {
     Object.assign(st, was.st); $("#pq").value = st.q; $("#pn").value = st.nat; $("#ps").value = st.sort; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === st.k));
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual"; await world; draw(); scrollTo({ top: was.y, behavior: "instant" });
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual"; await world; homeY = was.homeY || 0; inside = !!was.inside; face(); scrollTo({ top: was.y, behavior: "instant" });
     if (document.fonts) document.fonts.ready.then(() => { if (Math.abs(scrollY - was.y) > 4) scrollTo({ top: was.y, behavior: "instant" }); });
-  } else { if (location.hash === "#fav") document.querySelector('#pk [data-k="fav"]').click(); else draw(); world.then(() => { if (st.k !== "all" || st.q) draw(); }); }
+  } else { if (location.hash === "#fav") document.querySelector('#pk [data-k="fav"]').click(); else face(); world.then(() => { if (finding()) face(); }); }
 })();

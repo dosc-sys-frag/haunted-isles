@@ -11,10 +11,7 @@ def miles(km):
 # ---- the lists on places.html, the same as js/places.js draws
 def _a(p, inner): return f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}">{inner}</a></li>'
 def pic(im): return f'<img loading="lazy" src="img/{im["f"]}_m.webp" style="background:url(img/{im["f"]}_t.jpg) center/cover{";object-position:" + im["p"] if im.get("p") else ""}" alt="">'
-def reels():
-    rows = re.findall(r'"#(r-\w+)": (\[.*?\])', open('js/rows.js', encoding='utf8').read())
-    return {i: ''.join(_a(p, pic(p['im']) + f'<span class="sh"></span><span class="tx"><b>{e(p["n"])}</b><small>{e(p["pl"])}</small><small>{e(p["tag"])}</small></span>') for p in (BY[x] for x in json.loads(l) if x in BY)) for i, l in rows}
-def cards(): return ''.join(_a(p, f'<span class="ph"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg"' + (f' style="object-position:{p["im"]["p"]}"' if p['im'].get('p') else '') + f' alt=""></span><span><b>{e(p["n"])}</b><span class="pl">{e(p["pl"])}</span><span class="tg">{e(p["tag"])}</span></span>') for p in sorted(P, key=lambda p: bare(p['n'])))
+def cards(L=None): return ''.join(_a(p, f'<span class="ph"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg"' + (f' style="object-position:{p["im"]["p"]}"' if p['im'].get('p') else '') + f' alt=""></span><span><b>{e(p["n"])}</b><span class="pl">{e(p["pl"])}</span><span class="tg">{e(p["tag"])}</span></span>') for p in (L or sorted(P, key=lambda p: bare(p['n']))))
 def shorter(): return ''.join(f'<li><b><a href="index.html#s-{e(h[6])}">{e(h[2])}</a></b>' + (f'<span class="pl2">{e(h[5][0].upper() + h[5][1:])}</span> ' if h[5] else '') + e(h[3]) + '</li>' for h in sorted((h for h in G['haunts'] if h[3]), key=lambda h: bare(h[2])))
 # ---- the title and description a search result shows: content/search.json, written by hand for each place. check.py stops if one is missing
 SEARCH = json.load(open('content/search.json', encoding='utf8'))

@@ -16,7 +16,7 @@
   /* ---------- what is on it ---------- */
   const lib = new Promise((ok, no) => { const go = (n) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"; s.onload = ok; s.onerror = () => (n < 4 ? setTimeout(() => go(n + 1), 800 * 2 ** n) : no()); document.head.appendChild(s); }; go(0); });
   let G, T, A, C, style;
-  try { [G, T, A, C, style] = await Promise.all([Get("data/guide.json"), Get("data/trails.json"), Get("data/ancient.json"), Get("data/crops.json"), fetch("https://tiles.openfreemap.org/styles/dark").then((r) => r.json()), lib]); } catch (e) { box.hidden = true; $("#cochips").hidden = true; return; }
+  try { [G, T, A, C, style] = await Promise.all([Get("data/guide.json"), Get("data/trails.json"), Get("data/ancient.json"), Get("data/crops.json"), fetch("https://tiles.openfreemap.org/styles/dark").then((r) => r.json()), lib]); } catch (e) { box.hidden = true; $("#cokinds").hidden = true; document.querySelectorAll(".co-on").forEach((b) => (b.hidden = true)); return; }
   const mine = (x) => D.ends.includes(String(x).split(",").pop().trim()), P = G.places.filter((p) => D.ids.includes(p.id)), L = G.leys.filter((l) => D.lines.includes(l.id)), by = Object.fromEntries(P.map((p) => [p.id, p])), KIND = { ley: "Ley line", long: "Long line", built: "Built in a line", sky: "Sun line", path: "Corpse road", road: "Old road" };
   const H = G.haunts.filter((h) => mine(h[7])).map((h) => ({ sort: "pin", k: "haunt", lon: h[0], lat: h[1], n: h[2], t: h[3], id: h[6], pl: h[7], im: h[9], u: "s-" + h[6] })), S = A.filter((a) => mine(a[7])).map((a) => ({ sort: "anc", k: "stones", lon: a[0], lat: a[1], n: a[2], t: a[4], id: a[6], pl: a[7], im: a[9], u: "a-" + a[6] }));
   const CC = C.c.filter((x) => mine(x[3])).map((x) => ({ sort: "crop", k: "crop", lon: x[0], lat: x[1], n: x[2], pl: x[3], w: x[5].length, d: x[5] })), CF = C.f.filter((x) => mine(x[3])).map((x) => ({ sort: "cropf", k: "crop", lon: x[0], lat: x[1], n: x[2], pl: x[3] + ", " + x[4], t: x[5] })), ALL = P.map((p) => Object.assign(Object.create(p), { sort: "place" })).concat(H, S, CC, CF);
@@ -25,7 +25,7 @@
 
   await rest(); Ground(style); window.__cmap = map = new maplibregl.Map({ container: "map", style, bounds: [[D.box[0], D.box[1]], [D.box[2], D.box[3]]], fitBoundsOptions: { padding: pad() }, fadeDuration: 150, minZoom: 6, maxZoom: 17, maxBounds: [[D.box[0] - 1.6, D.box[1] - 1.7], [D.box[2] + 1.6, D.box[3] + 1.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, locale: { "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map", "CooperativeGesturesHandler.WindowsHelpText": "Hold Ctrl and scroll to go closer", "CooperativeGesturesHandler.MacHelpText": "Hold \u2318 and scroll to go closer" } });
   map.touchZoomRotate.disableRotation();
-  function pad() { const s = innerWidth < 700 && part < 0 && !day ? 12 : 46; return { top: 100, bottom: 48, left: s, right: s }; }
+  function pad() { const s = innerWidth < 700 && part < 0 && !day ? 22 : 46; return { top: part < 0 && !day ? 26 : 74, bottom: 48, left: s, right: s }; }
   const names = (id, src, min, col, size, off) => map.addLayer({ id, type: "symbol", source: src, minzoom: min, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": size, "text-offset": [0, off], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": col, "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
   map.once("style.load", async () => {
     const src = (id, f) => map.addSource(id, { type: "geojson", data: fc(f) }), ln = (c, p) => ({ type: "Feature", geometry: { type: "LineString", coordinates: c }, properties: p || {} });
@@ -62,17 +62,19 @@
   function show() {
     const v = (id, y) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", y ? "visible" : "none"); v("pins-l", want("haunt")); v("anc-l", want("stones")); v("crops-l", want("crop")); v("road-l", want("ley") || want("road"));
     map.setFilter("road-l", want("ley") && want("road") ? null : ["==", ["get", "r"], want("road") ? 1 : 0]); map.setFilter("places-l", on.size ? ["in", ["get", "k"], ["literal", [...on]]] : null);
-    document.querySelectorAll("#cokinds button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === "all" ? !on.size : on.has(b.dataset.k))); lights.refresh();
+    document.querySelectorAll("#cokinds button").forEach((b) => b.setAttribute("aria-pressed", on.has(b.dataset.k))); lights.refresh();
   }
-  const slide = (r, b) => r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
-  $("#cokinds").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !lights) return; const k = b.dataset.k; if (k === "all") on.clear(); else if (on.has(k)) on.delete(k); else on.add(k); shut(); show(); slide($("#cokinds"), b); });
+  /* the key under the map. One kind at a time: a tap shows only that, and another tap on it brings everything back */
+  $("#cokinds").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !lights) return; const k = b.dataset.k, only = on.has(k); on.clear(); if (!only) on.add(k); $("#cokinds").classList.toggle("one", !only); shut(); show(); });
   const go = (b, max) => map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(), maxZoom: max || 12, duration: calm ? 0 : 1100 });
-  $("#cochips").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b || !lights) return; shut(); document.querySelectorAll("#cochips button").forEach((x) => x.setAttribute("aria-pressed", x === b)); slide($("#cochips"), b);
-    day = b.dataset.t ? T.find((t) => t.id === b.dataset.t) : null; part = b.dataset.g ? +b.dataset.g : -1; const Q = day ? day.stops.map((x) => by[x]).filter(Boolean) : [];
+  /* a part of the county, or a day out, is asked for from its own place further down the page. The button on the map puts the whole county back */
+  function view(g, t) {
+    shut(); day = t ? T.find((x) => x.id === t) : null; part = g; $("#coall").hidden = part < 0 && !day; if (on.size) { on.clear(); $("#cokinds").classList.remove("one"); show(); } const Q = day ? day.stops.map((x) => by[x]).filter(Boolean) : [];
     lights.trail(Q.length ? Q : null); map.getSource("trail").setData(fc(Q.length ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: Q.map((p) => [p.lon, p.lat]) } }] : [])); map.getSource("stops").setData(fc(Q.map((p, i) => ({ type: "Feature", properties: { n: String(i + 1) }, geometry: { type: "Point", coordinates: [p.lon, p.lat] } }))));
     if (day) go([Math.min(...Q.map((p) => p.lon)), Math.min(...Q.map((p) => p.lat)), Math.max(...Q.map((p) => p.lon)), Math.max(...Q.map((p) => p.lat))]); else go(part < 0 ? D.box : D.groups[part]);
-  });
+  }
+  $("#coall").addEventListener("click", () => view(-1, null));
+  document.addEventListener("click", (e) => { const b = e.target.closest(".co-on"); if (!b || !lights) return; view(b.dataset.g ? +b.dataset.g : -1, b.dataset.t || null); box.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); });
 
   /* ---------- a light, and what it is ---------- */
   function shut() { if (card.hidden) return; card.hidden = true; lights.select(null, null); lights.spot(null); SP = []; map.getSource("spots").setData(fc([])); }
@@ -98,6 +100,6 @@
   });
 
   /* ---------- filling the screen ---------- */
-  function fill(v) { big = v; box.classList.toggle("full", v); document.documentElement.classList.toggle("mapfull", v); document.documentElement.style.overflow = v ? "hidden" : ""; $("#cobig").setAttribute("aria-label", v ? "Back to the page" : "Fill the screen with the map"); const g = map.cooperativeGestures; if (g) g[v ? "disable" : "enable"](); map.resize(); if (lights) lights.size(); if (card.hidden && !day) go(part < 0 ? D.box : D.groups[part]); }
+  function fill(v) { big = v; box.classList.toggle("full", v); v ? box.appendChild($("#cokinds")) : box.after($("#cokinds")); document.documentElement.classList.toggle("mapfull", v); document.documentElement.style.overflow = v ? "hidden" : ""; $("#cobig").setAttribute("aria-label", v ? "Back to the page" : "Fill the screen with the map"); const g = map.cooperativeGestures; if (g) g[v ? "disable" : "enable"](); map.resize(); if (lights) lights.size(); if (card.hidden && !day) go(part < 0 ? D.box : D.groups[part]); }
   $("#cobig").addEventListener("click", () => fill(!big)); addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!card.hidden) shut(); else if (big) fill(false); } });
 })();
