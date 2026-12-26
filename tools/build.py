@@ -65,6 +65,7 @@ def build():
     ALT = J('content/alt.json'); foc = J('content/focus.json'); at = lambda im: im.update(p='%d%% %d%%' % tuple(foc[im['f']])) if im['f'] in foc and foc[im['f']] != [50, 50] else None
     for p in P:
         if p.get('im'): at(p['im']); p['im'].update({'a': ALT[p['im']['f']]} if p['im']['f'] in ALT else {})   # what is in the picture, for search engines and for anybody who can't see it: content/alt.json
+        for x in (p.get('im') or {}).get('x') or []: at(x)
     for im in ph.values(): at(im)
     middle([p['im']['f'] for p in P if p.get('im')] + re.findall(r'"([a-z0-9_]+)"\]', open('js/featured.js', encoding='utf8').read()))
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))

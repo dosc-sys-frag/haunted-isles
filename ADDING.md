@@ -340,7 +340,14 @@ Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `
 - A picture that the words talk about stays beside those words, in `ex`.
 - Each needs its `.jpg`, `.webp` and `_t.jpg`. When the first one changes, write its line in `content/alt.json` and run `tools/focus.py` with its name.
 
-The frame is always the same shape for one place: wide if all its pictures are wide, and square if any of them is tall, so that a tall one isn't a strip on a phone. Nothing has to be set for that. The captions share one space, so nothing jumps. The next picture is fetched just before it's wanted. It's `several` in `js/entry.js`, and "several pictures of one place" in `js/ui.js` and `css/base.css`. Short hauntings and old stones still show a second one under their words (`Entry.rest`).
+**Each one fills a square, cropped round its best part** (James, 26 December: "increased each image in size to fit the square frame... adjusted them for the best crop within it. And then ones that didn't work you could keep how you've got them").
+
+- **Choose the crop for every picture, the first one and the others.** `python3 tools/focus.py NAME` guesses, and `content/focus.json` holds it as [across, down] in per cent. Then look at it square and put it right by hand: the building, the face or the stone has to be in it, with nothing important cut in half. Most of the guesses need moving.
+- **`"whole": 1` on a picture shows all of it,** over a soft copy of itself. It's for anything with writing on it, a print where the story runs right across (the Henham serpent facing the crowd), and a view so wide that the thing you're looking for would go. If the crop loses what the picture is for, use it. Otherwise fill the square.
+- Tapping a picture always shows the whole of it. On a computer's page the frame is wide, so everything there is shown whole.
+- A crop makes a small photograph softer. Under about 400 pixels on its short side, look for a bigger copy or leave it out.
+
+The captions share one space, so nothing jumps. The next picture is fetched just before it's wanted. It's `several` in `js/entry.js`, and "several pictures of one place" in `js/ui.js` and `css/base.css`. Short hauntings and old stones still show a second one under their words (`Entry.rest`).
 
 The ghost face and the picture of the place on a place page are information, not links.
 

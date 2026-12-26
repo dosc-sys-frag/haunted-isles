@@ -178,13 +178,11 @@ html.ly-on{overflow:hidden}
 /* several pictures of one place, swiped through (Entry.photo and js/ui.js) */
 .d-img.pics,.ly.entry .d-img.pics,.pp .d-img.pics{display:block;background:none;overflow:visible;border-radius:0}.d-img.pics:after,.d-img.pics::before,.pp .d-img.pics:after,.pp .d-img.pics::before{content:none}
 .pics-f{position:relative;border-radius:12px;overflow:hidden;background:#070908}.ly.entry .pics-f{border-radius:0}
-.pics-t{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;aspect-ratio:3/2;max-height:52vh;width:100%}.pics-t::-webkit-scrollbar{display:none}
+.pics-t{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;aspect-ratio:1;max-height:52vh;width:100%}.pics-t::-webkit-scrollbar{display:none}
 .pics-s{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background:#070908 center/cover;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate}.pics-s::before{content:"";position:absolute;inset:-20px;z-index:-1;background:inherit;filter:blur(16px) brightness(.42)}
-.d-img.pics .pics-s img,.ly.entry .d-img.pics .pics-s img,.pp .d-img.pics .pics-s img{width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:contain;filter:saturate(.85)}
-/* one that is nearly the shape of the frame fills it. On a computer's page the frame is much wider, so there everything is shown whole */
-.d-img.pics .pics-s.fit img,.ly.entry .d-img.pics .pics-s.fit img{object-fit:cover}@media(min-width:900px){.pp .d-img.pics .pics-s.fit img{object-fit:contain}}
-/* a set with a tall picture in it has a square frame, so that the tall one isn't a strip. The wide ones stay the same size, with a soft copy above and below */
-.pics.tall .pics-t{aspect-ratio:1}.d-img.pics.tall .pics-s.fit img,.ly.entry .d-img.pics.tall .pics-s.fit img{object-fit:contain}
+.d-img.pics .pics-s img,.ly.entry .d-img.pics .pics-s img,.pp .d-img.pics .pics-s img{width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:cover;filter:saturate(.85)}
+/* on a computer's page the frame is much wider, so there everything is shown whole */
+.d-img.pics .pics-s.whole img,.ly.entry .d-img.pics .pics-s.whole img{object-fit:contain}@media(min-width:900px){.pp .d-img.pics .pics-s img{object-fit:contain}}
 .pics-a{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(5,7,7,.62);color:var(--bone);cursor:pointer;display:none;align-items:center;justify-content:center}.pics-a.l{left:10px}.pics-a.r{right:10px}.pics-a svg,.ly-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(hover:hover) and (pointer:fine){.pics-a:not([hidden]){display:flex}.pics-a:hover{background:rgba(5,7,7,.9)}}
 .pics-d{display:flex;justify-content:center}.pics-d button{width:30px;height:34px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}.pics-d button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(236,228,208,.3);transition:background .2s,transform .2s}.pics-d .on::before{background:var(--bone);transform:scale(1.25)}
