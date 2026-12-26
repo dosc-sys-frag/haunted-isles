@@ -388,11 +388,11 @@ body[data-page="places"] .toast a{color:var(--wisp);text-underline-offset:4px}
 /* ---- the year as a wheel (js/year.js) ---- */
 #year{position:relative;margin:4px auto 26px;max-width:460px;text-align:center}
 #year[hidden]{display:none}
-#year .yw{position:relative;aspect-ratio:1;margin:0 -8px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#year .yw:active{cursor:grabbing}
+#year .yw{position:relative;aspect-ratio:1;margin:0 -8px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#year .yr,#year .yz{cursor:grab}#year .yr:active,#year .yz:active{cursor:grabbing}
 #year canvas.yc{position:absolute;inset:0;width:100%;height:100%}
 #year{touch-action:manipulation}
-#year .yr{position:absolute;inset:-6px;border-radius:50%;touch-action:none;-webkit-touch-callout:none}
+#year .yr{position:absolute;inset:6.5%;border-radius:50%;touch-action:none;-webkit-touch-callout:none}
 #year .yz{position:absolute;inset:25%;border-radius:50%;touch-action:pan-y}
 #year .yb button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #year .yt{position:absolute;left:23%;right:23%;top:59.5%;pointer-events:none}

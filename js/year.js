@@ -70,13 +70,27 @@
   }
   /* turning it by hand */
   let drag = null; const ang = (e) => { const r = w.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
-  /* On the ring a finger only ever turns the wheel: the page can't move or zoom under it. In the middle, up and down still scrolls the page and sideways turns the wheel. */
-  const inner = (e) => { const r = w.getBoundingClientRect(); return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width * 0.25; };
-  w.addEventListener("pointerdown", (e) => { if (e.button || (drag && !e.isPrimary)) return; drag = { a: ang(e), t: e.timeStamp, x: e.clientX, y: e.clientY, lx: e.clientX, mid: inner(e), far: 0 }; vel = 0; to = null; try { w.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ } });
+  /* Only the ring turns the wheel, from just inside the months to just outside the line of nights: there the page can't move or zoom under a finger. Everything outside it, the corners too, belongs to the page (James, 26 December: "instead of being able to scroll down the page, you're turning the wheel and then losing where you are on it").
+     In the middle, sideways turns the wheel. Up and down scrolls the page, and leaves the wheel on the night it was on. A tap on a light works wherever the light is. */
+  const mid = w.querySelector(".yz"); let tap = null;
+  const pick = (e) => { const r = w.getBoundingClientRect(), x = e.clientX - r.left - S / 2, y = e.clientY - r.top - S / 2, h = Math.hypot(x, y); if (h > S * 0.5) return; vel = 0; to = h > S * 0.3 ? nearest(Math.atan2(y, x) + Math.PI / 2 + rot) : cur; need = true; };
+  w.addEventListener("pointerdown", (e) => {
+    if (e.button || !e.isPrimary) return; if (e.target !== ring && e.target !== mid) { tap = { x: e.clientX, y: e.clientY }; return; }
+    drag = { a: ang(e), t: e.timeStamp, x: e.clientX, y: e.clientY, lx: e.clientX, mid: e.target === mid, on: false, far: 0, was: to || cur }; vel = 0; to = null; try { w.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ }
+  });
   const still = (e) => { if (e.cancelable && (e.touches.length > 1 || (drag && !drag.mid) || !drag)) e.preventDefault(); }; ring.addEventListener("touchstart", still, { passive: false }); ring.addEventListener("touchmove", still, { passive: false }); w.addEventListener("touchmove", (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); for (const k of ["gesturestart", "gesturechange"]) box.addEventListener(k, (e) => e.preventDefault());
-  w.addEventListener("pointermove", (e) => { if (!drag) return; if (!e.isPrimary) return; const a = ang(e), d = drag.mid ? (e.clientX - drag.lx) / (S * 0.42) : wrap(a - drag.a), dt = Math.max(1, e.timeStamp - drag.t); drag.a = a; drag.lx = e.clientX; drag.t = e.timeStamp; drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x, e.clientY - drag.y)); if (drag.far < 5) return; rot -= d; vel = vel * 0.6 - clamp(d / dt, -0.006, 0.006) * 0.4; need = true; });
-  const up = (e) => { if (!drag) return; const d = drag; drag = null; need = true; if (e.type === "pointerup" && d.far < 7) { const r = w.getBoundingClientRect(), x = e.clientX - r.left - S / 2, y = e.clientY - r.top - S / 2; vel = 0; to = Math.hypot(x, y) > S * 0.3 ? nearest(Math.atan2(y, x) + Math.PI / 2 + rot) : cur; return; } if (e.timeStamp - d.t > 80 || calm) vel = 0; if (Math.abs(vel) <= 0.00022) { vel = 0; to = nearest(rot); } };
-  w.addEventListener("pointerup", up); w.addEventListener("pointercancel", up);
+  w.addEventListener("pointermove", (e) => {
+    if (!drag || !e.isPrimary) return; const a = ang(e), X = e.clientX - drag.x, Y = e.clientY - drag.y, d = drag.mid ? (e.clientX - drag.lx) / (S * 0.42) : wrap(a - drag.a), dt = Math.max(1, e.timeStamp - drag.t); drag.a = a; drag.lx = e.clientX; drag.t = e.timeStamp; drag.far = Math.max(drag.far, Math.hypot(X, Y));
+    if (!drag.on) { if (drag.far < (drag.mid ? 8 : 5) || (drag.mid && Math.abs(X) < Math.abs(Y) * 1.3)) return; drag.on = true; }
+    rot -= d; vel = vel * 0.6 - clamp(d / dt, -0.006, 0.006) * 0.4; need = true;
+  });
+  w.addEventListener("pointerup", (e) => {
+    if (tap) { const t = tap; tap = null; if (Math.hypot(e.clientX - t.x, e.clientY - t.y) < 7) pick(e); return; }
+    if (!drag || !e.isPrimary) return; const d = drag; drag = null; need = true; if (d.far < 7) return pick(e); if (!d.on) { vel = 0; to = d.was; return; }
+    if (e.timeStamp - d.t > 80 || calm) vel = 0; if (Math.abs(vel) <= 0.00022) { vel = 0; to = nearest(rot); }
+  });
+  /* the page has taken the finger over to scroll: put the wheel back where it was */
+  w.addEventListener("pointercancel", () => { tap = null; if (!drag) return; const d = drag; drag = null; need = true; vel = 0; to = d.was; });
   box.querySelector(".yb").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; vel = 0; const from = to || cur; to = L[(L.indexOf(from) + +b.dataset.g + L.length) % L.length]; need = true; });
   new IntersectionObserver((E) => { seen = E[0].isIntersecting; need = true; }).observe(w); addEventListener("resize", size); if (document.fonts) document.fonts.ready.then(dirty);
   /* it starts on tonight, or the next night that has something, and turns to it from a few weeks before */
