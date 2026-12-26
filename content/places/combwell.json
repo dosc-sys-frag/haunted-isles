@@ -68,9 +68,9 @@
  ],
  "looked": "The printed book has no page to link to; it was read from the copy itself",
  "im": {
-  "f": "wood_house4",
+  "f": "wood_combwell",
   "w": 960,
-  "h": 720
+  "h": 720, "own": 1
  },
  "ex": null
 }

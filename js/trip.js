@@ -27,21 +27,21 @@
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
-  h += '<div class="tp-ord"><p class="tp-quiet" id="tedit"></p><div id="torder" hidden><p class="tp-quiet"><button type="button" id="tshort">Put them in the shortest order</button></p><ol class="pl-stops" id="tstops"></ol><p><button type="button" class="btn go" id="tdone">Done</button></p></div></div>';
-  h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2><p class="tp-quiet"><button type="button" class="reorder">Change the order</button></p></div><ol class="tp-stops" id="tlist"></ol>';
+  h += '<div class="tp-ord"><div id="torder"><p class="tp-quiet" id="tools"><button type="button" id="tshort">Put them in the shortest order</button><button type="button" id="tedits" aria-pressed="false">Edit</button></p><ol class="pl-stops calm" id="tstops" aria-label="The stops, in order"></ol><p class="tp-quiet"><button type="button" id="tall" hidden></button></p></div><p class="tp-quiet" id="tedit"></p></div><div class="tp-undo" id="tundo" role="status"></div>';
+  h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2></div><ol class="tp-stops" id="tlist"></ol>';
   h += '<div class="tp-acts"><span class="tp-legs" id="tlegs"></span><span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p>';
 
   /* the parts that depend on the stops and their order, written again whenever that changes */
   function night() {
     const one = S.length < 2;   /* with a single stop there is nothing to compare, and its own card says the rest */
     /* the whole trip, read from its grades */
-    const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], hard = graded.filter((p) => p.g[3] === 5)[0] || graded.filter((p) => p.g[3] === 4)[0] || graded.filter((p) => p.g[3] === 0)[0];
-    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (one ? !sun && !moon : !worst && !hard && !sun) return "";
-    let h = '<section class="tp-night"><h2>The night ahead</h2>' + (one ? "" : '<div class="tp-tiles">');
-    if (worst && !one) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<b>" + Grades.TEMPER[worst.g[2]] + "</b><small>" + esc(worst.n) + (worst.g[2] > 2 ? " is where you're most likely to run into trouble on this trip." : " is the nearest you'll come to trouble on this trip.") + "</small></div>";
-    /* only when there is something to plan for: dangerous ground, a long walk or a place that is private */
-    if (hard && !one) h += '<div class="gr-tile">' + Grades.pic(hard.g[3]) + "<b>" + esc(Grades.PLACE[hard.g[3]]) + "</b><small>" + esc(hard.n) + (hard.g[3] === 5 ? ". Read what it says about visiting before you go." : hard.g[3] === 4 ? ". Leave enough time to get there and back." : ". You can see it, but you can't go in.") + "</small></div>";
-    if (!one) h += "</div>";
+    const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], hard = graded.filter((p) => p.g[3] === 5)[0] || graded.filter((p) => p.g[3] === 4)[0] || graded.filter((p) => p.g[3] === 0)[0], tick = graded.filter((p) => p.g[3] === 2), bed = graded.filter((p) => p.g[3] === 3)[0], two = hard || tick[0] || bed;
+    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (one ? !sun && !moon : !worst && !two && !sun) return "";
+    let h = '<section class="tp-night"><h2>The night ahead</h2>' + (one || !(worst || two) ? "" : '<div class="tp-tiles' + (worst && two ? "" : " one") + '">');
+    if (worst && !one) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<div><b>" + Grades.TEMPER[worst.g[2]] + "</b><small>" + esc(worst.n) + (worst.g[2] > 2 ? " is where you're most likely to run into trouble on this trip." : " is the nearest you'll come to trouble on this trip.") + "</small></div></div>";
+    /* beside it, the most useful thing to know about getting in: dangerous ground, a long walk or a private place, and if there is none of those, tickets, or a room for the night. With nothing to say, the one box goes right across (James, 26 December: "Shouldn't there be something to the right of the ghost?") */
+    if (two && !one) h += '<div class="gr-tile">' + Grades.pic(two.g[3]) + "<div><b>" + esc(Grades.PLACE[two.g[3]]) + "</b><small>" + (two.g[3] === 2 ? "Check the opening times for " + esc(two.n) + (tick.length === 1 ? "" : tick.length === 2 ? " and " + esc(tick[1].n) : " and " + (tick.length - 1) + " other stops") + " before you go." : two.g[3] === 3 ? "You may be able to get a room at " + esc(two.n) + ". Check before you travel." : esc(two.n) + (two.g[3] === 5 ? ". Read what it says about visiting before you go." : two.g[3] === 4 ? ". Leave enough time to get there and back." : ". You can see it, but you can't go in.")) + "</small></div></div>";
+    if (!one && (worst || two)) h += "</div>";
     if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
     return h + "</section>";
   }
@@ -49,7 +49,7 @@
     const brief = p.anc || p.short, no = '<div class="tp-no">' + (i + 1) + "</div>", nights = when ? (N[p.id] || []).filter((n) => n[0] === when.getUTCMonth() + 1 && (n[1] === when.getUTCDate() || n[2] === "All month")) : [];
     /* an old picture stands in the photograph's place when there is no photograph */
     const pic = p.im ? '<a class="tp-pic" style="background-image:url(img/' + p.im.f + '_t.jpg)" href="' + Trips.onMap(p) + '" data-open="' + p.id + '"><img decoding="async" loading="lazy" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '"' + Trips.at(p.im) + ' alt="' + esc(p.n) + '"></a>' : "";
-    return '<li class="tp-stop' + (pic ? "" : " bare") + '">' + (pic ? no + pic : "") + '<div class="tp-text">' + (pic ? "" : no) + "<h3>" + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + "</p>" +
+    return '<li data-stop="' + p.id + '" class="tp-stop' + (pic ? "" : " bare") + '">' + (pic ? no + pic : "") + '<div class="tp-text">' + (pic ? "" : no) + "<h3>" + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + "</p>" +
       (brief ? '<p class="tp-say">' + esc(p.story) + "</p>" : '<p class="tag">' + esc(p.tag) + "</p>") +
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
       (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
@@ -61,7 +61,7 @@
     $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "");
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
     const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("");
-    $("#tshort").hidden = S.length < 3; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
+    $("#tshort").hidden = S.length < 3;
   }
 
   h += '<section class="tp-diary"><h2>Notes for this trip</h2><div class="tp-book"><a href="diary.html" id="tbook" aria-label="Open your ghost diary"></a><p>Your notes and pictures are saved in your ghost diary.<br><a href="diary.html">Open your ghost diary</a></p></div><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to see your ghost diary on your other devices</a></p></section>';
@@ -71,20 +71,29 @@
   if (creds.length) h += '<p class="cred tp-cred">Photos. ' + creds.join(". ") + ".</p>";
   h += '<div class="tp-end" id="tend"></div></div>';
   box.innerHTML = h; paint();
-  /* the order of the stops, changed here on the trip itself, with the route on the map above moving as they do */
-  let fit = () => {};
+  /* the stops under the map, always there: the map has only numbers on it, and this says what they are (James, 26 December). A tap goes down to what is written about that stop. They are dragged by their dots. The arrows and the crosses wait behind Edit, so that nobody takes a stop out by accident while scrolling, and anything done can be undone. A trip that was sent to somebody has no handles until they keep it. */
+  let fit = () => {}, editing = false, whole = false; const FEW = 6;
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
-  const list = Order($("#tstops"), { last: true, stops: () => S, thumb, esc, open: (p) => Entry.open(p), move: (ids) => {
-    const k = keepIt(); S = ids.map((x) => by[x]); T.s = ids; const t = Trips.get(k); Trips.save({ k, n: t.n, d: t.d, w: t.w, s: ids }); history.replaceState(history.state, "", Trips.link(T)); mine = Trips.get(k); list(); paint(); fit(); openDiary();
+  const smooth = () => (matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"), long = () => S.length > FEW + 1;
+  const put = (ids) => { const k = keepIt(); S = ids.map((x) => by[x]); T.s = ids; const t = Trips.get(k); Trips.save({ k, n: t.n, d: t.d, w: t.w, s: ids }); history.replaceState(history.state, "", Trips.link(T)); mine = Trips.get(k); list(); paint(); fit(); openDiary(); };
+  let undo = 0; const told = (say, was) => { const u = $("#tundo"); clearTimeout(undo); u.innerHTML = "<span>" + say + "</span>" + (was ? '<button type="button">Undo</button>' : ""); u.classList.add("on"); if (was) u.querySelector("button").onclick = () => { u.classList.remove("on"); put(was); }; undo = setTimeout(() => u.classList.remove("on"), 8000); };
+  const rows = Order($("#tstops"), { last: true, stops: () => S, thumb, esc, fixed: () => !mine, most: () => (whole || editing || !long() ? S.length : FEW), open: (p) => $('#tlist [data-stop="' + p.id + '"]').scrollIntoView({ block: "start", behavior: smooth() }), move: (ids) => {
+    const was = S.map((p) => p.id), out = was.find((x) => !ids.includes(x)); put(ids); if (out) return told(esc(by[out].n) + " taken out.", was);
+    /* the one that moved is the one that, lifted out, leaves both orders the same. When two change places either will do, so it's whichever went furthest */
+    const x = was.filter((y) => was.filter((z) => z !== y).join() === ids.filter((z) => z !== y).join()).sort((a, b) => Math.abs(ids.indexOf(b) - was.indexOf(b)) - Math.abs(ids.indexOf(a) - was.indexOf(a)))[0]; told(x ? esc(by[x].n) + " is now stop " + (ids.indexOf(x) + 1) + "." : "Order changed.", was);
   } });
-  const ordering = (on) => { $("#torder").hidden = !on; $("#tedit").hidden = on; if (on) { list(); $("#tmap").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); } };
+  function list() {
+    rows(); $("#torder").hidden = S.length < 2; $("#tools").hidden = !mine; $("#tstops").classList.toggle("calm", !editing || !mine); $("#tedits").textContent = editing ? "Done" : "Edit"; $("#tedits").setAttribute("aria-pressed", editing);
+    const b = $("#tall"); b.hidden = !long() || editing; b.textContent = whole ? "Show fewer" : "Show all " + S.length + " stops";
+  }
   box.addEventListener("click", (e) => {
-    if (e.target.closest(".reorder")) return ordering(true);
+    if (e.target.closest("[data-keep]")) { keepIt(); return told("Kept. You'll find it in Your trips."); }
     const a = e.target.closest("#tlist [data-open]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Entry.open(by[a.dataset.open]);
   });
-  $("#tdone").addEventListener("click", () => ordering(false)); $("#tshort").addEventListener("click", () => { const s = Trips.shortest(S).map((p) => p.id); $("#tstops").dispatchEvent(new CustomEvent("order", { detail: s })); });
+  $("#tedits").addEventListener("click", () => { editing = !editing; list(); }); $("#tall").addEventListener("click", () => { whole = !whole; list(); if (!whole) $("#torder").scrollIntoView({ block: "nearest" }); });
+  $("#tshort").addEventListener("click", () => { const was = S.map((p) => p.id), before = Trips.total(S), s = Trips.shortest(S), saved = (before - Trips.total(s)) * Trips.ROAD; if (saved < 1) return told("They're in the shortest order already."); put(s.map((p) => p.id)); told("That's about " + Trips.say(saved) + " shorter.", was); });
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = (S.length > 1 ? '<button type="button" class="reorder">Change the order</button>' : "") + (mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : ""); $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : '<button type="button" data-keep>Keep this trip to change it</button>'; list(); $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
 
@@ -109,7 +118,7 @@
     }); }
   });
   $("#tprint").addEventListener("click", () => print());
-  $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt(); say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "You'll find it in Your trips."; $("#tend").appendChild(m); });
+  $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt();  say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "You'll find it in Your trips."; $("#tend").appendChild(m); });
 
   $("#tbook").innerHTML = Diary.book();
   Diary.name = (id) => (by[id] ? by[id].n : "Another stop");

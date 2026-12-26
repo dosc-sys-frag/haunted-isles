@@ -36,9 +36,9 @@
  ],
  "looked": "A photograph of St Vincent's church: Geograph's map square for the village has only the road and the well",
  "im": {
-  "f": "wood_church",
+  "f": "wood_burton",
   "w": 960,
-  "h": 720
+  "h": 720, "own": 1
  },
  "ex": null
 }
