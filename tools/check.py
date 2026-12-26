@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import J, km, ROOT
 os.chdir(ROOT)
 TEMPER = {0: 'none given', 1: 'keeps to itself', 2: 'wants company', 3: 'plays tricks', 4: 'follows you', 5: 'means you harm'}
+PLACE = {0: 'private, look from outside', 1: 'open to everyone', 2: 'ticket or tour', 3: 'stay the night', 4: 'a long way from anybody', 5: 'dangerous ground'}
 FIELDS = 'id n pl nat k era lat lon tag text visit grade src checked claims'.split()
 NATS = {'England', 'Scotland', 'Wales', 'N. Ireland', 'Ireland', 'Isle of Man'}
 BOX = (-11, 49.8, 2.1, 61)
@@ -92,12 +93,12 @@ def place(c, P, new=False):
     # gradings
     if c['grade'].get('last') not in ('', None, 'Never') and not c['grade'].get('temper'): W.append('graded, but with no temper')
     g = c['grade']
-    if set(g) != {'last', 'by', 'temper', 'nerve'}: E.append('grade needs last, by, temper and nerve')
+    if set(g) != {'last', 'by', 'temper', 'place'}: E.append('grade needs last, by, temper and place')
     else:
         if g['temper'] not in range(6): E.append('temper is 0 to 5')
-        if g['nerve'] not in range(6): E.append('nerve is 0 to 5')
-        if (g['temper'] or g['nerve']) and not (g['last'] and g['by']): E.append('graded, but last seen or seen by is empty')
-        if g['last'] == 'Never' and (g['temper'] or g['nerve'] or g['by']): E.append('last seen is "Never", so there is no ghost story: no temper, no nerve and no seen by (James, 25 December 2026)')
+        if g['place'] not in range(6): E.append('place is 0 to 5')
+        if (g['temper'] or g['place']) and not (g['last'] and g['by']): E.append('graded, but last seen or seen by is empty')
+        if g['last'] == 'Never' and (g['temper'] or g['place'] or g['by']): E.append('last seen is "Never", so there is no ghost story: no temper, no place and no seen by (James, 25 December 2026)')
         for y in re.findall(r'\b\d{4}\b', g['last']):
             if y not in t and not any(y in x['says'] for x in c['claims']): (E if new else W).append(f'last seen says {y}, which is not in the story or a claim')
         if g['last'].startswith('Still') and new and not any(re.search(r'still|recent|20[12]\d', x['says']) for x in c['claims']): E.append('"Still seen" needs a claim that says so')
@@ -105,7 +106,7 @@ def place(c, P, new=False):
             for w in [x.get('by') for x in (c[k] if isinstance(c.get(k), list) else [c.get(k) or {}])]:
                 if w and sum(w in x for x in c['text']) != 1: E.append(f'"{k}" should come after the words "{w}", which are not in the text once')
         private = re.search(r'\b(private (home|house)|not open|leave the house alone|closed to visitors|family still lives)\b', c['visit'], re.I)
-        if private and g['nerve'] and not re.search(r'show\w* (people|visitors) round', c['visit']): W.append('private place, but it has candles: nerve should be 0')
+        if private and g['place'] and not re.search(r'show\w* (people|visitors) round|by booking', c['visit']): W.append('the visiting note says it is private: place should be 0')
     if re.search(r'\btrunk road|dual carriageway|fast (dual|trunk)|A\d+\b', c['visit']) and not re.search(r"(never|don't|not) stop", c['visit'], re.I) and re.search(r'fast|trunk', c['visit']): W.append('on a fast road, but the note does not say not to stop')
     # picture
     im = c.get('im')

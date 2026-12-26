@@ -29,7 +29,7 @@ def add(d, pic):
         if E: return E, W, T
         save(f"content/places/{d['id']}.json", d); T.append(f"places: {len(P) + 1} now")
         T.append('heat map: one more point' if d['k'] != 'stones' else 'heat map: unchanged, because stones are left out')
-        T.append('gradings: ' + check.TEMPER[d['grade']['temper']] + f", nerve {d['grade']['nerve']}")
+        T.append('gradings: ' + check.TEMPER[d['grade']['temper']] + f", {check.PLACE[d['grade']['place']]}")
         moved = [p['n'] for p in P if sum(km(p, q) < km(p, d) for q in P if q is not p) < 3]; T.append('nearby places change for: ' + (', '.join(moved) or 'nobody'))
         if cal: save('content/calendar.json', J('content/calendar.json') + cal); T.append(f'calendar: {len(cal)} added')
         I = {p['id']: p for p in P}; near = {t['n'] for t in J('data/trails.json') for s in t['stops'] if km(I[s], d) < 25}
