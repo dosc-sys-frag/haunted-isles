@@ -40,7 +40,7 @@ export function codeMail(code: string) {
 }
 
 const TEMPER = ["", "Keeps to itself", "Wants company", "Plays tricks", "Follows you", "Means you harm"];
-const NERVE = ["Private. Leave it be", "Easy to visit", "Bring a friend", "Be gone by dark", "Don't go alone", "Think again"];
+const PLACE = ["Private. Look from outside", "Open to everyone", "Ticket or tour", "Stay the night", "A long way from anybody", "Dangerous ground"];
 // deno-lint-ignore no-explicit-any
 type Place = any;
 export function inviteMail(o: { from: string; name: string; date: string; note: string; stops: Place[]; link: string; stop: string }) {
@@ -52,7 +52,7 @@ export function inviteMail(o: { from: string; name: string; date: string; note: 
   const stops = S.slice(0, 8).map((x, i) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#151a18" style="margin:0 0 14px;background:#151a18;background-image:linear-gradient(#151a18,#151a18);border:1px solid #232c28;border-radius:12px;border-collapse:separate;overflow:hidden">
 ${x === lead || !(x.im || x.et) ? "" : `<tr><td style="line-height:0"><img src="${pic(x)}" width="530" alt="${esc(alt(x))}" style="display:block;width:100%;height:auto;border-radius:12px 12px 0 0"></td></tr>`}
 <tr><td style="padding:16px 18px 14px"><p style="margin:0 0 2px;font-family:${DISPLAY};font-size:24px;line-height:1.15;color:#e9e2d0">${keep(`<span style="color:#e9a24a">${i + 1}.</span> ${esc(x.n)}`)}</p><p style="margin:0 0 8px;font-family:${BODY};font-size:14px;color:#a8a494">${keep(esc(x.pl))}</p><p style="margin:0 0 12px;font-family:${DISPLAY};font-style:italic;font-size:18px;line-height:1.35;color:#d6cfbd">${keep(esc(x.tag))}</p>
-${x.g && x.g[0] ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0e0d" style="background:#0a0e0d;background-image:linear-gradient(#0a0e0d,#0a0e0d);border-radius:8px"><tr>${x.g[2] ? cell(`ghost${x.g[2]}.png`, 44, 44, TEMPER[x.g[2]]) : ""}${cell(`candles${x.g[3]}.png`, 54, 45, NERVE[x.g[3]])}</tr></table>` : ""}
+${x.g && x.g[0] ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0e0d" style="background:#0a0e0d;background-image:linear-gradient(#0a0e0d,#0a0e0d);border-radius:8px"><tr>${x.g[2] ? cell(`ghost${x.g[2]}.png`, 44, 44, TEMPER[x.g[2]]) : ""}${cell(`place${x.g[3]}.png`, 44, 44, PLACE[x.g[3]])}</tr></table>` : ""}
 </td></tr></table>`).join("") + (S.length > 8 ? p(`And ${S.length - 8} more.`) : "");
   const title = o.name || (S.length > 1 ? S[0].n + " to " + S[S.length - 1].n : S[0].n);
   return {
