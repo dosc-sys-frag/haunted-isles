@@ -47,6 +47,7 @@ window.Grades = (function () {
     if (/^Every /.test(t)) return t;
     const s = t.split(",")[0];
     if (/\b(still|every|always)\b/i.test(s)) return s;
+    if (/^([A-Z][a-z]+ )?\d{4}$/.test(s) && !/^(About|Midsummer|In|Before)/.test(s)) return "Last seen in " + s;
     return "Last seen " + (/^(January|February|March|April|May|June|July|August|September|October|November|December|Midsummer|Boxing|\d)/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
   }
   /* on a place's page: two lines under the opening, and who saw it further down */
