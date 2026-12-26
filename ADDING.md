@@ -340,7 +340,7 @@ Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `
 - A picture that the words talk about stays beside those words, in `ex`.
 - Each needs its `.jpg`, `.webp` and `_t.jpg`. When the first one changes, write its line in `content/alt.json` and run `tools/focus.py` with its name.
 
-The frame is always the same shape and the captions share one space, so nothing jumps. The next picture is fetched just before it's wanted. It's `several` in `js/entry.js`, and "several pictures of one place" in `js/ui.js` and `css/base.css`. Short hauntings and old stones still show a second one under their words (`Entry.rest`).
+The frame is always the same shape for one place: wide if all its pictures are wide, and square if any of them is tall, so that a tall one isn't a strip on a phone. Nothing has to be set for that. The captions share one space, so nothing jumps. The next picture is fetched just before it's wanted. It's `several` in `js/entry.js`, and "several pictures of one place" in `js/ui.js` and `css/base.css`. Short hauntings and old stones still show a second one under their words (`Entry.rest`).
 
 The ghost face and the picture of the place on a place page are information, not links.
 

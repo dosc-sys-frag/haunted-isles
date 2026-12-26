@@ -66,6 +66,17 @@
     }
    },
    {
+    "f": "leeds-castle-grotto-ceiling",
+    "w": 480,
+    "h": 640,
+    "cap": "Swans in the ceiling of the grotto",
+    "c": {
+     "a": "Basher Eyre",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/1555602"
+    }
+   },
+   {
     "f": "leeds",
     "w": 900,
     "h": 598,
