@@ -53,17 +53,28 @@ window.Drawn = (function () {
       for (const x of [-56, 56]) { g.fillStyle = grad(g, x - 4, 0, x + 4, 0, "#eef8f4", "#b7d0ca", "#6d8c86"); g.fillRect(x - 3.4, -18, 6.8, 18); g.fillRect(x - 4.8, -20.2, 9.6, 2.4); g.fillRect(x - 4.2, -1.8, 8.4, 1.8); for (let i = 1; i < 5; i++) line(g, [[x - 3.4, -i * 3.6 - 0.4], [x + 3.4, -i * 3.6 - 0.4]], 0.3, "rgba(40,66,62,.5)"); for (let i = 0; i < 4; i++) line(g, [[x + (i % 2 ? 1 : -1), -i * 3.6 - 0.4], [x + (i % 2 ? 1 : -1), -i * 3.6 - 4]], 0.3, "rgba(40,66,62,.4)"); }
       grass(g, -62, -46, 12, t, SHADE); grass(g, 46, 62, 12, t, SHADE); } },
 
-    /* Arthur's Stone: a boulder on stones too small for it, by the water */
+    /* Arthur's Stone, traced from the photograph on its page: a great leaning boulder with one side split away, propped on small stones, with the dark under it */
     arthurstone: { w: 112, d(g, t) {
-      const y = -S(t * 0.55) * 0.5 - 0.5; glow(g, 0, -20, 60, "169,216,210", 0.2);
-      for (const [a, b, c, e, h, k] of [[-29, -21, -19.4, -30.4, -12, 1], [-5, 2.6, 4, -6.6, -11, 0], [21, 28.6, 30, 19.4, -13, 1]]) { poly(g, [[a, h], [b, h - 0.6], [c, 0], [e, 0]], grad(g, a, 0, b + 2, 0, "#d2e5e0", "#8dada7", "#48645f")); line(g, [[a + 2, h + 2], [a + 1.4, -5], [a + 2.6, -1]], 0.4, "rgba(38,62,58,.55)"); line(g, [[b - 1.6, h + 3], [b - 1.2, -4]], 0.35, "rgba(38,62,58,.45)"); if (k) disc(g, (a + b) / 2 + 0.6, -6, 1, "rgba(207,186,92,.35)"); }
-      for (const [a, h] of [[-14, -9], [12, -9]]) poly(g, [[a - 2, h], [a + 2, h - 1], [a + 2.6, 0], [a - 2.6, 0]], "#29413e");
-      g.save(); g.translate(0, y + 5.4); g.rotate(-0.035); g.scale(1.22, 0.98); const top = "M-36 -22L-38 -30L-31 -41L-17 -47L3 -48.500L21 -46L34 -38L38 -28L34 -20L18 -16.500L-6 -16L-26 -17.500Z"; path(g, top, grad(g, -30, -50, 26, -14, "#f3fbf8", "#cfe3dd", "#8fafa9", "#4c6863"));
-      g.save(); g.clip(P[top]); path(g, "M-38 -30L-20 -27L-2 -29.500L18 -27L38 -28L34 -12L-30 -12Z", "rgba(48,78,73,.36)"); path(g, "M3 -48.500L10 -38L18 -27L38 -28L34 -40L21 -48Z", "rgba(48,78,73,.16)"); path(g, "M-17 -47L-22 -37L-20 -27M3 -48.500L-2 -40L1 -34L-2 -29.500M10 -38L21 -41L34 -38M-20 -27L-22 -20M18 -27L16 -19M-34 -34L-26 -36", "rgba(38,62,58,.42)", 0.5);
-      for (let i = 0; i < 70; i++) { const u = hash(i + 200), v = hash(i + 300); disc(g, -36 + u * 72, -47 + v * 30, 0.25 + hash(i) * 0.55, i % 4 ? "rgba(40,66,62,.28)" : "rgba(255,255,255,.5)"); } for (const [x, q, r] of [[-26, -33, 2.4], [-23.4, -31.4, 1.5], [12, -43, 2], [24, -34, 2.6], [27, -32, 1.4], [-6, -22, 1.7]]) { disc(g, x, q, r, "rgba(207,186,92,.3)"); disc(g, x + 0.4, q + 0.3, r * 0.5, "rgba(230,214,140,.3)"); } g.restore();
-      path(g, "M-38 -30L-31 -41L-17 -47L3 -48.500L21 -46L34 -38", "rgba(255,255,255,.75)", 0.6); g.restore();
-      grass(g, -46, 46, 54, t, "#4d6d66"); grass(g, -40, 40, 20, t + 3, MID);
-      for (let i = 0; i < 3; i++) { const u = 2.4 + i * 1.7; g.strokeStyle = "rgba(169,216,210," + (0.6 - i * 0.17) + ")"; g.lineWidth = 0.5; g.beginPath(); for (let k = 0; k <= 40; k++) { const x = (-54 + k * 2.7) * (1 - i * 0.12), q = u + S(k * 0.9 + t * 1.3 + i * 2) * 0.35; k ? g.lineTo(x, q) : g.moveTo(x, q); } g.stroke(); } } },
+      glow(g, 4, -34, 58, "169,216,210", 0.22);
+      /* the water a long way off behind it */
+      { const q = grad(g, -56, 0, 56, 0, "rgba(150,200,196,0)", "rgba(150,200,196,.5)", "rgba(190,228,222,.55)", "rgba(150,200,196,0)"); g.fillStyle = q; g.fillRect(-56, -26.4, 112, 1.7); for (let i = 0; i < 9; i++) { const x = 28 + hash(i) * 24, u = 0.5 + 0.5 * S(t * 1.6 + i * 2); line(g, [[x, -26.4 + hash(i + 4) * 1.8], [x + 2.5, -26.4 + hash(i + 4) * 1.8]], 0.4, "rgba(240,252,249," + 0.7 * u + ")"); } path(g, "M-56 -24.400C-30 -26 30 -23 56 -24.600V0H-56Z", grad(g, -56, 0, 56, 0, "rgba(28,48,46,0)", "rgba(28,48,46,.6)", "rgba(28,48,46,.6)", "rgba(28,48,46,0)")); }
+      const rock = (d, x0, x1, l, m, k) => { path(g, d, grad(g, x0, 0, x1, -6, k, m, l)); path(g, d, "rgba(12,24,23,.55)", 0.4); g.save(); g.clip(P[d]); for (let i = 0; i < 26; i++) { const x = x0 + hash(i + x0) * (x1 - x0), y = -30 + hash(i + 31 + x1) * 34; disc(g, x, y, 0.16 + hash(i + 2) * 0.3, i % 3 ? "rgba(20,40,38,.34)" : "rgba(240,252,249,.42)"); } g.restore(); };
+      grass(g, -56, -28, 30, t, "#3d5a52"); grass(g, 24, 56, 34, t + 2, "#3d5a52");
+      /* the dark underneath, and the stones that hold it up */
+      path(g, "M-24 -22L20 -24L22 -2L-22 -1Z", "#050a0a");
+      rock("M-30 -20L-23 -23L-20 -8L-26 -4L-31 -9Z", -31, -20, "#8dada7", "#5f807a", "#33504c"); rock("M10 -21L20 -24L23 -10L18 -4L11 -8Z", 10, 23, "#a9c6c0", "#66867f", "#2b4643"); rock("M19 -26L26.500 -28L28.500 -18L22 -15Z", 19, 28, "#b7d0ca", "#7c9c96", "#48645f"); rock("M21 -15L29 -17L31 -6L22 -5Z", 21, 31, "#a9c6c0", "#66867f", "#3a5854");
+      rock("M-25 -18.500L-15 -21.500L-7 -19L-5.600 -8L-7 0L-20 1.500L-26 -3Z", -26, -5, "#b7d0ca", "#7c9c96", "#456560");
+      /* the piece that came off it, lying beside it */
+      rock("M-55 -10L-52 -17L-42 -22L-34 -21L-29.500 -14L-31 -7L-40 -4L-52 -4Z", -55, -29, "#c4dcd6", "#83a39d", "#456560"); path(g, "M-52 -17L-42 -22L-34 -21L-30 -15L-40 -14.500Z", "rgba(240,252,249,.32)");
+      /* the boulder itself */
+      g.save(); g.translate(0, S(t * 0.5) * 0.25); const B = "M-25 -66.500L-20 -68L-9 -66.600L0 -62L9 -55.500L16 -47.500L20.500 -39L25 -31.500L23.500 -27L16 -21.800L5 -17.200L-4.500 -17.600L-8.500 -21.500L-18 -24.500L-22.500 -30L-25.600 -42L-26.600 -52Z"; path(g, B, grad(g, -14, -50, 24, -34, "#aecbc5", "#eaf6f2", "#c9dfd9", "#7f9f99"));
+      g.save(); g.clip(P[B]); path(g, "M-25 -66.500L-20 -68L-14.500 -61L-8 -48L-5 -34L-5 -17L-30 -17L-30 -68Z", grad(g, -26, -50, -4, -40, "#3a5854", "#5a7b75", "#6d8f89")); path(g, "M-6 -18L-5 -31L6 -26L18 -28L26 -31L22 -18Z", "rgba(30,54,51,.34)");
+      path(g, "M-20 -68L-14.500 -61L-8 -48L-5 -34L-5.500 -18", "rgba(247,253,251,.85)", 0.7); path(g, "M-19 -60L-21 -48L-17 -38L-18 -26M-13 -50L-15 -42M-1 -56L3 -47L1 -38M8 -52L11 -42L18 -37M-3 -45L-1 -44M-12 -34L-10 -26M6 -34L12 -30", "rgba(18,36,34,.42)", 0.32);
+      for (let i = 0; i < 260; i++) { const x = -27 + hash(i + 200) * 53, y = -68 + hash(i + 400) * 51; disc(g, x, y, 0.13 + hash(i) * hash(i + 9) * 0.5, i % 5 === 0 ? "rgba(255,255,255,.6)" : "rgba(24,46,43,.24)"); } for (const [x, y, r] of [[4, -50, 2], [13, -36, 2.3], [-1, -29, 1.6], [-19, -54, 1.8], [-16, -31, 1.8]]) for (let i = 0; i < 14; i++) disc(g, x + (hash(i + x) - 0.5) * r * 2.6, y + (hash(i + y) - 0.5) * r * 2.2, 0.2 + hash(i + 3) * 0.5, "rgba(207,186,92,.4)"); g.restore(); path(g, "M-20 -68L-9 -66.600L0 -62L9 -55.500L16 -47.500L20.500 -39L25 -31.500", "rgba(255,255,255,.9)", 0.7); g.restore();
+      /* loose stones in front, and the long flat one */
+      for (const [x, y, r, q] of [[-3, -2.6, 3, 1], [3.6, -4, 3.4, 2], [10, -3, 3, 3], [16, -2.6, 3.4, 4], [-31, -1.6, 3.4, 5], [-38, -1, 2.8, 6], [-47, -1.2, 3.2, 7], [36, -1.8, 3.6, 8], [44, -1.2, 2.6, 9]]) { const A = Array.from({ length: 7 }, (_, i) => { const a = i / 7 * TAU + q, k = r * (0.8 + hash(i + q * 9) * 0.4); return [x + C(a) * k * 1.25, y + S(a) * k * 0.85]; }); poly(g, A, grad(g, x - r, y + r, x + r, y - r, "#36524e", "#7c9c96", "#cfe3dd")); }
+      rock("M-22 1L-4 -1.500L22 -2.600L46 -1.500L52 1.200L40 4L4 4.500L-18 4Z", -22, 52, "#c4dcd6", "#8dada7", "#54736e");
+      grass(g, -56, -20, 26, t + 1, "#6d8f86"); grass(g, 24, 56, 26, t + 4, "#6d8f86"); } },
 
     /* the hoofprints, over the snow on the roofs */
     hoofmarks: { w: 122, d(g, t) {
@@ -136,7 +147,7 @@ window.Drawn = (function () {
   function draw(g, id, x, y, w, t) { const o = D[id]; if (!o) return false; const k = w / o.w; g.save(); g.translate(x, y); g.scale(k, k); o.d(g, t); g.restore(); return true; }
   /* ---------- the same drawings as small icons, on a dark tile with rounded corners. ---------- */
   /* what part of the drawing goes on the tile: its middle, its foot, and how wide a piece. extra: drawn for the tile alone */
-  const TILE = { knighton: [0, 4, 92], arthurstone: [0, 14, 100], blickling: [-35, 9, 80], odonoghue: [1, 4, 82], montrose: [-9, 1, 86], ghost: [0, 6, 76] };
+  const TILE = { knighton: [0, 4, 92], arthurstone: [-2, 7, 90], blickling: [-35, 9, 80], odonoghue: [1, 4, 82], montrose: [-9, 1, 86], ghost: [0, 6, 76] };
   const EXTRA = { hoofmarks(g) {   /* two prints pressed into the snow */
     g.fillStyle = grad(g, 0, 0, 64, 64, "#ffffff", "#dcebe7", "#9dbcb6"); g.fillRect(0, 0, 64, 64); for (let i = 0; i < 60; i++) disc(g, hash(i) * 64, hash(i + 90) * 64, 0.3 + hash(i + 5) * 0.6, i % 3 ? "rgba(110,150,144,.3)" : "rgba(255,255,255,.95)");
     for (const [x, y] of [[21, 45], [43, 20]]) { g.save(); g.translate(x, y); g.rotate(0.42); const d = "M-4.600 11.500C-11.500 4 -10.500 -12 0 -12S11.500 4 4.600 11.500"; g.save(); g.translate(0.9, 1.1); path(g, d, "rgba(255,255,255,.95)", 6.6); g.restore(); path(g, d, "#1d3835", 5.8); path(g, d, "#0e201e", 3); for (const [a, b] of [[-7.6, 1], [-6.6, -6], [6.6, -6], [7.6, 1]]) disc(g, a, b, 0.8, "#6f938d"); g.restore(); } } };
