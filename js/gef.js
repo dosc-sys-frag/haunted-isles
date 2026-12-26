@@ -1,7 +1,8 @@
 /* The Haunted Isles: the page at a wrong address (404.html). It's dark, there's something behind the panels, and your finger is the candle. He is Gef, from Doarlish Cashen (places/ id dalby), and "if you saw me you'd faint" is what he told the Irvings. There is no way on until he has come out. Holding the candle over him is enough, with no tap: he speaks, the boards rattle at once, and he runs to the next hole. If nobody finds him he rattles and calls, and in the end he comes out by himself. */
 (function(){
 "use strict";
-const $=i=>document.getElementById(i),stage=$('gef');if(!stage)return;
+/* in his own entry the hunt is put over the page by js/ui.js, which hands over the stage before it's on show */
+const play=!!window.GefStage,stage=window.GefStage||document.getElementById('gef');if(!stage)return;const $=i=>stage.querySelector('#'+i);
 const cv=$('gc'),X=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2,root=document.documentElement;
 let W=0,H=0,D=1,U=1,T=0,last=0,me=null;
 const rng=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0),((s^s>>>14)>>>0)/4294967296);
@@ -88,7 +89,7 @@ function Gef(){
 /* ---------- running it ---------- */
 function done(){$('gh').textContent='You fainted';$('gp').textContent='He did warn you.';$('gend').hidden=false;root.classList.remove('hunt','snuffed');root.classList.add('fainted');$('gh').focus({preventScroll:true})}
 function size(){const b=stage.getBoundingClientRect();W=b.width;H=b.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;U=cl(Math.min(W/390,H/640),.78,1.35)}
-function start(){say('');$('gh').textContent="There's no page here";$('gp').textContent="There's something behind the wall, though. See if you can find it.";root.classList.add('hunt');root.classList.remove('fainted');$('gend').hidden=!calm;size();me=Gef();last=0;requestAnimationFrame(frame)}
+function start(){say('');$('gh').textContent=play?"There's something behind the wall":"There's no page here";$('gp').textContent=play?"See if you can find it.":"There's something behind the wall, though. See if you can find it.";root.classList.add('hunt');root.classList.remove('fainted');$('gend').hidden=!calm;size();me=Gef();last=0;requestAnimationFrame(frame)}
 let held=0;addEventListener('pointerdown',e=>{held=e.pointerType==='mouse'?0:1},{passive:true,capture:true});
 const pt=(e,f)=>{if(!me)return;if(!AC&&e.pointerType==='mouse')wake();const b=cv.getBoundingClientRect();me[f](e.clientX-b.left,e.clientY-b.top)};
 cv.addEventListener('pointerdown',e=>pt(e,'press'));cv.addEventListener('pointermove',e=>pt(e,'move'));['pointerup','click','touchend','keydown'].forEach(t=>addEventListener(t,wake,{passive:true}));
@@ -96,5 +97,6 @@ cv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&me){e.preve
 $('gagain').addEventListener('click',()=>{start();cv.focus({preventScroll:true})});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const b=stage.getBoundingClientRect();if(me&&(Math.abs(b.width-W)>2||Math.abs(b.height-H)>90))start()},180)});
 let mine=0;function frame(t){const id=++mine;if(!me){X.setTransform(1,0,0,1,0,0);X.fillStyle='#020202';X.fillRect(0,0,cv.width,cv.height);return}const dt=last?Math.min(.1,(t-last)/1000):0;last=t;T+=dt;X.setTransform(D,0,0,D,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.fillStyle='#030505';X.fillRect(0,0,W,H);me.draw(dt);requestAnimationFrame(u=>{if(id===mine)frame(u)})}
-start();setTimeout(()=>pelt(1),500);
+if(play)window.GefHunt={start(){wake();start();cv.focus({preventScroll:true})},stop(){me=null;mine++;root.classList.remove('hunt','snuffed','fainted')}};else start();
+setTimeout(()=>pelt(1),500);
 })();
