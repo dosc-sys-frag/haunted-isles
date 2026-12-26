@@ -44,6 +44,23 @@
     const a = i.closest("a"); if (a && !/^img\//.test(a.getAttribute("href") || "")) return; e.preventDefault(); show(i);
   });
 
+  /* ---- Gef, from the hole in his own entry: the same hunt as on the wrong-address page (js/gef.js), over whatever is open ---- */
+  let gef = null;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-gef]"); if (!b || b.disabled) return; b.disabled = true;
+    const go = () => {
+      b.disabled = false; const was = !!(window.MapSound && MapSound.on()); if (was) MapSound.stop();
+      const l = Layer(gef, { cls: "gefly", label: "Something behind the wall", closed: () => { GefHunt.stop(); if (was) MapSound.start(); } });
+      gef.querySelector("#gback").onclick = () => l.close(); GefHunt.start();
+    };
+    if (window.GefHunt) return go();
+    const css = document.createElement("link"), s = document.createElement("script"), no = () => { b.disabled = false; s.remove(); css.remove(); };
+    gef = document.createElement("div"); gef.className = "gef"; gef.id = "gef";
+    gef.innerHTML = '<canvas id="gc" tabindex="0" role="button" aria-label="Something behind the wall"></canvas><div class="g-head" id="ghead" aria-live="polite"><h2 id="gh" tabindex="-1"></h2><p id="gp"></p><div class="g-end" id="gend" hidden><button class="btn" id="gback" type="button">Leave him alone</button><button class="t" id="gagain" type="button">Do it again</button></div></div><p id="gsay" aria-live="polite"></p>';
+    css.rel = "stylesheet"; css.href = "css/gef.css"; s.src = "js/gef.js"; css.onerror = s.onerror = no;
+    css.onload = () => { window.GefStage = gef; s.onload = go; document.body.appendChild(s); }; document.head.appendChild(css);
+  });
+
   /* ---- a row of cards on a computer: arrows, and ends that fade instead of being cut ---- */
   window.Reels = function (root) {
     if (!matchMedia("(min-width:900px)").matches) return;
