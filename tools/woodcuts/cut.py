@@ -27,7 +27,7 @@ def cut(S,name,seed,V=0,moon=None):
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
     if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84)}[S] if moon is None else moon
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84)}[S] if moon is None else moon
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -67,10 +67,21 @@ def cut(S,name,seed,V=0,moon=None):
     ink=np.where(sky&(dm<mr+16),False,ink);ink|=sky&(np.abs(dm-mr-1.5*j2)<3.4)
     # the moon's face: a few cuts down one side
     ink|=sky&(dm<mr-3)&(tri(ring,11)<.42)&((xx-mx)*.8+(yy-my)*.5>mr*.42)
+    if S==10:
+        # yew: small dabs all over, thick in the shade and thin where the moon is on it
+        lv=noise(R,15,2);ink=np.where(M==4,lv<np.clip(.30+.62*dark,0,.93),ink)
+    if S==11:
+        # the moon as if it had been eclipsed, and a light with nothing carrying it round the minister and the dead man
+        gx,gy=560,770;gd=np.hypot((xx-gx)*.86,yy-gy)+8*j2;ray=tri(gd,19);far=np.clip((gd-230)/420,0,1)
+        wall=(M==2)&(Z>9.6);ink=np.where(wall,tri(rock,sp+1)<np.clip(.16+.60*far+.42*(dark-.35),.05,.90),ink)
+        ink=np.where(sky,(ray<np.clip(.10+.95*far,0,.80)),ink);ink=np.where((M==1),tri(ground,sp+2)<np.clip(.04+.75*far+.5*(dark-.3),0,.88),ink)
+        ink=np.where(M==8,(dark>.45)&(tri(xx*.97+yy*.10+w*.5,11)<np.clip((dark-.42)*1.25,0,np.where(xx>1000,.34,.8))),ink)
+        ink|=(M==3)|(M==7);ink&=~(M==5)
+        ink|=sky&(dm<mr-7);ink&=~(sky&(np.abs(dm-mr)<7))
     # outlines, where one thing stops in front of another
     Zg=np.log(np.where(sky,60,Z)+1);e=np.maximum(np.abs(np.roll(Zg,2,1)-np.roll(Zg,-2,1)),np.abs(np.roll(Zg,2,0)-np.roll(Zg,-2,0)))>.075
     e|=(np.roll(M,2,1)!=np.roll(M,-2,1))|(np.roll(M,2,0)!=np.roll(M,-2,0))
-    cre=(1-np.clip((N*np.roll(N,3,1)).sum(-1),0,1)+1-np.clip((N*np.roll(N,3,0)).sum(-1),0,1));e|=(cre>.62)&~sky&(M==2)
+    cre=(1-np.clip((N*np.roll(N,3,1)).sum(-1),0,1)+1-np.clip((N*np.roll(N,3,0)).sum(-1),0,1));e|=(cre>.62)&~sky&(M==2)&(S!=11)
     ink|=binary_dilation(e,iterations=2)
     # what is drawn on top by hand: a bent tree, ferns, rags, ivy, tufts of grass
     A=Image.new('L',(W,H));d=ImageDraw.Draw(A);white=Image.new('L',(W,H));dw=ImageDraw.Draw(white)
@@ -122,11 +133,21 @@ def cut(S,name,seed,V=0,moon=None):
             if M[yi,xi]!=2: continue
             q=rr.uniform(5,9);d.polygon([(x+q*math.cos(k*1.2566+rr.uniform(-.2,.2)),y+q*math.sin(k*1.2566)) for k in range(5)],fill=255)
     G1=np.where(M==1)
-    for _ in range(60 if S==2 else 130):
+    for _ in range(0 if not len(G1[0]) else 60 if S==2 else 130):
         k=rr.randrange(len(G1[0]));y,x=G1[0][k],G1[1][k]
         if Z[y,x]>17: continue
         s=min(1.5,10/max(3,Z[y,x]))
         for i in range(rr.randint(3,6)): d.line([x+i*4*s,y,x+i*4*s+rr.uniform(-9,9)*s,y-rr.uniform(12,30)*s],fill=255,width=3)
+    if S==11:
+        # the two who were watching: living men, so they have hats, hair and small eyes
+        for x,y,k in((1240,690,1.),(1409,712,.94)):
+            q=lambda P:[(x+a*k,y+b*k) for a,b in P]
+            dw.ellipse([x-37*k,y-38*k,x+35*k,y+52*k],fill=255)
+            d.polygon(q([(-40,-34),(-47,6),(-44,40),(-33,44),(-34,10),(-30,-20),(28,-22),(33,10),(33,46),(46,42),(48,2),(42,-34)]),fill=255)
+            for P in([(-74,-30),(-40,-40),(40,-44),(76,-38),(44,-24),(-38,-20),(-74,-30)],[(-34,-38),(-27,-92),(26,-96),(36,-42)]): dw.line(q(P),fill=255,width=11,joint='curve')
+            d.polygon(q([(-74,-30),(-40,-40),(40,-44),(76,-38),(44,-24),(-38,-20)]),fill=255);d.polygon(q([(-34,-38),(-27,-92),(26,-96),(36,-42)]),fill=255)
+            for a in(-15,15): d.ellipse([x+(a-4.5)*k,y-7*k,x+(a+4.5)*k,y+3.5*k],fill=255);d.line(q([(a-10,-13+(3 if a<0 else -3)),(a+10,-13+(-3 if a<0 else 3))]),fill=255,width=4)
+            d.line(q([(1,-2),(-4,14),(4,16)]),fill=255,width=3);d.ellipse([x-6*k,y+24*k,x+7*k,y+38*k],fill=255)
     if S==8: ink|=np.asarray(A)>0;ink&=~(np.asarray(white)>0)
     else: ink&=~(np.asarray(white)>0);ink|=np.asarray(A)>0
     # cut by hand: soften, warp, and sharpen again
@@ -145,7 +166,7 @@ def cut(S,name,seed,V=0,moon=None):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-K=dict(zip(range(10),'stones mound fort well tower inn house church wood bridge'.split()))
+K=dict(zip(range(12),'stones mound fort well tower inn house church wood bridge combwell burton'.split()))
 MOON={(0,1):(1180,250,82),(0,2):(1240,330,90),(0,3):(480,300,96),(1,1):(1270,215,80),(1,2):(1330,250,70),(1,3):(1210,280,96),(2,1):(360,230,82),(2,2):(800,190,74),(2,3):(1300,180,70),(3,1):(330,250,82),(3,2):(1290,260,86),(3,3):(400,330,88),(4,1):(340,300,92),(4,2):(1330,230,78),(4,3):(800,230,84),(5,1):(1370,240,76),(5,2):(760,190,68),(5,3):(330,190,64),(6,1):(360,300,98),(6,2):(330,250,80),(6,3):(1390,280,80),(7,1):(420,260,90),(7,2):(1080,260,88),(7,3):(780,280,92),(8,1):(560,290,88),(8,2):(800,250,100),(8,3):(1080,330,84),(8,4):(640,250,92),(9,1):(420,220,86),(9,2):(1180,260,100),(9,3):(820,215,80)}
 # x, foot, lean, length, width, bend: the bent trees that belong in each one
 TREES={0:{2:[(1330,905,1.8,210,26,.03)],3:[(300,900,1.3,170,22,-.04)]},1:{2:[(1440,900,1.9,200,26,.03)],3:[(180,950,1.2,200,28,-.03)]},2:{1:[(1380,1060,1.9,170,24,.04)],2:[(210,1010,1.3,150,22,-.04),(1400,1080,1.8,170,24,.04)],3:[(260,1080,1.2,190,26,-.04)]},3:{1:[(1330,640,2.0,190,24,.04)],2:[(230,820,1.2,230,30,-.03)],3:[(1370,860,1.9,240,32,.03)]},4:{1:[(1420,960,1.9,190,26,.04)],3:[(180,980,1.2,190,26,-.04)]},5:{1:[(150,950,1.3,220,30,-.02)],2:[(1440,960,1.8,260,34,.03)],3:[(190,960,1.25,230,30,-.03)]},6:{1:[(1370,960,1.85,260,34,.03)],2:[(190,900,1.25,240,32,-.03)],3:[(230,930,1.3,250,32,-.03)]},7:{1:[(210,900,1.3,240,32,-.03)],2:[(250,840,1.2,220,30,-.03)],3:[(1400,900,1.85,250,34,.03)]},9:{1:[(1400,700,2.0,170,22,.04)],2:[(1330,640,1.9,170,22,.04)],3:[(230,720,1.2,190,24,-.04)]}}
