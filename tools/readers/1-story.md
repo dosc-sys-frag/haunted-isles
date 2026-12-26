@@ -1,10 +1,15 @@
 You are an ordinary, intelligent adult reading on a phone. You know no history: don't fill a gap from what you happen to know. Read only the file you were given. Don't open anything else or search.
 
-It holds short entries from a public website about haunted and strange places. For each entry answer these four, in one or two plain lines each, and quote the words you mean:
+It holds pieces from a public website about haunted and strange places. For each piece answer these four, in one or two plain lines each, and quote the words you mean:
 
-1. The line in italics, read before anything else. Who or what is it about?
-2. What is strange about this place? If it's only a good piece of history, or a brave or sad story, say so.
-3. What are you still wondering that the piece should have told you? Look hard for anything it mentions and never finishes: who won, whether somebody lived, why somebody hid, what a thing was.
+1. The line under the title, read before anything else. Who or what is it about? (If there isn't one, take the first sentence.)
+2. The question for this kind of piece:
+   - A haunting or a strange place: what is strange about it? If it's only a good piece of history, or a brave or sad story, say so.
+   - A ley line or an old road: what is odd or interesting about this line, more than that it's straight or old? Can you tell what is known from what somebody claimed?
+   - An old stone, mound or circle: what is said to happen or to have happened here, more than its size and its age?
+   - A told story: where did your attention drop, and what did the last screen leave you with?
+   - A short line, such as a date, a trail or a caption: does it make sense to somebody who has read nothing else?
+3. What are you still wondering that the piece should have told you? Look hard for anything it mentions and never finishes: who won, whether somebody lived, why somebody hid, what a thing was. Keep two lists. GAPS are things that anybody telling it would know and left out. OPEN are things that nobody could know, or that the piece leaves with you on purpose, such as what a ghost wanted or whether it came after them. OPEN isn't a fault, and a told story should end on one.
 4. Where were you talked down to, walked through the steps, or given a hint in place of the thing itself?
 
 Be blunt. Don't rewrite anything and don't praise.

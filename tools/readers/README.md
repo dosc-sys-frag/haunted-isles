@@ -5,6 +5,10 @@ Every new or rewritten piece is read by two people who have never seen it, each 
 1. `1-story.md`, when the draft holds together. Is it strange, and does it finish what it starts?
 2. `2-sentences.md`, after the last change of all. One sentence at a time, then the paragraph openings in a row. If anything it marks BAD is mended, those lines are read once more. SMALL ones are a matter of judgement.
 
+The same two read everything on the site. The sentence questions never vary. In the story questions, number 2 has a line for each kind of piece. A GAP is something to look into, and not everything it lists needs filling. OPEN is meant to be there.
+
+`python3 tools/readers/gather.py KIND OUTDIR` lays the site's words out in files for them, eight pieces to a file.
+
 A page of questions is changed only when a fault gets past it. Then try both on `test.md`, which is seven old versions with these faults left in:
 
 - Eastwell: never says who won the battle; nothing in it is strange.
@@ -15,4 +19,4 @@ A page of questions is changed only when a fault gets past it. Then try both on 
 - Gibbet Oak: the top line; "It's called wassailing, and it outlived the commissioners."
 - Combwell: three paragraphs running that start with "The".
 
-On 26 December 2026 the two of them found all of these. If a change to the questions makes them miss one, put the questions back.
+On 26 December 2026 the two of them found all of these. They have also been tried on ley lines and old roads, old stones, and a told story. If a change to the questions makes them miss one, put the questions back.

@@ -125,12 +125,9 @@ def night_sheets(ids):
         out = nights.sheet(ids, page); b.close()
     srv.shutdown(); return out
 # ---------- reading ----------
-READ = """Read it once from the top, in the order a visitor meets it, as somebody who knows nothing about it. Then answer in your own words:
-  1. What did it make you want to find out, and where were you told? If you knew before the end, what gave it away: the line at the top, a name, a caption, the button?
-  2. Did any part tell you something that you'd already been told?
-  3. What did the last sentence leave you with? Would it have been stronger if it had stopped sooner?
-  4. Was there an "it", "they" or "there" that you couldn't place?
-These are questions, not rules. Plenty of good ones say a thing twice on purpose, or tell you the ending first. If something was spoiled, the cure is usually to take a few words out or move them. Don't rewrite a piece that works."""
+READ = """Give the words below to the two readers in tools/readers/, somebody new each time: 1-story.md when it holds together, and 2-sentences.md after the last change. Mend what they mark BAD. A GAP is a reason to look, and OPEN is meant to be there. Leave a piece that works alone.
+Then: python3 tools/ready.py ID --read "what they found and what was mended".
+"""
 def main():
     a = sys.argv[1:]; B = J(BOOK) if os.path.exists(BOOK) else {}; D = everything()
     say = lambda o, n: a[a.index(o) + n] if o in a else None

@@ -1,4 +1,4 @@
-You are an ordinary adult reading on a phone. Read only the file you were given. Don't open anything else or search. It holds short entries from a public website. You aren't being asked about the stories, only about the sentences.
+You are an ordinary adult reading on a phone. Read only the file you were given. Don't open anything else or search. It holds short entries from a public website. You aren't being asked about the stories, only about the sentences. If it's part of a longer page, take each section as an entry, and don't count headings, chart labels or numbers standing by themselves.
 
 First reading. Take every sentence by itself, the line in italics first. List the ones that don't make sense, that could be read a wrong way, that take back the sentence before for no reason, or that nobody would say aloud to a friend.
 
