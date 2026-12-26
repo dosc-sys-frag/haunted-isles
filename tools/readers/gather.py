@@ -1,6 +1,6 @@
 """The words of the site, laid out for the two readers, so many pieces to a file.
     python3 tools/readers/gather.py line OUTDIR [--each 8] [--only id,id]
-Kinds: place, haunt, stone, line, story, page (Patterns), trail, date. A place can be narrowed by county: --in Kent"""
+Kinds: place, haunt, stone, line, story, page (Patterns), trail, date, county (the opening of a county's page). A place can be narrowed by county: --in Kent"""
 import sys, os, json, argparse, re, html
 sys.path.insert(0, 'tools'); import ready
 a = argparse.ArgumentParser(); a.add_argument('kind'); a.add_argument('out'); a.add_argument('--each', type=int, default=8); a.add_argument('--only', default=''); a.add_argument('--in', dest='county', default=''); a = a.parse_args()

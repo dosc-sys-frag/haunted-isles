@@ -161,7 +161,15 @@ def connected():
         for i in named - I: E.append(f"county {c['id']}: no place called {i}")
         for p in P:
             if p['pl'].split(',')[-1].strip() in c['ends'] and p['id'] not in named: W.append(f"county {c['id']}: {p['id']} isn't in a group by name, so it was put with the nearest")
+        for n in ('', '_w'):
+            if not os.path.exists(f"img/map_{c['id']}{n}.webp"): E.append(f"county {c['id']}: no still of its map. Run tools/still.py")
+    for n, k in due(P): W.append(f"{n} has {k} places and no county page: see 'Starting a county' in ADDING.md")
     return E, W
+def due(P):
+    """Counties with enough places for a page of their own that haven't got one."""
+    import counties, collections
+    have = {e for c in counties.all_() for e in c['ends']}
+    return [(n, k) for n, k in collections.Counter(p['pl'].split(',')[-1].strip() for p in P).most_common() if k >= 5 and n not in have]
 def search(P, S):
     """What Google shows for each place (content/search.json), the links to it, and its date."""
     E, W = [], []; F = J('content/search.json'); seen = {}; into = {p['id']: 0 for p in P}; site = open('sitemap.xml', encoding='utf8').read()
@@ -239,6 +247,7 @@ def main():
         for w in W: print('look at', w)
     print(f'\n{len(P)} places, {ne} errors.')
     for k, v in sorted(kinds.items(), key=lambda x: -len(x[1])): print(f'  {len(v):3} {k}')
+    if due(P): print('  ready for a county page: ' + ', '.join(f'{n} ({k})' for n, k in due(P)))
     print(f'  {len(W):3} mention a date and are not on the calendar')
     if os.path.exists('content/ready.json') and os.path.basename(sys.argv[0]) == 'check.py':
         import ready; D = ready.everything(); B = J(ready.BOOK); n = [k for k in D if ready.needs(D, B, k)]

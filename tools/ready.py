@@ -44,6 +44,8 @@ def everything():
     for i, x in enumerate(re.split(r'(?=<div class="find(?: wide)?")', h)[1:]):
         x = x.split('<div class="acts"')[0]; t = strip(re.search(r'<h3>(.*?)</h3>', x, re.S)[1]); k = re.match(r'<div class="find[^>]*id="(\w+)"', x)
         D['piece:' + (k[1] if k else re.sub(r'\W+', '-', t.lower())[:28].strip('-'))] = ([t] + [strip(p) for p in re.findall(r'<(?:p|figcaption)[^>]*>(.*?)</(?:p|figcaption)>', x, re.S)], [{'f': f} for f in re.findall(r'src="img/([\w-]+)\.', x)], ['patterns.html'])
+    for f in glob.glob('content/counties/*.json'):
+        if not f.endswith('.shape.json'): c = J(f); D['county:' + c['id']] = ([c['n']] + c['open'], [], [f"counties/{c['id']}/"])
     for t in J('data/trails.json'): D['trail:' + t['id']] = ([t['n'], t['intro']], [(J(f"content/places/{t['lead']}.json") or {}).get('im')], ['trails.html'])
     for c in J('content/calendar.json'): D['date:' + re.sub(r'\W+', '-', f"{c['month']}-{c.get('day', '')}-{c['label']}".lower())[:40].strip('-')] = ([c['label'], c['text']], [], ['calendar.html'])
     return {k: (w, pics(p), o) for k, (w, p, o) in D.items()}

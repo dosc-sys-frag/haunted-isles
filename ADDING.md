@@ -23,8 +23,10 @@ This is the one flow for all of it, whichever chat is doing the work: a place, a
    - says which leys and old roads it stands on, and reminds you of the joins made by hand (the table below)
    - opens its pictures on a phone and on a computer everywhere they are used (the map panel, its own page, a trip, the Places list and rows, Trails, Patterns, tales) and stops on anything cut in the wrong place, squashed, blurred, missing or with a pale strip down one side. It also makes one sheet of all of them. **Open the sheet and look.** Then `--looked`. If a head or a tower is lost, change its numbers in `content/focus.json`, run `tools/focus.py NAME`, and do it again
    - prints the piece in the order a visitor meets it, with four questions
-4. **Read it once, as somebody who knows nothing about it,** and answer the questions. Then `--read "what you found"`. See "Reading it afterwards".
-5. **Push to `draft`.** James looks. It goes live when he says so.
+4. **The two readers, then your own reading.** Two people who have never seen it read it, one after the other: `tools/readers/README.md`. This goes for every kind of thing, a county's opening as well as a haunting. The second one reads after the last change of all. Then read it once yourself, as somebody who knows nothing about it, and answer the questions. Then `--read "what you found"`. See "Reading it afterwards".
+5. **For search engines, once the words are finished and not before.** A title and description in `content/search.json` for a full place, a line in `content/alt.json` saying what is in its main picture, and its address in `content/slugs.json` looked at before it's live, because it can't change afterwards. See "Pages for search engines" and "What is in a picture". `check.py` stops without the first two.
+6. **Its county.** If the county has a page, the place is on it already: take the still of its map again with `tools/still.py`, and put the place in a group by hand if that county has them. If this is the fifth place in a county, the county is ready for a page of its own. `check.py --brief` names any that are. See "Starting a county".
+7. **Push to `draft`.** James looks. It goes live when he says so, with `git push origin draft:main`. Nothing is made on `main` by itself.
 
 ### If it has a date of its own
 
@@ -81,6 +83,9 @@ On 25 December 2026 every entry was read afresh. 63 were changed because they ga
 | Leys, sun lines, old roads and corpse roads | Every place, short haunting and old stone is measured against every line. A line lists what stands on it, and the place says which lines it is on. `add.py` says which | Built, `tools/lines.py` |
 | Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
 | Themed rows on the Places page | | By hand, `js/rows.js`, which the road trip planner uses too |
+| The scariest row on the Places page | | By hand, the list beside `_SC` in `tools/pages.py`. Only temper 5, and the darkest pictures first |
+| The county's page, its count and its lights, on the page and on the map at the top of Places | One more | Built. The still of the map is by hand, `tools/still.py` |
+| What Google shows, and what is in the picture | | By hand, `content/search.json` and `content/alt.json`. `check.py` stops without them |
 | Picture and credit | `--photo`, with `credit` in the draft if it is known | Built |
 | A shorter haunting at the same spot | `add.py` warns, and it should come out | By hand, `content/haunts.json` |
 | Crop circle totals on Patterns and About | Counted from `data/crops.json` | Built |
@@ -318,6 +323,8 @@ The list is always about somewhere, and says where: "Near you" or "Around Edenbr
 
 Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `_t.jpg` (the small one, shown behind while the big one arrives). `js/pics.js` tries a failed picture again by itself, and `sw.js` keeps pictures and sounds on the phone. If a picture is replaced under the same name, raise the number in `sw.js`.
 
+**Which picture goes first** (James, 26 December): the spookiest or most atmospheric. Mist, dusk, bare trees, stone and ivy, an old black and white. Woods and green are fine. Not a blue sky at noon, a party, a car park or the middle of a town. Where there are several good ones, three to five at most, each with its credit. Never add a poor one for the sake of it.
+
 The ghost face and the picture of the place on a place page are information, not links.
 
 ## Pages must never arrive empty
@@ -331,6 +338,7 @@ The ghost face and the picture of the place on a place page are information, not
 - He reads it on his phone. Publish as things are finished.
 - When he asks a question, answer it and think it through before building anything.
 - A change of voice is tried on one or two pieces in the chat before it goes near the rest.
+- He looks at everything on an iPhone. Try new layouts at 320 and 390 wide with the longest words that will ever go in them. On 26 December "Lincolnshire" broke in two beside the county map.
 - When he changes a rule, change it here in the same turn, and take out the one it replaces.
 
 ## Photographs of the ancient sites and short hauntings
@@ -372,6 +380,14 @@ The ghost face and the picture of the place on a place page are information, not
 
 `counties/<id>/` is made by `tools/counties.py` from two files in `content/counties/`: `<id>.json` (title, desc, the opening, the groups, the days out and the list of lines) and `<id>.shape.json` (the outline, as map coordinates). Everything but the opening comes from what is on the map. A new place in the county turns up by itself, with the group it is nearest to, and `check.py` says so until its id is put in a group. Short hauntings, old stones and crop circles in the county turn up by themselves as well. New lines have to be added by id. The map is the same one as on the front page (`js/light.js`, `js/mist.js`), so a change to its look there changes both. Everything outside the county is dark and has no lights on it (`cut()` in `js/county.js`). The roads, leys, short hauntings and crop circles are folded away, with their words in the page for search engines. A crop circle has an address of its own on the main map, `index.html#c-<lon>,<lat>`. The address never changes once it is live. A county needs five full places before it gets a page.
 
+**Starting a county** (James, 26 December): an opening of one paragraph, three or four short sentences, about 50 words, and nothing else written. It names a real place in the county and tells one strange thing about it properly. No hinting, and no list. Everything in it comes from the entries already on the map, or is looked up. It goes past both readers. In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `open` with one paragraph, and `trail` if there is a day out. Leave out `groups` and `lines`: the places then go by kind, and the lines are the ones that cross the county. Add the outline (`<id>.shape.json`) and take the still. The rest can be written later. Only counties with five places or more, never a thin page.
+
+**Writing the rest of a county later** (James, 26 December, on Kent): the first paragraph says something true about the county, then two stories come together to prove it, so that a reader can see why they're side by side. "Great, okay, that works" was the coach and the Grey Lady, both at Oxney Bottom. Four versions went wrong first: a list of stories in a row, a clever line joining several together ("really abstract"), and two stories joined only by a road.
+
+A county with its two files turns up by itself on the map at the top of Places (`tools/isles.py`, with the outline of the isles in `content/isles.json`), in the names under it, and first in the search there.
+
+A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.
+
 ## The page at a wrong address
 
 `404.html` is made in `tools/pages.py`; Gef is `js/gef.js` and `css/gef.css`, and his scream is `audio/gef.mp3`, made by `tools/scream.py`. The menu and the links stay hidden until he has come out. He comes half a second after "You asked", with no pause. If nobody touches him he comes out by himself after about forty seconds. Anybody without scripts gets a plain page with the links on it, and anybody whose phone is set to less motion has the links from the start.
@@ -379,9 +395,3 @@ The ghost face and the picture of the place on a place page are information, not
 ## What is in a picture
 
 `content/alt.json` has a line for every place's main picture, saying what is really in it. Search engines and people who can't see the picture read it. Look at the picture before writing it, and don't call it the place if it shows something near by. `check.py` stops at a picture with no line. `tools/build.py` makes the middle-sized copy for the rows (`_m.webp`) by itself.
-
-**Starting a county** (James, 26 December): an opening of one paragraph, about as long as the first one on Kent's page, and nothing else written. It names a real place and says what is strange about it, and it goes past both readers. In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `open` with one paragraph, and `trail` if there is a day out. Leave out `groups` and `lines`: the places then go by kind, and the lines are the ones that cross the county. Add the outline (`<id>.shape.json`) and take the still. The rest can be written later. Only counties with five places or more.
-
-A county with its two files turns up by itself on the map at the top of Places (`tools/isles.py`, with the outline of the isles in `content/isles.json`), in the names under it, and first in the search there.
-
-A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.

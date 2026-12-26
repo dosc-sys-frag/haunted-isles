@@ -20,4 +20,4 @@ A page of questions is changed only when a fault gets past it. Then try both on 
 - Combwell: three paragraphs running that start with "The".
 - The old opening of Patterns: "you keep meeting the same sort of people", which sounds clever and says nothing, and "Most of them have no idea that we're here. A few of them do", which is one thought said twice.
 
-On 26 December 2026 the two of them found all of these. They have also been tried on ley lines and old roads, old stones, and a told story. If a change to the questions makes them miss one, put the questions back.
+On 26 December 2026 the two of them found all of these. They have also been tried on ley lines and old roads, old stones, a told story, and the openings of nine county pages. There the first reader found that most of them hinted at a place and never named it, and that Wiltshire told three things and finished none. If a change to the questions makes them miss one, put the questions back.
