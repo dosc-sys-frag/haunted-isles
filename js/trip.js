@@ -27,7 +27,7 @@
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
-  h += '<div class="tp-ord"><p class="tp-quiet" id="tedit"></p><div id="torder" hidden><ol class="pl-stops" id="tstops"></ol><p class="tp-quiet"><button type="button" id="tshort">Put them in the shortest order</button></p><p><button type="button" class="btn go" id="tdone">Done</button></p></div></div>';
+  h += '<div class="tp-ord"><p class="tp-quiet" id="tedit"></p><div id="torder" hidden><p class="tp-quiet"><button type="button" id="tshort">Put them in the shortest order</button></p><ol class="pl-stops" id="tstops"></ol><p><button type="button" class="btn go" id="tdone">Done</button></p></div></div>';
   h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2><p class="tp-quiet"><button type="button" class="reorder">Change the order</button></p></div><ol class="tp-stops" id="tlist"></ol>';
   h += '<div class="tp-acts"><span class="tp-legs" id="tlegs"></span><span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p>';
 

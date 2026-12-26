@@ -179,8 +179,8 @@ plan='''<section id="mine" hidden><h3 id="mineh">Road trips</h3><ul class="pl-mi
 <label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="A town, a county or a ghost" autocomplete="off" hidden>
 <div class="pl-in" id="inside" hidden><button type="button" id="back">&larr; All interests</button><h3 id="inname"></h3></div>
 <p class="count" id="addnote" aria-live="polite" hidden></p><ul class="pl-themes" id="themes"></ul><ul class="pl-add" id="add"></ul></section>
-<section id="yours" hidden><h3 id="yname"></h3><p class="count" id="pcount" aria-live="polite"></p><ol class="pl-stops" id="stops"></ol>
-<p class="pl-quiet"><button type="button" id="another">Add more places</button><button type="button" id="sort" hidden>Put them in the shortest order</button></p><p class="pl-new"><button type="button" class="btn" id="clear">Start another trip</button></p>
+<section id="yours" hidden><h3 id="yname"></h3><p class="count" id="pcount" aria-live="polite"></p><p class="pl-quiet"><button type="button" id="sort" hidden>Put them in the shortest order</button></p><ol class="pl-stops" id="stops"></ol>
+<p class="pl-quiet"><button type="button" id="another">Add more places</button></p><p class="pl-new"><button type="button" class="btn" id="clear">Start another trip</button></p>
 <details class="pl-det"><summary>Name, date and who's going</summary>
 <div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">For sunset, the moon, and any ghost due back that night.</p><label for="pw">Who's going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></details></section>
 <div class="pl-bar" id="bar" hidden><button type="button" id="barsum"></button><button type="button" class="btn go" id="see">See the trip</button></div>

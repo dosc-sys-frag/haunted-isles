@@ -170,7 +170,7 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 @media(min-width:760px){.pl-stops{max-width:760px}.pl-det{max-width:760px}}
 /* changing the order on the trip itself, under the route */
 .tp-ord{margin:4px 0 0}.tp-ord [hidden],.tp-hh [hidden],.tp-ord[hidden]{display:none!important}.tp-hh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px}.tp-hh .tp-quiet{flex-basis:auto;margin:0}.tp-hh h2{margin-bottom:4px}
-.tp-map{scroll-margin-top:calc(var(--navh) + 10px)}#torder .btn.go{margin-top:4px}
+.tp-map{scroll-margin-top:calc(var(--navh) + 10px)}#torder .btn.go{margin-top:14px}#torder .pl-stops{margin-top:4px}
 .tp-legs{display:flex;flex-wrap:wrap;gap:8px 12px}
 /* a stop with no picture: its number beside its name, and the words across the whole card */
 .tp-stop.bare{display:block}.tp-stop.bare .tp-text{position:relative;padding:16px 16px 10px 62px!important}.tp-stop.bare .tp-no{left:14px;top:14px}
