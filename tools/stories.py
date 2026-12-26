@@ -51,7 +51,7 @@ def write():
         for b in s['beats']:
             ck = f"<span class=\"clock{' long' if len(b['clock']) > 6 else ''}\">{b['clock']}</span>" if b.get('clock') else ''
             beats += f"<section class=\"beat{' wide' if b.get('wide') else ''}\" id=\"{b['id']}\"{' hidden' if tap else ''}><div class=\"say\">{ck}{''.join(block(x) for x in b['b'])}</div></section>\n"
-        after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div>{FIN}<h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a><button type="button" class="st-heart" data-heart="story{s['id']}"><span></span></button>
+        after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div>{FIN}<h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a><button type="button" class="st-star" data-star="story{s['id']}"><span></span></button>
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}{'<small>'+c['lic']+'</small>' if c['lic'] else ''}</li>' for c in s['credits'])}</ul></div>
 <h2>More fireside tales</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
         run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]

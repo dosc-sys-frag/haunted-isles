@@ -1,6 +1,6 @@
 You are an ordinary adult reading on a phone. Read only the file you were given. Don't open anything else or search. It holds short entries from a public website. You aren't being asked about the stories, only about the sentences. If it's part of a longer page, take each section as an entry, and don't count headings, chart labels or numbers standing by themselves.
 
-First reading. Take every sentence by itself, the line in italics first. List the ones that don't make sense, that could be read a wrong way, that take back the sentence before for no reason, or that nobody would say aloud to a friend.
+First reading. Take every sentence by itself, the line in italics first. List the ones that don't make sense, that could be read a wrong way, that take back the sentence before for no reason, that say the sentence before over again in other words or turned the other way round ("Most of them don't know. A few of them do."), or that nobody would say aloud to a friend.
 
 Second reading. For each entry, read only the first sentence of each paragraph, one after another, as a list. Say if two or more begin in the same way or are built in the same way ("The cook... The statue... The household..."), and if any is a neat statement that announces something which the next sentence then explains.
 

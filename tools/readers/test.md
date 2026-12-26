@@ -83,3 +83,8 @@ The cook saw then that it was a man. She took up the poker and struck him dead, 
 
 The statue is supposed to have been made in the cook's honour, with a pestle and mortar in its hands. But two people who went to look at it in the garden didn't agree on what they were seeing. One took it for a woman. The other saw a man in the clothes of Queen Elizabeth's time, which would make the statue about forty years older than the story. It was hard to say what was in its hands, and at some point it had been given a different head.
 
+## Why are they still here?
+
+Read enough of these stories and you keep meeting the same sort of people. A woman in Lancashire has been waiting for her husband for four hundred years. An old man in Edinburgh is still minding the stage door. Most of them have no idea that we're here. A few of them do.
+
+At Airth Castle people have heard children playing in rooms 3, 4, 9 and 23 when there weren't any children in the building.

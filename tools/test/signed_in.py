@@ -20,7 +20,7 @@ with sync_playwright() as p:
     try: g.click('.fy-in form .btn',timeout=1500)
     except Exception: pass
     g.wait_for_timeout(3500); print('  signed in:',T(60),'| favs',favs(),'|',foot()); g.screenshot(path='/tmp/s_in.png',full_page=True)
-    print('B. signed in: heart on the map, then take one off on the page')
+    print('B. signed in: star on the map, then take one off on the page')
     g.goto(B+'index.html#p-templarchurch'); g.wait_for_timeout(4500); g.click('[data-a="fav"]'); g.wait_for_timeout(300); print('  toast:',g.evaluate("document.querySelector('.toast').innerText")); g.click('.toast a'); g.wait_for_timeout(3000); print('  favs',favs())
     g.click('[data-off="oxney"]'); g.wait_for_timeout(2500); print('  after x:',favs(),'|',g.evaluate("(document.querySelector('.fh-undo')||{}).innerText"),'| still signed in:',foot()[:28])
     print('C. signed in, opening the sign-in link'); g.goto(B+'places.html'); g.wait_for_timeout(1200); g.goto(B+'account.html#in'); g.wait_for_timeout(3000); print('  shows:',T(40))

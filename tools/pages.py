@@ -101,7 +101,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 <figure class="ab-pic"><img src="img/ab_wood.webp" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="1280" height="960"><i class="mist"></i><figcaption class="cred" id="hero-cred"></figcaption></figure>
 <div class="ab-t"><h1>The Haunted <em>Isles</em></h1>
 <p class="by">A homage to <a href="https://openlibrary.org/works/OL2679442W" rel="noopener"><i>The Secret Country</i></a> by Janet and Colin Bord. By James Easley.</p>
-<p>The Haunted Isles is a map of the stranger side of Britain and Ireland.</p>
+<p>The Haunted Isles is a map of the stranger side of these islands.</p>
 <p>When I was a boy I was given a book called <i>The Secret Country</i>, by Janet and Colin Bord. It had giants and dragons in it, witches and ghosts, lights in the sky, secret passages, and stones that wouldn't stay where they'd been put, all of them somewhere in Britain. I'd pore over it, working out where they were. I grew up in Dover, where we spent our days exploring the old forts and tunnels in the hills above the town, so I knew a bit about strange otherworldly landscapes.</p>
 <p>I've never quite lost the habit of looking at a hill, or a pub, or a bend in the road, and wondering what's supposed to have happened there. This site is my attempt to find out.</p>
 </div></div></section>

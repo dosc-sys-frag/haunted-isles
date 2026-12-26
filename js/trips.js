@@ -135,7 +135,8 @@ window.Trips = (function () {
   const longDate = (d) => { try { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return d; } };
   const clock = (t) => { try { return t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "").toLowerCase(); } catch (e) { return ""; } };
 
-  const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.600 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800c0 5.900-8 10.800-8 10.800z"/></svg>';
+  /* a star in a circle, as on the ghost diary, that catches fire when a place is kept (James, 26 December, in place of a heart) */
+  const MARK = '<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.200"/><path class="f" d="M12.00 1.80L14.29 8.84L9.71 8.84zM21.70 8.85L15.71 13.21L14.29 8.84zM18.00 20.25L12.00 15.90L15.71 13.21zM6.00 20.25L8.29 13.21L12.00 15.90zM2.30 8.85L9.71 8.84L8.29 13.21z"/><path d="M12.00 1.80L18.00 20.25L2.30 8.85L21.70 8.85L6.00 20.25z"/></svg>';
   /* every place that can be on a trip: the ones with a page of their own, and the ancient sites, made to look like them */
   const KINDS = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
   const site = (a) => { const cut = a[4].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? a[4] : a[4].slice(0, cut + 1); return { id: a[6], n: a[2], pl: a[7], nat: a[10] || "", k: "stones", anc: 1, g6: a[3], kind: KINDS[a[3]], tag: tag.replace(/\.$/, ""), story: a[4], more: a[4].slice(tag.length).trim(), visit: "Look up the way in before you go. It may be on private land.", lon: a[0], lat: a[1], w: a[5], im: a[9] || null, et: a[8] || null, near: [] }; };
@@ -146,8 +147,8 @@ window.Trips = (function () {
   const LINE = { road: "Old road", sky: "Sun line", path: "Corpse road", built: "Built line", long: "Long line" };
   const extras = (G) => G.leys.map((l) => ({ id: lineId(l.id), n: l.n, pl: (LINE[l.k] || "Ley line") + ", " + say(l.km * 0.621371), nat: "", k: "line", tag: l.note, story: "", href: "index.html#l-" + l.id })).concat(G.stories.map((s) => ({ id: "story" + s.id, n: s.n, pl: "Fireside tale. " + s.pl, nat: "", k: "told", tag: s.tag, story: "", href: "story-" + s.id + ".html", pic: s.img })));
   const lineId = (id) => "line" + id.replace(/[^a-z0-9]/g, "");
-  /* a heart in the page itself, on a told story */
-  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-heart]").forEach((b) => { const id = b.dataset.heart, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
+  /* the star in the page itself, on a told story */
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-star]").forEach((b) => { const id = b.dataset.star, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
   return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();
