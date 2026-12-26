@@ -444,6 +444,10 @@
 "said": "read afresh 25 December 2026, left as it is",
 "words": "f405dcef5b"
 },
+"county:argyll": {
+"words": "f2ed852952",
+"said": "Both readers and a last read on 26 December. One unclear 'it' in Orkney mended."
+},
 "county:cornwall": {
 "words": "06b25b3d2c",
 "said": "Both readers and a last read on 26 December. Kent's was approved by James."
@@ -467,6 +471,14 @@
 "county:lincolnshire": {
 "words": "0723152ce4",
 "said": "Both readers and a last read on 26 December. Kent's was approved by James."
+},
+"county:london": {
+"words": "4ac9b68b5a",
+"said": "Both readers and a last read on 26 December. One unclear 'it' in Orkney mended."
+},
+"county:orkney": {
+"words": "cfbabcde47",
+"said": "Both readers and a last read on 26 December. One unclear 'it' in Orkney mended."
 },
 "county:oxfordshire": {
 "words": "9b4e4d5286",

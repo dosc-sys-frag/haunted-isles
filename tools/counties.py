@@ -12,6 +12,9 @@ def _full(c):
     if 'groups' not in c: c['plain'] = 1; c['groups'] = [dict(n=n, s=n, ids=i) for k, n in PLAIN for i in [[p['id'] for p in G['places'] if mine(p['pl']) and p['k'] == k]] if i]
     if 'lines' not in c: A = J(f'content/counties/{c["id"]}.shape.json')['area']; c['lines'] = [l['id'] for l in G['leys'] if _crosses(l, A)]
     return c
+def bulk(A):
+    """The parts of a county that matter to its shape. A place made of islands, such as Orkney, has a good many. A speck such as Lundy isn't one."""
+    size = lambda r: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1]))); top = max(map(size, A)); return [r for r in A if size(r) >= .03 * top]
 def _in(A, x, y):
     k = False
     for r in A:
@@ -19,9 +22,9 @@ def _in(A, x, y):
             if (a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]: k = not k
     return k
 def _crosses(l, A):
-    L = l['ll'] if l['id'] == 'apollo' or l.get('bend') else [l['ll'][0], l['ll'][-1]]; X = [q[0] for q in A[0]]; Y = [q[1] for q in A[0]]
+    L = l['ll'] if l['id'] == 'apollo' or l.get('bend') else [l['ll'][0], l['ll'][-1]]; A = bulk(A); X = [q[0] for r in A for q in r]; Y = [q[1] for r in A for q in r]
     if max(q[0] for q in L) < min(X) or min(q[0] for q in L) > max(X) or max(q[1] for q in L) < min(Y) or min(q[1] for q in L) > max(Y): return False
-    return any(_in(A[:1], a[0] + (b[0] - a[0]) * t / 40, a[1] + (b[1] - a[1]) * t / 40) for a, b in zip(L, L[1:]) for t in range(41))
+    return any(_in(A, a[0] + (b[0] - a[0]) * t / 40, a[1] + (b[1] - a[1]) * t / 40) for a, b in zip(L, L[1:]) for t in range(41))
 def of(p):
     """The county page that a place belongs to, if there is one."""
     end = p['pl'].split(',')[-1].strip()
@@ -38,7 +41,7 @@ def themap(c, S, g, T):
     box = lambda P: [round(v, 4) for v in (min(p['lon'] for p in P), min(p['lat'] for p in P), max(p['lon'] for p in P), max(p['lat'] for p in P))]
     whole = box([p for x in g for p in x]); trails = ([c['trail']] if c['trail'] else []) + c['trails']
     if c.get('plain'):   # the whole of the county, unless its places are all in one corner of it, as they are in Edinburgh
-        X = [q[0] for q in S['area'][0]]; Y = [q[1] for q in S['area'][0]]
+        B = bulk(S['area']); X = [q[0] for r in B for q in r]; Y = [q[1] for r in B for q in r]
         if whole[2] - whole[0] > .2 * (max(X) - min(X)): whole = [round(v, 4) for v in (min(whole[0], *X), min(whole[1], *Y), max(whole[2], *X), max(whole[3], *Y))]
     data = dict(ends=c['ends'], lines=c['lines'], ids=[p["id"] for x in g for p in x], box=whole, groups=[box(x) for x in g], trails=trails, area=S['area'])
     parts = '<button type="button" data-g="-1" aria-pressed="true">All of ' + e(c['n']) + '</button>' + ('' if c.get('plain') else ''.join(f'<button type="button" data-g="{n}" aria-pressed="false">{e(x["s"])}</button>' for n, x in enumerate(c['groups']))) + ''.join(f'<button type="button" class="tr" data-t="{t}" aria-pressed="false">{e(T[t]["n"].split(": ")[-1].capitalize())}</button>' for t in data['trails'])

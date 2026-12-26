@@ -18,8 +18,8 @@ def html():
     n = {c['id']: [p for p in G['places'] if p['pl'].split(',')[-1].strip() in c['ends']] for c in C}; first = max(C, key=lambda c: len(n[c['id']]))['id']
     dots = ''.join(f'<path d="{"".join("M%.1f %.1fh0" % xy(p["lon"], p["lat"]) for p in G["places"] if p["k"] == k)}" stroke="#{c}"/>' for k, c in COL.items())
     for c in C:
-        i = c['id']; A = [[xy(*q) for q in r] for r in json.load(open(f'content/counties/{i}.shape.json', encoding='utf8'))['area']]; X = [q[0] for q in A[0]]; Y = [q[1] for q in A[0]]
-        d = path([thin(r, .12) for r in A[:6]], 1); mx, my = (min(X) + max(X)) / 2, (min(Y) + max(Y)) / 2; out.append(f'<path class="co" data-c="{i}" data-x="{mx:.1f}" data-y="{my:.1f}" d="{d}"/>')
+        i = c['id']; A = [[xy(*q) for q in r] for r in json.load(open(f'content/counties/{i}.shape.json', encoding='utf8'))['area']]; B2 = counties.bulk(A); X = [q[0] for r in B2 for q in r]; Y = [q[1] for r in B2 for q in r]
+        d = path([thin(r, .12) for r in A[:max(6, len(B2))]], 1); mx, my = (min(X) + max(X)) / 2, (min(Y) + max(Y)) / 2; out.append(f'<path class="co" data-c="{i}" data-x="{mx:.1f}" data-y="{my:.1f}" d="{d}"/>')
         k = 100 / max(max(X) - min(X), max(Y) - min(Y)); f = lambda q: (50 + (q[0] - mx) * k, 50 + (q[1] - my) * k); s = path([thin([f(q) for q in r], .3) for r in A], 1)
         lit = ''.join('<circle cx="%.1f" cy="%.1f" r="7" fill="url(#i-%s)"/>' % (*f(xy(p['lon'], p['lat'])), p['k']) for p in n[i]) + '<path class="pt" d="' + ''.join('M%.1f %.1fh0' % f(xy(p['lon'], p['lat'])) for p in n[i]) + '"/>'
         cards.append(f'<a class="isl-card" id="isl-{i}" data-n="{e(c["n"])}" href="counties/{i}/"{"" if i == first else " hidden"}><svg viewBox="-9 -9 118 118" aria-hidden="true"><path class="g1" d="{s}"/><path class="g2" d="{s}"/><path class="sh" d="{s}"/>{lit}</svg><b style="--l:{max(len(w) for w in c["n"].split())}">{e(c["n"])}</b><small>{len(n[i])} places</small><span>Go there</span></a>')
