@@ -206,3 +206,8 @@ html.ly-on{overflow:hidden}
 .nt-now{display:flex;align-items:center;gap:12px;margin:2px 0 14px;font:400 1.5rem/1 var(--display);color:#ffc27a;text-shadow:0 0 18px rgba(255,130,40,.7)}
 .nt-now canvas{border-radius:10px;box-shadow:0 0 0 1px rgba(255,140,46,.55),0 0 20px rgba(255,140,46,.6);animation:ntbox 3s ease-in-out infinite}
 @keyframes ntbox{50%{box-shadow:0 0 0 1px rgba(255,170,90,.9),0 0 34px rgba(255,140,46,.9)}}
+
+/* every button is the same height, on every page (James, 26 December: they were too bulky). What can be tapped is still 46 high: it reaches past the edge above and below. The #_ is only there to make this win over the older rules */
+:is(#_,.btn,.warm,.dbtn:not(.sm),.cta){position:relative;min-height:34px;padding-top:4px;padding-bottom:4px;padding-left:15px;padding-right:15px;font-size:.88rem;line-height:1.2}
+:is(#_,.btn,.warm,.dbtn:not(.sm),.cta)::after{content:"";position:absolute;inset:-6px 0}
+:is(#_,.warm) svg,:is(#_,.dbtn:not(.sm)) svg{width:16px;height:16px}
