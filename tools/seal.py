@@ -1,8 +1,9 @@
-"""Presses the runic star into the ghost diary's leather cover (img/diary_cover2.webp). Run by hand, with the plain cover from Strange Advantages at SRC."""
+"""Presses the runic star into the ghost diary's leather cover (img/diary_cover3.webp). Run by hand, from the top folder; the plain cover is tools/cover-plain.webp. Phones keep pictures by name, so a change needs a new number here and in js/diary.js."""
 import cairocffi as cairo, numpy as np, cv2, math
 from PIL import Image
-SRC='/home/claude/strange-advantages-volume-1/incoming/volume-assets/cover-tan-leather.webp'
-im=Image.open(SRC); im=im.crop(im.getbbox()); W,H=im.size; rgba=np.array(im); 
+SRC='tools/cover-plain.webp'
+im=Image.open(SRC).convert('RGBA'); L,_,R_,_=im.getbbox(); MID=(L+R_)/2/im.width   # the middle of the whole cover, spine and all: by eye, that is where it looks central (James, 26 December)
+im=im.resize((im.width*2,im.height*2),Image.LANCZOS); W,H=im.size; rgba=np.array(im); 
 # runes on a 1 x 2 grid (x 0..1, y 0..2)
 R={'d':[[(0,0),(0,2)],[(1,0),(1,2)],[(0,.35),(1,1.65)],[(1,.35),(0,1.65)]],
    'r':[[(0,0),(0,2)],[(0,0),(.85,.45),(0,1),(.95,2)]],
@@ -38,7 +39,7 @@ def seal(cx,cy,r):
     c.arc(cx,cy,.04*r,0,7); c.fill()
     s.flush(); return np.frombuffer(s.get_data(),np.uint8).reshape(H,s.get_stride())[:,:W].astype(np.float32)/255
 def press(cyf,out):
-    r=W*.335; m=seal(W*.545,H*cyf,r); rng=np.random.default_rng(4)
+    r=W*.335; m=seal(W*MID,H*cyf,r); rng=np.random.default_rng(4)
     wear=cv2.GaussianBlur(rng.random((H,W)).astype(np.float32),(0,0),26); wear=(wear-wear.min())/(wear.max()-wear.min()); fine=cv2.GaussianBlur(rng.random((H,W)).astype(np.float32),(0,0),2.2); fine=(fine-.5)*6
     depth=cv2.GaussianBlur(m,(0,0),2.4)*(.72+.45*wear); gx=cv2.Sobel(depth,cv2.CV_32F,1,0,ksize=3); gy=cv2.Sobel(depth,cv2.CV_32F,0,1,ksize=3)
     lit=-(gx*.55+gy*.85)                     # light from the top left: the far lip of a groove catches it, the near one is in shade
@@ -49,4 +50,4 @@ def press(cyf,out):
     rgb+=hi*np.array([120,84,46],np.float32)*.95; rgb*=np.clip(1-sh*.42,.25,1)
     gold=np.clip(inside*(wear*1.25-.38+fine*.10),0,1)[...,None]*.62; rgb=rgb*(1-gold)+np.array([214,160,84],np.float32)*gold
     o=np.dstack([np.clip(rgb,0,255),a[...,3]]).astype(np.uint8); Image.fromarray(o).resize((480,round(480*H/W)),Image.LANCZOS).save(out,quality=86,method=6)
-if __name__ == '__main__': press(.485, 'img/diary_cover2.webp')
+if __name__ == '__main__': press(.485, 'img/diary_cover3.webp')
