@@ -248,6 +248,7 @@
     const c = CC[i], n = c.d.length, [a, b] = years(c);
     const say = n === 1 ? "" : "<p>" + Cap(num(n)) + " crop circles have been reported here" + (a === b ? ", all in " + a : ", between " + a + " and " + b) + ".</p>";
     openSimple("crop2", c, esc(c.cty) + " &middot; " + (n === 1 ? "crop circle" : n + " crop circles"), say + '<ul class="cards">' + c.d.map((x) => { let h = ""; try { h = SITE[new URL(x[1]).hostname] || ""; } catch (e) {} const t = "<b>" + esc(x[0]) + "</b><small>" + (h ? (x[2] ? "Photographs" : "Page") + " at " + h : "No page for this one") + "</small>"; return "<li>" + (h ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + t + '<i aria-hidden="true">&rarr;</i></a>' : "<span>" + t + "</span>") + "</li>"; }).join("") + "</ul>" + (c.field ? "" : '<p class="pl">The light is on the village. The field was close by.</p>'));
+    history.replaceState(null, "", "#c-" + c.lon + "," + c.lat);
   }
 
   function openAncient(i) {
@@ -395,7 +396,7 @@
     Get("data/crops.json").then((d) => {
       CF = d.f.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], when: x[4], t: x[5], u: x[6] })); CC = d.c.map((x, i) => ({ i, lon: x[0], lat: x[1], n: x[2], cty: x[3], field: x[4], d: x[5] }));
       const pts = (a) => fc(a.map((x) => ({ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: { i: x.i, n: x.n, c: x.d ? x.d.length : 1 } })));
-      map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF)); if (lights) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
+      map.getSource("crops").setData(pts(CC)); map.getSource("cropf").setData(pts(CF)); if (lights) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); } if (location.hash.startsWith("#c-")) route();
     }).catch(() => {});
     map.addLayer({ id: "spot", type: "circle", source: "spot", paint: { "circle-radius": 14, "circle-color": "rgba(233,226,208,.15)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     Get("data/ancient.json").then((d) => { A = d.map((a, i) => ({ i, lon: a[0], lat: a[1], n: a[2], g: a[3], s: a[4], w: a[5], id: a[6], pl: a[7], et: a[8], im: a[9] })); map.getSource("anc").setData(fc(A.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { i: a.i, n: a.n } })))); if (lights) lights.add("anc", "stones", A); if (!location.hash.startsWith("#a-") || !route()) { if (st.view === "list") renderList(); else if (st.view === "ley") { const y = body.scrollTop; openLey(st.cur, true); body.scrollTop = y; } } }).catch(() => {});
@@ -485,7 +486,7 @@
   function route() { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h);
     /* a stop opened from the Trails page keeps its trail */
     if (way && trailById[way[1]] && byId[way[2]]) { if (window.maplibregl) openTrail(way[1]); else { st.trail = way[1]; st.order = trailById[way[1]].stops.slice(); } openPlace(way[2], true); return true; }
-    if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (/^[pas]-/.test(h) && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
+    if (h.startsWith("c-")) { const x = CC.find((y) => y.lon + "," + y.lat === h.slice(2)); if (x) { openCrop(x.i); map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 0 }); return true; } } if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (/^[pas]-/.test(h) && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
   if (first) { early = true; if (wide()) setSnap("half"); route(); }
 

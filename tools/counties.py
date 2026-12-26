@@ -18,7 +18,7 @@ KINDS = (('all', 'Everything', ''), ('haunt', 'Hauntings', '#a9d8d2'), ('strange
 def themap(c, S, g, T):
     """The same map as the front page (js/light.js), kept to the county. js/county.js draws it."""
     box = lambda P: [round(v, 4) for v in (min(p['lon'] for p in P), min(p['lat'] for p in P), max(p['lon'] for p in P), max(p['lat'] for p in P))]
-    data = dict(ids=[p["id"] for x in g for p in x], box=box([p for x in g for p in x]), groups=[box(x) for x in g], trails=[c['trail']] + c['trails'], area=S['area'])
+    data = dict(ends=c['ends'], lines=c['lines'], ids=[p["id"] for x in g for p in x], box=box([p for x in g for p in x]), groups=[box(x) for x in g], trails=[c['trail']] + c['trails'], area=S['area'])
     parts = '<button type="button" data-g="-1" aria-pressed="true">All of ' + e(c['n']) + '</button>' + ''.join(f'<button type="button" data-g="{n}" aria-pressed="false">{e(x["s"])}</button>' for n, x in enumerate(c['groups'])) + ''.join(f'<button type="button" class="tr" data-t="{t}" aria-pressed="false">{e(T[t]["n"].split(": ")[-1].capitalize())}</button>' for t in data['trails'])
     kinds = ''.join(f'<button type="button" class="kd" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}"' + (f' style="--c:{col}"' if col else '') + '>' + (f'<i class="lt {"ley" if k in ("ley", "road") else k}"></i>' if col else '') + f'{n}</button>' for k, n, col in KINDS)
     return f'''<div class="fchips" id="cochips" role="group" aria-label="Part of the map">{parts}</div>
@@ -32,14 +32,16 @@ def page(c):
     trip = f'''<section class="co-trip"><h2>A day out: {e(t["n"].split(": ")[-1])}</h2><p>{e(t["intro"])}</p><ol class="co-stops">{"".join(f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg" alt=""' + (f' style="object-position:{p["im"]["p"]}"' if p["im"].get("p") else '') + f'><span>{e(p["n"])}</span></a></li>' for p in st)}</ol><p class="co-go"><a class="btn go" href="plan.html#from={t["id"]}" data-from="{t["id"]}">Make this a road trip</a>{"".join(f'<a href="trails.html#{i}">Another day out: {e(T[i]["n"].split(": ")[-1])}</a>' for i in c["trails"])}</p></section>'''
     tale = ''.join(f'<a class="tale" href="story-{s["id"]}.html"><img loading="lazy" src="img/{s["img"]}.jpg" alt=""><span><small>Fireside tale</small><b>{e(s["n"])}</b><em>{e(s["tag"])}</em><i>Read the tale</i></span></a>' for s in G['stories'] if s['id'] in c['tales'])
     first = lambda s: re.split(r'(?<=[.!?])\s+(?=[A-Z])', s)[0]
-    kind = dict(ley='Ley', long='Long line', built='Built alignment', sky='Sun line', path='Corpse road', road='Old road')
-    lines = '<section class="co-l"><h2>Old roads and ley lines</h2><ul class="co-lines">' + ''.join(f'<li><a href="index.html#l-{i}"><b>{e(L[i]["n"])}</b><small>{kind[L[i]["k"]]}</small><span>{e(first(L[i]["note"]))}</span></a></li>' for i in c['lines'] if i in L) + '</ul></section>'
+    fold = lambda n, k, body: f'<details><summary><h2>{n}</h2><small>{k}</small></summary>{body}</details>'
+    def ways(n, road):
+        X = [i for i in c['lines'] if i in L and (L[i]['k'] in ('road', 'path')) == road]
+        return fold(n, len(X), '<ul class="co-lines">' + ''.join(f'<li><a href="index.html#l-{i}"><b>{e(L[i]["n"])}</b><span>{e(first(L[i]["note"]))}</span></a></li>' for i in X) + '</ul>') if X else ''
     ids = {p['id'] for p in P}; C = sorted((x for x in J('content/calendar.json') if x['link'] in ids and x['kind'] != 'was'), key=lambda x: (x['month'], x['day']))
     nights = '<section class="co-n"><h2>Nights and gatherings</h2><ul class="cal">' + ''.join(f'<li data-k="{x["kind"]}"><a href="places/{BY[x["link"]]["u"]}/" data-p="{x["link"]}"><span class="cd">{e(x["label"])}</span><b>{e(x["where"])}</b><span>{e(x["text"])}</span></a></li>' for x in C) + '</ul></section>' if C else ''
     mine = lambda pl: pl.split(',')[-1].strip() in c['ends']; it = lambda u, n, pl, s: f'<li><b><a href="index.html#{u}">{e(n)}</a></b><span class="pl2">{e(pl[0].upper() + pl[1:])}</span> {e(s)}</li>'
     more = [it('s-' + h[6], h[2], h[7], h[3]) for h in G['haunts'] if mine(h[7])] + [it('a-' + a[6], a[2], a[7], a[4]) for a in J('data/ancient.json') if mine(a[7])]
-    crops = [f'<li><b>{e(x[2])}</b><span class="pl2">Crop circle, {e(", ".join(q[0] for q in x[5]))}</span></li>' for x in J('data/crops.json')['c'] if mine(x[3])]
-    more = ('<section class="co-l"><h2>More hauntings</h2><ul class="srcs">' + ''.join(more) + '</ul></section>' if more else '') + ('<section class="co-l"><h2>Crop circles</h2><ul class="srcs co-crops">' + ''.join(crops) + '</ul></section>' if crops else '')
+    crops = [f'<li><a href="index.html#c-{x[0]},{x[1]}"><b>{e(x[2])}</b><span>{"Photographs of the one" if any(len(q) > 2 and q[2] for q in x[5]) else "The one"} from {e(" and ".join(q[0] for q in x[5]))}</span></a></li>' for x in J('data/crops.json')['c'] if mine(x[3])]
+    lines = '<section class="acc co-acc">' + ways('Old roads', True) + ways('Ley lines', False) + (fold('More hauntings', len(more), '<ul class="srcs">' + ''.join(more) + '</ul>') if more else '') + (fold('Crop circles', len(crops), '<ul class="co-lines">' + ''.join(crops) + '</ul>') if crops else '') + '</section>'
     where = {'@type': 'AdministrativeArea', 'name': c['n'], 'containedInPlace': {'@type': 'Country', 'name': c['nat']}}
     ld = head.ld({'@type': 'CollectionPage', '@id': head.SITE + url, 'url': head.SITE + url, 'name': c['title'], 'description': c['desc'], 'inLanguage': 'en-GB', 'isPartOf': head.HOME, 'about': where, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(P), 'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': p['n'], 'url': head.SITE + f'places/{p["u"]}/'} for n, p in enumerate(P, 1)]}}, head.trail(('Places', 'places.html'), (c['n'], url)))
     im = next(p['im'] for p in G['places'] if p['im']['f'] == c['img']); h = head.head(url, f'Haunted places in {c["n"]}', c['desc'], c['img'], f'{next(p["n"] for p in G["places"] if p["im"]["f"] == c["img"])}, {c["n"]}').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
@@ -68,7 +70,7 @@ def page(c):
 <h1>{e(c["n"])}</h1>
 <div class="co-top"><p class="co-lead">{e(c["open"][0])}</p>
 <div class="co-mapw">{themap(c, S, g, T)}</div><div class="co-open">{"".join(f"<p>{e(x)}</p>" for x in c["open"][1:])}</div></div>
-{trip}{secs}{tale}{nights}{lines}{more}
+{trip}{secs}{tale}{nights}{lines}
 <p class="onward"><a href="places.html">See every place</a></p>
 <p class="cred">The outline of {e(c["n"])}: {e(S["credit"][0].lower() + S["credit"][1:])}.</p>
 </div></section>

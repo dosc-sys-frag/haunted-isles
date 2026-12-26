@@ -4,7 +4,7 @@
 window.Light = function (map, opt) {
   "use strict";
   const cv = document.createElement("canvas"); cv.id = "light"; cv.setAttribute("aria-hidden", "true"); document.getElementById("map").after(cv);
-  const fogs = window.Mist && Mist(matchMedia("(prefers-reduced-motion: reduce)").matches); if (fogs) document.getElementById("map").after(fogs.cv);
+  const fogs = window.Mist && Mist(matchMedia("(prefers-reduced-motion: reduce)").matches); if (fogs) { document.getElementById("map").after(fogs.cv); if (opt.clip) fogs.cv.style.opacity = 0; }
   const c = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = Math.PI * 2, R = Math.random, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   let W = 0, H = 0, D = 1, pts = [], leys = [], t0 = performance.now(), last = 0, raf = 0, moving = false, sel = null, selLey = null, spot = null, trail = [], z = 5, ws = 1, ox = 0, oy = 0;
   let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
@@ -73,6 +73,7 @@ window.Light = function (map, opt) {
       const a = (f.s ? 0.55 : 1) * (0.78 + Math.sin(sec / 7 + f.i * 2.3) * 0.2) * rise * clamp(1 - Math.max(0, z - 6) * 0.2, 0.18, 1), S2 = f.s ? SEA : MIST; turn(S2[f.i % 3], x, y, r, a, sec / 70 * (f.i % 2 ? 1 : -1) + f.i); turn(S2[(f.i + 1) % 3], x + r * 0.18, y - r * 0.08, r * 0.8, a * 0.7, -sec / 55 + f.i * 2); }
 
     /* ley lines: a thread of light that is brighter in some places than others, and the bright places move */
+    if (opt.clip) { c.save(); c.beginPath(); for (const r of opt.clip()) r.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.clip(); }
     if (see.ley || see.road) for (const l of leys) { if (l.road ? !see.road : !see.ley) continue; const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.road ? "road" : l.k === "built" ? "bone" : "stones", B = l.road ? 1.5 : 1.3;   /* how strong: James, 24 December, about 30% up, and the purple more, because the mist swallows it */
       for (let i = 1; i < l.p.length; i++) { if (!l.bend && i > 1) break; const a = l.p[i - 1], b = l.bend ? l.p[i] : l.p[l.p.length - 1], x0 = a[0] * ws + ox, y0 = a[1] * ws + oy, x1 = b[0] * ws + ox, y1 = b[1] * ws + oy; if (Math.max(x0, x1) < -40 || Math.min(x0, x1) > W + 40 || Math.max(y0, y1) < -40 || Math.min(y0, y1) > H + 40) continue;
         const far = see.leyOnly ? 1.3 : 0.62 + 0.38 * clamp((z - 5.2) / 2.2, 0, 1), long = l.id === "apollo" && !on ? 0.55 : 1, lit = on ? 1 : far * long;
@@ -80,6 +81,7 @@ window.Light = function (map, opt) {
         c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.75) * rise * dim * lit; c.lineWidth = on ? 2.4 : 0.8; c.stroke(); } }
     for (const r of runs) { const l = r.l, a = l.p[0], b = l.p[l.p.length - 1], p = (t - r.t) / r.d; if (p > 1 || p < 0) continue; for (let k = 0; k < 9; k++) { const u = clamp(r.back ? 1 - p + k * 0.012 : p - k * 0.012, 0, 1), x = (a[0] + (b[0] - a[0]) * u) * ws + ox, y = (a[1] + (b[1] - a[1]) * u) * ws + oy; put(CORE.stones, x, y, (k ? 4.5 : 8) - k * 0.35, (1 - k / 9) * 0.7 * Math.sin(Math.PI * p)); } }
 
+    if (opt.clip) c.restore();
     /* the lights */
     const cr = 4.9 + near * 9, hr = 19 + near * 36;
     for (const p of pts) { const on = see[p.sort] && (p.sort !== "place" || see[p.k]); p.f += ((on ? 1 : 0) - p.f) * (calm || moving ? 1 : 0.09); if (p.f < 0.01) continue;
