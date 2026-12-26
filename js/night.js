@@ -7,6 +7,8 @@ window.Night = (function () {
   const ICON = {
     knighton: { on: "12-31", at: [50.678, -1.1998] }, arthurstone: { on: "12-31", at: [51.5937, -4.1794] }, hoofmarks: { on: "2-8", at: [50.682, -3.4663] },
     blickling: { on: "5-19", at: [52.8117, 1.2317] }, odonoghue: { on: "5-1", at: [52.0411, -9.5314] }, montrose: { on: "5-27", at: [56.726, -2.462] },
+    ferryboat: { on: "3-17", at: [52.3174, -0.0318] }, westkennet: { on: "6-21", at: [51.4086, -1.851] }, jinglinggeordie: { on: "6-23", at: [55.018, -1.417] }, newark: { on: "9-13", at: [55.5553, -2.9186] },
+    oweynagat: { on: "10-31", at: [53.797, -8.311] }, prestbury: { on: "11-2 12-25", at: [51.9139, -2.0417] }, hever: { on: "12-24", at: [51.1869, 0.1139] }, wemyss: { on: "12-25", at: [56.1443, -3.081] },
   };
   const one = (g, id, x, y, s, px) => Drawn.icon(g, id, x, y, s, px || 1);
   /* the same icon as a picture for a page */
@@ -50,7 +52,7 @@ window.Night = (function () {
         g.strokeStyle = "rgba(" + GLOW + "," + 0.75 * Math.pow(1 - w, 1.6) + ")"; g.lineWidth = 1.5; g.beginPath(); g.arc(p.x, p.y, s * (0.62 + 0.85 * w), 0, Math.PI * 2); g.stroke(); one(g, id, p.x, p.y, s, D); }); };
     map.on("render", () => { if (map.isMoving() || calm) draw(performance.now()); }); if (calm) { draw(0); return; } const f = (n) => { requestAnimationFrame(f); if (document.hidden || n - last < 40) return; last = n; draw(n); }; requestAnimationFrame(f);
   }
-  const want = new URLSearchParams(location.search).get("night"), ids = want === "test" ? Object.keys(ICON) : ICON[want] ? [want] : Object.keys(ICON).filter((k) => ICON[k].on === today.m + "-" + today.d);
+  const want = new URLSearchParams(location.search).get("night"), ids = want === "test" ? Object.keys(ICON) : ICON[want] ? [want] : Object.keys(ICON).filter((k) => ICON[k].on.split(" ").includes(today.m + "-" + today.d));
   if (ids.length && document.getElementById("map")) { const wait = () => (window.__map && window.__map.loaded() ? start(window.__map, ids) : setTimeout(wait, 200)); wait(); }
   return { ICON, one, tile: picture, today, page, away };
 })();

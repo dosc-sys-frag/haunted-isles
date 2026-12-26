@@ -17,14 +17,15 @@
 
   /* the real moon: how far through its month it is at ten that night. 0 new, 0.5 full */
   const phase = (t) => { const x = ((t.getTime() + 22 * 36e5 - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588853) % 1; return x < 0 ? x + 1 : x; };
-  const moonName = (p) => p < 0.03 || p > 0.97 ? "No moon" : p < 0.22 ? "A thin new moon" : p < 0.28 ? "Half a moon" : p < 0.47 ? "Nearly a full moon" : p < 0.53 ? "A full moon" : p < 0.72 ? "Just past full" : p < 0.78 ? "Half a moon" : "The last of the moon";
-  const SEAS = [[-0.34, -0.38, 0.3, 0.24, 0.3], [-0.58, 0.02, 0.2, 0.36, 0.1], [-0.42, 0.34, 0.2, 0.17, 0.4], [-0.12, 0.42, 0.17, 0.12, 0], [0.12, -0.36, 0.21, 0.18, 0.5], [0.34, -0.16, 0.24, 0.19, 0.6], [0.56, 0.1, 0.15, 0.2, -0.4], [0.42, 0.22, 0.12, 0.13, 0], [0.7, -0.3, 0.12, 0.1, 0.3], [-0.1, -0.12, 0.16, 0.1, 0.6]];
+  const moonName = (p) => p < 0.03 || p > 0.97 ? "No moon" : p < 0.22 ? "A thin new moon" : p < 0.28 ? "Half a moon" : p < 0.38 ? "More than half a moon" : p < 0.47 ? "Nearly a full moon" : p < 0.53 ? "A full moon" : p < 0.62 ? "Just past full" : p < 0.72 ? "More than half a moon" : p < 0.78 ? "Half a moon" : "The last of the moon";
+  const MOON = new Image(); MOON.onload = () => dirty(); MOON.src = "img/moon.webp";
   function moon(x, y, r, p) {
     const lit = (1 - Math.cos(p * TAU)) / 2, q = g.createRadialGradient(x, y, r * 0.8, x, y, r * 2.1); q.addColorStop(0, "rgba(214,232,226," + 0.34 * lit + ")"); q.addColorStop(1, "rgba(214,232,226,0)"); g.fillStyle = q; g.beginPath(); g.arc(x, y, r * 2.1, 0, TAU); g.fill();
-    g.fillStyle = "#141d1c"; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-    if (lit > 0.004) { g.save(); g.beginPath(); const right = p < 0.5, c = Math.cos(p * TAU); g.arc(x, y, r, -Math.PI / 2, Math.PI / 2, !right); g.ellipse(x, y, Math.abs(c) * r, r, 0, Math.PI / 2, -Math.PI / 2, right ? c > 0 : c < 0); g.closePath(); g.clip();
-      g.fillStyle = "#d3ddd4"; g.fillRect(x - r, y - r, r * 2, r * 2); g.fillStyle = "rgba(120,142,138,.4)"; g.beginPath(); for (const [a, b, u, v, t] of SEAS) { g.moveTo(x + a * r + u * r * Math.cos(t), y + b * r + u * r * Math.sin(t)); g.ellipse(x + a * r, y + b * r, u * r, v * r, t, 0, TAU); } g.fill(); g.fillStyle = "rgba(255,255,250,.5)"; g.beginPath(); g.arc(x + 0.12 * r, y + 0.68 * r, r * 0.07, 0, TAU); g.arc(x - 0.36 * r, y + 0.06 * r, r * 0.045, 0, TAU); g.fill(); g.restore(); }
-    g.strokeStyle = "rgba(201,236,231,.2)"; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
+    g.fillStyle = "#10191a"; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); if (!MOON.complete || !MOON.naturalWidth) return;
+    const pic = (al) => { const a = g.globalAlpha; g.globalAlpha = a * al; g.drawImage(MOON, x - r, y - r, r * 2, r * 2); g.globalAlpha = a; }; pic(0.07);
+    /* the lit part, laid down a little at a time so that the edge of the dark is soft */
+    if (lit > 0.004) { const right = p < 0.5, c = Math.cos(p * TAU), n = 9; for (let i = 0; i < n; i++) { const k = clamp(c + (i / (n - 1) - 0.5) * 0.2 * (1 - Math.abs(c)) + (i / (n - 1) - 0.5) * 0.04, -1, 1); g.save(); g.beginPath(); g.arc(x, y, r, -Math.PI / 2, Math.PI / 2, !right); g.ellipse(x, y, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, right ? k > 0 : k < 0); g.closePath(); g.clip(); pic(i === n - 1 ? 0.5 : 0.3); g.restore(); } }
+    g.strokeStyle = "rgba(201,236,231,.12)"; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
   }
   let rot = 0, cur = null, came = 0, need = true, to = null, vel = 0, seen = true;
   const dirty = () => { need = true; }, wrap = (a) => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; };
