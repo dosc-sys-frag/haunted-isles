@@ -11,6 +11,8 @@ export default {
       const v = new URL(u); v.pathname += "/index.html";
       if ((await env.ASSETS.fetch(new Request(v, { method: "HEAD" }))).ok) { const to = new URL(req.url); to.pathname += "/"; return Response.redirect(to.href, 301); }
     }
+    /* a wrong address gets the site's own page for it, as it does on GitHub Pages */
+    if (r.status === 404 && !/\.(?!html$)\w+$/.test(u.pathname)) { const n = new URL(u); n.pathname = "/404.html"; n.search = ""; const m = await env.ASSETS.fetch(new Request(n)); if (m.ok) r = new Response(m.body, { status: 404, headers: m.headers }); }
     r = new Response(r.body, r); r.headers.set("X-Robots-Tag", "noindex, nofollow");
     /* an iPhone asks for a sound a piece at a time and won't play one that comes whole */
     const want = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get("range") || "");

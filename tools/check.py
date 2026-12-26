@@ -125,7 +125,7 @@ def connected():
     lost = [p['id'] for p in P if p['k'] != 'stones' and (round(p['lon'], 4), round(p['lat'], 4)) not in pts]
     if len(G['glow']) != want or lost: E.append(f"heat map has {len(G['glow'])} points and should have {want}. Missing: {lost}")
     for p in P:
-        if len(p['near']) != 3 or any(n[0] not in I for n in p['near']): E.append(f"{p['id']}: nearby places are wrong")
+        if len(p['near']) != 6 or any(n[0] not in I for n in p['near']): E.append(f"{p['id']}: nearby places are wrong")
     hs = {slug(h['n']) for h in H}
     for e in J('content/calendar.json'):
         k = e['link']; ok = slug(k[2:]) in hs if k.startswith('h:') else k in I
@@ -152,6 +152,24 @@ def connected():
         f = f"places/{S.get(p['id'])}/index.html"
         if not os.path.exists(f): E.append(f"{p['id']}: no page of its own, so run build.py")
     if len(set(S.values())) != len(S): E.append('two places have the same address in content/slugs.json')
+    e, w = search(P, S); return E + e, W + w
+def search(P, S):
+    """What Google shows for each place (content/search.json), the links to it, and its date."""
+    E, W = [], []; F = J('content/search.json'); seen = {}; into = {p['id']: 0 for p in P}; site = open('sitemap.xml', encoding='utf8').read()
+    for p in P:
+        for n in p['near']: into[n[0]] = into.get(n[0], 0) + 1
+    for i in set(F) - {p['id'] for p in P}: E.append(f'content/search.json: no place called {i}')
+    for p in P:
+        i = p['id']; x = F.get(i) or {}; t, d = x.get('title', ''), x.get('desc', '')
+        if not t or not d: E.append(f'{i}: needs a title and a desc in content/search.json, for Google'); continue
+        if len(t) > 65: E.append(f'{i}: its title for Google is {len(t)} letters, and 65 is the most')
+        if not 105 <= len(d) <= 165: E.append(f'{i}: its description for Google is {len(d)} letters, and it should be 105 to 165')
+        for y in (t, d):
+            if y in seen: E.append(f'{i}: the same title or description for Google as {seen[y]}')
+            seen[y] = i
+        if re.search('ghost|haunt', t, re.I) and p['k'] != 'haunt' and not p['g'][0]: E.append(f'{i}: its title for Google says ghost, and there is no ghost there')
+        if into[i] < 2 and not p.get('on'): W.append(f'{i}: only {into[i]} other place links to it')
+        if f"/places/{S.get(i)}/</loc><lastmod>" not in site: E.append(f'{i}: not in the sitemap with its date')
     return E, W
 COMMON = set('about after again always another anybody anything around because before could every first found going having might nobody never other people people\'s right should something somebody still their there these thing things those three through under until where which while would years'.split())
 def repeats(t):

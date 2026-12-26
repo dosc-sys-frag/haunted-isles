@@ -1,0 +1,1322 @@
+{
+"about.html": [
+"4780debd50",
+"2026-12-26"
+],
+"calendar.html": [
+"335bea1b9b",
+"2026-12-26"
+],
+"index.html": [
+"554ef9d7de",
+"2026-12-26"
+],
+"patterns.html": [
+"7999ea9a34",
+"2026-12-26"
+],
+"pictures.html": [
+"70fee36394",
+"2026-12-24"
+],
+"place:a75": [
+"bb0f566656",
+"2026-12-22"
+],
+"place:abbeyhouse": [
+"7adc8e567c",
+"2026-12-26"
+],
+"place:abergeldie": [
+"4803e1fcb5",
+"2026-12-25"
+],
+"place:abhartach": [
+"fa5085c20f",
+"2026-12-25"
+],
+"place:ackergill": [
+"184582b42f",
+"2026-12-24"
+],
+"place:adamsgrave": [
+"f418e4b451",
+"2026-12-26"
+],
+"place:airth": [
+"545b70d410",
+"2026-12-26"
+],
+"place:alderley": [
+"4627d4e212",
+"2026-12-25"
+],
+"place:alloway": [
+"ef448b5655",
+"2026-12-25"
+],
+"place:altonbarnes": [
+"51c1ab922c",
+"2026-12-22"
+],
+"place:annis": [
+"c847aefd00",
+"2026-12-26"
+],
+"place:arthurstone": [
+"70ff43dddb",
+"2026-12-26"
+],
+"place:avebury": [
+"bc5ea0110c",
+"2026-12-25"
+],
+"place:balgonie": [
+"320b20c5b7",
+"2026-12-26"
+],
+"place:ballechin": [
+"92cbf8d121",
+"2026-12-24"
+],
+"place:ballygally": [
+"4ee3a22bda",
+"2026-12-26"
+],
+"place:barnbougle": [
+"5a6059b460",
+"2026-12-26"
+],
+"place:beaghmore": [
+"372f0ee70a",
+"2026-12-22"
+],
+"place:bearhotel": [
+"c22b452a9e",
+"2026-12-24"
+],
+"place:beaulieu": [
+"5949f58248",
+"2026-12-24"
+],
+"place:bedlay": [
+"c564d6a9eb",
+"2026-12-26"
+],
+"place:belgrave": [
+"7be851e62e",
+"2026-12-24"
+],
+"place:bella": [
+"e3f2fe98e4",
+"2026-12-22"
+],
+"place:berkeley": [
+"a1abe1dae1",
+"2026-12-25"
+],
+"place:berry": [
+"d89611dd86",
+"2026-12-26"
+],
+"place:berwyn": [
+"6a583c3fd0",
+"2026-12-22"
+],
+"place:bettiscombe": [
+"708eada16c",
+"2026-12-26"
+],
+"place:biddy": [
+"85694e0c9b",
+"2026-12-22"
+],
+"place:bilsington": [
+"c1788342d1",
+"2026-12-26"
+],
+"place:blaskets": [
+"593373c810",
+"2026-12-25"
+],
+"place:blickling": [
+"edeaa929e6",
+"2026-12-25"
+],
+"place:bluebell": [
+"8dac8c5243",
+"2026-12-25"
+],
+"place:blythburgh": [
+"2dba83b502",
+"2026-12-22"
+],
+"place:bodmin": [
+"5b757e9d09",
+"2026-12-26"
+],
+"place:bodminbeast": [
+"66b018b8f6",
+"2026-12-25"
+],
+"place:boleskine": [
+"6753c24c98",
+"2026-12-24"
+],
+"place:bonnybridge": [
+"16007e9478",
+"2026-12-22"
+],
+"place:borley": [
+"aa8f4ba2b3",
+"2026-12-22"
+],
+"place:borth": [
+"b0bc8388e3",
+"2026-12-26"
+],
+"place:borthwick": [
+"577594136d",
+"2026-12-24"
+],
+"place:bottlebush": [
+"ccd27bb70f",
+"2026-12-25"
+],
+"place:bradley": [
+"4bda93b6f0",
+"2026-12-26"
+],
+"place:bramshill": [
+"c3f2074d11",
+"2026-12-26"
+],
+"place:bredenstone": [
+"53db95b9fc",
+"2026-12-26"
+],
+"place:brentor": [
+"094e36671a",
+"2026-12-22"
+],
+"place:brigidwell": [
+"9dc28f2343",
+"2026-12-22"
+],
+"place:broadhaven": [
+"f79ac8b569",
+"2026-12-22"
+],
+"place:brochofmousa": [
+"68d2ec0f84",
+"2026-12-24"
+],
+"place:brocketarms": [
+"cb05148e14",
+"2026-12-24"
+],
+"place:brodgar": [
+"065e9b6e05",
+"2026-12-22"
+],
+"place:brucecastle": [
+"b036ab4300",
+"2026-12-24"
+],
+"place:bryncelli": [
+"0f9a83c35c",
+"2026-12-22"
+],
+"place:bucklandshag": [
+"82edd1d503",
+"2026-12-26"
+],
+"place:burford": [
+"d9b160cf59",
+"2026-12-24"
+],
+"place:burfordpriory": [
+"7d83d60ff9",
+"2026-12-24"
+],
+"place:burtonagnes": [
+"1f064967a2",
+"2026-12-26"
+],
+"place:burtonlincoln": [
+"d9f9887af3",
+"2026-12-26"
+],
+"place:byards": [
+"e2475d168f",
+"2026-12-22"
+],
+"place:cadair": [
+"dc4610e9e4",
+"2026-12-22"
+],
+"place:cadburycastle": [
+"359c9bd99c",
+"2026-12-26"
+],
+"place:callanish": [
+"f42808c667",
+"2026-12-22"
+],
+"place:canewdon": [
+"540f3d6e25",
+"2026-12-22"
+],
+"place:carhampton": [
+"09affef358",
+"2026-12-26"
+],
+"place:carleton": [
+"403775f353",
+"2026-12-25"
+],
+"place:castlegrant": [
+"e819603f5d",
+"2026-12-26"
+],
+"place:castlerigg": [
+"4317e312d2",
+"2026-12-22"
+],
+"place:causeway": [
+"4762df8993",
+"2026-12-25"
+],
+"place:cerne": [
+"f9d105e16e",
+"2026-12-26"
+],
+"place:chambercombe": [
+"a368e34027",
+"2026-12-25"
+],
+"place:chanctonbury": [
+"991ed81bbd",
+"2026-12-26"
+],
+"place:chanonry": [
+"b40b11be69",
+"2026-12-25"
+],
+"place:charlesfort": [
+"415feb6db8",
+"2026-12-22"
+],
+"place:charleville": [
+"51156d17b9",
+"2026-12-24"
+],
+"place:chillingham": [
+"b6a14a2e15",
+"2026-12-25"
+],
+"place:chislehurst": [
+"2aa5131b32",
+"2026-12-25"
+],
+"place:chunquoit": [
+"2799f1a8b6",
+"2026-12-24"
+],
+"place:cleary": [
+"0bd414ac7c",
+"2026-12-25"
+],
+"place:clophill": [
+"d43edeb1be",
+"2026-12-26"
+],
+"place:cobdens": [
+"e9c055ad7b",
+"2026-12-24"
+],
+"place:cocklane": [
+"97894f6e85",
+"2026-12-26"
+],
+"place:coeffin": [
+"5f3924dc5d",
+"2026-12-25"
+],
+"place:coininghouse": [
+"b8f4d44a20",
+"2026-12-25"
+],
+"place:coldrum": [
+"bfc1325942",
+"2026-12-25"
+],
+"place:combwell": [
+"deaa526c2d",
+"2026-12-26"
+],
+"place:comlongon": [
+"e421f30c57",
+"2026-12-26"
+],
+"place:cooneen": [
+"400c256a2d",
+"2026-12-25"
+],
+"place:corryvreckan": [
+"3910214c53",
+"2026-12-22"
+],
+"place:cortachy": [
+"b9d14a811c",
+"2026-12-26"
+],
+"place:cottingley": [
+"da0e45074b",
+"2026-12-22"
+],
+"place:craigdarroch": [
+"dfd48a9b07",
+"2026-12-24"
+],
+"place:craighouse": [
+"ff79fa8d06",
+"2026-12-24"
+],
+"place:creechhill": [
+"dc201ec3ba",
+"2026-12-26"
+],
+"place:culzean": [
+"ee04f59dbd",
+"2026-12-24"
+],
+"place:dalby": [
+"6734f0903a",
+"2026-12-25"
+],
+"place:darkentry": [
+"e0cd468a2b",
+"2026-12-26"
+],
+"place:deadmanswalk": [
+"cc9b70ceff",
+"2026-12-24"
+],
+"place:dechmont": [
+"a2298ea811",
+"2026-12-22"
+],
+"place:devilsbridge": [
+"a4e2c1c819",
+"2026-12-26"
+],
+"place:dinasemrys": [
+"36479f3256",
+"2026-12-25"
+],
+"place:ditchlingwitch": [
+"2c2f406c35",
+"2026-12-26"
+],
+"place:dolphin": [
+"0ee95bac31",
+"2026-12-24"
+],
+"place:doonhill": [
+"d30514e632",
+"2026-12-22"
+],
+"place:doonwell": [
+"7ad8998b98",
+"2026-12-22"
+],
+"place:dover": [
+"02b0bef158",
+"2026-12-26"
+],
+"place:dowth": [
+"531d5ad348",
+"2026-12-24"
+],
+"place:dozmary": [
+"3651194e9a",
+"2026-12-25"
+],
+"place:drury": [
+"8f1db4b320",
+"2026-12-25"
+],
+"place:duckettsgrove": [
+"e0b3dd0c2a",
+"2026-12-25"
+],
+"place:dunluce": [
+"1f93aafac2",
+"2026-12-22"
+],
+"place:dunstaffnage": [
+"8e9862c9e9",
+"2026-12-26"
+],
+"place:duntrune": [
+"1bf2fff321",
+"2026-12-25"
+],
+"place:dunvegan": [
+"fd6e0e031b",
+"2026-12-26"
+],
+"place:dunwich": [
+"bcd426a84f",
+"2026-12-22"
+],
+"place:durdhamdown": [
+"e1e40d8fdd",
+"2026-12-26"
+],
+"place:dwarfiestane": [
+"e7a007ef52",
+"2026-12-24"
+],
+"place:dyke": [
+"b8396971fd",
+"2026-12-25"
+],
+"place:eastbridge": [
+"7b156f51fb",
+"2026-12-26"
+],
+"place:eastkirkby": [
+"74bbc98afd",
+"2026-12-24"
+],
+"place:eastwell": [
+"c8b273050d",
+"2026-12-26"
+],
+"place:edgehill": [
+"bcf2727205",
+"2026-12-25"
+],
+"place:edinburghcastle": [
+"7f5f64e3d7",
+"2026-12-24"
+],
+"place:eildon": [
+"47409d7e24",
+"2026-12-25"
+],
+"place:elsham": [
+"36dd799494",
+"2026-12-25"
+],
+"place:enfield": [
+"50de1584b7",
+"2026-12-26"
+],
+"place:epworth": [
+"15ef082c88",
+"2026-12-25"
+],
+"place:ethie": [
+"9bbc4615c7",
+"2026-12-25"
+],
+"place:exmoorbeast": [
+"3a6a18eaf2",
+"2026-12-26"
+],
+"place:eynhallow": [
+"f435cddd16",
+"2026-12-22"
+],
+"place:farthingloe": [
+"c05ca78f9e",
+"2026-12-24"
+],
+"place:ferryboat": [
+"d67140f3d2",
+"2026-12-24"
+],
+"place:flannan": [
+"4e41cd13de",
+"2026-12-23"
+],
+"place:formby": [
+"83b1a6b2f6",
+"2026-12-22"
+],
+"place:furness": [
+"61e02526e5",
+"2026-12-24"
+],
+"place:fyvie": [
+"6da236f767",
+"2026-12-25"
+],
+"place:galdenoch": [
+"9f211f3c7f",
+"2026-12-26"
+],
+"place:georgecrawley": [
+"9249de3881",
+"2026-12-24"
+],
+"place:gibbetoak": [
+"0c878017a5",
+"2026-12-26"
+],
+"place:glamis": [
+"60befc4b08",
+"2026-12-25"
+],
+"place:glastonbury": [
+"563bca50dc",
+"2026-12-22"
+],
+"place:goldenfleece": [
+"0892c33577",
+"2026-12-26"
+],
+"place:goodrich": [
+"96cfb8e376",
+"2026-12-24"
+],
+"place:goodwin": [
+"78f01af8df",
+"2026-12-26"
+],
+"place:grannykempockstone": [
+"7fffd90517",
+"2026-12-24"
+],
+"place:grenadier": [
+"a33537ef01",
+"2026-12-25"
+],
+"place:greyfriars": [
+"9dc98ee482",
+"2026-12-22"
+],
+"place:griananofaileach": [
+"f7f894104f",
+"2026-12-24"
+],
+"place:guildhall": [
+"8e569efe3c",
+"2026-12-24"
+],
+"place:gullion": [
+"91e9cbcad7",
+"2026-12-22"
+],
+"place:gunby": [
+"4565384b8a",
+"2026-12-25"
+],
+"place:hagbeara": [
+"cc542cb036",
+"2026-12-26"
+],
+"place:haltadans": [
+"6b37a44659",
+"2026-12-26"
+],
+"place:hampton": [
+"960290f387",
+"2026-12-25"
+],
+"place:hellfire": [
+"9853483805",
+"2026-12-26"
+],
+"place:hellfirecaves": [
+"8b4a993ceb",
+"2026-12-24"
+],
+"place:hermitage": [
+"6de9c9ee04",
+"2026-12-25"
+],
+"place:herne": [
+"c04968f69e",
+"2026-12-25"
+],
+"place:herstmonceux": [
+"6983dfcae6",
+"2026-12-26"
+],
+"place:hever": [
+"e858efd0fc",
+"2026-12-22"
+],
+"place:hexham": [
+"2b1874b233",
+"2026-12-22"
+],
+"place:highgate": [
+"b7074586dd",
+"2026-12-25"
+],
+"place:hillhouse": [
+"d908f90d5a",
+"2026-12-25"
+],
+"place:hinton": [
+"47c9c0d8a7",
+"2026-12-24"
+],
+"place:holyrood": [
+"9ae89d603c",
+"2026-12-24"
+],
+"place:hoofmarks": [
+"7310c03919",
+"2026-12-26"
+],
+"place:huntingtower": [
+"aedb35dcf4",
+"2026-12-26"
+],
+"place:hurlers": [
+"70b1953d27",
+"2026-12-24"
+],
+"place:hylton": [
+"9bc3b0eb73",
+"2026-12-26"
+],
+"place:inveraray": [
+"3acf5a5aa7",
+"2026-12-26"
+],
+"place:jaysgrave": [
+"f757665051",
+"2026-12-24"
+],
+"place:jinglinggeordie": [
+"de9ed624ba",
+"2026-12-24"
+],
+"place:julliberriesgrave": [
+"6fbf23a5fb",
+"2026-12-24"
+],
+"place:kilmainham": [
+"493a4aa75c",
+"2026-12-24"
+],
+"place:kinneil": [
+"53b8d002d2",
+"2026-12-26"
+],
+"place:kitscoty": [
+"1473cc2fc1",
+"2026-12-25"
+],
+"place:knighton": [
+"c619e65cd5",
+"2026-12-25"
+],
+"place:knock": [
+"c85641156c",
+"2026-12-25"
+],
+"place:knockma": [
+"383b6aeba4",
+"2026-12-22"
+],
+"place:knocknarea": [
+"0898bc318f",
+"2026-12-26"
+],
+"place:knowlton": [
+"bc7fb564ad",
+"2026-12-26"
+],
+"place:kyteler": [
+"0a7c9f6158",
+"2026-12-25"
+],
+"place:labbacalleewedgetomb": [
+"80ea1c5ef9",
+"2026-12-24"
+],
+"place:lambton": [
+"6af5d74d3e",
+"2026-12-26"
+],
+"place:latoon": [
+"329c1218a4",
+"2026-12-22"
+],
+"place:leap": [
+"1d3d6a3a24",
+"2026-12-22"
+],
+"place:leeds": [
+"98ff12e024",
+"2026-12-25"
+],
+"place:leithhall": [
+"0334249840",
+"2026-12-25"
+],
+"place:linlithgow": [
+"55f6f5a5af",
+"2026-12-25"
+],
+"place:lir": [
+"9052a6c931",
+"2026-12-22"
+],
+"place:littleport": [
+"da26b0037b",
+"2026-12-25"
+],
+"place:llancaiach": [
+"a9acbdfb9b",
+"2026-12-26"
+],
+"place:llynfan": [
+"74657bc954",
+"2026-12-25"
+],
+"place:lochness": [
+"f0927d95ed",
+"2026-12-25"
+],
+"place:loftus": [
+"0212291e76",
+"2026-12-25"
+],
+"place:longmeg": [
+"0f98063d1b",
+"2026-12-25"
+],
+"place:loughcrew": [
+"60ab6e6fbb",
+"2026-12-22"
+],
+"place:loughgur": [
+"1247583f44",
+"2026-12-26"
+],
+"place:lud": [
+"04babce740",
+"2026-12-25"
+],
+"place:lumley": [
+"8338daba15",
+"2026-12-26"
+],
+"place:macdui": [
+"077902a7dc",
+"2026-12-22"
+],
+"place:maggiewall": [
+"87627e8620",
+"2026-12-26"
+],
+"place:magswell": [
+"22fd519584",
+"2026-12-26"
+],
+"place:marykings": [
+"67af8e9fe2",
+"2026-12-25"
+],
+"place:mawnan": [
+"e321da21e0",
+"2026-12-22"
+],
+"place:meggernie": [
+"e6325bb620",
+"2026-12-24"
+],
+"place:menantol": [
+"b5d7a7f6b8",
+"2026-12-26"
+],
+"place:mermaidinn": [
+"735e5711d3",
+"2026-12-24"
+],
+"place:mey": [
+"dfa8769156",
+"2026-12-24"
+],
+"place:minsden": [
+"d7ee1da59b",
+"2026-12-26"
+],
+"place:minster": [
+"d9e42f11b8",
+"2026-12-25"
+],
+"place:mitchells": [
+"a4aa234236",
+"2026-12-22"
+],
+"place:montrose": [
+"ae07462e7e",
+"2026-12-22"
+],
+"place:morar": [
+"f9faf47559",
+"2026-12-26"
+],
+"place:mordiford": [
+"def580d5ab",
+"2026-12-26"
+],
+"place:muncaster": [
+"164e249672",
+"2026-12-26"
+],
+"place:munlochy": [
+"ad8363f61e",
+"2026-12-25"
+],
+"place:navanfort": [
+"a2a1120a2e",
+"2026-12-24"
+],
+"place:neidpath": [
+"4dfed2349f",
+"2026-12-24"
+],
+"place:netley": [
+"65a5a87b1c",
+"2026-12-25"
+],
+"place:newark": [
+"7e57a271c2",
+"2026-12-24"
+],
+"place:newgrange": [
+"9b78e3e338",
+"2026-12-26"
+],
+"place:newinn": [
+"25573e0424",
+"2026-12-24"
+],
+"place:newstead": [
+"8014f98323",
+"2026-12-25"
+],
+"place:newtonhouse": [
+"0e56e1356f",
+"2026-12-24"
+],
+"place:nineladies": [
+"ddfb2e2e4d",
+"2026-12-25"
+],
+"place:northberwick": [
+"38eb0de646",
+"2026-12-22"
+],
+"place:odonoghue": [
+"74386fff63",
+"2026-12-22"
+],
+"place:oldbank": [
+"44f2d8116f",
+"2026-12-26"
+],
+"place:ordsall": [
+"560bb70ce1",
+"2026-12-24"
+],
+"place:overtoun": [
+"3da594b8ca",
+"2026-12-22"
+],
+"place:oweynagat": [
+"e0c10ef372",
+"2026-12-22"
+],
+"place:oxney": [
+"8070208ce8",
+"2026-12-25"
+],
+"place:pendle": [
+"f5aab6898b",
+"2026-12-22"
+],
+"place:pentreifan": [
+"823ab92e48",
+"2026-12-22"
+],
+"place:pittplace": [
+"9c51c3a238",
+"2026-12-26"
+],
+"place:plasteg": [
+"9348e73def",
+"2026-12-26"
+],
+"place:playhouse": [
+"ae7b9297e0",
+"2026-12-24"
+],
+"place:pluckley": [
+"0bfeed5dea",
+"2026-12-22"
+],
+"place:pointofayr": [
+"e17eb2a1ad",
+"2026-12-25"
+],
+"place:prestbury": [
+"e9d9c72d9e",
+"2026-12-24"
+],
+"place:prestonmanor": [
+"da52458398",
+"2026-12-24"
+],
+"place:queens": [
+"df0dc8e183",
+"2026-12-22"
+],
+"place:queensberry": [
+"b0141157df",
+"2026-12-24"
+],
+"place:ram": [
+"a320510f80",
+"2026-12-26"
+],
+"place:raynham": [
+"197d441f5d",
+"2026-12-22"
+],
+"place:reay": [
+"3dbfb93885",
+"2026-12-22"
+],
+"place:reculver": [
+"7ec0d22898",
+"2026-12-22"
+],
+"place:redlion": [
+"8e1b8c3c45",
+"2026-12-26"
+],
+"place:rendlesham": [
+"706d424259",
+"2026-12-26"
+],
+"place:rhossili": [
+"47bb6d2d6b",
+"2026-12-26"
+],
+"place:richborough": [
+"9ebf28e525",
+"2026-12-26"
+],
+"place:richmond": [
+"122d239fc3",
+"2026-12-26"
+],
+"place:rochester": [
+"5383fbf79c",
+"2026-12-25"
+],
+"place:rollright": [
+"a471204436",
+"2026-12-25"
+],
+"place:royalcastle": [
+"09c46a2c32",
+"2026-12-24"
+],
+"place:rufford": [
+"f6f31d8d38",
+"2026-12-26"
+],
+"place:sandwood": [
+"264f578c1e",
+"2026-12-22"
+],
+"place:sawney": [
+"a763d92547",
+"2026-12-22"
+],
+"place:scarborough": [
+"b26e8bd30f",
+"2026-12-24"
+],
+"place:schiehallion": [
+"e2ee2135cc",
+"2026-12-26"
+],
+"place:schooner": [
+"e31fea7646",
+"2026-12-24"
+],
+"place:semerwater": [
+"e059b9da10",
+"2026-12-25"
+],
+"place:shelbourne": [
+"716c861407",
+"2026-12-24"
+],
+"place:shipwrights": [
+"3b67741ef8",
+"2026-12-25"
+],
+"place:shrieking": [
+"229af432a1",
+"2026-12-22"
+],
+"place:silburyhill": [
+"0285aa719d",
+"2026-12-26"
+],
+"place:simonside": [
+"9a572f30d4",
+"2026-12-26"
+],
+"place:skarabrae": [
+"3ddb0bafa7",
+"2026-12-24"
+],
+"place:skirrid": [
+"bf93fa5ae4",
+"2026-12-22"
+],
+"place:slyne": [
+"22f5faf542",
+"2026-12-25"
+],
+"place:solway": [
+"2d67b54778",
+"2026-12-25"
+],
+"place:soutra": [
+"7006b19181",
+"2026-12-25"
+],
+"place:springhill": [
+"191b3cc92a",
+"2026-12-26"
+],
+"place:standingstonesofsten": [
+"0455ee4015",
+"2026-12-24"
+],
+"place:stanton": [
+"209b82c852",
+"2026-12-22"
+],
+"place:steddyhole": [
+"eb4d4d6ece",
+"2026-12-25"
+],
+"place:stiperstones": [
+"b898c17a38",
+"2026-12-26"
+],
+"place:stirling": [
+"24ac03fe36",
+"2026-12-24"
+],
+"place:stkevins": [
+"728b209368",
+"2026-12-25"
+],
+"place:stmichael": [
+"5181d67009",
+"2026-12-22"
+],
+"place:stocksbridge": [
+"cc07dcc39e",
+"2026-12-25"
+],
+"place:stonehenge": [
+"6b178f0186",
+"2026-12-22"
+],
+"place:suleskerry": [
+"4bb672bb3b",
+"2026-12-22"
+],
+"place:suttonhoo": [
+"ca4f9cd3e6",
+"2026-12-24"
+],
+"place:talbot": [
+"3d2c95217a",
+"2026-12-24"
+],
+"place:tantallon": [
+"55a17320e0",
+"2026-12-25"
+],
+"place:tara": [
+"6331d04de5",
+"2026-12-25"
+],
+"place:tarr": [
+"4375ba7e7e",
+"2026-12-22"
+],
+"place:templarchurch": [
+"8135e27cff",
+"2026-12-25"
+],
+"place:tinkinswood": [
+"465ec9f771",
+"2026-12-24"
+],
+"place:todmorden": [
+"d0cd4b92c7",
+"2026-12-25"
+],
+"place:tomboftheeagles": [
+"6a9e9e79a5",
+"2026-12-24"
+],
+"place:tower": [
+"873e91cd5b",
+"2026-12-25"
+],
+"place:treasurer": [
+"c678e36d03",
+"2026-12-25"
+],
+"place:trencromhill": [
+"e3fe77f564",
+"2026-12-24"
+],
+"place:tulloch": [
+"18261ada31",
+"2026-12-24"
+],
+"place:vaults": [
+"1d6bb3bf7f",
+"2026-12-25"
+],
+"place:wandlebury": [
+"17e056033d",
+"2026-12-25"
+],
+"place:warboys": [
+"38b57c735e",
+"2026-12-26"
+],
+"place:warminster": [
+"8da66e4d2c",
+"2026-12-25"
+],
+"place:wayland": [
+"28eca7e118",
+"2026-12-22"
+],
+"place:wemyss": [
+"4c5047640d",
+"2026-12-25"
+],
+"place:westkennet": [
+"c9d1f01c74",
+"2026-12-22"
+],
+"place:whitby": [
+"1eeaf13132",
+"2026-12-25"
+],
+"place:wicklowgaol": [
+"57330894b8",
+"2026-12-24"
+],
+"place:willington": [
+"93b72bd86e",
+"2026-12-23"
+],
+"place:winefride": [
+"c74459e789",
+"2026-12-25"
+],
+"place:wistman": [
+"77cfac148e",
+"2026-12-22"
+],
+"place:woolpit": [
+"7836953ca3",
+"2026-12-22"
+],
+"place:wymering": [
+"79835e3418",
+"2026-12-25"
+],
+"place:zennor": [
+"2fe051f02a",
+"2026-12-22"
+],
+"places.html": [
+"9bf722e329",
+"2026-12-26"
+],
+"plan.html": [
+"d523bdf1ed",
+"2026-12-26"
+],
+"privacy.html": [
+"9e7659e9fd",
+"2026-12-24"
+],
+"scariest.html": [
+"be186d8044",
+"2026-12-26"
+],
+"sightings.html": [
+"ad0d2d6c23",
+"2026-12-26"
+],
+"stories.html": [
+"d651d7428d",
+"2026-12-26"
+],
+"story-blaskets.html": [
+"b786301e5a",
+"2026-12-26"
+],
+"story-bungay.html": [
+"19b33a3b5f",
+"2026-12-26"
+],
+"story-edgehill.html": [
+"f5aa242bb2",
+"2026-12-26"
+],
+"story-flannan.html": [
+"581d1d7e7d",
+"2026-12-26"
+],
+"story-hexham.html": [
+"4ae2656435",
+"2026-12-26"
+],
+"story-oxney.html": [
+"0e2b2a4c77",
+"2026-12-26"
+],
+"story-rendlesham.html": [
+"680e028514",
+"2026-12-26"
+],
+"story-willington.html": [
+"0916cdd401",
+"2026-12-26"
+],
+"trails.html": [
+"ffe93cf102",
+"2026-12-25"
+]
+}

@@ -16,21 +16,16 @@ def reels():
     return {i: ''.join(_a(p, pic(p['im']) + f'<span class="sh"></span><span class="tx"><b>{e(p["n"])}</b><small>{e(p["pl"])}</small><small>{e(p["tag"])}</small></span>') for p in (BY[x] for x in json.loads(l) if x in BY)) for i, l in rows}
 def cards(): return ''.join(_a(p, f'<span class="ph"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg"' + (f' style="object-position:{p["im"]["p"]}"' if p['im'].get('p') else '') + f' alt=""></span><span><b>{e(p["n"])}</b><span class="pl">{e(p["pl"])}</span><span class="tg">{e(p["tag"])}</span></span>') for p in sorted(P, key=lambda p: bare(p['n'])))
 def shorter(): return ''.join(f'<li><b><a href="index.html#s-{e(h[6])}">{e(h[2])}</a></b>' + (f'<span class="pl2">{e(h[5][0].upper() + h[5][1:])}</span> ' if h[5] else '') + e(h[3]) + '</li>' for h in sorted((h for h in G['haunts'] if h[3]), key=lambda h: bare(h[2])))
-# ---- the title and description a search result shows
-LOW = set("the a an he he's they she there there's something somebody someone nobody two three four five seven nine ten twelve fourteen seventeen one it it's on what you every when where who if all some no her visitors drivers monks people music bells footsteps sleep water stones knights rooms".split())
-def county(p):
-    c = re.sub('^in old ', '', p['pl'].split(',')[-1].strip()); return '' if c.lower() in p['n'].lower() else c
-def title(p):
-    t = p['tag'].rstrip('.'); w = t.split()[0]
-    if w.lower() in LOW: t = t[0].lower() + t[1:]
-    c = county(p); return p['n'] + (', ' + c if c else '') + ': ' + t
-def desc(p):
-    """The opening of the story, as far as the last whole sentence that fits."""
-    s = (p['story'] or p['rec']).replace('\n\n', ' '); out = ''
-    for x in re.split(r'(?<=[.!?])\s+(?=[A-Z"\u201c\u2018\'])', s):
-        if len(out) + len(x) + 1 > 165: break
-        out = (out + ' ' + x).strip()
-    return out if len(out) >= 60 else s[:150].rsplit(' ', 1)[0].rstrip(',;:') + '\u2026'
+# ---- the title and description a search result shows: content/search.json, written by hand for each place. check.py stops if one is missing
+SEARCH = json.load(open('content/search.json', encoding='utf8'))
+def title(p): return SEARCH.get(p['id'], {}).get('title') or f'{p["n"]}, {p["pl"]}'
+def desc(p): return SEARCH.get(p['id'], {}).get('desc') or p['tag']
+def seasonal():
+    """The row for the time of year at the top of Places, written into the page so that nothing moves when it comes. It shows only between its own dates (js/featured.js)."""
+    r = json.loads(subprocess.run(['node', '-e', "global.window={};global.document={getElementById:()=>null,body:{dataset:{}}};const s=require('fs').readFileSync('js/featured.js','utf8');eval(s.slice(0,s.indexOf('(function ()')));console.log(JSON.stringify(window.HI_FEATURED||null))"], check=True, capture_output=True, text=True).stdout)
+    if not r or not r.get('row'): return ''
+    li = ''.join(f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}">' + pic({'f': x[3]} if len(x) > 3 else p['im']) + f'<span class="sh"></span><span class="tx"><i class="when">{e(x[1])}</i><b>{e(p["n"])}</b><small>{e(p["pl"])}</small><small>{e(x[2])}</small></span></a></li>' for x in r['row']['list'] for p in [BY.get(x[0])] if p)
+    return f'''<div class="sect listhead seasonal" hidden><h3>{e(r["row"]["title"])}</h3><ol class="reel">{li}</ol></div><script>(function(){{var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);if(t>="{r["from"]}"&&t<="{r["until"]}")document.querySelector(".seasonal").hidden=false}})()</script>'''
 def data(p):
     url = head.SITE + f'places/{p["u"]}/'; im = p['im']; c = im.get('c') or {}; who = c.get('a') if c.get('a') not in (None, '', 'Unknown', 'See file page') else None
     pic = {'@type': 'ImageObject', 'contentUrl': head.SITE + f'img/{im["f"]}.jpg', 'width': im['w'], 'height': im['h']}
@@ -52,7 +47,7 @@ def page(p):
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title(p))} | {head.NAME}</title>
+<title>{e(title(p))}</title>
 <meta name="description" content="{e(desc(p))}">
 <meta name="theme-color" content="#0d100f">
 {h}{data(p)}

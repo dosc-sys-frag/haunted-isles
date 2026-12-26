@@ -58,7 +58,7 @@ def build():
         if p.get('im'): at(p['im'])
     for im in ph.values(): at(im)
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
-    for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:3]]
+    for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:6]]
     towns = J('data/towns.json')
     def beside(a):   # the nearest town or village, for the line under the name
         t = min(towns, key=lambda t: km(a, dict(lon=t[1], lat=t[2]))); return (t[0] if km(a, dict(lon=t[1], lat=t[2])) < 1.3 else 'near ' + t[0]) + (', ' + a['cty'] if a.get('cty') and a['cty'] != t[0] else '')

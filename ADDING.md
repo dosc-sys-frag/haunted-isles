@@ -359,5 +359,11 @@ The ghost face and the picture of the place on a place page are information, not
 
 - `build.py` writes a page for every place at `places/<address>/` (`tools/places.py`), with the same words as the panel on the map. Never edit those pages by hand.
 - `content/slugs.json` holds each place's address. A new place gets one by itself. Never change one that is live, even if the name changes, because other sites link to it.
+- `content/search.json` holds the title and description that Google shows for each place. Write them last, when the words are finished, and never think about them while writing. `check.py` stops if a place has none.
+  - **Title:** name, county, colon, then a short reason, in about 60 letters: "Combwell, Kent: the statue the servants didn't like". "Ghost" only where there is one. The site's name isn't added.
+  - **Description:** one or two sentences, 105 to 165 letters. Say where it is and what happened, and stop before the ending. Everything in it has to be true to the entry.
+  - A place with a Fireside tale: the tale has the story's name, and the place's title says where it is, so that the two don't compete.
+- `content/dates.json` holds the day each page's words last changed, for the sitemap. `build.py` keeps it. Never set a date by hand.
+- `404.html` is the page for a wrong address, made in `tools/pages.py`.
 - `content/titles.json` holds the titles (and a few descriptions) that search results show for the other pages. They are not the headings on the page. A new told story needs a line there, or it uses its own title.
 - A link to a place in a list goes to its page and carries `data-p`, and `js/nav.js` opens it on the map when it is tapped.
