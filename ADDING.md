@@ -186,7 +186,7 @@ Credit whoever made or told it, with a link, for every story, picture, sound and
 
 ## Everything is written from its source
 
-This is the first rule and it covers the whole site: hauntings, strange places, ancient sites, crop circles, ley lines, told stories, picture captions, the calendar, trails and the short lines on the map.
+**Every new or rewritten piece goes to the two readers in `tools/readers/`**, the second of them after the last change. This is the first rule and it covers the whole site: hauntings, strange places, ancient sites, crop circles, ley lines, told stories, picture captions, the calendar, trails and the short lines on the map.
 
 - Open the source and write from it. Never reword what is already on the site, and never write from memory or from another entry's summary.
 - Get as near to the first telling as can be reached. If the only thing that can be reached is a retelling, say so in `looked`.

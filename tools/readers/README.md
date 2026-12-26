@@ -1,0 +1,18 @@
+# The two readers
+
+Every new or rewritten piece is read by two people who have never seen it, each with their own page of questions. A reader gets the finished words (name, place, top line, text) and the questions, and nothing else: no sources, no conversation.
+
+1. `1-story.md`, when the draft holds together. Is it strange, and does it finish what it starts?
+2. `2-sentences.md`, after the last change of all. One sentence at a time, then the paragraph openings in a row. If anything it marks BAD is mended, those lines are read once more. SMALL ones are a matter of judgement.
+
+A page of questions is changed only when a fault gets past it. Then try both on `test.md`, which is seven old versions with these faults left in:
+
+- Eastwell: never says who won the battle; nothing in it is strange.
+- Burton: "it agreed".
+- Chertsey: nothing in it is strange; "There was one hope for him."
+- Carhampton: "The tree that matters is the oldest one."
+- Mag's Well: the top line; "The well took her name, unless the name was there already."
+- Gibbet Oak: the top line; "It's called wassailing, and it outlived the commissioners."
+- Combwell: three paragraphs running that start with "The".
+
+On 26 December 2026 the two of them found all of these. If a change to the questions makes them miss one, put the questions back.
