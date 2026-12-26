@@ -1,4 +1,4 @@
-/* The Haunted Isles: the page at a wrong address (404.html). It's dark, there's something behind the panels, and your finger is the candle. He is Gef, from Doarlish Cashen (places/ id dalby), and "if you saw me you'd faint" is what he told the Irvings. There is no way on until he has come out. If nobody touches him he comes out by himself. */
+/* The Haunted Isles: the page at a wrong address (404.html). It's dark, there's something behind the panels, and your finger is the candle. He is Gef, from Doarlish Cashen (places/ id dalby), and "if you saw me you'd faint" is what he told the Irvings. There is no way on until he has come out. Holding the candle over him is enough, with no tap: he speaks, the boards rattle at once, and he runs to the next hole. If nobody finds him he rattles and calls, and in the end he comes out by himself. */
 (function(){
 "use strict";
 const $=i=>document.getElementById(i),stage=$('gef');if(!stage)return;
@@ -59,20 +59,23 @@ let grit=null;function claws(a,b,time){if(!up())return;if(!grit){grit=AC.createB
 function say(t,x,y){const e=$('gsay');if(!t){e.classList.remove('on');return}e.textContent=t;const w=e.offsetWidth,h=e.offsetHeight;e.style.left=cl(x-w/2,14,W-w-14)+'px';e.style.top=cl(y-h,$('ghead').offsetHeight+10,H-h-30)+'px';e.classList.add('on')}
 function Gef(){
  HO=holes();const img=wall(),dust=[],TOLD=["Leave off.","I'm not decent.","I am a freak, you know.","If you saw me, you'd faint.","All right, then. You asked."],LEFT=["Over here.","You're not very good at this, are you?","I'm not waiting all night."],order=[2,4,0,5,1,3];
- let at=4,from=4,run=0,show=0,n=0,idle=0,called=0,blink=0,nb=2,look=0,lyy=0,fin=0,cx=W*.5,cy=H*.5,lk=0,busy=0,said=0,then=null,wait=0,mx=null,my=null;
- const next=()=>order[(order.indexOf(at)+1)%6],tell=t=>{const h=HO[at];say(t,h.x,h.y-h.h-26*U<$('ghead').offsetHeight+36?h.y+h.h+78*U:h.y-h.h-22*U)},scurry=()=>{said=0;from=at;at=next();run=.001;show=0;say('');claws(HO[from].x,HO[at].x,.75)};
- const later=(s,f)=>{wait=s;then=f},leave=()=>{say('');root.classList.add('snuffed');fin=.001;scream()};
- function poke(){if(fin||run||busy>0)return;if(said){if(n<5&&T-said>.7){wait=0;then=null;scurry()}return}busy=.45;idle=0;tell(TOLD[n++]);said=T;later(n<5?1.55:.5,()=>n<5?scurry():leave())}
+ let at=4,from=4,run=0,show=0,n=0,idle=0,called=0,blink=0,nb=2,look=0,lyy=0,fin=0,cx=W*.5,cy=H*.5,lk=0,busy=0,said=0,then=null,wait=0,mx=null,my=null,rat=0,hush=0,hold=0;
+ const next=()=>order[(order.indexOf(at)+1)%6],rattle=()=>{const h=HO[at];rat=.65;claws(h.x-30,h.x+30,.5)},tell=t=>{const h=HO[at];hush=2;say(t,h.x,h.y-h.h-26*U<$('ghead').offsetHeight+36?h.y+h.h+78*U:h.y-h.h-22*U)},scurry=()=>{said=0;from=at;at=next();run=.001;show=0;rat=0;claws(HO[from].x,HO[at].x,.75)};
+ const later=(s,f)=>{wait=s;then=f},leave=()=>{/* a phone makes no sound until the finger has been lifted once, so wait a moment for that */if(loud&&held&&!up()&&hold<1.2){hold+=.05;hush=2;later(.05,leave);return}say('');root.classList.add('snuffed');fin=.001;scream()};
+ function poke(){if(fin||run||busy>0||said)return;busy=.45;idle=0;tell(TOLD[n++]);rattle();said=1;later(n<5?.7:.5,()=>n<5?scurry():leave())}
  return {move(a,b){lk=1;cx=a;cy=b},press(a,b){lk=1;cx=a;cy=b;const h=HO[at];if(Math.hypot(a-h.x,b-h.y)<78*U)poke()},key(){lk=1;cx=HO[at].x;cy=HO[at].y;poke()},
  draw(dt){busy-=dt;if(wait>0&&(wait-=dt)<=0){const f=then;wait=0;then=null;f&&f()}nb-=dt;if(nb<0){blink=1;nb=1.5+Math.random()*3.5}blink=Math.max(0,blink-dt*6);
-  if(!run&&!wait&&!fin&&(idle+=dt)>9){idle=0;if(called<3){tell(LEFT[called++]);later(called<3?2.2:.7,()=>called<3?say(''):leave())}}
+  if(hush>0&&(hush-=dt)<=0&&!fin)say('');rat=Math.max(0,rat-dt);
+  if(!run&&!wait&&!fin&&(idle+=dt)>(called?8:4)){idle=0;if(called<3){tell(LEFT[called++]);rattle();if(called>2)later(.7,leave)}}
   const h=HO[at],hf=HO[from],bl=blink>0?Math.sin(blink*Math.PI):0,tx=lk?cl((cx-h.x)/120,-1,1):Math.sin(T*.9),ty=lk?cl((cy-h.y)/140,-1,1):0;look=mix(look,tx,.12);lyy=mix(lyy,ty,.12);
   if(run){run+=dt/(calm?.2:.85);if(run>=1)run=0}else show=Math.min(1,show+dt*3.2);
   let fall=0;X.save();if(fin){fin+=dt;fall=ease(cl((fin-1.35)/.7));X.translate(W/2,H*.62);X.rotate(fall*(calm?0:1.15));X.translate(-W/2,-H*.62+fall*H*.35)}
   X.drawImage(img,0,0,W,H);
   const rx=mix(hf.x,h.x,run),ry=mix(hf.y,h.y,run)-Math.sin(run*Math.PI)*40;if(run&&!calm){for(let i=0;i*PW<W;i++){const d=Math.abs((i+.5)*PW-rx);if(d<PW*1.05){const j=Math.sin(T*70+i*2)*2.6*(1-d/(PW*1.05));X.drawImage(img,i*PW*D,0,PW*D,H*D,i*PW+j,0,PW,H)}}if(Math.random()<.7)dust.push({x:rx+(Math.random()-.5)*50,y:ry+(Math.random()-.5)*40,v:10,t:0,s:.8+Math.random()*2})}
+  if(rat&&!run&&!fin&&!calm){for(let i=0;i*PW<W;i++){const d=Math.abs((i+.5)*PW-h.x);if(d<PW*1.7){const j=Math.sin(T*74+i*2.3)*4*cl(rat/.3)*(1-d/(PW*1.9));X.drawImage(img,i*PW*D,0,PW*D,H*D,i*PW+j,0,PW,H)}}if(Math.random()<.6)dust.push({x:h.x+(Math.random()-.5)*h.w*3,y:h.y+(Math.random()-.5)*h.h*2.4,v:10,t:0,s:.8+Math.random()*2})}
   dust.forEach(d=>{d.t+=dt;d.v+=150*dt;d.y+=d.v*dt;X.fillStyle=`rgba(226,186,130,${.75*cl(1-d.t/1.3)})`;X.fillRect(d.x,d.y,d.s,d.s*1.5)});for(let i=dust.length;i--;)if(dust[i].t>1.3)dust.splice(i,1);
   if(!lk){cx=W*.5+Math.sin(T*.7)*W*.27;cy=H*.52+Math.sin(T*1.1)*H*.14}mx=mix(mx??cx,cx,.2);my=mix(my??cy,cy,.2);
+  if(lk&&!run&&!said&&show>.5&&Math.hypot(mx-h.x,my-h.y)<64*U)poke();
   const lit=1,f=(1+(calm?0:Math.sin(T*11)*.03+Math.sin(T*6.7)*.04)),r=165*U*f,q0=X.createRadialGradient(mx,my-14,8,mx,my-14,r);
   if(!fin){if(!run){X.save();trace(X,h);X.clip();X.translate(h.x,h.y+(1-out(show))*h.h);face(X,h.w*1.7*(1+n*.05),{look,ly:lyy,blink:bl,dark:1});X.restore()}
    q0.addColorStop(0,`rgba(${255*lit|0},${186*lit|0},${96*lit|0},${mix(1,.12,lit)})`);q0.addColorStop(.4,`rgba(18,9,3,${mix(1,.45,lit)})`);q0.addColorStop(1,`rgba(3,2,1,${mix(1,.975,lit)})`);X.fillStyle=q0;X.fillRect(0,0,W,H);
@@ -85,6 +88,7 @@ function Gef(){
 function done(){$('gh').textContent='You fainted';$('gp').textContent='He did warn you.';$('gend').hidden=false;root.classList.remove('hunt','snuffed');root.classList.add('fainted');$('gh').focus({preventScroll:true})}
 function size(){const b=stage.getBoundingClientRect();W=b.width;H=b.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;U=cl(Math.min(W/390,H/640),.78,1.35)}
 function start(){say('');$('gh').textContent="There's no page here";$('gp').textContent="There's something behind the wall, though. See if you can find it.";root.classList.add('hunt');root.classList.remove('fainted');$('gend').hidden=!calm;size();me=Gef();last=0;requestAnimationFrame(frame)}
+let held=0;addEventListener('pointerdown',e=>{held=e.pointerType==='mouse'?0:1},{passive:true,capture:true});
 const pt=(e,f)=>{if(!me)return;const b=cv.getBoundingClientRect();me[f](e.clientX-b.left,e.clientY-b.top)};
 cv.addEventListener('pointerdown',e=>pt(e,'press'));cv.addEventListener('pointermove',e=>pt(e,'move'));['pointerup','click','touchend','keydown'].forEach(t=>addEventListener(t,wake,{passive:true}));
 cv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&me){e.preventDefault();me.key()}});
