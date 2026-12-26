@@ -11,16 +11,38 @@ const yrs=[["Margaret Radclyffe, for her twin brother",427,"427 years"],["Elizab
 $("yrs").innerHTML=yrs.map(y=>`<div class="yr"><p>${y[0]} <b>${y[2]}</b></p><div class="ln"><i style="width:${(y[1]/427*98).toFixed(1)}%"></i></div></div>`).join("");
 const child={shelbourne:1,richmond:1};
 /* two groups, and what each ghost is doing shows under its own group */
-function row(box,rows,f,c,t,say){const G=()=>document.querySelectorAll(`[data-say="${say}"]`);for(const r of rows){const b=document.createElement("button");b.type="button";b.className="pr";b.dataset.say=say;b.setAttribute("aria-label",r[1]);b.setAttribute("aria-pressed","false");b.innerHTML=fig(child[r[0]]?"b":f,c);b.onclick=e=>{G().forEach(x=>x.setAttribute("aria-pressed",x===b));$(say).innerHTML=`<b>${r[1]}</b>${t(r)} <a href="${L+r[0]}">Read about it</a>`;if(e&&e.isTrusted)$(say).scrollIntoView({block:"nearest",behavior:"smooth"})};$(box).append(b)}}
+function row(box,rows,f,c,t,say){const G=()=>document.querySelectorAll(`[data-say="${say}"]`);for(const r of rows){const b=document.createElement("button");b.type="button";b.className="pr";b.dataset.say=say;b.setAttribute("aria-label",r[1]);b.setAttribute("aria-pressed","false");b.style.setProperty("--d",(Math.random()*-9).toFixed(1)+"s");b.innerHTML=fig(child[r[0]]?"b":f,c);b.onclick=e=>{G().forEach(x=>x.setAttribute("aria-pressed",x===b));$(say).innerHTML=`<b>${r[1]}</b>${t(r)} <a href="${L+r[0]}">Read about it</a>`;if(e&&e.isTrusted)$(say).scrollIntoView({block:"nearest",behavior:"smooth"})};$(box).append(b)}}
 row("ww",wait.filter(r=>r[2]!="m"),"w","g",r=>r[3],"say1");row("wm",wait.filter(r=>r[2]=="m"),"m","g o",r=>r[3],"say1");row("jw",wom,"w","g",r=>r[2],"say2");row("jm",men,"m","g o",r=>r[2],"say2");["ww","jw"].forEach(i=>$(i).firstChild.click());
 for(const [i,a,n] of [["d1",10,13],["d2",3,7]])$(i).innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<a?"on":""}"></i>`).join("");
 $("w1").innerHTML="<i></i>".repeat(32);$("w2").innerHTML="<i></i>".repeat(6);
-const base=(o,r)=>MAP.all.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#e9e2d0" opacity="${o}"/>`).join("");
-$("m1").innerHTML=base(.3,.85)+MAP.green.map(p=>`<a href="${L+p[3]}" aria-label="${p[2]}"><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#6fd08c" opacity=".22"/><circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="#8df0aa"/></a>`).join("");
-$("m2").innerHTML=base(.2,.5)+MAP.crops.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${(.35+.22*Math.sqrt(p[2])).toFixed(2)}" fill="#e6cf6a" opacity=".62"/>`).join("")+`<text x="${MAP.av[0]}" y="${MAP.av[1]-6.5}" text-anchor="middle" font-size="4" fill="#e9e2d0" font-family="Spectral,serif">Avebury</text>`;
+const base=(o,r)=>MAP.all.map((p,i)=>`<circle${i%6?"":` class="tw" style="--d:${(i*.37%7).toFixed(1)}s"`} cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#e9e2d0" opacity="${o}"/>`).join("");
+$("m1").innerHTML=base(.3,.85)+MAP.green.map((p,i)=>`<a href="${L+p[3]}" aria-label="${p[2]}" style="--d:${(i*.7).toFixed(1)}s"><circle class="pu" cx="${p[0]}" cy="${p[1]}" r="6" fill="#6fd08c" opacity=".22"/><circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="#8df0aa"/></a>`).join("");
+$("m2").innerHTML=base(.2,.5)+MAP.crops.map((p,i)=>`<circle${i%5?"":` class="tw" style="--d:${(i*.53%6).toFixed(1)}s"`} cx="${p[0]}" cy="${p[1]}" r="${(.35+.22*Math.sqrt(p[2])).toFixed(2)}" fill="#e6cf6a" opacity=".62"/>`).join("")+`<circle class="ring" cx="${MAP.av[0]}" cy="${MAP.av[1]}" r="9"/><text x="${MAP.av[0]}" y="${MAP.av[1]-6.5}" text-anchor="middle" font-size="4" fill="#e9e2d0" font-family="Spectral,serif">Avebury</text>`;
 const t=(i,m,R)=>$(i).innerHTML=R.map(r=>`<div class="${r[3]||""}"><span>${r[0]}</span><span>${r[2]}</span><b class="bar2"><i style="width:${(r[1]/m*100).toFixed(0)}%"></i></b></div>`).join("");
 t("t1",47/6,[["Sedona, flying saucers",47/6,"8 times the usual"],["Gulf Breeze, flying saucers",42/11,"4 times"],["Roswell, flying saucers",20/7,"3 times"],["Amityville, ghosts",25/63,"less than half","gh"],["Salem, witches",21/62,"a third","gh"]]);
 t("t2",15,[["The same day",15,"15 times the usual"],["The next day",4,"4 times"],["Two or three days later",3,"3 times"],["Four to seven days later",1.6,"1.6 times"]]);
 t("t3",5.4,[["It left a mark, or had an effect on somebody",5.4,"about 5 times as likely"],["It was a solid shape, not a light",5.2,"about 5 times"],["Two or more people gave statements",2.4,"about twice"]]);
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.disconnect()}}),{threshold:.6});io.observe($("last"));
+
+/* ---------- things that move ----------
+   Each part moves only while it can be seen, and nothing moves for somebody who has asked their phone for less movement */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".yr,.dots i,.wd i").forEach(e=>e.style.setProperty("--n",[...e.parentNode.children].indexOf(e)));
+if(!calm){
+document.documentElement.classList.add("mvs");
+const see=new IntersectionObserver(E=>E.forEach(e=>{e.target.classList.toggle("see",e.isIntersecting);if(e.isIntersecting)e.target.classList.add("been")}),{rootMargin:"0px 0px -12% 0px",threshold:.12});
+document.querySelectorAll(".dg,.tally,.c,.mv,.eyes,.face").forEach(e=>see.observe(e));
+/* the soldiers in York, seen from the knees up */
+/* each one: a crested helmet with a cheek guard, a cloak, a round shield on the near arm and a spear over the shoulder, walking to the right with his head down */
+$("march").insertAdjacentHTML("beforeend",`<div class="men" aria-hidden="true">${Array.from({length:8},(_,i)=>`<svg viewBox="0 0 60 100" style="--d:${(-i*.37).toFixed(2)}s;margin-left:${[0,-6,4,-9,2,-4,6,-7][i]}%;transform:none"><g opacity="${[.95,.7,1,.6,.9,.75,1,.65][i]}"><path d="M14 -18 L31 60" stroke="#c4d6d8" stroke-width="1.3" fill="none"/><path d="M12.500 -26 16 -17 12.200 -16z"/><path d="M27 7C27 0 33 -4 39 -2 44 0 46 5 45.500 10L47 14 44.500 15 44 20C41 23 37 22 35 20L31 21C28 17 27 12 27 7z"/><path d="M24 11C20 1 27 -9 38 -7.500 34 -5 29 -1 28.500 9z"/><path d="M31 20C24 22 18 27 16 37 13 53 13 74 11 100H45C46 80 48 60 46 42 45 30 42 23 37 21z"/><ellipse cx="38" cy="50" rx="11.500" ry="15" fill="#8fa5a9"/><ellipse cx="38" cy="50" rx="11.500" ry="15" fill="none" stroke="#dbe8e8" stroke-width="1.200"/><circle cx="38.500" cy="50" r="2.800" fill="#dbe8e8"/></g></svg>`).join("")}</div>`);
+/* somebody in the dark, after the last line */
+{const cv=document.createElement("canvas");cv.width=220;cv.height=260;const g=cv.getContext("2d"),R=(x,y,rx,ry,c,a)=>{g.save();g.translate(x,y);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(.55,`rgba(${c},${a*.62})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()};
+R(110,122,74,112,"176,190,188",.95);R(110,190,44,50,"150,164,162",.4);for(const e of[-1,1]){R(110+e*29,104,23,19,"0,0,0",1);R(110+e*29,106,17,14,"0,0,0",1);R(110+e*48,152,20,42,"0,0,0",.6)}R(110,146,8,13,"0,0,0",.55);R(110,186,21,8,"0,0,0",.95);R(110,190,13,11,"0,0,0",.9);$("face").append(cv);$("face").insertAdjacentHTML("beforeend","<i></i><i></i>")}
+/* the coach */
+const box=$("coach"),cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");box.append(cv);
+let C,on=0,y0=scrollY,push=0;const step=()=>{if(!on)return;C.draw(performance.now()/1000,push);push*=.82;requestAnimationFrame(step)};
+addEventListener("scroll",()=>{push+=Math.max(-40,Math.min(40,scrollY-y0))*.18;y0=scrollY},{passive:true});
+addEventListener("resize",()=>C&&C.size());
+new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){if(!C)C=Coach(cv);C.size();box.classList.add("up");step()}},{rootMargin:"80px"}).observe(box);
+}
 }

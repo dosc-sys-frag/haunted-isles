@@ -48,3 +48,36 @@ details.oth li{margin:0 0 9px}
 .c[id],.st section[id]{scroll-margin-top:70px}
 
 .say{scroll-margin:80px 0 100px;min-height:6.2em}
+
+/* a quick second tap on a figure is a tap, and never a zoom */
+.dg,.pr{touch-action:manipulation}.pr{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* ---------- things that move (js/patterns.js puts .mvs on the page, and .see on whatever is in view) ---------- */
+.mv{position:relative;overflow:hidden;border-radius:10px}.mv>img{display:block}.mv .pic{margin:0}#ley{margin:0 0 6px}
+#coach canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}#coach.up canvas{opacity:1}
+.eyes,.face{display:none}
+.mvs .see .yr .ln i::before{animation:pt-beat 4.6s ease-in-out infinite;animation-delay:calc(var(--n)*-.9s)}
+.mvs .yr .ln i{transform:scaleX(0);transform-origin:right;transition:transform 1.7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n)*.14s)}.mvs .been .yr .ln i{transform:none}
+@keyframes pt-beat{50%{box-shadow:0 0 22px 8px rgba(169,216,210,.62)}}
+.mvs .see .pr svg{animation:pt-here 9s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes pt-here{0%,100%{opacity:1;transform:none}40%{opacity:.8;transform:translateY(-1.5px)}62%{opacity:.34;transform:translateY(-2px) scaleX(.96)}72%{opacity:.9}}
+.mvs .see .pr[aria-pressed=true] svg{animation-name:pt-up}@keyframes pt-up{50%{transform:translateY(-2.5px)}}
+.mvs .dots i,.mvs .wd i{opacity:.12;transition:opacity .7s;transition-delay:calc(var(--n)*.09s)}.mvs .been .dots i,.mvs .been .wd i{opacity:1}
+.mvs .been.see .wd i{animation:pt-lit 3.4s ease-in-out calc(var(--n)*.37s + 3s) infinite}@keyframes pt-lit{45%{opacity:1}52%{opacity:.5}58%{opacity:.92}64%{opacity:.62}}
+.mvs .t .bar2 i{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .15s}.mvs .been .t .bar2 i{transform:none}
+.mvs .see .t .bar2{position:relative}.mvs .see .t .bar2::after{content:"";position:absolute;top:0;left:0;width:34px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);mix-blend-mode:overlay;animation:pt-by 5.5s linear 1.8s infinite;opacity:0}@keyframes pt-by{0%{left:-34px;opacity:1}45%,100%{left:100%;opacity:1}}
+.map circle{transform-box:fill-box;transform-origin:center}
+.mvs .see .map .tw{animation:pt-tw 5s ease-in-out var(--d) infinite}@keyframes pt-tw{50%{opacity:1;transform:scale(1.7)}}
+.mvs .see .map .pu{animation:pt-pu 4.4s ease-out var(--d) infinite}@keyframes pt-pu{0%{transform:scale(.45);opacity:.5}70%,100%{transform:scale(1.75);opacity:0}}
+.ring{fill:none;stroke:#e6cf6a;stroke-width:.35;opacity:0}.mvs .see .ring{animation:pt-ring 5s ease-out infinite}@keyframes pt-ring{0%{transform:scale(.15);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+#ley svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#ley path{fill:none;stroke:#e6cf6a;stroke-width:1;opacity:0;vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:100}
+.mvs #ley.been path{opacity:.6;stroke-dashoffset:0;transition:stroke-dashoffset 3.2s ease .5s}.mvs #ley.been .go{stroke:#fff6cf;stroke-width:2.4;opacity:0;stroke-dasharray:3 200;transition:none}.mvs #ley.see .go{animation:pt-go 7s linear 4s infinite}@keyframes pt-go{0%{stroke-dashoffset:3;opacity:.95}55%{stroke-dashoffset:-100;opacity:.95}56%,100%{opacity:0;stroke-dashoffset:-100}}
+.mvs #march img{filter:brightness(.36) saturate(.35) contrast(1.05)}
+.men{position:absolute;left:0;bottom:-12%;height:50%;width:78%;display:flex;opacity:0;filter:blur(1.5px);mix-blend-mode:screen;will-change:transform;-webkit-mask:linear-gradient(#000 45%,transparent 92%);mask:linear-gradient(#000 45%,transparent 92%)}.men svg{flex:1 1 0;min-width:0;height:100%;overflow:visible;fill:#a9bfc4}
+.mvs .see .men{animation:pt-men 21s linear 1.2s infinite}@keyframes pt-men{0%{transform:translateX(-100%);opacity:0}10%{opacity:.34}30%{opacity:.5}36%{opacity:.26}42%{opacity:.5}66%{opacity:.4}78%,100%{transform:translateX(130%);opacity:0}}
+.mvs .see .men g{animation:pt-step 1.3s ease-in-out var(--d) infinite}@keyframes pt-step{50%{transform:translateY(-2.5px)}}
+.mvs .eyes{display:flex;justify-content:flex-end;gap:15px;height:46px;padding:18px 34px 0 0;margin:-6px 0 4px}.eyes i,.face i{width:9px;height:6px;border-radius:50%;background:#efe3b4;box-shadow:0 0 12px 3px rgba(226,206,140,.4);opacity:0}
+.mvs .see.eyes i{animation:pt-eye 11s linear 1.2s infinite}@keyframes pt-eye{0%,8%{opacity:0;transform:scaleY(.1)}14%,44%{opacity:.75;transform:none}46%{opacity:.75;transform:scaleY(.08)}48%,66%{opacity:.75;transform:none}70%,100%{opacity:0;transform:scaleY(.1)}}
+.mvs .face{display:block;position:relative;width:200px;height:236px;margin:26px auto -40px;opacity:0;transform:scale(.8)}.face canvas{width:100%;height:100%;display:block;filter:blur(1.2px)}
+.mvs .see.face{animation:pt-face 13s ease-in-out 5s infinite}@keyframes pt-face{0%{opacity:0;transform:scale(.8)}26%{opacity:.2}44%{opacity:.42;transform:scale(1)}47%{opacity:.08}49%{opacity:.4}56%{opacity:.46;transform:scale(1.05)}66%,100%{opacity:0;transform:scale(1.09)}}
+.face i{position:absolute;top:42.500%;width:4px;height:4px;left:calc(37% - 2px);box-shadow:0 0 7px 2px rgba(226,206,140,.5);opacity:.9}.face i+i{left:calc(63% - 2px)}
