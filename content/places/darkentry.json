@@ -1,0 +1,70 @@
+{
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The whole story: Ellen Bean, the niece at Whitsun Eve, the poker and tongs, the pie, the stone, three days and nights, the masons, Friday nights, dead within the year",
+   "src": "https://www.gutenberg.org/ebooks/59236"
+  },
+  {
+   "says": "Barham born in Burgate Street; the passage twilit even in summer; the legend long told in Canterbury",
+   "src": "https://www.gutenberg.org/ebooks/46385"
+  },
+  {
+   "says": "The passage joins the Green Court and the cathedral buildings",
+   "src": "https://www.canterbury-archaeology.org.uk/dark-entry"
+  }
+ ],
+ "id": "darkentry",
+ "n": "The Dark Entry",
+ "pl": "Canterbury Cathedral, Kent",
+ "k": "haunt",
+ "era": "1500s",
+ "lat": 51.2802,
+ "lon": 1.0838,
+ "tag": "Don't go through it on a Friday night",
+ "text": [
+  "A stone passage runs crookedly between high old walls at the back of Canterbury Cathedral, and it's gloomy in there even in the middle of summer. Richard Barham was born just round the corner, and he put the story of it into verse in the 1840s. It's told by a small boy from the King's School, who has been sent back that way after dark, on a Friday, and doesn't want to go.",
+  "In the time of Henry VIII one of the canons had a house at the end of the passage, and a very good cook called Ellen Bean, whom he called Nelly Cook. One Whitsun Eve a coach drew up at the door and a young lady got out. The canon kissed her and said that she was his niece. She stayed for weeks, eating his dinners and singing to him, and Nell began to wonder about it. She hid the poker and the tongs in the lady's bed. Six weeks later they were still there.",
+  "So Nell made them a pie. When the canon didn't come to morning prayers the monks broke down his door, and he was dead on the bed and the lady was dead on the floor. Nobody saw Nell after that, and if you asked about her the monks looked the other way. But a big paving stone in the passage had been taken up in the night, and there was fresh mortar round it, and for three days and three nights people could hear groaning underneath.",
+  "A hundred years later the stone worked loose, and three masons lifted it to mend it. There was a skeleton in the hole, and beside it a jug and a mouldy piece of pie crust. That's how she got out. She walks up and down the passage every Friday night, and her breath is as cold as the grave, and anybody who feels it will be dead within the year. The three masons went first. Two of them were hanged for murdering the other one."
+ ],
+ "visit": "In the cathedral precincts, between the ruins of the old infirmary and the Green Court. Check the cathedral's times and tickets before you go.",
+ "grade": {
+  "last": "No single date",
+  "by": "Anybody who goes through the passage after dark on a Friday, in the story",
+  "temper": 5,
+  "place": 2
+ },
+ "src": [
+  [
+   "Nell Cook, in The Ingoldsby Legends, by Richard Barham",
+   "https://www.gutenberg.org/ebooks/59236"
+  ],
+  [
+   "The Ingoldsby Country, Charles G. Harper (1904)",
+   "https://www.gutenberg.org/ebooks/46385"
+  ],
+  [
+   "Canterbury Archaeological Trust",
+   "https://www.canterbury-archaeology.org.uk/dark-entry"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself",
+ "im": {
+  "f": "darkentry",
+  "w": 450,
+  "h": 598,
+  "c": {
+   "a": "Charles G. Harper, 1904",
+   "l": "Out of copyright",
+   "u": "https://www.gutenberg.org/ebooks/46385",
+   "p": "Drawing"
+  }
+ },
+ "ex": null
+}

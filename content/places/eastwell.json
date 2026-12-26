@@ -1,0 +1,69 @@
+{
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The book, the schoolmaster, the gentleman, the great house, the tent, the battle, the purse, the horse sold, the one-room house",
+   "src": "https://medievalmatt.substack.com/p/richard-iiis-illegitimate-children-baa"
+  },
+  {
+   "says": "Buried 22 December 1550, in a copy of the register made in 1598; the date about 1546",
+   "src": "https://en.wikipedia.org/wiki/Richard_of_Eastwell"
+  },
+  {
+   "says": "The tomb said to be his",
+   "src": "https://kentarchaeology.org.uk/journal/59/some-kentish-indents"
+  }
+ ],
+ "id": "eastwell",
+ "n": "The bricklayer of Eastwell",
+ "pl": "Eastwell, near Ashford, Kent",
+ "k": "strange",
+ "era": "1485 to 1550",
+ "lat": 51.19,
+ "lon": 0.8746,
+ "tag": "The old bricklayer didn't want anybody to see his book",
+ "text": [
+  "When Sir Thomas Moyle was having his great house built at Eastwell in the 1540s, he noticed that his chief bricklayer went off by himself to read whenever the work stopped. He was an old man, and if anybody came near him he put the book away. In the end Sir Thomas crept up and snatched it out of his hands, and it was in Latin.",
+  "So the old man had to explain. He'd been brought up in the house of a schoolmaster, and nobody would tell him who his parents were. Four times a year a gentleman came to pay for him, who always said that he was no relation. Once this gentleman took him to a great house and left him in a room there, and a man came in, very finely dressed, with a star on his coat, and asked him kind questions and gave him some money. Then, when he was about sixteen, the gentleman came with a horse for him. They rode to Leicestershire, to where an army was camped, and he was taken into a tent.",
+  "The man in the tent was King Richard. He put his arms round the boy and told him that he was his son. There was going to be a battle in the morning, he said, and if he won it he'd tell everybody. If he lost, the boy must never let anyone know whose son he was. He gave him a purse of gold and showed him a safe place to watch from. That was Bosworth, and Richard was killed. The boy rode to London, sold his horse and his good clothes, and found a bricklayer who would teach him the trade. It was sixty years before he told anybody.",
+  "Sir Thomas offered him a home in his own kitchens. He said that he'd sooner build himself a house with one room, out in the fields, and live there by himself until he died, and that's what he did. The church he was buried from is a ruin now, but its register was kept. The date is 22 December 1550, and the name that they wrote down is Richard Plantagenet."
+ ],
+ "visit": "The ruined church of St Mary stands beside the lake in Eastwell Park, just off the North Downs Way near Boughton Lees. There's a tomb in the ruins that people say is his.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Dr Brett's letter of 1733, printed in Peck's Desiderata Curiosa",
+   "https://medievalmatt.substack.com/p/richard-iiis-illegitimate-children-baa"
+  ],
+  [
+   "The Richard III Society",
+   "https://richardiii.net/richard-iii-his-world/his-family/illegitimate-children/richard-plantagenet/"
+  ],
+  [
+   "Kent Archaeological Society",
+   "https://kentarchaeology.org.uk/journal/59/some-kentish-indents"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself",
+ "im": {
+  "f": "eastwell",
+  "w": 480,
+  "h": 640,
+  "c": {
+   "a": "pray4mojo",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/316137"
+  }
+ },
+ "ex": null
+}

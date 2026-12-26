@@ -1,0 +1,75 @@
+{
+ "type": "place",
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The bird, the woman in white, three days; breakfast on 25 November; the robin; Drury Lane on the Friday; Pitt Place on the Saturday, 27 November",
+   "src": "https://www.gutenberg.org/ebooks/2073"
+  },
+  {
+   "says": "The clocks and the watch, from Past Feelings Renovated, 1828",
+   "src": "https://www.gutenberg.org/ebooks/2073"
+  },
+  {
+   "says": "Andrews at Dartford, \"It is all over\", printed in the Scots Magazine, December 1779; the search, the news at four, and that he stayed at the Spread Eagle afterwards, from the 1828 book",
+   "src": "https://www.gutenberg.org/ebooks/2073"
+  },
+  {
+   "says": "Aged 35; the house demolished in the 1960s",
+   "src": "https://occult-world.com/?p=150956"
+  }
+ ],
+ "id": "pittplace",
+ "n": "Pitt Place",
+ "pl": "Epsom, Surrey",
+ "k": "haunt",
+ "era": "1779",
+ "lat": 51.3322,
+ "lon": -0.2592,
+ "tag": "A woman in white gave him three days to live",
+ "text": [
+  "Lord Lyttelton was thirty-five, and people called him the wicked Lord Lyttelton, mostly because of how he treated women. One night in November 1779 he woke up in his house in London and heard something fluttering by the curtains of his bed. It sounded like a bird. Then there was a woman standing there, all in white, and she told him to get ready, because he'd be dead in three days.",
+  "He told everybody about it at breakfast and tried to laugh it off. A robin had got into a room that he was in a few days before, he said, and that must have put it into his head. By the next evening they were talking about it at the theatre in Drury Lane. On the Saturday, which was 27 November, he felt perfectly well, and he said that he was going to cheat the ghost. He took a party of friends down to Pitt Place, his country house beside the church at Epsom.",
+  "In one telling his friends were more frightened than he was, and they put all the clocks in the house forward by half an hour, and his own watch too, so that he'd think it was over. He went up to bed and kept looking at the watch. When it said a quarter past twelve he told his servant that the mysterious lady wasn't much of a prophet. It was really a quarter to. He asked for his medicine, and the man went into the next room to get it, and heard him struggling for breath. He died at midnight.",
+  "Nobody had told his friend Miles Andrews any of this. He was in bed that night at Dartford, in Kent, when somebody pulled the curtains open, and it was Lyttelton, in his nightcap and dressing gown. \"It's all over,\" he said. Andrews thought that he'd come to play a joke on him. He told him off, and turned round to ring for the servant, and when he turned back there was nobody there. They searched the house and the garden. It was four o'clock the next afternoon before a man came with the news. Andrews never slept at Pitt Place again. If he had to go to Epsom he took a room at an inn."
+ ],
+ "visit": "The house was pulled down in the 1960s. It stood beside St Martin's church in Epsom, and you can walk through the churchyard.",
+ "grade": {
+  "last": "November 1779",
+  "by": "Lord Lyttelton, who woke in the night, and his friend Miles Andrews, who saw him at Dartford",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Andrew Lang, who gathered up the letters and accounts of the time, in The Valet's Tragedy (1903)",
+   "https://www.gutenberg.org/ebooks/2073"
+  ],
+  [
+   "Worcestershire Archives, on Lord Westcote's account of 1780",
+   "https://explorethepast.co.uk/2021/10/an-18thc-ghost-story"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "credit": {
+  "a": "Bill Boaden",
+  "l": "CC BY-SA 2.0",
+  "u": "https://www.geograph.org.uk/photo/2560011"
+ },
+ "calendar": [
+  {
+   "month": 11,
+   "day": 27,
+   "label": "27 November 1779",
+   "kind": "was",
+   "where": "Pitt Place, Epsom",
+   "link": "pittplace",
+   "text": "Lord Lyttelton had been told by a ghost that he had three days to live, and this was the third."
+  }
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself"
+}

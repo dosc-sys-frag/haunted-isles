@@ -1,0 +1,61 @@
+{
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The stone, the girl, the dagger, the blood; the stone moved and still bleeding; the drunk man, the blanket, dead in a week; the four horses about twenty-six years before",
+   "src": "https://archive.org/details/sim_gentlemans-magazine_1827-12_98"
+  },
+  {
+   "says": "The horse that dragged travellers off the coaching road; the morris side and the Boxing Day play",
+   "src": "https://www.rhuncovered.co.uk/?p=15852"
+  }
+ ],
+ "id": "bucklandshag",
+ "n": "The Buckland Shag",
+ "pl": "Buckland, near Reigate, Surrey",
+ "k": "haunt",
+ "era": "To 1827",
+ "lat": 51.2428,
+ "lon": -0.2418,
+ "tag": "Four horses wouldn't cross two feet of water",
+ "text": [
+  "A little stream runs across the old road from Reigate to Dorking at Buckland, and beside it, for longer than anybody could remember, there was a big dark stone that bled. The lord of the manor used to walk there in the evenings with a farmer's daughter, who believed that he was going to marry her. One night in the moonlight he told her what he really wanted, and it was such a shock to her that she fell down dead. He took out his dagger and killed himself beside her. In the morning the stream was as clear as ever, and there was blood dripping out of the stone.",
+  "After that something used to sit on it at midnight. It had four feet and a shaggy coat, and they called it the Buckland Shag. Some people say that it was a horse that lived in the water, and that it dragged travellers off the road and ate them. Everybody was so afraid of the stone that a later lord of the manor had it moved to his own grounds, where it carried on bleeding, but the Shag was still in the lane.",
+  "A Buckland man got very drunk one market day in Reigate, and bet a friend that if he met it on the way home he'd fight it. It was standing in the meadow. He hit it with his stick as hard as he could, and he said afterwards that it was like hitting a blanket. It didn't move, and he was suddenly quite sober. When he walked on it came after him. It was close behind him over the stile, and across two more fields, and then he got to his own door and it had gone. He fell down on the step, and they carried him up to bed, and he was dead within the week.",
+  "The man who wrote all this down in 1827 had known the place for thirty years. When he was living near there, in about 1801, some men were bringing an empty wagon home at midnight, and their four horses stopped dead at the stream. It was only two feet across. The men got their shoulders to the wheels, but the horses stood there shaking, with the sweat pouring off them, and at last they had to be unhitched and led home, and the wagon was left where it was. When the sun was up one horse pulled it across by itself."
+ ],
+ "visit": "The Shag Brook goes under the A25 on the Reigate side of Buckland. It's a busy road, so look for it from the footpaths. A morris side called the Buckland Shag has put on a play about the beast at the Skimmington Castle, a pub near Reigate Heath, on Boxing Day. Check before you go.",
+ "grade": {
+  "last": "In about 1801",
+  "by": "A man walking home from Reigate market, and four horses that stopped at the stream at midnight",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Gentleman's Magazine, December 1827",
+   "https://archive.org/details/sim_gentlemans-magazine_1827-12_98"
+  ],
+  [
+   "Reigate History Uncovered",
+   "https://www.rhuncovered.co.uk/?p=15852"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself",
+ "im": {
+  "f": "bucklandshag",
+  "w": 640,
+  "h": 427,
+  "c": {
+   "a": "Chris Worsley",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1838191"
+  }
+ },
+ "ex": null
+}

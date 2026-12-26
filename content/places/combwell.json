@@ -1,0 +1,63 @@
+{
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The Sunday, the beggar, the bread fried in the pan, boots and spurs, the poker, the bell turret, the shots, the horseshoes reversed",
+   "src": "https://fliphtml5.com/dybpj/irfs/British_Folk-Tales_and_Legends/"
+  },
+  {
+   "says": "The statue in the yew alcove with a pestle and mortar, moved out because servants thought it uncanny; from the printed book, page 198",
+   "src": ""
+  },
+  {
+   "says": "A man in late Tudor costume, and the head replaced at some time",
+   "src": "http://theweepingcross.co.uk/Holy%20Wells%20of%20Kent.pdf"
+  },
+  {
+   "says": "Combwell Priory, London Road, a private listed house",
+   "src": "https://historicengland.org.uk/listing/the-list/list-entry/1087085"
+  }
+ ],
+ "id": "combwell",
+ "n": "Combwell",
+ "pl": "near Goudhurst, Kent",
+ "k": "strange",
+ "era": "1640s",
+ "lat": 51.0739,
+ "lon": 0.4336,
+ "tag": "There was something wrong with the beggar woman's feet",
+ "text": [
+  "It was a Sunday during the Civil War, and everybody at Combwell had gone up the hill to church except for the cook. A beggar woman came to the kitchen door and asked for some bread. The cook felt sorry for her, so she let her in and gave her some, and said that she could fry it in the pan. The woman bent down over the fire, and the cook saw what she had on under her ragged skirts. They were riding boots, with spurs on them.",
+  "She picked up the poker and hit the beggar on the head with it, and killed him. The rest of his gang were waiting outside. She ran up to the bell turret and began to ring, and the turret was open at the sides, so they could see her from the high ground, and they shot at her while she rang. The people in the church heard it. They came running back down with all their neighbours, and the robbers got on their horses and went. It was hard to tell which way they'd gone, because they had nailed the horseshoes on back to front.",
+  "The family had a statue made of her, holding a pestle and mortar, and kept it in the house. It stood there for years, but the servants who came later thought that there was something uncanny about it, and in the end it was carried out to an alcove in the yew hedge. Somebody who went to look at it there wasn't sure that it was a cook at all. It seemed to be a man, in clothes from before the war, and at some time or other it had been given a different head."
+ ],
+ "visit": "A private house and farm beside the A21, south of Goudhurst. The garden isn't open.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Cook at Combwell, in Katharine Briggs's British Folk-Tales and Legends, from the Norton Collection",
+   "https://fliphtml5.com/dybpj/irfs/British_Folk-Tales_and_Legends/"
+  ],
+  [
+   "Holy Wells of Kent",
+   "http://theweepingcross.co.uk/Holy%20Wells%20of%20Kent.pdf"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself",
+ "im": {
+  "f": "wood_house",
+  "w": 960,
+  "h": 720
+ },
+ "ex": null
+}

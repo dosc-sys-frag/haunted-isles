@@ -32,7 +32,7 @@ def desc(p):
         out = (out + ' ' + x).strip()
     return out if len(out) >= 60 else s[:150].rsplit(' ', 1)[0].rstrip(',;:') + '\u2026'
 def data(p):
-    url = head.SITE + f'places/{p["u"]}/'; im = p['im']; c = im['c']; who = c.get('a') if c.get('a') not in (None, '', 'Unknown', 'See file page') else None
+    url = head.SITE + f'places/{p["u"]}/'; im = p['im']; c = im.get('c') or {}; who = c.get('a') if c.get('a') not in (None, '', 'Unknown', 'See file page') else None
     pic = {'@type': 'ImageObject', 'contentUrl': head.SITE + f'img/{im["f"]}.jpg', 'width': im['w'], 'height': im['h']}
     if who: pic.update(creator={'@type': 'Person', 'name': who}, creditText=who)
     if c.get('u'): pic['acquireLicensePage'] = c['u']

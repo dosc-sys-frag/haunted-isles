@@ -1,0 +1,63 @@
+{
+ "id": "gibbetoak",
+ "n": "The wassail at Gibbet Oak",
+ "pl": "Tenterden, Kent",
+ "nat": "England",
+ "k": "strange",
+ "era": "1585 to now",
+ "lat": 51.0606,
+ "lon": 0.7234,
+ "tag": "They walk into the orchards in the dark and make as much noise as they can",
+ "text": [
+  "The farm on the road from Tenterden to Appledore is named after an oak tree that was used as a gibbet. A gibbet was where they hung up the body of somebody who'd been hanged, by the side of the road, so that everybody going past would have to look at it. When the old farmhouse was listed in 1972 the tree was still there, standing in the grounds.",
+  "People have been singing to apple trees in Kent since at least 1585. There's a record from that year of young men at Fordwich, near Canterbury, going from one orchard to the next to do it, and being rewarded for it. It's called wassailing, from the Old English for good health. Tenterden didn't have one of its own until January 2018, when Sam Nightingale, who makes cider at Gibbet Oak, asked people to come to the farm, and a hundred and fifty of them did.",
+  "They've come nearly every year since, on a Saturday in the middle of January or a little after it, which in 2027 is 23 January. The torches are lit when it's properly dark, and the musicians go in front, and everybody walks behind them for a quarter of an hour or so until they're right in among the trees. There's somebody called the Wassail Master. He gets them to sing to the trees, and drink to them, and wish them a good crop. Then they bring out the pots and pans that they've carried from home, and bang them as hard as they can, because there are bad spirits in an orchard in the winter, and that's how you get them to leave."
+ ],
+ "visit": "Saturday 23 January 2027. It's run by Nightingale Cider and you need a ticket, which includes the coach from the Vine Inn in Tenterden, because nobody can park at the farm. The procession leaves at six. Take wellies, a torch and something to bang. No dogs. The old farmhouse and its oak are private.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Nightingale Cider, on the 2027 wassail",
+   "https://www.nightingalecider.com/pages/wassail"
+  ],
+  [
+   "Produced in Kent, on the first one in 2018",
+   "https://www.producedinkent.co.uk/news/tenterdens-first-wassail"
+  ],
+  [
+   "Kent Historic Environment Record, on the farmhouse and the oak",
+   "https://heritage.kent.gov.uk/Monument/MKE23301"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "looked": "A photograph of the oak or of the wassail: Geograph's map squares have only the oast and the road, and the farm's own pictures belong to it",
+ "claims": [
+  {
+   "says": "The farmhouse takes its name from the oak once used as a gibbet, which still stands in the grounds; listed 8 June 1972",
+   "src": "https://heritage.kent.gov.uk/Monument/MKE23301"
+  },
+  {
+   "says": "First recorded at Fordwich in 1585; Tenterden's first on 13 January 2018, with 150 people and torches; Sam Nightingale",
+   "src": "https://www.producedinkent.co.uk/news/tenterdens-first-wassail"
+  },
+  {
+   "says": "Done in Kent in 1585 by young men, who went round the orchards",
+   "src": "https://www.cooksinfo.com/wassailing-the-apple-trees"
+  },
+  {
+   "says": "Saturday 23 January 2027, tickets, the coach from the Vine, no parking, torches at 5.45, procession at 6 led by Ashford Folk, 15 to 20 minutes, the Wassail Master, songs, toasts, pots and pans; the ninth",
+   "src": "https://www.nightingalecider.com/pages/wassailing-the-orchard-saturday-17th-january-2026"
+  }
+ ],
+ "im": {
+  "f": "wood_wood",
+  "w": 960,
+  "h": 720
+ },
+ "ex": null
+}
