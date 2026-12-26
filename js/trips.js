@@ -86,19 +86,26 @@ window.Trips = (function () {
   const total = (st) => st.slice(1).reduce((m, p, i) => m + miles(st[i], p), 0);
   const say = (m) => { const r = round(m); return r + (r === 1 ? " mile" : " miles"); };
   const round = (m) => (m < 20 ? Math.max(1, Math.round(m)) : 5 * Math.round(m / 5));
-  /* the shortest way round, keeping the first stop first: nearest next, then untangle any crossings */
+  /* the shortest order, starting and ending wherever is best. It used to keep the first stop first and not say so, which sent a trip from Kent by way of Scotland to Dartmoor (James, 26 December). Up to twelve stops every order is weighed. Past that, a good one is found from each stop in turn. Of the two ways along it, the one that has the old first stop nearer the start. */
   function shortest(st) {
-    if (st.length < 4) return st.slice();
-    const left = st.slice(1), out = [st[0]];
-    while (left.length) { const last = out[out.length - 1]; let b = 0; left.forEach((p, i) => { if (miles(last, p) < miles(last, left[b])) b = i; }); out.push(left.splice(b, 1)[0]); }
-    for (let again = true, n = 0; again && n < 40; n++) {
-      again = false;
-      for (let i = 1; i < out.length - 1; i++) for (let j = i + 1; j < out.length; j++) {
-        const a = out[i - 1], b = out[i], c = out[j], d = out[j + 1];
-        if (miles(a, c) + (d ? miles(b, d) : 0) + 0.01 < miles(a, b) + (d ? miles(c, d) : 0)) { out.splice(i, j - i + 1, ...out.slice(i, j + 1).reverse()); again = true; }
+    const n = st.length; if (n < 3) return st.slice();
+    const d = st.map((a) => st.map((b) => miles(a, b))), len = (o) => o.slice(1).reduce((m, x, i) => m + d[o[i]][x], 0); let best = st.map((_, i) => i);
+    if (n <= 12) {
+      const N = 1 << n, C = new Float64Array(N * n).fill(Infinity), F = new Int8Array(N * n).fill(-1); for (let i = 0; i < n; i++) C[(1 << i) * n + i] = 0;
+      for (let m = 1; m < N; m++) for (let i = 0; i < n; i++) { const c = C[m * n + i]; if (c === Infinity) continue; for (let k = 0; k < n; k++) { if (m & (1 << k)) continue; const q = (m | (1 << k)) * n + k, v = c + d[i][k]; if (v < C[q]) { C[q] = v; F[q] = i; } } }
+      let m = N - 1, at = 0; for (let i = 1; i < n; i++) if (C[m * n + i] < C[m * n + at]) at = i;
+      const o = []; while (at >= 0) { o.push(at); const p = F[m * n + at]; m ^= 1 << at; at = p; } if (len(o) + 0.01 < len(best)) best = o;
+    } else for (let s = 0; s < n; s++) {
+      const left = best.map((_, i) => i).filter((i) => i !== s), o = [s]; while (left.length) { const a = o[o.length - 1]; let b = 0; left.forEach((x, i) => { if (d[a][x] < d[a][left[b]]) b = i; }); o.push(left.splice(b, 1)[0]); }
+      /* turn a stretch round, or move one to another place, for as long as it helps */
+      for (let again = true, t = 0; again && t < 60; t++) {
+        again = false;
+        for (let i = 0; i < n - 1; i++) for (let j = i + 1; j < n; j++) { const a = o[i - 1], z = o[j + 1], was = (i ? d[a][o[i]] : 0) + (j < n - 1 ? d[o[j]][z] : 0), now = (i ? d[a][o[j]] : 0) + (j < n - 1 ? d[o[i]][z] : 0); if (now + 0.01 < was) { o.splice(i, j - i + 1, ...o.slice(i, j + 1).reverse()); again = true; } }
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const p = o.slice(), x = p.splice(i, 1)[0]; p.splice(j, 0, x); if (len(p) + 0.01 < len(o)) { o.splice(0, n, ...p); again = true; } }
       }
+      if (len(o) + 0.01 < len(best)) best = o;
     }
-    return out;
+    if (best.indexOf(0) > (n - 1) / 2) best.reverse(); return best.map((i) => st[i]);
   }
   /* Google's map takes three stops between the start and the end when it is opened on a phone, so a long trip is given in legs of five */
   function legs(st) {
