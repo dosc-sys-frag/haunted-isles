@@ -113,6 +113,11 @@ def place(c, P, new=False):
     if im:
         for f in (f"img/{im['f']}.jpg", f"img/{im['f']}_t.jpg"):
             if not os.path.exists(f): E.append(f'picture missing: {f}')
+        if len(im.get('x') or []) > 4: E.append('more than five pictures')
+        for x in im.get('x') or []:
+            if not x.get('cap'): E.append(f"img/{x.get('f')} has no caption")
+            for f in (f"img/{x['f']}.jpg", f"img/{x['f']}.webp", f"img/{x['f']}_t.jpg"):
+                if not os.path.exists(f): E.append(f'picture missing: {f}')
         if im['f'] not in J('content/alt.json'): E.append(f"content/alt.json has no line saying what is in img/{im['f']}.jpg. Look at the picture and write what's there")
     e, w = language(c); return E + e, W + w
 # ---------- everything joined to the places ----------

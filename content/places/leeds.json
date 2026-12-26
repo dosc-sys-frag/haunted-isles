@@ -33,14 +33,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "leeds",
-  "w": 900,
-  "h": 598,
+  "f": "leeds-castle-1830",
+  "w": 1100,
+  "h": 650,
+  "cap": "The castle in about 1830",
   "c": {
-   "a": "Misterzee",
-   "l": "CC BY 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Castle_Leeds1_cz.jpg"
-  }
+   "a": "George Shepherd",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b33487765_0003"
+  },
+  "x": [
+   {
+    "f": "leeds-castle-grey-day",
+    "w": 628,
+    "h": 372,
+    "cap": "The castle on a grey day, from the gardens",
+    "c": {
+     "a": "D Williams",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/3390"
+    }
+   },
+   {
+    "f": "leeds-castle-from-the-fields",
+    "w": 640,
+    "h": 480,
+    "cap": "The castle from the fields, with the Downs behind it",
+    "c": {
+     "a": "nick macneill",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/1902271"
+    }
+   },
+   {
+    "f": "leeds",
+    "w": 900,
+    "h": 598,
+    "cap": "The castle in its lake, on a summer's day",
+    "c": {
+     "a": "Misterzee",
+     "l": "CC BY 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Castle_Leeds1_cz.jpg"
+    }
+   }
+  ]
  },
  "ex": null
 }

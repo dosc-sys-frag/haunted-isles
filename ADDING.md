@@ -331,6 +331,17 @@ Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `
 
 **Which picture goes first** (James, 26 December): the spookiest or most atmospheric. Mist, dusk, bare trees, stone and ivy, an old black and white. Woods and green are fine. Not a blue sky at noon, a party, a car park or the middle of a town. Where there are several good ones, three to five at most, each with its credit. Never add a poor one for the sake of it.
 
+**Several pictures of one place** (James, 26 December). They're swiped through at the top of the entry, with dots under them and arrows on a computer, and the same when one is opened large. In the place's file, `im` is the first, the one shown everywhere else on the site. `im.x` is a list of the others, each with `f`, `w`, `h`, `c` and `cap`, and `im.cap` is the first one's caption. `content/places/leeds.json` is the one to copy.
+
+- **Three to five at most, counting the first,** and one is fine. The spookiest goes first: mist, dusk, an old print, bare trees. A sunny one goes last, if at all.
+- **Each one shows something new:** inside, the thing itself, the way in, the view from where people stand, how it looked long ago. A dull one is worse than none.
+- **A caption is a few plain words saying what it shows,** true to the picture. The credit follows by itself, so keep the name short.
+- **Old engravings are in the county histories on archive.org.** Look for the pages with almost no words on them, next to the pages about the place.
+- A picture that the words talk about stays beside those words, in `ex`.
+- Each needs its `.jpg`, `.webp` and `_t.jpg`. When the first one changes, write its line in `content/alt.json` and run `tools/focus.py` with its name.
+
+The frame is always the same shape and the captions share one space, so nothing jumps. The next picture is fetched just before it's wanted. It's `several` in `js/entry.js`, and "several pictures of one place" in `js/ui.js` and `css/base.css`. Short hauntings and old stones still show a second one under their words (`Entry.rest`).
+
 The ghost face and the picture of the place on a place page are information, not links.
 
 ## Pages must never arrive empty
