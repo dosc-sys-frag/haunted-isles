@@ -8,7 +8,7 @@
 .g-head{position:absolute;left:0;right:0;top:0;padding:calc(20px + env(safe-area-inset-top)) 20px 0;pointer-events:none;max-width:760px;margin:auto}
 .g-head h1{margin:0;font:400 2rem/1.08 var(--display);text-shadow:0 2px 14px #000,0 0 3px #000;outline:none}
 .g-head p{margin:7px 0 0;font-size:1.06rem;line-height:1.4;color:#ded7c4;text-shadow:0 1px 8px #000,0 0 3px #000}
-.snuffed .g-head{opacity:0;transition:opacity .15s}
+.snuffed .g-head{opacity:0}
 .fainted .g-head{top:32%;animation:gcome 1.4s ease both}.fainted .g-head h1{font-size:2.7rem}
 @keyframes gcome{from{opacity:0}}
 .g-end{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:24px;pointer-events:auto}.g-end[hidden]{display:none}

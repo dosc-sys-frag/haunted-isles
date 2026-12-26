@@ -1,46 +1,85 @@
-/* The Haunted Isles: a county's page. The map can be looked at a part at a time, and a light on it shows its place underneath. */
-(function () {
+/* The Haunted Isles: a county's page. Its map is the one on the front page, with the same ground, lights, mist and lines (js/light.js), opened on the county, and with the names of the roads and the days out on it as well. */
+(async function () {
   "use strict";
-  const $ = (s) => document.querySelector(s), box = $("#comap"), svg = box.querySelector("svg"), D = JSON.parse($("#codata").textContent), B = JSON.parse(box.dataset.box), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const dots = [...svg.querySelectorAll(".dt")], keep = [...svg.querySelectorAll(".dt,.tw")], esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let V = null, run = 0, part = -1; const HINT = $("#cocard").innerHTML;
-  /* the part of the map to show, made the same shape as the space for it, so that nothing is cut off */
-  function fit(b) { const w = b[2] - b[0], h = b[3] - b[1], a = box.clientWidth / box.clientHeight, W = Math.max(w, h * a), H = W / a; return [(b[0] + b[2] - W) / 2, (b[1] + b[3] - H) / 2, W, H]; }
-  /* the lights and the names stay the same size however close the map is */
-  function show(v) { V = v; svg.setAttribute("viewBox", v.map((x) => x.toFixed(3)).join(" ")); const k = v[2] / box.clientWidth * 3.5; keep.forEach((g) => g.setAttribute("transform", "translate(" + g.dataset.x + " " + g.dataset.y + ") scale(" + k.toFixed(4) + ")")); }
-  function names() {
-    const px = V[2] / box.clientWidth * 3.5, taken = dots.map((d) => [+d.dataset.x - 1.6 * px, +d.dataset.y - 1.6 * px, +d.dataset.x + 1.6 * px, +d.dataset.y + 1.6 * px]);
-    svg.querySelectorAll(".dt.here").forEach((d) => {
-      const t = d.querySelector("text"), w = t.getComputedTextLength(), x = +d.dataset.x, y = +d.dataset.y; let best = null;
-      for (const [ax, ay, an] of [[2.3, 1.1, "start"], [-2.3, 1.1, "end"], [0, -2.6, "middle"], [0, 4.9, "middle"], [2, -2.2, "start"], [-2, -2.2, "end"], [2, 4.6, "start"], [-2, 4.6, "end"], [0, 8.2, "middle"], [0, -6, "middle"]]) {
-        const l = x + (ax - (an === "end" ? w : an === "middle" ? w / 2 : 0)) * px, b = [l, y + (ay - 3) * px, l + w * px, y + (ay + 0.9) * px], hit = taken.reduce((n, o) => n + (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1] ? 1 : 0), 0) + (b[0] < V[0] || b[2] > V[0] + V[2] || b[1] < V[1] || b[3] > V[1] + V[3] ? 3 : 0);
-        if (!best || hit < best[0]) best = [hit, ax, ay, an, b]; if (!hit) break;
-      }
-      t.setAttribute("x", best[1]); t.setAttribute("y", best[2]); t.setAttribute("text-anchor", best[3]); taken.push(best[4]);
-    });
-    /* a town's name gives way to a place's */
-    svg.querySelectorAll(".tw").forEach((g) => { const t = g.querySelector("text"), w = t.getComputedTextLength() * px, x = +g.dataset.x, y = +g.dataset.y, l = t.getAttribute("text-anchor") === "end" ? x - 1.3 * px - w : x + 1.3 * px; g.classList.toggle("off", taken.slice(dots.length).some((o) => l < o[2] && l + w > o[0] && y - 2 * px < o[3] && y + 1.6 * px > o[1])); });
-  }
-  function look(n) {
-    part = n; const to = fit(B[n + 1]), from = V, t0 = performance.now(), me = ++run; box.classList.toggle("in", n >= 0); dots.forEach((d) => d.classList.toggle("here", +d.dataset.g === n)); const on = svg.querySelector(".dt.on"); if (on && n >= 0 && +on.dataset.g !== n) { on.classList.remove("on"); $("#cocard").innerHTML = HINT; }
-    document.querySelectorAll("#cochips button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.g === n));
-    if (!from || calm) { show(to); names(); return; }
-    (function go(t) { if (me !== run) return; const k = Math.min(1, Math.max(0, (t - t0) / 900)), q = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; show(from.map((x, i) => x + (to[i] - x) * q)); if (k < 1) requestAnimationFrame(go); else names(); })(t0);
-  }
-  function pick(id) { const p = D[id]; dots.forEach((d) => d.classList.toggle("on", d.dataset.id === id)); $("#cocard").innerHTML = '<a href="places/' + p[5] + '/" data-p="' + id + '"><img src="img/' + p[3] + '_t.jpg" alt=""' + (p[4] ? ' style="object-position:' + p[4] + '"' : "") + "><span><b>" + esc(p[0]) + "</b><small>" + esc(p[1]) + "</small><span>" + esc(p[2]) + "</span></span></a>"; }
-  $("#cochips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; look(+b.dataset.g); const r = $("#cochips"); r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); });
-  /* lights can be very close together, so a tap takes the nearest one to it. From the whole county, a crowded part comes nearer first */
-  svg.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
-    if (!e.detail) { const d = e.target.closest(".dt"); if (d) pick(d.dataset.id); return; }
-    const r = svg.getBoundingClientRect(), x = V[0] + (e.clientX - r.left) / r.width * V[2], y = V[1] + (e.clientY - r.top) / r.height * V[3], u = V[2] / r.width, N = dots.map((d) => [Math.hypot(d.dataset.x - x, d.dataset.y - y) / u, d]).sort((a, b) => a[0] - b[0]);
-    if (N[0][0] > 34) return; if (part < 0 && N[2] && N[2][0] < 26) { look(+N[0][1].dataset.g); return; } pick(N[0][1].dataset.id);
-  });
+  const $ = (s) => document.querySelector(s), box = $("#comap"), card = $("#cocard"), D = JSON.parse($("#codata").textContent), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, FONT = ["Noto Sans Regular"];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), fc = (f) => ({ type: "FeatureCollection", features: f }), pt = (x, p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: Object.assign({ n: x.n }, p) });
+  if (window.Reels) Reels();
   /* the day out, put on a road trip */
   document.addEventListener("click", async (e) => {
     const a = e.target.closest("[data-from]"); if (!a) return; e.preventDefault(); if (a.busy) return; a.busy = true;
     try { const [G, TR] = await Promise.all([Get("data/guide.json"), Get("data/trails.json")]), by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), t = TR.find((x) => x.id === a.dataset.from); Trips.choose({ ids: t.stops.filter((x) => by[x]), n: t.n, by: (x) => by[x] }); } catch (x) { location.href = a.href; } a.busy = false;
   });
-  let w = 0; addEventListener("resize", () => { if (box.clientWidth === w) return; w = box.clientWidth; V = null; look(part); }); w = box.clientWidth; show(fit(B[0])); if (document.fonts) document.fonts.ready.then(() => { if (part >= 0) names(); });
-  if (window.Reels) Reels();
+
+  /* ---------- what is on it ---------- */
+  const lib = new Promise((ok, no) => { const go = (n) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"; s.onload = ok; s.onerror = () => (n < 4 ? setTimeout(() => go(n + 1), 800 * 2 ** n) : no()); document.head.appendChild(s); }; go(0); });
+  let G, T, A, C, style;
+  try { [G, T, A, C, style] = await Promise.all([Get("data/guide.json"), Get("data/trails.json"), Get("data/ancient.json"), Get("data/crops.json"), fetch("https://tiles.openfreemap.org/styles/dark").then((r) => r.json()), lib]); } catch (e) { box.hidden = true; $("#cochips").hidden = true; return; }
+  const P = G.places, L = G.leys, by = Object.fromEntries(P.map((p) => [p.id, p])), KIND = { ley: "Ley line", long: "Long line", built: "Built in a line", sky: "Sun line", path: "Corpse road", road: "Old road" };
+  const H = G.haunts.map((h) => ({ sort: "pin", k: "haunt", lon: h[0], lat: h[1], n: h[2], t: h[3], id: h[6], pl: h[7], im: h[9], u: "s-" + h[6] })), S = A.map((a) => ({ sort: "anc", k: "stones", lon: a[0], lat: a[1], n: a[2], t: a[4], id: a[6], pl: a[7], im: a[9], u: "a-" + a[6] }));
+  const CC = C.c.map((x) => ({ sort: "crop", k: "crop", lon: x[0], lat: x[1], n: x[2], pl: x[3], w: x[5].length, d: x[5] })), CF = C.f.map((x) => ({ sort: "cropf", k: "crop", lon: x[0], lat: x[1], n: x[2], pl: x[3] + ", " + x[4], t: x[5] })), ALL = P.map((p) => Object.assign(Object.create(p), { sort: "place" })).concat(H, S, CC, CF);
+  const on = new Set(); let day = null, part = -1, map, lights, seen = true, big = false;
+  const want = (k) => !on.size || on.has(k), shown = (x) => want(x.k), line = (l) => want(l.k === "road" || l.k === "path" ? "road" : "ley"), run = (l) => (l.id === "apollo" || l.bend ? l.ll : [l.ll[0], l.ll[l.ll.length - 1]]);
+
+  Ground(style); window.__cmap = map = new maplibregl.Map({ container: "map", style, bounds: [[D.box[0], D.box[1]], [D.box[2], D.box[3]]], fitBoundsOptions: { padding: pad() }, fadeDuration: 150, minZoom: 6, maxZoom: 17, maxBounds: [[-40, 30], [30, 68]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, locale: { "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map", "CooperativeGesturesHandler.WindowsHelpText": "Hold Ctrl and scroll to go closer", "CooperativeGesturesHandler.MacHelpText": "Hold \u2318 and scroll to go closer" } });
+  map.touchZoomRotate.disableRotation();
+  function pad() { const s = innerWidth < 700 && part < 0 && !day ? 12 : 46; return { top: 100, bottom: 48, left: s, right: s }; }
+  const names = (id, src, min, col, size, off) => map.addLayer({ id, type: "symbol", source: src, minzoom: min, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": size, "text-offset": [0, off], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": col, "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
+  map.once("style.load", () => {
+    const src = (id, f) => map.addSource(id, { type: "geojson", data: fc(f) }), ln = (c, p) => ({ type: "Feature", geometry: { type: "LineString", coordinates: c }, properties: p || {} });
+    /* the county, lit round its edge */
+    src("area", D.area.map((r) => ln(r))); map.addLayer({ id: "area-glow", type: "line", source: "area", paint: { "line-color": "#5fa39f", "line-width": 9, "line-blur": 9, "line-opacity": 0.4 } }); map.addLayer({ id: "area", type: "line", source: "area", paint: { "line-color": "#9fd0ca", "line-width": 1, "line-opacity": 0.42 } });
+    src("leys", L.map((l) => ln(run(l), { id: l.id, n: l.n, r: l.k === "road" || l.k === "path" ? 1 : 0 })));
+    src("trail", []); map.addLayer({ id: "trail-edge", type: "line", source: "trail", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#0b0f0e", "line-width": 16, "line-blur": 9, "line-opacity": 0.55 } });
+    src("crops", CC.map((x) => pt(x))); src("anc", S.map((x) => pt(x))); src("pins", H.map((x) => pt(x))); src("places", P.map((x) => pt(x, { k: x.k, id: x.id }))); src("spots", []); src("stops", []);
+    map.addLayer({ id: "road-l", type: "symbol", source: "leys", minzoom: 7.4, layout: { "symbol-placement": "line", "symbol-spacing": 420, "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.06, "text-offset": [0, -0.9], "text-max-angle": 60 }, paint: { "text-color": ["match", ["get", "r"], 1, "#c9aeea", "#d8c678"], "text-halo-color": "#0d100f", "text-halo-width": 1.5 } });
+    names("crops-l", "crops", 9, "#d3b862", 10.5, 0.9); names("anc-l", "anc", 8.4, "#a89c62", 10.5, 0.8); names("pins-l", "pins", 8, "#b9d3cf", 11, 0.9); names("spots-l", "spots", 7, "#e6d9f6", 11.5, 0.7); names("near-l", "places", 8.7, "#bdb7a6", 11.5, 1.2); names("places-l", "places", 6.2, "#e9e2d0", innerWidth < 700 ? 11.5 : 12, 1.2);
+    map.addLayer({ id: "stops-l", type: "symbol", source: "stops", layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 15, "text-offset": [0, -1.15], "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#fff6e2", "text-halo-color": "#a02648", "text-halo-width": 2 } });
+    lights = Light(map, { box, covered: () => !seen, see: () => ({ place: true, haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: want("haunt"), anc: want("stones"), crop: want("crop"), cropf: want("crop"), witch: false, ley: want("ley"), road: want("road"), leyOnly: on.size > 0 && [...on].every((k) => k === "ley" || k === "road"), glow: true, cropOnly: on.has("crop"), witchOnly: false }) });
+    lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("anc", "stones", S); lights.add("crop", "crop", CC); lights.add("cropf", "crop", CF); lights.lines(L);
+    new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (seen) lights.refresh(); }).observe(box);
+    new ResizeObserver(() => { map.resize(); lights.size(); }).observe(box); show();
+  });
+
+  /* ---------- choosing ---------- */
+  function show() {
+    const v = (id, y) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", y ? "visible" : "none"); v("pins-l", want("haunt")); v("anc-l", want("stones")); v("crops-l", want("crop")); v("road-l", want("ley") || want("road"));
+    map.setFilter("road-l", want("ley") && want("road") ? null : ["==", ["get", "r"], want("road") ? 1 : 0]); const kind = on.size ? ["in", ["get", "k"], ["literal", [...on]]] : true, here = ["in", ["get", "id"], ["literal", D.ids]]; map.setFilter("places-l", ["all", here, kind]); map.setFilter("near-l", ["all", ["!", here], kind]);
+    document.querySelectorAll("#cokinds button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === "all" ? !on.size : on.has(b.dataset.k))); lights.refresh();
+  }
+  const slide = (r, b) => r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+  $("#cokinds").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !lights) return; const k = b.dataset.k; if (k === "all") on.clear(); else if (on.has(k)) on.delete(k); else on.add(k); shut(); show(); slide($("#cokinds"), b); });
+  const go = (b, max) => map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(), maxZoom: max || 12, duration: calm ? 0 : 1100 });
+  $("#cochips").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || !lights) return; shut(); document.querySelectorAll("#cochips button").forEach((x) => x.setAttribute("aria-pressed", x === b)); slide($("#cochips"), b);
+    day = b.dataset.t ? T.find((t) => t.id === b.dataset.t) : null; part = b.dataset.g ? +b.dataset.g : -1; const Q = day ? day.stops.map((x) => by[x]).filter(Boolean) : [];
+    lights.trail(Q.length ? Q : null); map.getSource("trail").setData(fc(Q.length ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: Q.map((p) => [p.lon, p.lat]) } }] : [])); map.getSource("stops").setData(fc(Q.map((p, i) => ({ type: "Feature", properties: { n: String(i + 1) }, geometry: { type: "Point", coordinates: [p.lon, p.lat] } }))));
+    if (day) go([Math.min(...Q.map((p) => p.lon)), Math.min(...Q.map((p) => p.lat)), Math.max(...Q.map((p) => p.lon)), Math.max(...Q.map((p) => p.lat))]); else go(part < 0 ? D.box : D.groups[part]);
+  });
+
+  /* ---------- a light, and what it is ---------- */
+  function shut() { if (card.hidden) return; card.hidden = true; lights.select(null, null); lights.spot(null); map.getSource("spots").setData(fc([])); }
+  function open(h, im) { const p = im && im.f ? '<img src="img/' + im.f + '_t.jpg" alt=""' + (im.p ? ' style="object-position:' + im.p + '"' : "") + ">" : ""; card.innerHTML = h(p, p ? "c" : "c no") + '<button type="button" aria-label="Close">&times;</button>'; card.hidden = false; }
+  const link = (href, x, cls) => "<a " + cls + ' href="' + href + '"' + x;
+  function pick(x) {
+    shut(); const body = (a, b, t, m) => "<span><b>" + esc(a) + "</b><small>" + esc(b) + "</small><span>" + esc(t) + "</span>" + (m ? "<em>" + m + "</em>" : "") + "</span></a>";
+    if (x.sort === "place") { lights.select(x.id, null); open((p, c) => link("places/" + x.u + "/", ' data-p="' + x.id + '">', 'class="' + c + '"') + p + body(x.n, x.pl, x.tag), x.im); }
+    else if (x.sort === "crop") { lights.spot(x); open((p, c) => '<div class="' + c + '">' + body(x.n, "Crop circle, " + x.pl, x.d.map((q) => q[0]).join(", ")).replace("</a>", "</div>")); }
+    else if (x.sort === "cropf") { lights.spot(x); open((p, c) => '<div class="' + c + '">' + body(x.n, x.pl, x.t).replace("</a>", "</div>")); }
+    else { lights.spot(x); open((p, c) => link("index.html#" + x.u, ">", 'class="' + c + '"') + p + body(x.n, x.pl, x.t), x.im); }
+  }
+  /* a road or a ley shows the places along it as well */
+  function way(l) { shut(); lights.select(null, l.id); map.getSource("spots").setData(fc(l.m.map((n, i) => ({ type: "Feature", properties: { n }, geometry: { type: "Point", coordinates: l.ll[i] } })))); open((p, c) => link("index.html#l-" + l.id, ">", 'class="' + c + '"') + "<span><b>" + esc(l.n) + "</b><small>" + KIND[l.k] + "</small><span>" + esc(l.note) + "</span><em>" + (l.story ? "Read the rest" : "See it on the big map") + "</em></span></a>"); }
+  card.addEventListener("click", (e) => { if (e.target.closest("button")) shut(); });
+  map.on("click", (e) => {
+    if (!lights) return; const { x, y } = e.point, far = (q) => Math.hypot(q.x - x, q.y - y), N = ALL.filter(shown).map((o) => [far(map.project([o.lon, o.lat])) + (o.sort === "place" ? 0 : 6), o]).filter((o) => o[0] < 30).sort((a, b) => a[0] - b[0]);
+    /* where lights are on top of each other it goes closer, so that the one that opens is the one that was meant */
+    if (N[1] && N[1][0] < 17 && map.getZoom() < 11.5) { map.easeTo({ center: [(N[0][1].lon + N[1][1].lon) / 2, (N[0][1].lat + N[1][1].lat) / 2], zoom: map.getZoom() + 2, duration: calm ? 0 : 800 }); shut(); return; }
+    if (N[0]) { pick(N[0][1]); return; }
+    let best = null, bd = 15; for (const l of L) if (line(l)) { const Q = run(l).map((q) => map.project(q)); for (let i = 1; i < Q.length; i++) { const a = Q[i - 1], b = Q[i], dx = b.x - a.x, dy = b.y - a.y, u = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(a.x + dx * u - x, a.y + dy * u - y); if (d < bd) { bd = d; best = l; } } }
+    if (best) way(best); else shut();
+  });
+
+  /* ---------- filling the screen ---------- */
+  function fill(v) { big = v; box.classList.toggle("full", v); document.documentElement.style.overflow = v ? "hidden" : ""; $("#cobig").setAttribute("aria-label", v ? "Back to the page" : "Fill the screen with the map"); const g = map.cooperativeGestures; if (g) g[v ? "disable" : "enable"](); map.resize(); if (lights) lights.size(); if (card.hidden && !day) go(part < 0 ? D.box : D.groups[part]); }
+  $("#cobig").addEventListener("click", () => fill(!big)); addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!card.hidden) shut(); else if (big) fill(false); } });
 })();

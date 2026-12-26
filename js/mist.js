@@ -43,7 +43,7 @@ void main(){
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, x); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); ready = true;
   }
   let W = 0, H = 0, Q = 0.5, slow = 0, lastN = 0;
-  function size() { W = innerWidth; H = innerHeight; cv.width = Math.round(W * Q); cv.height = Math.round(H * Q); gl.viewport(0, 0, cv.width, cv.height); }
+  function size(w, h) { W = w || W || innerWidth; H = h || H || innerHeight; cv.width = Math.round(W * Q); cv.height = Math.round(H * Q); gl.viewport(0, 0, cv.width, cv.height); }
   cv.addEventListener("webglcontextlost", () => { dead = true; cv.style.opacity = 0; });
   const org = new Float32Array(OCT * 3), wt = new Float32Array(OCT), SH = [3, 71, 139, 203, 29];
   /* ws is how many pixels wide the world is, ox and oy where its corner sits; the grain keeps its size on the screen as you zoom, one layer fading into the next */

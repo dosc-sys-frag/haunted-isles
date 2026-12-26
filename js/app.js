@@ -32,35 +32,6 @@
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
   const FONT = ["Noto Sans Regular"];
-  function dress(style) {
-  for (const l of style.layers) {
-    const p = (l.paint = l.paint || {}), id = l.id;
-    if (l.type === "background") p["background-color"] = "#101917";
-    else if (l.type === "fill") {
-      if (/water/.test(id)) p["fill-color"] = "#04080b";
-      else if (/wood|park|landcover/.test(id)) { p["fill-color"] = "#141c18"; p["fill-opacity"] = 0.7; }
-      else if (/building/.test(id)) p["fill-color"] = "#1a201d";
-      else if (/residential/.test(id)) p["fill-color"] = "#151b18";
-    } else if (l.type === "line") {
-      if (/waterway/.test(id)) p["line-color"] = "#04080b";
-      else if (/motorway/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#3b4741";
-      else if (/highway|road/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#28312d";
-      else if (/railway/.test(id)) p["line-color"] = "#1d2421";
-      else if (/boundary/.test(id)) (l.layout = l.layout || {}).visibility = "none";
-    } else if (l.type === "symbol") {
-      p["text-color"] = /city|country|state/.test(id) ? "#b8b3a2" : "#7f7c70";
-      p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2;
-    }
-  }
-  for (const l of style.layers) {
-    const p = l.paint, id = l.id;
-    if (l.type === "line" && !/waterway|boundary/.test(id)) p["line-opacity"] = ["interpolate", ["linear"], ["zoom"], 6.2, 0, 8, 1];
-    if (l.type === "symbol") { if (/country|state|continent/.test(id)) (l.layout = l.layout || {}).visibility = "none"; else p["text-opacity"] = ["interpolate", ["linear"], ["zoom"], 5.4, 0, 6.4, 0.85]; }
-  }
-  /* moonlight on the coast */
-  { const wi = style.layers.findIndex((l) => l.type === "fill" && l["source-layer"] === "water"); if (wi >= 0) { const w = style.layers[wi], base = { type: "line", source: w.source, "source-layer": "water", filter: ["match", ["get", "class"], ["ocean", "sea"], true, false] };
-    style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
-  }
   /* A link to one place opens on that place. It doesn't start with the whole country and travel. */
   const first = (() => { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h), p = way ? byId[way[2]] : h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("s-") ? H.find((x) => x.id === h.slice(2)) : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
   /* until the map is here, this stands in for it: it remembers what is to be listened for, and lets the rest go by */
@@ -521,7 +492,7 @@
   /* ---------- the map itself ---------- */
   const [style] = await Promise.all([styleOn, libOn]);
   if (early) await new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 200); });   /* the place is on the screen before the phone is given the map to draw */
-  dress(style); TOWNS = style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id);
+  Ground(style); TOWNS = style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id);
   map = makeMap(style); map.touchZoomRotate.disableRotation(); window.__map = map; later.forEach(([k, a]) => map[k](...a));
 
   /* what people open next from here, fetched once the map has settled: the featured ghost and Places while the title is up, then the first of its pictures */

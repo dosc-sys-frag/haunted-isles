@@ -57,7 +57,7 @@ window.Light = function (map, opt) {
   const FOG = [[-1.6, 52.2, 3.3, 0], [0.7, 51.3, 2.6, 0], [-3.9, 50.8, 2.8, 0], [-3.6, 52.4, 2.8, 0], [-1.6, 54.3, 3, 0], [-3.4, 56, 3.1, 0], [-4.6, 57.6, 3.4, 0], [-7.2, 54.2, 3.1, 0], [-8.4, 52.4, 3.3, 0], [-6.4, 53.1, 2.4, 0], [-2.8, 59.2, 2.4, 0],
     [-5, 53.6, 4.4, 1], [2.6, 54.6, 5.4, 1], [-10.5, 55.6, 5.6, 1], [-6.5, 50, 5, 1], [-0.4, 58, 5, 1], [-11.5, 51.6, 4.6, 1]].map((f, i) => ({ x: mx(f[0]), y: my(f[1]), r: f[2] / 360 * 1.5, s: f[3], i }));
 
-  function size() { D = Math.min(1.75, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + "px"; cv.style.height = H + "px"; if (fogs) fogs.size(); draw(performance.now()); }
+  function size() { D = Math.min(1.75, devicePixelRatio || 1); W = opt.box ? opt.box.clientWidth : innerWidth; H = opt.box ? opt.box.clientHeight : innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + "px"; cv.style.height = H + "px"; if (fogs) fogs.size(W, H); draw(performance.now()); }
   function aim() { const q = map.getCenter(), a = map.project(q); z = map.getZoom(); ws = 512 * Math.pow(2, z); ox = a.x - mx(q.lng) * ws; oy = a.y - my(q.lat) * ws; }
   const X = (p) => p.x * ws + ox, Y = (p) => p.y * ws + oy;
   const put = (im, x, y, r, a) => { if (a < 0.004) return; c.globalAlpha = a > 1 ? 1 : a; c.drawImage(im, x - r, y - r, r * 2, r * 2); };
@@ -128,5 +128,36 @@ window.Light = function (map, opt) {
   map.on("movestart", () => { moving = true; }); map.on("moveend", () => { moving = false; kick(); }); map.on("render", () => { if (moving || calm) draw(performance.now()); });
   addEventListener("resize", size); document.addEventListener("visibilitychange", kick); size(); kick();
   /* somebody has come for one place: no slow opening */
-  return { ready() { t0 -= 9000; }, add, lines, trail(S) { trail = (S || []).map((p) => ({ x: mx(p.lon), y: my(p.lat) })); kick(); }, select(p, l) { sel = p || null; selLey = l || null; kick(); }, spot(q) { spot = q ? { x: mx(q.lon), y: my(q.lat) } : null; kick(); }, refresh: kick, stats: () => ({ wisps: wisps.length, embers: embers.length, rings: rings.length, runs: runs.length, pts: pts.length }), time(n) { for (let i = 0; i < n; i++) draw(performance.now()); } };
+  return { size, ready() { t0 -= 9000; }, add, lines, trail(S) { trail = (S || []).map((p) => ({ x: mx(p.lon), y: my(p.lat) })); kick(); }, select(p, l) { sel = p || null; selLey = l || null; kick(); }, spot(q) { spot = q ? { x: mx(q.lon), y: my(q.lat) } : null; kick(); }, refresh: kick, stats: () => ({ wisps: wisps.length, embers: embers.length, rings: rings.length, runs: runs.length, pts: pts.length }), time(n) { for (let i = 0; i < n; i++) draw(performance.now()); } };
 };
+
+/* The ground under it all: OpenFreeMap's dark map, recoloured, with moonlight on the coast. The main map and the county pages use the same one. */
+window.Ground = function (style) {
+  for (const l of style.layers) {
+    const p = (l.paint = l.paint || {}), id = l.id;
+    if (l.type === "background") p["background-color"] = "#101917";
+    else if (l.type === "fill") {
+      if (/water/.test(id)) p["fill-color"] = "#04080b";
+      else if (/wood|park|landcover/.test(id)) { p["fill-color"] = "#141c18"; p["fill-opacity"] = 0.7; }
+      else if (/building/.test(id)) p["fill-color"] = "#1a201d";
+      else if (/residential/.test(id)) p["fill-color"] = "#151b18";
+    } else if (l.type === "line") {
+      if (/waterway/.test(id)) p["line-color"] = "#04080b";
+      else if (/motorway/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#3b4741";
+      else if (/highway|road/.test(id)) p["line-color"] = /casing/.test(id) ? "#0d100f" : "#28312d";
+      else if (/railway/.test(id)) p["line-color"] = "#1d2421";
+      else if (/boundary/.test(id)) (l.layout = l.layout || {}).visibility = "none";
+    } else if (l.type === "symbol") {
+      p["text-color"] = /city|country|state/.test(id) ? "#b8b3a2" : "#7f7c70";
+      p["text-halo-color"] = "#0d100f"; p["text-halo-width"] = 1.2;
+    }
+  }
+  for (const l of style.layers) {
+    const p = l.paint, id = l.id;
+    if (l.type === "line" && !/waterway|boundary/.test(id)) p["line-opacity"] = ["interpolate", ["linear"], ["zoom"], 6.2, 0, 8, 1];
+    if (l.type === "symbol") { if (/country|state|continent/.test(id)) (l.layout = l.layout || {}).visibility = "none"; else p["text-opacity"] = ["interpolate", ["linear"], ["zoom"], 5.4, 0, 6.4, 0.85]; }
+  }
+  /* moonlight on the coast */
+  { const wi = style.layers.findIndex((l) => l.type === "fill" && l["source-layer"] === "water"); if (wi >= 0) { const w = style.layers[wi], base = { type: "line", source: w.source, "source-layer": "water", filter: ["match", ["get", "class"], ["ocean", "sea"], true, false] };
+    style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
+  };
