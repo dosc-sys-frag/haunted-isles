@@ -275,17 +275,6 @@
   }
  },
  {
-  "place": "gowarddolmen",
-  "f": "an_gowarddolmen",
-  "w": 768,
-  "h": 960,
-  "c": {
-   "a": "Tony Bowden",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Goward_Dolmen.jpg"
-  }
- },
- {
   "place": "greywethers",
   "f": "an_greywethers",
   "w": 960,
@@ -1190,17 +1179,6 @@
    "a": "Supergolden",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Royal_Lyceum_Theatre.jpg"
-  }
- },
- {
-  "place": "saltounhall",
-  "f": "an_saltounhall",
-  "w": 500,
-  "h": 375,
-  "c": {
-   "a": "kim traynor",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Saltoun_Hall_-_geograph.org.uk_-_2009801.jpg"
   }
  },
  {

@@ -115,8 +115,8 @@
   "lon": -6.8811,
   "lat": 52.8375,
   "g": "tomb",
-  "text": "A capstone near Carlow that weighs something like a hundred and fifty tons, and is said to be the heaviest in Europe. One end of it slopes down to the ground.",
-  "src": "https://en.wikipedia.org/wiki/Brownshill_dolmen",
+  "text": "A tomb near Carlow with a capstone that weighs more than a hundred tons, and is said to be the heaviest in Europe. People used to call tombs like this one the bed of Diarmuid and Gráinne. She was going to marry Fionn mac Cumhaill and ran away with Diarmuid instead, and every night that they were on the run he put up another of these for them to sleep in.",
+  "src": "https://igp-web.com/Carlow/dolmen.htm",
   "cty": "County Carlow",
   "nat": "Ireland"
  },
@@ -416,17 +416,6 @@
   "src": "https://en.wikipedia.org/wiki/Glencullen_Standing_Stone",
   "cty": "County Dublin",
   "nat": "Ireland"
- },
- {
-  "id": "gowarddolmen",
-  "n": "Goward Dolmen",
-  "lon": -6.0913,
-  "lat": 54.2146,
-  "g": "tomb",
-  "text": "A granite boulder that has slid off its legs, in a farmer's field between Hilltown and Castlewellan. People call it Pat Kearney's Big Stone.",
-  "src": "https://en.wikipedia.org/wiki/Goward_Dolmen",
-  "cty": "County Down",
-  "nat": "N. Ireland"
  },
  {
   "id": "greywethers",
@@ -1072,7 +1061,7 @@
   "lon": -3.6604,
   "lat": 51.0963,
   "g": "circle",
-  "text": "A ring of little stones out on Withypool Hill on Exmoor, about thirty of them, and hardly any of them taller than the heather. There were probably a hundred once.",
+  "text": "A ring of about thirty little stones out on Withypool Hill on Exmoor, and hardly any of them are taller than the heather. Nobody knew that it was there until 1898, when a man called Archibald Hamilton was riding across the hill and his horse stumbled on one of them. There were probably a hundred once.",
   "src": "https://en.wikipedia.org/wiki/Withypool_Stone_Circle",
   "cty": "Somerset",
   "nat": "England"
@@ -1486,24 +1475,13 @@
   "nat": "Wales"
  },
  {
-  "id": "carfurystone",
-  "n": "Carfury Standing Stone",
-  "lon": -5.5849,
-  "lat": 50.1506,
-  "g": "stone",
-  "text": "A stone about ten feet tall in the hills above Penzance, also called Cuckoo Rock. It was dug round over the New Year of 1958, and the diggers found that it had been stood in an oval pit and wedged upright with small stones.",
-  "src": "https://en.wikipedia.org/wiki/Carfury_Standing_Stone",
-  "cty": "Cornwall",
-  "nat": "England"
- },
- {
   "id": "boswensmenhir",
   "n": "Boswens Menhir",
   "lon": -5.6399,
   "lat": 50.139,
   "g": "stone",
-  "text": "A tall stone standing by itself on Boswens Common, three kilometres from St Just, which can be seen from the road. It is also called the Long Stone. The stone circle at Tregeseal is a mile to the west.",
-  "src": "https://en.wikipedia.org/wiki/Boswens_Menhir",
+  "text": "A tall stone standing by itself on Boswens Common, near St Just. From some sides it looks like a woman in a long robe and a hood. They say that animals are afraid to go near it, and when there's snow on the ground a clear circle can be left all the way round it. It's the stone in Mark Jenkin's film Enys Men.",
+  "src": "https://heritageaction.wordpress.com/2023/03/01/boswens-menhir-ancient-history-mystery-and-modern-reverence/",
   "cty": "Cornwall",
   "nat": "England"
  },
@@ -1513,8 +1491,8 @@
   "lon": -5.6084,
   "lat": 50.148,
   "g": "tomb",
-  "text": "What is left of a stone tomb near Madron, which once had a big mound of earth over it. It was dug out late in the eighteenth century, and most of it has been destroyed since. The better known Lanyon Quoit is close by.",
-  "src": "https://en.wikipedia.org/wiki/West_Lanyon_Quoit",
+  "text": "In 1790 a landowner near Madron had a bank of earth carted away, because it was good soil. After about a hundred loads his men came to the stones of a tomb, with half a skull and most of a person's bones underneath. It's said that the man who pulled the tomb down had no luck afterwards. His cattle died and his crops failed, and his neighbours took it as a warning. There are only two big stones left.",
+  "src": "https://www.themodernantiquarian.com/site/1722/west-lanyon-quoit",
   "cty": "Cornwall",
   "nat": "England"
  },

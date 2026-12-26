@@ -1292,8 +1292,8 @@
 },
 "haunt:meldrumhouse": {
 "pictures": "c7e4d49b43",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "4477fd7a55"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "5a62e0772e"
 },
 "haunt:menacuddle": {
 "pictures": "a784e8b5a6",
@@ -1322,8 +1322,8 @@
 },
 "haunt:portlickcastle": {
 "pictures": "97d170e155",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "62a805a263"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "f315e2e4ad"
 },
 "haunt:punchbowllancashire": {
 "pictures": "5324ce7cc6",
@@ -1339,11 +1339,6 @@
 "pictures": "e926b124f2",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "fb1ec0cb0c"
-},
-"haunt:saltounhall": {
-"pictures": "4b0bb0aad8",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "6771553d6c"
 },
 "haunt:shardendlake": {
 "pictures": "27ed96c1ed",
@@ -2725,8 +2720,8 @@
 },
 "stone:boswensmenhir": {
 "pictures": "44731b024b",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "f916cc6ef4"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "b8529bc05b"
 },
 "stone:breenymorestonecircl": {
 "pictures": "97d170e155",
@@ -2745,8 +2740,8 @@
 },
 "stone:brownshilldolmen": {
 "pictures": "0b0762dac8",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "874fec587f"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "eb80fbd6a4"
 },
 "stone:cairnpapplehill": {
 "pictures": "f80fec2022",
@@ -2762,10 +2757,6 @@
 "pictures": "828d6b0bc2",
 "said": "read by the two readers, 26 December 2026, left as it is",
 "words": "4cc7aca435"
-},
-"stone:carfurystone": {
-"words": "5489a868e5",
-"said": "read by the two readers, 26 December 2026, left as it is"
 },
 "stone:carntierna": {
 "pictures": "97d170e155",
@@ -2965,11 +2956,6 @@
 "pictures": "c1b204fe78",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "9e4f85a87b"
-},
-"stone:gowarddolmen": {
-"pictures": "49a4e42bf3",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "aa0bec8d76"
 },
 "stone:greycairnsofcamster": {
 "pictures": "15dbe18ee0",
@@ -3346,8 +3332,8 @@
 },
 "stone:westlanyonquoit": {
 "pictures": "93cea5231c",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "c82052bd76"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "f9b31201b4"
 },
 "stone:whitelady": {
 "pictures": "d74ad7f02b",
@@ -3356,8 +3342,8 @@
 },
 "stone:withypoolstonecircle": {
 "pictures": "e71850845b",
-"said": "read by the two readers, 26 December 2026, left as it is",
-"words": "2bb1d93987"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "6217878fab"
 },
 "stone:woodhenge": {
 "pictures": "ba2e83a09c",
@@ -3381,43 +3367,43 @@
 },
 "story:blaskets": {
 "pictures": "bfcaf07d11",
-"said": "read afresh 25 December 2026, left as it is",
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
 "words": "bee1d3fb02"
 },
 "story:bungay": {
 "pictures": "709c94875e",
-"said": "read afresh 25 December 2026, left as it is",
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
 "words": "72287921ee"
 },
 "story:edgehill": {
 "pictures": "a9cef2c4f0",
-"said": "read afresh 25 December 2026, left as it is",
-"words": "35035046e7"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "aad6099c70"
 },
 "story:flannan": {
 "pictures": "4752598474",
-"said": "read afresh 25 December 2026, left as it is",
-"words": "4caa836549"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "fc67d4ce4b"
 },
 "story:hexham": {
 "pictures": "813bdda45e",
-"said": "read afresh 25 December 2026, left as it is",
-"words": "bcb6383d06"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "33d3520f60"
 },
 "story:oxney": {
 "pictures": "8c24c24b20",
-"said": "read afresh 25 December 2026, left as it is",
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
 "words": "f633bb84c1"
 },
 "story:rendlesham": {
 "pictures": "0d4af53763",
-"said": "read afresh 25 December 2026, left as it is",
-"words": "ce5a57480b"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "49215292f8"
 },
 "story:willington": {
 "pictures": "41ba42ad29",
-"said": "James: both lines didn't make sense; the top line and who he threw himself at are mended",
-"words": "7b195b323a"
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
+"words": "20eef7ef0d"
 },
 "suleskerry": {
 "pictures": "840942020c",
@@ -3451,7 +3437,7 @@
 },
 "templarchurch": {
 "words": "660a6a3b3c",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
+"said": "read by the two readers, 26 December 2026, and the changed lines read again",
 "pictures": "e6e0246bde"
 },
 "tinkinswood": {
