@@ -46,8 +46,9 @@ function face(x,s,o={}){const {look=0,ly=0,blink=0,grin=0,talk=0,dark=0,under=0}
  const ew=9.600+grin*3,ey=-13;[-23,23].forEach(e=>{const h=(7.800+grin*4.600)*(1-blink);if(dark){x.save();x.globalCompositeOperation='lighter';glow(x,e,ey,30,.42,'255,180,60');x.restore()}else E(e,ey,ew+2.400,h+2.200,'#1d0e06');if(h<1){x.strokeStyle='#1d0e06';x.lineWidth=2.200;x.beginPath();x.moveTo(e-9,ey);x.quadraticCurveTo(e,ey+4,e+9,ey);x.stroke();return}const g=x.createRadialGradient(e,ey-3,1,e,ey,ew+1);g.addColorStop(0,'#ffdf7e');g.addColorStop(.55,'#e58f22');g.addColorStop(1,'#7a340a');E(e,ey,ew,h,g);x.save();x.beginPath();x.ellipse(e,ey,ew,h,0,0,TAU);x.clip();E(e+look*3.200,ey+ly*2,5.800-grin*2.200,2.500,'#120803');if(!grin&&!dark){x.fillStyle='rgba(24,11,4,.8)';x.fillRect(e-12,ey-9,24,3.400)}x.restore();E(e-2.700,ey-3,1.700,1.500*(1-blink),'rgba(255,255,255,.95)')});x.restore()}
 /* ---------- what you hear. The scream is made by tools/scream.py ---------- */
 let AC=null,raw=null,cry=null,loud=true;try{loud=localStorage.getItem('hi-sound')!=='off'}catch(e){}
-if(loud)fetch('audio/gef.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{raw=b;if(AC)cook()}).catch(()=>{});
-function cook(){if(!raw||cry)return;const b=raw;raw=null;AC.decodeAudioData(b,d=>{cry=d},()=>{})}
+if(loud)fetch('audio/gef.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{raw=b;cook()}).catch(()=>{});
+/* got ready straight away, so that it's there however soon he comes out */
+function cook(){if(!raw||cry)return;const b=raw;raw=null;try{new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100).decodeAudioData(b,d=>{cry=d},()=>{})}catch(e){}}
 /* a phone only lets a page make a sound once it has been touched */
 function wake(){if(!loud)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){loud=false;return}cook()}if(AC.state!=='running')AC.resume().catch(()=>{})}
 const up=()=>AC&&AC.state==='running';
@@ -61,7 +62,7 @@ function Gef(){
  HO=holes();const img=wall(),dust=[],TOLD=["Leave off.","I'm not decent.","I am a freak, you know.","If you saw me, you'd faint.","All right, then. You asked."],LEFT=["Over here.","You're not very good at this, are you?","I'm not waiting all night."],order=[2,4,0,5,1,3];
  let at=4,from=4,run=0,show=0,n=0,idle=0,called=0,blink=0,nb=2,look=0,lyy=0,fin=0,cx=W*.5,cy=H*.5,lk=0,busy=0,said=0,then=null,wait=0,mx=null,my=null,rat=0,hush=0,hold=0;
  const next=()=>order[(order.indexOf(at)+1)%6],rattle=()=>{const h=HO[at];rat=.65;claws(h.x-30,h.x+30,.5)},tell=t=>{const h=HO[at];hush=2;say(t,h.x,h.y-h.h-26*U<$('ghead').offsetHeight+36?h.y+h.h+78*U:h.y-h.h-22*U)},scurry=()=>{said=0;from=at;at=next();run=.001;show=0;rat=0;claws(HO[from].x,HO[at].x,.75)};
- const later=(s,f)=>{wait=s;then=f},leave=()=>{/* a phone makes no sound until the finger has been lifted once, so wait a moment for that */if(loud&&held&&!up()&&hold<1.2){hold+=.05;hush=2;later(.05,leave);return}say('');root.classList.add('snuffed');fin=.001;scream()};
+ const later=(s,f)=>{wait=s;then=f},leave=()=>{/* a phone makes no sound until the finger has been lifted once, so wait a moment for that */if(loud&&held&&!(up()&&cry)&&hold<1.2){hold+=.05;hush=2;later(.05,leave);return}say('');root.classList.add('snuffed');fin=.001;scream()};
  function poke(){if(fin||run||busy>0||said)return;busy=.45;idle=0;tell(TOLD[n++]);rattle();said=1;later(n<5?.7:.5,()=>n<5?scurry():leave())}
  return {move(a,b){lk=1;cx=a;cy=b},press(a,b){lk=1;cx=a;cy=b;const h=HO[at];if(Math.hypot(a-h.x,b-h.y)<78*U)poke()},key(){lk=1;cx=HO[at].x;cy=HO[at].y;poke()},
  draw(dt){busy-=dt;if(wait>0&&(wait-=dt)<=0){const f=then;wait=0;then=null;f&&f()}nb-=dt;if(nb<0){blink=1;nb=1.5+Math.random()*3.5}blink=Math.max(0,blink-dt*6);
@@ -89,7 +90,7 @@ function done(){$('gh').textContent='You fainted';$('gp').textContent='He did wa
 function size(){const b=stage.getBoundingClientRect();W=b.width;H=b.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;U=cl(Math.min(W/390,H/640),.78,1.35)}
 function start(){say('');$('gh').textContent="There's no page here";$('gp').textContent="There's something behind the wall, though. See if you can find it.";root.classList.add('hunt');root.classList.remove('fainted');$('gend').hidden=!calm;size();me=Gef();last=0;requestAnimationFrame(frame)}
 let held=0;addEventListener('pointerdown',e=>{held=e.pointerType==='mouse'?0:1},{passive:true,capture:true});
-const pt=(e,f)=>{if(!me)return;const b=cv.getBoundingClientRect();me[f](e.clientX-b.left,e.clientY-b.top)};
+const pt=(e,f)=>{if(!me)return;if(!AC&&e.pointerType==='mouse')wake();const b=cv.getBoundingClientRect();me[f](e.clientX-b.left,e.clientY-b.top)};
 cv.addEventListener('pointerdown',e=>pt(e,'press'));cv.addEventListener('pointermove',e=>pt(e,'move'));['pointerup','click','touchend','keydown'].forEach(t=>addEventListener(t,wake,{passive:true}));
 cv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&me){e.preventDefault();me.key()}});
 $('gagain').addEventListener('click',()=>{start();cv.focus({preventScroll:true})});
