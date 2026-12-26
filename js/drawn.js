@@ -279,7 +279,7 @@ window.Drawn = (function () {
   function icon(g, id, x, y, s, px) {
     const n = Math.max(24, Math.round(s * px)), key = id + n; let c = KEPT[key];
     if (!c) { c = KEPT[key] = document.createElement("canvas"); c.width = c.height = n; const q = c.getContext("2d"), k = n / 64; q.scale(k, k); q.save(); q.beginPath(); path(q, "M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z", "#0a1212"); q.clip(P["M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"]);
-      if (EXTRA[id]) EXTRA[id](q); else { const [a, b, w] = TILE[id] || TILE.ghost; q.fillStyle = grad(q, 0, 0, 0, 64, "#16292c", "#0b1415", "#0a1010"); q.fillRect(0, 0, 64, 64); q.save(); q.translate(32, 58); q.scale(64 / w, 64 / w); q.translate(-a, -b); D[TILE[id] ? id : "ghost"].d(q, 9.2); q.restore(); }
+      if (EXTRA[id]) EXTRA[id](q); else { const [a, b, w] = TILE[id] || [0, 4, D[id].w * 0.8]; q.fillStyle = grad(q, 0, 0, 0, 64, "#16292c", "#0b1415", "#0a1010"); q.fillRect(0, 0, 64, 64); q.save(); q.translate(32, 58); q.scale(64 / w, 64 / w); q.translate(-a, -b); D[id].d(q, 9.2); q.restore(); }
       q.restore(); q.lineWidth = 1.6; q.strokeStyle = "rgba(201,236,231,.42)"; q.stroke(new Path2D("M14 .8H50A13.200 13.200 0 0 1 63.200 14V50A13.200 13.200 0 0 1 50 63.200H14A13.200 13.200 0 0 1 .8 50V14A13.200 13.200 0 0 1 14 .8Z")); }
     g.drawImage(c, x - s / 2, y - s / 2, s, s);
   }

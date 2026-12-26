@@ -10,7 +10,7 @@
   /* the nights, from the list below */
   const by = {}; document.querySelectorAll("#months .month").forEach((s) => s.querySelectorAll("li").forEach((li) => { const d = +li.dataset.d, m = +s.dataset.m; if (!d) return; const k = m + "-" + d; (by[k] = by[k] || { m, d, a: at(m, d), li: [] }).li.push(li); }));
   const L = Object.values(by).sort((a, b) => a.a - b.a); if (!L.length) return;
-  L.forEach((x) => { x.kind = ["back", "sun", "was"].find((k) => x.li.some((l) => l.dataset.k === k)); x.icons = [...new Set(x.li.map((l) => l.querySelector("a").dataset.p).filter((p) => Night.ICON[p]))]; });
+  L.forEach((x) => { x.kind = ["back", "sun", "was"].find((k) => x.li.some((l) => l.dataset.k === k)); x.icons = [...new Set(x.li.map((l) => l.querySelector("a").dataset.p).filter((p) => Drawn.D[p]))]; });
   box.innerHTML = '<div class="yw" aria-hidden="true"><canvas class="yc"></canvas><div class="yr"></div><div class="yz"></div><div class="yt"><b></b><span></span></div></div><div class="yb"><button type="button" data-g="-1">&larr; Earlier</button><button type="button" data-g="1">Later &rarr;</button></div><ul class="cal" aria-live="polite"></ul>'; box.hidden = false;
   const w = box.querySelector(".yw"), ring = w.querySelector(".yr"), cv = w.querySelector("canvas"), g = cv.getContext("2d"), yt = w.querySelector(".yt"), ul = box.querySelector("ul");
   let S = 0, D = 1; const size = () => { D = Math.min(3, devicePixelRatio || 1); S = w.clientWidth; cv.width = cv.height = S * D; dirty(); };
@@ -36,7 +36,7 @@
     yt.querySelector("span").innerHTML = aw.say + "<br>" + moonName(x.p); yt.classList.toggle("hot", aw.n === 0);
     if (navigator.vibrate && drag) try { navigator.vibrate(6); } catch (e) { /* not on this phone */ }
   }
-  function cards() { ul.textContent = ""; cur.li.forEach((li) => { const c = li.cloneNode(true), a = c.querySelector("a"), pic = Night.tile(a.dataset.p, 40); c.hidden = false; c.classList.remove("today"); if (pic) { c.classList.add("has"); a.append(pic); } ul.append(c); }); box.dispatchEvent(new CustomEvent("night", { detail: cur.m })); }
+  function cards() { ul.textContent = ""; cur.li.forEach((li) => { const c = li.cloneNode(true), a = c.querySelector("a"), pic = Night.tile(a.dataset.p, 40); c.hidden = false; c.classList.remove("today"); if (pic) { c.classList.add("has"); a.append(pic); } ul.append(c); }); box.dispatchEvent(new CustomEvent("night", { detail: { m: cur.m, at: cur.m + "-" + cur.d } })); }
   let shown = null; const settle = () => { if (shown !== cur) { shown = cur; cards(); } };
 
   function draw(n) {
@@ -79,5 +79,5 @@
   box.querySelector(".yb").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; vel = 0; const from = to || cur; to = L[(L.indexOf(from) + +b.dataset.g + L.length) % L.length]; need = true; });
   new IntersectionObserver((E) => { seen = E[0].isIntersecting; need = true; }).observe(w); addEventListener("resize", size); if (document.fonts) document.fonts.ready.then(dirty);
   /* it starts on tonight, or the next night that has something, and turns to it from a few weeks before */
-  const first = L.slice().sort((a, b) => Night.away(a.m, a.d).n - Night.away(b.m, b.d).n)[0]; size(); rot = first.a - (calm ? 0 : 0.7); to = first; show(nearest(rot)); requestAnimationFrame(frame);
+  const kept = by[new URLSearchParams(location.search).get("at")], first = kept || L.slice().sort((a, b) => Night.away(a.m, a.d).n - Night.away(b.m, b.d).n)[0]; size(); rot = first.a - (calm || kept ? 0 : 0.7); to = first; show(nearest(rot)); requestAnimationFrame(frame);
 })();

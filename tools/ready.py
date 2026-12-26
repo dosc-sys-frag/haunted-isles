@@ -12,7 +12,7 @@ ID is a place's id, or kind:id for the others, such as haunt:cloisters, stone:ar
 import glob, hashlib, http.server, json, os, re, socket, sys, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import J, ROOT, build
-import check
+import check, nights
 os.chdir(ROOT)
 BOOK = 'content/ready.json'; OUT = '/tmp/ready'
 PHONE, DESK = (390, 664), (1280, 800)
@@ -52,6 +52,7 @@ def needs(D, B, k):
     w, F, _ = D[k]; b = B.get(k, {}); N = []
     if b.get('words') != mark(w): N.append('to be read')
     if F and b.get('pictures') != file_mark(F): N.append('its pictures to be looked at')
+    if ':' not in k: N += nights.wants(k)
     return N
 # ---------- pictures ----------
 LISTS = ['places.html', 'trails.html', 'patterns.html', 'stories.html', 'pictures.html', 'scariest.html', 'about.html']
@@ -113,6 +114,16 @@ def pictures(keys, D, sheet=True):
         for n, (im, l, f) in enumerate(T): im.thumbnail((240, 240)); x, y = n % c * 250 + 5, n // c * 280 + 5; S.paste(im, (x, y)); d.text((x, y + 243), l, fill='white'); d.text((x, y + 256), f, fill='#9ab')
         o = f"{OUT}/{k.replace(':', '-')}.png"; S.save(o); made.append((o, len(T)))
     return bad, made
+def night_sheets(ids):
+    from playwright.sync_api import sync_playwright
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+    H = type('H', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *a: None}); srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    with sync_playwright() as p:
+        exe = next((x for x in ('/usr/bin/google-chrome', '/usr/bin/chromium') if os.path.exists(x)), None); b = p.chromium.launch(executable_path=exe, args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'])
+        def page(u):
+            c = b.new_context(viewport={'width': 390, 'height': 780}, device_scale_factor=2, service_workers='block'); c.add_init_script("sessionStorage.setItem('hi-cover','1')"); g = c.new_page(); g.goto(f'http://127.0.0.1:{port}/{u}'); return g
+        out = nights.sheet(ids, page); b.close()
+    srv.shutdown(); return out
 # ---------- reading ----------
 READ = """Read it once from the top, in the order a visitor meets it, as somebody who knows nothing about it. Then answer in your own words:
   1. What did it make you want to find out, and where were you told? If you knew before the end, what gave it away: the line at the top, a name, a caption, the button?
@@ -145,7 +156,17 @@ def main():
         print('  The table "What is joined to what" in ADDING.md has the parts done by hand: trails, themed rows, an older short haunting at the same spot.')
     bad, made = pictures(keys, D, '--all' not in a); print('\n3. Pictures'); [print('  PUT RIGHT:', x) for x in sorted(set(bad))] or print('  nothing wrong that can be measured')
     for o, n in made: print(f'  LOOK AT {o}: {n} ways it is shown. Has anybody lost a head, or a tower its top?')
+    dated = [k for k in keys if ':' not in k and nights.of(k)]
     if '--pictures' not in a:
+        print('\n   A date of its own')
+        for k in keys:
+            if k.startswith('date:'): print('  ' + k + ': run this for the place it belongs to as well'); continue
+            if ':' in k: continue
+            for x in nights.wants(k): print(f'  STILL NEEDS {x} ({k})'); stop = 1
+            if nights.loose(k): print(f"  {k} says {', '.join(nights.loose(k))} and isn't on the calendar. Does something come back then, or did it happen on that day? If so, add it to content/calendar.json. If the date is only passing, leave it")
+        if dated:
+            for o in night_sheets(dated): print(f'  LOOK AT {o}: the wheel, the map and the words, as they will be on the night. Would somebody who knows the place know the drawing?')
+        else: print('  none')
         print('\n4. ' + READ)
         for k in keys: print(f'\n--- {k}'); [print('  ' + x) for x in D[k][0]]
     return 1 if stop or bad else 0

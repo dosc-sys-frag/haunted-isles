@@ -26,6 +26,20 @@ This is the one flow for all of it, whichever chat is doing the work: a place, a
 4. **Read it once, as somebody who knows nothing about it,** and answer the questions. Then `--read "what you found"`. See "Reading it afterwards".
 5. **Push to `draft`.** James looks. It goes live when he says so.
 
+### If it has a date of its own
+
+James, 26 December 2026: "If there's a date attributed to it, then we obviously need to create the right icons for it, place it on the calendar, and highlight the dates within the actual text in the same way." This goes for anything new, and for an old entry when a date is found for it.
+
+A date of its own is a night when something is said to come back, a sunrise or a gathering, or the day the thing happened. A date that is only passing (when a book came out, when a house was sold) isn't one. All of it is about one place, so a short haunting or an old stone that turns out to have a night is worth writing up as a full place first.
+
+1. **On the calendar.** Add it to `calendar` in the draft, or with a draft of type `calendar`. `kind` is `back` if it is said to return, `sun` for a sunrise or a gathering, `was` if it only happened then. Use `was` for a real person's death, even if they are said to walk. `day` is 0 when there is only a month or the day moves, like Easter: it goes in the list, and not on the wheel or the map.
+2. **A drawing.** In `js/drawn.js`, in `D`, under the place's id. **Look at the photograph of the place first, and draw that.** Arthur's Stone was drawn as a slab on three legs, and James said that it "looks really odd and unrecognisable". It shows the thing the story is about, in detail and lit from inside like the others, never a plain symbol: he found flat icons "too crude". Everything in it comes from the entry. It stands on y = 0 with its middle at x = 0, and moves a little. Then say in `TILE` which part makes the small icon, and check that it can be told apart at 20 wide. Every place has its own, because the same picture two nights running "looks odd".
+3. **The date in the words.** The site lights it wherever the story says it ("19 May", "New Year's Eve", "the first of May"). It glows on that night only. On every other day it is ordinary words, with nothing to tap and no count of the nights left: James, 26 December 2026, "if somebody has to wait, you know, most of a year to get there, it just doesn't make sense". If the story only says "every year on that day", put the date in where it belongs. A new way of saying a date goes in `ALSO` or `ORD` in `js/night.js`.
+
+The site does the rest from those three: the icon on the map on its night, the place on the wheel with that night's moon, the icon on its card, "Tonight" or "On this day in 1913" at the top of the entry, and the date glowing in the story. Nothing is listed by hand anywhere else.
+
+`tools/ready.py ID` stops if any of the three is missing, asks about a date in the words that isn't on the calendar, and makes one picture of the wheel, the map and the words as they'll be on the night. To try any night on any page, end the address in `?on=12-31`, and `?on=off` to stop. `content/undrawn.json` holds the places from before 26 December 2026 that are still waiting for a drawing. Take a place out of it when it's drawn, and never add one.
+
 `python3 tools/ready.py` with nothing after it lists whatever is new or changed and not finished, in any chat's work. `check.py` gives the number. It should be nought before anything goes live. The record is `content/ready.json`: it holds a mark of the words and pictures, so a later change opens that piece again by itself.
 
 A new kind of content needs three lines in `everything()` in `tools/ready.py`: its words in the order they're met, its pictures, and the page it opens on. A new page that shows places' pictures goes in `LISTS` there.
@@ -63,7 +77,7 @@ On 25 December 2026 every entry was read afresh. 63 were changed because they ga
 | Nearby places | Worked out again for every place | Built |
 | Temper, nerve, last seen, seen by | Shown from its `grade` | Built |
 | Places page | One more card | Built |
-| Calendar | Added if the draft has `calendar` entries | Built |
+| Calendar, its wheel, the icon on the map and the date lit in the story | Needs a `calendar` entry, a drawing in `js/drawn.js` and the date in the words: see "If it has a date of its own" | Built from those |
 | Leys, sun lines, old roads and corpse roads | Every place, short haunting and old stone is measured against every line. A line lists what stands on it, and the place says which lines it is on. `add.py` says which | Built, `tools/lines.py` |
 | Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
 | Themed rows on the Places page | | By hand, `js/rows.js`, which the road trip planner uses too |

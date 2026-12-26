@@ -73,9 +73,9 @@ def build():
     KIND = ['circle', 'stone', 'tomb', 'well', 'fort', 'mound']
     json.dump([[a['lon'], a['lat'], a['n'], KIND.index(a['g']), a['text'], a['src'], a['id'], a.get('pl') or beside(a)] + more(a['id'], anc_et, dict(circle='stones', stone='stones', tomb='mound', mound='mound', fort='fort', well='well')[a['g']]) + [a.get('nat', '')] for a in ANCIENT], open('data/ancient.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     assert not ph, f'photographs for places that are not on the map: {list(ph)}'
-    nights = {}
+    nights = {}; AT = {p['id']: p for p in P}
     for e in J('content/calendar.json'):
-        if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text'], e['kind']])
+        if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text'], e['kind'], AT[e['link']]['lat'], AT[e['link']]['lon']])
     json.dump(nights, open('data/nights.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
