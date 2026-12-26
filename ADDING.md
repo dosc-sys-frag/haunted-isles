@@ -255,6 +255,8 @@ It comes from the visiting note and never from how frightening the story is. If 
 
 "Last seen" shows at the top beside the face. The page puts "Last seen" in front of a date by itself, leaves "People still report it" alone, and keeps anything after a comma for lower down (`seen` in `js/grades.js`). So put the date first and the explanation after the comma.
 
+The six wordings and pictures are also in the trip invitation email: `PLACE` in `supabase/functions/ferryman/mail.ts` and `email/place0.png` to `place5.png`. If one changes, change it there too and deploy the function again. The old `email/candles*.png` stay, because emails already sent use them.
+
 **Nothing is graded where there is no ghost and nothing is said to haunt the place** (James, 25 December 2026: "if the thing doesn't have a ghost and it's not haunted, then it shouldn't have that"). An old stone, a well or a ruin that only has its history gets `"last": "Never"`, an empty `by` and both numbers at 0, so no face, no picture of the place and no "seen by" are shown and it stays off the gradings list. `check.py` stops anything else. A legend counts as a story (a giant buried sitting up, a king turned to stone), and those are graded as before with "Only in the story".
 
 Nothing is graded where something cruel really happened to real people: witch trials, murders, executions that are the story itself. Leave `last` and `by` empty and both numbers at 0. No face, no picture of the place and no "seen by" are shown, and the place stays off the gradings list.
