@@ -168,9 +168,12 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8rem);margin-top:22px}#picktitle{font-size:1.8rem}
 .pl-det{margin:14px 0 0;border:1px solid var(--moss);border-radius:12px;background:var(--bog);padding:0 14px}.pl-det summary{display:flex;align-items:center;min-height:48px;cursor:pointer;color:var(--wisp);list-style:none}.pl-det summary::-webkit-details-marker{display:none}.pl-det summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1}.pl-det[open] summary::after{content:"\2212"}.pl-det .pl-form{margin:0 0 18px}
 @media(min-width:760px){.pl-stops{max-width:760px}.pl-det{max-width:760px}}
-/* changing the order on the trip itself, under the route */
+/* the stops on the trip itself, under the route */
 .tp-ord{margin:4px 0 0}.tp-ord [hidden],.tp-hh [hidden],.tp-ord[hidden]{display:none!important}.tp-hh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px}.tp-hh .tp-quiet{flex-basis:auto;margin:0}.tp-hh h2{margin-bottom:4px}
-.tp-map{scroll-margin-top:calc(var(--navh) + 10px)}#torder .btn.go{margin-top:14px}#torder .pl-stops{margin-top:4px}
+.tp-map{scroll-margin-top:calc(var(--navh) + 10px)}#torder .pl-stops{margin-top:4px}.tp-stop{scroll-margin-top:14px}
+.pl-stops.calm .mv{display:none}#tools{justify-content:space-between}#tedits{margin-left:auto}#tedit{margin-top:6px}
+.tp-undo{position:fixed;left:50%;bottom:calc(var(--navh) + 14px);z-index:8;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 28px);padding:4px 18px;min-height:48px;background:#1b211e;border:1px solid var(--moss);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.6);font-size:.95rem;line-height:1.3;opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:opacity .25s,transform .25s,visibility .25s}.tp-undo.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.tp-undo button{min-height:44px;border:0;background:none;padding:0;color:var(--wisp);font:400 .98rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}@media(min-width:900px){.tp-undo{bottom:24px}}
 .tp-legs{display:flex;flex-wrap:wrap;gap:8px 12px}
 /* a stop with no picture: its number beside its name, and the words across the whole card */
 .tp-stop.bare{display:block}.tp-stop.bare .tp-text{position:relative;padding:16px 16px 10px 62px!important}.tp-stop.bare .tp-no{left:14px;top:14px}
@@ -181,7 +184,7 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 .di summary .no{font:italic 400 1.3rem/1 var(--display);color:var(--rose);text-align:center}.di-n b{display:block;font:400 1.2rem/1.2 var(--display)}.di-n small{display:block;color:var(--wisp);font-size:.9rem;line-height:1.4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.di.has .di-n small{color:var(--ash)}.di details[open] .di-n small{display:none}
 .di summary .di-e{width:44px;height:44px;margin:0;transform:none;border-radius:8px;filter:none}.di summary .di-e[hidden]{display:none}.di-o{padding:0 14px 8px}
 .tp-diary ol{gap:8px}
-@media print{.di summary::after,.di-n small,.di summary .di-e,.tp-ord,.tp-hh .tp-quiet{display:none!important}.di summary .no,.di-n b{color:#111}}
+@media print{.di summary::after,.di-n small,.di summary .di-e,.tp-ord,.tp-undo,.tp-hh .tp-quiet{display:none!important}.di summary .no,.di-n b{color:#111}}
 
 /* the trips on the planner: the card is the trip, and what can be done to it sits quietly under it */
 .pl-mine{gap:18px}.pl-mine li{display:block;padding:0;border:0;background:none;border-radius:0}.pl-mine .fh-trip b{font-size:1.5rem}.pl-mine .ch{display:flex;gap:20px;padding:0 4px}.pl-mine .ch button{min-height:40px;color:var(--ash);font-size:.88rem}
