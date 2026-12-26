@@ -1,0 +1,67 @@
+{
+ "id": "knucker",
+ "nat": "England",
+ "n": "The Knucker Hole",
+ "pl": "Lyminster, West Sussex",
+ "k": "strange",
+ "era": "Medieval, people say",
+ "lat": 50.834,
+ "lon": -0.5478,
+ "tag": "The dragon in the pool was eating everybody, until a boy from the village baked it a pie",
+ "text": [
+  "Just beyond the church at Lyminster there's a small round pool, very deep and very blue, that never freezes. People used to say that it had no bottom. They took all six of the bell ropes from the church tower and tied them end to end and let them down into it, and the end never touched anything. When it was measured properly it was about thirty feet.",
+  "A dragon called the Knucker lived in it. It flew all over that part of the country, and carried off sheep and cows, and men and women and children, and ate them on the marshes by the river. The King promised his daughter to anybody who could kill it, and in one story a knight came by and did it and got the princess. In the village they say that it was a local boy called Jim Puttock. He made the biggest pie that anybody had ever seen, and put poison in it, and took it down to the pool on a horse and cart. The Knucker ate the pie, and then the horse, and then the cart, and while it was lying there with a pain in its stomach he came back and cut off its head.",
+  "Then he wiped his mouth with the back of his hand, and fell down dead. He'd got some of the poison on it, or some of the blood.",
+  "There's a very old gravestone in the church, with no name on it, and they say that it's his. The pool is behind a locked gate now, with a high fence round it, and it still doesn't freeze."
+ ],
+ "visit": "The gravestone is inside St Mary Magdalene's church. The pool is a few yards north of it, on private land behind a locked gate and a high fence. It's very deep, so don't try to get in.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Everybody who lived within reach of the marshes",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Samuel Evershed, The Dragon-slayer of Lyminster, Sussex Archaeological Collections, 1866",
+   "https://archive.org/details/sussexarchaeolog18suss_0"
+  ],
+  [
+   "Sussex Exclusive, In Search of the Lyminster Knucker",
+   "https://sussexexclusive.com/in-search-of-the-lyminster-knucker-west-sussex"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The deep pool that never freezes, the six bell ropes, about thirty feet, the monster and the marshes, the King's daughter, the stranger, the gravestone",
+   "src": "https://archive.org/details/sussexarchaeolog18suss_0"
+  },
+  {
+   "says": "Jim Puttock and the pie, the poison or the blood, the slab in the church, the locked gate and fence",
+   "src": "https://sussexexclusive.com/in-search-of-the-lyminster-knucker-west-sussex"
+  }
+ ],
+ "im": {
+  "f": "knucker-slayer-gravestone",
+  "w": 1000,
+  "h": 613,
+  "c": {
+   "a": "Samuel Evershed, 1866",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/sussexarchaeolog18suss_0"
+  }
+ },
+ "ex": {
+  "f": "knucker-slab-lyminster-church",
+  "w": 480,
+  "h": 640,
+  "c": {
+   "a": "Basher Eyre",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/2625251"
+  },
+  "cap": "The gravestone as it is now, inside Lyminster church",
+  "by": "they say that it's his"
+ }
+}

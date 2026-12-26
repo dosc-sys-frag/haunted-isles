@@ -1,0 +1,61 @@
+{
+ "id": "woewater",
+ "nat": "England",
+ "n": "The woe-water",
+ "pl": "The Bourne, Whyteleafe, Surrey",
+ "k": "strange",
+ "era": "1473 to now",
+ "lat": 51.3148,
+ "lon": -0.0863,
+ "tag": "There's a stream in the valley that was only supposed to run when something terrible was coming",
+ "text": [
+  "Most of the time the valley that runs down from Warlingham to Croydon has no river in it. It's chalk, and so dry that people once had to drive their cattle a long way to find them something to drink. But every so often, with no warning, water comes up in the fields, and runs down the valley for months, and stops.",
+  "John Warkworth put it in his chronicle in 1473, with several more of the same kind from other parts of England. They were called woe-waters. People had learned what they meant. If the water was clear there was going to be famine, or plague. If it was thick and dirty there was going to be a battle.",
+  "Two hundred years later John Aubrey was told that it rose in a grove of yew trees, and ran for a few miles, and went into the ground, and came up again at the end of Croydon. By then it ran for any great change in the kingdom, and not only for the bad ones. It had run from Christmas until May in 1660, when Charles II came home to be King. It ran before the plague came to London in 1665, and it ran again in 1688, just before James II was driven out.",
+  "The water still comes up after a very wet winter, when the chalk is full, and in 2014 there was a flood. Nobody seems to have written down whether the water was clear."
+ ],
+ "visit": "There's nothing to see in most years. If the stream is up, keep away from the edge and off flooded paths.",
+ "grade": {
+  "last": "It ran in 2014",
+  "by": "People all down the valley, who watched it come up out of the ground",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "John Warkworth's chronicle for 1473",
+   "https://archive.org/details/edwardfourth00camduoft"
+  ],
+  [
+   "R. C. Hope, The Legendary Lore of the Holy Wells of England, with Aubrey's account",
+   "https://archive.org/details/legendaryloreofh00hope"
+  ],
+  [
+   "The Bourne Society, The Bourne through the Ages",
+   "https://bournesoc.org.uk/?p=84"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "1473, the woe-waters, Croydon among them; foul water for battle, clear for dearth or pestilence",
+   "src": "https://archive.org/details/edwardfourth00camduoft"
+  },
+  {
+   "says": "The yews at Westhall in Warlingham, the end of Croydon; Christmas to May 1660, before the plague of 1665, and before 1688",
+   "src": "https://archive.org/details/legendaryloreofh00hope"
+  },
+  {
+   "says": "A chalk spring that runs after wet winters; the flood of 2014",
+   "src": "https://bournesoc.org.uk/?p=84"
+  }
+ ],
+ "im": {
+  "f": "wood_woewater",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null,
+ "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"
+}

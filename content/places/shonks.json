@@ -1,0 +1,60 @@
+{
+ "id": "shonks",
+ "nat": "England",
+ "n": "Piers Shonks",
+ "pl": "Brent Pelham, Hertfordshire",
+ "k": "strange",
+ "era": "1086, people say",
+ "lat": 51.9572,
+ "lon": 0.0847,
+ "tag": "The Devil swore to have Piers Shonks whether he was buried inside the church or outside it",
+ "text": [
+  "There was a dragon at Brent Pelham that lived under a yew tree, and Piers Shonks went out and killed it. He had hounds that were so fast that people said they had wings. When the thing was dead the Devil came up out of the ground in a rage, because it had belonged to him. He swore that he'd have Shonks for it, body and soul, whether they buried him inside the church or outside.",
+  "Shonks was a very old man when he came to die. He asked for his bow, and shot an arrow at the church. It went in through a window on the south side and hit the wall opposite, and that was where he told them to put him. He's still there. The writing over him says that he died in 1086. The tomb is in the thickness of the north wall, neither inside the church nor out of it, with a black marble lid that has a cross on it, and the foot of the cross goes down into a dragon's mouth.",
+  "The wall was being mended in about 1835, and somebody dug into the back of the tomb and found bones in there. They were very big ones. The two churchwardens, Mr Morris and Mr Brand, helped themselves to a finger bone each, and a single joint was as long as an ordinary man's whole finger. Mr Morris said that he never had any peace while he had his, and he went and put it back.",
+  "Mr Brand kept his. Then one day it had gone from the place where he'd put it, and he never knew how."
+ ],
+ "visit": "St Mary's church is open every day. The tomb is in the wall across from the door.",
+ "grade": {
+  "last": "In about 1835, when the tomb was opened",
+  "by": "The two churchwardens, who each took a finger bone",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "W. B. Gerish, A Hertfordshire St George, 1905",
+   "https://archive.org/details/hertfordshire00geriuoft"
+  ],
+  [
+   "Bygone Hertfordshire, edited by W. Andrews, 1898",
+   "https://archive.org/details/b24886506"
+  ],
+  [
+   "A Church Near You, on visiting",
+   "https://achurchnearyou.com/church/7838/find-us"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The dragon under the yew, the hounds with wings, the Devil's threat, the arrow, the tomb in the north wall and the verse with 1086; the repairs of 1835, Mr Morris and Mr Brand and the finger bones",
+   "src": "https://archive.org/details/hertfordshire00geriuoft"
+  },
+  {
+   "says": "The church is open every day",
+   "src": "https://achurchnearyou.com/church/7838/find-us"
+  }
+ ],
+ "im": {
+  "f": "brent-pelham-church",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Malc McDonald",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/6380216"
+  }
+ },
+ "ex": null
+}

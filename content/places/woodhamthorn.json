@@ -1,0 +1,53 @@
+{
+ "id": "woodhamthorn",
+ "nat": "England",
+ "n": "The midnight thorn of Woodham Ferrers",
+ "pl": "Woodham Ferrers, Essex",
+ "k": "strange",
+ "era": "1893 and before",
+ "lat": 51.6645,
+ "lon": 0.5983,
+ "tag": "Every year, on the fifth of January, people went out in the dark to look at a bush",
+ "text": [
+  "The fifth of January is Christmas Eve by the old calendar. That was given up in 1752, and nearly everybody went over to the new one. At Woodham Ferrers there was an old thorn bush, in a hedge in a far corner of the parish, that people said was still keeping the old one.",
+  "A hundred and forty years later there were still people going out to it on the old night. In January 1893 one of the London papers heard about it and said that the thorn had come into leaf at midnight in front of them all, and that a few hours afterwards the leaves had gone. The rector, Mr Plumtree, wrote to the paper to say what he knew. It was true that some people went every year. His neighbours swore that the bush put out green shoots in the middle of winter, and that the colder it was the better they came, and a man he trusted had gone there that night and picked a sprig with green on it.",
+  "He went and cut a branch himself. It was an ordinary thorn, but the sap was up in it, after some of the hardest weather for years, and it shouldn't have been. He didn't believe that it was a miracle, he said, but he couldn't explain it.",
+  "There was no story about it that he could find. Nobody in the village could tell him why the thorn did it, or who had first gone out to look. They only knew which night."
+ ],
+ "visit": "Nobody wrote down which hedge it was, and it may well have gone. The pin is on St Mary's church.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Holy Thorn at Woodham Ferrers, The Essex Naturalist, 1893",
+   "https://archive.org/details/essexnaturalistb07esse"
+  ],
+  [
+   "Hidden East Anglia, on the thorn",
+   "https://hiddenea.com/essexw.htm"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "5 January 1893, the Standard's report, the leaves at midnight, the rector Mr Plumtree's letter, the neighbours, the sprig, the branch with the sap up, no legend that he could find",
+   "src": "https://archive.org/details/essexnaturalistb07esse"
+  },
+  {
+   "says": "The old Christmas Eve, by the calendar given up in 1752",
+   "src": "https://archive.org/details/essexnaturalistb07esse"
+  }
+ ],
+ "im": {
+  "f": "wood_thorn",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null,
+ "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"
+}

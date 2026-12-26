@@ -1,0 +1,71 @@
+{
+ "id": "murrell",
+ "nat": "England",
+ "n": "Cunning Murrell",
+ "pl": "Hadleigh, Essex",
+ "k": "strange",
+ "era": "1812 to 1860",
+ "lat": 51.5531,
+ "lon": 0.6096,
+ "tag": "The blacksmith couldn't get the iron to join until the wizard came and blew the fire himself",
+ "text": [
+  "Stephen Choppen used to be the blacksmith at Hadleigh, and he said that he wasn't a superstitious man. But he had made iron bottles for James Murrell, the wizard, who used them on people who had been bewitched, and when he tried to make the first one the iron wouldn't weld. He could never account for it. Then Murrell came in and blew the fire himself, and after that there was no trouble at all.",
+  "Murrell was a very small man with thick iron spectacles. He'd been a shoemaker, and he was the seventh son of a seventh son, and he liked to say that he was the Devil's master. People came to him from all over Essex. What went into the bottle was blood and water, with fingernails, hair and pins, and then it was screwed down tight and put on the fire. If it burst, the witch's power was broken. People remembered a young woman who ran round and round the table and couldn't stop, and who walked about on the ceiling with her head hanging down, until he drove out what was in her.",
+  "When he died, in December 1860, his landlord buried all his books and papers in the garden to be rid of them. Murrell's son dug them up again. He was called Buck, and he couldn't read, but he was proud of them, and thirty years later he unlocked the chest for a writer called Arthur Morrison. There was a book of conjurations that Murrell had made himself, and hundreds of letters. One was from somebody whose house still smelt of sulphur, because the devils hadn't gone.",
+  "There had been one iron bottle left as well. After his father died Buck had filled it the way the old man used to, for a man who thought that there was a witch after him, and the two of them sat down on either side of the fire to wait. Nobody was to say a word, or the charm would be spoiled. It took a long time. In the end the man said that he didn't believe this bottle was any good, and it went off. It knocked them both over, and took the chimney with it and very nearly one side of the house."
+ ],
+ "visit": "Murrell is buried in the churchyard of St James the Less, on the east side, and there's no stone. His cottage and the smithy have gone.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Arthur Morrison, A Wizard of Yesterday, The Strand Magazine, October 1900",
+   "https://archive.org/details/sim_strand-magazine_1900-10_20_118"
+  ],
+  [
+   "Philip Benton, The History of Rochford Hundred, 1867",
+   "https://archive.org/details/historyrochford00bentgoog"
+  ],
+  [
+   "Hadleigh and Thundersley Community Archive, on his life",
+   "https://www.hadleighhistory.org.uk/?p=17865"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "Stephen Choppen, the iron that wouldn't be welded until Murrell blew the fire; blood, water, finger-nails, hair and pins; the girl on the ceiling; the seventh son of a seventh son; the Devil's master; the landlord burying the books and Buck digging them up; the book of Magic and Conjurations; the letters; Buck's bottle and the chimney-breast; died 1860",
+   "src": "https://archive.org/details/sim_strand-magazine_1900-10_20_118"
+  },
+  {
+   "says": "Shoemaker in Hadleigh by 1814 and earlier; died 16 December 1860",
+   "src": "https://www.hadleighhistory.org.uk/?p=17865"
+  }
+ ],
+ "im": {
+  "f": "cunning-murrell-bottle-explodes",
+  "w": 1000,
+  "h": 850,
+  "c": {
+   "a": "J. L. Wimbush, 1900",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/sim_strand-magazine_1900-10_20_118"
+  }
+ },
+ "ex": {
+  "f": "stephen-choppen-blacksmith",
+  "w": 570,
+  "h": 1000,
+  "c": {
+   "a": "J. L. Wimbush, 1900",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/sim_strand-magazine_1900-10_20_118"
+  },
+  "cap": "Stephen Choppen, the blacksmith at Hadleigh who made the witch bottles",
+  "by": "He could never account for it"
+ }
+}

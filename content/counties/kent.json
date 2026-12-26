@@ -12,11 +12,11 @@
   "There's a woman they call the Grey Lady who uses the new road. People say that she was killed by a horse and cart, when she'd gone out to fetch water, and at Christmas in 1958 she caught the bus. It stopped for her in the wood and she went up to the top deck, and when the conductor went up after her for the fare he couldn't find her. One of the passengers said that she'd sat down in the seat behind his. The bus hadn't stopped since it picked her up."
  ],
  "groups": [
-  {"n": "Dover and the cliffs", "s": "Dover", "ids": ["dover", "oxney", "coininghouse", "templarchurch", "farthingloe", "bredenstone", "steddyhole"]},
-  {"n": "The sands and the marshes", "s": "The coast", "ids": ["goodwin", "richborough", "reculver", "shipwrights"]},
-  {"n": "Canterbury and the Stour", "s": "Canterbury", "ids": ["darkentry", "eastbridge", "eastwell", "julliberriesgrave"]},
-  {"n": "The Weald and Romney Marsh", "s": "The Weald", "ids": ["pluckley", "gibbetoak", "combwell", "bilsington", "hever"]},
-  {"n": "The Medway and the Downs", "s": "The Medway", "ids": ["bluebell", "kitscoty", "rochester", "leeds", "coldrum", "chislehurst"]}
+  {"n": "Dover and the cliffs", "s": "Dover", "ids": ["dover", "oxney", "coininghouse", "templarchurch", "farthingloe", "bredenstone", "steddyhole", "rumbaldnight"]},
+  {"n": "The sands and the marshes", "s": "The coast", "ids": ["goodwin", "richborough", "reculver", "shipwrights", "hoodenhorse", "eastrylight"]},
+  {"n": "Canterbury and the Stour", "s": "Canterbury", "ids": ["darkentry", "eastbridge", "eastwell", "julliberriesgrave", "mrsveal", "charingnail"]},
+  {"n": "The Weald and Romney Marsh", "s": "The Weald", "ids": ["pluckley", "gibbetoak", "combwell", "bilsington", "hever", "aldingtonknoll", "romneyheart"]},
+  {"n": "The Medway and the Downs", "s": "The Medway", "ids": ["bluebell", "kitscoty", "rochester", "leeds", "coldrum", "chislehurst", "chathamlady"]}
  ],
  "trail": "kentcoast",
  "trails": ["kent"],

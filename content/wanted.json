@@ -72,5 +72,69 @@
   "kind": "place",
   "try": [],
   "note": "St Vincent's church, above all the Norman west doorway. Genuki names a churchyard photograph on Geograph by Neil Theasby, October 2015; it has a woodcut of its own meanwhile"
+ },
+ {
+  "place": "charingnail",
+  "kind": "place",
+  "try": [],
+  "note": "a photograph of the nail, from the Charing history society"
+ },
+ {
+  "place": "eastrylight",
+  "kind": "place",
+  "try": [],
+  "note": "Eastry church or Eastry Court at dusk"
+ },
+ {
+  "place": "woodhamthorn",
+  "kind": "place",
+  "try": [],
+  "note": "any thorn in the dark at Woodham Ferrers, or the church"
+ },
+ {
+  "place": "sixhills",
+  "kind": "place",
+  "try": [],
+  "note": "the Six Hills in mist or snow"
+ },
+ {
+  "place": "broadwater",
+  "kind": "place",
+  "try": [],
+  "note": "the oak itself; there are several online, none free"
+ },
+ {
+  "place": "woewater",
+  "kind": "place",
+  "try": [],
+  "note": "the Bourne in flood, 2014"
+ },
+ {
+  "place": "hoodenhorse",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Sarre Hoodeners, 1905.jpg"
+   ]
+  ],
+  "note": "a bigger copy of Maylam's 1905 photograph: Commons, Sarre Hoodeners, 1905.jpg"
+ },
+ {
+  "place": "frensham",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Mother Ludlam's Cauldron 1.jpg"
+   ]
+  ],
+  "note": "the cauldron itself: Commons, Mother Ludlam's Cauldron 1.jpg"
+ },
+ {
+  "place": "trigg",
+  "kind": "place",
+  "try": [],
+  "note": "the names of whoever took the two pictures: Commons, Henry Trigg's coffin.JPG and Trigg's Barn, Stevenage.JPG"
  }
 ]

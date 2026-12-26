@@ -1,0 +1,60 @@
+{
+ "id": "lilley",
+ "nat": "England",
+ "n": "The alchemist of Lilley",
+ "pl": "Lilley, near Hitchin, Hertfordshire",
+ "k": "strange",
+ "era": "1820s",
+ "lat": 51.9256,
+ "lon": -0.3757,
+ "tag": "The alchemist showed his visitor into the parlour, locked the door and put the key in his pocket",
+ "text": [
+  "Sir Richard Phillips was in Luton in the 1820s when he heard that a man in a village not far off had learned how to make gold. He drove four miles out of his way to see. When he got to Lilley and asked for Mr Kellerman's house, some people smiled and some of them shook their heads. The garden walls had hurdles along the top, two deep, and he'd been told that there were spring guns in the grounds. All the shutters were closed.",
+  "Kellerman was a tall man with a yellow face and black eyes that rolled, in a white nightcap and a coat that used to be green. He was extremely polite. He took his visitor into a big back parlour, locked the door, and put the key in his pocket. The floor was covered with jars and crucibles and old books, and his bed was in there too. In a dark corner stood two white heads with wigs on.",
+  "He said that he could make as much gold as he liked. Sir Richard asked to see some, and he said that he wouldn't show it to anybody. He'd offered to show it to the King, and the Prime Minister had turned him away. Now every court in Europe wanted his secret, and he'd been shot at twice in one day through the window of that room, and somebody had tried three times to poison him. So he had burnt everything that he'd ever written down, and it would all die with him. The bottles by Sir Richard's elbow, he said, would destroy a regiment. After two or three hours Kellerman unlocked the door, and showed him how the other rooms were padlocked, with the keyholes sealed, and told him the way to Bedford.",
+  "On the road Sir Richard caught up with a man who had worked in that house for seven years. Eight men had worked there once, to keep the furnaces going day and night. They'd never made any gold, he said, and Mr Kellerman had been bitterly disappointed. The man was amazed that anybody had dared to go into that room. There were six pockets in the waistcoat that Mr Kellerman wore, and he kept a loaded pistol in every one of them."
+ ],
+ "visit": "The house has gone, and people live where it was. Kellerman disappeared, and some said that he'd gone to Paris and died poor. The pin is on the Lilley Arms.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Sir Richard Phillips, A Living Alchemist, in The Mirror, 22 November 1828",
+   "https://www.gutenberg.org/ebooks/11405"
+  ],
+  [
+   "Icknield Way Association, England's Last Alchemist at Lilley",
+   "https://icknieldwaypath.co.uk/wp-content/uploads/2022/01/Newsletter-Englands-Last-Alchemist-at-Lilley.pdf"
+  ],
+  [
+   "W. B. Gerish, The Folk-lore of Hertfordshire, 1911",
+   "https://archive.org/details/folkloreofhertfo00geriuoft"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The whole visit: Luton, the hurdles and spring-guns, the shutters, the nightcap, the locked door, the two heads with wigs, the King, shot at twice in one day, poisoned three times, the bottles, two or three hours, the padlocks, the man on the road, eight assistants, six pistols",
+   "src": "https://www.gutenberg.org/ebooks/11405"
+  },
+  {
+   "says": "He vanished, it was said to Paris; the house replaced",
+   "src": "https://icknieldwaypath.co.uk/wp-content/uploads/2022/01/Newsletter-Englands-Last-Alchemist-at-Lilley.pdf"
+  }
+ ],
+ "im": {
+  "f": "alchemist-thomas-wijck",
+  "w": 852,
+  "h": 1000,
+  "c": {
+   "a": "An Alchemist, by Thomas Wijck, 1600s",
+   "l": "Out of copyright",
+   "u": "https://commons.wikimedia.org/wiki/File:Thomas_Wijck_-_An_Alchemist_-_WGA25742.jpg"
+  }
+ },
+ "ex": null
+}

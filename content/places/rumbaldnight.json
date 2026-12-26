@@ -1,0 +1,72 @@
+{
+ "id": "rumbaldnight",
+ "nat": "England",
+ "n": "Rumbald night",
+ "pl": "The harbour, Folkestone, Kent",
+ "k": "strange",
+ "era": "Before 1719 to the 1790s",
+ "lat": 51.08,
+ "lon": 1.1884,
+ "tag": "The fishermen put their best whitings aside for Christmas Eve, perhaps for a saint who had lived for only three days",
+ "text": [
+  "When the Folkestone boats came home from the whiting fishing, the men used to pick out the eight biggest and best fish from every boat and sell them separately from the rest. That money was kept until Christmas Eve, and then the master of each boat spent it on a feast for his own crew. They called it a rumbald, and the fish were rumbald whitings.",
+  "Mr Sacket was the minister there in 1719, and he thought that he knew how it had started. There had once been a chapel of St Rumwold on the way to Hythe. The fish must have been an offering to the saint, he said, and the fishermen had gone on with it long after the chapel was pulled down.",
+  "St Rumwold was a baby. He was said to have spoken as soon as he was born, and to have told everybody three times over that he was a Christian. Then he preached to them, and when he was three days old he died. There was a small stone figure of him at Boxley Abbey, near Maidstone, and pilgrims had to pick him up to show that there was no sin left in them. Some young girls picked him up easily, and big strong men heaved at him in front of everybody and couldn't move him. One writer said that there was a peg behind, and that the keeper pushed it in for anybody who hadn't paid enough.",
+  "By the 1790s the fishermen had stopped putting the whitings aside, though people in Folkestone still got together on Christmas Eve and called it rumbald night. The stone baby had gone long before that. When the abbey was shut in 1538 he was put on a cart to be taken to London and burnt, and it's believed that he fell off somewhere along the road."
+ ],
+ "visit": "Folkestone Harbour is open to everybody. Nobody seems to keep rumbald night there now.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Dr Harris's History of Kent, 1719, in the Dictionary of the Kentish Dialect",
+   "https://archive.org/details/adictionarykent00mastgoog"
+  ],
+  [
+   "Edward Hasted on Folkestone, in the 1790s",
+   "https://www.british-history.ac.uk/survey-kent/vol8/pp152-188"
+  ],
+  [
+   "William Lambarde on Boxley, 1570",
+   "https://archive.org/details/perambulationofk00lambuoft"
+  ],
+  [
+   "Boxley Parish Council, on the abbey",
+   "https://boxleyparishcouncil.gov.uk/media/local%20history/Boxley%20Village%20Inter%20board.pdf"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "Eight of the largest and best whitings out of every boat, a feast every Christmas Eve called rumball, the master of each boat, Mr Sacket, St Rumwold's chapel; 1719",
+   "src": "https://archive.org/details/adictionarykent00mastgoog"
+  },
+  {
+   "says": "The custom had stopped, but many people still met on Christmas Eve and called it rumbald night",
+   "src": "https://www.british-history.ac.uk/survey-kent/vol8/pp152-188"
+  },
+  {
+   "says": "St Rumwald spoke at birth, preached and died at three days old; the stone figure, the pin and the keeper",
+   "src": "https://archive.org/details/perambulationofk00lambuoft"
+  },
+  {
+   "says": "The figure was meant for the fire in 1538 and is believed to have been lost off the cart",
+   "src": "https://boxleyparishcouncil.gov.uk/media/local%20history/Boxley%20Village%20Inter%20board.pdf"
+  }
+ ],
+ "im": {
+  "f": "folkestone-harbour-1980",
+  "w": 409,
+  "h": 640,
+  "c": {
+   "a": "Crispin Purdye",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/63040"
+  }
+ },
+ "ex": null
+}

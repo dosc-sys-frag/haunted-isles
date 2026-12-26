@@ -1,0 +1,56 @@
+{
+ "id": "romneyheart",
+ "nat": "England",
+ "n": "The wax heart of New Romney",
+ "pl": "New Romney, Kent",
+ "k": "strange",
+ "era": "Before 1584",
+ "lat": 50.9851,
+ "lon": 0.9412,
+ "tag": "Mother Baker said that a neighbour had hidden a wax heart in the house, stuck full of pins",
+ "text": [
+  "The Stuppenys were one of the chief families in New Romney, and when one of the daughters fell ill her mother and stepfather decided that she'd been bewitched. They went to see a wise woman called Mother Baker, who was famous for knowing about such things. She asked them if they had a neighbour they didn't trust. They did. She lived close by, and a good many people in the town thought that there was no harm in her at all.",
+  "Mother Baker told them that they were right about her. The neighbour had made a heart out of wax, and pricked it with pins and needles, and hidden it in some secret corner of their house, and that was what was destroying the girl. So the house was searched, by people whose word could be trusted, and they didn't find anything. When Mother Baker heard, she said that it was certainly there, and that she'd come and find it herself.",
+  "Some of them had begun to have their doubts about her by then, and when she came they watched. She went to a corner that had already been searched as carefully as any in the house, and she quietly laid a wax heart down in it. She had brought it with her.",
+  "The girl lived, and she married the man who was mayor of New Romney when all this was written down. That was in 1584, in a book by Reginald Scot of Smeeth, who wanted to show people that there was nothing in witchcraft. He says that there's more to the story and that he's leaving it out, because these people were his neighbours."
+ ],
+ "visit": "The tomb of Richard Stuppeny, of the same family, is in St Nicholas' church, and the mayor of New Romney used to be chosen beside it. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Reginald Scot, The Discoverie of Witchcraft, 1584",
+   "https://www.gutenberg.org/ebooks/60766"
+  ],
+  [
+   "Charles G. Harper, The Ingoldsby Country, on the Stuppeny tomb",
+   "https://archive.org/details/ingoldsbycountry00harpiala"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "Stuppenie's daughter, afterwards the wife of Thomas Eps, the mayor when Scot wrote; Mother Baker of Stonstreet; the heart of wax with pins and needles; the search; the heart laid down privily; Scot leaves some of it unspoken for respect of neighbourhood; 1584",
+   "src": "https://www.gutenberg.org/ebooks/60766"
+  },
+  {
+   "says": "Richard Stuppeny's tomb, put up again in 1622, where the mayor and jurats were elected",
+   "src": "https://archive.org/details/ingoldsbycountry00harpiala"
+  }
+ ],
+ "im": {
+  "f": "stuppeny-tomb-new-romney",
+  "w": 536,
+  "h": 640,
+  "c": {
+   "a": "Michael Garlick",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/4799436"
+  }
+ },
+ "ex": null
+}

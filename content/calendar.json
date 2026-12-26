@@ -745,5 +745,77 @@
   "where": "Gibbet Oak, Tenterden",
   "link": "gibbetoak",
   "text": "Torches, music and saucepans in the orchards at Gibbet Oak, to drive off whatever has been wintering in the apple trees."
+ },
+ {
+  "month": 9,
+  "day": 8,
+  "label": "8 September 1705",
+  "kind": "was",
+  "where": "Dover Street, Canterbury",
+  "link": "mrsveal",
+  "text": "Mrs Veal came to see her old friend Mrs Bargrave at noon, and stayed until the clock struck two. She had died in Dover the day before."
+ },
+ {
+  "month": 12,
+  "day": 0,
+  "label": "The week before Christmas",
+  "kind": "sun",
+  "where": "St Nicholas-at-Wade",
+  "link": "hoodenhorse",
+  "text": "The hooden horse goes round the pubs of Thanet, with nails for teeth and a jaw that snaps."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Rumbald night, Christmas Eve",
+  "kind": "was",
+  "where": "Folkestone harbour",
+  "link": "rumbaldnight",
+  "text": "Every boat in Folkestone had a feast for its crew, paid for with the eight best whitings."
+ },
+ {
+  "month": 6,
+  "day": 0,
+  "label": "The feast of Corpus Christi",
+  "kind": "was",
+  "where": "Danbury church",
+  "link": "danbury",
+  "text": "The Devil walked into the church at Danbury in 1402, dressed as a friar, and the roof came down. The day moves with Easter, and is in May or June."
+ },
+ {
+  "month": 1,
+  "day": 5,
+  "label": "Old Christmas Eve, 5 January",
+  "kind": "back",
+  "where": "Woodham Ferrers",
+  "link": "woodhamthorn",
+  "text": "An old thorn bush in a hedge came into leaf at midnight, and people went out every year to see it."
+ },
+ {
+  "month": 10,
+  "day": 2,
+  "label": "Old Man's Day, 2 October",
+  "kind": "sun",
+  "where": "Braughing",
+  "link": "braughing",
+  "text": "Children sweep Fleece Lane with brooms, because Matthew Wall was dropped there in his coffin in 1571 and woke up."
+ },
+ {
+  "month": 12,
+  "day": 21,
+  "label": "21 December 1866",
+  "kind": "was",
+  "where": "Chancton, Washington",
+  "link": "chancton",
+  "text": "A plough broke a pot of Saxon silver in the field where an old man was always seen looking for something."
+ },
+ {
+  "month": 6,
+  "day": 23,
+  "label": "Midsummer Eve",
+  "kind": "back",
+  "where": "Broadwater, Worthing",
+  "link": "broadwater",
+  "text": "The skeletons get up from under the old oak at midnight and dance round it until the cock crows."
  }
 ]

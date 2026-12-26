@@ -1,0 +1,60 @@
+{
+ "id": "broadwater",
+ "nat": "England",
+ "n": "The Midsummer oak",
+ "pl": "Broadwater, Worthing, West Sussex",
+ "k": "haunt",
+ "era": "Before 1868",
+ "lat": 50.8305,
+ "lon": -0.3792,
+ "tag": "On Midsummer Eve the skeletons get up from under the oak and dance",
+ "text": [
+  "When Charlotte Latham was a girl there was an old oak at Broadwater that she didn't like walking past. She had been told that at midnight on Midsummer Eve a number of skeletons came up out of its roots, and joined hands, and danced round it until the cock crowed. Then they all went down again at once. She doesn't say who they had been.",
+  "She wrote that in 1868, and the person who told her knew several people who had seen it. One was a young man who had been kept late on business at Findon, over the hill, and had forgotten what night it was. He saw the dead men capering round the tree to the rattling of their own bones, and it frightened him out of his senses.",
+  "There's a hollow old oak still standing at the corner of Broadwater Green, by the roundabout, with a plaque beside it. It was going to be cut down in 2006, because it was rotten and it stood close to the path, but people in Broadwater all knew about the skeletons, and they got it left alone. Every year since then, on 23 June, a few people have gone along there a little before midnight, and stood and waited."
+ ],
+ "visit": "The oak is on the edge of Broadwater Green, just south of the Grove Lodge roundabout, with a plaque beside it. The road is busy and people live close by, so go quietly.",
+ "grade": {
+  "last": "Some time before 1868, when it was written down",
+  "by": "A young man who was walking home late from Findon",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "Charlotte Latham, Some West Sussex Superstitions Lingering in 1868",
+   "https://archive.org/details/folklorerecord01folkuoft"
+  ],
+  [
+   "Strange History, on the oak and the people who saved it",
+   "https://www.strangehistory.net/2011/07/08/the-midsummer-oak-and-its-skeletons/"
+  ],
+  [
+   "Sussex Exclusive, on finding the tree",
+   "https://sussexexclusive.com/the-midsummer-tree-the-tarring-fig-gardens-a-knucker-worthing"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The old oak near Broadwater, Midsummer Eve at midnight, the skeletons joining hands until cock-crow, the young man from Findon; 1868",
+   "src": "https://archive.org/details/folklorerecord01folkuoft"
+  },
+  {
+   "says": "2006, the tree to be felled, the people who gather at midnight",
+   "src": "https://www.strangehistory.net/2011/07/08/the-midsummer-oak-and-its-skeletons/"
+  },
+  {
+   "says": "Still standing, very hollow, with a plaque, south of the Grove Lodge roundabout; 23 June",
+   "src": "https://sussexexclusive.com/the-midsummer-tree-the-tarring-fig-gardens-a-knucker-worthing"
+  }
+ ],
+ "im": {
+  "f": "wood_oak",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null,
+ "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"
+}

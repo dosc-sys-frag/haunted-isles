@@ -1,0 +1,56 @@
+{
+ "id": "chancton",
+ "nat": "England",
+ "n": "The old man of Chancton",
+ "pl": "Washington, West Sussex",
+ "k": "haunt",
+ "era": "1066 and 1866",
+ "lat": 50.9084,
+ "lon": -0.3869,
+ "tag": "An old man with a white beard used to come at dusk and search the ground for something",
+ "text": [
+  "There was a field at Chancton, under the Downs, where people sometimes saw a very old man with a long white beard. It was always getting dark when he came. He'd be bent over, going up and down and looking hard at the ground, as if he'd lost something there. Fathers told their sons about him. In another telling he was dressed in white and he hadn't got a head.",
+  "That bit of land had never been ploughed, because there were farm buildings on it, and before those there had been an old manor house. The buildings came down, and on 21 December 1866 the plough went over it for the first time. It hit a pot, and there was money all over the field.",
+  "The labourers thought that it was old tin. They grabbed what they could, and for the next day or two you could get a quart of beer at the Washington Inn for twelve pieces of it. One man tried to buy a quart of strong ale with half a pint of coins. Then the postmaster, Mr Cripps, had a look, and saw that they were silver pennies with King Harold's name on them, and Edward the Confessor's. About three thousand of them had been buried there. A good many of them were never seen again.",
+  "They'd been in the ground for eight hundred years. In 1066 Chancton belonged to Harold's own brother, who was killed with him at Hastings, and the people who wrote about the find thought that one of his tenants must have hidden the money when he heard that the Normans had landed. Then he'd gone off to fight, and never come back for it. When the writers asked about the field, the people who lived there told them about the old man."
+ ],
+ "visit": "The field is on a farm and there's nothing to see there. The pin is on the lane. You can look down on it all from Chanctonbury Ring, on the hill above. Metal detecting isn't allowed.",
+ "grade": {
+  "last": "Some time before the winter of 1866",
+  "by": "People who lived near by, always when it was getting dark",
+  "temper": 2,
+  "place": 0
+ },
+ "src": [
+  [
+   "Sussex Archaeological Collections, volume 20, 1868",
+   "https://archive.org/details/sussexarchaeolog20suss"
+  ],
+  [
+   "M. A. Lower, A Compendious History of Sussex, 1870",
+   "https://archive.org/details/compendioushisto02loweuoft"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "21 December 1866, the first ploughing, the crock, the old tin, twelve for a quart of beer at the Washington Inn, half a pint of coins for a quart of double X, Mr Cripps the postmaster, Edward the Confessor and Harold II, 1720 recovered, Earl Guerd, the aged man with a long white beard, the other version without a head; 1066",
+   "src": "https://archive.org/details/sussexarchaeolog20suss"
+  },
+  {
+   "says": "The white-bearded man, and about three thousand coins",
+   "src": "https://archive.org/details/compendioushisto02loweuoft"
+  }
+ ],
+ "im": {
+  "f": "chancton-below-chanctonbury",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "tristan forward",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1598382"
+  }
+ },
+ "ex": null
+}

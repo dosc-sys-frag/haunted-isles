@@ -1,0 +1,49 @@
+{
+ "id": "charingnail",
+ "nat": "England",
+ "n": "The nail in the chimney at Charing",
+ "pl": "Charing, near Ashford, Kent",
+ "k": "strange",
+ "era": "1600s",
+ "lat": 51.2094,
+ "lon": 0.7936,
+ "tag": "Whoever built the chimney put something in the wet mortar and never told anybody what it was for",
+ "text": [
+  "An old chimney in Charing High Street was opened up in 1993. It had been sealed up a long time ago, and about five feet up on the inside there was a nail with a piece of paper wrapped round it. Somebody had pushed it in while the mortar was still wet. So it was put there when the chimney was being built, some time in the 1600s, and after that there had been fires lit underneath it for years. Parts of the paper were burnt black.",
+  "The paper had been glued on, and then tied round with a linen string that had a tassel at each end. The nail was sent to a specialist in old paper, to see if there was a charm written on it. She tried it under ultraviolet light and then under infrared, and there was nothing written on it at all. With a microscope she found some spots of red paint.",
+  "That summer another chimney was opened in the same street, and under the bricks of the hearth there were two small jars. One of them had lost most of what was in it. In the other were seventeen pins, every one of them bent double, with some charcoal and flakes of bone, two bits of wood with holes through them, something yellow that was taken for sulphur, and a single hair. A third jar had turned up in the 1960s under a hearth round the corner in Station Road, but nobody made a note of what was in that.",
+  "People buried jars like these to keep a witch out. If she tried to get past them into the house, the pins would hurt her. Nobody has been able to say what the nail was for."
+ ],
+ "visit": "Charing High Street is full of houses as old as those two. They're people's homes and shops, and there's nothing to see from outside. Nobody has written down where the nail and the jars are now.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Patricia Winzar, Witchcraft Counter-spells in Charing, Archaeologia Cantiana 115",
+   "https://kentarchaeology.org.uk/journal/115/witchcraft-counter-spells-charing"
+  ],
+  [
+   "Ritual Protection Marks, on the finds at Charing",
+   "https://ritualprotectionmarks.com/2023/02/01/history-society-finds-concealed-shoes-two-witch-bottles-a-witchs-nail-from-charing-kent/"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "Early 1993, a sealed seventeenth-century chimney, the nail five feet up in wet mortar, paper, animal glue, linen string with a tassel at each end, charred, no writing, spots of red paint; summer 1993, two jars, 17 pins bent double, charcoal, bone, pierced wood, sulphur, a hair; the Station Road jar of the 1960s with no contents recorded",
+   "src": "https://kentarchaeology.org.uk/journal/115/witchcraft-counter-spells-charing"
+  }
+ ],
+ "im": {
+  "f": "wood_charing",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null,
+ "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"
+}

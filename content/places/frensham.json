@@ -1,0 +1,64 @@
+{
+ "id": "frensham",
+ "nat": "England",
+ "n": "The fairies' cauldron at Frensham",
+ "pl": "Frensham, near Farnham, Surrey",
+ "k": "strange",
+ "era": "Before 1673",
+ "lat": 51.1661,
+ "lon": -0.7972,
+ "tag": "You could borrow anything you wanted from the hill, so long as you took it back on the day you'd said",
+ "text": [
+  "In Frensham church there's a cauldron nearly a yard across, made of beaten copper, standing on three iron legs. John Aubrey was shown it in 1673, and he asked where it had come from. They told him that it belonged to the fairies.",
+  "There was a hill about a mile away with a great flat stone lying on it. If you needed something that you hadn't got, you went up there and knocked on the stone, and said what it was and when you would bring it back. A voice would tell you when to come for it, and when you came it would be there. It might be a pair of oxen, or some money, and you could keep it for a year or more. All you had to do was keep your word.",
+  "Whoever borrowed the cauldron didn't take it back when they'd promised. In the end they did carry it back to the stone, and whoever it was in the hill wouldn't have it. It was carried down to the church, and from that day there was never anything more to be had from the hill, however hard people knocked.",
+  "Aubrey says that nearly all the old women in Frensham believed it, and a good many of their daughters. Some people had heard music in a cave up there. And one night, not long before he came, they'd seen a great fire burning on top of the hill, and when they went up in the morning to see what damage it had done, there wasn't a leaf of the heather burnt."
+ ],
+ "visit": "The cauldron is in the nave of St Mary's church, which is open during the day. Nobody is sure any more which hill it came from, and the stone has gone.",
+ "grade": {
+  "last": "Some time before 1673, when the last thing was borrowed",
+  "by": "People who went up the hill and knocked, and heard a voice",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "John Aubrey, The Natural History and Antiquities of the County of Surrey, 1673",
+   "https://archive.org/details/bim_eighteenth-century_the-natural-history-and-_aubrey-john_1718_3"
+  ],
+  [
+   "Bygone Surrey, edited by G. Clinch, 1895, on the cauldron's size",
+   "https://archive.org/details/bygonesurrey00cliniala"
+  ],
+  [
+   "A Church Near You, on visiting",
+   "https://www.achurchnearyou.com/church/8211/find-us"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The caldron brought by the fairies from Borough Hill, about a mile off; the great stone, the knock, the voice, the yoke of oxen or money for a year or longer; not returned according to promise; not received; no borrowing since; the cave and the music; the great fire and the heath unburnt; 1673",
+   "src": "https://archive.org/details/bim_eighteenth-century_the-natural-history-and-_aubrey-john_1718_3"
+  },
+  {
+   "says": "Hammered copper, 33 inches across, on a three-legged iron stand",
+   "src": "https://archive.org/details/bygonesurrey00cliniala"
+  },
+  {
+   "says": "The church is open during the day",
+   "src": "https://www.achurchnearyou.com/church/8211/find-us"
+  }
+ ],
+ "im": {
+  "f": "frensham-churchyard",
+  "w": 640,
+  "h": 426,
+  "c": {
+   "a": "Alan Varndell",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/2172661"
+  }
+ },
+ "ex": null
+}

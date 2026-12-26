@@ -1,0 +1,55 @@
+{
+ "id": "crossoak",
+ "nat": "England",
+ "n": "The Cross Oak",
+ "pl": "Berkhamsted, Hertfordshire",
+ "k": "strange",
+ "era": "Until the 1800s",
+ "lat": 51.7619,
+ "lon": -0.6039,
+ "tag": "You went to the tree with a fever, and you left without it, and without some of your hair",
+ "text": [
+  "There used to be an old oak outside Berkhamsted that was full of little holes with wooden pegs in them. If you had the ague, which was a fever that came back every few days and shook you until your teeth rattled, you went up there with a friend. He bored a hole in the tree, and pushed the end of a lock of your hair into it, and hammered in a peg to hold it. Then you had to pull your head away, hard, until the hair tore out.",
+  "Your hair stayed in the oak and so did the fever. A lot of the people who came were too weak for it, and at some point it was agreed, though nobody knew who by, that the hair could be cut off gently at home and carried up to the tree in somebody's hand. That was said to work just as well.",
+  "Henry Nash knew people who had done it, and he wrote about it in 1890. The tree had gone by then. Another had been planted where it stood, and he doubted if that one would cure anybody. He'd noticed, though, that nobody in Berkhamsted had the ague any more. It had stopped at about the same time as they lost the tree, with everybody's fevers still pegged up inside it."
+ ],
+ "visit": "The old tree has gone. The place is still called Oak Corner, on the road west of Berkhamsted, and Cross Oak Road is named after it.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Henry Nash, Reminiscences of Berkhamsted, 1890",
+   "https://archive.org/details/reminiscencesofb00nashiala"
+  ],
+  [
+   "W. G. Black, Folk-Medicine, 1883",
+   "https://archive.org/details/folkmedicinechap00blacuoft"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The hole, the lock of hair, the peg, the patient tearing himself away, the hair carried up instead, the innumerable peg-holes, another tree in its place, the ague gone at the same time; 1890",
+   "src": "https://archive.org/details/reminiscencesofb00nashiala"
+  },
+  {
+   "says": "Cross oaks near Berkhamsted, resorted to for the ague",
+   "src": "https://archive.org/details/folkmedicinechap00blacuoft"
+  }
+ ],
+ "im": {
+  "f": "oak-corner-berkhamsted",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Rob Farrow",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/130834"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,55 @@
+{
+ "id": "hadleighcastle",
+ "nat": "England",
+ "n": "Hadleigh Castle",
+ "pl": "Hadleigh, Essex",
+ "k": "haunt",
+ "era": "Before 1867",
+ "lat": 51.5443,
+ "lon": 0.6096,
+ "tag": "The woman in white told the milkmaid to come back at midnight, and the milkmaid didn't go",
+ "text": [
+  "There was a woman in white who haunted the ruins at Hadleigh, up above the marshes. A milkmaid from the castle farm met her there one morning when it was only just getting light. The woman gave her an order. She was to come back to the same place at twelve o'clock that night, and she'd be told the secrets of the castle.",
+  "The girl couldn't find the courage to do it. The next morning she had to go out again to the cows, and the woman was there waiting for her. The woman was furious. She told the girl exactly what she thought of her for not coming, and then she hit her on the side of the head, so hard that it nearly put her neck out of joint.",
+  "An old lady in the village told this to Philip Benton, who was writing the history of the place, and he printed it in 1867. The milkmaid would never tell anybody her real name. Her neck didn't mend, and for the rest of her life people called her Wry-neck Sall."
+ ],
+ "visit": "The ruins are looked after by English Heritage and they're free, in daylight. It's a walk up from the end of Castle Lane, and there are no toilets or lights.",
+ "grade": {
+  "last": "Some time before 1867, when it was printed",
+  "by": "The milkmaid from the castle farm, at first light",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Philip Benton, The History of Rochford Hundred, 1867",
+   "https://archive.org/details/historyrochford00bentgoog"
+  ],
+  [
+   "English Heritage, on visiting Hadleigh Castle",
+   "https://www.english-heritage.org.uk/visit/places/hadleigh-castle/"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The whole story, told to Benton by a venerable dame; 1867",
+   "src": "https://archive.org/details/historyrochford00bentgoog"
+  },
+  {
+   "says": "Free, open at any reasonable time in daylight",
+   "src": "https://www.english-heritage.org.uk/visit/places/hadleigh-castle/"
+  }
+ ],
+ "im": {
+  "f": "hadleigh-castle-tower",
+  "w": 480,
+  "h": 640,
+  "c": {
+   "a": "John Myers",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/386690"
+  }
+ },
+ "ex": null
+}

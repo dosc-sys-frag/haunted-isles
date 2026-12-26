@@ -1238,5 +1238,125 @@
  "zennor": {
   "title": "Zennor, Cornwall: the mermaid and Mathey Trewella",
   "desc": "A beautiful stranger with a wet hem came to church at Zennor to hear one man sing. Years later a mermaid asked a captain to move his anchor."
+ },
+ "aldingtonknoll": {
+  "title": "Aldington Knoll, Kent: the giant and the drowned sailors",
+  "desc": "A hill above Romney Marsh where a man dug for treasure and found a giant with a sword. The old people of Aldington said who has guarded it since."
+ },
+ "romneyheart": {
+  "title": "New Romney, Kent: the wise woman and the wax heart",
+  "desc": "Mother Baker told a family that a neighbour had hidden a wax heart in their house, full of pins. They searched and found nothing, so she came to look."
+ },
+ "mrsveal": {
+  "title": "Canterbury, Kent: the ghost of Mrs Veal, September 1705",
+  "desc": "Mrs Veal called on an old friend in Canterbury at noon on a Saturday, before a long journey. She talked for two hours and wouldn't have anything to drink."
+ },
+ "charingnail": {
+  "title": "Charing, Kent: the nail in the chimney",
+  "desc": "A nail wrapped in paper was found in 1993 inside a chimney at Charing, where it had been since the 1600s. They tested the paper to see what was written on it."
+ },
+ "hoodenhorse": {
+  "title": "St Nicholas-at-Wade, Kent: the hooden horse",
+  "desc": "At Christmas in east Kent a wooden horse with hobnails for teeth came to the door and snapped at people. In Thanet it still goes round the pubs."
+ },
+ "rumbaldnight": {
+  "title": "Folkestone, Kent: rumbald night and the stone baby",
+  "desc": "Folkestone's fishermen sold their eight best whitings to pay for a feast on Christmas Eve. It may have been for a saint who was only three days old."
+ },
+ "eastrylight": {
+  "title": "Eastry, Kent: the pillar of light in the King's hall",
+  "desc": "Two boys were murdered at the King's palace at Eastry and buried in secret. Then a pillar of light appeared in the hall and woke the whole house."
+ },
+ "chathamlady": {
+  "title": "Chatham, Kent: the statue that walked",
+  "desc": "Our Lady of Chatham got down from her place in the church one night and walked into town to wake the parish clerk. There was a dead man who had to be moved."
+ },
+ "murrell": {
+  "title": "Hadleigh, Essex: Cunning Murrell and the witch bottles",
+  "desc": "James Murrell of Hadleigh called himself the Devil's master. The blacksmith who made his iron witch bottles lived to say what happened to the first and the last."
+ },
+ "hadleighcastle": {
+  "title": "Hadleigh Castle, Essex: the ghost who hit the milkmaid",
+  "desc": "A woman in white met a milkmaid in the ruins of Hadleigh Castle at dawn, and told her to come back at midnight. The girl didn't dare to go."
+ },
+ "henham": {
+  "title": "Henham, Essex: the flying serpent of 1668",
+  "desc": "A serpent with wings was seen in a field at Henham in 1668. Men sat up for it with muskets, and seven people of the village signed their names to say it was true."
+ },
+ "danbury": {
+  "title": "Danbury, Essex: the Devil in the church, 1402",
+  "desc": "In 1402 a grey friar walked into evening service at Danbury and began to rage about the church. In the same hour a storm broke and the roof came down."
+ },
+ "woodhamthorn": {
+  "title": "Woodham Ferrers, Essex: the thorn that woke at midnight",
+  "desc": "Every year on the fifth of January, people at Woodham Ferrers went out in the dark to look at a thorn bush. It was said to come into leaf at midnight."
+ },
+ "wormingford": {
+  "title": "Wormingford, Essex: the dragon in the Mere",
+  "desc": "A monk at St Albans wrote down the news of 1405, and it included a dragon near Bures that killed a shepherd. The arrows bounced off it."
+ },
+ "lilley": {
+  "title": "Lilley, Hertfordshire: the last alchemist",
+  "desc": "In the 1820s a man at Lilley said that he could make gold. A visitor got into the house to ask him about it, and the alchemist locked the door behind them."
+ },
+ "hexton": {
+  "title": "Hexton, Hertfordshire: the women and the pole",
+  "desc": "Once a year at Hexton the women fought the men for a great ash pole on top of a burial mound. The men let go to see them fall, and the women always won."
+ },
+ "shonks": {
+  "title": "Brent Pelham, Hertfordshire: Piers Shonks and the dragon",
+  "desc": "Piers Shonks killed a dragon, and the Devil swore to have him whether he was buried inside the church or out of it. His tomb is in the wall."
+ },
+ "jackolegs": {
+  "title": "Weston, Hertfordshire: the grave of Jack o' Legs",
+  "desc": "Two stones in Weston churchyard mark the head and the feet of a giant, more than fourteen feet apart. He was buried where his last arrow fell."
+ },
+ "braughing": {
+  "title": "Braughing, Hertfordshire: the man who woke in his coffin",
+  "desc": "Matthew Wall was on his way to be buried in 1571 when the men who were carrying him slipped on some wet leaves. Children still sweep the lane every 2 October."
+ },
+ "trigg": {
+  "title": "Stevenage, Hertfordshire: Henry Trigg's coffin in the roof",
+  "desc": "Henry Trigg left his brother everything in 1724, on condition that he wasn't buried. The coffin is still up in the roof of his barn, though he may not be."
+ },
+ "crossoak": {
+  "title": "Berkhamsted, Hertfordshire: the oak that took your fever",
+  "desc": "If you had the ague in Berkhamsted you went to an old oak tree, had your hair pegged into it, and pulled yourself free. The fever was supposed to stay behind."
+ },
+ "sixhills": {
+  "title": "The Six Hills, Stevenage: the Devil's seventh shovelful",
+  "desc": "Six burial mounds stand beside the old Great North Road in Stevenage. People said that the Devil had made them one night, and that there should have been seven."
+ },
+ "chancton": {
+  "title": "Chancton, West Sussex: the old man looking for his money",
+  "desc": "An old man with a white beard was seen at dusk, searching a field under Chanctonbury Ring. In 1866 a plough went over the same ground for the first time."
+ },
+ "broadwater": {
+  "title": "Broadwater, West Sussex: the skeletons under the oak",
+  "desc": "At midnight on Midsummer Eve the dead were said to come up from under an oak at Broadwater, in Worthing, and dance round it until the cock crowed."
+ },
+ "knucker": {
+  "title": "The Knucker Hole, Lyminster: the dragon and the pie",
+  "desc": "A dragon lived in a pool at Lyminster that never froze and was said to have no bottom. A boy from the village went down there with a very big pie."
+ },
+ "brightling": {
+  "title": "Brightling, East Sussex: the fires that followed the Cruttendens",
+  "desc": "An old woman warned a servant girl that the Cruttendens' house at Brightling would burn. Then it did, and so did the next one that they moved to."
+ },
+ "warbleton": {
+  "title": "Warbleton Priory, East Sussex: the skull that had to stay",
+  "desc": "There was a skull upstairs at Warbleton Priory that must never be moved, or the cattle would fall ill and there'd be noises in the night. A tenant moved it."
+ },
+ "cuckfield": {
+  "title": "Cuckfield, West Sussex: the cunning man and the pins",
+  "desc": "In 1868 a cunning man worked a charm in Cuckfield at midnight, with new pins and a pair of tongs, for a woman who was thought to be bewitched."
+ },
+ "frensham": {
+  "title": "Frensham, Surrey: the cauldron the fairies lent",
+  "desc": "There's a great copper cauldron in Frensham church. In 1673 people said that the fairies had lent it, and that it hadn't been taken back when it should have been."
+ },
+ "woewater": {
+  "title": "The Bourne, Surrey: the woe-water",
+  "desc": "The valley from Warlingham to Croydon is dry in most years. When the stream came up out of the ground, people took it as a sign that something was coming."
  }
 }

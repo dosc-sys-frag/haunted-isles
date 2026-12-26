@@ -1,0 +1,59 @@
+{
+ "id": "aldingtonknoll",
+ "nat": "England",
+ "n": "Aldington Knoll",
+ "pl": "near Aldington, Kent",
+ "k": "haunt",
+ "era": "Roman to 1904",
+ "lat": 51.0793,
+ "lon": 0.955,
+ "tag": "A man dug into the hill for treasure, and drowned sailors have guarded it ever since",
+ "text": [
+  "Romney Marsh used to be open sea, and Aldington Knoll stands above it on the edge of the old cliffs, a steep little hill with trees up its sides and a bare top. In 1755 some people dug into it. They found burnt human bones, and pieces of copper in strange shapes, some of them like horns. They knocked over some large stones as they went, which people said had been standing there like the ones at Stonehenge.",
+  "It was probably the grave of a Roman, and the copper may have come from a folding stool that was put in with him. In about 1904 the old people of Aldington told a writer called Charles Harper that a man had once gone up there after treasure, and that what he uncovered was the skeleton of a giant with a great sword.",
+  "Something very terrible happened to the man who found it. Harper doesn't say what it was. Ever since then the hill has been guarded by drowned sailors, who keep watch over the giant and his sword, and the people who live near the Knoll have agreed to leave it alone."
+ ],
+ "visit": "The Saxon Shore Way passes close by, off the B2067 south of Aldington. We couldn't find out whether you can go up to the top, so keep to the path. It's a protected monument, and digging or using a metal detector there is against the law.",
+ "grade": {
+  "last": "Some time before 1904",
+  "by": "The old people of Aldington, who told a visitor",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Charles G. Harper, The Ingoldsby Country, 1904",
+   "https://archive.org/details/ingoldsbycountry00harpiala"
+  ],
+  [
+   "Kent Historic Environment Record, on the mound and the dig of 1755",
+   "https://heritage.kent.gov.uk/Monument/MKE3801"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The Knoll guarded by drowned sailors, the gigantic skeleton with a great sword, the reckless digger, something very terrible; published 1904",
+   "src": "https://archive.org/details/ingoldsbycountry00harpiala"
+  },
+  {
+   "says": "Dug into in 1755: burnt human bones, copper as horns, thin plates and cylinders, and large stones said to be like Stonehenge",
+   "src": "https://heritage.kent.gov.uk/Monument/MKE3801"
+  },
+  {
+   "says": "A Roman barrow and later beacon; perhaps a folding stool; scheduled monument",
+   "src": "https://heritage.kent.gov.uk/Designation/DKE19017"
+  }
+ ],
+ "im": {
+  "f": "aldington-knoll-dusk",
+  "w": 640,
+  "h": 360,
+  "c": {
+   "a": "David Anstiss",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/2127422"
+  }
+ },
+ "ex": null
+}

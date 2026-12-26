@@ -1,0 +1,52 @@
+{
+ "id": "sixhills",
+ "nat": "England",
+ "n": "The Six Hills",
+ "pl": "Stevenage, Hertfordshire",
+ "k": "stones",
+ "era": "Roman",
+ "lat": 51.896,
+ "lon": -0.2072,
+ "tag": "The Devil had made six hills beside the road, and he was on his way with the seventh",
+ "text": [
+  "Six round burial mounds stand in a row beside the old Great North Road at Stevenage, with the town built up all round them. They're probably Roman. People have dug into them, looking for whoever was in there, and they didn't find any bones.",
+  "People said that the Devil had made them. He had nothing much to do one night, so he went into Whomerley Wood and dug out a shovelful of earth, and carried it down to the side of the road and tipped it out. He enjoyed that, and he went back and did it again. After the sixth he fetched another. In one story he was coming along with it when he met somebody so good that he dropped the shovel and ran. In the other he threw it. He was aiming at the people on the road, and he missed them and took the steeple off Graveley church, nearly three miles away.",
+  "You can still find the holes in the wood where he was digging, if you look, and there are seven. William Gerish, who collected the stories of the county in 1911, was told that people had seen a huge black dog by the hills, and at the edge of the wood, and in the avenue that goes up to the church."
+ ],
+ "visit": "They're on open grass beside London Road, in the middle of Stevenage. The road is busy.",
+ "grade": {
+  "last": "No single date",
+  "by": "People near the hills, who saw the black dog",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "C. W. J. Tompkins, Highways and Byways in Hertfordshire, 1902",
+   "https://archive.org/details/highwaysandbywa00tompgoog"
+  ],
+  [
+   "W. B. Gerish, The Folk-lore of Hertfordshire, 1911",
+   "https://archive.org/details/folkloreofhertfo00geriuoft"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The Devil's shovelfuls, the six hills, the person of such piety, the seven holes in the wood, the barrows opened and no human remains found",
+   "src": "https://archive.org/details/highwaysandbywa00tompgoog"
+  },
+  {
+   "says": "Whomerley Wood, the steeple at Graveley, the huge black dog; 1911",
+   "src": "https://archive.org/details/folkloreofhertfo00geriuoft"
+  }
+ ],
+ "im": {
+  "f": "wood_sixhills",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null,
+ "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"
+}

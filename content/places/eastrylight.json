@@ -1,0 +1,61 @@
+{
+ "id": "eastrylight",
+ "nat": "England",
+ "n": "The light at Eastry",
+ "pl": "Eastry, near Sandwich, Kent",
+ "k": "haunt",
+ "era": "About 670",
+ "lat": 51.2452,
+ "lon": 1.3099,
+ "tag": "The King was woken by his servants screaming, and there was a light standing up in the hall",
+ "text": [
+  "In about the year 670 King Egbert of Kent had a palace at Eastry, and two young cousins of his lived there with him, Ethelbert and Ethelred. People were fond of them. One of the King's men, whose name was Thunor, was always telling him that they were a good deal too popular, and that he'd be safer without them. The King could send them abroad, he said, or he could look the other way for a while and a friend would see to it. The King said no. He didn't say it very firmly, and Thunor killed them both and buried them in the King's own hall, under his throne.",
+  "It wasn't long before a pillar of light appeared in the house. It was so bright that it filled every corner of the place, and the servants shrieked when they saw it, and the King woke up. He came and looked, and then he sent for Thunor and asked him where the children were.",
+  "The bodies were dug up and put into coffins, to be taken to the cathedral at Canterbury. The hearse was got ready, and it wouldn't move, however hard anybody pulled. They tried for St Augustine's Abbey instead and it still wouldn't move. In the end somebody named a smaller monastery, and it went off down the road as though there was nothing in it.",
+  "The two boys had a sister, and the King had to pay her for their deaths. She asked for as much of the Isle of Thanet as her tame deer could run round in one go. Thunor was there to see it, and he rode across in front of the deer to turn it back. The ground opened under him and he went down into it. The deer ran on, and won her ten thousand acres. A thousand years afterwards people could still show you the hole."
+ ],
+ "visit": "The palace is thought to have been where Eastry Court is now, beside the church. That's a private house, so look from the churchyard. If you want to go into the church, look up the opening times before you travel.",
+ "grade": {
+  "last": "In about 670",
+  "by": "The King's servants, and then the King himself",
+  "temper": 1,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Lambarde, A Perambulation of Kent, 1570",
+   "https://archive.org/details/perambulationofk00lambuoft"
+  ],
+  [
+   "Edward Hasted on Eastry, in the 1790s",
+   "https://www.british-history.ac.uk/survey-kent/vol10/pp98-121"
+  ],
+  [
+   "Walter Jerrold, Highways and Byways in Kent, on the deer",
+   "https://archive.org/details/highwaysbywaysin00jerruoft"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "Thunner and the King's cold denial, the children buried under the cloth of estate, the bright shining pillar, the servants shrieking, the hearse that would not move for Christchurch or St Augustine's, the monastery of Watrine",
+   "src": "https://archive.org/details/perambulationofk00lambuoft"
+  },
+  {
+   "says": "Ethelbert and Ethelred, about 670, King Egbert's palace at Eastry",
+   "src": "https://www.british-history.ac.uk/survey-kent/vol10/pp98-121"
+  },
+  {
+   "says": "The tame deer, Thunor swallowed by the earth, ten thousand acres of Thanet, the pit called Thunor's Leap",
+   "src": "https://archive.org/details/highwaysbywaysin00jerruoft"
+  }
+ ],
+ "im": {
+  "f": "wood_eastry",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null,
+ "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"
+}

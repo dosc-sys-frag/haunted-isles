@@ -1,0 +1,56 @@
+{
+ "id": "chathamlady",
+ "nat": "England",
+ "n": "Our Lady of Chatham",
+ "pl": "Chatham, Kent",
+ "k": "strange",
+ "era": "Before 1540",
+ "lat": 51.3876,
+ "lon": 0.5244,
+ "tag": "The statue in the church got up one night and walked into town to wake the parish clerk",
+ "text": [
+  "A drowned man was washed up by the river at Chatham, and some kind people buried him in the churchyard. That night the statue of Our Lady that stood in the church got down from her place and walked into the town, which was a good way off, to the house of the parish clerk, and made a noise at his window until he woke up. He asked who was there, and he wasn't very polite about it. She said that she was Our Lady of Chatham, and he had to get up.",
+  "She said that they'd buried a sinner close to her, and that he was grinning at her. She couldn't bear it. If he stayed where he was she'd have to go, and there'd be no more miracles. So the clerk got up and went with her. She wasn't used to walking, and on the way back she got so out of breath that she had to sit down in a bush. There was a green path afterwards the whole way from his house to the church, where the two of them had been, and people in the town used to take visitors to see it.",
+  "They dug the man up, and carried him down to the river, and threw him back in. She went back to her place in the church, and the clerk went home to bed.",
+  "But the body didn't go out to sea. It floated up and down until the people of Gillingham, which is the next parish, saw it and took it out, and buried it in their own churchyard. They had a cross there that had been working miracles too, and it never worked another. The old people who told all this to William Lambarde, in about 1570, said that the earth where they had put him began to sink, and that it never stopped sinking."
+ ],
+ "visit": "The old church of St Mary stands above the river on Dock Road. It isn't used as a church any more. The statue was destroyed long ago.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "The parish clerk, who was got out of bed",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "William Lambarde, A Perambulation of Kent, 1570",
+   "https://archive.org/details/perambulationofk00lambuoft"
+  ],
+  [
+   "Edward Hasted on Chatham, in the 1790s, for the church",
+   "https://www.british-history.ac.uk/survey-kent/vol4/pp191-226"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The whole story, received by tradition from the elders: the drowned man, the clerk's window, the ghastly grinning, the bush, the green path, the river, Gillingham's rood, the ground that sank for ever after; 1570",
+   "src": "https://archive.org/details/perambulationofk00lambuoft"
+  },
+  {
+   "says": "St Mary's church, on the chalk above the old dock, at a distance from the High Street",
+   "src": "https://www.british-history.ac.uk/survey-kent/vol4/pp191-226"
+  }
+ ],
+ "im": {
+  "f": "chatham-old-church",
+  "w": 640,
+  "h": 458,
+  "c": {
+   "a": "Stephen Craven",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1469289"
+  }
+ },
+ "ex": null
+}

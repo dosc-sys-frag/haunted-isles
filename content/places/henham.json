@@ -1,0 +1,56 @@
+{
+ "id": "henham",
+ "nat": "England",
+ "n": "The flying serpent of Henham",
+ "pl": "Henham, near Saffron Walden, Essex",
+ "k": "strange",
+ "era": "1668",
+ "lat": 51.934,
+ "lon": 0.2452,
+ "tag": "The churchwarden and the constable both signed a paper to say that there was a serpent with wings in the wood",
+ "text": [
+  "At the end of May in 1668 a gentleman was riding past a field by Birch Wood, at Henham, when something in it came for his horse. He got away as fast as he could and told everybody he met. Not long afterwards two men of the parish saw what it was. It was lying in the sun on a little hill, and it was a serpent eight or nine feet long, as thick as a man's thigh in the middle, with two rows of very white teeth. On its back it had a pair of wings. They were much too small for it.",
+  "It lifted itself up about two feet off the ground when it saw them, and stayed like that, looking at them, as though it was waiting to see what they'd do. One of them ran for a gun. Then it went down through the hedge and into the wood, with a noise like a wild boar.",
+  "That summer men sat up for it with muskets, and none of them ever hit it. The women and children wouldn't go anywhere near the wood. It hadn't hurt anybody, or any of the animals, and people wondered what it was eating.",
+  "An account of it was printed in London the next year. Seven men of Henham had signed it, and three of them were the churchwarden, the constable and the overseer of the poor. A local historian is sure that it was all got up by a writer called William Winstanley, and that he and his nephew had built the creature out of wood and canvas. The seven men said that somebody was keeping watch for it all the time, and that they hoped to kill it soon. If they ever did, nobody printed it."
+ ],
+ "visit": "Henham is a village near Stansted, and the pin is on the church. Birch Wood was somewhere near by, and nobody seems to be sure where.",
+ "grade": {
+  "last": "In the summer of 1668",
+  "by": "A man out riding, and two men of the parish who watched it lying in the sun",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Flying Serpent, or Strange News out of Essex, London, 1669",
+   "https://distantreader.org/stacks/earlyprint/txt/A39848.txt"
+  ],
+  [
+   "Henham History, on the dragon and William Winstanley",
+   "https://www.henhamhistory.org/henham-dragon/"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "About the 27 or 28 of May, a gentleman's horse, Birch Wood; eight or nine feet long, two rows of teeth, small wings; it reared up two feet; the noise like a boar; muskets; no harm done; signed by the churchwarden, the constable, the overseer and four householders; a constant watch; 1669",
+   "src": "https://distantreader.org/stacks/earlyprint/txt/A39848.txt"
+  },
+  {
+   "says": "The summer of 1668; Winstanley and his nephew Henry, and a dragon of wood and canvas",
+   "src": "https://www.henhamhistory.org/henham-dragon/"
+  }
+ ],
+ "im": {
+  "f": "henham-flying-serpent-1669",
+  "w": 1000,
+  "h": 570,
+  "c": {
+   "a": "The pamphlet of 1669",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bim_early-english-books-1641-1700_the-flying-serpent-_1669"
+  }
+ },
+ "ex": null
+}

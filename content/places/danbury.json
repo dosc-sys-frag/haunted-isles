@@ -1,0 +1,51 @@
+{
+ "id": "danbury",
+ "nat": "England",
+ "n": "The Devil in Danbury church",
+ "pl": "Danbury, near Chelmsford, Essex",
+ "k": "strange",
+ "era": "1402",
+ "lat": 51.7166,
+ "lon": 0.574,
+ "tag": "The Devil walked into the church dressed as a friar, and then the roof came down",
+ "text": [
+  "Danbury church stands on the top of a hill. In 1402, on the feast of Corpus Christi, the people of the village were in there for the evening service when a grey friar walked in. He raged up and down and behaved like a madman, and they were more frightened than they could ever describe, because they thought that it was the Devil.",
+  "In the same hour a storm broke over the hill. There was a whirlwind, and thunder, and balls of fire, and the top of the roof came down and half of the chancel was torn to pieces. A monk at St Albans heard about it and wrote it down with the rest of that year's news. He'd just been writing about some real grey friars, who had been arrested for treason. He doesn't say where this one went.",
+  "People in Danbury used to say that the Devil had come for one of the bells. He got it out of the tower, but he couldn't hold it, and he dropped it in the wood, which has been called Bell Hill Wood ever since. Another was hung in its place, and he hated that one worse than all the others. It was the fifth bell of the ring, and for a long time there wasn't a man in Danbury who would touch the rope."
+ ],
+ "visit": "St John the Baptist's church is at the top of Danbury hill. Look up the opening times before you travel.",
+ "grade": {
+  "last": "In the summer of 1402",
+  "by": "Everybody who was at church that evening",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "The chronicle of 1402 and Holinshed's translation, in The Essex Review, 1897",
+   "https://archive.org/details/essexreviewanil00unkngoog"
+  ],
+  [
+   "The Modern Antiquarian, on the bell",
+   "https://www.themodernantiquarian.com/post/44279/folklore/danbury"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "Corpus Christi at evensong, 1402, the Devil in the likeness of a grey friar, behaving outrageously; the whirlwind, thunder and balls of fire; the roof and half the chancel; the grey friars arrested for treason; the bell, Bell Hill Wood and the fifth bell",
+   "src": "https://archive.org/details/essexreviewanil00unkngoog"
+  }
+ ],
+ "im": {
+  "f": "danbury-church-path-storm",
+  "w": 427,
+  "h": 640,
+  "c": {
+   "a": "Colin Park",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/6506596"
+  }
+ },
+ "ex": null
+}

@@ -1,0 +1,55 @@
+{
+ "id": "braughing",
+ "nat": "England",
+ "n": "Old Man's Day",
+ "pl": "Braughing, Hertfordshire",
+ "k": "strange",
+ "era": "1571 to now",
+ "lat": 51.9077,
+ "lon": 0.0272,
+ "tag": "The bearers slipped on some wet leaves and dropped the coffin, and the man inside it woke up",
+ "text": [
+  "On 2 October 1571 a man called Matthew Wall was being carried through Braughing to be buried. The lane was covered with wet leaves. The men who had the coffin slipped on them and dropped it, and the bang woke him up.",
+  "He lived for another twenty-four years, and when he did die, in 1595, he left some money in his will to make sure that nobody forgot it. The bells were to be rung every year on the day that he'd been dropped, and the lane was to be swept.",
+  "On the morning of 2 October the bells are still rung, and the vicar stands outside the old Fleece Inn and tells the story, and the children from the village school go down Fleece Lane with brooms and sweep up the leaves. Then everybody goes on to the churchyard to say some prayers over him and sing."
+ ],
+ "visit": "It's on 2 October, whatever day of the week that is, usually at about half past nine in the morning, and everybody is welcome. The time can change, so check with the school or the church first. Matthew Wall's stone is at the east end of the churchyard.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Calendar Customs, on Old Man's Day",
+   "https://calendarcustoms.com/?p=2786"
+  ],
+  [
+   "Nicholas Blatchley, on the myths of the Barley Wolds",
+   "https://sites.google.com/view/barleywolds/myths"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "2 October, wet leaves, the coffin dropped, his will, the vicar telling the story, the bells, the children and the brooms, the grave at the east end, prayers and singing",
+   "src": "https://calendarcustoms.com/?p=2786"
+  },
+  {
+   "says": "1571, and his death in 1595",
+   "src": "https://sites.google.com/view/barleywolds/myths"
+  }
+ ],
+ "im": {
+  "f": "fleece-lane-braughing",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Christine Matthews",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1886655"
+  }
+ },
+ "ex": null
+}
