@@ -9,7 +9,8 @@ def head(name, title, desc, pic='share', alt=ALT, kind='website'):
             f'\n<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n<meta property="og:image" content="{SITE}img/{pic}.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{e(alt)}">\n<meta name="twitter:card" content="summary_large_image">')
 def words(p):
     """A mark of what is written on a page, so that a change to how it is built doesn't count as a change to it."""
-    if p.startswith('places/'):
+    if p.startswith('counties/'): c = J(f'content/counties/{p.split("/")[1]}.json'); t = [c['open'], [x['ids'] for x in c['groups']], sum(x['pl'].split(',')[-1].strip() in c['ends'] for x in J('data/guide.json')['places'])]
+    elif p.startswith('places/'):
         i = {v: k for k, v in SLUG.items()}[p.split('/')[1]]; c = J(f'content/places/{i}.json'); t = [c['n'], c['tag'], c['text'], c['visit']]
     else: t = seen_words(open(p, encoding='utf8').read())
     return hashlib.sha1(json.dumps(t, ensure_ascii=False).encode()).hexdigest()[:10]
@@ -17,7 +18,7 @@ def seen_words(h): return ' '.join(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|sty
 def sitemap():
     """Every page, with the day its words really changed (content/dates.json). Search engines stop believing dates that aren't true, so never set one by hand."""
     pages = [f for f in sorted(glob.glob('*.html')) if not re.search('http-equiv="refresh"|noindex', open(f, encoding='utf8').read())]
-    A = [(p, '' if p == 'index.html' else p) for p in sorted(pages, key=lambda p: p != 'index.html')] + [(f'places/{u}/index.html', f'places/{u}/') for u in sorted(SLUG.values()) if os.path.exists(f'places/{u}/index.html')]
+    A = [(p, '' if p == 'index.html' else p) for p in sorted(pages, key=lambda p: p != 'index.html')] + [(f, f[:-10]) for f in sorted(glob.glob('counties/*/index.html'))] + [(f'places/{u}/index.html', f'places/{u}/') for u in sorted(SLUG.values()) if os.path.exists(f'places/{u}/index.html')]
     f = 'content/dates.json'; old = J(f) if os.path.exists(f) else {}; new = {}
     for p, u in A:
         k = 'place:' + {v: k for k, v in SLUG.items()}[p.split('/')[1]] if p.startswith('places/') else p; m = words(p)

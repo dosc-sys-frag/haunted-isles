@@ -152,7 +152,15 @@ def connected():
         f = f"places/{S.get(p['id'])}/index.html"
         if not os.path.exists(f): E.append(f"{p['id']}: no page of its own, so run build.py")
     if len(set(S.values())) != len(S): E.append('two places have the same address in content/slugs.json')
-    e, w = search(P, S); return E + e, W + w
+    e, w = search(P, S); E += e; W += w
+    import counties
+    for c in counties.all_():
+        if not c.get('open') or not c.get('title') or not c.get('desc'): E.append(f"county {c['id']}: needs an opening, a title and a desc")
+        named = {i for x in c['groups'] for i in x['ids']}
+        for i in named - I: E.append(f"county {c['id']}: no place called {i}")
+        for p in P:
+            if p['pl'].split(',')[-1].strip() in c['ends'] and p['id'] not in named: W.append(f"county {c['id']}: {p['id']} isn't in a group by name, so it was put with the nearest")
+    return E, W
 def search(P, S):
     """What Google shows for each place (content/search.json), the links to it, and its date."""
     E, W = [], []; F = J('content/search.json'); seen = {}; into = {p['id']: 0 for p in P}; site = open('sitemap.xml', encoding='utf8').read()
@@ -221,7 +229,7 @@ def main():
             k = re.sub(r':.*|\d+(\.\d+)?', '', w).strip(); kinds.setdefault(k, []).append(c['id'])
             if not brief: print('look at', c['id'] + ':', w)
     import hashlib
-    for p in glob.glob('*.html') + glob.glob('places/*/index.html'):
+    for p in glob.glob('*.html') + glob.glob('places/*/index.html') + glob.glob('counties/*/index.html'):
         for f, v in re.findall(r'"((?:js|css)/[\w.-]+)(\?v=\w+)?"', open(p, encoding='utf8').read()):
             if v != '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]: ne += 1; print('ERROR  ', p, 'asks for an old copy of', f + ': run tools/build.py')
     E, W = connected(); e, w = stories(); E += e; W += w; e, w = ancient(); E += e; W += w; ne += len(E)

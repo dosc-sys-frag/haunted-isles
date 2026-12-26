@@ -53,7 +53,7 @@
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
   const NAMED = { calendar: "Calendar", places: "Places", scariest: "Scariest", trails: "Trails", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), n = NAMED[document.body.dataset.page]; if (!a || !n) return; try { sessionStorage.setItem("hi-back", JSON.stringify([n, location.pathname + location.search, Date.now()])); } catch (x) { /* no storage */ } }, true);
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), n = document.body.dataset.back || NAMED[document.body.dataset.page]; if (!a || !n) return; try { sessionStorage.setItem("hi-back", JSON.stringify([n, location.pathname + location.search, Date.now()])); } catch (x) { /* no storage */ } }, true);
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
 })();

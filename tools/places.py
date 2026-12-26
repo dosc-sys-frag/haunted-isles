@@ -34,6 +34,8 @@ def data(p):
     where = {'@type': 'Place', 'name': p['n'], 'address': {'@type': 'PostalAddress', 'addressLocality': p['pl'], 'addressCountry': {'Ireland': 'IE', 'Isle of Man': 'IM'}.get(p['nat'], 'GB')}, 'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lon']}}
     art = {'@type': 'Article', '@id': url, 'url': url, 'headline': f'{p["n"]}: {p["tag"]}', 'description': desc(p), 'image': pic, 'inLanguage': 'en-GB', 'author': head.JAMES, 'isPartOf': head.HOME, 'about': where, 'citation': [x[1] for x in p['src'] if x[1]]}
     return head.ld(art, head.trail(('Places', 'places.html'), (p['n'], f'places/{p["u"]}/')))
+def up(p):
+    import counties; c = counties.of(p); return f'<p class="pp-up"><a href="counties/{c["id"]}/">Everything in {e(c["n"])}</a></p>' if c else ''
 def page(p):
     im = p['im']; pic = im['f']; url = f'places/{p["u"]}/'
     h = head.head(url, f'{p["n"]}, {p["pl"]}', p['tag'], pic, p['n'], 'article').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
@@ -70,7 +72,7 @@ def page(p):
 <aside class="pp-side">
 {S['facts']}
 {S['visit']}
-{on}<h2>Nearby</h2><div class="near">{near}</div>
+{on}<h2>Nearby</h2><div class="near">{near}</div>{up(p)}
 {S['src']}
 </aside>
 </article>

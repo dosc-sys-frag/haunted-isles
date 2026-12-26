@@ -1,0 +1,28 @@
+{
+ "id": "kent",
+ "n": "Kent",
+ "ends": ["Kent", "in old Kent"],
+ "nat": "England",
+ "title": "Haunted places in Kent: ghosts, old stones and strange roads",
+ "desc": "Ghosts, old stones and strange customs in Kent, on a map: Dover and the cliffs, Canterbury, the marshes, Pluckley and Blue Bell Hill, with a day out to follow.",
+ "img": "reculver",
+ "open": [
+  "For two thousand years people coming over from France have landed in Kent and gone inland by the same few roads, and a good many of the dead are still out on the roads.",
+  "The Romans came ashore at Richborough. Men were on watch there one night in the Second World War, looking out for a German landing, when they saw several hundred soldiers in the wrong clothes, going the wrong way. They marched down off the land and into the sea, and kept on until the water had closed over the last of them.",
+  "Between Dover and Deal it's a woman in grey. She has got on the bus, gone up to the top deck and never come back down, and a coach driver who couldn't stop in time drove straight through her. And on Blue Bell Hill, above Maidstone, people stop for a girl who wants a lift. She talks to them on the way down, and before they reach Maidstone or Chatham the seat beside them is empty."
+ ],
+ "groups": [
+  {"n": "Dover and the cliffs", "s": "Dover", "ids": ["dover", "oxney", "coininghouse", "templarchurch", "farthingloe", "bredenstone", "steddyhole"]},
+  {"n": "The sands and the marshes", "s": "The coast", "ids": ["goodwin", "richborough", "reculver", "shipwrights"]},
+  {"n": "Canterbury and the Stour", "s": "Canterbury", "ids": ["darkentry", "eastbridge", "eastwell", "julliberriesgrave"]},
+  {"n": "The Weald and Romney Marsh", "s": "The Weald", "ids": ["pluckley", "gibbetoak", "combwell", "bilsington", "hever"]},
+  {"n": "The Medway and the Downs", "s": "The Medway", "ids": ["bluebell", "kitscoty", "rochester", "leeds", "coldrum", "chislehurst"]}
+ ],
+ "short": {"gibbetoak": "Gibbet Oak"},
+ "trail": "kentcoast",
+ "trails": ["kent"],
+ "tales": ["oxney"],
+ "lines": ["r-doverrich", "r-stonestreet", "r-lympne", "r-oldfolk", "r-watling", "r-pilgrims", "r-richborough", "r-reculver", "coldrum", "r-deal", "r-crete", "m-kent2"],
+ "haunts": ["ringlestoneinn", "lowerbell"],
+ "towns": [["Dover", 1.313, 51.127, "r"], ["Folkestone", 1.166, 51.081, "l"], ["Deal", 1.401, 51.223, "r"], ["Canterbury", 1.08, 51.279, "l"], ["Margate", 1.386, 51.389, "l"], ["Faversham", 0.889, 51.315, "l"], ["Ashford", 0.875, 51.147, "l"], ["Maidstone", 0.522, 51.272, "r"], ["Rochester", 0.505, 51.389, "r"], ["Tenterden", 0.689, 51.069, "l"], ["Tunbridge Wells", 0.263, 51.132, "r"]]
+}

@@ -5,7 +5,7 @@ def stamp():
     def v(f):
         if f not in seen: seen[f] = hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
         return seen[f]
-    for p in glob.glob('*.html') + glob.glob('places/*/index.html'):
+    for p in glob.glob('*.html') + glob.glob('places/*/index.html') + glob.glob('counties/*/index.html'):
         s = open(p, encoding='utf8').read(); t = re.sub(r'\b(src|href)="((?:js|css)/[\w.-]+\.(?:js|css))(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={v(m[2])}"', s)
         if t != s: open(p, 'w', encoding='utf8').write(t)
 if __name__ == '__main__': os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); stamp()

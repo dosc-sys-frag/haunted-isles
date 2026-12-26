@@ -273,7 +273,7 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .gmenu svg{width:56px;height:46px}.gmenu small{color:var(--ash)}
 .gmenu button[aria-pressed="true"]{background:rgba(169,216,210,.12);color:#fff}
 .gmenu button:disabled{opacity:.35;cursor:default}
-.toscary{margin:0}.toscary a{display:inline-flex;align-items:center;min-height:44px}
+.toscary{margin:0;display:flex;flex-wrap:wrap;gap:0 22px}.toscary a{display:inline-flex;align-items:center;min-height:44px}
 
 /* the diary, read back on Seen one? */
 .dy-q{display:flex;flex-wrap:wrap;gap:0 22px;margin:4px 0 0}.dy-q a,.dy-q button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}

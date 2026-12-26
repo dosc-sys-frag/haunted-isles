@@ -367,3 +367,7 @@ The ghost face and the picture of the place on a place page are information, not
 - `404.html` is the page for a wrong address, made in `tools/pages.py`.
 - `content/titles.json` holds the titles (and a few descriptions) that search results show for the other pages. They are not the headings on the page. A new told story needs a line there, or it uses its own title.
 - A link to a place in a list goes to its page and carries `data-p`, and `js/nav.js` opens it on the map when it is tapped.
+
+## County pages
+
+`counties/<id>/` is made by `tools/counties.py` from two files in `content/counties/`: `<id>.json` (title, desc, the opening, the groups, the day out, the lines, the short hauntings and the towns on the map) and `<id>.shape.json` (the outline). Everything but the opening comes from what is on the map. A new place in the county turns up by itself, with the group it is nearest to, and `check.py` says so until its id is put in a group. New lines and short hauntings have to be added by id. The address never changes once it is live. A county needs five full places before it gets a page.

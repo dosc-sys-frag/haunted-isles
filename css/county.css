@@ -1,0 +1,35 @@
+/* The Haunted Isles: a county's own page (tools/counties.py). The rows, cards and dates are the ones in css/read.css. */
+.co-back{margin:0}.co-back a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--caps);letter-spacing:.06em;text-decoration:none}
+.co h1{margin:.05em 0 .3em}
+.co-open p{margin:0 0 1em;max-width:40em;font-size:1.08rem;line-height:1.6}
+.co-lead{font:400 1.42rem/1.36 var(--display);margin:0;max-width:30em}.co-open{margin-top:24px}
+.co .tale em{display:block;font-style:normal;margin:2px 0 10px}.co-map .tw.off text{display:none}
+.co h2{font:400 1.6rem/1.12 var(--display);margin:46px 0 4px}
+.co-mapw{margin-top:24px}
+.co-map{position:relative;margin:10px -16px 0;height:min(74vw,460px);background:radial-gradient(120% 90% at 70% 40%,#0c1a1e,#05090b 75%);overflow:hidden}
+.co-map svg{display:block;width:100%;height:100%;touch-action:pan-y}
+.co-map .sh2,.co-map .sh3{fill:none;stroke:#7fb9b4;stroke-opacity:.09;stroke-width:2.6;stroke-linejoin:round}.co-map .sh3{stroke-opacity:.05;stroke-width:6}
+.co-map .land{fill:#101716}.co-map .old{fill:#18211e;stroke:#3a4a43;stroke-width:.14;stroke-dasharray:.8 .6}.co-map .area{fill:url(#cl);stroke:#6f978f;stroke-opacity:.6;stroke-width:.2;stroke-linejoin:round}
+.co-map .rd,.co-map .ly{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}.co-map .rd{stroke:#c9915d;stroke-opacity:.5;stroke-width:1.1;stroke-dasharray:4 4}.co-map .ly{stroke:var(--heather);stroke-opacity:.6;stroke-width:1.2}
+.co-map .tw circle{fill:#8b8f82}.co-map .tw text{font:400 3.1px var(--body);fill:#a7a898;paint-order:stroke;stroke:#0f1614;stroke-width:.8px;stroke-linejoin:round}
+.dt{color:var(--wisp);cursor:pointer;outline:none}.dt.stones{color:#e2cf74}.dt.strange{color:#f0a878}
+.dt .hit{fill:transparent}.dt .gl{fill:url(#cg);animation:cotw 5s ease-in-out infinite}.dt .co{fill:#fffdf2}
+.dt text{display:none;font:400 3.3px var(--display);fill:var(--bone);paint-order:stroke;stroke:#0c1211;stroke-width:1px;stroke-linejoin:round;pointer-events:none}
+.co-map.in .dt.here text{display:block}.co-map.in .dt:not(.here){opacity:.35}
+.dt.on .co{stroke:#fff;stroke-width:.4;fill:currentColor}.dt.on .gl,.dt:focus-visible .gl{animation:none;opacity:1;transform:scale(1.5)}.dt:focus-visible .co{stroke:var(--wisp);stroke-width:.6}
+@keyframes cotw{0%,100%{opacity:.62}50%{opacity:1}}
+.co-card{min-height:104px;margin-top:10px;display:grid;align-items:center}.co-card>p{margin:0;color:var(--ash)}
+.co-card a{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;color:var(--bone);text-decoration:none;background:var(--bog);border:1px solid var(--moss);border-radius:14px;padding:10px}
+.co-card img{width:104px;height:84px;object-fit:cover;border-radius:9px}.co-card b{display:block;font:400 1.25rem/1.12 var(--display)}.co-card small{display:block;color:var(--ash)}.co-card span span{display:block;font-size:.95rem;line-height:1.32;margin-top:2px}
+.co .cred{margin:8px 0 0}
+.co-trip{margin-top:40px;padding:20px 18px 20px;border:1px solid var(--moss);border-radius:16px;background:var(--bog)}.co-trip h2{margin:0 0 8px}.co-trip p{margin:0 0 14px;max-width:42em}
+.co-stops{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin:0 0 18px;padding:0;counter-reset:s}
+.co-stops a{display:block;color:var(--bone);text-decoration:none;font-size:.9rem;line-height:1.25}.co-stops img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:5px;filter:saturate(.75)}
+.co-stops span{counter-increment:s}.co-stops span::before{content:counter(s) ". ";color:var(--wisp)}
+.co-go{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0!important}.co-go a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+.co .tale{margin-top:44px;aspect-ratio:auto;min-height:300px}
+.co-lines{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0 34px}.co-lines a{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 0;border-top:1px solid var(--moss);color:var(--bone);text-decoration:none}.co-lines b{font:400 1.18rem/1.2 var(--display);color:var(--wisp)}.co-lines small{color:var(--ash)}.co-lines span{grid-column:1/-1;font-size:.97rem;line-height:1.4}
+.co .srcs .pl2{display:block;color:var(--ash);font-size:.9rem}
+@media(min-width:700px){.co .tale{min-height:460px}#cochips{flex-wrap:wrap;margin:0;padding:0}.co-stops{grid-template-columns:repeat(6,minmax(0,1fr))}.co-lines{grid-template-columns:1fr 1fr}.co-map{margin:10px 0 0;border-radius:16px;height:440px}}
+@media(min-width:1000px){.co-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 44px;align-items:start}.co-mapw{margin-top:0;grid-column:2;grid-row:1/3}}
+@media(prefers-reduced-motion:reduce){.dt .gl{animation:none}}

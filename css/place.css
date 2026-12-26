@@ -17,6 +17,7 @@
 .near{display:grid;gap:8px}
 .near a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;padding:6px 12px;border:1px solid var(--moss);border-radius:10px;background:var(--bog);color:var(--bone);text-decoration:none}
 .near small{color:var(--ash);white-space:nowrap}
+.pp-up{margin:6px 0 0!important}.pp-up a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 .links{padding:0;margin:0;list-style:none}.links a{display:flex;align-items:center;min-height:44px}
 .ex{margin:16px 0}.ex img{border-radius:10px;width:auto;height:auto;max-width:100%;max-height:56vh}.ex figcaption{font-size:.82rem;color:var(--ash);margin-top:5px}
 .ex .fo{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;padding:0 14px;border:1px solid rgba(169,216,210,.4);border-radius:99px;color:var(--wisp);text-decoration:none}
