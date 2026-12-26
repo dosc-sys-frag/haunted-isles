@@ -163,7 +163,7 @@
     else if (st.on.size === 2 && st.on.has("ley") && st.on.has("road")) { title = leys.length + " lines and roads"; sub = "leys, sun lines, Roman roads, trackways and corpse roads"; }
     else if (only("road")) { title = leys.length + " old roads"; sub = "Roman roads, ancient trackways and corpse roads"; }
     else if (only("witch")) { title = G.witches.reduce((a, w) => a + w[2], 0).toLocaleString("en-GB") + " people"; sub = "accused of witchcraft in Scotland, 1563 to 1736"; }
-    else if (st.where !== "me" && far()) { items = things().sort((a, b) => a.x.n.localeCompare(b.x.n)); title = "Britain and Ireland"; sub = items.length + " places, A to Z. Zoom in to see what\u2019s in one area."; }
+    else if (st.where !== "me" && far()) { items = things().sort((a, b) => a.x.n.localeCompare(b.x.n)); title = "All of the isles"; sub = items.length + " places, A to Z. Zoom in to see what\u2019s in one area."; }
     else { const a = around(); items = a.here; more = a.more; cc = a.cc; const n = items.length; title = a.me ? "Near you" : "Around " + (a.name || "here"); sub = a.me ? "The " + n + " closest, nearest first." : (n ? n + (n === 1 ? " place" : " places") + " on this bit of the map." : "Nothing on this bit of the map.") + " Move it to look somewhere else."; }
     st.order = items.concat(more).filter((o) => o.t === "p").map((o) => o.x.id);
     head.innerHTML = "<span><b>" + esc(title) + "</b><small>" + sub + "</small></span>";

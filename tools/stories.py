@@ -76,7 +76,7 @@ def write():
 </body>
 </html>
 ''')
-    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % (*[e(x) for x in head.seen('stories.html', 'Fireside tales', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.')], head.head('stories.html', 'Fireside tales', 'True ghost stories and strange tales from Britain and Ireland, told by the fire, with the original recordings, documents and pictures.') + head.crumbs('stories.html', 'Fireside tales')) + f'''<body class="st page" data-page="stories">
+    open('stories.html', 'w', encoding='utf8').write(HEAD.replace('</head>', '<link rel="preload" as="image" href="img/hub_moor.jpg">\n</head>') % (*[e(x) for x in head.seen('stories.html', 'Fireside tales', 'True ghost stories and strange tales from England, Scotland, Wales and Ireland, told by the fire, with the original recordings, documents and pictures.')], head.head('stories.html', 'Fireside tales', 'True ghost stories and strange tales from England, Scotland, Wales and Ireland, told by the fire, with the original recordings, documents and pictures.') + head.crumbs('stories.html', 'Fireside tales')) + f'''<body class="st page" data-page="stories">
 <canvas id="scene" aria-hidden="true"></canvas><div class="st-shade"></div>
 <div class="st-top hub-snd">{SND}</div>
 <main>

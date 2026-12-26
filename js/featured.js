@@ -2,7 +2,7 @@
    To change her for the next one, change the few lines below. After `until` the line on the title screen, the snow (there and on
    the first screen of the story) and the different light on the map all go by themselves. `id` is the place on the map; `story` is the page
    the title screen opens; `snowTo` is the part of the story where the snow stops, as the view moves on to the next part. */
-window.HI_FEATURED = { id: "oxney", edition: "Christmas Edition", when: "Start with", more: "Then explore the other ‘Places’ around the country", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
+window.HI_FEATURED = { id: "oxney", edition: "Christmas Edition", when: "Start with", more: "Then explore the other ‘Places’ around the isles", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: true, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
 
 /* The row at the top of Places while the featured ghost is up: [place, when, a line about it, another picture if the usual one is wrong for the season]. The lines are the calendar's. */
 window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
