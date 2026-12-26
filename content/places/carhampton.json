@@ -13,6 +13,14 @@
   {
    "says": "Not usually held on a Sunday",
    "src": "https://calendarcustoms.com/?p=1449"
+  },
+  {
+   "says": "In Somerset the oldest tree is the Apple Tree Man and the orchard's fertility depends on him; robins represent the good spirits; guns to frighten the evil ones",
+   "src": "https://www.icysedgwick.com/cider-folklore/"
+  },
+  {
+   "says": "The last apples left for the Apple Tree Man",
+   "src": "https://www.english-heritage.org.uk/visit/inspire-me/historic-gardens/folklore-to-feasting-apples-in-england/"
   }
  ],
  "id": "carhampton",
@@ -22,11 +30,11 @@
  "era": "1752 to now",
  "lat": 51.1744,
  "lon": -3.4203,
- "tag": "They sing to the oldest apple tree, and then they fire guns through it",
+ "tag": "Guns are fired through the oldest apple tree at Carhampton every January",
  "text": [
-  "When the calendar was changed in 1752 eleven days went missing, and people who had apple trees didn't hold with it. They went on keeping the eve of Twelfth Night on the old night, which is now 17 January. That's when they still go out in the dark to the orchard beside the Butchers Arms, to sing to the trees.",
-  "It's called wassailing, and it had very nearly died out by the time that Carhampton started it up again in 1927. A newspaper that year told a story about some singers who'd been round a lot of orchards, and been given cider at every one of them. When they got to the last farm they all stood in a ring and sang the whole thing, very solemnly, to a lilac.",
-  "It should be the oldest tree in the orchard. You dip a piece of toast in cider and put it up in the branches for the robins, and pour the rest of the cider over the roots, and sing to it for hats full, and caps full, and big bags full. Then the guns go off. They fire them up through the bare branches, to frighten off anything bad that might be sitting up there in the dark."
+  "When eleven days were cut out of the calendar in 1752, people with orchards took no notice of it. They went on keeping the eve of Twelfth Night on the old date, which is now 17 January, and Carhampton still does. After dark they go out to the orchard beside the Butchers Arms to wassail the trees. They sing to them and drink their health, and pour the last of the cider on the roots.",
+  "It had almost died out by 1927, when Carhampton took it up again. The newspapers that week remembered how it used to be done, from farm to farm, with cider at every one of them, and told of a party who'd reached the last orchard in such a state that they sang the whole wassail, very solemnly, to a lilac.",
+  "The tree that matters is the oldest one. In Somerset the Apple Tree Man lives in it, and whether the orchard bears that year is up to him, so the last few apples used to be left on the branches. The toast that's put up in the fork, soaked in cider, is for the robins, because the good spirits of the tree come in that shape. There are bad ones as well, and it's to frighten those that the guns are fired straight up through the bare boughs."
  ],
  "visit": "In the orchard next to the Butchers Arms. If 17 January is a Sunday, as it is in 2027, they may hold it on another night, so check with the pub first.",
  "grade": {
@@ -36,6 +44,10 @@
   "place": 0
  },
  "src": [
+  [
+   "Icy Sedgwick, on the Apple Tree Man, from Katharine Briggs",
+   "https://www.icysedgwick.com/cider-folklore/"
+  ],
   [
    "CooksInfo, with the newspaper reports of 1904 and 1927",
    "https://www.cooksinfo.com/wassailing-the-apple-trees"

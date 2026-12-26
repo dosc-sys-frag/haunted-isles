@@ -26,11 +26,11 @@
  "era": "1640s",
  "lat": 51.0739,
  "lon": 0.4336,
- "tag": "There was something wrong with the beggar woman's feet",
+ "tag": "Only the cook was at home when a beggar woman came to the door",
  "text": [
-  "It was a Sunday during the Civil War, and everybody at Combwell had gone up the hill to church except for the cook. A beggar woman came to the kitchen door and asked for some bread. The cook felt sorry for her, so she let her in and gave her some, and said that she could fry it in the pan. The woman bent down over the fire, and the cook saw what she had on under her ragged skirts. They were riding boots, with spurs on them.",
-  "She picked up the poker and hit the beggar on the head with it, and killed him. The rest of his gang were waiting outside. She ran up to the bell turret and began to ring, and the turret was open at the sides, so they could see her from the high ground, and they shot at her while she rang. The people in the church heard it. They came running back down with all their neighbours, and the robbers got on their horses and went. It was hard to tell which way they'd gone, because they had nailed the horseshoes on back to front.",
-  "The family had a statue made of her, holding a pestle and mortar, and kept it in the house. It stood there for years, but the servants who came later thought that there was something uncanny about it, and in the end it was carried out to an alcove in the yew hedge. Somebody who went to look at it there wasn't sure that it was a cook at all. It seemed to be a man, in clothes from before the war, and at some time or other it had been given a different head."
+  "Deserters went about in gangs during the Civil War, robbing any house that looked worth it. One Sunday the whole household at Combwell, an old manor near Goudhurst, had gone up the hill to church except for the cook, when a beggar woman knocked at the kitchen door. The cook let her in and gave her some bread to fry in the pan. As she stooped over the fire her rags parted, and underneath them she had on a pair of riding boots, with spurs.",
+  "The cook took up the poker and struck the man dead, and then she ran up to the bell turret and rang the alarm. The rest of the gang were on the high ground outside, and they could see her through the open sides of the turret, and fired at her while she rang. The family came down from the church with their neighbours and drove them off. But when they tried to follow, the tracks led the wrong way. The robbers had shod their horses backwards.",
+  "A statue holding a pestle and mortar stood in the house for years afterwards, and everybody there called it the cook. Later generations of servants thought it uncanny, and in the end it was carried out to the garden and put in an alcove in the yews. A visitor who examined it there took it for a man, in the dress of Queen Elizabeth's time, and noticed that at some point it had been given a different head."
  ],
  "visit": "A private house and farm beside the A21, south of Goudhurst. The garden isn't open.",
  "grade": {
@@ -55,7 +55,7 @@
  ],
  "looked": "The printed book has no page to link to; it was read from the copy itself",
  "im": {
-  "f": "wood_house",
+  "f": "wood_house4",
   "w": 960,
   "h": 720
  },

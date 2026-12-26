@@ -39,7 +39,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
 def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h1>{h2}</h1>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
-see='''<p class="dy-q"><a class="dbtn" href="diary.html#write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>Write in your ghost diary</a></p>
+see='''<p class="dy-q"><a class="dbtn" href="diary.html#write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>Write in the diary</a></p>
 <div class="sect"><h3>Tell the ferryman</h3>
 <p class="lede">If you've seen something, I'd love to hear about it. Tell me where you were, when it was and what happened, and send a picture if you took one.</p>
 <p class="fm-go"><button type="button" class="btn fm">Write to the ferryman</button></p>
@@ -68,7 +68,7 @@ see='''<p class="dy-q"><a class="dbtn" href="diary.html#write"><svg viewBox="0 0
 <li><b>If you are frightened at home</b> Tell someone you trust, and don't sit up with it alone. If you think a person may have got in, ring the police. If it goes on and you aren't sleeping, see your GP. Many churches also have someone who will come and pray in a house.</li>
 </ul></div>'''
 page('sightings.html','diary','Seen a ghost?','What to do if you see a ghost: what to look for, what to write down, what it might be and who to tell.',sec('','Seen a ghost?',"If you've seen a ghost, write down what happened while you still remember it. You can keep it in your ghost diary, or send it to the ferryman.",see)+more(('index.html','Open the map'),('pictures.html','Ghosts in pictures')),('js/diary.js',),extra='<script>if(/^#(diary|write)$/.test(location.hash))location.replace("diary.html"+(location.hash==="#write"?"#write":""))</script>\n')
-diary='''<section id="diary"><p class="dy-back"><a href="account.html">&larr; Your Haunted Isles</a></p><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>There's nothing in your ghost diary yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write in your ghost diary</button><a href="sightings.html">What to do if you see a ghost</a></p></div></div>
+diary='''<section id="diary"><p class="dy-back"><a href="account.html">&larr; Your Haunted Isles</a></p><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>There's nothing in it yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write in the diary</button><a href="sightings.html">What to do if you see a ghost</a></p></div></div>
 <form class="dy-page dy-write" id="notes" autocomplete="off" hidden>
 <h3 id="n-date"></h3>
 <label for="n-what">What happened?</label><textarea id="n-what" rows="7"></textarea>
@@ -83,7 +83,7 @@ diary='''<section id="diary"><p class="dy-back"><a href="account.html">&larr; Yo
 <p class="dy-done"><button type="submit" class="ok">Done</button><button type="button" id="n-share">Send it to someone</button><span id="n-msg" role="status"></span></p>
 </form>
 <div id="dylist"></div></section>'''
-page('diary.html','diary','Your ghost diary','Your notes and pictures from haunted road trips, and what you have written about anything you have seen.',sec('','Your ghost diary','',diary),('js/trips.js','js/diary.js','js/account.js','js/seen.js'),extra='<meta name="robots" content="noindex">\n')
+page('diary.html','diary','Ghost diary','Your notes and pictures from haunted road trips, and what you have written about anything you have seen.',sec('','Ghost diary','',diary),('js/trips.js','js/diary.js','js/account.js','js/seen.js'),extra='<meta name="robots" content="noindex">\n')
 
 
 # Patterns: the words are in content/patterns.html, the look in css/patterns.css, the diagrams in js/patterns.js. The dots on its two maps are worked out here
@@ -174,7 +174,7 @@ def trails():
           +(f'<p class="cred" style="margin:12px 0 0">Top photo: <a href="{e(c["u"])}" rel="noopener">{e("Unknown author" if c["a"]=="Unknown" else c["a"])}</a>, {e(c["l"])}</p>' if c else '')+'</div></article>')
     return '<div id="ttop"></div><div class="gbar" id="tbar"><div class="fchips" id="tjump" role="group" aria-label="Trail">'+''.join(J)+'</div></div><div id="trails">'+''.join(O)+'</div>'
 page('trails.html','trails','Trails','Ghost-hunting days out in Kent, Wiltshire, Edinburgh, London, Dartmoor and Cornwall, the Boyne Valley and the Antrim coast.',sec('','Trails','Edinburgh can be done on foot in an afternoon, provided you save the graveyard until it is dark. Dartmoor and Cornwall take a weekend. In Kent you can meet the girl on Blue Bell Hill and still be in Pluckley, with its twelve ghosts, in time for a drink.',trails()),('js/trips.js','js/account.js','js/trails.js'))
-plan='''<section id="mine" hidden><h3 id="mineh">Your trips</h3><ul class="pl-mine" id="minelist"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup"><a href="account.html#in">Sign in to have them on your other devices</a></span></p></section>
+plan='''<section id="mine" hidden><h3 id="mineh">Road trips</h3><ul class="pl-mine" id="minelist"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup"><a href="account.html#in">Sign in to have them on your other devices</a></span></p></section>
 <section id="pick"><h3 id="picktitle" hidden></h3><p class="count pl-onto" id="onto"></p><p class="pl-quiet pl-swap"><button type="button" id="swap" hidden>Add to a different trip</button></p><div class="fchips" id="src" role="group" aria-label="Ways to choose"><button type="button" data-s="themes" aria-pressed="true">Interests</button><button type="button" data-s="find" aria-pressed="false">Search</button><button type="button" data-s="near" aria-pressed="false" hidden>Nearby</button><button type="button" data-s="trail" aria-pressed="false">Trails</button><button type="button" data-s="fav" aria-pressed="false">Favourites</button></div>
 <label class="vh" for="pq">Search places</label><input id="pq" type="search" placeholder="A town, a county or a ghost" autocomplete="off" hidden>
 <div class="pl-in" id="inside" hidden><button type="button" id="back">&larr; All interests</button><h3 id="inname"></h3></div>

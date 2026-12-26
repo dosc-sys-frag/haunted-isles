@@ -28,16 +28,16 @@
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
 
   function drawMine() {
-    const on = D.s.length > 0, L = Trips.list().filter((t) => !on || t.k !== D.k), few = !all && L.length > (on ? 2 : 4); $("#mineh").textContent = on ? "Your other trips" : "Your trips";
-    $("#mine").hidden = !L.length; $("#allmine").hidden = !few; $("#allmine").textContent = "All your trips (" + L.length + ")";
+    const on = D.s.length > 0, L = Trips.list().filter((t) => !on || t.k !== D.k), few = !all && L.length > (on ? 2 : 4); $("#mineh").textContent = on ? "Other trips" : "Road trips";
+    $("#mine").hidden = !L.length; $("#allmine").hidden = !few; $("#allmine").textContent = "All " + L.length + " trips";
     $("#minelist").innerHTML = (few ? L.slice(0, on ? 2 : 4) : L).map((t) => "<li>" + Trips.card(t, (x) => by[x]) + '<span class="ch"><button type="button" data-ch="' + t.k + '">Change it</button><button type="button" data-rm="' + t.k + '">Delete it</button></span></li>').join("");
   }
   function drawStops() {
     const S = stops(), n = S.length;
     $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", about " + Trips.say(Trips.total(S) * Trips.ROAD) + "." : "");
     list(); $("#yname").textContent = n ? Trips.title(D, S) : "";
-    $("#picktitle").textContent = n ? "Add more places" : !Trips.list().length ? "" : afresh ? "Your new road trip" : "Choose places for a road trip"; $("#swap").hidden = !n; $("#onto").textContent = n ? "They'll go on your trip " + Trips.title(D, S) + "." : ""; $("#picktitle").hidden = !$("#picktitle").textContent;
-    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").innerHTML = '<span class="bn"><i>Your trip: </i>' + esc(Trips.title(D, S)) + '</span><span class="bc">' + n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : "") + "</span>"; $("#sort").hidden = n < 4;
+    $("#picktitle").textContent = n ? "Add more places" : !Trips.list().length ? "" : afresh ? "A new road trip" : "Choose places for a road trip"; $("#swap").hidden = !n; $("#onto").textContent = n ? "They'll go on your trip " + Trips.title(D, S) + "." : ""; $("#picktitle").hidden = !$("#picktitle").textContent;
+    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").innerHTML = '<span class="bn"><i>This trip: </i>' + esc(Trips.title(D, S)) + '</span><span class="bc">' + n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : "") + "</span>"; $("#sort").hidden = n < 4;
   }
   /* about one trip: its stops, then more places, then the others. About all of them: the trips, then the places. */
   /* on a phone the bar stays at the bottom, by the thumb. Where the menu is at the top, so is the bar: it sits under the trip's own stops and stays under the menu from there on */

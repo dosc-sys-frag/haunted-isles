@@ -15,9 +15,9 @@ def branch(d,x,y,a,l,w,r,leaves=None,bend=0):
         if i>=2 and r.random()<.75: branch(d,px,py,a+r.choice([-1,1])*r.uniform(.45,1.),l*r.uniform(.42,.62),w*.5,r,leaves,bend)
     if leaves is not None: leaves.append((px,py))
     branch(d,px,py,a+r.uniform(-.4,.4),l*.66,w*.6,r,leaves,bend)
-def cut(S,name,seed):
-    R=np.random.default_rng(seed);rr=random.Random(seed)
-    g=np.asarray(Image.open(f'g{S}_0.png').convert('RGB')).astype(float)/255;N=np.asarray(Image.open(f'g{S}_1.png').convert('RGB')).astype(float)/255*2-1
+def cut(S,name,seed,V=0,moon=None):
+    R=np.random.default_rng(seed);rr=random.Random(seed);v=f'_v{V}' if V else ''
+    g=np.asarray(Image.open(f'g{S}{v}_0.png').convert('RGB')).astype(float)/255;N=np.asarray(Image.open(f'g{S}{v}_1.png').convert('RGB')).astype(float)/255*2-1
     L,M,Z=g[...,0].copy(),np.round(g[...,1]*8),g[...,2]*40;sky=M==0
     yy,xx=np.mgrid[0:H,0:W].astype(float)
     j1=(noise(R,160)-.5)*2;j2=(noise(R,42)-.5)*2;j3=(noise(R,12,2)-.5)*2
@@ -27,7 +27,7 @@ def cut(S,name,seed):
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
     if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84)}[S]
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84)}[S] if moon is None else moon
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -44,7 +44,7 @@ def cut(S,name,seed):
     t=np.where(M==1,tri(ground,sp+1),tri(rock,sp-1));
     ink=(t<dark*1.12-.05+.1*j3)
     if S==2:
-        g2=np.asarray(Image.open('g2_2.png').convert('RGB')).astype(float)/255;rad=G(g2[...,0]*16,1.2);ang=(np.round(g2[...,1]*255)+g2[...,2])/255*2-1
+        g2=np.asarray(Image.open(f'g2{v}_2.png').convert('RGB')).astype(float)/255;rad=G(g2[...,0]*16,1.2);ang=(np.round(g2[...,1]*255)+g2[...,2])/255*2-1
         # hachures: short cuts running down the outside of each bank, the way old maps show a slope, and a dark ditch at the foot
         n=170;hz=np.abs(((ang*n+.10*j2)%1)-.5)*2;h2=np.abs(((ang*105+.12*j2)%1)-.5)*2
         ink=np.zeros_like(ink);sh=np.clip(.55+1.25*ang+.12*j1,.2,1)      # darker on the side away from the moon
@@ -74,8 +74,8 @@ def cut(S,name,seed):
     ink|=binary_dilation(e,iterations=2)
     # what is drawn on top by hand: a bent tree, ferns, rags, ivy, tufts of grass
     A=Image.new('L',(W,H));d=ImageDraw.Draw(A);white=Image.new('L',(W,H));dw=ImageDraw.Draw(white)
-    if S==2: branch(d,300,1060,1.25,150,22,rr,None,-.045);d.polygon([(266,1072),(291,1010),(311,1010),(346,1074)],fill=255)
-    if S==3:
+    if V==0 and S==2: branch(d,300,1060,1.25,150,22,rr,None,-.045);d.polygon([(266,1072),(291,1010),(311,1010),(346,1074)],fill=255)
+    if V==0 and S==3:
         tips=[];branch(d,1255,520,2.0,175,24,rr,tips,.04);d.polygon([(1216,548),(1243,478),(1266,478),(1312,552)],fill=255)
         for x,y in rr.sample(tips,min(8,len(tips))):
             l=rr.uniform(48,84);k=rr.uniform(-12,12);P=[(x-5,y),(x+5,y),(x+9+k,y+l),(x+k,y+l-9),(x-8+k,y+l)];dw.polygon(P,fill=255);d.line(P+[P[0]],fill=255,width=3)
@@ -86,10 +86,24 @@ def cut(S,name,seed):
                     a2=a+(q/8)**2*(-.9 if a<math.pi/2 else .9);qx,qy=px+math.cos(a2)*ln/9,py-math.sin(a2)*ln/9;d.line([px,py,qx,qy],fill=255,width=4);lf=(1-q/9)*17+3
                     for s in(-1,1): d.line([qx,qy,qx+math.cos(a2+s*1.05)*lf,qy-math.sin(a2+s*1.05)*lf],fill=255,width=3)
                     px,py=qx,qy
-    if S==8:
+    if V and V in TREES.get(S,{}):
+        for x,y,a,l,w,b in TREES[S][V]: branch(d,x,y-l*.42,a,l,w,rr,None,b);d.polygon([(x-w*1.5,y+w*.3),(x-w*.75,y-w*.15),(x-w*.52,y-l*.2),(x-w*.45,y-l*.5),(x+w*.45,y-l*.5),(x+w*.55,y-l*.2),(x+w*.85,y-w*.1),(x+w*1.7,y+w*.35)],fill=255)
+    if S==8 and V==4:
+        # an orchard: old apple trees in rows, low and wide, with the heads nearly touching
+        for f in range(7):
+            z=6-f;k=.72**z;yb=640+370*k
+            for sd in (-1,0,1):
+                x=800+sd*(690*k+60)+(rr.uniform(-20,20) if sd else 230*k+40);h=300*k+22;w=46*k+4
+                if sd==0 and f>4: continue
+                d.polygon([(x-w*1.3,yb+w*.3),(x-w*.55,yb-h*.42),(x+w*.55,yb-h*.42),(x+w*1.35,yb+w*.35)],fill=255)
+                for a in (.45,1.0,1.55,2.1,2.65): branch(d,x+math.cos(a)*w*.3,yb-h*.38,a+rr.uniform(-.12,.12),h*.62,w*.52,rr,None,.03 if a<1.5 else -.03)
+                if w>16:
+                    for i in range(int(w*.8)):
+                        t=rr.random();yy0=yb-t*h*.36;xx0=x-w*(.1+.35*rr.random());dw.line([xx0,yy0,xx0+rr.uniform(-3,3),yy0-rr.uniform(10,26)],fill=255,width=rr.choice([2,3]))
+    if S==8 and V!=4:
         # the wood: trunks each side of the road, the near ones black and the far ones thin
-        for k in range(26):
-            z=1-k/26;sd=-1 if k%2 else 1;far=(k/25)**.75;x=800+sd*(150+610*(1-(1-far)**1.0)*1.12+rr.uniform(-30,40));yb=655+ far**1.5*390+rr.uniform(-8,8);wd=5+far**1.6*62;ht=170+far*480
+        for k in range(18 if V==3 else 26):
+            z=1-k/26;sd=-1 if k%2 else 1;far=(k/25)**.75;x=800+(0 if V!=1 else (1-far)*60)+sd*((150 if V!=3 else 330)+610*(1-(1-far)**1.0)*1.12+rr.uniform(-30,40));yb=655+ far**1.5*390+rr.uniform(-8,8);wd=5+far**1.6*62;ht=170+far*480
             px,py=x,yb;a=math.pi/2+rr.uniform(-.07,.07)-sd*.05;P=[(px,py)]
             d.polygon([(x-wd*1.15,yb+wd*.25),(x-wd*.42,yb-wd*1.3),(x+wd*.42,yb-wd*1.3),(x+wd*1.2,yb+wd*.3)],fill=255)
             for i in range(9):
@@ -99,12 +113,12 @@ def cut(S,name,seed):
             if wd>26:   # a few cuts of light down the side the moon is on
                 for i in range(int(wd*1.3)):
                     t=rr.random();yy0=yb-wd-t*(ht-wd*2);xx0=x-sd*wd*(.12+.24*rr.random());dw.line([xx0,yy0,xx0+rr.uniform(-3,3),yy0-rr.uniform(16,44)],fill=255,width=rr.choice([2,3,4]))
-    if S==7: branch(d,1430,900,1.75,215,30,rr,None,.03);d.polygon([(1384,934),(1415,850),(1445,850),(1500,940)],fill=255)
-    if S==6: branch(d,190,930,1.35,235,32,rr,None,-.02);d.polygon([(140,966),(174,880),(207,880),(262,972)],fill=255)
-    if S==9: branch(d,1400,700,2.05,200,26,rr,None,.05);d.polygon([(1362,730),(1387,655),(1413,655),(1460,735)],fill=255)
+    if V==0 and S==7: branch(d,1430,900,1.75,215,30,rr,None,.03);d.polygon([(1384,934),(1415,850),(1445,850),(1500,940)],fill=255)
+    if V==0 and S==6: branch(d,190,930,1.35,235,32,rr,None,-.02);d.polygon([(140,966),(174,880),(207,880),(262,972)],fill=255)
+    if V==0 and S==9: branch(d,1400,700,2.05,200,26,rr,None,.05);d.polygon([(1362,730),(1387,655),(1413,655),(1460,735)],fill=255)
     if S==4:
         for _ in range(330):
-            t0=rr.random();x=930+rr.gauss(0,26)*(1.7-t0)+t0*18;y=760-t0*330+rr.gauss(0,14);xi,yi=int(min(W-1,max(0,x))),int(min(H-1,max(0,y)))
+            t0=rr.random();x=IVY[V]+rr.gauss(0,26)*(1.7-t0)+t0*18;y=760-t0*330+rr.gauss(0,14);xi,yi=int(min(W-1,max(0,x))),int(min(H-1,max(0,y)))
             if M[yi,xi]!=2: continue
             q=rr.uniform(5,9);d.polygon([(x+q*math.cos(k*1.2566+rr.uniform(-.2,.2)),y+q*math.sin(k*1.2566)) for k in range(5)],fill=255)
     G1=np.where(M==1)
@@ -131,5 +145,14 @@ def cut(S,name,seed):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-for S,n,sd in [(5,'inn',61),(6,'house',73),(7,'church',89),(8,'wood',97),(9,'bridge',103)]:
-    if len(sys.argv)<2 or n in sys.argv[1]: cut(S,n,sd)
+K=dict(zip(range(10),'stones mound fort well tower inn house church wood bridge'.split()))
+MOON={(0,1):(1180,250,82),(0,2):(1240,330,90),(0,3):(480,300,96),(1,1):(1270,215,80),(1,2):(1330,250,70),(1,3):(1210,280,96),(2,1):(360,230,82),(2,2):(800,190,74),(2,3):(1300,180,70),(3,1):(330,250,82),(3,2):(1290,260,86),(3,3):(400,330,88),(4,1):(340,300,92),(4,2):(1330,230,78),(4,3):(800,230,84),(5,1):(1370,240,76),(5,2):(760,190,68),(5,3):(330,190,64),(6,1):(360,300,98),(6,2):(330,250,80),(6,3):(1390,280,80),(7,1):(420,260,90),(7,2):(1080,260,88),(7,3):(780,280,92),(8,1):(560,290,88),(8,2):(800,250,100),(8,3):(1080,330,84),(8,4):(640,250,92),(9,1):(420,220,86),(9,2):(1180,260,100),(9,3):(820,215,80)}
+# x, foot, lean, length, width, bend: the bent trees that belong in each one
+TREES={0:{2:[(1330,905,1.8,210,26,.03)],3:[(300,900,1.3,170,22,-.04)]},1:{2:[(1440,900,1.9,200,26,.03)],3:[(180,950,1.2,200,28,-.03)]},2:{1:[(1380,1060,1.9,170,24,.04)],2:[(210,1010,1.3,150,22,-.04),(1400,1080,1.8,170,24,.04)],3:[(260,1080,1.2,190,26,-.04)]},3:{1:[(1330,640,2.0,190,24,.04)],2:[(230,820,1.2,230,30,-.03)],3:[(1370,860,1.9,240,32,.03)]},4:{1:[(1420,960,1.9,190,26,.04)],3:[(180,980,1.2,190,26,-.04)]},5:{1:[(150,950,1.3,220,30,-.02)],2:[(1440,960,1.8,260,34,.03)],3:[(190,960,1.25,230,30,-.03)]},6:{1:[(1370,960,1.85,260,34,.03)],2:[(190,900,1.25,240,32,-.03)],3:[(230,930,1.3,250,32,-.03)]},7:{1:[(210,900,1.3,240,32,-.03)],2:[(250,840,1.2,220,30,-.03)],3:[(1400,900,1.85,250,34,.03)]},9:{1:[(1400,700,2.0,170,22,.04)],2:[(1330,640,1.9,170,22,.04)],3:[(230,720,1.2,190,24,-.04)]}}
+IVY={0:930,1:760,2:560,3:560}
+if __name__=='__main__':
+    # python3 cut.py church          the first one
+    # python3 cut.py church.2 inn.1  further ones, from g7_v2_0.png and so on; "all" does every further one
+    A=sys.argv[1:] or ['all'];ALL=[(S,V) for S,V in sorted(MOON)];B={v:k for k,v in K.items()};B['orchard']=8
+    J=ALL if A==['all'] else [(B[a.split('.')[0]],4 if a=='orchard' else int((a.split('.')+[0])[1])) for a in A]
+    for S,V in J: cut(S,('orchard' if (S,V)==(8,4) else K[S]+(str(V+1) if V else '')),61+S*13+V*101,V,MOON.get((S,V)))

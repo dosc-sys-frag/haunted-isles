@@ -717,7 +717,7 @@
   "kind": "back",
   "where": "Burton by Lincoln",
   "link": "burtonlincoln",
-  "text": "Sit in the church porch from eleven until one, and everybody who is going to die that year will walk past you into the church."
+  "text": "The night when the coming year's dead were seen walking into the church at Burton."
  },
  {
   "month": 1,
@@ -726,7 +726,7 @@
   "kind": "sun",
   "where": "Carhampton",
   "link": "carhampton",
-  "text": "The eve of the old Twelfth Night, when people go out in the dark to sing to the apple trees and fire guns up through the branches."
+  "text": "The oldest apple tree at Carhampton is sung to in the dark, and guns are fired up through its branches."
  },
  {
   "month": 6,
@@ -735,7 +735,7 @@
   "kind": "back",
   "where": "Chanctonbury Ring",
   "link": "chanctonbury",
-  "text": "Run seven times backwards round the trees at midnight, and the Devil will come out and offer you something to eat."
+  "text": "The Devil can be raised at midnight by running seven times backwards round the beeches."
  },
  {
   "month": 1,
@@ -744,6 +744,6 @@
   "kind": "sun",
   "where": "Gibbet Oak, Tenterden",
   "link": "gibbetoak",
-  "text": "People walk into the orchards behind torches and musicians to sing to the apple trees, and bang pots and pans to drive out the bad spirits."
+  "text": "Torches, music and saucepans in the orchards at Gibbet Oak, to drive off whatever has been wintering in the apple trees."
  }
 ]

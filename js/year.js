@@ -18,7 +18,7 @@
 
   /* the real moon: how far through its month it is at ten that night. 0 new, 0.5 full */
   const phase = (t) => { const x = ((t.getTime() + 22 * 36e5 - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588853) % 1; return x < 0 ? x + 1 : x; };
-  const moonName = (p) => p < 0.03 || p > 0.97 ? "No moon" : p < 0.22 ? "A thin new moon" : p < 0.28 ? "Half a moon" : p < 0.38 ? "More than half a moon" : p < 0.47 ? "Nearly a full moon" : p < 0.53 ? "A full moon" : p < 0.62 ? "Just past full" : p < 0.72 ? "More than half a moon" : p < 0.78 ? "Half a moon" : "The last of the moon";
+  const moonName = (p) => p < 0.03 || p > 0.97 ? "Dark of the moon" : p < 0.22 ? "Waxing crescent" : p < 0.28 ? "First quarter" : p < 0.47 ? "Waxing gibbous" : p < 0.53 ? "Full moon" : p < 0.72 ? "Waning gibbous" : p < 0.78 ? "Last quarter" : "Waning crescent";
   const MOON = new Image(); MOON.onload = () => dirty(); MOON.src = "img/moon.webp";
   function moon(x, y, r, p) {
     const lit = (1 - Math.cos(p * TAU)) / 2, q = g.createRadialGradient(x, y, r * 0.8, x, y, r * 2.1); q.addColorStop(0, "rgba(214,232,226," + 0.34 * lit + ")"); q.addColorStop(1, "rgba(214,232,226,0)"); g.fillStyle = q; g.beginPath(); g.arc(x, y, r * 2.1, 0, TAU); g.fill();
