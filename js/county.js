@@ -10,6 +10,9 @@
     try { const [G, TR] = await Promise.all([Get("data/guide.json"), Get("data/trails.json")]), by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), t = TR.find((x) => x.id === a.dataset.from); Trips.choose({ ids: t.stops.filter((x) => by[x]), n: t.n, by: (x) => by[x] }); } catch (x) { location.href = a.href; } a.busy = false;
   });
 
+  /* A still of the map is there from the start (img/map_<county>.webp, tools/still.py). The live one is brought in once the page has settled, or as soon as somebody touches it. */
+  const still = $("#costill"), rest = () => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 300 }) : setTimeout(ok, 30)));
+  await new Promise((ok) => { const go = () => ok(), ready = () => setTimeout(go, 1800); if (document.readyState === "complete") ready(); else addEventListener("load", ready); ["pointerdown", "scroll", "keydown"].forEach((t) => addEventListener(t, go, { once: true, passive: true })); });
   /* ---------- what is on it ---------- */
   const lib = new Promise((ok, no) => { const go = (n) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"; s.onload = ok; s.onerror = () => (n < 4 ? setTimeout(() => go(n + 1), 800 * 2 ** n) : no()); document.head.appendChild(s); }; go(0); });
   let G, T, A, C, style;
@@ -20,11 +23,11 @@
   const on = new Set(); let SP = [], day = null, part = -1, map, lights, seen = true, big = false;
   const want = (k) => !on.size || on.has(k), shown = (x) => want(x.k), line = (l) => want(l.k === "road" || l.k === "path" ? "road" : "ley"), run = (l) => (l.id === "apollo" || l.bend ? l.ll : [l.ll[0], l.ll[l.ll.length - 1]]);
 
-  Ground(style); window.__cmap = map = new maplibregl.Map({ container: "map", style, bounds: [[D.box[0], D.box[1]], [D.box[2], D.box[3]]], fitBoundsOptions: { padding: pad() }, fadeDuration: 150, minZoom: 6, maxZoom: 17, maxBounds: [[D.box[0] - 1.6, D.box[1] - 1.7], [D.box[2] + 1.6, D.box[3] + 1.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, locale: { "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map", "CooperativeGesturesHandler.WindowsHelpText": "Hold Ctrl and scroll to go closer", "CooperativeGesturesHandler.MacHelpText": "Hold \u2318 and scroll to go closer" } });
+  await rest(); Ground(style); window.__cmap = map = new maplibregl.Map({ container: "map", style, bounds: [[D.box[0], D.box[1]], [D.box[2], D.box[3]]], fitBoundsOptions: { padding: pad() }, fadeDuration: 150, minZoom: 6, maxZoom: 17, maxBounds: [[D.box[0] - 1.6, D.box[1] - 1.7], [D.box[2] + 1.6, D.box[3] + 1.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, locale: { "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map", "CooperativeGesturesHandler.WindowsHelpText": "Hold Ctrl and scroll to go closer", "CooperativeGesturesHandler.MacHelpText": "Hold \u2318 and scroll to go closer" } });
   map.touchZoomRotate.disableRotation();
   function pad() { const s = innerWidth < 700 && part < 0 && !day ? 12 : 46; return { top: 100, bottom: 48, left: s, right: s }; }
   const names = (id, src, min, col, size, off) => map.addLayer({ id, type: "symbol", source: src, minzoom: min, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": size, "text-offset": [0, off], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": col, "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
-  map.once("style.load", () => {
+  map.once("style.load", async () => {
     const src = (id, f) => map.addSource(id, { type: "geojson", data: fc(f) }), ln = (c, p) => ({ type: "Feature", geometry: { type: "LineString", coordinates: c }, properties: p || {} });
     src("leys", L.map((l) => ln(run(l), { id: l.id, n: l.n, r: l.k === "road" || l.k === "path" ? 1 : 0 })));
     src("trail", []); map.addLayer({ id: "trail-edge", type: "line", source: "trail", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#0b0f0e", "line-width": 16, "line-blur": 9, "line-opacity": 0.55 } });
@@ -32,10 +35,11 @@
     map.addLayer({ id: "road-l", type: "symbol", source: "leys", minzoom: 7.4, layout: { "symbol-placement": "line", "symbol-spacing": 420, "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.06, "text-offset": [0, -0.9], "text-max-angle": 60 }, paint: { "text-color": ["match", ["get", "r"], 1, "#c9aeea", "#d8c678"], "text-halo-color": "#0d100f", "text-halo-width": 1.5 } });
     names("crops-l", "crops", 9, "#d3b862", 10.5, 0.9); names("anc-l", "anc", 8.4, "#a89c62", 10.5, 0.8); names("pins-l", "pins", 8, "#b9d3cf", 11, 0.9); names("spots-l", "spots", 7, "#e6d9f6", 11.5, 0.7); names("places-l", "places", 6.2, "#e9e2d0", innerWidth < 700 ? 11.5 : 12, 1.2);
     map.addLayer({ id: "stops-l", type: "symbol", source: "stops", layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 15, "text-offset": [0, -1.15], "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#fff6e2", "text-halo-color": "#a02648", "text-halo-width": 2 } });
-    cut(); lights = Light(map, { box, clip: () => trace(), covered: () => !seen, see: () => ({ place: true, haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: want("haunt"), anc: want("stones"), crop: want("crop"), cropf: want("crop"), witch: false, ley: want("ley"), road: want("road"), leyOnly: on.size > 0 && [...on].every((k) => k === "ley" || k === "road"), glow: true, cropOnly: on.has("crop"), witchOnly: false }) });
+    await rest(); cut(); lights = Light(map, { box, clip: () => trace(), covered: () => !seen, see: () => ({ place: true, haunt: want("haunt"), stones: want("stones"), strange: want("strange"), pin: want("haunt"), anc: want("stones"), crop: want("crop"), cropf: want("crop"), witch: false, ley: want("ley"), road: want("road"), leyOnly: on.size > 0 && [...on].every((k) => k === "ley" || k === "road"), glow: true, cropOnly: on.has("crop"), witchOnly: false }) });
     lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("anc", "stones", S); lights.add("crop", "crop", CC); lights.add("cropf", "crop", CF); lights.lines(L);
     new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (seen) lights.refresh(); }).observe(box);
-    new ResizeObserver(() => { map.resize(); lights.size(); }).observe(box); show();
+    new ResizeObserver(() => { map.resize(); lights.size(); }).observe(box); show(); lights.ready();
+    if (map.loaded()) still.classList.add("off"); else map.once("idle", () => still.classList.add("off")); setTimeout(() => still.classList.add("off"), 2500);
   });
 
   /* ---------- the county by itself: everything past its edge is put in the dark, with a pool of light round any place that stands out there, such as the Goodwin Sands ---------- */

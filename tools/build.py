@@ -1,6 +1,6 @@
 """Rebuilds everything the site reads from the files in content/. Nothing else should write to data/guide.json.
 usage: python3 tools/build.py"""
-import json, glob, math, os, subprocess, sys
+import json, glob, math, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 J = lambda f: json.load(open(f, encoding='utf8'))
 def km(a, b):
@@ -12,6 +12,15 @@ def woodcut(kind, i):
     n = 1 + sum(map(ord, i)) % 4 if os.path.exists(f'img/wood_{kind}2.jpg') else 1
     return f'wood_{kind}' + (str(n) if n > 1 else '')
 
+def middle(names):
+    """A 640-wide copy of each picture for the rows of cards, img/<name>_m.webp, made again when the picture it comes from has changed."""
+    import hashlib; from PIL import Image
+    f = 'content/middle.json'; was = J(f) if os.path.exists(f) else {}; now = {}
+    for n in sorted(set(names)):
+        if not os.path.exists(f'img/{n}.jpg'): continue
+        now[n] = hashlib.md5(open(f'img/{n}.jpg', 'rb').read()).hexdigest()[:8]
+        if was.get(n) != now[n] or not os.path.exists(f'img/{n}_m.webp'): i = Image.open(f'img/{n}.jpg').convert('RGB'); i.thumbnail((640, 800), Image.LANCZOS); i.save(f'img/{n}_m.webp', quality=66, method=6)
+    json.dump(now, open(f, 'w', encoding='utf8'), indent=0, sort_keys=True)
 def slugs():
     """Every place's address, places/<this>/. Once given it is never changed, even if the name is, because other sites link to it."""
     import re, unicodedata
@@ -53,10 +62,11 @@ def build():
     ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; wood = lambda k, i: dict(f=woodcut(k, i), w=960, h=720)   # a plain woodcut of the kind of place, until a real picture turns up (tools/woodcuts)
     more = lambda i, e, k: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i], 0] if i in e else [0, wood(k, i)]
     # where each picture is cropped when it is shown square (tools/focus.py)
-    foc = J('content/focus.json'); at = lambda im: im.update(p='%d%% %d%%' % tuple(foc[im['f']])) if im['f'] in foc and foc[im['f']] != [50, 50] else None
+    ALT = J('content/alt.json'); foc = J('content/focus.json'); at = lambda im: im.update(p='%d%% %d%%' % tuple(foc[im['f']])) if im['f'] in foc and foc[im['f']] != [50, 50] else None
     for p in P:
-        if p.get('im'): at(p['im'])
+        if p.get('im'): at(p['im']); p['im'].update({'a': ALT[p['im']['f']]} if p['im']['f'] in ALT else {})   # what is in the picture, for search engines and for anybody who can't see it: content/alt.json
     for im in ph.values(): at(im)
+    middle([p['im']['f'] for p in P if p.get('im')] + re.findall(r'"([a-z0-9_]+)"\]', open('js/featured.js', encoding='utf8').read()))
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:6]]
     towns = J('data/towns.json')

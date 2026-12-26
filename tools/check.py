@@ -113,6 +113,7 @@ def place(c, P, new=False):
     if im:
         for f in (f"img/{im['f']}.jpg", f"img/{im['f']}_t.jpg"):
             if not os.path.exists(f): E.append(f'picture missing: {f}')
+        if im['f'] not in J('content/alt.json'): E.append(f"content/alt.json has no line saying what is in img/{im['f']}.jpg. Look at the picture and write what's there")
     e, w = language(c); return E + e, W + w
 # ---------- everything joined to the places ----------
 slug = lambda n: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', n.lower())).strip('-')

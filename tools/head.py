@@ -37,7 +37,7 @@ LINKS = [('index.html', 'Map'), ('places.html', 'Places'), ('stories.html', 'Fir
 NOSCRIPT = '<noscript><nav aria-label="Main"><p style="padding:20px">' + ' '.join(f'<a href="{u}">{t}</a>' for u, t in LINKS) + '</p></nav></noscript>'  # the menu is drawn by js/nav.js, so this is the way round for anything that doesn't run it
 def seen(name, title, desc):
     """The title and the description a search result shows for a page."""
-    t = TITLES.get(name, {}); return html.escape(t.get('title', html.unescape(title)), False) + ('' if NAME in t.get('title', '') else ' | ' + NAME), t.get('desc', desc)
+    t = TITLES.get(name, {}); s = t.get('title', html.unescape(title)); return html.escape(s, False) + ('' if NAME in s or len(s) + len(NAME) + 3 > 60 else ' | ' + NAME), t.get('desc', desc)   # Google cuts a title at about 60 letters, and shows the site's name above it anyway
 def ld(*things): return '\n<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': list(things)}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + '</script>'
 def trail(*steps): return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate([(NAME, '')] + list(steps), 1)]}
 def crumbs(name, title): return '' if name in ('plan.html', 'trip.html', 'account.html', 'diary.html', 'no-more.html') else ld(trail((html.unescape(title), name)))

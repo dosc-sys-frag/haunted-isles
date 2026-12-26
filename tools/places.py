@@ -10,7 +10,7 @@ def miles(km):
     m = km * .6214; return 'under a mile' if m < .95 else '1 mile' if round(m) == 1 else f'{round(m)} miles'
 # ---- the lists on places.html, the same as js/places.js draws
 def _a(p, inner): return f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}">{inner}</a></li>'
-def pic(im): return f'<img loading="lazy" src="img/{im["f"]}.webp" style="background:url(img/{im["f"]}_t.jpg) center/cover{";object-position:" + im["p"] if im.get("p") else ""}" alt="">'
+def pic(im): return f'<img loading="lazy" src="img/{im["f"]}_m.webp" style="background:url(img/{im["f"]}_t.jpg) center/cover{";object-position:" + im["p"] if im.get("p") else ""}" alt="">'
 def reels():
     rows = re.findall(r'"#(r-\w+)": (\[.*?\])', open('js/rows.js', encoding='utf8').read())
     return {i: ''.join(_a(p, pic(p['im']) + f'<span class="sh"></span><span class="tx"><b>{e(p["n"])}</b><small>{e(p["pl"])}</small><small>{e(p["tag"])}</small></span>') for p in (BY[x] for x in json.loads(l) if x in BY)) for i, l in rows}
@@ -28,7 +28,7 @@ def seasonal():
     return f'''<div class="sect listhead seasonal" hidden><h3>{e(r["row"]["title"])}</h3><ol class="reel">{li}</ol></div><script>(function(){{var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);if(t>="{r["from"]}"&&t<="{r["until"]}")document.querySelector(".seasonal").hidden=false}})()</script>'''
 def data(p):
     url = head.SITE + f'places/{p["u"]}/'; im = p['im']; c = im.get('c') or {}; who = c.get('a') if c.get('a') not in (None, '', 'Unknown', 'See file page') else None
-    pic = {'@type': 'ImageObject', 'contentUrl': head.SITE + f'img/{im["f"]}.jpg', 'width': im['w'], 'height': im['h']}
+    pic = {'@type': 'ImageObject', 'contentUrl': head.SITE + f'img/{im["f"]}.jpg', 'width': im['w'], 'height': im['h'], 'caption': im.get('a') or p['n']}
     if who: pic.update(creator={'@type': 'Person', 'name': who}, creditText=who)
     if c.get('u'): pic['acquireLicensePage'] = c['u']
     where = {'@type': 'Place', 'name': p['n'], 'address': {'@type': 'PostalAddress', 'addressLocality': p['pl'], 'addressCountry': {'Ireland': 'IE', 'Isle of Man': 'IM'}.get(p['nat'], 'GB')}, 'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lon']}}
@@ -38,7 +38,7 @@ def up(p):
     import counties; c = counties.of(p); return f'<p class="pp-up"><a href="counties/{c["id"]}/">Everything in {e(c["n"])}</a></p>' if c else ''
 def page(p):
     im = p['im']; pic = im['f']; url = f'places/{p["u"]}/'
-    h = head.head(url, f'{p["n"]}, {p["pl"]}', p['tag'], pic, p['n'], 'article').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
+    h = head.head(url, f'{p["n"]}, {p["pl"]}', p['tag'], pic, im.get('a') or p['n'], 'article').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
     S = {k: v.replace('<h3>', '<h2>').replace('</h3>', '</h2>') for k, v in SAY[p['id']].items()}
     near = ''.join(f'<a href="places/{BY[i]["u"]}/"><span>{e(BY[i]["n"])}</span><small>{miles(k)}</small></a>' for i, k in p['near'])
     LK = dict(ley='Ley', long='Long line', built='Built alignment', sky='Sun line', path='Corpse road', road='Old road')

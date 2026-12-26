@@ -14,7 +14,7 @@
   addEventListener("error", (e) => {
     const i = e.target; if (!i || i.tagName !== "IMG" || !/\bimg\//.test(i.getAttribute("src") || "")) return;
     const n = +(i.dataset.n || 0); i.classList.add("bad"); if (n > 4) return; i.dataset.n = n + 1; const u = i.getAttribute("src").split("?")[0];
-    setTimeout(() => { i.src = (n === 1 ? u.replace(/\.webp$/, ".jpg") : u) + "?again=" + (n + 1); }, [500, 900, 2000, 5000, 10000][n]);
+    setTimeout(() => { i.src = (n === 1 ? u.replace(/(_m)?\.webp$/, ".jpg") : u) + "?again=" + (n + 1); }, [500, 900, 2000, 5000, 10000][n]);
   }, true);
   document.addEventListener("load", (e) => { if (e.target && e.target.tagName === "IMG") e.target.classList.remove("bad"); }, true);
   if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") navigator.serviceWorker.register("sw.js").catch(() => {});

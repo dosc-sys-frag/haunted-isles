@@ -18,7 +18,8 @@
   "title": "Ghost calendar: the nights they come back"
  },
  "patterns.html": {
-  "title": "Patterns: ghosts, witches, ley lines and crop circles"
+  "title": "Patterns: ghosts, witches, ley lines and crop circles",
+  "desc": "What the ghosts of these islands have in common. Some are waiting for somebody, some are still at work, and one or two know that you're there."
  },
  "pictures.html": {
   "title": "Ghosts in pictures: old ghost photographs and woodcuts"
@@ -28,13 +29,14 @@
  },
  "about.html": {
   "title": "About James Easley and The Haunted Isles",
-  "desc": "The Haunted Isles is James Easley's map of ghosts, strange lights and old stones in England, Scotland, Wales and Ireland, a homage to The Secret Country by Janet and Colin Bord."
+  "desc": "James Easley's map of ghosts, strange lights and old stones in England, Scotland, Wales and Ireland, and the book that started it."
  },
  "story-oxney.html": {
   "title": "The Grey Lady of Oxney Bottom: a Kent ghost story"
  },
  "story-rendlesham.html": {
-  "title": "The Rendlesham tape: lights in Rendlesham Forest, 1980"
+  "title": "The Rendlesham tape: lights in Rendlesham Forest, 1980",
+  "desc": "A colonel went into Rendlesham Forest in 1980 to prove that there was nothing there. His recorder was running when he changed his mind."
  },
  "story-blaskets.html": {
   "title": "The fairies' tune: Port na bPúcaí and the Blasket Islands"
@@ -43,7 +45,8 @@
   "title": "The Hexham Heads: the story of the two stone heads"
  },
  "story-flannan.html": {
-  "title": "The Flannan light: the lighthouse keepers who vanished in 1900"
+  "title": "The Flannan Isles lighthouse keepers who vanished in 1900",
+  "desc": "The pots were washed and the lamp was ready to light, and the three men who kept the Flannan Isles lighthouse were gone. December 1900."
  },
  "story-bungay.html": {
   "title": "Black Shuck at Bungay: the dog in the church, 1577"
@@ -52,6 +55,7 @@
   "title": "The battle over Edge Hill: the ghost battle of 1642"
  },
  "story-willington.html": {
-  "title": "The night at Willington Mill: a haunted house in 1840"
+  "title": "The night at Willington Mill: a haunted house in 1840",
+  "desc": "In 1840 a doctor who didn't believe in ghosts sat up all night in a haunted mill near Newcastle. By one they were carrying him down the stairs."
  }
 }

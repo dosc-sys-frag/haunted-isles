@@ -375,3 +375,9 @@ The ghost face and the picture of the place on a place page are information, not
 ## The page at a wrong address
 
 `404.html` is made in `tools/pages.py`; Gef is `js/gef.js` and `css/gef.css`, and his scream is `audio/gef.mp3`, made by `tools/scream.py`. The menu and the links stay hidden until he has come out. He comes half a second after "You asked", with no pause. If nobody touches him he comes out by himself after about forty seconds. Anybody without scripts gets a plain page with the links on it, and anybody whose phone is set to less motion has the links from the start.
+
+## What is in a picture
+
+`content/alt.json` has a line for every place's main picture, saying what is really in it. Search engines and people who can't see the picture read it. Look at the picture before writing it, and don't call it the place if it shows something near by. `check.py` stops at a picture with no line. `tools/build.py` makes the middle-sized copy for the rows (`_m.webp`) by itself.
+
+A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.

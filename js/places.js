@@ -5,8 +5,8 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
   const ROWS = window.Rows;
-  /* the small picture shows at once and the full one goes over it. It is the same file the place opens with, so it is already there when somebody taps. */
-  const pic = (f, at) => '<img loading="lazy" src="img/' + f + '.webp" style="background:url(img/' + f + '_t.jpg) center/cover' + (at ? ";object-position:" + at : "") + '" alt="">';
+  /* the small picture shows at once and a middle-sized one goes over it (made by tools/build.py) */
+  const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" style="background:url(img/' + f + '_t.jpg) center/cover' + (at ? ";object-position:" + at : "") + '" alt="">';
   for (const id in ROWS) if (!$(id).children.length) $(id).innerHTML = ROWS[id].map((x) => by[x]).filter(Boolean).map((p) => '<li><a href="places/' + p.u + '/" data-p="' + p.id + '">' + (p.im ? pic(p.im.f, p.im.p) : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.tag) + "</small></span></a></li>").join("");
   /* the row for the time of year, at the top, while there is a featured ghost (js/featured.js) */
   const X = window.HI_FEATURED && window.HI_FEATURED.row;
