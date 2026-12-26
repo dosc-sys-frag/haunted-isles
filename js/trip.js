@@ -35,13 +35,13 @@
   function night() {
     const one = S.length < 2;   /* with a single stop there is nothing to compare, and its own card says the rest */
     /* the whole trip, read from its grades */
-    const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], hard = graded.filter((p) => p.g[3] === 5)[0] || graded.filter((p) => p.g[3] === 4)[0] || graded.filter((p) => p.g[3] === 0)[0];
-    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (one ? !sun && !moon : !worst && !hard && !sun) return "";
-    let h = '<section class="tp-night"><h2>The night ahead</h2>' + (one ? "" : '<div class="tp-tiles">');
-    if (worst && !one) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<b>" + Grades.TEMPER[worst.g[2]] + "</b><small>" + esc(worst.n) + (worst.g[2] > 2 ? " is where you're most likely to run into trouble on this trip." : " is the nearest you'll come to trouble on this trip.") + "</small></div>";
-    /* only when there is something to plan for: dangerous ground, a long walk or a place that is private */
-    if (hard && !one) h += '<div class="gr-tile">' + Grades.pic(hard.g[3]) + "<b>" + esc(Grades.PLACE[hard.g[3]]) + "</b><small>" + esc(hard.n) + (hard.g[3] === 5 ? ". Read what it says about visiting before you go." : hard.g[3] === 4 ? ". Leave enough time to get there and back." : ". You can see it, but you can't go in.") + "</small></div>";
-    if (!one) h += "</div>";
+    const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], hard = graded.filter((p) => p.g[3] === 5)[0] || graded.filter((p) => p.g[3] === 4)[0] || graded.filter((p) => p.g[3] === 0)[0], tick = graded.filter((p) => p.g[3] === 2), bed = graded.filter((p) => p.g[3] === 3)[0], two = hard || tick[0] || bed;
+    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (one ? !sun && !moon : !worst && !two && !sun) return "";
+    let h = '<section class="tp-night"><h2>The night ahead</h2>' + (one || !(worst || two) ? "" : '<div class="tp-tiles' + (worst && two ? "" : " one") + '">');
+    if (worst && !one) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<div><b>" + Grades.TEMPER[worst.g[2]] + "</b><small>" + esc(worst.n) + (worst.g[2] > 2 ? " is where you're most likely to run into trouble on this trip." : " is the nearest you'll come to trouble on this trip.") + "</small></div></div>";
+    /* beside it, the most useful thing to know about getting in: dangerous ground, a long walk or a private place, and if there is none of those, tickets, or a room for the night. With nothing to say, the one box goes right across (James, 26 December: "Shouldn't there be something to the right of the ghost?") */
+    if (two && !one) h += '<div class="gr-tile">' + Grades.pic(two.g[3]) + "<div><b>" + esc(Grades.PLACE[two.g[3]]) + "</b><small>" + (two.g[3] === 2 ? "Check the opening times for " + esc(two.n) + (tick.length === 1 ? "" : tick.length === 2 ? " and " + esc(tick[1].n) : " and " + (tick.length - 1) + " other stops") + " before you go." : two.g[3] === 3 ? "You may be able to get a room at " + esc(two.n) + ". Check before you travel." : esc(two.n) + (two.g[3] === 5 ? ". Read what it says about visiting before you go." : two.g[3] === 4 ? ". Leave enough time to get there and back." : ". You can see it, but you can't go in.")) + "</small></div></div>";
+    if (!one && (worst || two)) h += "</div>";
     if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
     return h + "</section>";
   }
