@@ -1,0 +1,19 @@
+/* The Haunted Isles: the page at a wrong address (js/gef.js). Without scripts it is a plain page with the links on it. */
+.gef{display:none}
+.gef-on .gef{display:block;position:fixed;inset:0;z-index:20;background:#020202;overflow:hidden}
+.gef-on .plain{display:none}
+.hunt .site-nav,.hunt .sn-shade,.hunt .sn-menu{display:none!important}
+.gef canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:pointer;outline-offset:-4px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.fainted .gef canvas{pointer-events:none}
+.g-head{position:absolute;left:0;right:0;top:0;padding:calc(20px + env(safe-area-inset-top)) 20px 0;pointer-events:none;max-width:760px;margin:auto}
+.g-head h1{margin:0;font:400 2rem/1.08 var(--display);text-shadow:0 2px 14px #000,0 0 3px #000;outline:none}
+.g-head p{margin:7px 0 0;font-size:1.06rem;line-height:1.4;color:#ded7c4;text-shadow:0 1px 8px #000,0 0 3px #000}
+.snuffed .g-head{opacity:0;transition:opacity .15s}
+.fainted .g-head{top:32%;animation:gcome 1.4s ease both}.fainted .g-head h1{font-size:2.7rem}
+@keyframes gcome{from{opacity:0}}
+.g-end{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:24px;pointer-events:auto}.g-end[hidden]{display:none}
+.g-end .btn{border-color:rgba(233,162,74,.8);background:rgba(48,30,18,.9);color:#f3c9a0}
+.g-end .t{display:inline-flex;align-items:center;min-height:44px;color:var(--wisp);background:none;border:0;padding:0;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#gsay{position:absolute;max-width:min(270px,72vw);margin:0;font:italic 400 1.5rem/1.2 var(--display);color:#fff3d8;text-shadow:0 2px 10px #000,0 0 4px #000,0 0 18px #000;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center}
+#gsay.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.fainted .g-head{animation:none}#gsay{transition:none}}

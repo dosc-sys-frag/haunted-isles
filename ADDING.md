@@ -371,3 +371,7 @@ The ghost face and the picture of the place on a place page are information, not
 ## County pages
 
 `counties/<id>/` is made by `tools/counties.py` from two files in `content/counties/`: `<id>.json` (title, desc, the opening, the groups, the day out, the lines, the short hauntings and the towns on the map) and `<id>.shape.json` (the outline). Everything but the opening comes from what is on the map. A new place in the county turns up by itself, with the group it is nearest to, and `check.py` says so until its id is put in a group. New lines and short hauntings have to be added by id. The address never changes once it is live. A county needs five full places before it gets a page.
+
+## The page at a wrong address
+
+`404.html` is made in `tools/pages.py`; Gef is `js/gef.js` and `css/gef.css`, and his scream is `audio/gef.mp3`, made by `tools/scream.py`. The menu and the links stay hidden until he has come out. If nobody touches him he comes out by himself after about forty seconds. Anybody without scripts gets a plain page with the links on it, and anybody whose phone is set to less motion has the links from the start.
