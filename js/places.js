@@ -13,6 +13,17 @@
   const made = $("#themes .seasonal"); if (made && !X) made.remove(); else if (made) made.hidden = false;   /* it is in the page already (tools/places.py), and this only puts it right for ?on= */
   if (X && !made) $("#themes").insertAdjacentHTML("afterbegin", '<div class="sect listhead seasonal"><h3>' + esc(X.title) + '</h3><ol class="reel">' + X.list.filter((x) => by[x[0]]).map(([id, when, line, own]) => { const p = by[id]; return '<li><a href="places/' + p.u + '/" data-p="' + id + '">' + (p.im ? pic(own || p.im.f, own ? "" : p.im.p) : '<i class="glyph ' + p.k + '"></i>') + '<span class="sh"></span><span class="tx"><i class="when">' + esc(when) + "</i><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(line) + "</small></span></a></li>"; }).join("") + "</ol></div>");
   if (window.Reels) Reels();
+  /* the map of the isles: a tap picks the county nearest to it, and a second tap on the same one goes to its page. With a mouse, going over it is enough to pick */
+  const isl = $("#isl"), CO = [...document.querySelectorAll(".isl-card")];
+  if (isl) {
+    const svg = isl.querySelector("svg"), S = [...isl.querySelectorAll(".co")], ring = isl.querySelector(".ring"); let now = "";
+    const pick = (id) => { if (id === now) return; now = id; S.forEach((s) => s.classList.toggle("on", s.dataset.c === id)); CO.forEach((c) => (c.hidden = c.id !== "isl-" + id)); const s = S.find((x) => x.dataset.c === id), b = s.getBBox(); ring.style.transform = "translate(" + s.dataset.x + "px," + s.dataset.y + "px) scale(" + Math.max(0.6, Math.hypot(b.width, b.height) / 15).toFixed(2) + ")"; };
+    const near = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return S.map((s) => [s.isPointInFill && s.isPointInFill(p) ? 0 : Math.hypot(p.x - s.dataset.x, p.y - s.dataset.y), s.dataset.c]).sort((a, b) => a[0] - b[0])[0]; };
+    pick(isl.dataset.first); let kind = "", was = "";
+    svg.addEventListener("pointerdown", (e) => { kind = e.pointerType; was = now; });
+    svg.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const n = near(e); if (n[0] < 14) pick(n[1]); } });
+    svg.addEventListener("click", (e) => { const n = near(e); if (n[0] > 40) return; if (n[1] === was && n[0] < 14) location.href = $("#isl-" + n[1]).getAttribute("href"); else pick(n[1]); });
+  }
   /* a row that is on the screen keeps four pictures ahead of the thumb, instead of starting each one when it is already in view */
   const io = window.IntersectionObserver && new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const r = e.target, im = [...r.querySelectorAll("img")]; io.unobserve(r); const go = () => { const n = Math.ceil((r.scrollLeft + r.clientWidth) / ((r.firstElementChild || r).offsetWidth + 12)) + 3; im.slice(0, n).forEach((i) => { i.loading = "eager"; }); }; go(); r.addEventListener("scroll", go, { passive: true }); }), { rootMargin: "250px 0px" });
   if (io) document.querySelectorAll("#themes .reel").forEach((r) => io.observe(r));
@@ -34,6 +45,7 @@
     const hs = st.k !== "all" && st.k !== "haunt" ? [] : H.filter((h) => (!st.nat || h[10] === st.nat) && hit([h[2], h[3], h[5], h[7], h[10]].join(" ")));
     const old = st.k === "stones" || (st.k === "all" && words.length) ? OLD.filter((p) => (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.story].join(" "))).sort(sorters[st.sort]) : [], all = list.length + (words.length || st.k === "stones" ? old.length + hs.length : 0);
     $("#pcount").textContent = all ? all + (fav ? (all === 1 ? " favourite" : " favourites") : all === 1 ? " place" : " places") : hs.length ? "" : fav && !fav.size ? "No favourites yet. Open anything on the map and tap the star at the top to keep it." : "Nothing matches. Try another word.";
+    const co = words.length ? CO.filter((c) => words.every((w) => w.test(c.dataset.n.toLowerCase()))) : []; $("#cohit").hidden = !co.length; $("#cohit").innerHTML = co.map((c) => '<a href="' + c.getAttribute("href") + '"><b>' + esc(c.dataset.n) + "</b><small>" + c.querySelector("small").textContent + " on one page, with a map</small></a>").join("");
     $("#favin").hidden = !(fav && fav.size && window.Account && !Account.has()); $("#cards").innerHTML = list.map((p) => line(p).replace("<li>", "<li>" + star(p))).join("");
     $("#owrap").hidden = !old.length; $("#ocards").innerHTML = old.map(line).join(""); $("#hwrap").hidden = !hs.length; $("#themes").hidden = !!(words.length || st.nat || st.k !== "all"); $("#allh").textContent = $("#themes").hidden ? "" : "Every place";
     $("#hlist").innerHTML = hs.map((h) => '<li><b><a href="index.html#s-' + esc(h[6]) + '">' + esc(h[2]) + "</a></b>" + (h[5] ? '<span class="pl2">' + esc(h[5].charAt(0).toUpperCase() + h[5].slice(1)) + "</span> " : "") + esc(h[3]) + "</li>").join("");

@@ -273,7 +273,6 @@ form.score legend{font:400 1.15rem/1.2 var(--display);padding:0;margin-bottom:8p
 .gmenu svg{width:56px;height:46px}.gmenu small{color:var(--ash)}
 .gmenu button[aria-pressed="true"]{background:rgba(169,216,210,.12);color:#fff}
 .gmenu button:disabled{opacity:.35;cursor:default}
-.toscary{margin:0;display:flex;flex-wrap:wrap;gap:0 22px}.toscary a{display:inline-flex;align-items:center;min-height:44px}
 
 /* the diary, read back on Seen one? */
 .dy-q{display:flex;flex-wrap:wrap;gap:0 22px;margin:4px 0 0}.dy-q a,.dy-q button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -408,3 +407,22 @@ body[data-page="places"] .toast a{color:var(--wisp);text-underline-offset:4px}
 #year .cal a{position:relative}#year .cal .has a{padding-right:68px}#year .cal .has .cd i{display:none}
 #year .cal a canvas{position:absolute;right:13px;top:14px;border-radius:10px;box-shadow:0 0 18px rgba(255,140,46,.5)}
 @media(min-width:900px){#year{max-width:940px;display:grid;grid-template-columns:440px 1fr;column-gap:40px;align-items:center}#year .yw{grid-row:1;width:440px;margin:0}#year .yb{grid-row:2;grid-column:1;margin:0}#year .cal{grid-column:2;grid-row:1/3}}
+
+/* ---- by county, at the top of Places (tools/isles.py) ---- */
+.byco{margin-top:26px}.byco h3{margin-bottom:.4em}
+.isl{position:relative;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:6px;border:1px solid #2a4a45;border-radius:16px;background:#0b1211;padding:8px 14px 8px 6px;overflow:hidden}
+.isl-map{display:block;width:100%;height:auto;max-height:520px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.isl-map .edge{fill:none;stroke:#4f8f8c;stroke-width:3;opacity:.13;stroke-linejoin:round}.isl-map .land{fill:#101a18;stroke:#54817c;stroke-width:.35}
+.isl-map .dots path{fill:none;stroke-width:1;stroke-linecap:round;opacity:.38}
+.isl-map .co{fill:#2b5a53;stroke:#d3f5ef;stroke-width:.45;stroke-linejoin:round;transition:fill .25s}.isl-map .co.on{fill:#4d9088}
+.isl-map .ring{fill:none;stroke:#f3c9a0;stroke-width:1.3;vector-effect:non-scaling-stroke;transition:transform .35s ease}
+.isl-side{display:grid;align-items:center}
+.isl-card{display:flex;flex-direction:column;color:var(--bone);text-decoration:none;min-width:0}.isl-card[hidden]{display:none}
+.isl-card svg{display:block;width:100%;height:auto;margin-bottom:6px}.isl-card .g1,.isl-card .g2{fill:none;stroke:#7fd0c6;stroke-linejoin:round}.isl-card .g1{stroke-width:9;opacity:.09}.isl-card .g2{stroke-width:4.5;opacity:.2}
+.isl-card .sh{fill:#16302c;stroke:#bfeae3;stroke-width:.9;stroke-linejoin:round}.isl-card .pt{fill:none;stroke:#fffdf2;stroke-width:2.4;stroke-linecap:round}
+.isl-card b{font:400 1.7rem/1.1 var(--display);overflow-wrap:break-word}.isl-card small{color:#cfc8b6;font-size:.95rem}.isl-card span{margin-top:8px;padding:6px 0;color:var(--wisp);text-decoration:underline;text-underline-offset:3px}
+.isl-names{list-style:none;display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px}.isl-names::-webkit-scrollbar{display:none}
+.isl-names a{text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:44px;white-space:nowrap}.isl-names small{color:var(--ash)} .isl-names span{text-decoration:underline;text-underline-offset:3px}
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.rowhead a{white-space:nowrap;padding:8px 0}
+#cohit{display:grid;gap:8px;margin-top:22px}#cohit[hidden]{display:none}#cohit a{display:flex;flex-direction:column;border:1px solid #2a4a45;border-radius:14px;background:#0b1211;padding:12px 16px;text-decoration:none;color:var(--bone)}#cohit b{font:400 1.6rem/1.15 var(--display)}#cohit small{color:var(--wisp)}
+@media(min-width:700px){.isl{grid-template-columns:minmax(0,340px) minmax(0,300px);justify-content:center;gap:60px;padding:16px}.isl-names{flex-wrap:wrap;margin:10px 0 0;padding:0}}

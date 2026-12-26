@@ -1,0 +1,28 @@
+"""The way in to the county pages, at the top of Places: a map of the isles with every county that has a page lit up. A tap picks the nearest one, and its own shape comes up beside it with a light for each place.
+A county turns up here by itself as soon as it has its two files in content/counties/. The names underneath are ordinary links, so nobody has to hit a small county, and search engines can follow them."""
+import json, math
+import counties
+from places import G, e
+B = json.load(open('content/isles.json', encoding='utf8'))
+def xy(lon, lat): return B['kx'] * lon + B['cx'], B['ky'] * math.degrees(math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))) + B['cy']
+def thin(P, t):
+    """Leaves out the points that make no difference at this size."""
+    if len(P) < 3: return P
+    (x, y), (u, v) = P[0], P[-1]; L = math.hypot(u - x, v - y); far = [abs((u - x) * (y - b) - (x - a) * (v - y)) / L if L > 1e-9 else math.hypot(a - x, b - y) for a, b in P[1:-1]]; m = max(far)
+    if m < t: return [P[0], P[-1]]
+    i = far.index(m) + 1; return thin(P[:i + 1], t)[:-1] + thin(P[i:], t)
+def path(R, d): return ''.join('M' + 'L'.join(f'{x:.{d}f} {y:.{d}f}' for x, y in r) + 'Z' for r in R if len(r) > 3)
+COL = dict(haunt='a9d8d2', strange='ff9a62', stones='e8c868')
+def html():
+    C = sorted(counties.all_(), key=lambda c: c['n']); out, cards, names = [], [], []
+    n = {c['id']: [p for p in G['places'] if p['pl'].split(',')[-1].strip() in c['ends']] for c in C}; first = max(C, key=lambda c: len(n[c['id']]))['id']
+    dots = ''.join(f'<path d="{"".join("M%.1f %.1fh0" % xy(p["lon"], p["lat"]) for p in G["places"] if p["k"] == k)}" stroke="#{c}"/>' for k, c in COL.items())
+    for c in C:
+        i = c['id']; A = [[xy(*q) for q in r] for r in json.load(open(f'content/counties/{i}.shape.json', encoding='utf8'))['area']]; X = [q[0] for q in A[0]]; Y = [q[1] for q in A[0]]
+        d = path([thin(r, .12) for r in A[:6]], 1); mx, my = (min(X) + max(X)) / 2, (min(Y) + max(Y)) / 2; out.append(f'<path class="co" data-c="{i}" data-x="{mx:.1f}" data-y="{my:.1f}" d="{d}"/>')
+        k = 100 / max(max(X) - min(X), max(Y) - min(Y)); f = lambda q: (50 + (q[0] - mx) * k, 50 + (q[1] - my) * k); s = path([thin([f(q) for q in r], .3) for r in A], 1)
+        lit = ''.join('<circle cx="%.1f" cy="%.1f" r="7" fill="url(#i-%s)"/>' % (*f(xy(p['lon'], p['lat'])), p['k']) for p in n[i]) + '<path class="pt" d="' + ''.join('M%.1f %.1fh0' % f(xy(p['lon'], p['lat'])) for p in n[i]) + '"/>'
+        cards.append(f'<a class="isl-card" id="isl-{i}" data-n="{e(c["n"])}" href="counties/{i}/"{"" if i == first else " hidden"}><svg viewBox="-9 -9 118 118" aria-hidden="true"><path class="g1" d="{s}"/><path class="g2" d="{s}"/><path class="sh" d="{s}"/>{lit}</svg><b>{e(c["n"])}</b><small>{len(n[i])} places</small><span>Go to {e(c["n"])}</span></a>')
+        names.append(f'<li><a href="counties/{i}/"><span>{e(c["n"])}</span> <small>{len(n[i])}</small></a></li>')
+    grad = ''.join(f'<radialGradient id="i-{k}"><stop offset="0" stop-color="#{c}" stop-opacity=".95"/><stop offset=".28" stop-color="#{c}" stop-opacity=".45"/><stop offset=".62" stop-color="#{c}" stop-opacity=".12"/><stop offset="1" stop-color="#{c}" stop-opacity="0"/></radialGradient>' for k, c in COL.items())
+    return f'''<div class="sect byco"><h3>By county</h3><div class="isl" id="isl" data-first="{first}"><svg class="isl-map" viewBox="-3 -3 {B["w"] + 6:.1f} {B["h"] + 6:.1f}" aria-hidden="true"><defs>{grad}</defs><path class="edge" d="{B["p"]}"/><path class="land" d="{B["p"]}"/><g class="dots">{dots}</g>{"".join(out)}<circle class="ring" r="8.5"/></svg><div class="isl-side" aria-live="polite">{"".join(cards)}</div></div>''' + (f'<ul class="isl-names" aria-label="Every county with a page">{"".join(names)}</ul>' if len(C) > 1 else '') + '</div>'

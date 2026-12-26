@@ -1,0 +1,15 @@
+{
+ "id": "edinburgh",
+ "n": "Edinburgh",
+ "ends": [
+  "Edinburgh"
+ ],
+ "nat": "Scotland",
+ "title": "Haunted places in Edinburgh: closes, vaults and the castle",
+ "desc": "Edinburgh's ghosts, on a map: Mary King's Close, the South Bridge Vaults, the Black Mausoleum in Greyfriars Kirkyard, the castle and Holyrood, with a walk to follow.",
+ "img": "marykings",
+ "open": [
+  "Some of Edinburgh is underneath the rest of it. When a new building went up in the 1750s it was put on top of a street called Mary King's Close, and the lower floors of the houses are still down there in the dark. People were already saying that the street was haunted a long time before they built over it."
+ ],
+ "trail": "edinburgh"
+}

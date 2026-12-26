@@ -9,7 +9,7 @@ def head(name, title, desc, pic='share', alt=ALT, kind='website'):
             f'\n<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n<meta property="og:image" content="{SITE}img/{pic}.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{e(alt)}">\n<meta name="twitter:card" content="summary_large_image">')
 def words(p):
     """A mark of what is written on a page, so that a change to how it is built doesn't count as a change to it."""
-    if p.startswith('counties/'): c = J(f'content/counties/{p.split("/")[1]}.json'); t = [c['open'], [x['ids'] for x in c['groups']], sum(x['pl'].split(',')[-1].strip() in c['ends'] for x in J('data/guide.json')['places'])]
+    if p.startswith('counties/'): c = J(f'content/counties/{p.split("/")[1]}.json'); t = [c['open'], [x['ids'] for x in c.get('groups', [])], sum(x['pl'].split(',')[-1].strip() in c['ends'] for x in J('data/guide.json')['places'])]
     elif p.startswith('places/'):
         i = {v: k for k, v in SLUG.items()}[p.split('/')[1]]; c = J(f'content/places/{i}.json'); t = [c['n'], c['tag'], c['text'], c['visit']]
     else: t = seen_words(open(p, encoding='utf8').read())

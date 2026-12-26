@@ -380,4 +380,8 @@ The ghost face and the picture of the place on a place page are information, not
 
 `content/alt.json` has a line for every place's main picture, saying what is really in it. Search engines and people who can't see the picture read it. Look at the picture before writing it, and don't call it the place if it shows something near by. `check.py` stops at a picture with no line. `tools/build.py` makes the middle-sized copy for the rows (`_m.webp`) by itself.
 
+**Starting a county** (James, 26 December): an opening of one paragraph, about as long as the first one on Kent's page, and nothing else written. It names a real place and says what is strange about it, and it goes past both readers. In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `open` with one paragraph, and `trail` if there is a day out. Leave out `groups` and `lines`: the places then go by kind, and the lines are the ones that cross the county. Add the outline (`<id>.shape.json`) and take the still. The rest can be written later. Only counties with five places or more.
+
+A county with its two files turns up by itself on the map at the top of Places (`tools/isles.py`, with the outline of the isles in `content/isles.json`), in the names under it, and first in the search there.
+
 A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.
