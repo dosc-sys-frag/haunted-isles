@@ -271,9 +271,15 @@ window.Drawn = (function () {
   /* ---------- the same drawings as small icons, on a dark tile with rounded corners. ---------- */
   /* what part of the drawing goes on the tile: its middle, its foot, and how wide a piece. extra: drawn for the tile alone */
   const TILE = { knighton: [0, 4, 92], arthurstone: [-2, 7, 90], blickling: [-35, 9, 80], odonoghue: [1, 4, 82], montrose: [-9, 1, 86], ferryboat: [30, 6, 62], westkennet: [-6, 4, 66], jinglinggeordie: [6, 4, 66], newark: [4, 3, 84], oweynagat: [4, 4, 74], prestbury: [8, 4, 62], hever: [-2, 6, 88], wemyss: [10, 5, 74], ghost: [0, 6, 76] };
-  const EXTRA = { hoofmarks(g) {   /* two prints pressed into the snow */
-    g.fillStyle = grad(g, 0, 0, 64, 64, "#ffffff", "#dcebe7", "#9dbcb6"); g.fillRect(0, 0, 64, 64); for (let i = 0; i < 60; i++) disc(g, hash(i) * 64, hash(i + 90) * 64, 0.3 + hash(i + 5) * 0.6, i % 3 ? "rgba(110,150,144,.3)" : "rgba(255,255,255,.95)");
-    for (const [x, y] of [[21, 45], [43, 20]]) { g.save(); g.translate(x, y); g.rotate(0.42); const d = "M-4.600 11.500C-11.500 4 -10.500 -12 0 -12S11.500 4 4.600 11.500"; g.save(); g.translate(0.9, 1.1); path(g, d, "rgba(255,255,255,.95)", 6.6); g.restore(); path(g, d, "#1d3835", 5.8); path(g, d, "#0e201e", 3); for (const [a, b] of [[-7.6, 1], [-6.6, -6], [6.6, -6], [7.6, 1]]) disc(g, a, b, 0.8, "#6f938d"); g.restore(); } } };
+  const EXTRA = { hoofmarks(g) {   /* a cottage in the snow at night, and one line of hoofprints that goes up to it and over the roof */
+    g.fillStyle = grad(g, 0, 0, 0, 64, "#0d1a1e", "#1b3236", "#24403f"); g.fillRect(0, 0, 64, 64); glow(g, 34, 26, 30, "169,216,210", 0.28); for (let i = 0; i < 20; i++) disc(g, hash(i + 3) * 64, hash(i + 60) * 38, 0.35 + hash(i) * 0.5, "rgba(255,255,255,.75)");
+    path(g, "M0 39C10 35 20 36 32 37S54 34 64 37V64H0Z", grad(g, 0, 34, 0, 64, "#e4f2ee", "#a9c8c2", "#5f837d"));
+    /* the cottage */
+    g.fillStyle = grad(g, 17, 0, 47, 0, "#4c6b66", "#223a38"); g.fillRect(17, 27, 30, 13.5); g.fillStyle = grad(g, 39, 0, 44, 0, "#54716c", "#233b39"); g.fillRect(39, 7.500, 5, 11); g.fillStyle = "#ffffff"; g.fillRect(38.200, 6, 6.600, 2.400);
+    const roof = "M12 29.500L20 11.500C28 10.200 36 10.200 44 11.500L52 29.500C40 27.600 24 27.600 12 29.500Z"; path(g, roof, grad(g, 14, 10, 50, 30, "#ffffff", "#d9ebe6", "#9dbcb6")); for (let i = 0; i < 9; i++) line(g, [[14 + i * 4.500, 28.700], [14 + i * 4.500, 29.600 + hash(i) * 2.400]], 0.8, "#d9ebe6");
+    for (const x of [23.500, 40.500]) { glow(g, x, 34, 9, "255,176,84", 0.75); g.fillStyle = "#16292c"; g.fillRect(x - 3.400, 30.600, 6.800, 6.400); g.fillStyle = "#ffc774"; g.fillRect(x - 2.700, 31.200, 5.400, 5.200); line(g, [[x, 31.2], [x, 36.4]], 0.6, "#54736e"); line(g, [[x - 2.7, 33.6], [x + 2.7, 33.6]], 0.6, "#54736e"); } g.fillStyle = "#0f1c1b"; g.fillRect(29.700, 31, 4.800, 9.200);
+    /* the prints, small up on the roof and large where they come past you */
+    for (const [x, y, k, r] of [[38.6, 13.4, 0.15, 0.4], [35.2, 17, 0.175, 0.45], [31.4, 20.8, 0.2, 0.45], [27.2, 25, 0.225, 0.45], [26.6, 42.8, 0.23, 0.6], [20.6, 47, 0.32, 0.45], [19, 53.8, 0.42, -0.1], [29.5, 58.4, 0.52, -0.75]]) { g.save(); g.translate(x, y); g.rotate(r); g.scale(k, k * 0.820); const d = "M-3.600 6C-8.500 1 -7 -7.500 0 -7.500S8.500 1 3.600 6"; g.save(); g.translate(0.6, 1.3); path(g, d, "rgba(255,255,255,.8)", 4.4); g.restore(); path(g, d, "#16302e", 4.2); g.restore(); } } };
   const KEPT = {};
   /* x, y: the middle. s: how wide. px: how many dots to one of those. Made once at each size and kept */
   function icon(g, id, x, y, s, px) {
