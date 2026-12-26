@@ -17,6 +17,14 @@
   {
    "says": "Combwell Priory, London Road, a private listed house",
    "src": "https://historicengland.org.uk/listing/the-list/list-entry/1087085"
+  },
+  {
+   "says": "A Royalist household; the figure called 'The Combwell'; its implements unidentifiable",
+   "src": "http://theweepingcross.co.uk/Holy%20Wells%20of%20Kent.pdf"
+  },
+  {
+   "says": "Another visitor describes it as the carved bust of a woman, said to be the cook",
+   "src": "https://insearchofholywellsandhealingsprings.wordpress.com/category/kent/"
   }
  ],
  "id": "combwell",
@@ -26,11 +34,12 @@
  "era": "1640s",
  "lat": 51.0739,
  "lon": 0.4336,
- "tag": "Only the cook was at home when a beggar woman came to the door",
+ "tag": "The statue of the cook unnerved the servants, and in the end it was put out in the garden",
  "text": [
-  "Deserters went about in gangs during the Civil War, robbing any house that looked worth it. One Sunday the whole household at Combwell, an old manor near Goudhurst, had gone up the hill to church except for the cook, when a beggar woman knocked at the kitchen door. The cook let her in and gave her some bread to fry in the pan. As she stooped over the fire her rags parted, and underneath them she had on a pair of riding boots, with spurs.",
+  "An old statue used to be kept in the house at Combwell, near Goudhurst, and it went by the same name as the place. The servants found it uncanny, and in the end it was carried out to the garden and put in an alcove in the yews. The story they told about it was that it was a cook who had worked there.",
+  "The household was on the King's side in the Civil War, when deserters were going about in gangs and robbing any house that looked worth it. One Sunday everybody had gone up the hill to church except for the cook, when a beggar woman knocked at the kitchen door. The cook let her in and gave her some bread to fry in the pan. As she stooped over the fire her rags parted, and underneath them she had on a pair of riding boots, with spurs.",
   "The cook took up the poker and struck the man dead, and then she ran up to the bell turret and rang the alarm. The rest of the gang were on the high ground outside, and they could see her through the open sides of the turret, and fired at her while she rang. The family came down from the church with their neighbours and drove them off. But when they tried to follow, the tracks led the wrong way. The robbers had shod their horses backwards.",
-  "A statue holding a pestle and mortar stood in the house for years afterwards, and everybody there called it the cook. Later generations of servants thought it uncanny, and in the end it was carried out to the garden and put in an alcove in the yews. A visitor who examined it there took it for a man, in the dress of Queen Elizabeth's time, and noticed that at some point it had been given a different head."
+  "The statue is supposed to have been made in the cook's honour, with a pestle and mortar in its hands. But two people who went to look at it in the garden didn't agree on what they were seeing. One took it for a woman. The other saw a man, in the clothes of Queen Elizabeth's time, forty years too early for the cook, holding things that couldn't be made out. At some point it had been given a different head."
  ],
  "visit": "A private house and farm beside the A21, south of Goudhurst. The garden isn't open.",
  "grade": {
@@ -47,6 +56,10 @@
   [
    "Holy Wells of Kent",
    "http://theweepingcross.co.uk/Holy%20Wells%20of%20Kent.pdf"
+  ],
+  [
+   "In Search of Holy Wells and Healing Springs, on a visit to Combwell",
+   "https://insearchofholywellsandhealingsprings.wordpress.com/category/kent/"
   ],
   [
    "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
