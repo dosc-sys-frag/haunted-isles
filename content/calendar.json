@@ -6,7 +6,7 @@
   "kind": "sun",
   "where": "Maeshowe",
   "link": "brodgar",
-  "text": "The setting sun still reaches down the passage until about the middle of January. The two o'clock tour is the one that sees it."
+  "text": "The setting sun still reaches down the passage until about the middle of January. You can see it if you go on the two o'clock tour."
  },
  {
   "month": 1,
@@ -78,7 +78,7 @@
   "kind": "was",
   "where": "The Devil's Footprints",
   "link": "hoofmarks",
-  "text": "Snow fell overnight in south Devon. In the morning there were hoofprints over the rooftops."
+  "text": "Snow fell overnight in south Devon. In the morning there was a line of hoofprints in it, and it went over the rooftops."
  },
  {
   "month": 2,
@@ -87,7 +87,7 @@
   "kind": "was",
   "where": "The Goodwin Sands",
   "link": "goodwin",
-  "text": "The Lady Lovibond went onto the sands with a wedding party on board. She is due back in 2048."
+  "text": "The Lady Lovibond was wrecked on the sands with a wedding party on board. Her ghost is due back in 2048."
  },
  {
   "month": 2,
@@ -150,7 +150,7 @@
   "kind": "was",
   "where": "Mawnan Old Church",
   "link": "mawnan",
-  "text": "Two sisters on holiday saw a big man with feathers hanging in the air over the tower."
+  "text": "Two sisters on holiday saw a big man covered in feathers, hanging in the air over the church tower."
  },
  {
   "month": 5,
@@ -159,7 +159,7 @@
   "kind": "back",
   "where": "O'Donoghue of the Lake",
   "link": "odonoghue",
-  "text": "At sunrise he comes up out of the lake at Killarney on a white horse. Some say he does it every May morning, and some say every seventh."
+  "text": "At sunrise O'Donoghue comes up out of the lake at Killarney on a white horse. Some say he does it every May morning, and some say every seventh."
  },
  {
   "month": 5,
@@ -168,7 +168,7 @@
   "kind": "sun",
   "where": "Coldrum Long Barrow",
   "link": "coldrum",
-  "text": "Morris men dance on the mound at dawn to sing the sun up."
+  "text": "Morris men dance on the mound at dawn as the sun comes up."
  },
  {
   "month": 5,
@@ -177,7 +177,7 @@
   "kind": "back",
   "where": "Blickling Hall",
   "link": "blickling",
-  "text": "Anne Boleyn comes up the drive in a coach on the night of the day she was beheaded."
+  "text": "Anne Boleyn was beheaded on this day, and every year on the night of it she comes up the drive in a coach."
  },
  {
   "month": 5,
@@ -195,7 +195,7 @@
   "kind": "was",
   "where": "Montrose Airfield",
   "link": "montrose",
-  "text": "Lieutenant Desmond Arthur's biplane broke up in the air. He came back to complain about the inquiry."
+  "text": "Lieutenant Desmond Arthur was killed when his biplane broke up in the air. His ghost came back when an inquiry said that it was his own fault."
  },
  {
   "month": 5,
@@ -213,7 +213,7 @@
   "kind": "sun",
   "where": "Crop circle country",
   "link": "altonbarnes",
-  "text": "The barley and wheat are tall enough to hold a shape. Most of the circles come between now and the end of August."
+  "text": "The barley and wheat are tall enough for crop circles. Most of them come between May and the end of August."
  },
  {
   "month": 6,
@@ -231,7 +231,7 @@
   "kind": "back",
   "where": "Calanais",
   "link": "callanish",
-  "text": "The Shining One walks down the avenue at sunrise, and a cuckoo calls to say it is coming."
+  "text": "People say that the Shining One walks down the avenue at sunrise on midsummer's day, and that a cuckoo calls to say that it's coming."
  },
  {
   "month": 6,
@@ -249,7 +249,7 @@
   "kind": "was",
   "where": "Todmorden",
   "link": "todmorden",
-  "text": "Zigmund Adamski was found lying on top of a coal heap in the station yard."
+  "text": "Zigmund Adamski was found dead on top of a coal heap in the station yard."
  },
  {
   "month": 6,
@@ -285,7 +285,7 @@
   "kind": "was",
   "where": "Eynhallow",
   "link": "eynhallow",
-  "text": "Two people counted onto the island for a day trip weren't on the boat when it came back."
+  "text": "Two people went out to the island on a day trip, and they weren't on the boat when it came back."
  },
  {
   "month": 7,
@@ -312,7 +312,7 @@
   "kind": "was",
   "where": "Knock",
   "link": "knock",
-  "text": "Three figures stood in the rain at the end of the church, and the people who came to look saw them too."
+  "text": "Three figures stood in the rain at the end of the church, and everybody who came to look could see them."
  },
  {
   "month": 8,
@@ -321,7 +321,7 @@
   "kind": "was",
   "where": "The Enfield poltergeist",
   "link": "enfield",
-  "text": "Peggy Hodgson called the police because the furniture was moving."
+  "text": "Peggy Hodgson called the police because the furniture was moving by itself."
  },
  {
   "month": 8,
@@ -330,7 +330,7 @@
   "kind": "was",
   "where": "Loch Morar",
   "link": "morar",
-  "text": "Something hit two men's boat on the way home down the loch."
+  "text": "Two men were on the way home down the loch when something hit their boat."
  },
  {
   "month": 8,
@@ -339,7 +339,7 @@
   "kind": "was",
   "where": "Milk Hill",
   "link": "altonbarnes",
-  "text": "After a night of rain there was a spiral of 409 circles on the slope."
+  "text": "After a night of rain there was a spiral of 409 circles in the crop on the slope."
  },
  {
   "month": 9,
@@ -348,7 +348,7 @@
   "kind": "back",
   "where": "Newark Castle",
   "link": "newark",
-  "text": "The women and children killed after the battle of Philiphaugh in 1645 are heard crying."
+  "text": "People hear the crying of the women and children who were killed after the battle of Philiphaugh in 1645."
  },
  {
   "month": 9,
@@ -357,7 +357,7 @@
   "kind": "back",
   "where": "The Grenadier",
   "link": "grenadier",
-  "text": "The young soldier who was flogged to death for cheating at cards is at his worst in September."
+  "text": "The ghost of a young soldier, who was flogged to death for cheating at cards, is at his worst in September."
  },
  {
   "month": 9,
@@ -411,7 +411,7 @@
   "kind": "was",
   "where": "The Auld Kirk, North Berwick",
   "link": "northberwick",
-  "text": "Two hundred witches met the Devil in the church by the harbour. Some of them came by sieve."
+  "text": "Two hundred witches met the Devil in the church by the harbour. Some of them had sailed there in sieves."
  },
  {
   "month": 10,
@@ -420,7 +420,7 @@
   "kind": "sun",
   "where": "Pendle Hill",
   "link": "pendle",
-  "text": "People climb the hill in crowds."
+  "text": "People climb the hill in crowds, because of the witches who were hanged in 1612."
  },
  {
   "month": 10,
@@ -429,7 +429,7 @@
   "kind": "back",
   "where": "Burford Priory",
   "link": "burfordpriory",
-  "text": "A gamekeeper with an old flintlock comes out by the vegetable garden."
+  "text": "The ghost of a gamekeeper comes out by the vegetable garden, with an old flintlock gun."
  },
  {
   "month": 10,
@@ -438,7 +438,7 @@
   "kind": "was",
   "where": "Tower of London",
   "link": "tower",
-  "text": "The Keeper of the Crown Jewels was at supper when a tube of pale moving fluid appeared above the table."
+  "text": "The Keeper of the Crown Jewels was at supper when something like a glass tube, with a pale fluid moving about in it, appeared above the table."
  },
  {
   "month": 10,
@@ -474,7 +474,7 @@
   "kind": "sun",
   "where": "Hill of Tara",
   "link": "tara",
-  "text": "The Samhain sunrise reaches down the passage of the Mound of the Hostages."
+  "text": "At Samhain the rising sun shines down the passage of the Mound of the Hostages."
  },
  {
   "month": 11,
@@ -483,7 +483,7 @@
   "kind": "was",
   "where": "Blue Bell Hill",
   "link": "bluebell",
-  "text": "Drivers began hitting the girl again."
+  "text": "Drivers began hitting the ghost of the girl again."
  },
  {
   "month": 11,
@@ -492,7 +492,7 @@
   "kind": "was",
   "where": "Todmorden",
   "link": "todmorden",
-  "text": "A policeman looking for lost cows met something slewed across Burnley Road."
+  "text": "A policeman was out looking for lost cows when he found something very strange across the Burnley Road."
  },
  {
   "month": 12,
@@ -519,7 +519,7 @@
   "kind": "sun",
   "where": "Slieve Gullion",
   "link": "gullion",
-  "text": "The midwinter sun goes down in line with the entrance to the cairn at the top."
+  "text": "The midwinter sun goes down in line with the entrance to the cairn at the top of the hill."
  },
  {
   "month": 12,
@@ -591,7 +591,7 @@
   "kind": "was",
   "where": "Leith Hall",
   "link": "leithhall",
-  "text": "John Leith was shot in the head. He was seen by a guest's bed two hundred years later."
+  "text": "John Leith was shot in the head. Two hundred years later a woman who was staying in the house woke up and saw him at the foot of the bed."
  },
  {
   "month": 12,
@@ -645,7 +645,7 @@
   "kind": "back",
   "where": "Hertfordshire",
   "link": "minsden",
-  "text": "At midnight a monk climbs a staircase at Minsden Chapel that fell down long ago."
+  "text": "At midnight a monk goes up the stairs at Minsden Chapel, though the stairs fell down long ago."
  },
  {
   "month": 3,
@@ -663,7 +663,7 @@
   "kind": "back",
   "where": "Tynemouth",
   "link": "jinglinggeordie",
-  "text": "The night that Walter went down into the cave under Tynemouth Priory and found a door with a bugle beside it."
+  "text": "On this night a young man called Walter went down into the cave under Tynemouth Priory, and found a door with a bugle beside it."
  },
  {
   "month": 12,
@@ -708,7 +708,7 @@
   "kind": "was",
   "where": "Eastwell",
   "link": "eastwell",
-  "text": "An old bricklayer was buried at Eastwell, and the name in the register was Richard Plantagenet."
+  "text": "An old bricklayer was buried at Eastwell. The name in the register was Richard Plantagenet, and he may have been the son of a king."
  },
  {
   "month": 4,
@@ -717,7 +717,7 @@
   "kind": "back",
   "where": "Burton by Lincoln",
   "link": "burtonlincoln",
-  "text": "The night when the coming year's dead were seen walking into the church at Burton."
+  "text": "If you watched the church at Burton on this night, you could see the ghosts of everybody who was going to die that year walk in."
  },
  {
   "month": 1,
@@ -735,7 +735,7 @@
   "kind": "back",
   "where": "Chanctonbury Ring",
   "link": "chanctonbury",
-  "text": "The Devil can be raised at midnight by running seven times backwards round the beeches."
+  "text": "The Devil can be raised at midnight by running backwards round the ring of beeches seven times."
  },
  {
   "month": 1,
