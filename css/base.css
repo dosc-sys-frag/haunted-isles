@@ -78,7 +78,16 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
 .gr-watch{animation:grpu 9s ease-in-out infinite}
 .gr-reach{animation:grre 5s ease-in-out infinite alternate}
 .gr-burn{animation:grbu 2.3s ease-in-out infinite alternate}
-.gr-t4 .gr-body,.gr-t5 .gr-body{transform-origin:50px 100px;animation:grnear 9s ease-in-out infinite alternate}
+/* every face moves, each in its own way: asleep on its feet, leaning over to you, its head going from side to side, and the last two coming closer */
+.gr-body{transform-origin:50px 100px}
+.gr-t1 .gr-body{animation:grdoze 5.5s ease-in-out infinite alternate}
+.gr-t2 .gr-body{animation:grlean 4.5s ease-in-out infinite alternate}
+.gr-t3 .gr-body{animation:grtilt 3.6s ease-in-out infinite alternate}
+.gr-t4 .gr-body{animation:grnear 6s ease-in-out infinite alternate}
+.gr-t5 .gr-body{animation:grnear 4.2s ease-in-out infinite alternate}
+@keyframes grdoze{from{transform:rotate(-1.5deg) translateY(0)}to{transform:rotate(2deg) translateY(4px)}}
+@keyframes grlean{from{transform:rotate(-2.5deg)}to{transform:rotate(4deg) scale(1.05)}}
+@keyframes grtilt{0%,18%{transform:rotate(-6deg)}50%{transform:rotate(0) translateY(1.5px)}82%,100%{transform:rotate(6deg)}}
 }
 @keyframes grfl{0%{transform:scale(1,1) skewX(0)}30%{transform:scale(.92,1.09) skewX(3deg)}60%{transform:scale(1.05,.9) skewX(-4deg)}100%{transform:scale(.96,1.05) skewX(2deg)}}
 @keyframes grsm{0%{opacity:0;transform:translateY(5px)}25%{opacity:.75}100%{opacity:0;transform:translateY(-9px)}}
