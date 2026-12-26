@@ -7,13 +7,18 @@ def km(a, b):
     p1, p2 = math.radians(a['lat']), math.radians(b['lat']); dl = math.radians(b['lon'] - a['lon'])
     h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
     return 12742 * math.asin(math.sqrt(h))
+def woodcut(kind, i):
+    # there are four of each kind, wood_stones and wood_stones2 to 4. Which one a place gets goes by its id, so it never changes. A name with a number, or one with no others, is used as it is
+    n = 1 + sum(map(ord, i)) % 4 if os.path.exists(f'img/wood_{kind}2.jpg') else 1
+    return f'wood_{kind}' + (str(n) if n > 1 else '')
+
 def build():
     order = {i: n for n, i in enumerate(J('content/order.json'))}
     P = []
     for f in glob.glob('content/places/*.json'):
         c = J(f); g = c['grade']
         P.append(dict(id=c['id'], n=c['n'], pl=c['pl'], nat=c['nat'], k=c['k'], era=c['era'], tag=c['tag'], story='\n\n'.join(c['text'][:-1]), rec=c['text'][-1], visit=c['visit'],
-                      src=c['src'], lat=c['lat'], lon=c['lon'], im=c.get('im'), ex=c.get('ex'), g=['' if g['last'] == 'Never' else g['last'], g['by'], g['temper'], g['place']], **({'hear': c['hear']} if c.get('hear') else {})))
+                      src=c['src'], lat=c['lat'], lon=c['lon'], im=c.get('im'), ex=c.get('ex'), g=['' if g['last'] == 'Never' else g['last'], g['by'], g['temper'], g['place']], **({'hear': c['hear']} if c.get('hear') else {}), **({'site': c['site']} if c.get('site') else {})))
     for x in J('content/files.json'):
         for p in P:
             if p['id'] == x.get('place') and 'file' not in p:
@@ -34,8 +39,8 @@ def build():
     hs_et = {h['id']: old.pop(h['id']) for h in J('content/haunts.json') if h['id'] in old}
     assert not old, f'etchings for places that are not on the map: {list(old)}'
     # photographs of the ancient sites and the short hauntings, which have no file of their own: content/photos.json
-    ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; wood = lambda k: dict(f='wood_' + k, w=960, h=720)   # a plain woodcut of the kind of place, until a real picture turns up (tools/woodcuts)
-    more = lambda i, e, k: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i], 0] if i in e else [0, wood(k)]
+    ph = {x['place']: {k: x[k] for k in ('f', 'w', 'h', 'c', 'x') if k in x} for x in J('content/photos.json')}; wood = lambda k, i: dict(f=woodcut(k, i), w=960, h=720)   # a plain woodcut of the kind of place, until a real picture turns up (tools/woodcuts)
+    more = lambda i, e, k: [e.get(i) or 0, ph.pop(i)] if i in ph else [e[i], 0] if i in e else [0, wood(k, i)]
     # where each picture is cropped when it is shown square (tools/focus.py)
     foc = J('content/focus.json'); at = lambda im: im.update(p='%d%% %d%%' % tuple(foc[im['f']])) if im['f'] in foc and foc[im['f']] != [50, 50] else None
     for p in P:

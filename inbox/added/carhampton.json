@@ -1,0 +1,70 @@
+{
+ "type": "place",
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The orchard by the Butcher's Arms, 17 January, the change of calendar, the revival in 1927, the lilac, the toast for the robins and the guns",
+   "src": "https://www.cooksinfo.com/wassailing-the-apple-trees"
+  },
+  {
+   "says": "Guns are fired to drive away bad spirits",
+   "src": "https://www.wealddown.co.uk/?p=25825"
+  },
+  {
+   "says": "Not usually held on a Sunday",
+   "src": "https://calendarcustoms.com/?p=1449"
+  }
+ ],
+ "id": "carhampton",
+ "n": "The apple trees at Carhampton",
+ "pl": "Carhampton, near Minehead, Somerset",
+ "k": "strange",
+ "era": "1752 to now",
+ "lat": 51.1744,
+ "lon": -3.4203,
+ "tag": "They sing to the oldest apple tree, and then they fire guns through it",
+ "text": [
+  "When the calendar was changed in 1752 eleven days went missing, and people who had apple trees didn't hold with it. They went on keeping the eve of Twelfth Night on the old night, which is now 17 January. That's when they still go out in the dark to the orchard beside the Butchers Arms, to sing to the trees.",
+  "It's called wassailing, and it had very nearly died out by the time that Carhampton started it up again in 1927. A newspaper that year told a story about some singers who'd been round a lot of orchards, and been given cider at every one of them. When they got to the last farm they all stood in a ring and sang the whole thing, very solemnly, to a lilac.",
+  "It should be the oldest tree in the orchard. You dip a piece of toast in cider and put it up in the branches for the robins, and pour the rest of the cider over the roots, and sing to it for hats full, and caps full, and big bags full. Then the guns go off. They fire them up through the bare branches, to frighten off anything bad that might be sitting up there in the dark."
+ ],
+ "visit": "In the orchard next to the Butchers Arms. If 17 January is a Sunday, as it is in 2027, they may hold it on another night, so check with the pub first.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "CooksInfo, with the newspaper reports of 1904 and 1927",
+   "https://www.cooksinfo.com/wassailing-the-apple-trees"
+  ],
+  [
+   "Weald and Downland Museum, on wassailing",
+   "https://www.wealddown.co.uk/?p=25825"
+  ],
+  [
+   "Calendar Customs",
+   "https://calendarcustoms.com/?p=1449"
+  ]
+ ],
+ "credit": {
+  "a": "Geoff Pick",
+  "l": "CC BY-SA 2.0",
+  "u": "https://www.geograph.org.uk/photo/1438568"
+ },
+ "calendar": [
+  {
+   "month": 1,
+   "day": 17,
+   "label": "17 January",
+   "kind": "sun",
+   "where": "Carhampton",
+   "link": "carhampton",
+   "text": "The eve of the old Twelfth Night, when people go out in the dark to sing to the apple trees and fire guns up through the branches."
+  }
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself"
+}

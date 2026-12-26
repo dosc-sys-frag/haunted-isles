@@ -1,0 +1,44 @@
+{
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The whole account, written by Gervase Hollis, a colonel under Charles I, who had it from Liveman Rampaine, chaplain to the Munson family at Burton",
+   "src": "https://burton.parish.lincolnshire.gov.uk/parish-information/st-vincents-church/2"
+  }
+ ],
+ "id": "burtonlincoln",
+ "n": "St Mark's Eve at Burton",
+ "pl": "Burton by Lincoln, Lincolnshire",
+ "k": "haunt",
+ "era": "1631",
+ "lat": 53.262,
+ "lon": -0.5728,
+ "tag": "Two men kept watch in the church porch to learn who would die that year",
+ "text": [
+  "On St Mark's Eve, the night of 24 April, the coming year's dead were supposed to show themselves. Anybody who kept watch in the church porch from eleven until one would see the likeness of everyone in the parish who was going to be buried there in the next twelve months, walking into the church. In 1631 two men of Burton put it to the test, and it was the chaplain at the big house who told what happened to them. The moon was bright. Towards midnight their nerve began to go, and they got up to leave, and found that they couldn't move a foot.",
+  "Then it went as dark as if the moon had been eclipsed, and a light like torchlight came towards them. The minister was walking in it with his book, and behind him came a figure in a winding sheet, whom they both knew for one of their neighbours. The church doors flew open, let the minister and the dead man in, and clapped shut again. From inside came a muttering like the burial service, and the sound of earth going into a grave. After a silence the minister came up the path again with somebody else behind him, and then again, until five of the dead had gone in. The first three were neighbours. The fourth seemed to be an infant, and the fifth was an old man whom neither of the watchers had ever seen.",
+  "They were both ill the next day, and when they were well enough to talk about it, they found that they'd both seen the same thing. They told the whole village, and they gave the three names. All three of them died. Soon afterwards a child was born in Burton, and it died too, which left only the old man, and nobody could think who he was.",
+  "In the middle of January, in a long hard frost, a messenger came to the big house with letters from Cheshire. He was an old man, and he'd walked over the Derbyshire hills and was nearly dead with cold. The two men said as soon as they saw him that he was the one. He died in Burton a day or two later."
+ ],
+ "visit": "St Vincent's church is in the village of Burton, just north of Lincoln.",
+ "grade": {
+  "last": "April 1631",
+  "by": "Two men from the village, who sat in the church porch from eleven until after midnight",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Burton parish, with the whole of Gervase Hollis's account",
+   "https://burton.parish.lincolnshire.gov.uk/parish-information/st-vincents-church/2"
+  ]
+ ],
+ "looked": "A photograph of St Vincent's church: Geograph's map square for the village has only the road and the well",
+ "im": {
+  "f": "wood_church",
+  "w": 960,
+  "h": 720
+ },
+ "ex": null
+}

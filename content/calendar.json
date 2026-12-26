@@ -47,7 +47,7 @@
  {
   "month": 2,
   "day": 1,
-  "label": "1 February",
+  "label": "Imbolc, 1 February",
   "kind": "sun",
   "where": "St Brigid's Well",
   "link": "brigidwell",
@@ -155,7 +155,7 @@
  {
   "month": 5,
   "day": 1,
-  "label": "1 May",
+  "label": "Beltane, 1 May",
   "kind": "back",
   "where": "O'Donoghue of the Lake",
   "link": "odonoghue",
@@ -164,7 +164,7 @@
  {
   "month": 5,
   "day": 1,
-  "label": "1 May",
+  "label": "May Day, 1 May",
   "kind": "sun",
   "where": "Coldrum Long Barrow",
   "link": "coldrum",
@@ -290,7 +290,7 @@
  {
   "month": 7,
   "day": 31,
-  "label": "End of July",
+  "label": "Lughnasa, the end of July",
   "kind": "sun",
   "where": "St Brigid's Well",
   "link": "brigidwell",
@@ -380,7 +380,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "31 October",
+  "label": "Samhain, 31 October",
   "kind": "back",
   "where": "Oweynagat",
   "link": "oweynagat",
@@ -389,7 +389,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "31 October",
+  "label": "Samhain, 31 October",
   "kind": "back",
   "where": "Hill of Tara",
   "link": "tara",
@@ -691,5 +691,59 @@
   "where": "Cadbury Castle",
   "link": "cadburycastle",
   "text": "King Arthur and his men ride down the hill to water their horses at the spring by Sutton Montis church."
+ },
+ {
+  "month": 11,
+  "day": 27,
+  "label": "27 November 1779",
+  "kind": "was",
+  "where": "Pitt Place, Epsom",
+  "link": "pittplace",
+  "text": "Lord Lyttelton had been told by a ghost that he had three days to live, and this was the third."
+ },
+ {
+  "month": 12,
+  "day": 22,
+  "label": "22 December 1550",
+  "kind": "was",
+  "where": "Eastwell",
+  "link": "eastwell",
+  "text": "An old bricklayer was buried at Eastwell, and the name in the register was Richard Plantagenet."
+ },
+ {
+  "month": 4,
+  "day": 24,
+  "label": "St Mark's Eve",
+  "kind": "back",
+  "where": "Burton by Lincoln",
+  "link": "burtonlincoln",
+  "text": "The night when the coming year's dead were seen walking into the church at Burton."
+ },
+ {
+  "month": 1,
+  "day": 17,
+  "label": "Old Twelfth Night, 17 January",
+  "kind": "sun",
+  "where": "Carhampton",
+  "link": "carhampton",
+  "text": "The oldest apple tree at Carhampton is sung to in the dark, and guns are fired up through its branches."
+ },
+ {
+  "month": 6,
+  "day": 23,
+  "label": "Midsummer Eve",
+  "kind": "back",
+  "where": "Chanctonbury Ring",
+  "link": "chanctonbury",
+  "text": "The Devil can be raised at midnight by running seven times backwards round the beeches."
+ },
+ {
+  "month": 1,
+  "day": 23,
+  "label": "Saturday 23 January 2027",
+  "kind": "sun",
+  "where": "Gibbet Oak, Tenterden",
+  "link": "gibbetoak",
+  "text": "Torches, music and saucepans in the orchards at Gibbet Oak, to drive off whatever has been wintering in the apple trees."
  }
 ]

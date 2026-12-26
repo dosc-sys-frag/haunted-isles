@@ -1,0 +1,60 @@
+{
+ "type": "place",
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "Aubrey, 1719: a poor woman named Meg who had the itch; the cures, the animals, the bath with five steps; Timbs going on foot; the rotting lid",
+   "src": "https://insearchofholywellsandhealingsprings.wordpress.com/2017/09/19/a-poor-wenchs-well-mags-well-coldharbour-wood-dorking-surrey/"
+  },
+  {
+   "says": "The way there and the boggy ground",
+   "src": "https://westcottvillage.com/westcott-history-group/web_archive/Mag's%20Well/Mag's%20Well.pdf"
+  },
+  {
+   "says": "The coin before the wish, for the spirit of the place; from the printed book, page 198",
+   "src": ""
+  }
+ ],
+ "id": "magswell",
+ "n": "Mag's Well",
+ "pl": "Coldharbour, near Dorking, Surrey",
+ "k": "strange",
+ "era": "Before 1719",
+ "lat": 51.1973,
+ "lon": -0.3625,
+ "tag": "Drop your coin in before you wish",
+ "text": [
+  "A poor woman called Meg had an itch that nothing would cure, until she washed in a spring in the woods near Coldharbour. John Aubrey was told about her, and by the time his book came out in 1719 the place was already known as Meg's Well, after her. People came to it with sores and rashes. Farmers brought sick animals from a long way off and put them in the water too.",
+  "There was a proper bath once, about seven feet long, with five steps going down into it and no roof. It can't have been easy to get to. A man who went to find it in the 1800s said that the last mile was all through thick woods, and that you couldn't get a carriage up it, and hardly a horse, so he walked.",
+  "Nobody goes there for their skin now, but it's still a wishing well, and there's a right way to do it. The spirit of the place has to be paid first. Drop your coin in the water, and only then make your wish. The woods have grown over the rest of it. There's a wooden lid across the well, and it's rotting, and you could easily walk past without knowing that anything was there."
+ ],
+ "visit": "In the woods between Coldharbour and Westcott, and only on foot. The footpath goes downhill from Upper Merriden Farm, on Wolvens Lane, and the ground is boggy. Don't step on the lid.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "In Search of Holy Wells and Healing Springs",
+   "https://insearchofholywellsandhealingsprings.wordpress.com/2017/09/19/a-poor-wenchs-well-mags-well-coldharbour-wood-dorking-surrey/"
+  ],
+  [
+   "Westcott Local History Group",
+   "https://westcottvillage.com/westcott-history-group/web_archive/Mag's%20Well/Mag's%20Well.pdf"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "credit": {
+  "a": "Dan Gregory",
+  "l": "CC BY-SA 2.0",
+  "u": "https://www.geograph.org.uk/photo/1546923"
+ },
+ "calendar": [],
+ "looked": "The printed book has no page to link to; it was read from the copy itself"
+}

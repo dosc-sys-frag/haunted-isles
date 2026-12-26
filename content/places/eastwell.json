@@ -1,0 +1,75 @@
+{
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The book, the schoolmaster, the gentleman, the great house, the tent, the battle, the purse, the horse sold, the one-room house",
+   "src": "https://medievalmatt.substack.com/p/richard-iiis-illegitimate-children-baa"
+  },
+  {
+   "says": "Buried 22 December 1550, in a copy of the register made in 1598; the date about 1546",
+   "src": "https://en.wikipedia.org/wiki/Richard_of_Eastwell"
+  },
+  {
+   "says": "The tomb shown as his is a Moyle tomb; the register survives as a copy of 1598",
+   "src": "https://richardiii.net/richard-iii-his-world/his-family/illegitimate-children/richard-plantagenet/"
+  },
+  {
+   "says": "No mercy to the King's kin if he lost; Dr Brett's letter of 1733, from what the Earl of Winchilsea told him; no evidence either way",
+   "src": "https://medievalmatt.substack.com/p/richard-iiis-illegitimate-children-baa"
+  }
+ ],
+ "id": "eastwell",
+ "n": "The bricklayer of Eastwell",
+ "pl": "Eastwell, near Ashford, Kent",
+ "k": "strange",
+ "era": "1485 to 1550",
+ "lat": 51.19,
+ "lon": 0.8746,
+ "tag": "Sir Thomas Moyle wanted to know what his bricklayer was reading",
+ "text": [
+  "Sir Thomas Moyle was having a great house built at Eastwell in the 1540s when he noticed something odd about his chief bricklayer. Whenever the work stopped the old man went off by himself with a book, and if anybody came near he put it away. It took Sir Thomas a while to catch him reading. When he did he snatched the book out of his hands and opened it, and it was in Latin, which no bricklayer was expected to know.",
+  "The bricklayer said that he'd been brought up in the house of a schoolmaster, and had never known who his parents were. A gentleman came every quarter to pay for his keep, and always took care to say that he was no relation. Once this gentleman took him to a great house and left him in one of the state rooms, where a man dressed like a great lord, with a star and garter, came in and questioned him kindly, and gave him money. Then, when he was about sixteen, the gentleman came for him with a horse. They rode to Leicestershire, where there was an army in the field, and he was shown into a tent.",
+  "King Richard III was waiting for him in it. The King embraced him and called him his son. In the morning there would be a battle for the crown, and if the King won it he would acknowledge the boy in front of everybody. If he lost, the boy must never tell anybody whose son he was, because no mercy would be shown to him. He was given a purse of gold and shown a safe place to watch from.",
+  "That was the battle of Bosworth, and King Richard was killed in it. Henry Tudor had the crown by the end of the day. The boy got away to London, sold his horse and his fine clothes so that nobody would wonder who he was, and apprenticed himself to a bricklayer. He had kept the secret for sixty years.",
+  "For the rest of his life the old man could have had the run of Sir Thomas's kitchens, but he asked instead if he might build himself a house of one room, out in a field. He lived in it alone until he died. The burial is in the parish register at Eastwell, on 22 December 1550, under the name of Richard Plantagenet.",
+  "A Dr Brett wrote the bricklayer's story down in a letter in 1733, after the Earl of Winchilsea had told it to him, and nobody has ever been able to prove it or explain the name away. The church is a ruin now, beside the lake in the park. The tomb that's pointed out as his is thought to be somebody else's. He must be somewhere in the churchyard, and he was either the son of King Richard III or a man with a very good story."
+ ],
+ "visit": "The ruined church of St Mary stands beside the lake in Eastwell Park, just off the North Downs Way near Boughton Lees. The tomb in the ruins that has his name attached to it is thought to be one of the Moyle family's.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Dr Brett's letter of 1733, printed in Peck's Desiderata Curiosa",
+   "https://medievalmatt.substack.com/p/richard-iiis-illegitimate-children-baa"
+  ],
+  [
+   "The Richard III Society",
+   "https://richardiii.net/richard-iii-his-world/his-family/illegitimate-children/richard-plantagenet/"
+  ],
+  [
+   "Kent Archaeological Society",
+   "https://kentarchaeology.org.uk/journal/59/some-kentish-indents"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself",
+ "im": {
+  "f": "eastwell",
+  "w": 480,
+  "h": 640,
+  "c": {
+   "a": "pray4mojo",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/316137"
+  }
+ },
+ "ex": null
+}

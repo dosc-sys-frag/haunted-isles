@@ -1,0 +1,71 @@
+{
+ "id": "gibbetoak",
+ "n": "The wassail at Gibbet Oak",
+ "pl": "Tenterden, Kent",
+ "nat": "England",
+ "k": "strange",
+ "era": "1577 to now",
+ "lat": 51.0606,
+ "lon": 0.7234,
+ "tag": "In 1577 a town in Kent made it a crime to sing to the apple trees. At Tenterden they do it every January",
+ "text": [
+  "The boys and servants of Fordwich, just outside Canterbury, used to go into other people's orchards twice a year, on New Year's Eve and the eve of Twelfth Night, to beat the trees and sing to them. They believed that it would bring more fruit the next year. In January 1577 the Queen's commissioners for the church sent the mayor an order to put a stop to it, because it was superstitious. For a man the penalty was a day in prison and twenty shillings to the poor box. The boys were to be whipped.",
+  "A gentleman of the town called Valentine Norton was brought before the mayor and made to say what he thought about it. He swore on his faith and his conscience that he saw no holiness in the beating of the trees, and never had, and that what the boys did was foolish and superstitious.",
+  "None of that put an end to wassailing, as it's called, and at Tenterden it's done at Gibbet Oak Farm. The farm takes its name from an oak that was once used as a gibbet, and in 1972 the oak was still standing in the grounds. Nightingale Cider make their cider there, and they've held a wassail in the orchards since 2018.",
+  "They go out by torchlight behind the musicians, a quarter of an hour's walk in the dark, until there are apple trees on every side, and the Wassail Master calls for the songs and the toasts. The next time is 23 January 2027. The trees aren't beaten any more. People bring pots and pans from home and beat those instead, until the whole orchard rings with it, to drive off whatever has been wintering in the branches."
+ ],
+ "visit": "Saturday 23 January 2027, held by Nightingale Cider. You need a ticket, which includes the coach from the Vine Inn in Tenterden, because there's no parking at the farm. The procession leaves at six. Take wellies, a torch and something to beat. No dogs. The old farmhouse is private.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Fordwich's court book for 15 January 1577, printed in Records of Early English Drama: Kent",
+   "https://archive.org/details/kentcanterREED02gibsuoft"
+  ],
+  [
+   "Nightingale Cider, on the 2027 wassail",
+   "https://www.nightingalecider.com/pages/wassail"
+  ],
+  [
+   "Produced in Kent, on the first one in 2018",
+   "https://www.producedinkent.co.uk/news/tenterdens-first-wassail"
+  ],
+  [
+   "Kent Historic Environment Record, on the farmhouse and the oak",
+   "https://heritage.kent.gov.uk/Monument/MKE23301"
+  ]
+ ],
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The farmhouse takes its name from the oak once used as a gibbet, which still stands in the grounds; listed 8 June 1972",
+   "src": "https://heritage.kent.gov.uk/Monument/MKE23301"
+  },
+  {
+   "says": "Saturday 23 January 2027, tickets, the coach from the Vine, no parking, torches at 5.45, procession at 6 led by Ashford Folk, 15 to 20 minutes, the Wassail Master, songs, toasts, pots and pans; the ninth",
+   "src": "https://www.nightingalecider.com/pages/wassailing-the-orchard-saturday-17th-january-2026"
+  },
+  {
+   "says": "The Queen's ecclesiastical commissioners' letters of 10 January, the court of 15 January 1576/7: the boys and servants, New Year's Eve and the Eve of the Epiphany, beating the trees and singing for more fruit, a day's imprisonment and 20s, whipping for the boys, Valentine Norton's answer",
+   "src": "https://archive.org/details/kentcanterREED02gibsuoft"
+  },
+  {
+   "says": "The first Tenterden wassail, 13 January 2018, held by Nightingale",
+   "src": "https://www.producedinkent.co.uk/news/tenterdens-first-wassail"
+  }
+ ],
+ "im": {
+  "f": "gibbetoak",
+  "w": 960,
+  "h": 1170
+ },
+ "ex": null,
+ "site": [
+  "Tickets from Nightingale Cider",
+  "https://www.nightingalecider.com/pages/wassail"
+ ]
+}

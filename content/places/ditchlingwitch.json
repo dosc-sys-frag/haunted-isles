@@ -1,0 +1,73 @@
+{
+ "nat": "England",
+ "checked": "2026-12-26",
+ "claims": [
+  {
+   "says": "The letter of 1935, the notches, the yells and the bleeding fingers; from the printed book, page 199",
+   "src": ""
+  },
+  {
+   "says": "The laughing, the cart stopped outside her cottage on purpose, the hare, the window and the bitten leg",
+   "src": "https://www.spookyisles.com/?p=76531"
+  },
+  {
+   "says": "A witch on Ditchling Common who stopped carts; the common a country park since 1974",
+   "src": "https://www.eastsussex.gov.uk/leisure-tourism/countryside-sites/ditchling-common/history-and-folklore"
+  },
+  {
+   "says": "At Lancing the carters ran a knife around their iron wheels as they passed a witch's house, to make her cry out",
+   "src": "https://www.chi.ac.uk/app/uploads/2022/07/Folklore-Map-Interactive-compressed.pdf"
+  }
+ ],
+ "id": "ditchlingwitch",
+ "n": "The witch of Ditchling Common",
+ "pl": "Ditchling, East Sussex",
+ "k": "strange",
+ "era": "Told in 1935",
+ "lat": 50.9447,
+ "lon": -0.0988,
+ "tag": "The witch on the common could stop a team of horses dead in the road",
+ "text": [
+  "There was one cottage on Ditchling Common that no carter could be sure of getting past. The old woman who lived in it could bring a wagon to a standstill without coming to the door. The horses would strain at the harness and the wheels wouldn't turn, and the men could hear her inside, laughing at them.",
+  "She was known to go about at night as a hare. A man's dogs had once chased one across the common as far as her cottage, and it got away from them through a window, with a bite in its leg. The next day she was asking for help to bind up her own leg.",
+  "One carter who knew about her pulled up in front of the cottage on purpose, got down with his knife, and began cutting notches in the spokes of the wheel. The laughing stopped. She came running out screaming, with blood pouring from her fingers, and there was a cut on them for every notch in the wood.",
+  "That story was sent to the Sussex County Magazine in 1935, and other carters in the county knew the trick of it. At Lancing, on the coast, they didn't wait to be stopped. They ran a knife round the iron of their wheels as they went by a witch's house, and listened for her to cry out."
+ ],
+ "visit": "Ditchling Common is a country park, and you can walk on it at any time.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Sussex Centre for Folklore, on Lancing, from Jacqueline Simpson",
+   "https://www.chi.ac.uk/app/uploads/2022/07/Folklore-Map-Interactive-compressed.pdf"
+  ],
+  [
+   "Spooky Isles",
+   "https://www.spookyisles.com/?p=76531"
+  ],
+  [
+   "East Sussex County Council, on the common",
+   "https://www.eastsussex.gov.uk/leisure-tourism/countryside-sites/ditchling-common/history-and-folklore"
+  ],
+  [
+   "Folklore, Myths and Legends of Britain, Reader's Digest, 1970s",
+   ""
+  ]
+ ],
+ "looked": "The printed book has no page to link to; it was read from the copy itself",
+ "im": {
+  "f": "ditchlingwitch",
+  "w": 640,
+  "h": 480,
+  "c": {
+   "a": "Paul Gillett",
+   "l": "CC BY-SA 2.0",
+   "u": "https://www.geograph.org.uk/photo/1830703"
+  }
+ },
+ "ex": null
+}

@@ -40,6 +40,7 @@ This is a guide and James has said not to apply it rigidly. Use judgement.
 - **Usually one** in a story's part or on a place's page.
 - **No invented secrecy.** No stamps or markings the thing never had.
 - **A drawn copy says so** in its line, as the Flannan telegram does.
+- **`site` is a link of its own under the visiting note**, for tickets or the people who run it: `"site": ["Tickets from Nightingale Cider", "https://…"]`. Only where a visitor needs it.
 - **If the words talk about a photograph, a film or a recording, show it beside them.** In the place's file, `ex` holds a second picture and `hear` a recording (`src` and `alt` to play it there, or `to: ["Hear it", "link"]`). `by` is a few of the words it belongs to, and it goes straight after that paragraph. `to` on a picture adds a button, such as "Watch the film". **A photograph that belongs to somebody, with no licence, is not copied here:** use `hear` with `to: ["See the photograph", "link"]` to the owner's page (James, 24 December 2026).
 - They are all listed in `content/files.json`. That one list writes the shelf on the About page (`"shelf": 0` keeps one off it), the card inside a told story (`"file": "<id>"` on an `img`, `audio`, `video` or `link` block) and the card under a place's story (`place` in the list). Where the card uses the place's own extra picture, the card replaces it and carries its credit. Add a file there and nowhere else.
 - Left as ordinary pictures on purpose: the Pendle drawing (from an 1849 novel, not from the trials), the Landseer painting in Edge Hill, and the gallery on `pictures.html`, which has its own layout.
@@ -64,7 +65,7 @@ Credit whoever made or told it, with a link, for every story, picture, sound and
 
 ## Everything is written from its source
 
-This is the first rule and it covers the whole site: hauntings, strange places, ancient sites, crop circles, ley lines, told stories, picture captions, the calendar, trails and the short lines on the map.
+**Every new or rewritten piece goes to the two readers in `tools/readers/`**, the second of them after the last change. This is the first rule and it covers the whole site: hauntings, strange places, ancient sites, crop circles, ley lines, told stories, picture captions, the calendar, trails and the short lines on the map.
 
 - Open the source and write from it. Never reword what is already on the site, and never write from memory or from another entry's summary.
 - Get as near to the first telling as can be reached. If the only thing that can be reached is a retelling, say so in `looked`.
@@ -209,7 +210,7 @@ The ghost face and candles on a place page are information, not links.
 
 ## Pictures kept ready
 
-- **Drawn woodcuts of places** (no caption): `wood_stones`, `_mound`, `_fort`, `_well`, `_tower`, `_inn`, `_house`, `_church`, `_wood` (a road through a wood), `_bridge`. For a short haunting put the last word in `wood`, as in `"wood": "inn"`.
+- **Drawn woodcuts of places** (no caption): `wood_stones`, `_mound`, `_fort`, `_well`, `_tower`, `_inn`, `_house`, `_church`, `_wood` (a road through a wood), `_bridge`. For a short haunting put the last word in `wood`, as in `"wood": "inn"`. There are four of each, and an orchard on its own: `wood_inn` is the first, then `wood_inn2`, `wood_inn3` and `wood_inn4`. A place with no picture is given one of the four by its id, so neighbours don't all look the same. To choose, look at them and use the number (`"wood": "inn3"`, or `"f": "wood_inn3"` for a place with its own entry). 2 to 4 are: stones, a trilithon, a row, one tall stone; mound, a long kerbed barrow, a dolmen, a small chamber; fort, three hills; well, a well house, a roofed spring, a winding well; tower, a keep, an abbey window, two broken towers; inn, timbered, thatched, a coaching inn; house, a Scottish tower house, a mansion, a gabled manor; church, a spire, a chapel with a Celtic cross, a ruin; wood, a bend, an avenue, a signpost at a fork; bridge, two arches, stone slabs, a packhorse bridge. More are made with `tools/woodcuts/scene.js` and `cut.py`.
 - **Real old prints on the same parchment** (always with a caption, who made it, when and the book): `content/oldprints.json`. Witches, fairies, a goblin, the devil, a dragon, a giant, a hag and Death. To use one, copy its line into a place's entry in `content/etchings.json`. `tools/woodcuts/lay.py` lays any other old print on the parchment.
 
 **Every caption stands by itself** (James, 24 December). Whoever reads it may not have seen the one beside it, and may not know the story. Say who the people are, where it happened and what story it belongs to. Never "the same witches", "again", "another one" or "there was already a second part", which only make sense to somebody who knows the rest.
