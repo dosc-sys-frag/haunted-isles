@@ -93,7 +93,7 @@ def page(c):
 <section class="view co"><div class="wrap">
 <p class="co-back"><a href="places.html">&larr; Places</a></p>
 <h1>{e(c["n"])}</h1>
-<div class="co-top"><p class="co-lead">{e(c["open"][0])}</p>
+<div class="co-top"><p class="co-lead{" plain" if c.get("plain") else ""}">{e(c["open"][0])}</p>
 <div class="co-mapw">{themap(c, S, g, T)}</div>{'<div class="co-open">' + "".join(f"<p>{e(x)}</p>" for x in c["open"][1:]) + "</div>" if c["open"][1:] else ""}</div>
 {trip}{secs}{tale}{nights}{lines}
 <p class="onward"><a href="places.html">See every place</a></p>

@@ -8,7 +8,7 @@ It holds pieces from a public website about haunted and strange places. For each
    - A ley line or an old road: what is odd or interesting about this line, more than that it's straight or old? Can you tell what is known from what somebody claimed?
    - An old stone, mound or circle: what is said to happen or to have happened here, more than its size and its age?
    - A told story: where did your attention drop, and what did the last screen leave you with?
-   - The opening of a county's page: does it name a real place there, and tell one strange thing about it properly? If it could be about anywhere, or it only hints, say so.
+   - The opening of a county's page: does somebody tell you one thing about the place at their own pace, or does it read like a longer thing squeezed down? Quote the squeezed bit. Does it stop before the end?
    - A short line, such as a date, a trail or a caption: does it make sense to somebody who has read nothing else?
 3. What are you still wondering that the piece should have told you? Look hard for anything it mentions and never finishes: who won, whether somebody lived, why somebody hid, what a thing was. Keep two lists. GAPS are things that anybody telling it would know and left out. OPEN are things that nobody could know, or that the piece leaves with you on purpose, such as what a ghost wanted or whether it came after them. OPEN isn't a fault, and a told story should end on one.
 4. Where were you talked down to, walked through the steps, or given a hint in place of the thing itself?
