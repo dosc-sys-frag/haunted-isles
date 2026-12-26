@@ -106,9 +106,9 @@ James, 25 December 2026: "if one thing stops, try another thing... think around 
 
 **For a picture, in this order**
 
-1. Wikimedia Commons: its search, or the file named in the place's Wikipedia article (open the article with `?action=raw` on its address and look for `File:` or `image =`).
+1. An old engraving or photograph from a book out of copyright: Project Gutenberg and the Internet Archive (`content/etchings.json`). In a county history the plate is a page with almost no words on it, next to the pages about the place: count the words on each page in `_djvu.xml`, and fetch it with `/page/n104.jpg` on the end of the book's download address.
 2. Geograph, for Britain: `python3 tools/picture.py near LAT LON` lists what was photographed in that square, and `take` fetches one with its photographer. Every picture is CC BY-SA 2.0. Its search has a robot check; the map squares do not. For Ireland, geograph.ie by hand.
-3. An old engraving or photograph from a book out of copyright: Project Gutenberg and the Internet Archive (`content/etchings.json`).
+3. Wikimedia Commons: its search, or the file named in the place's Wikipedia article (open the article with `?action=raw` on its address and look for `File:` or `image =`). Ask slowly: it refuses in bursts.
 4. Other open collections: Openverse and Flickr (Creative Commons only; both want a registered key for more than a few requests), Europeana, the National Library of Scotland, the People's Collection Wales, Hugging Face's public domain sets.
 5. If the only good picture belongs to somebody: link to it with "See the photograph". Never copy it.
 6. For a place with an entry of its own, **a woodcut drawn for it** (James, 26 December: "I like them enough for you to make this part of a skill"). Only once everything above has been tried, and tried again at the end of the batch, or when the only photograph is a dull one. How to is under "A woodcut of a place's own". For a short old stone or a short haunting, the woodcut of its kind. For a ley or a road, nothing: a hundred lines with the same drawing is worse than none, and the pictures of the places on it do the work.
