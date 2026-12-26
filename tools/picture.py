@@ -3,8 +3,9 @@ usage: python3 tools/picture.py near LAT LON            photographs on Geograph 
        python3 tools/picture.py take PHOTO_ID OUT.jpg   fetch one, and print its title, photographer, licence and page
        python3 tools/picture.py wanted                  work through content/wanted.json: the pictures that could not be had last time
 Wikimedia refuses in bursts, so its pictures are asked for a few at a time: "wanted" tries each one once, twenty seconds apart, stops asking Wikimedia the moment it refuses, and leaves the rest in the list for the next sitting. Run it at the start of every chat that works on the site. Whatever it fetches lands in /tmp/wanted with a line saying who made it; look at each one, then put it in with content/photos.json (a short place) or "im" in content/lines.json (a line).
-Geograph Britain and Ireland: every picture is CC BY-SA 2.0 and names its photographer. Its search has a robot check, so this goes by the map square, which has none. Britain only (the Irish grid is not worked out here). Needs pyproj."""
+Geograph Britain and Ireland: every picture is CC BY-SA 2.0 and names its photographer. SWITCHED OFF on 26 December 2026: its rules forbid programs reading its pages, and ask for its API and a key. "near" and "take" stop until they are rewritten for the API. Britain only (the Irish grid is not worked out here). Needs pyproj."""
 import sys, re, subprocess, html, json
+STOP = "Geograph forbids programs reading its pages, whatever name they give, and asks for its API and a key instead (https://www.geograph.org.uk/help/api, checked 26 December 2026). Until James has a key, go to the next source."
 UA = 'HauntedIsles/1.0 (https://thehauntedisles.co.uk)'
 def get(u, out=None): return subprocess.run(['curl', '-s', '-L', '-m', '40', '-A', UA] + (['-o', out] if out else []) + [u], capture_output=True, text=True, errors='ignore').stdout
 def square(lat, lon):
@@ -12,10 +13,12 @@ def square(lat, lon):
     e, n = Transformer.from_crs(4326, 27700, always_xy=True).transform(lon, lat); A = 'ABCDEFGHJKLMNOPQRSTUVWXYZ'; e1, n1 = int(e // 100000), int(n // 100000)
     return A[(19 - n1) - (19 - n1) % 5 + (e1 + 10) // 5] + A[(19 - n1) * 5 % 25 + e1 % 5] + '%02d%02d' % (int(e % 100000 // 1000), int(n % 100000 // 1000))
 def near(lat, lon):
+    sys.exit(STOP)
     h = get('https://www.geograph.org.uk/gridref/' + square(lat, lon)); seen = {}
     for t, i in re.findall(r'<a title="\w+ : ([^"]*?)\s+- click to view full size image" href="/photo/(\d+)"', h): seen[i] = html.unescape(t)
     return seen
 def take(i, out):
+    print(STOP); return None
     h = get(f'https://www.geograph.org.uk/photo/{i}'); t = re.search(r'<title>(.*?) &copy; (.*?)(?: cc-by-sa/2\.0)? ::', h); im = re.search(r'https://s\d\.geograph\.org\.uk/[^"]*?\.jpg', h)
     if not (t and im): return None
     get(im[0], out); return dict(title=html.unescape(t[1]), a=html.unescape(t[2]), l='CC BY-SA 2.0', u=f'https://www.geograph.org.uk/photo/{i}')

@@ -107,7 +107,7 @@ James, 25 December 2026: "if one thing stops, try another thing... think around 
 **For a picture, in this order**
 
 1. An old engraving or photograph from a book out of copyright: Project Gutenberg and the Internet Archive (`content/etchings.json`). In a county history the plate is a page with almost no words on it, next to the pages about the place: count the words on each page in `_djvu.xml`, and fetch it with `/page/n104.jpg` on the end of the book's download address.
-2. Geograph, for Britain: `python3 tools/picture.py near LAT LON` lists what was photographed in that square, and `take` fetches one with its photographer. Every picture is CC BY-SA 2.0. Its search has a robot check; the map squares do not. For Ireland, geograph.ie by hand.
+2. Geograph, **only through its API and with a key.** Its rules (https://www.geograph.org.uk/help/api) forbid programs reading its pages, and it turns them away. `tools/picture.py near` and `take` used to do that and were switched off on 26 December 2026. James can ask for a free key at https://www.geograph.org.uk/get-api-key.php; the key must never go in this repository. Many of the same photographs are on Wikimedia Commons, which can be used.
 3. Wikimedia Commons: its search, or the file named in the place's Wikipedia article (open the article with `?action=raw` on its address and look for `File:` or `image =`). Ask slowly: it refuses in bursts.
 4. Other open collections: Openverse and Flickr (Creative Commons only; both want a registered key for more than a few requests), Europeana, the National Library of Scotland, the People's Collection Wales, Hugging Face's public domain sets.
 5. If the only good picture belongs to somebody: link to it with "See the photograph". Never copy it.
