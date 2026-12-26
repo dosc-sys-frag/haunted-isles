@@ -22,7 +22,7 @@ const t=(i,m,R)=>$(i).innerHTML=R.map(r=>`<div class="${r[3]||""}"><span>${r[0]}
 t("t1",47/6,[["Sedona, flying saucers",47/6,"8 times the usual"],["Gulf Breeze, flying saucers",42/11,"4 times"],["Roswell, flying saucers",20/7,"3 times"],["Amityville, ghosts",25/63,"less than half","gh"],["Salem, witches",21/62,"a third","gh"]]);
 t("t2",15,[["The same day",15,"15 times the usual"],["The next day",4,"4 times"],["Two or three days later",3,"3 times"],["Four to seven days later",1.6,"1.6 times"]]);
 t("t3",5.4,[["It left a mark, or had an effect on somebody",5.4,"about 5 times as likely"],["It was a solid shape, not a light",5.2,"about 5 times"],["Two or more people gave statements",2.4,"about twice"]]);
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.disconnect()}}),{threshold:.6});io.observe($("last"));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.disconnect()}}),{threshold:.6,rootMargin:"0px 0px -90px 0px"});io.observe($("last"));
 
 /* ---------- things that move ----------
    Each part moves only while it can be seen, and nothing moves for somebody who has asked their phone for less movement */

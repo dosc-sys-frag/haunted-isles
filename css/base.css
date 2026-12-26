@@ -69,6 +69,7 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
 .gr-dl>div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px 2px;border-top:1px solid var(--moss)}
 .gr-dl dt{font-family:var(--caps);letter-spacing:.06em;color:var(--ash);font-size:.9rem;text-transform:lowercase;line-height:1.5}
 .gr-dl dd{margin:0}
+.gr-peek{opacity:0}
 @media(prefers-reduced-motion:no-preference){
 .gr-fl{animation:grfl 1.7s ease-in-out infinite alternate}
 .gr-sm{animation:grsm 5s ease-in infinite}
@@ -76,14 +77,20 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
 .gr-watch{animation:grpu 9s ease-in-out infinite}
 .gr-reach{animation:grre 5s ease-in-out infinite alternate}
 .gr-burn{animation:grbu 2.3s ease-in-out infinite alternate}
-/* every face moves, each in its own way: asleep on its feet, leaning over to you, its head going from side to side, and the last two coming closer */
+/* every face moves, each in its own way: opening its eyes and ducking away when it sees you, leaning over to you, its head going from side to side, and the last two coming closer */
 .gr-body{transform-origin:50px 100px}
-.gr-t1 .gr-body{animation:grdoze 5.5s ease-in-out infinite alternate}
+.gr-t1 .gr-body{animation:grshy 9s ease-in-out -2.4s infinite}
+.gr-t1 .gr-shut{animation:grshut 9s linear -2.4s infinite}
+.gr-t1 .gr-peek{transform-origin:50px 46px;animation:grpeek 9s linear -2.4s infinite}
+.gr-t1 .gr-look{animation:grlook 9s ease-in-out -2.4s infinite}
+@keyframes grshy{0%,100%{transform:none}22%{transform:translateY(1.5px) scaleY(.985)}40%{transform:none}46%,52%{transform:translateX(-2px) rotate(-2.500deg)}58%,63%{transform:rotate(1deg)}69%{transform:translate(3px,17px) rotate(5deg)}84%{transform:translate(3px,17px) rotate(5deg)}}
+@keyframes grshut{0%,37%{opacity:1}38%,64.500%{opacity:0}65%,100%{opacity:1}}
+@keyframes grpeek{0%,37%{opacity:0;transform:scaleY(.1)}40%{opacity:1;transform:none}53.500%{opacity:1;transform:none}54.500%{opacity:1;transform:scaleY(.08)}56%,63.500%{opacity:1;transform:none}65%,100%{opacity:0;transform:scaleY(.08)}}
+@keyframes grlook{0%,41%{transform:none}45%,53%{transform:translateX(-2.600px)}57%,100%{transform:translateX(.6px)}}
 .gr-t2 .gr-body{animation:grlean 4.5s ease-in-out infinite alternate}
 .gr-t3 .gr-body{animation:grtilt 3.6s ease-in-out infinite alternate}
 .gr-t4 .gr-body{animation:grnear 6s ease-in-out infinite alternate}
 .gr-t5 .gr-body{animation:grnear 4.2s ease-in-out infinite alternate}
-@keyframes grdoze{from{transform:rotate(-1.5deg) translateY(0)}to{transform:rotate(2deg) translateY(4px)}}
 @keyframes grlean{from{transform:rotate(-2.5deg)}to{transform:rotate(4deg) scale(1.05)}}
 @keyframes grtilt{0%,18%{transform:rotate(-6deg)}50%{transform:rotate(0) translateY(1.5px)}82%,100%{transform:rotate(6deg)}}
 }
