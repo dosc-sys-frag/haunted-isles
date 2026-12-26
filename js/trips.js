@@ -86,19 +86,26 @@ window.Trips = (function () {
   const total = (st) => st.slice(1).reduce((m, p, i) => m + miles(st[i], p), 0);
   const say = (m) => { const r = round(m); return r + (r === 1 ? " mile" : " miles"); };
   const round = (m) => (m < 20 ? Math.max(1, Math.round(m)) : 5 * Math.round(m / 5));
-  /* the shortest way round, keeping the first stop first: nearest next, then untangle any crossings */
+  /* the shortest order, starting and ending wherever is best. It used to keep the first stop first and not say so, which sent a trip from Kent by way of Scotland to Dartmoor (James, 26 December). Up to twelve stops every order is weighed. Past that, a good one is found from each stop in turn. Of the two ways along it, the one that has the old first stop nearer the start. */
   function shortest(st) {
-    if (st.length < 4) return st.slice();
-    const left = st.slice(1), out = [st[0]];
-    while (left.length) { const last = out[out.length - 1]; let b = 0; left.forEach((p, i) => { if (miles(last, p) < miles(last, left[b])) b = i; }); out.push(left.splice(b, 1)[0]); }
-    for (let again = true, n = 0; again && n < 40; n++) {
-      again = false;
-      for (let i = 1; i < out.length - 1; i++) for (let j = i + 1; j < out.length; j++) {
-        const a = out[i - 1], b = out[i], c = out[j], d = out[j + 1];
-        if (miles(a, c) + (d ? miles(b, d) : 0) + 0.01 < miles(a, b) + (d ? miles(c, d) : 0)) { out.splice(i, j - i + 1, ...out.slice(i, j + 1).reverse()); again = true; }
+    const n = st.length; if (n < 3) return st.slice();
+    const d = st.map((a) => st.map((b) => miles(a, b))), len = (o) => o.slice(1).reduce((m, x, i) => m + d[o[i]][x], 0); let best = st.map((_, i) => i);
+    if (n <= 12) {
+      const N = 1 << n, C = new Float64Array(N * n).fill(Infinity), F = new Int8Array(N * n).fill(-1); for (let i = 0; i < n; i++) C[(1 << i) * n + i] = 0;
+      for (let m = 1; m < N; m++) for (let i = 0; i < n; i++) { const c = C[m * n + i]; if (c === Infinity) continue; for (let k = 0; k < n; k++) { if (m & (1 << k)) continue; const q = (m | (1 << k)) * n + k, v = c + d[i][k]; if (v < C[q]) { C[q] = v; F[q] = i; } } }
+      let m = N - 1, at = 0; for (let i = 1; i < n; i++) if (C[m * n + i] < C[m * n + at]) at = i;
+      const o = []; while (at >= 0) { o.push(at); const p = F[m * n + at]; m ^= 1 << at; at = p; } if (len(o) + 0.01 < len(best)) best = o;
+    } else for (let s = 0; s < n; s++) {
+      const left = best.map((_, i) => i).filter((i) => i !== s), o = [s]; while (left.length) { const a = o[o.length - 1]; let b = 0; left.forEach((x, i) => { if (d[a][x] < d[a][left[b]]) b = i; }); o.push(left.splice(b, 1)[0]); }
+      /* turn a stretch round, or move one to another place, for as long as it helps */
+      for (let again = true, t = 0; again && t < 60; t++) {
+        again = false;
+        for (let i = 0; i < n - 1; i++) for (let j = i + 1; j < n; j++) { const a = o[i - 1], z = o[j + 1], was = (i ? d[a][o[i]] : 0) + (j < n - 1 ? d[o[j]][z] : 0), now = (i ? d[a][o[j]] : 0) + (j < n - 1 ? d[o[i]][z] : 0); if (now + 0.01 < was) { o.splice(i, j - i + 1, ...o.slice(i, j + 1).reverse()); again = true; } }
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const p = o.slice(), x = p.splice(i, 1)[0]; p.splice(j, 0, x); if (len(p) + 0.01 < len(o)) { o.splice(0, n, ...p); again = true; } }
       }
+      if (len(o) + 0.01 < len(best)) best = o;
     }
-    return out;
+    if (best.indexOf(0) > (n - 1) / 2) best.reverse(); return best.map((i) => st[i]);
   }
   /* Google's map takes three stops between the start and the end when it is opened on a phone, so a long trip is given in legs of five */
   function legs(st) {
@@ -135,7 +142,8 @@ window.Trips = (function () {
   const longDate = (d) => { try { return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return d; } };
   const clock = (t) => { try { return t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "").toLowerCase(); } catch (e) { return ""; } };
 
-  const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.600 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800c0 5.900-8 10.800-8 10.800z"/></svg>';
+  /* a star in a circle, as on the ghost diary, that catches fire when a place is kept (James, 26 December, in place of a heart) */
+  const MARK = '<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.200"/><path class="f" d="M12.00 1.80L14.29 8.84L9.71 8.84zM21.70 8.85L15.71 13.21L14.29 8.84zM18.00 20.25L12.00 15.90L15.71 13.21zM6.00 20.25L8.29 13.21L12.00 15.90zM2.30 8.85L9.71 8.84L8.29 13.21z"/><path d="M12.00 1.80L18.00 20.25L2.30 8.85L21.70 8.85L6.00 20.25z"/></svg>';
   /* every place that can be on a trip: the ones with a page of their own, and the ancient sites, made to look like them */
   const KINDS = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
   const site = (a) => { const cut = a[4].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? a[4] : a[4].slice(0, cut + 1); return { id: a[6], n: a[2], pl: a[7], nat: a[10] || "", k: "stones", anc: 1, g6: a[3], kind: KINDS[a[3]], tag: tag.replace(/\.$/, ""), story: a[4], more: a[4].slice(tag.length).trim(), visit: "Look up the way in before you go. It may be on private land.", lon: a[0], lat: a[1], w: a[5], im: a[9] || null, et: a[8] || null, near: [] }; };
@@ -146,8 +154,8 @@ window.Trips = (function () {
   const LINE = { road: "Old road", sky: "Sun line", path: "Corpse road", built: "Built line", long: "Long line" };
   const extras = (G) => G.leys.map((l) => ({ id: lineId(l.id), n: l.n, pl: (LINE[l.k] || "Ley line") + ", " + say(l.km * 0.621371), nat: "", k: "line", tag: l.note, story: "", href: "index.html#l-" + l.id })).concat(G.stories.map((s) => ({ id: "story" + s.id, n: s.n, pl: "Fireside tale. " + s.pl, nat: "", k: "told", tag: s.tag, story: "", href: "story-" + s.id + ".html", pic: s.img })));
   const lineId = (id) => "line" + id.replace(/[^a-z0-9]/g, "");
-  /* a heart in the page itself, on a told story */
-  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-heart]").forEach((b) => { const id = b.dataset.heart, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
+  /* the star in the page itself, on a told story */
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-star]").forEach((b) => { const id = b.dataset.star, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
   return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

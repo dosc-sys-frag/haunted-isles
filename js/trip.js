@@ -27,7 +27,7 @@
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
-  h += '<div class="tp-ord"><p class="tp-quiet" id="tedit"></p><div id="torder" hidden><ol class="pl-stops" id="tstops"></ol><p class="tp-quiet"><button type="button" id="tshort">Put them in the shortest order</button></p><p><button type="button" class="btn go" id="tdone">Done</button></p></div></div>';
+  h += '<div class="tp-ord"><p class="tp-quiet" id="tedit"></p><div id="torder" hidden><p class="tp-quiet"><button type="button" id="tshort">Put them in the shortest order</button></p><ol class="pl-stops" id="tstops"></ol><p><button type="button" class="btn go" id="tdone">Done</button></p></div></div>';
   h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2><p class="tp-quiet"><button type="button" class="reorder">Change the order</button></p></div><ol class="tp-stops" id="tlist"></ol>';
   h += '<div class="tp-acts"><span class="tp-legs" id="tlegs"></span><span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p>';
 
@@ -61,7 +61,7 @@
     $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "");
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
     const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("");
-    $("#tshort").hidden = S.length < 4; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
+    $("#tshort").hidden = S.length < 3; box.querySelectorAll(".reorder").forEach((b) => { b.hidden = S.length < 2; });
   }
 
   h += '<section class="tp-diary"><h2>Notes for this trip</h2><div class="tp-book"><a href="diary.html" id="tbook" aria-label="Open your ghost diary"></a><p>Your notes and pictures are saved in your ghost diary.<br><a href="diary.html">Open your ghost diary</a></p></div><ol id="diary"></ol><p class="tp-quiet" id="dsign" hidden><a href="account.html">Sign in to see your ghost diary on your other devices</a></p></section>';

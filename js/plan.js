@@ -37,7 +37,7 @@
     $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", about " + Trips.say(Trips.total(S) * Trips.ROAD) + "." : "");
     list(); $("#yname").textContent = n ? Trips.title(D, S) : "";
     $("#picktitle").textContent = n ? "Add more places" : !Trips.list().length ? "" : afresh ? "A new road trip" : "Choose places for a road trip"; $("#swap").hidden = !n; $("#onto").textContent = n ? "They'll go on your trip " + Trips.title(D, S) + "." : ""; $("#picktitle").hidden = !$("#picktitle").textContent;
-    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").innerHTML = '<span class="bn"><i>This trip: </i>' + esc(Trips.title(D, S)) + '</span><span class="bc">' + n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : "") + "</span>"; $("#sort").hidden = n < 4;
+    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").innerHTML = '<span class="bn"><i>This trip: </i>' + esc(Trips.title(D, S)) + '</span><span class="bc">' + n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : "") + "</span>"; $("#sort").hidden = n < 3;
   }
   /* about one trip: its stops, then more places, then the others. About all of them: the trips, then the places. */
   /* on a phone the bar stays at the bottom, by the thumb. Where the menu is at the top, so is the bar: it sits under the trip's own stops and stays under the menu from there on */
@@ -55,7 +55,7 @@
     const byMiles = (a, list) => list.map((p) => [p, Trips.miles(a, p)]).sort((x, y) => x[1] - y[1]);
     if (src === "themes" && !theme) tiles = THEMES.map((t) => '<li><button type="button" data-th="' + t.id + '"><img loading="lazy" src="img/' + t.p.find((p) => p.im).im.f + '_t.jpg" alt=""><b>' + esc(t.n) + "</b><small>" + t.p.length + " places</small></button></li>").join("");
     else if (src === "themes") { $("#inname").textContent = theme.n; h = from ? byMiles(from, theme.p).map((x) => card(x[0], x[0] === from ? null : x[1])).join("") : theme.p.map((p) => card(p)).join(""); if (from) note = "Nearest to " + from.n + " first."; }
-    else if (src === "fav") { const F = Trips.favIds().map((x) => by[x]).filter(Boolean); h = F.map((p) => card(p)).join(""); if (!F.length) note = "No favourites yet. Open anything on the map and tap the heart at the top to keep it."; }
+    else if (src === "fav") { const F = Trips.favIds().map((x) => by[x]).filter(Boolean); h = F.map((p) => card(p)).join(""); if (!F.length) note = "No favourites yet. Open anything on the map and tap the star at the top to keep it."; }
     else if (src === "near") { const a = near || last; if (a) { note = "Nearest to " + a.n + "."; h = byMiles(a, P.filter((p) => p !== a)).slice(0, 14).map((x) => card(x[0], x[1])).join(""); } }
     else if (src === "find") {
       const words = q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?")));
