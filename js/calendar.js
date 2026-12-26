@@ -16,5 +16,7 @@
   const centre = () => { const b = $("#mjump [aria-pressed=true]"), r = $("#mjump"); r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; };
   $("#mjump").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { st.m = +b.dataset.m; change(); centre(); } });
   $("#ck").addEventListener("change", (e) => { st.k = e.target.value; change(); });
+  /* turning the year turns the list below to that month */
+  const yr = $("#year"); let first = true; if (yr) yr.addEventListener("night", (e) => { if (first) { first = false; if (hash || u.has("month")) return; } st.m = e.detail; draw(); centre(); });
   draw(); centre(); if (document.fonts) document.fonts.ready.then(centre);
 })();

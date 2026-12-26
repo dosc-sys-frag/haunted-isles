@@ -75,7 +75,7 @@ def build():
     assert not ph, f'photographs for places that are not on the map: {list(ph)}'
     nights = {}
     for e in J('content/calendar.json'):
-        if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text']])
+        if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text'], e['kind']])
     json.dump(nights, open('data/nights.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()

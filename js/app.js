@@ -227,7 +227,7 @@
     c.querySelectorAll("audio").forEach((a) => { let was = false; a.addEventListener("play", () => { was = !!(window.MapSound && MapSound.on()); if (was) MapSound.stop(); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => { if (was) { was = false; MapSound.start(); } })); });
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go))); wireLines(c);
     tripButton(c, id);
-    body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
+    body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (window.Night) Night.page(c, id);
     if (snap === "peek") setSnap("half");
     highlight(id, null);
     const pic = c.querySelector(".d-img img"); if (pic) { const ok = () => pic.classList.remove("in"); if (pic.complete && pic.naturalWidth) ok(); else pic.addEventListener("load", ok); }
