@@ -3,6 +3,7 @@
    It is made from the list already on the page. Without this file the list is all there is, and it still works. */
 (function () {
   "use strict";
+  const pid = (a) => a.dataset.p || (a.getAttribute("href").match(/#p-([\w-]+)/) || [])[1];
   const box = document.getElementById("year"); if (!box || !window.Night) return;
   const TAU = Math.PI * 2, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (x) => { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
   const LEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], MON = "January February March April May June July August September October November December".split(" "), START = LEN.map((_, i) => LEN.slice(0, i).reduce((a, b) => a + b, 0));
@@ -10,7 +11,7 @@
   /* the nights, from the list below */
   const by = {}; document.querySelectorAll("#months .month").forEach((s) => s.querySelectorAll("li").forEach((li) => { const d = +li.dataset.d, m = +s.dataset.m; if (!d) return; const k = m + "-" + d; (by[k] = by[k] || { m, d, a: at(m, d), li: [] }).li.push(li); }));
   const L = Object.values(by).sort((a, b) => a.a - b.a); if (!L.length) return;
-  L.forEach((x) => { x.kind = ["back", "sun", "was"].find((k) => x.li.some((l) => l.dataset.k === k)); x.icons = [...new Set(x.li.map((l) => l.querySelector("a").dataset.p).filter((p) => Drawn.D[p]))]; });
+  L.forEach((x) => { x.kind = ["back", "sun", "was"].find((k) => x.li.some((l) => l.dataset.k === k)); x.icons = [...new Set(x.li.map((l) => pid(l.querySelector("a"))).filter((p) => Drawn.D[p]))]; });
   box.innerHTML = '<div class="yw" aria-hidden="true"><canvas class="yc"></canvas><div class="yr"></div><div class="yz"></div><div class="yt"><b></b><span></span></div></div><div class="yb"><button type="button" data-g="-1">&larr; Earlier</button><button type="button" data-g="1">Later &rarr;</button></div><ul class="cal" aria-live="polite"></ul>'; box.hidden = false;
   const w = box.querySelector(".yw"), ring = w.querySelector(".yr"), cv = w.querySelector("canvas"), g = cv.getContext("2d"), yt = w.querySelector(".yt"), ul = box.querySelector("ul");
   let S = 0, D = 1; const size = () => { D = Math.min(3, devicePixelRatio || 1); S = w.clientWidth; cv.width = cv.height = S * D; dirty(); };
@@ -36,7 +37,7 @@
     yt.querySelector("span").innerHTML = aw.say + "<br>" + moonName(x.p); yt.classList.toggle("hot", aw.n === 0);
     if (navigator.vibrate && drag) try { navigator.vibrate(6); } catch (e) { /* not on this phone */ }
   }
-  function cards() { ul.textContent = ""; cur.li.forEach((li) => { const c = li.cloneNode(true), a = c.querySelector("a"), pic = Night.tile(a.dataset.p, 40); c.hidden = false; c.classList.remove("today"); if (pic) { c.classList.add("has"); a.append(pic); } ul.append(c); }); box.dispatchEvent(new CustomEvent("night", { detail: { m: cur.m, at: cur.m + "-" + cur.d, start: !turned } })); }
+  function cards() { ul.textContent = ""; cur.li.forEach((li) => { const c = li.cloneNode(true), a = c.querySelector("a"), pic = Night.tile(pid(a), 40); c.hidden = false; c.classList.remove("today"); if (pic) { c.classList.add("has"); a.append(pic); } ul.append(c); }); box.dispatchEvent(new CustomEvent("night", { detail: { m: cur.m, at: cur.m + "-" + cur.d, start: !turned } })); }
   let turned = false, shown = null; const settle = () => { if (shown !== cur) { shown = cur; cards(); turned = true; } };
 
   function draw(n) {

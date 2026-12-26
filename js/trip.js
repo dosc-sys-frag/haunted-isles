@@ -35,11 +35,12 @@
   function night() {
     const one = S.length < 2;   /* with a single stop there is nothing to compare, and its own card says the rest */
     /* the whole trip, read from its grades */
-    const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], nerve = graded.slice().sort((a, b) => b.g[3] - a.g[3])[0];
-    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (one ? !sun && !moon : !worst && !nerve && !sun) return "";
+    const last = S[S.length - 1], graded = S.filter((p) => p.g && p.g[0]), worst = graded.filter((p) => p.g[2]).sort((a, b) => b.g[2] - a.g[2])[0], hard = graded.filter((p) => p.g[3] === 5)[0] || graded.filter((p) => p.g[3] === 4)[0] || graded.filter((p) => p.g[3] === 0)[0];
+    const sun = T.d ? Trips.sunset(T.d, last.lat, last.lon) : null, moon = T.d ? Trips.moon(T.d) : null; if (one ? !sun && !moon : !worst && !hard && !sun) return "";
     let h = '<section class="tp-night"><h2>The night ahead</h2>' + (one ? "" : '<div class="tp-tiles">');
     if (worst && !one) h += '<div class="gr-tile gr-h' + worst.g[2] + '">' + Grades.face(worst.g[2]) + "<b>" + Grades.TEMPER[worst.g[2]] + "</b><small>" + esc(worst.n) + (worst.g[2] > 2 ? " is where you're most likely to run into trouble on this trip." : " is the nearest you'll come to trouble on this trip.") + "</small></div>";
-    if (nerve && nerve.g[3] && !one) h += '<div class="gr-tile gr-n' + nerve.g[3] + '">' + Grades.candles(nerve.g[3]) + "<b>" + esc(Grades.NERVE[nerve.g[3]]) + "</b><small>" + esc(nerve.n) + (nerve.g[3] > 2 ? " is the scariest place to visit on this trip." : " is the hardest place to visit on this trip, and it isn't very hard.") + "</small></div>";
+    /* only when there is something to plan for: dangerous ground, a long walk or a place that is private */
+    if (hard && !one) h += '<div class="gr-tile">' + Grades.pic(hard.g[3]) + "<b>" + esc(Grades.PLACE[hard.g[3]]) + "</b><small>" + esc(hard.n) + (hard.g[3] === 5 ? ". Read what it says about visiting before you go." : hard.g[3] === 4 ? ". Leave enough time to get there and back." : ". You can see it, but you can't go in.") + "</small></div>";
     if (!one) h += "</div>";
     if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
     return h + "</section>";

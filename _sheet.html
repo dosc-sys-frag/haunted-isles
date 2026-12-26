@@ -1,3 +1,0 @@
-<body style="margin:0;background:#0d100f"><canvas id=c width=1800 height=1290></canvas><script src="/js/drawn.js"></script><script>
-const g=c.getContext('2d');(new URLSearchParams(location.search).get('i')).split(',').forEach((id,i)=>{const x=225+(i%4)*450,y=320+(i/4|0)*350;g.save();g.beginPath();g.rect(x-223,y-300,446,330);g.clip();Drawn.draw(g,id,x,y,410,14.3);g.restore();Drawn.icon(g,id,50+i*148,1150,92,1);Drawn.icon(g,id,50+i*148,1240,60,1);Drawn.icon(g,id,110+i*148,1240,40,1)})
-</script>

@@ -75,7 +75,7 @@ On 25 December 2026 every entry was read afresh. 63 were changed because they ga
 | Map marker, list, search | One more | Built |
 | Heat map | One more point, unless it is `stones` | Built |
 | Nearby places | Worked out again for every place | Built |
-| Temper, nerve, last seen, seen by | Shown from its `grade` | Built |
+| Temper, place, last seen, seen by | Shown from its `grade` | Built |
 | Places page | One more card | Built |
 | Calendar, its wheel, the icon on the map and the date lit in the story | Needs a `calendar` entry, a drawing in `js/drawn.js` and the date in the words: see "If it has a date of its own" | Built from those |
 | Leys, sun lines, old roads and corpse roads | Every place, short haunting and old stone is measured against every line. A line lists what stands on it, and the place says which lines it is on. `add.py` says which | Built, `tools/lines.py` |
@@ -240,20 +240,24 @@ The checker still points at short closers, clipped drafts and stock phrases. Tre
 | 5 | Means you harm. In the story somebody is hurt, taken or killed by it |
 | 0 | None. Used where the harm was done by people to people, such as the witch trials |
 
-**Nerve**
+**Place** (what the reader sees is a small picture and these words)
 
 | | |
 | --- | --- |
-| 1 | Easy to visit. Open, close to a road, fine in daylight. It is about the place and never about the story |
-| 2 | Bring a friend |
-| 3 | Be gone by dark |
-| 4 | Don't go alone. Remote, dark or known for frightening people |
-| 5 | Think again. All of that, or real danger on the ground |
-| 0 | Private. A home, or shut |
+| 0 | Private. Look from outside. A home, offices, a farm, or shut, and nobody is taken round |
+| 5 | Dangerous ground. Tides, cliffs, a fast road, or a mountain that kills people |
+| 4 | A long way from anybody. A walk of a mile or more over open country, or a boat |
+| 3 | Stay the night. A hotel, or an inn with rooms |
+| 2 | Ticket or tour. The part with the story in it needs one |
+| 1 | Open to everyone. All the rest: walk up, walk in, or a free museum |
 
-**Nothing is graded where there is no ghost and nothing is said to haunt the place** (James, 25 December 2026: "if the thing doesn't have a ghost and it's not haunted, then it shouldn't have that"). An old stone, a well or a ruin that only has its history gets `"last": "Never"`, an empty `by` and both numbers at 0, so no face, no candles and no "seen by" are shown and it stays off the gradings list. `check.py` stops anything else. A legend counts as a story (a giant buried sitting up, a king turned to stone), and those are graded as before with "Only in the story".
+It comes from the visiting note and never from how frightening the story is. If two fit, the one higher up this table wins. A private house where people are shown round by booking is 2. (James, 26 December 2026: candles and "Bring a friend" "don't convey what we're trying to say".)
 
-Nothing is graded where something cruel really happened to real people: witch trials, murders, executions that are the story itself. Leave `last` and `by` empty and both numbers at 0. No face, no candles and no "seen by" are shown, and the place stays off the gradings list.
+"Last seen" shows at the top beside the face. The page puts "Last seen" in front of a date by itself, leaves "People still report it" alone, and keeps anything after a comma for lower down (`seen` in `js/grades.js`). So put the date first and the explanation after the comma.
+
+**Nothing is graded where there is no ghost and nothing is said to haunt the place** (James, 25 December 2026: "if the thing doesn't have a ghost and it's not haunted, then it shouldn't have that"). An old stone, a well or a ruin that only has its history gets `"last": "Never"`, an empty `by` and both numbers at 0, so no face, no picture of the place and no "seen by" are shown and it stays off the gradings list. `check.py` stops anything else. A legend counts as a story (a giant buried sitting up, a king turned to stone), and those are graded as before with "Only in the story".
+
+Nothing is graded where something cruel really happened to real people: witch trials, murders, executions that are the story itself. Leave `last` and `by` empty and both numbers at 0. No face, no picture of the place and no "seen by" are shown, and the place stays off the gradings list.
 
 ## A draft
 
@@ -263,7 +267,7 @@ Nothing is graded where something cruel really happened to real people: witch tr
  "tag": "The line under the title",
  "text": ["First paragraph", "Second", "Third"],
  "visit": "Who runs it, whether you pay, what to watch for",
- "grade": {"last": "No single date", "by": "Visitors, beside the pond", "temper": 2, "nerve": 2},
+ "grade": {"last": "No single date", "by": "Visitors, beside the pond", "temper": 2, "place": 2},
  "src": [["Name", "https://..."], ["Name", "https://..."]],
  "checked": "2026-12-22",
  "claims": [{"says": "what the source says", "src": "https://..."}],
@@ -311,7 +315,7 @@ The list is always about somewhere, and says where: "Near you" or "Around Edenbr
 
 Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `_t.jpg` (the small one, shown behind while the big one arrives). `js/pics.js` tries a failed picture again by itself, and `sw.js` keeps pictures and sounds on the phone. If a picture is replaced under the same name, raise the number in `sw.js`.
 
-The ghost face and candles on a place page are information, not links.
+The ghost face and the picture of the place on a place page are information, not links.
 
 ## Pages must never arrive empty
 

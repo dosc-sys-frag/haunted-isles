@@ -5,10 +5,10 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const P = (await Get("data/guide.json")).places.filter((p) => p.g[0]);
   const tname = (t) => G.TEMPER[t] || "No temper", bare = (n) => n.replace(/^The /, "");
-  const u = new URLSearchParams(location.search), st = { t: u.get("temper") || "", n: u.get("nerve") || "", s: u.get("sort") || "worst", q: u.get("q") || "" };
+  const u = new URLSearchParams(location.search), st = { t: u.get("temper") || "", n: u.get("place") || "", s: u.get("sort") || "worst", q: u.get("q") || "" };
   const az = (a, b) => bare(a.n).localeCompare(bare(b.n));
-  const sorters = { worst: (a, b) => b.g[2] - a.g[2] || b.g[3] - a.g[3] || az(a, b), nerve: (a, b) => b.g[3] - a.g[3] || b.g[2] - a.g[2] || az(a, b), gentle: (a, b) => (a.g[2] || 9) - (b.g[2] || 9) || (a.g[3] || 9) - (b.g[3] || 9) || az(a, b), az };
-  const SORT = { worst: "Nastiest first", gentle: "Gentlest first", nerve: "Hardest to visit", az: "A to Z" };
+  const sorters = { worst: (a, b) => b.g[2] - a.g[2] || az(a, b), gentle: (a, b) => (a.g[2] || 9) - (b.g[2] || 9) || az(a, b), az };
+  const SORT = { worst: "Nastiest first", gentle: "Gentlest first", az: "A to Z" };
   /* easiest first, and the ones to leave alone at the end */
   const HARD = [1, 2, 3, 4, 5, 0];
   if (!sorters[st.s]) st.s = "worst";
@@ -20,11 +20,11 @@
   function draw() {
     const A = pool(), L = A.filter((p) => st.t === "" || p.g[2] === +st.t).sort(sorters[st.s]);
     $("#gfaces").innerHTML = [1, 2, 3, 4, 5].map((t) => '<button type="button" data-t="' + t + '" aria-pressed="' + (String(t) === st.t) + '">' + G.face(t) + "<b>" + tname(t) + "</b></button>").join("");
-    $("#gn").innerHTML = "<span>" + (st.n === "" ? "Hard to visit?" : esc(G.NERVE[st.n])) + "</span>"; $("#gn").classList.toggle("on", st.n !== ""); $("#gs").innerHTML = "<span>" + SORT[st.s] + "</span>";
+    $("#gn").innerHTML = "<span>" + (st.n === "" ? "Can you visit?" : esc(G.PLACE[st.n])) + "</span>"; $("#gn").classList.toggle("on", st.n !== ""); $("#gs").innerHTML = "<span>" + SORT[st.s] + "</span>";
     $("#gcount").textContent = L.length ? L.length + (L.length === 1 ? " place" : " places") : "Nothing matches.";
     $("#gall").hidden = !(st.t || st.n || st.q);
-    $("#gl").innerHTML = L.map((p) => '<li><a href="places/' + p.u + '/" data-p="' + p.id + '"><span class="gf">' + (p.g[2] ? G.face(p.g[2]) : "") + "</span><span class=\"gt\"><b>" + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="gw">' + tname(p.g[2]) + " &middot; " + esc(G.NERVE[p.g[3]]) + "</span>" + (p.g[0] ? G.when(p.g).map((x) => "<small>" + x[0] + ": " + esc(x[1]) + "</small>").join("") : "<small>Left ungraded</small>") + '</span><span class="gk">' + G.candles(p.g[3]) + "</span></a></li>").join("");
-    const o = new URLSearchParams(); if (st.t !== "") o.set("temper", st.t); if (st.n !== "") o.set("nerve", st.n); if (st.s !== "worst") o.set("sort", st.s); if (st.q) o.set("q", st.q);
+    $("#gl").innerHTML = L.map((p) => '<li><a href="places/' + p.u + '/" data-p="' + p.id + '"><span class="gf">' + (p.g[2] ? G.face(p.g[2]) : "") + "</span><span class=\"gt\"><b>" + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="gw">' + tname(p.g[2]) + " &middot; " + esc(G.PLACE[p.g[3]]) + "</span>" + (p.g[0] ? G.when(p.g).map((x) => "<small>" + x[0] + ": " + esc(x[1]) + "</small>").join("") : "<small>Left ungraded</small>") + '</span><span class="gk">' + G.pic(p.g[3]) + "</span></a></li>").join("");
+    const o = new URLSearchParams(); if (st.t !== "") o.set("temper", st.t); if (st.n !== "") o.set("place", st.n); if (st.s !== "worst") o.set("sort", st.s); if (st.q) o.set("q", st.q);
     history.replaceState(null, "", location.pathname + (o.toString() ? "?" + o : ""));
   }
   /* a new choice starts the list from its top, with the filters still in view */
@@ -41,8 +41,8 @@
   function menu(id) {
     if (open === id) return shut(true); shut(); open = id; $("#" + id).setAttribute("aria-expanded", "true"); const hard = id === "gn", now = hard ? st.n : st.s, A = P.filter((p) => st.t === "" || p.g[2] === +st.t);
     const row = (v, label, pic, n) => '<button type="button" data-v="' + v + '" aria-pressed="' + (String(v) === String(now)) + '"' + (n === 0 ? " disabled" : "") + ">" + (pic || "") + "<span>" + esc(label) + "</span>" + (n == null ? "" : "<small>" + n + "</small>") + "</button>";
-    gm.setAttribute("aria-label", hard ? "How hard is it to visit?" : "What order?");
-    gm.innerHTML = "<h3>" + (hard ? "How hard is it to visit?" : "What order?") + "</h3>" + (hard ? HARD.map((n) => row(n, G.NERVE[n], G.candles(n), A.filter((p) => p.g[3] === n).length)).join("") + (st.n === "" ? "" : row("", "Show all of them")) : Object.keys(SORT).map((k) => row(k, SORT[k])).join(""));
+    gm.setAttribute("aria-label", hard ? "What is it like to visit?" : "What order?");
+    gm.innerHTML = "<h3>" + (hard ? "What is it like to visit?" : "What order?") + "</h3>" + (hard ? HARD.map((n) => row(n, G.PLACE[n], G.pic(n), A.filter((p) => p.g[3] === n).length)).join("") + (st.n === "" ? "" : row("", "Show all of them")) : Object.keys(SORT).map((k) => row(k, SORT[k])).join(""));
     gm.classList.toggle("hard", hard); gm.hidden = false;
     /* make room for it */
     const low = gm.getBoundingClientRect().bottom - (innerHeight - 64), up = $("#gbar").getBoundingClientRect().top; if (low > 0 && up > 0) scrollBy({ top: Math.min(low + 12, up), behavior: "smooth" });
