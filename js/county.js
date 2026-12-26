@@ -83,7 +83,7 @@
   function pick(x) {
     shut(); const body = (a, b, t, m) => "<span><b>" + esc(a) + "</b><small>" + esc(b) + "</small><span>" + esc(t) + "</span>" + (m ? "<em>" + m + "</em>" : "") + "</span></a>";
     if (x.sort === "place") { lights.select(x.id, null); open((p, c) => link("places/" + x.u + "/", ' data-p="' + x.id + '">', 'class="' + c + '"') + p + body(x.n, x.pl, x.tag), x.im); }
-    else if (x.sort === "crop") { lights.spot(x); open((p, c) => '<div class="' + c + '">' + body(x.n, "Crop circle, " + x.pl, x.d.map((q) => q[0]).join(", ")).replace("</a>", "</div>")); }
+    else if (x.sort === "crop") { lights.spot(x); open((p, c) => link("index.html#c-" + x.lon + "," + x.lat, ">", 'class="' + c + '"') + body(x.n, "Crop circle, " + x.pl, x.d.map((q) => q[0]).join(", "), "See it on the big map")); }
     else if (x.sort === "cropf") { lights.spot(x); open((p, c) => '<div class="' + c + '">' + body(x.n, x.pl, x.t).replace("</a>", "</div>")); }
     else { lights.spot(x); open((p, c) => link("index.html#" + x.u, ">", 'class="' + c + '"') + p + body(x.n, x.pl, x.t), x.im); }
   }
