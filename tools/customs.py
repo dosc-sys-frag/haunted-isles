@@ -1,6 +1,6 @@
 """One page for each old custom that has a file in content/customs/: customs/<id>/index.html. It's told like a Fireside tale, with the same scenes and sound (js/story.js), and ends on the next time it's held and the way to a ticket. Run by build.py, before places.py.
 The date, the times and the ticket link are in "event". After "day" the page says that it has been, by itself."""
-import glob, html, json, os
+import glob, html, json, os, re
 import head
 from stories import block, SND, FIN
 J = lambda f: json.load(open(f, encoding='utf8'))
@@ -10,6 +10,7 @@ def card(c, base=''): return f'<a class="tale" href="customs/{c["id"]}/"><img lo
 def part(x):
     if x['t'] == 'verse': return '<p class="verse">' + '<br>'.join(e(l) for l in x['x']) + '</p>'
     if x['t'] == 'beat': return f'<button type="button" class="beatit"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="34" r="19"/><circle cx="26" cy="34" r="14"/><path d="M40 21L58 5"/></svg><span>{e(x["x"])}</span></button>'
+    if x['t'] == 'p': return '<p>' + re.sub(r'\[\[(\w+)\|(.*?)\]\]', r'<span data-cue="\1">\2</span>', x['x']) + '</p>'   # [[horn|some words]]: what waits for them (js/story.js)
     return block(x)
 def data(c):
     v = c['event']; url = head.SITE + f'customs/{c["id"]}/'; G = J('data/guide.json'); p = next(p for p in G['places'] if p['id'] == v['place'])
@@ -21,7 +22,7 @@ def data(c):
 def write():
     G = {p['id']: p for p in J('data/guide.json')['places']}
     for c in all_():
-        v = c['event']; url = f'customs/{c["id"]}/'; beats = ''.join(f'<section class="beat{" wide" if b.get("wide") else ""}" id="{b["id"]}"><div class="say">{"".join(part(x) for x in b["b"])}</div></section>\n' for b in c['beats'])
+        v = c['event']; url = f'customs/{c["id"]}/'; beats = ''.join(f'<section class="beat{" wide" if b.get("wide") else ""}{" linger" if b.get("linger") else ""}" id="{b["id"]}"><div class="say">{"".join(part(x) for x in b["b"])}</div></section>\n' for b in c['beats'])
         run = {k: c[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['custom'] = 1; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in c['beats']]
         links = ''.join(f'<li><a href="places/{G[i]["u"]}/" data-p="{i}"><img loading="lazy" src="img/{G[i]["im"]["f"]}_t.jpg" alt=""' + (f' style="object-position:{G[i]["im"]["p"]}"' if G[i]['im'].get('p') else '') + f'><span><b>{e(G[i]["n"])}</b><small>{e(G[i]["pl"])}</small></span></a></li>' for i in c['places'] if i in G)
         im = v['im']
@@ -61,6 +62,7 @@ def write():
 <script src="js/pics.js"></script>
 <script src="js/sounds.js"></script>
 <script src="js/scenes.js"></script>
+<script src="js/{c["scene"]}.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/story.js"></script>
 <script src="js/nav.js"></script>

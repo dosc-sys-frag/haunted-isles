@@ -4,7 +4,7 @@
  "kind": "Old customs",
  "where": "The orchards of Kent",
  "when": "January",
- "tag": "In January people walk out into the dark orchards with torches and saucepans, to frighten off whatever has been living in the apple trees.",
+ "tag": "Every January people go out into the dark orchards with burning torches, because of what gets into the apple trees in the winter.",
  "begin": "Walk into the orchard",
  "scene": "orchard",
  "way": "scroll",
@@ -16,6 +16,7 @@
   "moan": {},
   "pans": {},
   "horn": {},
+  "irons": {},
   "hearth": {}
  },
  "bed": "SA1|80.45.0|wind.62.0.45.0.30.60.45.34|owl.66.0.99.0.30.88|ghost.44.0.95.0.42.92.25",
@@ -34,7 +35,7 @@
    "b": [
     {
      "t": "p",
-     "x": "In the middle of winter an apple tree is asleep. People who lived by their orchards believed that bad spirits came to live in the bare branches while it slept, and that if they were left there they'd spoil the apples. So once a year, on one of the long nights after Christmas, everybody went out in the dark to wake the trees and turn the spirits out."
+     "x": "People who kept orchards used to say that the apple trees went to sleep for the winter, and that while they slept, bad spirits came to live in the bare branches. If nobody drove them out, they'd spoil the next year's apples. So on one of the long nights after Christmas everybody went out to the orchard in the dark, and made enough noise to wake the trees and frighten off whatever was in them."
     }
    ]
   },
@@ -52,7 +53,7 @@
    "b": [
     {
      "t": "p",
-     "x": "It's called wassailing. The word is Old English for good health, and it's what people said to each other over a drink. The first wassail anybody wrote down is said to have been in Kent, in the 1400s. Some people took the cup from door to door, and some carried it out to the orchard and drank to the trees."
+     "x": "They called it wassailing. When people drank together they used to wish each other “wæs hæl”, which is Old English for “be in good health”, and on that night they went out and said it to the trees. The first record of a wassail is said to come from Kent, in the 1400s."
     }
    ]
   },
@@ -72,11 +73,11 @@
    "b": [
     {
      "t": "p",
-     "x": "At Fordwich, just outside Canterbury, the boys of the town did it twice a year. On New Year's Eve, and again on the eve of Twelfth Night, they went into other people's orchards, beat the trees and sang to them, so that there would be more fruit the next year."
+     "x": "In the little town of Fordwich, just outside Canterbury, it was the boys who went. On New Year's Eve, and again on the eve of Twelfth Night, the 5th of January, they got into other people's orchards, beat the trees and sang to them, so that there would be more fruit the next year."
     },
     {
      "t": "p",
-     "x": "In January 1577 the Queen's commissioners for the church sent the mayor an order to put a stop to it, because it was superstitious. A man who joined in was to have a day in prison and pay twenty shillings to the poor. The boys were to be whipped."
+     "x": "Elizabeth I's commissioners for the church called it superstitious, and in January 1577 they ordered the mayor of Fordwich to put a stop to it. A man who joined in would spend a day in prison and pay twenty shillings to the poor. The boys would be whipped."
     }
    ]
   },
@@ -84,7 +85,7 @@
    "id": "howling",
    "wide": 1,
    "s": {
-    "walk": 1.04,
+    "walk": 1.02,
     "boys": 1,
     "eyes": 0.8,
     "near": 1
@@ -96,7 +97,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Nearly a hundred years later, over the border in Sussex, it was a clergyman who paid for it. Giles Moore, the rector of Horsted Keynes, wrote in his account book for the day after Christmas in 1670 that he'd given the howling boys sixpence. Howling was the word for wassailing in that part of the country. The boys there used to make a ring round each tree and rap it with their sticks while one of them blew a cow's horn, and this is what they said:"
+     "x": "Nearly a hundred years later boys were still doing it, and over the border in Sussex a clergyman was giving them money. Giles Moore, the rector of Horsted Keynes, wrote in his account book that he'd given sixpence to the howling boys on the day after Christmas in 1670. Howling was the Sussex name for wassailing. The boys in his village used to stand in a ring round each apple tree and rap it with their sticks, while [[horn|one of them blew a cow's horn]] and the rest called out:"
     },
     {
      "t": "verse",
@@ -115,7 +116,7 @@
    "id": "devon",
    "wide": 1,
    "s": {
-    "walk": 1.2,
+    "walk": 1.04,
     "eyes": 0.6,
     "near": 1
    },
@@ -126,7 +127,7 @@
    "b": [
     {
      "t": "p",
-     "x": "In Devon the farmer led his men out with a milk pail full of hot cider, and roasted apples hissing in it. They stood round one of the finest trees and sang to it three times, and drank to the next crop, and threw some of the cider over the branches for luck. Some of them took guns, loaded with powder and no shot, and fired them up into the tree."
+     "x": "Farmers in Devon went out with guns on the eve of Twelfth Night. They took their men with them, and a milk pail full of hot cider with roasted apples hissing in it, and they all stood round one of the best trees in the orchard. They sang to it, drank to the next crop and threw some of the cider over the branches for luck, and then they loaded the guns with powder and no shot and fired them up into the tree."
     },
     {
      "t": "img",
@@ -141,40 +142,60 @@
   {
    "id": "who",
    "s": {
-    "walk": 1.35,
+    "walk": 1.12,
     "eyes": 1,
     "near": 1
    },
    "m": {
-    "moan": 0.34
+    "moan": 0.3
    },
    "bed": 1.1,
    "b": [
     {
      "t": "p",
-     "x": "What they were firing at depends on who you ask. There were bad spirits in the tree, but there were good ones up there too, and people left them toast soaked in cider. Some said that the toast was for the robins, and some said that the robins were the good spirits. In Devon a small boy was lifted into the branches to call out “Tit, tit, more to eat”, and nobody wrote down whether he was meant to be a bird or the spirit of the tree."
-    },
+     "x": "The guns were for the bad spirits. There were good ones up there as well, and people left toast in the branches for them, soaked in cider. Some said that the toast was for the robins, and that the robins were the good spirits. In Devon a small boy used to be lifted up into the tree to call out “Tit, tit, more to eat”, and nobody wrote down whether he was supposed to be a bird or the spirit of the tree."
+    }
+   ]
+  },
+  {
+   "id": "somerset",
+   "wide": 1,
+   "linger": 1,
+   "s": {
+    "walk": 1.6,
+    "eyes": 1,
+    "tam": 1,
+    "near": 0.15
+   },
+   "m": {
+    "moan": 0.42
+   },
+   "bed": 1.15,
+   "b": [
     {
      "t": "p",
-     "x": "In Somerset they'd tell you that it's the Apple Tree Man. He lives in the oldest tree in the orchard, and whether there are any apples is up to him."
+     "x": "In Somerset they say that the Apple Tree Man lives in the oldest tree in an orchard, and that whether there are any apples next year is up to him. There's a story about a farmer who went out on Christmas Eve and gave the last of his cider to the trees. [[tam|The Apple Tree Man spoke to him]], and told him where there was gold buried."
     }
    ]
   },
   {
    "id": "gibbet",
    "wide": 1,
+   "linger": 1,
    "s": {
-    "walk": 2.3,
-    "near": 1
+    "walk": 2.5,
+    "gib": 1,
+    "near": 0.4
    },
    "m": {
-    "moan": 0.36
+    "moan": 0.3,
+    "irons": 0.7
    },
    "bed": 1.2,
    "b": [
     {
      "t": "p",
-     "x": "Tenterden used to hang people up at Gallows Green, on the highest ground outside the town, and so many came to watch that in 1706 a bigger stand had to be built for them. Afterwards the bodies were put up on a tall oak near by, where everybody could see them. The oak was called Gibbet Oak, and the farm there took its name. In 1972 the tree was still standing in the grounds."
+     "x": "Outside Tenterden, in Kent, there are apple orchards at a place called Gibbet Oak. The town used to hang its criminals close by, at Gallows Green, and so many people came to watch that in 1706 a bigger stand had to be built for them. When it was over, [[gib|the bodies were hung up in an oak tree]], where everybody could see them. The oak was still standing in 1972."
     }
    ]
   },
@@ -182,9 +203,9 @@
    "id": "torches",
    "wide": 1,
    "s": {
-    "walk": 3.25,
+    "walk": 3.4,
     "torch": 1,
-    "near": 1
+    "near": 0.5
    },
    "m": {
     "hearth": 0.3
@@ -193,7 +214,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The Nightingale family have orchards at Gibbet Oak Farm and make their cider there, and since 2018 they've held a wassail there in January. The torches are lit at a quarter to six. Everybody follows the musicians away from the farm, for a quarter of an hour in the dark, until there are apple trees on every side and a ring of bonfires that nobody has lit. The Wassail Master calls for the songs and the toasts, and the orchard is given a drink of cider."
+     "x": "The orchards belong to a farm where the Nightingale family make cider, and since 2018 they've held a wassail there in January. Everybody follows the musicians out into the orchard by torchlight, to where a ring of bonfires is waiting to be lit. The Wassail Master leads the songs and the toasts, and the trees are given a drink of cider."
     }
    ]
   },
@@ -201,7 +222,7 @@
    "id": "noise",
    "wide": 1,
    "s": {
-    "walk": 4,
+    "walk": 4.2,
     "torch": 1,
     "ring": 1,
     "pyres": 1,
@@ -209,14 +230,14 @@
     "near": 0
    },
    "m": {
-    "pans": 0.34,
+    "pans": 0.4,
     "hearth": 0.2
    },
    "bed": 0.6,
    "b": [
     {
      "t": "p",
-     "x": "Then everybody beats whatever they've brought with them from the kitchen, pots and pans and lids, all at once and as hard as they can."
+     "x": "After that [[pans|everybody beats the pots and pans]] that they've brought from home, all at once and as hard as they can, to drive the spirits out of the branches."
     },
     {
      "t": "beat",
@@ -227,8 +248,9 @@
   {
    "id": "fires",
    "wide": 1,
+   "linger": 1,
    "s": {
-    "walk": 4,
+    "walk": 4.2,
     "torch": 1,
     "ring": 1,
     "pyres": 1,
@@ -237,14 +259,14 @@
     "near": 0
    },
    "m": {
-    "hearth": 0.75,
+    "hearth": 0.7,
     "moan": 0.12
    },
    "bed": 0.8,
    "b": [
     {
      "t": "p",
-     "x": "When the noise stops they put their torches to the bonfires, and for the first time that night you can see right up into the trees."
+     "x": "When it goes quiet [[fire|they put the torches to the bonfires]], and for the first time that night you can see right up into the trees."
     }
    ]
   }
@@ -261,7 +283,7 @@
   "postcode": "TN30 7DH",
   "url": "https://www.nightingalecider.com/pages/wassail",
   "price": "20.50",
-  "say": "It's the ninth wassail that Nightingale Cider have held at the farm. After the orchard there's a fire, with music from Ashford Folk, Morris dancing by the Jolly Boys, hot food and a bar.",
+  "say": "This is the ninth wassail that Nightingale Cider have held. Once everybody's back from the orchard there's a fire at the farm, with music from Ashford Folk, Morris dancing by the Jolly Boys, hot food and a bar.",
   "facts": [
    [
     "Tickets",
@@ -326,6 +348,11 @@
    "what": "The Apple Tree Man",
    "who": "Icy Sedgwick, from Katharine Briggs",
    "url": "https://www.icysedgwick.com/cider-folklore/"
+  },
+  {
+   "what": "The man who gave away his cider, and the gold",
+   "who": "Collected by Ruth Tongue in Somerset, in Folktales of England, 1965",
+   "url": "https://en.wikipedia.org/wiki/Apple_Tree_Man"
   },
   {
    "what": "Gallows Green and Gibbet Oak",

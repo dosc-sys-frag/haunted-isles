@@ -193,3 +193,5 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .after .ev-small{margin:10px 0 0;color:var(--ash);font-size:.92rem;text-align:center}.ev .ev-on~h2{margin-top:52px}#night{scroll-margin-top:80px}@media(min-width:900px){#night{scroll-margin-top:130px}}
 .ev-pl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ev-pl a{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;color:var(--wisp);text-decoration:none}.ev-pl img{width:76px;height:76px;object-fit:cover;border-radius:10px}.ev-pl b{display:block;font:400 1.22rem/1.2 var(--display)}.ev-pl small{color:var(--ash)}
 @media(min-width:900px){.ev-first{align-self:flex-start}.ev-im{aspect-ratio:4/3;object-position:50% 16%}.beatit{margin-left:0}.after .ev-small{text-align:left}}
+/* room after the words to look at what they were about */
+.beat.linger{padding-bottom:82vh;padding-bottom:82svh}

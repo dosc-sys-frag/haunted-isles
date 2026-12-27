@@ -466,7 +466,9 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 - **It belongs to the Calendar** and isn't in the menu. The ways in are a card at the top of its month on the Calendar, a card on each place in `places`, and a card on the county page of `event.place`.
 - **The address has no year in it.** The date, times, price and ticket link are all in `event`. The day after `event.day` the page says by itself that it has been, and the ticket line on the first screen goes. Put the new date in when it's announced, and change the place's own words, its visiting note and `content/calendar.json` as well.
 - **Anybody who holds the event is named and linked, and the story is ours.** If a page is ever paid for, it says so.
-- Its scene is `orchard` in `js/scenes.js`. `{"t": "beat"}` is a button that makes a noise and sends off whatever is in the tree.
+- **It has to be light enough for a phone.** The first version crashed James's. Its scene has a file of its own (`js/orchard.js`): what keeps still is drawn once and laid down whole, glows and fire are pictures made once, and no more than twelve pan sounds play together. Measure a change with the processor slowed four times.
+- **A sound or a sight waits for its words.** `[[horn|one of them blew a cow's horn]]` brings `horn` in when those words reach the middle of the screen. The name is one of the beat's own, in `s` or `m`.
+- `{"t": "beat"}` is a button that makes a noise and sends off whatever is in the tree.
 
 ## The page at a wrong address
 

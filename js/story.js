@@ -22,15 +22,19 @@
     };
     /* the noises of a house at night, made here: bare feet, knuckles on a board, somebody walking overhead, boxes going down the stairs. Nothing keeps time and nothing repeats. */
     /* the sounds of the bus: the conductor's bell, the engine pulling and easing, and at the end a car telling its driver something. The two bells are made the same way. */
-    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1, pans: 1, horn: 1 };
-    /* one blow on a pan: a knock, and a few notes that don't belong together dying away at different speeds. to: where it goes. z: how small the pan is. top: how much of the edge is left on it */
-    function clang(to, v, z, top) {
-      const t = ac.currentTime + 0.02, f = 330 * z, lp = ac.createBiquadFilter(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); lp.type = "lowpass"; lp.frequency.value = top; if (p.pan) p.pan.value = rand() * 1.5 - 0.75; lp.connect(p); p.connect(to);
-      [[1, 1, 0.34], [1.83, 0.7, 0.26], [2.71, 0.5, 0.2], [3.64, 0.34, 0.13], [5.2, 0.2, 0.08]].forEach(([m, a, d]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * m * (0.985 + rand() * 0.03); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(v * a, t + 0.003); e.gain.exponentialRampToValueAtTime(0.0002, t + d * (0.8 + rand() * 0.6)); o.connect(e); e.connect(lp); o.start(t); o.stop(t + 0.6); });
-      const s = ac.createBufferSource(), e = ac.createGain(); s.buffer = clang.b || (clang.b = SACore.noise(ac, "white", 1)); e.gain.setValueAtTime(v * 1.1, t); e.gain.exponentialRampToValueAtTime(0.0003, t + 0.035); s.connect(e); e.connect(lp); s.start(t, rand() * 0.8, 0.05);
+    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1, pans: 1, horn: 1, irons: 1 };
+    /* blows on pots and pans. Each is worked out once and kept, and only so many are let sound together: the first version made every one from scratch, and a few quick taps had four hundred going at once, which broke up the sound on a phone. to: where it goes. v: how loud. kind: "near" for the reader's own pan */
+    const PAN = { made: null, up: [], MAX: 12 };
+    function pans() {
+      if (PAN.made) return PAN.made; const sr = 22050, one = (f, len, bright) => { const n = sr * len | 0, b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); let top = 0; for (const [m, a, l] of [[1, 1, 0.3], [1.83, 0.7, 0.24], [2.71, 0.5, 0.17], [3.64, 0.34 * bright, 0.11], [5.2, 0.24 * bright, 0.06]]) { const w = 2 * Math.PI * f * m * (0.985 + rand() * 0.03) / sr, p = rand() * 6, k = Math.exp(-1 / (sr * l * 0.42)); let e = a; for (let i = 0; i < n; i++) { d[i] += Math.sin(p + w * i) * e; e *= k; } } let e = 1.1 * bright; for (let i = 0; i < 700; i++) { d[i] += (rand() * 2 - 1) * e; e *= 0.993; } for (let i = 0; i < 40; i++) d[i] *= i / 40; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); for (let i = 0; i < n; i++) d[i] *= 0.9 / top * Math.min(1, (n - i) / 900); return b; };
+      return (PAN.made = { near: [312, 342, 371].map((f) => one(f, 0.62, 1)), far: [215, 262, 318, 384, 447].map((f) => one(f, 0.4, 0.35)) });
+    }
+    function clang(to, v, kind) {
+      const L = pans()[kind], now = ac.currentTime; PAN.up = PAN.up.filter((x) => x.end > now); if (PAN.up.length >= PAN.MAX) { if (kind !== "near") return; const x = PAN.up.shift(); try { x.g.gain.cancelScheduledValues(now); x.g.gain.setTargetAtTime(0, now, 0.012); x.s.stop(now + 0.06); } catch (e) {} }
+      const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = L[rand() * L.length | 0]; s.playbackRate.value = 0.94 + rand() * 0.12; g.gain.value = v; s.connect(g); g.connect(to); s.start(); PAN.up.push({ s, g, end: now + s.buffer.duration }); s.onended = () => { s.disconnect(); g.disconnect(); };
     }
     function roadNoise(n, g, send, set) {
-      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1, pans: 0.75, horn: 1.3 }[n];
+      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1, pans: 0.55, horn: 1.3, irons: 0.9 }[n];
       const ding = (t, f, a, d, parts) => parts.forEach(([r, v, k]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * r; e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a * v, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0002, t + d * k); o.connect(e); e.connect(g); o.start(t); o.stop(t + d * k + 0.05); });
       if (n === "engine") {
         /* an old diesel a little way off: it never holds one note, it pulls, eases and drops */
@@ -42,14 +46,19 @@
       }
       if (n === "pans") {
         /* people beating pots and pans, some way off across an orchard. Each has their own pan and their own pace, and they stop and start, so that it never settles into a beat */
-        const timers = [], one = (i) => { if (!alive) return; let wait = 0.16 + rand() * 0.55; if (lvl > 0.02) { clang(g, 0.05 + rand() * 0.05, 0.55 + rand() * 0.8, 1500 + rand() * 1900); if (rand() < 0.16) wait += 1.2 + rand() * 3.4; } else wait = 0.6; timers[i] = setTimeout(() => one(i), wait * 1000); };
-        for (let i = 0; i < 5; i++) timers[i] = setTimeout(() => one(i), 300 + rand() * 2200); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; timers.forEach(clearTimeout); } };
+        const timers = [], side = [-0.6, 0.55, -0.15].map((x) => { if (!ac.createStereoPanner) return g; const p = ac.createStereoPanner(); p.pan.value = x; p.connect(g); return p; }), one = (i) => { if (!alive) return; let wait = 0.24 + rand() * 0.75; if (lvl > 0.02) { clang(side[i], 0.14 + rand() * 0.14, "far"); if (rand() < 0.18) wait += 1.2 + rand() * 3.4; } else wait = 0.6; timers[i] = setTimeout(() => one(i), wait * 1000); };
+        for (let i = 0; i < 3; i++) timers[i] = setTimeout(() => one(i), 100 + rand() * 900); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; timers.forEach(clearTimeout); } };
       }
       if (n === "horn") {
         /* a cow's horn: one note, breathy, that climbs to its pitch and sags at the end. Long gaps */
-        const blow = () => { if (!alive) return; let d = 0; if (lvl > 0.02) { const t = ac.currentTime + 0.05, f = 176 + rand() * 26; d = 1.6 + rand() * 1.5; const e = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.7; lp.frequency.setValueAtTime(320, t); lp.frequency.linearRampToValueAtTime(900, t + 0.35); lp.frequency.linearRampToValueAtTime(420, t + d); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(0.16, t + 0.22); e.gain.linearRampToValueAtTime(0.11, t + d * 0.75); e.gain.linearRampToValueAtTime(0.0001, t + d); lp.connect(e); e.connect(g);
+        const blow = () => { if (!alive) return; if (lvl < 0.25) { timer = setTimeout(blow, 150); return; } let d = 0; { const t = ac.currentTime + 0.05, f = 176 + rand() * 26; d = 1.6 + rand() * 1.5; const e = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.7; lp.frequency.setValueAtTime(320, t); lp.frequency.linearRampToValueAtTime(900, t + 0.35); lp.frequency.linearRampToValueAtTime(420, t + d); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(0.16, t + 0.22); e.gain.linearRampToValueAtTime(0.11, t + d * 0.75); e.gain.linearRampToValueAtTime(0.0001, t + d); lp.connect(e); e.connect(g);
           for (const [m, a] of [[1, 0.6], [1.006, 0.4]]) { const o = ac.createOscillator(), k = ac.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * m * 0.86, t); o.frequency.linearRampToValueAtTime(f * m, t + 0.2); o.frequency.setValueAtTime(f * m, t + d * 0.8); o.frequency.linearRampToValueAtTime(f * m * 0.9, t + d); k.gain.value = a; o.connect(k); k.connect(lp); o.start(t); o.stop(t + d + 0.05); } } timer = setTimeout(blow, (d + 6 + rand() * 9) * 1000); };
-        timer = setTimeout(blow, 900); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
+        timer = setTimeout(blow, 150); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
+      }
+      if (n === "irons") {
+        /* rusty iron taking a weight as the wind turns it: a slow creak that catches and slips. Seldom, and never twice the same */
+        const creak = () => { if (!alive) return; if (lvl > 0.05) { let t = ac.currentTime + 0.05; const o = ac.createOscillator(), b = ac.createBiquadFilter(), e = ac.createGain(), f = 190 + rand() * 150, d = 0.7 + rand() * 0.9, k = 9 + (rand() * 7 | 0); o.type = "sawtooth"; b.type = "bandpass"; b.Q.value = 5; b.frequency.setValueAtTime(f * 3.1, t); b.frequency.linearRampToValueAtTime(f * (3.6 + rand()), t + d); e.gain.setValueAtTime(0.0001, t); for (let i = 0; i <= k; i++) { const q = i / k; o.frequency.linearRampToValueAtTime(f * (0.86 + 0.32 * Math.sin(q * 2.4) + (rand() - 0.5) * 0.07), t + d * q); e.gain.linearRampToValueAtTime(i === k ? 0.0001 : Math.sin(Math.PI * q) * (0.05 + rand() * 0.09), t + d * q); } o.connect(b); b.connect(e); e.connect(g); o.start(t); o.stop(t + d + 0.05); } timer = setTimeout(creak, lvl > 0.05 ? 2800 + rand() * 5200 : 300); };
+        timer = setTimeout(creak, 200); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
       }
       if (n === "moan") {
         /* somebody a long way off in the trees: one low breath, let out slowly, that rises a little and sinks. Some have a voice in them and some are only air. Long gaps, and never the same one twice */
@@ -171,7 +180,7 @@
     function makeBed() { const mm = SACore.decode(D.bed); bedRows = mm.rows; bedG = ac.createGain(); bedG.gain.value = 0; bedG.connect(out); bed = SACore.Bus(ac, bedG); bed.setVolume(mm.vol); bed.setEcho(mm.echo); bed.setPhone(false); if (mm.feel) bed.setFeel(mm.feel, mm.key | 0);; }
     /* the room the sound plays in is slow to build, so it is built while the title is up; then the sounds go in one at a time and never hold the screen up */
     let bedRows = null;
-    function prep() { if (bus) return; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); bus = SACore.Bus(ac, out); bus.setVolume(0.8); bus.setEcho(0.45); makeBed(); }
+    function prep() { if (bus) return; out = ac.createGain(); out.gain.value = 0; if (D.custom) { const lim = ac.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.18; out.connect(lim); lim.connect(ac.destination); } else out.connect(ac.destination); bus = SACore.Bus(ac, out); bus.setVolume(0.8); bus.setEcho(0.45); makeBed(); }
     function fill() { const q = bedRows; bedRows = null; if (!q) return; const one = () => { const r = q.shift(); if (!r) return; const L = bed.add(r.type, r.p); L.start(); if (r.type === "wolf") live.bedwolf = L; setTimeout(one, 60); }; one(); }
     function step() {
       if (!on) return;
@@ -187,6 +196,7 @@
     function warm() {
       const c = SACore.ctx(); if (!c) return; ac = c; const wait = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 30);
       if (D.layers.whale) whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
+      if (D.layers.pans) wait(pans);
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
       SACore.decode(D.bed).rows.forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
       Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n] && !ROAD[n] && !BATTLE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
@@ -196,7 +206,7 @@
       warm, get on() { return on; },
       start() { ac = SACore.ctx(); if (!ac) return false; prep(); tapePrime(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
       /* the reader's own pan, near to, and then everybody else's */
-      strike() { if (!on || !bus) return; const g = ac.createGain(); g.gain.value = 0.9; g.connect(bus.input); const w = ac.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(bus.send); clang(g, 0.13, 0.9 + rand() * 0.25, 5200); for (let i = 0; i < 16; i++) setTimeout(() => { if (on) clang(g, 0.03 + rand() * 0.045, 0.55 + rand() * 0.8, 1700 + rand() * 1500); }, 140 + Math.pow(rand(), 0.8) * 2300); setTimeout(() => { g.disconnect(); w.disconnect(); }, 6000); },
+      strike() { if (!on || !bus) return; if (!PAN.g) { PAN.g = ac.createGain(); PAN.g.gain.value = 0.9; PAN.g.connect(bus.input); const w = ac.createGain(); w.gain.value = 0.3; PAN.g.connect(w); w.connect(bus.send); } clang(PAN.g, 0.27, "near"); const t = ac.currentTime; if (t < (PAN.next || 0)) return; PAN.next = t + 1.6; for (let i = 0; i < 9; i++) setTimeout(() => { if (on) clang(PAN.g, 0.09 + rand() * 0.12, "far"); }, 150 + Math.pow(rand(), 0.8) * 1900); },
       cut() { on = false; clearInterval(tick); if (tapeEl) tapeEl.pause(); if (ac) ac.suspend(); },
       stop() { on = false; clearInterval(tick); if (tapeEl) setTimeout(() => { if (!on) tapeEl.pause(); }, 700); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
       want(m, b) { want = m; bedWant = b == null ? 1 : b; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); bed.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
@@ -221,6 +231,8 @@
 
   /* ---------- the state of the scene ---------- */
   const KEYS = [...new Set(beats.flatMap((b) => Object.keys(b.s)))], st = {}; const val = (b, k) => (b && b.s[k]) || 0;
+  /* a few words that something waits for: <span data-cue="horn">. That sound, or that part of the scene, comes in as those words reach the middle of the screen, and not when the screen they're on does */
+  const cues = $$("[data-cue]").map((e) => ({ e, n: e.dataset.cue, b: els.indexOf(e.closest(".beat")) })), due = (i, n) => { const c = cues.find((c) => c.b === i && c.n === n); return c ? clamp((innerHeight * 0.68 - c.e.getBoundingClientRect().top) / (innerHeight * 0.16), 0, 1) : 1; };
   let aim = {}, pop = 0, held = 0, holding = false;
   function place() {
     if (tap) { const b = beats[Math.max(0, cur)]; KEYS.forEach((k) => (aim[k] = val(b, k))); Snd.want(begun ? b.m : {}, b.bed); return; }
@@ -228,14 +240,14 @@
     const mid = innerHeight * 0.55; let i = 0, k = 0; const c = els.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
     while (i < c.length - 1 && c[i + 1] < mid) i++;
     if (i < c.length - 1) k = clamp((mid - c[i]) / (c[i + 1] - c[i]), 0, 1); k = clamp((k - 0.2) / 0.6, 0, 1); k = k * k * (3 - 2 * k);
-    const a = beats[i], b = beats[i + 1] || a; KEYS.forEach((q) => (aim[q] = mix(val(a, q), val(b, q), k)));
-    const m = {}; new Set([...Object.keys(a.m), ...Object.keys(b.m)]).forEach((n) => (m[n] = mix(a.m[n] || 0, b.m[n] || 0, k))); Snd.want(begun ? m : {}, mix(a.bed, b.bed, k));
+    const a = beats[i], b = beats[i + 1] || a; const j = Math.min(i + 1, beats.length - 1), cued = cues.length > 0; KEYS.forEach((q) => (aim[q] = mix(val(a, q) * (cued ? due(i, q) : 1), val(b, q) * (cued ? due(j, q) : 1), k)));
+    const m = {}; new Set([...Object.keys(a.m), ...Object.keys(b.m)]).forEach((n) => (m[n] = mix((a.m[n] || 0) * (cued ? due(i, n) : 1), (b.m[n] || 0) * (cued ? due(j, n) : 1), k))); Snd.want(begun ? m : {}, mix(a.bed, b.bed, k));
     const n = k > 0.5 ? Math.min(i + 1, beats.length - 1) : i; if (n !== cur) { cur = n; Snd.room(beats[n].room); (beats[n].poke || []).forEach((x) => setTimeout(() => Snd.poke(x), 1200)); }
   }
 
   /* ---------- drawing: at most 30 frames a second, and not at all when nobody can see it ---------- */
   let raf = 0, last = 0, t0 = performance.now(), dirty = true;
-  function size() { dpr = Math.min(1.5, devicePixelRatio || 1); const w = innerWidth, h = Math.max(innerHeight, cv.clientHeight || 0); if (w === W && Math.abs(h - H) < 120) return; W = w; H = h; cv.width = W * dpr; cv.height = H * dpr; scene.size(cv.width, cv.height); dirty = true; }
+  function size() { dpr = Math.min(D.custom ? 1.25 : 1.5, devicePixelRatio || 1); const w = innerWidth, h = Math.max(innerHeight, cv.clientHeight || 0); if (w === W && Math.abs(h - H) < 120) return; W = w; H = h; cv.width = W * dpr; cv.height = H * dpr; scene.size(cv.width, cv.height); dirty = true; }
   KEYS.forEach((k) => (st[k] = val(beats[0], k)));
   function frame(n) {
     raf = 0; if (document.hidden) return; if (!calm) raf = requestAnimationFrame(frame); if (n - last < 31 && !dirty) return; const dt = Math.min(0.1, (n - last) / 1000); last = n; dirty = false;
