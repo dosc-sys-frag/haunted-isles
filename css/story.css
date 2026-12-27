@@ -195,5 +195,5 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 @media(min-width:900px){.ev-first{align-self:flex-start}.ev-im{aspect-ratio:4/3;object-position:50% 16%}.beatit{margin-left:0}.after .ev-small{text-align:left}}
 /* room after the words to look at what they were about */
 .beat.linger{padding-bottom:82vh;padding-bottom:82svh}
-/* the picture stays for most of another screen before it moves on. js/story.js holds it there for the same length */
-.beat.linger.long{padding-bottom:157vh;padding-bottom:157svh}
+/* the picture stays for about a third of another screen before it moves on. js/story.js holds it there for the same length */
+.beat.linger.long{padding-bottom:112vh;padding-bottom:112svh}
