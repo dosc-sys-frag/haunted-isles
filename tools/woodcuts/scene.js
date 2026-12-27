@@ -275,6 +275,75 @@ vec2 mapO(vec3 p){vec2 d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)))*.8,1.);
   for(int i=0;i<3;i++){float k=float(i);d=U(d,vec2((cap(p,vec3(-1.25+.12*k,.16+.10*k,1.30),vec3(-.25-.1*k,.14+.12*k,1.42),.085)-.04*(fb(p*4.)-.5))*.7,7.));}
   for(int i=0;i<7;i++){float k=float(i)-3.;float fh=.62-.055*k*k+.12*sin(k*4.);d=U(d,vec2(cone(p-vec3(-.75+.125*k,.30,1.38),fh,.10,.005)*.7,5.));}
  }
+ if(S==27){ /* the road to Navan: the young farmer riding for home, and the woman with the white teeth up behind him */
+  d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)+.45*smoothstep(1.7,3.2,p.z)+.5*smoothstep(8.,30.,p.z)))*.7,1.);
+  float he=max(abs(p.z-4.6)-.7,p.y-1.05-.25*sin(p.x*1.1)-.12*sin(p.x*2.9))+.6*(fb(p*1.9)-.5);d=U(d,vec2(he*.45,4.));
+  vec3 h=p-vec3(-.15,.16,0);float g=cap(h,vec3(-.62,1.26,0),vec3(.62,1.30,0),.33);g=smn(g,ell(h-vec3(.72,1.34,0),vec3(.40,.40,.32)),.12);g=smn(g,ell(h-vec3(-.70,1.28,0),vec3(.34,.38,.30)),.12);
+  g=smn(g,cap(h,vec3(-.80,1.45,0),vec3(-1.45,2.02,0),.17),.14);g=smn(g,cap(h,vec3(-1.45,2.05,0),vec3(-1.95,1.80,0),.115),.07);g=smn(g,cap(h,vec3(-1.40,2.12,.06),vec3(-1.36,2.34,.06),.04),.03);
+  g=smn(g,cap(h,vec3(-.78,1.05,-.12),vec3(-1.38,.92,-.12),.10),.07);g=smn(g,cap(h,vec3(-1.38,.92,-.12),vec3(-1.62,.52,-.12),.062),.03);
+  g=smn(g,cap(h,vec3(-.72,1.05,.14),vec3(-1.15,.62,.14),.10),.07);g=smn(g,cap(h,vec3(-1.15,.62,.14),vec3(-.98,.22,.14),.06),.03);
+  g=smn(g,cap(h,vec3(.86,1.12,-.13),vec3(1.05,.66,-.13),.13),.07);g=smn(g,cap(h,vec3(1.05,.66,-.13),vec3(1.62,.42,-.13),.065),.03);
+  g=smn(g,cap(h,vec3(.80,1.12,.14),vec3(.70,.62,.14),.13),.07);g=smn(g,cap(h,vec3(.70,.62,.14),vec3(1.10,.12,.14),.06),.03);
+  g=smn(g,cap(h,vec3(1.08,1.50,0),vec3(1.70,1.62,0),.09),.08);g=smn(g,cap(h,vec3(1.70,1.62,0),vec3(2.10,1.36,0),.06),.06);
+  float w=cap(h,vec3(-.02,1.62,0),vec3(-.14,2.18,0),.22);w=smn(w,ell(h-vec3(-.17,2.24,0),vec3(.24,.17,.27)),.08);w=smn(w,cap(h,vec3(.02,1.55,-.28),vec3(-.36,1.16,-.36),.12),.07);w=smn(w,cap(h,vec3(-.36,1.16,-.36),vec3(-.22,.68,-.36),.085),.04);w=smn(w,cap(h,vec3(-.22,.68,-.36),vec3(-.40,.64,-.38),.065),.03);
+  w=smn(w,cap(h,vec3(-.22,2.20,-.18),vec3(-.62,1.98,-.16),.075),.05);w=smn(w,cap(h,vec3(-.62,1.98,-.16),vec3(-.96,2.02,-.08),.06),.03);
+  vec3 hd=h-vec3(-.28,2.58,0);w=smn(w,ell(hd,vec3(.155,.20,.155)),.05);w=min(w,min(ell(hd-vec3(0,.13,0),vec3(.31,.04,.30)),ell(hd-vec3(.02,.22,0),vec3(.17,.14,.17))));
+  d=U(d,vec2(min(g,w)*.65,7.));
+  vec3 s=h-vec3(.42,1.50,-.02);float sa=atan(s.x,s.z);float sh=cap(s,vec3(.10,.0,0),vec3(-.02,.62,0),.25);sh=smn(sh,ell(s-vec3(-.02,.70,-.02),vec3(.25,.18,.27)),.08);
+  sh=smn(sh,cap(s,vec3(.12,-.02,-.22),vec3(.50,-.62,-.34),.17-.03*sin(s.y*9.+s.x*5.)),.12);sh=smn(sh,cap(s,vec3(.50,-.62,-.34),vec3(.98,-.72,-.34),.075+.02*sin(s.x*17.)),.09);sh=smn(sh,cap(s,vec3(.2,.1,-.05),vec3(.92,-.10,-.10),.10+.02*sin(s.x*14.)),.12);
+  sh=smn(sh,ell(s-vec3(-.02,1.08,-.05),vec3(.235,.29,.24)),.05);
+  sh=smn(sh,cap(s,vec3(-.10,.62,-.24),vec3(-.34,.36,-.36),.07),.05);sh=smn(sh,cap(s,vec3(-.34,.36,-.36),vec3(-.74,.38,-.27),.055),.03);sh=min(sh,ell(s-vec3(-.79,.37,-.23),vec3(.09,.06,.08)));
+  d=U(d,vec2(sh*.62,8.));
+ }
+ if(S==28){ /* Westland House: the gates standing open behind the man who has just barred them */
+  float dr=smoothstep(1.35,1.75,abs(p.x-.15*p.z*smoothstep(0.,14.,p.z)));d=vec2((p.y-(.08*(fb(vec3(p.xz*.7,1.))-.5)+.14*dr+.6*smoothstep(9.,30.,p.z)))*.75,1.);
+  float w=.05*(fb(p*2.3)-.5);
+  for(int i=0;i<2;i++){float sd=float(i)*2.-1.;vec3 q=p-vec3(sd*1.95,0,0);float e=bx(q-vec3(0,1.35,0),vec3(.36,1.45,.36),.02);e=min(e,bx(q-vec3(0,.18,0),vec3(.45,.26,.45),.02));e=min(e,bx(q-vec3(0,2.86,0),vec3(.48,.09,.48),.02));e=min(e,bx(q-vec3(0,3.0,0),vec3(.30,.09,.30),.02));e=min(e,length(q-vec3(0,3.32,0))-.27);e+=.8*brk(vec2(q.x+q.z,q.y))*step(q.y,2.75)+w;d=U(d,vec2(e*.65,2.));
+   float wl=bx(q-vec3(sd*2.6,.85,.1),vec3(2.3,.95,.22),.03);wl=min(wl,bx(q-vec3(sd*2.6,1.86,.1),vec3(2.35,.08,.30),.03));wl+=brk(q.xy)+w;d=U(d,vec2(wl*.65,2.));
+   /* the gate itself, swung back into the drive */
+   vec3 g=p-vec3(sd*1.62,0,.12);g.x*=-sd;g.xz=rt(-.80)*g.xz;float b=max(abs(g.z)-.035,max(abs(g.x-.80)-.80,abs(g.y-1.25)-1.13));float top=1.95+.42*smoothstep(1.6,0.,g.x);
+   float c=9.;for(int k=0;k<8;k++){float x=.05+.215*float(k);c=min(c,max(length(vec2(g.x-x,g.z))-.026,abs(g.y-.5*(top+.22+.12))-.5*(top+.22-.12)));}
+   c=min(c,bx(g-vec3(.80,.28,0),vec3(.80,.045,.035),0.));c=min(c,bx(g-vec3(.80,1.05,0),vec3(.80,.045,.035),0.));c=min(c,max(max(abs(g.y-top)-.045,abs(g.z)-.035),abs(g.x-.8)-.8));d=U(d,vec2(c*.6,7.));}
+  /* the iron bar he'd put across, on the ground */
+  vec3 bar=p-vec3(.10,.12,-.75);bar.xz=rt(.10)*bar.xz;d=U(d,vec2(bx(bar,vec3(.95,.05,.05),.01),7.));
+  for(int i=0;i<2;i++){float sd=float(i)*2.-1.;vec3 t=p-vec3(sd*8.2+.6,3.0,8.);float e=ell(t,vec3(2.9,2.7,2.))+1.1*(fb(p*1.3)-.5)+.25*(n3(p*6.)-.5);d=U(d,vec2(e*.4,4.));}
+  /* the man, walking back to the car, very pleased with himself */
+  vec3 m=p-vec3(.02,.06,-2.0);float g=cap(m,vec3(-.12,.10,-.05),vec3(-.10,.80,0),.095);g=min(g,cap(m,vec3(.17,.10,.12),vec3(.10,.80,0),.095));g=smn(g,cap(m,vec3(0,.85,0),vec3(0,1.32,0),.20),.09);g=smn(g,ell(m-vec3(0,1.38,0),vec3(.29,.13,.17)),.07);g=smn(g,cap(m,vec3(-.27,1.36,0),vec3(-.42,1.05,-.02),.075),.05);g=smn(g,cap(m,vec3(-.42,1.05,-.02),vec3(-.24,.84,-.10),.065),.04);g=smn(g,cap(m,vec3(.27,1.36,0),vec3(.42,1.05,-.02),.075),.05);g=smn(g,cap(m,vec3(.42,1.05,-.02),vec3(.24,.84,-.10),.065),.04);
+  g=smn(g,ell(m-vec3(0,1.66,0),vec3(.108,.150,.125)),.04);g=min(g,ell(m-vec3(0,1.77,-.05),vec3(.15,.05,.18)));d=U(d,vec2(g*.7,8.));
+ }
+ if(S==29){ /* the organ at Navan: two sisters playing with their backs to us, and their brother coming down the stairs behind */
+  d=vec2(p.y,1.);float wl=2.6-p.z;wl+=.04*smoothstep(.93,1.,abs(fract(p.x*.55+.3)-.5)*2.);if(p.y<1.05)wl-=.05;d=U(d,vec2(wl*.7,2.));
+  /* the stairs, up to the right */
+  for(int i=0;i<11;i++){float k=float(i),x=.02+.30*k,y=.24*(k+1.);d=U(d,vec2(bx(p-vec3(x+1.8,y*.5,1.75),vec3(1.8,y*.5,.75),.01),2.));d=U(d,vec2(cap(p,vec3(x+.10,y,.98),vec3(x+.10,y+.78,.98),.026),7.));}
+  d=U(d,vec2(cap(p,vec3(.10,1.06,.98),vec3(3.3,3.62,.98),.05),7.));vec3 nw=p-vec3(-.12,.62,.98);d=U(d,vec2(min(bx(nw,vec3(.085,.62,.085),.01),length(nw-vec3(0,.72,0))-.12),7.));
+  /* him, head first */
+  vec3 m=p-vec3(1.42,2.28,.62);m.xy=rt(.66)*m.xy;float g=cap(m,vec3(-.28,0,0),vec3(.32,0,0),.19);g=smn(g,ell(m-vec3(-.36,0,0),vec3(.17,.27,.2)),.07);g=smn(g,cap(m,vec3(-.38,.20,0),vec3(-.62,.46,-.08),.07),.05);g=smn(g,cap(m,vec3(-.62,.46,-.08),vec3(-.98,.48,-.10),.055),.03);g=smn(g,cap(m,vec3(-.38,-.20,-.05),vec3(-.72,-.36,-.10),.07),.05);g=smn(g,cap(m,vec3(-.72,-.36,-.10),vec3(-1.02,-.18,-.10),.055),.03);
+  g=smn(g,cap(m,vec3(.32,.08,0),vec3(.72,.36,0),.095),.06);g=smn(g,cap(m,vec3(.72,.36,0),vec3(1.10,.18,0),.075),.04);g=smn(g,cap(m,vec3(.32,-.08,0),vec3(.80,-.12,0),.095),.06);g=smn(g,cap(m,vec3(.80,-.12,0),vec3(1.12,-.38,0),.075),.04);g=smn(g,ell(m-vec3(-.70,.04,-.02),vec3(.18,.145,.15)),.04);d=U(d,vec2(g*.68,8.));
+  /* the organ */
+  vec3 q=p-vec3(-1.75,0,.55);float e=bx(q-vec3(0,.55,.0),vec3(1.05,.55,.42),.02);e=min(e,bx(q-vec3(0,1.02,-.42),vec3(1.02,.06,.26),.01));e=min(e,bx(q-vec3(0,1.32,.18),vec3(1.12,.26,.32),.02));for(int i=-1;i<2;i+=2)e=min(e,bx(q-vec3(1.12*float(i),1.7,.18),vec3(.09,1.45,.30),.02));e=min(e,bx(q-vec3(0,3.20,.18),vec3(1.28,.09,.38),.02));d=U(d,vec2(e*.8,2.));d=U(d,vec2(bx(q-vec3(0,2.35,.38),vec3(1.05,.85,.05),0.),3.));
+  for(int i=0;i<11;i++){float k=float(i)-5.,H=.62+.042*k*k*.7;vec3 pp=q-vec3(.19*k,1.58,.06);float t=max(length(pp.xz)-.064,abs(pp.y-H*.5-.10)-H*.5-.10);d=U(d,vec2(t*.8,5.));}
+  for(int i=-1;i<2;i+=2){vec3 c=q-vec3(.93*float(i),1.08,-.42);d=U(d,vec2(max(length(c.xz)-.035,abs(c.y-.17)-.15),5.));d=U(d,vec2(ell(c-vec3(0,.42,0),vec3(.035,.085,.035)),5.));}
+  /* the two of them on the bench */
+  d=U(d,vec2(bx(q-vec3(0,.46,-1.12),vec3(.98,.05,.20),.02),7.));
+  for(int i=0;i<2;i++){float f=float(i);vec3 v=q-vec3(-.46+.92*f,0,-1.10);float c=cone(v,.62,.42,.30)-.02*sin(atan(v.x,v.z)*9.);c=smn(c,cap(v,vec3(0,.62,0),vec3(0,1.12,.02),.19),.10);c=smn(c,ell(v-vec3(0,1.20,.02),vec3(.27,.14,.17)),.07);for(int j=-1;j<2;j+=2){float s=float(j);c=smn(c,cap(v,vec3(.25*s,1.18,.03),vec3(.33*s,.96,.22),.07),.05);c=smn(c,cap(v,vec3(.33*s,.96,.22),vec3(.20*s,1.10,.55),.055),.03);}c=smn(c,ell(v-vec3(0,1.49,.03),vec3(.135,.165,.145)),.05);c=min(c,ell(v-vec3(0,1.55+.10*f,-.10),vec3(.10,.09,.10)));d=U(d,vec2(c*.7,7.));}
+ }
+ if(S==30){ /* Tlachtga: the druids' fire on the hill, and no other light in Ireland */
+  float r=length(p.xz-vec2(0,4.)),H=2.35/(1.+pow(r/4.6,3.));H+=.26*exp(-pow((r-3.0)/.22,2.))-.20*exp(-pow((r-3.55)/.25,2.))+.26*exp(-pow((r-4.15)/.24,2.))-.18*exp(-pow((r-4.75)/.28,2.))+.22*exp(-pow((r-5.4)/.28,2.));
+  d=vec2((p.y-(H+.10*(fb(vec3(p.xz*.7,1.))-.5)))*.5,1.);vec3 o=p-vec3(0,2.30,4.);
+  for(int i=0;i<7;i++){float a=float(i)*.898+.3;d=U(d,vec2(cap(o,vec3(.62*cos(a),0,.62*sin(a)),vec3(.05*cos(a),.95,.05*sin(a)),.065),7.));}
+  for(int i=0;i<13;i++){float k=float(i)-6.,h=1.95-.055*k*k+.42*sin(k*2.3+1.);vec3 q=o-vec3(.115*k,.18,.10*sin(k*3.));q.x+=.10*sin(q.y*3.2+k*1.7)*smoothstep(.2,1.4,q.y);d=U(d,vec2(cone(q,h,.17,.006)*.55,5.));}
+  for(int i=0;i<13;i++){float f=float(i),a=f*.4833+.12,k=fract(sin(f*7.7)*43.);float R=1.95+.35*k;vec2 c=vec2(R*cos(a),R*sin(a));if(abs(c.x)<.75&&c.y<0.)continue;vec3 v=o-vec3(c.x,-.08-.06*R,c.y);float g=cone(v,.80+.12*k,.24,.12);g=smn(g,ell(v-vec3(0,.78+.12*k,0),vec3(.17,.10,.14)),.05);g=smn(g,ell(v-vec3(0,1.0+.12*k,0),vec3(.095,.125,.10)),.04);float s=c.x>0.?-1.:1.;if(k>.45)g=smn(g,cap(v,vec3(.10*s,.82+.1*k,-.02),vec3(.42*s,1.08+.1*k,-.02),.045),.04);d=U(d,vec2(g*.7,7.));}
+ }
+ if(S==31){ /* Ross Castle: somebody asleep in the tower room, and the small fingers on their eyes */
+  float n=.10*(fb(p*2.2)-.5);float wl=2.2-p.z;vec3 q=p-vec3(1.35,2.25,2.2);float sp=max(abs(q.x)-.16-.42*clamp(-q.z/.9+1.,0.,1.),abs(q.y)-.72-.22*clamp(-q.z/.9+1.,0.,1.));
+  wl=max(wl,-max(abs(q.x)-.13-.50*clamp(1.-(q.z)/.9,0.,1.),max(abs(q.y)-.70-.20*clamp(1.-q.z/.9,0.,1.),abs(q.z-.4)-.55)));wl+=(brk(p.xy*vec2(.62,.52))*1.2-n)*smoothstep(.62,.74,max(abs(q.x)*1.05,abs(q.y)*.72));d=vec2(p.y,2.);d=U(d,vec2(wl*.55,2.));d=U(d,vec2(bx(q-vec3(0,0,.98),vec3(.13,.72,.05),0.),5.));
+  /* the bed, and whoever it is, lying on their back */
+  vec3 b=p-vec3(.25,0,.55);float e=bx(b-vec3(0,.42,0),vec3(2.35,.16,.80),.03);for(int i=-1;i<2;i+=2)e=min(e,min(bx(b-vec3(2.35*float(i),.75,-.74),vec3(.08,.80,.08),.02),bx(b-vec3(2.35*float(i),.75,.74),vec3(.08,.80,.08),.02)));e=min(e,bx(b-vec3(-2.36,1.05,0),vec3(.05,.42,.74),.02));d=U(d,vec2(e*.8,7.));
+  float sh=bx(b-vec3(.1,.66,0),vec3(2.15,.13,.78),.08);sh=smn(sh,cap(b,vec3(-.85,.86,0),vec3(1.55,.80,0),.26+.02*sin(b.x*11.+b.z*4.)),.16);sh=smn(sh,ell(b-vec3(1.72,.98,0),vec3(.16,.26,.24)),.12);sh+=.02*sin(b.x*7.+b.y*6.+2.*sin(b.z*5.))*smoothstep(.55,.8,b.y);sh=smn(sh,ell(b-vec3(-1.68,.92,0),vec3(.52,.20,.52)),.05);d=U(d,vec2(sh*.62,8.));
+  vec3 h=b-vec3(-1.60,1.22,-.10);h.xy=rt(.10)*h.xy;float f=ell(h,vec3(.33,.245,.24));f=smn(f,ell(h-vec3(.16,.02,0),vec3(.20,.20,.18)),.06);f=smn(f,cap(h,vec3(.06,.20,0),vec3(.13,.31,0),.045),.05);f=smn(f,ell(h-vec3(.215,.215,0),vec3(.05,.035,.07)),.03);f=smn(f,ell(h-vec3(.30,.13,0),vec3(.055,.05,.07)),.04);f=smn(f,cap(h,vec3(.20,-.10,0),vec3(.62,-.25,0),.11),.06);d=U(d,vec2(f*.65,8.));
+  /* the hand: small, out of the dark, with nobody behind it */
+  vec3 a=p-vec3(-1.375,1.535,.38);float k=cap(a,vec3(-.62,.98,.0),vec3(-.24,.42,0),.075);k=smn(k,ell(a-vec3(-.17,.31,0),vec3(.115,.14,.07)),.05);for(int i=0;i<4;i++){float j=float(i);vec3 r=vec3(-.21+.055*j,.24+.018*j,-.02),t=vec3(-.14+.085*j,.10+.012*j*j,-.03),u=vec3(-.115+.095*j,.0+.012*j*j,-.03);k=smn(k,cap(a,r,t,.026),.012);k=smn(k,cap(a,t,u,.022),.01);}k=smn(k,cap(a,vec3(-.27,.30,-.02),vec3(-.30,.13,-.04),.026),.02);d=U(d,vec2(k*.7,8.));
+ }
  return d;}
 vec2 map(vec3 p){if(S>9)return mapO(p);return V==0?map0(p):mapV(p);}
 vec3 nor(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*map(p+k.xyy*e).x+k.yyx*map(p+k.yyx*e).x+k.yxy*map(p+k.yxy*e).x+k.xxx*map(p+k.xxx*e).x);}
@@ -292,10 +361,10 @@ void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro,ta;float f=1.35;
  if(S==7){ro=V==1?vec3(1.,1.4,-11.6):V==2?vec3(-.6,1.4,-9.2):vec3(.6,1.5,-10.);ta=V==1?vec3(.5,3.1,0):V==2?vec3(.7,2.,0):vec3(.2,2.2,0);f=1.35;}
  if(S==8){ro=vec3(V==1?.5:V==2?0.:.4,V==2?1.6:1.25,-6.);ta=vec3(V==1?-.1:V==2?0.:.4,V==2?1.5:1.7,4.);}
  if(S==9){ro=V==1?vec3(1.6,1.1,-8.6):V==2?vec3(-2.6,1.5,-7.):vec3(1.,.7,-8.2);ta=V==1?vec3(0,.7,1.):V==2?vec3(-.1,.3,1.):vec3(0,1.1,1.);}}
- if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==18){ro=vec3(-.55,1.25,-6.6);ta=vec3(.42,2.25,1.);f=1.30;}if(S==19){ro=vec3(-.35,1.55,-7.2);ta=vec3(-.05,1.45,1.);f=1.42;}if(S==20){ro=vec3(.05,1.45,-6.4);ta=vec3(-.02,1.32,0);f=1.55;}if(S==21){ro=vec3(.55,1.45,-7.);ta=vec3(.35,1.62,0);f=1.45;}if(S==22){ro=vec3(-.35,2.0,-6.6);ta=vec3(0,2.35,1.);f=1.45;}if(S==23){ro=vec3(.9,1.55,-8.4);ta=vec3(.05,2.1,1.);f=1.32;}if(S==26){ro=vec3(.35,1.35,-5.2);ta=vec3(.10,1.32,1.);f=1.42;}if(S==24){ro=vec3(.9,.95,-6.4);ta=vec3(.35,1.0,1.);f=1.30;}if(S==25){ro=vec3(-.1,1.5,-10.6);ta=vec3(-.1,2.15,0);f=1.36;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
+ if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==18){ro=vec3(-.55,1.25,-6.6);ta=vec3(.42,2.25,1.);f=1.30;}if(S==19){ro=vec3(-.35,1.55,-7.2);ta=vec3(-.05,1.45,1.);f=1.42;}if(S==20){ro=vec3(.05,1.45,-6.4);ta=vec3(-.02,1.32,0);f=1.55;}if(S==21){ro=vec3(.55,1.45,-7.);ta=vec3(.35,1.62,0);f=1.45;}if(S==22){ro=vec3(-.35,2.0,-6.6);ta=vec3(0,2.35,1.);f=1.45;}if(S==23){ro=vec3(.9,1.55,-8.4);ta=vec3(.05,2.1,1.);f=1.32;}if(S==26){ro=vec3(.35,1.35,-5.2);ta=vec3(.10,1.32,1.);f=1.42;}if(S==27){ro=vec3(-.5,1.25,-6.2);ta=vec3(-.05,1.78,0);f=1.50;}if(S==28){ro=vec3(.35,1.35,-7.4);ta=vec3(.05,1.95,0);f=1.42;}if(S==29){ro=vec3(-.05,1.75,-6.6);ta=vec3(-.05,1.72,1.);f=1.36;}if(S==30){ro=vec3(.2,1.6,-7.);ta=vec3(0,2.75,4.);f=1.55;}if(S==31){ro=vec3(.1,1.75,-5.);ta=vec3(-.05,1.55,1.);f=1.52;}if(S==24){ro=vec3(.9,.95,-6.4);ta=vec3(.35,1.0,1.);f=1.30;}if(S==25){ro=vec3(-.1,1.5,-10.6);ta=vec3(-.1,2.15,0);f=1.36;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
  vec3 w=normalize(ta-ro),x=normalize(cross(vec3(0,1,0),w)),y=cross(w,x),rd=normalize(u.x*x+u.y*y+f*w);
  float t=.1;vec2 h;bool hit=false;for(int i=0;i<420;i++){h=map(ro+rd*t);if(h.x<.0012*t){hit=true;break;}t+=h.x;if(t>70.)break;}
- vec3 L=normalize(S==12?vec3(-.62,.70,-1.05):vec3(-.72,.62,-.38));
+ vec3 L=normalize(S==28?vec3(-.22,.20,-1.):S==12?vec3(-.62,.70,-1.05):vec3(-.72,.62,-.38));
  if(!hit){o=PASS==0?vec4(1.,0.,1.,1.):vec4(.5,.5,.5,1.);return;}
  vec3 p=ro+rd*t,n=nor(p,h.y==1.?.03:.006),ns=nor(p,.07);
  if(PASS==2){vec2 c=(p.xz-vec2(0,9.))*FR;float A=(atan(c.x,-c.y)/6.2831853+.5)*255.;o=vec4(length(c)/16.,floor(A)/255.,fract(A),1.);return;}

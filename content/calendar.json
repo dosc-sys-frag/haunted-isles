@@ -1899,5 +1899,33 @@
   "where": "St Mac Dara's Island",
   "link": "macdara",
   "text": "Nobody fishes. The boats go out to the island for Mass and are blessed."
+ },
+ {
+  "plain": 1,
+  "month": 7,
+  "day": 31,
+  "label": "31 July 1917",
+  "kind": "was",
+  "where": "The old printworks, Navan",
+  "link": "ledwidge",
+  "text": "Matty McGoona heard Francis Ledwidge's motorbike and ran out to meet him. Ledwidge was killed in Belgium that day."
+ },
+ {
+  "month": 1,
+  "day": 0,
+  "label": "January 1831",
+  "kind": "was",
+  "where": "Oldcastle, County Meath",
+  "link": "deadhand",
+  "text": "Robbers came to Mrs Leonard's house with a candle in a dead man's hand."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "Samhain (Halloween), 31 October",
+  "kind": "sun",
+  "where": "The Hill of Ward, County Meath",
+  "link": "tlachtga",
+  "text": "The druids lit a fire here that every other fire in Ireland was lit from. People still walk with torches in Athboy."
  }
 ]

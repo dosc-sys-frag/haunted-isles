@@ -1,0 +1,67 @@
+{
+ "id": "ledwidge",
+ "n": "The old printworks",
+ "pl": "Market Square, Navan, County Meath",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "31 July 1917",
+ "tag": "The poet Francis Ledwidge was killed in Belgium in 1917, and that same day a friend saw him outside this building",
+ "text": [
+  "Matty McGoona knew the sound of that motorbike. He was at work in the printworks in Market Square, where he was a printer for the Meath Chronicle, when he heard it arriving outside, and he knew it was Frank Ledwidge. He dashed out to meet him.",
+  "They were very close friends. Ledwidge was a farm labourer's son from Slane who had worked on the roads, and he was also a poet. He was often at the McGoonas' old farmhouse at Donaghmore, about a mile outside Navan, and he had a special seat in the orchard there, where he liked to sit when the trees were in blossom. The two of them would read aloud to each other and talk until the night air drove them indoors.",
+  "But this was the 31st of July 1917, and Ledwidge was a soldier now, a lance-corporal in the Royal Inniskilling Fusiliers. Still, there he was outside the printworks with his motorbike, dressed in his motorcycle gear. McGoona went towards him, and as he got close Ledwidge disappeared, and the motorbike went with him.",
+  "McGoona couldn't make it out. He wondered if Frank had come home on leave, but nobody knew anything about it.",
+  "A few days later there was a telegram. Ledwidge had been killed in Belgium on the 31st of July, the first day of the third battle of Ypres. His battalion had been laying a road, and he was drinking tea in a mud hole with some of the others when a stray shell exploded beside them. It killed him and five more. People in Navan say it happened at the same time that McGoona heard the motorbike and ran out to meet his friend."
+ ],
+ "lat": 53.6531,
+ "lon": -6.6852,
+ "visit": "The old printworks is on Market Square, in the middle of Navan, and you can look at it from the street. The cottage where Ledwidge was born, just outside Slane, is a small museum about him. Look at its website before you travel.",
+ "grade": {
+  "last": "31 July 1917",
+  "by": "Matty McGoona, a printer, who had run out of the works to meet him",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Meath History Hub, on Francis Ledwidge",
+   "https://meathhistoryhub.ie/francis-ledwidge/"
+  ],
+  [
+   "The Meath Chronicle, on its old printing house",
+   "https://www.meathchronicle.ie/2022/03/28/a-printing-and-publishing-house-for-over-a-century/"
+  ],
+  [
+   "Navan and District Historical Society, on Francis Ledwidge",
+   "https://www.navanhistory.ie/francis-ledwidge-2/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "McGoona, the motorbike, the orchard at Donaghmore and how he disappeared",
+   "src": "https://meathhistoryhub.ie/francis-ledwidge/"
+  },
+  {
+   "says": "The printworks in Market Square, where McGoona worked",
+   "src": "https://www.meathchronicle.ie/2022/03/28/a-printing-and-publishing-house-for-over-a-century/"
+  },
+  {
+   "says": "Ledwidge's life, his regiment, and how he was killed on 31 July 1917",
+   "src": "https://www.navanhistory.ie/francis-ledwidge-2/"
+  }
+ ],
+ "im": {
+  "f": "francis-ledwidge-soldier-1918",
+  "w": 745,
+  "h": 1100,
+  "c": {
+   "a": "Photographer not named, in A. St John Adcock, For Remembrance, 1918",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/forremembranceso00adcouoft/page/n60"
+  },
+  "cap": "Francis Ledwidge in his army greatcoat. He was a lance-corporal in the Royal Inniskilling Fusiliers"
+ },
+ "looked": "The accounts are all later tellings, and they differ: in the Meath Chronicle's he was at the gate as McGoona locked up",
+ "ex": null
+}

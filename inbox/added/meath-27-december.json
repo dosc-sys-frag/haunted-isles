@@ -1,0 +1,410 @@
+[
+ {
+  "type": "place",
+  "id": "navanroad",
+  "n": "The woman with the white teeth",
+  "pl": "The road to Navan, County Meath",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "Told before 1890",
+  "tag": "A ghost on this road asked travellers to look at her teeth, and anybody who looked at her died",
+  "text": [
+   "The young farmer had been drinking with his friends at Navan fair, and he told them he was going home by the haunted road and no other. If he met the ghost, he said, he would fight it and tear it to pieces.",
+   "Few people dared to go that way at night. The ghost was sometimes a dog, and sometimes a great bundle of wool that rolled along the road by itself. But sometimes it was a woman in a shroud, with gleaming white teeth, and she would ask you to look at them. Anybody who did was found lying dead on the road in the morning.",
+   "He set off just as night was falling, and for a good way there was nothing there. Then a woman sprang across the road and jumped up on the horse behind him before he could stop her. She put both her arms round his waist and told him to look round at her beautiful white teeth, because there were no others like them in all the country round.",
+   "He wouldn't look, though she asked him again and again. In the end he said that he would take her home with him. She could show him her wonderful teeth there, he told her, by his own fire, and he'd treat her well and be the best of company.",
+   "Then he took off his broad leather belt, slung it round her and buckled her tight against his own back, so that she couldn't move. He rode for home as fast as the wind, and she didn't say another word the whole way.",
+   "His people were waiting outside the house to see if he would come back alive. When he rode up they all burst out laughing, because there was no woman on the horse. He had a great log of wood buckled to his back.",
+   "He unstrapped it and chopped it up into small pieces, and drops of blood fell from every one. Nobody could doubt then that it was the devil's work, and he threw the pieces outside. When he went to look for them in the morning they had all gone, and the ghost was never seen on the road to Navan again."
+  ],
+  "lat": 53.6712,
+  "lon": -6.7205,
+  "visit": "Nobody wrote down which of the roads into Navan it was, so the pin is a guess. They're all ordinary roads now, with traffic on them.",
+  "grade": {
+   "last": "Only in the story",
+   "by": "A young farmer, riding home from Navan fair with her sitting behind him",
+   "temper": 5,
+   "place": 1
+  },
+  "src": [
+   [
+    "Lady Wilde, Ancient Cures, Charms, and Usages of Ireland, 1890",
+    "https://archive.org/details/cu31924098811023"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "1890: the road, the dog, the wool, the teeth, the belt and the log that bled",
+    "src": "https://archive.org/details/cu31924098811023"
+   }
+  ],
+  "im": {
+   "f": "wood_navanroad",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The woman with the white teeth, up behind the young farmer on the road home from Navan"
+  },
+  "calendar": [],
+  "looked": "For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026"
+ },
+ {
+  "type": "place",
+  "id": "ledwidge",
+  "n": "The old printworks",
+  "pl": "Market Square, Navan, County Meath",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "31 July 1917",
+  "tag": "The poet Francis Ledwidge was killed in Belgium in 1917, and that same day a friend saw him outside this building",
+  "text": [
+   "Matty McGoona knew the sound of that motorbike. He was at work in the printworks in Market Square, where he was a printer for the Meath Chronicle, when he heard it arriving outside, and he knew it was Frank Ledwidge. He dashed out to meet him.",
+   "They were very close friends. Ledwidge was a farm labourer's son from Slane who had worked on the roads, and he was also a poet. He was often at the McGoonas' old farmhouse at Donaghmore, about a mile outside Navan, and he had a special seat in the orchard there, where he liked to sit when the trees were in blossom. The two of them would read aloud to each other and talk until the night air drove them indoors.",
+   "But this was the 31st of July 1917, and Ledwidge was a soldier now, a lance-corporal in the Royal Inniskilling Fusiliers. Still, there he was outside the printworks with his motorbike, dressed in his motorcycle gear. McGoona went towards him, and as he got close Ledwidge disappeared, and the motorbike went with him.",
+   "McGoona couldn't make it out. He wondered if Frank had come home on leave, but nobody knew anything about it.",
+   "A few days later there was a telegram. Ledwidge had been killed in Belgium on the 31st of July, the first day of the third battle of Ypres. His battalion had been laying a road, and he was drinking tea in a mud hole with some of the others when a stray shell exploded beside them. It killed him and five more. People in Navan say it happened at the same time that McGoona heard the motorbike and ran out to meet his friend."
+  ],
+  "lat": 53.6531,
+  "lon": -6.6852,
+  "visit": "The old printworks is on Market Square, in the middle of Navan, and you can look at it from the street. The cottage where Ledwidge was born, just outside Slane, is a small museum about him. Look at its website before you travel.",
+  "grade": {
+   "last": "31 July 1917",
+   "by": "Matty McGoona, a printer, who had run out of the works to meet him",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "Meath History Hub, on Francis Ledwidge",
+    "https://meathhistoryhub.ie/francis-ledwidge/"
+   ],
+   [
+    "The Meath Chronicle, on its old printing house",
+    "https://www.meathchronicle.ie/2022/03/28/a-printing-and-publishing-house-for-over-a-century/"
+   ],
+   [
+    "Navan and District Historical Society, on Francis Ledwidge",
+    "https://www.navanhistory.ie/francis-ledwidge-2/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "McGoona, the motorbike, the orchard at Donaghmore and how he disappeared",
+    "src": "https://meathhistoryhub.ie/francis-ledwidge/"
+   },
+   {
+    "says": "The printworks in Market Square, where McGoona worked",
+    "src": "https://www.meathchronicle.ie/2022/03/28/a-printing-and-publishing-house-for-over-a-century/"
+   },
+   {
+    "says": "Ledwidge's life, his regiment, and how he was killed on 31 July 1917",
+    "src": "https://www.navanhistory.ie/francis-ledwidge-2/"
+   }
+  ],
+  "im": {
+   "f": "francis-ledwidge-soldier-1918",
+   "w": 745,
+   "h": 1100,
+   "c": {
+    "a": "Photographer not named, in A. St John Adcock, For Remembrance, 1918",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/forremembranceso00adcouoft/page/n60"
+   },
+   "cap": "Francis Ledwidge in his army greatcoat. He was a lance-corporal in the Royal Inniskilling Fusiliers"
+  },
+  "calendar": [
+   {
+    "plain": 1,
+    "month": 7,
+    "day": 31,
+    "label": "31 July 1917",
+    "kind": "was",
+    "where": "The old printworks, Navan",
+    "link": "ledwidge",
+    "text": "Matty McGoona heard Francis Ledwidge's motorbike and ran out to meet him. Ledwidge was killed in Belgium that day."
+   }
+  ],
+  "looked": "The accounts are all later tellings, and they differ: in the Meath Chronicle's he was at the gate as McGoona locked up"
+ },
+ {
+  "type": "place",
+  "id": "westland",
+  "n": "The gates of Westland House",
+  "pl": "near Moynalty, County Meath",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "1900s",
+  "tag": "However firmly these gates were shut at night, they were open again by the morning",
+  "text": [
+   "The driver was taking a carload of lads home from the pub, some time after midnight, when one of his passengers told him to stop. They had just passed Westland House, the Big House on the road between Moynalty and Kells, and the gates were open.",
+   "Everybody knew about those gates. They were closed every evening and every morning they were found open again, and whatever opened them did it after midnight. But the passenger had been drinking Guinness and was feeling brave, and he'd decided that tonight they were going to stay shut. He told the driver to back up and shine the headlights on them.",
+   "So the driver reversed, and sat there with the lights on the gates while the other man got out and closed them. There was a heavy iron bar to fasten them with, and he put that across as well. Then he walked back to the car, very pleased with himself, and said that now he'd like to see anything open them.",
+   "He had his back to the gates when he said it. The driver was still facing them, and he had gone pale and his eyes were wide.",
+   "\"Well, then,\" he said, \"you'd better look now.\"",
+   "The man turned round, and the gates were standing wide open again. He couldn't get back into the car fast enough."
+  ],
+  "lat": 53.7755,
+  "lon": -6.8862,
+  "visit": "The house is private and empty, so look from the road. The gates are on the way from Moynalty to Kells, and the pin is only close to them.",
+  "grade": {
+   "last": "No single date",
+   "by": "A man coming home from the pub, who had just barred the gates himself",
+   "temper": 3,
+   "place": 0
+  },
+  "src": [
+   [
+    "Western People, on the gates that won't close, as told to Richard Marsh",
+    "https://www.westernpeople.ie/irish-folklore-in-meath-and-laois-gates-that-wont-close-and-the-house-of-death_arid-73917.html"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The gates, the lads in the car, the bar, the headlights and what they saw",
+    "src": "https://www.westernpeople.ie/irish-folklore-in-meath-and-laois-gates-that-wont-close-and-the-house-of-death_arid-73917.html"
+   }
+  ],
+  "im": {
+   "f": "wood_westland",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The gates of Westland House, standing open again behind the man who had just barred them"
+  },
+  "calendar": [],
+  "looked": "For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026"
+ },
+ {
+  "type": "place",
+  "id": "organ",
+  "n": "The organ at Navan",
+  "pl": "Navan, County Meath",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "1930s",
+  "tag": "Two sisters played the organ every midnight, so that they wouldn't hear their dead brother falling down the stairs",
+  "text": [
+   "In the 1930s two sisters were living in a big three-storey house on the edge of Navan, and every night at twenty to twelve they started playing the organ. They played it very loudly, and they kept it up until half past twelve.",
+   "The house had belonged to their brother, a man named Watson. One winter night he'd gone upstairs, and he was just about to come down again when he slipped and went headlong down the stairs. The fall killed him.",
+   "He's been heard falling down them every night since, always at twelve o'clock. His sisters stayed on in the house, and they couldn't stop it happening, but they could make sure that they didn't have to listen to it. So they began twenty minutes early, in plenty of time, and at midnight, when their brother came down the stairs, the organ was so loud that they couldn't hear him.",
+   "They gave it another half an hour after that, to be on the safe side. Then they stopped playing and got on with the housework."
+  ],
+  "lat": 53.6463,
+  "lon": -6.6985,
+  "visit": "Nobody wrote down which house it was, or what street it was in, so the pin is only on the edge of the town. If it's still standing, it's somebody's home.",
+  "grade": {
+   "last": "In the 1930s",
+   "by": "His two sisters, who played the organ every night so that they couldn't hear him",
+   "temper": 1,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Schools' Collection, National Folklore Collection, UCD: a story written down by a schoolgirl at Navan in the 1930s",
+    "https://www.duchas.ie/en/cbes/5008959/4970975/5108847"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The house, Mr Watson, the stairs and the organ",
+    "src": "https://www.duchas.ie/en/cbes/5008959/4970975/5108847"
+   }
+  ],
+  "im": {
+   "f": "wood_organ",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The two sisters at the organ in Navan at midnight, and their dead brother falling down the stairs behind them"
+  },
+  "calendar": [],
+  "looked": "One telling, and it's the only one that could be found. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026"
+ },
+ {
+  "type": "place",
+  "id": "ross",
+  "n": "The lower tower room",
+  "pl": "Ross Castle, Lough Sheelin, County Meath",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "Before 2013",
+  "tag": "Guests who sleep in this castle have had the same nightmare about a fire",
+  "text": [
+   "A couple who stayed the night at Ross Castle were given the lower room in the tower. The castle was built on the shore of Lough Sheelin in the 1500s, and the windows up there are only arrow slits.",
+   "One of them was just drifting off to sleep when fingers touched their closed eyelids, very lightly, like a small child's. It seemed as if somebody was standing right beside the bed. They sat up and put the light on, and there was nobody there.",
+   "Neither of them slept well after that. One kept dreaming about being trapped in a fire, and the other lay awake in a panic that the castle was going to burn down around them. It wasn't until the morning that they found out they'd both been frightened of the same thing.",
+   "Before they left they looked through the guest book. Other people had written about whispering in the night, and furniture moving, and loud bangs that nobody could explain. Then they came to a page that another couple had written, some time before them. Those two had both had a nightmare at the castle as well, and it was about being trapped in a fire.",
+   "It was only afterwards that they heard there really had been a fire at Ross Castle once."
+  ],
+  "lat": 53.79614,
+  "lon": -7.2926,
+  "visit": "Ross Castle is hired out whole, to one group at a time, so you'd have to bring friends. It's on the shore of Lough Sheelin near Mountnugent.",
+  "grade": {
+   "last": "Some time before 2013, when it was written about",
+   "by": "A couple who were given the lower room in the tower",
+   "temper": 2,
+   "place": 3
+  },
+  "src": [
+   [
+    "Old Moore's Almanac, on a night at Ross Castle",
+    "https://oldmooresalmanac.com/ross-castle-in-ireland-a-spooky-ghost-hunters-paradise/"
+   ],
+   [
+    "Ross Castle, where you can stay",
+    "https://ross-castle.com/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Written about in January 2013: the room, the fingers, the dreams, the guest book and the fire",
+    "src": "https://oldmooresalmanac.com/ross-castle-in-ireland-a-spooky-ghost-hunters-paradise/"
+   },
+   {
+    "says": "That it's hired whole",
+    "src": "https://ross-castle.com/"
+   }
+  ],
+  "im": {
+   "f": "wood_ross",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "Somebody asleep in the tower room at Ross Castle, and the small fingers that touched their eyes"
+  },
+  "calendar": [],
+  "looked": "The one account doesn't give a name. George Du Noyer drew the castle in 1864, for the Royal Society of Antiquaries of Ireland, and that would be the picture to have. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026"
+ },
+ {
+  "type": "place",
+  "id": "deadhand",
+  "n": "The Dead Hand at Oldcastle",
+  "pl": "Oldcastle, County Meath",
+  "nat": "Ireland",
+  "k": "folk",
+  "era": "January 1831",
+  "tag": "Robbers broke in here with a candle in a dead man's hand, to keep everybody in the house asleep",
+  "text": [
+   "One night in early January 1831, a gang of robbers came to Mrs Leonard's house in the town of Oldcastle, carrying a dead man's hand with a lighted candle in it.",
+   "They had good reasons for carrying it, or thought they had. A lot of people in Ireland believed in those days that if you put a lighted candle in a dead man's hand, nobody could see the light except the people using it. It was better still once you got it indoors, because anybody who was asleep in the house would stay asleep for as long as the hand was there. With one of those, a gang could go through a house by candlelight and never be seen or heard.",
+   "So they set about Mrs Leonard's house with the candle burning, and the people inside, who weren't supposed to be able to wake, woke up.",
+   "The robbers ran for it, and they left the hand behind. The story was in a London magazine before the month was out, but it doesn't say whose hand it had been, or what Mrs Leonard did with it."
+  ],
+  "lat": 53.7702,
+  "lon": -7.1614,
+  "visit": "Nobody wrote down which house in Oldcastle was Mrs Leonard's, so the pin is in the middle of the town.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Mirror of Literature, Amusement, and Instruction, 22 January 1831",
+    "https://www.gutenberg.org/ebooks/12618"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The robbery in January 1831, Mrs Leonard, the hand and what people believed about it",
+    "src": "https://www.gutenberg.org/ebooks/12618"
+   }
+  ],
+  "im": {
+   "f": "hand-of-glory-petit-albert-1765",
+   "w": 620,
+   "h": 1100,
+   "whole": 1,
+   "c": {
+    "a": "Woodcut in Secrets merveilleux de la magie naturelle et cabalistique du Petit Albert, Lyon, 1765, from the Wellcome Library",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/b33016306/page/n85"
+   },
+   "cap": "A dead man's hand holding a candle, in a French book of magic from 1765. It isn't the one from Oldcastle"
+  },
+  "calendar": [
+   {
+    "month": 1,
+    "day": 0,
+    "label": "January 1831",
+    "kind": "was",
+    "where": "Oldcastle, County Meath",
+    "link": "deadhand",
+    "text": "Robbers came to Mrs Leonard's house with a candle in a dead man's hand."
+   }
+  ],
+  "looked": "Later books say that it was on 3 January, and at Mr Naper's house at Loughcrew. This goes by the Mirror, which is the earliest"
+ },
+ {
+  "type": "place",
+  "id": "tlachtga",
+  "n": "Tlachtga, the Hill of Ward",
+  "pl": "Near Athboy, County Meath",
+  "nat": "Ireland",
+  "k": "folk",
+  "era": "Before 1100",
+  "tag": "An old poem says that Ireland is safe for as long as people honour the names of three brothers who were born on this hill",
+  "text": [
+   "Tlachtga was the daughter of a famous druid called Mug Roith, and she was on this hill when she gave birth to three sons, all born together. They were beautiful, the old poem says, and she died as they were born. A grave was made for her where she was, and the hill has had her name ever since, although it's also called the Hill of Ward now.",
+   "The druids of Ireland used to gather on her hill every year on the eve of Samhain, 31 October, the night that most people call Halloween now. Geoffrey Keating wrote about it in about 1634. Every fire in Ireland had to be put out that night, and then the druids lit a great one up here. Nobody was allowed to light their own again except from the fire on Tlachtga's hill, and anybody who did was fined.",
+   "There's a Samhain fire in Athboy again now, and people walk there with torches every Halloween. If you go, there's something in the old poem that you ought to know about. It says that no ruin will come to the men of Ireland for as long as people in Ireland still honour the names of Tlachtga's three sons.",
+   "So it's as well to know them. They were called Muach, Cumma and Doirb."
+  ],
+  "lat": 53.624,
+  "lon": -6.886,
+  "visit": "The banks on top of the hill are beside a working farm, and there's nowhere public to park. On 31 October the people with torches set out from the Fair Green in Athboy, and it's free.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Metrical Dindshenchas, the poem on Tlachtga (translated by Edward Gwynn)",
+    "https://celt.ucc.ie/published/T106500D.html"
+   ],
+   [
+    "Geoffrey Keating, The History of Ireland, written in about 1634",
+    "https://celt.ucc.ie/published/T100054.html"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Tlachtga, her father, her three sons, their names and what the poem says about them",
+    "src": "https://celt.ucc.ie/published/T106500D.html"
+   },
+   {
+    "says": "The druids' fire on the eve of Samhain, written about 1634",
+    "src": "https://celt.ucc.ie/published/T100054.html"
+   }
+  ],
+  "im": {
+   "f": "wood_tlachtga",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The druids' fire on the Hill of Ward at Samhain, when every other fire in Ireland had been put out"
+  },
+  "calendar": [
+   {
+    "month": 10,
+    "day": 31,
+    "label": "Samhain (Halloween), 31 October",
+    "kind": "sun",
+    "where": "The Hill of Ward, County Meath",
+    "link": "tlachtga",
+    "text": "The druids lit a fire here that every other fire in Ireland was lit from. People still walk with torches in Athboy."
+   }
+  ],
+  "looked": "For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026"
+ }
+]

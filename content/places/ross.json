@@ -1,0 +1,55 @@
+{
+ "id": "ross",
+ "n": "The lower tower room",
+ "pl": "Ross Castle, Lough Sheelin, County Meath",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "Before 2013",
+ "tag": "Guests who sleep in this castle have had the same nightmare about a fire",
+ "text": [
+  "A couple who stayed the night at Ross Castle were given the lower room in the tower. The castle was built on the shore of Lough Sheelin in the 1500s, and the windows in the tower are only arrow slits.",
+  "One of them was just drifting off to sleep when fingers touched their closed eyelids, very lightly, like a small child's. It seemed as if somebody was standing right beside the bed. They sat up and put the light on, and there was nobody there.",
+  "Neither of them slept well after that. One kept dreaming about being trapped in a fire, and the other lay awake in a panic that the castle was going to burn down around them. It wasn't until the morning that they found out they'd both been frightened of the same thing.",
+  "Before they left they looked through the guest book. Other people had written about whispering in the night, and furniture moving, and loud bangs that nobody could explain. Then they came to a page that another couple had written, some time before them. Those two had both had a nightmare at the castle as well, and it was about being trapped in a fire.",
+  "It was only afterwards that they heard there really had been a fire at Ross Castle once."
+ ],
+ "lat": 53.79614,
+ "lon": -7.2926,
+ "visit": "Ross Castle is hired out whole, to one group at a time, so you'd have to bring friends. It's on the shore of Lough Sheelin near Mountnugent.",
+ "grade": {
+  "last": "Some time before 2013, when it was written about",
+  "by": "A couple who were given the lower room in the tower",
+  "temper": 2,
+  "place": 3
+ },
+ "src": [
+  [
+   "Old Moore's Almanac, on a night at Ross Castle",
+   "https://oldmooresalmanac.com/ross-castle-in-ireland-a-spooky-ghost-hunters-paradise/"
+  ],
+  [
+   "Ross Castle, where you can stay",
+   "https://ross-castle.com/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Written about in January 2013: the room, the fingers, the dreams, the guest book and the fire",
+   "src": "https://oldmooresalmanac.com/ross-castle-in-ireland-a-spooky-ghost-hunters-paradise/"
+  },
+  {
+   "says": "That it's hired whole",
+   "src": "https://ross-castle.com/"
+  }
+ ],
+ "im": {
+  "f": "wood_ross",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "Somebody asleep in the tower room at Ross Castle, and the small fingers that touched their eyes"
+ },
+ "looked": "The one account doesn't give a name. George Du Noyer drew the castle in 1864, for the Royal Society of Antiquaries of Ireland, and that would be the picture to have. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
+ "ex": null
+}

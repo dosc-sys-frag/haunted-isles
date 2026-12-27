@@ -1,0 +1,49 @@
+{
+ "id": "navanroad",
+ "n": "The woman with the white teeth",
+ "pl": "The road to Navan, County Meath",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "Told before 1890",
+ "tag": "A ghost on this road asked travellers to look at her teeth, and anybody who looked at her died",
+ "text": [
+  "The young farmer had been drinking with his friends at Navan fair, and he told them he was going home by the haunted road and no other. If he met the ghost, he said, he would fight it and tear it to pieces.",
+  "Few people dared to go that way at night. The ghost was sometimes a dog, and sometimes a great bundle of wool that rolled along the road by itself. But sometimes it was a woman in a shroud, with gleaming white teeth, and she would ask you to look at them. Anybody who did was found lying dead on the road in the morning.",
+  "He set off just as night was falling, and for a good way there was nothing there. Then a woman sprang across the road and jumped up on the horse behind him before he could stop her. She put both her arms round his waist and told him to look round at her beautiful white teeth, because there were no others like them in all the country round.",
+  "He wouldn't look, though she asked him again and again. In the end he said that he would take her home with him. She could show him her wonderful teeth there, he told her, by his own fire, and he'd treat her well and be the best of company.",
+  "Then he took off his broad leather belt, slung it round her and buckled her tight against his own back, so that she couldn't move. He rode for home as fast as the wind, and she didn't say another word the whole way.",
+  "His people were waiting outside the house to see if he would come back alive. When he rode up they all burst out laughing, because there was no woman on the horse. He had a great log of wood buckled to his back.",
+  "He unstrapped it and chopped it up into small pieces, and drops of blood fell from every one. Nobody could doubt then that it was the devil's work, and he threw the pieces outside. When he went to look for them in the morning they had all gone, and the ghost was never seen on the road to Navan again."
+ ],
+ "lat": 53.6712,
+ "lon": -6.7205,
+ "visit": "Nobody wrote down which of the roads into Navan it was, so the pin is a guess. They're all ordinary roads now, with traffic on them.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "A young farmer, riding home from Navan fair with her sitting behind him",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Lady Wilde, Ancient Cures, Charms, and Usages of Ireland, 1890",
+   "https://archive.org/details/cu31924098811023"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "1890: the road, the dog, the wool, the teeth, the belt and the log that bled",
+   "src": "https://archive.org/details/cu31924098811023"
+  }
+ ],
+ "im": {
+  "f": "wood_navanroad",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "The woman with the white teeth, up behind the young farmer on the road home from Navan"
+ },
+ "looked": "For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
+ "ex": null
+}

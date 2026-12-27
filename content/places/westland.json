@@ -1,0 +1,48 @@
+{
+ "id": "westland",
+ "n": "The gates of Westland House",
+ "pl": "near Moynalty, County Meath",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "1900s",
+ "tag": "However firmly these gates were shut at night, they were open again by the morning",
+ "text": [
+  "The driver was taking a carload of lads home from the pub, some time after midnight, when one of his passengers told him to stop. They had just passed Westland House, the Big House on the road between Moynalty and Kells, and the gates were open.",
+  "Everybody knew about those gates. They were closed every evening and every morning they were found open again, and whatever opened them did it after midnight. But the passenger had been drinking Guinness and was feeling brave, and he'd decided that tonight they were going to stay shut. He told the driver to back up and shine the headlights on them.",
+  "So the driver reversed, and sat there with the lights on the gates while the other man got out and closed them. There was a heavy iron bar to fasten them with, and he put that across as well. Then he walked back to the car, very pleased with himself, and said that now he'd like to see anything open them.",
+  "He had his back to the gates when he said it. The driver was still facing them, and he had gone pale and his eyes were wide.",
+  "\"Well, then,\" he said, \"you'd better look now.\"",
+  "The man turned round, and the gates were standing wide open again. He couldn't get back into the car fast enough."
+ ],
+ "lat": 53.7755,
+ "lon": -6.8862,
+ "visit": "The house is private and empty, so look from the road. The gates are on the way from Moynalty to Kells, and the pin is only close to them.",
+ "grade": {
+  "last": "No single date",
+  "by": "A man coming home from the pub, who had just barred the gates himself",
+  "temper": 3,
+  "place": 0
+ },
+ "src": [
+  [
+   "Western People, on the gates that won't close, as told to Richard Marsh",
+   "https://www.westernpeople.ie/irish-folklore-in-meath-and-laois-gates-that-wont-close-and-the-house-of-death_arid-73917.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The gates, the lads in the car, the bar, the headlights and what they saw",
+   "src": "https://www.westernpeople.ie/irish-folklore-in-meath-and-laois-gates-that-wont-close-and-the-house-of-death_arid-73917.html"
+  }
+ ],
+ "im": {
+  "f": "wood_westland",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "The gates of Westland House, standing open again behind the man who had just barred them"
+ },
+ "looked": "For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
+ "ex": null
+}

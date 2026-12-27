@@ -195,5 +195,40 @@
    ]
   ],
   "note": "the house in an old photograph, from the sea side"
+ },
+ {
+  "place": "tlachtga",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Hill of Ward - geograph.org.uk - 1923643.jpg"
+   ]
+  ]
+ },
+ {
+  "place": "ross",
+  "kind": "place",
+  "try": [
+   [
+    "look",
+    "George Victor Du Noyer, Ross Castle looking northwards, 6 April 1864, Royal Society of Antiquaries of Ireland: http://rsai.locloudhosting.net/items/show/23501"
+   ]
+  ]
+ },
+ {
+  "place": "navanroad",
+  "kind": "place",
+  "try": []
+ },
+ {
+  "place": "westland",
+  "kind": "place",
+  "try": []
+ },
+ {
+  "place": "organ",
+  "kind": "place",
+  "try": []
  }
 ]

@@ -1,0 +1,94 @@
+[
+ {
+  "type": "edit",
+  "id": "teltown",
+  "changes": {
+   "n": "The marriage door at Teltown",
+   "pl": "Teltown, between Navan and Kells, County Meath",
+   "text": [
+    "A girl who came to the fair at Teltown to be married was allowed one good look at the men, and after that she couldn't see them at all. The fair was held every year on the first of August, with wrestling and horse races and sham battles, and the marriages were made down in a deep hollow in the ground, where there was a high wall. The girls stood on one side of it and the men stood on the other.",
+    "There was a door in the wall with a small hole in it. When it was her turn she put her middle finger through and waited, while the men on the far side had a look at it. A finger was all they had to go on, so it helped to have a pretty one. If one of them liked it he took hold of it, and that was that. She was his wife from that moment, and she still didn't know which man had hold of her.",
+    "They were married for a year and a day. If they'd got on well enough by then, they could stay as they were. If they hadn't, they came back to Teltown together and walked into the middle of the great earth fort there, which is called Rath Dubh, the black fort. They stood back to back, one of them facing north and the other facing south, and they each walked straight ahead until they were out of the fort. Then they weren't married any more, and she was free to go back down to the hollow and put her finger through the door again.",
+    "The last of the fairs was some time around 1770. When Sir William Wilde came here in 1850, people in Meath still talked about \"a Teltown marriage\", and he thought it was a pity you couldn't have one any more. The fort was still there, with a bank up to twenty feet high all the way round it, and two gaps to walk out by, one to the north and one to the south."
+   ],
+   "era": "Until about 1770",
+   "tag": "Girls used to be married here by putting a finger through a hole in a door",
+   "visit": "The big round fort is on farmland beside the road between Navan and Kells. You can see it from the road. Ask before you go into the field."
+  }
+ },
+ {
+  "type": "edit",
+  "id": "gormanstonfoxes",
+  "changes": {
+   "n": "The foxes at Gormanston",
+   "pl": "Gormanston Castle, County Meath",
+   "text": [
+    "In 1860, when old Lord Gormanston was dying, the foxes came in from the woods in pairs and sat under his bedroom window. They barked and howled there all night, and in the morning they were still crouching in the grass around the castle. They walked straight through the poultry and didn't touch a single bird. After the funeral they disappeared.",
+    "The family name is Preston, and there's a running fox on their crest. The story is that whenever the head of the family is dying, the foxes leave the woods and gather at the castle.",
+    "On 28 October 1907 another Lord Gormanston was dying, and this time he wasn't at home. He was in Dublin, more than 20 miles away. At about eight o'clock on the night that he died, the coachman and the gardener at Gormanston saw seven or eight foxes round the castle and the chapel beside it, and heard more of them crying among the yew trees.",
+    "He was brought home, and two nights later his son Richard was sitting up with the coffin in the chapel. At about three in the morning Richard heard what sounded like a lot of people walking very quietly round the outside on the gravel. He went to the side door and listened. Something was sniffing on the other side of it, and whimpering, and scratching at the wood.",
+    "He opened the door, and a full-grown fox was sitting on the path, not four feet away from him. There was another just in the shadow, and he could hear several more moving about in the dark. Then he tried the other door, at the far end of the chapel. Two more foxes were waiting outside that one, and the nearest was so close that he could have touched it with his foot.",
+    "He shut them out and went back to his father. The noise went on all round the chapel until five in the morning, and then it stopped all at once."
+   ],
+   "grade": {
+    "last": "28 October 1907, and again two nights later",
+    "by": "Richard Preston, sitting up with his father, and the coachman and the gardener",
+    "temper": 2,
+    "place": 0
+   },
+   "tag": "Whenever a Lord Gormanston was dying, foxes came out of the woods and gathered round his castle"
+  }
+ },
+ {
+  "type": "edit",
+  "id": "keeranwell",
+  "changes": {
+   "n": "The stone in the ford",
+   "pl": "St Kieran's church, Castlekeeran, near Kells, County Meath",
+   "text": [
+    "St Kieran had a number of tall stone crosses cut at the quarry at Carrickleck and brought here to stand round his church, and every saint and church builder in the neighbourhood envied him for them. Then they began to disappear. Somebody was coming at night and carrying them off, and three had gone before Kieran woke up in time to catch him.",
+    "The thief had come back for the base of a fourth, which is a great heavy block of stone, and he was just stepping into the river with it on his back. He was another saint. St Columba was building a church and a tower of his own at Kells, three miles down the Blackwater, and he wanted Kieran's crosses for it.",
+    "Kieran went for him. Columba was the younger man and the stronger one, and it wasn't long before Kieran was getting the worst of it, but he had got hold of Columba and he would not let go. In the end Columba saw that he was never going to get away with the stone while Kieran was hanging on to him, so he threw it into the middle of the river.",
+    "People here say that the three crosses he did get away with are the ones you can see at Kells now. The ones he left behind are still in the graveyard at Castlekeeran, round the ruins of Kieran's church. And the stone has never been moved from the place where Columba threw it. Unless the river is in heavy flood, you can still see it there, out in the middle of the water."
+   ],
+   "im": {
+    "f": "south-cross-graveyard-castlekeeran",
+    "w": 526,
+    "h": 1100,
+    "c": {
+     "a": "Engraving in William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/beautiesofboynei00wild/page/n174"
+    },
+    "cap": "The south cross in the graveyard at Castlekeeran, one of the crosses that St Columba didn't get",
+    "whole": 1,
+    "x": [
+     {
+      "f": "ash-tree-over-well-1840s",
+      "w": 1049,
+      "h": 779,
+      "c": {
+       "a": "Engraved by Hanlon for William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+       "l": "Out of copyright",
+       "u": "https://archive.org/details/beautiesofboynei00wild/page/n176"
+      },
+      "cap": "St Kieran's Well at Castlekeeran in the 1840s, with the old ash tree that people said had bled"
+     }
+    ]
+   },
+   "era": "Told in the 1840s",
+   "tag": "St Kieran fought another saint for a stolen cross, and a piece of it went into the river and is still there",
+   "visit": "The crosses are round the ruins of the church, in the old graveyard at Castlekeeran, west of Kells. St Kieran's Well is beside the road close by. In about 1840 word went round that the ash tree over it was bleeding, and thousands of people came with bottles for some of the blood.",
+   "claims": [
+    {
+     "says": "The crosses, the quarry, the two saints, the fight, and the stone in the river",
+     "src": "https://archive.org/details/beautiesofboynei00wild"
+    },
+    {
+     "says": "The ash tree that bled in about 1840, and the people with bottles",
+     "src": "https://archive.org/details/beautiesofboynei00wild"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,51 @@
+{
+ "id": "deadhand",
+ "n": "The Dead Hand at Oldcastle",
+ "pl": "Oldcastle, County Meath",
+ "nat": "Ireland",
+ "k": "folk",
+ "era": "January 1831",
+ "tag": "Robbers broke in here with a candle in a dead man's hand, to keep everybody in the house asleep",
+ "text": [
+  "One night in early January 1831, a gang of robbers came to Mrs Leonard's house in the town of Oldcastle, carrying a dead man's hand with a lighted candle in it.",
+  "They had good reasons for carrying it, or thought they had. A lot of people in Ireland believed in those days that if you put a lighted candle in a dead man's hand, nobody could see the light except the people using it. It was better still once you got it indoors, because anybody who was asleep in the house would stay asleep for as long as the hand was there. With one of those, a gang could go through a house by candlelight and never be seen or heard.",
+  "So they set about Mrs Leonard's house with the candle burning, and the people inside, who weren't supposed to be able to wake, woke up.",
+  "The robbers ran for it, and they left the hand behind. The story was in a London magazine before the month was out, but it doesn't say whose hand it had been, or what Mrs Leonard did with it."
+ ],
+ "lat": 53.7702,
+ "lon": -7.1614,
+ "visit": "Nobody wrote down which house in Oldcastle was Mrs Leonard's, so the pin is in the middle of the town.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Mirror of Literature, Amusement, and Instruction, 22 January 1831",
+   "https://www.gutenberg.org/ebooks/12618"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The robbery in January 1831, Mrs Leonard, the hand and what people believed about it",
+   "src": "https://www.gutenberg.org/ebooks/12618"
+  }
+ ],
+ "im": {
+  "f": "hand-of-glory-petit-albert-1765",
+  "w": 620,
+  "h": 1100,
+  "whole": 1,
+  "c": {
+   "a": "Woodcut in Secrets merveilleux de la magie naturelle et cabalistique du Petit Albert, Lyon, 1765, from the Wellcome Library",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b33016306/page/n85"
+  },
+  "cap": "A dead man's hand holding a candle, in a French book of magic from 1765. It isn't the one from Oldcastle"
+ },
+ "looked": "Later books say that it was on 3 January, and at Mr Naper's house at Loughcrew. This goes by the Mirror, which is the earliest",
+ "ex": null
+}

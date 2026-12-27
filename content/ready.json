@@ -1086,8 +1086,8 @@
 "said": "Written again from the accounts on 26 December, evening, after James called the first ones terrible. Five passes, story reader once, sentence reader three times."
 },
 "county:meath": {
-"words": "209d5487f4",
-"said": "Read through both readers and once more at the end; mended"
+"words": "e4ae55702e",
+"said": "Two new readers told the opening back, 27 December 2026. Neither quoted the same sentence. James hasn't passed it yet"
 },
 "county:norfolk": {
 "words": "8f5a40f974",
@@ -2407,6 +2407,11 @@
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "97d170e155"
 },
+"deadhand": {
+"pictures": "40266c7d89",
+"words": "1ab3157adb",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
 "deadmanswalk": {
 "pictures": "1f09687203",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2536,11 +2541,6 @@
 "words": "f1786923d0",
 "said": "Both readers, all BAD ones mended, last reading clean",
 "pictures": "8162cbb20a"
-},
-"drumconrathbutter": {
-"pictures": "6b3690d692",
-"words": "8774804ed1",
-"said": "Read through both readers and once more at the end; mended"
 },
 "drummingwell": {
 "pictures": "d4fcf41e54",
@@ -2943,9 +2943,9 @@
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "gormanstonfoxes": {
-"pictures": "6eaa380450",
-"words": "20f790c512",
-"said": "Read through both readers and once more at the end; mended"
+"pictures": "2fea2cae77",
+"words": "0de08ee032",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "gourockbeast": {
 "pictures": "c76a7a7ef1",
@@ -3449,8 +3449,8 @@
 },
 "keeranwell": {
 "pictures": "b78a2b78a3",
-"words": "dc9d8072a6",
-"said": "Read through both readers and once more at the end; mended"
+"words": "46144cb47d",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "kennetspells": {
 "words": "ea122aa02f",
@@ -3586,6 +3586,11 @@
 "pictures": "3b234e5768",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "67980c1da3"
+},
+"ledwidge": {
+"pictures": "bba41a3615",
+"words": "5f8f486916",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "leech": {
 "pictures": "ace290bf59",
@@ -4625,6 +4630,11 @@
 "said": "Read through both readers and once more at the end; mended",
 "words": "38667e2225"
 },
+"navanroad": {
+"pictures": "22c2558142",
+"words": "2b38f53419",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
 "needfire": {
 "pictures": "3d5c1cb227",
 "words": "3b1455c38c",
@@ -4749,6 +4759,11 @@
 "pictures": "e8875d328a",
 "words": "326878ebc4",
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
+"organ": {
+"pictures": "9773ac3e7a",
+"words": "6db5a7f471",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "ossorywolves": {
 "pictures": "231643d01c",
@@ -5114,6 +5129,11 @@
 "pictures": "a6a9a26a7a",
 "words": "0253d5cc98",
 "said": "Read through both readers and once more at the end; mended"
+},
+"ross": {
+"pictures": "eadd7ace94",
+"words": "faa5f077d4",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "roundway": {
 "pictures": "7809692872",
@@ -6219,8 +6239,8 @@
 },
 "teltown": {
 "pictures": "1d01b6175e",
-"words": "aae366bf26",
-"said": "Read through both readers and once more at the end; mended"
+"words": "13ff4ae10d",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "templarchurch": {
 "words": "660a6a3b3c",
@@ -6256,6 +6276,11 @@
 "pictures": "a7a6d4157f",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "df18d0038b"
+},
+"tlachtga": {
+"pictures": "40b05f9935",
+"words": "452834742f",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "toadfair": {
 "pictures": "8b11c375c2",
@@ -6441,6 +6466,11 @@
 "pictures": "841bce83b3",
 "said": "Read through both readers and once more at the end; mended",
 "words": "92e683270a"
+},
+"westland": {
+"pictures": "e771edc9ce",
+"words": "f82d260daa",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 },
 "whaltonfire": {
 "pictures": "0d10faa268",

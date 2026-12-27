@@ -4,7 +4,7 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"01c749d5ce",
+"c8cc2d875e",
 "2026-12-27"
 ],
 "counties/aberdeenshire/index.html": [
@@ -140,7 +140,7 @@
 "2026-12-27"
 ],
 "counties/meath/index.html": [
-"f19e807558",
+"d0b2fb2eb6",
 "2026-12-27"
 ],
 "counties/norfolk/index.html": [
@@ -1107,6 +1107,10 @@
 "910bdd69d1",
 "2026-12-27"
 ],
+"place:deadhand": [
+"e71eeb2c78",
+"2026-12-27"
+],
 "place:deadmanswalk": [
 "ef1def2872",
 "2026-12-26"
@@ -1209,10 +1213,6 @@
 ],
 "place:draytonraven": [
 "87196a0a02",
-"2026-12-27"
-],
-"place:drumconrathbutter": [
-"64b2ed84a4",
 "2026-12-27"
 ],
 "place:drummingwell": [
@@ -1536,7 +1536,7 @@
 "2026-12-27"
 ],
 "place:gormanstonfoxes": [
-"b5d3f47227",
+"65ceaf8cad",
 "2026-12-27"
 ],
 "place:gourockbeast": [
@@ -1796,7 +1796,7 @@
 "2026-12-27"
 ],
 "place:keeranwell": [
-"a5045bb17b",
+"3d87630469",
 "2026-12-27"
 ],
 "place:kennetspells": [
@@ -1906,6 +1906,10 @@
 "place:leap": [
 "f07176d819",
 "2026-12-26"
+],
+"place:ledwidge": [
+"90500ac73d",
+"2026-12-27"
 ],
 "place:leech": [
 "47767860fb",
@@ -2235,6 +2239,10 @@
 "4328c53096",
 "2026-12-26"
 ],
+"place:navanroad": [
+"442dd1e765",
+"2026-12-27"
+],
 "place:needfire": [
 "7217bb3a05",
 "2026-12-27"
@@ -2333,6 +2341,10 @@
 ],
 "place:orford": [
 "ad2c7f57ac",
+"2026-12-27"
+],
+"place:organ": [
+"60a8ca66c4",
 "2026-12-27"
 ],
 "place:ossorywolves": [
@@ -2577,6 +2589,10 @@
 ],
 "place:rosdalla": [
 "0a5f72bf01",
+"2026-12-27"
+],
+"place:ross": [
+"69a2574290",
 "2026-12-27"
 ],
 "place:roundway": [
@@ -2880,7 +2896,7 @@
 "2026-12-27"
 ],
 "place:teltown": [
-"623692e29b",
+"163e239d2d",
 "2026-12-27"
 ],
 "place:templarchurch": [
@@ -2910,6 +2926,10 @@
 "place:tinkinswood": [
 "1d3636d4da",
 "2026-12-26"
+],
+"place:tlachtga": [
+"f8724dc9e8",
+"2026-12-27"
 ],
 "place:toadfair": [
 "8a6482811e",
@@ -3026,6 +3046,10 @@
 "place:westkennet": [
 "aef5e85492",
 "2026-12-26"
+],
+"place:westland": [
+"312ed393d5",
+"2026-12-27"
 ],
 "place:whaltonfire": [
 "3fbbae5bc3",
@@ -3188,11 +3212,11 @@
 "2026-12-26"
 ],
 "places.html": [
-"1a91e0812b",
+"c2352b39b9",
 "2026-12-27"
 ],
 "plan.html": [
-"857f81d169",
+"6f324e430c",
 "2026-12-27"
 ],
 "privacy.html": [
@@ -3200,7 +3224,7 @@
 "2026-12-27"
 ],
 "scariest.html": [
-"9cdbe2fc2e",
+"7f47c486d3",
 "2026-12-27"
 ],
 "sightings.html": [
@@ -3244,7 +3268,7 @@
 "2026-12-26"
 ],
 "themes.html": [
-"b421672f8f",
+"8f693a41f7",
 "2026-12-27"
 ],
 "themes/antrim/index.html": [
@@ -3308,11 +3332,11 @@
 "2026-12-27"
 ],
 "themes/haunted-roads/index.html": [
-"ed4652b5e5",
+"7e756a7361",
 "2026-12-27"
 ],
 "themes/heard-not-seen/index.html": [
-"d786d11fec",
+"f6371d561f",
 "2026-12-27"
 ],
 "themes/holy-wells/index.html": [
@@ -3360,7 +3384,7 @@
 "2026-12-27"
 ],
 "themes/stay-the-night/index.html": [
-"48a01a6796",
+"410d7f1fb8",
 "2026-12-27"
 ],
 "themes/stone-circles/index.html": [
