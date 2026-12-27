@@ -730,5 +730,7 @@ window.Drawn = (function () {
       q.restore(); q.lineWidth = 1.6; q.strokeStyle = "rgba(201,236,231,.42)"; q.stroke(new Path2D("M14 .8H50A13.200 13.200 0 0 1 63.200 14V50A13.200 13.200 0 0 1 50 63.200H14A13.200 13.200 0 0 1 .8 50V14A13.200 13.200 0 0 1 14 .8Z")); }
     g.drawImage(c, x - s / 2, y - s / 2, s, s);
   }
-  return { D, draw, icon };
+  /* The moon on the wheel is behind every drawing. js/year.js makes each one small enough to leave the moon its patch of sky, up to the right. These are the ones that may cross it: bare branches, tree tops, birds, or only the edge of a roof. A drawing with a sky painted behind its branches is not one of them */
+  const OPEN = new Set(["gibbetoak", "carhampton", "woodhamthorn", "broadwater", "braughing", "rendlesham", "brigidwell", "cadnamoak", "clipsham", "oweynagat", "chanctonbury", "coldrum", "knighton", "burtonlincoln"]);
+  return { D, draw, icon, OPEN };
 })();
