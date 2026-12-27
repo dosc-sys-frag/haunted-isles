@@ -1,0 +1,66 @@
+{
+ "id": "westfreugh",
+ "nat": "Scotland",
+ "n": "The five things over Luce Bay",
+ "pl": "Luce Bay, near Stranraer, Dumfries and Galloway",
+ "k": "strange",
+ "era": "4 April 1957",
+ "lat": 54.8512,
+ "lon": -4.9461,
+ "tag": "They were only watching because nobody had told them to go home",
+ "text": [
+  "There's a place for practising bombing in Luce Bay, and on the morning of 4 April 1957 a plane was due to come and use it. It was cancelled. Nobody told the men who were working the radar, so they sat there and watched an empty sky. It was solid cloud. Then there was something on the screen.",
+  "It was very big. It was ten miles up, over the sea north of Stranraer, and it wasn't moving. It stayed there for ten minutes. Then it went straight up, another four miles. They rang the next radar down the coast, and those men had it too, at the same height and in the same place, and so did a third. It set off to the north-east, and turned right round, more sharply than a plane can, and there were four smaller ones following it. One of the men said that it looked more like a ship than an aeroplane. They followed it for half an hour, until it went off to the south-east.",
+  "The Sunday papers had the story. The man in charge of the station said that he wasn't allowed to say where it had been, or how fast it had gone.",
+  "The Air Ministry wrote a secret report on it, and it's been let out since. It says that they weren't aeroplanes, and that they weren't likely to have been a balloon or a cloud. There were five of them, it says, \"of unidentified type and origin\"."
+ ],
+ "visit": "The airfield belongs to the Ministry of Defence and is shut. You can walk on the beach at Luce Bay. If the red flags are up, they're firing, so keep off.",
+ "grade": {
+  "last": "April 1957",
+  "by": "Three lots of men working radar",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Air Ministry report of 30 April 1957, set out by Patrick Gross",
+   "https://ufologie.patrickgross.org/htm/westfreugh57.htm"
+  ],
+  [
+   "The Sunday Dispatch, 7 April 1957",
+   "https://ufologie.patrickgross.org/press/sundaydispatch7apr1957.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The three radars, the heights, the turn, the four behind it, and the ministry's words",
+   "src": "https://ufologie.patrickgross.org/htm/westfreugh57.htm"
+  }
+ ],
+ "im": {
+  "f": "head-luce-bay-nobody-there-drawn",
+  "w": 1100,
+  "h": 623,
+  "c": {
+   "a": "Hugh Thomson, Highways and Byways in Galloway and Carrick, 1916",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highways-byways-galloway-carrick-images/page/n321"
+  },
+  "cap": "The head of Luce Bay with nobody there, drawn about 1916, long before the radar",
+  "x": [
+   {
+    "f": "drummore-down-west-side-luce-bay",
+    "w": 1100,
+    "h": 978,
+    "c": {
+     "a": "Hugh Thomson, Highways and Byways in Galloway and Carrick, 1916",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highways-byways-galloway-carrick-images/page/n365"
+    },
+    "cap": "Drummore, down the west side of Luce Bay, about 1916"
+   }
+  ]
+ },
+ "ex": null
+}

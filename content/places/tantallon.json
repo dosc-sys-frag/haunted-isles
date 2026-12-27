@@ -51,14 +51,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "tantallon",
-  "w": 900,
-  "h": 675,
+  "f": "tantallon-beach-storm-coming",
+  "w": 1100,
+  "h": 744,
   "c": {
-   "a": "D. Gordon E. Robertson",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Tantallon_Castle,_2015.JPG"
-  }
+   "a": "C. Stanfield, in J. P. Lawson's Scotland, about 1870",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/scotland00laws/page/n308"
+  },
+  "cap": "Tantallon from the beach, with a storm coming",
+  "x": [
+   {
+    "f": "inside-walls-1840s",
+    "w": 1100,
+    "h": 755,
+    "c": {
+     "a": "R. W. Billings, Baronial and Ecclesiastical Antiquities of Scotland, 1845-52",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/baronialecclesia04billiala/page/n178"
+    },
+    "cap": "Inside the walls in the 1840s"
+   },
+   {
+    "f": "tantallon",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "D. Gordon E. Robertson",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Tantallon_Castle,_2015.JPG"
+    },
+    "cap": "Tantallon from the fields"
+   }
+  ]
  },
  "ex": null,
  "hear": {

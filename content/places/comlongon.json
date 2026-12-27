@@ -54,7 +54,21 @@
    "a": "Jay Wingfield",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Comlongon_Castle_-_geograph.org.uk_-_4894279.jpg"
-  }
+  },
+  "cap": "The old tower, with the newer house beside it",
+  "x": [
+   {
+    "f": "hall-inside-old-tower-comlongon-1880s",
+    "w": 1100,
+    "h": 906,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes01macg/page/n258"
+    },
+    "cap": "The hall inside the old tower at Comlongon in the 1880s"
+   }
+  ]
  },
  "ex": null
 }

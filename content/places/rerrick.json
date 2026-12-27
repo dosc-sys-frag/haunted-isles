@@ -1,0 +1,50 @@
+{
+ "id": "rerrick",
+ "nat": "Scotland",
+ "n": "The Rerrick spirit",
+ "pl": "Auchencairn, near Castle Douglas, Dumfries and Galloway",
+ "k": "haunt",
+ "era": "February to May 1695",
+ "lat": 54.8465,
+ "lon": -3.885,
+ "tag": "It threw stones at five ministers, and all of them signed their names to say so",
+ "text": [
+  "A stonemason called Andrew Mackie lived near Auchencairn with his wife and children. In February 1695 something began to let his cattle out at night, and then it threw stones. They came from nowhere, inside the house, by day and by night, and they were only about half as heavy as they looked. The children came in one Saturday and there was somebody sitting by the fire with a blanket over its head. The youngest was nine. He saw that it was his own blanket, and he was so cross that he said a blessing and ran and pulled it off, and there was only a stool underneath, standing on its end.",
+  "The minister went to help. It hit him with a stick while he was praying. He felt something on his arm, and he looked down, and there was a small white hand, and the arm as far as the elbow, and then it had gone. It said \"Whist, whist\" when people prayed, and it whistled so well that the dog ran to the door. Five ministers came together, and it tore a hole in the roof and dropped stones on them.",
+  "Mrs Mackie felt a flat stone move under her foot at the door. In the morning she looked beneath it and there were seven small bones, wrapped up in old paper, with fresh blood on them. Everybody who'd ever lived in the house was sent for and made to touch them, to see if one of them had done a murder. Nothing happened.",
+  "It said in the end that it would trouble them till Tuesday. On 1 May it burnt down a little sheep house, and that was the last of it. The minister wrote the whole thing down, and fourteen people signed it.",
+  "Another man had lived in the house years before, and nothing had ever gone right for him. He sent his son to ask a wise woman why. She said that there was a tooth under the doorstep, and nobody who lived there would do any good until it had been dug up and burnt. The son met some soldiers on the way home and went off to Flanders with them, so his father never heard. The next man in the house did hear about it, and he looked, and he found something. It wasn't a man's tooth, or a horse's, or a cow's. He put it in the fire and it burnt like a candle."
+ ],
+ "visit": "The house has gone. The ridge where it stood is farmland, and you can see it from Auchencairn.",
+ "grade": {
+  "last": "May 1695",
+  "by": "Five ministers and nine other people",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "J. Maxwell Wood, Witchcraft in the South-West of Scotland, 1911",
+   "https://www.gutenberg.org/ebooks/43966"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "All of it, from Alexander Telfair's True Relation of an Apparition, 1696, which Wood printed in full",
+   "src": "https://www.gutenberg.org/ebooks/43966"
+  }
+ ],
+ "im": {
+  "f": "farm-where-happened-under-hill-called",
+  "w": 1100,
+  "h": 811,
+  "c": {
+   "a": "John Copland, Witchcraft and Superstitious Record, 1911",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/witchcraftsupers00woodiala/page/n339"
+  },
+  "cap": "The farm where it happened, under the hill. It was called the Ringcroft of Stocking, and it had gone by 1911"
+ },
+ "ex": null
+}

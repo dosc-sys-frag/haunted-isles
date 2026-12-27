@@ -42,14 +42,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "newark",
-  "w": 500,
-  "h": 348,
+  "f": "newark-castle-over-trees-1913",
+  "w": 1100,
+  "h": 686,
   "c": {
-   "a": "Walter Baxter",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Newark_Castle_-_geograph.org.uk_-_1127867.jpg"
-  }
+   "a": "Hugh Thomson, Highways and Byways in the Border, 1913",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00languoft/page/n334"
+  },
+  "cap": "Newark Castle over the trees, about 1913",
+  "x": [
+   {
+    "f": "newark-castle-yarrow-1840",
+    "w": 1100,
+    "h": 795,
+    "c": {
+     "a": "George Cattermole, in Lawson, Scotland Delineated, about 1840",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scotlandpictures03laws/page/n96"
+    },
+    "cap": "Newark Castle from the Yarrow, about 1840"
+   },
+   {
+    "f": "newark",
+    "w": 500,
+    "h": 348,
+    "c": {
+     "a": "Walter Baxter",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Newark_Castle_-_geograph.org.uk_-_1127867.jpg"
+    },
+    "cap": "Newark Castle from the hill above"
+   }
+  ]
  },
  "ex": null
 }

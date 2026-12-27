@@ -1,0 +1,100 @@
+{
+ "id": "derwentwaterslights",
+ "nat": "England",
+ "n": "Lord Derwentwater's Lights",
+ "pl": "Dilston, near Corbridge, Northumberland",
+ "k": "haunt",
+ "era": "From 1716",
+ "lat": 54.96414,
+ "lon": -2.03939,
+ "tag": "When the northern lights come, people here say that it's him",
+ "text": [
+  "The Earl of Derwentwater was very young, and everybody at Dilston was fond of him. He joined the rising to put the Stuarts back on the throne, and on 24 February 1716 they cut his head off on Tower Hill. That day the water in the gutters of his house ran red, and so did the brook, and the flour came red from the mill. At night the whole of the sky over his tower was on fire. Some people thought that they could see men in it without any heads. They'd never seen the northern lights like that before, and for two hundred years afterwards nobody round there called them that. They were Lord Derwentwater's Lights.",
+  "His friends brought him home. They travelled by night and hid in the daytime, and a woman in Essex had sewn his head back on. They put him in the little chapel beside his tower.",
+  "In 1805 somebody opened the coffin, to see if it was true about the head. He was lying there as if he was asleep, still young, with his fair hair, and a line of stitches round his neck. But they didn't close the place up properly afterwards. People came to look. A blacksmith pulled out his teeth and sold them for half a crown each.",
+  "So his family had him taken away to Essex, where some of them lived. He doesn't seem to have stayed there. The river below Dilston is called the Devil's Water, and people used to hear a great many horses on the edge of the bank above it at night, and harness clattering. When it was misty they saw him go by on the low ground, with all his men behind him."
+ ],
+ "visit": "The tower and the chapel are in the private grounds of Dilston Hall, and are only open on some days, so check before you go.",
+ "grade": {
+  "last": "The 1800s",
+  "by": "People at Dilston",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Monthly Chronicle, March 1890",
+   "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1890-03_4_37"
+  ],
+  [
+   "Richardson's Local Historian's Table Book, 1841",
+   "https://archive.org/details/localhistorians05unkngoog"
+  ],
+  [
+   "County Folk-Lore, volume 4: Northumberland, 1904",
+   "https://archive.org/details/india.history.resource.84704"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The gutters, the brook and the flour; the coffin opened; the blacksmith and the teeth; taken to Essex",
+   "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1890-03_4_37"
+  },
+  {
+   "says": "The journey north, the head sewn on, the lights of 1716",
+   "src": "https://archive.org/details/localhistorians05unkngoog"
+  },
+  {
+   "says": "The horses above the Devil's Water",
+   "src": "https://archive.org/details/india.history.resource.84704"
+  }
+ ],
+ "im": {
+  "f": "northern-lights-drawn-america-1872",
+  "w": 1051,
+  "h": 792,
+  "c": {
+   "a": "E. L. Trouvelot, Aurora Borealis, 1881",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/0f27692a-b8f8-53df-856e-32f80022bcd3.jpeg"
+  },
+  "cap": "The northern lights, drawn in America in 1872",
+  "x": [
+   {
+    "f": "chapel-dilston-where-they-buried-him",
+    "w": 1100,
+    "h": 754,
+    "c": {
+     "a": "Society of Antiquaries of Newcastle, Proceedings, second series, volume 8, 1897",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/newcastleser308sociuoft/page/n54"
+    },
+    "cap": "The chapel at Dilston, where they buried him"
+   },
+   {
+    "f": "devils-water-below-dilston-his-tower",
+    "w": 1100,
+    "h": 689,
+    "c": {
+     "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/westmorlandcumbe00rose/page/n332"
+    },
+    "cap": "The Devil's Water below Dilston, with his tower at the top of the wood"
+   },
+   {
+    "f": "lord-derwentwater",
+    "w": 556,
+    "h": 675,
+    "c": {
+     "a": "Old engraving, 1700s",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/dc339f6d-aff6-5d2f-8285-e35003021aa3.jpeg"
+    },
+    "cap": "Lord Derwentwater"
+   }
+  ]
+ },
+ "ex": null
+}

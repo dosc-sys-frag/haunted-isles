@@ -51,14 +51,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "linlithgow",
-  "w": 900,
-  "h": 675,
+  "f": "courtyard-fountain-1840s-palace-had-been",
+  "w": 1100,
+  "h": 786,
   "c": {
-   "a": "AlistairMcMillan",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Am_linlithgow_palace_south.jpg"
-  }
+   "a": "R. W. Billings, Baronial and Ecclesiastical Antiquities of Scotland, 1845-52",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/baronialecclesia03billiala/page/n196"
+  },
+  "cap": "The courtyard and the fountain in the 1840s, when the palace had been a ruin for a hundred years",
+  "x": [
+   {
+    "f": "old-way-east-side-1840s",
+    "w": 1100,
+    "h": 805,
+    "c": {
+     "a": "R. W. Billings, Baronial and Ecclesiastical Antiquities of Scotland, 1845-52",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/baronialecclesia03billiala/page/n192"
+    },
+    "cap": "The old way in on the east side, in the 1840s"
+   },
+   {
+    "f": "linlithgow",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "AlistairMcMillan",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Am_linlithgow_palace_south.jpg"
+    },
+    "cap": "Linlithgow Palace today"
+   }
+  ]
  },
  "ex": null
 }

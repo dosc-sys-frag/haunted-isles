@@ -51,14 +51,50 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "jinglinggeordie",
-  "w": 900,
-  "h": 649,
+  "f": "young-knight-door-cave-his-sword",
+  "w": 808,
+  "h": 1100,
   "c": {
-   "a": "Oliver Dixon, Geograph",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Short_Sands_and_King_Edward%27s_Bay_(geograph_7751036).jpg"
-  }
+   "a": "Monthly Chronicle of North-Country Lore and Legend, 1887",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/monthlychronicle01jubiuoft/page/n1"
+  },
+  "cap": "The young knight at the door in the cave, with his sword and the bugle",
+  "x": [
+   {
+    "f": "cliff-tynemouth-1832-priory-top",
+    "w": 1100,
+    "h": 703,
+    "c": {
+     "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/westmorlandcumbe00rose/page/n220"
+    },
+    "cap": "The cliff at Tynemouth in 1832, with the priory on top"
+   },
+   {
+    "f": "inside-ruins-priory-1832",
+    "w": 724,
+    "h": 1100,
+    "c": {
+     "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/westmorlandcumbe00rose/page/n67"
+    },
+    "cap": "Inside the ruins of the priory, in 1832"
+   },
+   {
+    "f": "jinglinggeordie",
+    "w": 900,
+    "h": 649,
+    "c": {
+     "a": "Oliver Dixon, Geograph",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Short_Sands_and_King_Edward%27s_Bay_(geograph_7751036).jpg"
+    },
+    "cap": "The sands at Tynemouth"
+   }
+  ]
  },
  "ex": null
 }

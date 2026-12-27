@@ -37,7 +37,32 @@
    "a": "Warriston (Robert Reinhardt)",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:-15SirRobtDennistoun.jpg"
-  }
+  },
+  "cap": "A face on one of the graves",
+  "x": [
+   {
+    "f": "kirkyard-1912-castle-mist",
+    "w": 1100,
+    "h": 840,
+    "c": {
+     "a": "W. Moir Bryce, History of the Old Greyfriars' Church, 1912",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyofoldgrey00bryc/page/n114"
+    },
+    "cap": "The kirkyard in about 1912, with the Castle in the mist"
+   },
+   {
+    "f": "martyrs-monument-for-covenanters-1912",
+    "w": 886,
+    "h": 1100,
+    "c": {
+     "a": "W. Moir Bryce, History of the Old Greyfriars' Church, 1912",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyofoldgrey00bryc/page/n46"
+    },
+    "cap": "The Martyrs' Monument, for the Covenanters, in about 1912"
+   }
+  ]
  },
  "ex": null
 }

@@ -43,14 +43,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "airth",
-  "w": 900,
-  "h": 659,
+  "f": "old-side-airth-castle-1840s-one",
+  "w": 1100,
+  "h": 849,
   "c": {
-   "a": "Derek Rankine from Glasgow, Scotland",
-   "l": "CC BY 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Airth_Castle_(16936033915).jpg"
-  }
+   "a": "R. W. Billings, Baronial and Ecclesiastical Antiquities of Scotland, 1845-52",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/baronialecclesia01billiala/page/n68"
+  },
+  "cap": "The old side of Airth Castle in the 1840s, with one of its windows drawn in the corner",
+  "x": [
+   {
+    "f": "airth",
+    "w": 900,
+    "h": 659,
+    "c": {
+     "a": "Derek Rankine from Glasgow, Scotland",
+     "l": "CC BY 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Airth_Castle_(16936033915).jpg"
+    },
+    "cap": "Airth Castle today"
+   }
+  ]
  },
  "ex": null
 }

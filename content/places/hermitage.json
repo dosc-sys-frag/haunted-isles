@@ -30,14 +30,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "hermitage",
-  "w": 900,
-  "h": 600,
+  "f": "lord-soulis-redcap-sly-sitting-his",
+  "w": 839,
+  "h": 1100,
   "c": {
-   "a": "Postdlf",
-   "l": "GFDL",
-   "u": "https://commons.wikimedia.org/wiki/File:Hermitage_Castle_06.jpg"
-  }
+   "a": "Robert McIan, The Book of British Ballads, 1842",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bookofbritishbal00hall/page/n158"
+  },
+  "cap": "Lord Soulis with Redcap Sly sitting on his table, and the chest underneath",
+  "x": [
+   {
+    "f": "hermitage-castle-1913",
+    "w": 1100,
+    "h": 900,
+    "c": {
+     "a": "Hugh Thomson, Highways and Byways in the Border, 1913",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00languoft/page/n403"
+    },
+    "cap": "Hermitage Castle, about 1913"
+   },
+   {
+    "f": "inside-walls-hermitage-1880s",
+    "w": 1100,
+    "h": 812,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes01macg/page/n548"
+    },
+    "cap": "Inside the walls at Hermitage in the 1880s"
+   },
+   {
+    "f": "hermitage",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Postdlf",
+     "l": "GFDL",
+     "u": "https://commons.wikimedia.org/wiki/File:Hermitage_Castle_06.jpg"
+    },
+    "cap": "Hermitage Castle today"
+   }
+  ]
  },
  "ex": null
 }

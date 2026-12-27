@@ -1330,5 +1330,122 @@
   "where": "Antrobus, Cheshire",
   "link": "soulcakers",
   "text": "The Wild Horse comes into the pub last, and he has real teeth."
+ },
+ {
+  "month": 6,
+  "day": 11,
+  "label": "St Barnabas's Day, 11 June",
+  "kind": "was",
+  "where": "The Hell Kettles, near Darlington",
+  "link": "hellkettles",
+  "text": "A farmer carted his hay on St Barnabas's Day, and the ground opened and took him, the cart and the horses."
+ },
+ {
+  "month": 7,
+  "day": 4,
+  "label": "4 July",
+  "kind": "sun",
+  "where": "Whalton, near Morpeth",
+  "link": "whaltonfire",
+  "text": "They light the Midsummer fire on the green at Whalton, on the old Midsummer Eve, and the children dance round it."
+ },
+ {
+  "month": 2,
+  "day": 24,
+  "label": "24 February 1716",
+  "kind": "was",
+  "where": "Dilston, near Corbridge",
+  "link": "derwentwaterslights",
+  "text": "The Earl of Derwentwater was beheaded in London, and the sky over his tower at Dilston was on fire."
+ },
+ {
+  "month": 12,
+  "day": 20,
+  "label": "20 December 1630",
+  "kind": "was",
+  "where": "Great Lumley, near Chester-le-Street",
+  "link": "annewalker",
+  "text": "Anne Walker's ghost met the miller in his garden just after sunset, and he promised to tell."
+ },
+ {
+  "month": 3,
+  "day": 27,
+  "label": "27 March 1742",
+  "kind": "was",
+  "where": "Raby Castle, Staindrop",
+  "link": "oldhellcat",
+  "text": "Lady Barnard died, and she has been on the roof at Raby with her knitting needles ever since."
+ },
+ {
+  "month": 7,
+  "day": 25,
+  "label": "25 July 1603",
+  "kind": "was",
+  "where": "Drumelzier, near Broughton",
+  "link": "merlingrave",
+  "text": "James the Sixth was crowned King of England, and the Tweed came over its banks as far as Merlin's grave."
+ },
+ {
+  "month": 5,
+  "day": 1,
+  "label": "1 May 1695",
+  "kind": "was",
+  "where": "Auchencairn, near Castle Douglas",
+  "link": "rerrick",
+  "text": "The Rerrick spirit burnt down a sheep house, and was never heard again."
+ },
+ {
+  "month": 5,
+  "day": 0,
+  "label": "The first Sunday in May",
+  "kind": "was",
+  "where": "Near the Mull of Galloway",
+  "link": "cowell",
+  "text": "They brought the sick children to the Well of the Co', and put them in before the sun came up."
+ },
+ {
+  "month": 4,
+  "day": 4,
+  "label": "4 April 1957",
+  "kind": "was",
+  "where": "Luce Bay, near Stranraer",
+  "link": "westfreugh",
+  "text": "Three radar stations watched something huge over the sea, with four smaller things following it."
+ },
+ {
+  "month": 8,
+  "day": 0,
+  "label": "The second Friday in August",
+  "kind": "sun",
+  "where": "South Queensferry",
+  "link": "burryman",
+  "text": "The Burry Man walks round the town, covered in burrs from head to foot."
+ },
+ {
+  "month": 8,
+  "day": 9,
+  "label": "9 August 1798",
+  "kind": "was",
+  "where": "St Fillan's Pool, near Tyndrum",
+  "link": "holypool",
+  "text": "An Englishman galloped off with St Fillan's bell, to see if it would fly home."
+ },
+ {
+  "month": 5,
+  "day": 3,
+  "label": "3 May 1679",
+  "kind": "was",
+  "where": "Magus Muir, near St Andrews",
+  "link": "magusmuir",
+  "text": "Archbishop Sharp was killed on the moor, and something flew out of his tobacco box."
+ },
+ {
+  "month": 9,
+  "day": 0,
+  "label": "Late September 1507",
+  "kind": "was",
+  "where": "Stirling Castle",
+  "link": "damian",
+  "text": "John Damian jumped off the castle in a pair of wings, to fly to France."
  }
 ]

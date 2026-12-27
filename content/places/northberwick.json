@@ -41,7 +41,21 @@
    "a": "james denham",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:The_auld_kirk_of_St._Andrew_at_North_Berwick_-_geograph.org.uk_-_1034100.jpg"
-  }
+  },
+  "cap": "What's left of the Auld Kirk",
+  "x": [
+   {
+    "f": "wreck-storm-off-bass-rock-just",
+    "w": 1100,
+    "h": 621,
+    "c": {
+     "a": "C. Stanfield, in J. P. Lawson's Scotland, about 1870",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scotland00laws/page/n316"
+    },
+    "cap": "A wreck in a storm off the Bass Rock, just along the coast. The artist made it up, and it is not the King's ship"
+   }
+  ]
  },
  "ex": {
   "f": "x_nbwitches",

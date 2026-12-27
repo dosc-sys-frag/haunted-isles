@@ -1,0 +1,74 @@
+{
+ "id": "annewalker",
+ "nat": "England",
+ "n": "The ghost that gave evidence",
+ "pl": "Great Lumley, near Chester-le-Street, County Durham",
+ "k": "haunt",
+ "era": "The winter of 1630",
+ "lat": 54.83727,
+ "lon": -1.54807,
+ "tag": "She told the miller who had done it, and where he'd find the pick",
+ "text": [
+  "A miller called James Graham was working late by himself, with the doors shut. He came down the stairs at about midnight, and there was a woman standing in the middle of the floor. Her hair was hanging down and it was full of blood, and there were five holes in her head.",
+  "She told him that her name was Anne Walker. She had kept house for a rich farmer at Lumley, who was called Walker too and was some relation of hers, and she was going to have his child. He'd said that he would send her somewhere quiet until it was born. A coal miner called Mark Sharp came for her one night, and took her over the moor, and killed her with his pick. She was down an old pit. She told him where that was. He'd find the pick under a bank, and the man's shoes and stockings, because he hadn't been able to get the blood out. It was the miller who had to tell people, she said, and if he didn't she'd keep coming back.",
+  "He told nobody. He was afraid of Walker. She came again, and she was much angrier, and pulled the clothes off his bed night after night. On 20 December he was walking in his garden just after sunset, and there she was, and he promised. In the morning he went to a magistrate. They went to the pit and found her, with the five wounds in her head. The pick was under the bank with the shoes and the stockings, and there was still blood on them.",
+  "The two men were tried at Durham in August 1631. The miller stood up in court and said that he'd had it from a ghost. Another man swore that he could see a child sitting on Walker's shoulders, all through the trial. The judge was so upset that he gave the sentence that same night, and it had never been done like that at Durham before. They were both hanged. Neither of them ever said that he'd done it."
+ ],
+ "visit": "Great Lumley is a village on the hill above the Wear. Nobody knows now just where the mill or the pit was.",
+ "grade": {
+  "last": "The winter of 1630",
+  "by": "James Graham, the miller",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Richardson's Local Historian's Table Book, 1843",
+   "https://archive.org/details/localhistorians01richgoog"
+  ],
+  [
+   "The Monthly Chronicle, August 1889",
+   "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1889-08_3_30"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "All of the story and the trial, from John Webster, 1677, and from two men who were there",
+   "src": "https://archive.org/details/localhistorians01richgoog"
+  },
+  {
+   "says": "The place, and the rhyme",
+   "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1889-08_3_30"
+  },
+  {
+   "says": "The winter of 1630; the trial in August 1631",
+   "src": "https://archive.org/details/localhistorians01richgoog"
+  }
+ ],
+ "im": {
+  "f": "ghost-beside-bed-another-old-story",
+  "w": 944,
+  "h": 1100,
+  "c": {
+   "a": "Chapbook woodcut, from John Ashton, Chap-books of the Eighteenth Century, 1882",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/chapbooksofeight00ashtuoft/page/n85"
+  },
+  "cap": "A ghost beside a bed. It is from another old story, about a duke",
+  "x": [
+   {
+    "f": "old-church-chesterlestreet-across-river-great",
+    "w": 642,
+    "h": 1005,
+    "c": {
+     "a": "Sprague & Co, London, late 1800s",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/caddfd8e-81e1-5018-8b7b-98b10df693f8.jpeg"
+    },
+    "cap": "The old church at Chester-le-Street, across the river from Great Lumley"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -29,14 +29,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "chillingham",
-  "w": 900,
-  "h": 675,
+  "f": "courtyard-chillingham-drawn-1832-people-clothes",
+  "w": 1100,
+  "h": 699,
   "c": {
-   "a": "Glen Bowman",
-   "l": "CC BY 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle.jpg"
-  }
+   "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/westmorlandcumbe00rose/page/n280"
+  },
+  "cap": "The courtyard at Chillingham, drawn in 1832 with people in the clothes of an older time",
+  "x": [
+   {
+    "f": "chillingham",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Glen Bowman",
+     "l": "CC BY 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle.jpg"
+    },
+    "cap": "The front of Chillingham"
+   }
+  ]
  },
  "ex": null
 }

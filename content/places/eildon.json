@@ -45,14 +45,28 @@
   }
  ],
  "im": {
-  "f": "eildon",
-  "w": 900,
-  "h": 675,
+  "f": "eildon-hills-bemersyde-tweed-underneath-1913",
+  "w": 1100,
+  "h": 835,
   "c": {
-   "a": "Jenny Gumbrell",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Eildon_Village_-_geograph.org.uk_-_55018.jpg"
-  }
+   "a": "Hugh Thomson, Highways and Byways in the Border, 1913",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00languoft/page/n230"
+  },
+  "cap": "The Eildon Hills from Bemersyde, with the Tweed underneath, about 1913",
+  "x": [
+   {
+    "f": "eildon",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Jenny Gumbrell",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Eildon_Village_-_geograph.org.uk_-_55018.jpg"
+    },
+    "cap": "One of the Eildon Hills"
+   }
+  ]
  },
  "ex": null
 }

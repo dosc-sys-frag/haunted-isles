@@ -50,7 +50,21 @@
    "a": "Frglee at English Wikipedia",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Craigdarroch_House.jpeg"
-  }
+  },
+  "cap": "Craigdarroch House",
+  "x": [
+   {
+    "f": "battlefield-killiecrankie-where-john-fergusson-killed",
+    "w": 798,
+    "h": 1100,
+    "c": {
+     "a": "Unknown photographer, 1800s",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/6e634f5d-f8c8-5b3b-aaa3-2b12e0a1464c.jpeg"
+    },
+    "cap": "The battlefield of Killiecrankie, where John Fergusson was killed, in an old photograph"
+   }
+  ]
  },
  "ex": null
 }

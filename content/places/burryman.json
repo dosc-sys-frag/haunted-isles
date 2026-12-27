@@ -1,0 +1,76 @@
+{
+ "id": "burryman",
+ "nat": "Scotland",
+ "n": "The Burry Man",
+ "pl": "South Queensferry, near Edinburgh",
+ "k": "strange",
+ "era": "Every August",
+ "lat": 55.9901,
+ "lon": -3.3985,
+ "tag": "He's covered in burrs from head to foot, and he has to walk round the whole town",
+ "text": [
+  "On the second Friday in August a man goes into the pub at South Queensferry early in the morning, and they stick eleven thousand burrs on him. They're the kind that catch on your coat. They don't need any glue. They cover his arms and his legs and the whole of his face, and leave two holes for his eyes and a small one for his mouth, and he has a hat made of flowers. He can't sit down, and he can't put his arms by his sides. He holds on to two poles with flowers on them, and somebody walks on each side of him to help him keep them up.",
+  "He goes round the whole town like that, about nine miles, until six in the evening. Everybody has to give him whisky, and he drinks it through a straw. There are about thirty stops. Small children scream when they see him. It has to be a man who was born there. If one of his burrs falls off, people pick it up and keep it.",
+  "An old man in 1851 said that his mother had seen it when she was a girl, in 1746, and that it was just the same. Walter Scott tried to find out what it was for, and he couldn't. Some people in the town will tell you that he came up out of the sea. Some say that he takes all the town's bad luck away with him.",
+  "They had one at Buckie as well, up on the Moray coast, and there they knew exactly what it was for. When there weren't any herring the fishermen got hold of the man who made the barrels, and put him in a flannel shirt with burrs all over it, and wheeled him through the streets in a barrow, to make the fish come."
+ ],
+ "visit": "It's on the second Friday in August, from about nine in the morning, in the streets of the town. The Ferry Fair puts his route on its website. If you meet him, give him some money for luck.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Ferry Fair, with William Wallace Fyfe, 1851",
+   "https://www.ferryfair.co.uk/the-burry-man"
+  ],
+  [
+   "Thomas Orrock, a man of the town, 1880",
+   "https://archive.org/details/forthaslyricsan00orrogoog"
+  ],
+  [
+   "Ralph Jones, who walked round with him, 2024",
+   "https://unherd.com/2024/08/my-day-with-the-burryman/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The burrs, the flowers and the walk",
+   "src": "https://www.ferryfair.co.uk/the-burry-man"
+  },
+  {
+   "says": "What it was like in 2024",
+   "src": "https://unherd.com/2024/08/my-day-with-the-burryman/"
+  }
+ ],
+ "im": {
+  "f": "burrs-grow-burdock-this-old-print",
+  "w": 655,
+  "h": 832,
+  "c": {
+   "a": "Old botanical print, by way of Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/501f8a0f-b2d8-5763-8aab-a57af6ed2e38.jpeg"
+  },
+  "cap": "The burrs grow on burdock. This is an old print of the plant",
+  "whole": 1,
+  "x": [
+   {
+    "f": "forth-bridge-going-up-beside-south",
+    "w": 838,
+    "h": 1100,
+    "c": {
+     "a": "Photophane Co., March 1887",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5909b5f1-1de6-5146-8096-c4a5ee54c443.jpeg"
+    },
+    "cap": "The Forth Bridge going up beside South Queensferry in March 1887",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

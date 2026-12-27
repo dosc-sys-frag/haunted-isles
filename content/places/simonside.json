@@ -39,14 +39,28 @@
   }
  ],
  "im": {
-  "f": "simonside",
-  "w": 900,
-  "h": 675,
+  "f": "goblin-light-leads-man-edge-cliff",
+  "w": 1100,
+  "h": 668,
   "c": {
-   "a": "Carroll Pierce",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Simonside_Hills_-_geograph.org.uk_-_3550111.jpg"
-  }
+   "a": "T. H. Thomas, in Wirt Sikes, British Goblins, 1880",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/britishgoblinswe00sikerich/page/n42"
+  },
+  "cap": "A goblin with a light leads a man to the edge of a cliff. This one was in Wales, and they told the same story",
+  "x": [
+   {
+    "f": "simonside",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Carroll Pierce",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Simonside_Hills_-_geograph.org.uk_-_3550111.jpg"
+    },
+    "cap": "Below the Simonside Hills"
+   }
+  ]
  },
  "ex": null
 }

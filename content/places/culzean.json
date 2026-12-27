@@ -42,14 +42,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "culzean",
-  "w": 900,
-  "h": 675,
+  "f": "culzean-cliff-sea-1815-caves-are",
+  "w": 1100,
+  "h": 730,
   "c": {
-   "a": "Jamesx12345",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Culzean_Castle_house_and_gardens_01.JPG"
-  }
+   "a": "William Daniell, A Voyage Round Great Britain, 1814 to 1825",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/voyageroundgreat01aytorich/page/n534"
+  },
+  "cap": "Culzean on its cliff, from the sea, about 1815. The caves are down in the rock underneath",
+  "x": [
+   {
+    "f": "culzean",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Jamesx12345",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Culzean_Castle_house_and_gardens_01.JPG"
+    },
+    "cap": "Culzean and its gardens"
+   }
+  ]
  },
  "ex": null
 }

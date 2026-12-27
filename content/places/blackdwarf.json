@@ -1,0 +1,89 @@
+{
+ "id": "blackdwarf",
+ "nat": "Scotland",
+ "n": "The Black Dwarf",
+ "pl": "Manor Kirkyard, Kirkton Manor, near Peebles, Scottish Borders",
+ "k": "strange",
+ "era": "About 1740 to 1811",
+ "lat": 55.6211,
+ "lon": -3.2529,
+ "tag": "He locked the door, took hold of Walter Scott's wrist, and asked him if he had any power",
+ "text": [
+  "David Ritchie's legs were so bent that he was only about three and a half feet high, and people had been unkind to him all his life. He came to Manor Water and built himself a cottage with his own hands, with very thick walls, and a door that was only three and a half feet high. He could walk straight in, and everybody else had to bend down. He made a garden with a high wall round it. It was full of rowan trees. Rowan keeps off witches, and he never went out without a piece of it in his pocket.",
+  "In 1797 a young lawyer was staying near by, and they took him to see David Ritchie. It was Walter Scott. He was lame himself. The dwarf looked at him for a while and grinned. Then he went and locked the door, twice, and came back and got hold of Scott by the wrist, and his hand was like iron. \"Man,\" he said, \"hae ye ony poo'er?\"",
+  "He meant magic. Scott said no, he hadn't. The dwarf turned round and made a sign, and an enormous black cat that nobody had noticed jumped up on to a shelf. \"He has poo'er,\" said David Ritchie. \"Ay, he has poo'er.\" He sat down in his chair and grinned at them all, and no one said anything. When they got outside Scott was as white as a sheet, and he was shaking. He put him in a book in the end, and called it The Black Dwarf.",
+  "David Ritchie died in 1811. He wanted to be buried by himself in a place that he'd chosen, with rowans round him to keep things away. They put him in the churchyard with everybody else. People say that the body snatchers came for him, and sold him to the doctors in Edinburgh. But somebody has planted a rowan there."
+ ],
+ "visit": "He's buried in the churchyard at Kirkton Manor. His cottage is further up the valley. It's a private building, and you can see it from the road.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Chambers, A History of Peeblesshire, 1864",
+   "https://archive.org/details/cu31924095147702"
+  ],
+  [
+   "Robert Chambers, Popular Rhymes of Scotland",
+   "https://archive.org/details/popularrhymesofs00chamuoft"
+  ],
+  [
+   "Andrew and John Lang, Highways and Byways in the Border, 1913",
+   "https://www.gutenberg.org/ebooks/47800"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The cottage with the low door, the garden, and Scott's visit in 1797",
+   "src": "https://archive.org/details/cu31924095147702"
+  },
+  {
+   "says": "The rowan in his pocket",
+   "src": "https://archive.org/details/popularrhymesofs00chamuoft"
+  },
+  {
+   "says": "The grave",
+   "src": "https://www.gutenberg.org/ebooks/47800"
+  }
+ ],
+ "im": {
+  "f": "black-dwarf-his-door-walter-scotts",
+  "w": 743,
+  "h": 1100,
+  "c": {
+   "a": "Walter Paget, The Black Dwarf, 1893",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/blackdwarfandleg0005sirw/page/n152"
+  },
+  "cap": "The Black Dwarf at his door, in Walter Scott's book. The artist made him up, and nobody here is meant to be David Ritchie",
+  "x": [
+   {
+    "f": "david-ritchies-cottage-manor-valley-1913",
+    "w": 1100,
+    "h": 896,
+    "c": {
+     "a": "Hugh Thomson, Highways and Byways in the Border, 1913",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00languoft/page/n363"
+    },
+    "cap": "David Ritchie's cottage in the Manor valley, about 1913. It had been altered since his time"
+   },
+   {
+    "f": "manor-valley-under-heavy-cloud",
+    "w": 1100,
+    "h": 758,
+    "c": {
+     "a": "Copley Fielding, about 1830",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/findenslandscape00findrich/page/n50"
+    },
+    "cap": "The Manor valley under heavy cloud"
+   }
+  ]
+ },
+ "ex": null
+}

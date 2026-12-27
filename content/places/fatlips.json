@@ -1,0 +1,81 @@
+{
+ "id": "fatlips",
+ "nat": "Scotland",
+ "n": "The woman who never saw the day",
+ "pl": "Dryburgh Abbey, near St Boswells, Scottish Borders",
+ "k": "strange",
+ "era": "About 1745 to 1760",
+ "lat": 55.5772,
+ "lon": -2.6503,
+ "tag": "She lived in a cellar in the ruins, and somebody in iron shoes tidied it up when she was out",
+ "text": [
+  "In the 1740s, after Bonnie Prince Charlie's rising, a woman came to Dryburgh and went to live in the ruins of the abbey, in a dark cellar under the ground. She had two or three hens for company. She never came out in the daytime. When it was quite dark she'd walk over to one of the big houses near by, and they gave her something to eat, and she sat with them. At twelve she lit her candle and went back.",
+  "They asked her how she could bear it down there. She said that it was always nice when she got home. There was a little man who came in while she was away and put everything straight for her. He wore heavy iron shoes, and he stamped on the clay floor with them to get the damp out. She called him Fatlips. Nobody else ever saw him, and hardly anyone dared to go down there after dark.",
+  "She wouldn't say why she did it. People found out, or thought that they had, that there had been a man, and he'd gone away to fight in the rising. She had sworn that she wouldn't look at the sun again until he came back, and he'd been killed.",
+  "One of the houses that she went to belonged to Sir Walter Scott's great-grandfather, and Scott was told about her when he was small. In the 1830s there was still an old woman in the village who had known her, and could remember the hens. The stone trough that they drank out of was by the cellar door. The woman lived down there until she died."
+ ],
+ "visit": "The abbey is looked after by Historic Environment Scotland, and there's a ticket. Look up the opening times before you travel.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Walter Scott, Minstrelsy of the Scottish Border",
+   "https://www.gutenberg.org/ebooks/45778"
+  ],
+  [
+   "Sir David Erskine, Annals and Antiquities of Dryburgh, 1836",
+   "https://archive.org/details/annalsandantiqu00erskgoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The vow, the vault, the neighbours who fed her, Fatlips and his iron shoes",
+   "src": "https://www.gutenberg.org/ebooks/45778"
+  },
+  {
+   "says": "The same, from the old people at Dryburgh",
+   "src": "https://archive.org/details/annalsandantiqu00erskgoog"
+  }
+ ],
+ "im": {
+  "f": "ruins-dryburgh-abbey-1850",
+  "w": 841,
+  "h": 1100,
+  "c": {
+   "a": "Robert Billings, engraved by J. Godfrey, about 1850",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/baronialecclesia02billiala/page/n40"
+  },
+  "cap": "The ruins of Dryburgh Abbey about 1850",
+  "x": [
+   {
+    "f": "broken-arches-dryburgh-tomb-dark-behind",
+    "w": 845,
+    "h": 1100,
+    "c": {
+     "a": "Robert Billings, about 1850",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/baronialecclesia02billiala/page/n38"
+    },
+    "cap": "The broken arches at Dryburgh, with a tomb in the dark behind them"
+   },
+   {
+    "f": "dryburgh-abbey-trees-old-photograph",
+    "w": 769,
+    "h": 1100,
+    "c": {
+     "a": "Unknown photographer, 1800s, Getty Museum",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/41733f0b-5b08-58f6-9498-ae4a13946aab.jpeg"
+    },
+    "cap": "Dryburgh Abbey in the trees, in an old photograph"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,89 @@
+{
+ "id": "damian",
+ "nat": "Scotland",
+ "n": "The man who flew off the castle",
+ "pl": "Stirling Castle, Stirling",
+ "k": "strange",
+ "era": "September 1507",
+ "lat": 56.1243,
+ "lon": -3.9487,
+ "tag": "He blamed the feathers, because some of them had come off a hen",
+ "text": [
+  "James the Fourth had an alchemist at Stirling, an Italian called John Damian, and he was very fond of him. They played cards together. Damian was trying to make the thing that turns everything else into gold, and the King's accounts show what was spent on it. There was gold, and it was turned into oil. There were glass flasks, and quicksilver, and coals for the furnace, and a man to look after it, and a great deal of whisky. He never did make it.",
+  "In September 1507 the King was sending some men to France, and Damian said that he'd be there before them. He was going to fly. He had a pair of wings made out of feathers, and they told everybody what day it would be, and people came from all over the country. The King came out to watch. Damian had the wings tied on to him, and he jumped off the wall.",
+  "He came down with a terrible thump. They all ran to see, and they didn't know if they ought to be sorry or not. He'd broken his thigh. He lay there and explained to them what had gone wrong. He had asked for eagle feathers, and somebody had put in some from a hen, and a hen doesn't want to go up in the sky. It wants to be on the dunghill. That was what had pulled him down.",
+  "The King didn't mind. That October he paid for some more wine for the furnace, and before long they were playing cards again."
+ ],
+ "visit": "The castle is open nearly every day of the year, with a ticket. Look up the opening times before you travel.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Bishop John Leslie, History of Scotland, 1570, in Dunbar's Poems, 1860",
+   "https://archive.org/details/lifeandpoemswil00pategoog"
+  ],
+  [
+   "The same bishop, put into Scots in 1596",
+   "https://archive.org/details/historiescotlan03murigoog"
+  ],
+  [
+   "The king's account books, 1505 to 1508",
+   "https://archive.org/details/accountsoflordhi03scot"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The wings, the broken thigh bone, and the hen's feathers",
+   "src": "https://archive.org/details/lifeandpoemswil00pategoog"
+  },
+  {
+   "says": "The furnaces, the gold, the whisky and the money that he was given",
+   "src": "https://archive.org/details/accountsoflordhi03scot"
+  }
+ ],
+ "im": {
+  "f": "another-man-stepping-off-cliff-wings",
+  "w": 682,
+  "h": 1100,
+  "c": {
+   "a": "Wood engraving by P. Sellier, Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/rkxndsgr"
+  },
+  "cap": "Another man stepping off a cliff in wings. He's out of an old French story, and he isn't Damian",
+  "whole": 1,
+  "x": [
+   {
+    "f": "stirling-castle-rock-drawn-1800s-nobody",
+    "w": 1100,
+    "h": 768,
+    "c": {
+     "a": "G. F. Robson, in J. P. Lawson's Scotland, about 1870",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scotland00laws/page/n576"
+    },
+    "cap": "Stirling Castle on its rock, drawn in the 1800s. Nobody says which wall he jumped off"
+   },
+   {
+    "f": "alchemists-workshop-painted-james-nasmyth-edinburgh",
+    "w": 1100,
+    "h": 764,
+    "c": {
+     "a": "James Nasmyth, photographed for the Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/c7ffafd4-f95b-5cbc-99d3-029a1ee28fd1.jpeg"
+    },
+    "cap": "An alchemist's workshop, painted by James Nasmyth of Edinburgh. It isn't Damian's"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "stirling"
+ ]
+}

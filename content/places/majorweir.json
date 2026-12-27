@@ -1,0 +1,86 @@
+{
+ "id": "majorweir",
+ "nat": "Scotland",
+ "n": "Major Weir's stick",
+ "pl": "West Bow, Edinburgh",
+ "k": "haunt",
+ "era": "1670 to about 1780",
+ "lat": 55.9489,
+ "lon": -3.1936,
+ "tag": "It answered the door for him, and it walked in front of him down the street with a lantern",
+ "text": [
+  "Major Weir was the holiest man in Edinburgh. He was very tall, and he had a big nose and a black cloak, and looked at the ground when he walked. People crowded into his house in the West Bow to hear him pray. But he could only do it if he was leaning on his stick. Afterwards everybody remembered things about that stick. He could send it to the shop by itself. It answered the door. On dark nights they had seen it going down the Lawnmarket in front of him with a lantern.",
+  "In 1670, when he was old, he stood up and said that he'd done terrible things all his life. It was all true, and some of it was about his own sister. Nobody believed him at first, and it was some time before he could get anybody to arrest him. When they asked him to pray he only screamed. They burnt him, and they threw the stick on the fire after him, and people who were there said that it twisted about, and it was a long time burning. His sister had lived with him all that time. She said that the power was all in the stick. She was out of her mind by then, and they hanged her.",
+  "The house stood empty for more than a hundred years, because nobody would live in it. It was all lit up at midnight, and you could hear dancing, and somebody spinning. The Major used to come out of the alley on a black horse, and the horse had no head. Now and then a coach and six came down the Bow in the small hours and stopped outside, and after a few minutes it went away again.",
+  "In about 1780 an old soldier and his wife took it, because it was cheap. They were lying in bed on the first night, with a little light still coming from the fire. A calf came in. It put its front feet up on the end of the bed and looked at them for some time. Then it went away. So did they, in the morning. People thought that the house had been pulled down a long time ago, but in 2014 it was reported that a bit of it is still there, inside the Quaker Meeting House. They use it for the lavatories."
+ ],
+ "visit": "The Quaker Meeting House on Victoria Terrace is where part of the house is said to be. It's a place of worship, so look from outside.",
+ "grade": {
+  "last": "About 1780",
+  "by": "William Patullo and his wife",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Robert Chambers, Traditions of Edinburgh",
+   "https://archive.org/details/traditionsofedin00chamuoft"
+  ],
+  [
+   "Mercat Tours, 2014",
+   "https://www.mercattours.com/blog-post/the-wizard-and-the-water-closet"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The stick, the lantern, the burning, the lights and the coach, and the night that somebody moved in",
+   "src": "https://archive.org/details/traditionsofedin00chamuoft"
+  },
+  {
+   "says": "What's left of the house",
+   "src": "https://www.mercattours.com/blog-post/the-wizard-and-the-water-closet"
+  }
+ ],
+ "im": {
+  "f": "major-weirs-house-back-little-court",
+  "w": 789,
+  "h": 1097,
+  "c": {
+   "a": "James Riddel, in Chambers, Traditions of Edinburgh, 1912",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/traditionsofedin00chamuoft/page/n74"
+  },
+  "cap": "Major Weir's house at the back of its little court, as James Riddel drew it",
+  "x": [
+   {
+    "f": "top-west-bow-1830-going-down",
+    "w": 1100,
+    "h": 725,
+    "c": {
+     "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/edinburghitsneig00gowa/page/n32"
+    },
+    "cap": "The top of the West Bow in about 1830, going down between the old houses"
+   },
+   {
+    "f": "major-weirs-land-west-bow-old",
+    "w": 1100,
+    "h": 775,
+    "c": {
+     "a": "James Grant, Cassell's Old and New Edinburgh, about 1881",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cassellsoldnewed01gran/page/n350"
+    },
+    "cap": "Major Weir's Land in the West Bow, from an old drawing"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "greyfriars",
+  "marykings",
+  "vaults"
+ ]
+}

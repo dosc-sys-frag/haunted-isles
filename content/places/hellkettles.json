@@ -1,0 +1,64 @@
+{
+ "id": "hellkettles",
+ "nat": "England",
+ "n": "The Hell Kettles",
+ "pl": "near Croft and Hurworth, Darlington, County Durham",
+ "k": "strange",
+ "era": "Christmas 1178",
+ "lat": 54.49212,
+ "lon": -1.56711,
+ "tag": "The ground stood up as high as a church tower, and stayed there until it got dark",
+ "text": [
+  "At Christmas in 1178, on some flat land by the River Tees, the ground began to rise. By nine o'clock in the morning it was as high as a tower. It stood there all day, and people came and looked at it. At sunset it fell in, with a noise so terrible that some of them are supposed to have died of fright. Where it had been there was a deep black pool.",
+  "There were three or four pools there later on, and they were called the Hell Kettles. People said that the Devil boiled souls in them, and that you could hear them yelling. Somebody once put one of the Bishop of Durham's ducks into a kettle, with a mark on it, and it came up in the river at Croft bridge. No dog would swim in them. There are two left now, in a field by the main road, and one of them is always cloudy and the other's as clear as glass. Lewis Carroll lived at Croft when he was a boy, and people there say that's where he got the hole that Alice falls down.",
+  "Once a farmer was carting his hay on St Barnabas's Day, which is 11 June, when you weren't supposed to work. Somebody told him that he shouldn't. \"I'll hae my cart load of hay,\" he said, \"whether God will or nay.\" The ground opened, and he went into the kettle with the cart and the horses, and the hay on top of them. When the water's clear you can see them at the bottom."
+ ],
+ "visit": "They're in a field beside the A167 between Darlington and Croft. We couldn't find a path to the edge, so look from the road. The water's deep. It's a fast road, so don't stop on it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. H. D. Longstaffe, The History of Darlington, 1854",
+   "https://archive.org/details/historyantiquiti00long"
+  ],
+  [
+   "Roger of Howden and the Brompton chronicle, in the Monthly Chronicle, October 1887",
+   "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1887-10_1_8"
+  ],
+  [
+   "Hidden Teesside, 2017",
+   "https://www.hidden-teesside.co.uk/2017/12/29/hell-kettles-croft-on-tees"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The farmer on St Barnabas's Day, and what he said",
+   "src": "https://archive.org/details/historyantiquiti00long"
+  },
+  {
+   "says": "Christmas 1178, the ground as high as a tower, the fall at sunset; the Bishop's duck",
+   "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1887-10_1_8"
+  },
+  {
+   "says": "Two left, one cloudy and one clear; Lewis Carroll",
+   "src": "https://www.hidden-teesside.co.uk/2017/12/29/hell-kettles-croft-on-tees"
+  }
+ ],
+ "im": {
+  "f": "devils-boiling-souls-great-kettle-this",
+  "w": 1041,
+  "h": 1100,
+  "c": {
+   "a": "The Kalender of Shepherdes, Paris, 1503, from the facsimile of 1892",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/kalenderofshephe00pyns/page/n191"
+  },
+  "cap": "Devils boiling souls in a great kettle. This is from a book printed in 1503, and it has nothing to do with Darlington"
+ },
+ "ex": null
+}

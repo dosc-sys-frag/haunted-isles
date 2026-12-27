@@ -1,0 +1,58 @@
+{
+ "id": "holypool",
+ "nat": "Scotland",
+ "n": "St Fillan's bell",
+ "pl": "St Fillan's Holy Pool, Strathfillan, near Tyndrum, Stirling",
+ "k": "strange",
+ "era": "9 August 1798",
+ "lat": 56.42298,
+ "lon": -4.67564,
+ "tag": "If you stole it, it was supposed to fly home by itself, ringing all the way",
+ "text": [
+  "When somebody went out of their mind they were brought to St Fillan's Pool, sometimes from thirty miles away. They were thrown in after sunset, with a rope round the waist. They had to get nine stones up off the bottom, and walk three times round each of three heaps on the bank, and leave the stones there. Then they were taken to the old church and tied down on the ground, with hay over them, and St Fillan's bell was put over their heads. They stayed there all night. If the knots had come undone by the morning they were cured.",
+  "The bell was hundreds of years old, and it used to lie on a gravestone out in the open, because there was no need to lock it up. It had flown there through the air in the first place. A soldier saw it going over and shot at it, and that was how it got the crack. People said that if anybody took it away it would always be back in the churchyard the next morning.",
+  "On 9 August 1798 an Englishman rode over from the inn at Tyndrum. He met a girl who had been coming for months, and she was no better at all. He thought that the whole thing was nonsense. So he took the bell, to see what it would do. An old woman asked him what he wanted with it, and he told her that he had a mad relation at home. She said that it was no use without the pool. He got on his horse and galloped off with it.",
+  "It didn't come back. It was in a house in Hertfordshire for seventy-one years. Then a Scottish bishop got talking to somebody at a friend's house, and found out where it was, and brought it back. It's in the museum in Edinburgh. The pool had stopped working by then. They said that a farmer had put a mad bull in it, to see if the water worked on animals, and it had never cured anybody since."
+ ],
+ "visit": "The West Highland Way goes past it, between Kirkton and Tyndrum. It's open at all times. The river is fast and cold.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Bishop Forbes, with the journal of the man who took it, Society of Antiquaries of Scotland, 1870",
+   "https://journals.socantscot.org/index.php/psas/article/download/5423/5394/5384"
+  ],
+  [
+   "J. M. Mackinlay, Folklore of Scottish Lochs and Springs, 1893",
+   "https://archive.org/details/folkloreofscotti00mackuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The pool, the stones, the night in the church, the flying, the crack, 9 August 1798 and how it came back",
+   "src": "https://journals.socantscot.org/index.php/psas/article/download/5423/5394/5384"
+  },
+  {
+   "says": "The bull",
+   "src": "https://archive.org/details/folkloreofscotti00mackuoft"
+  }
+ ],
+ "im": {
+  "f": "st-fillans-bell-drawn-had-just",
+  "w": 714,
+  "h": 862,
+  "c": {
+   "a": "Proceedings of the Society of Antiquaries of Scotland, 1870",
+   "l": "Out of copyright",
+   "u": "https://journals.socantscot.org/index.php/psas/article/view/5423"
+  },
+  "cap": "St Fillan's bell, drawn when it had just come back to Scotland. It's about a foot high",
+  "whole": 1
+ },
+ "ex": null
+}

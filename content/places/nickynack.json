@@ -1,0 +1,53 @@
+{
+ "id": "nickynack",
+ "nat": "England",
+ "n": "The white ghost and the black ghost",
+ "pl": "Nicky-Nack Field, Tudhoe, near Spennymoor, County Durham",
+ "k": "haunt",
+ "era": "The 1700s",
+ "lat": 54.7239,
+ "lon": -1.59028,
+ "tag": "He put on a sheet to frighten the boy, and he didn't know what was standing behind him",
+ "text": [
+  "It was some time in the 1700s. The harvest was in, and they were having a supper at a farm in Tudhoe, and they ran out of drink. The nearest pub was a mile and a half away. So they put some money together and sent a poor simple lad to get some more. He was gone for nearly three hours. One of the men got tired of waiting, and swore that he'd give him a fright. He took a white sheet and wrapped it round himself, and went down to meet him at Nicky-Nack Field.",
+  "They waited, and nobody came back. It was getting light when the boy ran in, shaking. They asked him if he'd seen anything.",
+  "He had, he said. He'd seen a white ghost, and it had frightened him. But there was a black one behind it. So he'd shouted, \"Black ghost catch white ghost.\" The white one looked round and saw it, and screamed, and tried to run. The black one was too quick for him. They had a long struggle, and then it flew away and took him with it.",
+  "When the sun was up they went to look. There were some bits of torn sheet in the field, and that was all they ever found of him."
+ ],
+ "visit": "The old road runs down from Tudhoe towards Sunderland Bridge. The fields beside it are farmed, so keep to the road.",
+ "grade": {
+  "last": "The 1700s",
+  "by": "A miller of Tudhoe, and the reapers",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "Richardson's Local Historian's Table Book, 1843",
+   "https://archive.org/details/localhistorians01richgoog"
+  ],
+  [
+   "William Brockie, Legends and Superstitions of the County of Durham, 1886",
+   "https://archive.org/details/legendssuperstit00broc"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The reapers, the boy, the sheet, the white ghost and the black ghost",
+   "src": "https://archive.org/details/localhistorians01richgoog"
+  }
+ ],
+ "im": {
+  "f": "black-devil-close-behind-somebody-air",
+  "w": 1033,
+  "h": 860,
+  "c": {
+   "a": "Old woodcut, from John Ashton, The Devil in Britain and America, 1896",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/devilinbritainam00ashtrich/page/n182"
+  },
+  "cap": "A black devil close behind somebody in the air. An old woodcut, and not of Nicky-Nack Field"
+ },
+ "ex": null
+}

@@ -38,7 +38,32 @@
    "a": "Unknown authorUnknown author",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Lambton_Worm.jpg"
-  }
+  },
+  "cap": "The knight and the worm, in another old drawing",
+  "x": [
+   {
+    "f": "john-lambton-fighting-worm-river-blades",
+    "w": 835,
+    "h": 1100,
+    "c": {
+     "a": "John D. Batten, in Joseph Jacobs, More English Fairy Tales, 1894",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/moreenglishfairy00jacoiala/page/n234"
+    },
+    "cap": "John Lambton fighting the worm in the river, with blades all over his armour"
+   },
+   {
+    "f": "lambton-castle-hill-above-wear",
+    "w": 1100,
+    "h": 769,
+    "c": {
+     "a": "Monthly Chronicle of North-Country Lore and Legend, 1889",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/monthlychronicle03jubiuoft/page/n168"
+    },
+    "cap": "Lambton Castle, on the hill above the Wear"
+   }
+  ]
  },
  "ex": null
 }

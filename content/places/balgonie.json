@@ -53,7 +53,21 @@
    "a": "No machine-readable author provided. Supergolden assumed (ba",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:BalgonieCastle04.jpg"
-  }
+  },
+  "cap": "Balgonie Castle today",
+  "x": [
+   {
+    "f": "courtyard-1880s-only-labourers-were-living",
+    "w": 1100,
+    "h": 667,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes01macg/page/n400"
+    },
+    "cap": "The courtyard in the 1880s, when only labourers were living there and most of it was falling down"
+   }
+  ]
  },
  "ex": null
 }

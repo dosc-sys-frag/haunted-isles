@@ -50,7 +50,32 @@
    "a": "Jonathan Oldenbuck",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Barnbougle02.JPG"
-  }
+  },
+  "cap": "Barnbougle Castle on the shore",
+  "x": [
+   {
+    "f": "barnbougle-still-ruin-before-lord-rosebery",
+    "w": 1100,
+    "h": 726,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1892",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes04macg/page/n397"
+    },
+    "cap": "Barnbougle when it was still a ruin, before Lord Rosebery had it rebuilt"
+   },
+   {
+    "f": "castle-along-shore-1800s",
+    "w": 1100,
+    "h": 721,
+    "c": {
+     "a": "C. Stanfield, in J. P. Lawson's Scotland, about 1870",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scotland00laws/page/n292"
+    },
+    "cap": "The castle from along the shore in the 1800s"
+   }
+  ]
  },
  "ex": null
 }

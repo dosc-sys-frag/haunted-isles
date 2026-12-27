@@ -1,0 +1,71 @@
+{
+ "id": "goblinha",
+ "nat": "Scotland",
+ "n": "The Goblin Ha'",
+ "pl": "Yester Castle, near Gifford, East Lothian",
+ "k": "strange",
+ "era": "The 1200s",
+ "lat": 55.8914,
+ "lon": -2.711,
+ "tag": "Demons were supposed to have made it, a long way under the ground, and in 1737 somebody was living there",
+ "text": [
+  "Hugh Gifford was a wizard, and when he wanted a hall under his castle he didn't use workmen. People could hear it being made. It sounded like the sea in the caves at Dunbar. He died in 1267, and in the 1440s an abbot who was writing the history of Scotland put it down that the place had been built by demons, and said that he had it from much older books.",
+  "The castle's in the woods now and it's mostly fallen down. The hall is still perfect. There's a very low door in the side of the mound, and a passage cut through the rock, and the roof gets higher as you go in. Then you're in a big stone room with a pointed ceiling, like a church. In the far corner there's another stair, that goes down in the dark to where the well was. In 1737 the Marquis of Tweeddale's falconer had it for his house. It's locked now, and you can look in through the bars.",
+  "When his daughter married a neighbour, Gifford picked a pear off a tree and gave it to the two of them. As long as they had that pear, he told them, nothing bad would happen to the family. They put it in a silver box. It was as good as new four hundred years later. Then in 1692 there was a new bride in the house, and she opened the box and had a bite of it. It went as hard as stone. After that her husband gambled away all his money, and had to sell the house to his brother. Then the brother and both of his sons were drowned in a flood.",
+  "The family are said to have the pear still. It has the marks of her teeth in it."
+ ],
+ "visit": "The ruin is in the woods of a private estate, about an hour's walk from Gifford. It's steep above the water, and the way into the hall is said to be locked.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Walter Bower, 1440s, and two walkers, on Fabulous North",
+   "https://fabulousnorth.com/yester-castle-and-goblin-ha/"
+  ],
+  [
+   "Walter Scott, notes to Marmion, 1808",
+   "https://archive.org/details/marmiontaleoffl00scot"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Built by the art of the devil, and what it's like now",
+   "src": "https://fabulousnorth.com/yester-castle-and-goblin-ha/"
+  },
+  {
+   "says": "The falconer of 1737, the steps and the well; how Gifford came to the king",
+   "src": "https://archive.org/details/marmiontaleoffl00scot"
+  }
+ ],
+ "im": {
+  "f": "inside-goblin-ha-drawn-1880s",
+  "w": 736,
+  "h": 1100,
+  "c": {
+   "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/castellateddomes01macg/page/n139"
+  },
+  "cap": "Inside the Goblin Ha', drawn in the 1880s",
+  "x": [
+   {
+    "f": "what-left-yester-castle-1880s-doorway",
+    "w": 1003,
+    "h": 1100,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes01macg/page/n137"
+    },
+    "cap": "What was left of Yester Castle in the 1880s, with the doorway of the hall underneath",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

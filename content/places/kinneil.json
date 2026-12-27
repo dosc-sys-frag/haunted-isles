@@ -42,14 +42,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "kinneil",
-  "w": 500,
-  "h": 375,
+  "f": "kinneil-house-east-1880s-bushes-growing",
+  "w": 1100,
+  "h": 767,
   "c": {
-   "a": "Tom Sargent",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Kinneil_House.jpg"
-  }
+   "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1889",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/castellateddomes03macguoft/page/n254"
+  },
+  "cap": "Kinneil House from the east in the 1880s, with the bushes growing up round it",
+  "x": [
+   {
+    "f": "kinneil",
+    "w": 500,
+    "h": 375,
+    "c": {
+     "a": "Tom Sargent",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Kinneil_House.jpg"
+    },
+    "cap": "Kinneil House from the drive"
+   }
+  ]
  },
  "ex": null
 }

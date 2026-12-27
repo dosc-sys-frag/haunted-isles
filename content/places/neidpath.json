@@ -54,14 +54,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "neidpath",
-  "w": 600,
-  "h": 900,
+  "f": "neidpath-castle-over-tweed-1913",
+  "w": 739,
+  "h": 1100,
   "c": {
-   "a": "Colin",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Neidpath_Castle_2014_1.jpg"
-  }
+   "a": "Hugh Thomson, Highways and Byways in the Border, 1913",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00languoft/page/n360"
+  },
+  "cap": "Neidpath Castle over the Tweed, about 1913",
+  "x": [
+   {
+    "f": "neidpath",
+    "w": 600,
+    "h": 900,
+    "c": {
+     "a": "Colin",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Neidpath_Castle_2014_1.jpg"
+    },
+    "cap": "Neidpath on its rock"
+   }
+  ]
  },
  "ex": null
 }

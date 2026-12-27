@@ -30,14 +30,15 @@
  "checked": "2026-12-22",
  "claims": [],
  "im": {
-  "f": "hexham",
-  "w": 900,
-  "h": 675,
+  "f": "inside-hexham-abbey-1832-has-old",
+  "w": 706,
+  "h": 1100,
   "c": {
-   "a": "Dickpenn",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Hexham_BeaumontStreet.jpg"
-  }
+   "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/westmorlandcumbe00rose/page/n143"
+  },
+  "cap": "Inside Hexham Abbey, in 1832. It has old stone heads of its own"
  },
  "ex": null
 }

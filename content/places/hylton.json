@@ -30,14 +30,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "hylton",
-  "w": 500,
-  "h": 375,
+  "f": "cauld-lad-cloak-hood-that-they",
+  "w": 1028,
+  "h": 1100,
   "c": {
-   "a": "Craigy",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Hylton_Castle.jpg"
-  }
+   "a": "John D. Batten, in Joseph Jacobs, English Fairy Tales, first printed 1890",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/englishfairytale00jaco/page/n249"
+  },
+  "cap": "The Cauld Lad in the cloak and hood that they made for him",
+  "x": [
+   {
+    "f": "hylton-castle-through-trees-people-still",
+    "w": 1100,
+    "h": 749,
+    "c": {
+     "a": "John H. Ingram, The Haunted Homes and Family Traditions of Great Britain, 1897",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/hauntedhomesfami00ingr/page/n150"
+    },
+    "cap": "Hylton Castle through the trees, when people still lived in it"
+   },
+   {
+    "f": "front-hylton-castle-1846",
+    "w": 907,
+    "h": 1100,
+    "c": {
+     "a": "R. W. Billings, Architectural Antiquities of the County of Durham, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/illustrationsofa00bill/page/n137"
+    },
+    "cap": "The front of Hylton Castle, in 1846"
+   },
+   {
+    "f": "hylton",
+    "w": 500,
+    "h": 375,
+    "c": {
+     "a": "Craigy",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Hylton_Castle.jpg"
+    },
+    "cap": "Hylton Castle today"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,74 @@
+{
+ "id": "cowell",
+ "nat": "Scotland",
+ "n": "The Well of the Co'",
+ "pl": "Mull of Galloway, near Drummore, Dumfries and Galloway",
+ "k": "strange",
+ "era": "Until the 1870s",
+ "lat": 54.6457,
+ "lon": -4.8787,
+ "tag": "They held the child by one leg and put it in head first, just before the sun came up",
+ "text": [
+  "There are three holes in the rocks at the bottom of the cliff on the Mull of Galloway, and the sea fills them up twice a day. The big one is round, like a pot, and about five feet across. There's a cave beside them, where a saint is supposed to have lived. She was called Medan. A knight wouldn't leave her alone, and he told her that it was because of her eyes, so she pulled them out and threw them at him. There was a spring where they fell, and she washed in it and got them back.",
+  "On the first Sunday in May nearly everybody in the parish used to go down there. It was called Co' Sunday, because of the cave. They took the children who weren't growing, or who were ill and nobody knew why. They had to be there before the sun rose. Somebody took hold of the child by one leg and pushed it into the big pool, head first, right under. Then the leg that they'd been holding had to be dipped in the second pool, because that was the only part that was still dry. They washed its eyes in the third. They left something for the saint on a stone in the cave, and stayed there for the rest of the day talking.",
+  "In 1870 a doctor went to measure the pools, and he talked to somebody who'd seen it done. People were still bringing children now and then, and some of them had come a long way. He looked in the doorway of the cave and found the coins that they had left. The oldest had Charles the First on it. No one told him the name of any child who had got better.",
+  "There's no path down now. You can see the big pool from the top of the cliff."
+ ],
+ "visit": "There's no path down to the wells, and nobody should try to climb. You can see the round pool from the top of the cliff.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "J. M. Mackinlay, Folklore of Scottish Lochs and Springs, 1893",
+   "https://archive.org/details/FolkloreOfScottishLochsAndSprings"
+  ],
+  [
+   "C. H. Dick, Highways and Byways in Galloway and Carrick, 1916",
+   "https://archive.org/details/highways-byways-galloway-carrick-images"
+  ],
+  [
+   "J. Maxwell Wood, Witchcraft in the South-West of Scotland, 1911",
+   "https://www.gutenberg.org/ebooks/43966"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The three pools, the child held by one leg, the first Sunday in May, the offering in the cave; from Dr Trotter, who measured them in 1870",
+   "src": "https://archive.org/details/FolkloreOfScottishLochsAndSprings"
+  },
+  {
+   "says": "Nearly the whole parish",
+   "src": "https://archive.org/details/highways-byways-galloway-carrick-images"
+  }
+ ],
+ "im": {
+  "f": "cliffs-mull-galloway-1815",
+  "w": 1100,
+  "h": 743,
+  "c": {
+   "a": "William Daniell, A Voyage Round Great Britain, 1814 to 1825",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/voyageroundgreat01aytorich/page/n500"
+  },
+  "cap": "The cliffs at the Mull of Galloway about 1815",
+  "x": [
+   {
+    "f": "st-medans-chapel-foot-cliff-1920",
+    "w": 888,
+    "h": 1100,
+    "c": {
+     "a": "William Learmonth, Kirkcudbrightshire and Wigtownshire, 1920",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/kirkcudbrightshi00learuoft/page/n69"
+    },
+    "cap": "St Medan's Chapel at the foot of the cliff, about 1920. The low door leads into her cave"
+   }
+  ]
+ },
+ "ex": null
+}

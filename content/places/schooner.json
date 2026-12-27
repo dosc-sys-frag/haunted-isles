@@ -46,7 +46,21 @@
    "a": "EoRdE6",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Schooner_Hotel,_Northumberland.jpg"
-  }
+  },
+  "cap": "The Schooner Hotel",
+  "x": [
+   {
+    "f": "alnmouth-sand-hills-1920",
+    "w": 1100,
+    "h": 794,
+    "c": {
+     "a": "Hugh Thomson, in P. Anderson Graham, Highways and Byways in Northumbria, 1920",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00grahrich/page/n194"
+    },
+    "cap": "Alnmouth from the sand hills, in about 1920"
+   }
+  ]
  },
  "ex": null
 }

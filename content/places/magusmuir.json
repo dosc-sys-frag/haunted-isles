@@ -1,0 +1,82 @@
+{
+ "id": "magusmuir",
+ "nat": "Scotland",
+ "n": "The Archbishop's bee",
+ "pl": "Magus Muir, near St Andrews, Fife",
+ "k": "haunt",
+ "era": "3 May 1679",
+ "lat": 56.32563,
+ "lon": -2.88095,
+ "tag": "They opened his tobacco box, and something flew out",
+ "text": [
+  "James Sharp was the Archbishop of St Andrews, and he had sent a great many people to prison and to their deaths because they wouldn't go to his church. On 3 May 1679 he was driving home over the moor with his daughter. Nine men were out there on their horses, looking for somebody else. They heard that he was coming, and they stopped the coach and killed him, in front of her, and it took them a long time.",
+  "All that they took was his Bible, some papers and his tobacco box. They went to a barn near by to see what they had got. When they opened the box a live bee flew out. One of them said that it was his familiar. Some of the others didn't know the word, so he told them. It was a devil. There were some other things in the box, a pair of pistol bullets, and some silk, and the parings of somebody's nails.",
+  "Two of them told all that to a minister called Robert Wodrow, who was writing the history of those years, and he wrote it down. When his book came out the bee wasn't in it. Only two of the nine were ever put to death for the murder, and they were the two who'd had no hand in it.",
+  "There's a coach on the road there. It's black, and it has four black horses, and there's no noise of wheels. Somebody who met it at about midnight, a hundred years ago or more, said that he saw a white face at the window. The only sound that it made was a hum. In St Andrews, if you hear it, somebody's going to die."
+ ],
+ "visit": "There's a stone pyramid to him in Bishop's Wood, west of Strathkinness. The wood is open and free.",
+ "grade": {
+  "last": "About 1900",
+  "by": "Somebody on the Strathkinness road at midnight",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "C. K. Sharpe, with the account in Wodrow's writing, 1817",
+   "https://archive.org/details/secrettruehistor00kirk"
+  ],
+  [
+   "W. T. Linskill, St Andrews Ghost Stories",
+   "https://archive.org/details/standrewsghostst00wtlirich"
+  ],
+  [
+   "County Folk-Lore: Fife, 1914",
+   "https://archive.org/details/in.ernet.dli.2015.500859"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The nine, the coach, the Bible, the tobacco box, the bee and the parings of nails",
+   "src": "https://archive.org/details/secrettruehistor00kirk"
+  },
+  {
+   "says": "The coach at midnight, the white face and the hum",
+   "src": "https://archive.org/details/standrewsghostst00wtlirich"
+  },
+  {
+   "says": "That it means a death",
+   "src": "https://archive.org/details/in.ernet.dli.2015.500859"
+  },
+  {
+   "says": "Told to Linskill by somebody who met it in about 1900",
+   "src": "https://archive.org/details/standrewsghostst00wtlirich"
+  }
+ ],
+ "im": {
+  "f": "killing-archbishop-sharp-his-daughter-holding",
+  "w": 793,
+  "h": 1100,
+  "c": {
+   "a": "T. Holloway after John Opie, 1799",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/32778f17-c778-5f4d-b780-29b6567fb01c.jpeg"
+  },
+  "cap": "The killing of Archbishop Sharp, with his daughter holding on to him, as an artist imagined it in the 1790s",
+  "x": [
+   {
+    "f": "live-bumblebee-nobody-drew-one-tobacco",
+    "w": 1100,
+    "h": 733,
+    "c": {
+     "a": "Lauren Holden, Wellcome Collection",
+     "l": "CC BY 4.0",
+     "u": "https://wellcomecollection.org/works/baxfuv7f"
+    },
+    "cap": "A live bumblebee. Nobody drew the one in the tobacco box"
+   }
+  ]
+ },
+ "ex": null
+}

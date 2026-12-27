@@ -1,0 +1,81 @@
+{
+ "id": "linton",
+ "nat": "Scotland",
+ "n": "The hill of sifted sand",
+ "pl": "Linton Kirk, near Morebattle, Scottish Borders",
+ "k": "strange",
+ "era": "Told by 1879",
+ "lat": 55.5291,
+ "lon": -2.361,
+ "tag": "Two sisters had to put it through a sieve, all of it, or their brother would die",
+ "text": [
+  "The church at Linton stands on a small hill by itself, and the hill is made of sand. There isn't a stone in it, or even a pebble, and there's nothing like it anywhere near. It's so fine and so firm that when they dig a grave the sides stand up as smooth as a wall, right down to the bottom.",
+  "A young man killed a priest there, a very long time ago, and he was going to be hanged for it. He had two sisters who loved him, and they went and begged for him. They were told that he could live. But first they had to make a hill that was big enough for a church to stand on, and it had to be of sand, and they had to sieve it themselves. They were delighted. They sat down and did it, and they never stopped until it was finished, and the church was built, and he was let out. One of them died straight afterwards. Some people said that she was worn out, and some said that it was joy. There's a hollow in the ground a little way to the west, and that's where they got it from.",
+  "There's a very old stone over the door, with a man on a horse pushing his lance down the throat of a monster. It lived in a hole near the church, and it breathed the sheep in as they went by. Nobody could get close to it. In 1174 a knight called John Somerville stuck a lump of peat on the end of his lance, soaked in pitch, and set fire to it, and rode up and pushed it in. The monster was coiled round a hill at the time. It squeezed so hard when it was dying that you can still see the marks."
+ ],
+ "visit": "The carving is on the front of the porch, so you can see it from the churchyard. The church may be changing hands, so don't count on getting in.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Henderson, Notes on the Folk-Lore of the Northern Counties, 1879",
+   "https://archive.org/details/NotesOnTheFolk-loreOfTheNorthernCountiesOfEnglandAndTheBorders"
+  ],
+  [
+   "Walter Scott, Minstrelsy of the Scottish Border",
+   "https://www.gutenberg.org/ebooks/45778"
+  ],
+  [
+   "Robert Chambers, Popular Rhymes of Scotland",
+   "https://archive.org/details/popularrhymesofs00chamuoft"
+  ],
+  [
+   "Canmore, on the stone",
+   "https://canmore.org.uk/site/58182"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The two sisters, the sieve and the brother",
+   "src": "https://archive.org/details/NotesOnTheFolk-loreOfTheNorthernCountiesOfEnglandAndTheBorders"
+  },
+  {
+   "says": "The worm, the wheel of peat and the lance",
+   "src": "https://www.gutenberg.org/ebooks/45778"
+  },
+  {
+   "says": "How he trained his horse, and the fright at Jedburgh",
+   "src": "https://archive.org/details/popularrhymesofs00chamuoft"
+  }
+ ],
+ "im": {
+  "f": "old-stone-over-church-door",
+  "w": 790,
+  "h": 629,
+  "c": {
+   "a": "History of the Berwickshire Naturalists' Club, about 1901",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyofberwick17berw/page/n614"
+  },
+  "cap": "The old stone over the church door at Linton. The man on the horse is pushing his lance at the monster",
+  "x": [
+   {
+    "f": "door-linton-church-1900-carving-over",
+    "w": 823,
+    "h": 1100,
+    "c": {
+     "a": "History of the Berwickshire Naturalists' Club, about 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyofberwick17berw/page/n614"
+    },
+    "cap": "The door of Linton church about 1900, with the carving over it and long grass on the step"
+   }
+  ]
+ },
+ "ex": null
+}

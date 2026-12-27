@@ -1,0 +1,2691 @@
+[
+ {
+  "type": "place",
+  "id": "elsdonhorses",
+  "nat": "England",
+  "n": "The horses in the belfry",
+  "pl": "St Cuthbert's, Elsdon, near Otterburn, Northumberland",
+  "k": "strange",
+  "era": "Found in 1877",
+  "lat": 55.23368,
+  "lon": -2.10148,
+  "tag": "There was a room above the bell with no way into it, and three heads inside",
+  "text": [
+   "In 1877 the little spire on the church at Elsdon had to come down. When the workmen got into it they found a small chamber, right over the bell. It had no door and no window, and nobody could have known that it was there. It was almost full. There were three horses' skulls in it, two big ones from cart horses and a smaller one, leaning against each other in a triangle with their jaws in the air.",
+   "The spire had only been put up in the 1600s or the 1700s, and somebody had built that room into it on purpose. Nobody at Elsdon had ever heard anything about it, and there's nothing written down. A doctor from Otterburn went to look at them and measured them, and he thought that whoever had put them there was keeping up something very old, that wasn't Christian at all. He'd read that in Denmark they used to bury a horse alive in a new churchyard, before anybody else was buried in it. The horse's ghost walked there afterwards, and if you saw it you were going to die. Other people said that it was to make the bell sound louder. A man who heard the doctor talk about it said that he'd had a skull at his own place, over the border, walled up in the end of a cottage.",
+   "At Elsdon itself, only a few years before that, they had still been driving the cattle through a fire on the green at midsummer to keep them well.",
+   "The three heads are in the church. They used to be in a cupboard in a dark corner at the back, and now they've got a glass case with a light in it."
+  ],
+  "visit": "The skulls are in a lit case inside the church, on Elsdon green. We don't know when it's left open.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Dr Edward Robertson, On a Discovery of Horse-heads at Elsdon, 1881",
+    "https://archive.org/details/historyofberwick09berw"
+   ],
+   [
+    "The Society of Antiquaries of Newcastle at Elsdon, 1897",
+    "https://archive.org/details/newcastleser308sociuoft"
+   ],
+   [
+    "Revitalising Redesdale, 2019",
+    "https://www.revitalisingredesdale.org.uk/projects/community-heritage-fund/heads-and-tales-st-cuthberts-elsdon/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The room above the bell, the three heads, found in 1877",
+    "src": "https://archive.org/details/historyofberwick09berw"
+   },
+   {
+    "says": "The new case for the skulls",
+    "src": "https://www.revitalisingredesdale.org.uk/projects/community-heritage-fund/heads-and-tales-st-cuthberts-elsdon/"
+   }
+  ],
+  "im": {
+   "f": "three-horse-skulls-belfry-photographed-1911",
+   "w": 1100,
+   "h": 880,
+   "c": {
+    "a": "Society of Antiquaries of Newcastle, Proceedings, 3rd series, volume 5, 1911 to 1912",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/newcastleser305sociuoft/page/n140"
+   },
+   "cap": "The three horse skulls from the belfry, photographed in about 1911",
+   "x": [
+    {
+     "f": "church-elsdon-skulls-were-little-spire",
+     "w": 1100,
+     "h": 753,
+     "c": {
+      "a": "Joseph Oswald, in the Proceedings of the Society of Antiquaries of Newcastle, 3rd series, volume 5, 1911 to 1912",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/newcastleser305sociuoft/page/n144"
+     },
+     "cap": "The church at Elsdon. The skulls were in the little spire over the bell"
+    },
+    {
+     "f": "elsdon-green-among-hills",
+     "w": 1100,
+     "h": 787,
+     "c": {
+      "a": "Robert Wood, Monthly Chronicle of North-Country Lore and Legend, 1890",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/monthlychronicle04jubiuoft/page/n167"
+     },
+     "cap": "Elsdon and its green, among the hills"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "wintersgibbet",
+  "nat": "England",
+  "n": "The post for the toothache",
+  "pl": "Winter's Gibbet, Steng Cross, near Elsdon, Northumberland",
+  "k": "strange",
+  "era": "From 1792",
+  "lat": 55.21068,
+  "lon": -2.06221,
+  "tag": "They walked for miles to get a splinter of it, and rubbed it on the bad tooth",
+  "text": [
+   "William Winter was hanged at Newcastle in 1792 for killing an old woman who kept a shop near Elsdon, and they took his body up on to the moor and hung it on a post, where you could see it from her door. It was there for years. The horses wouldn't go past it. When it began to come to pieces they put what was left in a sack covered with tar, and when the sack rotted the shepherds picked up the bones and buried them.",
+   "Then people started to come for the post. If you had toothache, the thing to do was to go up there and cut a chip off it, and rub your tooth with that. They came from villages that were a whole day's walk away. They went on doing it for as long as the post was there.",
+   "In the 1860s the man who owned the moor didn't want it to be forgotten, and he had a new one put up in the same place, or very near it. He had a wooden man carved to hang on it, and after a time there was only the wooden head. In November 1886 a man called William Tomlinson, who wanted to know what it would feel like, went and stood underneath it by himself in the middle of the night. The chains creaked horribly. He was very pleased with himself, until he was told the next day that it was only the new one.",
+   "It's still up there, beside the road, and you can see it for miles. The head keeps being stolen."
+  ],
+  "visit": "It stands on open moor beside the road from Elsdon to Cambo, and you can see it for miles. It's free, at any time.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Monthly Chronicle of North-Country Lore and Legend, May 1887",
+    "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1887-05_1_3"
+   ],
+   [
+    "The same, June 1887",
+    "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1887-06_1_4"
+   ],
+   [
+    "County Folk-Lore, volume 4: Northumberland, 1904",
+    "https://archive.org/details/india.history.resource.84704"
+   ],
+   [
+    "P. Anderson Graham, Highways and Byways in Northumbria, 1920",
+    "https://archive.org/details/highwaysbywaysin00grahrich"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The murder, the hanging in 1792 and the gibbet",
+    "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1887-05_1_3"
+   },
+   {
+    "says": "The splinters for the toothache",
+    "src": "https://archive.org/details/india.history.resource.84704"
+   }
+  ],
+  "im": {
+   "f": "post-moor-1889-only-wooden-head",
+   "w": 704,
+   "h": 691,
+   "c": {
+    "a": "Robert Wood, Monthly Chronicle of North-Country Lore and Legend, 1890",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/monthlychronicle04jubiuoft/page/n141"
+   },
+   "cap": "The post on the moor in 1889, with only the wooden head left on it",
+   "x": [
+    {
+     "f": "old-post-1859-bit-chain-hanging",
+     "w": 704,
+     "h": 633,
+     "c": {
+      "a": "Robert Wood, Monthly Chronicle of North-Country Lore and Legend, 1890",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/monthlychronicle04jubiuoft/page/n141"
+     },
+     "cap": "The old post in 1859, with a bit of chain hanging from the arm"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "blackjackey",
+  "nat": "England",
+  "n": "Black Jackey of the Dog Bank",
+  "pl": "Dog Bank, Newcastle upon Tyne, Tyne and Wear",
+  "k": "strange",
+  "era": "Until the 1830s",
+  "lat": 54.97018,
+  "lon": -1.60559,
+  "tag": "He told them to roast the horse's heart at midnight, and the man who had killed it would walk past the door",
+  "text": [
+   "The Dog Bank is a steep old street under the castle at Newcastle, and in the early 1800s you went there to see Black Jackey if you'd been robbed, or were in love with somebody who didn't want you. His real name was Johnson, and he always wore black. For love he told people to boil a black cat for three hours, and dry its heart, and grind it to powder.",
+   "A farmer called Pringle had lost a good horse. He was sure that somebody had killed it. Black Jackey said that it had been poisoned, and charged him a pound to tell him how to find out who had done it. He was to take out the horse's heart, and stick it full of pins, and roast it in front of the fire between eleven o'clock and midnight, with every crack in the house stopped up. On the stroke of twelve he could look out, and the man would go by.",
+   "Pringle and his servant did all of it. At midnight they opened the door and somebody was coming along the road in the moonlight, and it was one of the nicest men they knew, on his way home. They didn't know what to think. They fetched Black Jackey out to the farm the next day, and he looked over the whole house, and on the stairs he found a small round hole that they had missed. That was why, he said. It had let the wrong man in, and they'd never see the right one now.",
+   "The town drove him out of the Dog Bank in the end. In about 1837 he was sitting at home in Byker, on the last day of March, dealing out some cards, when he stopped with half of them still in his hand. He didn't move or speak for three days, and then he died."
+  ],
+  "visit": "Dog Bank is a steep, narrow public street between the Quayside and All Saints. There's nothing there to say that he lived in it.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Henderson, Notes on the Folk-Lore of the Northern Counties, 1866",
+    "https://archive.org/details/notesonfolkloreo00hendiala"
+   ],
+   [
+    "County Folk-Lore, volume 4: Northumberland, 1904",
+    "https://archive.org/details/india.history.resource.84704"
+   ],
+   [
+    "North East Museums, Newcastle's last necromancer",
+    "https://www.northeastmuseums.org.uk/collections/stories/newcastle-s-last-necromancer/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The farmer, the horse's heart, the pins and midnight",
+    "src": "https://archive.org/details/notesonfolkloreo00hendiala"
+   },
+   {
+    "says": "Who he was, and his trade",
+    "src": "https://www.northeastmuseums.org.uk/collections/stories/newcastle-s-last-necromancer/"
+   }
+  ],
+  "im": {
+   "f": "all-saints-church-snow-dog-bank",
+   "w": 597,
+   "h": 1100,
+   "c": {
+    "a": "Monthly Chronicle of North-Country Lore and Legend, 1891",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/monthlychronicle05jubiuoft/page/n532"
+   },
+   "cap": "All Saints Church in the snow. The Dog Bank runs up to it",
+   "x": [
+    {
+     "f": "akenside-hill-1880-street-that-goes",
+     "w": 988,
+     "h": 1100,
+     "c": {
+      "a": "Monthly Chronicle of North-Country Lore and Legend, 1888",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/monthlychronicle02jubiuoft/page/n266"
+     },
+     "cap": "Akenside Hill in 1880, the street that goes down from the top of the Dog Bank"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "hellkettles",
+  "nat": "England",
+  "n": "The Hell Kettles",
+  "pl": "near Croft and Hurworth, Darlington, County Durham",
+  "k": "strange",
+  "era": "Christmas 1178",
+  "lat": 54.49212,
+  "lon": -1.56711,
+  "tag": "The ground stood up as high as a church tower, and stayed there until it got dark",
+  "text": [
+   "At Christmas in 1178, on some flat land by the River Tees, the ground began to rise. By nine o'clock in the morning it was as high as a tower. It stood there all day, and people came and looked at it. At sunset it fell in, with a noise so terrible that some of them are supposed to have died of fright. Where it had been there was a deep black pool.",
+   "There were three or four pools there later on, and they were called the Hell Kettles. People said that the Devil boiled souls in them, and that you could hear them yelling. Somebody once put one of the Bishop of Durham's ducks into a kettle, with a mark on it, and it came up in the river at Croft bridge. No dog would swim in them. There are two left now, in a field by the main road, and one of them is always cloudy and the other's as clear as glass. Lewis Carroll lived at Croft when he was a boy, and people there say that's where he got the hole that Alice falls down.",
+   "Once a farmer was carting his hay on St Barnabas's Day, which is 11 June, when you weren't supposed to work. Somebody told him that he shouldn't. \"I'll hae my cart load of hay,\" he said, \"whether God will or nay.\" The ground opened, and he went into the kettle with the cart and the horses, and the hay on top of them. When the water's clear you can see them at the bottom."
+  ],
+  "visit": "They're in a field beside the A167 between Darlington and Croft. We couldn't find a path to the edge, so look from the road. The water's deep. It's a fast road, so don't stop on it.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "W. H. D. Longstaffe, The History of Darlington, 1854",
+    "https://archive.org/details/historyantiquiti00long"
+   ],
+   [
+    "Roger of Howden and the Brompton chronicle, in the Monthly Chronicle, October 1887",
+    "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1887-10_1_8"
+   ],
+   [
+    "Hidden Teesside, 2017",
+    "https://www.hidden-teesside.co.uk/2017/12/29/hell-kettles-croft-on-tees"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The farmer on St Barnabas's Day, and what he said",
+    "src": "https://archive.org/details/historyantiquiti00long"
+   },
+   {
+    "says": "Christmas 1178, the ground as high as a tower, the fall at sunset; the Bishop's duck",
+    "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1887-10_1_8"
+   },
+   {
+    "says": "Two left, one cloudy and one clear; Lewis Carroll",
+    "src": "https://www.hidden-teesside.co.uk/2017/12/29/hell-kettles-croft-on-tees"
+   }
+  ],
+  "im": {
+   "f": "devils-boiling-souls-great-kettle-this",
+   "w": 1041,
+   "h": 1100,
+   "c": {
+    "a": "The Kalender of Shepherdes, Paris, 1503, from the facsimile of 1892",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/kalenderofshephe00pyns/page/n191"
+   },
+   "cap": "Devils boiling souls in a great kettle. This is from a book printed in 1503, and it has nothing to do with Darlington"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 6,
+    "day": 11,
+    "label": "St Barnabas's Day, 11 June",
+    "kind": "was",
+    "where": "The Hell Kettles, near Darlington",
+    "link": "hellkettles",
+    "text": "A farmer carted his hay on St Barnabas's Day, and the ground opened and took him, the cart and the horses."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "nickynack",
+  "nat": "England",
+  "n": "The white ghost and the black ghost",
+  "pl": "Nicky-Nack Field, Tudhoe, near Spennymoor, County Durham",
+  "k": "haunt",
+  "era": "The 1700s",
+  "lat": 54.7239,
+  "lon": -1.59028,
+  "tag": "He put on a sheet to frighten the boy, and he didn't know what was standing behind him",
+  "text": [
+   "It was some time in the 1700s. The harvest was in, and they were having a supper at a farm in Tudhoe, and they ran out of drink. The nearest pub was a mile and a half away. So they put some money together and sent a poor simple lad to get some more. He was gone for nearly three hours. One of the men got tired of waiting, and swore that he'd give him a fright. He took a white sheet and wrapped it round himself, and went down to meet him at Nicky-Nack Field.",
+   "They waited, and nobody came back. It was getting light when the boy ran in, shaking. They asked him if he'd seen anything.",
+   "He had, he said. He'd seen a white ghost, and it had frightened him. But there was a black one behind it. So he'd shouted, \"Black ghost catch white ghost.\" The white one looked round and saw it, and screamed, and tried to run. The black one was too quick for him. They had a long struggle, and then it flew away and took him with it.",
+   "When the sun was up they went to look. There were some bits of torn sheet in the field, and that was all they ever found of him."
+  ],
+  "visit": "The old road runs down from Tudhoe towards Sunderland Bridge. The fields beside it are farmed, so keep to the road.",
+  "grade": {
+   "last": "The 1700s",
+   "by": "A miller of Tudhoe, and the reapers",
+   "temper": 3,
+   "place": 1
+  },
+  "src": [
+   [
+    "Richardson's Local Historian's Table Book, 1843",
+    "https://archive.org/details/localhistorians01richgoog"
+   ],
+   [
+    "William Brockie, Legends and Superstitions of the County of Durham, 1886",
+    "https://archive.org/details/legendssuperstit00broc"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The reapers, the boy, the sheet, the white ghost and the black ghost",
+    "src": "https://archive.org/details/localhistorians01richgoog"
+   }
+  ],
+  "im": {
+   "f": "black-devil-close-behind-somebody-air",
+   "w": 1033,
+   "h": 860,
+   "c": {
+    "a": "Old woodcut, from John Ashton, The Devil in Britain and America, 1896",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/devilinbritainam00ashtrich/page/n182"
+   },
+   "cap": "A black devil close behind somebody in the air. An old woodcut, and not of Nicky-Nack Field"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "whaltonfire",
+  "nat": "England",
+  "n": "The Whalton bonfire",
+  "pl": "Whalton, near Morpeth, Northumberland",
+  "k": "strange",
+  "era": "Every 4 July",
+  "lat": 55.12747,
+  "lon": -1.79881,
+  "tag": "It has to be on the same spot, on the old Midsummer Eve, and they say \"Light her\"",
+  "text": [
+   "Midsummer Eve is in June. But in 1752 the calendar was changed, and everything moved by eleven days, and at Whalton they took no notice. They kept to the old day, and by the new calendar that's the fourth of July. That evening they light a big fire on the village green. It's never anywhere else on the green, not by as much as a yard, though it isn't the best place for it, and nobody knows why.",
+   "In 1903 they still did it the old way. No horse was allowed to have anything to do with it. Twenty or thirty men and boys pulled the wood in by ropes, on a cart, with somebody on the top of the load blowing a horn. When it was dark enough one of them said \"Light her,\" and it was always \"her\". The children joined hands and went round it, and then there was a fiddle, and dancing, and when it had burnt low the young ones jumped over it.",
+   "The rector gave a talk about it in 1903, to some gentlemen in Newcastle, who wanted to know if it was for the god Baal. He didn't think so. But he said that some of the farmers used to come back quietly afterwards for the ashes. They gave them to their cattle when they were ill. It had to be the ashes from that fire.",
+   "Twice it has rained so hard that they had to wait until the next night. They've never missed it. Nobody jumps over it now, but the children still dance round it, and anybody can go."
+  ],
+  "visit": "Anybody can go. It's on the green on the evening of 4 July, so ask in the village what time it starts.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Rev. John Walker, rector of Whalton, in Archaeologia Aeliana, 1903",
+    "https://archive.org/details/archaeologiaael09unkngoog"
+   ],
+   [
+    "County Folk-Lore, volume 4: Northumberland, 1904",
+    "https://archive.org/details/india.history.resource.84704"
+   ],
+   [
+    "Northumberland Archives, 2020",
+    "https://northumberlandarchives.com/2020/07/02/the-whalton-baal-fire/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The spot on the green, the cart pulled by hand, the horn, Light her, the dancing and the jumping, and the ashes for the cattle",
+    "src": "https://archive.org/details/archaeologiaael09unkngoog"
+   },
+   {
+    "says": "Twice put off for rain; still done",
+    "src": "https://northumberlandarchives.com/2020/07/02/the-whalton-baal-fire/"
+   }
+  ],
+  "im": {
+   "f": "bringing-wood-for-bonfire-whalton-1903",
+   "w": 1100,
+   "h": 758,
+   "c": {
+    "a": "Sir Benjamin Stone, in Archaeologia Aeliana, second series, volume 25, 1904",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/archaeologiaael09unkngoog/page/n269"
+   },
+   "cap": "Bringing in the wood for the bonfire at Whalton, in about 1903",
+   "x": [
+    {
+     "f": "wood-piled-up-village-street-whalton",
+     "w": 1100,
+     "h": 661,
+     "c": {
+      "a": "Sir Benjamin Stone, in Archaeologia Aeliana, second series, volume 25, 1904",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/archaeologiaael09unkngoog/page/n266"
+     },
+     "cap": "The wood piled up in the village street at Whalton, ready to be lit"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 7,
+    "day": 4,
+    "label": "4 July",
+    "kind": "sun",
+    "where": "Whalton, near Morpeth",
+    "link": "whaltonfire",
+    "text": "They light the Midsummer fire on the green at Whalton, on the old Midsummer Eve, and the children dance round it."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "emersonhurworth",
+  "nat": "England",
+  "n": "The wizard of Hurworth",
+  "pl": "All Saints, Hurworth-on-Tees, near Darlington, County Durham",
+  "k": "strange",
+  "era": "1701 to 1782",
+  "lat": 54.4855,
+  "lon": -1.5251,
+  "tag": "He stuck a boy in the top of a cherry tree, and everybody saw him there on their way to church",
+  "text": [
+   "In the 1700s William Emerson was one of the best mathematicians in England, and he lived in a village by the Tees and didn't care what he looked like. He wore his shirt back to front, and did it up behind his neck. When the brim of his hat began to flop he cut it off with the shears. The people of Hurworth were quite sure that he was a wizard, and they came to him when things were stolen.",
+   "One Sunday a boy climbed up his cherry tree to steal the fruit, and Emerson put a spell on him. The boy had to sit there in the top of the tree all morning, while the whole village went past him to church and came back again. After that a woman whose washing had been stolen went to ask Emerson for help. He told her to let it be known that if it didn't come back by a certain day, he'd put the thief up the tree. It was on her doorstep the next morning.",
+   "He had a pupil called John Hunter, a bricklayer, who told his girl that he could call the stars down out of the sky. She said that she'd like to see him do it. He waited until the right night in the autumn and said some strange words, and they came. They came down in dozens, and the northern lights came on behind them. She was delighted, and then she was terrified, because how was he going to get them back up? They ran all the way to Emerson's house. He was very angry with John. He said that it was lucky they'd come when they did, because in another hour the whole village would have been burnt to ashes in bed, and he went and saw to it.",
+   "She married John Hunter, and she believed it for the rest of her life. As for the boy in the cherry tree, he couldn't come down because Emerson was standing underneath with an axe. Emerson died in 1782. Some years after that they opened his grave to put somebody else in. The gravedigger was terrified, because the body was lying there just as it had been on the day of the funeral, and then it fell to dust."
+  ],
+  "visit": "His tomb is outside the west end of the church, above the Tees.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "W. H. D. Longstaffe, The History of Darlington, 1854",
+    "https://archive.org/details/historyantiquiti00long"
+   ],
+   [
+    "Richardson's Local Historian's Table Book, 1841",
+    "https://archive.org/details/localhistorians09unkngoog"
+   ],
+   [
+    "The Monthly Chronicle, January 1888",
+    "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1888-01_2_11"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The boy in the cherry tree, the hatchet, the falling stars, the grave",
+    "src": "https://archive.org/details/historyantiquiti00long"
+   },
+   {
+    "says": "What he looked like, the epitaph, and what Thomas Carlyle heard",
+    "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1888-01_2_11"
+   }
+  ],
+  "im": {
+   "f": "william-emerson-he-only-did-up",
+   "w": 1000,
+   "h": 1100,
+   "c": {
+    "a": "H. Adlard, for the Mechanics Magazine, 1826, from a painting",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/4c6d181d-9690-5aff-8253-ef368e8f429a.jpeg"
+   },
+   "cap": "William Emerson. He only did up some of his buttons",
+   "x": [
+    {
+     "f": "stars-falling-dozen-this-america-1868",
+     "w": 828,
+     "h": 1100,
+     "c": {
+      "a": "E. L. Trouvelot, The November Meteors, 1881",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/d45a8626-0061-5b24-8738-9bc431bf455a.jpeg"
+     },
+     "cap": "Stars falling by the dozen. This was in America in 1868, but it is what the girl at Hurworth saw"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "bishoptonfairyhill",
+  "nat": "England",
+  "n": "The voice in the Fairy Hill",
+  "pl": "Bishopton, near Stockton, County Durham",
+  "k": "stones",
+  "era": "Told by 1886",
+  "lat": 54.58192,
+  "lon": -1.43428,
+  "tag": "It asked them if all was well, and they said that it was, and went on digging",
+  "text": [
+   "There's a great steep mound at the edge of the village at Bishopton, and it used to belong to the fairies. An old man who had lived there as a boy could remember them. They were small and dressed in green, and they once brought his mother a pound of butter.",
+   "Then somebody decided to cart the hill away. They'd moved a good deal of it when they heard a voice. \"Is all well?\" it said. They said yes. \"Then keep well while you are well,\" said the voice, \"and leave the Fairy Hill alone.\"",
+   "They talked it over, and they went on digging. Before long they came to a big chest made of black oak. It was so heavy that it took several of them to carry it to the blacksmith's, and they stood round while he broke it open, and it was full of nails.",
+   "The chest was in the smithy for years, and a woman told the man who wrote the story down that her aunt had often seen it there. She didn't say that anything had happened to the men. But the rest of the hill is still where it was. The books say that it isn't a fairy hill at all, and that a knight called Roger Conyers put it up in the 1140s to have a castle on."
+  ],
+  "visit": "It's a steep green mound in a field at the edge of the village, and you can see it from the road. It's a protected monument, so digging is against the law.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Brockie, Legends and Superstitions of the County of Durham, 1886",
+    "https://archive.org/details/legendssuperstit00broc"
+   ],
+   [
+    "Joseph Ritson, Fairy Tales, 1831, on Fairyist",
+    "https://fairyist.com/uncategorized/castle-hill-bishopston"
+   ],
+   [
+    "The Denham Tracts, about 1850",
+    "https://archive.org/details/denhamtractscoll02denhuoft"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The carts, the voice, what they answered and the chest",
+    "src": "https://archive.org/details/legendssuperstit00broc"
+   }
+  ],
+  "im": {
+   "f": "girl-wales-fairies-all-round-her",
+   "w": 927,
+   "h": 1100,
+   "c": {
+    "a": "T. H. Thomas, in Wirt Sikes, British Goblins, 1880",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/britishgoblinswe00sikerich/page/n87"
+   },
+   "cap": "A girl in Wales with the fairies all round her. Nobody drew the ones at Bishopton",
+   "x": [
+    {
+     "f": "robin-goodfellow-ring-little-dancers-1600s",
+     "w": 1100,
+     "h": 1078,
+     "c": {
+      "a": "Old woodcut, from John Ashton, The Devil in Britain and America, 1896",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/devilinbritainam00ashtrich/page/n188"
+     },
+     "cap": "Robin Goodfellow with a ring of little dancers, from the 1600s"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "derwentwaterslights",
+  "nat": "England",
+  "n": "Lord Derwentwater's Lights",
+  "pl": "Dilston, near Corbridge, Northumberland",
+  "k": "haunt",
+  "era": "From 1716",
+  "lat": 54.96414,
+  "lon": -2.03939,
+  "tag": "When the northern lights come, people here say that it's him",
+  "text": [
+   "The Earl of Derwentwater was very young, and everybody at Dilston was fond of him. He joined the rising to put the Stuarts back on the throne, and on 24 February 1716 they cut his head off on Tower Hill. That day the water in the gutters of his house ran red, and so did the brook, and the flour came red from the mill. At night the whole of the sky over his tower was on fire. Some people thought that they could see men in it without any heads. They'd never seen the northern lights like that before, and for two hundred years afterwards nobody round there called them that. They were Lord Derwentwater's Lights.",
+   "His friends brought him home. They travelled by night and hid in the daytime, and a woman in Essex had sewn his head back on. They put him in the little chapel beside his tower.",
+   "In 1805 somebody opened the coffin, to see if it was true about the head. He was lying there as if he was asleep, still young, with his fair hair, and a line of stitches round his neck. But they didn't close the place up properly afterwards. People came to look. A blacksmith pulled out his teeth and sold them for half a crown each.",
+   "So his family had him taken away to Essex, where some of them lived. He doesn't seem to have stayed there. The river below Dilston is called the Devil's Water, and people used to hear a great many horses on the edge of the bank above it at night, and harness clattering. When it was misty they saw him go by on the low ground, with all his men behind him."
+  ],
+  "visit": "The tower and the chapel are in the private grounds of Dilston Hall, and are only open on some days, so check before you go.",
+  "grade": {
+   "last": "The 1800s",
+   "by": "People at Dilston",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "The Monthly Chronicle, March 1890",
+    "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1890-03_4_37"
+   ],
+   [
+    "Richardson's Local Historian's Table Book, 1841",
+    "https://archive.org/details/localhistorians05unkngoog"
+   ],
+   [
+    "County Folk-Lore, volume 4: Northumberland, 1904",
+    "https://archive.org/details/india.history.resource.84704"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The gutters, the brook and the flour; the coffin opened; the blacksmith and the teeth; taken to Essex",
+    "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1890-03_4_37"
+   },
+   {
+    "says": "The journey north, the head sewn on, the lights of 1716",
+    "src": "https://archive.org/details/localhistorians05unkngoog"
+   },
+   {
+    "says": "The horses above the Devil's Water",
+    "src": "https://archive.org/details/india.history.resource.84704"
+   }
+  ],
+  "im": {
+   "f": "northern-lights-drawn-america-1872",
+   "w": 1051,
+   "h": 792,
+   "c": {
+    "a": "E. L. Trouvelot, Aurora Borealis, 1881",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/0f27692a-b8f8-53df-856e-32f80022bcd3.jpeg"
+   },
+   "cap": "The northern lights, drawn in America in 1872",
+   "x": [
+    {
+     "f": "chapel-dilston-where-they-buried-him",
+     "w": 1100,
+     "h": 754,
+     "c": {
+      "a": "Society of Antiquaries of Newcastle, Proceedings, second series, volume 8, 1897",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/newcastleser308sociuoft/page/n54"
+     },
+     "cap": "The chapel at Dilston, where they buried him"
+    },
+    {
+     "f": "devils-water-below-dilston-his-tower",
+     "w": 1100,
+     "h": 689,
+     "c": {
+      "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/westmorlandcumbe00rose/page/n332"
+     },
+     "cap": "The Devil's Water below Dilston, with his tower at the top of the wood"
+    },
+    {
+     "f": "lord-derwentwater",
+     "w": 556,
+     "h": 675,
+     "c": {
+      "a": "Old engraving, 1700s",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/dc339f6d-aff6-5d2f-8285-e35003021aa3.jpeg"
+     },
+     "cap": "Lord Derwentwater"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 2,
+    "day": 24,
+    "label": "24 February 1716",
+    "kind": "was",
+    "where": "Dilston, near Corbridge",
+    "link": "derwentwaterslights",
+    "text": "The Earl of Derwentwater was beheaded in London, and the sky over his tower at Dilston was on fire."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "percyreed",
+  "nat": "England",
+  "n": "The ghost who took his hat off",
+  "pl": "Rochester, Redesdale, Northumberland",
+  "k": "haunt",
+  "era": "The 1500s to the 1700s",
+  "lat": 55.27992,
+  "lon": -2.28482,
+  "tag": "He was given five miles of the river to live in, and people bowed to him on their way to chapel",
+  "text": [
+   "In the 1500s Parcy Reed was the Keeper of Redesdale, and it was his job to catch thieves. Three brothers called Hall, who lived near by, asked him to go hunting with them. At breakfast that morning his loaf had been put on the table upside down, and that was a bad sign, but he went. They had a good day. When he was asleep in the hut they poured water into his gun and jammed his sword in its case. Then they left him there for a family called Crozier, who were thieves from over the border and hated him. They cut him into so many pieces that he had to be carried home in pillowcases. The Halls had to leave the country.",
+   "After that he was everywhere, in one shape or another, and he couldn't rest. At last they found a thatcher who knew the words. He called the ghost up and told it that it could choose where to live. It asked for the banks of the Rede. It had five miles of the river, and it went up and down there at night, and in the daytime it sat on a stone or up in a tree, like a bird.",
+   "People got quite used to it. There was a mill that it liked, and they passed that on their way to the chapel. They took off their hats and bowed, and Parcy Reed bowed back.",
+   "It was only for a certain number of years. On the last day of them the thatcher was up a ladder, working on a roof, and he felt something brush against him, like the wing of a bird going past. He came down shivering, and he died. Nobody has seen Parcy Reed since. But for a very long time after that, if your name was Hall and you stopped in Redesdale for something to eat, they put the cheese in front of you upside down."
+  ],
+  "visit": "The A68 follows the river here, and there's a car park at Rochester. It's a fast road, so don't stop on it. The army fires guns on the land to the north, so keep to the open paths.",
+  "grade": {
+   "last": "The 1700s",
+   "by": "People on their way to chapel",
+   "temper": 4,
+   "place": 1
+  },
+  "src": [
+   [
+    "Richardson's Local Historian's Table Book, 1843",
+    "https://archive.org/details/localhistorians01richgoog"
+   ],
+   [
+    "The Monthly Chronicle, August 1888",
+    "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1888-08_2_18"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Five miles of the river, the hat, the bowing, the thatcher and the end of his time",
+    "src": "https://archive.org/details/localhistorians01richgoog"
+   },
+   {
+    "says": "How the Halls and the Crosiers killed him",
+    "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1888-08_2_18"
+   }
+  ],
+  "im": {
+   "f": "moor-above-rede-near-rochester-round",
+   "w": 1100,
+   "h": 774,
+   "c": {
+    "a": "J. Collingwood Bruce, The Roman Wall, 1867",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/romanwalldescrip00bruc/page/n379"
+   },
+   "cap": "The moor above the Rede near Rochester. The round stones in front are Roman graves",
+   "x": [
+    {
+     "f": "high-rochester-farms-built-among-walls",
+     "w": 1100,
+     "h": 789,
+     "c": {
+      "a": "J. Collingwood Bruce, The Roman Wall, 1867",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/romanwalldescrip00bruc/page/n376"
+     },
+     "cap": "High Rochester, with the farms built among the walls of a Roman fort"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "annewalker",
+  "nat": "England",
+  "n": "The ghost that gave evidence",
+  "pl": "Great Lumley, near Chester-le-Street, County Durham",
+  "k": "haunt",
+  "era": "The winter of 1630",
+  "lat": 54.83727,
+  "lon": -1.54807,
+  "tag": "She told the miller who had done it, and where he'd find the pick",
+  "text": [
+   "A miller called James Graham was working late by himself, with the doors shut. He came down the stairs at about midnight, and there was a woman standing in the middle of the floor. Her hair was hanging down and it was full of blood, and there were five holes in her head.",
+   "She told him that her name was Anne Walker. She had kept house for a rich farmer at Lumley, who was called Walker too and was some relation of hers, and she was going to have his child. He'd said that he would send her somewhere quiet until it was born. A coal miner called Mark Sharp came for her one night, and took her over the moor, and killed her with his pick. She was down an old pit. She told him where that was. He'd find the pick under a bank, and the man's shoes and stockings, because he hadn't been able to get the blood out. It was the miller who had to tell people, she said, and if he didn't she'd keep coming back.",
+   "He told nobody. He was afraid of Walker. She came again, and she was much angrier, and pulled the clothes off his bed night after night. On 20 December he was walking in his garden just after sunset, and there she was, and he promised. In the morning he went to a magistrate. They went to the pit and found her, with the five wounds in her head. The pick was under the bank with the shoes and the stockings, and there was still blood on them.",
+   "The two men were tried at Durham in August 1631. The miller stood up in court and said that he'd had it from a ghost. Another man swore that he could see a child sitting on Walker's shoulders, all through the trial. The judge was so upset that he gave the sentence that same night, and it had never been done like that at Durham before. They were both hanged. Neither of them ever said that he'd done it."
+  ],
+  "visit": "Great Lumley is a village on the hill above the Wear. Nobody knows now just where the mill or the pit was.",
+  "grade": {
+   "last": "The winter of 1630",
+   "by": "James Graham, the miller",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "Richardson's Local Historian's Table Book, 1843",
+    "https://archive.org/details/localhistorians01richgoog"
+   ],
+   [
+    "The Monthly Chronicle, August 1889",
+    "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1889-08_3_30"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "All of the story and the trial, from John Webster, 1677, and from two men who were there",
+    "src": "https://archive.org/details/localhistorians01richgoog"
+   },
+   {
+    "says": "The place, and the rhyme",
+    "src": "https://archive.org/details/sim_monthly-chronicle-of-north-country-lore-and-legend_1889-08_3_30"
+   },
+   {
+    "says": "The winter of 1630; the trial in August 1631",
+    "src": "https://archive.org/details/localhistorians01richgoog"
+   }
+  ],
+  "im": {
+   "f": "ghost-beside-bed-another-old-story",
+   "w": 944,
+   "h": 1100,
+   "c": {
+    "a": "Chapbook woodcut, from John Ashton, Chap-books of the Eighteenth Century, 1882",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/chapbooksofeight00ashtuoft/page/n85"
+   },
+   "cap": "A ghost beside a bed. It is from another old story, about a duke",
+   "x": [
+    {
+     "f": "old-church-chesterlestreet-across-river-great",
+     "w": 642,
+     "h": 1005,
+     "c": {
+      "a": "Sprague & Co, London, late 1800s",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/caddfd8e-81e1-5018-8b7b-98b10df693f8.jpeg"
+     },
+     "cap": "The old church at Chester-le-Street, across the river from Great Lumley"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 12,
+    "day": 20,
+    "label": "20 December 1630",
+    "kind": "was",
+    "where": "Great Lumley, near Chester-le-Street",
+    "link": "annewalker",
+    "text": "Anne Walker's ghost met the miller in his garden just after sunset, and he promised to tell."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "oldhellcat",
+  "nat": "England",
+  "n": "The Old Hell Cat",
+  "pl": "Raby Castle, Staindrop, County Durham",
+  "k": "haunt",
+  "era": "Since 1742",
+  "lat": 54.59106,
+  "lon": -1.80172,
+  "tag": "She walks up and down on the roof, knitting",
+  "text": [
+   "Lady Barnard couldn't stand her eldest son. He'd married a girl with no title, and she worked on her husband until he hated him as well. In 1714 they sent for two hundred men, and had Raby Castle pulled to pieces, so that there would be nothing for him to have when they were dead. They took the lead off the roof, and the glass, and the doors and the floors. They burnt what they couldn't sell. They cut down the woods and killed all the deer. The son went to court, and his mother and father had to put it all back.",
+   "She died on 27 March 1742. She's been there since. She walks round the top of the walls with a pair of brass knitting needles, and they call her the Old Hell Cat. Nobody knows what she's making.",
+   "She has a coach too, a black one with six horses, and she drives it about in the air above the castle. Now and then it comes down on the grass, and goes very slowly up the lawn as far as Alice's Well, and nobody remembers who Alice was.",
+   "People at Raby say now that the needles are red hot."
+  ],
+  "visit": "The castle's open from about March to October, with a ticket, and the park for more of the year. Look up the opening times before you travel.",
+  "grade": {
+   "last": "Talked of by about 1800",
+   "by": "People at Raby",
+   "temper": 4,
+   "place": 3
+  },
+  "src": [
+   [
+    "William Brockie, Legends and Superstitions of the County of Durham, 1886",
+    "https://archive.org/details/legendssuperstit00broc"
+   ],
+   [
+    "Raby Castle's own telling, 2021",
+    "https://www.raby.co.uk/blog/2021/02/01/the-tale-of-the-old-hell-cat-of-raby/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The two hundred men, the lead, the deer, the brass needles, the coach and Alice's Well",
+    "src": "https://archive.org/details/legendssuperstit00broc"
+   },
+   {
+    "says": "She died on 27 March 1742; the needles red hot",
+    "src": "https://www.raby.co.uk/blog/2021/02/01/the-tale-of-the-old-hell-cat-of-raby/"
+   },
+   {
+    "says": "Robert Surtees, writing in about 1800 or a little after, had it from people there",
+    "src": "https://archive.org/details/legendssuperstit00broc"
+   }
+  ],
+  "im": {
+   "f": "raby-castle-1846-she-walks-along",
+   "w": 934,
+   "h": 1100,
+   "c": {
+    "a": "R. W. Billings, Architectural Antiquities of the County of Durham, 1846",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/illustrationsofa00bill/page/n177"
+   },
+   "cap": "Raby Castle in 1846. She walks along the top of the walls",
+   "x": [
+    {
+     "f": "raby-castle-across-park-where-coach",
+     "w": 1100,
+     "h": 694,
+     "c": {
+      "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/westmorlandcumbe00rose/page/n96"
+     },
+     "cap": "Raby Castle across the park, where the coach comes down"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 3,
+    "day": 27,
+    "label": "27 March 1742",
+    "kind": "was",
+    "where": "Raby Castle, Staindrop",
+    "link": "oldhellcat",
+    "text": "Lady Barnard died, and she has been on the roof at Raby with her knitting needles ever since."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "linton",
+  "nat": "Scotland",
+  "n": "The hill of sifted sand",
+  "pl": "Linton Kirk, near Morebattle, Scottish Borders",
+  "k": "strange",
+  "era": "Told by 1879",
+  "lat": 55.5291,
+  "lon": -2.361,
+  "tag": "Two sisters had to put it through a sieve, all of it, or their brother would die",
+  "text": [
+   "The church at Linton stands on a small hill by itself, and the hill is made of sand. There isn't a stone in it, or even a pebble, and there's nothing like it anywhere near. It's so fine and so firm that when they dig a grave the sides stand up as smooth as a wall, right down to the bottom.",
+   "A young man killed a priest there, a very long time ago, and he was going to be hanged for it. He had two sisters who loved him, and they went and begged for him. They were told that he could live. But first they had to make a hill that was big enough for a church to stand on, and it had to be of sand, and they had to sieve it themselves. They were delighted. They sat down and did it, and they never stopped until it was finished, and the church was built, and he was let out. One of them died straight afterwards. Some people said that she was worn out, and some said that it was joy. There's a hollow in the ground a little way to the west, and that's where they got it from.",
+   "There's a very old stone over the door, with a man on a horse pushing his lance down the throat of a monster. It lived in a hole near the church, and it breathed the sheep in as they went by. Nobody could get close to it. In 1174 a knight called John Somerville stuck a lump of peat on the end of his lance, soaked in pitch, and set fire to it, and rode up and pushed it in. The monster was coiled round a hill at the time. It squeezed so hard when it was dying that you can still see the marks."
+  ],
+  "visit": "The carving is on the front of the porch, so you can see it from the churchyard. The church may be changing hands, so don't count on getting in.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Henderson, Notes on the Folk-Lore of the Northern Counties, 1879",
+    "https://archive.org/details/NotesOnTheFolk-loreOfTheNorthernCountiesOfEnglandAndTheBorders"
+   ],
+   [
+    "Walter Scott, Minstrelsy of the Scottish Border",
+    "https://www.gutenberg.org/ebooks/45778"
+   ],
+   [
+    "Robert Chambers, Popular Rhymes of Scotland",
+    "https://archive.org/details/popularrhymesofs00chamuoft"
+   ],
+   [
+    "Canmore, on the stone",
+    "https://canmore.org.uk/site/58182"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The two sisters, the sieve and the brother",
+    "src": "https://archive.org/details/NotesOnTheFolk-loreOfTheNorthernCountiesOfEnglandAndTheBorders"
+   },
+   {
+    "says": "The worm, the wheel of peat and the lance",
+    "src": "https://www.gutenberg.org/ebooks/45778"
+   },
+   {
+    "says": "How he trained his horse, and the fright at Jedburgh",
+    "src": "https://archive.org/details/popularrhymesofs00chamuoft"
+   }
+  ],
+  "im": {
+   "f": "old-stone-over-church-door-linton",
+   "w": 790,
+   "h": 629,
+   "c": {
+    "a": "History of the Berwickshire Naturalists' Club, about 1901",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/historyofberwick17berw/page/n614"
+   },
+   "cap": "The old stone over the church door at Linton. The man on the horse is pushing his lance at the monster",
+   "x": [
+    {
+     "f": "door-linton-church-1900-carving-over",
+     "w": 823,
+     "h": 1100,
+     "c": {
+      "a": "History of the Berwickshire Naturalists' Club, about 1901",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/historyofberwick17berw/page/n614"
+     },
+     "cap": "The door of Linton church about 1900, with the carving over it and long grass on the step"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "hobkirk",
+  "nat": "Scotland",
+  "n": "The ghost in the blue stockings",
+  "pl": "Hobkirk, near Bonchester Bridge, Scottish Borders",
+  "k": "haunt",
+  "era": "About 1720",
+  "lat": 55.3904,
+  "lon": -2.6532,
+  "tag": "It took them off and hung them over the back of a pew, and the minister picked them up on the end of his sword",
+  "text": [
+   "In about 1720 there was a ghost in the church at Hobkirk, and people had stopped going near it. The minister was called Nicol Edgar, and he thought that it was his job to do something. He went in by himself at midnight with the Bible in one hand and an old family sword in the other, and got up into the pulpit. He drew a circle round himself with the point of the sword. Then he waited.",
+   "The church lit up. In the east corner the floor began to rise in a heap, as if there was an enormous mole underneath it, and a man came up out of the heap in a big blue bonnet and long blue stockings. He walked down to the pulpit. He didn't do anything to the minister at all. He sat down and pulled off his stockings, and gave them a shake, and hung them over the seat in front. Mr Edgar leaned out over the edge and lifted one up on his sword, to see if it was real, and it was.",
+   "So he asked the man what he wanted. He was a cattle dealer, the ghost said, and he'd been murdered, and he couldn't rest until they found out who had done it. But he'd leave the church alone if he could have somewhere to walk. They agreed on a line between two farms, and he went.",
+   "After that people were frightened of the minister, because he'd sat and talked to a ghost. When he died in 1724 they thought that he'd be sure to walk himself, so some of the young men dug him up one dark night, to bury him a long way off. They were carrying him over the hill when the rope slipped, and one of his arms came loose and slapped somebody in the face. They dropped him in a ditch and ran. The next night they went back for him, and put him where he'd been before."
+  ],
+  "visit": "The church is still used, and was built after all this happened. We don't know when it's open. The churchyard is by the road.",
+  "grade": {
+   "last": "About 1720",
+   "by": "The Rev. Nicol Edgar",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "George Tancred, Rulewater and its People, 1907",
+    "https://archive.org/details/rulewaterandits00tancgoog"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The ghost, the stockings, the sword, the cattle dealer, and what they did when the minister died",
+    "src": "https://archive.org/details/rulewaterandits00tancgoog"
+   }
+  ],
+  "im": {
+   "f": "hobkirk-church-drawn-before-1907-newer",
+   "w": 924,
+   "h": 567,
+   "c": {
+    "a": "George Tancred, Rulewater and its People, 1907",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/rulewaterandits00tancgoog/page/n374"
+   },
+   "cap": "Hobkirk church, drawn before 1907. It's a newer building than the one that the ghost was in"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "fatlips",
+  "nat": "Scotland",
+  "n": "The woman who never saw the day",
+  "pl": "Dryburgh Abbey, near St Boswells, Scottish Borders",
+  "k": "strange",
+  "era": "About 1745 to 1760",
+  "lat": 55.5772,
+  "lon": -2.6503,
+  "tag": "She lived in a cellar in the ruins, and somebody in iron shoes tidied it up when she was out",
+  "text": [
+   "In the 1740s, after Bonnie Prince Charlie's rising, a woman came to Dryburgh and went to live in the ruins of the abbey, in a dark cellar under the ground. She had two or three hens for company. She never came out in the daytime. When it was quite dark she'd walk over to one of the big houses near by, and they gave her something to eat, and she sat with them. At twelve she lit her candle and went back.",
+   "They asked her how she could bear it down there. She said that it was always nice when she got home. There was a little man who came in while she was away and put everything straight for her. He wore heavy iron shoes, and he stamped on the clay floor with them to get the damp out. She called him Fatlips. Nobody else ever saw him, and hardly anyone dared to go down there after dark.",
+   "She wouldn't say why she did it. People found out, or thought that they had, that there had been a man, and he'd gone away to fight in the rising. She had sworn that she wouldn't look at the sun again until he came back, and he'd been killed.",
+   "One of the houses that she went to belonged to Sir Walter Scott's great-grandfather, and Scott was told about her when he was small. In the 1830s there was still an old woman in the village who had known her, and could remember the hens. The stone trough that they drank out of was by the cellar door. The woman lived down there until she died."
+  ],
+  "visit": "The abbey is looked after by Historic Environment Scotland, and there's a ticket. Look up the opening times before you travel.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Walter Scott, Minstrelsy of the Scottish Border",
+    "https://www.gutenberg.org/ebooks/45778"
+   ],
+   [
+    "Sir David Erskine, Annals and Antiquities of Dryburgh, 1836",
+    "https://archive.org/details/annalsandantiqu00erskgoog"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The vow, the vault, the neighbours who fed her, Fatlips and his iron shoes",
+    "src": "https://www.gutenberg.org/ebooks/45778"
+   },
+   {
+    "says": "The same, from the old people at Dryburgh",
+    "src": "https://archive.org/details/annalsandantiqu00erskgoog"
+   }
+  ],
+  "im": {
+   "f": "ruins-dryburgh-abbey-1850",
+   "w": 841,
+   "h": 1100,
+   "c": {
+    "a": "Robert Billings, engraved by J. Godfrey, about 1850",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/baronialecclesia02billiala/page/n40"
+   },
+   "cap": "The ruins of Dryburgh Abbey about 1850",
+   "x": [
+    {
+     "f": "broken-arches-dryburgh-tomb-dark-behind",
+     "w": 845,
+     "h": 1100,
+     "c": {
+      "a": "Robert Billings, about 1850",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/baronialecclesia02billiala/page/n38"
+     },
+     "cap": "The broken arches at Dryburgh, with a tomb in the dark behind them"
+    },
+    {
+     "f": "dryburgh-abbey-trees-old-photograph",
+     "w": 769,
+     "h": 1100,
+     "c": {
+      "a": "Unknown photographer, 1800s, Getty Museum",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/41733f0b-5b08-58f6-9498-ae4a13946aab.jpeg"
+     },
+     "cap": "Dryburgh Abbey in the trees, in an old photograph"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "fastcastle",
+  "nat": "Scotland",
+  "n": "The treasure at Fast Castle",
+  "pl": "Fast Castle, near Coldingham, Scottish Borders",
+  "k": "strange",
+  "era": "July 1594",
+  "lat": 55.9326,
+  "lon": -2.2238,
+  "tag": "The man who invented logarithms signed a contract to find it, and one of the rules was that he had to get home alive",
+  "text": [
+   "Fast Castle is a ruin on a rock in the sea, and in 1594 it belonged to Robert Logan, who was an outlaw. He sent his servants out to rob people on the road. He was sure that there was treasure in his own castle. It was hidden so well that nobody had ever found it. So he went to the cleverest man in Scotland.",
+   "John Napier was the man who invented logarithms, and everybody round Edinburgh thought that he was a wizard. He had a black cockerel that could tell him who was a thief. There's a contract between the two of them, dated July 1594, and it's in Napier's handwriting. He promises to look for the treasure with all the skill that he has, and to find it, or else to prove that it was never there. He's to have a third. He knew who he was dealing with, because he put in that Logan was to come with him all the way back to Edinburgh, and see that he wasn't robbed on the road or hurt.",
+   "When it was all settled they were to tear up the contract. Nobody ever did. So it may be that he went and found nothing, or he may have thought better of it. Nobody knows.",
+   "Logan died in his bed. After that it came out that he'd been in a plot against the King, and they dug up his bones and brought them into court, and tried them, and found them guilty. Some people dug at the castle every year from 1971 to 1986, and they didn't find the treasure either."
+  ],
+  "visit": "It's a steep path down from Dowlaw, then a narrow way across with a drop on both sides. Don't go in wind or wet. Digging is against the law.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Mark Napier, Memoirs of John Napier of Merchiston, 1834",
+    "https://archive.org/details/memoirsofjohnnap00napi"
+   ],
+   [
+    "Alexander Carr, A History of Coldingham Priory, 1836",
+    "https://archive.org/details/ahistorycolding00carrgoog"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The contract of July 1594, craft and ingine, a third of it, and getting home; the man he signed with, and his bones",
+    "src": "https://archive.org/details/memoirsofjohnnap00napi"
+   }
+  ],
+  "im": {
+   "f": "fast-castle-storm-ship-going-rocks",
+   "w": 1100,
+   "h": 747,
+   "c": {
+    "a": "Copley Fielding, engraved by E. Finden, 1831",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/findenslandscape00findrich/page/n74"
+   },
+   "cap": "Fast Castle in a storm, with a ship going on to the rocks",
+   "x": [
+    {
+     "f": "contract-look-for-treasure-july-1594",
+     "w": 844,
+     "h": 1100,
+     "c": {
+      "a": "Copy printed in Mark Napier, Memoirs of John Napier, 1834",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/memoirsofjohnnap00napi/page/n252"
+     },
+     "cap": "The contract to look for the treasure, July 1594, in John Napier's own writing. Both men signed it at the bottom",
+     "whole": 1
+    },
+    {
+     "f": "john-napier-1616-year-before-he",
+     "w": 717,
+     "h": 800,
+     "c": {
+      "a": "Unknown painter, 1616",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/c5b86963-6be9-5284-ab22-caa37c266b0d.jpeg"
+     },
+     "cap": "John Napier in 1616, the year before he died"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "merlingrave",
+  "nat": "Scotland",
+  "n": "Merlin's grave",
+  "pl": "Drumelzier, near Broughton, Scottish Borders",
+  "k": "strange",
+  "era": "25 July 1603",
+  "lat": 55.5968,
+  "lon": -3.3745,
+  "tag": "A rhyme said that the river would come to his grave one day, and it came",
+  "text": [
+   "Merlin went mad in Scotland. He had caused a battle, and seen all the men who were killed in it, and he ran off into the woods and lived there with no clothes on. He told people that he was going to be beaten to death with stones, and stabbed, and drowned. They laughed at him, because nobody can die three times. Then some shepherds at Drumelzier threw stones at him until he fell off the bank into the Tweed. There was a fish trap there, and he came down on one of the stakes, and his head went under the water.",
+   "They buried him by a thorn tree, near the place where a burn called the Powsail runs into the river. There was a rhyme about it. \"When Tweed and Powsail meet at Merlin's grave, Scotland and England shall one monarch have.\" They never did meet there. The burn went by on one side of the grave and the river was a good way off on the other.",
+   "On 25 July 1603 James the Sixth of Scotland was crowned King of England. That day the Tweed came up over its banks, and went across the field as far as the thorn tree, and met the Powsail. The minister of Drumelzier took somebody to see the place, many years later, and he said that it had never happened before, and it hadn't happened since.",
+   "In 2022 some archaeologists surveyed the spot that's marked as his grave on the maps, and there was nothing there. A little way to the south-east there was a large pit. They asked if they could dig it, and they weren't allowed to."
+  ],
+  "visit": "Drumelzier is on the B712. The spot is in farmland by the burn, and there's no path to it, so look from the road by the church.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Chambers, A History of Peeblesshire, 1864",
+    "https://archive.org/details/cu31924095147702"
+   ],
+   [
+    "Walter Scott, Minstrelsy of the Scottish Border",
+    "https://www.gutenberg.org/ebooks/45778"
+   ],
+   [
+    "Andrew and John Lang, Highways and Byways in the Border, 1913",
+    "https://www.gutenberg.org/ebooks/47800"
+   ],
+   [
+    "Current Archaeology, 2022",
+    "https://the-past.com/feature/unearthing-ancient-tweeddale-merlins-grave-and-other-lost-stories-embedded-in-the-landscape/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The thorn tree, the rhyme, the flood on the day of the crowning, and the minister who showed him",
+    "src": "https://archive.org/details/cu31924095147702"
+   },
+   {
+    "says": "The battle, the three deaths, the shepherds and the stake",
+    "src": "https://www.gutenberg.org/ebooks/45778"
+   },
+   {
+    "says": "The survey, the pit, and no permission to dig",
+    "src": "https://the-past.com/feature/unearthing-ancient-tweeddale-merlins-grave-and-other-lost-stories-embedded-in-the-landscape/"
+   }
+  ],
+  "im": {
+   "f": "merlin-crouching-weeds-drawn-for-king",
+   "w": 739,
+   "h": 736,
+   "c": {
+    "a": "Aubrey Beardsley, Le Morte Darthur, 1893",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/270588bc-572e-5b6d-b587-ba07eaf532d0.jpeg"
+   },
+   "cap": "Merlin, crouching in the weeds. It was drawn for the King Arthur stories, not for this one",
+   "whole": 1,
+   "x": [
+    {
+     "f": "place-where-powsail-runs-into-tweed",
+     "w": 1054,
+     "h": 715,
+     "c": {
+      "a": "William Chambers, A History of Peeblesshire, 1864",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cu31924095147702/page/n430"
+     },
+     "cap": "The place where the Powsail runs into the Tweed, near the grave, in 1864"
+    },
+    {
+     "f": "merlin-meeting-young-man-dark-wood",
+     "w": 846,
+     "h": 1100,
+     "c": {
+      "a": "Gustave Doré, Vivien, 1867",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/india.history.resource.78800/page/n38"
+     },
+     "cap": "Merlin meeting a young man in a dark wood. It's from Tennyson's poem Vivien, and not from the Scottish story"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 7,
+    "day": 25,
+    "label": "25 July 1603",
+    "kind": "was",
+    "where": "Drumelzier, near Broughton",
+    "link": "merlingrave",
+    "text": "James the Sixth was crowned King of England, and the Tweed came over its banks as far as Merlin's grave."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "blackdwarf",
+  "nat": "Scotland",
+  "n": "The Black Dwarf",
+  "pl": "Manor Kirkyard, Kirkton Manor, near Peebles, Scottish Borders",
+  "k": "strange",
+  "era": "About 1740 to 1811",
+  "lat": 55.6211,
+  "lon": -3.2529,
+  "tag": "He locked the door, took hold of Walter Scott's wrist, and asked him if he had any power",
+  "text": [
+   "David Ritchie's legs were so bent that he was only about three and a half feet high, and people had been unkind to him all his life. He came to Manor Water and built himself a cottage with his own hands, with very thick walls, and a door that was only three and a half feet high. He could walk straight in, and everybody else had to bend down. He made a garden with a high wall round it. It was full of rowan trees. Rowan keeps off witches, and he never went out without a piece of it in his pocket.",
+   "In 1797 a young lawyer was staying near by, and they took him to see David Ritchie. It was Walter Scott. He was lame himself. The dwarf looked at him for a while and grinned. Then he went and locked the door, twice, and came back and got hold of Scott by the wrist, and his hand was like iron. \"Man,\" he said, \"hae ye ony poo'er?\"",
+   "He meant magic. Scott said no, he hadn't. The dwarf turned round and made a sign, and an enormous black cat that nobody had noticed jumped up on to a shelf. \"He has poo'er,\" said David Ritchie. \"Ay, he has poo'er.\" He sat down in his chair and grinned at them all, and no one said anything. When they got outside Scott was as white as a sheet, and he was shaking. He put him in a book in the end, and called it The Black Dwarf.",
+   "David Ritchie died in 1811. He wanted to be buried by himself in a place that he'd chosen, with rowans round him to keep things away. They put him in the churchyard with everybody else. People say that the body snatchers came for him, and sold him to the doctors in Edinburgh. But somebody has planted a rowan there."
+  ],
+  "visit": "He's buried in the churchyard at Kirkton Manor. His cottage is further up the valley. It's a private building, and you can see it from the road.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Chambers, A History of Peeblesshire, 1864",
+    "https://archive.org/details/cu31924095147702"
+   ],
+   [
+    "Robert Chambers, Popular Rhymes of Scotland",
+    "https://archive.org/details/popularrhymesofs00chamuoft"
+   ],
+   [
+    "Andrew and John Lang, Highways and Byways in the Border, 1913",
+    "https://www.gutenberg.org/ebooks/47800"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The cottage with the low door, the garden, and Scott's visit in 1797",
+    "src": "https://archive.org/details/cu31924095147702"
+   },
+   {
+    "says": "The rowan in his pocket",
+    "src": "https://archive.org/details/popularrhymesofs00chamuoft"
+   },
+   {
+    "says": "The grave",
+    "src": "https://www.gutenberg.org/ebooks/47800"
+   }
+  ],
+  "im": {
+   "f": "black-dwarf-his-door-walter-scotts",
+   "w": 743,
+   "h": 1100,
+   "c": {
+    "a": "Walter Paget, The Black Dwarf, 1893",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/blackdwarfandleg0005sirw/page/n152"
+   },
+   "cap": "The Black Dwarf at his door, in Walter Scott's book. The artist made him up, and nobody here is meant to be David Ritchie",
+   "x": [
+    {
+     "f": "david-ritchies-cottage-manor-valley-1913",
+     "w": 1100,
+     "h": 896,
+     "c": {
+      "a": "Hugh Thomson, Highways and Byways in the Border, 1913",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highwaysbywaysin00languoft/page/n363"
+     },
+     "cap": "David Ritchie's cottage in the Manor valley, about 1913. It had been altered since his time"
+    },
+    {
+     "f": "manor-valley-under-heavy-cloud",
+     "w": 1100,
+     "h": 758,
+     "c": {
+      "a": "Copley Fielding, about 1830",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/findenslandscape00findrich/page/n50"
+     },
+     "cap": "The Manor valley under heavy cloud"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "rerrick",
+  "nat": "Scotland",
+  "n": "The Rerrick spirit",
+  "pl": "Auchencairn, near Castle Douglas, Dumfries and Galloway",
+  "k": "haunt",
+  "era": "February to May 1695",
+  "lat": 54.8465,
+  "lon": -3.885,
+  "tag": "It threw stones at five ministers, and all of them signed their names to say so",
+  "text": [
+   "A stonemason called Andrew Mackie lived near Auchencairn with his wife and children. In February 1695 something began to let his cattle out at night, and then it threw stones. They came from nowhere, inside the house, by day and by night, and they were only about half as heavy as they looked. The children came in one Saturday and there was somebody sitting by the fire with a blanket over its head. The youngest was nine. He saw that it was his own blanket, and he was so cross that he said a blessing and ran and pulled it off, and there was only a stool underneath, standing on its end.",
+   "The minister went to help. It hit him with a stick while he was praying. He felt something on his arm, and he looked down, and there was a small white hand, and the arm as far as the elbow, and then it had gone. It said \"Whist, whist\" when people prayed, and it whistled so well that the dog ran to the door. Five ministers came together, and it tore a hole in the roof and dropped stones on them.",
+   "Mrs Mackie felt a flat stone move under her foot at the door. In the morning she looked beneath it and there were seven small bones, wrapped up in old paper, with fresh blood on them. Everybody who'd ever lived in the house was sent for and made to touch them, to see if one of them had done a murder. Nothing happened.",
+   "It said in the end that it would trouble them till Tuesday. On 1 May it burnt down a little sheep house, and that was the last of it. The minister wrote the whole thing down, and fourteen people signed it.",
+   "Another man had lived in the house years before, and nothing had ever gone right for him. He sent his son to ask a wise woman why. She said that there was a tooth under the doorstep, and nobody who lived there would do any good until it had been dug up and burnt. The son met some soldiers on the way home and went off to Flanders with them, so his father never heard. The next man in the house did hear about it, and he looked, and he found something. It wasn't a man's tooth, or a horse's, or a cow's. He put it in the fire and it burnt like a candle."
+  ],
+  "visit": "The house has gone. The ridge where it stood is farmland, and you can see it from Auchencairn.",
+  "grade": {
+   "last": "May 1695",
+   "by": "Five ministers and nine other people",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "J. Maxwell Wood, Witchcraft in the South-West of Scotland, 1911",
+    "https://www.gutenberg.org/ebooks/43966"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "All of it, from Alexander Telfair's True Relation of an Apparition, 1696, which Wood printed in full",
+    "src": "https://www.gutenberg.org/ebooks/43966"
+   }
+  ],
+  "im": {
+   "f": "farm-where-happened-under-hill-called",
+   "w": 1100,
+   "h": 811,
+   "c": {
+    "a": "John Copland, Witchcraft and Superstitious Record, 1911",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/witchcraftsupers00woodiala/page/n339"
+   },
+   "cap": "The farm where it happened, under the hill. It was called the Ringcroft of Stocking, and it had gone by 1911"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 5,
+    "day": 1,
+    "label": "1 May 1695",
+    "kind": "was",
+    "where": "Auchencairn, near Castle Douglas",
+    "link": "rerrick",
+    "text": "The Rerrick spirit burnt down a sheep house, and was never heard again."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "myrton",
+  "nat": "Scotland",
+  "n": "The King of the Brownies",
+  "pl": "White Loch of Myrton, Monreith, near Port William, Dumfries and Galloway",
+  "k": "strange",
+  "era": "The 1690s",
+  "lat": 54.7569,
+  "lon": -4.5496,
+  "tag": "He'd come to complain about the drains, and the laird was polite to him, and it saved his neck",
+  "text": [
+   "Sir Godfrey McCulloch was sitting at a window in his tower at Myrton, watching some men dig a new drain down to the loch. He was young, and it was before he'd gone to the bad. Then there was a very small old man beside him, with white hair and a white beard and green clothes, and he was furious.",
+   "Sir Godfrey stood up and asked him what he could do for him. \"I am the King of the Brownies,\" said the old man. \"My palace has been for ages in the mound on which your tower stands, and you are driving your common sewer right through my best room.\" Sir Godfrey threw up the window and told the men to stop. He said that he'd have it dug wherever the King liked. The old man calmed down after that, and he promised that when Sir Godfrey was in the worst trouble of his life he'd come and help him.",
+   "Years afterwards Sir Godfrey shot a neighbour in a quarrel about some cows, and ran away. He came back too soon. He was in church in Edinburgh one Sunday when a man from Galloway stood up and shouted that there was a murderer there, and to shut the door.",
+   "They took him out to have his head cut off, in March 1697. There was a loch below the castle in Edinburgh in those days. There was a big crowd, and they saw a little old man in green come out of the castle rock on a white horse, and ride straight across the water. He stopped beside the cart. Sir Godfrey got up behind him, and they rode back over the loch and into the rock. When people looked at the cart again there was somebody there just like him, and he was the one who lost his head. The books say that Sir Godfrey McCulloch was executed. In Galloway they used to tell you quietly that the man who died had only been made to look like him. \"It was no' him ava,\" they said. \"It was just a kin' o' glamour.\""
+  ],
+  "visit": "There's a path round the loch on the Monreith estate, with somewhere to park at the start. The tower is a ruin on its mound.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "J. Maxwell Wood, Witchcraft in the South-West of Scotland, 1911",
+    "https://www.gutenberg.org/ebooks/43966"
+   ],
+   [
+    "C. H. Dick, Highways and Byways in Galloway and Carrick, 1916",
+    "https://archive.org/details/highways-byways-galloway-carrick-images"
+   ],
+   [
+    "Andrew Symson, Description of Galloway, 1684",
+    "https://archive.org/details/geographicalcoll02macf"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The drain, the King of the Brownies, the white horse and the head; from Agnew, 1864",
+    "src": "https://www.gutenberg.org/ebooks/43966"
+   },
+   {
+    "says": "Sir Godfrey, the house and the loch in 1684",
+    "src": "https://archive.org/details/geographicalcoll02macf"
+   }
+  ],
+  "im": {
+   "f": "old-carved-cross-beside-white-loch",
+   "w": 1100,
+   "h": 1027,
+   "c": {
+    "a": "Hugh Thomson, Highways and Byways in Galloway and Carrick, 1916",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/highways-byways-galloway-carrick-images/page/n284"
+   },
+   "cap": "An old carved cross beside the White Loch of Myrton, about 1916",
+   "x": [
+    {
+     "f": "white-loch-through-trees-1916",
+     "w": 1100,
+     "h": 651,
+     "c": {
+      "a": "Hugh Thomson, Highways and Byways in Galloway and Carrick, 1916",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highways-byways-galloway-carrick-images/page/n279"
+     },
+     "cap": "The White Loch through the trees, about 1916"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "cowell",
+  "nat": "Scotland",
+  "n": "The Well of the Co'",
+  "pl": "Mull of Galloway, near Drummore, Dumfries and Galloway",
+  "k": "strange",
+  "era": "Until the 1870s",
+  "lat": 54.6457,
+  "lon": -4.8787,
+  "tag": "They held the child by one leg and put it in head first, just before the sun came up",
+  "text": [
+   "There are three holes in the rocks at the bottom of the cliff on the Mull of Galloway, and the sea fills them up twice a day. The big one is round, like a pot, and about five feet across. There's a cave beside them, where a saint is supposed to have lived. She was called Medan. A knight wouldn't leave her alone, and he told her that it was because of her eyes, so she pulled them out and threw them at him. There was a spring where they fell, and she washed in it and got them back.",
+   "On the first Sunday in May nearly everybody in the parish used to go down there. It was called Co' Sunday, because of the cave. They took the children who weren't growing, or who were ill and nobody knew why. They had to be there before the sun rose. Somebody took hold of the child by one leg and pushed it into the big pool, head first, right under. Then the leg that they'd been holding had to be dipped in the second pool, because that was the only part that was still dry. They washed its eyes in the third. They left something for the saint on a stone in the cave, and stayed there for the rest of the day talking.",
+   "In 1870 a doctor went to measure the pools, and he talked to somebody who'd seen it done. People were still bringing children now and then, and some of them had come a long way. He looked in the doorway of the cave and found the coins that they had left. The oldest had Charles the First on it. No one told him the name of any child who had got better.",
+   "There's no path down now. You can see the big pool from the top of the cliff."
+  ],
+  "visit": "There's no path down to the wells, and nobody should try to climb. You can see the round pool from the top of the cliff.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "J. M. Mackinlay, Folklore of Scottish Lochs and Springs, 1893",
+    "https://archive.org/details/FolkloreOfScottishLochsAndSprings"
+   ],
+   [
+    "C. H. Dick, Highways and Byways in Galloway and Carrick, 1916",
+    "https://archive.org/details/highways-byways-galloway-carrick-images"
+   ],
+   [
+    "J. Maxwell Wood, Witchcraft in the South-West of Scotland, 1911",
+    "https://www.gutenberg.org/ebooks/43966"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The three pools, the child held by one leg, the first Sunday in May, the offering in the cave; from Dr Trotter, who measured them in 1870",
+    "src": "https://archive.org/details/FolkloreOfScottishLochsAndSprings"
+   },
+   {
+    "says": "Nearly the whole parish",
+    "src": "https://archive.org/details/highways-byways-galloway-carrick-images"
+   }
+  ],
+  "im": {
+   "f": "cliffs-mull-galloway-1815",
+   "w": 1100,
+   "h": 743,
+   "c": {
+    "a": "William Daniell, A Voyage Round Great Britain, 1814 to 1825",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/voyageroundgreat01aytorich/page/n500"
+   },
+   "cap": "The cliffs at the Mull of Galloway about 1815",
+   "x": [
+    {
+     "f": "st-medans-chapel-foot-cliff-1920",
+     "w": 888,
+     "h": 1100,
+     "c": {
+      "a": "William Learmonth, Kirkcudbrightshire and Wigtownshire, 1920",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/kirkcudbrightshi00learuoft/page/n69"
+     },
+     "cap": "St Medan's Chapel at the foot of the cliff, about 1920. The low door leads into her cave"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 5,
+    "day": 0,
+    "label": "The first Sunday in May",
+    "kind": "was",
+    "where": "Near the Mull of Galloway",
+    "link": "cowell",
+    "text": "They brought the sick children to the Well of the Co', and put them in before the sun came up."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "westfreugh",
+  "nat": "Scotland",
+  "n": "The five things over Luce Bay",
+  "pl": "Luce Bay, near Stranraer, Dumfries and Galloway",
+  "k": "strange",
+  "era": "4 April 1957",
+  "lat": 54.8512,
+  "lon": -4.9461,
+  "tag": "They were only watching because nobody had told them to go home",
+  "text": [
+   "There's a place for practising bombing in Luce Bay, and on the morning of 4 April 1957 a plane was due to come and use it. It was cancelled. Nobody told the men who were working the radar, so they sat there and watched an empty sky. It was solid cloud. Then there was something on the screen.",
+   "It was very big. It was ten miles up, over the sea north of Stranraer, and it wasn't moving. It stayed there for ten minutes. Then it went straight up, another four miles. They rang the next radar down the coast, and those men had it too, at the same height and in the same place, and so did a third. It set off to the north-east, and turned right round, more sharply than a plane can, and there were four smaller ones following it. One of the men said that it looked more like a ship than an aeroplane. They followed it for half an hour, until it went off to the south-east.",
+   "The Sunday papers had the story. The man in charge of the station said that he wasn't allowed to say where it had been, or how fast it had gone.",
+   "The Air Ministry wrote a secret report on it, and it's been let out since. It says that they weren't aeroplanes, and that they weren't likely to have been a balloon or a cloud. There were five of them, it says, \"of unidentified type and origin\"."
+  ],
+  "visit": "The airfield belongs to the Ministry of Defence and is shut. You can walk on the beach at Luce Bay. If the red flags are up, they're firing, so keep off.",
+  "grade": {
+   "last": "April 1957",
+   "by": "Three lots of men working radar",
+   "temper": 4,
+   "place": 1
+  },
+  "src": [
+   [
+    "The Air Ministry report of 30 April 1957, set out by Patrick Gross",
+    "https://ufologie.patrickgross.org/htm/westfreugh57.htm"
+   ],
+   [
+    "The Sunday Dispatch, 7 April 1957",
+    "https://ufologie.patrickgross.org/press/sundaydispatch7apr1957.htm"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The three radars, the heights, the turn, the four behind it, and the ministry's words",
+    "src": "https://ufologie.patrickgross.org/htm/westfreugh57.htm"
+   }
+  ],
+  "im": {
+   "f": "head-luce-bay-nobody-there-drawn",
+   "w": 1100,
+   "h": 623,
+   "c": {
+    "a": "Hugh Thomson, Highways and Byways in Galloway and Carrick, 1916",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/highways-byways-galloway-carrick-images/page/n321"
+   },
+   "cap": "The head of Luce Bay with nobody there, drawn about 1916, long before the radar",
+   "x": [
+    {
+     "f": "drummore-down-west-side-luce-bay",
+     "w": 1100,
+     "h": 978,
+     "c": {
+      "a": "Hugh Thomson, Highways and Byways in Galloway and Carrick, 1916",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highways-byways-galloway-carrick-images/page/n365"
+     },
+     "cap": "Drummore, down the west side of Luce Bay, about 1916"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 4,
+    "day": 4,
+    "label": "4 April 1957",
+    "kind": "was",
+    "where": "Luce Bay, near Stranraer",
+    "link": "westfreugh",
+    "text": "Three radar stations watched something huge over the sea, with four smaller things following it."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "baldoon",
+  "nat": "Scotland",
+  "n": "The Adder of Baldoon",
+  "pl": "near Wigtown, Dumfries and Galloway",
+  "k": "strange",
+  "era": "About 1764",
+  "lat": 54.8445,
+  "lon": -4.4428,
+  "tag": "The shepherd thought that it was only a hedgehog, and followed the track through the dew",
+  "text": [
+   "A shepherd was out early one morning on the low ground by the sea at Baldoon, in about 1764. The grass was wet, and something had left a track in it. He thought that it was a hedgehog. He followed it, and his dog ran on over a wall in front of him, and there was the most terrible fight on the other side.",
+   "It was an adder, as thick as his arm, and nine feet long. The dog killed it. But it had been bitten, and it was dead by the next morning. The shepherd was never the same man again, and he died soon after. Somebody had the skin stuffed. John Mactaggart, who wrote it down in the 1820s, had heard that it was still in some gentleman's house in those parts, and no one has seen it since. By then people who told the story were giving it wings and claws.",
+   "In Galloway they also used to say how adders made their beads. Seven old ones, with manes down their backs, would meet in a heather bush when the sun was hot, and a thin white one with them. The old ones dribbled out something like honey. The white one rolled it into a ball, and made a hole through the middle by crawling in and out of it, and they left it there to go hard. If they saw you watching you wouldn't get home. But if you found one of the beads, no witch could touch you. A wise woman in the next parish used to fix one on her candle, when she was getting a child back from the fairies.",
+   "And you were always safe if you had wool on, because the adder had taken an oath. \"I hae made a vow,\" it said, \"and I'll keep it true, that I'll never stang man through gude sheep's woo.\""
+  ],
+  "visit": "The flat land by the Bladnoch is farmed, with a nature reserve along the shore. There are still adders here. Leave them alone and they'll leave you alone.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "John Mactaggart, The Scottish Gallovidian Encyclopedia, 1824",
+    "https://archive.org/details/10280809bsb"
+   ],
+   [
+    "J. Maxwell Wood, Witchcraft in the South-West of Scotland, 1911",
+    "https://www.gutenberg.org/ebooks/43966"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The shepherd, the dew, the dog and the snake; how adders make beads",
+    "src": "https://archive.org/details/10280809bsb"
+   },
+   {
+    "says": "What the beads were for",
+    "src": "https://www.gutenberg.org/ebooks/43966"
+   }
+  ],
+  "im": {
+   "f": "serpents-wings-book-1608-they-arent",
+   "w": 1100,
+   "h": 759,
+   "c": {
+    "a": "Edward Topsell, The Historie of Serpents, 1608",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/b30331663/page/n172"
+   },
+   "cap": "Serpents with wings, from a book of 1608. They aren't the one at Baldoon, but this is how people came to tell it",
+   "whole": 1,
+   "x": [
+    {
+     "f": "page-adders-same-book-two-hundred",
+     "w": 1100,
+     "h": 958,
+     "c": {
+      "a": "Edward Topsell, The Historie of Serpents, 1608",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/b30331663/page/n69"
+     },
+     "cap": "The page about adders in the same book, two hundred years before anyone wrote down the one at Baldoon"
+    },
+    {
+     "f": "gateway-what-left-baldoon-castle-1916",
+     "w": 1100,
+     "h": 711,
+     "c": {
+      "a": "Hugh Thomson, Highways and Byways in Galloway and Carrick, 1916",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highways-byways-galloway-carrick-images/page/n235"
+     },
+     "cap": "The gateway and what was left of Baldoon Castle, about 1916"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "fairyboy",
+  "nat": "Scotland",
+  "n": "The Fairy Boy of Leith",
+  "pl": "Calton Hill, Edinburgh",
+  "k": "strange",
+  "era": "About 1669",
+  "lat": 55.9556,
+  "lon": -3.1823,
+  "tag": "Every Thursday night he played the drum for somebody inside the hill",
+  "text": [
+   "In about 1669 there was an English captain called George Burton who had business at Leith, and he used to go to a certain house there for a glass of wine. The woman who kept it told him about a boy. She pointed him out in the street, playing with some others. The captain gave him some money and got him to come in. He was ten or eleven, and he talked like somebody much older, and all the time his fingers were drumming on the table.",
+   "The captain asked him if he could play the drum. \"Yes, sir,\" he said, \"as well as any man in Scotland.\" Every Thursday night he played for the people who met under the big hill between Leith and Edinburgh. There was a pair of great gates in the side of it, but only some people could see them. Inside there were fine rooms, and music, and plenty of meat and wine, and sometimes they all went over to France or Holland for the night and came back. \"You'll have two wives,\" he told the captain. He could see them already, he said, sitting on the captain's shoulders.",
+   "The woman said that nobody in Scotland could keep him in on a Thursday. So the captain got some friends together, and gave the boy more money to come back on the next one, and they sat him down between them. They kept him talking. At about eleven o'clock they looked round and he wasn't there. The captain ran to the door and caught him, and brought him in, and every one of them watched him. Then he was out in the street again. The captain went after him. He heard the boy cry out, as if somebody had got hold of him, and he never saw him again."
+  ],
+  "visit": "Calton Hill is a public park, free and always open. It can be rough at night, so go up in daylight, or at sunset with somebody.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Walter Scott, Minstrelsy of the Scottish Border, volume 2",
+    "https://archive.org/details/minstrelsyofscot02scotiala"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "All of it, from Captain George Burton's signed account in Bovet's Pandaemonium, 1684, which Scott reprinted",
+    "src": "https://archive.org/details/minstrelsyofscot02scotiala"
+   }
+  ],
+  "im": {
+   "f": "calton-hill-1830s-arthurs-seat-behind",
+   "w": 1100,
+   "h": 712,
+   "c": {
+    "a": "W. H. Bartlett, in William Beattie's Scotland Illustrated, 1838",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/scotlandillustr01beat/page/n167"
+   },
+   "cap": "Calton Hill in the 1830s, with Arthur's Seat behind it. The tower and the pillars weren't there in the boy's time",
+   "x": [
+    {
+     "f": "old-burying-ground-calton-hill-drawn",
+     "w": 1100,
+     "h": 777,
+     "c": {
+      "a": "James Grant, Cassell's Old and New Edinburgh, about 1881",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cassellsoldnewed02granuoft/page/n131"
+     },
+     "cap": "The old burying ground on Calton Hill, drawn in about 1880"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "playhouse"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "shorthoggers",
+  "nat": "Scotland",
+  "n": "Short-Hoggers",
+  "pl": "Whittingehame, near East Linton, East Lothian",
+  "k": "haunt",
+  "era": "The 1700s",
+  "lat": 55.9544,
+  "lon": -2.6372,
+  "tag": "It couldn't rest because nobody had ever given it a name",
+  "text": [
+   "A woman at Whittingehame had a baby that nobody was meant to know about, and she killed it under a big tree outside the village. After that it couldn't get into the next world, because it had never been christened, and there was nothing to call it. On dark nights it ran up and down between the tree and the churchyard, crying.",
+   "Everybody knew what it was. They were sorry for it, but they didn't dare to speak to it, because they thought that whoever did would die. So it went on for years and years.",
+   "Then one night a man was coming home very drunk, and he met it on the road. He wasn't afraid of anything by that time. It had been running about for so long that it had worn the feet out of its stockings, and the word for stockings with no feet is hoggers. \"How's a' wi' ye this morning, Short-hoggers?\" he said.",
+   "It ran off as happy as could be. He heard it shouting. \"O weel's me noo, I've gotten a name! They ca' me Short-hoggers o' Whittingehame!\" And it was never seen or heard again. In the 1820s there was an old woman in the village who said that she'd seen it herself."
+  ],
+  "visit": "The church is beside the road and you can walk into the churchyard. The big house and the old tower are private.",
+  "grade": {
+   "last": "The 1700s",
+   "by": "A man on his way home from the pub",
+   "temper": 4,
+   "place": 1
+  },
+  "src": [
+   [
+    "Robert Chambers, Popular Rhymes of Scotland",
+    "https://archive.org/details/popularrhymesofs00chamrich"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The ghost with no name, the greeting, and that it was never seen again; from an old woman who had seen it",
+    "src": "https://archive.org/details/popularrhymesofs00chamrich"
+   }
+  ],
+  "im": {
+   "f": "somebody-hurrying-along-under-trees-moonlight",
+   "w": 1100,
+   "h": 832,
+   "c": {
+    "a": "Etching in the S. P. Avery Collection, maker not named, by way of Wikimedia Commons",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/fb9074b7-b380-5e91-b5d7-66453882ce16.jpeg"
+   },
+   "cap": "Somebody hurrying along under the trees by moonlight. It's an old etching, and it isn't Whittingehame",
+   "x": [
+    {
+     "f": "old-tower-whittingehame-covered-ivy-drawn",
+     "w": 848,
+     "h": 1100,
+     "c": {
+      "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/castellateddomes01macg/page/n322"
+     },
+     "cap": "The old tower at Whittingehame, covered in ivy, drawn in the 1880s"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "majorweir",
+  "nat": "Scotland",
+  "n": "Major Weir's stick",
+  "pl": "West Bow, Edinburgh",
+  "k": "haunt",
+  "era": "1670 to about 1780",
+  "lat": 55.9489,
+  "lon": -3.1936,
+  "tag": "It answered the door for him, and it walked in front of him down the street with a lantern",
+  "text": [
+   "Major Weir was the holiest man in Edinburgh. He was very tall, and he had a big nose and a black cloak, and looked at the ground when he walked. People crowded into his house in the West Bow to hear him pray. But he could only do it if he was leaning on his stick. Afterwards everybody remembered things about that stick. He could send it to the shop by itself. It answered the door. On dark nights they had seen it going down the Lawnmarket in front of him with a lantern.",
+   "In 1670, when he was old, he stood up and said that he'd done terrible things all his life. It was all true, and some of it was about his own sister. Nobody believed him at first, and it was some time before he could get anybody to arrest him. When they asked him to pray he only screamed. They burnt him, and they threw the stick on the fire after him, and people who were there said that it twisted about, and it was a long time burning. His sister had lived with him all that time. She said that the power was all in the stick. She was out of her mind by then, and they hanged her.",
+   "The house stood empty for more than a hundred years, because nobody would live in it. It was all lit up at midnight, and you could hear dancing, and somebody spinning. The Major used to come out of the alley on a black horse, and the horse had no head. Now and then a coach and six came down the Bow in the small hours and stopped outside, and after a few minutes it went away again.",
+   "In about 1780 an old soldier and his wife took it, because it was cheap. They were lying in bed on the first night, with a little light still coming from the fire. A calf came in. It put its front feet up on the end of the bed and looked at them for some time. Then it went away. So did they, in the morning. People thought that the house had been pulled down a long time ago, but in 2014 it was reported that a bit of it is still there, inside the Quaker Meeting House. They use it for the lavatories."
+  ],
+  "visit": "The Quaker Meeting House on Victoria Terrace is where part of the house is said to be. It's a place of worship, so look from outside.",
+  "grade": {
+   "last": "About 1780",
+   "by": "William Patullo and his wife",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "Robert Chambers, Traditions of Edinburgh",
+    "https://archive.org/details/traditionsofedin00chamuoft"
+   ],
+   [
+    "Mercat Tours, 2014",
+    "https://www.mercattours.com/blog-post/the-wizard-and-the-water-closet"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The stick, the lantern, the burning, the lights and the coach, and the night that somebody moved in",
+    "src": "https://archive.org/details/traditionsofedin00chamuoft"
+   },
+   {
+    "says": "What's left of the house",
+    "src": "https://www.mercattours.com/blog-post/the-wizard-and-the-water-closet"
+   }
+  ],
+  "im": {
+   "f": "major-weirs-house-back-little-court",
+   "w": 789,
+   "h": 1097,
+   "c": {
+    "a": "James Riddel, in Chambers, Traditions of Edinburgh, 1912",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/traditionsofedin00chamuoft/page/n74"
+   },
+   "cap": "Major Weir's house at the back of its little court, as James Riddel drew it",
+   "x": [
+    {
+     "f": "top-west-bow-1830-going-down",
+     "w": 1100,
+     "h": 725,
+     "c": {
+      "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/edinburghitsneig00gowa/page/n32"
+     },
+     "cap": "The top of the West Bow in about 1830, going down between the old houses"
+    },
+    {
+     "f": "major-weirs-land-west-bow-old",
+     "w": 1100,
+     "h": 775,
+     "c": {
+      "a": "James Grant, Cassell's Old and New Edinburgh, about 1881",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cassellsoldnewed01gran/page/n350"
+     },
+     "cap": "Major Weir's Land in the West Bow, from an old drawing"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "greyfriars",
+   "marykings",
+   "vaults"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "coffins",
+  "nat": "Scotland",
+  "n": "The little coffins",
+  "pl": "Arthur's Seat, Edinburgh",
+  "k": "strange",
+  "era": "Found in 1836",
+  "lat": 55.9455,
+  "lon": -3.157,
+  "tag": "There were seventeen, and there was somebody in every one of them",
+  "text": [
+   "Some boys were looking for rabbits on Arthur's Seat in the summer of 1836, and one of them noticed three thin bits of slate standing up against the rock. He pulled them out. There was a hole behind them about a foot square, and it was full of coffins. They were only as long as your finger. There were two rows of eight, one on top of the other, and a third row that had just been started, with one in it.",
+   "The boys threw them at each other until some of them broke. Every one had a little wooden man inside. They had proper faces, and their eyes were open. Somebody had made them clothes and sewn them on, and lined the coffins, and put patterns on the lids with tiny bits of tin.",
+   "A schoolmaster is supposed to have got the rest of them away from the boys. Then a jeweller had them, and in 1901 eight were given to the museum. The others have gone. Nobody ever came to say that they'd made them.",
+   "People thought at first that it was witches, or that they were for sailors who had been lost at sea and never had a funeral. Two historians went over them very carefully in the 1990s. The little men were toy soldiers once, and some of them have had an arm cut off to make them fit. One is sewn up with a kind of thread that wasn't made until about 1830. So the historians thought about what had just happened in Edinburgh. In 1828 William Burke and William Hare were caught selling bodies to the doctors, to be cut up. They'd murdered sixteen people, and before that they'd sold one who had died in his bed. That's seventeen, and none of them ever had a grave."
+  ],
+  "visit": "Holyrood Park is always open, and nobody knows where the hole was. The eight coffins that are left belong to the National Museum of Scotland in Chambers Street, which is free.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Mike Dash, 2010, with The Scotsman and the Evening Post of 1836",
+    "https://mikedashhistory.com/2010/08/31/the-miniature-coffins-found-on-arthurs-seat/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The boys, the slates, seventeen in rows, the eight that are left, and the study of them",
+    "src": "https://mikedashhistory.com/2010/08/31/the-miniature-coffins-found-on-arthurs-seat/"
+   }
+  ],
+  "im": {
+   "f": "three-little-coffins-men-still-them",
+   "w": 699,
+   "h": 1100,
+   "c": {
+    "a": "Proceedings of the Society of Antiquaries of Scotland, 1902",
+    "l": "Out of copyright",
+    "u": "https://journals.socantscot.org/index.php/psas/article/view/6860"
+   },
+   "cap": "Three of the little coffins with the men still in them, and one of the lids, as the museum showed them in 1902",
+   "whole": 1,
+   "x": [
+    {
+     "f": "st-anthonys-chapel-side-arthurs-seat",
+     "w": 1100,
+     "h": 760,
+     "c": {
+      "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/edinburghitsneig00gowa/page/n122"
+     },
+     "cap": "St Anthony's Chapel on the side of Arthur's Seat, in about 1830"
+    },
+    {
+     "f": "william-burke-helen-mcdougal-who-lived",
+     "w": 1100,
+     "h": 671,
+     "c": {
+      "a": "Coloured print, 1829, Wellcome Collection",
+      "l": "Out of copyright",
+      "u": "https://wellcomecollection.org/works/abh7rnua"
+     },
+     "cap": "William Burke and Helen McDougal, who lived with him, from a print of 1829",
+     "whole": 1
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "burryman",
+  "nat": "Scotland",
+  "n": "The Burry Man",
+  "pl": "South Queensferry, near Edinburgh",
+  "k": "strange",
+  "era": "Every August",
+  "lat": 55.9901,
+  "lon": -3.3985,
+  "tag": "He's covered in burrs from head to foot, and he has to walk round the whole town",
+  "text": [
+   "On the second Friday in August a man goes into the pub at South Queensferry early in the morning, and they stick eleven thousand burrs on him. They're the kind that catch on your coat. They don't need any glue. They cover his arms and his legs and the whole of his face, and leave two holes for his eyes and a small one for his mouth, and he has a hat made of flowers. He can't sit down, and he can't put his arms by his sides. He holds on to two poles with flowers on them, and somebody walks on each side of him to help him keep them up.",
+   "He goes round the whole town like that, about nine miles, until six in the evening. Everybody has to give him whisky, and he drinks it through a straw. There are about thirty stops. Small children scream when they see him. It has to be a man who was born there. If one of his burrs falls off, people pick it up and keep it.",
+   "An old man in 1851 said that his mother had seen it when she was a girl, in 1746, and that it was just the same. Walter Scott tried to find out what it was for, and he couldn't. Some people in the town will tell you that he came up out of the sea. Some say that he takes all the town's bad luck away with him.",
+   "They had one at Buckie as well, up on the Moray coast, and there they knew exactly what it was for. When there weren't any herring the fishermen got hold of the man who made the barrels, and put him in a flannel shirt with burrs all over it, and wheeled him through the streets in a barrow, to make the fish come."
+  ],
+  "visit": "It's on the second Friday in August, from about nine in the morning, in the streets of the town. The Ferry Fair puts his route on its website. If you meet him, give him some money for luck.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Ferry Fair, with William Wallace Fyfe, 1851",
+    "https://www.ferryfair.co.uk/the-burry-man"
+   ],
+   [
+    "Thomas Orrock, a man of the town, 1880",
+    "https://archive.org/details/forthaslyricsan00orrogoog"
+   ],
+   [
+    "Ralph Jones, who walked round with him, 2024",
+    "https://unherd.com/2024/08/my-day-with-the-burryman/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The burrs, the flowers and the walk",
+    "src": "https://www.ferryfair.co.uk/the-burry-man"
+   },
+   {
+    "says": "What it was like in 2024",
+    "src": "https://unherd.com/2024/08/my-day-with-the-burryman/"
+   }
+  ],
+  "im": {
+   "f": "burrs-grow-burdock-this-old-print",
+   "w": 655,
+   "h": 832,
+   "c": {
+    "a": "Old botanical print, by way of Wikimedia Commons",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/501f8a0f-b2d8-5763-8aab-a57af6ed2e38.jpeg"
+   },
+   "cap": "The burrs grow on burdock. This is an old print of the plant",
+   "whole": 1,
+   "x": [
+    {
+     "f": "forth-bridge-going-up-beside-south",
+     "w": 838,
+     "h": 1100,
+     "c": {
+      "a": "Photophane Co., March 1887",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5909b5f1-1de6-5146-8096-c4a5ee54c443.jpeg"
+     },
+     "cap": "The Forth Bridge going up beside South Queensferry in March 1887",
+     "whole": 1
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 8,
+    "day": 0,
+    "label": "The second Friday in August",
+    "kind": "sun",
+    "where": "South Queensferry",
+    "link": "burryman",
+    "text": "The Burry Man walks round the town, covered in burrs from head to foot."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "goblinha",
+  "nat": "Scotland",
+  "n": "The Goblin Ha'",
+  "pl": "Yester Castle, near Gifford, East Lothian",
+  "k": "strange",
+  "era": "The 1200s",
+  "lat": 55.8914,
+  "lon": -2.711,
+  "tag": "Demons were supposed to have made it, a long way under the ground, and in 1737 somebody was living there",
+  "text": [
+   "Hugh Gifford was a wizard, and when he wanted a hall under his castle he didn't use workmen. People could hear it being made. It sounded like the sea in the caves at Dunbar. He died in 1267, and in the 1440s an abbot who was writing the history of Scotland put it down that the place had been built by demons, and said that he had it from much older books.",
+   "The castle's in the woods now and it's mostly fallen down. The hall is still perfect. There's a very low door in the side of the mound, and a passage cut through the rock, and the roof gets higher as you go in. Then you're in a big stone room with a pointed ceiling, like a church. In the far corner there's another stair, that goes down in the dark to where the well was. In 1737 the Marquis of Tweeddale's falconer had it for his house. It's locked now, and you can look in through the bars.",
+   "When his daughter married a neighbour, Gifford picked a pear off a tree and gave it to the two of them. As long as they had that pear, he told them, nothing bad would happen to the family. They put it in a silver box. It was as good as new four hundred years later. Then in 1692 there was a new bride in the house, and she opened the box and had a bite of it. It went as hard as stone. After that her husband gambled away all his money, and had to sell the house to his brother. Then the brother and both of his sons were drowned in a flood.",
+   "The family are said to have the pear still. It has the marks of her teeth in it."
+  ],
+  "visit": "The ruin is in the woods of a private estate, about an hour's walk from Gifford. It's steep above the water, and the way into the hall is said to be locked.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Walter Bower, 1440s, and two walkers, on Fabulous North",
+    "https://fabulousnorth.com/yester-castle-and-goblin-ha/"
+   ],
+   [
+    "Walter Scott, notes to Marmion, 1808",
+    "https://archive.org/details/marmiontaleoffl00scot"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Built by the art of the devil, and what it's like now",
+    "src": "https://fabulousnorth.com/yester-castle-and-goblin-ha/"
+   },
+   {
+    "says": "The falconer of 1737, the steps and the well; how Gifford came to the king",
+    "src": "https://archive.org/details/marmiontaleoffl00scot"
+   }
+  ],
+  "im": {
+   "f": "inside-goblin-ha-drawn-1880s",
+   "w": 736,
+   "h": 1100,
+   "c": {
+    "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/castellateddomes01macg/page/n139"
+   },
+   "cap": "Inside the Goblin Ha', drawn in the 1880s",
+   "x": [
+    {
+     "f": "what-left-yester-castle-1880s-doorway",
+     "w": 1003,
+     "h": 1100,
+     "c": {
+      "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/castellateddomes01macg/page/n137"
+     },
+     "cap": "What was left of Yester Castle in the 1880s, with the doorway of the hall underneath",
+     "whole": 1
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "redbook",
+  "nat": "Scotland",
+  "n": "The Earl's red book",
+  "pl": "Lake of Menteith, near Aberfoyle, Stirling",
+  "k": "strange",
+  "era": "Before 1694",
+  "lat": 56.1705,
+  "lon": -4.2965,
+  "tag": "He undid the clasp, and they were standing in front of him, asking what he wanted them to do",
+  "text": [
+   "The Earls of Menteith lived on an island in the middle of the lake, and they had a book with a red cover that nobody was supposed to open. If you did, something would come. One of them undid the clasp. Some people said that it was an accident, and some thought that he just couldn't leave it alone.",
+   "It was the fairies who came. There was a whole crowd of them, and they wanted work. He told them to make him a road from the shore to the island. They began at once, on the south side, and they went so fast that he saw what he'd done. When it was finished anybody would be able to walk over to his house. And then they'd want something else. So he called them off, and told them to make him a rope out of sand.",
+   "They worked at it for a long time, and they couldn't do it, and they were so ashamed that they said they'd leave. He was sorry for them by then. He gave them the north side of a mountain called Ben Venue to live on, and it's still called the Hollow of the Goblins.",
+   "You can still see the road. It's a long thin strip of land with pine trees on it, that comes out from the shore and nearly cuts the lake in two, and stops just before the island. You pass it in the boat. The last Earl died in 1694, and nobody knows what happened to the book."
+  ],
+  "visit": "You see the spit of land from the boat to Inchmahome Priory, which runs from Port of Menteith in the season. The land itself is private.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Macgregor Stirling, Notes on Inchmahome, 1815",
+    "https://archive.org/details/noteshistoricald00stir"
+   ],
+   [
+    "A. F. Hutchison, The Lake of Menteith, 1899",
+    "https://archive.org/details/lakeofmenteithit00hutcuoft"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The book, the clasp, the fairies, the road into the lake and the rope of sand",
+    "src": "https://archive.org/details/noteshistoricald00stir"
+   }
+  ],
+  "im": {
+   "f": "inchtalla-island-where-earls-menteith-had",
+   "w": 1100,
+   "h": 682,
+   "c": {
+    "a": "Walter Bain, in R. B. Cunninghame Graham's Notes on the District of Menteith, 1907",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/cu31924013619725/page/n34"
+   },
+   "cap": "Inchtalla, the island where the Earls of Menteith had their house",
+   "x": [
+    {
+     "f": "west-door-priory-inchmahome-bigger-island",
+     "w": 1100,
+     "h": 874,
+     "c": {
+      "a": "Walter Bain, in R. B. Cunninghame Graham's Notes on the District of Menteith, 1907",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cu31924013619725/page/n54"
+     },
+     "cap": "The west door of the priory on Inchmahome, the bigger island next to it"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "holypool",
+  "nat": "Scotland",
+  "n": "St Fillan's bell",
+  "pl": "St Fillan's Holy Pool, Strathfillan, near Tyndrum, Stirling",
+  "k": "strange",
+  "era": "9 August 1798",
+  "lat": 56.42298,
+  "lon": -4.67564,
+  "tag": "If you stole it, it was supposed to fly home by itself, ringing all the way",
+  "text": [
+   "When somebody went out of their mind they were brought to St Fillan's Pool, sometimes from thirty miles away. They were thrown in after sunset, with a rope round the waist. They had to get nine stones up off the bottom, and walk three times round each of three heaps on the bank, and leave the stones there. Then they were taken to the old church and tied down on the ground, with hay over them, and St Fillan's bell was put over their heads. They stayed there all night. If the knots had come undone by the morning they were cured.",
+   "The bell was hundreds of years old, and it used to lie on a gravestone out in the open, because there was no need to lock it up. It had flown there through the air in the first place. A soldier saw it going over and shot at it, and that was how it got the crack. People said that if anybody took it away it would always be back in the churchyard the next morning.",
+   "On 9 August 1798 an Englishman rode over from the inn at Tyndrum. He met a girl who had been coming for months, and she was no better at all. He thought that the whole thing was nonsense. So he took the bell, to see what it would do. An old woman asked him what he wanted with it, and he told her that he had a mad relation at home. She said that it was no use without the pool. He got on his horse and galloped off with it.",
+   "It didn't come back. It was in a house in Hertfordshire for seventy-one years. Then a Scottish bishop got talking to somebody at a friend's house, and found out where it was, and brought it back. It's in the museum in Edinburgh. The pool had stopped working by then. They said that a farmer had put a mad bull in it, to see if the water worked on animals, and it had never cured anybody since."
+  ],
+  "visit": "The West Highland Way goes past it, between Kirkton and Tyndrum. It's open at all times. The river is fast and cold.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Bishop Forbes, with the journal of the man who took it, Society of Antiquaries of Scotland, 1870",
+    "https://journals.socantscot.org/index.php/psas/article/download/5423/5394/5384"
+   ],
+   [
+    "J. M. Mackinlay, Folklore of Scottish Lochs and Springs, 1893",
+    "https://archive.org/details/folkloreofscotti00mackuoft"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The pool, the stones, the night in the church, the flying, the crack, 9 August 1798 and how it came back",
+    "src": "https://journals.socantscot.org/index.php/psas/article/download/5423/5394/5384"
+   },
+   {
+    "says": "The bull",
+    "src": "https://archive.org/details/folkloreofscotti00mackuoft"
+   }
+  ],
+  "im": {
+   "f": "st-fillans-bell-drawn-had-just",
+   "w": 714,
+   "h": 862,
+   "c": {
+    "a": "Proceedings of the Society of Antiquaries of Scotland, 1870",
+    "l": "Out of copyright",
+    "u": "https://journals.socantscot.org/index.php/psas/article/view/5423"
+   },
+   "cap": "St Fillan's bell, drawn when it had just come back to Scotland. It's about a foot high",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 8,
+    "day": 9,
+    "label": "9 August 1798",
+    "kind": "was",
+    "where": "St Fillan's Pool, near Tyndrum",
+    "link": "holypool",
+    "text": "An Englishman galloped off with St Fillan's bell, to see if it would fly home."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "magusmuir",
+  "nat": "Scotland",
+  "n": "The Archbishop's bee",
+  "pl": "Magus Muir, near St Andrews, Fife",
+  "k": "haunt",
+  "era": "3 May 1679",
+  "lat": 56.32563,
+  "lon": -2.88095,
+  "tag": "They opened his tobacco box, and something flew out",
+  "text": [
+   "James Sharp was the Archbishop of St Andrews, and he had sent a great many people to prison and to their deaths because they wouldn't go to his church. On 3 May 1679 he was driving home over the moor with his daughter. Nine men were out there on their horses, looking for somebody else. They heard that he was coming, and they stopped the coach and killed him, in front of her, and it took them a long time.",
+   "All that they took was his Bible, some papers and his tobacco box. They went to a barn near by to see what they had got. When they opened the box a live bee flew out. One of them said that it was his familiar. Some of the others didn't know the word, so he told them. It was a devil. There were some other things in the box, a pair of pistol bullets, and some silk, and the parings of somebody's nails.",
+   "Two of them told all that to a minister called Robert Wodrow, who was writing the history of those years, and he wrote it down. When his book came out the bee wasn't in it. Only two of the nine were ever put to death for the murder, and they were the two who'd had no hand in it.",
+   "There's a coach on the road there. It's black, and it has four black horses, and there's no noise of wheels. Somebody who met it at about midnight, a hundred years ago or more, said that he saw a white face at the window. The only sound that it made was a hum. In St Andrews, if you hear it, somebody's going to die."
+  ],
+  "visit": "There's a stone pyramid to him in Bishop's Wood, west of Strathkinness. The wood is open and free.",
+  "grade": {
+   "last": "About 1900",
+   "by": "Somebody on the Strathkinness road at midnight",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "C. K. Sharpe, with the account in Wodrow's writing, 1817",
+    "https://archive.org/details/secrettruehistor00kirk"
+   ],
+   [
+    "W. T. Linskill, St Andrews Ghost Stories",
+    "https://archive.org/details/standrewsghostst00wtlirich"
+   ],
+   [
+    "County Folk-Lore: Fife, 1914",
+    "https://archive.org/details/in.ernet.dli.2015.500859"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The nine, the coach, the Bible, the tobacco box, the bee and the parings of nails",
+    "src": "https://archive.org/details/secrettruehistor00kirk"
+   },
+   {
+    "says": "The coach at midnight, the white face and the hum",
+    "src": "https://archive.org/details/standrewsghostst00wtlirich"
+   },
+   {
+    "says": "That it means a death",
+    "src": "https://archive.org/details/in.ernet.dli.2015.500859"
+   },
+   {
+    "says": "Told to Linskill by somebody who met it in about 1900",
+    "src": "https://archive.org/details/standrewsghostst00wtlirich"
+   }
+  ],
+  "im": {
+   "f": "killing-archbishop-sharp-his-daughter-holding",
+   "w": 793,
+   "h": 1100,
+   "c": {
+    "a": "T. Holloway after John Opie, 1799",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/32778f17-c778-5f4d-b780-29b6567fb01c.jpeg"
+   },
+   "cap": "The killing of Archbishop Sharp, with his daughter holding on to him, as an artist imagined it in the 1790s",
+   "x": [
+    {
+     "f": "live-bumblebee-nobody-drew-one-tobacco",
+     "w": 1100,
+     "h": 733,
+     "c": {
+      "a": "Lauren Holden, Wellcome Collection",
+      "l": "CC BY 4.0",
+      "u": "https://wellcomecollection.org/works/baxfuv7f"
+     },
+     "cap": "A live bumblebee. Nobody drew the one in the tobacco box"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 5,
+    "day": 3,
+    "label": "3 May 1679",
+    "kind": "was",
+    "where": "Magus Muir, near St Andrews",
+    "link": "magusmuir",
+    "text": "Archbishop Sharp was killed on the moor, and something flew out of his tobacco box."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "damian",
+  "nat": "Scotland",
+  "n": "The man who flew off the castle",
+  "pl": "Stirling Castle, Stirling",
+  "k": "strange",
+  "era": "September 1507",
+  "lat": 56.1243,
+  "lon": -3.9487,
+  "tag": "He blamed the feathers, because some of them had come off a hen",
+  "text": [
+   "James the Fourth had an alchemist at Stirling, an Italian called John Damian, and he was very fond of him. They played cards together. Damian was trying to make the thing that turns everything else into gold, and the King's accounts show what was spent on it. There was gold, and it was turned into oil. There were glass flasks, and quicksilver, and coals for the furnace, and a man to look after it, and a great deal of whisky. He never did make it.",
+   "In September 1507 the King was sending some men to France, and Damian said that he'd be there before them. He was going to fly. He had a pair of wings made out of feathers, and they told everybody what day it would be, and people came from all over the country. The King came out to watch. Damian had the wings tied on to him, and he jumped off the wall.",
+   "He came down with a terrible thump. They all ran to see, and they didn't know if they ought to be sorry or not. He'd broken his thigh. He lay there and explained to them what had gone wrong. He had asked for eagle feathers, and somebody had put in some from a hen, and a hen doesn't want to go up in the sky. It wants to be on the dunghill. That was what had pulled him down.",
+   "The King didn't mind. That October he paid for some more wine for the furnace, and before long they were playing cards again."
+  ],
+  "visit": "The castle is open nearly every day of the year, with a ticket. Look up the opening times before you travel.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Bishop John Leslie, History of Scotland, 1570, in Dunbar's Poems, 1860",
+    "https://archive.org/details/lifeandpoemswil00pategoog"
+   ],
+   [
+    "The same bishop, put into Scots in 1596",
+    "https://archive.org/details/historiescotlan03murigoog"
+   ],
+   [
+    "The king's account books, 1505 to 1508",
+    "https://archive.org/details/accountsoflordhi03scot"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The wings, the broken thigh bone, and the hen's feathers",
+    "src": "https://archive.org/details/lifeandpoemswil00pategoog"
+   },
+   {
+    "says": "The furnaces, the gold, the whisky and the money that he was given",
+    "src": "https://archive.org/details/accountsoflordhi03scot"
+   }
+  ],
+  "im": {
+   "f": "another-man-stepping-off-cliff-wings",
+   "w": 682,
+   "h": 1100,
+   "c": {
+    "a": "Wood engraving by P. Sellier, Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/rkxndsgr"
+   },
+   "cap": "Another man stepping off a cliff in wings. He's out of an old French story, and he isn't Damian",
+   "whole": 1,
+   "x": [
+    {
+     "f": "stirling-castle-rock-drawn-1800s-nobody",
+     "w": 1100,
+     "h": 768,
+     "c": {
+      "a": "G. F. Robson, in J. P. Lawson's Scotland, about 1870",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/scotland00laws/page/n576"
+     },
+     "cap": "Stirling Castle on its rock, drawn in the 1800s. Nobody says which wall he jumped off"
+    },
+    {
+     "f": "alchemists-workshop-painted-james-nasmyth-edinburgh",
+     "w": 1100,
+     "h": 764,
+     "c": {
+      "a": "James Nasmyth, photographed for the Wellcome Collection",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/c7ffafd4-f95b-5cbc-99d3-029a1ee28fd1.jpeg"
+     },
+     "cap": "An alchemist's workshop, painted by James Nasmyth of Edinburgh. It isn't Damian's"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 9,
+    "day": 0,
+    "label": "Late September 1507",
+    "kind": "was",
+    "where": "Stirling Castle",
+    "link": "damian",
+    "text": "John Damian jumped off the castle in a pair of wings, to fly to France."
+   }
+  ],
+  "apart": [
+   "stirling"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "wickedhand",
+  "nat": "Scotland",
+  "n": "The hand that wouldn't stay buried",
+  "pl": "Tillicoultry, Clackmannanshire",
+  "k": "stones",
+  "era": "Before 1560",
+  "lat": 56.1587,
+  "lon": -3.7341,
+  "tag": "It came up out of the grave with the fist shut, every morning for a week",
+  "text": [
+   "There was a laird at Tillicoultry who had a quarrel with a monk, and he lost his temper and knocked the monk down. Not long afterwards the laird died. The morning after his funeral somebody went past the churchyard, and there was a hand sticking up out of the grave. It was his right hand, and the fist was closed. It was the one that he'd done it with.",
+   "They opened the grave and put it back in, and filled it up again. The next morning it was out. They put it back. It was out again the morning after that, and it went on for a whole week, until nobody in the village could think about anything else.",
+   "In the end they got the biggest stone that they could find, and it took a great many of them to move it, and they laid it on top of him. That was the end of it. The man who wrote it down in 1883 thought that it had been the monks. He said that they'd come over in the night and pulled the arm up, to teach people a lesson, and that they couldn't shift the stone. People were still being shown the stone then.",
+   "For hundreds of years after that, if a child in Tillicoultry hit somebody, that was what they were told. \"Your hand'll wag abune the grave for this yet.\""
+  ],
+  "visit": "The old churchyard is behind where the big house used to be. We don't know if you can get in, so ask in the village.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Gibson, Reminiscences of Dollar and Tillicoultry, 1883",
+    "https://archive.org/details/reminiscencesdo00gibsgoog"
+   ],
+   [
+    "Historic Environment Scotland, on the churchyard",
+    "https://portal.historicenvironment.scot/designation/LB42056"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The laird, the blow, the hand every morning, and the stone",
+    "src": "https://archive.org/details/reminiscencesdo00gibsgoog"
+   }
+  ],
+  "im": {
+   "f": "hand-made-sculptor-has-nothing-do",
+   "w": 631,
+   "h": 1100,
+   "c": {
+    "a": "Maker not named, by way of Wikimedia Commons",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/82236c97-3a46-5791-8ad3-938bc3d74f55.jpeg"
+   },
+   "cap": "A hand made by a sculptor. It has nothing to do with Tillicoultry",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": []
+ }
+]

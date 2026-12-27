@@ -1,0 +1,75 @@
+{
+ "id": "coffins",
+ "nat": "Scotland",
+ "n": "The little coffins",
+ "pl": "Arthur's Seat, Edinburgh",
+ "k": "strange",
+ "era": "Found in 1836",
+ "lat": 55.9455,
+ "lon": -3.157,
+ "tag": "There were seventeen, and there was somebody in every one of them",
+ "text": [
+  "Some boys were looking for rabbits on Arthur's Seat in the summer of 1836, and one of them noticed three thin bits of slate standing up against the rock. He pulled them out. There was a hole behind them about a foot square, and it was full of coffins. They were only as long as your finger. There were two rows of eight, one on top of the other, and a third row that had just been started, with one in it.",
+  "The boys threw them at each other until some of them broke. Every one had a little wooden man inside. They had proper faces, and their eyes were open. Somebody had made them clothes and sewn them on, and lined the coffins, and put patterns on the lids with tiny bits of tin.",
+  "A schoolmaster is supposed to have got the rest of them away from the boys. Then a jeweller had them, and in 1901 eight were given to the museum. The others have gone. Nobody ever came to say that they'd made them.",
+  "People thought at first that it was witches, or that they were for sailors who had been lost at sea and never had a funeral. Two historians went over them very carefully in the 1990s. The little men were toy soldiers once, and some of them have had an arm cut off to make them fit. One is sewn up with a kind of thread that wasn't made until about 1830. So the historians thought about what had just happened in Edinburgh. In 1828 William Burke and William Hare were caught selling bodies to the doctors, to be cut up. They'd murdered sixteen people, and before that they'd sold one who had died in his bed. That's seventeen, and none of them ever had a grave."
+ ],
+ "visit": "Holyrood Park is always open, and nobody knows where the hole was. The eight coffins that are left belong to the National Museum of Scotland in Chambers Street, which is free.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Mike Dash, 2010, with The Scotsman and the Evening Post of 1836",
+   "https://mikedashhistory.com/2010/08/31/the-miniature-coffins-found-on-arthurs-seat/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The boys, the slates, seventeen in rows, the eight that are left, and the study of them",
+   "src": "https://mikedashhistory.com/2010/08/31/the-miniature-coffins-found-on-arthurs-seat/"
+  }
+ ],
+ "im": {
+  "f": "three-little-coffins-men-still-them",
+  "w": 699,
+  "h": 1100,
+  "c": {
+   "a": "Proceedings of the Society of Antiquaries of Scotland, 1902",
+   "l": "Out of copyright",
+   "u": "https://journals.socantscot.org/index.php/psas/article/view/6860"
+  },
+  "cap": "Three of the little coffins with the men still in them, and one of the lids, as the museum showed them in 1902",
+  "whole": 1,
+  "x": [
+   {
+    "f": "st-anthonys-chapel-side-arthurs-seat",
+    "w": 1100,
+    "h": 760,
+    "c": {
+     "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/edinburghitsneig00gowa/page/n122"
+    },
+    "cap": "St Anthony's Chapel on the side of Arthur's Seat, in about 1830"
+   },
+   {
+    "f": "william-burke-helen-mcdougal-who-lived",
+    "w": 1100,
+    "h": 671,
+    "c": {
+     "a": "Coloured print, 1829, Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/abh7rnua"
+    },
+    "cap": "William Burke and Helen McDougal, who lived with him, from a print of 1829",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

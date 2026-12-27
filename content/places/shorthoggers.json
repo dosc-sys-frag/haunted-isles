@@ -1,0 +1,62 @@
+{
+ "id": "shorthoggers",
+ "nat": "Scotland",
+ "n": "Short-Hoggers",
+ "pl": "Whittingehame, near East Linton, East Lothian",
+ "k": "haunt",
+ "era": "The 1700s",
+ "lat": 55.9544,
+ "lon": -2.6372,
+ "tag": "It couldn't rest because nobody had ever given it a name",
+ "text": [
+  "A woman at Whittingehame had a baby that nobody was meant to know about, and she killed it under a big tree outside the village. After that it couldn't get into the next world, because it had never been christened, and there was nothing to call it. On dark nights it ran up and down between the tree and the churchyard, crying.",
+  "Everybody knew what it was. They were sorry for it, but they didn't dare to speak to it, because they thought that whoever did would die. So it went on for years and years.",
+  "Then one night a man was coming home very drunk, and he met it on the road. He wasn't afraid of anything by that time. It had been running about for so long that it had worn the feet out of its stockings, and the word for stockings with no feet is hoggers. \"How's a' wi' ye this morning, Short-hoggers?\" he said.",
+  "It ran off as happy as could be. He heard it shouting. \"O weel's me noo, I've gotten a name! They ca' me Short-hoggers o' Whittingehame!\" And it was never seen or heard again. In the 1820s there was an old woman in the village who said that she'd seen it herself."
+ ],
+ "visit": "The church is beside the road and you can walk into the churchyard. The big house and the old tower are private.",
+ "grade": {
+  "last": "The 1700s",
+  "by": "A man on his way home from the pub",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Robert Chambers, Popular Rhymes of Scotland",
+   "https://archive.org/details/popularrhymesofs00chamrich"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The ghost with no name, the greeting, and that it was never seen again; from an old woman who had seen it",
+   "src": "https://archive.org/details/popularrhymesofs00chamrich"
+  }
+ ],
+ "im": {
+  "f": "somebody-hurrying-along-under-trees-moonlight",
+  "w": 1100,
+  "h": 832,
+  "c": {
+   "a": "Etching in the S. P. Avery Collection, maker not named, by way of Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/fb9074b7-b380-5e91-b5d7-66453882ce16.jpeg"
+  },
+  "cap": "Somebody hurrying along under the trees by moonlight. It's an old etching, and it isn't Whittingehame",
+  "x": [
+   {
+    "f": "old-tower-whittingehame-covered-ivy-drawn",
+    "w": 848,
+    "h": 1100,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes01macg/page/n322"
+    },
+    "cap": "The old tower at Whittingehame, covered in ivy, drawn in the 1880s"
+   }
+  ]
+ },
+ "ex": null
+}

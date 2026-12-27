@@ -51,14 +51,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "stirling",
-  "w": 900,
-  "h": 610,
+  "f": "outer-court-palace-1840s",
+  "w": 1100,
+  "h": 760,
   "c": {
-   "a": "John McPake",
-   "l": "CC BY 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Stirling_Castle_Aerial_Photo.jpg"
-  }
+   "a": "R. W. Billings, Baronial and Ecclesiastical Antiquities of Scotland, 1845-52",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/baronialecclesia04billiala/page/n162"
+  },
+  "cap": "The outer court of the palace in the 1840s",
+  "x": [
+   {
+    "f": "stirling",
+    "w": 900,
+    "h": 610,
+    "c": {
+     "a": "John McPake",
+     "l": "CC BY 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Stirling_Castle_Aerial_Photo.jpg"
+    },
+    "cap": "Stirling Castle from above"
+   }
+  ]
  },
  "ex": null
 }

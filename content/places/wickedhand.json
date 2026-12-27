@@ -1,0 +1,54 @@
+{
+ "id": "wickedhand",
+ "nat": "Scotland",
+ "n": "The hand that wouldn't stay buried",
+ "pl": "Tillicoultry, Clackmannanshire",
+ "k": "stones",
+ "era": "Before 1560",
+ "lat": 56.1587,
+ "lon": -3.7341,
+ "tag": "It came up out of the grave with the fist shut, every morning for a week",
+ "text": [
+  "There was a laird at Tillicoultry who had a quarrel with a monk, and he lost his temper and knocked the monk down. Not long afterwards the laird died. The morning after his funeral somebody went past the churchyard, and there was a hand sticking up out of the grave. It was his right hand, and the fist was closed. It was the one that he'd done it with.",
+  "They opened the grave and put it back in, and filled it up again. The next morning it was out. They put it back. It was out again the morning after that, and it went on for a whole week, until nobody in the village could think about anything else.",
+  "In the end they got the biggest stone that they could find, and it took a great many of them to move it, and they laid it on top of him. That was the end of it. The man who wrote it down in 1883 thought that it had been the monks. He said that they'd come over in the night and pulled the arm up, to teach people a lesson, and that they couldn't shift the stone. People were still being shown the stone then.",
+  "For hundreds of years after that, if a child in Tillicoultry hit somebody, that was what they were told. \"Your hand'll wag abune the grave for this yet.\""
+ ],
+ "visit": "The old churchyard is behind where the big house used to be. We don't know if you can get in, so ask in the village.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Gibson, Reminiscences of Dollar and Tillicoultry, 1883",
+   "https://archive.org/details/reminiscencesdo00gibsgoog"
+  ],
+  [
+   "Historic Environment Scotland, on the churchyard",
+   "https://portal.historicenvironment.scot/designation/LB42056"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The laird, the blow, the hand every morning, and the stone",
+   "src": "https://archive.org/details/reminiscencesdo00gibsgoog"
+  }
+ ],
+ "im": {
+  "f": "hand-made-sculptor-has-nothing-do",
+  "w": 631,
+  "h": 1100,
+  "c": {
+   "a": "Maker not named, by way of Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/82236c97-3a46-5791-8ad3-938bc3d74f55.jpeg"
+  },
+  "cap": "A hand made by a sculptor. It has nothing to do with Tillicoultry",
+  "whole": 1
+ },
+ "ex": null
+}

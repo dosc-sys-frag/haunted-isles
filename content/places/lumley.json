@@ -54,14 +54,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "lumley",
-  "w": 426,
-  "h": 640,
+  "f": "lumley-castle-above-woods-1832",
+  "w": 1100,
+  "h": 702,
   "c": {
-   "a": "Paul Robson",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Lumley_Castle_Hotel_-_geograph.org.uk_-_1188877.jpg"
-  }
+   "a": "Thomas Allom, Westmorland, Cumberland, Durham and Northumberland Illustrated, 1832",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/westmorlandcumbe00rose/page/n276"
+  },
+  "cap": "Lumley Castle above the woods, in 1832",
+  "x": [
+   {
+    "f": "east-side-lumley-castle-1846",
+    "w": 1100,
+    "h": 781,
+    "c": {
+     "a": "R. W. Billings, Architectural Antiquities of the County of Durham, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/illustrationsofa00bill/page/n160"
+    },
+    "cap": "The east side of Lumley Castle, in 1846"
+   },
+   {
+    "f": "lumley",
+    "w": 426,
+    "h": 640,
+    "c": {
+     "a": "Paul Robson",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Lumley_Castle_Hotel_-_geograph.org.uk_-_1188877.jpg"
+    },
+    "cap": "The castle in the evening sun"
+   }
+  ]
  },
  "ex": null
 }
