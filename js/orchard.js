@@ -193,9 +193,9 @@ Scenes.orchard = function (cv) {
     const walk = s.walk || 0, D = walk * U, fire = s.fire || 0, tor = clamp(((s.torch || 0) - 0.3) / 0.7, 0, 1), since = t - hit, at = (w) => cx + w * U - D, now = Math.round(D * 2) + ":" + Math.round((s.near || 0) * 40);
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; if (now !== seen) { still(D, s); seen = now; } g.drawImage(base, 0, 0);
     /* he takes seven seconds to come, and three to go */
-    { const w = clamp(s.tam || 0, 0, 1); tamS += clamp(w - tamS, -dt / 3, dt / 7); if (raw > 1) tamS = Math.min(tamS, w); }
+    { const w = clamp(s.tam || 0, 0, 1); tamS += clamp(w - tamS, -dt / 3, dt / 6); if (raw > 1) tamS = Math.min(tamS, w); }
     /* once the fires are up: whatever is left in the tree goes, the green comes back, and then something looks in from the dark */
-    if (fire > 0.55) { if (!fled) { fled = 1; flee(T[4], walk, gone ? 0 : 1); } green = Math.min(1.1, green + dt / 7.5); if (green > 0.7) watch = Math.min(1, watch + dt / 5); } else if (fire < 0.08) { fled = 0; green = Math.max(0, green - dt); watch = Math.max(0, watch - dt); if (green < 0.02) green = 0; }
+    if (fire > 0.2) { if (!fled) { fled = 1; flee(T[4], walk, gone ? 0 : 1); } green = Math.min(1.1, green + dt / 4.5); if (green > 0.7) watch = Math.min(1, watch + dt / 5); } else if (fire < 0.08) { fled = 0; green = Math.max(0, green - dt); watch = Math.max(0, watch - dt); if (green < 0.02) green = 0; }
     const fk = 0.86 + 0.16 * nz(t * 2.6, 2) + 0.06 * nz(t * 6, 5), jolt = Math.max(0, 1 - since * 1.4) * 0.12;
     for (const o of T) {
       const x = at(o.w), q = o.t; if (x < -q.S * 0.6 || x > W + q.S * 0.6) continue; const X = x - q.S / 2, Y = gy - q.foot, lo = clamp(tor * 0.62 * fk + jolt, 0, 1) * (o.ring ? 1 : 0), hi = clamp(fire * 0.95 * fk, 0, 1);
