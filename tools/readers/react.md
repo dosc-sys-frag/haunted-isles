@@ -16,6 +16,9 @@ These are things he has really said about earlier pieces, so that you know how h
 - "What a crappy ending"
 - "Both parts of that make no sense whatsoever" (of the line under a title: "A dead woman waited fourteen years to ask for help, and her husband wouldn't stop")
 - "Well, who's the old family?" (of "and one of the old family was still in it")
+- "That's just absolute gobbledygook" (of "A fisherman once took a cock out to sea with him because he wanted to find out about the other boats", as a first line)
+- "It's that whole found a way to prove it thing that is odd"
+- "To look at them, you'd have said they were anybody's. It's like, what does that mean?"
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:

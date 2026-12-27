@@ -1,18 +1,20 @@
 {
  "id": "beetlebattle",
  "nat": "Ireland",
- "n": "The battle at Ross Errilly",
+ "n": "The fairy battle at Ross Errilly",
  "pl": "Ross Errilly Friary, near Headford, County Galway",
  "k": "folk",
  "era": "Summer 1688",
  "lat": 53.4797,
  "lon": -9.13172,
- "tag": "Two armies of fairies fought here in 1688, and people came to watch",
+ "tag": "People waited all day at this friary to see two armies of fairies fight, and at sunset a swarm of beetles darkened the sky",
  "text": [
-  "In the summer of 1688 a swarm of big brown beetles came in off the sea on the coast of Galway, more than anybody had ever seen. By the time that they got to Headford they were hanging in lumps from the trees all day long, holding on to one another like bees. At sunset they all went up together, with a noise like drums a long way off, and it was dark for two or three miles round. They ate every green thing there was, until the middle of the summer looked like winter. They got into the houses, and dropped off the ceilings into people's dinners.",
-  "A doctor in Dublin wrote all that down in a letter to a bishop. The people of Headford had their own account of it, and nearly two hundred years later one of them told it to Oscar Wilde's father, Sir William Wilde.",
-  "Word had gone round that the fairies of Connacht, who live under the hill of Knockma, were going to fight the fairies of Scotland. They were going to do it at the old friary at Ross, and people came from every direction to watch. They sat there all through a long summer's day, and nothing happened. When the sun went down they gave up and began to go home.",
-  "Then the sky went dark, and it began to hum. Finvarra, the King of the Connacht fairies, had brought his army from one side and the Scots were coming in from the other, all of them in the shape of beetles, and they met above the church. They fell dead out of the air in thousands. Others rushed inside, still fighting, until the whole floor was covered with the dead. Nobody told Wilde which side had won."
+  "Nobody could say how the news had got about, but everybody round Headford had heard it. On a certain day that summer the fairies of Knockma, the hill near by, were going to fight the fairies of Scotland at the old friary at Ross. People came from all over to watch. They waited there the whole of a long summer's day, very excited, and by sunset they hadn't seen a single fairy.",
+  "They were just about to go home when the sky went dark. A great humming came through the air, and then the army of Finvarra, the fairy king who lived in Knockma, was on them in the shape of beetles. They fell dead all round the friary, and others rushed into the church and the rooms where the friars had lived, until the floors were strewn with bodies.",
+  "A man who lived in the neighbourhood told that story to Sir William Wilde in the 1860s. It was about two hundred years old by then, and he was very surprised when Wilde told him that the beetles had been real, and that a doctor had written about them at the time.",
+  "In the summer of 1688 an enormous swarm of insects came up from the Galway coast and reached Headford. The doctor was Sir Thomas Molyneux, and he had a drawing made of them that was so good that Wilde could tell they were cockchafers, the big brown beetles that come blundering past on warm evenings. They ate every green leaf until the middle of summer looked like winter. They got into the houses as well, and dropped off the ceiling into people's dinners.",
+  "At sunset they all went up together, and they darkened the air for two or three miles around. Molyneux said the noise was like drums beating a long way off.",
+  "In the daytime, though, they hardly moved. They hung in the trees and hedges in their thousands, clinging to each other's backs, and kept quiet until the sun went down. So all that long day, while the people at the friary were looking out for an army, it may well have been in the trees around them, waiting for the evening."
  ],
  "visit": "The ruins stand by themselves in the fields near Headford. They're free, and they're some of the best in Ireland.",
  "grade": {
