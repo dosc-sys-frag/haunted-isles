@@ -70,7 +70,8 @@
  "im": {
   "f": "wood_combwell",
   "w": 960,
-  "h": 720, "own": 1
+  "h": 720, "own": 1,
+  "cap": "The stone lady of Combwell under the moon"
  },
  "ex": null
 }

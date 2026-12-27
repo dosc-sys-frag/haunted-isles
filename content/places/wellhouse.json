@@ -57,7 +57,8 @@
   "f": "wood_wellhouse",
   "w": 960,
   "h": 720,
-  "own": 1
+  "own": 1,
+  "cap": "The pale lady on her horse, and the man on the stile"
  },
  "ex": null
 }
