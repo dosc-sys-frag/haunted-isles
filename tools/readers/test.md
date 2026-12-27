@@ -100,3 +100,16 @@ The horses were brought down to the slip where the boats go out. An old woman wh
 ## County Galway (the opening of the county's page)
 
 County Galway has cattle country on one side of it and the bare rocks of Connemara and the islands on the other, and all over it people used to say that the dead don't go far. An old man told Lady Gregory about the son of a man called Burke, who was dead, but people kept meeting him. He sent a message to his father. Burke had been hunting for a paper for days, and it had slipped down between a desk and the wall. He looked, and there it was, and after that he believed that it really was his son.
+
+## Bruce Castle
+Tottenham, north London
+
+*Every November Lady Coleraine is up on the balcony again, wailing*
+
+Lord Coleraine kept his wife at the top of the house. Her name was Constantia Lucy, and the room was a small one directly under the clock in the tower. One night in November about 1680 she got out through the window on to the balcony over the front door. That was the last that anybody saw of her alive. People in Tottenham say that she was expecting a baby.
+
+Her husband said that she had been buried at the church across the park. Her name isn't in the register.
+
+Every November as the night comes round again there is somebody up there, and a wailing that carries across the park. A local paper was writing about it as far back as 1858. At other times there's only a shape at the top window, and people have noticed the clock miss out one in the morning.
+
+It's the local museum now. Sixty years ago or more somebody who worked there kept a note of the odd things that happened, the noises, and the dummies in their old costumes that kept falling over.
