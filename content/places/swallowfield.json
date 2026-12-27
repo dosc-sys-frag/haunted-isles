@@ -1,0 +1,100 @@
+{
+ "id": "swallowfield",
+ "nat": "England",
+ "n": "The Pitt diamond",
+ "pl": "Swallowfield Park, near Reading, Berkshire",
+ "k": "haunt",
+ "era": "1700s",
+ "lat": 51.38378,
+ "lon": -0.94872,
+ "tag": "People had always said that somebody was murdered for Thomas Pitt's diamond",
+ "text": [
+  "There's a long gallery at Swallowfield Park that is named after Queen Anne, and at certain times a dark-skinned man used to be seen walking down it. The Russells, who lived there in the 1800s, thought that he had come about the diamond. It had belonged to Thomas Pitt, who had the house before them, and it was said to be the largest in the world.",
+  "Pitt had bought it in India, when he was the governor of Madras. There was always talk about where it came from. Some people said that it had been one of the eyes of a god, and was stolen from the temple. Others said that a slave had found it in the mines, and had cut open the calf of his own leg and hidden it in the wound. When he got to the coast an English captain promised to help him. The captain took him on board his ship, and murdered him, and sold the diamond for a thousand pounds. When he'd spent all of it he killed himself.",
+  "Pitt was so troubled by these stories that he wrote down how he'd come by it. He had got it from a merchant called Jamchund, after months of haggling, and he put in every price that was asked and offered, and called on God to witness that it was true. He wanted his children to have it in writing, in case he died suddenly. In 1717 he sold the diamond to the ruler of France, for about five times what he had paid, and he's supposed to have carried it over to Calais himself in the heel of his boot.",
+  "The Russells couldn't say for certain who the man in the gallery was. He might have been the slave who was murdered, or he might have been sent by the god to fetch the diamond back. Wilkie Collins used to stay with them and hear about it, and it's said to have given him the idea for The Moonstone, his novel about a diamond that brings bad luck on everybody who has it. But there was nothing at Swallowfield for the ghost to find. Pitt had sold the diamond already, and that was how he could afford the house."
+ ],
+ "visit": "The house has been divided into private flats, and neither the house nor the gardens are open. Please don't go up the drive. You can still get to All Saints' church, which is beside the park, along the lane.",
+ "grade": {
+  "last": "Some time before 1901",
+  "by": "The Russells, who lived in the house for most of the 1800s",
+  "temper": 1,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lady Russell, Swallowfield and its Owners, 1901",
+   "https://archive.org/details/swallowfieldand00russgoog"
+  ],
+  [
+   "Historic England, Swallowfield Park",
+   "https://historicengland.org.uk/listing/the-list/list-entry/1000537"
+  ],
+  [
+   "Royal Berkshire History, Swallowfield Park",
+   "https://berkshirehistory.com/castles/swallowfield_park.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The diamond, its price, the son's orders, the plum, the boot, the stories about it, Pitt's statement, the ghost in Queen Anne's Gallery, Wilkie Collins",
+   "src": "https://archive.org/details/swallowfieldand00russgoog"
+  },
+  {
+   "says": "Pitt bought Swallowfield with part of the money for the diamond",
+   "src": "https://historicengland.org.uk/listing/the-list/list-entry/1000537"
+  },
+  {
+   "says": "Private flats; the gardens no longer open",
+   "src": "https://berkshirehistory.com/castles/swallowfield_park.html"
+  }
+ ],
+ "im": {
+  "f": "old-entrance-swallowfield-1901",
+  "w": 837,
+  "h": 1100,
+  "c": {
+   "a": "Lady Russell, Swallowfield and its Owners, 1901",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/swallowfielditso01russ/page/n250"
+  },
+  "cap": "The old entrance to Swallowfield Park, in about 1901",
+  "x": [
+   {
+    "f": "hall-swallowfield-1901",
+    "w": 1100,
+    "h": 853,
+    "c": {
+     "a": "Lady Russell, Swallowfield and its Owners, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/swallowfielditso01russ/page/n278"
+    },
+    "cap": "The hall at Swallowfield Park when the Russells lived there"
+   },
+   {
+    "f": "garden-gateway-swallowfield-1901",
+    "w": 970,
+    "h": 1100,
+    "c": {
+     "a": "Lady Russell, Swallowfield and its Owners, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/swallowfielditso01russ/page/n383"
+    },
+    "cap": "The gate into the garden at Swallowfield Park, in about 1901"
+   },
+   {
+    "f": "pitts-bridge-swallowfield-1901",
+    "w": 1100,
+    "h": 776,
+    "c": {
+     "a": "Lady Russell, Swallowfield and its Owners, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/swallowfielditso01russ/page/n309"
+    },
+    "cap": "The bridge that Thomas Pitt built over the river at Swallowfield"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,78 @@
+{
+ "id": "windsorcastle",
+ "nat": "England",
+ "n": "Sir George Villiers",
+ "pl": "Windsor Castle, Windsor, Berkshire",
+ "k": "haunt",
+ "era": "1628",
+ "lat": 51.48379,
+ "lon": -0.60404,
+ "tag": "A man who worked at Windsor Castle was given a warning to pass on to the most hated man in England",
+ "text": [
+  "A man who looked after the King's clothes was in bed at Windsor Castle one night, early in 1628, when somebody drew back the curtains. A dignified old man was standing there, asking if the man in the bed knew him. He had to ask twice, because the man was half dead with fright, and took some time to remember the face and the clothes. It was Sir George Villiers, who had been kind to him when he was a boy at school. Sir George had been dead for years.",
+  "He wanted a message taken to his son. The son was the Duke of Buckingham, the King's favourite, and he was hated all over England. If he didn't do something to make people hate him less, his father said, he hadn't long to live. In the morning the man told himself that he'd dreamed it. Sir George came back another night, and was angry that nothing had been done about it, and the third time that he came there was something terrible in his face. The man said that the Duke would only think that he was mad. So Sir George told him a few secrets that would make the Duke believe him, and said that he must never repeat them to anybody else.",
+  "The Duke agreed to see him, and they met at five o'clock one morning, beside the river at Lambeth, on his way to go hunting with the King. They walked up and down by themselves for nearly an hour. The Duke's servants were too far off to hear the words, but they could hear the Duke getting louder. The man told them afterwards what it had been about. The Duke had sworn that only one other person knew those secrets, and that person would never have told, so they must have come from the Devil. The Duke rode all morning without once looking at the hunt, and then he left it and went to see his mother. The people in the next room could hear them talking for two or three hours, and when he'd gone she was found in tears.",
+  "On 23 August a soldier with a grudge stabbed the Duke to death at Portsmouth. His mother didn't seem to be surprised when they told her. In another telling the man at Windsor was a Mr Towes, who had charge of the building work there, and Sir George came to him so often that he stopped being afraid of him. On the day of the murder Mr Towes was sitting in the hall of the castle, and he cried out that the Duke of Buckingham was stabbed. In Portsmouth, fifty miles away, it was happening at that moment."
+ ],
+ "visit": "You need a ticket to go into the castle, and it's shut on some days of the week, so look it up first. Nobody wrote down which room it was.",
+ "grade": {
+  "last": "1628",
+  "by": "A man who looked after the King's clothes, in his bed at the castle",
+  "temper": 2,
+  "place": 2
+ },
+ "src": [
+  [
+   "The Earl of Clarendon, The History of the Rebellion, and John Aubrey, Miscellanies, both printed in John H. Ingram, The Haunted Homes and Family Traditions of Great Britain, 1886",
+   "https://archive.org/details/hauntedhomesand00ingrgoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Clarendon's account: the three visits, the message, Lambeth at five, the hunt, the mother; Aubrey's Mr Towes, surveyor of the works, crying out in the hall",
+   "src": "https://archive.org/details/hauntedhomesand00ingrgoog"
+  },
+  {
+   "says": "The Duke was stabbed at Portsmouth on 23 August 1628",
+   "src": "https://en.wikipedia.org/wiki/George_Villiers,_1st_Duke_of_Buckingham"
+  }
+ ],
+ "im": {
+  "f": "windsor-castle-inside-engraving",
+  "w": 548,
+  "h": 368,
+  "c": {
+   "a": "An old engraving, the engraver not known",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/2ef55751-f0de-5aea-854e-f1c7177f30ed.jpeg"
+  },
+  "cap": "Inside the walls of Windsor Castle, in an old engraving",
+  "x": [
+   {
+    "f": "george-villiers-duke-buckingham",
+    "w": 661,
+    "h": 1100,
+    "c": {
+     "a": "An old engraving, after a painting by Cornelius Johnson",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/56678005-d767-5028-9a03-0399967a3bdf.jpeg"
+    },
+    "cap": "George Villiers, Duke of Buckingham, the son that the ghost's warning was for"
+   },
+   {
+    "f": "windsor-castle-old-print",
+    "w": 1100,
+    "h": 868,
+    "c": {
+     "a": "An old engraving, the engraver not known",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/4354a71e-3272-5701-a731-2128d58ed344.jpeg"
+    },
+    "cap": "Windsor Castle from across the river, in an old print",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

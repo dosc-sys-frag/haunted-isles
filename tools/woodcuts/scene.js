@@ -209,6 +209,42 @@ vec2 mapO(vec3 p){vec2 d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)))*.8,1.);
   for(int i=0;i<2;i++){float s=float(i);vec3 v=p-vec3(-1.75+.92*s,.27,-1.75-.34*s);float r=.25+.10*v.y;float e=max(abs(length(v.xz)-r)-.02,abs(v.y)-.27);e=min(e,max(length(v.xz)-r,abs(v.y+.22)-.03));e=min(e,max(abs(length(v.xz)-r-.012)-.022,min(abs(v.y-.15),abs(v.y+.14))-.022));d=U(d,vec2(e*.7,2.));}
   {vec3 v=p-vec3(-.95,.10,-2.75);v.xz=rt(.16)*v.xz;v.y-=.16*exp(-v.x*v.x*7.);float y=max(length(v.yz)-.085+.02*abs(v.x),abs(v.x)-1.05);d=U(d,vec2(y*.6,2.));}
  }
+ if(S==20||S==21){ /* the lane at Hoe Benham, and the one near Well House: banks, hedges, and the road going away */
+  float c=.5*sin(p.z*.22+(S==21?2.:0.));float b=smoothstep(1.55,2.25,abs(p.x-c));d=vec2((p.y-(.10*(fb(vec3(p.xz*.8,1.))-.5)+.62*b))*.7,1.);
+  float hz=S==20?-1.6:.6;float he=max(max(abs(abs(p.x-c)-3.3)-1.0,p.y-2.35-.22*sin(p.z*1.3)-.12*sin(p.z*3.1)),hz-p.z)+.75*(fb(p*1.9)-.5)+.2*(n3(p*8.)-.5);d=U(d,vec2(he*.42,4.));
+ }
+ if(S==20){ /* a painter's pupil with her easel under her arm, and what was behind her. The eyes are drawn in cut.py */
+  vec3 b=p-vec3(-.62,.02,-1.35);float a=atan(b.x,b.z);float g=cone(b,1.12,.42,.17)-.025*sin(a*11.)*smoothstep(1.,.1,b.y);g=smn(g,ell(b-vec3(0,1.33,0),vec3(.235,.33,.17)),.08);g=smn(g,cap(b,vec3(-.2,1.52,0),vec3(-.36,1.05,-.05),.075),.05);g=smn(g,cap(b,vec3(.2,1.52,0),vec3(.34,1.12,-.12),.075),.05);g=smn(g,cap(b,vec3(0,1.6,0),vec3(0,1.75,0),.06),.04);d=U(d,vec2(g*.75,2.));
+  float hd=ell(b-vec3(0,1.84,-.02),vec3(.125,.155,.135));d=U(d,vec2(hd*.8,8.));float ht=min(ell(b-vec3(0,1.955,0),vec3(.31,.045,.29)),ell(b-vec3(0,2.03,0),vec3(.155,.11,.155)));d=U(d,vec2(ht*.7,7.));
+  float e=9.;for(int i=0;i<3;i++){float k=float(i);e=min(e,cap(b,vec3(-.30+.03*k,.55+.05*k,-.52-.05*k),vec3(.62+.10*k,1.62-.07*k,.10),.028));}d=U(d,vec2(e*.8,7.));d=U(d,vec2(bx(b-vec3(-.40,.86,-.06),vec3(.08,.12,.2),.02)*.8,7.));
+  vec3 q=p-vec3(.72,.04,.35);q.xz=rt(-.62)*q.xz;float m=ell(q-vec3(0,.74,.20),vec3(.38,.41,.95));m=smn(m,ell(q-vec3(0,.72,-.72),vec3(.30,.32,.36)),.20);m=smn(m,ell(q-vec3(0,.74,-1.02),vec3(.225,.25,.26)),.12);m=smn(m,cap(q,vec3(0,.70,-1.15),vec3(0,.62,-1.70),.078),.07);m=smn(m,ell(q-vec3(0,.615,-1.77),vec3(.105,.10,.04)),.02);
+  for(int i=0;i<2;i++){float s=float(i)*2.-1.;m=smn(m,cap(q,vec3(s*.18,.50,-.48),vec3(s*.19,.06,-.52-.12*s),.075),.08);m=smn(m,cap(q,vec3(s*.18,.52,.80),vec3(s*.19,.06,.86+.12*s),.085),.09);vec3 r=q-vec3(s*.20,.99,-1.08);r.yz=rt(-.7)*r.yz;r.xy=rt(s*.35)*r.xy;m=smn(m,ell(r,vec3(.10,.17,.03)),.03);}
+  {float k=q.z-1.12;m=min(m,cap(q,vec3(0,.90,1.10),vec3(.07,1.02,1.27),.028));m=min(m,cap(q,vec3(.07,1.02,1.27),vec3(-.04,.92,1.36),.024));}
+  d=U(d,vec2(m*.7,8.));
+ }
+ if(S==21){ /* the lady's horse, a stile, and the man on it with his tinderbox */
+  vec3 q=p-vec3(-.75,.05,.55);q.xz=rt(-.72)*q.xz;float m=ell(q-vec3(0,1.38,.12),vec3(.36,.43,.92));m=smn(m,ell(q-vec3(0,1.44,-.62),vec3(.31,.43,.38)),.15);m=smn(m,cap(q,vec3(0,1.62,-.78),vec3(0,2.18,-1.22),.20),.16);m=smn(m,cap(q,vec3(0,2.25,-1.24),vec3(0,1.86,-1.66),.125),.09);
+  for(int i=0;i<2;i++){float s=float(i)*2.-1.;m=smn(m,cap(q,vec3(s*.17,1.15,-.66),vec3(s*.18,.62,-.74-.16*s),.095),.08);m=smn(m,cap(q,vec3(s*.18,.62,-.74-.16*s),vec3(s*.18,.05,-.66-.10*s),.065),.04);m=smn(m,cap(q,vec3(s*.17,1.2,.78),vec3(s*.19,.66,.94+.10*s),.12),.08);m=smn(m,cap(q,vec3(s*.19,.66,.94+.10*s),vec3(s*.19,.05,.86+.12*s),.068),.04);m=smn(m,cap(q,vec3(s*.07,2.33,-1.18),vec3(s*.10,2.50,-1.18),.04),.03);}
+  m=smn(m,cap(q,vec3(0,1.55,1.0),vec3(0,.72,1.26),.10),.09);
+  vec3 b=q-vec3(0,1.72,.0);float g=ell(b-vec3(0,.48,0),vec3(.21,.36,.18));g=smn(g,cap(b,vec3(0,.72,0),vec3(0,.90,0),.06),.05);g=smn(g,ell(b-vec3(0,1.02,0),vec3(.13,.16,.14)),.03);g=smn(g,cap(b,vec3(0,.12,0),vec3(-.36,-.05,-.12),.18),.10);g=smn(g,cap(b,vec3(-.36,-.05,-.10),vec3(-.42,-.80,-.04),.20),.12);g=smn(g,cap(b,vec3(.0,.66,-.10),vec3(0,.28,-.46),.06),.05);g=smn(g,cap(b,vec3(0,1.12,.06),vec3(.0,.50,.40),.10),.10);
+  m=min(m,g);d=U(d,vec2(m*.7,8.));
+  float f=9.;for(int i=0;i<2;i++){float s=float(i);f=min(f,cap(p,vec3(1.05+1.35*s,-.2,-1.5+.25*s),vec3(1.05+1.35*s,1.72,-1.5+.25*s),.10));}for(int i=0;i<3;i++){float k=float(i);f=min(f,cap(p,vec3(.98,.45+.42*k,-1.5),vec3(2.5,.45+.42*k,-1.25),.055));}f=min(f,bx(p-vec3(1.7,.42,-1.62),vec3(.24,.05,.55),.02));d=U(d,vec2((f-.02*(fb(p*5.)-.5))*.8,2.));
+  vec3 h=p-vec3(1.72,1.36,-1.46);float w=ell(h-vec3(0,.36,0),vec3(.27,.42,.20));w=smn(w,cap(h,vec3(-.1,.05,.0),vec3(-.36,-.05,.30),.13),.08);w=smn(w,cap(h,vec3(-.36,-.05,.30),vec3(-.40,-.62,.28),.10),.05);w=smn(w,cap(h,vec3(-.22,.60,0),vec3(-.42,.38,.16),.08),.05);w=smn(w,cap(h,vec3(-.42,.38,.16),vec3(-.26,.62,.26),.06),.04);w=smn(w,ell(h-vec3(-.03,.92,.03),vec3(.15,.18,.16)),.05);w=min(w,min(ell(h-vec3(-.03,1.03,.03),vec3(.30,.045,.30)),ell(h-vec3(-.03,1.12,.03),vec3(.17,.12,.17))));d=U(d,vec2(w*.72,7.));
+ }
+ if(S==22){ /* Bradfield: a brick chimney breast, by firelight. The pictures on the bricks are drawn in cut.py */
+  d=vec2(p.y,2.);float wl=1.9-p.z;d=U(d,vec2(wl,2.));vec3 q=p-vec3(0,2.3,1.35);float c=bx(q,vec3(2.45,3.6,.75),.01);c=max(c,-max(arch(vec2(p.x,p.y),1.15,.62)+.0,abs(p.z-.9)-.75));d=U(d,vec2(c*.7,8.));
+  d=U(d,vec2(bx(p-vec3(0,1.98,.48),vec3(2.62,.10,.28),.03)*.8,7.));d=U(d,vec2(bx(p-vec3(0,.05,.35),vec3(1.9,.08,.55),.02),2.));d=U(d,vec2(max(arch(vec2(p.x,p.y),1.15,.62),abs(p.z-1.5)-.1),3.));
+  for(int i=0;i<3;i++){float k=float(i);d=U(d,vec2((cap(p,vec3(-.62+.2*k,.22+.10*k,.75),vec3(.55-.1*k,.20+.12*k,.95-.1*k),.10)-.05*(fb(p*4.)-.5))*.7,2.));}
+  for(int i=0;i<2;i++){float s=float(i)*2.-1.;d=U(d,vec2((cone(p-vec3(s*2.3,2.08,.38),.42,.045,.045))*.8,5.));d=U(d,vec2(cone(p-vec3(s*2.3,2.08,.38),.06,.13,.13)*.8,7.));}
+ }
+ if(S==23){ /* Southcote: a gabled house with water all round it, and somebody on the bridge */
+  float mo=smoothstep(1.2,.7,abs(p.z+.9+.12*sin(p.x*.9)));d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)-.75*mo))*.65,1.);d=U(d,vec2(p.y+.30,6.));
+  vec3 q=p-vec3(.2,.1,3.2);q.xz=rt(-.2)*q.xz;float w=.03*(fb(p*2.)-.5);float e=bx(q-vec3(0,1.5,.3),vec3(3.1,1.7,1.2),.02),r=roof((q-vec3(0,3.15,.3)).zyx,vec3(1.5,1.25,3.25),0.);
+  for(int i=-1;i<2;i++){float f=float(i),z=i==0?-1.05:-1.2;e=min(e,bx(q-vec3(2.15*f,1.6,z),vec3(.80,1.8,.62),.02));r=min(r,roof(q-vec3(2.15*f,3.38,z+.32),vec3(1.0,1.4,1.05),0.));d=U(d,vec2(win(q-vec3(2.15*f,2.55,z-.64),vec2(.38,.32)),3.));if(i!=0)d=U(d,vec2(win(q-vec3(2.15*f,1.1,z-.64),vec2(.42,.36)),i<0?3.:5.));}
+  d=U(d,vec2((e+w)*.8,2.));d=U(d,vec2(r*.65,4.));d=U(d,vec2(max(arch(q.xy-vec2(0,.0),.36,.85),abs(q.z+1.68)-.09),3.));float c=9.;for(int i=0;i<3;i++)c=min(c,bx(q-vec3(-1.1+1.1*float(i),4.9,.4),vec3(.2,.9,.22),.02));d=U(d,vec2(c*.8,2.));
+  float br=bx(p-vec3(-.35,.02,-.9),vec3(.62,.07,1.75),.02);for(int i=0;i<2;i++){float s=float(i)*2.-1.;br=min(br,cap(p,vec3(-.35+s*.62,.72,-2.6),vec3(-.35+s*.62,.72,.8),.045));for(int k=0;k<4;k++)br=min(br,cap(p,vec3(-.35+s*.62,-.6,-2.6+1.13*float(k)),vec3(-.35+s*.62,.78,-2.6+1.13*float(k)),.055));}d=U(d,vec2(br*.8,7.));
+  vec3 b=p-vec3(-.35,.10,-1.75);float a=atan(b.x,b.z);float g=cone(b,1.35,.40,.23)-.03*sin(a*8.)*smoothstep(1.3,.2,b.y);g=smn(g,ell(b-vec3(0,1.36,0),vec3(.29,.26,.19)),.08);g=smn(g,cap(b,vec3(.24,1.42,0),vec3(.62,1.58,-.12),.075),.05);g=smn(g,cap(b,vec3(-.26,1.42,0),vec3(-.36,.95,-.10),.08),.05);g=min(g,max(length(b.xz)-.24,abs(b.y-1.63)-.04));g=smn(g,ell(b-vec3(0,1.82,0),vec3(.14,.18,.15)),.03);g=min(g,min(ell(b-vec3(0,1.97,0),vec3(.30,.04,.30)),cone(b-vec3(0,1.96,0),.26,.17,.13)));d=U(d,vec2(g*.72,8.));
+ }
  return d;}
 vec2 map(vec3 p){if(S>9)return mapO(p);return V==0?map0(p):mapV(p);}
 vec3 nor(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*map(p+k.xyy*e).x+k.yyx*map(p+k.yyx*e).x+k.yxy*map(p+k.yxy*e).x+k.xxx*map(p+k.xxx*e).x);}
@@ -226,7 +262,7 @@ void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro,ta;float f=1.35;
  if(S==7){ro=V==1?vec3(1.,1.4,-11.6):V==2?vec3(-.6,1.4,-9.2):vec3(.6,1.5,-10.);ta=V==1?vec3(.5,3.1,0):V==2?vec3(.7,2.,0):vec3(.2,2.2,0);f=1.35;}
  if(S==8){ro=vec3(V==1?.5:V==2?0.:.4,V==2?1.6:1.25,-6.);ta=vec3(V==1?-.1:V==2?0.:.4,V==2?1.5:1.7,4.);}
  if(S==9){ro=V==1?vec3(1.6,1.1,-8.6):V==2?vec3(-2.6,1.5,-7.):vec3(1.,.7,-8.2);ta=V==1?vec3(0,.7,1.):V==2?vec3(-.1,.3,1.):vec3(0,1.1,1.);}}
- if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==18){ro=vec3(-.55,1.25,-6.6);ta=vec3(.42,2.25,1.);f=1.30;}if(S==19){ro=vec3(-.35,1.55,-7.2);ta=vec3(-.05,1.45,1.);f=1.42;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
+ if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==18){ro=vec3(-.55,1.25,-6.6);ta=vec3(.42,2.25,1.);f=1.30;}if(S==19){ro=vec3(-.35,1.55,-7.2);ta=vec3(-.05,1.45,1.);f=1.42;}if(S==20){ro=vec3(.05,1.45,-6.4);ta=vec3(-.02,1.32,0);f=1.55;}if(S==21){ro=vec3(.55,1.45,-7.);ta=vec3(.35,1.62,0);f=1.45;}if(S==22){ro=vec3(-.35,2.0,-6.6);ta=vec3(0,2.35,1.);f=1.45;}if(S==23){ro=vec3(.9,1.55,-8.4);ta=vec3(.05,2.1,1.);f=1.32;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
  vec3 w=normalize(ta-ro),x=normalize(cross(vec3(0,1,0),w)),y=cross(w,x),rd=normalize(u.x*x+u.y*y+f*w);
  float t=.1;vec2 h;bool hit=false;for(int i=0;i<420;i++){h=map(ro+rd*t);if(h.x<.0012*t){hit=true;break;}t+=h.x;if(t>70.)break;}
  vec3 L=normalize(S==12?vec3(-.62,.70,-1.05):vec3(-.72,.62,-.38));

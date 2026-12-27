@@ -1,0 +1,52 @@
+{
+ "id": "bradfield",
+ "nat": "England",
+ "n": "The rectory at Bradfield",
+ "pl": "Bradfield, near Reading, Berkshire",
+ "k": "strange",
+ "era": "1649",
+ "lat": 51.4489,
+ "lon": -1.1332,
+ "tag": "In August 1649 the rectory at Bradfield filled with spirits, and it was weeks before they went",
+ "text": [
+  "In the autumn of 1654 Dr John Pordage had to go to an inn near Newbury and answer questions about a dragon. He was the rector of Bradfield, and he'd been sent for by a sort of court that had been set up to get rid of clergymen who weren't fit for the work. A woman from Reading had sworn that he'd told her about it himself, and that it had a long tail and great teeth, and spat fire at him. Dr Pordage told them that she'd got some things wrong, but not the dragon. It was only one of the charges against him, and that December they turned him out. Then he wrote a book about what had been going on in the rectory.",
+  "In the middle of one night in August 1649, he said, the curtains of his bed were pulled back, and a man called Everard walked across the room in his hat and cuffs, very quietly, and disappeared. The real Everard had once stayed at the rectory for some weeks, and people said that he could call up spirits. Later that night a giant was standing there, waving a drawn sword, and it was half an hour before he went. After that came the dragon, which filled most of the room and breathed fire at him, until the breath was almost knocked out of his body and he fell on the floor. It stayed until daybreak.",
+  "The rest of the household saw devils of high rank going by them in coaches made of cloud, drawn by lions and bears and elephants, and the servants who walked beside the coaches were like men, but they had cats' ears and cloven feet. There was a taste of soot and brimstone in everybody's mouth. A maid saw something shining like a star beside the leg of a bed, and heard music in the kitchen when there was nobody there to play it.",
+  "There were figures of men and animals left on the window glass and the ceilings, and some of them hadn't gone when he wrote his book. On the bricks of a chimney there was a picture of the whole world, in two halves, as it is on a map, and near it a coach and four horses with people inside, and all of it seemed to be moving. The family tried to wash it away with wet cloths. The pictures went right into the brick, and in the end it had to be broken up with hammers."
+ ],
+ "visit": "Bradfield is a village on the river Pang, west of Reading. Dr Pordage's rectory was near the church, and the houses there are private.",
+ "grade": {
+  "last": "August 1649",
+  "by": "Dr Pordage, his family and a maid who worked for them",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "John Pordage, Innocencie Appearing Through the Dark Mists of Pretended Guilt, 1655",
+   "https://llds.ling-phil.ox.ac.uk/llds/xmlui/handle/20.500.14106/A90861"
+  ],
+  [
+   "Dictionary of National Biography, John Pordage",
+   "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Pordage,_John"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The dragon, the giant, Everard, the three weeks, the coaches, the taste, the maid's star and music, the marks on the glass and the chimney, the hammers",
+   "src": "https://llds.ling-phil.ox.ac.uk/llds/xmlui/handle/20.500.14106/A90861"
+  },
+  {
+   "says": "The Bear at Speenhamland, 5 October 1654; put out on 8 December",
+   "src": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Pordage,_John"
+  }
+ ],
+ "im": {
+  "f": "wood_bradfield",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null
+}
