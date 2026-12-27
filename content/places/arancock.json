@@ -1,22 +1,21 @@
 {
  "id": "arancock",
  "nat": "Ireland",
- "n": "The fairy boats",
+ "n": "The fairy boats off Inis Meáin",
  "pl": "Inis Meáin, Aran Islands, County Galway",
  "k": "folk",
- "era": "Told in 1898",
+ "era": "Told around 1900",
  "lat": 53.08373,
  "lon": -9.58919,
- "tag": "The fairies went out fishing at night beside the men of Inis Meáin",
+ "tag": "Some fishermen rowed over to another boat, and it vanished before they got there",
  "text": [
-  "When the men of the Aran Islands went fishing at night there were other boats out there with them. They looked like anybody's boats, but the crews were fairies, and they never stayed later than one o'clock in the morning. Some men from Inis Meáin once saw a big boat close by and rowed over to ask for a light for their pipes. When they got there it was gone.",
-  "Fairies have to go when a cock crows, and on Aran they said that there's always one that crows at one in the morning on the first of March. So one year a man took a cock out in his boat to try them. When it crowed the other boats vanished, every one of them. \"That is how they were detected,\" a fisherman on the pier at Kilronan told Lady Gregory.",
-  "He didn't believe in these things himself, he said, but the people of Inis Meáin would make you believe them. They told him that whatever there is on the land, the fairies have the same in the sea. On a calm day you could look down over the side and see their cattle, and their pigs.",
-  "Pat Dirane, an old man on that island, took the writer J. M. Synge aside in about 1898 and told him how to be safe from the fairies. It was a secret, he said, and he'd never told it to anybody. You take a sharp needle and stick it in under the collar of your coat, and not one of them will have any power over you."
+  "Out at sea off the Aran Islands, you couldn't always be sure whose boat was fishing beside you. The crew of a small rowing boat from Inis Meáin once saw a sailing boat lying close by, one of the big Galway hookers, and pulled across to get a light for their pipes. By the time they came up to where it had been lying, they were looking at open water. It put the fear of God into them.",
+  "The writer J. M. Synge heard about that on the island in about 1900. It was a fisherman on the pier at Kilronan who told Lady Gregory what the boats were. The fairies had the sea as well as the land, he said, and in calm weather you could look over the side and see their cattle and their pigs down there. At night they brought out boats of their own and fished alongside everybody else.",
+  "He claimed that he didn't believe in any of this himself, but he knew how they'd been caught. No fairy can stay once a cockerel has crowed, so one night a man took a cockerel out to sea with him. At the first crow, every one of the boats around him vanished."
  ],
  "visit": "Boats go to Inis Meáin from Rossaveel all year, and from Doolin in the season. You can walk round the whole of it in a day.",
  "grade": {
-  "last": "Told in 1898",
+  "last": "Told around 1900",
   "by": "Fishermen out at night",
   "temper": 2,
   "place": 4
@@ -38,7 +37,7 @@
    "src": "https://www.gutenberg.org/ebooks/43973"
   },
   {
-   "says": "The light for a pipe, and Pat Dirane and the needle",
+   "says": "The light for a pipe",
    "src": "https://www.gutenberg.org/ebooks/4381"
   }
  ],

@@ -19,6 +19,8 @@ These are things he has really said about earlier pieces, so that you know how h
 - "That's just absolute gobbledygook" (of "A fisherman once took a cock out to sea with him because he wanted to find out about the other boats", as a first line)
 - "It's that whole found a way to prove it thing that is odd"
 - "To look at them, you'd have said they were anybody's. It's like, what does that mean?"
+- "It's almost baby-like language" (of "When they got there the boat had gone. There was only the sea where it had been, and they were very frightened.")
+- "Just because it was before they had matches doesn't mean that they didn't have something to light their pipes with"
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
