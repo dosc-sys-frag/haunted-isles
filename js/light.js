@@ -60,6 +60,8 @@ window.Light = function (map, opt) {
   /* From far out every place is the same cold blue, most of them faint and a few bright, so that the map gets deeper and not more colourful as places are added, and the lines are the only other colour
      (James, 27 December 2026: "it looks more like a Christmas tree"). The colours of the kinds come through between these two zooms, or straight away when somebody taps a kind (see().tint). */
   const COLD0 = 5.9, COLD1 = 7.4; let tint = -1;
+  /* two kinds keep their own light even from far out (James, the same evening): the hauntings, which are the brightest things on the map, and the strange places, as orange among the blue. [how much of its own colour, faintest, brightest] */
+  const KEEP = { haunt: [1, 0.7, 1.3], strange: [0.9, 0.6, 1.1] };
   function crowd() {
     const cells = new Map(), key = (i, j) => i * 100003 + j, at = (v) => Math.floor(v / (REACH * 2));
     for (const p of pts) { p.near = {}; if (!CROWD[p.sort]) continue; const k = key(at(p.x), at(p.y)); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
@@ -108,13 +110,13 @@ window.Light = function (map, opt) {
       const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
       let m = 0; if (far && !mine) for (const k in p.near) if (shows[k]) m += p.near[k]; m = p.m = p.m === undefined || calm || moving ? m : p.m + (m - p.m) * 0.09;
       const less = (k, low) => 1 - far * (1 - Math.max(low, 1 / (1 + k * m))), dimH = less(0.07, 0.36), dimC = less(0.02, 0.66), smallH = less(0.006, 0.94), smallC = less(0.035, 0.74);
-      const own = mine || (FT && p.id === FT.id && p.sort === "place") ? 1 : tint, vary = p.h3 > 0.86 ? 1.25 : 0.3 + p.h3 * 0.45;   /* own: how much of its own colour it shows */
+      const own = mine || (FT && p.id === FT.id && p.sort === "place") ? 1 : Math.max(tint, KEEP[p.k] ? KEEP[p.k][0] : 0), lift = KEEP[p.k] && !mine ? 1 + (KEEP[p.k][1] + p.h3 * p.h3 * (KEEP[p.k][2] - KEEP[p.k][1]) - 1) * (1 - tint) : 1, vary = p.h3 > 0.86 ? 1.25 : 0.3 + p.h3 * 0.45;   /* own: how much of its own colour it shows */
       const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1) * smallH;
-      if (p.sort !== "crop" || z > 9) { const A = a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin * dimH, w = p.h * TAU + sec * (p.h2 - 0.5) * 0.35; turn(HALO.cold[p.v], x, y, rh, A * (1 - own) * vary * 0.8, w); turn(HALO[p.k][p.v], x, y, rh, A * own, w); }
+      if (p.sort !== "crop" || z > 9) { const A = a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin * dimH, w = p.h * TAU + sec * (p.h2 - 0.5) * 0.35; turn(HALO.cold[p.v], x, y, rh, A * (1 - own) * vary * 0.8, w); turn(HALO[p.k][p.v], x, y, rh, A * own * lift, w); }
       if (FT && p.sort === "place" && p.id === FT.id) { const s = 0.5 + 0.5 * Math.sin(sec * 0.42); turn(SNOWH[p.v], x, y, rh * (1.9 + 0.5 * s), a * (0.34 + 0.3 * s), sec * 0.12); put(RING.bone, x, y, rh * (0.75 + 0.12 * s), a * (0.1 + 0.12 * s)); }
       if ((p.sort === "crop" || p.sort === "cropf") && z > 7.4) turn(SWIRL[(p.h2 * 6) | 0], x, y, (5 + near * 11) * big * (0.75 + p.h3 * 0.55) * (0.95 + 0.06 * br), a * (0.75 + 0.5 * br) * clamp((z - 7.4) / 1.2, 0, 1), p.h * TAU + sec * (p.h - 0.5) * 0.25);
-      { const r = cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1) * smallC, A = a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin) * dimC; put(CORE.cold, x, y, r * (0.55 + vary * 0.4), A * (1 - own) * vary); put(CORE[p.k], x, y, r, A * own); }
-      if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && tint > 0.5 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
+      { const r = cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1) * smallC, A = a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin) * dimC; put(CORE.cold, x, y, r * (0.55 + vary * 0.4), A * (1 - own) * vary); put(CORE[p.k], x, y, r * (0.5 + lift * 0.5), A * own * lift); }
+      if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
     }
     /* a trail: three threads that wander round each other from stop to stop, thick in some places and thin in others, and never quite still */
     if (trail.length > 1) { c.lineCap = "round"; c.lineJoin = "round"; const A = calm ? 0 : sec;
@@ -129,7 +131,7 @@ window.Light = function (map, opt) {
     if (calm) return;
 
     embers = embers.filter((e) => { const p = (t - e.t) / e.d; if (p >= 1) return false; if (!e.p.off && e.p.f > 0.5) { const x = e.p.sx + e.x + e.s * p + Math.sin(p * 9 + e.w) * 2.4, y = e.p.sy - e.u * p; put(CORE.strange, x, y, 2.5 * (1 - p * 0.5), Math.sin(Math.PI * Math.min(1, p * 1.3)) * 0.9 * (1 - p * 0.4)); } return true; });
-    rings = rings.filter((r) => { const p = (t - r.t) / 1900; if (p >= 1) return false; if (!r.p.off) { const e = 1 - Math.pow(1 - p, 2.4); put(RING[tint > 0.5 ? r.p.k : "cold"], r.p.sx, r.p.sy, 6 + e * (r.big ? 34 : 20), (1 - p) * (1 - p) * (r.big ? 0.75 : 0.45)); } return true; });
+    rings = rings.filter((r) => { const p = (t - r.t) / 1900; if (p >= 1) return false; if (!r.p.off) { const e = 1 - Math.pow(1 - p, 2.4); put(RING[tint > 0.5 || KEEP[r.p.k] ? r.p.k : "cold"], r.p.sx, r.p.sy, 6 + e * (r.big ? 34 : 20), (1 - p) * (1 - p) * (r.big ? 0.75 : 0.45)); } return true; });
     /* wisps: they leave one haunting, wander, and settle on another */
     wisps = wisps.filter((w) => { const p = (t - w.t) / w.d; if (p >= 1) { w.b.hit = t; rings.push({ p: w.b, t }); return false; } const A = w.a, B = w.b, dx = X(B) - X(A), dy = Y(B) - Y(A), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       for (let k = 0; k < 11; k++) { const u = Math.max(0, e - k * 0.021), s = Math.sin(u * Math.PI), wob = Math.sin(u * 11 + w.h * 9) * 0.05 * s, x = X(A) + dx * u - dy * (w.c * s + wob), y = Y(A) + dy * u + dx * (w.c * s + wob); put(CORE.haunt, x, y, k ? 4.6 - k * 0.3 : 7.5, (1 - k / 11) * 0.72 * Math.min(1, Math.sin(Math.PI * p) * 2)); } return true; });
