@@ -4,11 +4,12 @@
 
 1. **Two decisions, before any writing.** Who do we follow? What's the one strange thing? One line each. If they can't both be filled in, it isn't ready, or it isn't a story for the site.
 2. **A new writer** gets `writer.md` with those two lines filled in, the original account, and three pieces that James has passed: `burtonlincoln`, `aranslip`, `renvyle`, `kilchreest`, `mcdonagh` or `whitetrout`. Nothing else: no skill, no rules, no list of faults.
-3. **A new reader** gets `react.md` and the piece. YES, or NO with the first place that stops them.
-4. **After a NO, a new writer starts again.** Change the two lines first if the story was being told from the wrong side. Never patch it. Three goes at most, and then it goes to James marked as not right.
-5. **The line under the title is written last,** by somebody who isn't the writer, and is tried with `top-line.md` on a reader who sees only the titles and the lines.
-6. **The facts are checked last,** against the account, and only to put right what's wrong.
-7. **A batch is read side by side,** to see if they've begun to sound the same.
+3. **Two new readers tell it back.** Each gets `tell-back.md` and the piece, and not the other's answers. **It's a NO if both of them quote the same sentence,** or if either can't say how one thing led to the next, or why somebody did something that the story turns on. A mystery that's meant to be there isn't a fault. A sentence that only one of them quotes is left alone.
+4. **Another new reader reacts.** They get `react.md` and the piece. YES, or NO with the first place that stops them. This comes second, because somebody who likes a story forgives what doesn't make sense: on 27 December one said YES to the night boats, and James said that it was "absolute gobbledygook". Both of the readers who told it back had quoted the same three sentences.
+5. **After a NO, a new writer starts again.** Change the two lines first if the story was being told from the wrong side. Never patch it, and never tell the next writer to explain something: that's how the night boats got worse. If a part of the account doesn't hold together, leave that part out. Three goes at most, and then it goes to James marked as not right.
+6. **The line under the title is written last,** by somebody who isn't the writer, and is tried with `top-line.md` on a reader who sees only the titles and the lines.
+7. **The facts are checked last,** against the account, and only to put right what's wrong.
+8. **A batch is read side by side,** to see if they've begun to sound the same.
 
 What James says goes into `react.md` in his own words, and never into `writer.md`.
 
