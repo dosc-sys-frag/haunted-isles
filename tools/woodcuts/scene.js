@@ -195,6 +195,20 @@ vec2 mapO(vec3 p){vec2 d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)))*.8,1.);
   float st=bx(q-vec3(.05,.12,-.40),vec3(.98,.66,.12),.05)-.02*(fb(p*3.)-.5);d=U(d,vec2(w*.55,2.));d=U(d,vec2(st*.8,8.));
   vec3 g=p-vec3(2.55,0,2.3);float b=bx(g-vec3(0,2.5,0),vec3(.12,2.6,.12),.01);b=min(b,bx(g-vec3(-.62,4.92,0),vec3(.95,.10,.10),.01));vec3 k=g-vec3(-.40,4.52,0);k.xy=rt(.78)*k.xy;b=min(b,bx(k,vec3(.07,.55,.07),.01));d=U(d,vec2(b*.8,7.));
  }
+ if(S==19){ /* near Aylesbury: the black dog standing in the gap in the hedge, and the milk pails put down in front of it. Its eyes and the pail handles are drawn in cut.py */
+  float gp=1.72+.18*sin(p.y*3.)+.12*sin(p.y*7.+1.);vec3 q=p-vec3(0,1.0,1.4);float h=max(max(abs(q.z)-.62,abs(q.y)-1.30-.14*sin(p.x*1.7)-.1*sin(p.x*4.1)),gp-abs(p.x));h+=.75*(fb(p*2.1)-.5)+.22*(n3(p*9.)-.5);d=U(d,vec2(h*.45,4.));
+  for(int i=0;i<2;i++){float s=float(i)*2.-1.;vec3 v=p-vec3(s*1.86,0,1.05);v.xy=rt(s*.07)*v.xy;d=U(d,vec2((cap(v,vec3(0,-.2,0),vec3(0,2.05,0),.11)-.03*(fb(p*5.)-.5))*.8,7.));}
+  vec3 g=p-vec3(.14,.04,.55);g.xz=rt(-.98)*g.xz;
+  float b=ell(g-vec3(0,1.16,.30),vec3(.34,.37,.80));b=smn(b,ell(g-vec3(0,1.17,-.38),vec3(.36,.47,.42)),.18);b=smn(b,cap(g,vec3(0,1.38,-.55),vec3(0,1.74,-.86),.22),.16);
+  for(int i=0;i<2;i++){float s=float(i)*2.-1.;b=smn(b,cap(g,vec3(s*.19,1.0,-.46),vec3(s*.21,.08,-.50-.10*s),.095),.09);b=smn(b,ell(g-vec3(s*.21,.05,-.58-.10*s),vec3(.11,.07,.17)),.05);
+   b=smn(b,cap(g,vec3(s*.18,1.05,.92),vec3(s*.21,.62,1.06+.12*s),.15),.10);b=smn(b,cap(g,vec3(s*.21,.62,1.06+.12*s),vec3(s*.21,.08,.98+.12*s),.08),.06);b=smn(b,ell(g-vec3(s*.21,.05,.90+.12*s),vec3(.11,.07,.16)),.05);}
+  b=smn(b,cap(g,vec3(0,1.28,1.05),vec3(0,.98,1.52),.075),.1);b=smn(b,cap(g,vec3(0,.98,1.52),vec3(0,.80,1.78),.06),.06);
+  vec3 e=p-vec3(-.60,1.92,.02);b=smn(b,ell(e,vec3(.27,.25,.28)),.12);b=smn(b,cap(e,vec3(0,-.07,-.18),vec3(-.02,-.13,-.40),.135),.08);
+  for(int i=0;i<2;i++){float s=float(i)*2.-1.;b=smn(b,cap(e,vec3(s*.17,.17,.03),vec3(s*.33,.24,.02),.075),.05);b=smn(b,cap(e,vec3(s*.33,.24,.02),vec3(s*.40,.02,-.04),.06),.04);}
+  b-=.07*(n3(g*vec3(10.,6.,10.))-.5);d=U(d,vec2(b*.65,7.));
+  for(int i=0;i<2;i++){float s=float(i);vec3 v=p-vec3(-1.75+.92*s,.27,-1.75-.34*s);float r=.25+.10*v.y;float e=max(abs(length(v.xz)-r)-.02,abs(v.y)-.27);e=min(e,max(length(v.xz)-r,abs(v.y+.22)-.03));e=min(e,max(abs(length(v.xz)-r-.012)-.022,min(abs(v.y-.15),abs(v.y+.14))-.022));d=U(d,vec2(e*.7,2.));}
+  {vec3 v=p-vec3(-.95,.10,-2.75);v.xz=rt(.16)*v.xz;v.y-=.16*exp(-v.x*v.x*7.);float y=max(length(v.yz)-.085+.02*abs(v.x),abs(v.x)-1.05);d=U(d,vec2(y*.6,2.));}
+ }
  return d;}
 vec2 map(vec3 p){if(S>9)return mapO(p);return V==0?map0(p):mapV(p);}
 vec3 nor(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*map(p+k.xyy*e).x+k.yyx*map(p+k.yyx*e).x+k.yxy*map(p+k.yxy*e).x+k.xxx*map(p+k.xxx*e).x);}
@@ -212,7 +226,7 @@ void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro,ta;float f=1.35;
  if(S==7){ro=V==1?vec3(1.,1.4,-11.6):V==2?vec3(-.6,1.4,-9.2):vec3(.6,1.5,-10.);ta=V==1?vec3(.5,3.1,0):V==2?vec3(.7,2.,0):vec3(.2,2.2,0);f=1.35;}
  if(S==8){ro=vec3(V==1?.5:V==2?0.:.4,V==2?1.6:1.25,-6.);ta=vec3(V==1?-.1:V==2?0.:.4,V==2?1.5:1.7,4.);}
  if(S==9){ro=V==1?vec3(1.6,1.1,-8.6):V==2?vec3(-2.6,1.5,-7.):vec3(1.,.7,-8.2);ta=V==1?vec3(0,.7,1.):V==2?vec3(-.1,.3,1.):vec3(0,1.1,1.);}}
- if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==18){ro=vec3(-.55,1.25,-6.6);ta=vec3(.42,2.25,1.);f=1.30;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
+ if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==18){ro=vec3(-.55,1.25,-6.6);ta=vec3(.42,2.25,1.);f=1.30;}if(S==19){ro=vec3(-.35,1.55,-7.2);ta=vec3(-.05,1.45,1.);f=1.42;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
  vec3 w=normalize(ta-ro),x=normalize(cross(vec3(0,1,0),w)),y=cross(w,x),rd=normalize(u.x*x+u.y*y+f*w);
  float t=.1;vec2 h;bool hit=false;for(int i=0;i<420;i++){h=map(ro+rd*t);if(h.x<.0012*t){hit=true;break;}t+=h.x;if(t>70.)break;}
  vec3 L=normalize(S==12?vec3(-.62,.70,-1.05):vec3(-.72,.62,-.38));
