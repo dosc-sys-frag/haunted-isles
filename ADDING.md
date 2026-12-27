@@ -389,6 +389,7 @@ A theme is a way into a road trip: a coast, a town, or one kind of haunting anyw
 - **The opening is particular, and it finishes what it starts.** The first go stopped every story just before the strange part, and both readers said so. Two or three stories told as far as the odd thing is right. The card line says something that the opening doesn't say over again. It goes through the two readers like everything else.
 - **When a county is finished, look for its themes**, and put its new places into the ones that are there already.
 - **Pink is a theme and amber is a trip**, on every map. The trip's map is `js/tripmap.js`, the same one on the trip's own page, beside the list and on a theme. The trip in hand is `js/panel.js`: a bar and a sheet on a phone, a column on a computer. Choosing on the map is `js/pickmap.js`.
+- **The bar at the bottom is about what's on the screen.** On a local theme it's the theme, with "Make this a trip", until somebody adds one of its places. Then it's their trip, with "See the trip", and "Add the other 4" is beside the list. A theme that covers the country has no bar until then. While places are being chosen on Trips it's always the trip. (James, 27 December: "Surely it should change contextually based on what is shown?")
 - Old links to trails (`trails.html#edinburgh`, `index.html#t-kentcoast`, `plan.html#from=`) and to the old rows on Places (`places.html#t-road`) go to the theme that took their place: `WENT` in `js/pics.js`.
 
 ## The scariest places

@@ -55,10 +55,10 @@ def page(t):
 <section class="view"><div class="wrap">
 <p class="th-back"><a href="themes.html">&larr; Themes</a></p>
 <div class="th-two"><div class="th-l"><h1>{e(t["n"])}</h1><p class="th-facts">{facts(t)}</p></div>
-<div class="th-map" id="thmap"><div class="tp-map" id="tmap" role="region" aria-label="A map of the places"></div><button type="button" class="th-fs" id="thfs">Open the map</button><div class="pk-card" id="pkcard" aria-live="polite" hidden></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p></div>
+<div class="th-map" id="thmap"><div class="tp-map" id="tmap" role="region" aria-label="A map of the places"></div><button type="button" class="th-fs" id="thfs" hidden>Open the map</button><div class="pk-card" id="pkcard" aria-live="polite" hidden></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p></div>
 <div class="th-m"><p class="th-open">{e(t["open"])}</p>
-<h2>The places</h2><ol class="pl-add" id="add">{"".join(place(p, n) for n, p in enumerate(P, 1))}</ol><p class="pl-quiet"><a href="themes.html">Find another theme</a><a href="plan.html#choose">Choose from everywhere</a></p></div>
-<div class="th-side" id="side"></div></div>
+<div class="th-ph"><h2>The places</h2><button type="button" id="thall" hidden></button></div><ol class="pl-add" id="add">{"".join(place(p, n) for n, p in enumerate(P, 1))}</ol><p class="pl-quiet"><a href="themes.html">Find another theme</a><a href="plan.html#choose">Choose from everywhere</a></p></div>
+<div class="th-side" id="side"></div><button type="button" class="pn-go" id="thtake" hidden>Make this a trip</button></div>
 </div></section>
 </main>
 {head.NOSCRIPT}
