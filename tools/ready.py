@@ -98,7 +98,7 @@ def pictures(keys, D, sheet=True):
                         if r['fit'] == 'fill' and r['lost'] > 4: bad.append(f"{r['f']}: squashed or stretched ({at}, {r['where'][:30]})")
                         if r['fit'] == 'cover' and r['lost'] > 12 and not r['small'] and r['f'] in foc and r['tall'] == (r['nh'] > r['nw']) and abs(foc[r['f']][1 if r['tall'] else 0] - r['p'][1 if r['tall'] else 0]) > 12: bad.append(f"{r['f']}: cut in the wrong place, {r['lost']}% of it is lost ({at}, {r['where'][:30]})")
                         if r['fit'] == 'cover' and r['lost'] > 12 and own and 'd-img' in r['where']: bad.append(f"{r['f']}: should be shown whole and {r['lost']}% of it is lost ({at})")
-                        if r['w'] > 1.8 * r['nw']: bad.append(f"{r['f']}: too small for where it is shown, {r['nw']} pixels across for {r['w']} ({at})")
+                        if (min(r['w'], r['h'] * r['nw'] / r['nh']) if r['fit'] == 'contain' else r['w']) > 1.8 * r['nw']: bad.append(f"{r['f']}: too small for where it is shown, {r['nw']} pixels across for {r['w']} ({at})")
                         way = (r['f'], r['where'], round(r['w'] / r['h'], 1))
                         if sheet and way not in seen and r['w'] > 30:
                             seen.add(way); e = g.locator(f"[data-rdy='{r['n']}']")

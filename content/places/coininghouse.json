@@ -54,7 +54,21 @@
    "l": "Out of copyright",
    "u": "https://doverhistorian.com/2014/01/31/south-eastern-railway-company-the-blowing-up-of-round-down-hill/",
    "p": "Round Down Cliff"
-  }
+  },
+  "cap": "Round Down Cliff, in a print of 1843",
+  "x": [
+   {
+    "f": "rough-sea-below-shakespeares-cliff-same",
+    "w": 1100,
+    "h": 755,
+    "c": {
+     "a": "Maude Teevan, in A. D. Lewis, The Kent Coast, 1911",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/kentcoast00lewirich"
+    },
+    "cap": "A rough sea below Shakespeare's Cliff, on the same stretch of coast as Round Down"
+   }
+  ]
  },
  "ex": null
 }

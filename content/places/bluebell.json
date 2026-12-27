@@ -37,14 +37,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "bluebell",
-  "w": 900,
-  "h": 675,
+  "f": "lime-kilns-alight-blue-bell-hill",
+  "w": 956,
+  "h": 1100,
   "c": {
-   "a": "Simon Burchell",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Blue_Bell_Hill%2C_viewed_from_near_Anchor_Farm%2C_Aylesford.jpg"
-  }
+   "a": "Donald Maxwell, Unknown Kent, 1921",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/unknownkent00maxw"
+  },
+  "cap": "Lime kilns alight on Blue Bell Hill at night, as an artist imagined them",
+  "x": [
+   {
+    "f": "bluebell",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Simon Burchell",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Blue_Bell_Hill%2C_viewed_from_near_Anchor_Farm%2C_Aylesford.jpg"
+    },
+    "cap": "The hill today, with its old chalk pit"
+   }
+  ]
  },
  "ex": null
 }

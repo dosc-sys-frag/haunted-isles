@@ -38,14 +38,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "dover",
-  "w": 900,
-  "h": 522,
+  "f": "dover-castle-haze-above-trees-1911",
+  "w": 1100,
+  "h": 771,
   "c": {
-   "a": "Chensiyuan",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:1_dover_castle_aerial_panorama_2017.jpg"
-  }
+   "a": "Maude Teevan, in A. D. Lewis, The Kent Coast, 1911",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/kentcoast00lewirich"
+  },
+  "cap": "Dover Castle in the haze above the trees, about 1911",
+  "x": [
+   {
+    "f": "gatehouse-dover-castle-1914",
+    "w": 1100,
+    "h": 688,
+    "c": {
+     "a": "Photograph in H. C. Shelley, Royal Castles of England, 1914",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/royalcastlesofen00sheluoft"
+    },
+    "cap": "The gatehouse of Dover Castle, about 1914"
+   },
+   {
+    "f": "dover",
+    "w": 900,
+    "h": 522,
+    "c": {
+     "a": "Chensiyuan",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:1_dover_castle_aerial_panorama_2017.jpg"
+    },
+    "cap": "The castle and the harbour from the air"
+   }
+  ]
  },
  "ex": null
 }

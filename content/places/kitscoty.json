@@ -29,14 +29,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "kitscoty",
-  "w": 900,
-  "h": 675,
+  "f": "kits-coty-behind-railings-1907",
+  "w": 994,
+  "h": 1100,
   "c": {
-   "a": "Simon Burchell",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Kit%27s_Coty_House_01.jpg"
-  }
+   "a": "George Clinch, in Memorials of Old Kent, 1907",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/memorialsofoldke00ditc"
+  },
+  "cap": "Kit's Coty behind its railings, about 1907",
+  "x": [
+   {
+    "f": "countless-stones-drawn-1720s",
+    "w": 1100,
+    "h": 582,
+    "c": {
+     "a": "William Stukeley, Itinerarium Curiosum, 1776 edition",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/itinerariumcurio12stuk"
+    },
+    "cap": "The Countless Stones, drawn in the 1720s"
+   },
+   {
+    "f": "boy-sitting-top-kits-coty-1820s",
+    "w": 1100,
+    "h": 677,
+    "c": {
+     "a": "G. Shepherd, engraved by S. Lacey for Ireland's History of Kent, 1829",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bib_fict_1036454_3"
+    },
+    "cap": "A boy sitting on top of Kit's Coty in the 1820s"
+   }
+  ]
  },
  "ex": null
 }

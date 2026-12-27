@@ -78,14 +78,28 @@
   }
  ],
  "im": {
-  "f": "steddyhole",
-  "w": 640,
-  "h": 480,
+  "f": "cliffs-between-dover-folkestone-1911",
+  "w": 858,
+  "h": 1100,
   "c": {
-   "a": "Robin Webster",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/3298583"
-  }
+   "a": "Maude Teevan, in A. D. Lewis, The Kent Coast, 1911",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/kentcoast00lewirich"
+  },
+  "cap": "The cliffs between Dover and Folkestone, about 1911",
+  "x": [
+   {
+    "f": "steddyhole",
+    "w": 640,
+    "h": 480,
+    "c": {
+     "a": "Robin Webster",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/3298583"
+    },
+    "cap": "The cliffs at Capel-le-Ferne today"
+   }
+  ]
  },
  "ex": null
 }

@@ -34,14 +34,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "hever",
-  "w": 675,
-  "h": 900,
+  "f": "hever-castle-winter-1907",
+  "w": 1100,
+  "h": 744,
   "c": {
-   "a": "Nigel Lamb",
-   "l": "CC BY 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Hever_Castle.jpg"
-  }
+   "a": "Photochrom Co., in Memorials of Old Kent, 1907",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/memorialsofoldke00ditc"
+  },
+  "cap": "Hever Castle in winter, about 1907",
+  "x": [
+   {
+    "f": "hever-castle-1820s-cattle-water",
+    "w": 1100,
+    "h": 676,
+    "c": {
+     "a": "G. Shepherd, engraved by S. Lacey for Ireland's History of Kent, 1829",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bib_fict_1036454_3"
+    },
+    "cap": "Hever Castle in the 1820s, with cattle in the water"
+   },
+   {
+    "f": "hever",
+    "w": 675,
+    "h": 900,
+    "c": {
+     "a": "Nigel Lamb",
+     "l": "CC BY 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Hever_Castle.jpg"
+    },
+    "cap": "The gatehouse and the drawbridge today"
+   }
+  ]
  },
  "ex": null
 }

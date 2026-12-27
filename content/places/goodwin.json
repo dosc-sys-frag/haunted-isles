@@ -33,14 +33,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "goodwin",
-  "w": 500,
-  "h": 335,
+  "f": "men-wreck-goodwin-sands-showing-light",
+  "w": 699,
+  "h": 1100,
   "c": {
-   "a": "Unknown engraver, the Great Storm of 1703",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Great_Storm_1703_Goodwin_Sands_engraving_(cropped).PNG"
-  }
+   "a": "Illustration in T. S. Treanor, Heroes of the Goodwin Sands, 1904",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/heroesofgoodwins00treauoft"
+  },
+  "cap": "Men on a wreck on the Goodwin Sands, showing a light for help",
+  "x": [
+   {
+    "f": "lifeboat-coming-under-wreck-goodwin-sands",
+    "w": 695,
+    "h": 1100,
+    "c": {
+     "a": "Illustration in T. S. Treanor, Heroes of the Goodwin Sands, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/heroesofgoodwins00treauoft"
+    },
+    "cap": "A lifeboat coming in under a wreck on the Goodwin Sands"
+   },
+   {
+    "f": "goodwin",
+    "w": 500,
+    "h": 335,
+    "c": {
+     "a": "Unknown engraver, the Great Storm of 1703",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Great_Storm_1703_Goodwin_Sands_engraving_(cropped).PNG"
+    },
+    "cap": "Ships breaking up on the sands in the Great Storm of 1703"
+   }
+  ]
  },
  "ex": null
 }

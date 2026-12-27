@@ -53,7 +53,22 @@
    "a": "David Anstiss",
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/2127422"
-  }
+  },
+  "cap": "Aldington Knoll under a dark sky, from Romney Marsh",
+  "x": [
+   {
+    "f": "aldington-knoll-drawn-man-who-told",
+    "w": 1100,
+    "h": 593,
+    "c": {
+     "a": "Charles G. Harper, The Ingoldsby Country, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/ingoldsbycountry00harpiala"
+    },
+    "cap": "Aldington Knoll, drawn by the man who was told about the giant",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

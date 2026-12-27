@@ -64,7 +64,32 @@
    "l": "Out of copyright",
    "u": "https://www.gutenberg.org/ebooks/46385",
    "p": "Drawing"
-  }
+  },
+  "cap": "The ruined arches at the Dark Entry, in 1904",
+  "x": [
+   {
+    "f": "dark-entry-canterbury-drawn-hugh-thomson",
+    "w": 816,
+    "h": 1100,
+    "c": {
+     "a": "Hugh Thomson, in Walter Jerrold, Highways and Byways in Kent, 1907",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00jerruoft"
+    },
+    "cap": "The Dark Entry at Canterbury, drawn by Hugh Thomson"
+   },
+   {
+    "f": "ruins-monks-infirmary-next-dark-entry",
+    "w": 698,
+    "h": 1100,
+    "c": {
+     "a": "Photograph in Hartley Withers, The Cathedral Church of Canterbury, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cathedralchurch03unkngoog"
+    },
+    "cap": "The ruins of the monks' infirmary, next to the Dark Entry"
+   }
+  ]
  },
  "ex": null
 }

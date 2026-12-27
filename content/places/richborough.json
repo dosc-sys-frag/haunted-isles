@@ -34,14 +34,29 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "richborough",
-  "w": 330,
-  "h": 247,
+  "f": "richborough-coast-towards-ramsgate-under-dark",
+  "w": 1100,
+  "h": 543,
   "c": {
-   "a": "Midnightblueowl",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Richborough_Roman_Fort.JPG"
-  }
+   "a": "Charles G. Harper, The Ingoldsby Country, 1904",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/ingoldsbycountry00harpiala"
+  },
+  "cap": "Richborough and the coast towards Ramsgate, under a dark sky",
+  "x": [
+   {
+    "f": "what-left-roman-amphitheatre-richborough-1724",
+    "w": 1100,
+    "h": 638,
+    "c": {
+     "a": "William Stukeley, Itinerarium Curiosum, 1776 edition",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/itinerariumcurio12stuk"
+    },
+    "cap": "What was left of the Roman amphitheatre at Richborough in 1724",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

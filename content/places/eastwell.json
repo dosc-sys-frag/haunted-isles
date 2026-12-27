@@ -69,7 +69,21 @@
    "a": "pray4mojo",
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/316137"
-  }
+  },
+  "cap": "The ruined church where Richard Plantagenet is said to be buried",
+  "x": [
+   {
+    "f": "old-yews-oak-eastwell-park",
+    "w": 1100,
+    "h": 749,
+    "c": {
+     "a": "A. H. Hallam Murray, in Julia Ady, The Pilgrims' Way, 1911",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/pilgrimswayfromw00adyj"
+    },
+    "cap": "Old yews and an oak in Eastwell Park"
+   }
+  ]
  },
  "ex": null
 }

@@ -50,7 +50,22 @@
    "a": "Michael Garlick",
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/4799436"
-  }
+  },
+  "cap": "The tomb of Richard Stuppeny, of the same family",
+  "whole": 1,
+  "x": [
+   {
+    "f": "church-new-romney-1907",
+    "w": 768,
+    "h": 1100,
+    "c": {
+     "a": "Photograph in Memorials of Old Kent, 1907",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/memorialsofoldke00ditc"
+    },
+    "cap": "The church at New Romney, about 1907"
+   }
+  ]
  },
  "ex": null
 }

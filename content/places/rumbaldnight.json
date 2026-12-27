@@ -59,14 +59,39 @@
   }
  ],
  "im": {
-  "f": "folkestone-harbour-1980",
-  "w": 409,
-  "h": 640,
+  "f": "fishing-boats-folkestone-harbour-1900",
+  "w": 1100,
+  "h": 636,
   "c": {
-   "a": "Crispin Purdye",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/63040"
-  }
+   "a": "William Hyde, in Ford Madox Hueffer, The Cinque Ports, 1900",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/cinqueportshisto00fordrich"
+  },
+  "cap": "Fishing boats in Folkestone harbour, about 1900",
+  "x": [
+   {
+    "f": "fishermens-houses-folkestone-1911",
+    "w": 1100,
+    "h": 842,
+    "c": {
+     "a": "R. B. Pyke, in A. D. Lewis, The Kent Coast, 1911",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/kentcoast00lewirich"
+    },
+    "cap": "The fishermen's houses at Folkestone, about 1911"
+   },
+   {
+    "f": "folkestone-harbour-1980",
+    "w": 409,
+    "h": 640,
+    "c": {
+     "a": "Crispin Purdye",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/63040"
+    },
+    "cap": "Fishing boats in the harbour in 1980"
+   }
+  ]
  },
  "ex": null
 }

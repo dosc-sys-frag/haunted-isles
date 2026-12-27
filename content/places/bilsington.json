@@ -33,14 +33,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "bilsington",
-  "w": 500,
-  "h": 664,
+  "f": "bilsington-priory-moonlight",
+  "w": 1100,
+  "h": 823,
   "c": {
-   "a": "Mat Elliott",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:The_Augustinian_Priory%2C_Bilsington%2C_Kent_-_geograph.org.uk_-_12909.jpg"
-  }
+   "a": "Charles G. Harper, The Ingoldsby Country, 1904",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/ingoldsbycountry00harpiala"
+  },
+  "cap": "Bilsington Priory by moonlight",
+  "x": [
+   {
+    "f": "bilsington",
+    "w": 500,
+    "h": 664,
+    "c": {
+     "a": "Mat Elliott",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:The_Augustinian_Priory%2C_Bilsington%2C_Kent_-_geograph.org.uk_-_12909.jpg"
+    },
+    "cap": "The priory today"
+   }
+  ]
  },
  "ex": null
 }

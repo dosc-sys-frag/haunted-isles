@@ -70,7 +70,22 @@
  "im": {
   "f": "wood_combwell",
   "w": 960,
-  "h": 720, "own": 1
+  "h": 720,
+  "own": 1,
+  "cap": "The stone lady of Combwell under the moon",
+  "x": [
+   {
+    "f": "old-house-combwell-bell-turret-drawn",
+    "w": 1100,
+    "h": 803,
+    "c": {
+     "a": "E. V. Utterson, etched by Letitia Byrne for Paul Amsinck, Tunbridge Wells and its Neighbourhood, 1810",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b3045007x"
+    },
+    "cap": "The old house at Combwell with its bell turret, drawn before it was pulled down"
+   }
+  ]
  },
  "ex": null
 }

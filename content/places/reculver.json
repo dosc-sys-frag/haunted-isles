@@ -38,14 +38,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "reculver",
-  "w": 900,
-  "h": 675,
+  "f": "church-reculver-1830-towers-still-had",
+  "w": 1100,
+  "h": 672,
   "c": {
-   "a": "PhilipJSchadenfreude",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:St_Marys_Church_Reculver_Towers.jpg"
-  }
+   "a": "G. Shepherd, engraved by H. Adlard for Ireland's History of Kent, 1830",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bib_fict_1036454_1"
+  },
+  "cap": "The church at Reculver about 1830, when the towers still had spires",
+  "x": [
+   {
+    "f": "inside-ruined-church-reculver-1830",
+    "w": 1100,
+    "h": 742,
+    "c": {
+     "a": "Engraving in Ireland's History of Kent, 1830",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bib_fict_1036454_1"
+    },
+    "cap": "Inside the ruined church at Reculver about 1830"
+   },
+   {
+    "f": "path-up-towers-reculver-1911",
+    "w": 702,
+    "h": 1100,
+    "c": {
+     "a": "F. Frith & Co., in A. D. Lewis, The Kent Coast, 1911",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/kentcoast00lewirich"
+    },
+    "cap": "The path up to the towers at Reculver, about 1911"
+   },
+   {
+    "f": "reculver",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "PhilipJSchadenfreude",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:St_Marys_Church_Reculver_Towers.jpg"
+    },
+    "cap": "The towers today"
+   }
+  ]
  },
  "ex": null
 }

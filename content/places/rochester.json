@@ -34,14 +34,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "rochester",
-  "w": 900,
-  "h": 518,
+  "f": "inside-empty-keep-rochester-castle-1907",
+  "w": 1100,
+  "h": 791,
   "c": {
-   "a": "Clem Rutter, Rochester, Kent",
-   "l": "GFDL",
-   "u": "https://commons.wikimedia.org/wiki/File:Rochester_Castle_Keep_and_Bailey_0038stcp.JPG"
-  }
+   "a": "E. C. Youens, in Memorials of Old Kent, 1907",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/memorialsofoldke00ditc"
+  },
+  "cap": "Inside the empty keep of Rochester Castle, about 1907",
+  "x": [
+   {
+    "f": "rochester-castle-over-wooden-houses-1820s",
+    "w": 1100,
+    "h": 632,
+    "c": {
+     "a": "H. Gastineau, engraved by H. Adlard for Ireland's History of Kent, 1828",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bib_fict_1036454_4"
+    },
+    "cap": "Rochester Castle over the wooden houses in the 1820s"
+   },
+   {
+    "f": "rochester",
+    "w": 900,
+    "h": 518,
+    "c": {
+     "a": "Clem Rutter, Rochester, Kent",
+     "l": "GFDL",
+     "u": "https://commons.wikimedia.org/wiki/File:Rochester_Castle_Keep_and_Bailey_0038stcp.JPG"
+    },
+    "cap": "The castle and the cathedral today"
+   }
+  ]
  },
  "ex": null
 }
