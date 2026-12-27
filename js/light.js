@@ -103,7 +103,7 @@ window.Light = function (map, opt) {
       if (p.hit) { const q = (t - p.hit) / 1500; if (q < 1) br += (1 - q) * (1 - q) * 0.9; else p.hit = 0; }
       const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
       let m = 0; if (far && !mine) for (const k in p.near) if (shows[k]) m += p.near[k]; m = p.m = p.m === undefined || calm || moving ? m : p.m + (m - p.m) * 0.09;
-      const less = (k, low) => 1 - far * (1 - Math.max(low, 1 / (1 + k * m))), dimH = less(0.24, 0.12), dimC = less(0.035, 0.5), smallH = less(0.03, 0.74), smallC = less(0.05, 0.64);
+      const less = (k, low) => 1 - far * (1 - Math.max(low, 1 / (1 + k * m))), dimH = less(0.07, 0.36), dimC = less(0.02, 0.66), smallH = less(0.006, 0.94), smallC = less(0.035, 0.74);
       const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1) * smallH;
       if (p.sort !== "crop" || z > 9) turn(HALO[p.k][p.v], x, y, rh, a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin * dimH, p.h * TAU + sec * (p.h2 - 0.5) * 0.35);
       if (FT && p.sort === "place" && p.id === FT.id) { const s = 0.5 + 0.5 * Math.sin(sec * 0.42); turn(SNOWH[p.v], x, y, rh * (1.9 + 0.5 * s), a * (0.34 + 0.3 * s), sec * 0.12); put(RING.bone, x, y, rh * (0.75 + 0.12 * s), a * (0.1 + 0.12 * s)); }
