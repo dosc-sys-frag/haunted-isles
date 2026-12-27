@@ -24,6 +24,8 @@ A page of questions is changed only when a fault gets past it. Then try both on 
 
 - Bruce Castle, the old version, which was live until 27 December. "Every November Lady Coleraine is up on the balcony again" means nothing to somebody who hasn't read the story. In "It's the local museum now", "it" has nothing to point to. It ends on dummies falling over, which has nothing to do with her. The line that nearly replaced it was no better: "a note of the noises", when nobody had been told of any.
 
+- County Galway, the next opening, which James stopped at 19:07: one man's story told from start to finish (the match, the message, the desk, the paper, the match again). Both readers had passed it, because the question asked for one thing told at its own pace and to the end. It asks now if the opening is an overview.
+
 **Mend the paragraph, not the sentence.** On 27 December most of the bad lines in Galway had been put in while mending one sentence to answer a reader. Write the paragraph again, read it through with the ones on either side, and have it read once more by somebody new.
 
 On 26 December 2026 the two of them found all of the first eight. They have also been tried on ley lines and old roads, old stones, a told story, and the openings of nine county pages. Both readers let the first nine of those through, and James called them "terrible", because nobody had been asked if they read like something squeezed down. The question for a county asks that now. If a change to the questions makes them miss one, put the questions back.

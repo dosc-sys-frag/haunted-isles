@@ -255,6 +255,8 @@ def main():
     print(f'\n{len(P)} places, {ne} errors.')
     for k, v in sorted(kinds.items(), key=lambda x: -len(x[1])): print(f'  {len(v):3} {k}')
     if due(P): print('  ready for a county page: ' + ', '.join(f'{n} ({k})' for n, k in due(P)))
+    import counties; long = [c['id'] for c in counties.all_() if len(c['open'][0].split()) > 150]
+    if long: print(f"  {len(long):3} county openings are over 150 words before the map. Is each an overview, or one story told step by step? ({', '.join(long)})")
     print(f'  {len(W):3} mention a date and are not on the calendar')
     if os.path.exists('content/ready.json') and os.path.basename(sys.argv[0]) == 'check.py':
         import ready; D = ready.everything(); B = J(ready.BOOK); n = [k for k in D if ready.needs(D, B, k)]
