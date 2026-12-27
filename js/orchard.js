@@ -9,7 +9,7 @@ Scenes.orchard = function (cv) {
   const off = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return [c, c.getContext("2d")]; };
   const lg = (c, y0, y1, st) => { const q = c.createLinearGradient(0, y0, 0, y1); st.forEach(([k, v]) => q.addColorStop(k, v)); return q; };
   const nz = (t, k) => Math.sin(t * 1.7 + k) * 0.5 + Math.sin(t * 2.9 + k * 2.3) * 0.3 + Math.sin(t * 5.3 + k * 1.1) * 0.2;
-  let tamS = 0, green = 0, watch = 0, fled = 0, W, H, TW, far, mid, near, sky, base, bk, seen = null, U, hz, gy, cx, mh, ux, lt = 0, hit = -9, gone = 0, gibT = 0, slow = 0, low = false; const T = []; let fly = [], sparks = [];
+  let tamS = 0, look = 0, green = 0, watch = 0, fled = 0, W, H, TW, far, mid, near, sky, base, bk, seen = null, U, hz, gy, cx, mh, ux, lt = 0, hit = -9, gone = 0, gibT = 0, slow = 0, low = false; const T = []; let fly = [], sparks = [];
 
   /* a soft round light, made once for each colour */
   const LIGHT = {}; const soft = (col) => LIGHT[col] || (LIGHT[col] = (() => { const [c, k] = off(64, 64), q = k.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, "rgba(" + col + ",1)"); q.addColorStop(0.35, "rgba(" + col + ",.35)"); q.addColorStop(1, "rgba(" + col + ",0)"); k.fillStyle = q; k.fillRect(0, 0, 64, 64); return c; })());
@@ -108,7 +108,7 @@ Scenes.orchard = function (cv) {
     k.globalCompositeOperation = "destination-in"; k.drawImage(tree.a, tree.S / 2 - OX, tree.foot - tree.h * 0.215 - OY, w, hh, 0, 0, w, hh); return { c, z, OX, OY };
   }
   function appleman(t, x, y, a, n) {
-    const h = t.h, fy = y - h * 0.215, z = face.z, o = clamp((a - 0.72) / 0.28, 0, 1), arm = a * a * (3 - 2 * a);
+    const h = t.h, fy = y - h * 0.215, z = face.z, o = look, arm = a * a * (3 - 2 * a);
     /* the two lowest limbs are his arms, let down as he wakes */
     g.strokeStyle = "#04070a"; g.lineCap = "round"; g.globalAlpha = clamp(a * 3, 0, 1); for (const d of [-1, 1]) { const sw = nz(n * 0.35, d) * h * 0.008, sx = x + d * h * 0.09, sy = y - h * 0.34, ex = x + d * h * (0.31 - 0.03 * arm), ey = y - h * (0.42 - 0.17 * arm), wx = x + d * h * (0.3 - 0.06 * arm) + sw, wy = y - h * (0.4 - 0.31 * arm); g.lineWidth = h * 0.03; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(x + d * h * 0.24, y - h * 0.41, ex, ey); g.stroke(); g.lineWidth = h * 0.019; g.beginPath(); g.moveTo(ex, ey); g.quadraticCurveTo(ex + d * h * 0.02, (ey + wy) / 2, wx, wy); g.stroke(); g.lineWidth = h * 0.007; for (let i = 0; i < 5; i++) { const b = 1.57 + (i - 2) * 0.32 - d * 0.14 + nz(n * 0.5, i + d * 3) * 0.05, l = h * (0.055 + (i % 2) * 0.014), mx = wx + Math.cos(b) * l * 0.55, my = wy + Math.sin(b) * l * 0.55; g.beginPath(); g.moveTo(wx, wy); g.lineTo(mx, my); g.lineTo(mx + Math.cos(b - d * 0.3) * l * 0.6, my + Math.sin(b - d * 0.3) * l * 0.6); g.stroke(); } }
     g.globalAlpha = 0.56 * Math.pow(clamp(a / 0.8, 0, 1), 1.7); g.drawImage(face.c, x - face.OX, fy - face.OY); g.globalAlpha = 1;
@@ -192,8 +192,8 @@ Scenes.orchard = function (cv) {
     const raw = t - lt, dt = clamp(raw, 0, 0.1); lt = t; if (raw < 1) { slow += ((raw > 0.062 ? 1 : 0) - slow) * 0.03; if (slow > 0.7) low = true; } if (made < FN) kindle(s.walk > 2 ? 6 : 2);
     const walk = s.walk || 0, D = walk * U, fire = s.fire || 0, tor = clamp(((s.torch || 0) - 0.3) / 0.7, 0, 1), since = t - hit, at = (w) => cx + w * U - D, now = Math.round(D * 2) + ":" + Math.round((s.near || 0) * 40);
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; if (now !== seen) { still(D, s); seen = now; } g.drawImage(base, 0, 0);
-    /* he takes seven seconds to come, and three to go */
-    { const w = clamp(s.tam || 0, 0, 1); tamS += clamp(w - tamS, -dt / 3, dt / 6); if (raw > 1) tamS = Math.min(tamS, w); }
+    /* he takes six seconds to come, and three to go */
+    { /* once his words are up the screen he comes at his own pace, however fast the page is moving. His eyes wait until the words have lifted clear of his face */ const w = clamp((s.tam || 0) * 3.4, 0, 1); tamS += clamp(w - tamS, -dt / 3, dt / 6); if (raw > 1) tamS = Math.min(tamS, w); look = clamp(look + (tamS > 0.5 && (s.look || 0) > 0.88 * (s.tam || 1) ? dt / 1.8 : -dt), 0, 1); }
     /* once the fires are up: whatever is left in the tree goes, the green comes back, and then something looks in from the dark */
     if (fire > 0.2) { if (!fled) { fled = 1; flee(T[4], walk, gone ? 0 : 1); } green = Math.min(1.1, green + dt / 4.5); if (green > 0.7) watch = Math.min(1, watch + dt / 5); } else if (fire < 0.08) { fled = 0; green = Math.max(0, green - dt); watch = Math.max(0, watch - dt); if (green < 0.02) green = 0; }
     const fk = 0.86 + 0.16 * nz(t * 2.6, 2) + 0.06 * nz(t * 6, 5), jolt = Math.max(0, 1 - since * 1.4) * 0.12;

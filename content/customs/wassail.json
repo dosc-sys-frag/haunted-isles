@@ -17,6 +17,7 @@
   "pans": {},
   "horn": {},
   "irons": {},
+  "guns": {},
   "hearth": {}
  },
  "bed": "SA1|80.45.0|wind.62.0.45.0.30.60.45.34|owl.66.0.99.0.30.88|ghost.44.0.95.0.42.92.25",
@@ -121,13 +122,14 @@
     "near": 1
    },
    "m": {
-    "moan": 0.14
+    "moan": 0.14,
+    "guns": 1
    },
    "bed": 0.9,
    "b": [
     {
      "t": "p",
-     "x": "Farmers in Devon went out with guns on the eve of Twelfth Night. They took their men with them, and a milk pail full of hot cider with roasted apples hissing in it, and they all stood round one of the best trees in the orchard. They sang to it, drank to the next crop and threw some of the cider over the branches for luck, and then they loaded the guns with powder and no shot and fired them up into the tree."
+     "x": "Farmers in Devon went out with guns on the eve of Twelfth Night. They took their men with them, and a milk pail full of hot cider with roasted apples hissing in it, and they all stood round one of the best trees in the orchard. They sang to it, drank to the next crop and threw some of the cider over the branches for luck, and then they loaded the guns with powder and no shot and [[guns|fired them up into the tree]]."
     },
     {
      "t": "img",
@@ -165,6 +167,7 @@
     "walk": 1.6,
     "eyes": 1,
     "tam": 1,
+    "look": 1,
     "near": 0.15
    },
    "m": {
@@ -174,7 +177,7 @@
    "b": [
     {
      "t": "p",
-     "x": "[[tam|In Somerset]] they say that the Apple Tree Man lives in the oldest tree in an orchard, and that whether there are any apples next year is up to him. One Christmas Eve a farmer there gave the last of his cider to the trees in his orchard. The Apple Tree Man spoke to him, and told him where there was gold buried."
+     "x": "[[tam|In Somerset]] they say that the Apple Tree Man lives in the oldest tree in an orchard, and that whether there are any apples next year is up to him. One Christmas Eve a farmer there gave the last of his cider to the trees in his orchard. The Apple Tree Man spoke to him, and told him where [[look|there was gold buried]]."
     }
    ]
   },
