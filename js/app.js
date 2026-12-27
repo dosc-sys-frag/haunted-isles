@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const KIND = { haunt: ["Haunting", "#a9d8d2"], stones: ["Stones", "#cfba5c"], strange: ["Strange place", "#d48f66"], folk: ["Folklore", "#a3cf7a"] };
+  const KIND = { haunt: ["Haunting", "#a9d8d2"], stones: ["Stones", "#cfba5c"], strange: ["Strange place", "#d48f66"], folk: ["Folklore", "#7fa9ee"] };
   const ANC = ["Stone circle or henge", "Standing stone", "Tomb or barrow", "Holy well", "Fort, broch or settlement", "Mound or hill figure"];
   const LEYKIND = { ley: "Ley", long: "Long line", built: "Built alignment", sky: "Sun line", path: "Corpse road", road: "Old road" };
   const ASK = { ley: "What is a ley line?", sky: "What is a sun line?", built: "What kind of line is this?", long: "What kind of line is this?" };
@@ -144,7 +144,7 @@
     const row = (o) => {
       const x = o.x, li = el("li"), b = el("button", "row"); b.type = "button"; const k = o.t === "p" ? x.k : o.t === "h" ? "haunt" : o.t === "a" ? "stones" : "crop";
       const pl = o.t === "p" ? x.pl : o.t === "a" ? ANC[x.g] : o.t === "h" ? "Haunting" : o.t === "f" ? x.cty + ", " + x.when : x.cty, tg = o.t === "p" ? x.tag : o.t === "a" ? x.s : o.t === "c" ? cropLine(x) : x.t;
-      b.innerHTML = '<span class="ph">' + (x.im ? '<img loading="lazy" src="img/' + x.im.f + '_t.jpg"' + (window.Trips ? Trips.at(x.im) : "") + ' alt="">' : '<i class="lt big ' + (k === "crop" ? "crop" : "") + '" style="--c:' + { haunt: "#a9d8d2", stones: "#e8c868", strange: "#ff9a62", folk: "#a3cf7a", crop: "#f0d27a" }[k] + '"></i>') + "</span><span><b>" + esc(x.n) + '</b><span class="pl">' + (o.km != null ? "<em>" + miles(o.km) + "</em> &middot; " : "") + esc(pl) + '</span><span class="tg">' + esc(tg || "") + "</span></span>";
+      b.innerHTML = '<span class="ph">' + (x.im ? '<img loading="lazy" src="img/' + x.im.f + '_t.jpg"' + (window.Trips ? Trips.at(x.im) : "") + ' alt="">' : '<i class="lt big ' + (k === "crop" ? "crop" : "") + '" style="--c:' + { haunt: "#a9d8d2", stones: "#e8c868", strange: "#ff9a62", folk: "#7fa9ee", crop: "#f0d27a" }[k] + '"></i>') + "</span><span><b>" + esc(x.n) + '</b><span class="pl">' + (o.km != null ? "<em>" + miles(o.km) + "</em> &middot; " : "") + esc(pl) + '</span><span class="tg">' + esc(tg || "") + "</span></span>";
       b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li;
     };
     const brief = (o) => { const x = o.x, li = el("li"), b = el("button", "row brief"); b.type = "button"; const pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : ""; b.innerHTML = (pc ? '<span class="ph"><img loading="lazy" src="img/' + pc + '.jpg"' + (window.Trips ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + "<span><b>" + esc(x.n) + "</b>" + (o.km != null ? ' <span class="pl"><em>' + miles(o.km) + "</em></span>" : "") + '<span class="tg">' + esc(o.t === "a" ? x.s : x.t) + "</span></span>"; b.addEventListener("click", () => OPEN[o.t](x)); li.appendChild(b); return li; };
@@ -359,7 +359,7 @@
     map.addLayer({ id: "leys-hit", type: "line", source: "leys", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 26 } });
     map.addLayer({ id: "ley-pts", type: "circle", source: "leypts", filter: ["==", ["get", "ley"], ""], paint: { "circle-radius": 5, "circle-color": "#a9d8d2", "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "ley-pts-l", type: "symbol", source: "leypts", filter: ["==", ["get", "ley"], ""], layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, -1.1], "text-anchor": "bottom" }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
-    const col = ["match", ["get", "k"], "stones", "#cfba5c", "strange", "#d48f66", "folk", "#a3cf7a", "#a9d8d2"];
+    const col = ["match", ["get", "k"], "stones", "#cfba5c", "strange", "#d48f66", "folk", "#7fa9ee", "#a9d8d2"];
     const rad = ["interpolate", ["linear"], ["zoom"], 4, 4.5, 10, 10];
     map.addSource("pins", { type: "geojson", data: fc(H.map((h) => ({ type: "Feature", geometry: { type: "Point", coordinates: [h.lon, h.lat] }, properties: { i: h.i, n: h.n } }))) });
     map.addSource("anc", { type: "geojson", data: fc([]) });
@@ -390,7 +390,7 @@
     for (const id of ["leys", "leys-built", "ley-hot"]) map.setPaintProperty(id, "line-opacity", 0);
     map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
     const up = () => !st.heat || map.getZoom() > 8.4;
-    lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), leyOnly: st.on.size > 0 && [...st.on].every((k) => k === "ley" || k === "road"), glow: !st.heat && st.look.mist, snow: st.look.snow, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
+    lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), tint: st.on.size > 0, leyOnly: st.on.size > 0 && [...st.on].every((k) => k === "ley" || k === "road"), glow: !st.heat && st.look.mist, snow: st.look.snow, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     if (location.hash.length > 3) lights.ready();
     lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }

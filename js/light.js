@@ -10,7 +10,7 @@ window.Light = function (map, opt) {
   let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
 
   /* ---------- sprites, painted once ---------- */
-  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], folk: [146, 204, 104], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], road: [206, 170, 252], bone: [255, 244, 222], snow: [214, 226, 246], mist: [74, 146, 146], sea: [48, 96, 124] };
+  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], folk: [104, 158, 235], cold: [118, 188, 210], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], road: [206, 170, 252], bone: [255, 244, 222], snow: [214, 226, 246], mist: [74, 146, 146], sea: [48, 96, 124] };
   const rgba = (k, a) => "rgba(" + COL[k].join(",") + "," + a + ")";
   const page = (s) => { const x = document.createElement("canvas"); x.width = x.height = s; return [x, x.getContext("2d")]; };
   function blob(g, x, y, r, k, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(k, a)); q.addColorStop(0.35, rgba(k, a * 0.42)); q.addColorStop(0.7, rgba(k, a * 0.1)); q.addColorStop(1, rgba(k, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
@@ -23,7 +23,7 @@ window.Light = function (map, opt) {
   const swirl = () => Array.from({ length: 6 }, () => { const [x, g] = page(128); g.globalCompositeOperation = "lighter"; const n = 46 + S() * 30, gap = S() * TAU, wide = 0.5 + S() * 1.1, r0 = 34 + S() * 8, tw = S() < 0.5 ? 1 : -1; for (let i = 0; i < n; i++) { const a = (i / n) * TAU, miss = Math.max(0, 1 - Math.abs(((a - gap + TAU * 1.5) % TAU) - Math.PI) / wide), d = r0 + (S() - 0.5) * 11 + Math.sin(a * 3 + gap) * 3; blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 5 + S() * 7, "crop", (0.1 + S() * 0.2) * (1 - miss * 0.9)); }
     for (let i = 0; i < 34; i++) { const u = i / 34, a = gap + tw * u * TAU * 1.6, d = 4 + u * (r0 - 6); blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 4 + S() * 5, "crop", 0.05 + S() * 0.1); } blob(g, 64, 64, 26, "crop", 0.12); return x; });
   const SWIRL = swirl();
-  const HALO = {}, CORE = {}, RING = {}; for (const k of ["haunt", "folk", "stones", "strange", "crop", "witch"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
+  const HALO = {}, CORE = {}, RING = {}; for (const k of ["cold", "haunt", "folk", "stones", "strange", "crop", "witch"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
   /* the featured ghost (js/featured.js): a paler, wider light than her neighbours, and snow coming down round her */
   const FT = window.HI_FEATURED, SNOWH = FT && halo("snow"), FLAKE = FT && (() => { const [x, g] = page(32); blob(g, 16, 16, 15, "snow", 1); return x; })();
   /* it snows round every place in her row (Places), and the nearer you go the thicker it falls. One set of flakes serves them all: each place sees it from a different corner. */
@@ -57,6 +57,9 @@ window.Light = function (map, opt) {
   /* With the whole country on the screen the lights lie on top of each other, and all that light added together burned out to white (James, 27 December 2026).
      So each light knows how crowded it is, by the kinds that are showing, and when the map is zoomed right out it draws in and dims by that much. From zoom 6.6 inwards nothing is changed. */
   const FAR0 = 5.2, FAR1 = 6.6, REACH = 0.0013, CROWD = { place: 1, pin: 0.6, anc: 0.35, crop: 0.12, cropf: 0.3 }, kin = (p) => p.sort === "place" ? p.k : p.sort;
+  /* From far out every place is the same cold blue, most of them faint and a few bright, so that the map gets deeper and not more colourful as places are added, and the lines are the only other colour
+     (James, 27 December 2026: "it looks more like a Christmas tree"). The colours of the kinds come through between these two zooms, or straight away when somebody taps a kind (see().tint). */
+  const COLD0 = 5.9, COLD1 = 7.4; let tint = -1;
   function crowd() {
     const cells = new Map(), key = (i, j) => i * 100003 + j, at = (v) => Math.floor(v / (REACH * 2));
     for (const p of pts) { p.near = {}; if (!CROWD[p.sort]) continue; const k = key(at(p.x), at(p.y)); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
@@ -84,15 +87,16 @@ window.Light = function (map, opt) {
 
     /* ley lines: a thread of light that is brighter in some places than others, and the bright places move */
     if (opt.clip) { c.save(); c.beginPath(); for (const r of opt.clip()) r.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.clip(); }
-    if (see.ley || see.road) for (const l of leys) { if (l.road ? !see.road : !see.ley) continue; const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.road ? "road" : l.k === "built" ? "bone" : "stones", B = l.road ? 1.5 : 1.3;   /* how strong: James, 24 December, about 30% up, and the purple more, because the mist swallows it */
+    if (see.ley || see.road) for (const l of leys) { if (l.road ? !see.road : !see.ley) continue; const on = selLey === l.id, dim = selLey && !on ? 0.35 : 1, k = l.road ? "road" : l.k === "built" ? "bone" : "stones", B = l.road ? 2.1 : 1.7;   /* how strong: James, 24 December, about 30% up, and the purple more, because the mist swallows it */
       for (let i = 1; i < l.p.length; i++) { if (!l.bend && i > 1) break; const a = l.p[i - 1], b = l.bend ? l.p[i] : l.p[l.p.length - 1], x0 = a[0] * ws + ox, y0 = a[1] * ws + oy, x1 = b[0] * ws + ox, y1 = b[1] * ws + oy; if (Math.max(x0, x1) < -40 || Math.min(x0, x1) > W + 40 || Math.max(y0, y1) < -40 || Math.min(y0, y1) > H + 40) continue;
         const far = see.leyOnly ? 1.3 : 0.62 + 0.38 * clamp((z - 5.2) / 2.2, 0, 1), long = l.id === "apollo" && !on ? 0.55 : 1, lit = on ? 1 : far * long;
-        const g = c.createLinearGradient(x0, y0, x1, y1); for (let q = 0; q <= 14; q++) { const u = q / 14, e = Math.sin(u * Math.PI), s = 0.5 + 0.5 * Math.sin(u * 13 - sec * 0.55 + l.h * 40) * Math.sin(u * 5 + sec * 0.23 + l.h * 9); g.addColorStop(u, rgba(k, Math.min(1, B * (0.06 + 0.6 * s * s) * (0.12 + 0.88 * e)))); }
-        c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.75) * rise * dim * lit; c.lineWidth = on ? 2.4 : 0.8; c.stroke(); } }
+        const g = c.createLinearGradient(x0, y0, x1, y1); for (let q = 0; q <= 14; q++) { const u = q / 14, e = Math.sin(u * Math.PI), s = 0.5 + 0.5 * Math.sin(u * 13 - sec * 0.55 + l.h * 40) * Math.sin(u * 5 + sec * 0.23 + l.h * 9); g.addColorStop(u, rgba(k, Math.min(1, B * (0.13 + 0.5 * s * s) * (0.12 + 0.88 * e)))); }
+        c.strokeStyle = g; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.globalAlpha = 0.16 * rise * dim * lit * (on ? 2.4 : 1); c.lineWidth = 7 + near * 5; c.stroke(); c.globalAlpha = 0.3 * rise * dim * lit * (on ? 2 : 1); c.lineWidth = 2.6 + near * 2; c.stroke(); c.globalAlpha = (on ? 1 : 0.8) * rise * dim * Math.max(lit, 0.7); c.lineWidth = on ? 2.4 : 1.1; c.stroke(); } }
     for (const r of runs) { const l = r.l, a = l.p[0], b = l.p[l.p.length - 1], p = (t - r.t) / r.d; if (p > 1 || p < 0) continue; for (let k = 0; k < 9; k++) { const u = clamp(r.back ? 1 - p + k * 0.012 : p - k * 0.012, 0, 1), x = (a[0] + (b[0] - a[0]) * u) * ws + ox, y = (a[1] + (b[1] - a[1]) * u) * ws + oy; put(CORE.stones, x, y, (k ? 4.5 : 8) - k * 0.35, (1 - k / 9) * 0.7 * Math.sin(Math.PI * p)); } }
 
     if (opt.clip) c.restore();
     /* the lights */
+    const want = see.tint ? 1 : clamp((z - COLD0) / (COLD1 - COLD0), 0, 1); tint = tint < 0 || calm || Math.abs(want - tint) < 0.01 ? want : tint + (want - tint) * 0.12;
     const cr = 4.9 + near * 9, hr = 19 + near * 36, far = clamp((FAR1 - z) / (FAR1 - FAR0), 0, 1), shows = { haunt: see.place && see.haunt, stones: see.place && see.stones, strange: see.place && see.strange, folk: see.place && see.folk, pin: see.pin, anc: see.anc, crop: see.crop, cropf: see.cropf };
     for (const p of pts) { const on = see[p.sort] && (p.sort !== "place" || see[p.k]); p.f += ((on ? 1 : 0) - p.f) * (calm || moving ? 1 : 0.09); if (p.f < 0.01) continue;
       const wx = Math.sin(sec * (0.35 + p.h * 0.4) + p.h2 * TAU) * (1 + near * 1.6), wy = Math.cos(sec * (0.3 + p.h3 * 0.4) + p.h * TAU) * (1 + near * 1.6), x = X(p) + wx, y = Y(p) + wy; p.sx = x; p.sy = y; if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { p.off = true; continue; } p.off = false;
@@ -104,12 +108,13 @@ window.Light = function (map, opt) {
       const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
       let m = 0; if (far && !mine) for (const k in p.near) if (shows[k]) m += p.near[k]; m = p.m = p.m === undefined || calm || moving ? m : p.m + (m - p.m) * 0.09;
       const less = (k, low) => 1 - far * (1 - Math.max(low, 1 / (1 + k * m))), dimH = less(0.07, 0.36), dimC = less(0.02, 0.66), smallH = less(0.006, 0.94), smallC = less(0.035, 0.74);
+      const own = mine || (FT && p.id === FT.id && p.sort === "place") ? 1 : tint, vary = p.h3 > 0.86 ? 1.25 : 0.3 + p.h3 * 0.45;   /* own: how much of its own colour it shows */
       const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1) * smallH;
-      if (p.sort !== "crop" || z > 9) turn(HALO[p.k][p.v], x, y, rh, a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin * dimH, p.h * TAU + sec * (p.h2 - 0.5) * 0.35);
+      if (p.sort !== "crop" || z > 9) { const A = a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin * dimH, w = p.h * TAU + sec * (p.h2 - 0.5) * 0.35; turn(HALO.cold[p.v], x, y, rh, A * (1 - own) * vary * 0.8, w); turn(HALO[p.k][p.v], x, y, rh, A * own, w); }
       if (FT && p.sort === "place" && p.id === FT.id) { const s = 0.5 + 0.5 * Math.sin(sec * 0.42); turn(SNOWH[p.v], x, y, rh * (1.9 + 0.5 * s), a * (0.34 + 0.3 * s), sec * 0.12); put(RING.bone, x, y, rh * (0.75 + 0.12 * s), a * (0.1 + 0.12 * s)); }
       if ((p.sort === "crop" || p.sort === "cropf") && z > 7.4) turn(SWIRL[(p.h2 * 6) | 0], x, y, (5 + near * 11) * big * (0.75 + p.h3 * 0.55) * (0.95 + 0.06 * br), a * (0.75 + 0.5 * br) * clamp((z - 7.4) / 1.2, 0, 1), p.h * TAU + sec * (p.h - 0.5) * 0.25);
-      put(CORE[p.k], x, y, cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1) * smallC, a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin) * dimC);
-      if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
+      { const r = cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1) * smallC, A = a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin) * dimC; put(CORE.cold, x, y, r * (0.55 + vary * 0.4), A * (1 - own) * vary); put(CORE[p.k], x, y, r, A * own); }
+      if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && tint > 0.5 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
     }
     /* a trail: three threads that wander round each other from stop to stop, thick in some places and thin in others, and never quite still */
     if (trail.length > 1) { c.lineCap = "round"; c.lineJoin = "round"; const A = calm ? 0 : sec;
@@ -124,7 +129,7 @@ window.Light = function (map, opt) {
     if (calm) return;
 
     embers = embers.filter((e) => { const p = (t - e.t) / e.d; if (p >= 1) return false; if (!e.p.off && e.p.f > 0.5) { const x = e.p.sx + e.x + e.s * p + Math.sin(p * 9 + e.w) * 2.4, y = e.p.sy - e.u * p; put(CORE.strange, x, y, 2.5 * (1 - p * 0.5), Math.sin(Math.PI * Math.min(1, p * 1.3)) * 0.9 * (1 - p * 0.4)); } return true; });
-    rings = rings.filter((r) => { const p = (t - r.t) / 1900; if (p >= 1) return false; if (!r.p.off) { const e = 1 - Math.pow(1 - p, 2.4); put(RING[r.p.k], r.p.sx, r.p.sy, 6 + e * (r.big ? 34 : 20), (1 - p) * (1 - p) * (r.big ? 0.75 : 0.45)); } return true; });
+    rings = rings.filter((r) => { const p = (t - r.t) / 1900; if (p >= 1) return false; if (!r.p.off) { const e = 1 - Math.pow(1 - p, 2.4); put(RING[tint > 0.5 ? r.p.k : "cold"], r.p.sx, r.p.sy, 6 + e * (r.big ? 34 : 20), (1 - p) * (1 - p) * (r.big ? 0.75 : 0.45)); } return true; });
     /* wisps: they leave one haunting, wander, and settle on another */
     wisps = wisps.filter((w) => { const p = (t - w.t) / w.d; if (p >= 1) { w.b.hit = t; rings.push({ p: w.b, t }); return false; } const A = w.a, B = w.b, dx = X(B) - X(A), dy = Y(B) - Y(A), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       for (let k = 0; k < 11; k++) { const u = Math.max(0, e - k * 0.021), s = Math.sin(u * Math.PI), wob = Math.sin(u * 11 + w.h * 9) * 0.05 * s, x = X(A) + dx * u - dy * (w.c * s + wob), y = Y(A) + dy * u + dx * (w.c * s + wob); put(CORE.haunt, x, y, k ? 4.6 - k * 0.3 : 7.5, (1 - k / 11) * 0.72 * Math.min(1, Math.sin(Math.PI * p) * 2)); } return true; });
