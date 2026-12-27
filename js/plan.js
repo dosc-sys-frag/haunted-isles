@@ -11,22 +11,24 @@
 
   /* ---------- arriving. A link can bring a trip with it (#k=), ask for a new one (#new) or for the ones already kept (#mine) */
   let name = false; { const h = location.hash.slice(1);
-    if (h.startsWith("k=")) { const k = h.slice(2).split("&")[0], t = Trips.get(k); try { if (t) sessionStorage.setItem("hi-now", JSON.stringify({ k })); } catch (e) {} name = !!t && /&name$/.test(h); history.replaceState(history.state, "", location.pathname + (t ? "#choose" : "")); }
-    else if (h === "new") { try { sessionStorage.setItem("hi-now", JSON.stringify({ k: "", f: 1 })); } catch (e) {} history.replaceState(history.state, "", location.pathname + "#choose"); } }
-  const panel = Panel({ side: $("#side"), by, map: () => src !== "map", changed: () => { if (choosing) { drawAdd(); if (pick) pick.draw(); } } });
+    if (h.startsWith("k=")) { const k = h.slice(2).split("&")[0], t = Trips.get(k); try { if (t) sessionStorage.setItem(Panel.NOW, JSON.stringify({ k })); } catch (e) {} name = !!t && /&name$/.test(h); history.replaceState(history.state, "", location.pathname + (t ? "#choose" : "")); }
+    else if (h === "new") { try { sessionStorage.setItem(Panel.NOW, JSON.stringify({ k: "", f: 1 })); } catch (e) {} history.replaceState(history.state, "", location.pathname + "#choose"); } }
+  var panel; panel = Panel({ side: $("#side"), by, go: "Done", map: () => src !== "map", changed: () => { onto(); if (choosing) { drawAdd(); if (pick) pick.draw(); } } });
+  /* under the heading, which trip these are going on. It's there the whole time */
+  function onto() { if (!panel) return; const w = panel.where(), o = $("#onto"); o.hidden = !w; o.innerHTML = w ? "They'll go on <b>" + esc(w) + "</b>." + (Trips.list().length ? ' <button type="button" id="onswap">Switch trip</button>' : "") : ""; }
+  $("#onto").addEventListener("click", (e) => { if (e.target.id === "onswap") panel.swap(); });
   addEventListener("hi-synced", () => drawMine()); addEventListener("pageshow", (e) => { if (e.persisted) drawMine(); });
 
   /* ---------- the front ---------- */
+  /* their trips, each of them once: the last one large, the rest as lines. Deleting one is done on the trip's own page */
   function drawMine() {
     const L = Trips.list(), t = L[0], st = (x) => x.s.map(by).filter(Boolean), line = (x) => { const S = st(x); return [x.d ? esc(Trips.longDate(x.d)) : "", S.length + (S.length === 1 ? " stop" : " stops"), S.length > 1 ? "about " + Trips.say(Trips.total(S) * Trips.ROAD) : ""].filter(Boolean).join(" &middot; "); };
     $("#mine").hidden = !L.length; $("#own").classList.toggle("q", !!L.length); $("#ownh").textContent = L.length ? "Start another trip" : "Start your own trip"; if (!L.length) return;
-    const last = $("#last"), S = st(t); if (last.dataset.k !== Trips.link(t)) { last.dataset.k = Trips.link(t); last.innerHTML = '<a class="mm" href="' + esc(Trips.link(t)) + '" tabindex="-1" aria-hidden="true"><span class="tp-map" id="mmap"></span></a><div class="x"><b>' + esc(Trips.title(t, S)) + "</b><small>" + line(t) + '</small><a class="pn-go" href="' + esc(Trips.link(t)) + '">Carry on with this trip</a></div>'; mini = null; if (S.length) TripMap({ box: $("#mmap"), stops: () => S }).then((m) => { mini = m; }); }
-    const rest = all ? L : L.slice(1, 3); $("#oth").innerHTML = rest.map((x) => { const a = st(x), p = a.find((y) => y.im) || a[0]; return '<li><a href="' + esc(Trips.link(x)) + '"><span class="ph">' + (p ? thumb(p) : "") + "</span><span><b>" + esc(Trips.title(x, a)) + "</b><small>" + line(x) + '</small></span><span class="o">Open</span></a>' + (all ? '<button type="button" data-rm="' + x.k + '">Delete it</button>' : "") + "</li>"; }).join("");
-    $("#allmine").textContent = all ? "Show fewer" : L.length > 1 ? "All your trips" : "Delete this trip"; $("#signup").hidden = !!(window.Account && Account.has());
+    const last = $("#last"), S = st(t); if (last.dataset.k !== Trips.link(t)) { last.dataset.k = Trips.link(t); last.innerHTML = '<a class="mm" href="' + esc(Trips.link(t)) + '" tabindex="-1" aria-hidden="true"><span class="tp-map" id="mmap"></span></a><div class="x"><b>' + esc(Trips.title(t, S)) + "</b><small>" + line(t) + '</small><a class="pn-go" href="' + esc(Trips.link(t)) + '">Open this trip</a></div>'; mini = null; if (S.length) TripMap({ box: $("#mmap"), stops: () => S }).then((m) => { mini = m; }); }
+    $("#oth").innerHTML = L.slice(1, all ? L.length : 3).map((x) => { const a = st(x), p = a.find((y) => y.im) || a[0]; return '<li><a href="' + esc(Trips.link(x)) + '"><span class="ph">' + (p ? thumb(p) : "") + "</span><span><b>" + esc(Trips.title(x, a)) + "</b><small>" + line(x) + '</small></span><span class="o">Open</span></a></li>'; }).join("");
+    $("#allmine").hidden = L.length <= 3; $("#allmine").textContent = all ? "Show fewer" : "All " + L.length + " trips"; $("#signup").hidden = !!(window.Account && Account.has());
   }
-  $("#allmine").addEventListener("click", () => { const L = Trips.list(); if (L.length === 1) return gone(L[0].k); all = !all; drawMine(); });
-  $("#oth").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) gone(b.dataset.rm); });
-  function gone(k) { if (!confirm("Delete this trip, with any notes and pictures you added to it?")) return; Trips.remove(k); if (window.Diary) Diary.forget(k); panel.again(); all = all && Trips.list().length > 1; drawMine(); }
+  $("#allmine").addEventListener("click", () => { all = !all; drawMine(); });
   $("#signup a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (e) {} });
   /* starting: always a new trip. The ones already kept are above it */
   const start = (s, w) => { panel.fresh(); src = s; q = w || ""; at = null; asked = null; go(); if (s === "near") me(); };
@@ -39,7 +41,7 @@
   const here = () => history.replaceState(history.state, "", address());
   function go() { if (!choosing) { homeY = scrollY; choosing = true; history.pushState({ in: 1 }, "", address()); } else here(); face(); scrollTo({ top: 0, behavior: "instant" }); const f = $("#pq"); if (src === "find" && !q) f.focus({ preventScroll: true }); }
   function face() {
-    $("#home").hidden = choosing; $("#choose").hidden = !choosing; document.body.classList.toggle("choosing", choosing); document.body.classList.toggle("mapping", choosing && src === "map"); $("#pmapbox").hidden = !(choosing && src === "map");
+    $("#home").hidden = choosing; $("#choose").hidden = !choosing; document.body.classList.toggle("at-home", !choosing); onto(); document.body.classList.toggle("choosing", choosing); document.body.classList.toggle("mapping", choosing && src === "map"); $("#pmapbox").hidden = !(choosing && src === "map");
     if (choosing) { $("#pq").value = q; drawAdd(); panel.plot(); if (src === "map") theMap(); } else { drawMine(); if (mini) mini.fit(); }
   }
   function turned() { const h = location.hash; const was = choosing, s = src; choosing = /^#choose/.test(h); if (choosing) { const v = decodeURIComponent((h.match(/^#choose=(.*)$/) || [])[1] || ""); src = v.startsWith("find:") || !v ? "find" : /^(near|map|themes|fav)$/.test(v) ? v : "find"; q = v.startsWith("find:") ? v.slice(5) : ""; if (src === "near" && !at) me(); } if (was === choosing && s === src && was) return; face(); if (was && !choosing) scrollTo({ top: homeY, behavior: "instant" }); }

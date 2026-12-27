@@ -1,4 +1,5 @@
-"""The themes: content/themes.json. Writes data/themes.json, which the Trips page and "Find a theme" read, and a page for each one, themes/<id>/index.html. Run by build.py, after places.py.
+"""The suggested trips and the themes: content/themes.json. On the page, one with "near" is a suggested trip, which can be taken whole, and one without is a theme, which is picked from (James, 27 December, 15:19). In the files they are all themes.
+ Writes data/themes.json, which the Trips page and "Find a theme" read, and a page for each one, themes/<id>/index.html. Run by build.py, after places.py.
 A theme is a way into a trip and never a trip itself: somebody takes whichever of its places they like. "near" is on the ones whose places are close enough to do together. "order" is on the ones whose places are in the order you'd come to them, and those have a line between them on the map. The numbers on the map are the numbers in the list."""
 import html, json, math, os, re, shutil
 import head
@@ -12,7 +13,9 @@ def all_():
 many = lambda n: f'{n} place{"" if n == 1 else "s"}'
 def facts(t): return many(len(t['P'])) + ' &middot; ' + (e(t['time'][0].lower() + t['time'][1:]) if t.get('time') else 'all over the country')
 def tile(t, big=''): return f'<li{big}><a href="themes/{t["id"]}/">{pic(BY[t["img"]]["im"])}<b>{e(t["n"])}</b>' + (f'<span>{e(t["line"])}</span>' if big else '') + f'<small>{facts(t) if big else many(len(t["P"]))}</small></a></li>'
-def front(): F = sorted((t for t in all_() if t.get('front')), key=lambda t: t['front']); return '<ul class="th-tiles" id="thfront">' + ''.join(tile(t, '' if n else ' class="w"') for n, t in enumerate(F)) + '</ul>'
+def front(near):
+    """The few on the Trips page: the suggested trips with one of them large, and the themes in a row."""
+    F = sorted((t for t in all_() if t.get('front') and bool(t.get('near')) == near), key=lambda t: t['front']); return '<ul class="th-tiles">' + ''.join(tile(t, ' class="w"' if near and not n else '') for n, t in enumerate(F)) + '</ul>'
 def row(t): im = BY[t['img']]['im']; return f'<li><a href="themes/{t["id"]}/"><img loading="lazy" src="img/{im["f"]}_t.jpg" alt=""' + (f' style="object-position:{im["p"]}"' if im.get('p') else '') + f'><span><b>{e(t["n"])}</b><i>{e(t["line"])}</i><small>{facts(t)}</small></span></a></li>'
 def rows(T): return '<ul class="th-rows">' + ''.join(row(t) for t in T) + '</ul>'
 def of(ids):
@@ -30,7 +33,7 @@ def place(p, n):
 def page(t):
     P = t['P']; url = f'themes/{t["id"]}/'; im = BY[t['img']]['im']; title = t['title'] if t.get('title') else f'{t["n"]}: ' + ('haunted places to visit' if t.get('near') else 'haunted places in Britain and Ireland'); desc = t['line'] + '. ' + ('A haunted road trip with ' if t.get('near') else '') + many(len(P)) + (' to choose from.' if t.get('near') else ' in Britain and Ireland to put on a haunted road trip.')
     h = head.head(url, html.escape(t['n'], False), e(desc), im['f'], f'{BY[t["img"]]["n"]}, {BY[t["img"]]["pl"]}').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
-    ld = head.ld({'@type': 'CollectionPage', '@id': head.SITE + url, 'url': head.SITE + url, 'name': t['n'], 'description': desc, 'inLanguage': 'en-GB', 'isPartOf': head.HOME, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(P), 'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': p['n'], 'url': head.SITE + f'places/{p["u"]}/'} for n, p in enumerate(P, 1)]}}, head.trail(('Trips', 'plan.html'), ('Themes', 'themes.html'), (t['n'], url)))
+    ld = head.ld({'@type': 'CollectionPage', '@id': head.SITE + url, 'url': head.SITE + url, 'name': t['n'], 'description': desc, 'inLanguage': 'en-GB', 'isPartOf': head.HOME, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(P), 'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': p['n'], 'url': head.SITE + f'places/{p["u"]}/'} for n, p in enumerate(P, 1)]}}, head.trail(('Trips', 'plan.html'), ('Suggested trips and themes', 'themes.html'), (t['n'], url)))
     full = html.escape(title, False) + (' | ' + head.NAME if len(title) + len(head.NAME) + 3 <= 60 else '')
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -53,11 +56,11 @@ def page(t):
 <body class="page" data-page="theme" data-back="{e(t["n"])}" data-theme="{t["id"]}">
 <main>
 <section class="view"><div class="wrap">
-<p class="th-back"><a href="themes.html">&larr; Themes</a></p>
-<div class="th-two"><div class="th-l"><h1>{e(t["n"])}</h1><p class="th-facts">{facts(t)}</p></div>
+<p class="th-back"><a href="themes.html">&larr; Suggestions</a></p>
+<div class="th-two"><div class="th-l"><div class="eyebrow">{"a suggested trip" if t.get("near") else "a theme"}</div><h1>{e(t["n"])}</h1><p class="th-facts">{facts(t)}</p></div>
 <div class="th-map" id="thmap"><div class="tp-map" id="tmap" role="region" aria-label="A map of the places"></div><button type="button" class="th-fs" id="thfs" hidden>Open the map</button><div class="pk-card" id="pkcard" aria-live="polite" hidden></div><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p></div>
 <div class="th-m"><p class="th-open">{e(t["open"])}</p>
-<div class="th-ph"><h2>The places</h2><button type="button" id="thall" hidden></button></div><ol class="pl-add" id="add">{"".join(place(p, n) for n, p in enumerate(P, 1))}</ol><p class="pl-quiet"><a href="themes.html">Find another theme</a><a href="plan.html#choose">Choose from everywhere</a></p></div>
+<div class="th-ph"><h2>The places</h2><button type="button" id="thall" hidden></button></div><ol class="pl-add" id="add">{"".join(place(p, n) for n, p in enumerate(P, 1))}</ol><p class="pl-quiet"><a href="themes.html">More suggestions</a><a href="plan.html#choose" id="thany">Choose from everywhere</a></p></div>
 <div class="th-side" id="side"></div><button type="button" class="pn-go" id="thtake" hidden>Make this a trip</button></div>
 </div></section>
 </main>

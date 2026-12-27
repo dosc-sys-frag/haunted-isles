@@ -8,7 +8,7 @@
   const D = (await Get("data/themes.json")).find((t) => t.id === theme) || {}, take = $("#thtake"), all = $("#thall"); $("#side").before(take);
   let card = null, ready = false; const panel = Panel({ theme: { id: theme, n: D.n || document.querySelector("h1").textContent, P: S, near: D.near, order: D.order }, side: $("#side"), by, map: () => false, changed: () => { ids.forEach((id) => { const b = list.querySelector('[data-add="' + id + '"]'), on = panelHas(id); b.disabled = on; b.textContent = on ? "Added" : "Add"; }); if (card) card.draw(); if (ready) extras(); } });
   /* on a computer the theme's own button is under its map. Once they've begun, a quiet one by the list adds what is left */
-  function extras() { take.hidden = !D.near || !panel.about(); const left = ids.filter((id) => !panel.has(id)).length; all.hidden = panel.about() || !D.near || !left; all.textContent = left === ids.length ? "Add them all" : "Add the other " + (left === 1 ? "one" : left); }
+  function extras() { $("#thany").setAttribute("href", panel.key() ? "plan.html#k=" + panel.key() + "&add" : "plan.html#choose"); take.hidden = !D.near || !panel.about(); const left = ids.filter((id) => !panel.has(id)).length; all.hidden = panel.about() || !D.near || !left; all.textContent = left === ids.length ? "Add them all" : "Add the other " + (left === 1 ? "one" : left); }
   take.addEventListener("click", () => panel.take()); all.addEventListener("click", () => panel.rest());
   function panelHas(id) { try { return panel.has(id); } catch (e) { return false; } }
   ready = true; extras(); card = PickCard($("#pkcard"), { panel }); ids.forEach((id) => { const b = list.querySelector('[data-add="' + id + '"]'); b.disabled = panel.has(id); b.textContent = b.disabled ? "Added" : "Add"; });

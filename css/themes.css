@@ -59,5 +59,12 @@ body.on-theme .th-bar{border-color:rgba(255,150,180,.5)}body.on-theme .th-bar .b
 html.mapfull body:has(.th-map.full .pk-card:not([hidden])) .th-bar{display:none}html.mapfull body.has-bar .th-map.full .pk-card{bottom:14px}
 @media(max-width:899px){#thtake{display:none}}
 @media(min-width:900px){#thtake{margin:0 0 14px}body.on-theme .pn .pn-go{border-color:var(--wisp);background:none;color:var(--wisp)}html.mapfull body:not(:has(.th-map.full .pk-card:not([hidden]))) .th-bar:not([hidden]){display:flex!important;left:24px;right:auto;bottom:24px;width:440px}html.mapfull .th-bar #barsum{display:block}html.mapfull body.has-bar .th-map.full .pk-card{bottom:24px}}
+/* the front of Trips has no bar: their trips are on the page itself, each of them once */
+body.at-home .th-bar{display:none!important}body.at-home.has-bar.page{padding-bottom:calc(var(--navh) + 24px)}
+.mine-h{margin:0 0 12px!important;font-size:1.8rem}#allmine[hidden]{display:none}#signup a{color:var(--ash)}
+.ch-onto{margin:-6px 0 12px;color:#d6cfbd}.ch-onto[hidden]{display:none}.ch-onto b{font-weight:400;color:#f3c9a0}.ch-onto button{min-height:44px;margin-left:8px;padding:0;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.th-l .eyebrow{color:#ff96b4;margin:0 0 2px}.th-h+.th-sub+.th-tiles+.th-h,.th-tiles+.th-h{margin-top:34px}
+@media(min-width:900px){#mine .mine-h{grid-column:1/-1;margin-bottom:0!important}body.at-home.has-bar.page{padding-bottom:40px}body.mapping .ch-onto{display:none}}
+@media(max-width:899px){body.mapping .ch-onto{display:none}}
 @media(prefers-reduced-motion:reduce){.pk-card.up,.ly.up .ly-in,.th-bar.beat,.pl-add li.lit{animation:none!important}}
 @media print{.th-bar{display:none}}

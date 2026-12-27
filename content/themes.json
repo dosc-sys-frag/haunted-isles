@@ -45,7 +45,8 @@
   "tags": [
    "afternoon"
   ],
-  "order": 1
+  "order": 1,
+  "front": 4
  },
  {
   "id": "canterbury",
@@ -153,7 +154,7 @@
    "foot"
   ],
   "order": 1,
-  "front": 4
+  "front": 2
  },
  {
   "id": "whitby",
@@ -175,7 +176,7 @@
    "weekend"
   ],
   "order": 1,
-  "front": 5
+  "front": 3
  },
  {
   "id": "york",
@@ -194,7 +195,8 @@
    "afternoon",
    "foot"
   ],
-  "order": 1
+  "order": 1,
+  "front": 5
  },
  {
   "id": "dartmoor",
@@ -360,7 +362,7 @@
    "suttonhoo",
    "adamsgrave"
   ],
-  "front": 2
+  "front": 1
  },
  {
   "id": "digging-for-treasure",
@@ -412,7 +414,8 @@
    "pegsneddle",
    "percyreed",
    "rathvilly"
-  ]
+  ],
+  "front": 4
  },
  {
   "id": "armies",
@@ -466,7 +469,8 @@
    "overtoun",
    "bottlebush",
    "hoebenham"
-  ]
+  ],
+  "front": 3
  },
  {
   "id": "stay-the-night",
@@ -495,7 +499,7 @@
    "kilkea",
    "oldbank"
   ],
-  "front": 3
+  "front": 2
  },
  {
   "id": "heard-not-seen",

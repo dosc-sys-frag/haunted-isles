@@ -18,8 +18,8 @@
     }
     const s = TH.sort(L, at), rows = (A) => (A.length ? '<ul class="th-rows">' + A.map((t) => TH.row(t, at && s.D.get(t), at)).join("") + "</ul>" : ""), head = (h, A) => (A.length ? '<h2 class="gh">' + h + "</h2>" + rows(A) : "");
     const you = at && (at.n === "you" ? "you" : at.n); shown = word ? L : s.near.concat(s.wide, s.far);
-    $("#fnote").textContent = note || (word ? L.length + (L.length === 1 ? " theme" : " themes") : at ? (s.near.length ? s.near.length + " near " + you : "None close to " + (you === "you" ? "you" : you) + " yet") : L.length + (L.length === 1 ? " theme" : " themes"));
-    $("#flist").innerHTML = word ? rows(L) : at ? rows(s.near) + head("All over the country", s.wide) + head("Further away", s.far) : head("Close together", s.near) + head("All over the country", s.wide);
+    $("#fnote").textContent = note || (word ? L.length + " found" : at ? (s.near.length ? s.near.length + " near " + you : "None close to " + (you === "you" ? "you" : you) + " yet") : L.length + " to choose from");
+    $("#flist").innerHTML = word ? rows(L) : at ? rows(s.near) + head("Themes, all over the country", s.wide) + head("Further away", s.far) : head("Suggested trips", s.near) + head("Themes, all over the country", s.wide);
     document.querySelectorAll("#fch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === "near" ? !!st.at && !st.q : st.on.has(b.dataset.f)));
     document.querySelectorAll("#seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === st.v)); document.body.classList.toggle("fmapping", st.v === "map" && !wide.matches); keep(); if (mapOn()) plot();
   }

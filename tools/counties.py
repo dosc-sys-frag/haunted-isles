@@ -56,7 +56,7 @@ def page(c):
     card = lambda p: f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}">{pic(p["im"])}<span class="sh"></span><span class="tx"><b>{e(p["n"])}</b><small>{e(re.sub(", (" + "|".join(c["ends"]) + ")$", "", p["pl"]))}</small><small>{e(p["tag"])}</small></span></a></li>'
     secs = ''.join(f'<section class="co-g" id="g{n}"><div class="rowhead"><h2>{e(x["n"])}</h2>{"" if c.get("plain") else f'<button type="button" class="co-on" data-g="{n}">On the map</button>'}</div><ol class="reel">{"".join(card(p) for p in g[n])}</ol></section>' for n, x in enumerate(c['groups']))
     import themes; TH = themes.of({p['id'] for p in P})   # the themes with two or more of the county's places in them
-    trip = f'<section class="co-trip"><h2>Themes</h2>{themes.rows(TH)}<p class="co-go"><a href="plan.html">Start your own trip</a></p></section>' if TH else ''
+    trip = f'<section class="co-trip"><h2>Suggested trips</h2>{themes.rows(TH)}<p class="co-go"><a href="plan.html">Start your own trip</a></p></section>' if TH else ''
     tale = ''.join(f'<a class="tale" href="story-{s["id"]}.html"><img loading="lazy" src="img/{s["img"]}.jpg" alt=""><span><small>Fireside tale</small><b>{e(s["n"])}</b><em>{e(s["tag"])}</em><i>Read the tale</i></span></a>' for s in G['stories'] if s['id'] in c['tales'])
     import customs; tale += ''.join(customs.card(x) for x in customs.all_() if any(p['id'] == x['event']['place'] for p in P))
     first = lambda s: re.split(r'(?<=[.!?])\s+(?=[A-Z])', s)[0]

@@ -1,12 +1,13 @@
 /* The Haunted Isles: the trip that somebody is putting together, kept in sight while they choose. On a phone it is a bar at the bottom that opens into a sheet; on a computer it is a column beside the list. The Trips page and every theme use it.
    Panel({ side, by, changed, map }) : side is the column, by finds a place from its id, changed() is told whenever the trip is different, and map() says if the little map should be there. Gives back { has, add, label, last, again, fresh }.
    On a theme (o.theme = { id, n, P, near, order }) the bar is about the theme, because that's what is on the screen, until somebody adds a place from it. Then it's about their trip (James, 27 December).
-   Which trip it is lasts for the visit (hi-now), so that going from a theme to the search and back doesn't lose it. A kept trip is never added to without its name being on the screen. */
+   ONE RULE FOR ADDING, everywhere (James, 27 December, 15:19): if they have trips kept, the first Add on a page asks which one, with a new trip first. After that the bar says where things are going. Which trip it is belongs to that page alone (Panel.NOW), so nothing ever lands on a trip that isn't named on the screen. Coming back to the page finds it as it was.
+   o.go is what the button that leaves is called: "Done" where a trip is being built, and then the trip's own page says that it's saved. */
 window.Panel = function (o) {
   "use strict";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), by = o.by, MAX = 24, wide = matchMedia("(min-width:900px)");
   const blank = () => ({ k: "", n: "", d: "", w: "", s: [] }), copy = (t) => ({ k: t.k, n: t.n || "", d: t.d || "", w: t.w || "", s: t.s.filter((x) => by(x)) });
-  const read = () => { try { return JSON.parse(sessionStorage.getItem("hi-now")) || {}; } catch (e) { return {}; } }, keep = () => { try { sessionStorage.setItem("hi-now", JSON.stringify({ k: D.k, f: afresh ? 1 : 0, m: made ? 1 : 0 })); } catch (e) {} };
+  const read = () => { try { return JSON.parse(sessionStorage.getItem(Panel.NOW)) || {}; } catch (e) { return {}; } }, keep = () => { try { sessionStorage.setItem(Panel.NOW, JSON.stringify({ k: D.k, f: afresh ? 1 : 0, m: made ? 1 : 0 })); } catch (e) {} };
   /* afresh: they have said that they want a new one. made: it was started on this visit, so it can be called "your new trip" until it has a name */
   let D = blank(), afresh = false, made = false, map = null, making = null, sheet = null;
   { const n = read(), t = n.k && Trips.get(n.k); afresh = !!n.f; made = !!n.m; if (t && t.s.length) D = copy(t); }
@@ -14,10 +15,10 @@ window.Panel = function (o) {
   const called = () => D.n || (made || !D.k ? "Your new trip" : Trips.title(D, stops()));
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
 
-  const pn = document.createElement("section"); pn.className = "pn"; pn.setAttribute("aria-label", "Your trip");
-  pn.innerHTML = '<div class="pn-h"><h2 id="yname"></h2><button type="button" id="swap">Switch trip</button></div><p class="count" id="pcount" aria-live="polite"></p><div class="pn-map"><div class="tp-map" id="pmap" role="img" aria-label="The trip on a map"></div><p class="tp-quiet tp-near" id="pnear"></p></div><ol class="pl-stops" id="stops" aria-label="The stops, in order"></ol><p class="pl-quiet"><button type="button" id="sort">Put them in the shortest order</button></p><details class="pl-det"><summary>Name, date and who\'s going</summary><div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">For sunset, the moon, and any ghost due back that night.</p><label for="pw">Who\'s going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></details><button type="button" class="pn-go" data-see>See the trip</button>';
+  const GO = o.go || "See the trip", pn = document.createElement("section"); pn.className = "pn"; pn.setAttribute("aria-label", "Your trip");
+  pn.innerHTML = '<div class="pn-h"><h2 id="yname"></h2><button type="button" id="swap">Switch trip</button></div><p class="count" id="pcount" aria-live="polite"></p><div class="pn-map"><div class="tp-map" id="pmap" role="img" aria-label="The trip on a map"></div><p class="tp-quiet tp-near" id="pnear"></p></div><ol class="pl-stops" id="stops" aria-label="The stops, in order"></ol><p class="pl-quiet"><button type="button" id="sort">Put them in the shortest order</button></p><details class="pl-det"><summary>Name, date and who\'s going</summary><div class="pl-form"><label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="off"><label for="pd">Date</label><input id="pd" type="date" aria-describedby="pdh"><p class="pl-hint" id="pdh">For sunset, the moon, and any ghost due back that night.</p><label for="pw">Who\'s going</label><input id="pw" type="text" maxlength="60" autocomplete="off"></div></details><button type="button" class="pn-go" data-see>' + GO + "</button>";
   const $ = (s) => pn.querySelector(s); o.side.appendChild(pn);
-  const bar = document.createElement("div"); bar.className = "pl-bar th-bar"; bar.hidden = true; bar.innerHTML = '<button type="button" id="barsum" aria-haspopup="dialog"></button><button type="button" class="btn go" data-see>See the trip</button>'; document.body.appendChild(bar);
+  const bar = document.createElement("div"); bar.className = "pl-bar th-bar"; bar.hidden = true; bar.innerHTML = '<button type="button" id="barsum" aria-haspopup="dialog"></button><button type="button" class="btn go" data-see>' + GO + "</button>"; document.body.appendChild(bar);
 
   /* the theme on the screen, and whether they've begun to build with it. That's remembered, so that Back finds it the same */
   const TH = o.theme; let begun = false; if (TH) { try { begun = sessionStorage.getItem("hi-begun") === TH.id + "/" + D.k && !!D.k; } catch (e) {} if (D.k && TH.P.every((p) => D.s.includes(p.id))) begun = true; }
@@ -29,7 +30,7 @@ window.Panel = function (o) {
     const S = stops(), c = n(); $("#yname").textContent = called(); $("#pcount").textContent = c ? count() + (c > 1 ? ", " + mi() + "." : ".") : "The places that you add will be listed here.";
     $("#swap").hidden = !Trips.list().length; $("#sort").hidden = c < 3; $("#stops").hidden = $(".pl-det").hidden = $(".pn-go").hidden = !c; $("#pn").placeholder = c ? Trips.title({ n: "" }, S) : ""; list();
     pn.classList.toggle("none", !c); const th = about(), up = th ? !!TH.near : !!c; bar.hidden = !up; document.body.classList.toggle("has-bar", up); document.body.classList.toggle("on-theme", th);
-    const go = bar.querySelector(".btn"), sum = bar.querySelector("#barsum"); go.textContent = th ? "Make this a trip" : "See the trip"; sum.disabled = th;
+    const go = bar.querySelector(".btn"), sum = bar.querySelector("#barsum"); go.textContent = th ? "Make this a trip" : GO; sum.disabled = th;
     if (th) sum.innerHTML = '<span class="bn">' + esc(TH.n) + '</span><span class="bc">' + TH.P.length + " places" + (TH.order ? " \u00b7 about " + Trips.say(Trips.total(TH.P) * Trips.ROAD) : "") + "</span>"; else sum.innerHTML = '<span class="bn">' + esc(called()) + '</span><span class="bc">' + count() + (c > 1 ? " \u00b7 " + mi() : "") + "</span>"; plot(); if (o.changed) o.changed();
   }
   /* the same map as on the trip's own page, made the first time that it can be seen */
@@ -51,10 +52,10 @@ window.Panel = function (o) {
   function fresh() { D = blank(); afresh = true; made = begun = false; keep(); fill(); draw(); }
   let said = 0; function tell(m) { document.querySelectorAll(".toast").forEach((t) => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = m; document.body.appendChild(t); clearTimeout(said); said = setTimeout(() => t.remove(), 3500); }
   /* with a trip in hand a place goes straight on it. With none, and trips already kept, it asks which one, unless they've just said that they want a new one */
-  /* the whole of a theme. With a trip in hand it asks where they should go. With none, it's a new trip with the theme's name, and it opens */
+  /* the whole of a suggested trip. If they have any trips kept it asks where these should go, a new trip first. If they have none, it's a new trip with its name, and it opens */
   function take() {
-    const ids = TH.P.map((p) => p.id), was = Trips.list(); if (n()) { const had = new Set(was.map((t) => t.k)), old = D.k; Trips.choose({ ids, n: TH.n, by, added: (t) => { D = copy(t); made = false; afresh = false; begin(); keep(); fill(); draw(); }, undone: () => { const t = Trips.get(old); D = t && had.has(old) ? copy(t) : blank(); begun = false; keep(); fill(); draw(); } }); return; }
-    const same = was.find((t) => t.n === TH.n && t.s.join() === ids.slice(0, MAX).join()); D = same ? copy(same) : { k: "", n: TH.n, d: "", w: "", s: ids.slice(0, MAX) }; made = afresh = false; store(); begin(); location.href = Trips.link(D);
+    const ids = TH.P.map((p) => p.id), was = Trips.list(); if (was.length) { const had = new Set(was.map((t) => t.k)), old = D.k; Trips.choose({ ids, n: TH.n, by, added: (t) => { D = copy(t); made = false; afresh = false; begin(); keep(); fill(); draw(); }, undone: () => { const t = Trips.get(old); D = t && had.has(old) ? copy(t) : blank(); begun = false; keep(); fill(); draw(); } }); return; }
+    D = { k: "", n: TH.n, d: "", w: "", s: ids.slice(0, MAX) }; made = afresh = false; store(); begin(); saved(); location.href = Trips.link(D);
   }
   /* the rest of a theme, once they've begun: straight on to the trip that they're looking at */
   function rest() { const L = TH.P.map((p) => p.id).filter((x) => !D.s.includes(x)), room = L.slice(0, MAX - n()); if (!room.length) return; D.s.push(...room); store(); draw(); tell(room.length < L.length ? "A trip holds " + MAX + " stops, so " + (L.length - room.length) + " had to be left out." : room.length + (room.length === 1 ? " stop" : " stops") + " added."); }
@@ -64,14 +65,15 @@ window.Panel = function (o) {
     if (n() >= MAX) return tell("A trip holds " + MAX + " stops at most."); if (!D.k) made = true; D.s.push(id); afresh = false; store(); begin(); draw(); bar.classList.remove("beat"); void bar.offsetWidth; bar.classList.add("beat"); done();
   }
   const again = () => { if (pn.querySelector(".dragging")) return; const t = D.k && Trips.get(D.k); if (D.k) { D = t && t.s.length ? copy(t) : blank(); if (!D.k) { made = false; keep(); } } fill(); draw(); };
-  const see = () => { if (n()) { store(); location.href = Trips.link(D); } };
+  const saved = () => { try { sessionStorage.setItem("hi-done", D.k); } catch (e) {} }, see = () => { if (n()) { store(); if (o.go) saved(); location.href = Trips.link(D); } };
   pn.addEventListener("click", (e) => { if (e.target.closest("[data-see]")) see(); }); bar.addEventListener("click", (e) => { if (about()) { if (e.target.closest("[data-see]")) take(); return; } if (e.target.closest("[data-see]")) see(); else open(); });
   $("#swap").addEventListener("click", swap); $("#sort").addEventListener("click", () => { const was = Trips.total(stops()), S = Trips.shortest(stops()), less = (was - Trips.total(S)) * Trips.ROAD; if (less < 1) return tell("They're in the shortest order already."); D.s = S.map((p) => p.id); store(); draw(); tell("That's about " + Trips.say(less) + " shorter."); });
   [["#pn", "n"], ["#pd", "d"], ["#pw", "w"]].forEach(([s, k]) => $(s).addEventListener("input", (e) => { D[k] = e.target.value.trim(); store(); draw(); }));
   addEventListener("pageshow", (e) => { if (e.persisted) again(); }); addEventListener("hi-synced", again); wide.addEventListener("change", () => { if (sheet) sheet.close(); else plot(); });
   fill(); draw();
-  return { take, rest, about, has: (id) => D.s.includes(id), add, use, fresh, open, again, plot, stops, last: () => by(D.s[D.s.length - 1]) || null, label: () => (n() ? "Add it to " + (D.n || (made ? "your new trip" : called())) : !afresh && Trips.list().length ? "Add it to a road trip" : "Start a road trip here") };
+  return { swap, key: () => D.k, where: () => (n() ? D.n || (made || !D.k ? "your new trip" : called()) : afresh ? "a new trip" : ""), take, rest, about, has: (id) => D.s.includes(id), add, use, fresh, open, again, plot, stops, last: () => by(D.s[D.s.length - 1]) || null, label: () => (n() ? "Add it to " + (D.n || (made ? "your new trip" : called())) : !afresh && Trips.list().length ? "Add it to a road trip" : "Start a road trip here") };
 };
+window.Panel.NOW = "hi-now:" + location.pathname;
 /* A place in a list or on a map: a tap reads about it over the page, with the same Add at the bottom */
 window.Panel.read = function (P, p) { Entry.open(p, P.has(p.id) ? {} : { button: P.label(), press: () => P.add(p.id) }); };
 /* Where somebody is, asked for only when they press Near me, and remembered for the visit */

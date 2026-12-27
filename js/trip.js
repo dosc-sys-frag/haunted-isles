@@ -20,16 +20,15 @@
   const find = () => Trips.list().find((t) => Trips.link(t) === Trips.link(T)); let mine = find();
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
 
-  let h = '<header class="tp-cover">' + (lead ? '<span class="tp-cpic"><img src="img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + '"' + (etched ? "" : Trips.at(lead.im)) + ' alt=""></span>' : "") + '<div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
+  let h = '<header class="tp-cover"><p class="tp-back"><a href="plan.html">&larr; Trips</a></p>' + (lead ? '<span class="tp-cpic"><img src="img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + '"' + (etched ? "" : Trips.at(lead.im)) + ' alt=""></span>' : "") + '<div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
     '<ul class="facts" id="tfacts"></ul></div></header>';
   h += '<div class="wrap tp-body">';
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
-  h += '<div class="tp-ord"><div id="torder"><p class="tp-quiet" id="tools"><button type="button" id="tshort">Put them in the shortest order</button><button type="button" id="tedits" aria-pressed="false">Edit</button></p><ol class="pl-stops calm" id="tstops" aria-label="The stops, in order"></ol><p class="tp-quiet"><button type="button" id="tall" hidden></button></p></div><p class="tp-quiet" id="tedit"></p></div><div class="tp-undo" id="tundo" role="status"></div>';
+  h += '<div class="tp-ord"><div id="torder"><p class="tp-quiet" id="tools"><button type="button" id="tshort">Put them in the shortest order</button><button type="button" id="tedits" aria-pressed="false">Edit</button></p><ol class="pl-stops calm" id="tstops" aria-label="The stops, in order"></ol><p class="tp-quiet"><button type="button" id="tall" hidden></button></p></div><div class="tp-do"><span class="tp-legs" id="tlegs"></span><p class="tp-quiet" id="tedit"></p></div></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p><div class="tp-undo" id="tundo" role="status"></div>';
   h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2></div><ol class="tp-stops" id="tlist"></ol>';
-  h += '<div class="tp-acts"><span class="tp-legs" id="tlegs"></span><span class="tp-quiet"><button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button></span></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p>';
 
   /* the parts that depend on the stops and their order, written again whenever that changes */
   function night() {
@@ -56,9 +55,10 @@
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
       '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read about it') + "</a></p></div>" + (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") + "</li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1]) * Trips.ROAD) + "</li>" : "");
   }
+  const SAVED = '<li class="sv">Saved</li>';   /* it is kept from the first stop, and this is where it says so */
   function paint() {
     name = Trips.title(T, S); document.title = name + " | The Haunted Isles"; box.querySelector("h1").textContent = name;
-    $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "");
+    $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "") + (mine ? SAVED : "");
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
     const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("");
     $("#tshort").hidden = S.length < 3;
@@ -93,9 +93,16 @@
   $("#tedits").addEventListener("click", () => { editing = !editing; list(); }); $("#tall").addEventListener("click", () => { whole = !whole; list(); if (!whole) $("#torder").scrollIntoView({ block: "nearest" }); });
   $("#tshort").addEventListener("click", () => { const was = S.map((p) => p.id), before = Trips.total(S), s = Trips.shortest(S), saved = (before - Trips.total(s)) * Trips.ROAD; if (saved < 1) return told("They're in the shortest order already."); put(s.map((p) => p.id)); told("That's about " + Trips.say(saved) + " shorter.", was); });
   /* the ending: somebody's own trip can be added to, and one that was sent to them can be kept */
-  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add" class="btn go">Add a stop</a><a href="plan.html#k=' + mine.k + '&amp;name">Change the name or date</a>' : '<button type="button" data-keep>Keep this trip to change it</button>'; list(); $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#k=' + mine.k + '&amp;add">Add another stop</a><span class="tp-quiet"><a href="plan.html#mine">Your trips</a><a href="diary.html">Your ghost diary</a></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
+  /* What can be done with it, in one place under the stops: Directions is the amber one, and the rest are quiet. At the very end, starting another and deleting this one.
+     One that was sent by somebody else can be kept, and until then it has no handles */
+  const QUIET = '<button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button>';
+  const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); const f = $("#tfacts"); if (mine && !f.querySelector(".sv")) f.insertAdjacentHTML("beforeend", SAVED);
+    $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add places</a><a href="plan.html#k=' + mine.k + '&amp;name">Name and date</a>' + QUIET : '<button type="button" data-keep>Keep this trip to change it</button>' + QUIET; list();
+    $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#new">Start another trip</a><span class="tp-quiet"><a href="plan.html">All your trips</a><a href="diary.html">Your ghost diary</a><button type="button" id="tdel">Delete this trip</button></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
+  /* arriving from Done, or from a suggested trip that has just been taken whole */
+  try { if (mine && sessionStorage.getItem("hi-done") === mine.k) { sessionStorage.removeItem("hi-done"); told("Saved. It's in your trips."); } } catch (e) {}
 
   const say = (m) => { $("#tmsg").textContent = m; };
   const url = () => location.href.replace(/#.*/, "").replace(/[^/]*$/, "") + Trips.link(T);
@@ -104,7 +111,7 @@
   };
   /* the ferryman takes an invitation to a friend */
   const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; };
-  $("#tshare").addEventListener("click", () => {
+  const share = () => {
     const f = $("#tsend"); if (!f.hidden) { f.hidden = true; return; } f.hidden = false;
     f.innerHTML = Account.has() ? '<h3>Send an invitation</h3><form id="tform"><label for="si">Your friend\'s email</label><input id="si" type="email" autocomplete="off" required><label for="sf">Your name</label><input id="sf" type="text" maxlength="40" autocomplete="given-name" required><label for="sn">A note, if you like</label><textarea id="sn" rows="2" maxlength="240"></textarea><div class="tp-acts"><button type="submit" class="btn">Send it</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Copy a link instead</button></span></div><p class="count" id="smsg" role="status"></p></form>'
       : '<h3>Send an invitation</h3><p>Sign in and the ferryman will take it to them.</p><div class="tp-acts"><button type="button" class="btn" id="sgo">Sign in</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Send a link instead</button></span></div>';
@@ -116,8 +123,8 @@
       m.textContent = r.ok ? "It's on its way to " + to + "." : { email: "That email address doesn't look right.", wait: "That's enough for today. Try again tomorrow, or send a link.", link: "Take the web address out of the name or the note, and try again.", "sign-in": "Sign in again, then send it.", offline: "There's no signal. Try again in a minute." }[r.error] || "That didn't go. Try again in a minute, or send a link.";
       if (r.ok) { $("#si").value = ""; $("#sn").value = ""; }
     }); }
-  });
-  $("#tprint").addEventListener("click", () => print());
+  };
+  box.addEventListener("click", (e) => { const i = e.target.id; if (i === "tshare") share(); else if (i === "tprint") print(); else if (i === "tdel" && mine && confirm("Delete this trip, with any notes and pictures you added to it?")) { Trips.remove(mine.k); if (window.Diary && Diary.forget) Diary.forget(mine.k); location.href = "plan.html"; } });
   $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt();  say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "You'll find it in Your trips."; $("#tend").appendChild(m); });
 
   $("#tbook").innerHTML = Diary.book();
