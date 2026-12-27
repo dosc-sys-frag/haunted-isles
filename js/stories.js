@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   /* Fetch the map and every story once the list is on the screen, so that opening one doesn't wait for anything. */
-  setTimeout(() => Ahead(["index.html", "data/guide.json", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"].concat([...document.querySelectorAll(".door")].map((a) => a.getAttribute("href")), "audio/humpback.mp3")), 1200);
+  setTimeout(() => Ahead(["index.html", "data/guide.json", "js/maplibre-4.7.1.js"].concat([...document.querySelectorAll(".door")].map((a) => a.getAttribute("href")), "audio/humpback.mp3")), 1200);
   addEventListener("hi-leaving", () => { stop(true); });
   const cv = document.getElementById("scene"), sc = Scenes.moor(cv, innerWidth < 900 && innerHeight > innerWidth ? 0.05 : 0), calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let W = 0, H = 0, last = 0, on = true;
   const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); if (innerWidth === W && Math.abs(innerHeight - H) < 120) return; W = innerWidth; H = Math.max(innerHeight, cv.clientHeight); cv.width = W * d; cv.height = H * d; sc.size(cv.width, cv.height); };

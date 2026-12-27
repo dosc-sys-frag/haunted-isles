@@ -3,11 +3,11 @@
    A theme adds { pink, plain, many, open }: open() is true while the map fills the screen and can be moved about. */
 (function () {
   "use strict";
-  const LIB = "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl"; let lib = null, sty = null;
+  const LIB = "maplibre-4.7.1"; let lib = null, sty = null;
   /* the map's own code, asked for the first time that a map is wanted */
   const load = () => (window.maplibregl ? Promise.resolve() : lib || (lib = new Promise((ok, no) => {
-    if (!document.querySelector('link[href^="' + LIB + '"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = LIB + ".css"; document.head.appendChild(l); }
-    const go = (n) => { const s = document.createElement("script"); s.src = LIB + ".js"; s.onload = ok; s.onerror = () => (n < 4 ? setTimeout(() => go(n + 1), 800 * 2 ** n) : no()); document.head.appendChild(s); }; go(0);
+    if (!document.querySelector('link[href*="' + LIB + '"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "css/" + LIB + ".css"; document.head.appendChild(l); }
+    const go = (n) => { const s = document.createElement("script"); s.src = "js/" + LIB + ".js"; s.onload = ok; s.onerror = () => (n < 4 ? setTimeout(() => go(n + 1), 800 * 2 ** n) : no()); document.head.appendChild(s); }; go(0);
   })));
   function ground(style) {
     for (const l of style.layers) {
