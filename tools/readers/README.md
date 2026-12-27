@@ -11,6 +11,10 @@
 7. **The facts are checked last,** against the account, and only to put right what's wrong.
 8. **A batch is read side by side,** to see if they've begun to sound the same.
 
+**If you catch yourself patching, stop.** Changing a sentence to answer a complaint is patching, whoever made the complaint, James included. Each patch makes the sentence shorter and simpler, until the piece is squeezed flat or sounds as if it's for a child. One slip in a piece that works can be put right by writing its paragraph again. The second time you go back to the same piece, put it away, go back to the account and write it again from the top, for an adult. The fairy boats was mended four times and James said that it had become "almost baby-like language" (27 December, 21:00). Written again from nothing, it passed.
+
+A piece can make perfect sense and still be babyish, because the simplest sentences are the easiest to tell back. So both kinds of reader are needed.
+
 What James says goes into `react.md` in his own words, and never into `writer.md`.
 
 **The two pages of questions below are for everything that isn't a place's story:** ley lines and roads, old stones, county openings, captions and short lines.
