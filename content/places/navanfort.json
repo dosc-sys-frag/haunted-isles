@@ -65,7 +65,21 @@
    "a": "Patrick Brown",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Navan_Fort%2C_County_Armagh_-_geograph.org.uk_-_43871.jpg"
-  }
+  },
+  "cap": "The great mound at Navan Fort",
+  "x": [
+   {
+    "f": "macha-puts-her-curse-men-ulster",
+    "w": 749,
+    "h": 1100,
+    "c": {
+     "a": "Stephen Reid, in Rolleston, Myths and Legends of the Celtic Race, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/mythslegendscelt00roll/page/n222"
+    },
+    "cap": "Macha puts her curse on the men of Ulster, in a book of Irish stories"
+   }
+  ]
  },
  "ex": null
 }

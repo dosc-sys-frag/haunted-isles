@@ -30,14 +30,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "callanish",
-  "w": 900,
-  "h": 592,
+  "f": "stones-under-stormy-sky",
+  "w": 884,
+  "h": 1100,
   "c": {
-   "a": "Unknown",
-   "l": "CC BY-SA 2.5",
-   "u": "https://commons.wikimedia.org/wiki/File:Standing_Stones_of_Callanish_%28Callanish_I%29_%289605427%29.jpg"
-  }
+   "a": "Photographer not known",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/8fe9ee58-80db-54dc-9840-66f8d2876915.jpeg"
+  },
+  "cap": "The stones under a stormy sky",
+  "x": [
+   {
+    "f": "stones-they-looked-1862",
+    "w": 1100,
+    "h": 697,
+    "c": {
+     "a": "Sir G. Hardy, 1862, Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/c117a3e7-12cd-50fe-8f29-299bc6caed24.jpeg"
+    },
+    "cap": "The stones as they looked in 1862"
+   },
+   {
+    "f": "callanish",
+    "w": 900,
+    "h": 592,
+    "c": {
+     "a": "Unknown",
+     "l": "CC BY-SA 2.5",
+     "u": "https://commons.wikimedia.org/wiki/File:Standing_Stones_of_Callanish_%28Callanish_I%29_%289605427%29.jpg"
+    },
+    "cap": "The stones at Callanish"
+   }
+  ]
  },
  "ex": null
 }

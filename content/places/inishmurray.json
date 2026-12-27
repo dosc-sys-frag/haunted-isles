@@ -1,0 +1,99 @@
+{
+ "id": "inishmurray",
+ "nat": "Ireland",
+ "n": "The cursing stones of Inishmurray",
+ "pl": "Inishmurray, off Streedagh, County Sligo",
+ "k": "strange",
+ "era": "Still feared in 1886",
+ "lat": 54.43221,
+ "lon": -8.6599,
+ "tag": "You turned the stones the wrong way, against the sun, and cursed whoever had wronged you",
+ "text": [
+  "On Inishmurray, four miles out in the Atlantic, there's an altar inside an old stone fort, with a heap of round stones on top of it. Nobody could count them. If you tried it twice you got two different numbers. A few of them have crosses cut into them. When the people of the island said their prayers they walked round the altar the way the sun goes. If somebody had done them a wrong, they went round it the other way.",
+  "They went round three times, turning the stones, and every time they turned one they cursed him. The usual thing to ask for was that he'd die soon, or go out of his mind. You had to be very sure of yourself. If he hadn't done anything wrong the curse couldn't touch him, and it came straight back to you, word for word.",
+  "There was a man on the mainland, near Ballysummaghan, who had some stones like that. Somebody had stolen a tub of butter from him. He accused his neighbour, and the neighbour swore that he hadn't touched it, so he went and turned the stones. Then his own wife and his own son died. It was the two of them who had stolen it. His wife owed money, and they'd taken the butter into Sligo and sold it.",
+  "If you heard that the stones had been turned against you there was one thing you could try. You had a grave dug, and got into it, and somebody threw three shovelfuls of earth on top of you and said a rhyme. The last man who tried it did live, but he spent the rest of his life in the asylum.",
+  "In 1886 there were riots in Sligo between the Catholics and the Protestants, and an old woman was heard shouting that she'd go out to the island and turn the stones on the lot of them. The last people left Inishmurray in the middle of the 1900s. The altar is still there, and so are the stones."
+ ],
+ "visit": "Nobody lives there. A few small boats go out in summer when the sea's calm, from Rosses Point or Mullaghmore, and there's no pier, so landings are often called off. Leave the stones as they are.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. F. Wakeman, survey of Inishmurray, 1885",
+   "https://archive.org/details/thejournaloftheroyahistoireland4s7"
+  ],
+  [
+   "W. G. Wood-Martin, History of Sligo, 1882",
+   "https://archive.org/details/historyofsligoco01wooduoft"
+  ],
+  [
+   "W. G. Wood-Martin, History of Sligo, 1892",
+   "https://archive.org/details/historyofsligoco00wooduoft"
+  ],
+  [
+   "W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, 1902",
+   "https://archive.org/details/cu31924092530553"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The altar, going round it the wrong way, and the curse that comes back",
+   "src": "https://archive.org/details/thejournaloftheroyahistoireland4s7"
+  },
+  {
+   "says": "They can't be counted",
+   "src": "https://archive.org/details/historyofsligoco01wooduoft"
+  },
+  {
+   "says": "Ballysummaghan, the butter, the grave and the asylum",
+   "src": "https://archive.org/details/historyofsligoco00wooduoft"
+  },
+  {
+   "says": "The old woman in the riots of 1886",
+   "src": "https://archive.org/details/cu31924092530553"
+  }
+ ],
+ "im": {
+  "f": "one-altars-inishmurray-stones-lying-drawn",
+  "w": 1100,
+  "h": 613,
+  "c": {
+   "a": "W. F. Wakeman, in W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/tracesofelderfai02woodiala/page/n83"
+  },
+  "cap": "One of the altars on Inishmurray, with the stones lying on it, drawn before 1902",
+  "x": [
+   {
+    "f": "well-assistance-inishmurray-hut-rough-stones",
+    "w": 1100,
+    "h": 617,
+    "c": {
+     "a": "W. F. Wakeman, Journal of the Royal Historical and Archaeological Association of Ireland, 1880s",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/thejournaloftheroyahistoireland4s7/page/n370"
+    },
+    "cap": "The Well of Assistance on Inishmurray, a hut of rough stones by the shore, drawn in the 1880s"
+   },
+   {
+    "f": "some-cursing-stones-stone-cup-other",
+    "w": 641,
+    "h": 1100,
+    "c": {
+     "a": "W. F. Wakeman, in Wood-Martin, History of Sligo, 1892",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyofsligoco00wooduoft/page/n422"
+    },
+    "cap": "Some of the cursing stones, with a stone cup and other things from the island, drawn by a man who went there",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

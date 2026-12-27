@@ -37,7 +37,21 @@
    "a": "Deathpool4 at English Wikipedia",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Slieve_Gullion.jpg"
-  }
+  },
+  "cap": "Slieve Gullion",
+  "x": [
+   {
+    "f": "fionn-mac-cumhaill-book-irish-stories",
+    "w": 747,
+    "h": 1100,
+    "c": {
+     "a": "Stephen Reid, in Rolleston, Myths and Legends of the Celtic Race, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/mythslegendscelt00roll/page/n330"
+    },
+    "cap": "Fionn mac Cumhaill, in a book of Irish stories"
+   }
+  ]
  },
  "ex": null
 }

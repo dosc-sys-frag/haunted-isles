@@ -1,0 +1,71 @@
+{
+ "id": "katherinefordyce",
+ "nat": "Scotland",
+ "n": "Katherine Fordyce",
+ "pl": "Colvadale, Unst, Shetland",
+ "k": "strange",
+ "era": "Told in 1888",
+ "lat": 60.728,
+ "lon": -0.8732,
+ "tag": "She died having a baby, or so they thought, and later on a man saw her sitting inside a hill",
+ "text": [
+  "Katherine Fordyce died when she was having her first baby, on Unst, in Shetland. At least, everybody thought so. But her friends hadn't said the prayers over her that they should have, and the trows had taken her. They're the people who live inside the hills, and they always want women who can feed their children for them.",
+  "She came to a neighbour in a dream. It was she who had been taking the milk from their cow, she said, but she'd make it up to them. There was something that she wanted in return, and the woman would soon know what it was. The neighbour wouldn't promise anything. A little later she found out that she was going to have a baby. It was a girl, and she called her Katherine Fordyce, after her.",
+  "The dead Katherine came once more, and said that everything would go well in that house as long as the girl was in it. It did. They were lucky for years. Then she got married. That night there was the worst storm that anybody could remember. The sea came right over the land and took her father's best sheep, and some people said that there were old men in the water, with long white beards, reaching out for them.",
+  "A man called John Nisbet was walking near her old house, and he saw a hole in the hillside. He looked in. She was sitting in there on an odd sort of chair, wearing the brown dress that she'd been married in. She had a baby on her lap, and there was an iron bar across in front of her. \"Johnnie,\" she said, \"what sent you here?\" He asked her what kept her there. She was well, and she was happy, she said, but she couldn't get out. She'd eaten their food.",
+  "If he'd said God's name she would have been free. She wasn't allowed to tell him. He didn't think of it until afterwards, and by then he was looking at the side of a hill."
+ ],
+ "visit": "Colvadale is an empty village on the east side of Unst, with a ruined chapel. It's open country, and there isn't a proper path.",
+ "grade": {
+  "last": "Told in 1888",
+  "by": "A neighbour, and John Nisbet",
+  "temper": 2,
+  "place": 4
+ },
+ "src": [
+  [
+   "Biot Edmondston and Jessie Saxby, The Home of a Naturalist, 1888",
+   "https://archive.org/details/homeofnaturalist00edmouoft"
+  ],
+  [
+   "Samuel Hibbert, 1822, in County Folk-Lore",
+   "https://archive.org/details/examplesprinted00thomgoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The dream, the girl, the wedding, John Nisbet and the food, printed in 1888",
+   "src": "https://archive.org/details/homeofnaturalist00edmouoft"
+  },
+  {
+   "says": "Why the trows want mothers",
+   "src": "https://archive.org/details/examplesprinted00thomgoog"
+  }
+ ],
+ "im": {
+  "f": "man-finds-fairy-women-sitting-inside",
+  "w": 900,
+  "h": 562,
+  "c": {
+   "a": "Olaus Magnus, Historia de Gentibus Septentrionalibus, 1555",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bub_gb_sl78x0zONeEC/page/n199"
+  },
+  "cap": "A man finds the fairy women sitting inside a hill. It was printed in 1555, long before Katherine's time",
+  "x": [
+   {
+    "f": "baltasound-unst-1880s",
+    "w": 1100,
+    "h": 664,
+    "c": {
+     "a": "Biot Edmondston and Jessie Saxby, The Home of a Naturalist, 1888",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/homeofnaturalist00edmouoft/page/n30"
+    },
+    "cap": "Baltasound, on Unst, in the 1880s"
+   }
+  ]
+ },
+ "ex": null
+}

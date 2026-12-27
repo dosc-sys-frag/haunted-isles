@@ -35,14 +35,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "slyne",
-  "w": 883,
-  "h": 595,
+  "f": "grey-seal-young-one-old-book",
+  "w": 1100,
+  "h": 622,
   "c": {
-   "a": "Ridiculopathy",
-   "l": "CC0",
-   "u": "https://commons.wikimedia.org/wiki/File:Slyne_Head_Lighthouse,_Co_Galway,_Ireland.jpg"
-  }
+   "a": "Engraved by Lizars",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5d6d5e6a-ed23-570f-94a8-c87aa0a2b504.jpeg"
+  },
+  "cap": "A grey seal and a young one, in an old book",
+  "x": [
+   {
+    "f": "slyne",
+    "w": 883,
+    "h": 595,
+    "c": {
+     "a": "Ridiculopathy",
+     "l": "CC0",
+     "u": "https://commons.wikimedia.org/wiki/File:Slyne_Head_Lighthouse,_Co_Galway,_Ireland.jpg"
+    },
+    "cap": "The old lighthouse tower at Slyne Head"
+   }
+  ]
  },
  "ex": null
 }

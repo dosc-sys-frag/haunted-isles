@@ -1,0 +1,89 @@
+{
+ "id": "torywasp",
+ "nat": "Ireland",
+ "n": "The stone that sank the Wasp",
+ "pl": "Tory Island, County Donegal",
+ "k": "strange",
+ "era": "22 September 1884",
+ "lat": 55.2727,
+ "lon": -8.2494,
+ "tag": "They thought that the gunboat was coming for them, so somebody went up and turned the cursing stone",
+ "text": [
+  "The people on Tory hadn't paid any rent for years. In September 1884 the government sent a gunboat, HMS Wasp, and they could guess what it was for. There was a cursing stone on the island, and if you turned it round and said the right words you could bring harm to anybody you liked. The islanders have always had a king, and he took them all up to it. They stood round it in a ring, and turned it, and the cliff shook, and the sea got up. Some people say that it was only one old woman, and that she went up there by herself.",
+  "It was about four in the morning, on 22 September, and nearly everybody on the Wasp was asleep. The ship hit the rocks beside the lighthouse. She hit them a second time, and she was gone in a few minutes. Fifty-two men were drowned. There were six left, holding on to a mast, and the islanders went out in their boats and brought them in, and looked after them. Eight of the men are buried beside the lighthouse.",
+  "The Wasp wasn't going to Tory at all. She was on her way to pick up policemen, to put some people off another island. The landlord never asked for his rent again, all the same.",
+  "Nobody knows where the stone is. Some people say that it was a huge rock balanced on the edge of the cliff, and others say that it was some small round ones. There was a priest who got sick of hearing about it. He threw it into the sea, or else he buried it somewhere on the island, and they've forgotten where. The ship's bell is still on the island."
+ ],
+ "visit": "There's a ferry to Tory from Magheroarty, when the weather's good enough. The sailors' graves are beside the lighthouse, at the west end.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Frank McNally, The Irish Times, 2019",
+   "https://www.irishtimes.com/opinion/tory-with-a-twist-frank-mcnally-on-the-sinking-of-the-hms-wasp-1.4074681"
+  ],
+  [
+   "Frank McNally, The Irish Times, 2023",
+   "https://www.irishtimes.com/opinion/an-irish-diary/2023/08/16/crash-curse-frank-mcnally-on-the-still-disputed-fate-of-the-hms-wasp"
+  ],
+  [
+   "Seán Beattie, History of Donegal",
+   "https://historyofdonegal.com/?p=1350"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The old woman, the ship, the six who lived, the graves, the landlord, the priest and the bell",
+   "src": "https://www.irishtimes.com/opinion/tory-with-a-twist-frank-mcnally-on-the-sinking-of-the-hms-wasp-1.4074681"
+  },
+  {
+   "says": "The King of Tory and the ring round the stone",
+   "src": "https://www.irishtimes.com/opinion/an-irish-diary/2023/08/16/crash-curse-frank-mcnally-on-the-still-disputed-fate-of-the-hms-wasp"
+  },
+  {
+   "says": "The light, and the boats that went out",
+   "src": "https://historyofdonegal.com/?p=1350"
+  }
+ ],
+ "im": {
+  "f": "tory-island-1850s-old-stone-cross",
+  "w": 1100,
+  "h": 778,
+  "c": {
+   "a": "Edmund Getty, Ulster Journal of Archaeology, 1853",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/jstor-20563456/page/n1"
+  },
+  "cap": "Tory Island in the 1850s, with its old stone cross and the round tower",
+  "x": [
+   {
+    "f": "steamer-rough-sea-painted-1868-she",
+    "w": 1100,
+    "h": 778,
+    "c": {
+     "a": "C. Frederik Sørensen, 1868",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/a7e1fa81-c150-5ee7-b16d-bf0deeaf2939.jpeg"
+    },
+    "cap": "A steamer in a rough sea, painted in 1868. She isn't the Wasp"
+   },
+   {
+    "f": "looking-over-mountains-donegal-tory-island",
+    "w": 1100,
+    "h": 770,
+    "c": {
+     "a": "Edmund Getty, Ulster Journal of Archaeology, 1853",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/jstor-20563440/page/n5"
+    },
+    "cap": "Looking over to the mountains of Donegal from Tory Island, in the 1850s"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,65 @@
+{
+ "id": "ladybetty",
+ "nat": "Ireland",
+ "n": "Lady Betty",
+ "pl": "The Square, Roscommon, County Roscommon",
+ "k": "strange",
+ "era": "About 1780 to 1807",
+ "lat": 53.63163,
+ "lon": -8.19062,
+ "tag": "She was going to be hanged with the others, and the hangman didn't turn up",
+ "text": [
+  "The old gaol in Roscommon is on the square, a tall building with battlements, and there are shops in it now. In the 1820s, when children in the county wouldn't go to sleep, they were told that Lady Betty was coming.",
+  "She was a poor widow, in the 1770s, and she sometimes let people have a bed for the night. She'd had one son, and she had been so hard on him that he'd run off to be a soldier. One wild night a gentleman with a beard knocked and asked for a bed. He had money on him, and she saw it. When he was asleep she killed him with a knife. Then she went through his papers, and found out who he was. It was her son, and he'd come home to see if she was any kinder. She ran out into the street and told everybody what she'd done.",
+  "They were going to hang her with a whole crowd of others, all on the same day. The hangman was ill, or he'd run away, and the sheriff was a gentleman and couldn't bring himself to do it. She told the sheriff that if he let her off she'd do it for him. So she did. She went on doing it for about twenty years, for the whole of the west, and she never wore a mask. They gave her a room of her own in the gaol, and she died there.",
+  "There were drawings all over the walls of it. She'd done them with a burnt stick, and they were the faces of the people that she'd hanged, every one of them. Oscar Wilde's father grew up near there and knew people who had known her. The inside of the building has been pulled out since then, and nobody thought of saving the pictures."
+ ],
+ "visit": "The front of the old gaol is on the square in Roscommon, and you can see it at any time. There are shops in it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Sir William Wilde, Irish Popular Superstitions, 1852",
+   "https://www.libraryireland.com/IrelandSuperstitions/III-11.php"
+  ],
+  [
+   "The buildings of Ireland, on the old gaol",
+   "https://www.buildingsofireland.ie/buildings-search/building/31817008/the-square-ballypheasan-roscommon-co-roscommon"
+  ],
+  [
+   "The Irish Aesthete, on what is left of it",
+   "https://theirishaesthete.com/tag/roscommon-town/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The gaol, the son, the hanging and the drawings",
+   "src": "https://www.libraryireland.com/IrelandSuperstitions/III-11.php"
+  },
+  {
+   "says": "The widow, the lodger and his papers, as it's told now",
+   "src": "https://www.irishexaminer.com/"
+  },
+  {
+   "says": "The inside has gone",
+   "src": "https://theirishaesthete.com/tag/roscommon-town/"
+  }
+ ],
+ "im": {
+  "f": "old-gaol-roscommon-1910",
+  "w": 1100,
+  "h": 655,
+  "c": {
+   "a": "National Library of Ireland",
+   "l": "No known restrictions",
+   "u": "https://commons.wikimedia.org/wiki/File:Old_Gaol_in_Roscommon_um_1910.jpg"
+  },
+  "cap": "The old gaol at Roscommon in about 1910"
+ },
+ "ex": null
+}

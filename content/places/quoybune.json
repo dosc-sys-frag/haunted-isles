@@ -1,0 +1,70 @@
+{
+ "id": "quoybune",
+ "nat": "Scotland",
+ "n": "The stone that goes for a drink",
+ "pl": "Quoybune, Birsay, Orkney",
+ "k": "stones",
+ "era": "Every New Year",
+ "lat": 59.117,
+ "lon": -3.3061,
+ "tag": "It goes down to the loch at midnight on 31 December, and nobody should be in its way",
+ "text": [
+  "There's a standing stone in a field beside the road at Birsay, thirteen feet high. At the stroke of twelve on 31 December it goes down to the loch and puts its head in the water. Then it walks back, and it doesn't move again for a year.",
+  "It isn't safe to watch. People who did it were found beside it in the morning, dead. One who got away with it was a young man from Glasgow, in the 1800s, who wanted to know if it was true. There was a moon. He walked up and down, and just at midnight he found that he'd got between the stone and the water. He thought that he saw it move. His friends found him when it got light, lying on the ground. He was alive, but he didn't know if it had knocked him down or if he'd only fainted.",
+  "Before that a ship had been wrecked there, one December, and only one of the sailors got to the shore. They took him in at a cottage near the stone, and they told him about it. He said that he'd see for himself. On New Year's Eve he climbed up and sat on the top.",
+  "They found his body in the morning. It had rolled over him, people said, on its way down."
+ ],
+ "visit": "It's in a field beside the main road at Birsay, and you can see it from there. We'd leave it alone on New Year's Eve.",
+ "grade": {
+  "last": "Every New Year",
+  "by": "A young man from Glasgow, in the 1800s",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "R. Menzies Fergusson, Rambling Sketches in the Far North, 1883",
+   "https://archive.org/details/ramblingsketche00ferggoog"
+  ],
+  [
+   "Saints and Stones, on Quoybune",
+   "https://saintsandstones.net/stones-quoybune-journey.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The walk to the loch, the man from Glasgow and the sailor",
+   "src": "https://archive.org/details/ramblingsketche00ferggoog"
+  },
+  {
+   "says": "The height, the road and the loch",
+   "src": "https://saintsandstones.net/stones-quoybune-journey.htm"
+  }
+ ],
+ "im": {
+  "f": "people-sitting-standing-stone-near-loch",
+  "w": 1100,
+  "h": 653,
+  "c": {
+   "a": "Samuel Hibbert, A Description of the Shetland Islands, 1822",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b2201021x/page/n535"
+  },
+  "cap": "People sitting by a standing stone near a loch, in 1822. This one is in Shetland. It isn't the Stone of Quoybune",
+  "x": [
+   {
+    "f": "earls-palace-birsay-1805-stone-same",
+    "w": 1100,
+    "h": 756,
+    "c": {
+     "a": "George Barry, The History of the Orkney Islands, 1805",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/10225797bsb/page/n54"
+    },
+    "cap": "The earl's palace at Birsay in about 1805. The stone is in the same parish"
+   }
+  ]
+ },
+ "ex": null
+}

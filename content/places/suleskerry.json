@@ -34,14 +34,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "suleskerry",
-  "w": 900,
-  "h": 639,
+  "f": "sule-stack-bare-rock-sea-near",
+  "w": 1100,
+  "h": 699,
   "c": {
-   "a": "david glass",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Sule_Skerry_landing_383284_53fec1f1.jpg"
-  }
+   "a": "W. Norrie, in A Vertebrate Fauna of the Orkney Islands, 1891",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/vertebratefaunao00buckrich/page/n82"
+  },
+  "cap": "Sule Stack, the bare rock in the sea near Sule Skerry, in about 1890",
+  "x": [
+   {
+    "f": "seal-people-listening-mermaid-sing-book",
+    "w": 744,
+    "h": 1100,
+    "c": {
+     "a": "John Duncan, in Wonder Tales from Scottish Myth and Legend, 1917",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/wondertalesfroms00mack/page/n152"
+    },
+    "cap": "The seal people listening to a mermaid sing, in a book of Scottish stories"
+   },
+   {
+    "f": "suleskerry",
+    "w": 900,
+    "h": 639,
+    "c": {
+     "a": "david glass",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Sule_Skerry_landing_383284_53fec1f1.jpg"
+    },
+    "cap": "Landing on Sule Skerry"
+   }
+  ]
  },
  "ex": null
 }

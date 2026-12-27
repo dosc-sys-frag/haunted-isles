@@ -1,0 +1,75 @@
+{
+ "id": "hybrasil",
+ "nat": "Ireland",
+ "n": "The man who went to Hy Brasil",
+ "pl": "Carna, Connemara, County Galway",
+ "k": "strange",
+ "era": "April 1668",
+ "lat": 53.32484,
+ "lon": -9.83565,
+ "tag": "He was taken to an island that isn't there, and after he came back he could cure people",
+ "text": [
+  "For hundreds of years there was an island on the maps, west of Galway, called Hy Brasil. Nobody could ever find it, but people saw it sometimes from the shore. In the 1660s a boat was blown out towards it, and the men could see sheep in the fields, and they were too frightened to land.",
+  "In April 1668 a man called Murrough O'Ley was walking by himself near Carna. He'd had a quarrel with his wife. Two or three strangers stopped him, and put him in a boat, and took him to an island, and the people there told him that it was Hy Brasil. He was there for two days. He could see Aran from it, and the hills at home. Then they put something over his eyes and rowed him back, and he found himself on the shore at Galway, very ill, with no idea how he'd got there.",
+  "Seven or eight years later he began to cure people. He could set bones, and he knew what to give you. Nobody had ever taught him. That was written down in 1684 by a man who'd known him since he was a boy.",
+  "Later on people said that somebody on the island had given him a book, and told him not to open it for seven years. He did have a book, and it's in the Royal Irish Academy in Dublin. It's written in Irish, on skin, and every page is divided up into boxes, like something for telling fortunes. In the boxes there are diseases, and the time of year when you get them, and what to do. His family had been doctors for hundreds of years, so he may have had it all along. Not long ago somebody worked out where it came from. A doctor in Baghdad wrote it, in Arabic. It was put into Latin in Sicily in 1281, and somebody in Ireland put the Latin into Irish."
+ ],
+ "visit": "Carna is on the coast road, and you can see the Aran Islands from there. The book is in the Royal Irish Academy in Dublin, and you can look at it online.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Roderic O'Flaherty, West or H-Iar Connaught, with James Hardiman's notes, 1846",
+   "https://archive.org/details/chorographicalde00ofla"
+  ],
+  [
+   "Deborah Hayden, Maynooth University, 2024",
+   "https://leigheas.maynoothuniversity.ie/leigheas-manuscript-of-the-month-august-2024/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The sheep, the strangers, the two days, Galway, and the cures",
+   "src": "https://archive.org/details/chorographicalde00ofla"
+  },
+  {
+   "says": "The book and the seven years, and his family of doctors",
+   "src": "https://archive.org/details/chorographicalde00ofla"
+  },
+  {
+   "says": "The boxes, Latin, Arabic and Baghdad",
+   "src": "https://leigheas.maynoothuniversity.ie/leigheas-manuscript-of-the-month-august-2024/"
+  }
+ ],
+ "im": {
+  "f": "old-map-ireland-island-called-brazil",
+  "w": 991,
+  "h": 1100,
+  "c": {
+   "a": "Redrawn from an old map, artist not known",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/8899f88f-7159-58e0-9790-ae57e87f6cce.jpeg"
+  },
+  "cap": "An old map of Ireland, with an island called Brazil out in the sea on the left",
+  "whole": 1,
+  "x": [
+   {
+    "f": "magic-boat-manannn-who-god-sea",
+    "w": 745,
+    "h": 1100,
+    "c": {
+     "a": "Stephen Reid, in Rolleston, Myths and Legends of the Celtic Race, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/mythslegendscelt00roll/page/n140"
+    },
+    "cap": "The magic boat of Manannán, who was a god of the sea, in a book of Irish stories"
+   }
+  ]
+ },
+ "ex": null
+}

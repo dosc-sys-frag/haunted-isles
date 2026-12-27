@@ -1,0 +1,98 @@
+{
+ "id": "shony",
+ "nat": "Scotland",
+ "n": "Ale for Shony",
+ "pl": "Teampull Mholuaidh, Eoropie, Lewis",
+ "k": "strange",
+ "era": "Until about 1670",
+ "lat": 58.5037,
+ "lon": -6.26,
+ "tag": "One man walked into the sea in the dark with a cup of ale, and called out to something in the water",
+ "text": [
+  "At the end of October all the people in the north of Lewis came to the church at Eoropie. They'd each brought some malt, and they'd made ale out of it. When it was dark they went down to the shore. One of them walked out into the sea with a cup of it until the water was up to his waist. He called out, \"Shony, I give you this cup of ale, hoping that you'll be so kind as to send us plenty of seaweed for our ground.\" And he threw it in.",
+  "Then they all went up to the church, where there was one candle burning on the altar. They stood there and didn't speak. Somebody gave a sign, and the candle was put out, and they went into the fields and drank the rest of the ale, and danced until the morning.",
+  "Shony was a god who lived in the sea, and that's all that anybody could say about him. It took two ministers several years to get it stopped, and that was in about 1670.",
+  "But they went on using the church. If you'd hurt your leg and couldn't get there you carved a leg out of wood, with the wound on it, and sent that, and there was a heap of them on the altar. People who had lost their minds were taken there from all over the north of Scotland. By the 1800s it was in ruins. They were led round it seven times, and sprinkled with water from a well, and then they were tied up and left for the night on the place where the altar used to be. If they slept, they'd get better. There were still people alive in the 1860s who had been through it. One man slept, and he was well for years, and married, and then it came back.",
+  "The church has a roof again now. It stands by itself in the fields, with no electricity, and they light it with oil lamps and candles."
+ ],
+ "visit": "There's a short grass path to it from the road at Eoropie. It's still a church, so look at the times of the services if you want to go in.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Martin Martin, A Description of the Western Islands of Scotland, 1703",
+   "https://archive.org/details/descriptionofwes01mart"
+  ],
+  [
+   "Captain John Dymes, 1630, in W. C. Mackenzie, History of the Outer Hebrides",
+   "https://archive.org/details/historyofouterhe00mackuoft"
+  ],
+  [
+   "Arthur Mitchell, On Various Superstitions, 1863",
+   "https://archive.org/details/mitchell-1863-s-7305id-1398191"
+  ],
+  [
+   "Undiscovered Scotland, on the church",
+   "https://www.undiscoveredscotland.co.uk/lewis/stmoluags/index.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The malt, the man in the sea, the candle and the ministers",
+   "src": "https://archive.org/details/descriptionofwes01mart"
+  },
+  {
+   "says": "The wooden legs on the altar",
+   "src": "https://archive.org/details/historyofouterhe00mackuoft"
+  },
+  {
+   "says": "Seven times round, and the night on the altar",
+   "src": "https://archive.org/details/mitchell-1863-s-7305id-1398191"
+  },
+  {
+   "says": "The roof, and the candles",
+   "src": "https://www.undiscoveredscotland.co.uk/lewis/stmoluags/index.html"
+  }
+ ],
+ "im": {
+  "f": "something-comes-out-sea-drawing-norway",
+  "w": 768,
+  "h": 527,
+  "c": {
+   "a": "Theodor Kittelsen, 1887",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/025f76dd-e021-597f-8075-f3deb374e590.jpeg"
+  },
+  "cap": "Something comes in out of the sea, in a drawing from Norway. It isn't Shony. Nobody ever said what he looked like",
+  "x": [
+   {
+    "f": "harbour-ness-near-church-1875",
+    "w": 1100,
+    "h": 640,
+    "c": {
+     "a": "W. Anderson Smith, Lewsiana, 1875",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/lewsianaorlifein00smit/page/n146"
+    },
+    "cap": "The harbour at Ness, near the church, in about 1875"
+   },
+   {
+    "f": "boats-out-sea-night-old-painting",
+    "w": 1024,
+    "h": 707,
+    "c": {
+     "a": "Painter not known",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/4c7ab181-bcb3-503a-bbb0-b50e627c5ec9.jpeg"
+    },
+    "cap": "Boats out on the sea at night, in an old painting. It isn't Lewis"
+   }
+  ]
+ },
+ "ex": null
+}

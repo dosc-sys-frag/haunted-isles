@@ -38,14 +38,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "dunluce",
-  "w": 900,
-  "h": 675,
+  "f": "dunluce-rock-drawn-1840",
+  "w": 1100,
+  "h": 739,
   "c": {
-   "a": "Unknown",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Dunluce3.JPG"
-  }
+   "a": "W. H. Bartlett, The Scenery and Antiquities of Ireland, 1842",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22012539_0001/page/n134"
+  },
+  "cap": "Dunluce on its rock, drawn in about 1840",
+  "x": [
+   {
+    "f": "banshee-book-irish-stories-she-isnt",
+    "w": 503,
+    "h": 1100,
+    "c": {
+     "a": "H. R. Heaton, in McAnally, Irish Wonders, 1888",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/irishwondersghos00mcan_0/page/n134"
+    },
+    "cap": "A banshee in a book of Irish stories. She isn't Maeve"
+   },
+   {
+    "f": "dunluce",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Unknown",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Dunluce3.JPG"
+    },
+    "cap": "Dunluce on its rock today"
+   }
+  ]
  },
  "ex": null
 }

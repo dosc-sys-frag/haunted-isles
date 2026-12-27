@@ -51,14 +51,28 @@
   }
  ],
  "im": {
-  "f": "standingstonesofsten",
-  "w": 900,
-  "h": 526,
+  "f": "stones-1805-before-captain-mackay-started",
+  "w": 1100,
+  "h": 801,
   "c": {
-   "a": "Wilson44691",
-   "l": "CC0",
-   "u": "https://commons.wikimedia.org/wiki/File:Standing_Stones_of_Stenness_062015.jpg"
-  }
+   "a": "George Barry, The History of the Orkney Islands, 1805",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/10225797bsb/page/n237"
+  },
+  "cap": "The stones in about 1805, before Captain Mackay started breaking them up",
+  "x": [
+   {
+    "f": "standingstonesofsten",
+    "w": 900,
+    "h": 526,
+    "c": {
+     "a": "Wilson44691",
+     "l": "CC0",
+     "u": "https://commons.wikimedia.org/wiki/File:Standing_Stones_of_Stenness_062015.jpg"
+    },
+    "cap": "The stones today"
+   }
+  ]
  },
  "ex": null
 }

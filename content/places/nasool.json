@@ -1,0 +1,65 @@
+{
+ "id": "nasool",
+ "nat": "Ireland",
+ "n": "The lake that goes down the hole",
+ "pl": "Lough Nasool, near Geevagh, County Sligo",
+ "k": "strange",
+ "era": "1933, 1964, 1989 and since",
+ "lat": 54.10542,
+ "lon": -8.31493,
+ "tag": "One morning there's no water in it, and people wait to hear what's going to happen",
+ "text": [
+  "In the oldest stories in Ireland there's a giant called Balor, who had an eye that he only opened in battle. It took four men to lift the lid, and one look from it could finish a whole army. A young man called Lugh hit him in the eye with a stone from a sling. It knocked the eye out through the back of his head, and where the eye fell it burnt a great hole in the ground. That's Lough Nasool. The name means the lake of the eye.",
+  "It's about forty acres of water, and every twenty or thirty years it goes. In 1933 it went in one night. In the morning there was nothing but mud, with heaps of eels and trout flapping about in it, and the people who lived there shared them out. It went again in 1964, and they cut rushes and laid a path across, so that they could walk out to the middle. There was a big hole. They looked down it, and there was another hole at the bottom of that one, and they could hear the water a long way below.",
+  "People say that it means trouble. After 1933 there was the war in Spain, and then the Second World War. After 1964 there were the Troubles. When it went again in August 1989 there was a man from the television there, and people told him that they were waiting to see.",
+  "A scientist has been down to look at the hole. He thinks that there are caves underneath, and that every so often whatever is blocking them gives way. He admitted that he wasn't sure. It has gone again since then. The water always comes back."
+ ],
+ "visit": "It's a small lake that you can see from the road, between Geevagh and Riverstown. If it's empty, don't walk out on it. It's deep mud over a hole.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "RTÉ News, October 1989",
+   "https://www.rte.ie/archives/2019/0930/1079090-disappearing-sligo-lake/"
+  ],
+  [
+   "Marese McDonagh, The Irish Times",
+   "https://www.irishtimes.com/news/geology-not-myth-behind-mystery-of-disappearing-lake-1.1020857"
+  ],
+  [
+   "The Second Battle of Mag Tuired, University College Cork",
+   "https://celt.ucc.ie/published/T300010.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "1933, 1964 and 1989, the wars, and the scientist who couldn't explain it",
+   "src": "https://www.rte.ie/archives/2019/0930/1079090-disappearing-sligo-lake/"
+  },
+  {
+   "says": "The fish, the rushes and the two holes",
+   "src": "https://www.irishtimes.com/news/geology-not-myth-behind-mystery-of-disappearing-lake-1.1020857"
+  },
+  {
+   "says": "Balor, the four men and the eye",
+   "src": "https://celt.ucc.ie/published/T300010.html"
+  }
+ ],
+ "im": {
+  "f": "old-map-lake-slovenia-that-also",
+  "w": 1100,
+  "h": 761,
+  "c": {
+   "a": "Mapmaker not known",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/72e66619-1006-59c7-aa00-2947fdf8e225.jpeg"
+  },
+  "cap": "An old map of a lake in Slovenia that also runs out through holes in the ground, and comes back. It isn't Lough Nasool"
+ },
+ "ex": null
+}

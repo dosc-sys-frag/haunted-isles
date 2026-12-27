@@ -45,7 +45,21 @@
    "a": "Ken Craig",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Hjaltadans.jpg"
-  }
+  },
+  "cap": "The moor on Fetlar",
+  "x": [
+   {
+    "f": "elves-dancing-ring-night-while-others",
+    "w": 868,
+    "h": 550,
+    "c": {
+     "a": "Olaus Magnus, Historia de Gentibus Septentrionalibus, 1555",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bub_gb_sl78x0zONeEC/page/n201"
+    },
+    "cap": "Elves dancing in a ring at night while others play for them. It was printed in 1555, and it's meant to be Sweden"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,87 @@
+{
+ "id": "maddogcure",
+ "nat": "Ireland",
+ "n": "The family who could cure a mad dog's bite",
+ "pl": "Glan, near Glangevlin, County Cavan",
+ "k": "strange",
+ "era": "1880s and 1890s",
+ "lat": 54.1949,
+ "lon": -7.8927,
+ "tag": "He was bitten by a mad dog, and lay down in his garden, and dreamed that the cure was growing under his head",
+ "text": [
+  "Two brothers called McGovern lived on opposite sides of a lake in Cavan. One day they were out in the boat, and a dog came swimming towards them, and they pulled it in. It was mad, and it bit one of them. In those days people didn't expect to live after that. He walked about in the fields all night, and when he couldn't walk any further he lay down in his own garden. He dreamed that there was a plant growing under his head, and that it would cure him, and he was shown how to make it. When he woke up it was there. He took it, and he lived.",
+  "After that people came to the McGoverns from all over the north. They had to come within nine days, and they couldn't cross any water. You got three days of barley cakes and a green drink that tasted horrible. Only the eldest son knew what was in it, and he only ever told his eldest son. In 1888 the family had thirty people to cure at once. All of them had eaten the same pig, and a mad dog had bitten it.",
+  "The people who ran the workhouses used to send them patients, and then the government said that they weren't to be paid. It came up in Parliament. A member said that Philip McGovern's family had been curing people for more than two hundred years, and everybody laughed. The government offered to look into it properly, if the family would tell them the recipe. They said that they couldn't. It had to go from father to son.",
+  "Not everybody who's bitten by a mad dog falls ill, but the ones who do nearly always die. There's been a vaccine since 1885, and that does work. Nobody outside the family has ever found out what was in the drink."
+ ],
+ "visit": "There's nothing to see, and the farm was somebody's home. If an animal bites you abroad, get to a hospital the same day.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lady Wilde, Ancient Cures, Charms, and Usages of Ireland, 1890",
+   "https://archive.org/details/cu31924098811023"
+  ],
+  [
+   "House of Commons, 4 September 1895",
+   "https://api.parliament.uk/historic-hansard/commons/1895/sep/04/hydrophobia"
+  ],
+  [
+   "House of Commons, 11 February 1897",
+   "https://api.parliament.uk/historic-hansard/commons/1897/feb/11/rabies-mr-mgoverns-treatment"
+  ],
+  [
+   "Jonathan Smyth, Anglo-Celt, 2022",
+   "https://www.anglocelt.ie/?p=77011"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The dog, the dream, the nine days, the green drink and the barley cakes",
+   "src": "https://archive.org/details/cu31924098811023"
+  },
+  {
+   "says": "Philip McGovern, Charles I and the laughter",
+   "src": "https://api.parliament.uk/historic-hansard/commons/1895/sep/04/hydrophobia"
+  },
+  {
+   "says": "Father to son",
+   "src": "https://api.parliament.uk/historic-hansard/commons/1897/feb/11/rabies-mr-mgoverns-treatment"
+  },
+  {
+   "says": "The thirty people and the pig",
+   "src": "https://www.anglocelt.ie/?p=77011"
+  }
+ ],
+ "im": {
+  "f": "somebody-elses-cure-for-bite-mad",
+  "w": 707,
+  "h": 1100,
+  "c": {
+   "a": "Printed sheet signed R. M.",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/28c11484-0d83-53af-a9c9-a41880b4faa9.jpeg"
+  },
+  "cap": "Somebody else's cure for the bite of a mad dog, on an old printed sheet. It doesn't work, and it isn't the McGoverns'",
+  "whole": 1,
+  "x": [
+   {
+    "f": "mad-dog-drawn-life-old-book",
+    "w": 1100,
+    "h": 769,
+    "c": {
+     "a": "Drawing after Sanson",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/4a55c9c1-0333-53b3-b300-631a6a9923f1.jpeg"
+    },
+    "cap": "A mad dog, drawn from life in an old book. It isn't one of the Cavan ones"
+   }
+  ]
+ },
+ "ex": null
+}

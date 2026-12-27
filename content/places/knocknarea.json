@@ -29,14 +29,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "knocknarea",
-  "w": 900,
-  "h": 675,
+  "f": "queen-maeve-druid-book-irish-stories",
+  "w": 747,
+  "h": 1100,
   "c": {
-   "a": "Unknown",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Sligo.jpg"
-  }
+   "a": "Stephen Reid, in Rolleston, Myths and Legends of the Celtic Race, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/mythslegendscelt00roll/page/n254"
+  },
+  "cap": "Queen Maeve with a druid, in a book of Irish stories",
+  "x": [
+   {
+    "f": "knocknarea",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Unknown",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Sligo.jpg"
+    },
+    "cap": "Knocknarea, with the cairn on top"
+   }
+  ]
  },
  "ex": null
 }

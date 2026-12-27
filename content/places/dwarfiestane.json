@@ -51,14 +51,28 @@
   }
  ],
  "im": {
-  "f": "dwarfiestane",
-  "w": 900,
-  "h": 675,
+  "f": "stone-1913-man-sitting-end",
+  "w": 1100,
+  "h": 713,
   "c": {
-   "a": "Grovel at English Wikipedia",
-   "l": "CC BY 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Dwarfie_Stane,_Island_of_Hoy,_Orkney.jpg"
-  }
+   "a": "Valentine and Sons, in The Pirate, 1913 edition",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bwb_S0-DNN-367/page/n352"
+  },
+  "cap": "The stone in about 1913, with a man sitting at the end of it",
+  "x": [
+   {
+    "f": "dwarfiestane",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Grovel at English Wikipedia",
+     "l": "CC BY 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Dwarfie_Stane,_Island_of_Hoy,_Orkney.jpg"
+    },
+    "cap": "The Dwarfie Stane today"
+   }
+  ]
  },
  "ex": null
 }

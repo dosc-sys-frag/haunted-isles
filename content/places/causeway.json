@@ -30,14 +30,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "causeway",
-  "w": 900,
-  "h": 608,
+  "f": "causeway-bad-weather-drawn-1840",
+  "w": 1100,
+  "h": 751,
   "c": {
-   "a": "Lindy Buckley from Nanjing, China",
-   "l": "CC BY 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_%2836834542085%29.jpg"
-  }
+   "a": "W. H. Bartlett, The Scenery and Antiquities of Ireland, 1842",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22012539_0001/page/n111"
+  },
+  "cap": "The Causeway in bad weather, drawn in about 1840",
+  "x": [
+   {
+    "f": "people-out-stones-drawn-1840",
+    "w": 1100,
+    "h": 754,
+    "c": {
+     "a": "W. H. Bartlett, The Scenery and Antiquities of Ireland, 1842",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012539_0001/page/n124"
+    },
+    "cap": "People out on the stones, drawn in about 1840"
+   },
+   {
+    "f": "finn-book-irish-stories",
+    "w": 1100,
+    "h": 803,
+    "c": {
+     "a": "H. R. Heaton, in McAnally, Irish Wonders, 1888",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/irishwondersghos00mcan_0/page/n178"
+    },
+    "cap": "Finn, in a book of Irish stories"
+   },
+   {
+    "f": "causeway",
+    "w": 900,
+    "h": 608,
+    "c": {
+     "a": "Lindy Buckley from Nanjing, China",
+     "l": "CC BY 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_%2836834542085%29.jpg"
+    },
+    "cap": "The stones, with the sea coming in"
+   }
+  ]
  },
  "ex": null
 }

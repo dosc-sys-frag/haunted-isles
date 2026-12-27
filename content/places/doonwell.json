@@ -42,7 +42,21 @@
    "a": "National Library of Ireland",
    "l": "No known restrictions",
    "u": "https://commons.wikimedia.org/wiki/File:Doon_Well,_Donegal_Highlands,_Termon,_Co._Donegal_(25933945433).jpg"
-  }
+  },
+  "cap": "Doon Well in an old photograph",
+  "x": [
+   {
+    "f": "people-doon-well-1890s-one-them",
+    "w": 1100,
+    "h": 771,
+    "c": {
+     "a": "The Donegal Highlands, 1894",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/illustratedediti00mcde/page/n262"
+    },
+    "cap": "People at Doon Well in the 1890s, one of them with her head right down to the ground"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,80 @@
+{
+ "id": "pigmiesisle",
+ "nat": "Scotland",
+ "n": "The Pygmies' Isle",
+ "pl": "Luchruban, near the Butt of Lewis",
+ "k": "strange",
+ "era": "About 1549",
+ "lat": 58.5108,
+ "lon": -6.2807,
+ "tag": "There's a little church on the rock, and people dug up the floor to look at the bones",
+ "text": [
+  "There's a rock just off the cliffs near the Butt of Lewis with a building on it that's eight feet long. People on Lewis said that the pygmies had built it, and that they were buried under the floor. In about 1549 the Dean of the Isles went over to see. A lot of people had been digging there already, from several different countries, and he had a go himself. He found some very small bones, and some small round skulls.",
+  "In 1630 an English captain dug up some more. He looked at them, and he said that he could hardly believe they were human. Irish people used to come over specially to get them. The place is called Luchruban, and it's nearly the same word as leprechaun.",
+  "They knew all about them in Ness, even in 1905. The pygmies were Spaniards, somebody said, and they'd come five hundred years before Christ. They lived on buffaloes, and killed them by throwing knives. Some big yellow men came from Argyll and drove them on to the rock. A saint called Frangus was unkind to the pygmies, and they hanged him.",
+  "Not long before that a doctor had dug there properly. There was a passage from the little church, less than two feet wide, that led to a round room with a hearth in it, and somebody had lived there. They sent the bones to London. They were the bones of lambs, and a dog, and a rock pigeon, and several gulls. So there were never any pygmies buried there. But somebody made those rooms, and got in and out of them by a hole that you'd have to crawl through on your stomach.",
+  "You can see it from the cliff path. It's too dangerous to climb across to it."
+ ],
+ "visit": "You can see it from the cliff path south of the lighthouse at the Butt of Lewis. Getting on to it is dangerous, so look from the top.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Donald Monro, Dean of the Isles, about 1549, and Sir George Mackenzie",
+   "https://archive.org/details/bim_eighteenth-century_description-of-the-weste_1774"
+  ],
+  [
+   "Captain John Dymes, 1630, in W. C. Mackenzie, History of the Outer Hebrides",
+   "https://archive.org/details/historyofouterhe00mackuoft"
+  ],
+  [
+   "W. C. Mackenzie, Notes on the Pigmies Isle, 1905",
+   "https://archive.org/details/in.ernet.dli.2015.71017"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Dean and the round heads",
+   "src": "https://archive.org/details/bim_eighteenth-century_description-of-the-weste_1774"
+  },
+  {
+   "says": "The English captain, and the Irish visitors",
+   "src": "https://archive.org/details/historyofouterhe00mackuoft"
+  },
+  {
+   "says": "The Spaniards, the buffaloes, St Frangus, the rooms, and what the bones were",
+   "src": "https://archive.org/details/in.ernet.dli.2015.71017"
+  }
+ ],
+ "im": {
+  "f": "pygmies-riding-out-fight-cranes-people",
+  "w": 819,
+  "h": 557,
+  "c": {
+   "a": "Olaus Magnus, Historia de Gentibus Septentrionalibus, 1555",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bub_gb_sl78x0zONeEC/page/n160"
+  },
+  "cap": "Pygmies riding out to fight the cranes. People in 1555 believed that they lived in Greenland",
+  "x": [
+   {
+    "f": "what-left-little-church-measured-dug",
+    "w": 1100,
+    "h": 701,
+    "c": {
+     "a": "W. C. Mackenzie, in Proceedings of the Society of Antiquaries of Scotland, 1905",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/in.ernet.dli.2015.71017/page/n301"
+    },
+    "cap": "What was left of the little church, measured when it was dug out shortly before 1905",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

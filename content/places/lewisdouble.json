@@ -1,0 +1,74 @@
+{
+ "id": "lewisdouble",
+ "nat": "Scotland",
+ "n": "The man who looked just like him",
+ "pl": "Near Bragar, Isle of Lewis",
+ "k": "haunt",
+ "era": "About 1695",
+ "lat": 58.3345,
+ "lon": -6.6291,
+ "tag": "It followed him about in the fields and asked him stupid questions",
+ "text": [
+  "In about 1695 there was a man living near Bragar, on Lewis, who was haunted, and the thing that haunted him looked exactly like him. When he was out working it walked along beside him, asking one silly question after another. In the evenings it came home with him. It never said a word in the house, and nobody could see it but him.",
+  "He told a neighbour. The neighbour said that next time it came he should throw a hot coal in its face. So he did, the next night. All his family saw the coal go across the room, and they couldn't see what he was throwing it at.",
+  "The day after that it was waiting for him in the fields. It beat him so badly that he was in bed for two weeks.",
+  "The minister came, with some friends, and they prayed with him. It made no difference. A twelve-year-old girl who lived a mile from Bragar had one too. It was the same height as she was, with the same dress on, and it copied everything that she did. They taught her the Lord's Prayer, and hers went away.",
+  "Martin Martin, who was from Skye, wrote all this down when he was travelling round the islands. The last he heard was a year after he'd left Lewis, and the man still had it."
+ ],
+ "visit": "Nobody knows which house it was. Bragar is on the main road on the west side of Lewis, and the pin is only on the village.",
+ "grade": {
+  "last": "About 1695",
+  "by": "A man near Bragar, every day",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Martin Martin, A Description of the Western Islands of Scotland, 1703",
+   "https://archive.org/details/descriptionofwes01mart"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The questions, the coal, the beating, the girl, and a year later",
+   "src": "https://archive.org/details/descriptionofwes01mart"
+  }
+ ],
+ "im": {
+  "f": "two-men-cloaks-painted-germany-1820",
+  "w": 1100,
+  "h": 869,
+  "c": {
+   "a": "Caspar David Friedrich",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/88c8ce33-120e-5f3d-a5a6-49233ad82d74.jpeg"
+  },
+  "cap": "Two men in cloaks, painted in Germany in about 1820. They aren't the man from Lewis and his double",
+  "x": [
+   {
+    "f": "dark-figure-below-burial-ground-trumisgarry",
+    "w": 1100,
+    "h": 571,
+    "c": {
+     "a": "A. Goodrich-Freer, Outer Isles, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/outerislesgoodri00good/page/n336"
+    },
+    "cap": "A dark figure below the burial ground at Trumisgarry. It's on North Uist, two islands south"
+   },
+   {
+    "f": "house-itself-moor-1905-this-one",
+    "w": 1100,
+    "h": 682,
+    "c": {
+     "a": "J. A. MacCulloch, The Misty Isle of Skye, 1905",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/mistyisleofskyei00macc/page/n180"
+    },
+    "cap": "A house by itself on the moor, in about 1905. This one is on Skye"
+   }
+  ]
+ },
+ "ex": null
+}

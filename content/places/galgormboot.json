@@ -1,0 +1,63 @@
+{
+ "id": "galgormboot",
+ "nat": "N. Ireland",
+ "n": "The boot with no sole",
+ "pl": "Galgorm, near Ballymena, County Antrim",
+ "k": "strange",
+ "era": "About 1650",
+ "lat": 54.8518,
+ "lon": -6.3108,
+ "tag": "Dr Colville sold his soul to the Devil for as much gold as would go into his boot",
+ "text": [
+  "In the 1600s there was a clergyman at Galgorm Castle called Dr Colville, who had a great deal more money than a clergyman ought to. This is how he got it. He was fishing in the river one summer evening when a tall dark gentleman came and stood beside him. It was the Devil, and he wanted to buy his soul. They argued about the price. In the end they settled on one of the doctor's long boots, full of gold, at midnight, in the study.",
+  "The study was upstairs. The doctor cut the sole out of the boot, and he cut a hole in the floor and nailed the boot over it. The Devil tipped in a bag of gold and it wasn't full, so he tipped in another. The room underneath had to be filled up first.",
+  "Years later he came to collect. The doctor was reading his Bible, and he had an inch of candle in his fingers. He asked if he could just stay until it had burnt out. The Devil said that he could. So the doctor blew it out, and put it in the Bible, and shut the book. The Devil isn't allowed to touch a Bible. He went away, and left a smell of brimstone behind him.",
+  "They put the Bible in an iron box with the candle still in it, and threw it in the deepest part of the river. It's called Colville's Hole. There was a school near by, and for years the boys used to dive down there to see who was brave enough to touch the box. Whenever they whitewashed the castle it wouldn't come out white, because it had been built with the Devil's money.",
+  "A maid in Scotland was taken to court in those days for calling up the Devil. She said that yes, she had done it, she wanted to find some stolen silver. They asked her where she'd learnt how. It was in Dr Colville's house, she said. He was always doing it."
+ ],
+ "visit": "The castle is in the grounds of a golf club, and you can't go in. The river runs past it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "John M. Dickson, The Colville Family in Ulster, 1899",
+   "https://archive.org/details/ulsterjournalofa05ulst_0"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The river, the boot, the candle, the box, the boys and the maid in Scotland",
+   "src": "https://archive.org/details/ulsterjournalofa05ulst_0"
+  }
+ ],
+ "im": {
+  "f": "devil-stands-behind-man-his-desk",
+  "w": 886,
+  "h": 1100,
+  "c": {
+   "a": "French print, artist not known",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/15e3feed-19c5-5f34-af21-d2890b647c3e.jpeg"
+  },
+  "cap": "The Devil stands behind a man at his desk and tells him what to write, in an old French print. It isn't Dr Colville",
+  "x": [
+   {
+    "f": "devil-bags-gold-old-picture-he",
+    "w": 811,
+    "h": 1100,
+    "c": {
+     "a": "Artist not known",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/4143aed0-37df-57bb-aa65-79030fdf2764.jpeg"
+    },
+    "cap": "A devil with bags of gold, in an old picture. He isn't the one at Galgorm"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,62 @@
+{
+ "id": "beetlebattle",
+ "nat": "Ireland",
+ "n": "The battle at Ross Errilly",
+ "pl": "Ross Errilly Friary, near Headford, County Galway",
+ "k": "strange",
+ "era": "Summer 1688",
+ "lat": 53.4797,
+ "lon": -9.13172,
+ "tag": "They'd been told that the fairies were going to fight there, so they came to watch",
+ "text": [
+  "Everybody round Headford knew that there was going to be a battle. The fairies of Connacht, who live under Knockma, were going to fight the fairies of Scotland, and it would be at the old friary at Ross. Everybody knew the day. People came from miles away. They sat about there from the morning on, all through a long summer's day, and nothing happened. The sun went down. They were getting up to go home.",
+  "Then the sky went dark, and there was a humming noise. The two armies came over from different sides, and they were beetles. They met above the church. There were thousands and thousands of them, and they fell out of the air dead, and the others came in at the windows until you couldn't see the floor.",
+  "Somebody told that to Sir William Wilde in the 1860s, and he knew what it was. He'd read an old letter from a man in Dublin to a bishop, about the summer of 1688. There was a plague of big brown beetles called cockchafers. They turned up on the coast of Galway, and they got as far as Headford. In the daytime they hung in the trees in lumps. At sunset they all got up together, with a noise like drums a long way off, and it was dark for two or three miles. They ate every leaf in the county, and it looked like the middle of winter. They dropped off the ceiling into people's dinners.",
+  "The man who had told him the story was very surprised to hear that it had really happened."
+ ],
+ "visit": "The ruins stand by themselves in the fields near Headford. They're free, and they're some of the best in Ireland.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Sir William Wilde, Lough Corrib, 1867",
+   "https://archive.org/details/loughcorribitssh00wildiala"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The battle, as it was told to Sir William Wilde, and the swarm of 1688",
+   "src": "https://archive.org/details/loughcorribitssh00wildiala"
+  }
+ ],
+ "im": {
+  "f": "ross-errilly-book-that-tells-story",
+  "w": 1100,
+  "h": 636,
+  "c": {
+   "a": "William Wilde, Lough Corrib, 1872",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/loughcorribitssh00wildiala/page/n125"
+  },
+  "cap": "Ross Errilly, in the book that tells the story of the beetles",
+  "x": [
+   {
+    "f": "cockchafer-very-close-isnt-ross-errilly",
+    "w": 1100,
+    "h": 825,
+    "c": {
+     "a": "Photographer not known",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/18caa3c3-029e-53e3-b50d-884da504791e.jpeg"
+    },
+    "cap": "A cockchafer, very close. It isn't from Ross Errilly"
+   }
+  ]
+ },
+ "ex": null
+}

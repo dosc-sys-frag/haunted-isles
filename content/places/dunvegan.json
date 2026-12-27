@@ -37,7 +37,21 @@
    "a": "Otter",
    "l": "GFDL",
    "u": "https://commons.wikimedia.org/wiki/File:Dunvegan_Castle_-_entrance.jpg"
-  }
+  },
+  "cap": "Dunvegan Castle today",
+  "x": [
+   {
+    "f": "castle-1880s",
+    "w": 1100,
+    "h": 873,
+    "c": {
+     "a": "MacGibbon and Ross, The Castellated and Domestic Architecture of Scotland, volume 3, 1889",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes03macguoft/page/n105"
+    },
+    "cap": "The castle in the 1880s"
+   }
+  ]
  },
  "ex": null
 }

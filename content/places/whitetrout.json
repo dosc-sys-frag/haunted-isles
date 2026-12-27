@@ -1,0 +1,90 @@
+{
+ "id": "whitetrout",
+ "nat": "Ireland",
+ "n": "The white trout",
+ "pl": "The Pigeon Hole, Cong, County Galway",
+ "k": "strange",
+ "era": "Told in 1831",
+ "lat": 53.54221,
+ "lon": -9.30696,
+ "tag": "It screamed when he put his knife into it, and jumped out of the pan",
+ "text": [
+  "A lady who lived beside the lake at Cong was going to marry a king's son, and he was murdered, and somebody threw him into the water. She went out of her mind. Then one day she was gone. Not long after that there was a white trout in the river that runs under the ground there, in a cave called the Pigeon Hole, and it never went away. Nobody had seen a white one before. They thought that it was probably a fairy, and nobody hurt it.",
+  "One day a soldier laughed at all this and said that he'd have it for his dinner. He caught it without any trouble, and put it in a frying pan. It squealed. He turned it over when he thought that one side was done, and there wasn't a mark on it. He did the other side. He turned it over and over, and it wouldn't cook. In the end he thought that he'd eat it as it was, and he stuck his knife in.",
+  "It gave a terrible scream and jumped on to the floor, and there was a woman standing there, in white, with a gold band round her hair, and blood running down her arm. \"Look where you cut me, you villain,\" she said. She was waiting in that river for the man she was going to marry, and he was coming to her by water. If she'd missed him while she was in the frying pan, she said, she'd turn the soldier into a minnow, and hunt him up and down for ever. She told him to take her back.",
+  "He said that he couldn't throw a lady in the river. Then she wasn't there, and it was only the trout, lying on the floor. He put it on a clean plate and ran all the way. When it went into the water the whole river turned red for a moment. He was a different man after that. He never ate fish again.",
+  "There are steps down into the Pigeon Hole, under the trees, and you can hear the river before you see it. In the 1800s an old woman used to take you, with a burning wisp of straw. Oscar Wilde's father went down there with his friends when he was a boy, in the 1820s, to steal the trout. They were looking for the one with the red mark on its side, where the knife went in."
+ ],
+ "visit": "The Pigeon Hole is in the woods west of Cong. There are steps down into it, and they're wet and dark, so take a torch and go slowly.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. B. Yeats, Fairy and Folk Tales, with Samuel Lover's story of 1831",
+   "https://www.gutenberg.org/ebooks/33887"
+  ],
+  [
+   "Sir William Wilde, Lough Corrib, 1867",
+   "https://archive.org/details/loughcorribitssh00wildiala"
+  ],
+  [
+   "Caesar Otway, A Tour in Connaught, 1839",
+   "https://archive.org/details/tourinconnaughtc00otwauoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The lady, the soldier, the frying pan and the river",
+   "src": "https://www.gutenberg.org/ebooks/33887"
+  },
+  {
+   "says": "The boys who went to steal it, and its red mark",
+   "src": "https://archive.org/details/loughcorribitssh00wildiala"
+  },
+  {
+   "says": "The old woman and the burning straw",
+   "src": "https://archive.org/details/tourinconnaughtc00otwauoft"
+  }
+ ],
+ "im": {
+  "f": "down-pigeon-hole-looking-back-up",
+  "w": 511,
+  "h": 1100,
+  "c": {
+   "a": "J. Harris Stone, Connemara, 1906",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/connemaraneighbo00ston/page/n182"
+  },
+  "cap": "Down in the Pigeon Hole, looking back up the steps to the daylight",
+  "x": [
+   {
+    "f": "trout-turns-into-woman-shows-soldier",
+    "w": 942,
+    "h": 1100,
+    "c": {
+     "a": "Samuel Lover, Legends and Stories of Ireland, 1831",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/legendsstories00love/page/n72"
+    },
+    "cap": "The trout turns into a woman and shows the soldier where he cut her, in the first book to print the story"
+   },
+   {
+    "f": "way-down-into-pigeon-hole-among",
+    "w": 542,
+    "h": 1100,
+    "c": {
+     "a": "J. Harris Stone, Connemara, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/connemaraneighbo00ston/page/n181"
+    },
+    "cap": "The way down into the Pigeon Hole, among the trees"
+   }
+  ]
+ },
+ "ex": null
+}

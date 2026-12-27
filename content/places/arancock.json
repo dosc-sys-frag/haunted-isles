@@ -1,0 +1,82 @@
+{
+ "id": "arancock",
+ "nat": "Ireland",
+ "n": "The boats that weren't there",
+ "pl": "Inis Meáin, Aran Islands, County Galway",
+ "k": "strange",
+ "era": "Told in 1898",
+ "lat": 53.08373,
+ "lon": -9.58919,
+ "tag": "Some of the boats out at night belonged to the fairies, so a man took his cockerel fishing",
+ "text": [
+  "When the men of Aran were out fishing at night there were often other boats near them. They looked like anybody's boats, but there were fairies in them. Nobody ever talked to you from one of them, and they never stayed after one o'clock in the morning. If you rowed over to have a word they weren't there.",
+  "They said on Aran that a cock always crows at one in the morning on 1 March. So a man on one of the islands took his cock out with him that night, to see what the other boats would do. They were all round him, with their nets down. The bird crowed, and there was nothing on the water but him. \"That is how they were detected,\" said the man who told the story.",
+  "He had it from people on the middle island. He said that he didn't believe in fairies himself, but if you stayed on that island for long enough you'd start to. There's everything in the sea that there is on the land, they told him. On a calm day you can look down and see their cattle. Three men caught a horse in their nets one night when they were after mackerel, and they let it go. Some people in Kinvara found that their oats were being eaten. They sat up to watch, and it was five or six horses that had come up out of the sea.",
+  "A fisherman once threw a stone at a black gull, out there, when the sea was covered with them, and hit it on the head. His boat went down until the water was over the oars, and he only just got home. Those were no right gulls, he said.",
+  "It was as well to take holy water in the boat, and a pinch of salt. An old man called Pat Dirane said that there was something else, and that he'd never told it to anybody in the world. You stick a needle in under the collar of your coat, and not one of them can touch you."
+ ],
+ "visit": "Boats go to Inis Meáin from Rossaveel all year, and from Doolin in the season. You can walk round the whole of it in a day.",
+ "grade": {
+  "last": "Told in 1898",
+  "by": "Fishermen out at night",
+  "temper": 2,
+  "place": 4
+ },
+ "src": [
+  [
+   "Lady Gregory, Visions and Beliefs in the West of Ireland, 1920",
+   "https://www.gutenberg.org/ebooks/43973"
+  ],
+  [
+   "J. M. Synge, The Aran Islands, 1907",
+   "https://archive.org/details/aranislands12syng"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The boats, the cock, the horses, the oats and the black gulls, as they were told in 1898",
+   "src": "https://www.gutenberg.org/ebooks/43973"
+  },
+  {
+   "says": "Pat Dirane and the needle",
+   "src": "https://archive.org/details/aranislands12syng"
+  }
+ ],
+ "im": {
+  "f": "two-curraghs-off-aran-islands-1900",
+  "w": 1100,
+  "h": 758,
+  "c": {
+   "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n186"
+  },
+  "cap": "Two curraghs off the Aran Islands, in about 1900",
+  "x": [
+   {
+    "f": "men-curragh-edge-sea-aran-islands",
+    "w": 1100,
+    "h": 744,
+    "c": {
+     "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n182"
+    },
+    "cap": "Men in a curragh at the edge of the sea, on the Aran Islands"
+   },
+   {
+    "f": "cock-old-book-birds",
+    "w": 473,
+    "h": 472,
+    "c": {
+     "a": "After Thomas Bewick",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/f02d960c-c59b-5739-895c-d871e21e82bf.jpeg"
+    },
+    "cap": "A cock in an old book of birds"
+   }
+  ]
+ },
+ "ex": null
+}

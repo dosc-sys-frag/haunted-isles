@@ -1,0 +1,57 @@
+{
+ "id": "killerystring",
+ "nat": "Ireland",
+ "n": "The straining string",
+ "pl": "Killery, near Ballintogher, County Sligo",
+ "k": "strange",
+ "era": "In use by 1892",
+ "lat": 54.22439,
+ "lon": -8.34349,
+ "tag": "It cured a sprained ankle, and people who'd gone to America wrote home for some",
+ "text": [
+  "If you'd sprained your ankle, or your back hurt, you went to the old graveyard at Killery and looked for a small square stone sticking up out of the grass. There was a piece of string tied round it. You took it off, and tied on a new one that you'd brought with you. You put the old one on whatever was hurting.",
+  "But you had to turn the eggs first. They were seven smooth stones, the shape of eggs, and they lay on a flat one beside it. You turned them round one at a time, with your thumb and your second finger, the way the sun goes, and said a prayer for each. People had thrown them in the river, and somebody broke one, and they were always back in the morning without a mark on them.",
+  "A young man who lived twelve miles off hurt himself badly, and that evening nobody could find his old nurse. She came in the next morning with a bit of string. She'd walked to Killery and back in the night.",
+  "People who'd gone to live in America used to write home and ask for a string to be sent to them. They trusted it more than they trusted American doctors."
+ ],
+ "visit": "The ruined church and its graveyard are beside the road on the south side of Lough Gill. If the stones and the string are there, leave them where they are.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. G. Wood-Martin, History of Sligo, 1892",
+   "https://archive.org/details/historyofsligoco00wooduoft"
+  ],
+  [
+   "W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, 1902",
+   "https://archive.org/details/cu31924092530553"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The string, the seven stones, the prayers, the river and America",
+   "src": "https://archive.org/details/historyofsligoco00wooduoft"
+  },
+  {
+   "says": "The old nurse who walked there in the night",
+   "src": "https://archive.org/details/cu31924092530553"
+  }
+ ],
+ "im": {
+  "f": "stones-killery-straining-stone-standing-corner",
+  "w": 1100,
+  "h": 647,
+  "c": {
+   "a": "Wood-Martin, History of Sligo, 1892",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyofsligoco00wooduoft/page/n425"
+  },
+  "cap": "The stones at Killery, with the straining stone standing at the corner of the slab"
+ },
+ "ex": null
+}

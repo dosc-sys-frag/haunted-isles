@@ -1,0 +1,94 @@
+{
+ "id": "banaghersand",
+ "nat": "N. Ireland",
+ "n": "The sand that beats the Devil",
+ "pl": "Banagher Old Church, near Dungiven, County Londonderry",
+ "k": "strange",
+ "era": "In use by 1802",
+ "lat": 54.9025,
+ "lon": -6.9476,
+ "tag": "If you threw a handful of the saint's sand over the jockey, his horse won",
+ "text": [
+  "St Muiredach O'Heney is buried beside his church at Banagher, in a stone tomb that's built like a tiny house. It stands on a hill of sand. If you were at the races, and you had some of the sand from beside his tomb, you threw it over the jockey as he went by, and his horse came first. They were still doing it in 1802.",
+  "It worked on other things too. It was meant to be for driving off evil, and it was stronger than the Devil, and people found that you could use it for almost anything. There's an old saying in Ireland, \"That beats Banagher, and Banagher beats the Devil,\" and some people will tell you that it's about the sand. You can't just help yourself to the sand. One of the saint's own family has to pick it up for you.",
+  "When the church was going to be built nobody could agree where to put it. A deer came along with a book tied to her antlers and showed them.",
+  "There's a serpent up the valley, in a pool in the river. It's called Lig na Peiste. St Patrick got rid of all the snakes in Ireland, but he only chained that one to the bottom. It's allowed up every seven years, people used to say, and you can hear the chain."
+ ],
+ "visit": "It's open, and it's free, on Carnanbane Road near Dungiven. The church and the tomb are protected, so don't dig there.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "G. V. Sampson, 1802, in the Dublin Penny Journal, 1833",
+   "https://archive.org/details/jstor-30002835"
+  ],
+  [
+   "The Irish Times, from 1931",
+   "https://www.irishtimes.com/news/that-beats-banagher-1.318057"
+  ],
+  [
+   "Department for Communities",
+   "https://www.communities-ni.gov.uk/heritage-sites/banagher-church"
+  ],
+  [
+   "Ulster Historical Foundation, from the 1830s",
+   "https://ulsterhistoricalfoundation.com/history-from-headstones/case-studies/folklore-in-the-ordnance-survey-memoirs"
+  ],
+  [
+   "P. W. Joyce, Irish Names of Places, 1869",
+   "https://archive.org/details/originhistoryofi01joycuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The tomb, the races and the jockey",
+   "src": "https://archive.org/details/jstor-30002835"
+  },
+  {
+   "says": "The Devil, and the saying",
+   "src": "https://www.irishtimes.com/news/that-beats-banagher-1.318057"
+  },
+  {
+   "says": "One of the saint's own family",
+   "src": "https://www.communities-ni.gov.uk/heritage-sites/banagher-church"
+  },
+  {
+   "says": "The deer and the book",
+   "src": "https://ulsterhistoricalfoundation.com/history-from-headstones/case-studies/folklore-in-the-ordnance-survey-memoirs"
+  },
+  {
+   "says": "The serpent, the seven years and the chain",
+   "src": "https://archive.org/details/originhistoryofi01joycuoft"
+  }
+ ],
+ "im": {
+  "f": "old-church-banagher-1833",
+  "w": 1100,
+  "h": 808,
+  "c": {
+   "a": "Dublin Penny Journal, 1833",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/jstor-30002835/page/n1"
+  },
+  "cap": "The old church at Banagher, in 1833",
+  "x": [
+   {
+    "f": "two-horses-running-neck-neck-old",
+    "w": 798,
+    "h": 544,
+    "c": {
+     "a": "Artist not known",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/a5f1c353-bff7-53b7-9177-d8a262175331.jpeg"
+    },
+    "cap": "Two horses running neck and neck, in an old print. Nobody says that there was any sand"
+   }
+  ]
+ },
+ "ex": null
+}

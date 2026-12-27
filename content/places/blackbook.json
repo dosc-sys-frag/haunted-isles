@@ -1,0 +1,71 @@
+{
+ "id": "blackbook",
+ "nat": "Scotland",
+ "n": "The Book of the Black Art",
+ "pl": "Sandwick, near Skaill, Orkney",
+ "k": "strange",
+ "era": "1800s",
+ "lat": 59.0476,
+ "lon": -3.3366,
+ "tag": "The pages were black and the writing was white, and if you died with it in the house you belonged to the Devil",
+ "text": [
+  "There used to be a few copies of a book going about in Orkney and Shetland that was full of spells, and they worked. The Devil had written it. On the first page it said, \"Cursed is he that peruseth me.\" If you still had it when you died, he came for you.",
+  "You couldn't give it to anybody. It had to be sold, for less than you'd paid. So each time it was sold it got cheaper, and everybody who bought it knew that sooner or later somebody was going to pay the smallest coin there is, and be left with it.",
+  "A farmer in Sandwick wanted to be rid of it. He put it in a sack with some stones, and rowed a long way out, and dropped it in the sea. When he got home it was on the kitchen table. On the island of Sanday a witch tricked a girl into taking a copy. She threw it off a cliff, and it was in her bedroom before she was.",
+  "There was only one thing that worked, and that was to find a minister who'd take it from you. Mr Clouston, the minister in Sandwick, is supposed to have buried the farmer's in his garden. Another minister dealt with the girl's, and he never said how. The copy in Shetland went right through a village in the north of Yell, from one house to the next. An old man there talked about it on a tape. He didn't say who had it at the end."
+ ],
+ "visit": "There's nothing to see. The manse is somebody's house now, so leave it and its garden alone. St Peter's church, near by, stands by itself above the bay.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Orkney Library and Archive, from Ernest Marwick",
+   "https://orkneyarchive.blogspot.com/2009/11/friday-13th.html"
+  ],
+  [
+   "Mark Smith, Shetland Museum and Archives, 2025",
+   "https://www.shetlandmuseumandarchives.org.uk/blog/the-story-of-the-black-square"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The black pages, the title page, the farmer, the girl and the ministers",
+   "src": "https://orkneyarchive.blogspot.com/2009/11/friday-13th.html"
+  },
+  {
+   "says": "Selling it for less, and the village in Yell",
+   "src": "https://www.shetlandmuseumandarchives.org.uk/blog/the-story-of-the-black-square"
+  }
+ ],
+ "im": {
+  "f": "man-book-devil-his-elbow-german",
+  "w": 907,
+  "h": 1100,
+  "c": {
+   "a": "Workshop of Diebold Lauber, 1469, Getty Museum",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/0a142f7f-b26e-5753-b8df-16fcc540b068.jpeg"
+  },
+  "cap": "A man with a book and a devil at his elbow, in a German manuscript from the 1400s. It isn't the Orkney book",
+  "x": [
+   {
+    "f": "page-real-book-magic-printed-london",
+    "w": 805,
+    "h": 1100,
+    "c": {
+     "a": "Cornelius Agrippa, Three Books of Occult Philosophy, 1651, Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/bae5d582-a82e-5d99-a628-08b835417c1d.jpeg"
+    },
+    "cap": "A page from a real book of magic, printed in London in 1651. This one is black on white",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

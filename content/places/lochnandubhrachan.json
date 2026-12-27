@@ -1,0 +1,70 @@
+{
+ "id": "lochnandubhrachan",
+ "nat": "Scotland",
+ "n": "The day they fished for the water-horse",
+ "pl": "Loch nan Dubhrachan, near Isleornsay, Skye",
+ "k": "strange",
+ "era": "1870",
+ "lat": 57.1262,
+ "lon": -5.8418,
+ "tag": "There was something in the loch, so Lord Macdonald sent for a net, and the school was given a holiday",
+ "text": [
+  "Nobody on that side of Skye would go past Loch nan Dubhrachan at night. It's right beside the road. There was a water-horse in it. They look like any other horse until you're near enough, and then they take you into the water. This one liked girls. In 1870 a man and his wife went there to cut rushes, and he saw something black lying on the shore. He thought that it was a drowned cow. When he got up to it, it went into the water and swam away with its head under.",
+  "Lord Macdonald owned the loch, and he said that they'd better have it out. All his gamekeepers came, with a huge net. They stretched it across and walked along, half of them on one side and half on the other, pulling it between them. The children had been let out of school, and people had come from everywhere to watch. One of the boys was called John MacRae, and he was still telling people about it when he was an old man.",
+  "Halfway along it stuck. They pulled, and it didn't move. Something had got hold of it. The keepers dropped the ropes and ran, and everybody else ran as well.",
+  "It was some time before anybody would go back. They took hold of it again, and all of a sudden it came loose. They pulled it in very slowly, and none of them wanted to be the one who looked. There was a lot of mud in it, and two small pike."
+ ],
+ "visit": "It's right beside the main road between Isleornsay and Knock, and you can see all of it from there.",
+ "grade": {
+  "last": "1870",
+  "by": "A man and his wife, cutting rushes",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "John MacRae's story, on the Loch Ness Mystery site",
+   "https://lochnessmystery.blogspot.com/2015_05_24_archive.html"
+  ],
+  [
+   "J. A. MacCulloch, The Misty Isle of Skye, 1905",
+   "https://archive.org/details/mistyisleofskyei00macc"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The cow that swam away, the net, the running and the two pike",
+   "src": "https://lochnessmystery.blogspot.com/2015_05_24_archive.html"
+  },
+  {
+   "says": "The girls, and the road",
+   "src": "https://archive.org/details/mistyisleofskyei00macc"
+  }
+ ],
+ "im": {
+  "f": "horse-itself-dark-moor-old-painting",
+  "w": 900,
+  "h": 903,
+  "c": {
+   "a": "David Cox, about 1849",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/e0ce9ce2-3b12-5015-81a1-2d1b0eab596d.jpeg"
+  },
+  "cap": "A horse by itself on a dark moor, in an old painting. It isn't Skye, and it's only a horse",
+  "x": [
+   {
+    "f": "stormy-day-glen-sligachan-1905-skye",
+    "w": 1100,
+    "h": 672,
+    "c": {
+     "a": "J. A. MacCulloch, The Misty Isle of Skye, 1905",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/mistyisleofskyei00macc/page/n190"
+    },
+    "cap": "A stormy day in Glen Sligachan in about 1905. It's on Skye, a good way north of the loch"
+   }
+  ]
+ },
+ "ex": null
+}

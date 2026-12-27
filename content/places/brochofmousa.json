@@ -67,14 +67,39 @@
   }
  ],
  "im": {
-  "f": "brochofmousa",
-  "w": 900,
-  "h": 675,
+  "f": "tower-sea-1913",
+  "w": 1100,
+  "h": 708,
   "c": {
-   "a": "Langus",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Mousa_broch.jpg"
-  }
+   "a": "Valentine and Sons, in The Pirate, 1913 edition",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bwb_S0-DNN-366/page/n116"
+  },
+  "cap": "The tower from the sea, in about 1913",
+  "x": [
+   {
+    "f": "tower-seen-across-water-mainland-shetland",
+    "w": 1100,
+    "h": 529,
+    "c": {
+     "a": "T. S. Muir, Ecclesiological Notes on Some of the Islands of Scotland, 1885",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/ecclesiologicaln00muir/page/n162"
+    },
+    "cap": "The tower seen across the water from the Mainland of Shetland, in the 1800s"
+   },
+   {
+    "f": "brochofmousa",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Langus",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Mousa_broch.jpg"
+    },
+    "cap": "The tower on Mousa"
+   }
+  ]
  },
  "ex": null
 }

@@ -45,7 +45,21 @@
    "a": "Enda O Flaherty",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Knockmaa,_Co._Galway_-_geograph.org.uk_-_4243753.jpg"
-  }
+  },
+  "cap": "The path up Knockma",
+  "x": [
+   {
+    "f": "man-watches-fairies-behind-tree-book",
+    "w": 749,
+    "h": 1100,
+    "c": {
+     "a": "Stephen Reid, in Rolleston, Myths and Legends of the Celtic Race, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/mythslegendscelt00roll/page/n146"
+    },
+    "cap": "A man watches fairies from behind a tree, in a book of Irish stories. It isn't Knockma"
+   }
+  ]
  },
  "ex": null
 }

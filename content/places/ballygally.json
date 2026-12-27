@@ -36,7 +36,22 @@
    "a": "Kenneth Allen",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Ballygally_Castle.jpg"
-  }
+  },
+  "cap": "The castle, which is a hotel now",
+  "x": [
+   {
+    "f": "door-old-castle-date-1625-over",
+    "w": 646,
+    "h": 1100,
+    "c": {
+     "a": "Ulster Journal of Archaeology, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/ulsterjournalofa07ulst/page/n73"
+    },
+    "cap": "The door of the old castle with the date 1625 over it, and the stairs going up",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

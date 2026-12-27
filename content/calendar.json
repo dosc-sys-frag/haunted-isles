@@ -1573,5 +1573,113 @@
   "where": "Auchterhouse, near Dundee",
   "link": "auchterhousewell",
   "text": "A mother had to tell the elders what she'd said over her daughter's eyes at the well."
+ },
+ {
+  "month": 3,
+  "day": 25,
+  "label": "25 March 1738",
+  "kind": "was",
+  "where": "Kilronan, County Roscommon",
+  "link": "carolanskull",
+  "text": "Turlough Carolan, the blind harper, died. They kept his skull in the church wall."
+ },
+ {
+  "month": 9,
+  "day": 24,
+  "label": "24 September 1722",
+  "kind": "was",
+  "where": "Glenade Lake, County Leitrim",
+  "link": "dobharchu",
+  "text": "Grace Connolly went down to the lake to do the washing, and something came out of it."
+ },
+ {
+  "month": 3,
+  "day": 1,
+  "label": "1 March",
+  "kind": "back",
+  "where": "The Aran Islands, County Galway",
+  "link": "arancock",
+  "text": "The cock crows at one in the morning, and the fairies' boats aren't there any more."
+ },
+ {
+  "month": 6,
+  "day": 0,
+  "label": "June 1894",
+  "kind": "was",
+  "where": "Achill Sound, County Mayo",
+  "link": "achilltrain",
+  "text": "The first train came to Achill, and it was the one that Brian Rua had said it would be."
+ },
+ {
+  "month": 4,
+  "day": 0,
+  "label": "April 1668",
+  "kind": "was",
+  "where": "Carna, Connemara",
+  "link": "hybrasil",
+  "text": "Murrough O'Ley was taken to Hy Brasil by strangers in a boat."
+ },
+ {
+  "month": 9,
+  "day": 29,
+  "label": "29 September 1662",
+  "kind": "was",
+  "where": "Drum Bridge, near Belfast",
+  "link": "haddocksghost",
+  "text": "James Haddock, who'd been dead for five years, stopped a man on the road and asked for a favour."
+ },
+ {
+  "month": 8,
+  "day": 18,
+  "label": "18 August 1807",
+  "kind": "was",
+  "where": "Carnmoney, County Antrim",
+  "link": "marybutters",
+  "text": "Mary Butters stopped up the chimney and put the pot on, to find out who had bewitched the cow."
+ },
+ {
+  "month": 3,
+  "day": 17,
+  "label": "St Patrick's Day, 17 March 1497",
+  "kind": "was",
+  "where": "Lough Derg, County Donegal",
+  "link": "loughdergcave",
+  "text": "The Pope had the cave filled in, and that was meant to be the end of it."
+ },
+ {
+  "month": 9,
+  "day": 22,
+  "label": "22 September 1884",
+  "kind": "was",
+  "where": "Tory Island, County Donegal",
+  "link": "torywasp",
+  "text": "HMS Wasp hit the rocks at four in the morning, and people said that somebody had turned the stone."
+ },
+ {
+  "month": 12,
+  "day": 31,
+  "label": "New Year's Eve, 31 December",
+  "kind": "back",
+  "where": "Birsay, Orkney",
+  "link": "quoybune",
+  "text": "At midnight the stone goes down to the loch, and puts its head in the water."
+ },
+ {
+  "month": 9,
+  "day": 26,
+  "label": "26 September 1808",
+  "kind": "was",
+  "where": "Stronsay, Orkney",
+  "link": "stronsaybeast",
+  "text": "John Peace thought that it was a dead whale, until he lifted its arm."
+ },
+ {
+  "month": 10,
+  "day": 0,
+  "label": "The end of October, until about 1670",
+  "kind": "was",
+  "where": "Eoropie, Lewis",
+  "link": "shony",
+  "text": "One man walked into the sea in the dark and gave Shony his ale."
  }
 ]

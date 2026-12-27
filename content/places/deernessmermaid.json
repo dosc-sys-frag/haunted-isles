@@ -1,0 +1,58 @@
+{
+ "id": "deernessmermaid",
+ "nat": "Scotland",
+ "n": "The Deerness mermaid",
+ "pl": "Newark Bay, Deerness, Orkney",
+ "k": "strange",
+ "era": "1887 to 1899",
+ "lat": 58.9211,
+ "lon": -2.7485,
+ "tag": "She came back to the same bay every summer, and hundreds of people saw her",
+ "text": [
+  "In about 1887 a farmer in Deerness saw something in the bay that he couldn't put a name to. He told the neighbours, and they laughed at him for so long that he decided to fetch them next time. In the summer of 1890 he did, and there she was. She had a small black head and a long white neck, and she had arms.",
+  "She came in the spring and she was gone by the autumn. She swam the way that we do, and never made a sound. She didn't dive. She sank slowly, on her back, and her face was the last thing to go. From the side, somebody said, it was more like a pug's than a woman's.",
+  "In 1892 a man in Glasgow offered £200 for her alive, and half of that dead. A hundred people went out there one Saturday, with guns, and she didn't come. On the Tuesday a local gentleman had himself put on a rock with a rifle, and waited, and fired at her from thirty yards. She sank. They dragged the bay for her body. The next morning she was swimming up and down as usual.",
+  "The harvest was bad that year. Somebody wrote to the paper to say that it was because they'd shot at her. The year after that she had a small one with her, and it was white. Two visitors from Aberdeen were looking for crabs when she came straight towards them with the small one behind her, and the men climbed the cliff to get away.",
+  "She was last seen in July 1899. The people who studied animals always said that she was some odd kind of seal. The people in Deerness, who knew what seals looked like, said that she wasn't."
+ ],
+ "visit": "Newark Bay is a public beach, with rocks at both ends. There are still seals.",
+ "grade": {
+  "last": "July 1899",
+  "by": "Hundreds of people, for years",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "The newspapers, collected on Real Mermaid Sightings",
+   "https://realmermaidsightings.blogspot.com/2019/04/deerness-mermaid_27.html"
+  ],
+  [
+   "Simon Young, The Deerness Mermaid, Shima, 2025",
+   "https://www.shimajournal.org/article/10.21463/shima.268"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "What she looked like, how she swam, the gun, the small one and the crab hunters",
+   "src": "https://realmermaidsightings.blogspot.com/2019/04/deerness-mermaid_27.html"
+  },
+  {
+   "says": "The farmer, the money, the Saturday, the harvest, and July 1899",
+   "src": "https://www.shimajournal.org/article/10.21463/shima.268"
+  }
+ ],
+ "im": {
+  "f": "grey-seal-her-young-one-old",
+  "w": 1100,
+  "h": 630,
+  "c": {
+   "a": "The Naturalist's Library, engraved by W. H. Lizars, about 1839",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5d6d5e6a-ed23-570f-94a8-c87aa0a2b504.jpeg"
+  },
+  "cap": "A grey seal and her young one, in an old print. Some people thought that the mermaid was a seal"
+ },
+ "ex": null
+}

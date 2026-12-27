@@ -1,0 +1,78 @@
+{
+ "id": "carolanskull",
+ "nat": "Ireland",
+ "n": "The harper's skull",
+ "pl": "Kilronan, near Keadue, County Roscommon",
+ "k": "strange",
+ "era": "1750 to 1796",
+ "lat": 54.05865,
+ "lon": -8.15427,
+ "tag": "It sat in a hole in the church wall with a ribbon through it, and people came and broke bits off",
+ "text": [
+  "Turlough Carolan was blind, and he was the best harper in Ireland. When he died, on 25 March 1738, the wake went on for four days, with a barrel of whiskey at each side of the hall, and as soon as one was empty they filled it up. They buried him at Kilronan.",
+  "In 1750 a priest asked to be buried in the same grave, and when they opened it they found Carolan's skull. Somebody made a hole in the forehead and tied a ribbon through it, so that it wouldn't get mixed up with the others, and they put it in a niche in the wall. People came from all over the country to see it. If you had fits you broke off a small piece of it and ground it up, and drank it in a glass of water, and it cured you. You had to finish it, or he'd come looking for the rest.",
+  "People still tell you different things about what happened to it. One is that in 1796 a stranger rode up, dressed like a gentleman, and asked if he could look at it. They got it down for him. He took out a pistol, and shot it to pieces, and rode away. He was shouting about Catholics. They chased him right into the next county, and it was lucky for him that they didn't catch him. The other is that a man who liked a joke stole it and gave it to a collector in Fermanagh.",
+  "In 1872 somebody went to Kilronan and there was a skull in the wall, with a green ribbon, behind iron bars. But in 1908 a priest who was looking for it found a skull in a black wooden box, in a Freemasons' hall in Belfast. It had come from the collector's house. There were still two teeth in it, and there was a hole over the right eye. The man who'd bought it said that when he got it there was a bit of ribbon in the hole."
+ ],
+ "visit": "The old church and graveyard at Kilronan are beside the road near Keadue. The holy well of St Lasair is close by.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "James Hardiman, Irish Minstrelsy, 1831",
+   "https://archive.org/details/irishminstrelsy00currgoog"
+  ],
+  [
+   "W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, vol. 1, 1902",
+   "https://archive.org/details/cu31924092530546"
+  ],
+  [
+   "L. Donnellan, Carolaniana, County Louth Archaeological Journal, 1908",
+   "https://archive.org/details/journalofcountyl2119coun"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The grave opened in 1750, the ribbon, the stranger with the pistol and the collector in Fermanagh",
+   "src": "https://archive.org/details/irishminstrelsy00currgoog"
+  },
+  {
+   "says": "Ground up for fits, and finishing the glass",
+   "src": "https://archive.org/details/cu31924092530546"
+  },
+  {
+   "says": "1872, the iron bars, the box in Belfast and the ribbon",
+   "src": "https://archive.org/details/journalofcountyl2119coun"
+  }
+ ],
+ "im": {
+  "f": "carolan-his-harp",
+  "w": 851,
+  "h": 1100,
+  "c": {
+   "a": "Old engraving, in Milligan Fox, Annals of the Irish Harpers, 1911",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/annalsofirishhar00char/page/n76"
+  },
+  "cap": "Carolan with his harp",
+  "x": [
+   {
+    "f": "arthur-oneill-another-blind-harper-who",
+    "w": 889,
+    "h": 1100,
+    "c": {
+     "a": "T. Smith, in Milligan Fox, Annals of the Irish Harpers, 1911",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/annalsofirishhar00char/page/n168"
+    },
+    "cap": "Arthur O'Neill, another blind harper, who was born about the time that Carolan died"
+   }
+  ]
+ },
+ "ex": null
+}

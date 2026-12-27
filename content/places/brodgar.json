@@ -30,14 +30,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "brodgar",
-  "w": 675,
-  "h": 900,
+  "f": "stones-beside-loch-stenness-dusk-drawn",
+  "w": 1100,
+  "h": 842,
   "c": {
-   "a": "User Guinnog on en.wikipedia",
-   "l": "GFDL",
-   "u": "https://commons.wikimedia.org/wiki/File:RingofBrodgarJM.jpg"
-  }
+   "a": "J. G. Millais, in A Vertebrate Fauna of the Orkney Islands, 1891",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/vertebratefaunao00buckrich/page/n208"
+  },
+  "cap": "The stones beside the Loch of Stenness at dusk, drawn in about 1890",
+  "x": [
+   {
+    "f": "inside-maeshowe-opened-1861-roof-gone",
+    "w": 887,
+    "h": 1100,
+    "c": {
+     "a": "James Farrer, Notice of Runic Inscriptions Discovered in the Orkneys, 1862",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/noticeofrunicins00farrrich/page/n21"
+    },
+    "cap": "Inside Maeshowe when it was opened in 1861, with the roof gone and the floor covered in fallen stone"
+   },
+   {
+    "f": "brodgar",
+    "w": 675,
+    "h": 900,
+    "c": {
+     "a": "User Guinnog on en.wikipedia",
+     "l": "GFDL",
+     "u": "https://commons.wikimedia.org/wiki/File:RingofBrodgarJM.jpg"
+    },
+    "cap": "The stones of Brodgar in low sun"
+   }
+  ]
  },
  "ex": {
   "f": "maeshowe",

@@ -30,14 +30,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "lir",
-  "w": 900,
-  "h": 600,
+  "f": "people-listen-four-swans-singing-book",
+  "w": 747,
+  "h": 1100,
   "c": {
-   "a": "Patrick Baldwin",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Children_of_Lir,_Ballycastle_-_geograph.org.uk_-_2796238.jpg"
-  }
+   "a": "Stephen Reid, in Rolleston, Myths and Legends of the Celtic Race, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/mythslegendscelt00roll/page/n174"
+  },
+  "cap": "People listen to the four swans singing, in a book of Irish stories",
+  "x": [
+   {
+    "f": "lir",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Patrick Baldwin",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Children_of_Lir,_Ballycastle_-_geograph.org.uk_-_2796238.jpg"
+    },
+    "cap": "The four swans by the sea at Ballycastle"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,79 @@
+{
+ "id": "achilltrain",
+ "nat": "Ireland",
+ "n": "The first train and the last",
+ "pl": "Achill Sound, Achill Island, County Mayo",
+ "k": "strange",
+ "era": "1894 to 1937",
+ "lat": 53.92964,
+ "lon": -9.92745,
+ "tag": "Two hundred years before there was a railway, somebody said that they'd both be carrying the dead",
+ "text": [
+  "In the 1600s there was a man in Mayo called Brian Rua who could see what was going to happen. He'd been kind to a poor widow, and after that he had the gift. He said that one day there would be carriages on iron wheels, with smoke and fire coming out of them, and that the first one to go to Achill and the last would both be carrying the dead.",
+  "In June 1894 they were building a railway to Achill, and it was very nearly finished. A boat set out from the island with more than a hundred people in it, going to Westport to meet the steamer. They were young, most of them, and they were going to Scotland for the harvest. When they saw the ship they all ran to one side to look, and the boat turned over. Thirty-two of them drowned. Two days later four hundred people stood at Achill Sound and waited for a train. It was the first that had ever come there, and they'd sent it specially, with the coffins.",
+  "The line wasn't open for very long. In September 1937, when it was just about to be shut, ten young people from Achill, who were digging potatoes near Glasgow, were killed when the place where they slept caught fire in the night. The door was locked. They were brought home on a special train, and the line closed two weeks later.",
+  "Brian Rua's sayings were written down, and his son is supposed to have burnt them after a quarrel. But people knew them by heart, and they were printed in 1906. That was after the first train, but it was thirty-one years before the last.",
+  "The railway is a path now, and it stops at Achill Sound. The people who came home on those two trains are buried at Kildownet, at the other end of the island, beside the sea."
+ ],
+ "visit": "The old line is a path now, the Great Western Greenway, and it's free. The graveyard at Kildownet is on the south shore of the island. People still visit their own family's graves there.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Mayo County Library, on Ask About Ireland",
+   "https://askaboutireland.ie/reading-room/environment-geography/transport/transport-infrastructure-/railways/the-achill-tragedies/"
+  ],
+  [
+   "Patricia Byrne, The Irish Times, 2014",
+   "https://www.irishtimes.com/culture/heritage/an-irishwoman-s-diary-on-a-mayo-tragedy-1.1826147"
+  ],
+  [
+   "Wikipedia, for what else Brian Rua said",
+   "https://en.wikipedia.org/wiki/Brian_Rua_U%27Cearbhain"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Brian Rua, the widow, the two trains, 1894 and 1937",
+   "src": "https://askaboutireland.ie/reading-room/environment-geography/transport/transport-infrastructure-/railways/the-achill-tragedies/"
+  },
+  {
+   "says": "The boat, and the people who waited at Achill Sound",
+   "src": "https://www.irishtimes.com/culture/heritage/an-irishwoman-s-diary-on-a-mayo-tragedy-1.1826147"
+  },
+  {
+   "says": "The son who burned them, and the printing of 1906",
+   "src": "https://en.wikipedia.org/wiki/Brian_Rua_U%27Cearbhain"
+  }
+ ],
+ "im": {
+  "f": "achill-head-1900",
+  "w": 1100,
+  "h": 732,
+  "c": {
+   "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n148"
+  },
+  "cap": "Achill Head in about 1900",
+  "x": [
+   {
+    "f": "village-under-slievemore-achill-1890s",
+    "w": 1100,
+    "h": 877,
+    "c": {
+     "a": "Ireland in Pictures, 1898",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/irelandinpicture00fine/page/n77"
+    },
+    "cap": "A village under Slievemore, on Achill, in the 1890s"
+   }
+  ]
+ },
+ "ex": null
+}
