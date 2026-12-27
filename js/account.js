@@ -16,7 +16,7 @@ window.Account = (function () {
     return r.json().catch(() => ({ error: "broken" }));
   }
   const ask = (email) => call({ do: "code", email });
-  async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); return true; }
+  async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); await ticked().catch(() => {}); return true; }
   const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
   /* signing out leaves everything where it is. If somebody else then signs in here, they start with a clean page. */
   async function own(id) { let was = ""; try { was = localStorage.getItem("hi-owner") || ""; } catch (e) {} if (was && was !== id) await wipe(); try { localStorage.setItem("hi-owner", id); } catch (e) {} }
@@ -54,5 +54,17 @@ window.Account = (function () {
   /* something was changed here: send it on in a moment */
   const nudge = () => { if (!has()) return; clearTimeout(later); later = setTimeout(sync, 1200); };
   if (has()) { sync(); document.addEventListener("visibilitychange", () => { if (document.hidden) { if (later) { clearTimeout(later); sync(); } } else sync(); }); }
-  return { has, who, ask, enter, out, gone, sync, nudge, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
+  /* News by email. Only a tick turns it on, so that signing in on another device, with the box empty, never turns it off. It is changed and then added, never both at once, because the database keeps a record of every yes and no. */
+  async function news() { if (!(await who())) return null; const { data, error } = await sb.from("news").select("wants,county").maybeSingle(); if (error) throw error; return data || { wants: false, county: "" }; }
+  async function setNews(wants, county, wording) {
+    if (!(await who())) return false; const row = { wants: !!wants, county: county || "", wording: wording || "" };
+    const { data, error } = await sb.from("news").update(row).eq("user_id", user.id).select("user_id"); if (error) return false;
+    if (!data.length) { const r = await sb.from("news").insert(Object.assign({ user_id: user.id }, row)); if (r.error) return false; } return true;
+  }
+  /* the box that was ticked before the code was sent */
+  async function ticked() { let p = null; try { p = JSON.parse(localStorage.getItem("hi-news")); localStorage.removeItem("hi-news"); } catch (e) {} if (p && Date.now() - p.at < 36e5) await setNews(true, p.county, p.wording); }
+  /* What somebody sends the ferryman from their ghost diary. The database takes five a day from a person. */
+  async function tell(o) { if (!(await who())) return { error: "sign-in" }; const { error } = await sb.from("reports").insert({ entry: String(o.entry).slice(0, 60), words: o.words.slice(0, 20000), name: (o.name || "").slice(0, 80), may_show: !!o.show, pictures: o.pictures || 0 }); return error ? { error: error.code === "42501" ? "wait" : "broken" } : { ok: true }; }
+  async function told() { if (!(await who())) return []; const { data } = await sb.from("reports").select("entry,sent_at"); return data || []; }
+  return { has, who, ask, enter, out, gone, sync, nudge, news, setNews, tell, told, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
 })();
