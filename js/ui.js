@@ -26,7 +26,7 @@
   /* ---- a picture, large ---- */
   const PIC = ".say figure img,.say a[href^='img/'],.ex:not(.hear) img,.d-img img,figure.filecard img,.tp-et img,.di-p img,.dy-page .ph img,.gal .im img";
   const words = (f) => {
-    if (!f) return ""; if (f.matches(".pics")) { const c = f.querySelector(".pics-c .on"); return c ? c.innerHTML : ""; } if (f.matches(".d-img")) { const c = f.querySelector(".cred"); return c ? c.innerHTML : ""; }
+    if (!f) return ""; if (f.matches(".pics")) { const c = f.querySelector(".pics-c .on"); return c ? c.innerHTML : ""; } if (f.matches(".d-img")) { const n = f.nextElementSibling, c = f.querySelector(".cred") || (n && n.matches(".cred.under") ? n : null); return c ? c.innerHTML : ""; }
     if (f.matches(".filecard")) { const b = f.querySelector("b"), s = b && b.nextElementSibling; return (b ? "<b>" + b.innerHTML + "</b>" : "") + (s ? s.innerHTML : ""); }
     const c = f.querySelector("figcaption") || f.querySelector("small"); if (!c) return ""; if (f.closest(".gal")) return "<b>" + c.querySelector("b").innerHTML + "</b>" + (c.querySelector("p") ? c.querySelector("p").innerHTML + "<br>" : "") + "<small>" + c.querySelector(".cred").innerHTML + "</small>"; return c.innerHTML;
   };
