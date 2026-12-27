@@ -14,7 +14,8 @@
   L.forEach((x) => { x.kind = ["back", "sun", "was"].find((k) => x.li.some((l) => l.dataset.k === k)); x.icons = [...new Set(x.li.map((l) => pid(l.querySelector("a"))).filter((p) => Drawn.D[p]))]; });
   box.innerHTML = '<div class="yw" aria-hidden="true"><canvas class="yc"></canvas><div class="yr"></div><div class="yz"></div><div class="yt"><b></b><span></span></div></div><div class="yb"><button type="button" data-g="-1">&larr; Earlier</button><button type="button" data-g="1">Later &rarr;</button></div><ul class="cal" aria-live="polite"></ul>'; box.hidden = false;
   const w = box.querySelector(".yw"), ring = w.querySelector(".yr"), cv = w.querySelector("canvas"), g = cv.getContext("2d"), yt = w.querySelector(".yt"), ul = box.querySelector("ul");
-  let S = 0, D = 1; const size = () => { D = Math.min(3, devicePixelRatio || 1); S = w.clientWidth; cv.width = cv.height = S * D; dirty(); };
+  /* the picture is a little bigger than the wheel all round, so that the tallest spike has room */
+  const PAD = 8; let S = 0, D = 1; const size = () => { D = Math.min(3, devicePixelRatio || 1); S = w.clientWidth; cv.width = cv.height = (S + PAD * 2) * D; dirty(); };
 
   /* the real moon: how far through its month it is at ten that night. 0 new, 0.5 full */
   const phase = (t) => { const x = ((t.getTime() + 22 * 36e5 - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588853) % 1; return x < 0 ? x + 1 : x; };
@@ -40,15 +41,26 @@
   function cards() { ul.textContent = ""; cur.li.forEach((li) => { const c = li.cloneNode(true), a = c.querySelector("a"), pic = Night.tile(pid(a), 40); c.hidden = false; c.classList.remove("today"); if (pic) { c.classList.add("has"); a.append(pic); } ul.append(c); }); box.dispatchEvent(new CustomEvent("night", { detail: { m: cur.m, at: cur.m + "-" + cur.d, start: !turned } })); }
   let turned = false, shown = null; const settle = () => { if (shown !== cur) { shown = cur; cards(); turned = true; } };
 
+  /* three or more on one night go slowly past, two at a time, and fade out before they reach the ring (James chose it, 27 December 2026). They rise first and stand for a moment. With movement switched off on the phone, the first two stay where they are */
+  const strip = document.createElement("canvas"), sg = strip.getContext("2d");
+  function parade(I, n, c, y) {
+    const sw = Math.round(S * D); if (strip.width !== sw) strip.width = strip.height = sw; const m = I.length, off = calm ? 0 : Math.max(0, n - came - 3200) / 3600;
+    sg.setTransform(D, 0, 0, D, 0, 0); sg.globalCompositeOperation = "source-over"; sg.clearRect(0, 0, S, S);
+    I.forEach((id, i) => { let u = (((i - off) % m) + m) % m; if (u > m - 1) u -= m; const x = (u - 0.5) * S * 0.335; if (Math.abs(x) < S * 0.51) Drawn.draw(sg, id, c + x, y, S * 0.32, calm ? 9 : n / 1000 + i * 3); });
+    const f = sg.createLinearGradient(c - S * 0.35, 0, c + S * 0.35, 0); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(0.16, "#000"); f.addColorStop(0.84, "#000"); f.addColorStop(1, "rgba(0,0,0,0)");
+    sg.globalCompositeOperation = "destination-in"; sg.fillStyle = f; sg.fillRect(0, 0, S, S); g.drawImage(strip, 0, 0, S, S);
+  }
+
   function draw(n) {
-    const c = S / 2, R = S * 0.395; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, S, S);
+    const c = S / 2, R = S * 0.395; g.setTransform(D, 0, 0, D, PAD * D, PAD * D); g.clearRect(-PAD, -PAD, S + PAD * 2, S + PAD * 2);
     /* the ring: a tick for every night of the year, and the months */
     for (let i = 0; i < 366; i++) { const a = (i + 0.5) / 366 * TAU - rot - Math.PI / 2, near = Math.max(0, 1 - Math.abs(wrap(a + Math.PI / 2)) * 2.2), q = START.includes(i); g.strokeStyle = q ? "rgba(233,226,208,.55)" : "rgba(169,216,210," + (0.13 + 0.3 * near) + ")"; g.lineWidth = 1; g.beginPath(); g.moveTo(c + Math.cos(a) * (R - (q ? 9 : 3)), c + Math.sin(a) * (R - (q ? 9 : 3))); g.lineTo(c + Math.cos(a) * (R + 3), c + Math.sin(a) * (R + 3)); g.stroke(); }
     g.textAlign = "center"; g.textBaseline = "middle"; g.font = "400 " + Math.round(S * 0.037) + 'px "IM Fell English SC",Georgia,serif';
     MON.forEach((m, i) => { const a = (START[i] + LEN[i] / 2) / 366 * TAU - rot, near = Math.max(0, 1 - Math.abs(wrap(a)) * 1.6); g.save(); g.translate(c, c); g.rotate(a); g.translate(0, -(R - S * 0.05)); if (Math.cos(a) < 0) g.rotate(Math.PI); g.fillStyle = "rgba(233,226,208," + (0.42 + 0.58 * near) + ")"; g.fillText(m.slice(0, 3), 0, 0); g.restore(); });
-    /* the nights: more than one light on a night stands further out */
+    /* the nights: one light for each place, standing further out the more there are, so that the height of the spike says how much is on that night. James, 27 December 2026: "I really liked them as a visual indicator". The tallest close up a little, so that none runs off the edge */
     g.save(); g.globalCompositeOperation = "lighter";
-    L.forEach((x, j) => { const a = x.a - rot - Math.PI / 2, is = x === cur, tw = calm ? 0.8 : 0.72 + 0.28 * Math.sin(n / 700 + j * 2.4); x.li.forEach((l, i) => { const r = R + 9 + i * S * 0.0112, px = c + Math.cos(a) * r, py = c + Math.sin(a) * r, k = COL[l.dataset.k], z = (is ? 13 : 7.5) * (0.85 + 0.15 * tw), q = g.createRadialGradient(px, py, 0, px, py, z); q.addColorStop(0, "rgba(255,252,240," + (is ? 1 : 0.95 * tw) + ")"); q.addColorStop(0.2, "rgba(" + k + "," + 0.95 * tw + ")"); q.addColorStop(1, "rgba(" + k + ",0)"); g.fillStyle = q; g.fillRect(px - z, py - z, z * 2, z * 2); }); });
+    L.forEach((x, j) => { const a = x.a - rot - Math.PI / 2, is = x === cur, tw = calm ? 0.8 : 0.72 + 0.28 * Math.sin(n / 700 + j * 2.4); const m = x.li.length, step = m > 1 ? S * 0.118 * (1 - Math.exp(-(m - 1) * 0.095)) / (m - 1) : 0;
+      x.li.forEach((l, i) => { const r = R + 9 + i * step, px = c + Math.cos(a) * r, py = c + Math.sin(a) * r, k = COL[l.dataset.k], z = (is ? 11 : 7.5) * (0.85 + 0.15 * tw) * (1 - 0.3 * i / Math.max(4, m)), q = g.createRadialGradient(px, py, 0, px, py, z), b = (is ? 1 : 0.95 * tw) * (m > 3 ? 0.72 : 1); q.addColorStop(0, "rgba(255,252,240," + b + ")"); q.addColorStop(0.2, "rgba(" + k + "," + b + ")"); q.addColorStop(1, "rgba(" + k + ",0)"); g.fillStyle = q; g.fillRect(px - z, py - z, z * 2, z * 2); }); });
     g.restore();
     /* tonight, wherever it has got to */
     { const a = at(Night.today.m, Night.today.d) - rot - Math.PI / 2, r = R - S * 0.012; g.fillStyle = "#ffc27a"; g.beginPath(); g.arc(c + Math.cos(a) * r, c + Math.sin(a) * r, 2.6, 0, TAU); g.fill(); }
@@ -56,10 +68,10 @@
     g.fillStyle = "#ffb060"; g.beginPath(); g.moveTo(c - 6, c - R + S * 0.095); g.lineTo(c + 6, c - R + S * 0.095); g.lineTo(c, c - R + S * 0.074); g.fill();
     if (!cur) return;
     /* the middle: the moon, the ground, and whatever comes up out of it */
-    /* two at the most, side by side: any more run out over the ring */ const I = cur.icons.length ? cur.icons.slice(0, 2).map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565, m = I.length ? (calm ? 1 : ease((n - came) / 1100)) : 0, mx = c + S * 0.125 * m, my = S * (0.375 - 0.082 * m), mr = S * (0.105 - 0.03 * m); g.save(); g.globalAlpha = calm ? 1 : ease((n - came) / 700); moon(mx, my, mr, cur.p); g.restore();
+    const I = cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565, m = I.length ? (calm ? 1 : ease((n - came) / 1100)) : 0, mx = c + S * 0.125 * m, my = S * (0.375 - 0.082 * m), mr = S * (0.105 - 0.03 * m); g.save(); g.globalAlpha = calm ? 1 : ease((n - came) / 700); moon(mx, my, mr, cur.p); g.restore();
     /* the bigger drawings, coming up out of the ground */
     if (I.length) { const wide = I.length > 1 ? 0.31 : I[0] === "ghost" ? 0.2 : I[0] === "blickling" ? 0.6 : 0.52, tall = S * 0.27, q = g.createRadialGradient(c, gy, 0, c, gy, S * 0.27); q.addColorStop(0, "rgba(255,140,46," + 0.36 * e + ")"); q.addColorStop(1, "rgba(255,140,46,0)"); g.save(); g.beginPath(); g.rect(0, 0, S, gy); g.clip(); g.fillStyle = q; g.fillRect(c - S * 0.27, gy - S * 0.27, S * 0.54, S * 0.27); g.restore();
-      g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.forEach((id, i) => Drawn.draw(g, id, c + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); }
+      g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.length > 2 ? parade(I, n, c, gy + (1 - e) * tall) : I.forEach((id, i) => Drawn.draw(g, id, c + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); }
     const q = g.createLinearGradient(c - S * 0.22, 0, c + S * 0.22, 0); q.addColorStop(0, "rgba(169,216,210,0)"); q.addColorStop(0.5, "rgba(169,216,210,.75)"); q.addColorStop(1, "rgba(169,216,210,0)"); g.fillStyle = q; g.fillRect(c - S * 0.22, gy, S * 0.44, 1.2);
   }
   let last = 0; function frame(n) {

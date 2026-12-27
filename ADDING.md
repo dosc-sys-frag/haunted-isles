@@ -26,7 +26,21 @@ This is the one flow for all of it, whichever chat is doing the work: a place, a
 4. **The two readers, then your own reading.** Two people who have never seen it read it, one after the other: `tools/readers/README.md`. This goes for every kind of thing, a county's opening as well as a haunting. The second one reads after the last change of all. Then read it once yourself, as somebody who knows nothing about it, and answer the questions. Then `--read "what you found"`. See "Reading it afterwards".
 5. **For search engines, once the words are finished and not before.** A title and description in `content/search.json` for a full place, a line in `content/alt.json` saying what is in its main picture, and its address in `content/slugs.json` looked at before it's live, because it can't change afterwards. See "Pages for search engines" and "What is in a picture". `check.py` stops without the first two.
 6. **Its county.** If the county has a page, the place is on it already: take the still of its map again with `tools/still.py`, and put the place in a group by hand if that county has them. If this is the fifth place in a county, the county is ready for a page of its own. `check.py --brief` names any that are. See "Starting a county".
-7. **Push to `draft`.** James looks. It goes live when he says so, with `git push origin draft:main`. Nothing is made on `main` by itself.
+7. **Push to `draft`.** James looks. It goes live only when he says so, and only what he said. See "Putting something live", below: `draft` holds places that aren't ready.
+
+### Putting something live
+
+**Don't push `draft` to `main` while `draft` holds anything that James hasn't passed.** Since 27 December 2026 it holds about 400 places that he is going through county by county, and all of them would go. `claude/BRIEF-next-chat.md` says what is waiting.
+
+"Push it live" means the thing being talked about. To send only that:
+
+1. `git worktree add -b live ../live origin/main`, and work there. It is the live site as it stands.
+2. Bring over only that change: the words, the pictures, the calendar entries, the scripts and the styles it needs. Never the built pages. Where a script on `draft` relies on something that isn't live, leave that part out. `js/drawn.js` on `main` has only the drawings of places that are live, so add only the ones that are needed.
+3. `python3 tools/build.py`, then `python3 tools/check.py --brief`. Look at the number of places it gives: it should have gone up by what you added and nothing else.
+4. Look at it on a phone's width, then `git push origin HEAD:main`, and look at the live site.
+5. Join `main` back into `draft` with `git merge -s ours origin/main`, so that the next one starts clean, and push `draft`. That keeps `draft` as it is, so everything put live has to be on `draft` first.
+
+When everything on `draft` has been passed, `git push origin draft:main` does the lot.
 
 ### If it has a date of its own
 
@@ -35,7 +49,7 @@ James, 26 December 2026: "If there's a date attributed to it, then we obviously 
 A date of its own is a night when something is said to come back, a sunrise or a gathering, or the day the thing happened. A date that is only passing (when a book came out, when a house was sold) isn't one. All of it is about one place, so a short haunting or an old stone that turns out to have a night is worth writing up as a full place first.
 
 1. **On the calendar.** Add it to `calendar` in the draft, or with a draft of type `calendar`. `kind` is `back` if it is said to return, `sun` for a sunrise or a gathering, `was` if it only happened then. Use `was` for a real person's death, even if they are said to walk. `day` is 0 when there is only a month or the day moves, like Easter: it goes in the list, and not on the wheel or the map. **How to write the label is below, under "What each night is called".**
-2. **A drawing.** In `js/drawn.js`, in `D`, under the place's id. **Look at the photograph of the place first, and draw that.** Arthur's Stone was drawn as a slab on three legs, and James said that it "looks really odd and unrecognisable". It shows the thing the story is about, in detail and lit from inside like the others, never a plain symbol: he found flat icons "too crude". Everything in it comes from the entry. It stands on y = 0 with its middle at x = 0, and moves a little. Then say in `TILE` which part makes the small icon, and check that it can be told apart at 20 wide. Every place has its own, because the same picture two nights running "looks odd". `scene` and `ground` at the top of `D` make the sky and the earth. **The small icon has to be filled right to its foot,** with nothing jammed against an edge: `python3 tools/icons.py` puts them all on one sheet and names any with a dark strip.
+2. **A drawing.** In `js/drawn.js`, in `D`, under the place's id. **Look at the photograph of the place first, and draw that.** Arthur's Stone was drawn as a slab on three legs, and James said that it "looks really odd and unrecognisable". It shows the thing the story is about, in detail and lit from inside like the others, never a plain symbol: he found flat icons "too crude". Everything in it comes from the entry. It stands on y = 0 with its middle at x = 0, and moves a little. Leave the moon out of it, because the wheel has the real one. Then say in `TILE` which part makes the small icon, and check that it can be told apart at 20 wide. Every place has its own, because the same picture two nights running "looks odd". `scene` and `ground` at the top of `D` make the sky and the earth. **The small icon has to be filled right to its foot,** with nothing jammed against an edge: `python3 tools/icons.py` puts them all on one sheet and names any with a dark strip.
 3. **The date in the words.** The site lights it wherever the story says it ("19 May", "New Year's Eve", "the first of May"). It glows on that night only. On every other day it is ordinary words, with nothing to tap and no count of the nights left: James, 26 December 2026, "if somebody has to wait, you know, most of a year to get there, it just doesn't make sense". If the story only says "every year on that day", put the date in where it belongs. A new way of saying a date goes in `ALSO` or `ORD` in `js/night.js`.
 
 #### What each night is called
@@ -52,7 +66,7 @@ James, 27 December 2026, on finding Halloween written five ways: "I prefer the o
 
 The heading on the card is the place's own name, with where it is underneath, both taken from the place. `where` in the entry isn't shown. "Said to return", "Sunrises and gatherings" or "On this date" always shows. The middle of the wheel takes its name from the same list.
 
-**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings at the most.
+**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings side by side. On a night with three or more they go slowly past, two at a time (`parade` in `js/year.js`). On the ring each place is a light, and they stand one beyond another, so the height of a spike says how much is on that night. James likes that, so keep it.
 
 The site does the rest from those three: the icon on the map on its night, the place on the wheel with that night's moon, the icon on its card, "Tonight" or "On this day in 1913" at the top of the entry, and the date glowing in the story. Nothing is listed by hand anywhere else.
 
