@@ -1,0 +1,356 @@
+{
+ "id": "wassail",
+ "title": "Wassail",
+ "kind": "Old customs",
+ "where": "The orchards of Kent",
+ "when": "January",
+ "tag": "In January people walk out into the dark orchards with torches and saucepans, to frighten off whatever has been living in the apple trees.",
+ "begin": "Walk into the orchard",
+ "scene": "orchard",
+ "way": "scroll",
+ "seo": {
+  "title": "Wassailing in Kent: the history, the spirits and the night",
+  "desc": "What wassailing is, why Kent once had boys whipped for singing to apple trees, what was said to live in the branches, and how to go to a wassail in Tenterden."
+ },
+ "layers": {
+  "moan": {},
+  "pans": {},
+  "horn": {},
+  "hearth": {}
+ },
+ "bed": "SA1|80.45.0|wind.62.0.45.0.30.60.45.34|owl.66.0.99.0.30.88|ghost.44.0.95.0.42.92.25",
+ "beats": [
+  {
+   "id": "asleep",
+   "s": {
+    "walk": 0,
+    "eyes": 0.7,
+    "near": 1
+   },
+   "m": {
+    "moan": 0.3
+   },
+   "bed": 1.15,
+   "b": [
+    {
+     "t": "p",
+     "x": "In the middle of winter an apple tree is asleep. People who lived by their orchards believed that bad spirits came to live in the bare branches while it slept, and that if they were left there they'd spoil the apples. So once a year, on one of the long nights after Christmas, everybody went out in the dark to wake the trees and turn the spirits out."
+    }
+   ]
+  },
+  {
+   "id": "word",
+   "s": {
+    "walk": 0.28,
+    "eyes": 1,
+    "near": 1
+   },
+   "m": {
+    "moan": 0.2
+   },
+   "bed": 1.05,
+   "b": [
+    {
+     "t": "p",
+     "x": "It's called wassailing. The word is Old English for good health, and it's what people said to each other over a drink. The first wassail anybody wrote down is said to have been in Kent, in the 1400s. Some people took the cup from door to door, and some carried it out to the orchard and drank to the trees."
+    }
+   ]
+  },
+  {
+   "id": "fordwich",
+   "wide": 1,
+   "s": {
+    "walk": 1,
+    "boys": 1,
+    "eyes": 0.5,
+    "near": 1
+   },
+   "m": {
+    "moan": 0.1
+   },
+   "bed": 0.95,
+   "b": [
+    {
+     "t": "p",
+     "x": "At Fordwich, just outside Canterbury, the boys of the town did it twice a year. On New Year's Eve, and again on the eve of Twelfth Night, they went into other people's orchards, beat the trees and sang to them, so that there would be more fruit the next year."
+    },
+    {
+     "t": "p",
+     "x": "In January 1577 the Queen's commissioners for the church sent the mayor an order to put a stop to it, because it was superstitious. A man who joined in was to have a day in prison and pay twenty shillings to the poor. The boys were to be whipped."
+    }
+   ]
+  },
+  {
+   "id": "howling",
+   "wide": 1,
+   "s": {
+    "walk": 1.04,
+    "boys": 1,
+    "eyes": 0.8,
+    "near": 1
+   },
+   "m": {
+    "horn": 0.62
+   },
+   "bed": 0.8,
+   "b": [
+    {
+     "t": "p",
+     "x": "Nearly a hundred years later, over the border in Sussex, it was a clergyman who paid for it. Giles Moore, the rector of Horsted Keynes, wrote in his account book for the day after Christmas in 1670 that he'd given the howling boys sixpence. Howling was the word for wassailing in that part of the country. The boys there used to make a ring round each tree and rap it with their sticks while one of them blew a cow's horn, and this is what they said:"
+    },
+    {
+     "t": "verse",
+     "x": [
+      "Stand fast root, bear well top,",
+      "Pray the God send us a good howling crop.",
+      "Every twig, apples big;",
+      "Every bough, apples enou;",
+      "Hats full, caps full,",
+      "Full quarters, sacks full."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devon",
+   "wide": 1,
+   "s": {
+    "walk": 1.2,
+    "eyes": 0.6,
+    "near": 1
+   },
+   "m": {
+    "moan": 0.14
+   },
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "In Devon the farmer led his men out with a milk pail full of hot cider, and roasted apples hissing in it. They stood round one of the finest trees and sang to it three times, and drank to the next crop, and threw some of the cider over the branches for luck. Some of them took guns, loaded with powder and no shot, and fired them up into the tree."
+    },
+    {
+     "t": "img",
+     "f": "wassail1861",
+     "w": 1280,
+     "h": 925,
+     "alt": "Men in hats and long coats raise their cups to a bare apple tree at night, by the light of a lantern hung in its branches",
+     "cap": "Men in Devon drinking to an apple tree on the eve of Twelfth Night. From <a href=\"https://archive.org/details/sim_illustrated-london-news_1861-01-12_38_1069\" target=\"_blank\" rel=\"noopener\">The Illustrated London News</a>, 12 January 1861."
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "s": {
+    "walk": 1.35,
+    "eyes": 1,
+    "near": 1
+   },
+   "m": {
+    "moan": 0.34
+   },
+   "bed": 1.1,
+   "b": [
+    {
+     "t": "p",
+     "x": "What they were firing at depends on who you ask. There were bad spirits in the tree, but there were good ones up there too, and people left them toast soaked in cider. Some said that the toast was for the robins, and some said that the robins were the good spirits. In Devon a small boy was lifted into the branches to call out “Tit, tit, more to eat”, and nobody wrote down whether he was meant to be a bird or the spirit of the tree."
+    },
+    {
+     "t": "p",
+     "x": "In Somerset they'd tell you that it's the Apple Tree Man. He lives in the oldest tree in the orchard, and whether there are any apples is up to him."
+    }
+   ]
+  },
+  {
+   "id": "gibbet",
+   "wide": 1,
+   "s": {
+    "walk": 2.3,
+    "near": 1
+   },
+   "m": {
+    "moan": 0.36
+   },
+   "bed": 1.2,
+   "b": [
+    {
+     "t": "p",
+     "x": "Tenterden used to hang people up at Gallows Green, on the highest ground outside the town, and so many came to watch that in 1706 a bigger stand had to be built for them. Afterwards the bodies were put up on a tall oak near by, where everybody could see them. The oak was called Gibbet Oak, and the farm there took its name. In 1972 the tree was still standing in the grounds."
+    }
+   ]
+  },
+  {
+   "id": "torches",
+   "wide": 1,
+   "s": {
+    "walk": 3.25,
+    "torch": 1,
+    "near": 1
+   },
+   "m": {
+    "hearth": 0.3
+   },
+   "bed": 0.9,
+   "b": [
+    {
+     "t": "p",
+     "x": "The Nightingale family have orchards at Gibbet Oak Farm and make their cider there, and since 2018 they've held a wassail there in January. The torches are lit at a quarter to six. Everybody follows the musicians away from the farm, for a quarter of an hour in the dark, until there are apple trees on every side and a ring of bonfires that nobody has lit. The Wassail Master calls for the songs and the toasts, and the orchard is given a drink of cider."
+    }
+   ]
+  },
+  {
+   "id": "noise",
+   "wide": 1,
+   "s": {
+    "walk": 4,
+    "torch": 1,
+    "ring": 1,
+    "pyres": 1,
+    "eyes": 1,
+    "near": 0
+   },
+   "m": {
+    "pans": 0.34,
+    "hearth": 0.2
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "Then everybody beats whatever they've brought with them from the kitchen, pots and pans and lids, all at once and as hard as they can."
+    },
+    {
+     "t": "beat",
+     "x": "Beat the pan"
+    }
+   ]
+  },
+  {
+   "id": "fires",
+   "wide": 1,
+   "s": {
+    "walk": 4,
+    "torch": 1,
+    "ring": 1,
+    "pyres": 1,
+    "fire": 1,
+    "eyes": 0.12,
+    "near": 0
+   },
+   "m": {
+    "hearth": 0.75,
+    "moan": 0.12
+   },
+   "bed": 0.8,
+   "b": [
+    {
+     "t": "p",
+     "x": "When the noise stops they put their torches to the bonfires, and for the first time that night you can see right up into the trees."
+    }
+   ]
+  }
+ ],
+ "event": {
+  "place": "gibbetoak",
+  "name": "The wassail at Gibbet Oak Farm",
+  "day": "2027-01-23",
+  "start": "2027-01-23T17:45:00+00:00",
+  "end": "2027-01-23T21:30:00+00:00",
+  "label": "Saturday 23 January 2027",
+  "by": "Nightingale Cider",
+  "near": "Tenterden, Kent",
+  "postcode": "TN30 7DH",
+  "url": "https://www.nightingalecider.com/pages/wassail",
+  "price": "20.50",
+  "say": "It's the ninth wassail that Nightingale Cider have held at the farm. After the orchard there's a fire, with music from Ashford Folk, Morris dancing by the Jolly Boys, hot food and a bar.",
+  "facts": [
+   [
+    "Tickets",
+    "Adults £20.50 and under 18s £12.50, plus a booking fee. That includes the coach and a first drink."
+   ],
+   [
+    "Getting there",
+    "Coaches leave from the Vine Inn, 76 High Street, Tenterden, between 4.10pm and 5.30pm. You choose a time when you book. There's no parking at the farm."
+   ],
+   [
+    "The orchard",
+    "The torches are lit at 5.45pm and the procession leaves at 6pm. It's back at the farm by about 7pm."
+   ],
+   [
+    "Going home",
+    "Coaches go back to Tenterden from 7pm until 9.30pm."
+   ],
+   [
+    "Take",
+    "Warm clothes, wellies, a torch, and something to beat. Dogs aren't allowed."
+   ]
+  ],
+  "im": {
+   "f": "gibbetoak",
+   "w": 960,
+   "h": 1170,
+   "alt": "A man in a crown of leaves and feathers holds up a burning torch beside a bonfire, with people watching from the dark"
+  },
+  "over": "The last one was on Saturday 23 January 2027. It's held in January, and Nightingale Cider give the next date on their own page."
+ },
+ "places": [
+  "gibbetoak",
+  "carhampton"
+ ],
+ "credits": [
+  {
+   "what": "The order at Fordwich, 15 January 1577",
+   "who": "Records of Early English Drama: Kent, volume 2, page 598",
+   "url": "https://archive.org/details/kentcanterREED02gibsuoft"
+  },
+  {
+   "what": "The howling boys, their rhyme and the cow's horn",
+   "who": "The journal of the Rev. Giles Moore, in Sussex Archaeological Collections, volume 1, 1848",
+   "url": "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-285-1/dissemination/pdf/Vol_01_1847/SAC_v001pdfa.pdf"
+  },
+  {
+   "what": "The wassail in Devon, and the picture",
+   "who": "The Illustrated London News, 12 January 1861",
+   "url": "https://archive.org/details/sim_illustrated-london-news_1861-01-12_38_1069"
+  },
+  {
+   "what": "Toast, robins, guns and the boy in the tree",
+   "who": "The English Folk Dance and Song Society",
+   "url": "https://www.folkengland.org/learning/resources/beginners-guides/48-british-folk-customs-from-plough-monday-to-hocktide/3365-wassailing-apple-trees"
+  },
+  {
+   "what": "The robins as good spirits",
+   "who": "Church Times, 21 December 2018",
+   "url": "https://www.churchtimes.co.uk/articles/2018/21-december/features/features/wassailing-in-a-digital-age"
+  },
+  {
+   "what": "The Apple Tree Man",
+   "who": "Icy Sedgwick, from Katharine Briggs",
+   "url": "https://www.icysedgwick.com/cider-folklore/"
+  },
+  {
+   "what": "Gallows Green and Gibbet Oak",
+   "who": "Tenterden Town Council",
+   "url": "https://www.tenterdentowncouncil.gov.uk/wp-content/uploads/sites/116/2025/09/Tenterden-as-a-Cinque-Port.pdf"
+  },
+  {
+   "what": "The oak in 1972",
+   "who": "Historic England",
+   "url": "https://historicengland.org.uk/listing/the-list/list-entry/1070384"
+  },
+  {
+   "what": "The first wassail at the farm, in 2018",
+   "who": "Produced in Kent",
+   "url": "https://www.producedinkent.co.uk/news/tenterdens-first-wassail"
+  },
+  {
+   "what": "The bonfires in the orchard",
+   "who": "RyeZine, on the wassail of 2023",
+   "url": "https://www.ryezine.com/extra-story-no4"
+  },
+  {
+   "what": "The wassail in 2027, and Kent in the 1400s",
+   "who": "Nightingale Cider",
+   "url": "https://www.nightingalecider.com/pages/wassail"
+  }
+ ]
+}

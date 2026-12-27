@@ -58,6 +58,7 @@ def page(c):
     t = T.get(c['trail']); st = [BY[i] for i in t['stops']] if t else []
     trip = '' if not t else f'''<section class="co-trip"><h2>A day out: {e(t["n"].split(": ")[-1])}</h2><p>{e(t["intro"])}</p><ol class="co-stops">{"".join(f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg" alt=""' + (f' style="object-position:{p["im"]["p"]}"' if p["im"].get("p") else '') + f'><span>{e(p["n"])}</span></a></li>' for p in st)}</ol><p class="co-go"><a class="btn go" href="plan.html#from={t["id"]}" data-from="{t["id"]}">Make this a road trip</a><button type="button" class="co-on" data-t="{t["id"]}">See it on the map</button>{"".join(f'<a href="trails.html#{i}">Another day out: {e(T[i]["n"].split(": ")[-1])}</a>' for i in c["trails"])}</p></section>'''
     tale = ''.join(f'<a class="tale" href="story-{s["id"]}.html"><img loading="lazy" src="img/{s["img"]}.jpg" alt=""><span><small>Fireside tale</small><b>{e(s["n"])}</b><em>{e(s["tag"])}</em><i>Read the tale</i></span></a>' for s in G['stories'] if s['id'] in c['tales'])
+    import customs; tale += ''.join(customs.card(x) for x in customs.all_() if any(p['id'] == x['event']['place'] for p in P))
     first = lambda s: re.split(r'(?<=[.!?])\s+(?=[A-Z])', s)[0]
     fold = lambda n, k, body: f'<details><summary><h2>{n}</h2><small>{k}</small></summary>{body}</details>'
     def ways(n, road):

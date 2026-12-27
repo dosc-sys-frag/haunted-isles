@@ -22,9 +22,15 @@
     };
     /* the noises of a house at night, made here: bare feet, knuckles on a board, somebody walking overhead, boxes going down the stairs. Nothing keeps time and nothing repeats. */
     /* the sounds of the bus: the conductor's bell, the engine pulling and easing, and at the end a car telling its driver something. The two bells are made the same way. */
-    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1 };
+    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1, pans: 1, horn: 1 };
+    /* one blow on a pan: a knock, and a few notes that don't belong together dying away at different speeds. to: where it goes. z: how small the pan is. top: how much of the edge is left on it */
+    function clang(to, v, z, top) {
+      const t = ac.currentTime + 0.02, f = 330 * z, lp = ac.createBiquadFilter(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); lp.type = "lowpass"; lp.frequency.value = top; if (p.pan) p.pan.value = rand() * 1.5 - 0.75; lp.connect(p); p.connect(to);
+      [[1, 1, 0.34], [1.83, 0.7, 0.26], [2.71, 0.5, 0.2], [3.64, 0.34, 0.13], [5.2, 0.2, 0.08]].forEach(([m, a, d]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * m * (0.985 + rand() * 0.03); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(v * a, t + 0.003); e.gain.exponentialRampToValueAtTime(0.0002, t + d * (0.8 + rand() * 0.6)); o.connect(e); e.connect(lp); o.start(t); o.stop(t + 0.6); });
+      const s = ac.createBufferSource(), e = ac.createGain(); s.buffer = clang.b || (clang.b = SACore.noise(ac, "white", 1)); e.gain.setValueAtTime(v * 1.1, t); e.gain.exponentialRampToValueAtTime(0.0003, t + 0.035); s.connect(e); e.connect(lp); s.start(t, rand() * 0.8, 0.05);
+    }
     function roadNoise(n, g, send, set) {
-      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1 }[n];
+      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1, pans: 0.75, horn: 1.3 }[n];
       const ding = (t, f, a, d, parts) => parts.forEach(([r, v, k]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * r; e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a * v, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0002, t + d * k); o.connect(e); e.connect(g); o.start(t); o.stop(t + d * k + 0.05); });
       if (n === "engine") {
         /* an old diesel a little way off: it never holds one note, it pulls, eases and drops */
@@ -33,6 +39,17 @@
         s.connect(f); s2.connect(f); f.connect(m); m.connect(am); nz.connect(nf); nf.connect(ng); ng.connect(am); am.connect(g); [s, s2, nz, lfo].forEach((x) => x.start());
         const go = () => { if (!alive) return; const t = ac.currentTime, k = 0.8 + rand() * 0.55, d = 1.2 + rand() * 2.4; s.frequency.setTargetAtTime(46 * k, t, d * 0.4); s2.frequency.setTargetAtTime(69.6 * k, t, d * 0.4); lfo.frequency.setTargetAtTime(23 * k, t, d * 0.4); f.frequency.setTargetAtTime(380 + 420 * (k - 0.8) / 0.55, t, d * 0.4); ng.gain.setTargetAtTime(0.25 + rand() * 0.4, t, d * 0.5); timer = setTimeout(go, d * 1000); }; go();
         return { set, stop: () => { alive = false; clearTimeout(timer); [s, s2, nz, lfo].forEach((x) => { try { x.stop(); } catch (e) {} }); } };
+      }
+      if (n === "pans") {
+        /* people beating pots and pans, some way off across an orchard. Each has their own pan and their own pace, and they stop and start, so that it never settles into a beat */
+        const timers = [], one = (i) => { if (!alive) return; let wait = 0.16 + rand() * 0.55; if (lvl > 0.02) { clang(g, 0.05 + rand() * 0.05, 0.55 + rand() * 0.8, 1500 + rand() * 1900); if (rand() < 0.16) wait += 1.2 + rand() * 3.4; } else wait = 0.6; timers[i] = setTimeout(() => one(i), wait * 1000); };
+        for (let i = 0; i < 5; i++) timers[i] = setTimeout(() => one(i), 300 + rand() * 2200); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; timers.forEach(clearTimeout); } };
+      }
+      if (n === "horn") {
+        /* a cow's horn: one note, breathy, that climbs to its pitch and sags at the end. Long gaps */
+        const blow = () => { if (!alive) return; let d = 0; if (lvl > 0.02) { const t = ac.currentTime + 0.05, f = 176 + rand() * 26; d = 1.6 + rand() * 1.5; const e = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.7; lp.frequency.setValueAtTime(320, t); lp.frequency.linearRampToValueAtTime(900, t + 0.35); lp.frequency.linearRampToValueAtTime(420, t + d); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(0.16, t + 0.22); e.gain.linearRampToValueAtTime(0.11, t + d * 0.75); e.gain.linearRampToValueAtTime(0.0001, t + d); lp.connect(e); e.connect(g);
+          for (const [m, a] of [[1, 0.6], [1.006, 0.4]]) { const o = ac.createOscillator(), k = ac.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * m * 0.86, t); o.frequency.linearRampToValueAtTime(f * m, t + 0.2); o.frequency.setValueAtTime(f * m, t + d * 0.8); o.frequency.linearRampToValueAtTime(f * m * 0.9, t + d); k.gain.value = a; o.connect(k); k.connect(lp); o.start(t); o.stop(t + d + 0.05); } } timer = setTimeout(blow, (d + 6 + rand() * 9) * 1000); };
+        timer = setTimeout(blow, 900); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
       }
       if (n === "moan") {
         /* somebody a long way off in the trees: one low breath, let out slowly, that rises a little and sinks. Some have a voice in them and some are only air. Long gaps, and never the same one twice */
@@ -178,6 +195,8 @@
     return {
       warm, get on() { return on; },
       start() { ac = SACore.ctx(); if (!ac) return false; prep(); tapePrime(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
+      /* the reader's own pan, near to, and then everybody else's */
+      strike() { if (!on || !bus) return; const g = ac.createGain(); g.gain.value = 0.9; g.connect(bus.input); const w = ac.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(bus.send); clang(g, 0.13, 0.9 + rand() * 0.25, 5200); for (let i = 0; i < 16; i++) setTimeout(() => { if (on) clang(g, 0.03 + rand() * 0.045, 0.55 + rand() * 0.8, 1700 + rand() * 1500); }, 140 + Math.pow(rand(), 0.8) * 2300); setTimeout(() => { g.disconnect(); w.disconnect(); }, 6000); },
       cut() { on = false; clearInterval(tick); if (tapeEl) tapeEl.pause(); if (ac) ac.suspend(); },
       stop() { on = false; clearInterval(tick); if (tapeEl) setTimeout(() => { if (!on) tapeEl.pause(); }, 700); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
       want(m, b) { want = m; bedWant = b == null ? 1 : b; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); bed.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
@@ -253,11 +272,13 @@
   /* ---------- things to press ---------- */
   $$(".hold").forEach((b) => { const on = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!Snd.on) { begun = true; setLoud(true); } holding = true; b.classList.add("down"); Snd.hold(1); Snd.room("under"); if (calm) { held = 1; dirty = true; kick(); } }, up = () => { if (!holding) return; holding = false; if (calm) { held = 0; dirty = true; kick(); } b.classList.remove("down"); Snd.hold(0); Snd.room((beats[cur] || {}).room); };
     b.addEventListener("pointerdown", (e) => { try { b.setPointerCapture(e.pointerId); } catch (x) {} on(e); }); b.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false }); ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"].forEach((n) => b.addEventListener(n, up)); b.addEventListener("keydown", on); b.addEventListener("contextmenu", (e) => e.preventDefault()); });
+  /* a pan to beat (customs/wassail/): each press is a blow, and what is in the tree goes */
+  $$(".beatit").forEach((b) => b.addEventListener("click", () => { if (!Snd.on && loud) { begun = true; play(); } Snd.strike(); if (scene.strike) scene.strike(st.walk || 0); dirty = true; kick(); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); }));
   $$("audio").forEach((a) => { a.addEventListener("play", () => { Snd.tapeDone(); Snd.duck(0.12); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => Snd.duck(1))); const src = a.querySelectorAll("source"); if (src.length) src[src.length - 1].addEventListener("error", () => { a.hidden = true; a.parentNode.querySelector(".gone").hidden = false; }); });
   $$(".vid").forEach((v) => v.querySelector("button").addEventListener("click", () => { Snd.duck(0); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.yt + "?autoplay=1&rel=0&playsinline=1"; f.title = v.dataset.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; v.querySelector(".vf").replaceChildren(f); }));
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
   /* the list of stories is a tap away the whole time, so it is fetched first: going back to it then waits for nothing */
-  setTimeout(() => Ahead(["stories.html", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src")))), 300);
+  if (!D.custom) setTimeout(() => Ahead(["stories.html", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src")))), 300);
   /* the map is the next stop: fetch it while the story is being read */
   setTimeout(() => Ahead(MAPPARTS), 4000);
   /* Back: stop the scene and the sound first, so that the phone has nothing else to do, and go back to the list as it was left */

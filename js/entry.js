@@ -16,6 +16,7 @@ window.Entry = (function () {
     h += (p.story + (p.rec ? "\n\n" + p.rec : "")).split("\n\n").map((t) => "<p>" + esc(t) + "</p>" + (p.ex && p.ex.by && t.includes(p.ex.by) ? extra() : "") + hears.filter((x) => t.includes(x.by)).map(hear).join("") + hole(t)).join("");
     /* the eight that are also told by the fire */
     if (p.tale) h += '<a class="tale" href="story-' + p.tale.id + '.html"><img loading="lazy" src="img/st_' + p.tale.id + '_w.jpg" alt=""><span><small>Fireside tale</small><b>' + esc(p.tale.n) + "</b><i>Come and sit by the fire</i></span></a>";
+    if (p.custom) h += '<a class="tale" href="customs/' + p.custom.id + '/"><img loading="lazy" src="img/share_' + p.custom.id + '.jpg" alt=""><span><small>' + esc(p.custom.k) + "</small><b>" + esc(p.custom.n) + "</b><i>" + esc(p.custom.go) + "</i></span></a>";
     if (p.file) { const f = p.file, inner = '<img loading="lazy" src="img/' + f.f + '.jpg" alt="' + esc(f.alt) + '"><span class="fd">' + esc(f.when) + " &middot; " + esc(f.where) + "</span><b>" + esc(f.title) + "</b><span>" + esc(f.line) + "</span>";
       h += "<h3>From the files</h3>" + (f.to ? '<a class="filecard" href="' + f.to + '">' + inner + "</a>" : '<figure class="filecard">' + inner + (f.c ? "<small>" + credit(f.c) + "</small>" : "") + "</figure>"); }
     if (p.ex && !p.ex.by) h += extra();

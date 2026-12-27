@@ -453,6 +453,15 @@ A county with its two files turns up by itself on the map at the top of Places (
 
 A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.
 
+## Old customs with a page of their own
+
+`content/customs/<id>.json` makes `customs/<id>/` (`tools/customs.py`). Wassail is the first, asked for by James on 27 December 2026, and is the one to copy. It's told like a Fireside tale, with the same engine (`js/story.js`), and ends on the next time it's held and the way to a ticket. It isn't a Fireside tale: those have nothing to sell in them.
+
+- **It belongs to the Calendar** and isn't in the menu. The ways in are a card at the top of its month on the Calendar, a card on each place in `places`, and a card on the county page of `event.place`.
+- **The address has no year in it.** The date, times, price and ticket link are all in `event`. The day after `event.day` the page says by itself that it has been, and the ticket line on the first screen goes. Put the new date in when it's announced, and change the place's own words, its visiting note and `content/calendar.json` as well.
+- **Anybody who holds the event is named and linked, and the story is ours.** If a page is ever paid for, it says so.
+- Its scene is `orchard` in `js/scenes.js`. `{"t": "beat"}` is a button that makes a noise and sends off whatever is in the tree.
+
 ## The page at a wrong address
 
 `404.html` is made in `tools/pages.py`; Gef is `js/gef.js` and `css/gef.css`, and his scream is `audio/gef.mp3`, made by `tools/scream.py`. The menu and the links stay hidden until he has come out. Holding the candle over him is enough, without a tap (James, 26 December): he speaks, the boards rattle at once, and he runs on. He comes half a second after "You asked", with no pause. If nobody touches him he rattles and calls after four seconds, and comes out by himself after about twenty. The same hunt is hidden in Gef's own entry (James, 26 December): a hole with eyes in it, straight after "you'd faint", in `js/entry.js`. `js/ui.js` opens it over the page, with a way to close it. Anybody without scripts gets a plain page with the links on it, and anybody whose phone is set to less motion has the links from the start.
