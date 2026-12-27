@@ -60,8 +60,16 @@
     else { lune += clamp(go, -top, top); /* the slower it turns, the closer it keeps to the real one */ const fast = top ? Math.min(1, Math.abs(go) / top) : 0; lune += near(real - lune) * (1 - Math.exp(-dt / 110)) * (1 - fast); if (Math.abs(near(real - lune)) < 0.0004) lune = real; }
     lune = ((lune % 1) + 1) % 1;
   }
-  const MX = 0.625, MY = 0.293, MR = 0.075, hang = () => moon(S * MX, S * MY, S * MR, lune);
-  const wideOf = (I) => I.length > 1 ? 0.31 : I[0] === "ghost" ? 0.2 : I[0] === "blickling" ? 0.6 : 0.52;
+  const MX = 0.621, MY = 0.293, MR = 0.085, hang = () => moon(S * MX, S * MY, S * MR, lune);
+  /* The moon is always behind, up to the right, and the picture makes room for it (James, 27 December 2026: "the moon works smaller and to the right... we have to adjust the pictures to allow for it to be there"). Each drawing on its own is made as big as it can be with the moon left almost clear, and moved a little to the left if that helps. Branches may cross it: those are in Drawn.OPEN */
+  const FIT = {}; function fit(id) {
+    if (id === "ghost") return [0.2, 0]; if (FIT[id]) return FIT[id]; const big = id === "blickling" ? 0.6 : 0.52; if (Drawn.OPEN.has(id)) return (FIT[id] = [Math.min(big, 0.5), 0]);
+    const N = 240, U = 0.5, o = document.createElement("canvas"); o.width = o.height = N; const h = o.getContext("2d", { willReadFrequently: true }); Drawn.draw(h, id, N / 2, N * 0.8, N * U, 9); const px = h.getImageData(0, 0, N, N).data;
+    /* how much of the moon would be covered at this size, this far to the left */
+    const hides = (w, dx) => { let n = 0, on = 0; for (let y = -1; y <= 1; y += 0.125) for (let x = -1; x <= 1; x += 0.125) { if (x * x + y * y > 1) continue; n++; const X = Math.round(((MX + x * MR - 0.5 - dx) * U / w + 0.5) * N), Y = Math.round(((MY + y * MR - 0.565) * U / w + 0.8) * N); if (X >= 0 && Y >= 0 && X < N && Y < N && px[(Y * N + X) * 4 + 3] > 150) on++; } return on / n; };
+    for (let w = big; w > 0.375; w -= 0.01) for (let dx = 0; dx >= -0.0401; dx -= 0.01) if (hides(w, dx) <= 0.2) return (FIT[id] = [w, dx]);
+    return (FIT[id] = [0.38, -0.04]);
+  }
 
   function draw(n) {
     const c = S / 2, R = S * 0.395; g.setTransform(D, 0, 0, D, PAD * D, PAD * D); g.clearRect(-PAD, -PAD, S + PAD * 2, S + PAD * 2);
@@ -80,10 +88,10 @@
     g.fillStyle = "#ffb060"; g.beginPath(); g.moveTo(c - 6, c - R + S * 0.095); g.lineTo(c + 6, c - R + S * 0.095); g.lineTo(c, c - R + S * 0.074); g.fill();
     if (!cur) return;
     /* the middle: the moon, the ground, and whatever comes up out of it */
-    const I = cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565, open = (id) => id === "ghost" || Drawn.OPEN.has(id); wane(n); if (I.every(open)) hang();
+    const I = cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565; wane(n); hang();
     /* the bigger drawings, coming up out of the ground */
-    if (I.length) { const wide = wideOf(I), tall = S * 0.27, q = g.createRadialGradient(c, gy, 0, c, gy, S * 0.27); q.addColorStop(0, "rgba(255,140,46," + 0.36 * e + ")"); q.addColorStop(1, "rgba(255,140,46,0)"); g.save(); g.beginPath(); g.rect(0, 0, S, gy); g.clip(); g.fillStyle = q; g.fillRect(c - S * 0.27, gy - S * 0.27, S * 0.54, S * 0.27); g.restore();
-      g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.length > 2 ? parade(I, n, c, gy + (1 - e) * tall) : I.forEach((id, i) => Drawn.draw(g, id, c + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); if (!I.every(open)) hang(); }
+    if (I.length) { const [wide, left] = I.length > 1 ? [0.31, 0] : fit(I[0]), tall = S * 0.27, q = g.createRadialGradient(c, gy, 0, c, gy, S * 0.27); q.addColorStop(0, "rgba(255,140,46," + 0.36 * e + ")"); q.addColorStop(1, "rgba(255,140,46,0)"); g.save(); g.beginPath(); g.rect(0, 0, S, gy); g.clip(); g.fillStyle = q; g.fillRect(c - S * 0.27, gy - S * 0.27, S * 0.54, S * 0.27); g.restore();
+      g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.length > 2 ? parade(I, n, c, gy + (1 - e) * tall) : I.forEach((id, i) => Drawn.draw(g, id, c + left * S + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); }
     const q = g.createLinearGradient(c - S * 0.22, 0, c + S * 0.22, 0); q.addColorStop(0, "rgba(169,216,210,0)"); q.addColorStop(0.5, "rgba(169,216,210,.75)"); q.addColorStop(1, "rgba(169,216,210,0)"); g.fillStyle = q; g.fillRect(c - S * 0.22, gy, S * 0.44, 1.2);
   }
   let last = 0; function frame(n) {
