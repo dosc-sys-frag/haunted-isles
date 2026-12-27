@@ -1,0 +1,78 @@
+{
+ "id": "bawdstone",
+ "nat": "England",
+ "n": "The Bawdstone",
+ "pl": "Between Hen Cloud and the Roaches, near Leek, Staffordshire",
+ "k": "stones",
+ "era": "Until the 1940s",
+ "lat": 53.15485,
+ "lon": -1.98953,
+ "tag": "You crawled underneath it on May morning, and the Devil had to let go of your back",
+ "text": [
+  "Early on the morning of 1 May people used to set off from Leek in the dark and walk four miles up to the Roaches. Some of them were ill, and had to be helped along. There's a big boulder up there, held off the ground by three smaller ones, so that there's a gap. Somebody had painted it white for the day, and nobody is quite sure why. When people got there they went down on their hands and knees, one at a time, and crawled through.",
+  "If you were ill, or unlucky, or couldn't have a child, it was because the Devil was riding about on your back. The gap was too small for both of you, and it knocked him off. Small children were passed through it as well.",
+  "The crowds had stopped by about 1900, but the farmer whose land it was went on painting it until the 1920s, and there were still people going up there from Leek on May morning in the 1940s. Long after that there was a man of more than eighty who had been ill. He went up to the stone by himself, without telling anybody, and got down on his hands and knees.",
+  "In 2015 some men were mending the path, and a few yards from the stone they found a grave. It was three or four thousand years old."
+ ],
+ "visit": "It's a short walk from the gate at the Roaches, on the path towards Hen Cloud. Go through the gate in the wall and the next one, and it's on your left. The ground underneath it is often full of water.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Roaches, on the Bawdstone",
+   "https://roaches.org.uk/places5.html"
+  ],
+  [
+   "The Modern Antiquarian, on the Bawd Stone",
+   "https://www.themodernantiquarian.com/post/62202/folklore/bawd-stone"
+  ],
+  [
+   "Staffordshire folklore, a bibliography, on the grave found in 2015",
+   "https://archive.org/details/staffordshire-folklore-v-20"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Balanced on three stones; crawling under to knock the Devil off your back; white in 1915; walks into the 1940s",
+   "src": "https://roaches.org.uk/places5.html"
+  },
+  {
+   "says": "May morning, the walk from Leek, whitewashed in 1879, the crowds over by about 1900, the farmer until the 1920s, and the man in his eighties who went in secret",
+   "src": "https://www.themodernantiquarian.com/post/62202/folklore/bawd-stone"
+  },
+  {
+   "says": "The Bronze Age grave; children passed under",
+   "src": "https://archive.org/details/staffordshire-folklore-v-20"
+  }
+ ],
+ "im": {
+  "f": "somebody-crawling-through-stone-be-cured",
+  "w": 1100,
+  "h": 775,
+  "c": {
+   "a": "Wellcome Collection",
+   "l": "CC BY 4.0",
+   "u": "https://wellcomecollection.org/works/nzm6r2ha"
+  },
+  "cap": "Somebody crawling through a stone to be cured. This one is the Men-an-Tol, in Cornwall",
+  "x": [
+   {
+    "f": "devil-wings-riding-cat-comes-down",
+    "w": 742,
+    "h": 1100,
+    "c": {
+     "a": "Francisco Goya, 1799. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/sjebmwqu"
+    },
+    "cap": "A devil with wings, riding on a cat, comes down on some sleeping monks"
+   }
+  ]
+ },
+ "ex": null
+}

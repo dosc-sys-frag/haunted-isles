@@ -1,0 +1,92 @@
+{
+ "id": "drummingwell",
+ "nat": "England",
+ "n": "The Drumming Well",
+ "pl": "Drumming Well Lane, Oundle, Northamptonshire",
+ "k": "strange",
+ "era": "1630s to 1765",
+ "lat": 52.48191,
+ "lon": -0.46976,
+ "tag": "A schoolboy looked down the well to see who was playing the drum, and there was nobody there",
+ "text": [
+  "Richard Baxter was a schoolboy at Oundle in the 1630s, as he remembered it, when he heard somebody playing a drum. It was coming from somebody's yard. He went in, and there was only a well. He put his head down it, and the drum was at the bottom, in the dark, beating time as if there were soldiers coming. It went on for several days and nights. People came in from all the villages to hear it. Not long after that a Scottish army marched into England.",
+  "He was a famous preacher when he was old, and he hadn't forgotten it. In 1685, when King Charles II died, Baxter went to an inn in London to find the man who drove the cart from Oundle, and asked him if the well had drummed. It had.",
+  "A clergyman called John Morton, who was writing a book about the county, thought that there must be a reason, and in 1700 he started having the water measured. It was never heard when there was less than six feet of water in the well, or more than eleven. It was a sort of beat, slow and even, and you could hear it sixty yards away, and it would get louder and then die down again. In June 1704 it didn't stop for ten days. He never found out what it was.",
+  "The people of Oundle never liked it. Whenever it began, they waited for bad news to come from London. It drummed in 1744, and the next year Bonnie Prince Charlie landed in Scotland. The last time that anybody wrote it down was in June 1765. The yard has gone, and nobody seems to know where the well was, but the street is still called Drumming Well Lane."
+ ],
+ "visit": "Drumming Well Lane is a public street near the middle of Oundle, by the Talbot Hotel. There's nothing to see of the well.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Richard Baxter, The Certainty of the Worlds of Spirits, 1691",
+   "https://archive.org/details/certaintyofworld00baxt"
+  ],
+  [
+   "Northamptonshire Notes and Queries, 1886, with John Morton's account of 1712",
+   "https://archive.org/details/nrs0001"
+  ],
+  [
+   "Holy wells of Northamptonshire",
+   "https://archive.org/details/northamptonshir02unkngoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The schoolboy at Oundle, the yard, the march, several days and nights, the Scots, and the carrier at the Ram Inn when Charles II died",
+   "src": "https://archive.org/details/certaintyofworld00baxt"
+  },
+  {
+   "says": "Morton's measurements from 1700, six feet and eleven, sixty yards, ten days in June 1704",
+   "src": "https://archive.org/details/nrs0001"
+  },
+  {
+   "says": "1744, and June 1765; the town alarmed",
+   "src": "https://archive.org/details/northamptonshir02unkngoog"
+  }
+ ],
+ "im": {
+  "f": "two-skeletons-playing-pipe-drum-painted",
+  "w": 908,
+  "h": 1100,
+  "c": {
+   "a": "Lithograph after Hieronymus Hess, 1800s. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/u22fvpjh"
+  },
+  "cap": "Two skeletons playing a pipe and a drum. It was painted on a wall at Basel, in Switzerland, hundreds of years ago",
+  "x": [
+   {
+    "f": "back-street-oundle-1918-church-spire",
+    "w": 991,
+    "h": 1100,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Northamptonshire and Rutland, 1918",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00evaniala/page/n110"
+    },
+    "cap": "A back street in Oundle in about 1918, with the church spire behind"
+   },
+   {
+    "f": "richard-baxter-who-put-his-head",
+    "w": 861,
+    "h": 1100,
+    "c": {
+     "a": "Engraved by George Vertue, 1700s. National Library of Wales",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/400bbb23-87b9-5d0e-a4b8-d96b2a6c09e0.jpeg"
+    },
+    "cap": "Richard Baxter, who put his head down the well when he was a boy"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "talbot"
+ ]
+}

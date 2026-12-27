@@ -1,0 +1,73 @@
+{
+ "id": "baskerville",
+ "nat": "England",
+ "n": "John Baskerville won't lie down",
+ "pl": "Baskerville House, Birmingham, West Midlands",
+ "k": "strange",
+ "era": "1775 to 1893",
+ "lat": 52.48,
+ "lon": -1.9075,
+ "tag": "He was buried under a windmill in his garden, and he said that if the resurrection was true he'd be back in fifty years",
+ "text": [
+  "John Baskerville made the most beautiful books in England, and he had no time for the Church. He wouldn't be buried in a churchyard. There was an old windmill in his garden in Birmingham, and he had a vault made underneath it, and when he died in 1775 they put him in there, standing up, some people say.",
+  "He was only in there for forty-six years. The garden had been sold and there were men digging in it for gravel, and they hit a lead coffin. He was in very good condition. He had a white sheet round him, and a branch of laurel on his chest with the leaves still on.",
+  "He ended up with a plumber called Marston, who kept him under the counter in his shop for years and charged people to look. One man cut off a piece of the sheet and took it home in a box. The next day the man brought it back. The box had been opening and shutting by itself all night.",
+  "In the end the plumber asked if the body could be put in a church. The clergy wouldn't have it, because of what Baskerville had said about them. But a churchwarden at Christ Church told Marston that he couldn't possibly lend him the keys to the vault, and that he always left them on the table in the hall. So Marston went and got them, and Baskerville was wheeled there under a green cloth on a handcart. The vault was opened in 1893, and there he was. Then the church was pulled down and he had to be moved again, and now he's at Warstone Lane, in a cemetery that belongs to the Church of England."
+ ],
+ "visit": "His garden was where Baskerville House stands, on Centenary Square, and that's offices. He's in the catacombs at Warstone Lane Cemetery, in the Jewellery Quarter. You can walk round the cemetery, but the catacombs are sealed.",
+ "grade": {
+  "last": "In the 1820s",
+  "by": "A man who took home a piece of his sheet",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "Straus and Dent, John Baskerville, a Memoir, 1907",
+   "https://archive.org/details/johnbaskervillem00stra"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The will and the windmill, the fifty years, the gravel, forty-six years, the laurel, Marston's shop, the box that kept opening and shutting, the keys on the hall table, the green cloth, 1893, and Warstone Lane",
+   "src": "https://archive.org/details/johnbaskervillem00stra"
+  }
+ ],
+ "im": {
+  "f": "john-baskerville-who-wouldnt-be-buried",
+  "w": 939,
+  "h": 1100,
+  "c": {
+   "a": "Ralph Straus and Robert Dent, John Baskerville: A Memoir, 1907",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/johnbaskervillem00stra/page/n7"
+  },
+  "cap": "John Baskerville, who wouldn't be buried in a churchyard",
+  "x": [
+   {
+    "f": "baskervilles-house-garden-birmingham-he-buried",
+    "w": 1100,
+    "h": 745,
+    "c": {
+     "a": "Ralph Straus and Robert Dent, John Baskerville: A Memoir, 1907",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/johnbaskervillem00stra/page/n30"
+    },
+    "cap": "Baskerville's house and garden in Birmingham. He was buried in the garden, under a windmill"
+   },
+   {
+    "f": "coffin-vault-isnt-his-belongs-saint",
+    "w": 1100,
+    "h": 833,
+    "c": {
+     "a": "Old wood engraving",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/f16d01d0-3984-5bf1-a7a0-1ff0edba85da.jpeg"
+    },
+    "cap": "A coffin in a vault. It isn't his, it belongs to a saint in Russia"
+   }
+  ]
+ },
+ "ex": null
+}

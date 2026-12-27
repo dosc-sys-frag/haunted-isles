@@ -1,0 +1,70 @@
+{
+ "id": "blackwardine",
+ "nat": "England",
+ "n": "The first ley line",
+ "pl": "Blackwardine, near Leominster, Herefordshire",
+ "k": "strange",
+ "era": "30 June 1921",
+ "lat": 52.205,
+ "lon": -2.683,
+ "tag": "Alfred Watkins looked at a map one day, and he saw that the hills and the camps and the old lanes were all in a row",
+ "text": [
+  "Nobody had ever heard of a ley until 30 June 1921. Alfred Watkins was sixty-six. He came from a brewing family in Hereford, and he took photographs, and he'd been going round the lanes of the county for fifty years and thought that he knew them. That day he went to Blackwardine, and he got out his map, and he noticed something.",
+  "If you put one end of a ruler on the old hill fort at Croft Ambrey, it ran along a piece of ancient lane, and over the tops of several hills, and through Blackwardine, where he was standing, and it came to another old fort on the far side. He hadn't been looking for anything of the kind.",
+  "So he tried it in other places, and wherever he looked he found mounds and moats and churches and old stones in rows. He said that he felt like the boy in Treasure Island, with the map in his hand. In less than three months he had given a lecture on it. He called the lines leys, because so many of the places along them had names that ended in ley.",
+  "He thought that they were roads. People had laid them out thousands of years ago, he said, by standing on one hill and looking across to the next, and putting up a marker wherever the line crossed something. He never said that there was any power in them. That came in the 1960s, after he was dead. Plenty of people think that he was wrong about all of it, because there are so many old places in England that you can draw a line through some of them wherever you like. There's nothing to see at Blackwardine, only a few houses and a lane."
+ ],
+ "visit": "Blackwardine is a few houses on a lane, and nothing marks the place. Croft Ambrey, where his first line began, is a hill fort above Croft Castle, and you can walk up to it.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Alfred Watkins, Early British Trackways, 1922",
+   "https://www.gutenberg.org/ebooks/69934"
+  ],
+  [
+   "Alfred Watkins, The Old Straight Track, 1925",
+   "https://archive.org/details/the-old-straight-track"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "30 June 1921, Blackwardine, Croft Ambrey, Croft Lane, the hill points, Risbury Camp and Stretton Grandison; the lecture in September; sighting points; names in ley",
+   "src": "https://www.gutenberg.org/ebooks/69934"
+  },
+  {
+   "says": "Half a century in the county; Jim Hawkins and the map",
+   "src": "https://archive.org/details/the-old-straight-track"
+  }
+ ],
+ "im": {
+  "f": "old-mound-trees-near-pandy-wales",
+  "w": 1100,
+  "h": 609,
+  "c": {
+   "a": "Alfred Watkins, Early British Trackways, 1922",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/earlybritishtrac00watk/page/n15"
+  },
+  "cap": "An old mound with trees on it near Pandy, in Wales. Watkins thought that mounds like this one marked the way",
+  "x": [
+   {
+    "f": "titterstone-clee-one-hills-that-watkins",
+    "w": 1100,
+    "h": 740,
+    "c": {
+     "a": "Alfred Watkins, Early British Trackways, 1922",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/earlybritishtrac00watk/page/n14"
+    },
+    "cap": "Titterstone Clee, one of the hills that Watkins thought people had lined their roads up with"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,57 @@
+{
+ "id": "dassettlight",
+ "nat": "England",
+ "n": "The light at Burton Dassett",
+ "pl": "Burton Dassett Hills, near Kineton, Warwickshire",
+ "k": "haunt",
+ "era": "1923 and 1924",
+ "lat": 52.1599,
+ "lon": -1.4189,
+ "tag": "A light went racing over the hills at night, and then it would stop and sit on a gatepost",
+ "text": [
+  "A schoolteacher and her friend were walking home from a dance at Northend, in the winter of 1924, when it came up over the hill behind the road. It frightened them, and they ran back and fetched some more people from the dance to come and see it. By the end of that winter nearly all of Fenny Compton had seen it. It was a yellow and blue light, close to the ground, and it was out every night.",
+  "The light sat on gateposts. It shone in at cottage windows, and went over hedges, and off across the fields. A shepherd's wife on the hillside opened her door, and it shot past her and lit up everything in the room. Sometimes it stood still and swept backwards and forwards over the grass, as if it had dropped something. A man on a motorbike saw it coming straight at him down the road, and then it wasn't there.",
+  "People came in hundreds to look for it. They saw it most between the church and an old farmhouse that had fallen down, where there's a pond. There was a town there once, until the landlord turned everybody out, about five hundred years ago, to make room for his sheep.",
+  "The light had been there the winter before as well. It had gone away, and then it had come back a year to the day after it was first seen. The newspapers said that it couldn't be marsh gas, because there isn't a marsh. Nobody ever found out what it was, and nobody seems to have written down when it stopped."
+ ],
+ "visit": "The hills are a country park, open every day, and you pay to park. The church is All Saints, on the hillside, and the light was seen most round there. It gets very windy.",
+ "grade": {
+  "last": "In the winter of 1924",
+  "by": "Nearly everybody in Fenny Compton, and hundreds of visitors",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Poverty Bay Herald, 6 May 1924, from a London paper",
+   "https://paperspast.natlib.govt.nz/newspapers/PBH19240506.2.77"
+  ],
+  [
+   "Westwood and Simpson on the Burton Dassett light, at Occult World",
+   "https://occult-world.com/?p=150926"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The anniversary, the schoolteacher and her friend, the dance at Northend, the shepherd's wife, the gateposts and windows, the church and the farmhouse and the pool, no marshes",
+   "src": "https://paperspast.natlib.govt.nz/newspapers/PBH19240506.2.77"
+  },
+  {
+   "says": "Swept over the ground as if it had lost something; the motorcyclist; the exact date of the year before",
+   "src": "https://occult-world.com/?p=150926"
+  }
+ ],
+ "im": {
+  "f": "somebody-walking-night-light-behind-them",
+  "w": 1100,
+  "h": 826,
+  "c": {
+   "a": "Etching, 1800s, the maker not known. New York Public Library",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/fb9074b7-b380-5e91-b5d7-66453882ce16.jpeg"
+  },
+  "cap": "Somebody walking at night with a light behind them, in an old etching. It isn't Burton Dassett"
+ },
+ "ex": null
+}

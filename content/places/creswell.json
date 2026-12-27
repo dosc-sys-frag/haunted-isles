@@ -1,0 +1,70 @@
+{
+ "id": "creswell",
+ "nat": "England",
+ "n": "The marks in Creswell Crags",
+ "pl": "Creswell Crags, near Creswell, Derbyshire",
+ "k": "strange",
+ "era": "1600s to early 1800s",
+ "lat": 53.26204,
+ "lon": -1.19917,
+ "tag": "People had been shown round the cave for years, and they all thought that it was graffiti",
+ "text": [
+  "In about 2018 two people who like going underground were on a tour of Robin Hood's Cave, at Creswell Crags. The walls are covered in scratches, and everybody had always said that people had been carving their names. These two had seen marks like some of them before, on the beams of old houses beside the fireplace. People used to put them there to stop something from coming in.",
+  "The commonest is two Vs, one across the other, for the Virgin Mary. There's a P with an M, which is for Mary as well. There are boxes too, and mazes, and those are traps. Something evil goes along the lines and can't find its way out. There are hundreds of marks in that one cave. The most that anybody had found in a cave before was fifty-seven.",
+  "They're on the walls and on the roof, and they get thicker towards the back, round the holes that go down into the dark.",
+  "Different people cut them at different times, probably over two hundred years, from the 1600s on. There were only a few cottages near by, at the end of the gorge. Nobody wrote down what they thought was in the cave. The man who was guiding the tour that day had worked there for seventeen years, and he said that the marks had been in front of him all the time."
+ ],
+ "visit": "The gorge is open to walk through, and there's a museum. You can only go into the caves on a tour that you pay for, and it isn't open every day in the winter. Look at the website of Creswell Crags first, and ask which tour shows you the marks.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Current Archaeology, on the marks in Creswell Crags",
+   "https://archaeology.co.uk/articles/ritual-protection-marks-identified-at-creswell-crags.htm"
+  ],
+  [
+   "Historic England, 15 February 2019",
+   "https://historicengland.org.uk/whats-new/news/witches-marks-discovery-largest-in-britain"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The two visitors, hundreds of marks in Robin Hood's Cave, thickest at the back, the double V, PM, boxes and mazes to trap evil, 57 the most before, 1600s to early 1800s, the hamlet",
+   "src": "https://archaeology.co.uk/articles/ritual-protection-marks-identified-at-creswell-crags.htm"
+  },
+  {
+   "says": "Found on a tour; walls and ceiling; the guide's seventeen years",
+   "src": "https://historicengland.org.uk/whats-new/news/witches-marks-discovery-largest-in-britain"
+  }
+ ],
+ "im": {
+  "f": "creswell-crags-1916-caves-are-cliffs",
+  "w": 1100,
+  "h": 616,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Nottinghamshire, 1916",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaybywaynott00firtiala/page/n263"
+  },
+  "cap": "Creswell Crags in 1916. The caves are in the cliffs on both sides of the water",
+  "x": [
+   {
+    "f": "creswell-crags-1870s-people-were-digging",
+    "w": 1100,
+    "h": 669,
+    "c": {
+     "a": "William Boyd Dawkins, Early Man in Britain, 1880",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/earlymaninbritai00dawkrich/page/n204"
+    },
+    "cap": "Creswell Crags in the 1870s, when people were digging in the caves for bones"
+   }
+  ]
+ },
+ "ex": null
+}

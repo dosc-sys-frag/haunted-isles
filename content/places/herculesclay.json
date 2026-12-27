@@ -1,0 +1,78 @@
+{
+ "id": "herculesclay",
+ "nat": "England",
+ "n": "Hercules Clay's dream",
+ "pl": "The Market Place, Newark-on-Trent, Nottinghamshire",
+ "k": "strange",
+ "era": "March 1644",
+ "lat": 53.0762,
+ "lon": -0.8092,
+ "tag": "He dreamed three times in one night that his house was on fire",
+ "text": [
+  "Hercules Clay lived on the corner of the market place at Newark, across from the Governor's house. It was the Civil War, and the town was for the King, and Parliament's army was all round it, with guns on Beacon Hill. On the night of 11 March 1644 he dreamed that his house was burning. He woke up, and everything was quiet, and he went back to sleep. Then he had the same dream again.",
+  "When he'd had it three times he got up. He woke his wife and children and the servants and made them all go out into the cold, and there was nothing the matter with the house at all. They hadn't been gone long when a bomb came over from the hill. It was meant for the Governor. It went in through the roof of Clay's house and down through every floor, and the whole house went up in flames.",
+  "He left two hundred pounds to the town when he died. Half was for a sermon every year on the eleventh of March. The rest was to buy bread for anybody who asked for it, and they had to lock people in the Town Hall until all of it had been given out, because some of them used to go round and come in again.",
+  "Newark still has its Penny Loaf Day, on a Saturday near the eleventh. The loaves go to the food bank now."
+ ],
+ "visit": "There's a plaque where his house was, on the corner of the market place by the Town Hall, and his memorial is in the church. The church has been shut for building work, so check first. The blessing of the bread is out of doors and anybody can watch.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "John Potter Briscoe, Nottinghamshire Facts and Fictions, 1876",
+   "https://archive.org/details/nottinghamshire00brisgoog"
+  ],
+  [
+   "Cornelius Brown, A History of Nottinghamshire, 1891",
+   "https://archive.org/details/historyofnotting00brow"
+  ],
+  [
+   "Calendar Customs, on Penny Loaf Day",
+   "https://calendarcustoms.com/?p=1637"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "11 March, dreamed three times, the bomb from Beacon Hill, two hundred pounds, the sermon and the bread, locked in until it was all given out",
+   "src": "https://archive.org/details/nottinghamshire00brisgoog"
+  },
+  {
+   "says": "The Governor's house opposite; through every floor",
+   "src": "https://archive.org/details/historyofnotting00brow"
+  },
+  {
+   "says": "Kept on a Saturday near 11 March; the food bank; the plaque",
+   "src": "https://calendarcustoms.com/?p=1637"
+  }
+ ],
+ "im": {
+  "f": "newark-castle-bridge-kings-soldiers-held",
+  "w": 1100,
+  "h": 819,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Nottinghamshire, 1916",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaybywaynott00firtiala/page/n416"
+  },
+  "cap": "Newark Castle and the bridge. The King's soldiers held out here in the Civil War",
+  "x": [
+   {
+    "f": "market-place-newark-1915-hercules-clays",
+    "w": 1100,
+    "h": 1078,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Nottinghamshire, 1916",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaybywaynott00firtiala/page/n418"
+    },
+    "cap": "The market place at Newark in about 1915. Hercules Clay's house was on one corner of it"
+   }
+  ]
+ },
+ "ex": null
+}

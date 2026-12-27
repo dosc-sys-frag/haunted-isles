@@ -1,0 +1,79 @@
+{
+ "id": "perrywood",
+ "nat": "England",
+ "n": "Cromwell's bargain",
+ "pl": "Perry Wood, Worcester, Worcestershire",
+ "k": "strange",
+ "era": "3 September 1651",
+ "lat": 52.18866,
+ "lon": -2.19954,
+ "tag": "He wanted twenty-one years, and the old man with the parchment would only give him seven",
+ "text": [
+  "On the morning of the battle of Worcester, 3 September 1651, Oliver Cromwell told Captain Lindsey to come for a ride with him. They stopped at the edge of Perry Wood and tied up the horses, and Cromwell said that he was to watch and listen to everything that happened. They hadn't gone far in when Lindsey began to shake. He'd been in a good many battles and it had never happened to him before. After another twenty yards he couldn't move his feet. Cromwell called him a fool, and told him to stay there, and went on by himself.",
+  "The Devil was waiting among the trees. He looked like a serious old man, and he had a roll of parchment in his hand. Cromwell took it and read it, and Lindsey heard them begin to quarrel. \"This is but for seven years,\" said Cromwell. He'd been promised twenty-one. The old man said that it couldn't be more than seven. Cromwell said that he would take fourteen. If he didn't want it, said the old man, there were other people who did. So Cromwell took the parchment. He was to have everything that he wanted for seven years, and after that the Devil was to have him. Cromwell came back looking very happy, and he said that the battle was as good as won.",
+  "He beat the King's army that day. But Lindsey had got on his horse as soon as the fighting began, and he rode for days, until he came to the house of a clergyman whom he knew in Norfolk. Lindsey told him what he'd heard, and said that Cromwell would be dead in seven years, on the same day. The clergyman thought that he had better have a record of it, so he made his son, who was twelve, write it all down.",
+  "There's a hollow in the wood where they say that the old man stood. The people who told this story were on the King's side, and they hated Cromwell, and even the man who printed it, sixty years later, said that nobody had to believe it. But Cromwell won the battle, and ruled the whole country, and he died on 3 September 1658."
+ ],
+ "visit": "Perry Wood is on the east side of Worcester with houses round it, and people walk their dogs there. Nobody has marked the hollow.",
+ "grade": {
+  "last": "3 September 1651",
+  "by": "Captain Lindsey",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Laurence Echard, The History of England, 1720, with Captain Lindsey's narrative",
+   "https://archive.org/details/10212991bsb"
+  ],
+  [
+   "Jabez Allies, The Antiquities and Folk-Lore of Worcestershire, 1852",
+   "https://archive.org/details/cu31924028041527"
+  ],
+  [
+   "John Noake, Notes and Queries for Worcestershire, 1856",
+   "https://archive.org/details/notesqueriesforw00noakiala"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole of Lindsey's story: the wood, the trembling, the old man and the parchment, seven years for twenty-one, the ride to Norfolk, the clergyman and his son of twelve; more for diversion than belief",
+   "src": "https://archive.org/details/10212991bsb"
+  },
+  {
+   "says": "The hollow in Perry Wood where he signed",
+   "src": "https://archive.org/details/cu31924028041527"
+  },
+  {
+   "says": "Cromwell's death on the anniversary of the battle",
+   "src": "https://archive.org/details/notesqueriesforw00noakiala"
+  }
+ ],
+ "im": {
+  "f": "battle-worcester-old-engraving-town-behind",
+  "w": 1100,
+  "h": 758,
+  "c": {
+   "a": "Old engraving, 1700s",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5f687bef-28ea-5a5f-b8dd-1f2a34ebc444.jpeg"
+  },
+  "cap": "The battle of Worcester, in an old engraving, with the town behind",
+  "x": [
+   {
+    "f": "cromwells-ghost-left-drawn-make-fun",
+    "w": 1100,
+    "h": 651,
+    "c": {
+     "a": "Published by E. Hedges, 1784",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5b45a91e-a1fc-5ae6-bd78-e68fdd381b26.jpeg"
+    },
+    "cap": "Cromwell's ghost, on the left. It was drawn to make fun of a politician in 1784",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

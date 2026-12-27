@@ -1,0 +1,49 @@
+{
+ "id": "braunston",
+ "nat": "England",
+ "n": "The face under the doorstep",
+ "pl": "All Saints, Braunston-in-Rutland, near Oakham, Rutland",
+ "k": "strange",
+ "era": "Unknown",
+ "lat": 52.65067,
+ "lon": -0.77072,
+ "tag": "They'd been treading on it on their way into church, and nobody knew that it was looking down",
+ "text": [
+  "In the 1920s the doorstep of Braunston church was so worn that they decided to take it up. It was a big slab of stone, and when they turned it over there was a woman carved on the other side.",
+  "She has one round eye with a hole in the middle of it, staring, under a heavy brow. The other one has been smashed. It looks as if she had two noses. She has a wide, thick mouth like rubber, with something in it that might be her tongue, and her neck is all in folds, like a concertina. Below that there are breasts.",
+  "Nobody knows who made her, or how old she is. Nobody knows who it was that laid her face down in the doorway either, where the whole village would tread on her every Sunday.",
+  "She's in the churchyard now, standing up. In the village they call her the Goddess."
+ ],
+ "visit": "She stands outside in the churchyard at Braunston, against the wall, and you can go and look at her at any time.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Sheela Na Gig Project, on Braunston",
+   "https://sheelanagig.org/braunston/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The doorstep turned over in the 1920s; the eye, the brow, the mouth, the pleats, the breasts and the second nose; in the churchyard; called the Goddess; nobody knows who made her",
+   "src": "https://sheelanagig.org/braunston/"
+  }
+ ],
+ "im": {
+  "f": "carved-faces-inside-kilpeck-church-herefordshire",
+  "w": 1100,
+  "h": 829,
+  "c": {
+   "a": "G. R. Lewis, Illustrations of Kilpeck Church, 1842",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/illustrationsofk00lewi/page/n118"
+  },
+  "cap": "Carved faces inside Kilpeck church in Herefordshire. There's no old picture of the one at Braunston"
+ },
+ "ex": null
+}

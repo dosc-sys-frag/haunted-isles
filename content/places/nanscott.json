@@ -1,0 +1,70 @@
+{
+ "id": "nanscott",
+ "nat": "England",
+ "n": "Nan Scott's chamber",
+ "pl": "St Giles, Holme, near Newark, Nottinghamshire",
+ "k": "strange",
+ "era": "1666",
+ "lat": 53.12311,
+ "lon": -0.8018,
+ "tag": "She shut herself up in the church to get away from the plague, and she could see everybody else being buried",
+ "text": [
+  "There's a very small room over the porch of the church at Holme, with a window in it that looks down on the graves. In 1666, when the plague came to the village, an old woman called Nan Scott took as much food up there as she could carry, and shut the door.",
+  "She was there for weeks. Every time that there was a funeral it came past under her window, and she watched it, and it was always one of her friends.",
+  "In the end her food ran out and she had to come down. She went home to get some more, and there was nobody in the street. She walked all through the village, looking in at the houses, and she found one other person alive.",
+  "Nobody has ever said who that was. Nan Scott was so frightened that she went back to the church and up the stairs, and she lived in that little room until she died. It's still called Nan Scott's Chamber, and the window is still there, over the door."
+ ],
+ "visit": "The church is at the end of a lane by the Trent. It's kept locked, but somebody near by has the key, and there's a notice to say where. You can see the little window over the porch from outside.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Cornelius Brown, A History of Nottinghamshire, 1891",
+   "https://archive.org/details/historyofnotting00brow"
+  ],
+  [
+   "J. B. Firth, Highways and Byways in Nottinghamshire, 1916",
+   "https://archive.org/details/highwaybywaynott00firtiala"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "1666, the provisions, the window, the funerals, the one other person, and she ended her days there",
+   "src": "https://archive.org/details/historyofnotting00brow"
+  },
+  {
+   "says": "The chamber over the south porch",
+   "src": "https://archive.org/details/highwaybywaynott00firtiala"
+  }
+ ],
+ "im": {
+  "f": "holme-church-1915-nan-scotts-room",
+  "w": 1100,
+  "h": 927,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Nottinghamshire, 1916",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaybywaynott00firtiala/page/n409"
+  },
+  "cap": "Holme church in about 1915. Nan Scott's room is over the porch, with its window looking out",
+  "x": [
+   {
+    "f": "burying-people-night-plague-this-london",
+    "w": 822,
+    "h": 1100,
+    "c": {
+     "a": "Engraved by S. Davenport after George Cruikshank, 1835. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/bw8peyrr"
+    },
+    "cap": "Burying people at night in the plague. This was in London, a year before it came to Holme"
+   }
+  ]
+ },
+ "ex": null
+}

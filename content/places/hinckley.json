@@ -1,0 +1,57 @@
+{
+ "id": "hinckley",
+ "nat": "England",
+ "n": "The ghost in the bottle",
+ "pl": "St Mary, Hinckley, Leicestershire",
+ "k": "haunt",
+ "era": "Late 1700s",
+ "lat": 52.54059,
+ "lon": -1.37165,
+ "tag": "They corked it up and threw it in the moat, and at night you could hear it buzzing",
+ "text": [
+  "The boys of Hinckley used to say that there was something in the water behind the church. There was an old moat there, and they heard it when they went past in the dark.",
+  "A man called Tom Paul, who had been the sexton, was eighty-six when somebody asked him about it in the 1800s, and he'd had the story from his mother. When she was young a child had been beaten to death in the Old Hall, beside the churchyard, and she had lived so close that she'd heard it crying. Nobody said who did it. Afterwards the child's ghost was still in the house. So a number of clergymen came and stood together in the room where it had been done. They prayed, and they coaxed the ghost into a bottle, and pushed the cork in, and threw it into the moat.",
+  "The moat was filled in a long time ago, and nobody has said what happened to the bottle.",
+  "In the churchyard, a few steps from the moat, there was a gravestone that used to bleed. It belonged to a young man called Richard Smith, who had made a joke about a recruiting sergeant and was killed for it, on 12 April 1727. People took their children to see it every April. There was blood on all the letters, and then it dried up and went away until the next year. Somebody worked out that it was red sand, washing down out of the church wall in the spring rain. The words on the stone say that God will go after the man who did it."
+ ],
+ "visit": "St Mary's is in the middle of the town, and you can walk round the churchyard. The moat has gone, and so has the Old Hall. We don't know if you can still read Richard Smith's stone.",
+ "grade": {
+  "last": "In the early 1800s",
+  "by": "Boys going past the moat at night",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "C. J. Billson, County Folk-Lore: Leicestershire and Rutland, 1895",
+   "https://archive.org/details/countyfolklore00folkuoft"
+  ],
+  [
+   "Westwood and Simpson on the bleeding tomb, at Occult World",
+   "https://occult-world.com/?p=151037"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Tom Paul the sexton and his mother, the child, the ministers, the bottle and the moat, the buzzing; the tomb of Richard Smith, 12 April 1727, the red letters every April, the sandstone",
+   "src": "https://archive.org/details/countyfolklore00folkuoft"
+  },
+  {
+   "says": "The verse on the stone, and God's vengeance",
+   "src": "https://occult-world.com/?p=151037"
+  }
+ ],
+ "im": {
+  "f": "hall-house-hinckley-church-behind-1780s",
+  "w": 1100,
+  "h": 811,
+  "c": {
+   "a": "John Nichols, The History and Antiquities of Hinckley, 1782",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bub_gb_BwgPAAAAYAAJ/page/n42"
+  },
+  "cap": "The Hall House at Hinckley, with the church behind it, in the 1780s. It's where the child was said to have been killed"
+ },
+ "ex": null
+}

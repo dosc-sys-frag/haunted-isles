@@ -1,0 +1,57 @@
+{
+ "id": "meaykin",
+ "nat": "England",
+ "n": "Thomas Meaykin",
+ "pl": "St Lawrence, Rushton Spencer, near Leek, Staffordshire",
+ "k": "strange",
+ "era": "16 July 1781",
+ "lat": 53.1558,
+ "lon": -2.0997,
+ "tag": "He'd been buried for some time when his pony tried to dig him up",
+ "text": [
+  "Thomas Meaykin was twenty-one, and he looked after the horses for a man at Stone. His master's daughter fell in love with him, and her father found out. Soon after that Thomas was taken ill. He died, and they buried him at Stone on 16 July 1781.",
+  "There was a pony that he used to look after. It got into the churchyard, and went to his grave, and tried to dig him up with its feet.",
+  "His family lived up on the moors at Rushton, and they heard about the pony. In the end, when he'd been in the ground for a year, they had him dug up. They opened the coffin, and he was lying on his face.",
+  "People thought that somebody had given him a drug that was meant to kill him, and that it had only put him to sleep, and he had woken up in the ground. Nobody was ever charged with it. His family took him home and buried him again, beside a very old church a mile from the village. It's said that they put him in the other way round, with his feet to the west, so that his ghost wouldn't walk. You can still read the stone. \"As a man falleth before wicked men, so fell I,\" it says, and then there are two words in Greek. They mean a violent death."
+ ],
+ "visit": "The church is a mile outside the village, on a hill by itself, and people used to call it the Chapel in the Wilderness. The grave is in the north-east corner of the churchyard, under a yew.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "John Sleigh, A History of the Ancient Parish of Leek, 1862",
+   "https://archive.org/details/a-history-of-the-ancient-parish-of-leek"
+  ],
+  [
+   "Three Shires Genealogy, on Thomas Meaykin",
+   "https://threeshiresgenealogy.blogspot.com/2013/05/a-terrible-death.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The stone and its words, 16 July 1781, the daughter, the pony, twelve months, the body turned over, the drug, brought home in July 1782",
+   "src": "https://archive.org/details/a-history-of-the-ancient-parish-of-leek"
+  },
+  {
+   "says": "Feet to the west, so that he wouldn't walk; the Greek; the yew; nobody tried",
+   "src": "https://threeshiresgenealogy.blogspot.com/2013/05/a-terrible-death.html"
+  }
+ ],
+ "im": {
+  "f": "somebody-who-had-been-buried-too",
+  "w": 651,
+  "h": 1100,
+  "c": {
+   "a": "J. Hulett, in The Uncertainty of the Signs of Death, 1746",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/xp7pmd7s"
+  },
+  "cap": "Somebody who had been buried too soon, standing up in the grave. It's from a book of 1746 that told doctors how to be sure"
+ },
+ "ex": null
+}

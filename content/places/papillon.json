@@ -1,0 +1,66 @@
+{
+ "id": "papillon",
+ "nat": "England",
+ "n": "The slippers of Papillon Hall",
+ "pl": "Harborough Museum, Market Harborough, Leicestershire",
+ "k": "strange",
+ "era": "About 1715",
+ "lat": 52.47871,
+ "lon": -0.92048,
+ "tag": "They were kept behind iron bars over the fireplace, because they must never leave the house",
+ "text": [
+  "David Papillon could stop a man dead by looking at him, people said, and he'd got that from the Devil. He lived at Papillon Hall, near Lubenham, in the early 1700s, and he kept a woman in the attic. She was Spanish. The only place where she was allowed to go for a walk was the roof. She died, or disappeared, in about 1715, and nobody ever explained it, and there's no record of a funeral.",
+  "She'd left her shoes. They're silk, with red heels, and there's a curse on them. If they were ever taken out of the house, something terrible would happen to whoever owned it. In the 1800s one of the owners sent them to an exhibition in Paris. As soon as they'd gone, a banging started at the hall. It was all over the house, every night, and he wrote to get them back, and Paris wouldn't send them until the exhibition was finished. The family had to move out.",
+  "The next owner had a hole made in the wall over the fireplace, and put them in there behind an iron grille with a padlock on it. You could look at them. In about 1903 there were builders in, and the shoes were taken out again. The owner was thrown from his pony and trap and fractured his skull, and he had them put back. While the work was going on they opened up a wall near the attic, and there was a skeleton in it. People thought that they knew who it was.",
+  "The house was pulled down in 1950, and the shoes had to go somewhere. They belong to the museum at Market Harborough now. It's only a few miles, but the van that took them there got lost, and it was hours before it arrived."
+ ],
+ "visit": "The shoes belong to Harborough Museum, which is free. They've been lent to the museum at New Walk in Leicester as well, so ask which of the two has them. The hall has gone and there's a farm there, so please don't go looking for it.",
+ "grade": {
+  "last": "About 1903",
+  "by": "The people who lived at the hall",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "Harborough Museum, on the shoes",
+   "https://www.harboroughmuseum.org.uk/displays/religion-and-belief/"
+  ],
+  [
+   "Kibworth and District Chronicle, on Papillon Hall",
+   "https://kibworthchronicle.com/?p=23384"
+  ],
+  [
+   "Two Nerdy History Girls, on the cursed shoes",
+   "https://twonerdyhistorygirls.blogspot.com/2018/07/the-cursed-silk-shoes-of-unhappy-ghost.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "David Papillon and the Spanish woman, the attic and the roof, about 1715, the curse, Paris, the knocking, the grille and the padlock, the body in the wall",
+   "src": "https://www.harboroughmuseum.org.uk/displays/religion-and-belief/"
+  },
+  {
+   "says": "The building work of about 1903, the owner's fractured skull, demolished in 1950",
+   "src": "https://kibworthchronicle.com/?p=23384"
+  },
+  {
+   "says": "Red heels; fixing people with a look; the van that got lost",
+   "src": "https://twonerdyhistorygirls.blogspot.com/2018/07/the-cursed-silk-shoes-of-unhappy-ghost.html"
+  }
+ ],
+ "im": {
+  "f": "pair-old-shoes-probably-1700s-they",
+  "w": 1100,
+  "h": 618,
+  "c": {
+   "a": "Museum photograph",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5ff0eb84-f0d4-5308-b172-5a09a02b8e06.jpeg"
+  },
+  "cap": "A pair of old shoes, probably from the 1700s. They aren't the ones with the curse, which had red heels",
+  "whole": 1
+ },
+ "ex": null
+}

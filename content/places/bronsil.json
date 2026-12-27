@@ -1,0 +1,90 @@
+{
+ "id": "bronsil",
+ "nat": "England",
+ "n": "Lord Beauchamp's bones",
+ "pl": "Bronsil Castle, Eastnor, near Ledbury, Herefordshire",
+ "k": "haunt",
+ "era": "About 1600",
+ "lat": 52.03277,
+ "lon": -2.36662,
+ "tag": "Nobody could sleep at Bronsil until they'd fetched part of him home and put it in a box",
+ "text": [
+  "Something walked about in Bronsil Castle all night, in about 1600, and Gabriel Reede and his family couldn't get any sleep. So he went to Oxford, to ask Thomas Allen what to do. Allen was the best astrologer in England, and people were frightened of him. He was staying at a house in Herefordshire once when the maids heard his watch ticking. They'd never seen a watch. They thought that he kept a devil in there, and they picked it up with the tongs and threw it out of the window.",
+  "Allen told Reede to get hold of a bone. It had to come from Lord Beauchamp, who had built the castle and been dead for more than a hundred years. So long as it was in the house they'd be left alone.",
+  "Nobody wrote down how they got it. But they came home with some pieces of his backbone, and put them in a cedar box, and that night it was quiet, and it stayed quiet. The Reedes kept the box for generations. When the castle burned they left nearly everything else, and saved that, and took it with them to the next house. It had a label on it: \"Lord Beauchamp's bones\". Somebody still had it after 1760, and then it was lost.",
+  "There's only a piece of one tower left at Bronsil, with a moat round it, and it's on private land. People who live near there say that there's a raven that guards it. They say that it's waiting for all of him to come home."
+ ],
+ "visit": "The ruin is in the grounds of a private house and it isn't open, so please don't go looking for it. Eastnor Castle, near by, is a different place, and you can visit that.",
+ "grade": {
+  "last": "About 1600",
+  "by": "Gabriel Reede and his family",
+  "temper": 1,
+  "place": 0
+ },
+ "src": [
+  [
+   "George Piper on Bronsil Castle, in the Transactions of the Woolhope Club",
+   "https://archive.org/details/transactionswoo04clubgoog"
+  ],
+  [
+   "John Aubrey on Thomas Allen, in Webb, Memorials of the Civil War in Herefordshire",
+   "https://archive.org/details/cu31924088001320"
+  ],
+  [
+   "The Moel-Bryn weblog, on Bronsil",
+   "http://moelbryn-eastnor.blogspot.com/2005/09/treasure-at-bronsil-castle.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Gabriel Reede, Master Allen, a bone of the first Lord Beauchamp, the vertebrae, the cedar box and its label, saved from the fire, still there after 1760; the raven",
+   "src": "https://archive.org/details/transactionswoo04clubgoog"
+  },
+  {
+   "says": "The watch, the maids and the tongs",
+   "src": "https://archive.org/details/cu31924088001320"
+  },
+  {
+   "says": "One sliver of a tower and the moat; the raven still heard",
+   "src": "http://moelbryn-eastnor.blogspot.com/2005/09/treasure-at-bronsil-castle.html"
+  }
+ ],
+ "im": {
+  "f": "thomas-allen-who-knew-what-do",
+  "w": 885,
+  "h": 1100,
+  "c": {
+   "a": "Etched by J. Bretherton, after a painting at Trinity College, Oxford",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/7c201fad-ff66-53a8-93f0-4527225c5a9c.png"
+  },
+  "cap": "Thomas Allen, who knew what to do about the noises at Bronsil",
+  "x": [
+   {
+    "f": "big-raven-under-gallows-french-print",
+    "w": 885,
+    "h": 1100,
+    "c": {
+     "a": "Félix Bracquemond, 1854. Cleveland Museum of Art",
+     "l": "CC0, Cleveland Museum of Art",
+     "u": "https://clevelandart.org/art/2005.234"
+    },
+    "cap": "A big raven under a gallows, in a French print. It isn't the one at Bronsil"
+   },
+   {
+    "f": "pieces-backbone-some-ribs-old-book",
+    "w": 683,
+    "h": 1100,
+    "c": {
+     "a": "Etching, about 1871. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/e6au256x"
+    },
+    "cap": "Pieces of a backbone and some ribs, from an old book for doctors. They aren't Lord Beauchamp's",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

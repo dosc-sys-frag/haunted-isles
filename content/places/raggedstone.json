@@ -1,0 +1,89 @@
+{
+ "id": "raggedstone",
+ "nat": "England",
+ "n": "The shadow of the Ragged Stone",
+ "pl": "Raggedstone Hill, near Hollybush, Malvern Hills, Worcestershire",
+ "k": "strange",
+ "era": "1400s to 1800s",
+ "lat": 52.0255,
+ "lon": -2.3511,
+ "tag": "The hill's shadow only touches the house on one day of the year, and only if the sun is out",
+ "text": [
+  "In the evening the shadow of Raggedstone Hill goes out a long way over the fields below. It looks like a black pillar lying on the ground. People used to get out of the way of it. If it fell on you, you'd be dead within the year.",
+  "In the 1400s Sir John Nanfan had a house down there, Birtsmorton Court, with a moat round it. He'd put a fence round some land that the monks of Malvern said was theirs. He met one of them up on the hill, and the monk told him to give it back. Sir John told him to do his worst. So the monk cursed him. Whenever the shadow of the hill touched Birtsmorton Court, he said, the eldest son of the house would die within twelve months. They looked down, and the shadow was on the house already.",
+  "The eldest son was dead that year. After that it was one Nanfan heir after another. One fell off his horse, and one was killed in the Civil War, and one in a duel, and by 1704 there weren't any more of them. The shadow still gets as far as Birtsmorton Court on one day in November.",
+  "In the 1800s the people of Eastnor, on the other side of the hill, used to ask their rector if they were safe. He told them that they were. In the evening the shadow goes east, and it only falls on Worcestershire."
+ ],
+ "visit": "You can walk up from Hollybush, on the A438. It's steep, and there's loose rock near the top. Birtsmorton Court is a private house. Be down before the sun gets low.",
+ "grade": {
+  "last": "No single date",
+  "by": "The eldest sons of the Nanfans",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Spooky Isles, on Raggedstone Hill",
+   "https://www.spookyisles.com/?p=29853"
+  ],
+  [
+   "The Woolhope Club, in the 1870s",
+   "https://archive.org/details/transactionswoo02englgoog"
+  ],
+  [
+   "The Moel-Bryn weblog, on Ragged Stone Hill",
+   "https://moelbryn-eastnor.blogspot.com/2005/09/ragged-stone-hill.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Sir John Nanfan, the monk, the land, the curse, the eldest son dead in the year, the horse, the war and the duel, ended in 1704, and one day in November",
+   "src": "https://www.spookyisles.com/?p=29853"
+  },
+  {
+   "says": "The long dark shadow over the vale on summer evenings, and its legends",
+   "src": "https://archive.org/details/transactionswoo02englgoog"
+  },
+  {
+   "says": "The rector of Eastnor who told his people not to worry",
+   "src": "https://moelbryn-eastnor.blogspot.com/2005/09/ragged-stone-hill.html"
+  }
+ ],
+ "im": {
+  "f": "malvern-hills-1800s-other-end-them",
+  "w": 1100,
+  "h": 778,
+  "c": {
+   "a": "E. Lamb, Malvern",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/2db77f3f-c177-581d-9071-09171e99c965.jpeg"
+  },
+  "cap": "The Malvern Hills in the 1800s, from the other end of them, with the monks' church down below",
+  "x": [
+   {
+    "f": "gateway-monks-priory-great-malvern-1800s",
+    "w": 1100,
+    "h": 726,
+    "c": {
+     "a": "E. Lamb, Malvern",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/cbd61afd-576a-5fb8-81c1-219d6a343979.jpeg"
+    },
+    "cap": "The gateway of the monks' priory at Great Malvern, in the 1800s"
+   },
+   {
+    "f": "road-under-worcestershire-beacon-malvern-hills",
+    "w": 1100,
+    "h": 625,
+    "c": {
+     "a": "Bertram Windle, The Malvern Country, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/malverncountry0000bert/page/n36"
+    },
+    "cap": "A road under the Worcestershire Beacon, in the Malvern Hills, in the early 1900s"
+   }
+  ]
+ },
+ "ex": null
+}

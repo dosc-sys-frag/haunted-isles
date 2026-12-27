@@ -1,0 +1,57 @@
+{
+ "id": "lumbboggart",
+ "nat": "England",
+ "n": "The Lumb Boggart",
+ "pl": "Bradwell, near Hope, Derbyshire",
+ "k": "haunt",
+ "era": "About 1760",
+ "lat": 53.3282,
+ "lon": -1.7433,
+ "tag": "They couldn't get rid of the girl's ghost, so they had it turned into a fish",
+ "text": [
+  "A girl's body was found under the stairs of a house in Bradwell, in about 1760. Nobody seems to have known who she was. After that her ghost was there every night, and people couldn't stand it any longer, and they sent for a man who knew what to do. He was a Baptist, which was quite a new thing to be. He said that he could command the planets, too, so they thought that he could manage a ghost.",
+  "The house was packed with people. He drew a ring on the bedroom floor with a piece of chalk, and knelt down in it, and prayed until the sweat ran down his face. Everybody else was kneeling round the outside, and they all said later that they'd felt the floor go up and down. Then he stood up and told her to come. She came. He ordered her to go into the body of a fish, and to live in the water at a place called the Lumb Mouth.",
+  "Once a year, on Christmas Eve, she was to be a white bird. She had to fly down the valley to another pool, between Brough and Bamford. He didn't say why, or if he did nobody remembered it.",
+  "People went to the Lumb for their water, and now and then somebody came running back up the road without it, shouting, \"The fish! The fish!\" It was a big one. Seth Evans, who wrote a book about Bradwell in 1912, had grown up there, and when he was a boy he used to crouch down and run when he had to go past the Lumb in the dark."
+ ],
+ "visit": "Bradwell is an ordinary Peak District village, and you can walk about in it. The pin is in the middle of it, because the old books don't say exactly where the Lumb Mouth is. The house on the hill isn't named, and it was somebody's home.",
+ "grade": {
+  "last": "Christmas Eve, until about 1860",
+  "by": "The people who went to fetch water",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "Seth Evans, Bradwell, Ancient and Modern, 1912",
+   "https://archive.org/details/bradwellancientm00evaniala"
+  ],
+  [
+   "Sidney Oldall Addy, Household Tales, 1895",
+   "https://archive.org/details/householdtaleswi00addyuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The girl under the stairs, about 1760; the Baptist who ruled the planets; the chalk ring; the floor that moved; the fish at the Lumb Mouth; the white ousel on Christmas Eve; Lumbly Pool between Brough and Bamford; running past in the dark; believed until about 1860",
+   "src": "https://archive.org/details/bradwellancientm00evaniala"
+  },
+  {
+   "says": "The large fish, and people running away screaming 'the fish, the fish'",
+   "src": "https://archive.org/details/householdtaleswi00addyuoft"
+  }
+ ],
+ "im": {
+  "f": "bradwell-dale-1912-theres-another-ghost",
+  "w": 1100,
+  "h": 694,
+  "c": {
+   "a": "Seth Evans, Bradwell: Ancient and Modern, 1912",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bradwellancientm00evaniala/page/n103"
+  },
+  "cap": "Bradwell Dale in about 1912. There's another ghost here, a woman called Margaret Vernon"
+ },
+ "ex": null
+}

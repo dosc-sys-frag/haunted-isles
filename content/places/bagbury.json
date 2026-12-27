@@ -1,0 +1,57 @@
+{
+ "id": "bagbury",
+ "nat": "England",
+ "n": "The Roaring Bull of Bagbury",
+ "pl": "Hyssington, near Bishop's Castle, Shropshire",
+ "k": "haunt",
+ "era": "1600s",
+ "lat": 52.54044,
+ "lon": -3.01442,
+ "tag": "Twelve parsons got the bull into the church, and all their candles went out except one",
+ "text": [
+  "The squire at Bagbury was so wicked that when he was dying he could only think of two good things that he'd done. He'd given a waistcoat to a poor old man once, and he had given a boy some bread and cheese. When he died he came back as a bull. He used to get into the barns at night and roar until the tiles flew off, and nobody could live near him.",
+  "They sent for twelve parsons, who prayed at him until they'd got him as far as Hyssington church, and in through the door. Then they lit their candles and read to him out of the Bible, and as they read he got smaller. One of the parsons was old and blind, and he had known the man when he was alive. He'd put his candle inside the top of his boot. The bull made a great rush at them, and every light in the church went out but that one. \"You light your candles by mine,\" he said.",
+  "The bull swelled up again until he cracked the wall from the top to the bottom. But they went on reading, and in the end they got him down so small that he went into a snuff-box. He asked if he could be put under Bagbury Bridge, so that every mare that went over it would lose her foal, and every woman would lose her child. They wouldn't have that, and they sent him to the Red Sea for a thousand years.",
+  "All this was told in 1881 by a farmer who had seen the crack in the wall hundreds of times. But not everybody was sure that the bull had gone. An old man called John Thomas said that when he came to Bagbury Bridge he always got off his horse, and led it over very quietly, and walked on his toes, in case the bull was under there and heard him. He got up and showed how he did it, all round his cottage, in his heavy boots."
+ ],
+ "visit": "Hyssington is just over the border in Wales. The church stands on a hill above the village, and you can walk round it, but the crack has been mended. Bagbury is a private farm. If you go over the bridge, go quietly.",
+ "grade": {
+  "last": "In the 1800s, when people still went quietly over the bridge",
+  "by": "Everybody near Bagbury, and twelve parsons",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Charlotte Burne, Shropshire Folk-Lore, 1883",
+   "https://archive.org/details/shropshirefolkl00burngoog"
+  ],
+  [
+   "H. Thornhill Timmins, Nooks and Corners of Shropshire, 1899",
+   "https://archive.org/details/nookscornersofsh00timm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The two good things, the bull in the buildings, the twelve parsons, the blind one with the candle in his boot, the crack, the snuff-box, the bridge, the mares and the women, the Red Sea for a thousand years; John Thomas and his boots",
+   "src": "https://archive.org/details/shropshirefolkl00burngoog"
+  },
+  {
+   "says": "The bull that swelled until it cracked the church",
+   "src": "https://archive.org/details/nookscornersofsh00timm"
+  }
+ ],
+ "im": {
+  "f": "big-black-bull-old-print-isnt",
+  "w": 1100,
+  "h": 889,
+  "c": {
+   "a": "Old print, the maker not known",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/9197c637-ccd7-5201-8f6b-b94be63df5a9.jpeg"
+  },
+  "cap": "A big black bull in an old print. It isn't the one from Bagbury"
+ },
+ "ex": null
+}

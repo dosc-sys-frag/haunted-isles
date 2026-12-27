@@ -1,0 +1,57 @@
+{
+ "id": "scythebee",
+ "nat": "England",
+ "n": "The bee in the scythe",
+ "pl": "Mixon, near Leek, Staffordshire",
+ "k": "strange",
+ "era": "About 1800",
+ "lat": 53.1129,
+ "lon": -1.9361,
+ "tag": "An old farmer's father could mow twenty acres in a day, because of what he'd tied to his scythe",
+ "text": [
+  "A preacher was walking on the moors above Leek in the 1890s, and a very old farmer took down the bars of a gate for him and brought him up to the house. The farmer was called Miller, and he was ninety-six. They talked about the hay. It wasn't what it used to be, Mr Miller said. His father could mow twenty acres in a day.",
+  "One acre was a good day's work, said the preacher. \"Ah,\" said Mr Miller, \"but then he had a bee in his scythe.\"",
+  "A bee was a lost spirit, he said. His father had gone all the way to Oxford to get it, from a man there who kept a number of them and fed them on the blood out of his own arm. He tied it on to the scythe, and after that the scythe did the work by itself. It went through everything, even wooden posts, and he had to run to keep up with it. Other people put one on the churn to make the butter come.",
+  "Mr Miller still had one in the house, and he went and got it. It was a slip of parchment, an inch wide and two inches long, and the spirit was in that. The preacher never said whether there was any writing on it, or what he thought when he had it in his hand. He told all this to a lady who collected stories, and in 1896 she wrote to a magazine to ask if anybody else had heard of spirits called bees. Nobody seems to have answered."
+ ],
+ "visit": "The preacher didn't say which farm it was. The pin is at Mixon, a few private farms on a lane up in the hills east of Leek. The road over the top, along Morridge, is open moorland.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Elijah Cope's story, in Folk-Lore, December 1896",
+   "https://archive.org/details/folklore07folkuoft"
+  ],
+  [
+   "Elijah Cope, Some Local Fairies, in Memorials of Old Staffordshire, 1909",
+   "https://jurn.link/spyders/?p=333"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Mr Miller, ninety-six, the twenty acres, the bee, the lost spirit, the man at Oxford and the blood from his arm, the slip of parchment, the staves, the churn, and the question to the readers",
+   "src": "https://archive.org/details/folklore07folkuoft"
+  },
+  {
+   "says": "Cope's other stories of the moors round Leek",
+   "src": "https://jurn.link/spyders/?p=333"
+  }
+ ],
+ "im": {
+  "f": "mower-his-eyes-tied-up-cutting",
+  "w": 969,
+  "h": 1100,
+  "c": {
+   "a": "Old engraving. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/qpryav6g"
+  },
+  "cap": "A mower with his eyes tied up, cutting down everything in front of him. He's meant to be Death"
+ },
+ "ex": null
+}

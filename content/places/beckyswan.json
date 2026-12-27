@@ -1,0 +1,70 @@
+{
+ "id": "beckyswan",
+ "nat": "England",
+ "n": "Becky Swan and her cats",
+ "pl": "Station Hill, Kidderminster, Worcestershire",
+ "k": "strange",
+ "era": "Died November 1850",
+ "lat": 52.38518,
+ "lon": -2.24039,
+ "tag": "You told her what you'd lost, and she asked her cats where it was",
+ "text": [
+  "Becky Swan had a notice over her door in Kidderminster. It said that she wrote letters for people, and gave advice, and had been treated very badly. Inside there were bats, and snakeskins, and a stuffed owl, and three very big cats. They were called the Queen of Sheba, Queen Caroline and Princess Charlotte. When you'd told her what you wanted to know, one of them got up on her shoulder and purred in her ear, and Becky told you what it had said.",
+  "She was over seventy, and she'd been to prison for cheating a servant girl. She'd told the magistrate that he wouldn't live to see her come out. He was dead in a few days. After that people came to her from ten miles round, mostly when they'd been robbed, though they didn't like to be seen. A family who had lost their donkey sent her a present, and she asked the cats. It would be back tomorrow afternoon, she said. And the next afternoon there was a man at the door with the donkey. He said that he'd found it on the common, and he wondered if there was anything for his trouble.",
+  "Then twelve half-crowns and some gold rings went missing from Becky's own house, and she couldn't find them anywhere.",
+  "At night she drank gin, and slept in her chair by the fire. She used to have scratches on her face in the mornings, and she said that they came from fighting with devils. One night in November 1850 there was a terrible storm. The neighbours heard her groaning, but they were used to that, and they thought that the devils must be very strong that night. She had got up out of her chair, and slipped, and gone into the fire, and there was hardly anything left of her but ashes. It was an accident, the inquest said. All three of the cats had gone, and they were never seen again."
+ ],
+ "visit": "Station Hill is an ordinary street by the railway station at Kidderminster. Her cottage has gone.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Worcester People and Places, on Rebecca Swan",
+   "https://www.worcesterpeopleandplaces.org.uk/news/302/146/Rebecca-Swan-the-Kidderminster-Witch.html"
+  ],
+  [
+   "John Noake, Notes and Queries for Worcestershire, 1856",
+   "https://archive.org/details/notesqueriesforw00noakiala"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The notice, the bats, the owl, the snakeskins, the three cats and their names, the magistrate, the donkey, her own half-crowns and rings, the gin, the scratches, the fire, the inquest, the cats never seen again",
+   "src": "https://www.worcesterpeopleandplaces.org.uk/news/302/146/Rebecca-Swan-the-Kidderminster-Witch.html"
+  },
+  {
+   "says": "The tempestuous night in November 1850, and the cats that disappeared",
+   "src": "https://archive.org/details/notesqueriesforw00noakiala"
+  }
+ ],
+ "im": {
+  "f": "old-woman-three-cats-french-print",
+  "w": 916,
+  "h": 1100,
+  "c": {
+   "a": "Jacques Callot, about 1623. Cleveland Museum of Art",
+   "l": "CC0, Cleveland Museum of Art",
+   "u": "https://clevelandart.org/art/2008.34.25"
+  },
+  "cap": "An old woman with three cats, in a French print. She lived two hundred years before Becky Swan",
+  "x": [
+   {
+    "f": "cat-drawn-1900-isnt-queen-sheba",
+    "w": 870,
+    "h": 1100,
+    "c": {
+     "a": "Théophile Steinlen",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/4a7da2d4-e482-5465-80e9-5ad8a5e7a65b.jpeg"
+    },
+    "cap": "A cat, drawn in about 1900. It isn't the Queen of Sheba"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,70 @@
+{
+ "id": "doll",
+ "nat": "England",
+ "n": "The curse in the doll's skirt",
+ "pl": "East Street, Hereford, Herefordshire",
+ "k": "strange",
+ "era": "About 1870",
+ "lat": 52.0549,
+ "lon": -2.7131,
+ "tag": "A wooden doll had been pushed into a hole in the wall, with a letter folded up in her dress",
+ "text": [
+  "The doll is made of wood, with arms and legs of red checked cotton and a pigtail of string. Somebody made her a blue dress with red spots. She was in a crack in the brickwork of a house in East Street, in Hereford, and nobody knew that she was there until 1960. She'd been in the wall since about 1870. There was a piece of paper folded up in her skirt.",
+  "\"I act this spell upon you from my holl heart,\" it began. That's how the writer spelled it. It was for Mary Ann Ward. She was never to rest again. She was not to eat or sleep for as long as she lived, and her flesh was to waste away. And the last line said that she was never to spend another penny of the money that ought to have been the writer's.",
+  "It isn't signed. It doesn't say what Mary Ann had done, and nobody has ever found out who she was, or whether she knew that there was a doll in the wall, or whether she slept.",
+  "They showed the doll on television in April 1960. She belongs to the museum in Hereford now, and she still has the letter."
+ ],
+ "visit": "The doll belongs to Hereford Museum, which is shut while it's being rebuilt. You can look her up on the museum's website. The house in East Street was somebody's home, so we haven't said which it was.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Herefordshire Museum Service, on the doll and the curse",
+   "https://www.herefordshire.gov.uk/history-lives/museums-collections-search?Id=957"
+  ],
+  [
+   "Eat Sleep Live Herefordshire, on the doll",
+   "https://www.eatsleepliveherefordshire.co.uk/?p=32463"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Wood, red checked cotton, the pigtail, the blue dress with red spots, about 1870, the crevice in the brickwork, the paper in the skirt, no rest, no food, no sleep, the penny, on television on 25 April 1960",
+   "src": "https://www.herefordshire.gov.uk/history-lives/museums-collections-search?Id=957"
+  },
+  {
+   "says": "East Street, Mary Ann Ward, the spelling, and nobody knows who wrote it",
+   "src": "https://www.eatsleepliveherefordshire.co.uk/?p=32463"
+  }
+ ],
+ "im": {
+  "f": "old-house-hereford-1913-house-where",
+  "w": 1100,
+  "h": 1011,
+  "c": {
+   "a": "A. G. Bradley, Herefordshire, 1913",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/herefordshire00brad/page/n121"
+  },
+  "cap": "The Old House at Hereford in about 1913. The house where the doll was is a short walk from it",
+  "x": [
+   {
+    "f": "middle-hereford-early-1900s-street-where",
+    "w": 1100,
+    "h": 650,
+    "c": {
+     "a": "Bertram Windle, The Malvern Country, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/malverncountry0000bert/page/n195"
+    },
+    "cap": "The middle of Hereford in the early 1900s. The street where the doll was is just behind"
+   }
+  ]
+ },
+ "ex": null
+}

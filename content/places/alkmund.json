@@ -1,0 +1,70 @@
+{
+ "id": "alkmund",
+ "nat": "England",
+ "n": "The Devil's claws on the bell",
+ "pl": "St Alkmund, Shrewsbury, Shropshire",
+ "k": "strange",
+ "era": "6 January 1533",
+ "lat": 52.70761,
+ "lon": -2.75227,
+ "tag": "The Devil went up the steeple in the middle of the service, and for a time there wasn't a bell in the town that would ring",
+ "text": [
+  "On Twelfth Day, 6 January 1533, the priest at St Alkmund's was in the middle of high mass when it went dark. There was a storm, and the Devil came in with it. He went right through the church and up the inside of the steeple, and tore out the wire of the clock as he passed it, and he put his claws on the fourth bell and left the marks in the metal. Then he went out through the top, and he took one of the stone pinnacles away with him.",
+  "For some time after that none of the bells in Shrewsbury would make a sound. People pulled the ropes in every church in the town, and nothing happened.",
+  "Somebody in the town wrote it down in Queen Elizabeth's time, in a list of everything that had happened there, year by year. Nobody seems to know what became of the fourth bell.",
+  "The steeple is still there. People in Shrewsbury say that the Devil comes back to it on dark nights, and sits on the very top, looking south towards the Stiperstones. There's a pile of rocks there that's called the Devil's Chair, and he likes to keep an eye on it. If you walk under the steeple at night you mustn't look up, in case he's there."
+ ],
+ "visit": "St Alkmund's is in the middle of Shrewsbury, and you can see the steeple from the square at any time. Look up the opening times before you travel.",
+ "grade": {
+  "last": "6 January 1533",
+  "by": "The priest and everybody at high mass",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "W. A. Leighton, Early Chronicles of Shrewsbury, 1880",
+   "https://archive.org/details/earlychronicleso00leig"
+  ],
+  [
+   "Original Shrewsbury, on the Devil at St Alkmund's",
+   "https://originalshrewsbury.co.uk/myths-legends-and-folktales-of-shropshire/hells-bells-the-devil-vists-st-alkmunds-2"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Twelfth Day 1533, high mass, tempest and darkness, up the steeple, the wire of the clock, the print of his claws on the fourth bell, the pinnacle, and no bell in the town that would toll or ring",
+   "src": "https://archive.org/details/earlychronicleso00leig"
+  },
+  {
+   "says": "Dark nights, the top of the spire, the Stiperstones and his chair, and don't look up",
+   "src": "https://originalshrewsbury.co.uk/myths-legends-and-folktales-of-shropshire/hells-bells-the-devil-vists-st-alkmunds-2"
+  }
+ ],
+ "im": {
+  "f": "spire-st-alkmunds-end-butcher-row",
+  "w": 650,
+  "h": 1100,
+  "c": {
+   "a": "H. Thornhill Timmins, Nooks and Corners of Shropshire, 1899",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/nookscornersofsh00timm/page/n7"
+  },
+  "cap": "The spire of St Alkmund's at the end of Butcher Row, in Shrewsbury, in 1899",
+  "x": [
+   {
+    "f": "stone-demon-looking-down-town-top",
+    "w": 890,
+    "h": 1100,
+    "c": {
+     "a": "Charles Meryon, 1853. Cleveland Museum of Art",
+     "l": "CC0, Cleveland Museum of Art",
+     "u": "https://clevelandart.org/art/1941.298"
+    },
+    "cap": "A stone demon looking down at a town from the top of a church. This one is in Paris"
+   }
+  ]
+ },
+ "ex": null
+}

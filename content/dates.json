@@ -4,7 +4,7 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"11c744267d",
+"e66a8abf79",
 "2026-12-27"
 ],
 "counties/argyll/index.html": [
@@ -24,7 +24,7 @@
 "2026-12-27"
 ],
 "counties/cambridgeshire/index.html": [
-"63b90bcb72",
+"a1c52aa61e",
 "2026-12-27"
 ],
 "counties/cornwall/index.html": [
@@ -34,6 +34,10 @@
 "counties/cumbria/index.html": [
 "6816c27979",
 "2026-12-26"
+],
+"counties/derbyshire/index.html": [
+"af702325b8",
+"2026-12-27"
 ],
 "counties/devon/index.html": [
 "8d9f3c5a93",
@@ -57,6 +61,10 @@
 ],
 "counties/hampshire/index.html": [
 "bedfc51ca7",
+"2026-12-27"
+],
+"counties/herefordshire/index.html": [
+"df67a3c6e4",
 "2026-12-27"
 ],
 "counties/hertfordshire/index.html": [
@@ -87,6 +95,10 @@
 "68a6dc1d73",
 "2026-12-27"
 ],
+"counties/shropshire/index.html": [
+"e32611cc50",
+"2026-12-27"
+],
 "counties/somerset/index.html": [
 "022ad1e4eb",
 "2026-12-26"
@@ -103,9 +115,17 @@
 "e40f3b0e94",
 "2026-12-26"
 ],
+"counties/warwickshire/index.html": [
+"75b9554740",
+"2026-12-27"
+],
 "counties/wiltshire/index.html": [
 "f6fe75e1d2",
 "2026-12-26"
+],
+"counties/worcestershire/index.html": [
+"3184426015",
+"2026-12-27"
 ],
 "index.html": [
 "554ef9d7de",
@@ -151,6 +171,10 @@
 "4c50e43ad3",
 "2026-12-26"
 ],
+"place:alcock": [
+"caf35f768e",
+"2026-12-27"
+],
 "place:alderfen": [
 "233562ccf7",
 "2026-12-27"
@@ -169,6 +193,10 @@
 ],
 "place:aldworth": [
 "7f1498de24",
+"2026-12-27"
+],
+"place:alkmund": [
+"c2cfca4d18",
 "2026-12-27"
 ],
 "place:alloway": [
@@ -191,6 +219,10 @@
 "e5afa16688",
 "2026-12-26"
 ],
+"place:bagbury": [
+"c77e55b23a",
+"2026-12-27"
+],
 "place:balgonie": [
 "2b361e0a0c",
 "2026-12-26"
@@ -211,6 +243,14 @@
 "742fc7cac4",
 "2026-12-26"
 ],
+"place:baskerville": [
+"89ecd62235",
+"2026-12-27"
+],
+"place:bawdstone": [
+"9abfcc977c",
+"2026-12-27"
+],
 "place:beaghmore": [
 "fa47625d4b",
 "2026-12-26"
@@ -225,6 +265,10 @@
 ],
 "place:beaumonttree": [
 "2aceb5561c",
+"2026-12-27"
+],
+"place:beckyswan": [
+"278c316c50",
 "2026-12-27"
 ],
 "place:bedlay": [
@@ -277,6 +321,10 @@
 ],
 "place:blackhunt": [
 "ce03ed4030",
+"2026-12-27"
+],
+"place:blackwardine": [
+"c54535475c",
 "2026-12-27"
 ],
 "place:blaskets": [
@@ -343,6 +391,10 @@
 "d7e39eccf7",
 "2026-12-26"
 ],
+"place:braunston": [
+"10a3d4f9cb",
+"2026-12-27"
+],
 "place:brazenhead": [
 "3113a0a312",
 "2026-12-27"
@@ -382,6 +434,10 @@
 "place:brodgar": [
 "2f8c247778",
 "2026-12-26"
+],
+"place:bronsil": [
+"76e92775bc",
+"2026-12-27"
 ],
 "place:brucecastle": [
 "d04d02a92c",
@@ -499,6 +555,10 @@
 "208e894f77",
 "2026-12-26"
 ],
+"place:chartley": [
+"2977fe9a73",
+"2026-12-27"
+],
 "place:chathamlady": [
 "027322b5b8",
 "2026-12-26"
@@ -519,9 +579,17 @@
 "14f27dbf46",
 "2026-12-27"
 ],
+"place:clarelights": [
+"b85cf386f3",
+"2026-12-27"
+],
 "place:cleary": [
 "0bd414ac7c",
 "2026-12-25"
+],
+"place:clipsham": [
+"cf92582972",
+"2026-12-27"
 ],
 "place:clophill": [
 "188bb75244",
@@ -587,6 +655,10 @@
 "ccc4f858a7",
 "2026-12-26"
 ],
+"place:coventrywax": [
+"7dd5cd8ab5",
+"2026-12-27"
+],
 "place:craigdarroch": [
 "ea9289ce4d",
 "2026-12-26"
@@ -598,6 +670,10 @@
 "place:creechhill": [
 "85c7b7b9d7",
 "2026-12-26"
+],
+"place:creswell": [
+"ed93e0eeb6",
+"2026-12-27"
 ],
 "place:croftwod": [
 "6cd18a39e3",
@@ -631,6 +707,10 @@
 "e363807e81",
 "2026-12-26"
 ],
+"place:dassettlight": [
+"910bdd69d1",
+"2026-12-27"
+],
 "place:deadmanswalk": [
 "ef1def2872",
 "2026-12-26"
@@ -654,6 +734,10 @@
 "place:ditchlingwitch": [
 "2c2f406c35",
 "2026-12-26"
+],
+"place:doll": [
+"88c2858a57",
+"2026-12-27"
 ],
 "place:dolphin": [
 "4eb9340714",
@@ -679,12 +763,20 @@
 "16af3f6f09",
 "2026-12-26"
 ],
+"place:drakelow": [
+"10bb82c3b9",
+"2026-12-27"
+],
 "place:drakestone": [
 "cb141cd454",
 "2026-12-27"
 ],
 "place:draytonraven": [
 "87196a0a02",
+"2026-12-27"
+],
+"place:drummingwell": [
+"b67e94c85c",
 "2026-12-27"
 ],
 "place:drury": [
@@ -935,6 +1027,10 @@
 "7f492d6ec1",
 "2026-12-26"
 ],
+"place:herculesclay": [
+"b7882aab7d",
+"2026-12-27"
+],
 "place:hermitage": [
 "72b2fdf03e",
 "2026-12-26"
@@ -966,6 +1062,10 @@
 "place:hillhouse": [
 "d5b23653d7",
 "2026-12-26"
+],
+"place:hinckley": [
+"4d4547f890",
+"2026-12-27"
 ],
 "place:hinton": [
 "ae3d103558",
@@ -1022,6 +1122,10 @@
 "place:kilmainham": [
 "e386906d6f",
 "2026-12-26"
+],
+"place:kindermermaid": [
+"15ffa8d0c9",
+"2026-12-27"
 ],
 "place:kinneil": [
 "7ba38ccf39",
@@ -1139,6 +1243,10 @@
 "784d8db70d",
 "2026-12-26"
 ],
+"place:lumbboggart": [
+"d18e62c8e0",
+"2026-12-27"
+],
 "place:lumley": [
 "e35f4036d1",
 "2026-12-26"
@@ -1159,6 +1267,10 @@
 "5717c2cfd9",
 "2026-12-27"
 ],
+"place:marden": [
+"39a12e9a90",
+"2026-12-27"
+],
 "place:marykings": [
 "39648007f0",
 "2026-12-26"
@@ -1166,6 +1278,10 @@
 "place:mawnan": [
 "c9b982486e",
 "2026-12-26"
+],
+"place:meaykin": [
+"61431c3d72",
+"2026-12-27"
 ],
 "place:meggernie": [
 "69f80e5cb5",
@@ -1222,6 +1338,10 @@
 "place:murrell": [
 "2b0cfa73f0",
 "2026-12-26"
+],
+"place:nanscott": [
+"a8ec39c7aa",
+"2026-12-27"
 ],
 "place:napierring": [
 "592c299202",
@@ -1283,6 +1403,10 @@
 "376124bfa3",
 "2026-12-26"
 ],
+"place:oldcoles": [
+"5aa5c6288d",
+"2026-12-27"
+],
 "place:oldmansgrave": [
 "90e0b189b9",
 "2026-12-27"
@@ -1311,6 +1435,14 @@
 "63b9193a0b",
 "2026-12-27"
 ],
+"place:papillon": [
+"6be1658b19",
+"2026-12-27"
+],
+"place:passenham": [
+"e960088c38",
+"2026-12-27"
+],
 "place:pendle": [
 "8f2fa7700f",
 "2026-12-26"
@@ -1318,6 +1450,10 @@
 "place:pentreifan": [
 "2a94e0cd99",
 "2026-12-26"
+],
+"place:perrywood": [
+"397864a140",
+"2026-12-27"
 ],
 "place:pittplace": [
 "714e68db4c",
@@ -1355,6 +1491,10 @@
 "3c68b6dae6",
 "2026-12-26"
 ],
+"place:raggedstone": [
+"c0d080707d",
+"2026-12-27"
+],
 "place:ram": [
 "963bd1965f",
 "2026-12-26"
@@ -1374,6 +1514,10 @@
 "place:reculver": [
 "6c3eec55b7",
 "2026-12-26"
+],
+"place:redhorse": [
+"bfafb47bfe",
+"2026-12-27"
 ],
 "place:redlion": [
 "8e306c5aec",
@@ -1455,6 +1599,10 @@
 "3ba8cf24ab",
 "2026-12-27"
 ],
+"place:scythebee": [
+"85b2e8b9f1",
+"2026-12-27"
+],
 "place:selborne": [
 "f36046c737",
 "2026-12-27"
@@ -1494,6 +1642,10 @@
 "place:simonside": [
 "3d049fc59f",
 "2026-12-26"
+],
+"place:sineater": [
+"bfb4cf6802",
+"2026-12-27"
 ],
 "place:sixhills": [
 "b467500d3b",
@@ -1687,12 +1839,20 @@
 "87ae8c13bf",
 "2026-12-26"
 ],
+"place:wergins": [
+"11bcc681b6",
+"2026-12-27"
+],
 "place:westkennet": [
 "aef5e85492",
 "2026-12-26"
 ],
 "place:wherwell": [
 "075cc0d1bf",
+"2026-12-27"
+],
+"place:whistlers": [
+"c648606600",
 "2026-12-27"
 ],
 "place:whitby": [
@@ -1723,6 +1883,10 @@
 "6164f3adb6",
 "2026-12-27"
 ],
+"place:wisedudley": [
+"2bbcd423df",
+"2026-12-27"
+],
 "place:wistman": [
 "5acf33bf60",
 "2026-12-26"
@@ -1730,6 +1894,10 @@
 "place:woewater": [
 "3bb4becda5",
 "2026-12-26"
+],
+"place:wonder": [
+"0211f81b1e",
+"2026-12-27"
 ],
 "place:woodhamthorn": [
 "8dfbe5234a",
@@ -1747,6 +1915,10 @@
 "184a7b10db",
 "2026-12-26"
 ],
+"place:wrothsilver": [
+"f2afeddd6e",
+"2026-12-27"
+],
 "place:wymering": [
 "de6cccd3ce",
 "2026-12-26"
@@ -1756,7 +1928,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"69a3af26a5",
+"4b06cb7721",
 "2026-12-27"
 ],
 "plan.html": [
@@ -1768,7 +1940,7 @@
 "2026-12-24"
 ],
 "scariest.html": [
-"60a5d1e8f1",
+"fe9d06cb55",
 "2026-12-27"
 ],
 "sightings.html": [

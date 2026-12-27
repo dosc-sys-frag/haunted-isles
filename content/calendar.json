@@ -997,5 +997,158 @@
   "where": "Lake Common, Sandown",
   "link": "sandown",
   "text": "Two children met All Colours Sam, who wasn't really a ghost, but was in an odd sort of way."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve",
+  "kind": "back",
+  "where": "Bradwell, Derbyshire",
+  "link": "lumbboggart",
+  "text": "The fish that lives in the Lumb turns into a white bird, and flies down the valley to another pool."
+ },
+ {
+  "month": 4,
+  "day": 0,
+  "label": "Easter Eve, at midnight",
+  "kind": "back",
+  "where": "The Mermaid's Pool, Kinder Scout",
+  "link": "kindermermaid",
+  "text": "The mermaid comes up once a year. If she likes you you'll never die, and if she doesn't she'll drown you."
+ },
+ {
+  "month": 3,
+  "day": 11,
+  "label": "11 March 1644",
+  "kind": "was",
+  "where": "The Market Place, Newark",
+  "link": "herculesclay",
+  "text": "Hercules Clay dreamed three times that his house was on fire, and got his family out just before a bomb came through the roof."
+ },
+ {
+  "month": 4,
+  "day": 12,
+  "label": "12 April 1727",
+  "kind": "was",
+  "where": "St Mary, Hinckley",
+  "link": "hinckley",
+  "text": "Richard Smith was killed for making a joke. Every April there used to be blood in the letters on his gravestone."
+ },
+ {
+  "month": 12,
+  "day": 22,
+  "label": "22 December 1897",
+  "kind": "was",
+  "where": "Clipsham, Rutland",
+  "link": "clipsham",
+  "text": "Three sisters saw a man under an oak in the park at a quarter to three in the afternoon. His feet were off the ground, and they could see the fence through him."
+ },
+ {
+  "month": 1,
+  "day": 6,
+  "label": "Twelfth Day, 6 January 1533",
+  "kind": "was",
+  "where": "St Alkmund's, Shrewsbury",
+  "link": "alkmund",
+  "text": "The Devil went up the steeple in the middle of high mass, and left with one of the stone pinnacles."
+ },
+ {
+  "month": 2,
+  "day": 16,
+  "label": "16 February 1642",
+  "kind": "was",
+  "where": "The Wergins, near Hereford",
+  "link": "wergins",
+  "text": "At noon two great stones set off across a flooded meadow, and there was a black dog in front of one of them."
+ },
+ {
+  "month": 2,
+  "day": 17,
+  "label": "17 February 1571",
+  "kind": "was",
+  "where": "The Wonder, near Much Marcle",
+  "link": "wonder",
+  "text": "A hill got up at six in the evening and began to walk, with the trees and the sheep still on it."
+ },
+ {
+  "month": 6,
+  "day": 30,
+  "label": "30 June 1921",
+  "kind": "was",
+  "where": "Blackwardine, Herefordshire",
+  "link": "blackwardine",
+  "text": "Alfred Watkins put a ruler on his map and saw the first ley."
+ },
+ {
+  "month": 9,
+  "day": 3,
+  "label": "3 September 1651",
+  "kind": "was",
+  "where": "Perry Wood, Worcester",
+  "link": "perrywood",
+  "text": "Cromwell met the Devil in the wood before the battle, and got seven years. He died seven years later, to the day."
+ },
+ {
+  "month": 5,
+  "day": 1,
+  "label": "May morning, 1 May",
+  "kind": "sun",
+  "where": "The Bawdstone, near Leek",
+  "link": "bawdstone",
+  "text": "People walked up here in the dark to crawl under the stone, and knock the Devil off their backs."
+ },
+ {
+  "month": 11,
+  "day": 11,
+  "label": "11 November, before sunrise",
+  "kind": "sun",
+  "where": "Knightlow Hill, Warwickshire",
+  "link": "wrothsilver",
+  "text": "Twenty-five villages drop their coins in the hole in the stone. If one of them forgot, it owed a white bull with red ears."
+ },
+ {
+  "month": 2,
+  "day": 0,
+  "label": "The winter of 1923 and 1924",
+  "kind": "was",
+  "where": "Burton Dassett Hills",
+  "link": "dassettlight",
+  "text": "A yellow and blue light went racing over the hills every night, and sat on the gateposts."
+ },
+ {
+  "month": 3,
+  "day": 0,
+  "label": "Palm Sunday",
+  "kind": "was",
+  "where": "Tysoe, Warwickshire",
+  "link": "redhorse",
+  "text": "People came from all round to scrape the Red Horse clean."
+ },
+ {
+  "month": 9,
+  "day": 0,
+  "label": "September 1874",
+  "kind": "was",
+  "where": "Bedworth, Warwickshire",
+  "link": "whistlers",
+  "text": "The miners heard the Seven Whistlers go over in the night, and in the morning they wouldn't go down the pit."
+ },
+ {
+  "month": 9,
+  "day": 21,
+  "label": "The Devil's Nutting Day, 21 September",
+  "kind": "back",
+  "where": "Alcock's Arbour, near Alcester",
+  "link": "alcock",
+  "text": "The Devil goes nutting today. He met the Virgin Mary once on his way home, and dropped his bag, and it's this hill."
+ },
+ {
+  "month": 7,
+  "day": 16,
+  "label": "16 July 1781",
+  "kind": "was",
+  "where": "Rushton Spencer, near Leek",
+  "link": "meaykin",
+  "text": "Thomas Meaykin was buried today, and his pony knew that there was something wrong."
  }
 ]

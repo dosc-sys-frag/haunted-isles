@@ -483,6 +483,9 @@
     "Wikipedia: Icknield Street",
     "https://en.wikipedia.org/wiki/Icknield_Street"
    ]
+  ],
+  "off": [
+   "baskerville"
   ]
  },
  "r-portway": {
@@ -615,6 +618,9 @@
     "Wikipedia: Hereford Cathedral",
     "https://en.wikipedia.org/wiki/Hereford_Cathedral"
    ]
+  ],
+  "off": [
+   "doll"
   ]
  },
  "strand": {
@@ -652,6 +658,9 @@
     "Wikipedia: St Ann's Well",
     "https://en.wikipedia.org/wiki/St_Ann%27s_Well,_Malvern"
    ]
+  ],
+  "off": [
+   "wergins"
   ]
  },
  "w6": {
@@ -1003,6 +1012,9 @@
     "Wikipedia: Wichenford",
     "https://en.wikipedia.org/wiki/Wichenford"
    ]
+  ],
+  "off": [
+   "perrywood"
   ]
  },
  "m-bury": {
