@@ -232,3 +232,6 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 .tp-cpic::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 85% at 50% 32%,#e0a052 0%,#a8692a 50%,#54310f 100%);mix-blend-mode:multiply}.tp-cpic::after{z-index:2}
 @media(min-width:760px){.tp-back{left:18px;top:0}.tp-back a{padding:0;background:none}.tp-cover{padding-top:52px}}
 .tp-cpic{isolation:isolate}
+
+/* a trip that is only on this device says so, and where to go to keep it */
+.tp-join{margin:14px 0 0;max-width:34em;font-size:1rem;line-height:1.45;color:#d6cfbd}.tp-join[hidden]{display:none}.tp-join a{color:var(--wisp);text-underline-offset:4px}

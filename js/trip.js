@@ -22,7 +22,7 @@
 
   let h = '<header class="tp-cover"><p class="tp-back"><a href="plan.html">&larr; Trips</a></p>' + (lead ? '<span class="tp-cpic"><img src="img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + '"' + (etched ? "" : Trips.at(lead.im)) + ' alt=""></span>' : "") + '<div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
-    '<ul class="facts" id="tfacts"></ul></div></header>';
+    '<ul class="facts" id="tfacts"></ul><p class="tp-join" id="tjoin" hidden>It\'s only on this ' + Trips.DEV + ', and your browser can delete it if you don\'t come back for a week or so. ' + Trips.JOIN + " to keep it safe.</p></div></header>";
   h += '<div class="wrap tp-body">';
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
@@ -55,10 +55,10 @@
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
       '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read about it') + "</a></p></div>" + (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") + "</li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1]) * Trips.ROAD) + "</li>" : "");
   }
-  const SAVED = '<li class="sv">Saved</li>';   /* it is kept from the first stop, and this is where it says so */
+  const SAVED = '<li class="sv">' + (Account.has() ? "Saved" : "Saved on this " + Trips.DEV) + "</li>";   /* it is kept from the first stop, and this is where it says so */
   function paint() {
     name = Trips.title(T, S); document.title = name + " | The Haunted Isles"; box.querySelector("h1").textContent = name;
-    $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "") + (mine ? SAVED : "");
+    $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "") + (mine ? SAVED : ""); $("#tjoin").hidden = !mine || Account.has();
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
     const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("");
     $("#tshort").hidden = S.length < 3;
@@ -105,6 +105,7 @@
   try { if (mine && sessionStorage.getItem("hi-done") === mine.k) { sessionStorage.removeItem("hi-done"); told("Saved. It's in your trips."); } } catch (e) {}
 
   const say = (m) => { $("#tmsg").textContent = m; };
+  $("#tjoin a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} });   /* and back to this trip afterwards */
   const url = () => location.href.replace(/#.*/, "").replace(/[^/]*$/, "") + Trips.link(T);
   const sendLink = async () => {
     try { if (navigator.share) { await navigator.share({ title: name + " | The Haunted Isles", text: name + (T.d ? ", " + Trips.longDate(T.d) : ""), url: url() }); return; } await navigator.clipboard.writeText(url()); say("Link copied. Paste it into a message."); } catch (e) { /* cancelled */ }

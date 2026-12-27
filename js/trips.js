@@ -155,5 +155,9 @@ window.Trips = (function () {
   /* the star in the page itself, on a told story */
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-star]").forEach((b) => { const id = b.dataset.star, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
-  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  /* Kept on this device and nowhere else. The first thing kept on a visit says so in full, and after that it is left alone (James, 27 December 2026: "we can let them do it, but it needs something there to say to save this properly"). */
+  const DEV = matchMedia("(min-width:760px)").matches ? "computer" : "phone", JOIN = '<a href="account.html">Get a free account</a>';
+  const lone = () => { if (window.Account && Account.has()) return false; try { if (sessionStorage.getItem("hi-said")) return false; sessionStorage.setItem("hi-said", "1"); } catch (e) {} return true; };
+  const kept = () => (lone() ? ["Only on this " + DEV + " for now.", " " + JOIN + " to keep it safe", 8000] : ["Kept in", ' <a href="account.html">Your Haunted Isles</a>', 5000]);
+  return { world, extras, DEV, JOIN, kept, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();
