@@ -30,14 +30,51 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "burtonagnes",
-  "w": 900,
-  "h": 600,
+  "f": "dance-death-carved-oak-over-fireplace",
+  "w": 1100,
+  "h": 596,
   "c": {
-   "a": "jo-h from Tipton, UK",
-   "l": "CC BY 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Burton_Agnes_Hall_Gatehouse.jpg"
-  }
+   "a": "Charles Latham, In English Homes, 1904",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/gri_33125017794906"
+  },
+  "cap": "The Dance of Death, carved in oak over a fireplace at Burton Agnes",
+  "x": [
+   {
+    "f": "three-sisters-anne-black-drawn-their",
+    "w": 1059,
+    "h": 830,
+    "c": {
+     "a": "Charles G. Harper, Haunted Houses, 1907",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/hauntedhousesta00harpgoog"
+    },
+    "cap": "The three sisters, with Anne in black, drawn from their portrait at the hall",
+    "whole": 1
+   },
+   {
+    "f": "carved-screen-great-hall-skull-said",
+    "w": 866,
+    "h": 1100,
+    "c": {
+     "a": "Charles Latham, In English Homes, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gri_33125017794906"
+    },
+    "cap": "The carved screen in the Great Hall. The skull is said to be bricked up behind it"
+   },
+   {
+    "f": "burtonagnes",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "jo-h from Tipton, UK",
+     "l": "CC BY 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Burton_Agnes_Hall_Gatehouse.jpg"
+    },
+    "cap": "The gatehouse today"
+   }
+  ]
  },
  "ex": null,
  "hear": {

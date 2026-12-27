@@ -35,14 +35,15 @@
   }
  ],
  "im": {
-  "f": "woolpit",
-  "w": 330,
-  "h": 440,
+  "f": "inside-church-woolpit-1912",
+  "w": 1100,
+  "h": 787,
   "c": {
-   "a": "Keith Evans",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Woolpit_-_Church_of_St_Mary.jpg"
-  }
+   "a": "T. Hugh Bryant, The Churches of West Suffolk, 1912",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/churchesofwestsu0001thug"
+  },
+  "cap": "Inside the church at Woolpit in 1912"
  },
  "ex": null
 }

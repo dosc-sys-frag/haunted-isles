@@ -34,14 +34,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "blickling",
-  "w": 900,
-  "h": 600,
+  "f": "staircase-blickling-1900",
+  "w": 1100,
+  "h": 816,
   "c": {
-   "a": "Tobybuk",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:BlicklingHall.JPG"
-  }
+   "a": "A. H. Malan (editor), More Famous Homes of Great Britain, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/morefamoushomeso00mala"
+  },
+  "cap": "The staircase at Blickling, about 1900",
+  "x": [
+   {
+    "f": "things-kept-blickling-that-were-said",
+    "w": 1100,
+    "h": 824,
+    "c": {
+     "a": "A. H. Malan (editor), More Famous Homes of Great Britain, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/morefamoushomeso00mala"
+    },
+    "cap": "Things kept at Blickling that were said to have belonged to Anne Boleyn. The white cap is one of her nightcaps"
+   },
+   {
+    "f": "bridge-over-moat-front-door-where",
+    "w": 1100,
+    "h": 836,
+    "c": {
+     "a": "A. H. Malan (editor), More Famous Homes of Great Britain, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/morefamoushomeso00mala"
+    },
+    "cap": "The bridge over the moat and the front door, where the coach is supposed to stop"
+   },
+   {
+    "f": "blickling",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Tobybuk",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:BlicklingHall.JPG"
+    },
+    "cap": "The hall over the garden wall"
+   }
+  ]
  },
  "ex": null
 }

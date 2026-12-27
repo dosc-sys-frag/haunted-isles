@@ -30,14 +30,39 @@
  "checked": "2026-12-22",
  "claims": [],
  "im": {
-  "f": "raynham",
-  "w": 900,
-  "h": 675,
+  "f": "front-door-raynham-1909-there-man",
+  "w": 841,
+  "h": 1100,
   "c": {
-   "a": "Nigel Jones",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Raynham_Hall.jpg"
-  }
+   "a": "Charles Latham, In English Homes, volume 3, 1909",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/in-english-homes-vol-3-31295005735708"
+  },
+  "cap": "The front door at Raynham in about 1909. There is a man standing just inside it",
+  "x": [
+   {
+    "f": "one-old-bedrooms-raynham",
+    "w": 1100,
+    "h": 938,
+    "c": {
+     "a": "Charles Latham, In English Homes, volume 3, 1909",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/in-english-homes-vol-3-31295005735708"
+    },
+    "cap": "One of the old bedrooms at Raynham"
+   },
+   {
+    "f": "raynham",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Nigel Jones",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Raynham_Hall.jpg"
+    },
+    "cap": "The hall at the end of its drive"
+   }
+  ]
  },
  "ex": {
   "f": "raynham_inside",

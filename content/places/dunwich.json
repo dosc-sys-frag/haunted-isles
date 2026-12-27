@@ -30,14 +30,51 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "dunwich",
-  "w": 500,
-  "h": 299,
+  "f": "what-left-all-saints-seen-sea",
+  "w": 1100,
+  "h": 702,
   "c": {
-   "a": "User:Midnightblueowl",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Dunwich%2C_Suffolk.jpg"
-  }
+   "a": "W. A. Dutt, The Norfolk and Suffolk Coast, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/norfolksuffolkco00duttrich"
+  },
+  "cap": "What was left of All Saints, seen from the sea in about 1910",
+  "x": [
+   {
+    "f": "all-saints-edge-cliff-1910-only",
+    "w": 1100,
+    "h": 679,
+    "c": {
+     "a": "W. A. Dutt, The Norfolk and Suffolk Coast, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/norfolksuffolkco00duttrich"
+    },
+    "cap": "All Saints at the edge of the cliff in about 1910, with only the tower and a wall left"
+   },
+   {
+    "f": "all-saints-1780s-still-had-most",
+    "w": 1100,
+    "h": 712,
+    "c": {
+     "a": "Francis Grose, The Antiquities of England and Wales, 1785",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/antiquitiesofeng05gros"
+    },
+    "cap": "All Saints in the 1780s, when it still had most of its roof"
+   },
+   {
+    "f": "ruins-friary-dunwich-1840s",
+    "w": 1100,
+    "h": 595,
+    "c": {
+     "a": "Alfred Suckling, History and Antiquities of Suffolk, 1848",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyantiquiti02suck"
+    },
+    "cap": "The ruins of the friary at Dunwich in the 1840s",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

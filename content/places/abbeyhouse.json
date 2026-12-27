@@ -52,14 +52,52 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "abbeyhouse",
-  "w": 900,
-  "h": 600,
+  "f": "inside-little-abbey-church-which-stood",
+  "w": 760,
+  "h": 1100,
   "c": {
-   "a": "Cmglee",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Abbey_House_sign.jpg"
-  }
+   "a": "C. H. Cooper, Memorials of Cambridge, volume 3",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/memorialsofcambr03coopiala"
+  },
+  "cap": "Inside the little Abbey Church, which stood in the grounds of Barnwell Priory",
+  "x": [
+   {
+    "f": "abbey-house-drawn-while-lawsons-were",
+    "w": 1000,
+    "h": 664,
+    "c": {
+     "a": "Herbert Railton, Cambridge and Its Story, 1903",
+     "l": "Out of copyright",
+     "u": "https://www.gutenberg.org/ebooks/43764"
+    },
+    "cap": "The Abbey House, drawn while the Lawsons were living there",
+    "whole": 1
+   },
+   {
+    "f": "what-left-barnwell-priory-1800s",
+    "w": 1100,
+    "h": 686,
+    "c": {
+     "a": "C. H. Cooper, Memorials of Cambridge, volume 3",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/memorialsofcambr03coopiala"
+    },
+    "cap": "What was left of Barnwell Priory in the 1800s",
+    "whole": 1
+   },
+   {
+    "f": "abbeyhouse",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Cmglee",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Abbey_House_sign.jpg"
+    },
+    "cap": "The house through its railings"
+   }
+  ]
  },
  "ex": null
 }

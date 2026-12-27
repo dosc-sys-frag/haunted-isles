@@ -34,14 +34,50 @@
   }
  ],
  "im": {
-  "f": "epworth",
-  "w": 883,
-  "h": 900,
+  "f": "stairs-up-attic-they-called-old",
+  "w": 729,
+  "h": 1100,
   "c": {
-   "a": "G. W. Edmondson",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Epworth_Rectory_Front_View.png"
-  }
+   "a": "The Homes, Haunts and Friends of John Wesley, 1891",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/05277534.emory.edu"
+  },
+  "cap": "The stairs up to the attic they called Old Jeffrey's room",
+  "x": [
+   {
+    "f": "fire-1709-that-burnt-down-rectory",
+    "w": 1100,
+    "h": 778,
+    "c": {
+     "a": "Mezzotint, Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/WORK"
+    },
+    "cap": "The fire of 1709 that burnt down the rectory before this one. John Wesley, who was five, is being lifted out of the window"
+   },
+   {
+    "f": "hall-staircase-rectory-where-they-heard",
+    "w": 1002,
+    "h": 1100,
+    "c": {
+     "a": "The Homes, Haunts and Friends of John Wesley, 1891",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/05277534.emory.edu"
+    },
+    "cap": "The hall and the staircase at the rectory, where they heard groans"
+   },
+   {
+    "f": "epworth",
+    "w": 883,
+    "h": 900,
+    "c": {
+     "a": "G. W. Edmondson",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Epworth_Rectory_Front_View.png"
+    },
+    "cap": "The rectory in an old photograph"
+   }
+  ]
  },
  "ex": null
 }

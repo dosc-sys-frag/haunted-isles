@@ -38,7 +38,22 @@
    "a": "Chris Stafford",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:St_Mary_Magdalene_Warboys_-_geograph.org.uk_-_350635.jpg"
-  }
+  },
+  "cap": "The church at Warboys",
+  "x": [
+   {
+    "f": "first-page-pamphlet-witches-warboys-printed",
+    "w": 691,
+    "h": 1100,
+    "c": {
+     "a": "Printed for Thomas Man and John Winnington, 1593",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bim_early-english-books-1475-1640_the-most-strange-and-adm_warboys_1593_0"
+    },
+    "cap": "The first page of the pamphlet about the witches of Warboys, printed in 1593",
+    "whole": 1
+   }
+  ]
  },
  "ex": {
   "f": "warboys_witch",
