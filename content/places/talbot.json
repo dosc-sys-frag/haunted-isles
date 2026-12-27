@@ -46,14 +46,50 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "talbot",
-  "w": 900,
-  "h": 675,
+  "f": "mary-queen-scots-night-before-she",
+  "w": 890,
+  "h": 1100,
   "c": {
-   "a": "Ben",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:New_Street,_Oundle_(geograph_3076899).jpg"
-  }
+   "a": "J. B. Longacre, after a painting by J. Graham",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/49824544-edff-5e2a-abcd-d784a8c1689a.jpeg"
+  },
+  "cap": "Mary, Queen of Scots, on the night before she was beheaded",
+  "x": [
+   {
+    "f": "talbot-oundle-1918",
+    "w": 966,
+    "h": 1100,
+    "c": {
+     "a": "Frederick L. Griggs, in Highways and Byways in Northamptonshire and Rutland, 1918",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00evaniala/page/n134"
+    },
+    "cap": "The Talbot at Oundle, about 1918"
+   },
+   {
+    "f": "fotheringhay-where-castle-stood-that-stairs",
+    "w": 1100,
+    "h": 706,
+    "c": {
+     "a": "Frederick L. Griggs, in Highways and Byways in Northamptonshire and Rutland, 1918",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00evaniala/page/n122"
+    },
+    "cap": "Fotheringhay, where the castle stood that the stairs are said to come from"
+   },
+   {
+    "f": "talbot",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Ben",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:New_Street,_Oundle_(geograph_3076899).jpg"
+    },
+    "cap": "The Talbot today"
+   }
+  ]
  },
  "ex": null
 }

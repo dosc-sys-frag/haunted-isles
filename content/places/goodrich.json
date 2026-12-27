@@ -42,14 +42,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "goodrich",
-  "w": 900,
-  "h": 683,
+  "f": "goodrich-castle-1860-tree-growing-ruins",
+  "w": 863,
+  "h": 1100,
   "c": {
-   "a": "Scribwik",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Goodrich_above.jpg"
-  }
+   "a": "C. J. Robinson, A History of the Castles of Herefordshire, 1869",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/ahistorycastles00robigoog/page/n100"
+  },
+  "cap": "Goodrich Castle in 1860, with a tree growing in the ruins",
+  "x": [
+   {
+    "f": "one-towers-goodrich-before-1896",
+    "w": 1100,
+    "h": 695,
+    "c": {
+     "a": "J. D. Mackenzie, The Castles of England, volume 2, 1896",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castlesofengland02mack/page/n133"
+    },
+    "cap": "One of the towers at Goodrich, before 1896"
+   },
+   {
+    "f": "goodrich",
+    "w": 900,
+    "h": 683,
+    "c": {
+     "a": "Scribwik",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Goodrich_above.jpg"
+    },
+    "cap": "The castle from the air"
+   }
+  ]
  },
  "ex": null
 }

@@ -37,7 +37,22 @@
    "a": "Dave Croker",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Mitchell%27s_Fold_5.jpg"
-  }
+  },
+  "cap": "One of the stones at Mitchell's Fold",
+  "x": [
+   {
+    "f": "mitchells-fold-drawn-1899",
+    "w": 1100,
+    "h": 670,
+    "c": {
+     "a": "H. Thornhill Timmins, Nooks and Corners of Shropshire, 1899",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/nookscornersofsh00timm/page/n282"
+    },
+    "cap": "Mitchell's Fold, drawn in about 1899",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

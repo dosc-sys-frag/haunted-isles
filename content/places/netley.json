@@ -59,14 +59,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "netley",
-  "w": 900,
-  "h": 526,
+  "f": "netley-abbey-1850-trees-growing-ruins",
+  "w": 922,
+  "h": 1100,
   "c": {
-   "a": "Geni",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Netley_abbey_drone.JPG"
-  }
+   "a": "Philip Brannon, The Stranger's Guide to Netley Abbey, about 1851",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/strangersguidepl00branuoft/page/n6"
+  },
+  "cap": "Netley Abbey in about 1850, with trees growing in the ruins",
+  "x": [
+   {
+    "f": "netley",
+    "w": 900,
+    "h": 526,
+    "c": {
+     "a": "Geni",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Netley_abbey_drone.JPG"
+    },
+    "cap": "The abbey from the air"
+   }
+  ]
  },
  "ex": null
 }

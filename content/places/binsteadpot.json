@@ -1,0 +1,63 @@
+{
+ "id": "binsteadpot",
+ "nat": "England",
+ "n": "The pot of silver",
+ "pl": "Arreton Down, near Newport, Isle of Wight",
+ "k": "strange",
+ "era": "About 1620",
+ "lat": 50.66858,
+ "lon": -1.22677,
+ "tag": "He stole a pot of money out of a field, and something that he couldn't see beat him all night for it",
+ "text": [
+  "In the early 1600s there was a man at Binstead called Richard Garde who didn't trust anybody with his money. He didn't even trust his own house. He put it in a pot and buried it in a field, and a neighbour called Smyth, who had been watching him, dug it up again.",
+  "When Garde found that the pot was gone he was nearly ready to hang himself. He had a brother called Peter, and the two of them had been enemies for years, but they made friends over this, and Peter went across to the mainland to see a witch. She lived near Ringwood. She told him that the money would come back very soon.",
+  "On the next Saturday Smyth was coming home from Newport market over the hill, and there was a great storm. Something took hold of him. It dragged him about, and whipped him, and beat him until he was nearly dead, and it went on all night. He couldn't see anybody there. Somebody came across him in the morning by chance, and he told them that it had been the Devil. He was ill for a long time, and he had no peace until he'd carried the pot back to Richard Garde's house and given it to him.",
+  "Sir John Oglander, who lived near by, wrote it down in his notebook. He said that Peter Garde was one of the craftiest men he knew, and that in 1631 a mason had found another pot, under a barn that belonged to one of the Gardes. That one was full of Queen Elizabeth's shillings."
+ ],
+ "visit": "Sir John Oglander called the place Hazely Hill, and it's probably the hill at Haseley, between Newport and Binstead. You can walk on the down above it. The house at Haseley is private.",
+ "grade": {
+  "last": "One Saturday night in the early 1600s",
+  "by": "Smyth, who stole the money, though he never saw it",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Sir John Oglander's notebooks, in The Oglander Memoirs, 1888",
+   "https://archive.org/details/oglandermemoirse00oglaiala"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Richard and Peter Garde, the pot in the field, Smyth, the witch near Ringwood, Hazely Hill, the storm and the beating, the silver brought back; Peter's character; the other pot, found on 28 May 1631",
+   "src": "https://archive.org/details/oglandermemoirse00oglaiala"
+  }
+ ],
+ "im": {
+  "f": "two-devils-carrying-man-off-through",
+  "w": 1100,
+  "h": 759,
+  "c": {
+   "a": "Old book drawing",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/10cc42a7-5868-528b-b65b-7492c15028d0.png"
+  },
+  "cap": "Two devils carrying a man off through the air, from an old book",
+  "whole": 1,
+  "x": [
+   {
+    "f": "near-newport-where-smyth-had-been",
+    "w": 1100,
+    "h": 718,
+    "c": {
+     "a": "Thomas Rowlandson. The Metropolitan Museum of Art",
+     "l": "CC0",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/b785cb4e-dece-5e44-9af9-039fb271d883.jpeg"
+    },
+    "cap": "Near Newport, where Smyth had been to market, in about 1800"
+   }
+  ]
+ },
+ "ex": null
+}

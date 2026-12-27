@@ -55,14 +55,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "eastbridge",
-  "w": 900,
-  "h": 799,
+  "f": "hospital-old-print-beggar-door",
+  "w": 1100,
+  "h": 881,
   "c": {
-   "a": "Meganbatterbee",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:20May2017_Eastbridge_0010.jpg"
-  }
+   "a": "Old print, Wellcome Collection",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hospital_of_St._Thomas,_Canterbury._Wellcome_M0007981.jpg"
+  },
+  "cap": "The hospital in an old print, with a beggar at the door",
+  "x": [
+   {
+    "f": "eastbridge",
+    "w": 900,
+    "h": 799,
+    "c": {
+     "a": "Meganbatterbee",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:20May2017_Eastbridge_0010.jpg"
+    },
+    "cap": "The front of Eastbridge Hospital today"
+   }
+  ]
  },
  "ex": null
 }

@@ -29,14 +29,29 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "nineladies",
-  "w": 900,
-  "h": 600,
+  "f": "nine-ladies-stanton-moor-drawn-1840s",
+  "w": 1100,
+  "h": 879,
   "c": {
-   "a": "PaleCloudedWhite",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Nine_Ladies_02.jpg"
-  }
+   "a": "Thomas Bateman, Vestiges of the Antiquities of Derbyshire, 1848",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/vestigesantiqui00glovgoog/page/n125"
+  },
+  "cap": "The Nine Ladies on Stanton Moor, drawn in the 1840s",
+  "whole": 1,
+  "x": [
+   {
+    "f": "nineladies",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "PaleCloudedWhite",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Nine_Ladies_02.jpg"
+    },
+    "cap": "The Nine Ladies in the autumn"
+   }
+  ]
  },
  "ex": {
   "f": "arborlow",

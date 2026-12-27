@@ -36,7 +36,21 @@
    "a": "Rwendland",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Hinton_Ampner_House%2C_from_lawn.jpg"
-  }
+  },
+  "cap": "The house that was built after the haunted one was pulled down",
+  "x": [
+   {
+    "f": "mrs-rickettss-brother-who-sat-up",
+    "w": 910,
+    "h": 1100,
+    "c": {
+     "a": "William Barnard, after a painting by J. Keenan",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/b5b8605d-54e0-5b5b-9ca4-f88d4df29a48.jpeg"
+    },
+    "cap": "Mrs Ricketts's brother, who sat up in the house with his pistols"
+   }
+  ]
  },
  "ex": null
 }

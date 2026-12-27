@@ -51,14 +51,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "bramshill",
-  "w": 640,
-  "h": 478,
+  "f": "way-bramshill-drawn-joseph-nash",
+  "w": 736,
+  "h": 1100,
   "c": {
-   "a": "Andrew Smith",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:BramshillHouse(AndrewSmith)Jun2006.jpg"
-  }
+   "a": "Joseph Nash, The Mansions of England in the Olden Time (first published 1839 to 1849)",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/mansionsofenglan00nash/page/n70"
+  },
+  "cap": "The way in to Bramshill, drawn by Joseph Nash",
+  "x": [
+   {
+    "f": "bramshill",
+    "w": 640,
+    "h": 478,
+    "c": {
+     "a": "Andrew Smith",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:BramshillHouse(AndrewSmith)Jun2006.jpg"
+    },
+    "cap": "The front of Bramshill today"
+   }
+  ]
  },
  "ex": null
 }

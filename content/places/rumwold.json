@@ -1,0 +1,78 @@
+{
+ "id": "rumwold",
+ "nat": "England",
+ "n": "The baby who preached",
+ "pl": "St Rumbold's Well, Buckingham, Buckinghamshire",
+ "k": "strange",
+ "era": "About 650",
+ "lat": 51.9962,
+ "lon": -0.9971,
+ "tag": "He lived for three days, and he had a great deal to say",
+ "text": [
+  "In about 650 a king's daughter was on her way north to see her father, Penda of Mercia, when she had to stop in a field near King's Sutton and have her baby. As soon as he was born he said three times, in a loud voice, that he was a Christian. He asked to be baptised. There was a hollow stone in a hut near by that would do for a font, but nobody could lift it. He told them to go back and pick it up in God's name. It came quite easily then, and they baptised him in it and called him Rumwold.",
+  "That was the first day. On the second he preached a sermon to them all, about how they ought to live. On the third he said that he was going to die, and he told them where to put him. He wanted to be buried for one year in the place where he was born, and then for two years at Brackley. After that he was to stay for ever in a town that would be called Buckingham. There wasn't a town there yet.",
+  "They did it. They dug him up twice, and in the end they brought him here, and there was a shrine to him in the old church for nearly five hundred years. So many people came that inns were built for them, and a well on the edge of the town had his name. In the 1500s, if you'd been found guilty of heresy, you could be sent to Buckingham to pray to him.",
+  "The shrine has gone, and so has the church, but the well is still there. They spell his name Rumbold now. He was born on 1 November, and if you go there on the first three days of the month, those are the days that he was alive."
+ ],
+ "visit": "The well is in a field on the edge of the town, with the ruins of a small stone building over it and a board to read. You can walk to it.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The University of Buckingham, on St Rumbold",
+   "https://buckingham.ac.uk/about/history/rumbold"
+  ],
+  [
+   "Browne Willis, The History and Antiquities of Buckingham, 1755",
+   "https://archive.org/details/historyandantiq02willgoog"
+  ],
+  [
+   "Records of Buckinghamshire, on the pilgrims of the 1500s",
+   "https://archive.org/details/recordsbuckingh05socigoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The camp near King's Sutton, the hollow stone, the baptism, the sermon and the three graves; the well",
+   "src": "https://buckingham.ac.uk/about/history/rumbold"
+  },
+  {
+   "says": "The shrine, the miracles and the inns; 1 November",
+   "src": "https://archive.org/details/historyandantiq02willgoog"
+  },
+  {
+   "says": "Heretics sent on pilgrimage to him",
+   "src": "https://archive.org/details/recordsbuckingh05socigoog"
+  }
+ ],
+ "im": {
+  "f": "old-yard-buckingham-1910",
+  "w": 944,
+  "h": 1100,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/india.history.resource.111704/page/n280"
+  },
+  "cap": "An old yard in Buckingham, about 1910",
+  "x": [
+   {
+    "f": "twisted-chimney-old-manor-house-buckingham",
+    "w": 810,
+    "h": 792,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.111704/page/n281"
+    },
+    "cap": "The twisted chimney on the old manor house at Buckingham"
+   }
+  ]
+ },
+ "ex": null
+}

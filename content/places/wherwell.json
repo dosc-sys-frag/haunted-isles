@@ -1,0 +1,72 @@
+{
+ "id": "wherwell",
+ "nat": "England",
+ "n": "The Wherwell cockatrice",
+ "pl": "Wherwell, near Andover, Hampshire",
+ "k": "strange",
+ "era": "Middle Ages",
+ "lat": 51.16449,
+ "lon": -1.441,
+ "tag": "A toad had been sitting on a duck's egg in the cellar, and what came out of it killed everybody who went down there",
+ "text": [
+  "Until about ninety years ago there were people at Wherwell who wouldn't eat a duck's egg. You couldn't be sure that a toad hadn't sat on it. It had happened there once, down in the cellar of the abbey, when there were still nuns, and the thing that hatched out was a cockatrice.",
+  "A cockatrice is part cock and part snake, and it can kill you by looking at you. This one grew very big. Everybody who went down to the cellar died there. The abbess offered some land to anyone who could get rid of it, and several knights went down one after another, and none of them came back up.",
+  "The man who washed the pots was called Green, and he'd been polishing a big metal dish one day and had seen his own face in it. He wedged the dish up in the cellar with a lamp beside it, and hid. The cockatrice saw another cockatrice looking at it. They fought all day long. In the end it was so tired that it fell down in front of the dish, and Green came out and killed it. He got his land.",
+  "There's a part of Harewood Forest that's called Green's Acres on the map. The weathervane that used to be on top of the church was a cockatrice too, and it belongs to the museum in Andover now. It has a hole in it. An American soldier saw it up there in the war and took a shot at it."
+ ],
+ "visit": "The abbey has gone, and the house that was built there is private. The weathervane belongs to Andover Museum, which is free to go into. Ask first whether it's out on show.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Everybody who went down to the cellar",
+  "temper": 5,
+  "place": 0
+ },
+ "src": [
+  [
+   "T. W. Shore, A History of Hampshire, 1892",
+   "https://archive.org/details/historyofhampshi00shoruoft"
+  ],
+  [
+   "Winchester Heritage Open Days, on the legends of the Test Valley",
+   "https://www.winchesterheritageopendays.org/s/Myths-and-Legends-of-the-Test-Valley.pdf"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The duck's egg, the toad, the vault, the mirror; ducks' eggs not eaten",
+   "src": "https://archive.org/details/historyofhampshi00shoruoft"
+  },
+  {
+   "says": "The abbess's land, the knights, Green and the dish, Green's Acres, duck eggs until the 1930s, the weathervane and the American soldier",
+   "src": "https://www.winchesterheritageopendays.org/s/Myths-and-Legends-of-the-Test-Valley.pdf"
+  }
+ ],
+ "im": {
+  "f": "basilisk-eight-legs-which-another-name",
+  "w": 1100,
+  "h": 388,
+  "c": {
+   "a": "John Ashton, Curious Creatures in Zoology, 1890",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/curiouscreatures00ashtuoft/page/n338"
+  },
+  "cap": "A basilisk with eight legs, which is another name for a cockatrice",
+  "whole": 1,
+  "x": [
+   {
+    "f": "cockatrice-crown-copied-book-1608",
+    "w": 1100,
+    "h": 861,
+    "c": {
+     "a": "John Ashton, Curious Creatures in Zoology, 1890",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/curiouscreatures00ashtuoft/page/n339"
+    },
+    "cap": "A cockatrice with its crown on, copied from a book of 1608",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

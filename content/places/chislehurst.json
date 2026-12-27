@@ -35,14 +35,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "chislehurst",
-  "w": 500,
-  "h": 375,
+  "f": "one-long-galleries-chislehurst-caves-1903",
+  "w": 1100,
+  "h": 881,
   "c": {
-   "a": "Secretlondon",
-   "l": "CC BY-SA 1.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Insidechislehurstcaves.jpg"
-  }
+   "a": "The Graphic, in the Journal of the British Archaeological Association, 1903",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/journalofbritishns09brit"
+  },
+  "cap": "One of the long galleries in Chislehurst Caves in 1903",
+  "x": [
+   {
+    "f": "man-lamp-one-ledges-chislehurst-caves",
+    "w": 1100,
+    "h": 854,
+    "c": {
+     "a": "The Graphic, in the Journal of the British Archaeological Association, 1903",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/journalofbritishns09brit"
+    },
+    "cap": "A man with a lamp at one of the ledges in Chislehurst Caves that were called altars"
+   }
+  ]
  },
  "ex": null
 }

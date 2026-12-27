@@ -30,14 +30,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "cocklane",
-  "w": 675,
-  "h": 900,
+  "f": "haunted-house-cock-lane-1800s",
+  "w": 918,
+  "h": 1100,
   "c": {
-   "a": "Iridescent",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Cock_Lane.JPG"
-  }
+   "a": "Charles Mackay, Memoirs of Extraordinary Popular Delusions, volume 2, 1869",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/memoirsofextraor02mack/page/n235"
+  },
+  "cap": "The haunted house in Cock Lane, as it was in the 1800s",
+  "x": [
+   {
+    "f": "room-cock-lane-where-knocking-said",
+    "w": 998,
+    "h": 750,
+    "c": {
+     "a": "Drawn by J. W. Archer, in Memoirs of Extraordinary Popular Delusions by Charles Mackay, volume 2, 1869",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/memoirsofextraor02mack/page/n237"
+    },
+    "cap": "The room in Cock Lane where the knocking is said to have been"
+   },
+   {
+    "f": "cocklane",
+    "w": 675,
+    "h": 900,
+    "c": {
+     "a": "Iridescent",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Cock_Lane.JPG"
+    },
+    "cap": "Cock Lane today"
+   }
+  ]
  },
  "ex": null
 }

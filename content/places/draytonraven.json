@@ -1,0 +1,74 @@
+{
+ "id": "draytonraven",
+ "nat": "England",
+ "n": "The black bird in the vault",
+ "pl": "St Martin, West Drayton, near Uxbridge, London",
+ "k": "haunt",
+ "era": "About 1749 to 1883",
+ "lat": 51.50486,
+ "lon": -0.47178,
+ "tag": "They had it cornered by the altar, with a broken wing, and then they took hold of it",
+ "text": [
+  "On Friday evenings people used to go and stand by the church at West Drayton to listen to the knocking. It came from the vaults underneath, where the coffins were. There was a grating in the wall to let the air in, and three people from the big house bent down one day in about 1749 to look through it, and there was a very large raven sitting on one of the coffins. The parish clerk saw it after that, more than once. It was pecking at the grating from the inside.",
+  "The bellringers all said that there was no such thing. Then one evening, when they'd come to ring, a boy told them that it was flying about in the chancel. Four men and two boys went in with sticks and stones and a lantern. They chased it up and down under the roof, and shouted, and threw things, and somebody hit it hard enough to break its wing. It came down screaming at the east end. Two of the men jumped over the altar rail and got it into a corner, and it sank down on the floor in front of them. They took hold of it, and there was nothing there.",
+  "People said that the bird was a murderer who had killed himself, though nobody would say who. He ought to have been buried at the crossroads with a stake through him, but his family knew the right people, and they'd got him into the churchyard.",
+  "In 1869 two sisters came in to do the flowers one Saturday, and saw a great black bird sitting on the end of a pew. They thought that it must have escaped from the zoo. And a vicar's wife used to hear big wings fluttering. She thought that a bird must have got shut in the vault, but when she went round outside and looked in through the bars the noise was always coming from the church."
+ ],
+ "visit": "St Martin's is a working church in Drayton Gardens, near West Drayton station, and you can walk round the outside at any time. The vaults aren't open. Look up the opening times before you travel.",
+ "grade": {
+  "last": "In 1869, on a Saturday afternoon",
+  "by": "The parish clerk and his family, six bellringers, and two sisters doing the flowers",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "F. G. Lee, Glimpses in the Twilight, 1885",
+   "https://archive.org/details/india.history.resource.89338"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Friday knocking, the grating, the raven on the coffin, the ringers' chase, the broken wing, the murderer in the churchyard, Mrs de Burgh's letter of 1883 and the two sisters of 1869",
+   "src": "https://archive.org/details/india.history.resource.89338"
+  }
+ ],
+ "im": {
+  "f": "road-into-west-drayton-1890",
+  "w": 1100,
+  "h": 594,
+  "c": {
+   "a": "Edward Walford, Greater London, 1894",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/greaterlondonnar01walfuoft/page/n233"
+  },
+  "cap": "The road into West Drayton, about 1890",
+  "x": [
+   {
+    "f": "old-gatehouse-manor-west-drayton-close",
+    "w": 1100,
+    "h": 833,
+    "c": {
+     "a": "Edward Walford, Greater London, 1894",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/greaterlondonnar01walfuoft/page/n228"
+    },
+    "cap": "The old gatehouse of the manor at West Drayton, close to the church"
+   },
+   {
+    "f": "old-font-inside-church-west-drayton",
+    "w": 806,
+    "h": 1100,
+    "c": {
+     "a": "Wash drawing, about 1800",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/c84cc6c3-0954-5cbe-b2f3-d36f975f2a72.jpeg"
+    },
+    "cap": "The old font inside the church at West Drayton",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

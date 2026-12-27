@@ -1,0 +1,70 @@
+{
+ "id": "selborne",
+ "nat": "England",
+ "n": "The shrew-ash",
+ "pl": "The Plestor, Selborne, Hampshire",
+ "k": "strange",
+ "era": "About 1750",
+ "lat": 51.0985,
+ "lon": -0.9433,
+ "tag": "It was a tree with a live shrew shut up inside it, and it could cure a cow",
+ "text": [
+  "If a shrew ran over a cow's leg while she was lying down, she'd be in agony, and she might never use that leg again. Everybody knew that, and so a village needed a shrew-ash. That was an ash tree with a deep hole bored in it. A live shrew had been pushed into the hole, and it had been plugged up, and certain words had been said. After that, if you stroked a sick cow with a twig off the tree, she got better, and the tree never wore out.",
+  "There was one at Selborne, on the little green beside the church. It was very old and quite hollow. In about 1756 the vicar had it dug up. The people of the village stood round and begged him not to, and told him what it did, and that it had been looked after there for longer than anybody could remember. He burned it.",
+  "They couldn't make another one, because nobody could remember the words.",
+  "The curate at Selborne, Gilbert White, wrote that down in 1776. There were some other ash trees in the village with long scars down their sides, and those were for children. When the tree was young it had been split down the middle and held open with wedges, and a baby with a rupture was passed through the gap with no clothes on. Then the tree was tied up again with clay round it. If it grew together the child was cured. White had to cut down two or three to make his garden bigger, and one of them had never closed."
+ ],
+ "visit": "The Plestor is the little green in front of the church, and you can walk across it at any time. Gilbert White's house, across the road, is a museum that you pay for. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Gilbert White, The Natural History of Selborne, 1789",
+   "https://archive.org/details/historynatuantiq00whitrich"
+  ],
+  [
+   "D. H. Moutray Read, Hampshire Folklore, in Folk-Lore, 1911",
+   "https://archive.org/details/folklore22folkuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The shrew-ash on the Plestor, how it was made, the vicar who dug it up and burned it about twenty years before, the forgotten words; the split ashes and the children, 1776",
+   "src": "https://archive.org/details/historynatuantiq00whitrich"
+  },
+  {
+   "says": "People alive in about 1911 who had been passed through a tree",
+   "src": "https://archive.org/details/folklore22folkuoft"
+  }
+ ],
+ "im": {
+  "f": "selborne-under-steep-wood-old-engraving",
+  "w": 1100,
+  "h": 654,
+  "c": {
+   "a": "Engraving from Gilbert White's Natural History of Selborne",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/04ea3b61-c126-5b78-876e-888383812209.jpeg"
+  },
+  "cap": "Selborne under its steep wood, in an old engraving",
+  "x": [
+   {
+    "f": "twigs-ash-tree-winter",
+    "w": 1100,
+    "h": 896,
+    "c": {
+     "a": "William Gilpin, Remarks on Forest Scenery, 1791",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gri_remarksonfor01gilp/page/n145"
+    },
+    "cap": "Twigs of an ash tree in winter"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -43,14 +43,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "beaulieu",
-  "w": 675,
-  "h": 900,
+  "f": "arches-ruined-chapter-house-beaulieu",
+  "w": 1100,
+  "h": 1067,
   "c": {
-   "a": "This photo was taken by Przemysław JahrAutorem zdjęcia jest ",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:BeaulieuAbbey5.JPG"
-  }
+   "a": "Walter Crane, engraved by W. J. Linton, in The New Forest by J. R. Wise, 1863",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/newforestits00wise/page/n79"
+  },
+  "cap": "Arches of the ruined chapter house at Beaulieu",
+  "x": [
+   {
+    "f": "beaulieu",
+    "w": 675,
+    "h": 900,
+    "c": {
+     "a": "This photo was taken by Przemysław JahrAutorem zdjęcia jest ",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:BeaulieuAbbey5.JPG"
+    },
+    "cap": "Beaulieu Abbey through one of its arches"
+   }
+  ]
  },
  "ex": null
 }

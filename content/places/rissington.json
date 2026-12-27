@@ -1,0 +1,49 @@
+{
+ "id": "rissington",
+ "nat": "England",
+ "n": "Three plates over the Cotswolds",
+ "pl": "Little Rissington, near Stow-on-the-Wold, Gloucestershire",
+ "k": "strange",
+ "era": "21 October 1952",
+ "lat": 51.8637,
+ "lon": -1.691,
+ "tag": "A flying instructor and his pupil watched three white discs for ten minutes, and then they were told not to talk about it",
+ "text": [
+  "Michael Swiney was teaching a young naval officer called David Crofts to fly a jet. On the afternoon of 21 October 1952 they came up through the clouds from Little Rissington, at about 15,000 feet, and there were three white things right in front of them. Swiney thought that they were men on parachutes. He grabbed the stick out of Crofts's hand so that they wouldn't fly into them.",
+  "They weren't parachutes. They were round and white, and the edges shone. As the plane climbed they seemed to go flat, the way that a plate does if you lift it up to your eye. Swiney asked Crofts whether he'd had anything to drink with his lunch, and then he asked him whether his oxygen was on. Crofts wanted to go after them. Swiney had heard about a pilot in America who did that and was never seen again, and he said no. He called up the airfield, and they didn't know what to tell him. The two of them went on looking for about ten minutes. Then they looked away for a moment to rest their eyes, and when they looked back the sky was empty.",
+  "When they landed Crofts was sent to his room and told not to speak to anybody, and his meals were brought up to him. In the morning two men came from the Air Ministry. They saw the pilots one at a time, and made each of them draw what he'd seen.",
+  "The station's log for that day is in the National Archives. It gives both their names, and it says that three strange saucer-shaped objects were seen, and that air traffic control at Gloucester had them on radar as well. Fighters were sent up to look, and there was nothing there. The full report has never been found. But in 2001 a man who was writing about it went to see Swiney and Crofts, and they still remembered all of it."
+ ],
+ "visit": "The airfield belongs to the Ministry of Defence and it's closed. The old camp beside it is the village of Upper Rissington now, and anybody can go there.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Dr David Clarke, on his interviews with Michael Swiney and David Crofts",
+   "https://drdavidclarke.co.uk/secret-files/operation-mainbrace-ufos/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole flight, the three discs, the wine glass and the oxygen, the pilot in America, ten minutes, the two men from the Air Ministry, the station's log, Gloucester's radar, the fighters, and the missing report",
+   "src": "https://drdavidclarke.co.uk/secret-files/operation-mainbrace-ufos/"
+  }
+ ],
+ "im": {
+  "f": "jet-above-clouds-1950s-swedish-one",
+  "w": 786,
+  "h": 579,
+  "c": {
+   "a": "Karlsborg Fortress Museum, Sweden",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/9ffeb45e-9ee7-59e7-8450-357c56e6d137.jpeg"
+  },
+  "cap": "A jet above the clouds in the 1950s. It's a Swedish one, not theirs"
+ },
+ "ex": null
+}

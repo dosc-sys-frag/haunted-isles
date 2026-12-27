@@ -1,0 +1,57 @@
+{
+ "id": "schorn",
+ "nat": "England",
+ "n": "The Devil in John Schorn's boot",
+ "pl": "North Marston, near Winslow, Buckinghamshire",
+ "k": "strange",
+ "era": "About 1300",
+ "lat": 51.8955,
+ "lon": -0.8729,
+ "tag": "He got the Devil into a boot, and nobody wrote down how he did it",
+ "text": [
+  "Sir John Schorn, gentleman born, conjured the Devil into a boot. It used to say that on the wall of the well at North Marston, where he was rector in about 1300, and nobody has ever found an account of how he did it. His knees had gone as hard as horn, because he prayed so much. When there was a drought he hit the ground with his staff, and a spring came up, and the well there has never run dry since.",
+  "After he died people came from all over England to be cured of fevers at his grave, and they left so much money that it paid for a new chancel. In 1478 the Dean of Windsor got the Pope's permission to dig Schorn up and take him to Windsor Castle. But the pilgrims went on coming to North Marston, because there was still a statue of him there with his boot. In 1538 Henry VIII was having all the statues of that kind taken away, and one of his men wrote that Master John Schorn stood blessing a boot, \"whereunto they do say he conveyed the Devil\". He was going to send it up to London the next week, and nobody knows what became of it.",
+  "Some people think that the little Devil in the statue used to move. Somebody would have stood behind it and made him pop up out of the boot and go down again, and if they're right, it was the first jack-in-the-box.",
+  "You can still see Schorn in Norfolk, painted on the screens in the churches at Gateley and Cawston, with the boot in his hand and a small black face looking out of the top. And the well is still there in North Marston. It has a pump on it now, and when you work the handle a little devil comes up out of a boot."
+ ],
+ "visit": "The well is beside the road in Schorne Lane, and you can go to it at any time. The church that the pilgrims paid for is in the middle of the village. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. Hastings Kelke, Master John Shorne, in Records of Buckinghamshire, about 1860",
+   "https://archive.org/details/recordsbuckingh05socigoog"
+  ],
+  [
+   "North Marston Parish Council, on the well",
+   "https://northmarston.org/the-well.php"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The rhyme on the well; knees like horn; the ague; the chancel; 1478 and Windsor; Dr London's letters of 1538; the toy devil; the screens at Gateley and Cawston",
+   "src": "https://archive.org/details/recordsbuckingh05socigoog"
+  },
+  {
+   "says": "The staff in the drought; the pump, and the devil that comes out of the boot",
+   "src": "https://northmarston.org/the-well.php"
+  }
+ ],
+ "im": {
+  "f": "john-schorn-devil-his-boot-copied",
+  "w": 718,
+  "h": 1100,
+  "c": {
+   "a": "Records of Buckinghamshire, volume 5, 1878",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/recordsbuckingh05socigoog/page/n79"
+  },
+  "cap": "John Schorn with the Devil in his boot, copied from the painted screen at Gateley in Norfolk"
+ },
+ "ex": null
+}

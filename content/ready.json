@@ -9,6 +9,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "99608cee40"
 },
+"abbeytreasure": {
+"words": "1f76cd2321",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "7af2330e8d"
+},
 "abergeldie": {
 "pictures": "ce590a0863",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -54,6 +59,11 @@
 "words": "53300edd61",
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
+"aldworth": {
+"words": "6452cb0531",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "907efaa877"
+},
 "alloway": {
 "pictures": "ccaef113fa",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -94,6 +104,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8552b73860"
 },
+"barkinglight": {
+"words": "4f7b0a8b85",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "d072cf29bb"
+},
 "barnbougle": {
 "pictures": "a4196ced3a",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -110,7 +125,7 @@
 "words": "62908dc47f"
 },
 "beaulieu": {
-"pictures": "9a36a776cb",
+"pictures": "3182b5cc7d",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "1e80d8bf60"
 },
@@ -135,9 +150,14 @@
 "words": "97a0cc50ad"
 },
 "berkeley": {
-"pictures": "ef366b353a",
+"pictures": "57abb37002",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "0ca36604cc"
+},
+"berkeleywitch": {
+"words": "5dcab2ead8",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "2175209338"
 },
 "berry": {
 "pictures": "9f4e1c7ae0",
@@ -163,6 +183,16 @@
 "pictures": "18407b40a7",
 "said": "read by the two readers, 26 December 2026, left as it is",
 "words": "05e2ff1412"
+},
+"binsteadpot": {
+"words": "8e49df494b",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "ddb044460b"
+},
+"blackassize": {
+"words": "6364edaf46",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "fe2ca6578f"
 },
 "blackhunt": {
 "pictures": "dd5192c251",
@@ -215,7 +245,7 @@
 "words": "a1565e4bad"
 },
 "borley": {
-"pictures": "ec98edc984",
+"pictures": "caa94d0328",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "f44adc2c5f"
 },
@@ -240,7 +270,7 @@
 "words": "ef56f7eaca"
 },
 "bramshill": {
-"pictures": "a4721a6ff4",
+"pictures": "9dca0fdded",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "bf41760f4e"
 },
@@ -248,6 +278,11 @@
 "words": "05f115bc3d",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "cf04ef0ffe"
+},
+"brazenhead": {
+"words": "dae9003f5e",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "d687b50e07"
 },
 "bredenstone": {
 "words": "fdca8d1003",
@@ -310,12 +345,12 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
 },
 "burford": {
-"pictures": "be37552566",
+"pictures": "819c33270b",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "63c0880c72"
 },
 "burfordpriory": {
-"pictures": "9c32aa5f81",
+"pictures": "9922568853",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "bbb7ca086c"
 },
@@ -344,6 +379,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "299814e421"
 },
+"cadnamoak": {
+"words": "0e3e81e22b",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "ad78c5b134"
+},
 "callanish": {
 "pictures": "171c8763a1",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -353,6 +393,11 @@
 "pictures": "f6dfb3a073",
 "words": "e4fcc50762",
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
+"campdenwonder": {
+"words": "c90141a7c9",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "be242346ac"
 },
 "canewdon": {
 "pictures": "d7889aa445",
@@ -383,6 +428,11 @@
 "pictures": "bf8a74ae51",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "afc1eadf24"
+},
+"caversham": {
+"words": "6dddbc3d83",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "f21566ba58"
 },
 "cerne": {
 "pictures": "8e7a549d7e",
@@ -435,7 +485,7 @@
 "words": "95a9035b66"
 },
 "chislehurst": {
-"pictures": "f1f8bfa95a",
+"pictures": "49b9e2e1f2",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "04b33c348e"
 },
@@ -465,7 +515,7 @@
 "words": "a3a5e3cf0d"
 },
 "cocklane": {
-"pictures": "1262f25e92",
+"pictures": "c9c695d5f5",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "35446e4965"
 },
@@ -489,6 +539,11 @@
 "words": "98d7c36e60",
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
+"combegibbet": {
+"words": "b917139b50",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "17fb249a08"
+},
 "combwell": {
 "pictures": "fd26bb2f3f",
 "words": "532c580d04",
@@ -508,6 +563,11 @@
 "pictures": "1411f76e3e",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3edb7f63cf"
+},
+"cornhillclaws": {
+"words": "b50f633edf",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "18e1f8c4e0"
 },
 "corryvreckan": {
 "pictures": "32062b958a",
@@ -531,6 +591,14 @@
 "county:bedfordshire": {
 "words": "259dc4dd98",
 "said": "Read by both readers and once more after the last change."
+},
+"county:berkshire": {
+"words": "1b9d21092c",
+"said": "Both readers, both mended: who said it, how the scales worked, what the old man said"
+},
+"county:buckinghamshire": {
+"words": "1ec29c38b7",
+"said": "Both readers, both mended: who said it, how the scales worked, what the old man said"
 },
 "county:cambridgeshire": {
 "words": "2d9f970647",
@@ -560,6 +628,14 @@
 "words": "88a7ebb3b6",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "97d170e155"
+},
+"county:gloucestershire": {
+"words": "ce1fea3147",
+"said": "Both readers, both mended: who said it, how the scales worked, what the old man said"
+},
+"county:hampshire": {
+"words": "51e436812a",
+"said": "Both readers, both mended: who said it, how the scales worked, what the old man said"
 },
 "county:hertfordshire": {
 "words": "8ead70f7ac",
@@ -705,6 +781,10 @@
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "97d170e155"
 },
+"date:1-5-old-christmas-morning-5-january": {
+"words": "efd723448b",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:1-6-the-haxey-hood-6-january": {
 "words": "88ceacd2e6",
 "said": "Read on the calendar as it will be on the night."
@@ -724,10 +804,22 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8f52b887b4"
 },
+"date:10-16-16-october-1649": {
+"words": "ab674f0632",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:10-2-old-man-s-day-2-october": {
 "words": "ae2163820a",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "97d170e155"
+},
+"date:10-21-21-october-1952": {
+"words": "70038d408f",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
+"date:10-25-25-october-1828": {
+"words": "012cd6d172",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
 },
 "date:10-3-3-october-1811": {
 "words": "23a5a75d2f",
@@ -766,6 +858,10 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "d85ac1ca75"
+},
+"date:11-1-st-rumwold-s-birthday-1-november": {
+"words": "ff0f608891",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
 },
 "date:11-2-2-november": {
 "pictures": "97d170e155",
@@ -858,6 +954,10 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "151e6143ab"
 },
+"date:12-27-27-december-1981": {
+"words": "92c11c7eb0",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:12-31-new-year-s-eve": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -901,6 +1001,10 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "bb8c5088d1"
 },
+"date:3-0-march-1676": {
+"words": "434cf5f965",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:3-13-13-march-1970": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -931,9 +1035,17 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "70c2df01e8"
 },
+"date:4-1-1-april-1634": {
+"words": "b09113e230",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:4-24-st-mark-s-eve": {
 "words": "5ffc886aad",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:5-0-a-tuesday-in-may-1973": {
+"words": "53633ad0c8",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
 },
 "date:5-0-early-may": {
 "pictures": "97d170e155",
@@ -1008,6 +1120,10 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "e6b57cc695"
 },
+"date:6-24-midsummer-day-24-june": {
+"words": "cf61ead1e2",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:7-0-july-1990": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -1018,6 +1134,10 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "891172828d"
 },
+"date:7-25-st-james-s-night-25-july": {
+"words": "2c1700f87f",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:7-31-end-of-july": {
 "pictures": "97d170e155",
 "said": "read afresh 25 December 2026, left as it is",
@@ -1026,6 +1146,10 @@
 "date:7-31-lughnasa-the-end-of-july": {
 "words": "120c67d4af",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:7-5-5-july-1577": {
+"words": "0bd9ad98bd",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
 },
 "date:8-0-august-1969": {
 "pictures": "97d170e155",
@@ -1042,6 +1166,10 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "6c1a9fddd3"
 },
+"date:8-16-16-august-1660": {
+"words": "130e50fac8",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
 "date:8-21-21-august-1879": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -1051,6 +1179,10 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3e06e9d9df"
+},
+"date:9-0-a-thursday-in-september-1611": {
+"words": "2508e462b7",
+"said": "Read with their places by both readers; the line on the calendar makes sense alone"
 },
 "date:9-0-all-month": {
 "pictures": "97d170e155",
@@ -1097,6 +1229,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "59c34ba21e"
 },
+"dintonhermit": {
+"words": "056a2da0c6",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "df2f9d0da6"
+},
 "ditchlingwitch": {
 "pictures": "e42f71b969",
 "words": "7cb705a4b3",
@@ -1137,8 +1274,13 @@
 "words": "20abd7f178",
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
+"draytonraven": {
+"words": "f1786923d0",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "8162cbb20a"
+},
 "drury": {
-"pictures": "5a7793de81",
+"pictures": "102038acb8",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "5a50ea7a8e"
 },
@@ -1187,8 +1329,13 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b6d77057bc"
 },
+"dymockcurse": {
+"words": "43e77512e8",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "fa0bfd094c"
+},
 "eastbridge": {
-"pictures": "49f311e01e",
+"pictures": "62a1496c2b",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "43e69d9868"
 },
@@ -1262,15 +1409,30 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "ec477f3714"
 },
+"feverparchment": {
+"words": "3b292a968b",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "7d563dbf98"
+},
 "flannan": {
 "pictures": "d25f32fc36",
 "said": "read by the two readers, 26 December 2026, left as it is",
 "words": "ae19b2e703"
 },
+"formanthames": {
+"words": "e58c7d70b9",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "1b3720b476"
+},
 "formby": {
 "pictures": "0bd018270f",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "0d9d8fd323"
+},
+"fortyfootsteps": {
+"words": "dd36983a66",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "febf39feb2"
 },
 "frensham": {
 "words": "c9742d38dd",
@@ -1323,7 +1485,7 @@
 "words": "98cf876533"
 },
 "goodrich": {
-"pictures": "9e725feb20",
+"pictures": "fe4c6866d3",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "0d456137de"
 },
@@ -1357,6 +1519,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "414a3ba7d3"
 },
+"groaningtree": {
+"words": "3dc67c02ce",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "ee73a2929a"
+},
 "guildhall": {
 "pictures": "43e77a65ca",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -1371,6 +1538,11 @@
 "pictures": "d76f8610ed",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "71b4cc448a"
+},
+"hackneybear": {
+"words": "02aefd6f86",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "61cd2d8d95"
 },
 "hadleighcastle": {
 "words": "381bf653f9",
@@ -1588,7 +1760,7 @@
 "words": "247b8a0e63"
 },
 "hellfirecaves": {
-"pictures": "82949e1bce",
+"pictures": "9a72af36a0",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "124447fe3f"
 },
@@ -1603,7 +1775,7 @@
 "words": "241841f52e"
 },
 "herne": {
-"pictures": "e03a35ca89",
+"pictures": "f959ec7e23",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "e9e06582e7"
 },
@@ -1628,7 +1800,7 @@
 "pictures": "69bcc536be"
 },
 "highgate": {
-"pictures": "9a1a57ad42",
+"pictures": "bc124ed378",
 "said": "read by the two readers, 26 December 2026, left as it is",
 "words": "14eada89ca"
 },
@@ -1638,7 +1810,7 @@
 "words": "de880baacf"
 },
 "hinton": {
-"pictures": "3a7875295d",
+"pictures": "0b1297d731",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "4e1a9f5060"
 },
@@ -1696,6 +1868,11 @@
 "pictures": "e63ca06d14",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "2484e29f0f"
+},
+"kennetspells": {
+"words": "1fab34aee6",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "743da896d1"
 },
 "kilmainham": {
 "pictures": "17d6ef3270",
@@ -2465,6 +2642,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "d9ea077ad5"
 },
+"lovettcharms": {
+"words": "569c800128",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "98802a45bb"
+},
 "lud": {
 "pictures": "6c2237901b",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2531,12 +2713,12 @@
 "words": "7203fa42b3"
 },
 "minster": {
-"pictures": "4af9acd987",
+"pictures": "69022269c8",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3649f71cdf"
 },
 "mitchells": {
-"pictures": "09ff5d5244",
+"pictures": "c2628dc8a4",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "66c32c12d9"
 },
@@ -2575,6 +2757,11 @@
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "1275b018c2"
 },
+"napierring": {
+"words": "12f9883a5d",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "b35083e913"
+},
 "navanfort": {
 "pictures": "4ec8a90bda",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2586,7 +2773,7 @@
 "words": "ebe43f66a5"
 },
 "netley": {
-"pictures": "687329315e",
+"pictures": "95528e3936",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "5ef6d7c20a"
 },
@@ -2616,9 +2803,14 @@
 "words": "21982a7254"
 },
 "nineladies": {
-"pictures": "7daffdc701",
+"pictures": "277bd5f1ec",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "4fc972bcae"
+},
+"nobleedden": {
+"words": "723409f9ff",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "ca847d1209"
 },
 "northberwick": {
 "pictures": "f94023697f",
@@ -2639,6 +2831,11 @@
 "pictures": "e67614fe94",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "c7e9d33d10"
+},
+"oldmansgrave": {
+"words": "93968b4120",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "3d7986947c"
 },
 "ordsall": {
 "pictures": "17a10070ec",
@@ -2776,7 +2973,7 @@
 "words": "a29a238f9e"
 },
 "queens": {
-"pictures": "5e36f0c9dc",
+"pictures": "91aa2b8269",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "d9383a80cb"
 },
@@ -2835,6 +3032,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "87ab2d2f49"
 },
+"rissington": {
+"words": "6e61b1a323",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "5d64e3b2d4"
+},
 "rochester": {
 "pictures": "7758aecb70",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2865,6 +3067,16 @@
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "36b7c5cdcb"
 },
+"rumwold": {
+"words": "f4f0caab33",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "fcb9ae3f9f"
+},
+"sandown": {
+"words": "aa7893dabd",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "d9f5e75b82"
+},
 "sandwood": {
 "pictures": "247d4d645a",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2890,10 +3102,25 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "59a86f5664"
 },
+"schorn": {
+"words": "6831da096d",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "8f4cd7d182"
+},
+"selborne": {
+"words": "72bb6075d7",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "58bd51b3f5"
+},
 "semerwater": {
 "pictures": "ba37ed1bdd",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b7490743ca"
+},
+"sewerpigs": {
+"words": "ae2e1a93be",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "5a7d658f76"
 },
 "shelbourne": {
 "pictures": "4b7b650e07",
@@ -3768,7 +3995,7 @@
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "talbot": {
-"pictures": "175164c333",
+"pictures": "1de872dac6",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "00be84eb11"
 },
@@ -3828,7 +4055,7 @@
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "tower": {
-"pictures": "d113d3e8a5",
+"pictures": "c40288f9bc",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "c24887e0e6"
 },
@@ -3892,10 +4119,20 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "75fd5d8ad8"
 },
+"uleycurses": {
+"words": "0b5c86e5ae",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "720832c4a4"
+},
 "vaults": {
 "pictures": "0eff7f319b",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "399dd265bd"
+},
+"vynering": {
+"words": "abf8f95ff4",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "e05c72d691"
 },
 "wandlebury": {
 "pictures": "d3fd007828",
@@ -3918,7 +4155,7 @@
 "words": "88645f70d3"
 },
 "wayland": {
-"pictures": "e7273d57e7",
+"pictures": "1ff78ca266",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "ab8cd2bc02"
 },
@@ -3931,6 +4168,11 @@
 "pictures": "0981fe0d4c",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "92e683270a"
+},
+"wherwell": {
+"words": "5304a7843a",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "f4ef6fd23b"
 },
 "whitby": {
 "pictures": "39a88153a6",
@@ -3981,6 +4223,11 @@
 "words": "e945be3b47",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "78e64a7551"
+},
+"woodstockdevil": {
+"words": "fc7472b151",
+"said": "Both readers, all BAD ones mended, last reading clean",
+"pictures": "3f8c5d0aeb"
 },
 "woolpit": {
 "pictures": "7bc52b7555",

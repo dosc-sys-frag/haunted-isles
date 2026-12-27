@@ -1,0 +1,57 @@
+{
+ "id": "cornhillclaws",
+ "nat": "England",
+ "n": "The claw marks at St Michael's",
+ "pl": "St Michael, Cornhill, City of London, London",
+ "k": "strange",
+ "era": "About 1500",
+ "lat": 51.51321,
+ "lon": -0.08542,
+ "tag": "Something came in at the window one stormy night while the men were ringing the bells",
+ "text": [
+  "There used to be claw marks in the tower of St Michael's, three or four inches deep in solid stone. John Stow, who wrote the first great book about London, used to go up there when he was young and push a feather into them. He'd heard about it from his father, and from one of the bellringers who'd been there when they were made.",
+  "It was the night of 25 July, in about 1500, and some men were up in the loft under the bells, ringing a peal. A storm came over. In the middle of the thunder an \"ugly shapen sight\" came in at the south window and landed on the north one, and all of them fell down as if they were dead. The bells went on swinging over them until they stopped by themselves.",
+  "When the men came round they looked at the north window. Some of its stones had been torn out, and there were marks in them like the marks of a lion's claw. It had gone into them as if they were butter. Down at the river, at Queenhithe, some great wooden posts had been split from top to bottom that same night, and in St Paul's churchyard the cross that the preachers stood under had been knocked over and clawed as well.",
+  "They put the stones back in the window with the marks showing. Whatever it was never came back. The church burned in the Great Fire, but the old tower was left standing until the 1700s, and then it was pulled down. The one that's there now was built in the same place."
+ ],
+ "visit": "St Michael's is on Cornhill, close to Bank station, and it's generally open on weekdays. This tower was built in the 1700s, so the marks have gone. Look up the opening times before you travel.",
+ "grade": {
+  "last": "About 1500",
+  "by": "A whole ring of bellringers, and John Stow's father heard it from them",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "John Stow, A Survey of London, 1603",
+   "https://archive.org/details/surveylondon01stowuoft"
+  ],
+  [
+   "The Accounts of the Churchwardens of St Michael, Cornhill, 1871",
+   "https://archive.org/details/accountsofchurch00lond"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "St James's night, the ugly shapen sight, the stones like butter, the lion's claw, the feather, Queenhithe and the pulpit cross, the ringer he knew",
+   "src": "https://archive.org/details/surveylondon01stowuoft"
+  },
+  {
+   "says": "The old steeple kept after the Fire, then taken down and a new one built",
+   "src": "https://archive.org/details/accountsofchurch00lond"
+  }
+ ],
+ "im": {
+  "f": "st-michaels-cornhill-1811-tower-that",
+  "w": 821,
+  "h": 1100,
+  "c": {
+   "a": "Engraving by W. Wise after G. Shepherd, 1811",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/91c2b59a-6850-5d1a-86b4-01dc535ff080.jpeg"
+  },
+  "cap": "St Michael's in Cornhill in 1811, with the tower that took the place of the clawed one"
+ },
+ "ex": null
+}

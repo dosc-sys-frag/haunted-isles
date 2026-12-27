@@ -29,14 +29,29 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "berkeley",
-  "w": 675,
-  "h": 900,
+  "f": "haunted-house-berkeley-square-drawn-1907",
+  "w": 584,
+  "h": 1043,
   "c": {
-   "a": "Spudgun67",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Canning_-_50_Berkeley_Square_Mayfair_W1J_5BA.JPG"
-  }
+   "a": "Charles G. Harper, Haunted Houses, 1907",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/hauntedhousesta00harpgoog/page/n161"
+  },
+  "cap": "The haunted house in Berkeley Square, drawn in 1907",
+  "whole": 1,
+  "x": [
+   {
+    "f": "iron-snuffers-berkeley-square-for-putting",
+    "w": 811,
+    "h": 1100,
+    "c": {
+     "a": "Old and New London, volume 4, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/oldnewlondonnarr04thor_0/page/n348"
+    },
+    "cap": "Iron snuffers in Berkeley Square, for putting out torches"
+   }
+  ]
  },
  "ex": null
 }

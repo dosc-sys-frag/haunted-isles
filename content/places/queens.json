@@ -33,14 +33,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "queens",
-  "w": 900,
-  "h": 675,
+  "f": "london-hill-above-queens-house-under",
+  "w": 1100,
+  "h": 707,
   "c": {
-   "a": "Vladimír Procházka",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Greenwich_London.jpg"
-  }
+   "a": "Dawson, after a painting by H. Dawson",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/26a72c5c-77ed-5f9f-a0fe-1d1103f20f71.jpeg"
+  },
+  "cap": "London from the hill above the Queen's House, under a heavy sky",
+  "x": [
+   {
+    "f": "queens",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Vladimír Procházka",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Greenwich_London.jpg"
+    },
+    "cap": "The Queen's House from the park"
+   }
+  ]
  },
  "ex": {
   "f": "queens_tulip",

@@ -38,14 +38,51 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "hellfirecaves",
-  "w": 480,
-  "h": 640,
+  "f": "west-wycombe-hill-mausoleum-church-top",
+  "w": 1100,
+  "h": 728,
   "c": {
-   "a": "Mark Percy",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Hellfire_Caves_entrance_-_geograph.org.uk_-_707328.jpg"
-  }
+   "a": "E. S. Roscoe, Buckinghamshire, 1914",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/buckinghamshire00rosc/page/n356"
+  },
+  "cap": "West Wycombe hill, with the mausoleum and the church at the top",
+  "x": [
+   {
+    "f": "door-medmenham-abbey-where-club-also",
+    "w": 819,
+    "h": 1100,
+    "c": {
+     "a": "S. C. and A. M. Hall, The Book of the Thames, 1859",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bookofthamesfrom00hall/page/n205"
+    },
+    "cap": "The door at Medmenham Abbey, where the club also met. The words mean Do what you like",
+    "whole": 1
+   },
+   {
+    "f": "medmenham-abbey-thames-where-club-also",
+    "w": 1100,
+    "h": 643,
+    "c": {
+     "a": "Photograph in the J. Paul Getty Museum",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/2f3e5a3e-d4c9-512a-a6a2-501d719de314.jpeg"
+    },
+    "cap": "Medmenham Abbey on the Thames, where the club also met"
+   },
+   {
+    "f": "hellfirecaves",
+    "w": 480,
+    "h": 640,
+    "c": {
+     "a": "Mark Percy",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Hellfire_Caves_entrance_-_geograph.org.uk_-_707328.jpg"
+    },
+    "cap": "The way in to the caves, built to look like a ruined church"
+   }
+  ]
  },
  "ex": null
 }

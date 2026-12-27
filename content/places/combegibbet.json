@@ -1,0 +1,66 @@
+{
+ "id": "combegibbet",
+ "nat": "England",
+ "n": "Combe Gibbet",
+ "pl": "Near Inkpen, Berkshire",
+ "k": "strange",
+ "era": "1676",
+ "lat": 51.35793,
+ "lon": -1.47749,
+ "tag": "Two murderers hung there until they fell to pieces, and then the sheep on the farm below began to die",
+ "text": [
+  "There's a gibbet on top of the hill between Combe and Inkpen, twenty-five feet high, and you can see it for miles. It's there because of two people. George Broomham killed his wife and his son, because he wanted to live with a woman called Dorothy Newman, who had helped him to plan it. The two of them were put to death in March 1676 and hung up there in chains, back to back. Neither village wanted to pay for the first gibbet, so it was put exactly on the line between them, and they paid for half of it each.",
+  "The bodies were left to the crows. After a long time the bones and the chains came down, and the grass grew over them. Then the sheep on one of the farms below began to get thin. Their wool was poor and they died young, and nothing that anybody did was any good, and the farmer was nearly ruined. In the end somebody looked in the pond where they drank. The murderers' chains were at the bottom. Somebody with a grudge against the farmer had thrown them in.",
+  "The farmer had the chains taken out and buried very deep, and the sheep got better.",
+  "The gibbet had rotted away by then, but the stump of it still marked the edge of Combe's land, and Combe wasn't going to let Inkpen forget that. So they put up a new one. They've been doing it ever since. It's been struck by lightning, and blown over, and sawn down twice, and burned. More than a thousand people came up to see the new one in 1950. The one that's there now is about the seventh. The farmer next to it has to look after it, because it says so in his lease."
+ ],
+ "visit": "The gibbet is on open downland, on top of a much older burial mound, with a track going past it and a small car park below. It's very exposed, and it's a long way from anything. The farm and the manor in Combe are private.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Hungerford Virtual Museum, on Combe Gibbet",
+   "https://www.hungerfordvirtualmuseum.co.uk/index.php/8-places/277-combe-gibbet"
+  ],
+  [
+   "W. H. Hudson, Afoot in England, the village's own version",
+   "https://archive.org/details/afootinengland00hudsiala"
+  ],
+  [
+   "L. White, a pamphlet of 1676 on the murders",
+   "https://archive.org/details/bim_early-english-books-1641-1700_most-wicked-cruel-bloo_white-l_1676"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "George Broomham and Dorothy Newman, his wife and his son, hung in chains back to back, March 1676",
+   "src": "https://archive.org/details/bim_early-english-books-1641-1700_most-wicked-cruel-bloo_white-l_1676"
+  },
+  {
+   "says": "The two villages and the bill; the sheep, the pond and the chains, thrown in out of a grudge; the stump and the new gibbet",
+   "src": "https://archive.org/details/afootinengland00hudsiala"
+  },
+  {
+   "says": "Seven gibbets: lightning, wind, sawn down twice, burned; a thousand people in 1950; the lease; twenty-five feet high",
+   "src": "https://www.hungerfordvirtualmuseum.co.uk/index.php/8-places/277-combe-gibbet"
+  }
+ ],
+ "im": {
+  "f": "two-men-one-gibbet-brandon-suffolk",
+  "w": 1037,
+  "h": 1100,
+  "c": {
+   "a": "Albert Hartshorne, Hanging in Chains, 1893",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/hanginginchains00hart/page/n114"
+  },
+  "cap": "Two men on one gibbet at Brandon in Suffolk in 1785, hung up the way they were at Combe",
+  "whole": 1
+ },
+ "ex": null
+}

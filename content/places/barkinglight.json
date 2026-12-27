@@ -1,0 +1,70 @@
+{
+ "id": "barkinglight",
+ "nat": "England",
+ "n": "The light at Barking Abbey",
+ "pl": "Barking Abbey, Barking, London",
+ "k": "strange",
+ "era": "About 664",
+ "lat": 51.53602,
+ "lon": 0.07489,
+ "tag": "None of the nuns would say where she wanted to be buried, and then they were shown",
+ "text": [
+  "In the 660s there were monks and nuns at Barking, living in separate parts of the same abbey, and there was a plague. It had got in among the men, and some of them were carried out every day. The abbess was called Ethelburga. She kept asking the nuns where they'd like their own graves to be, because it was bound to come to them next. Nobody would give her a proper answer.",
+  "One night, after the last service, they'd all gone outside to sing beside the graves of the monks. A light came down on top of them like a great sheet. They were so frightened that they stopped singing. It was brighter than the sun at midday, and it rose and moved away to the south side of the abbey, and stayed over one place there for some time while they watched it. Then it went back up into the sky. Two of the monks had stayed in the chapel, and one of them said in the morning that the light had come in through every crack round the door and the windows.",
+  "They made the graves where it had stopped. The first to go was a little boy called Aesica, who was three, and was being brought up by the nuns. When he was dying he called out for one of them, three times, \"Eadgyth! Eadgyth! Eadgyth!\" She wasn't in the room. She was somewhere else in the abbey and quite well, and she fell ill at that moment, and died the same day.",
+  "The nuns wrote it all down, and about sixty years later Bede copied it out of their book into his history of the English church. There's only one tower of the abbey left, and some low walls in the grass, and nobody knows now where the light stopped."
+ ],
+ "visit": "The ruins are in a public park beside St Margaret's church in Barking. The low walls were put up in the last hundred years to show where everything was, and the Curfew Tower is the only part of the abbey that's still standing.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Bede, Ecclesiastical History, 731, translated by A. M. Sellar",
+   "https://www.gutenberg.org/ebooks/38326"
+  ],
+  [
+   "The London Borough of Barking and Dagenham, on the ruins",
+   "https://www.lbbd.gov.uk/leisure-parks-history-and-culture/local-open-spaces/barking-abbey-ruins"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The plague, the abbess's question, the light like a great sheet, the south side, the two monks in the chapel; Aesica and Eadgyth; the book written at Barking",
+   "src": "https://www.gutenberg.org/ebooks/38326"
+  },
+  {
+   "says": "Founded in 666; the Curfew Tower; the low walls",
+   "src": "https://www.lbbd.gov.uk/leisure-parks-history-and-culture/local-open-spaces/barking-abbey-ruins"
+  }
+ ],
+ "im": {
+  "f": "gate-tower-that-left-barking-abbey",
+  "w": 1100,
+  "h": 764,
+  "c": {
+   "a": "Edward Walford, Greater London, 1894",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/greaterlondonnar01walfuoft/page/n539"
+  },
+  "cap": "The gate tower that is left of Barking Abbey, about 1890",
+  "x": [
+   {
+    "f": "barking-creek-dusk-1890",
+    "w": 1100,
+    "h": 760,
+    "c": {
+     "a": "Edward Walford, Greater London, 1894",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/greaterlondonnar01walfuoft/page/n540"
+    },
+    "cap": "Barking Creek at dusk, about 1890"
+   }
+  ]
+ },
+ "ex": null
+}

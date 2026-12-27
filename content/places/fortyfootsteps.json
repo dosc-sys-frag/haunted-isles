@@ -1,0 +1,58 @@
+{
+ "id": "fortyfootsteps",
+ "nat": "England",
+ "n": "The Field of the Forty Footsteps",
+ "pl": "Torrington Square, Bloomsbury, London",
+ "k": "strange",
+ "era": "1685 to 1800",
+ "lat": 51.5229,
+ "lon": -0.129,
+ "tag": "Two brothers fought there until they were both dead, and the grass never grew again where their feet had been",
+ "text": [
+  "There used to be fields behind the British Museum, and in one of them there were footprints that wouldn't go away. Two brothers were in love with the same woman, in about 1685. She wouldn't say which of them she liked best. She sat down on a bank, and they fought, and both of them were killed. Nothing ever grew again where their feet had been, or where she'd been sitting.",
+  "Robert Southey, the poet, went to look for them, and he'd nearly given up when a man who was working there showed him the way. Everybody said that there were forty. He counted seventy-six. They were the size of a big man's foot and about three inches deep. The place where one of the brothers fell was still bare, and the man pointed out the bank.",
+  "Another man used to walk across that field a good deal, and he said that the grass didn't grow because so many people came to put their feet in the footprints.",
+  "Those same fields were where you went if you wanted to know who you'd marry. John Aubrey was there at noon on Midsummer Day, 24 June 1694, and he saw more than twenty young women, very nicely dressed, all on their knees with their heads down, as if they were weeding. A young man had to tell him what it was. They were looking for a piece of coal. There would be one under the root of a plantain, which is a common weed, but only on that day and at that hour, and if you slept with it under your pillow you'd dream of your husband.",
+  "The last time that anybody wrote about seeing the footsteps was on 16 June 1800. The builders had already brought their bricks. The field is under Torrington Square now, or very close to it."
+ ],
+ "visit": "Torrington Square is among the university buildings north of the British Museum, and you can walk through it at any time. The old books don't quite agree about where the field was, so the pin is a good guess.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Edward Walford, Old and New London, volume 4",
+   "https://archive.org/details/oldnewlondonnarr04thor_0"
+  ],
+  [
+   "John Aubrey, Miscellanies, 1696",
+   "https://www.gutenberg.org/ebooks/4254"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Southey's visit and his seventy-six; the woman on the bank; Moser on 16 June 1800; J. T. Smith and the treading of the ground",
+   "src": "https://archive.org/details/oldnewlondonnarr04thor_0"
+  },
+  {
+   "says": "The young women on Midsummer Day 1694, and the coal under the plantain",
+   "src": "https://www.gutenberg.org/ebooks/4254"
+  }
+ ],
+ "im": {
+  "f": "field-forty-footsteps-moonlight-sketch-made",
+  "w": 1100,
+  "h": 815,
+  "c": {
+   "a": "Walter Thornbury and Edward Walford, Old and New London, 1887",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/oldnewlondonnarr04thor_0/page/n497"
+  },
+  "cap": "The Field of the Forty Footsteps by moonlight, from a sketch made in 1830"
+ },
+ "ex": null
+}

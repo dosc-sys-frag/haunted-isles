@@ -36,7 +36,21 @@
    "a": "Msemmett",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Wayland_Smithy_Long_barrow.jpg"
-  }
+  },
+  "cap": "The stones at the front of Wayland's Smithy",
+  "x": [
+   {
+    "f": "st-george-dragon-dragon-hill",
+    "w": 1100,
+    "h": 822,
+    "c": {
+     "a": "Richard Doyle, in The Scouring of the White Horse by Thomas Hughes, 1859",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scouringofwhiteh00hughuoft/page/n52"
+    },
+    "cap": "St George and the dragon, on Dragon Hill"
+   }
+  ]
  },
  "ex": {
   "f": "uffington",

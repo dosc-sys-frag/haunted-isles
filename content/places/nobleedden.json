@@ -1,0 +1,70 @@
+{
+ "id": "nobleedden",
+ "nat": "England",
+ "n": "Noble Edden",
+ "pl": "The Aylesbury road, near Haddenham, Buckinghamshire",
+ "k": "haunt",
+ "era": "25 October 1828",
+ "lat": 51.784,
+ "lon": -0.925,
+ "tag": "He was killed on the road one night, and his wife, who was miles away, saw who did it",
+ "text": [
+  "William Edden was a very big, good-looking man, and everybody called him Noble. He grew vegetables at Thame and sold them at Aylesbury market. On the evening of 25 October 1828 he was driving home in the dusk with his cart, and he said good evening to the man who brought the Oxford newspapers. About a mile further on the newspaper man heard a cart coming up fast behind him, and told his grandson that they'd got company. Then it stopped, all at once, and didn't come any nearer.",
+  "They found Edden in the road that night. His wife knew already. She told the magistrates so. She'd been at home in Thame, and she had heard him call to her, and had seen the man who was killing him, and it was Benjamin Tyler. She ran out into the street and told a neighbour that her husband had been murdered. The story in Thame is that Edden had caught Tyler and another man stealing a sheep, and that he used to baa at them whenever they met.",
+  "She asked Tyler to come to the house and look at the body. It was thought that a murdered man would bleed again if his murderer touched him. Tyler came, and he said, \"There he is, poor old man.\" But when they asked him to touch the body he said that he didn't like to. The magistrates had to let him go, and he went and danced outside the doors of the people who had spoken against him. In the end the other sheep-stealer talked. They were both hanged at Aylesbury in March 1830, and Tyler swore to the last that he hadn't done it.",
+  "Edden's ghost still stands beside the Aylesbury road, at the place where the cart stopped. If you're driving and you see him, it means that there's something dangerous a little further on."
+ ],
+ "visit": "This is the A418, a fast main road with nowhere safe to stop, so don't get out and look for him. He was buried at St Mary's church in Thame, and you can walk round the churchyard there.",
+ "grade": {
+  "last": "No single date",
+  "by": "People driving on the Aylesbury road, and his wife on the night he died",
+  "temper": 2,
+  "place": 5
+ },
+ "src": [
+  [
+   "Windsor and Eton Express, 13 March 1830, the trial",
+   "https://sole.org.uk/?p=11397"
+  ],
+  [
+   "Dark Oxfordshire, on William Edden",
+   "https://www.darkoxfordshire.co.uk/explore/the-murder-and-ghost-of-william-noble-edden/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Called Noble; Dinton; the newspaper man and the cart that stopped; 'There he is, poor old man'; didn't like to touch the body",
+   "src": "https://sole.org.uk/?p=11397"
+  },
+  {
+   "says": "The vision; Benjamin Tyler; the neighbour; the sheep and the baaing; danced at the witnesses' doors; hanged March 1830; a warning of danger ahead",
+   "src": "https://www.darkoxfordshire.co.uk/explore/the-murder-and-ghost-of-william-noble-edden/"
+  }
+ ],
+ "im": {
+  "f": "carts-country-road-sunset-not-aylesbury",
+  "w": 1100,
+  "h": 727,
+  "c": {
+   "a": "Old painting",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/288684bb-fb70-5d8c-a966-2e6f7e4b8d0e.jpeg"
+  },
+  "cap": "Carts on a country road at sunset. It is not the Aylesbury road",
+  "x": [
+   {
+    "f": "haddenham-church-1910",
+    "w": 1100,
+    "h": 978,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.111704/page/n54"
+    },
+    "cap": "Haddenham church in about 1910"
+   }
+  ]
+ },
+ "ex": null
+}

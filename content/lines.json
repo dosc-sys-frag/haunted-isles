@@ -1,7 +1,10 @@
 {
  "r-stane": {
   "off": [
-   "drury"
+   "drury",
+   "cornhillclaws",
+   "feverparchment",
+   "lovettcharms"
   ],
   "story": [
    "On Bignor Hill, where the road climbs over the South Downs, people say that a dragon once had its lair. The marks left by its coiled body can still be seen in the turf on the hillside, though some say that they are only sheep tracks."
@@ -16,7 +19,10 @@
  "r-devil": {
   "off": [
    "drury",
-   "grenadier"
+   "grenadier",
+   "cornhillclaws",
+   "formanthames",
+   "feverparchment"
   ],
   "story": [
    "West of Bagshot it crosses the heath in a straight line by Easthampstead Plain, Crowthorne and Finchampstead, and that is the stretch that local people call the Devil's Highway. Bishop Bennet described it there as a raised road with a trench along each side, ninety feet across. It was levelled early in the nineteenth century, when tracks for riding were being cut through the forest. A mile to the north of it on Easthampstead Plain is a big earthwork called Caesar's Camp, and Roman coins and pottery have been found at Wickham Bushes, between the camp and the road."
@@ -136,6 +142,11 @@
     "Thomas Codrington, Roman Roads in Britain (1903)",
     "https://archive.org/details/romanroadsinbrit00codrrich"
    ]
+  ],
+  "off": [
+   "cornhillclaws",
+   "feverparchment",
+   "sewerpigs"
   ]
  },
  "r-fosse": {
@@ -159,6 +170,10 @@
     "Thomas Codrington, Roman Roads in Britain (1903)",
     "https://archive.org/details/romanroadsinbrit00codrrich"
    ]
+  ],
+  "off": [
+   "feverparchment",
+   "lovettcharms"
   ]
  },
  "r-ermin": {
@@ -276,6 +291,9 @@
  "r-brighton": {
   "story": [
    "Nobody knew for certain that the road was there until the twentieth century, but there were clues. Streatham, Stanstreet near Godstone and Stratton are all Saxon names for a place beside a paved road, and people at Caterham, Croydon and Ardingly had always said that a Roman road ran by them. It was first called the London to Portslade Way, as if the harbour at the end of it had been at Portslade. Ivan Margary, who traced a great many of the Roman roads in the south, thought that the harbour was more likely to have been at the Old Steine in Brighton, allowing for the land that the sea has taken since, and he gave the road the name it has now."
+  ],
+  "off": [
+   "lovettcharms"
   ]
  },
  "sky-newgrange": {
@@ -619,6 +637,10 @@
     "Wikipedia: Temple Church",
     "https://en.wikipedia.org/wiki/Temple_Church"
    ]
+  ],
+  "off": [
+   "cornhillclaws",
+   "feverparchment"
   ]
  },
  "w4": {

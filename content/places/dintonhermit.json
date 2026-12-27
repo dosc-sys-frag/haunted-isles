@@ -1,0 +1,74 @@
+{
+ "id": "dintonhermit",
+ "nat": "England",
+ "n": "The Dinton hermit",
+ "pl": "Dinton, near Aylesbury, Buckinghamshire",
+ "k": "strange",
+ "era": "1660 to about 1700",
+ "lat": 51.7905,
+ "lon": -0.8929,
+ "tag": "He never begged for anything but leather, and he nailed every piece of it to his clothes",
+ "text": [
+  "John Bigg's shoes were made of about a thousand bits of leather, one on top of another. He lived in a hole in the ground at Dinton, except in the summer, when he went to the woods, and he never asked anybody for food or for money. He asked for leather. When somebody gave him some he nailed it on straight away, to the shoes or the coat or the hood. He had three bottles hanging on his belt, one for strong beer and one for weak beer and one for milk, and people filled them up without being asked.",
+  "He hadn't always been like that. He'd been well off, and he was thought to be a good scholar, and he was clerk to a judge called Simon Mayne, who lived at Dinton Hall. Mayne was one of the judges who sentenced King Charles I to death. Then in 1660 the King's son came back and took his throne, and Mayne died a prisoner in the Tower. Bigg was never happy again. He went down into his hole, and he lived there for years.",
+  "Children were frightened of him. Sir Thomas Lee of Hartwell remembered it when he was an old man. There's a picture of Bigg, and he's very big, and covered from head to foot in patches, and he has a square cap on with horns.",
+  "One of his shoes was kept at Dinton Hall, and the other one went to the museum at Oxford."
+ ],
+ "visit": "Dinton Hall is private, so please look at it from the churchyard next door. Nobody can show you the hole any more. The shoe that went to Oxford was in the Ashmolean Museum.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "George Lipscomb, The History and Antiquities of the County of Buckingham, 1847, with Thomas Hearne's letter of 1713",
+   "https://archive.org/details/historyantiquiti02lips"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "John Bigg, clerk to Judge Mayne; the cave; a thousand pieces of leather; three bottles; frightened Sir Thomas Lee as a boy; the picture; the two shoes",
+   "src": "https://archive.org/details/historyantiquiti02lips"
+  }
+ ],
+ "im": {
+  "f": "john-bigg-his-patches-bottle-his",
+  "w": 875,
+  "h": 1100,
+  "c": {
+   "a": "Etching attributed to Richard Livesay, 1787. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/etgjqzff"
+  },
+  "cap": "John Bigg in his patches, with a bottle in his hand, drawn in 1787",
+  "whole": 1,
+  "x": [
+   {
+    "f": "john-bigg-sitting-his-cave-wonderful",
+    "w": 916,
+    "h": 1100,
+    "c": {
+     "a": "Engraving by Wilkes, from the Wonderful Magazine. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/f5hqp67m"
+    },
+    "cap": "John Bigg sitting by his cave, from the Wonderful Magazine"
+   },
+   {
+    "f": "dinton-1910",
+    "w": 1100,
+    "h": 766,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.111704/page/n48"
+    },
+    "cap": "Dinton in about 1910"
+   }
+  ]
+ },
+ "ex": null
+}

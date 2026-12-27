@@ -30,14 +30,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "drury",
-  "w": 900,
-  "h": 675,
+  "f": "inside-drury-lane-1804-five-years",
+  "w": 1099,
+  "h": 1100,
   "c": {
-   "a": "Sue Adair",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:The_Theatre_Royal%2C_Drury_Lane_-_geograph.org.uk_-_543440.jpg"
-  }
+   "a": "Old and New London, volume 3, 1887",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/oldnewlondonnarr03thor_0/page/n239"
+  },
+  "cap": "Inside Drury Lane in 1804, five years before that theatre burned down",
+  "x": [
+   {
+    "f": "drury",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Sue Adair",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:The_Theatre_Royal%2C_Drury_Lane_-_geograph.org.uk_-_543440.jpg"
+    },
+    "cap": "The theatre that stands there now"
+   }
+  ]
  },
  "ex": null
 }

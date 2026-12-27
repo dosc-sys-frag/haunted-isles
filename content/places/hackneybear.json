@@ -1,0 +1,65 @@
+{
+ "id": "hackneybear",
+ "nat": "England",
+ "n": "The bear on Hackney Marshes",
+ "pl": "Hackney Marshes, Hackney, London",
+ "k": "strange",
+ "era": "27 December 1981",
+ "lat": 51.5565,
+ "lon": -0.02906,
+ "tag": "Two dead bears had been found in the water three weeks before, and there were footprints in the snow",
+ "text": [
+  "It had snowed over Christmas, and on 27 December 1981 four boys who were out on Hackney Marshes came across some very big footprints. They weren't a dog's. They went home for torches, and they came back when it was dark and followed them.",
+  "They found it. It was a giant great growling hairy thing, said one of them, who was thirteen, and it got up on its back legs. They ran, and they kept falling over in the snow.",
+  "The police might have taken no notice, except that three weeks earlier they'd pulled two bears out of the water at Hackney. Both were dead, and somebody had skinned them. So more than fifty officers went out on the marshes with dogs and marksmen and a helicopter. They found the prints of a bear in three places. One lot was on an island with a fence round it and a locked gate. A senior officer said that the boys had been very frightened, and he didn't think that they were making it up, though somebody might have played a trick on them. Other people said that it must have been a man in a bear suit. But he would have had to walk there, and nobody found his footprints.",
+  "They looked for three days, and then they gave it up. Nobody has ever found out where the two dead bears came from, or whether there had been three."
+ ],
+ "visit": "Hackney Marshes is always open. It's mostly football pitches, with trees and the old River Lea along the edge. It's very dark at night, and the water is deep.",
+ "grade": {
+  "last": "27 December 1981",
+  "by": "Four boys with torches",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "LBC and IRN radio news, December 1981",
+   "https://learningonscreen.ac.uk/lbc/search/index.php/segment/0027600341001"
+  ],
+  [
+   "LBC and IRN radio news, 29 December 1981",
+   "https://learningonscreen.ac.uk/lbc/search/index.php/segment/0027600341002"
+  ],
+  [
+   "Londonist, on the bear",
+   "https://londonist.com/2008/04/the_saturday_st_44"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Footprints in the snow, back with torches, the police marksmen, two dead bears three weeks before",
+   "src": "https://learningonscreen.ac.uk/lbc/search/index.php/segment/0027600341001"
+  },
+  {
+   "says": "The two dead bears had been skinned; three days, and then called off",
+   "src": "https://learningonscreen.ac.uk/lbc/search/index.php/segment/0027600341002"
+  },
+  {
+   "says": "27 December; what the boy of thirteen said; more than fifty police; prints in three places, one on a locked island",
+   "src": "https://londonist.com/2008/04/the_saturday_st_44"
+  }
+ ],
+ "im": {
+  "f": "bear-dark-under-trees-drawn-1700s",
+  "w": 876,
+  "h": 1100,
+  "c": {
+   "a": "Etching by Johann Elias Ridinger. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/zmpvaqca"
+  },
+  "cap": "A bear in the dark under the trees, drawn in the 1700s. It is not the Hackney one"
+ },
+ "ex": null
+}

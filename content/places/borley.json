@@ -29,14 +29,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "borley",
-  "w": 900,
-  "h": 675,
+  "f": "borley-rectory-after-fire-1939-roof",
+  "w": 1100,
+  "h": 810,
   "c": {
-   "a": "Oxyman",
-   "l": "GFDL",
-   "u": "https://commons.wikimedia.org/wiki/File:Parish_church_of_Borley_Essex.jpg"
-  }
+   "a": "Unknown",
+   "l": "Public domain",
+   "u": "https://commons.wikimedia.org/wiki/File:Borley_Rectory_after_the_fire.jpg"
+  },
+  "cap": "Borley Rectory after the fire of 1939, with the roof gone and the windows empty",
+  "x": [
+   {
+    "f": "borley",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Oxyman",
+     "l": "GFDL",
+     "u": "https://commons.wikimedia.org/wiki/File:Parish_church_of_Borley_Essex.jpg"
+    },
+    "cap": "Borley church, across the road, on a sunny day"
+   }
+  ]
  },
  "ex": {
   "f": "x_borley1892",

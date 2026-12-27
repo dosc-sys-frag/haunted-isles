@@ -1,0 +1,89 @@
+{
+ "id": "aldworth",
+ "nat": "England",
+ "n": "John Ever Afraid",
+ "pl": "Aldworth, near Streatley, Berkshire",
+ "k": "strange",
+ "era": "1300s",
+ "lat": 51.51066,
+ "lon": -1.20311,
+ "tag": "He had promised the Devil his soul if he was buried in the church or out of it",
+ "text": [
+  "There are nine stone giants in the very small church at Aldworth, lying down or leaning on their elbows. They're knights and ladies of a family called de la Beche. Most of them have lost their noses, and some have lost a good deal more, because Cromwell's soldiers broke them up in the Civil War. The villagers used to call three of them John Long, John Strong and John Never Afraid.",
+  "John Ever Afraid was the tenth. He was outside, lying in a low arch in the wall, level with the ground. He'd sold his soul to the Devil, and the Devil was to have it if he was buried inside the church or outside it. So when he died they put him in the wall.",
+  "A captain in the King's army saw the figure there in May 1644, and thought that it was the oldest of them all. By 1798 the arch had been bricked up. You can see where it was, by the south door. One old book says that John was taken away before they did it. Another says that he's still in there behind the bricks, and nobody has ever opened it to see.",
+  "Nobody knows now which of the family he was. Their real names were written on a sheet of parchment inside the church, until the Earl of Leicester took it down one day to show to Queen Elizabeth, and forgot to put it back."
+ ],
+ "visit": "The giants are inside St Mary's church at Aldworth, and the bricked-up arch is in the outside wall by the south door. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Richard Symonds's notebook, 1644, in the Berks, Bucks and Oxon Archaeological Journal, 1916",
+   "https://archive.org/details/berkshirearchaeo21berkuoft"
+  ],
+  [
+   "J. E. Vincent, Highways and Byways in Berkshire, 1906",
+   "https://archive.org/details/highwaysbywaysin00vinciala"
+  ],
+  [
+   "Handbook for Berkshire, 1902",
+   "https://archive.org/details/handbookforberks00unse"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "John Ever Afraid under the arch in the wall, 2 May 1644, older than the rest; the nine figures; the four Johns; bricked up by 1798",
+   "src": "https://archive.org/details/berkshirearchaeo21berkuoft"
+  },
+  {
+   "says": "The parchment, the Earl of Leicester and the Queen",
+   "src": "https://archive.org/details/highwaysbywaysin00vinciala"
+  },
+  {
+   "says": "Taken away, says the Handbook",
+   "src": "https://archive.org/details/handbookforberks00unse"
+  }
+ ],
+ "im": {
+  "f": "one-broken-stone-giants-aldworth-church",
+  "w": 805,
+  "h": 1100,
+  "c": {
+   "a": "Berks, Bucks and Oxon Archaeological Journal, 1915",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/berkshirearchaeo21berkuoft/page/n230"
+  },
+  "cap": "One of the broken stone giants in Aldworth church, about 1915",
+  "x": [
+   {
+    "f": "another-giants-lying-under-his-stone",
+    "w": 800,
+    "h": 1100,
+    "c": {
+     "a": "Berks, Bucks and Oxon Archaeological Journal, 1915",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/berkshirearchaeo21berkuoft/page/n226"
+    },
+    "cap": "Another of the giants, lying under his stone arch"
+   },
+   {
+    "f": "old-yew-churchyard-aldworth-1915",
+    "w": 802,
+    "h": 1100,
+    "c": {
+     "a": "Berks, Bucks and Oxon Archaeological Journal, 1915",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/berkshirearchaeo21berkuoft/page/n158"
+    },
+    "cap": "The old yew in the churchyard at Aldworth, about 1915"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,49 @@
+{
+ "id": "sewerpigs",
+ "nat": "England",
+ "n": "The pigs under Hampstead",
+ "pl": "South End Green, Hampstead, London",
+ "k": "strange",
+ "era": "1851",
+ "lat": 51.5544,
+ "lon": -0.1651,
+ "tag": "A sow got down into the sewer and had her litter there, and they could never find their way out",
+ "text": [
+  "There used to be about two hundred men in London who made their living in the sewers. They went in from the river when the tide was out, three or four together, with lanterns and a long hoe, and they felt about in the mud for coins and spoons. Whenever they passed under a grating in the street they shut the lanterns, so that nobody up there would see a light go by. They could manage the rats if they kept together. But there were said to be pigs down there as well.",
+  "A sow had got in through a hole once, somewhere up near Hampstead, when she was about to have her litter. She had them down there in the dark. There was plenty for them to eat, and they grew up and had more, and after that there were a great many of them, and they were very fierce.",
+  "The only way out was down to the Thames, and to get there they'd have to go along the Fleet, which is a river in a tunnel and runs very fast. But a pig is so obstinate, the men said, that it will only swim against the stream. So whenever the pigs came to the Fleet they turned round and swam back up to Hampstead, and that's why nobody had ever seen one.",
+  "The men told all this to Henry Mayhew, who put it in a book in 1851. He asked whether any of them had met the pigs, and none of them had. The Fleet is still down there. It starts in the ponds on the Heath, and at South End Green it goes under the road."
+ ],
+ "visit": "South End Green is an ordinary, busy corner of Hampstead, by the station. Start at the ponds on the Heath and walk downhill, and the Fleet is somewhere under your feet. Nobody should ever go into a sewer.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "The sewer men, who had never met one themselves",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Henry Mayhew, London Labour and the London Poor, volume 2, 1851",
+   "https://archive.org/details/b20415606_002"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The sow, her litter, the pigs that swim against the stream; two hundred sewer hunters, the gangs, the hoes and the shut lanterns; none of them had met the pigs",
+   "src": "https://archive.org/details/b20415606_002"
+  }
+ ],
+ "im": {
+  "f": "man-hunting-for-coins-london-sewer",
+  "w": 877,
+  "h": 1100,
+  "c": {
+   "a": "Henry Mayhew, London Labour and the London Poor, 1851",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/f81937dd-4593-5418-b340-e5bd388ca452.jpeg"
+  },
+  "cap": "A man hunting for coins in a London sewer, from Mayhew's book"
+ },
+ "ex": null
+}

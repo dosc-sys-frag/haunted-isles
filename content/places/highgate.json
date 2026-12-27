@@ -29,14 +29,28 @@
  "checked": "2026-12-22",
  "claims": [],
  "im": {
-  "f": "highgate",
-  "w": 900,
-  "h": 675,
+  "f": "highgate-cemetery-moonlight",
+  "w": 737,
+  "h": 1100,
   "c": {
-   "a": "JohnArmagh",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Egyptian_Avenue_Highgate_Cemetery.jpg"
-  }
+   "a": "Old and New London, volume 5, 1887",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/oldnewlondonnarr05thoruoft/page/n440"
+  },
+  "cap": "Highgate Cemetery by moonlight",
+  "x": [
+   {
+    "f": "highgate",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "JohnArmagh",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Egyptian_Avenue_Highgate_Cemetery.jpg"
+    },
+    "cap": "The gate of the Egyptian Avenue in the old cemetery"
+   }
+  ]
  },
  "ex": null
 }

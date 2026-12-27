@@ -1,0 +1,82 @@
+{
+ "id": "berkeleywitch",
+ "nat": "England",
+ "n": "The witch of Berkeley",
+ "pl": "Berkeley, Gloucestershire",
+ "k": "strange",
+ "era": "About 1065",
+ "lat": 51.6888,
+ "lon": -2.4576,
+ "tag": "She was sewn into a stag's skin and chained in a stone coffin, because she knew who was coming for her",
+ "text": [
+  "A woman at Berkeley was having her dinner, a year or so before the Normans came, when her pet jackdaw began to chatter. It was always doing that, but this was louder than usual. Her knife fell out of her hand. \"My plough has come to its last furrow,\" she said, and before she had finished a man was at the door, to tell her that her son was dead with all his family. She went to bed and sent for her other two children. One was a monk and the other was a nun.",
+  "She'd lived by witchcraft, she told them, and she had always hoped that they were holy enough to make up for it. She didn't think now that anybody could save her soul. But they might be able to save her body. They were to sew it up in the skin of a stag, and lay it on its back in a stone coffin, and fasten down the lid with lead and iron, and put three great chains round it. Priests were to sing psalms over it for fifty nights. If she was still there after three of them, they could bury her.",
+  "On the first night devils broke open the church door, which had a huge bolt on it, and snapped one of the chains. On the second night they snapped another. The third night was nearly over when the whole place shook, and one came in who was taller than the rest. The priests couldn't sing any more, and they couldn't move. He walked up to the coffin and called her by her name, and told her to get up. She answered him. She said that she couldn't, because of the last chain.",
+  "\"You'll be let loose,\" he said, \"and you'll be sorry for it.\" He broke the chain as if it had been a thread, and kicked off the lid, and took her by the hand and led her out past all of them. There was a black horse waiting at the door, with iron hooks sticking up all along its back. He put her on it. A man who had been there swore to all of it, and he told William of Malmesbury, a monk who was writing a history of the kings of England. You could hear her screaming for help, he said, for nearly four miles."
+ ],
+ "visit": "The church stands beside Berkeley Castle, and you can walk round the churchyard. William of Malmesbury doesn't say which church it was, but there was a very old one here. The castle is open for part of the year and you pay to go in.",
+ "grade": {
+  "last": "A year or so before the Normans came",
+  "by": "The priests who were singing over her",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "William of Malmesbury, Chronicle of the Kings of England, about 1125, translated by Sharpe and Giles",
+   "https://archive.org/details/williammalmesbu00gilegoog"
+  ],
+  [
+   "E. S. Hartland, County Folk-Lore: Gloucestershire, 1892",
+   "https://archive.org/details/india.history.resource.84702"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole story, from the jackdaw to the cries heard for nearly four miles, and the man who swore that he'd seen it",
+   "src": "https://archive.org/details/williammalmesbu00gilegoog"
+  },
+  {
+   "says": "The same story as John Smyth told it in the 1600s",
+   "src": "https://archive.org/details/india.history.resource.84702"
+  }
+ ],
+ "im": {
+  "f": "devil-rides-off-witch-berkeley-book",
+  "w": 894,
+  "h": 1072,
+  "c": {
+   "a": "Hartmann Schedel, the Nuremberg Chronicle, 1493",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/drew-university-nuremberg-chronicle/page/n422"
+  },
+  "cap": "The Devil rides off with the witch of Berkeley, in a book printed in 1493",
+  "whole": 1,
+  "x": [
+   {
+    "f": "devil-comes-for-dead-witch-another",
+    "w": 1004,
+    "h": 1100,
+    "c": {
+     "a": "Watercolour by Edward Bell, 1804. Wellcome Collection",
+     "l": "CC BY 4.0",
+     "u": "https://wellcomecollection.org/works/v8t35dp7"
+    },
+    "cap": "A devil comes for a dead witch, from another old story like this one"
+   },
+   {
+    "f": "berkeley-castle-above-trees-two-hundred",
+    "w": 1100,
+    "h": 696,
+    "c": {
+     "a": "Engraving after J. P. Neale, 1820s",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/df8d8b48-c43c-5152-97bf-88a7e5ccd7d4.jpeg"
+    },
+    "cap": "Berkeley Castle above the trees, about two hundred years ago"
+   }
+  ]
+ },
+ "ex": null
+}

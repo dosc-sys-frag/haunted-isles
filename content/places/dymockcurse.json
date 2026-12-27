@@ -1,0 +1,66 @@
+{
+ "id": "dymockcurse",
+ "nat": "England",
+ "n": "The Dymock curse",
+ "pl": "Dymock, near Newent, Gloucestershire",
+ "k": "strange",
+ "era": "Late 1600s",
+ "lat": 51.9789,
+ "lon": -2.4392,
+ "tag": "Somebody opened a cupboard and found a curse, with a woman's name on it written backwards",
+ "text": [
+  "In 1892 somebody was clearing out a cupboard in a big house at Dymock, and found a small sheet of lead. At the top was scratched \"haras Sille\", which is Sarah Ellis.",
+  "Underneath there are some signs, and a square full of numbers, which magicians used for calling on the moon. Then come the names of eight spirits, Hasmodait and Acteus and Zeper and the rest, and they're being given an order. \"Make this person to banish away from this place and country,\" it says, \"amen to my desire, amen.\"",
+  "Whoever made it could read, and had got hold of a book of magic that was put into English in 1655, because the signs are copied out of it, and some of them are copied wrong. Nobody knows who it was, or what Sarah Ellis had done. The curse is older than the house, so somebody must have brought it there from somewhere else, and put it in the cupboard, and said nothing.",
+  "In the village they'll tell you that she found out about it. It preyed on her until she died, and they buried her where two roads cross, with a stake through her. There's a place called Ellis Cross on the way to Oxenhall. In the late 1600s, when the curse was made, there were two women called Sarah Ellis in the parish, and both of them got married, and nothing out of the way seems to have happened to either."
+ ],
+ "visit": "The house where it was found is private, so the pin is in the village. The lead belongs to the museum in Gloucester. Ask them whether it's out on show before you go.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Great British Life, on Dymock and Kempley",
+   "https://www.greatbritishlife.co.uk/magazines/cotswold/23409697.devilry-dismay-daffodils-dymock-kempley/"
+  ],
+  [
+   "The Cotswold Coven, on the Dymock curse",
+   "https://thecotswoldcoven.wordpress.com/2018/10/17/the-dymock-curse/"
+  ],
+  [
+   "Mystical Times, on the Dymock curse",
+   "https://mysticaltimesblog.com/the-dymock-curse-gloucestershire/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Found in 1892; haras Sille; the eight spirits; the book of 1655; the village story; Ellis Cross; two women of the name",
+   "src": "https://www.greatbritishlife.co.uk/magazines/cotswold/23409697.devilry-dismay-daffodils-dymock-kempley/"
+  },
+  {
+   "says": "The words at the end; the moon's square and signs, not quite right",
+   "src": "https://thecotswoldcoven.wordpress.com/2018/10/17/the-dymock-curse/"
+  },
+  {
+   "says": "The house is later than the lead; both women married",
+   "src": "https://mysticaltimesblog.com/the-dymock-curse-gloucestershire/"
+  }
+ ],
+ "im": {
+  "f": "square-moon-moons-signs-book-magic",
+  "w": 870,
+  "h": 1100,
+  "c": {
+   "a": "Henry Cornelius Agrippa, Three Books of Occult Philosophy, 1651. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b30335231/page/n264"
+  },
+  "cap": "The square of the Moon and the Moon's signs, from a book of magic printed in 1651. The curse has them scratched on it as well",
+  "whole": 1
+ },
+ "ex": null
+}

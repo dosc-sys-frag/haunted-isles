@@ -54,14 +54,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "burford",
-  "w": 800,
-  "h": 600,
+  "f": "passage-behind-old-houses-hill-burford",
+  "w": 738,
+  "h": 1100,
   "c": {
-   "a": "Ettlz at English Wikipedia",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Main_Street_in_BurfordOxfordshire,_UK.jpeg"
-  }
+   "a": "R. H. Gretton, The Burford Records, 1920",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/burfordrecordsst00gretiala/page/n246"
+  },
+  "cap": "A passage behind the old houses on the hill in Burford, about 1920",
+  "x": [
+   {
+    "f": "inside-burford-church-1920",
+    "w": 754,
+    "h": 1100,
+    "c": {
+     "a": "R. H. Gretton, The Burford Records, 1920",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/burfordrecordsst00gretiala/page/n140"
+    },
+    "cap": "Inside Burford church, about 1920"
+   },
+   {
+    "f": "cellar-under-high-street-burford-1920",
+    "w": 754,
+    "h": 1100,
+    "c": {
+     "a": "R. H. Gretton, The Burford Records, 1920",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/burfordrecordsst00gretiala/page/n228"
+    },
+    "cap": "A cellar under the High Street in Burford, about 1920"
+   }
+  ]
  },
  "ex": null
 }
