@@ -1,0 +1,70 @@
+{
+ "id": "creslow",
+ "nat": "England",
+ "n": "The haunted room at Creslow",
+ "pl": "Creslow, near Whitchurch, Buckinghamshire",
+ "k": "haunt",
+ "era": "About 1850",
+ "lat": 51.8891,
+ "lon": -0.822,
+ "tag": "The guest at Creslow took a sword and two pistols to bed with him",
+ "text": [
+  "One very wet night in about 1850, a magistrate who had come to dinner at Creslow was asked if he'd like to stay, so long as he didn't mind the haunted room. He was a big, strong man with no time for ghost stories, and he was delighted. He went up to bed with a cutlass and a pair of pistols, for a joke, and wouldn't have a fire, or leave a candle burning. All that he wanted was a box of matches.",
+  "There was a woman in that room at night, and the servants never went in there if they could help it. Hardly anybody had seen her, but plenty of people had heard her coming up from the cellars and in through the old carved doorway, and walking about in a long silk dress. Sometimes she went slowly, with the train sweeping along the floor. At other times the silk rustled so violently that it sounded as if she was fighting with somebody. One story was that she was Rosamund Clifford, who had been the mistress of Henry II.",
+  "In the morning the magistrate didn't come down to breakfast. His hot water was still standing outside the door, and when they went in, the pistols were on a chair and the bed had been slept in, and he was gone. His horse was in the stable. One of the ladies had just said that they ought to drag the fishponds. Then he walked in at the door. He'd woken up early, he said, and gone out, because he hadn't wanted to go back to sleep.",
+  "He had bolted both the doors himself the night before. Just after midnight he was woken by somebody in a silk dress walking softly across the room, but when he lit a candle there was nobody there, and he put it out and went to sleep again. Then she woke him again, and this time it was much louder. He jumped out of bed in the dark and ran at the sound with his arms out, and they closed on nothing. She had moved. He went after her, feeling about near the floor so that she couldn't slip past underneath, and the rustling went away from him and out through the carved doorway. There's a stone face on each side of it, and they seemed to be grinning at him when he got a light. The door was still bolted."
+ ],
+ "visit": "Creslow Manor is private, at the end of its own drive, and nobody is shown round. Please don't go up to the house.",
+ "grade": {
+  "last": "In about 1850",
+  "by": "A magistrate who slept in the haunted room",
+  "temper": 2,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Book of Days, 1863",
+   "https://www.thebookofdays.com/months/june/23.htm"
+  ],
+  [
+   "British Folklore, on Creslow Manor",
+   "https://britishfolklore.com/creslow-manor/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The dinner guest, the wet night of about 1850, the cutlass and pistols, the matches, breakfast, the fishponds, the two noises, the Gothic door and the carved faces, the walk; the silk dress, slow or violent; the servants",
+   "src": "https://www.thebookofdays.com/months/june/23.htm"
+  },
+  {
+   "says": "Supposed to be Rosamund Clifford",
+   "src": "https://britishfolklore.com/creslow-manor/"
+  }
+ ],
+ "im": {
+  "f": "creslow-church-1863",
+  "w": 920,
+  "h": 728,
+  "c": {
+   "a": "The Book of Days, 1863",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/bookofdaysmiscel01cham_1/page/n817"
+  },
+  "cap": "The old church at Creslow, when it was used for coaches",
+  "x": [
+   {
+    "f": "creslow-manor-1863",
+    "w": 908,
+    "h": 608,
+    "c": {
+     "a": "The Book of Days, 1863",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bookofdaysmiscel01cham_1/page/n817"
+    },
+    "cap": "The manor house at Creslow in 1863"
+   }
+  ]
+ },
+ "ex": null
+}

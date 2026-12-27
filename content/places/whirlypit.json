@@ -1,0 +1,77 @@
+{
+ "id": "whirlypit",
+ "nat": "England",
+ "n": "The Whirly Pit",
+ "pl": "Olney, Buckinghamshire",
+ "k": "haunt",
+ "era": "Written down in 1907",
+ "lat": 52.1605,
+ "lon": -0.703,
+ "tag": "A coach once drove into the pond at Olney and came out on the other side of the town",
+ "text": [
+  "There's a meadow beside the river at Olney called Sway Gog, and people used to say that if you stood in it with your feet apart you could feel the ground move. It hadn't been steady since the night that the Devil came up through it.",
+  "He was in a coach with four horses, coming down the Warrington road at midnight in the pitch dark. The horses had no heads, and neither had the men who were driving. Just before the town they went off the road and straight into the Whirly Pit, a pond that was supposed to have no bottom and has never been known to dry up. From there they drove right underneath Olney, and came up on the far side of it with such force that the meadow has been shuddering ever since.",
+  "In another telling there's a man and a woman in the coach. Somebody has been murdered, though the story doesn't say who, and the two of them have run away together and are making for London, with a man close behind them who means to have his revenge. They come into Olney at the top of the High Street and ought to go straight on. But their driver has no head either, and he turns off towards the river and takes them down under the meadow. At midnight they come up out of the Whirly Pit, back at the top of the town, and set off down the High Street, and every time the driver turns off in the same place."
+ ],
+ "visit": "The Whirly Pit is a pond at the north end of the town, by the roundabout where the Warrington road comes in. Mind the edge: it's covered in green weed and you can't see how deep it is. The meadows are on the other side of the town, by the river.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "People in Olney, who used to tell each other about it",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Oliver Ratcliff's Olney Almanack of 1907, quoted by Mysterious Britain",
+   "https://www.mysteriousbritain.co.uk/legends/whirly-pit-olney/"
+  ],
+  [
+   "James Rattue, The Holy Wells of Buckinghamshire",
+   "http://www.theweepingcross.co.uk/Holy%20Wells%20of%20Buckinghamshire.pdf"
+  ],
+  [
+   "Adam Sargant, on growing up in Olney",
+   "https://www.spookyisles.com/olney-folklore/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Both tellings, the headless horses and drivers, midnight, the pond that never dries, the passage, and the meadow that sways",
+   "src": "https://www.mysteriousbritain.co.uk/legends/whirly-pit-olney/"
+  },
+  {
+   "says": "Where the pond is, and the couple coming out of it at midnight",
+   "src": "http://www.theweepingcross.co.uk/Holy%20Wells%20of%20Buckinghamshire.pdf"
+  },
+  {
+   "says": "A weed-covered pond, supposed to be bottomless",
+   "src": "https://www.spookyisles.com/olney-folklore/"
+  }
+ ],
+ "im": {
+  "f": "olney-bridge-1910",
+  "w": 1100,
+  "h": 630,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/india.history.resource.111704/page/n341"
+  },
+  "cap": "The bridge over the river at Olney in about 1910",
+  "x": [
+   {
+    "f": "olney-church-1910",
+    "w": 853,
+    "h": 1100,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.111704/page/n338"
+    },
+    "cap": "Olney church, beside the river, in about 1910"
+   }
+  ]
+ },
+ "ex": null
+}

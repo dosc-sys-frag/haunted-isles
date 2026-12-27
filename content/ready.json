@@ -629,6 +629,11 @@
 "words": "41b0016b32",
 "said": "Read through both readers and once more at the end; mended"
 },
+"calverton": {
+"words": "161db8cfe5",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
+"pictures": "45ac9ceb94"
+},
 "campdenwonder": {
 "words": "c90141a7c9",
 "said": "Both readers, all BAD ones mended, last reading clean",
@@ -804,6 +809,11 @@
 "words": "0512c50d9f",
 "said": "Read through both readers and once more at the end; mended"
 },
+"claydon": {
+"words": "c82565423b",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
+"pictures": "f98e466e4a"
+},
 "cleary": {
 "pictures": "c79c9bbf45",
 "said": "read by the two readers, 26 December 2026, left as it is",
@@ -939,8 +949,9 @@
 "said": "Both readers, both mended: who said it, how the scales worked, what the old man said"
 },
 "county:buckinghamshire": {
-"words": "1ec29c38b7",
-"said": "Both readers, both mended: who said it, how the scales worked, what the old man said"
+"words": "d9f1ea0d1f",
+"said": "Opening read by both readers and mended; date lines read once by Claude",
+"pictures": "97d170e155"
 },
 "county:cambridgeshire": {
 "words": "2d9f970647",
@@ -1176,6 +1187,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3eab774787"
 },
+"creslow": {
+"words": "256e620777",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
+"pictures": "cc5c5af6b7"
+},
 "creswell": {
 "pictures": "3e4e612160",
 "words": "079a481c71",
@@ -1376,8 +1392,9 @@
 "said": "Read through both readers and once more at the end; mended"
 },
 "date:10-25-25-october-1828": {
-"words": "012cd6d172",
-"said": "Read with their places by both readers; the line on the calendar makes sense alone"
+"words": "0ee8a5dab9",
+"said": "Opening read by both readers and mended; date lines read once by Claude",
+"pictures": "97d170e155"
 },
 "date:10-28-28-october-1907": {
 "words": "aa3a0be7cd",
@@ -1432,6 +1449,11 @@
 "date:11-1-all-souls-1-november": {
 "words": "6387261c69",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:11-1-st-rumbold-s-birthday-1-november": {
+"words": "eb4d0536cf",
+"said": "Opening read by both readers and mended; date lines read once by Claude",
+"pictures": "97d170e155"
 },
 "date:11-1-st-rumwold-s-birthday-1-november": {
 "words": "ff0f608891",
@@ -2049,6 +2071,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "60b6f74e76"
 },
+"date:9-19-19-september-1694": {
+"words": "40ef962985",
+"said": "Opening read by both readers and mended; date lines read once by Claude",
+"pictures": "97d170e155"
+},
 "date:9-21-the-devil-s-nutting-day-21-septembe": {
 "words": "1fb840b849",
 "said": "Read through both readers and once more at the end; mended"
@@ -2123,8 +2150,8 @@
 "words": "59c34ba21e"
 },
 "dintonhermit": {
-"words": "056a2da0c6",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "f2bba819f7",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
 "pictures": "df2f9d0da6"
 },
 "ditcheatbear": {
@@ -2441,6 +2468,11 @@
 "pictures": "c64a958584",
 "words": "2d3c682c27",
 "said": "Read through both readers and once more at the end; mended"
+},
+"fingest": {
+"words": "d48b0aa568",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
+"pictures": "1284ac9049"
 },
 "fintantree": {
 "pictures": "88303641f5",
@@ -4256,8 +4288,8 @@
 "said": "Read through both readers and once more at the end; mended"
 },
 "napierring": {
-"words": "12f9883a5d",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "64a93e91f9",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
 "pictures": "b35083e913"
 },
 "nasool": {
@@ -4326,8 +4358,8 @@
 "words": "4fc972bcae"
 },
 "nobleedden": {
-"words": "723409f9ff",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "3078b155f8",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
 "pictures": "ca847d1209"
 },
 "northberwick": {
@@ -4771,8 +4803,8 @@
 "pictures": "36b7c5cdcb"
 },
 "rumwold": {
-"words": "f4f0caab33",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "223801883e",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
 "pictures": "706ff622db"
 },
 "rutherglencakes": {
@@ -4811,8 +4843,8 @@
 "words": "59a86f5664"
 },
 "schorn": {
-"words": "6831da096d",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "a998623e06",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
 "pictures": "8f4cd7d182"
 },
 "scythebee": {
@@ -6071,6 +6103,11 @@
 "words": "5304a7843a",
 "said": "Both readers, all BAD ones mended, last reading clean",
 "pictures": "f4ef6fd23b"
+},
+"whirlypit": {
+"words": "4e80b2d8d7",
+"said": "Read by both readers; what made no sense, or gave the story away, was mended, and the mended lines were checked",
+"pictures": "2f7438b7a0"
 },
 "whistlers": {
 "pictures": "5a56279163",

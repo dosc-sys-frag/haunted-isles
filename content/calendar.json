@@ -884,7 +884,7 @@
  {
   "month": 11,
   "day": 1,
-  "label": "St Rumwold's birthday, 1 November",
+  "label": "St Rumbold's birthday, 1 November",
   "kind": "was",
   "where": "St Rumbold's Well, Buckingham",
   "link": "rumwold",
@@ -897,7 +897,7 @@
   "kind": "was",
   "where": "The Aylesbury road, near Haddenham",
   "link": "nobleedden",
-  "text": "William Edden was killed on his way home from market. His wife was miles away, and she saw who did it."
+  "text": "William Edden was killed on his way home from market. His wife was miles away, and she heard his voice."
  },
  {
   "month": 10,
@@ -1843,5 +1843,14 @@
   "where": "Holsworthy, Devon",
   "link": "flyingcross",
   "text": "Two policemen chased a light at ninety miles an hour, and couldn't catch it."
+ },
+ {
+  "month": 9,
+  "day": 19,
+  "label": "19 September 1694",
+  "kind": "was",
+  "where": "Gib Lane, Calverton, Buckinghamshire",
+  "link": "calverton",
+  "text": "A butcher got into the big house at Calverton to look for Lady Bennett's money, and she came upon him."
  }
 ]

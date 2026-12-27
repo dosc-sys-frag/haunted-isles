@@ -7,12 +7,12 @@
  "era": "1660 to about 1700",
  "lat": 51.7905,
  "lon": -0.8929,
- "tag": "He never begged for anything but leather, and he nailed every piece of it to his clothes",
+ "tag": "People at Dinton wondered what John Bigg was hiding from",
  "text": [
-  "John Bigg's shoes were made of about a thousand bits of leather, one on top of another. He lived in a hole in the ground at Dinton, except in the summer, when he went to the woods, and he never asked anybody for food or for money. He asked for leather. When somebody gave him some he nailed it on straight away, to the shoes or the coat or the hood. He had three bottles hanging on his belt, one for strong beer and one for weak beer and one for milk, and people filled them up without being asked.",
-  "He hadn't always been like that. He'd been well off, and he was thought to be a good scholar, and he was clerk to a judge called Simon Mayne, who lived at Dinton Hall. Mayne was one of the judges who sentenced King Charles I to death. Then in 1660 the King's son came back and took his throne, and Mayne died a prisoner in the Tower. Bigg was never happy again. He went down into his hole, and he lived there for years.",
-  "Children were frightened of him. Sir Thomas Lee of Hartwell remembered it when he was an old man. There's a picture of Bigg, and he's very big, and covered from head to foot in patches, and he has a square cap on with horns.",
-  "One of his shoes was kept at Dinton Hall, and the other one went to the museum at Oxford."
+  "There's a shoe in the Ashmolean Museum at Oxford that is more than a foot long and made of about a thousand bits of leather, nailed on one over another. It belonged to John Bigg, who lived in a hole in the ground at Dinton. He never asked anybody for food or money, only for leather, and when he was given a piece he nailed it on there and then, to his shoes or his coat or his hood. He had three bottles hanging from his belt, for strong beer and weak beer and milk, and people filled them without being asked, although he frightened their children.",
+  "He had once been quite well off, and a good scholar, and he was clerk to Simon Mayne of Dinton Hall. Mayne was one of the judges who sentenced King Charles I to death. The King was beheaded in London on 30 January 1649, in front of an enormous crowd, by two men who had covered their faces, and nobody could find out who they were.",
+  "Eleven years later the King's son came back to take his throne, and the men who had signed the death warrant were hunted down. Mayne died a prisoner in the Tower. That was when his clerk gave up his house and went to live under the ground, and he stayed there until he died in 1696.",
+  "Some people thought that he did it out of grief. Others have always said that he was afraid of being found, because it was John Bigg who cut off the King's head."
  ],
  "visit": "Dinton Hall is private, so please look at it from the churchyard next door. Nobody can show you the hole any more. The shoe that went to Oxford was in the Ashmolean Museum.",
  "grade": {
@@ -25,6 +25,14 @@
   [
    "George Lipscomb, The History and Antiquities of the County of Buckingham, 1847, with Thomas Hearne's letter of 1713",
    "https://archive.org/details/historyantiquiti02lips"
+  ],
+  [
+   "The Ashmolean Museum, on the Dinton hermit's shoe",
+   "https://britisharchaeology.ashmus.ox.ac.uk/highlights/dinton-hermits-shoes.html"
+  ],
+  [
+   "Buckinghamshire's Heritage Portal, on the hermit's cave",
+   "https://heritageportal.buckinghamshire.gov.uk/Monument/MBC2312"
   ]
  ],
  "checked": "2026-12-27",
@@ -32,6 +40,14 @@
   {
    "says": "John Bigg, clerk to Judge Mayne; the cave; a thousand pieces of leather; three bottles; frightened Sir Thomas Lee as a boy; the picture; the two shoes",
    "src": "https://archive.org/details/historyantiquiti02lips"
+  },
+  {
+   "says": "The shoe; said to have been one of the hooded executioners; afraid of being punished for it; died in 1696",
+   "src": "https://britisharchaeology.ashmus.ox.ac.uk/highlights/dinton-hermits-shoes.html"
+  },
+  {
+   "says": "Traditionally the executioner of King Charles; the site of the cave",
+   "src": "https://heritageportal.buckinghamshire.gov.uk/Monument/MBC2312"
   }
  ],
  "im": {

@@ -190,6 +190,11 @@ vec2 mapO(vec3 p){vec2 d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)))*.8,1.);
   float c=1.0*sin(p.z*.42+.5)-.2;float bank=smoothstep(.55,1.35,abs(p.x-c));d=vec2((p.y-(.12*(fb(vec3(p.xz*.8,1.))-.5)+.42*bank-.42+1.1*smoothstep(3.,9.,abs(p.x-c))))*.7,1.);d=U(d,vec2(p.y+.18,6.));
   for(int i=0;i<9;i++){float f=float(i),k=fract(sin(f*7.7)*53.),sd=mod(f,2.)*2.-1.;vec3 q=p-vec3(sin((-1.+1.9*f)*.42+.5)-.2+sd*(2.5+.9*k),.2,-1.+1.9*f);float h=2.3+.9*k;float y=ell(q-vec3(0,h*.62,0),vec3(1.25+.35*k,h*.72,1.2))+.62*(fb(p*1.9+f)-.5)+.16*(n3(p*8.)-.5);d=U(d,vec2(y*.5,4.));d=U(d,vec2((cone(q+vec3(0,.3,0),1.6,.34,.22)+.07*(fb(p*3.)-.5))*.7,7.));}
  }
+ if(S==18){ /* Calverton: the wall along Gib Lane, the stone with the two gibbets on it, and the gibbet itself behind. The carving, the date and the irons are drawn in cut.py */
+  vec3 q=p-vec3(0,.72,1.2);float hum=1.22+.05*sin(p.x*1.3)+.04*sin(p.x*3.1);float w=max(max(q.y-hum,abs(q.z)-.34),-q.y-1.4)-.05*(fb(p*2.4)-.5)+brk(q.xy);w=min(w,max(max(abs(q.y-hum-.06)-.10,abs(q.z)-.46),-9.)-.04*(fb(p*3.)-.5));
+  float st=bx(q-vec3(.05,.12,-.40),vec3(.98,.66,.12),.05)-.02*(fb(p*3.)-.5);d=U(d,vec2(w*.55,2.));d=U(d,vec2(st*.8,8.));
+  vec3 g=p-vec3(2.55,0,2.3);float b=bx(g-vec3(0,2.5,0),vec3(.12,2.6,.12),.01);b=min(b,bx(g-vec3(-.62,4.92,0),vec3(.95,.10,.10),.01));vec3 k=g-vec3(-.40,4.52,0);k.xy=rt(.78)*k.xy;b=min(b,bx(k,vec3(.07,.55,.07),.01));d=U(d,vec2(b*.8,7.));
+ }
  return d;}
 vec2 map(vec3 p){if(S>9)return mapO(p);return V==0?map0(p):mapV(p);}
 vec3 nor(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*map(p+k.xyy*e).x+k.yyx*map(p+k.yyx*e).x+k.yxy*map(p+k.yxy*e).x+k.xxx*map(p+k.xxx*e).x);}
@@ -207,7 +212,7 @@ void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro,ta;float f=1.35;
  if(S==7){ro=V==1?vec3(1.,1.4,-11.6):V==2?vec3(-.6,1.4,-9.2):vec3(.6,1.5,-10.);ta=V==1?vec3(.5,3.1,0):V==2?vec3(.7,2.,0):vec3(.2,2.2,0);f=1.35;}
  if(S==8){ro=vec3(V==1?.5:V==2?0.:.4,V==2?1.6:1.25,-6.);ta=vec3(V==1?-.1:V==2?0.:.4,V==2?1.5:1.7,4.);}
  if(S==9){ro=V==1?vec3(1.6,1.1,-8.6):V==2?vec3(-2.6,1.5,-7.):vec3(1.,.7,-8.2);ta=V==1?vec3(0,.7,1.):V==2?vec3(-.1,.3,1.):vec3(0,1.1,1.);}}
- if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
+ if(S==10){ro=vec3(-1.35,1.6,-5.9);ta=vec3(.1,2.2,0);f=1.68;}if(S==11){ro=vec3(-.1,1.35,-8.6);ta=vec3(.32,1.85,0);f=1.42;}if(S==12){ro=vec3(-1.0,2.0,-3.9);ta=vec3(.02,1.62,.2);f=1.55;}if(S==13){ro=vec3(.25,1.75,-8.2);ta=vec3(0,2.25,2.);f=1.30;}if(S==14||S==15){ro=vec3(0,1.3,-9.);ta=vec3(0,2.1,0);f=1.35;}if(S==16){ro=vec3(1.6,2.7,-9.4);ta=vec3(.9,1.35,3.);f=1.35;}if(S==18){ro=vec3(-.55,1.25,-6.6);ta=vec3(.42,2.25,1.);f=1.30;}if(S==17){ro=vec3(-.1,1.35,-7.4);ta=vec3(.1,1.55,1.);f=1.25;}
  vec3 w=normalize(ta-ro),x=normalize(cross(vec3(0,1,0),w)),y=cross(w,x),rd=normalize(u.x*x+u.y*y+f*w);
  float t=.1;vec2 h;bool hit=false;for(int i=0;i<420;i++){h=map(ro+rd*t);if(h.x<.0012*t){hit=true;break;}t+=h.x;if(t>70.)break;}
  vec3 L=normalize(S==12?vec3(-.62,.70,-1.05):vec3(-.72,.62,-.38));
