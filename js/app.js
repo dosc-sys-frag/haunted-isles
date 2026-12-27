@@ -207,7 +207,7 @@
     const c = el("div", null, h); w.appendChild(c);
     /* the map goes quiet while a recording plays */
     c.querySelectorAll("audio").forEach((a) => { let was = false; a.addEventListener("play", () => { was = !!(window.MapSound && MapSound.on()); if (was) MapSound.stop(); }); ["pause", "ended"].forEach((n) => a.addEventListener(n, () => { if (was) { was = false; MapSound.start(); } })); });
-    c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go))); wireLines(c);
+    c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go))); wireLines(c); if (window.Tales) Tales(c);
     tripButton(c, id);
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (window.Night) Night.page(c, id);
     if (snap === "peek") setSnap("half");
