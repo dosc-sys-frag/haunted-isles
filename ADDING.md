@@ -300,6 +300,10 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 `js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
 
+**Zoomed right out, crowded lights draw in and dim** (James, 27 December 2026: "it's all burning together"). `crowd()` in `js/light.js` counts what is near each light, of the kinds that are showing. It works in full up to zoom 5.2 and has gone by 6.6, so nothing closer in is changed. New places are counted by themselves.
+
+**The moon beside Calendar in the menu,** and on More while Calendar is behind it, shows on the days that have something in the calendar (`moon` in `js/nav.js`, from `data/nights.json`). A new date in the calendar is picked up by itself. `?on=12-31` tries another day.
+
 `js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place and the snow round every place in its row on the map. Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
 
 ## The Places page
@@ -310,7 +314,7 @@ James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible
 
 ## The two controls on the map
 
-The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, mist). A new kind of place goes in the row, never in the panel.
+The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, mist, and snow while the featured ghost has any). A new kind of place goes in the row, never in the panel.
 
 Crop circles come from `data/crops.json`. The archives' own pages are what is worth seeing, so every one that can be tapped has a link that works, and the third value on a report says that its page has photographs. The checker refuses one with no page.
 

@@ -233,3 +233,10 @@ html.ly-on{overflow:hidden}
 .knot:hover,.knot:focus-visible{color:var(--bone)}.knot:hover i b{animation:none}
 @keyframes knot{0%,34%{opacity:0;transform:scaleY(0)}40%,64%{opacity:1;transform:none}66%{transform:scaleY(.08)}68%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){.knot i b{animation:none}}
+/* the moon beside Calendar on a day when something comes back or happened (js/nav.js). On More it sits to the left, because the light for kept places is on the right */
+[data-moon]{position:relative}
+.sn-more[data-moon]::before,.sn-links a[data-moon]::after,.sn-menu a[data-moon]::after{content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset -3.5px -1.5px 0 0 #f6e6bd;filter:drop-shadow(0 0 4px rgba(246,226,170,.95));transform:rotate(-12deg)}
+.sn-more[data-moon]::before{position:absolute;top:6px;left:calc(50% - 23px)}
+.sn-links a[data-moon]::after{position:absolute;top:3px;right:1px}
+.sn-menu a[data-moon]::after{width:15px;height:15px;margin-left:10px;box-shadow:inset -4.5px -2px 0 0 #f6e6bd}
+@media(min-width:900px){.sn-more[data-moon]::before{top:4px;left:auto;right:2px}.sn-more[data-moon][data-yours]::after{left:4px}}
