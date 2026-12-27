@@ -33,7 +33,7 @@ TITLES = J('content/titles.json')
 NAME = 'The Haunted Isles'
 JAMES = {'@type': 'Person', '@id': SITE + '#james', 'name': 'James Easley', 'url': SITE + 'about.html', 'sameAs': ['https://strangeadvantages.com', 'https://www.linkedin.com/in/jameseasley001']}
 HOME = {'@type': 'WebSite', '@id': SITE + '#site', 'name': NAME, 'url': SITE}
-LINKS = [('index.html', 'Map'), ('places.html', 'Places'), ('stories.html', 'Fireside tales'), ('plan.html', 'Trips'), ('scariest.html', 'Scariest'), ('themes.html', 'Themes'), ('sightings.html', 'Seen a ghost?'), ('calendar.html', 'Calendar'), ('patterns.html', 'Patterns'), ('pictures.html', 'Pictures'), ('about.html', 'About')]
+LINKS = [('index.html', 'Map'), ('places.html', 'Places'), ('stories.html', 'Fireside tales'), ('plan.html', 'Trips'), ('scariest.html', 'Scariest'), ('themes.html', 'Suggested trips'), ('sightings.html', 'Seen a ghost?'), ('calendar.html', 'Calendar'), ('patterns.html', 'Patterns'), ('pictures.html', 'Pictures'), ('about.html', 'About')]
 NOSCRIPT = '<noscript><nav aria-label="Main"><p style="padding:20px">' + ' '.join(f'<a href="{u}">{t}</a>' for u, t in LINKS) + '</p></nav></noscript>'  # the menu is drawn by js/nav.js, so this is the way round for anything that doesn't run it
 def seen(name, title, desc):
     """The title and the description a search result shows for a page."""
