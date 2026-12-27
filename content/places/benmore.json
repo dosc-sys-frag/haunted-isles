@@ -1,25 +1,25 @@
 {
  "id": "benmore",
- "n": "The road to Benmore",
- "pl": "near Loughrea, County Galway",
+ "n": "The coach and four near Gort",
+ "pl": "Gort, County Galway",
  "nat": "Ireland",
  "k": "haunt",
  "era": "Told around 1900",
- "tag": "People turned their heads away when the headless coachmen drove by",
+ "tag": "A woman near Gort heard the headless coach go by at night, and she knew better than to look out",
  "text": [
-  "A man and his wife were out on the Kinvara road when they saw a carriage coming up behind them with its lamps lit, and they pulled in to the side to let it by. As it went past they saw that nothing was pulling it. There were men sitting up in front where the drivers should be, and none of them had a head.",
-  "Lady Gregory, who wrote plays and lived at Coole near Gort, was told about this coach over and over again by her neighbours, and it wasn't always the same. One woman met it at night with roses round the horses' heads, full of ladies who let the window up and down and laughed at her. Somebody else saw it full of children, all in white. At Spiddal it turned off the road and ran along the strand. A husband and wife heard it rattle past their house in the night and took it for a neighbour going home to Ballylee Castle. In the morning they asked, and it hadn't been him.",
-  "A man who was sitting beside the road between Kilcolgan and Oranmore stood up to look at it, and he was struck blind. He should have turned his head away, said the woman who told Lady Gregory about him. She'd heard it go past herself at eleven one night, when she was sitting up mending a boot, and she wouldn't look out. On the night that her father was dying, her mother heard it too. It went by the door light and quick, and when it came back down the road it sounded heavier.",
-  "An old man called Lambert once heard the coach going through Loughrea, with horses that had no heads, and he knew where it was going. Coaches like it set out from every part of the country, he said, and they're all driving to Benmore, a few miles north of the town. All that was there in his day was a ruined house and an old earth fort."
+  "A woman who lived near Gort was sitting up late one night, mending the sole of a boot. At about eleven o'clock she heard a coach and four horses go past outside. She knew what it was, and she stayed where she was and didn't look out to see what it was like.",
+  "Plenty of her neighbours had seen it or heard it on the roads round there. Some of them said that the horses had no heads, and that wherever you met it, it was on its way to Benmore, near Loughrea, where there was a ruined house and an old fort.",
+  "She had her own reason for not looking. A woman she knew had been walking with a man one night from Kilcolgan to Oranmore, and they'd sat down by the roadside when they heard the coach coming. He should have turned his head away, but he stood up and looked straight at it. There were grand people inside, ladies with flowers about them. He was struck blind there and then, and he never got his sight back.",
+  "It had come to her own family too, when her father was dying. Her mother was sitting up with him, and she heard it pass the door, going light and quick. Then she heard it again, coming back down the road, and this time it was heavy."
  ],
- "lat": 53.26399,
- "lon": -8.53431,
- "visit": "Benmore is a townland of private farms about five miles north of Loughrea. The house belonged to the Dalys in the 1700s, and we don't know if any of it is left, so please look from the road.",
+ "lat": 53.0662,
+ "lon": -8.8186,
+ "visit": "The story doesn't say where the woman lived, so the light on the map is at Gort. Coole Park, where Lady Gregory lived, is about two miles outside the town. The house has gone, and the park is free to walk round.",
  "grade": {
   "last": "Some time before 1920, when Lady Gregory's book came out",
-  "by": "People on the roads round Loughrea, Gort and Spiddal, who saw it pass or heard it",
+  "by": "Neighbours of Lady Gregory, on the roads round Gort and in their houses at night",
   "temper": 5,
-  "place": 0
+  "place": 1
  },
  "src": [
   [
@@ -34,12 +34,8 @@
  "checked": "2026-12-27",
  "claims": [
   {
-   "says": "The Kinvara road, the headless men, Loughrea, Spiddal, the ladies and the roses, the children in white, Ballylee, the man struck blind, the coach going light and coming back heavy, and Lambert on Benmore; published in 1920",
+   "says": "The boot at eleven at night, the man struck blind between Kilcolgan and Oranmore, the coach going light and coming back heavy, the headless horses, and Benmore; published in 1920",
    "src": "https://www.gutenberg.org/ebooks/43974"
-  },
-  {
-   "says": "Benmore was a Daly property in 1778",
-   "src": "https://landedestates.ie/property/666"
   }
  ],
  "im": {

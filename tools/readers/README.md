@@ -1,3 +1,21 @@
+# How stories are written and read
+
+**Since 27 December 2026, about 20:30, every place's story is done this way.** James read five Galway stories made like this and said that they were "all really good", with "barely any changes apart from the first lines". The way before it, five passes and two readers with pages of questions, kept letting bad lines through and made some of its own.
+
+1. **Two decisions, before any writing.** Who do we follow? What's the one strange thing? One line each. If they can't both be filled in, it isn't ready, or it isn't a story for the site.
+2. **A new writer** gets `writer.md` with those two lines filled in, the original account, and three pieces that James has passed: `burtonlincoln`, `aranslip`, `renvyle`, `kilchreest`, `mcdonagh` or `whitetrout`. Nothing else: no skill, no rules, no list of faults.
+3. **A new reader** gets `react.md` and the piece. YES, or NO with the first place that stops them.
+4. **After a NO, a new writer starts again.** Change the two lines first if the story was being told from the wrong side. Never patch it. Three goes at most, and then it goes to James marked as not right.
+5. **The line under the title is written last,** by somebody who isn't the writer, and is tried with `top-line.md` on a reader who sees only the titles and the lines.
+6. **The facts are checked last,** against the account, and only to put right what's wrong.
+7. **A batch is read side by side,** to see if they've begun to sound the same.
+
+What James says goes into `react.md` in his own words, and never into `writer.md`.
+
+**The two pages of questions below are for everything that isn't a place's story:** ley lines and roads, old stones, county openings, captions and short lines.
+
+---
+
 # The two readers
 
 Every new or rewritten piece is read by two people who have never seen it, each with their own page of questions. A reader gets the finished words (name, place, top line, text) and the questions, and nothing else: no sources, no conversation.
