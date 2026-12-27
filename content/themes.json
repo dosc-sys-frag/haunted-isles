@@ -1,0 +1,559 @@
+[
+ {
+  "id": "kent-coast",
+  "n": "The Kent coast",
+  "line": "A drowned captain at the pub door, and a ship that is due back in 2048",
+  "open": "There's a pub beside the creek at Faversham where a drowned captain comes in when he likes, and you feel the cold before you smell the rum. After that the coast goes round by Reculver, where people hear a baby crying under the towers on a wild night, and down past the sands off Deal, where a ship full of wedding guests is due back in 2048. Then it climbs on to the cliffs at Dover. You can do a stretch of it in an afternoon, or take the weekend and go all the way to Folkestone.",
+  "img": "reculver",
+  "places": [
+   "shipwrights",
+   "reculver",
+   "richborough",
+   "goodwin",
+   "oxney",
+   "dover",
+   "templarchurch",
+   "coininghouse",
+   "steddyhole"
+  ],
+  "near": 1,
+  "time": "An afternoon or a weekend",
+  "tags": [
+   "afternoon",
+   "weekend"
+  ],
+  "order": 1,
+  "front": 1
+ },
+ {
+  "id": "dover",
+  "n": "Dover",
+  "line": "Two old forts, two rooms cut in the cliff, and a drummer boy who lost his way",
+  "open": "Dover has a fort on each side of it, and the sea in front. A drummer boy was sent across the castle one night in the wars with Napoleon, and he never got to the other side. People have seen him on the walls since, with nothing above his collar, but usually it's only the drum, going along ahead of you in the dark. On the hill across the valley there was a Roman lighthouse, and there's hardly any of it left. If you carry on along the cliffs to the west you come to the Coining House, two rooms cut into the chalk. A man died in there, and he calls for somebody named Susanne.",
+  "img": "dover",
+  "places": [
+   "oxney",
+   "dover",
+   "bredenstone",
+   "templarchurch",
+   "farthingloe",
+   "coininghouse"
+  ],
+  "near": 1,
+  "time": "An afternoon",
+  "tags": [
+   "afternoon"
+  ],
+  "order": 1,
+  "front": 4
+ },
+ {
+  "id": "medway",
+  "n": "The Medway",
+  "line": "Tombs older than Stonehenge, and a girl on the road between them",
+  "open": "A baker once swore that he'd count the stones of the old tomb at Kit's Coty. Nobody had ever got the same number twice, so he put a loaf on each of them and counted those instead, and they say that the Devil walked round behind him eating the bread. The road up Blue Bell Hill goes by very near there. In 1974 a man ran into Rochester police station and said that he'd knocked down a girl on it, and that he had wrapped her in a blanket and left her at the side of the road. The police went back with him. The blanket was there, and she wasn't.",
+  "img": "bluebell",
+  "places": [
+   "coldrum",
+   "kitscoty",
+   "bluebell",
+   "rochester"
+  ],
+  "near": 1,
+  "time": "A day by car",
+  "tags": [
+   "weekend"
+  ],
+  "order": 1
+ },
+ {
+  "id": "avebury",
+  "n": "Buried round Avebury",
+  "line": "A king on a golden horse, and a man who walked beside you in the dark",
+  "open": "People round Avebury used to say that there was a king inside Silbury Hill, sitting on a golden horse. In 1776 a gang of miners sank a shaft from the top of it to the bottom, and all they found was chalk.",
+  "img": "silburyhill",
+  "places": [
+   "avebury",
+   "silburyhill",
+   "westkennet",
+   "adamsgrave",
+   "altonbarnes"
+  ],
+  "near": 1,
+  "time": "An afternoon or a day",
+  "tags": [
+   "afternoon",
+   "weekend"
+  ],
+  "order": 1
+ },
+ {
+  "id": "edinburgh",
+  "n": "Edinburgh",
+  "line": "A street under the street, and a graveyard that they keep locked",
+  "open": "When they wanted to build the Royal Exchange in Edinburgh there was a street in the way, so they took the tops off the houses and built over the rest. Mary King's Close is still down there under the Royal Mile, with its doorways and its fireplaces. There was a tunnel as well, running down from the castle, and a boy was sent into it with his pipes so that people could follow the sound of him from above. Halfway down the street the pipes stopped, and nobody saw him again. Leave Greyfriars until last. There's a part of the graveyard that is kept locked, and people who've been let in have come out with scratches on their backs.",
+  "img": "greyfriars",
+  "places": [
+   "edinburghcastle",
+   "greyfriars",
+   "vaults",
+   "marykings",
+   "playhouse",
+   "queensberry",
+   "holyrood",
+   "craighouse"
+  ],
+  "near": 1,
+  "time": "An evening or two on foot",
+  "tags": [
+   "afternoon",
+   "weekend",
+   "foot"
+  ],
+  "order": 1,
+  "front": 2
+ },
+ {
+  "id": "dartmoor",
+  "n": "Dartmoor",
+  "line": "A pair of hands on the steering wheel, and a grave that always has flowers on it",
+  "open": "On the road near Postbridge you can be driving along with nothing in front of you when two hands close over your own on the wheel. They're large and covered in hair, and they pull towards the ditch. The road got its bad name in 1921, when a doctor was killed there on his motorcycle. The rest of the moor isn't much better after dark. The Wisht Hounds are kennelled in Wistman's Wood, and they're let out at night to run down lost souls. Beside a lane near Hound Tor there's the grave of a girl who couldn't be buried in the churchyard, and there are always fresh flowers on it, and nobody knows who brings them.",
+  "img": "wistman",
+  "places": [
+   "jaysgrave",
+   "wistman",
+   "brentor"
+  ],
+  "near": 1,
+  "time": "A day or a weekend",
+  "tags": [
+   "weekend"
+  ],
+  "order": 1
+ },
+ {
+  "id": "far-west",
+  "n": "The far west of Cornwall",
+  "line": "Giants with one hammer between them, and a mermaid who came to church",
+  "open": "Beyond St Ives there's hardly anything but granite and sea, and most of the granite is supposed to have been put there by giants. There was one on St Michael's Mount and there were some more on Trencrom Hill, and they shared a hammer, and threw it across the bay to each other when it was wanted. Another is sitting up inside Chûn Quoit. A woman used to come to church at Zennor, and nobody knew who she was. People noticed that the hem of her dress was always wet. She'd come for the singing, and when she went home to the sea she took the best singer with her.",
+  "img": "chunquoit",
+  "places": [
+   "stmichael",
+   "trencromhill",
+   "zennor",
+   "menantol",
+   "chunquoit"
+  ],
+  "near": 1,
+  "time": "A day by car",
+  "tags": [
+   "weekend"
+  ],
+  "order": 1,
+  "front": 5
+ },
+ {
+  "id": "boyne",
+  "n": "The Boyne and the hills above it",
+  "line": "The house of a god, a day that was made to last, and the Devil's lodge",
+  "open": "The Dagda was the father of the gods, and he lived above a bend in the Boyne at Newgrange until his son tricked him out of it. Along the river at Dowth a king was building a tower, and his men would only give him one day. His sister stopped the sun over their heads to make it last. But he broke the spell himself, and it got dark, and they all went home. Go on to Tara, where the stone screamed when the right king stood on it. If you've any daylight left, drive down past Dublin to the lodge on Montpelier Hill. They used to keep an empty chair there for the Devil, and one night he came.",
+  "img": "newgrange",
+  "places": [
+   "loughcrew",
+   "dowth",
+   "newgrange",
+   "tara",
+   "hellfire"
+  ],
+  "near": 1,
+  "time": "A long day or a weekend",
+  "tags": [
+   "weekend"
+  ],
+  "order": 1
+ },
+ {
+  "id": "antrim",
+  "n": "The Antrim coast",
+  "line": "A girl who sewed her own shroud, a giant's road, and a knock at the bedroom door",
+  "open": "The road goes along the bottom of the cliffs with the sea right beside it, and the castles are on the edge. At Dunluce a girl called Maeve was locked in the tower until she'd marry the man that her father had picked for her. She sat there and sewed her shroud. One wild night somebody got her out and down to a boat, and her father stood at the window and saw it go over. You can hear her when the wind gets up. A few miles further on there's what is left of the road that the giant Finn MacCool built to Scotland. If you stay the night at Ballygally, a lady who has been dead for a long time may knock at your door.",
+  "img": "dunluce",
+  "places": [
+   "dunluce",
+   "causeway",
+   "lir",
+   "ballygally"
+  ],
+  "near": 1,
+  "time": "A day by car",
+  "tags": [
+   "weekend"
+  ],
+  "order": 1
+ },
+ {
+  "id": "thames",
+  "n": "Ghosts along the Thames",
+  "line": "A bed with its feet nailed to the floor, and a lady who can't get her hands clean",
+  "open": "The best bedroom at the Ostrich in Colnbrook was over the kitchen, and the feet of the bed were nailed to the floor. It stood on a trapdoor. When a guest had plenty of money on him the landlord and his wife waited until he was asleep, and dropped him into the great pan that they brewed the beer in. The river itself looks as if nothing had ever happened on it. But at Bisham Abbey a lady in white goes through the bedroom washing her hands in a basin that nobody is holding, and people say that she'd beaten her little boy to death over his blots. A huntsman called Herne walks in the park at Windsor all winter, with horns on his head and a chain in his hand.",
+  "img": "hurley",
+  "places": [
+   "caversham",
+   "hurley",
+   "bisham",
+   "hellfirecaves",
+   "windsorcastle",
+   "herne",
+   "ostrich"
+  ],
+  "near": 1,
+  "time": "A weekend",
+  "tags": [
+   "weekend"
+  ],
+  "order": 1,
+  "front": 3
+ },
+ {
+  "id": "london",
+  "n": "London after dark",
+  "line": "A shut room in Berkeley Square, and a ghost who answered questions",
+  "open": "Number 50, Berkeley Square had a room that was kept shut, and a nobleman said that he'd spend the night in it. He took a bell with him. It rang once, and then it rang and rang, and when they got to him he couldn't speak. In the 1870s people would cross the road so as not to walk past. In Cock Lane it was the other way about, and all of London came to put questions to a ghost called Fanny, who knocked once for yes and twice for no. The young officer at the Grenadier was flogged for cheating at cards, and died, and in September the whole pub goes icy cold.",
+  "img": "cocklane",
+  "places": [
+   "tower",
+   "cocklane",
+   "drury",
+   "berkeley",
+   "grenadier"
+  ],
+  "near": 1,
+  "time": "An evening or two on foot",
+  "tags": [
+   "afternoon",
+   "weekend",
+   "foot"
+  ],
+  "order": 1
+ },
+ {
+  "id": "famous",
+  "n": "The famous ones",
+  "line": "The house that knocked, and the colonel who went to see for himself",
+  "open": "Something knocked and groaned in the rectory at Epworth for two months, starting at the end of 1716, and one night there was a noise like a great many bottles being smashed, and not one was broken. The Wesleys lived there, and nearly all of them wrote it down. At Rendlesham a colonel went into the forest to put a stop to the talk about lights, and he took a tape recorder with him, and it was running when he saw them himself.",
+  "img": "epworth",
+  "places": [
+   "epworth",
+   "stocksbridge",
+   "edgehill",
+   "rendlesham",
+   "borley",
+   "enfield",
+   "hinton",
+   "woolpit"
+  ]
+ },
+ {
+  "id": "haunted-roads",
+  "n": "Haunted roads",
+  "line": "Two brothers were driving home at midnight when a hen flew at the windscreen",
+  "open": "A hen came first, on the A75 near Annan, in 1962. It flew straight at the windscreen and vanished. Then there was an old woman running at the car with her arms out, and a man screaming, and great cats, and wild dogs, and none of them ever hit it. The two brothers inside had been on holiday. It's usually late when these things happen, and the road is usually empty. On Blue Bell Hill it's a girl who steps out, and the drivers feel the car hit her, and there's nobody there. These are ordinary roads with people going to work on them, and some of them are fast, so don't stop just to look.",
+  "img": "a75",
+  "places": [
+   "bluebell",
+   "oxney",
+   "a75",
+   "stocksbridge",
+   "littleport",
+   "wistman",
+   "plasteg",
+   "prestbury",
+   "bonnybridge",
+   "overtoun",
+   "bottlebush",
+   "hoebenham"
+  ],
+  "front": 1
+ },
+ {
+  "id": "stay-the-night",
+  "n": "Stay the night",
+  "line": "Hotels and inns where you may not have the room to yourself",
+  "open": "There are two men in doublet and hose who fight each other round one of the bedrooms at the Mermaid in Rye. They go all the way round it, until one runs the other through, and drags him over to the corner and drops him through a trapdoor. When the Australian cricketers stayed at Lumley Castle one of them was so frightened that he left his room and slept on the floor of somebody else's. Check that they're open before you set out, and when you book, ask which room it is.",
+  "img": "mermaidinn",
+  "places": [
+   "mermaidinn",
+   "goldenfleece",
+   "skirrid",
+   "lumley",
+   "ballygally",
+   "ferryboat",
+   "shelbourne",
+   "royalcastle",
+   "talbot",
+   "tulloch",
+   "bearhotel",
+   "schooner",
+   "brocketarms",
+   "ram",
+   "ostrich",
+   "georgecrawley",
+   "cobdens",
+   "oldbank"
+  ],
+  "front": 2
+ },
+ {
+  "id": "heard-not-seen",
+  "n": "Heard, not seen",
+  "line": "Somebody small was running about in a room that had been shut for years",
+  "open": "At Ethie Castle people used to hear a child running up and down in the night, and pulling a cart with a squeaky wheel. The room that it came from had been shut up for so long that nobody living had been in it. When they opened it at last there was a little wooden cart beside the hearth, with four wheels. Nobody saw anything, then or before. At Culzean a man went into the caves under the castle playing his pipes, and he never came out. On stormy nights he's still playing.",
+  "img": "ethie",
+  "places": [
+   "ethie",
+   "culzean",
+   "cortachy",
+   "edinburghcastle",
+   "inveraray",
+   "epworth",
+   "prestbury",
+   "duntrune",
+   "dunstaffnage",
+   "beaulieu",
+   "cocklane"
+  ]
+ },
+ {
+  "id": "fairies",
+  "n": "Fairies",
+  "line": "A king who takes other men's brides, and a thorn bush beside a motorway",
+  "open": "They aren't usually small, and they don't have wings. Finvarra is King of the Connacht fairies, and he lives under the hill at Knockma. A young lord's bride slipped down out of his arms in the middle of a dance, and couldn't be woken, and in the morning her bed was empty. He dug into the hill to get her back, and it closed up again every night, until a voice told him to put salt on it, and then Finvarra had to let her go. When the fairies of Kerry come north to fight Finvarra they stop at a thorn bush in Clare, and it's still there. There was such a fuss when a motorway was going to be built through it that the road goes by on one side.",
+  "img": "knockma",
+  "places": [
+   "knockma",
+   "latoon",
+   "doonhill",
+   "eildon",
+   "dunvegan",
+   "simonside",
+   "schiehallion",
+   "cottingley",
+   "woolpit",
+   "pentreifan",
+   "haltadans",
+   "blaskets"
+  ]
+ },
+ {
+  "id": "witches",
+  "n": "Witches",
+  "line": "An old woman's black cap, and a girl who asked for some pins",
+  "open": "Alice Samuel was 76, and she'd come in to sit by her neighbours' fire at Warboys when one of the children pointed at her and said that she looked like a witch. Then all the children began to have fits. She was hanged for it, and so were her husband and her daughter. On the road near Pendle a girl cursed a pedlar who wouldn't sell her any pins, and he fell down, and she was so horrified that she thought she must have done it. Ten people from the villages round the hill were hanged that summer, and she was one of them. People climb it in crowds now, every Halloween.",
+  "img": "pendle",
+  "places": [
+   "warboys",
+   "kyteler",
+   "canewdon",
+   "alloway",
+   "pendle",
+   "northberwick",
+   "maggiewall",
+   "byards"
+  ]
+ },
+ {
+  "id": "the-devil",
+  "n": "The Devil",
+  "line": "He built a bridge for an old woman, and all he wanted was whoever crossed it first",
+  "open": "An old woman's cow was on the wrong side of the gorge near Aberystwyth, and a gentleman in a robe said that he was rather good at bridges. He'd have one there for her by the morning, and all that he wanted was the first living thing to go over it. But she had noticed that he had a hoof. So she threw a crust across for her little dog, and it ran after it. He doesn't always lose. At Loftus Hall he came in out of a storm and played cards with the family, and when the daughter bent down to pick one up she saw his feet, and she was never right in her mind again.",
+  "img": "devilsbridge",
+  "places": [
+   "loftus",
+   "hellfire",
+   "glamis",
+   "chanctonbury",
+   "brentor",
+   "hoofmarks",
+   "dyke",
+   "devilsbridge",
+   "tarr",
+   "stanton",
+   "blythburgh",
+   "northberwick"
+  ],
+  "front": 3
+ },
+ {
+  "id": "beasts",
+  "n": "Big cats, dragons and black dogs",
+  "line": "A worm that went seven times round a hill, and something that the Marines couldn't catch",
+  "open": "John Lambton should have been in church. He was fishing in the Wear, and he caught a small black worm with a face that he didn't care to look at, and threw it down a well. By the time he came home from the Crusades it could wrap itself seven times round a hill, and it was eating the sheep. On the edge of Exmoor in 1983 a farmer lost a hundred sheep in three months, and people had been seeing a big black cat. The Government sent the Marines. They lay out on the hills at night with rifles, and never got a clear shot. After they'd gone home the killing began again.",
+  "img": "littleport",
+  "places": [
+   "exmoorbeast",
+   "bodminbeast",
+   "formby",
+   "lochness",
+   "morar",
+   "lambton",
+   "mordiford",
+   "mawnan",
+   "annis",
+   "littleport",
+   "barnbougle",
+   "dinasemrys",
+   "blythburgh"
+  ]
+ },
+ {
+  "id": "water",
+  "n": "Lakes, rivers and coast",
+  "line": "A ragged old man asked for something to eat at every door in the city",
+  "open": "There was a city once where Semerwater is, and an old man in rags went to every house in it. They shut the door in his face at all of them but the last. So he put the whole place under water, and left that one house standing. A woman came up out of the lake at Llyn y Fan Fach and married a widow's son, and brought her cattle with her. She'd told him that if he struck her three times she'd have to go home. He never meant to. But when he'd done it for the third time she called the cows by name, and they all walked back into the lake behind her.",
+  "img": "semerwater",
+  "places": [
+   "shipwrights",
+   "ferryboat",
+   "pointofayr",
+   "goodrich",
+   "goodwin",
+   "llynfan",
+   "borth",
+   "lir",
+   "dunwich",
+   "semerwater",
+   "corryvreckan",
+   "flannan",
+   "northberwick",
+   "whitby",
+   "stmichael"
+  ]
+ },
+ {
+  "id": "sea-people",
+  "n": "Mermaids and seal people",
+  "line": "A captain was asked if he'd mind moving his anchor",
+  "open": "A ship had dropped anchor off the cove at Zennor, and a mermaid came up beside it and spoke to the captain. She was very polite. The anchor was lying across her door, she said, and she couldn't get in to her husband and the children. He was called Mathey Trewella, and he had been the best singer in the parish, until the Sunday when he followed her out of church. In Orkney there are men who are seals when they're in the sea. One of them stood at the end of a woman's bed and told her that he was the father of her baby.",
+  "img": "zennor",
+  "places": [
+   "slyne",
+   "suleskerry",
+   "reay",
+   "eynhallow",
+   "zennor",
+   "sandwood"
+  ]
+ },
+ {
+  "id": "lights-in-the-sky",
+  "n": "Lights in the sky",
+  "line": "Fourteen children saw it, in the field behind the school",
+  "open": "One wet dinner hour in 1977 the children at Broad Haven saw something shaped like a cigar, with a dome on it, and somebody in a silver suit standing beside it. The headmaster sat them down apart from one another and told them to draw what they'd seen. He thought that it would put an end to it, and the drawings were nearly all alike. Two years after that a forester near Livingston went round a corner into a clearing and there was a dark grey dome hanging just above the grass. Something got hold of him by the trousers, and he passed out. When he woke up it had gone, and there were marks on the ground. The police didn't know what else to put, so they wrote it up as an assault.",
+  "img": "dechmont",
+  "places": [
+   "broadhaven",
+   "dechmont",
+   "soutra",
+   "rendlesham",
+   "berwyn",
+   "todmorden",
+   "warminster",
+   "edgehill"
+  ]
+ },
+ {
+  "id": "sleeping-kings",
+  "n": "Sleeping kings and knights",
+  "line": "A cave full of men in armour, and every one of them asleep",
+  "open": "An old man in grey stopped a farmer on Alderley Edge and asked to buy his white mare. The farmer thought that he'd get more for her at Macclesfield, and nobody there would have her. So he came back that evening. The old man touched the rock with a wand, and there was a cave behind it full of men in armour, asleep, each with a white horse asleep beside him, and one of them hadn't got a horse. They'll wake up when England needs them badly enough. There are others under the hills and the lakes. The Earl of Desmond is in Lough Gur, and he comes up once in every seven years for a gallop.",
+  "img": "alderley",
+  "places": [
+   "alderley",
+   "loughgur",
+   "odonoghue",
+   "richmond",
+   "stiperstones",
+   "knocknarea"
+  ],
+  "front": 4
+ },
+ {
+  "id": "holy-wells",
+  "n": "Holy wells",
+  "line": "A tree hung with rags, and a spring that can hear what you ask for",
+  "open": "The trees round the spring at Munlochy are hung with thousands of rags. You take one from something that has been next to your skin, and dip it in the water, and tie it to a branch, and as the cloth rots the pain goes. So the rags shouldn't be touched. At Liscannor the way in to the well is a stone passage lined with photographs and hospital bracelets and babies' shoes, and if you see an eel in the water you'll get what you prayed for.",
+  "img": "brigidwell",
+  "places": [
+   "winefride",
+   "doonwell",
+   "brigidwell",
+   "munlochy",
+   "menantol",
+   "biddy"
+  ]
+ },
+ {
+  "id": "good-at-dusk",
+  "n": "Good at dusk",
+  "line": "Two men saw lights in the fields, and one of them came towards them",
+  "open": "Two men were on their way home past the stone circle at Castlerigg, tired and thinking about their beds, and there were round white lights drifting about in the fields with nobody carrying them. One left the others and came straight at the two men, and then it went out. It's a good place to be when the sun goes down, and so are the rest of these. They're all outdoors and none of them costs anything. At Wayland's Smithy you can leave your horse with a coin on the stone, and if you don't look back it'll have new shoes on when you come for it. Go early enough to see where the path is, and take a torch for coming back.",
+  "img": "wayland",
+  "places": [
+   "castlerigg",
+   "coldrum",
+   "westkennet",
+   "wayland",
+   "chanctonbury",
+   "reculver",
+   "callanish",
+   "maggiewall",
+   "avebury"
+  ]
+ },
+ {
+  "id": "stone-circles",
+  "n": "Stone circles",
+  "line": "They danced on a Sunday, or they annoyed a witch, and there they are",
+  "open": "Long Meg used to take her daughters up the hill to dance, and one Sabbath a wizard caught them and turned them all to stone. She's the tall one. If you can count the rest of them twice and get the same number, they'll have their lives back. At Rollright it was a king and his army. A witch told him that he'd be King of England if he could see the next village after seven strides, and at the seventh the ground rose up in front of him so that he couldn't see a thing, and she turned the whole lot of them to stone. Nobody can count those either.",
+  "img": "longmeg",
+  "places": [
+   "avebury",
+   "stonehenge",
+   "rollright",
+   "castlerigg",
+   "longmeg",
+   "stanton",
+   "brodgar",
+   "standingstonesofsten",
+   "callanish",
+   "nineladies",
+   "hurlers",
+   "mitchells",
+   "beaghmore"
+  ]
+ },
+ {
+  "id": "old-tombs",
+  "n": "Old tombs",
+  "line": "You can go inside, but there are nights when you shouldn't stay",
+  "open": "Some Vikings broke into the mound at Maeshowe to get out of a snowstorm, and by the time it stopped two of them had gone mad. Tinkinswood is in a quiet field near Cardiff. If you sleep there on the night before May Day, or on St John's Eve, or at midwinter, you'll die, or go raving mad, or turn into a poet. You can walk right into some of these on any day of the year. People still leave flowers at West Kennet.",
+  "img": "tinkinswood",
+  "places": [
+   "westkennet",
+   "wayland",
+   "kitscoty",
+   "coldrum",
+   "adamsgrave",
+   "tinkinswood",
+   "pentreifan",
+   "bryncelli",
+   "chunquoit",
+   "brodgar",
+   "dwarfiestane",
+   "tomboftheeagles",
+   "newgrange",
+   "dowth",
+   "loughcrew"
+  ]
+ }
+]

@@ -32,8 +32,6 @@ window.Trips = (function () {
     return { k: t.k || "", n: t.n || "", d: t.d || "", w: t.w || "", s: Array.isArray(t.s) ? t.s.slice() : [] };
   };
   const setDraft = (d) => { if (d.k || d.s.length) { d.k = save(d).k; write("hi-draft", { k: d.k }); } else write("hi-draft", { k: "", n: d.n, d: d.d, w: d.w, s: [] }); return d; };
-  /* a ready-made trail, once: asking for it again opens the one already kept */
-  const startFrom = (n, s) => { const o = list().find((t) => t.n === n && t.s.join() === s.join()); return setDraft(o ? { k: o.k, n: o.n, d: o.d, w: o.w, s: o.s.slice() } : { k: "", n, d: "", w: "", s }); };
   /* choose({ ids, n, by }): asks which trip these places are to go on, or a new one, adds them, says what happened, and can take it back. "by" finds a place from its id. */
   const MAX = 24, esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), stops = (n) => n + (n === 1 ? " stop" : " stops");
   function choose(o) {
@@ -157,5 +155,5 @@ window.Trips = (function () {
   /* the star in the page itself, on a told story */
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-star]").forEach((b) => { const id = b.dataset.star, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
-  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, startFrom, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { world, extras, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

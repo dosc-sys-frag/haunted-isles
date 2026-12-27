@@ -1,0 +1,49 @@
+{
+ "id": "kennetspells",
+ "nat": "England",
+ "n": "Cowdrey's field",
+ "pl": "Cold Ash, near Newbury, Berkshire",
+ "k": "folk",
+ "era": "1800s",
+ "lat": 51.42498,
+ "lon": -1.26232,
+ "tag": "Cowdrey had his own way of catching people who stole from his field",
+ "text": [
+  "A man went into a field in the Kennet Valley one night to steal some turnips. When his basket was full he turned to go, and there was water in front of him. There was water wherever he tried, right round the field, and he had to stay where he was until the morning, when Cowdrey came and found him. It was Cowdrey's field, and Cowdrey could lay spells.",
+  "A woman with that sort of power would have been called a witch. Cowdrey used his to look after his own things. Another time somebody stole a block of wood from him, and set off home with it, and found that he'd carried it into Cowdrey's house.",
+  "There was a second man in Cowdrey's village who could lay spells, on another farm, and he could tell people where to find what they'd lost. A carter who had lost a pony went to ask him where it was. He was told to go home, because there was a storm on the way. He'd have his pony by the time he got there, the man said, but he'd be wise not to keep it. The carter said that it didn't look much like rain. Before he was home a terrific storm broke over his head, and the pony fell out of the sky with the rain, just in front of him. He took it home, but he couldn't keep it, and the story doesn't say why.",
+  "All of this was told in 1902 by an old woman called Mrs Collins, who lived in an almshouse, and whose aunt had known Cowdrey. She also knew what the second man had said on his deathbed. \"A great many things have been done by scholarship,\" he said, \"but as for me, I have had dealings with the Devil.\""
+ ],
+ "visit": "The woman who wrote these stories down wouldn't say which village they came from. The pin is at Cold Ash only because it's in the middle of the part of Berkshire that she meant, so there's nothing here to look for.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "L. Salmon, Folklore in the Kennet Valley, in Folk-Lore, 1902",
+   "https://archive.org/details/folklore13folkuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Cowdrey, the turnips and the water; the block of wood; the carter, the storm and the pony; the deathbed words; Mrs Collins and her aunt",
+   "src": "https://archive.org/details/folklore13folkuoft"
+  }
+ ],
+ "im": {
+  "f": "water-moonlight-old-painting-isnt-kennet",
+  "w": 800,
+  "h": 546,
+  "c": {
+   "a": "An old painting, the painter not named. Wikimedia Commons",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/2ed10bc0-e204-5b64-b9cd-c0507136bc3a.jpeg"
+  },
+  "cap": "Water by moonlight, in an old painting. It isn't the Kennet"
+ },
+ "ex": null
+}

@@ -4,12 +4,20 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"17573f9e82",
+"0ad6c5c779",
 "2026-12-27"
 ],
 "counties/argyll/index.html": [
 "f4ad9ea644",
 "2026-12-26"
+],
+"counties/berkshire/index.html": [
+"82f84fcd05",
+"2026-12-27"
+],
+"counties/buckinghamshire/index.html": [
+"0ae4512603",
+"2026-12-27"
 ],
 "counties/cornwall/index.html": [
 "13c5343fbb",
@@ -60,12 +68,12 @@
 "2026-12-26"
 ],
 "index.html": [
-"a0ad71dde3",
+"b44936fa6c",
 "2026-12-27"
 ],
 "patterns.html": [
-"b3e17aa062",
-"2026-12-26"
+"bbe9d5165d",
+"2026-12-27"
 ],
 "pictures.html": [
 "70fee36394",
@@ -102,6 +110,10 @@
 "place:alderley": [
 "712444edd8",
 "2026-12-26"
+],
+"place:aldworth": [
+"4a9cee610a",
+"2026-12-27"
 ],
 "place:alloway": [
 "4345b5f8c3",
@@ -187,6 +199,10 @@
 "c1788342d1",
 "2026-12-26"
 ],
+"place:bisham": [
+"9c8e3839fb",
+"2026-12-27"
+],
 "place:blaskets": [
 "f728aa603d",
 "2026-12-26"
@@ -234,6 +250,10 @@
 "place:bottlebush": [
 "ccd27bb70f",
 "2026-12-25"
+],
+"place:bradfield": [
+"15fe49cb40",
+"2026-12-27"
 ],
 "place:bradley": [
 "e958d79720",
@@ -315,6 +335,10 @@
 "da99428034",
 "2026-12-26"
 ],
+"place:calverton": [
+"6f9149a974",
+"2026-12-27"
+],
 "place:canewdon": [
 "c124531fa0",
 "2026-12-26"
@@ -338,6 +362,10 @@
 "place:causeway": [
 "3f057e56a0",
 "2026-12-26"
+],
+"place:caversham": [
+"9715cfbc60",
+"2026-12-27"
 ],
 "place:cerne": [
 "aa5c506c11",
@@ -363,6 +391,10 @@
 "208e894f77",
 "2026-12-26"
 ],
+"place:chenies": [
+"3a3510bb3c",
+"2026-12-27"
+],
 "place:chillingham": [
 "9a40837c6f",
 "2026-12-26"
@@ -374,6 +406,10 @@
 "place:chunquoit": [
 "af97af8819",
 "2026-12-26"
+],
+"place:claydon": [
+"e9d92b435b",
+"2026-12-27"
 ],
 "place:cleary": [
 "0bd414ac7c",
@@ -402,6 +438,10 @@
 "place:coldrum": [
 "38c74c3db2",
 "2026-12-26"
+],
+"place:combegibbet": [
+"bd7fcd5c0b",
+"2026-12-27"
 ],
 "place:combwell": [
 "f999e04926",
@@ -439,6 +479,10 @@
 "85c7b7b9d7",
 "2026-12-26"
 ],
+"place:creslow": [
+"2762725211",
+"2026-12-27"
+],
 "place:culzean": [
 "db1c77c83a",
 "2026-12-26"
@@ -466,6 +510,10 @@
 "place:dinasemrys": [
 "76bca6830f",
 "2026-12-26"
+],
+"place:dintonhermit": [
+"7e6fb3db26",
+"2026-12-27"
 ],
 "place:ditchlingwitch": [
 "2c2f406c35",
@@ -591,6 +639,10 @@
 "179d67fd55",
 "2026-12-26"
 ],
+"place:fingest": [
+"afa53bdb50",
+"2026-12-27"
+],
 "place:flannan": [
 "4e41cd13de",
 "2026-12-23"
@@ -610,6 +662,10 @@
 "place:galdenoch": [
 "5be8ab28a4",
 "2026-12-26"
+],
+"place:gapdog": [
+"7dbdb667d7",
+"2026-12-27"
 ],
 "place:georgecrawley": [
 "f1f59591d2",
@@ -684,8 +740,8 @@
 "2026-12-26"
 ],
 "place:hellfirecaves": [
-"79ad931aff",
-"2026-12-26"
+"3355413a32",
+"2026-12-27"
 ],
 "place:hermitage": [
 "72b2fdf03e",
@@ -719,6 +775,10 @@
 "ae3d103558",
 "2026-12-26"
 ],
+"place:hoebenham": [
+"e1f79f01ce",
+"2026-12-27"
+],
 "place:holyrood": [
 "f7d89bb742",
 "2026-12-26"
@@ -734,6 +794,10 @@
 "place:hurlers": [
 "0ea825c868",
 "2026-12-26"
+],
+"place:hurley": [
+"53bb85a266",
+"2026-12-27"
 ],
 "place:hylton": [
 "7252325dcc",
@@ -754,6 +818,10 @@
 "place:julliberriesgrave": [
 "93b40403e5",
 "2026-12-26"
+],
+"place:kennetspells": [
+"153c08645c",
+"2026-12-27"
 ],
 "place:kilmainham": [
 "e386906d6f",
@@ -931,6 +999,10 @@
 "3a9271d53a",
 "2026-12-26"
 ],
+"place:napierring": [
+"40283b1014",
+"2026-12-27"
+],
 "place:navanfort": [
 "4328c53096",
 "2026-12-26"
@@ -967,6 +1039,10 @@
 "fddf243e66",
 "2026-12-26"
 ],
+"place:nobleedden": [
+"e8640d8567",
+"2026-12-27"
+],
 "place:northberwick": [
 "2a44362553",
 "2026-12-26"
@@ -982,6 +1058,10 @@
 "place:ordsall": [
 "e641f37c95",
 "2026-12-26"
+],
+"place:ostrich": [
+"c244a6d50b",
+"2026-12-27"
 ],
 "place:overtoun": [
 "d7295a134b",
@@ -1091,6 +1171,10 @@
 "cae8cc7940",
 "2026-12-26"
 ],
+"place:rumwold": [
+"a1555015d5",
+"2026-12-27"
+],
 "place:sandwood": [
 "be5e8222b5",
 "2026-12-26"
@@ -1110,6 +1194,10 @@
 "place:schooner": [
 "6ca6c28aca",
 "2026-12-26"
+],
+"place:schorn": [
+"eb38a78413",
+"2026-12-27"
 ],
 "place:semerwater": [
 "5b82ab536f",
@@ -1150,6 +1238,10 @@
 "place:solway": [
 "e7bdef5056",
 "2026-12-26"
+],
+"place:southcote": [
+"feea402e15",
+"2026-12-27"
 ],
 "place:soutra": [
 "61f749c9c6",
@@ -1202,6 +1294,10 @@
 "place:suttonhoo": [
 "1bd63466b6",
 "2026-12-26"
+],
+"place:swallowfield": [
+"e42f2b9ddd",
+"2026-12-27"
 ],
 "place:talbot": [
 "b8a0a74689",
@@ -1271,6 +1367,10 @@
 "7a177137d6",
 "2026-12-26"
 ],
+"place:wellhouse": [
+"edc42acaae",
+"2026-12-27"
+],
 "place:wemyss": [
 "87ae8c13bf",
 "2026-12-26"
@@ -1278,6 +1378,10 @@
 "place:westkennet": [
 "aef5e85492",
 "2026-12-26"
+],
+"place:whirlypit": [
+"dbad31def7",
+"2026-12-27"
 ],
 "place:whitby": [
 "0d2ec1434e",
@@ -1290,6 +1394,10 @@
 "place:willington": [
 "7f59b2fced",
 "2026-12-26"
+],
+"place:windsorcastle": [
+"5d7a1b14d1",
+"2026-12-27"
 ],
 "place:winefride": [
 "9425339f00",
@@ -1312,20 +1420,20 @@
 "2026-12-26"
 ],
 "places.html": [
-"6a63652a74",
-"2026-12-26"
+"8869c90f95",
+"2026-12-27"
 ],
 "plan.html": [
-"d523bdf1ed",
-"2026-12-26"
+"7e0c66c5b6",
+"2026-12-27"
 ],
 "privacy.html": [
 "9e7659e9fd",
 "2026-12-24"
 ],
 "scariest.html": [
-"be186d8044",
-"2026-12-26"
+"ca4c00834f",
+"2026-12-27"
 ],
 "sightings.html": [
 "ad0d2d6c23",
@@ -1367,8 +1475,116 @@
 "7be0a2ada4",
 "2026-12-26"
 ],
-"trails.html": [
-"ded2757129",
-"2026-12-26"
+"themes.html": [
+"be14420471",
+"2026-12-27"
+],
+"themes/antrim/index.html": [
+"dc7de8eb10",
+"2026-12-27"
+],
+"themes/avebury/index.html": [
+"930dfb99f5",
+"2026-12-27"
+],
+"themes/beasts/index.html": [
+"44bcf83c90",
+"2026-12-27"
+],
+"themes/boyne/index.html": [
+"72931c2b7b",
+"2026-12-27"
+],
+"themes/dartmoor/index.html": [
+"456da33369",
+"2026-12-27"
+],
+"themes/dover/index.html": [
+"ee4397c6ca",
+"2026-12-27"
+],
+"themes/edinburgh/index.html": [
+"8663803754",
+"2026-12-27"
+],
+"themes/fairies/index.html": [
+"3d246807e8",
+"2026-12-27"
+],
+"themes/famous/index.html": [
+"d25a44f6a0",
+"2026-12-27"
+],
+"themes/far-west/index.html": [
+"dad0045ff3",
+"2026-12-27"
+],
+"themes/good-at-dusk/index.html": [
+"e81cedf826",
+"2026-12-27"
+],
+"themes/haunted-roads/index.html": [
+"65f10bbc45",
+"2026-12-27"
+],
+"themes/heard-not-seen/index.html": [
+"d786d11fec",
+"2026-12-27"
+],
+"themes/holy-wells/index.html": [
+"cf66639834",
+"2026-12-27"
+],
+"themes/kent-coast/index.html": [
+"08b8ab4f8b",
+"2026-12-27"
+],
+"themes/lights-in-the-sky/index.html": [
+"6faa19c45f",
+"2026-12-27"
+],
+"themes/london/index.html": [
+"b0bae410d0",
+"2026-12-27"
+],
+"themes/medway/index.html": [
+"aa93334dca",
+"2026-12-27"
+],
+"themes/old-tombs/index.html": [
+"ced8505329",
+"2026-12-27"
+],
+"themes/sea-people/index.html": [
+"aff853726c",
+"2026-12-27"
+],
+"themes/sleeping-kings/index.html": [
+"72a0e91e63",
+"2026-12-27"
+],
+"themes/stay-the-night/index.html": [
+"8a4278fc93",
+"2026-12-27"
+],
+"themes/stone-circles/index.html": [
+"95113bd9b2",
+"2026-12-27"
+],
+"themes/thames/index.html": [
+"a0bcb31156",
+"2026-12-27"
+],
+"themes/the-devil/index.html": [
+"84f93460dc",
+"2026-12-27"
+],
+"themes/water/index.html": [
+"4e8b089187",
+"2026-12-27"
+],
+"themes/witches/index.html": [
+"0deb3dce64",
+"2026-12-27"
 ]
 }

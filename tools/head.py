@@ -18,7 +18,7 @@ def seen_words(h): return ' '.join(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|sty
 def sitemap():
     """Every page, with the day its words really changed (content/dates.json). Search engines stop believing dates that aren't true, so never set one by hand."""
     pages = [f for f in sorted(glob.glob('*.html')) if not re.search('http-equiv="refresh"|noindex', open(f, encoding='utf8').read())]
-    A = [(p, '' if p == 'index.html' else p) for p in sorted(pages, key=lambda p: p != 'index.html')] + [(f, f[:-10]) for f in sorted(glob.glob('counties/*/index.html'))] + [(f'places/{u}/index.html', f'places/{u}/') for u in sorted(SLUG.values()) if os.path.exists(f'places/{u}/index.html')]
+    A = [(p, '' if p == 'index.html' else p) for p in sorted(pages, key=lambda p: p != 'index.html')] + [(f, f[:-10]) for f in sorted(glob.glob('counties/*/index.html')) + sorted(glob.glob('customs/*/index.html')) + sorted(glob.glob('themes/*/index.html'))] + [(f'places/{u}/index.html', f'places/{u}/') for u in sorted(SLUG.values()) if os.path.exists(f'places/{u}/index.html')]
     f = 'content/dates.json'; old = J(f) if os.path.exists(f) else {}; new = {}
     for p, u in A:
         k = 'place:' + {v: k for k, v in SLUG.items()}[p.split('/')[1]] if p.startswith('places/') else p; m = words(p)
@@ -33,7 +33,7 @@ TITLES = J('content/titles.json')
 NAME = 'The Haunted Isles'
 JAMES = {'@type': 'Person', '@id': SITE + '#james', 'name': 'James Easley', 'url': SITE + 'about.html', 'sameAs': ['https://strangeadvantages.com', 'https://www.linkedin.com/in/jameseasley001']}
 HOME = {'@type': 'WebSite', '@id': SITE + '#site', 'name': NAME, 'url': SITE}
-LINKS = [('index.html', 'Map'), ('places.html', 'Places'), ('stories.html', 'Fireside tales'), ('plan.html', 'Trips'), ('scariest.html', 'Scariest'), ('trails.html', 'Trails'), ('sightings.html', 'Seen a ghost?'), ('calendar.html', 'Calendar'), ('patterns.html', 'Patterns'), ('pictures.html', 'Pictures'), ('about.html', 'About')]
+LINKS = [('index.html', 'Map'), ('places.html', 'Places'), ('stories.html', 'Fireside tales'), ('plan.html', 'Trips'), ('scariest.html', 'Scariest'), ('themes.html', 'Suggested trips'), ('sightings.html', 'Seen a ghost?'), ('calendar.html', 'Calendar'), ('patterns.html', 'Patterns'), ('pictures.html', 'Pictures'), ('about.html', 'About')]
 NOSCRIPT = '<noscript><nav aria-label="Main"><p style="padding:20px">' + ' '.join(f'<a href="{u}">{t}</a>' for u, t in LINKS) + '</p></nav></noscript>'  # the menu is drawn by js/nav.js, so this is the way round for anything that doesn't run it
 def seen(name, title, desc):
     """The title and the description a search result shows for a page."""

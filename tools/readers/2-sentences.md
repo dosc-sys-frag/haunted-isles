@@ -4,4 +4,6 @@ First reading. Take every sentence by itself, the line in italics first. List th
 
 Second reading. For each entry, read only the first sentence of each paragraph, one after another, as a list. Say if two or more begin in the same way or are built in the same way ("The cook... The statue... The household..."), and if any is a neat statement that announces something which the next sentence then explains.
 
+Third reading. Look for three or more sentences in a row that are short, or that begin with He, She, They, It, Then or So, one act after another. Quote the first few words of each run.
+
 Quote each one exactly, say which reading found it, and say in one plain line what is wrong. Mark it BAD or SMALL. Leave out matters of taste and anything you understood at once. If an entry is clean, say so. Don't rewrite anything.

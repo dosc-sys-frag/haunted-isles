@@ -31,6 +31,10 @@
   "title": "Alderley Edge, Cheshire: the wizard and the sleeping knights",
   "desc": "A farmer on his way to sell a white mare met an old man in grey on the Edge, who touched a bare rock with his wand and opened a pair of iron gates."
  },
+ "aldworth": {
+  "title": "Aldworth, Berkshire: the giant in the church wall",
+  "desc": "There are nine stone giants in the church at Aldworth. The tenth, John Ever Afraid, had given his soul to the Devil, and he was put somewhere else."
+ },
  "alloway": {
   "title": "Alloway Auld Kirk, Ayrshire: Tam o' Shanter and the witches",
   "desc": "The ruined church near Ayr where Tam o' Shanter saw a light coming through the walls, and stopped his horse to look in at the witches dancing."
@@ -115,6 +119,10 @@
   "title": "Bilsington Priory, Kent: the ghostly monks on the stairs",
   "desc": "The monks left this priory on the edge of Romney Marsh nearly five hundred years ago. People who lived there have stood against the wall to let them go past."
  },
+ "bisham": {
+  "title": "Bisham Abbey, Berkshire: the ghost of Lady Hoby",
+  "desc": "Lady Hoby is said to have beaten her son to death over his copybook at Bisham Abbey. In about 1840 some workmen found a heap of old copybooks under the floor."
+ },
  "blaskets": {
   "title": "Inis Mhic Uibhleáin, the Blaskets: where the fairy tune came in",
   "desc": "The one house on a far island off Dunquin in Kerry, where a man with a fiddle heard music come in from the sea at night and got up to follow it."
@@ -162,6 +170,10 @@
  "bottlebush": {
   "title": "Bottlebush Down, Dorset: the ghost of a prehistoric horseman",
   "desc": "An archaeologist driving home over the down in 1927 saw a bare-legged rider gallop beside his car, waving something at him, and then vanish at a burial mound."
+ },
+ "bradfield": {
+  "title": "Bradfield, Berkshire: the rectory full of spirits",
+  "desc": "In August 1649 a giant and a dragon came into the rector's bedroom at Bradfield. The spirits stayed for weeks, and they left pictures on the bricks of a chimney."
  },
  "bradley": {
   "title": "Bradley Woods, Lincolnshire: the ghost of the Black Lady",
@@ -243,6 +255,10 @@
   "title": "Calanais, Isle of Lewis: the false men turned to stone",
   "desc": "Giants who wouldn't be christened were turned to stone on this ridge on Lewis. On midsummer morning something called the Shining One walks up between them."
  },
+ "calverton": {
+  "title": "Gib Lane, Calverton: the ghosts of Lady Bennett and a butcher",
+  "desc": "Lady Bennett of Calverton, Buckinghamshire, was killed for her money in 1694, and her murderer was hung in chains behind her house. Both are said to walk."
+ },
  "canewdon": {
   "title": "Canewdon, Essex: the six witches and George Pickingill",
   "desc": "For as long as the church tower stands there'll be six witches in Canewdon. George Pickingill was master of them all, and he only had to whistle."
@@ -266,6 +282,10 @@
  "causeway": {
   "title": "Giant's Causeway, County Antrim: Finn and the giant",
   "desc": "Finn MacCool built a road to Scotland to fight a giant, and then saw the size of him. His wife Oonagh put him in the cradle with a bottle."
+ },
+ "caversham": {
+  "title": "Caversham, Berkshire: the angel with one wing",
+  "desc": "In September 1538 Dr London came to close the chapel at Caversham for Henry VIII. The thing that he wanted most was an angel with one wing, and it had gone."
  },
  "cerne": {
   "title": "Cerne Abbas Giant, Dorset: the giant who goes to drink",
@@ -291,6 +311,10 @@
   "title": "Charleville Castle, County Offaly: the ghost of Harriet Bury",
   "desc": "Harriet Bury was eight when she slid down the banister at Charleville in 1861. She sings on the stairs, and visitors have begun to leave toys for her."
  },
+ "chenies": {
+  "title": "Chenies Manor, Buckinghamshire: the ghost on the stairs",
+  "desc": "Henry VIII came to Chenies Manor with Catherine Howard in 1541. Somebody with a bad leg is still heard on the stairs that lead to the room she is said to have had."
+ },
  "chillingham": {
   "title": "Chillingham Castle, Northumberland: the ghost of the Radiant Boy",
   "desc": "Guests in the Pink Room at Chillingham were woken at midnight by a child crying in the wall. In the end they opened it, and it was ten feet thick."
@@ -302,6 +326,10 @@
  "chunquoit": {
   "title": "Chûn Quoit, Cornwall: the giant buried sitting up",
   "desc": "An old tomb on the moor above Morvah that has never lost its lid. The giant inside gave his castle to the young man who beat him, because he'd fought fair."
+ },
+ "claydon": {
+  "title": "Claydon House, Buckinghamshire: the ghost of Sir Edmund Verney",
+  "desc": "Sir Edmund Verney was killed at Edge Hill in 1642 holding the King's flag, and only his hand came home to Claydon House. He was last seen on the Red Stairs."
  },
  "cleary": {
   "title": "Bridget Cleary, County Tipperary: the changeling case of 1895",
@@ -330,6 +358,10 @@
  "coldrum": {
   "title": "Coldrum Long Barrow, Kent: the stones nobody can count",
   "desc": "A tomb under the Downs at Trottiscliffe, with ribbons in the tree beside it. At dawn on May Day the morris men come up to dance on the mound."
+ },
+ "combegibbet": {
+  "title": "Combe Gibbet, near Inkpen, Berkshire: the chains in the pond",
+  "desc": "Two murderers were hung in chains on the hill above Combe in 1676. Long after they had fallen down, the sheep on a farm near by began to die."
  },
  "combwell": {
   "title": "Combwell, Kent: the statue the servants didn't like",
@@ -367,6 +399,10 @@
   "title": "Creech Hill, Somerset: the Bullbeggar",
   "desc": "Two bodies were dug up on this hill near Bruton in the 1880s. After that something big and black came over the hedge at night, and one man fought it until dawn."
  },
+ "creslow": {
+  "title": "Creslow Manor, Buckinghamshire: the haunted room",
+  "desc": "In about 1850 a magistrate who didn't believe in ghosts agreed to sleep in the haunted room at Creslow Manor. In the morning his bed was empty."
+ },
  "culzean": {
   "title": "Culzean Castle, Ayrshire: the ghostly piper in the caves",
   "desc": "A piper was sent into the caves under Culzean with his dog, and the people above followed the sound of his pipes. Then there was nothing."
@@ -394,6 +430,10 @@
  "dinasemrys": {
   "title": "Dinas Emrys, Gwynedd: Merlin and the two dragons",
   "desc": "Every night something shook King Vortigern's tower to the ground. A boy called Merlin told him to dig, and there were two dragons asleep underneath."
+ },
+ "dintonhermit": {
+  "title": "The Dinton hermit, Buckinghamshire: who was he hiding from?",
+  "desc": "John Bigg gave up everything and went to live in a hole in the ground at Dinton, near Aylesbury. He asked for nothing but leather, and people wondered why."
  },
  "ditchlingwitch": {
   "title": "Ditchling Common, East Sussex: the witch and the wagons",
@@ -519,6 +559,10 @@
   "title": "Old Ferry Boat Inn, Holywell: the ghost of Juliet Tewsley",
   "desc": "There's a gravestone in the floor of this inn near St Ives, Cambridgeshire. On the night of 17 March the girl under it is said to come back to it."
  },
+ "fingest": {
+  "title": "Fingest, Buckinghamshire: the bishop's ghost",
+  "desc": "Henry Burghersh, Bishop of Lincoln, took the common at Fingest for a deer park and the people cursed him. After he died, one of his squires met him there."
+ },
  "flannan": {
   "title": "Flannan Isles lighthouse, Outer Hebrides: the empty rooms",
   "desc": "What the relief boat found on Eilean Mòr on Boxing Day 1900, where the island is, and why shepherds from Lewis wouldn't sleep a night on it."
@@ -538,6 +582,10 @@
  "galdenoch": {
   "title": "Galdenoch Castle, Galloway: the ghost that washed granny",
   "desc": "Agnew of Galdenoch shot the farmer who'd sheltered him, and the farmer's ghost moved in. He broke threads, sang down the minister and ducked the grandmother."
+ },
+ "gapdog": {
+  "title": "The black dog near Aylesbury, Buckinghamshire",
+  "desc": "A man near Aylesbury found a big black dog standing in a gap in the hedge on his way home from milking. It was there every night, until he tried to move it."
  },
  "georgecrawley": {
   "title": "The George Hotel, Crawley: the ghost of Mark Hurston",
@@ -647,6 +695,10 @@
   "title": "Hinton Ampner, Hampshire: the ghosts Mary Ricketts heard",
   "desc": "Doors slammed, silk rustled and voices talked in empty rooms at this old manor in the 1760s. Mary Ricketts's brother sat up for a week with his pistols."
  },
+ "hoebenham": {
+  "title": "Hoe Benham, Berkshire: the ghost in the lane",
+  "desc": "In 1907 a painter at Hoe Benham saw a large white pig following his friend down the lane. She hadn't seen it, and people in the village had met it before."
+ },
  "holyrood": {
   "title": "Palace of Holyroodhouse, Edinburgh: the ghost of Agnes Sampson",
   "desc": "Agnes Sampson, a midwife, was questioned here by the King and burned as a witch in 1591. In the 1990s a guest came running out of his room."
@@ -662,6 +714,10 @@
  "hurlers": {
   "title": "The Hurlers, Cornwall: the druid's gold cup",
   "desc": "Three rings of men turned to stone for playing on a Sunday, on the edge of Bodmin Moor, and a druid at the Cheesewring whose cup nobody could empty."
+ },
+ "hurley": {
+  "title": "Hurley Priory, Berkshire: the ghosts of the black monks",
+  "desc": "Colonel Rivers-Moore spent twenty years digging at Hurley, looking for Queen Edith's grave. As the digging went on, more and more people began to see monks."
  },
  "hylton": {
   "title": "Hylton Castle, Sunderland: the ghost of the Cauld Lad",
@@ -682,6 +738,10 @@
  "julliberriesgrave": {
   "title": "Julliberrie's Grave, Chilham: the giant or the witch",
   "desc": "A long green mound above the river at Chilham in Kent. A giant is in it, or a witch, or a hundred horsemen, and people have been digging since 1702."
+ },
+ "kennetspells": {
+  "title": "The Kennet Valley, Berkshire: Cowdrey, who could lay spells",
+  "desc": "A man was stealing turnips in the dark in the Kennet Valley, and when he turned to go home there was water all round the field. It was Cowdrey's field."
  },
  "kilmainham": {
   "title": "Kilmainham Gaol, Dublin: the ghosts in the chapel",
@@ -859,6 +919,10 @@
   "title": "Clootie Well, Munlochy: the wood full of rags",
   "desc": "Thousands of rags hang round this spring on the Black Isle. Each has been dipped in the water by somebody who was ill, and the pain goes as the cloth rots."
  },
+ "napierring": {
+  "title": "Great Linford, Buckinghamshire: the rector who asked an angel",
+  "desc": "Richard Napier, the rector of Great Linford, was a doctor who asked the archangel Raphael about his patients, and made a ring to cure the falling sickness."
+ },
  "navanfort": {
   "title": "Navan Fort, Armagh: Macha's race against the horses",
   "desc": "Macha's husband boasted that she could beat the king's horses. She was about to have a baby, and she asked the crowd to wait, and nobody would."
@@ -895,6 +959,10 @@
   "title": "Nine Ladies and Arbor Low, Derbyshire: the stone dancers",
   "desc": "Nine women and a fiddler were turned to stone on Stanton Moor. A few miles off, at Arbor Low, fifty great slabs lie on their backs like a clock."
  },
+ "nobleedden": {
+  "title": "Noble Edden, Aylesbury road: the ghost of a murdered man",
+  "desc": "William Edden was killed on the Aylesbury road in Buckinghamshire in 1828. His wife was at home in Thame, and she said that she had heard him and seen who did it."
+ },
  "northberwick": {
   "title": "North Berwick's Auld Kirk: the witches and the Devil, 1590",
   "desc": "The church by the harbour where witches were said to have met the Devil on Halloween, and the King of Scotland who questioned the accused himself."
@@ -910,6 +978,10 @@
  "ordsall": {
   "title": "Ordsall Hall, Salford: the ghost of Margaret Radclyffe",
   "desc": "Margaret Radclyffe died of grief for her twin brother in 1599 and is still looking for him here. There's a smell of roses, and a room where men are shoved."
+ },
+ "ostrich": {
+  "title": "The Ostrich, Colnbrook, Berkshire: the haunted Blue Room",
+  "desc": "In the old story the best bedroom at the inn at Colnbrook had a trapdoor under the bed, and a boiling pan below it. People still sleep in the Blue Room."
  },
  "overtoun": {
   "title": "Overtoun Bridge, Dumbarton: the bridge that dogs jump from",
@@ -1019,6 +1091,10 @@
   "title": "Rufford Old Hall, Lancashire: the ghost of the Grey Lady",
   "desc": "Elizabeth Hesketh's bridegroom was called away to war from the wedding feast. She promised that her ghost would stay in the house until he came home."
  },
+ "rumwold": {
+  "title": "St Rumbold's Well, Buckingham: the saint who was a baby",
+  "desc": "People came to Buckingham for centuries to pray to St Rumbold, a king's grandson who asked to be baptised as soon as he was born. His well is still there."
+ },
  "sandwood": {
   "title": "Sandwood Bay, Sutherland: the mermaid and the ghost sailor",
   "desc": "A farmer found a mermaid on a ledge here in January 1900. It's a four-mile walk over the moor, and there's a sailor who looks in at the window."
@@ -1038,6 +1114,10 @@
  "schooner": {
   "title": "The Schooner Hotel, Alnmouth: the ghosts of room 28",
   "desc": "A family is said to have been killed by smugglers in room 28 of this Northumberland hotel. Children cry in there, and a boy beats on the doors."
+ },
+ "schorn": {
+  "title": "John Schorne's well, Buckinghamshire: the Devil in a boot",
+  "desc": "John Schorne was rector of North Marston in about 1300, and he was said to have caught the Devil. Pilgrims came to his well for centuries, Henry VIII among them."
  },
  "semerwater": {
   "title": "Semerwater, North Yorkshire: the city under the lake",
@@ -1078,6 +1158,10 @@
  "solway": {
   "title": "Burgh Marsh, Cumbria: the Solway Firth Spaceman photograph",
   "desc": "A fireman from Carlisle photographed his daughter on the marsh in May 1964. When he fetched the pictures, somebody in white was standing behind her."
+ },
+ "southcote": {
+  "title": "Southcote, Reading, Berkshire: old Mr Blagrave's ghost",
+  "desc": "Whenever somebody took the house at Southcote away from Daniel Blagrave, his dead uncle came back and told them to leave. He was last seen in January 1662."
  },
  "soutra": {
   "title": "Souther Fell, Cumbria: the ghost army of 1745",
@@ -1130,6 +1214,10 @@
  "suttonhoo": {
   "title": "Sutton Hoo, Suffolk: the ghosts seen round the mounds",
   "desc": "A friend who came to stay with Edith Pretty kept seeing soldiers walk round one of the grassy mounds. In 1939 Basil Brown began to dig there."
+ },
+ "swallowfield": {
+  "title": "Swallowfield Park, Berkshire: the ghost and the Pitt diamond",
+  "desc": "A man used to be seen walking down the long gallery at Swallowfield Park. The family thought that he'd come about Thomas Pitt's famous diamond from India."
  },
  "talbot": {
   "title": "The Talbot Hotel, Oundle: the ghost of Mary, Queen of Scots",
@@ -1199,6 +1287,10 @@
   "title": "Wayland's Smithy, Oxfordshire: the smith nobody sees",
   "desc": "Leave your horse and a coin at this old tomb on the Ridgeway and don't look back. Wayland the smith will shoe him. The White Horse is close by."
  },
+ "wellhouse": {
+  "title": "Well House, Berkshire: the white lady on a white horse",
+  "desc": "In the 1880s people were afraid to meet the White Lady in the lanes round Well House. Another man in Berkshire once put out his hand to lead her sort of horse."
+ },
  "wemyss": {
   "title": "Wemyss Castle, Fife: the ghost of Green Jean",
   "desc": "Two girls saw a tall lady in green cross the room with a lamp and go into a cupboard of a room with no way out. When they opened the door it was empty."
@@ -1206,6 +1298,10 @@
  "westkennet": {
   "title": "West Kennet Long Barrow, Wiltshire: the priest and the hound",
   "desc": "At sunrise on the longest day a figure in white walks into this tomb near Avebury with a red-eared dog, and nobody sees them come out."
+ },
+ "whirlypit": {
+  "title": "The Whirly Pit, Olney: the Devil's coach",
+  "desc": "The pond at the north end of Olney, Buckinghamshire, was supposed to have no bottom. One night the Devil drove his coach and four headless horses into it."
  },
  "whitby": {
   "title": "Whitby Abbey, North Yorkshire: Dracula and the barguest",
@@ -1218,6 +1314,10 @@
  "willington": {
   "title": "Willington, Tyneside: Joseph Procter's haunted mill house",
   "desc": "Joseph Procter kept a diary of what his family heard in the house beside the mill, from 1834. There were footsteps in an empty room for twelve years."
+ },
+ "windsorcastle": {
+  "title": "Windsor Castle, Berkshire: the ghost of Sir George Villiers",
+  "desc": "In 1628 a man who worked at Windsor Castle was woken up by a ghost, who gave him a warning to take to the Duke of Buckingham and some secrets to prove it."
  },
  "winefride": {
   "title": "St Winefride's Well, Holywell: the saint who lost her head",

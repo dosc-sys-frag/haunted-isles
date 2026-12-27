@@ -1,0 +1,83 @@
+{
+ "id": "ostrich",
+ "nat": "England",
+ "n": "The Ostrich at Colnbrook",
+ "pl": "Colnbrook, near Slough, Berkshire",
+ "k": "haunt",
+ "era": "1100s, in the story",
+ "lat": 51.4836,
+ "lon": -0.5222,
+ "tag": "The landlord at Colnbrook had been waiting for a night when nothing would get in the way",
+ "text": [
+  "\"There's a fat pig to be had, if you want one,\" the landlord at Colnbrook used to say to his wife, when a man had come in by himself with a good deal of money on him. She'd tell him to put it in the sty. The guest was given the best bedroom, over the kitchen, where there was a beautiful carved bed with its feet nailed to the floor. The bed stood on a trapdoor. When he was asleep they went down to the kitchen and pulled out two iron pins, and he dropped straight into the great pan that they brewed the beer in, and it was boiling.",
+  "Thomas Cole was a clothier from Reading, and he was very rich, and they had been trying to get him into that room for some time. Four times something had stopped them. Once it was a man riding through the town shouting that London was on fire, and Cole got up and went back to see to his papers. On the fifth night he came in with his nose bleeding, and couldn't eat. He asked for a pen, to write a letter to a friend who had fallen on hard times, and when the landlord read the letter over it was Cole's own will. Some musicians came up to play to him, and he thought that it sounded like a bell being rung for a funeral. Then he stared at the landlord and his wife, and asked them why their hands were covered in blood.",
+  "There was nothing on their hands. He said that he was sorry, and he didn't know what was the matter with him, and he went to bed. The landlord would have left him alone, after that, but his wife fetched out the gold that Cole had given her to look after, and asked her husband if he could bear to lose it. So they pulled out the pins. When Cole was dead they threw him in the river.",
+  "In the night his horse broke out of the stable to get to a mare, and it was found on the road without him. When Cole's man came looking for his master the landlord ran away, and he was caught in Windsor Forest, and he and his wife were both hanged. He'd been a carpenter, and had made the trapdoor himself, and he said that there had been sixty people before Cole. Thomas Deloney put all this in a book in about 1600, and he said that it had happened five hundred years before that. The inn in his book is called the Crane. People in Colnbrook have long believed that it was the Ostrich.",
+  "One of the people who work at the Ostrich has seen a woman there with dark hair and a long white nightdress, and she was floating. The bedroom that's supposed to have been Cole's is called the Blue Room. People who have slept in it say that it turns very cold, and that there are noises inside the wardrobe when there's nothing in it. You can still ask for it."
+ ],
+ "visit": "The Ostrich is an inn on the High Street in Colnbrook, with rooms to stay in, and you can go in for a drink. Check that it's open before you travel.",
+ "grade": {
+  "last": "People who stay there still report things",
+  "by": "People who have slept in the Blue Room, and people who work at the inn",
+  "temper": 1,
+  "place": 3
+ },
+ "src": [
+  [
+   "Thomas Deloney, Thomas of Reading, the edition of 1632",
+   "https://archive.org/details/thomasofreadingo00delo"
+  ],
+  [
+   "Haunted Hosts, The Ostrich Inn",
+   "https://hauntedhosts.com/hotels/berkshire/the-ostrich-inn/"
+  ],
+  [
+   "M. J. Wayland, on the Ostrich and the Crane",
+   "https://www.mjwayland.com/year-one/ostrich-inn-murders/"
+  ],
+  [
+   "Charles G. Harper, The Old Inns of Old England, 1906",
+   "https://archive.org/details/oldinnsofoldengl01harpuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The fat pig, the bed, the pins and the pan; Cole's four escapes, the nosebleed, the will, the music, the blood; the horse; sixty people; the Crane",
+   "src": "https://archive.org/details/thomasofreadingo00delo"
+  },
+  {
+   "says": "The Blue Room, the cold, the wardrobe, the woman in white; eleven rooms to let; the story comes from a novel of about 1598",
+   "src": "https://hauntedhosts.com/hotels/berkshire/the-ostrich-inn/"
+  },
+  {
+   "says": "Taken to be the Crane, with no clear evidence",
+   "src": "https://www.mjwayland.com/year-one/ostrich-inn-murders/"
+  }
+ ],
+ "im": {
+  "f": "yard-ostrich-colnbrook-1906",
+  "w": 1100,
+  "h": 589,
+  "c": {
+   "a": "Charles G. Harper, The Old Inns of Old England, 1906",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/oldinnsofoldengl01harpuoft/page/n226"
+  },
+  "cap": "The yard of the Ostrich at Colnbrook in about 1906",
+  "x": [
+   {
+    "f": "ostrich-inn-colnbrook-1906",
+    "w": 1100,
+    "h": 487,
+    "c": {
+     "a": "Charles G. Harper, The Old Inns of Old England, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/oldinnsofoldengl01harpuoft/page/n218"
+    },
+    "cap": "The Ostrich from the street, in about 1906"
+   }
+  ]
+ },
+ "ex": null
+}

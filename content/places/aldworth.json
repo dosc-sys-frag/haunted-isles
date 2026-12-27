@@ -1,0 +1,89 @@
+{
+ "id": "aldworth",
+ "nat": "England",
+ "n": "John Ever Afraid",
+ "pl": "Aldworth, near Streatley, Berkshire",
+ "k": "folk",
+ "era": "1300s",
+ "lat": 51.51066,
+ "lon": -1.20311,
+ "tag": "The tenth of the stone giants at Aldworth had a good reason for staying out of the church",
+ "text": [
+  "Captain Richard Symonds was with the King's army in the spring of 1644, and wherever they stopped he went to look at the church and wrote down what was in it. At Aldworth it was giants. There were nine of them, knights and ladies cut in stone, taking up most of a very small church. The village called three of them John Long, John Strong and John Never Afraid. Not many years afterwards all nine were smashed about by people who thought that statues had no business in a church, and a good many of them have no hands now, or no head.",
+  "The tenth was outside, in a low arch in the south wall, level with the ground. He was a knight as well, with a shield on his chest, and Symonds thought that he looked older than any of the others. The village called this one John Ever Afraid. He'd given his soul to the Devil, and the Devil was to have it if he was buried in the church, and also if he was buried in the churchyard. So he was put into the wall, which was neither.",
+  "His arch was bricked up later on, because the damp was getting into the wall, and there are two accounts of what became of him. Some say that he was taken away before they did it. Others say that they left him lying there and built the bricks up in front of him. You can still see where the arch was, beside the south door.",
+  "The giants all belonged to one family, the de la Beches, and nobody can tell you which of them he was. Their names had been written out on parchment and hung up at the end of the aisle. But long before the captain got there Queen Elizabeth had come to see the giants, and the Earl of Leicester had taken the parchment down to show it to her, and it was never brought back."
+ ],
+ "visit": "The giants are inside St Mary's church at Aldworth, and the bricked-up arch is in the outside wall by the south door. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Richard Symonds's notebook, 1644, in the Berks, Bucks and Oxon Archaeological Journal, 1916",
+   "https://archive.org/details/berkshirearchaeo21berkuoft"
+  ],
+  [
+   "J. E. Vincent, Highways and Byways in Berkshire, 1906",
+   "https://archive.org/details/highwaysbywaysin00vinciala"
+  ],
+  [
+   "Handbook for Berkshire, 1902",
+   "https://archive.org/details/handbookforberks00unse"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "John Ever Afraid under the arch in the wall, 2 May 1644, older than the rest; the nine figures; the four Johns; bricked up by 1798",
+   "src": "https://archive.org/details/berkshirearchaeo21berkuoft"
+  },
+  {
+   "says": "The parchment, the Earl of Leicester and the Queen",
+   "src": "https://archive.org/details/highwaysbywaysin00vinciala"
+  },
+  {
+   "says": "Taken away, says the Handbook",
+   "src": "https://archive.org/details/handbookforberks00unse"
+  }
+ ],
+ "im": {
+  "f": "one-broken-stone-giants-aldworth-church",
+  "w": 805,
+  "h": 1100,
+  "c": {
+   "a": "Berks, Bucks and Oxon Archaeological Journal, 1915",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/berkshirearchaeo21berkuoft/page/n230"
+  },
+  "cap": "One of the broken stone giants in Aldworth church, about 1915",
+  "x": [
+   {
+    "f": "another-giants-lying-under-his-stone",
+    "w": 800,
+    "h": 1100,
+    "c": {
+     "a": "Berks, Bucks and Oxon Archaeological Journal, 1915",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/berkshirearchaeo21berkuoft/page/n226"
+    },
+    "cap": "Another of the giants, lying under his stone arch"
+   },
+   {
+    "f": "old-yew-churchyard-aldworth-1915",
+    "w": 802,
+    "h": 1100,
+    "c": {
+     "a": "Berks, Bucks and Oxon Archaeological Journal, 1915",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/berkshirearchaeo21berkuoft/page/n158"
+    },
+    "cap": "The old yew in the churchyard at Aldworth, about 1915"
+   }
+  ]
+ },
+ "ex": null
+}

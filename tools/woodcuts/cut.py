@@ -15,6 +15,7 @@ def branch(d,x,y,a,l,w,r,leaves=None,bend=0):
         if i>=2 and r.random()<.75: branch(d,px,py,a+r.choice([-1,1])*r.uniform(.45,1.),l*r.uniform(.42,.62),w*.5,r,leaves,bend)
     if leaves is not None: leaves.append((px,py))
     branch(d,px,py,a+r.uniform(-.4,.4),l*.66,w*.6,r,leaves,bend)
+PIG=[((800,752),9),((735,752),8),((704,836),6),((728,838),6)];EYES=(668,462);FACE=[];late=[];late2=[];tass=[]
 def cut(S,name,seed,V=0,moon=None):
     R=np.random.default_rng(seed);rr=random.Random(seed);v=f'_v{V}' if V else ''
     g=np.asarray(Image.open(f'g{S}{v}_0.png').convert('RGB')).astype(float)/255;N=np.asarray(Image.open(f'g{S}{v}_1.png').convert('RGB')).astype(float)/255*2-1
@@ -27,7 +28,7 @@ def cut(S,name,seed,V=0,moon=None):
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
     if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84)}[S] if moon is None else moon
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84)}[S] if moon is None else moon
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -60,7 +61,7 @@ def cut(S,name,seed,V=0,moon=None):
     if S!=2: ink|=(dark>.9)&~sky; ink&=~((dark<.17)&~sky)
     if S>=3: ink|=(M==3)|(M==7);ink&=~(M==5)
     if S in(5,6,7): ink=np.where(M==4,(tri(yy+.12*xx+w*.6,15)<.42+.5*dark)|(tri(xx+np.floor((yy+.12*xx+w*.6)/15)*11+3*j2,24)<.13),ink)
-    if S==9: ink=np.where(M==6,(tri(yy+5*j2+3*np.sin(xx/60),13+(yy-600)/70)<np.clip(.16+.75*dark+.35*(noise(R,120,2)-.5),0,.95))&(noise(R,60,2)>.33),ink)
+    if S in(9,17,23): ink=np.where(M==6,(tri(yy+5*j2+3*np.sin(xx/60),13+(yy-600)/70)<np.clip(.16+.75*dark+.35*(noise(R,120,2)-.5),0,.95))&(noise(R,60,2)>.33),ink)
     s_l=tri(skyl,15);near=dm<mr*3.3
     ink=np.where(sky,(s_l<sd+.05*j3)&(sd>.1),ink)
     halo=sky&near&(dm>mr+16);ink=np.where(halo,(tri(ring,17)<.32*np.clip((dm-mr)/(mr*2.2),.15,1)+.18+.08*j3),ink)
@@ -78,10 +79,21 @@ def cut(S,name,seed,V=0,moon=None):
         ink=np.where(M==8,(dark>.45)&(tri(xx*.97+yy*.10+w*.5,11)<np.clip((dark-.42)*1.25,0,np.where(xx>1000,.34,.8))),ink)
         ink|=(M==3)|(M==7);ink&=~(M==5)
         ink|=sky&(dm<mr-7);ink&=~(sky&(np.abs(dm-mr)<7))
+    if S==12:
+        # sooty bricks, with some light on them from below, where the fire is
+        soot=np.clip(.62-.50*np.exp(-(((xx-800)/560)**2+((yy-690)/420)**2))+.30*np.clip((500-yy)/500,0,1),0,.93)
+        ink=(tri(xx*.30+yy*.95+w,11)<np.clip(soot+.55*(dark-.35),.05,.95))|((cr<(dark-.62)*1.8)&(dark>.62))
+    if S==13:
+        # the light has nothing carrying it: the hall is cut in lines that run out from it, and gets darker the further off it is
+        gx,gy=812,560;gd=np.hypot((xx-gx)*1.0,(yy-gy)*.52)+8*j2;ray=tri(np.arctan2(yy-gy-60,xx-gx)*150+3*j2,9.5);far=np.clip((gd-70)/560,0,1)
+        ink=np.where((M==2)|(M==1),ray<np.clip(.05+1.02*far+.40*(dark-.45),.03,.86),ink);ink=np.where(M==8,tri(xx+3*j2,13)<np.where((xx-gx)*N[...,0]>0,.72,.30),ink);ink|=(M==3)|(M==7);ink&=~(M==5)
+    if S==16:
+        sh=np.clip(.12+1.05*np.clip(nx*.95+.10,0,1)+.25*dark,0,.95);ink=np.where(M==2,(tri(xx*.35+yy*.95+w-60*nx*nx,12)<sh)|((tri(rock2,11)<(sh-.62)*1.6)),ink)
+    if S==17: ink=np.where(M==4,noise(R,15,2)<np.clip(.36+.60*dark,0,.95),ink)
     # outlines, where one thing stops in front of another
     Zg=np.log(np.where(sky,60,Z)+1);e=np.maximum(np.abs(np.roll(Zg,2,1)-np.roll(Zg,-2,1)),np.abs(np.roll(Zg,2,0)-np.roll(Zg,-2,0)))>.075
     e|=(np.roll(M,2,1)!=np.roll(M,-2,1))|(np.roll(M,2,0)!=np.roll(M,-2,0))
-    cre=(1-np.clip((N*np.roll(N,3,1)).sum(-1),0,1)+1-np.clip((N*np.roll(N,3,0)).sum(-1),0,1));e|=(cre>.62)&~sky&(M==2)&(S!=11)
+    cre=(1-np.clip((N*np.roll(N,3,1)).sum(-1),0,1)+1-np.clip((N*np.roll(N,3,0)).sum(-1),0,1));e|=(cre>.62)&~sky&(M==2)&(S not in(11,12,13))
     ink|=binary_dilation(e,iterations=2)
     # what is drawn on top by hand: a bent tree, ferns, rags, ivy, tufts of grass
     A=Image.new('L',(W,H));d=ImageDraw.Draw(A);white=Image.new('L',(W,H));dw=ImageDraw.Draw(white)
@@ -127,6 +139,58 @@ def cut(S,name,seed,V=0,moon=None):
     if V==0 and S==7: branch(d,1430,900,1.75,215,30,rr,None,.03);d.polygon([(1384,934),(1415,850),(1445,850),(1500,940)],fill=255)
     if V==0 and S==6: branch(d,190,930,1.35,235,32,rr,None,-.02);d.polygon([(140,966),(174,880),(207,880),(262,972)],fill=255)
     if V==0 and S==9: branch(d,1400,700,2.05,200,26,rr,None,.05);d.polygon([(1362,730),(1387,655),(1413,655),(1460,735)],fill=255)
+    if S==12:
+        # the nail, pushed into the mortar on the right, with its paper glued on and tied, and a tassel at each end of the string
+        def pl(P,fill,edge=9): dw.polygon(P,fill=0);d.polygon(P,fill=255);
+        def shape(P,e=8): d.line(P+[P[0],P[1]],fill=255,width=e*2,joint='curve');dw.polygon(P,fill=255)
+        halo=lambda P,e=24: d.line(P+[P[0],P[1]],fill=0,width=e)
+        d.polygon([(560,700),(640,665),(1130,640),(1150,720),(1010,800),(640,800)],fill=255)
+        shape([(420,520),(1120,592),(1122,636),(424,588)]);shape([(372,470),(420,462),(438,520),(436,590),(410,652),(368,640),(352,560)])
+        for i in range(26):
+            x=446+i*8;yy1=524+(x-420)*.10;dw.line([x,yy1+20,x+4,yy1+62],fill=0);d.line([x,yy1+34,x+3,yy1+60],fill=0)
+        paper=[(610,470),(700,482),(830,480),(960,510),(1010,506),(1022,600),(1006,690),(920,676),(800,684),(690,668),(604,676),(616,580)];shape(paper)
+        late.append(paper)
+        for cx in(748,790,830,872): late2.append([(cx+rr.uniform(-5,5),472),(cx+16,540),(cx+14,620),(cx-4+rr.uniform(-5,5),690)])
+        for P in([(770,690),(752,770),(716,850),(700,905)],[(842,690),(862,790),(902,880),(910,962)]):
+            d.line(P,fill=255,width=20,joint='curve');dw.line(P,fill=255,width=9,joint='curve');x,y=P[-1];shape([(x-15,y),(x+15,y),(x+20,y+34),(x+44,y+138),(x+16,y+146),(x-12,y+142),(x-42,y+134),(x-20,y+34)],7);tass.append((x,y))
+    if S==14:
+        # an old thorn in a hedge, leaning, with the buds showing pale on every twig, and the people who came to look
+        tips=[]
+        for a,l,w in((1.95,250,56),(1.35,215,44),(2.5,170,34)): branch(d,770,800,a,l,w,rr,tips,.02 if a>1.5 else -.02)
+        d.polygon([(690,985),(728,890),(735,780),(790,770),(822,880),(872,990)],fill=255)
+        for x,y in tips:
+            for _ in range(1 if rr.random()<.55 else 0):
+                q=rr.uniform(2.2,4.2);x2,y2=x+rr.uniform(-4,4),y+rr.uniform(-4,4);dw.ellipse([x2-q,y2-q*.8,x2+q,y2+q*.8],fill=255);d.ellipse([x2-q-2,y2-q*.8-2,x2+q+2,y2+q*.8+2],fill=255) if 0 else None
+        for i in range(95):
+            x=60+i*15.8+rr.uniform(-6,6);
+            if 640<x<930: continue
+            branch(d,x,985+rr.uniform(-12,10),1.57+rr.uniform(-.5,.5),rr.uniform(26,46),6,rr)
+        for x,y,h,f in((1130,1075,235,-1),(1215,1085,215,-1),(1318,1070,240,-1),(455,1085,225,1),(372,1070,200,1)):
+            d.polygon([(x-h*.17,y),(x-h*.13,y-h*.45),(x-h*.12,y-h*.76),(x+h*.11,y-h*.77),(x+h*.15,y-h*.42),(x+h*.19,y)],fill=255);d.ellipse([x-h*.075+f*4,y-h*.97,x+h*.075+f*4,y-h*.76],fill=255);d.polygon([(x-h*.14+f*4,y-h*.90),(x+h*.14+f*4,y-h*.92),(x+h*.075+f*4,y-h*1.01),(x-h*.075+f*4,y-h*1.0)],fill=255)
+        x,y=1060,985;dw.ellipse([x-24,y-26,x+24,y+26],fill=255);d.rectangle([x-13,y-19,x+13,y+19],outline=255,width=5);d.line([x-13,y-19,x,y-34,x+13,y-19],fill=255,width=5);d.line([x,y-34,1108,y-70],fill=255,width=8)
+    if S==15:
+        # the oak, and the dead going round it with joined hands
+        tips=[]
+        for a,l,w in((2.35,215,70),(1.80,235,78),(1.25,225,72),(.70,205,60)): branch(d,800+math.cos(a)*40,640,a,l,w,rr,tips,0)
+        d.polygon([(590,985),(668,925),(702,830),(706,690),(745,600),(858,600),(894,700),(900,835),(938,930),(1020,985)],fill=255)
+        for i in range(46):
+            t=rr.random();x=715+rr.random()*165;y=640+t*270;dw.line([x,y,x+rr.uniform(-6,6),y+rr.uniform(18,46)],fill=255,width=3)
+        P=[(250,1010,1.0,-.12),(455,1065,1.08,.10),(675,1100,1.14,-.07),(925,1100,1.14,.08),(1145,1065,1.08,-.10),(1350,1010,1.0,.12)];hands=[]
+        for n,(x,y,k,t) in enumerate(P):
+            up=1 if n%2 else 0;R2=lambda a,b:(x+(a*math.cos(t)-b*math.sin(t))*k,y+(a*math.sin(t)+b*math.cos(t))*k)
+            bone=lambda p,q,w:(d.line([p,q],fill=255,width=int((w+7)*k)),dw.line([p,q],fill=255,width=int(w*k)),[dw.ellipse([c[0]-w*.75*k,c[1]-w*.75*k,c[0]+w*.75*k,c[1]+w*.75*k],fill=255) for c in(p,q)])
+            hip=R2(0,-108);sh=R2(0,-196)
+            for (kx,ky,fx,fy) in(((-30,-62,-22,-4),(38,-74,54,-22)) if up else ((30,-62,24,-4),(-38,-74,-56,-24))): bone(R2(0+(8 if kx>0 else -8),-106),R2(kx,ky),7);bone(R2(kx,ky),R2(fx,fy),6);bone(R2(fx,fy),R2(fx+(14 if kx>0 else -14),fy+3),5)
+            bone(hip,sh,7)
+            for j in range(5):
+                yy1=-188+j*13;ww=30-abs(j-1.5)*3;d.line([R2(-ww,yy1+7),R2(0,yy1),R2(ww,yy1+7)],fill=255,width=int(13*k));
+            for j in range(5):
+                yy1=-188+j*13;ww=30-abs(j-1.5)*3;dw.line([R2(-ww,yy1+7),R2(0,yy1),R2(ww,yy1+7)],fill=255,width=int(6*k))
+            bone(R2(-15,-110),R2(15,-110),10)
+            for sd in(-1,1):
+                el=R2(sd*52,-176);ha=R2(sd*96,-198-12*up);bone(R2(sd*27,-192),el,6);bone(el,ha,5);hands.append(ha)
+            c=R2(0,-232);r=22*k;d.ellipse([c[0]-r-5,c[1]-r-6,c[0]+r+5,c[1]+r+4],fill=255);dw.ellipse([c[0]-r,c[1]-r,c[0]+r,c[1]+r*.8],fill=255);j0=R2(0,-213);d.rectangle([j0[0]-15*k,j0[1]-9*k,j0[0]+15*k,j0[1]+9*k],fill=255);dw.rectangle([j0[0]-12*k,j0[1]-8*k,j0[0]+12*k,j0[1]+6*k],fill=255);FACE.append((c,j0,k))
+        for a,b in zip(hands[1::2],hands[2::2]): d.line([a,b],fill=255,width=11);dw.line([a,b],fill=255,width=5)
     if S==4:
         for _ in range(330):
             t0=rr.random();x=IVY[V]+rr.gauss(0,26)*(1.7-t0)+t0*18;y=760-t0*330+rr.gauss(0,14);xi,yi=int(min(W-1,max(0,x))),int(min(H-1,max(0,y)))
@@ -148,7 +212,89 @@ def cut(S,name,seed,V=0,moon=None):
             d.polygon(q([(-74,-30),(-40,-40),(40,-44),(76,-38),(44,-24),(-38,-20)]),fill=255);d.polygon(q([(-34,-38),(-27,-92),(26,-96),(36,-42)]),fill=255)
             for a in(-15,15): d.ellipse([x+(a-4.5)*k,y-7*k,x+(a+4.5)*k,y+3.5*k],fill=255);d.line(q([(a-10,-13+(3 if a<0 else -3)),(a+10,-13+(-3 if a<0 else 3))]),fill=255,width=4)
             d.line(q([(1,-2),(-4,14),(4,16)]),fill=255,width=3);d.ellipse([x-6*k,y+24*k,x+7*k,y+38*k],fill=255)
+    if S in(20,21,23): ink=np.where(M==8,(tri(rock,15)<np.clip((dark-.70)*1.0,0,.17)),ink);ink|=(M==3)|(M==7);e8=binary_dilation(M==8,iterations=5)&(M!=8);ink=np.where(e8,True,ink)
+    if S==18:
+        # the stone is left pale, and two gibbets and a date are cut into it. The irons hang empty
+        ink=np.where(M==8,(tri(rock,14)<np.clip(dark-.42,0,.55))|(noise(R,9,2)>.86),ink)
+        F=Image.new('L',(W,H));df=ImageDraw.Draw(F);ys,xs=np.where(M==8);x0,x1,y0,y1=np.percentile(xs,1),np.percentile(xs,99),np.percentile(ys,1),np.percentile(ys,99);q=lambda u,v:(x0+u*(x1-x0),y0+v*(y1-y0))
+        def cutl(P,k): df.line([q(*c) for c in P],fill=255,width=k,joint='curve')
+        for u,s in((.12,1),(.88,-1)):
+            cutl([(u,.90),(u+.004,.12)],15);cutl([(u-.02*s,.13),(u+.20*s,.15)],14);cutl([(u,.32),(u+.09*s,.15)],10);cutl([(u+.17*s,.15),(u+.17*s,.33)],7);cutl([(u-.06,.91),(u+.06,.90)],12)
+        g=lambda P:cutl([(.375+a*.24,.46+b*.38) for a,b in P],11)
+        g([(.04,.16),(.10,.02),(.10,1)]);g([(.45,.04),(.33,.18),(.25,.48),(.25,.78),(.33,.98),(.43,.92),(.46,.70),(.39,.52),(.27,.62)]);g([(.74,.42),(.59,.45),(.56,.22),(.65,.02),(.77,.10),(.78,.40),(.72,.78),(.60,1)]);g([(.90,.08),(1.04,.02),(1.10,.24),(.98,.46),(1.12,.66),(1.06,.94),(.88,.98)])
+        ink|=np.asarray(F)>0
+        ys,xs=np.where(M==7);tip=xs.min();ty=int(np.median(ys[xs<tip+25]));cx,cy=tip+34,ty+22;d.line([cx,cy,cx,cy+62],fill=255,width=6);cy+=60
+        for r0,r1,h0 in((26,26,0),(40,44,92),(38,34,176),(24,22,250)): d.ellipse([cx-r0,cy+h0-9,cx+r1,cy+h0+9],outline=255,width=6)
+        for a in(-1,-.38,.38,1): d.line([(cx,cy-24),(cx+a*26,cy),(cx+a*42,cy+92),(cx+a*36,cy+176),(cx+a*23,cy+250)],fill=255,width=6,joint='curve')
+        for i in range(46):
+            x=70+i*33+rr.uniform(-12,12);
+            for j in range(4): d.line([x+j*5,1090+rr.uniform(-8,8),x+j*5+rr.uniform(-16,16),1090-rr.uniform(25,75)],fill=255,width=4)
+    if S==22:
+        # what the spirits left on the bricks: the world in two halves, and a coach and four. The bricks themselves are only their joints
+        ys,xs=np.where(M==8);x0,x1=int(np.percentile(xs,.5)),int(np.percentile(xs,99.5));F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+        for k,y in enumerate(range(0,H,46)):
+            df.line([x0,y+rr.uniform(-2,2),x1,y+rr.uniform(-2,2)],fill=255,width=6)
+            for x in range(x0-60+(k%2)*56,x1,112): df.line([x,y,x+rr.uniform(-2,2),y+46],fill=255,width=6)
+        vg=np.clip(np.hypot((xx-(x0+x1)/2)/760,(yy-420)/640)-.42,0,.5);ink=np.where(M==8,(np.asarray(F)>0)|(tri(rock,13)<vg*1.1),ink);ink&=~(M==5);ink|=(M==7)|(M==3)
+        F=Image.new('L',(W,H));df=ImageDraw.Draw(F);Wh=Image.new('L',(W,H));dh=ImageDraw.Draw(Wh);cx=(x0+x1)//2;r=150
+        LAND=[[(-60,-70),(-20,-98),(26,-92),(44,-60),(18,-30),(-4,-6),(-26,-24),(-52,-40)],[(2,0),(40,10),(56,40),(30,84),(10,104),(2,60),(-10,26)]],[[(-62,-52),(-18,-96),(48,-88),(104,-50),(92,-8),(60,4),(40,-14),(10,-28),(-36,-30)],[(-70,-20),(-22,-22),(6,2),(-6,40),(-30,84),(-48,46),(-60,10)],[(58,44),(96,40),(88,74),(56,72)]]
+        for s,L2 in zip((-1,1),LAND):
+            c=(cx+s*(r+4),232);dh.ellipse([c[0]-r,c[1]-r,c[0]+r,c[1]+r],fill=255);df.ellipse([c[0]-r,c[1]-r,c[0]+r,c[1]+r],outline=255,width=8)
+            for k in(.36,.72): df.ellipse([c[0]-r*k,c[1]-r,c[0]+r*k,c[1]+r],outline=255,width=3)
+            for k in(-.62,-.32,0,.32,.62): e=r*(1-k*k)**.5;df.line([c[0]-e,c[1]+k*r,c[0]+e,c[1]+k*r],fill=255,width=3)
+            for P in L2: df.polygon([(c[0]+a+rr.uniform(-4,4),c[1]+b+rr.uniform(-4,4)) for a,b in P],fill=255)
+        ox,oy=cx+150,520
+        dh.rounded_rectangle([ox-10,oy-92,ox+200,oy+20],30,fill=255);df.rounded_rectangle([ox-6,oy-88,ox+196,oy+10],26,outline=255,width=8);df.line([ox+2,oy-40,ox+190,oy-40],fill=255,width=5)
+        for a in(30,112): df.rectangle([ox+a,oy-76,ox+a+50,oy-42],fill=255);dh.ellipse([ox+a+15,oy-74,ox+a+36,oy-46],fill=0)
+        for a,b in((22,34),(168,44)):
+            q=(ox+a,oy+20);df.ellipse([q[0]-b,q[1]-b,q[0]+b,q[1]+b],outline=255,width=8)
+            for k in range(8): df.line([q[0],q[1],q[0]+b*math.cos(k*.785),q[1]+b*math.sin(k*.785)],fill=255,width=4)
+        df.ellipse([ox-34,oy-118,ox-10,oy-94],fill=255);df.polygon([(ox-44,oy-40),(ox-2,oy-40),(ox-8,oy-96),(ox-34,oy-96)],fill=255);df.line([ox-24,oy-76,ox-120,oy-120],fill=255,width=4)
+        for k in range(4):
+            hx,hy=ox-110-(k//2)*165-(k%2)*34,oy-8+(k%2)*10
+            df.ellipse([hx-62,hy-40,hx+36,hy+4],fill=255);df.polygon([(hx-40,hy-30),(hx-64,hy-22),(hx-96,hy-72),(hx-74,hy-82)],fill=255);df.polygon([(hx-74,hy-84),(hx-94,hy-76),(hx-124,hy-50),(hx-114,hy-40),(hx-86,hy-54)],fill=255)
+            for a,b in((-50,-84),(-40,-58),(16,40),(26,4)): df.line([(hx+a,hy-8),(hx+(a+b)/2-6,hy+22),(hx+b,hy+44)],fill=255,width=9,joint='curve')
+            df.line([(hx+34,hy-28),(hx+58,hy-14),(hx+62,hy+8)],fill=255,width=7)
+        df.line([ox,oy-14,ox-300,oy-16],fill=255,width=4)
+        ink&=~(np.asarray(Wh)>0);ink|=np.asarray(F)>0
+        # the fire
+        Fl=Image.new('L',(W,H));dl=ImageDraw.Draw(Fl)
+        for i in range(9):
+            x=cx-150+i*36;h0=rr.uniform(70,170)*(1-abs(i-4)/7);dl.polygon([(x-20,1050),(x-12,1050-h0*.5),(x+rr.uniform(-10,12),1050-h0),(x+14,1050-h0*.45),(x+20,1050)],fill=255)
+        ink&=~(np.asarray(Fl)>0)
+    if S==20:
+        for (x,y),k in PIG: d.ellipse([x-k,y-k,x+k,y+k],fill=255)
+    if S==19:
+        # the eyes, left as bare paper in the black of its head, and the hoops of the two pails
+        ex,ey=EYES
+        for a in(-1,1): dw.ellipse([ex+a*25-13,ey-10,ex+a*25+13,ey+11],fill=255);d.ellipse([ex+a*25-4,ey-4,ex+a*25+4,ey+5],fill=255)
     if S==8: ink|=np.asarray(A)>0;ink&=~(np.asarray(white)>0)
+    elif S in(12,14,15):
+        ink|=np.asarray(A)>0;ink&=~(np.asarray(white)>0)
+        if S==12:
+            F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            for i in range(70):
+                x=rr.uniform(620,1005);y=rr.uniform(600,668);df.line([x,y,x+rr.uniform(-5,8),min(674,y+rr.uniform(16,40))],fill=255,width=4)
+            for i in range(26):
+                x=rr.uniform(960,1012);y=rr.uniform(516,660);df.line([x,y,x+22,y+rr.uniform(4,14)],fill=255,width=5)
+            for i in range(60):
+                x=rr.uniform(450,600);y=560+(x-420)*.09;df.line([x,y,x+3,y+rr.uniform(10,30)],fill=255,width=4)
+            for i in range(16): y=490+i*9;df.line([362+abs(i-8),y,386+rr.uniform(0,12),y+3],fill=255,width=4)
+            df.line([(420,466),(436,522),(434,592),(410,650)],fill=255,width=6)
+            for P in late2: df.line(P,fill=255,width=17,joint='curve')
+            for x,y in tass:
+                df.line([x-20,y+34,x+20,y+34],fill=255,width=9)
+                for i in range(7): df.line([x-15+i*5,y+40,x-34+i*11.5,y+132],fill=255,width=3)
+            G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2)
+            for P in late2: dg.line(P,fill=255,width=5,joint='curve')
+            ink|=np.asarray(F)>0;ink&=~(np.asarray(G2)>0)
+        if S==15:
+            F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            for c,j0,k in FACE:
+                for a in(-11,11): df.ellipse([c[0]+(a*.82-6.5)*k,c[1]-9*k,c[0]+(a*.82+6.5)*k,c[1]+6*k],fill=255)
+                df.polygon([(c[0],c[1]+8*k),(c[0]-4*k,c[1]+16*k),(c[0]+4*k,c[1]+16*k)],fill=255);df.line([j0[0]-9*k,j0[1]-1,j0[0]+9*k,j0[1]-1],fill=255,width=3)
+                for a in(-6,0,6): df.line([j0[0]+a*k,j0[1]-5*k,j0[0]+a*k,j0[1]+4*k],fill=255,width=2)
+            ink|=np.asarray(F)>0
     else: ink&=~(np.asarray(white)>0);ink|=np.asarray(A)>0
     # cut by hand: soften, warp, and sharpen again
     I=G(ink.astype(float),1.7);I=mc(I,[yy+2.4*j2+1.2*j3,xx+2.4*np.roll(j2,300,1)+1.2*np.roll(j3,90,0)],order=1,mode='nearest')
@@ -166,7 +312,7 @@ def cut(S,name,seed,V=0,moon=None):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-K=dict(zip(range(12),'stones mound fort well tower inn house church wood bridge combwell burton'.split()))
+K=dict(zip(range(24),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote'.split()))
 MOON={(0,1):(1180,250,82),(0,2):(1240,330,90),(0,3):(480,300,96),(1,1):(1270,215,80),(1,2):(1330,250,70),(1,3):(1210,280,96),(2,1):(360,230,82),(2,2):(800,190,74),(2,3):(1300,180,70),(3,1):(330,250,82),(3,2):(1290,260,86),(3,3):(400,330,88),(4,1):(340,300,92),(4,2):(1330,230,78),(4,3):(800,230,84),(5,1):(1370,240,76),(5,2):(760,190,68),(5,3):(330,190,64),(6,1):(360,300,98),(6,2):(330,250,80),(6,3):(1390,280,80),(7,1):(420,260,90),(7,2):(1080,260,88),(7,3):(780,280,92),(8,1):(560,290,88),(8,2):(800,250,100),(8,3):(1080,330,84),(8,4):(640,250,92),(9,1):(420,220,86),(9,2):(1180,260,100),(9,3):(820,215,80)}
 # x, foot, lean, length, width, bend: the bent trees that belong in each one
 TREES={0:{2:[(1330,905,1.8,210,26,.03)],3:[(300,900,1.3,170,22,-.04)]},1:{2:[(1440,900,1.9,200,26,.03)],3:[(180,950,1.2,200,28,-.03)]},2:{1:[(1380,1060,1.9,170,24,.04)],2:[(210,1010,1.3,150,22,-.04),(1400,1080,1.8,170,24,.04)],3:[(260,1080,1.2,190,26,-.04)]},3:{1:[(1330,640,2.0,190,24,.04)],2:[(230,820,1.2,230,30,-.03)],3:[(1370,860,1.9,240,32,.03)]},4:{1:[(1420,960,1.9,190,26,.04)],3:[(180,980,1.2,190,26,-.04)]},5:{1:[(150,950,1.3,220,30,-.02)],2:[(1440,960,1.8,260,34,.03)],3:[(190,960,1.25,230,30,-.03)]},6:{1:[(1370,960,1.85,260,34,.03)],2:[(190,900,1.25,240,32,-.03)],3:[(230,930,1.3,250,32,-.03)]},7:{1:[(210,900,1.3,240,32,-.03)],2:[(250,840,1.2,220,30,-.03)],3:[(1400,900,1.85,250,34,.03)]},9:{1:[(1400,700,2.0,170,22,.04)],2:[(1330,640,1.9,170,22,.04)],3:[(230,720,1.2,190,24,-.04)]}}

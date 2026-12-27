@@ -3,7 +3,7 @@
  "n": "Windsor Great Park",
  "pl": "Windsor, Berkshire",
  "nat": "England",
- "k": "strange",
+ "k": "folk",
  "era": "1597 to now",
  "lat": 51.444444444,
  "lon": -0.604166666,
@@ -29,14 +29,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "herne",
-  "w": 600,
-  "h": 900,
+  "f": "herne-hunter-showing-himself-henry-viii",
+  "w": 857,
+  "h": 1100,
   "c": {
-   "a": "Smithr32",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Windsor_Great_Park.jpg"
-  }
+   "a": "George Cruikshank, in Windsor Castle by W. H. Ainsworth, 1843",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/castlehis00ainswindsorrich/page/n233"
+  },
+  "cap": "Herne the Hunter showing himself to Henry VIII at Windsor",
+  "x": [
+   {
+    "f": "herne-carrying-woman-off-into-burning",
+    "w": 1100,
+    "h": 760,
+    "c": {
+     "a": "George Cruikshank, in Windsor Castle by W. H. Ainsworth, 1843",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castlehis00ainswindsorrich/page/n333"
+    },
+    "cap": "Herne carrying a woman off into the burning forest"
+   },
+   {
+    "f": "haunted-beech-tree-park-windsor",
+    "w": 796,
+    "h": 1100,
+    "c": {
+     "a": "W. Alfred Delamotte, in Windsor Castle by W. H. Ainsworth, 1844",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/windsorcastle00ains/page/n292"
+    },
+    "cap": "A haunted beech tree in the park at Windsor"
+   },
+   {
+    "f": "herne",
+    "w": 600,
+    "h": 900,
+    "c": {
+     "a": "Smithr32",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Windsor_Great_Park.jpg"
+    },
+    "cap": "The Long Walk at Windsor"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,65 @@
+{
+ "id": "napierring",
+ "nat": "England",
+ "n": "The angel at Great Linford",
+ "pl": "Great Linford, near Milton Keynes, Buckinghamshire",
+ "k": "folk",
+ "era": "1590 to 1634",
+ "lat": 52.0718,
+ "lon": -0.76,
+ "tag": "The rector of Great Linford used to leave sick people waiting while he went to ask about them",
+ "text": [
+  "At the end of the gallery in the rectory at Great Linford there was a closet, and when people came to Richard Napier to be cured, he left them waiting and went into it. A boy of eight who had been brought to see him, in about 1625, looked round the door and saw him on his knees. He was asking the archangel Raphael about his patients. The angel told him who would get better and who wouldn't, and Napier wrote the answers in his notebooks with a mark beside them, to show that they weren't his own.",
+  "Napier was the rector for more than forty years, but he'd broken down in the pulpit one day and never went into it again, and he paid other men to preach. People came from miles around to be treated by him instead, and he gave most of what they paid him to the poor. Once he asked the angel whether there were more good spirits in the world or more bad ones, and he was told that there were more good.",
+  "When the stars were right for it he made rings, to cure the falling sickness, which is epilepsy. A girl who was given one had no more fits until some strict clergymen told her parents that it was the Devil's work, and her parents threw it down the well. She was ill for a long time before they had the well cleaned out and found it. With the ring back on her finger she had a year or two of peace. Then the clergymen heard about it, and kept on at her parents until it was got rid of for good, and the fits came back worse than ever. Napier wouldn't make her another. People who despised God's mercies, he said, didn't deserve to have them.",
+  "He knew the day and the hour of his own death, and he was on his knees when it came, on 1 April 1634. Everything he had went to his nephew, Sir Richard Napier, who was a doctor in London. Many years later Sir Richard was on a journey from Bedfordshire, and stopped at an inn, and when he was shown up to his room there was a dead man lying on the bed. He looked more closely and saw that it was himself. There was nothing wrong with him at the time. He went on to a friend's house in Berkshire, and he died there."
+ ],
+ "visit": "Napier's church, St Andrew's, stands in the old village beside Great Linford Manor Park, which is open to everybody. Nobody wrote down where the well was. You can read his notebooks free on the website of the Casebooks Project at Cambridge, and look up your own village. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Lilly, History of His Life and Times, written in 1668",
+   "https://archive.org/details/b33487352_0002"
+  ],
+  [
+   "John Aubrey, Miscellanies, 1696",
+   "https://archive.org/details/miscellaniesadde00aubruoft"
+  ],
+  [
+   "The Casebooks Project, University of Cambridge, on Richard Napier",
+   "https://casebooks.lib.cam.ac.uk/reading-the-casebooks/who-were-the-practitioners/richard-napier"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The ring made under the stars, the clergymen, the well, the ring found again, thrown away for good, and Napier's refusal",
+   "src": "https://archive.org/details/b33487352_0002"
+  },
+  {
+   "says": "Prayers in the closet at the end of the gallery; the angel Raphael; more good spirits than bad; his own death foretold to the day and hour, 1 April 1634, on his knees",
+   "src": "https://archive.org/details/miscellaniesadde00aubruoft"
+  },
+  {
+   "says": "Rector 1590 to 1634; curates paid to preach; notebooks of 1597 to 1634",
+   "src": "https://casebooks.lib.cam.ac.uk/reading-the-casebooks/who-were-the-practitioners/richard-napier"
+  }
+ ],
+ "im": {
+  "f": "man-asking-astrologer-for-advice-play",
+  "w": 971,
+  "h": 1100,
+  "c": {
+   "a": "Engraving by Charles Grignion after John Graham, 1791. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/kj2ksan5"
+  },
+  "cap": "A man asking an astrologer for advice, in a play from 1610"
+ },
+ "ex": null
+}

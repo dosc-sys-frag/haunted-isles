@@ -4,7 +4,7 @@ import head
 e = lambda s: html.escape(str(s), quote=True)
 G = json.load(open('data/guide.json', encoding='utf8')); P = G['places']; BY = {p['id']: p for p in P}
 SAY = json.loads(subprocess.run(['node', 'tools/entry.js'], check=True, capture_output=True, text=True).stdout)   # what the panel on the map says, from js/entry.js itself
-KIND = dict(haunt='Haunting', stones='Stones', strange='Strange place')
+KIND = dict(haunt='Haunting', stones='Stones', strange='Strange place', folk='Folklore')
 bare = lambda n: re.sub(r'[^a-z0-9 ]', '', unicodedata.normalize('NFKD', re.sub('^The ', '', n)).encode('ascii', 'ignore').decode().lower())
 def miles(km):
     m = km * .6214; return 'under a mile' if m < .95 else '1 mile' if round(m) == 1 else f'{round(m)} miles'

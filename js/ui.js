@@ -26,10 +26,25 @@
   /* ---- a picture, large ---- */
   const PIC = ".say figure img,.say a[href^='img/'],.ex:not(.hear) img,.d-img img,figure.filecard img,.tp-et img,.di-p img,.dy-page .ph img,.gal .im img";
   const words = (f) => {
-    if (!f) return ""; if (f.matches(".d-img")) { const n = f.nextElementSibling, c = f.querySelector(".cred") || (n && n.matches(".cred.under") ? n : null); return c ? c.innerHTML : ""; }
+    if (!f) return ""; if (f.matches(".pics")) { const c = f.querySelector(".pics-c .on"); return c ? c.innerHTML : ""; } if (f.matches(".d-img")) { const n = f.nextElementSibling, c = f.querySelector(".cred") || (n && n.matches(".cred.under") ? n : null); return c ? c.innerHTML : ""; }
     if (f.matches(".filecard")) { const b = f.querySelector("b"), s = b && b.nextElementSibling; return (b ? "<b>" + b.innerHTML + "</b>" : "") + (s ? s.innerHTML : ""); }
     const c = f.querySelector("figcaption") || f.querySelector("small"); if (!c) return ""; if (f.closest(".gal")) return "<b>" + c.querySelector("b").innerHTML + "</b>" + (c.querySelector("p") ? c.querySelector("p").innerHTML + "<br>" : "") + "<small>" + c.querySelector(".cred").innerHTML + "</small>"; return c.innerHTML;
   };
+  /* several pictures of one place in the top of an entry (Entry.photo): a finger swipes the row, and the arrows and dots move it. The next one is fetched as soon as the one before it has come, and no sooner */
+  const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches, slides = (r) => [...r.querySelectorAll(".pics-s img")], bring = (i) => { if (i && i.dataset.src) { i.src = i.dataset.src; delete i.dataset.src; } };
+  const at = (t) => Math.round(t.scrollLeft / (t.clientWidth || 1));
+  function turned(r, n) {
+    const I = slides(r); bring(I[n]); bring(I[n + 1]);
+    r.querySelectorAll(".pics-d button").forEach((b, i) => { b.classList.toggle("on", i === n); if (i === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    r.querySelectorAll(".pics-c p").forEach((p, i) => p.classList.toggle("on", i === n)); r.querySelector(".pics-a.l").hidden = !n; r.querySelector(".pics-a.r").hidden = n === I.length - 1;
+  }
+  const turn = (r, n, now) => { const t = r.querySelector(".pics-t"), I = slides(r); n = Math.max(0, Math.min(I.length - 1, n)); bring(I[n]); t.scrollTo({ left: n * t.clientWidth, behavior: now || still() ? "auto" : "smooth" }); };
+  document.addEventListener("scroll", (e) => { const t = e.target; if (!t.classList || !t.classList.contains("pics-t")) return; const r = t.closest(".pics"), n = at(t); if (t.scrollLeft > 2) bring(slides(r)[n + 1]); if (r.dataset.at !== String(n)) { r.dataset.at = n; turned(r, n); } }, true);
+  const second = (i) => { const s = i.closest && i.closest(".pics-s:first-child"); if (s) setTimeout(() => bring(slides(s.closest(".pics"))[1]), 900); };
+  document.addEventListener("load", (e) => second(e.target), true); document.querySelectorAll(".pics-s:first-child img").forEach((i) => { if (i.complete) second(i); });
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".pics button"); if (!b) return; const r = b.closest(".pics"); turn(r, b.dataset.to ? +b.dataset.to : at(r.querySelector(".pics-t")) + +b.dataset.by); });
+  addEventListener("resize", () => document.querySelectorAll(".pics").forEach((r) => { if (+r.dataset.at) turn(r, +r.dataset.at, true); }));
+
   function show(img) {
     const a = img.closest("a[href^='img/']"), src = a ? a.getAttribute("href") : img.currentSrc || img.src, f = img.closest("figure,.d-img"), cap = words(f);
     const l = Layer('<div class="ly-pic"><img alt=""></div><div class="ly-cap"><p></p><button type="button" class="ly-z" hidden>Look closer</button></div>', { cls: "pic", label: img.alt || "Picture" });
@@ -37,6 +52,16 @@
     const zoom = (e) => { const r = i.getBoundingClientRect(), px = e && e.clientX ? (e.clientX - r.left) / r.width : 0.5, py = e && e.clientY && e.target === i ? (e.clientY - r.top) / r.height : 0; big = !big; box.classList.toggle("big", big); i.style.width = big ? Math.max(i.naturalWidth, r.width * 1.8) + "px" : ""; z.textContent = big ? "See all of it" : "Look closer"; if (big) { box.scrollLeft = i.offsetWidth * px - box.clientWidth / 2; box.scrollTop = i.offsetHeight * py - box.clientHeight / 2; } };
     i.addEventListener("load", () => { z.hidden = false; }); i.addEventListener("click", zoom); z.addEventListener("click", () => zoom()); box.addEventListener("click", (e) => { if (e.target === box) l.close(); });
     i.src = src;
+    /* the same pictures, large: swipe, or the arrows, or the arrow keys. The row underneath goes along with it */
+    const row = img.closest(".pics"); if (!row) return;
+    const I = slides(row), C = [...row.querySelectorAll(".pics-c p")], bar = document.createElement("div"); let n = I.indexOf(img); bar.className = "ly-nav";
+    bar.innerHTML = '<button type="button" aria-label="The picture before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span aria-live="polite"></span><button type="button" aria-label="The next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'; l.body.querySelector(".ly-cap").prepend(bar);
+    const B = bar.querySelectorAll("button"), say = () => { bar.querySelector("span").textContent = n + 1 + " of " + I.length; B[0].disabled = !n; B[1].disabled = n === I.length - 1; };
+    const to = (k) => { if (k < 0 || k >= I.length || k === n) return; n = k; if (big) zoom(); bring(I[n]); bring(I[n + 1]); z.hidden = true; i.src = I[n].getAttribute("src"); i.alt = I[n].alt; l.body.querySelector("p").innerHTML = C[n].innerHTML; turn(row, n, true); say(); };
+    B[0].addEventListener("click", () => to(n - 1)); B[1].addEventListener("click", () => to(n + 1)); say();
+    let x0 = null, y0 = 0; box.addEventListener("touchstart", (e) => { x0 = big || e.touches.length > 1 ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 44 && Math.abs(dx) > 1.4 * Math.abs(dy)) to(n + (dx < 0 ? 1 : -1)); }, { passive: true });
+    const keys = (e) => { if (!l.box.isConnected) return removeEventListener("keydown", keys); if (e.key === "ArrowLeft") to(n - 1); if (e.key === "ArrowRight") to(n + 1); }; addEventListener("keydown", keys);
   }
   document.addEventListener("click", (e) => {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest || e.target.closest(".ly-pic")) return;

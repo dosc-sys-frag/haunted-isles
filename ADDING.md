@@ -14,19 +14,49 @@ The live site is https://thehauntedisles.co.uk. Where the project stands, and wh
 
 ## Anything new comes in this way
 
-This is the one flow for all of it, whichever chat is doing the work: a place, a short haunting, an old stone, a ley or road and its story, a told story, a Patterns piece, a trail, a calendar date, a picture. Changing the words or the picture of something that's already here counts too. (James, 25 December 2026: "a centralised source".)
+This is the one flow for all of it, whichever chat is doing the work: a place, a short haunting, an old stone, a ley or road and its story, a told story, a Patterns piece, a theme, a calendar date, a picture. Changing the words or the picture of something that's already here counts too. (James, 25 December 2026: "a centralised source".)
 
 1. **Find it and write it.** If a source or a picture library refuses, don't stop: go down the lists under "When a source says no", and start every sitting with `python3 tools/picture.py wanted`, which fetches the pictures that couldn't be had last time. Nothing below applies while it's being written. The skill `haunted-isles-write` has the method, and no check here is to be kept in mind while drafting.
-2. **Put it in `content/`.** `tools/add.py` for places, short hauntings, crop circles and dates. By hand for the rest: `ancient.json`, `lines.json`, `stories/`, `data/trails.json`, and Patterns in `tools/pages.py`.
+2. **Put it in `content/`.** `tools/add.py` for places, short hauntings, crop circles and dates. By hand for the rest: `ancient.json`, `lines.json`, `stories/`, `themes.json`, and Patterns in `tools/pages.py`.
 3. **Run `python3 tools/ready.py ID`.** One command, four parts:
    - builds and checks the whole site
    - says which leys and old roads it stands on, and reminds you of the joins made by hand (the table below)
-   - opens its pictures on a phone and on a computer everywhere they are used (the map panel, its own page, a trip, the Places list and rows, Trails, Patterns, tales) and stops on anything cut in the wrong place, squashed, blurred, missing or with a pale strip down one side. It also makes one sheet of all of them. **Open the sheet and look.** Then `--looked`. If a head or a tower is lost, change its numbers in `content/focus.json`, run `tools/focus.py NAME`, and do it again
+   - opens its pictures on a phone and on a computer everywhere they are used (the map panel, its own page, a trip, the Places list, the themes, Patterns, tales) and stops on anything cut in the wrong place, squashed, blurred, missing or with a pale strip down one side. It also makes one sheet of all of them. **Open the sheet and look.** Then `--looked`. If a head or a tower is lost, change its numbers in `content/focus.json`, run `tools/focus.py NAME`, and do it again
    - prints the piece in the order a visitor meets it, with four questions
 4. **The two readers, then your own reading.** Two people who have never seen it read it, one after the other: `tools/readers/README.md`. This goes for every kind of thing, a county's opening as well as a haunting. The second one reads after the last change of all. Then read it once yourself, as somebody who knows nothing about it, and answer the questions. Then `--read "what you found"`. See "Reading it afterwards".
 5. **For search engines, once the words are finished and not before.** A title and description in `content/search.json` for a full place, a line in `content/alt.json` saying what is in its main picture, and its address in `content/slugs.json` looked at before it's live, because it can't change afterwards. See "Pages for search engines" and "What is in a picture". `check.py` stops without the first two.
 6. **Its county.** If the county has a page, the place is on it already: take the still of its map again with `tools/still.py`, and put the place in a group by hand if that county has them. If this is the fifth place in a county, the county is ready for a page of its own. `check.py --brief` names any that are. See "Starting a county".
-7. **Push to `draft`.** James looks. It goes live when he says so, with `git push origin draft:main`. Nothing is made on `main` by itself.
+7. **Push to `draft`.** James looks. It goes live only when he says so, and only what he said. See "Putting something live", below: `draft` holds places that aren't ready.
+
+### The four kinds of place
+
+James, 27 December 2026: "A god or a dragon isn't the same as a haunting, even if it returns." So the question is what it is, and not whether it comes back. In a place's file it's `k`, and `check.py` refuses anything else.
+
+| | `k` | What goes in it |
+| --- | --- | --- |
+| **Hauntings** | `haunt` | The dead, and whatever else haunts a place: ghosts, phantom armies and coaches, black dogs, noisy spirits in a house. Nobody has to be named as having seen it |
+| **Folklore** | `folk` | Giants, dragons, fairies and brownies, mermaids, water-horses, hags, the Devil, gods, saints and heroes such as Arthur. And what people did about them: charms, cures, curses, witches and wise men, holy wells, omens, old customs |
+| **Strange places** | `strange` | What nobody can explain and nobody tells as an old tale: lights in the sky, big cats, prints in the snow, people who vanished, odd things that are on record |
+| **Stones and tombs** | `stones` | Stone circles, standing stones, barrows and forts, whatever is told about them |
+
+- **Where two fit, go by what the piece is mostly about.** Herne was a dead keeper once, but people mean the horned hunter, so he's folklore. A house where the Devil came to play cards and a girl has walked ever since is a haunting.
+- **A county with no hauntings doesn't get one by calling something else a haunting.** Look for the ones that are missing.
+- Folklore is only graded if something is said to be met there, the same as everything else.
+- The map, its key, Places, the county pages and every count come from this one word. Nothing is listed by hand. The stills of the county maps are the one thing to take again (`tools/still.py`).
+
+### Putting something live
+
+**Don't push `draft` to `main` while `draft` holds anything that James hasn't passed.** Since 27 December 2026 it holds about 400 places that he is going through county by county, and all of them would go. `claude/BRIEF-next-chat.md` says what is waiting.
+
+"Push it live" means the thing being talked about. To send only that:
+
+1. `git worktree add -b live ../live origin/main`, and work there. It is the live site as it stands.
+2. Bring over only that change: the words, the pictures, the calendar entries, the scripts and the styles it needs. Never the built pages. Where a script on `draft` relies on something that isn't live, leave that part out. `js/drawn.js` on `main` has only the drawings of places that are live, so add only the ones that are needed.
+3. `python3 tools/build.py`, then `python3 tools/check.py --brief`. Look at the number of places it gives: it should have gone up by what you added and nothing else.
+4. Look at it on a phone's width, then `git push origin HEAD:main`, and look at the live site.
+5. Join `main` back into `draft` with `git merge -s ours origin/main`, so that the next one starts clean, and push `draft`. That keeps `draft` as it is, so everything put live has to be on `draft` first.
+
+When everything on `draft` has been passed, `git push origin draft:main` does the lot.
 
 ### If it has a date of its own
 
@@ -35,7 +65,13 @@ James, 26 December 2026: "If there's a date attributed to it, then we obviously 
 A date of its own is a night when something is said to come back, a sunrise or a gathering, or the day the thing happened. A date that is only passing (when a book came out, when a house was sold) isn't one. All of it is about one place, so a short haunting or an old stone that turns out to have a night is worth writing up as a full place first.
 
 1. **On the calendar.** Add it to `calendar` in the draft, or with a draft of type `calendar`. `kind` is `back` if it is said to return, `sun` for a sunrise or a gathering, `was` if it only happened then. Use `was` for a real person's death, even if they are said to walk. `day` is 0 when there is only a month or the day moves, like Easter: it goes in the list, and not on the wheel or the map. **How to write the label is below, under "What each night is called".**
-2. **A drawing.** In `js/drawn.js`, in `D`, under the place's id. **Look at the photograph of the place first, and draw that.** Arthur's Stone was drawn as a slab on three legs, and James said that it "looks really odd and unrecognisable". It shows the thing the story is about, in detail and lit from inside like the others, never a plain symbol: he found flat icons "too crude". Everything in it comes from the entry. It stands on y = 0 with its middle at x = 0, and moves a little. Then say in `TILE` which part makes the small icon, and check that it can be told apart at 20 wide. Every place has its own, because the same picture two nights running "looks odd". `scene` and `ground` at the top of `D` make the sky and the earth. **The small icon has to be filled right to its foot,** with nothing jammed against an edge: `python3 tools/icons.py` puts them all on one sheet and names any with a dark strip.
+2. **A drawing.** In `js/drawn.js`, in `D`, under the place's id. **Look at the photograph of the place first, and draw that.** Arthur's Stone was drawn as a slab on three legs, and James said that it "looks really odd and unrecognisable". It shows the thing the story is about, in detail and lit from inside like the others, never a plain symbol: he found flat icons "too crude". Everything in it comes from the entry. It stands on y = 0 with its middle at x = 0, and moves a little. **Draw it for the wheel's moon.** The real moon hangs behind it, up to the right, and the wheel makes the drawing smaller until the moon has its own patch of sky. So:
+   - No moon in the drawing, not even a small one in a window or a pale disc in a day sky. If the story needs a sun, a star or a light in the sky, put it on the left or low down.
+   - Put the tallest thing on the left or in the middle, and keep the top right open and low. Then the drawing is shown large. A tall, square one that fills its top right corner, like the radar at Luce Bay, comes out about a quarter smaller.
+   - Where it suits the place, let bare branches, tree tops or birds reach up to the top right with no sky painted behind them, and add the id to `OPEN` at the end of `js/drawn.js`. They cross the face of the moon, as at Carhampton, and it looks like one picture. James likes those best.
+   - Look at it on the wheel, on its night, before it's finished. `ready.py` makes that picture.
+
+   Then say in `TILE` which part makes the small icon, and check that it can be told apart at 20 wide. Every place has its own, because the same picture two nights running "looks odd". `scene` and `ground` at the top of `D` make the sky and the earth. **The small icon has to be filled right to its foot,** with nothing jammed against an edge: `python3 tools/icons.py` puts them all on one sheet and names any with a dark strip.
 3. **The date in the words.** The site lights it wherever the story says it ("19 May", "New Year's Eve", "the first of May"). It glows on that night only. On every other day it is ordinary words, with nothing to tap and no count of the nights left: James, 26 December 2026, "if somebody has to wait, you know, most of a year to get there, it just doesn't make sense". If the story only says "every year on that day", put the date in where it belongs. A new way of saying a date goes in `ALSO` or `ORD` in `js/night.js`.
 
 #### What each night is called
@@ -52,7 +88,7 @@ James, 27 December 2026, on finding Halloween written five ways: "I prefer the o
 
 The heading on the card is the place's own name, with where it is underneath, both taken from the place. `where` in the entry isn't shown. "Said to return", "Sunrises and gatherings" or "On this date" always shows. The middle of the wheel takes its name from the same list.
 
-**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings side by side. On a night with three or more they go slowly past, two at a time (`parade` in `js/year.js`). On the ring each place is a light, and they stand one beyond another, so the height of a spike says how much is on that night. James likes that, so keep it.
+**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings side by side. On a night with three or more they go slowly past, two at a time (`parade` in `js/year.js`). On the ring each place is a light, and they stand one beyond another, so the height of a spike says how much is on that night. James likes that, so keep it. The moon stays in one place and goes through its phases as the wheel turns, stopping on the real one for the night (`wane` in `js/year.js`). It is always the same size, up to the right, and always behind the drawing. The wheel makes each drawing as big as it can be while leaving the moon its patch of sky (`fit` in `js/year.js`), so nothing has to be done by hand. Keep the tallest thing in a new drawing to the left or the middle, with the sky open at the top right, and it will be shown larger. If it has bare branches or birds there and no sky painted behind them, add its id to `OPEN` at the end of `js/drawn.js`, and they will cross the face of the moon.
 
 The site does the rest from those three: the icon on the map on its night, the place on the wheel with that night's moon, the icon on its card, "Tonight" or "On this day in 1913" at the top of the entry, and the date glowing in the story. Nothing is listed by hand anywhere else.
 
@@ -97,8 +133,7 @@ On 25 December 2026 every entry was read afresh. 63 were changed because they ga
 | Places page | One more card | Built |
 | Calendar, its wheel, the icon on the map and the date lit in the story | Needs a `calendar` entry, a drawing in `js/drawn.js` and the date in the words: see "If it has a date of its own" | Built from those |
 | Leys, sun lines, old roads and corpse roads | Every place, short haunting and old stone is measured against every line. A line lists what stands on it, and the place says which lines it is on. `add.py` says which | Built, `tools/lines.py` |
-| Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
-| Theme tiles on the Places page, and the list behind each | | By hand, `js/rows.js`, which the road trip planner uses too. A new theme needs a name and a picture in `_TH` in `tools/pages.py`, a dark one |
+| Themes | `add.py` says which local ones pass within 25 km. The ones that are all over the country are a matter of what the place is about, so read down the list | By hand, `places` in `content/themes.json` |
 | The scariest row on the Places page | | By hand, the list beside `_SC` in `tools/pages.py`. Only temper 5, and the darkest pictures first |
 | The county's page, its count and its lights, on the page and on the map at the top of Places | One more | Built. The still of the map is by hand, `tools/still.py` |
 | What Google shows, and what is in the picture | | By hand, `content/search.json` and `content/alt.json`. `check.py` stops without them |
@@ -122,12 +157,13 @@ James, 25 December 2026: "if one thing stops, try another thing... think around 
 
 **For a picture, in this order**
 
-1. Wikimedia Commons: its search, or the file named in the place's Wikipedia article (open the article with `?action=raw` on its address and look for `File:` or `image =`).
-2. Geograph, for Britain: `python3 tools/picture.py near LAT LON` lists what was photographed in that square, and `take` fetches one with its photographer. Every picture is CC BY-SA 2.0. Its search has a robot check; the map squares do not. For Ireland, geograph.ie by hand.
-3. An old engraving or photograph from a book out of copyright: Project Gutenberg and the Internet Archive (`content/etchings.json`).
-4. Other open collections: Openverse and Flickr (Creative Commons only; both want a registered key for more than a few requests), Europeana, the National Library of Scotland, the People's Collection Wales, Hugging Face's public domain sets.
-5. If the only good picture belongs to somebody: link to it with "See the photograph". Never copy it.
-6. For a place with an entry of its own, **a woodcut drawn for it** (James, 26 December: "I like them enough for you to make this part of a skill"). Only once everything above has been tried, and tried again at the end of the batch, or when the only photograph is a dull one. How to is under "A woodcut of a place's own". For a short old stone or a short haunting, the woodcut of its kind. For a ley or a road, nothing: a hundred lines with the same drawing is worse than none, and the pictures of the places on it do the work.
+1. An old engraving or photograph from a book out of copyright: Project Gutenberg and the Internet Archive (`content/etchings.json`). In a county history the plate is a page with almost no words on it, next to the pages about the place: count the words on each page in `_djvu.xml`, and fetch it with `/page/n104.jpg` on the end of the book's download address.
+2. Geograph, **only through its API and with a key.** Its rules (https://www.geograph.org.uk/help/api) forbid programs reading its pages, and it turns them away. `tools/picture.py near` and `take` used to do that and were switched off on 26 December 2026. James can ask for a free key at https://www.geograph.org.uk/get-api-key.php; the key must never go in this repository. Many of the same photographs are on Wikimedia Commons, which can be used.
+3. **Hugging Face** (James, 26 December: "don't forget hugging face"): `python3 tools/hf.py search "Hadleigh Castle Essex engraving"` searches twelve million out-of-copyright prints and photographs (PD12M) and answers at once, and `get` fetches one. Look here before Wikimedia, most of whose old prints are in it. The descriptions are made by a machine and are often wrong about where a place is, so trust only a name that is printed on the picture, or trace it to its book. `bl` searches the British Library's million book pictures.
+4. Wikimedia Commons: its search, or the file named in the place's Wikipedia article (open the article with `?action=raw` on its address and look for `File:` or `image =`). Ask slowly: it refuses in bursts.
+5. Other open collections: Openverse and Flickr (Creative Commons only; both want a registered key for more than a few requests), Europeana, the National Library of Scotland, the People's Collection Wales, Hugging Face's public domain sets.
+6. If the only good picture belongs to somebody: link to it with "See the photograph". Never copy it.
+7. For a place with an entry of its own, **a woodcut drawn for it** (James, 26 December: "I like them enough for you to make this part of a skill"). Only once everything above has been tried, and tried again at the end of the batch, or when the only photograph is a dull one. How to is under "A woodcut of a place's own". For a short old stone or a short haunting, the woodcut of its kind. For a ley or a road, nothing: a hundred lines with the same drawing is worse than none, and the pictures of the places on it do the work.
 
 **Pictures that are still wanted** are kept in `content/wanted.json`, each with the ways to try for it. Wikimedia refuses in bursts and lets up after an hour or so, so nothing is asked of it in bulk: `python3 tools/picture.py wanted` tries each once, twenty seconds apart, stops asking Wikimedia the moment it refuses and leaves the rest for next time. Add to the list whenever a picture can't be had.
 
@@ -298,7 +334,7 @@ Nothing is graded where something cruel really happened to real people: witch tr
  "calendar": []}
 ```
 
-`k` is `haunt`, `stones` or `strange`. The others are shorter:
+`k` is `haunt`, `folk`, `strange` or `stones`: see "The four kinds of place", above. The others are shorter:
 
 ```json
 {"type": "haunt", "n": "", "lat": 0, "lon": 0, "line": "10 to 55 words", "src": "https://...", "what": "inn in Kent"}
@@ -313,7 +349,7 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 ## The light on the map
 
-`js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
+`js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, folklore is leaf green, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
 
 **Zoomed right out, crowded lights draw in and dim** (James, 27 December 2026: "it's all burning together"). `crowd()` in `js/light.js` counts what is near each light, of the kinds that are showing. It works in full up to zoom 5.2 and has gone by 6.6, so nothing closer in is changed. New places are counted by themselves.
 
@@ -343,6 +379,23 @@ The top of a page never explains the site or tells people how to use it. It open
 
 The list is always about somewhere, and says where: "Near you" or "Around Edenbridge", nearest first, in miles. Only what can be seen on the map counts, not what is behind the tray. On a place page the story comes first. Share is an icon at the top and Directions sits under the visiting note.
 
+## Themes
+
+A theme is a way into a road trip: a coast, a town, or one kind of haunting anywhere in the country. **A theme is ours and a trip is theirs.** Somebody opens one and takes whichever places they like, and nobody has to use one at all. They took the place of the trails and of "By interest" on 27 December 2026.
+
+- **One file, `content/themes.json`.** `id` (its address, never changed once it's live), `n`, `line`, `open`, `img` (the place whose picture it has) and `places`. If the places can be done together it has `near: 1`, a `time` in words, and `tags` from `afternoon`, `weekend`, `day` and `foot`. `order: 1` means that they're in the order you'd come to them, and the map draws a line between them. `front` puts it on the Trips page, 1 for the large one and 2 to 5 for the small ones. "With a bed for the night" is worked out from the gradings.
+- `tools/themes.py` makes the page for each (`themes/<id>/`), "Find a theme" (`themes.html`), the tiles on Places and the themes on a county's page, which are the local ones with two or more of its places. `check.py` stops on a place that isn't there, a missing picture or a missing part.
+- **Don't be too neat about it.** James, 27 December: "the way that people think, not the way that is neat and tidy". A stretch of coast with all sorts along it is a theme. So is a town.
+- **The opening is particular, and it finishes what it starts.** The first go stopped every story just before the strange part, and both readers said so. Two or three stories told as far as the odd thing is right. The card line says something that the opening doesn't say over again. It goes through the two readers like everything else.
+- **When a county is finished, look for its themes**, and put its new places into the ones that are there already.
+- **Pink is a theme and amber is a trip**, on every map. The trip's map is `js/tripmap.js`, the same one on the trip's own page, beside the list and on a theme. The trip in hand is `js/panel.js`: a bar and a sheet on a phone, a column on a computer. Choosing on the map is `js/pickmap.js`.
+- **Two names on the page** (James, 27 December, 15:19). One with `near` is a **suggested trip**: it can be done in a day or a weekend and taken whole. One without is a **theme**: spread over the country, and picked from. In the files and the addresses they are all themes.
+- **Four screens, one job each.** *Trips* (`plan.html`): their trips, each once, the last one large; then starting one; then suggestions. No bar. *A trip* (`trip.html`): "← Trips" at the top, "Saved" beside the miles, Directions the one amber button, the quiet ones beside it (Add places, Name and date, Send, Print), and "Start another trip" and "Delete this trip" at the very end. Deleting is only there. *Building* (`plan.html#choose`): which trip the places are going on is under the heading the whole time, and the button is **Done**, which opens the trip saying that it's saved. *A suggestion* (`themes/<id>/`).
+- **One rule for adding, everywhere.** If they have trips kept, the first Add on a page asks which one, a new trip first. So does "Make this a trip". After that the bar says where things go. Which trip it is belongs to that page alone (`Panel.NOW` in `js/panel.js`), so nothing lands on a trip that isn't named on the screen. Before this a place from York went on to a trip in Dover without a word.
+- **The bar at the bottom is about what's on the screen.** On a suggested trip it's the suggestion, with "Make this a trip", until somebody adds one of its places. Then it's their trip, and "Add the other 4" is beside the list. A theme has no bar until then. (James: "Surely it should change contextually based on what is shown?")
+- **The picture on a trip's cover is by candlelight** (grey, with amber laid over it, `.tp-cpic` in `css/trip.css`), so that it's the front of the trip and not the same picture that comes again at its stop.
+- Old links to trails (`trails.html#edinburgh`, `index.html#t-kentcoast`, `plan.html#from=`) and to the old rows on Places (`places.html#t-road`) go to the theme that took their place: `WENT` in `js/pics.js`.
+
 ## The scariest places
 
 `scariest.html` is in the main bar and is built from the gradings. The five faces are the filter. Every graded place shows a slim strip under its opening line, which is not a link.
@@ -353,11 +406,29 @@ Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `
 
 **Which picture goes first** (James, 26 December): the spookiest or most atmospheric. Mist, dusk, bare trees, stone and ivy, an old black and white. Woods and green are fine. Not a blue sky at noon, a party, a car park or the middle of a town. Where there are several good ones, three to five at most, each with its credit. Never add a poor one for the sake of it.
 
+**Several pictures of one place** (James, 26 December). They're swiped through at the top of the entry, with dots under them and arrows on a computer, and the same when one is opened large. In the place's file, `im` is the first, the one shown everywhere else on the site. `im.x` is a list of the others, each with `f`, `w`, `h`, `c` and `cap`, and `im.cap` is the first one's caption. `content/places/leeds.json` is the one to copy.
+
+- **Three to five at most, counting the first,** and one is fine. The spookiest goes first: mist, dusk, an old print, bare trees. A sunny one goes last, if at all.
+- **Each one shows something new:** inside, the thing itself, the way in, the view from where people stand, how it looked long ago. A dull one is worse than none.
+- **A caption is a few plain words saying what it shows,** true to the picture. The credit follows by itself, so keep the name short.
+- **Old engravings are in the county histories on archive.org.** Look for the pages with almost no words on them, next to the pages about the place.
+- A picture that the words talk about stays beside those words, in `ex`.
+- Each needs its `.jpg`, `.webp` and `_t.jpg`. When the first one changes, write its line in `content/alt.json` and run `tools/focus.py` with its name.
+
+**Each one fills a square, cropped round its best part** (James, 26 December: "increased each image in size to fit the square frame... adjusted them for the best crop within it. And then ones that didn't work you could keep how you've got them").
+
+- **Choose the crop for every picture, the first one and the others.** `python3 tools/focus.py NAME` guesses, and `content/focus.json` holds it as [across, down] in per cent. Then look at it square and put it right by hand: the building, the face or the stone has to be in it, with nothing important cut in half. Most of the guesses need moving.
+- **`"whole": 1` on a picture shows all of it,** over a soft copy of itself. It's for anything with writing on it, a print where the story runs right across (the Henham serpent facing the crowd), and a view so wide that the thing you're looking for would go. If the crop loses what the picture is for, use it. Otherwise fill the square.
+- Tapping a picture always shows the whole of it. On a computer's page the frame is wide, so everything there is shown whole.
+- A crop makes a small photograph softer. Under about 400 pixels on its short side, look for a bigger copy or leave it out.
+
+The captions share one space, so nothing jumps. The next picture is fetched just before it's wanted. It's `several` in `js/entry.js`, and "several pictures of one place" in `js/ui.js` and `css/base.css`. Short hauntings and old stones still show a second one under their words (`Entry.rest`).
+
 The ghost face and the picture of the place on a place page are information, not links.
 
 ## Pages must never arrive empty
 
-- Anything that can be written into the page by `tools/pages.py` is (Trails is). Lists that are too big for that ask for their file with `Get()` from `js/pics.js`, which tries again and says so if it fails. Never use a bare `fetch` for a page's main content.
+- Anything that can be written into the page by `tools/pages.py` is (the themes are). Lists that are too big for that ask for their file with `Get()` from `js/pics.js`, which tries again and says so if it fails. Never use a bare `fetch` for a page's main content.
 - `sw.js` always asks the site first and keeps the last good copy for when the connection drops.
 - After publishing, open every page on the live site, not only the one that changed.
 
@@ -379,7 +450,7 @@ The ghost face and the picture of the place on a place page are information, not
 - **A woodcut of a place's own.** The first two are `wood_combwell` and `wood_burton`, and James liked both.
   - **What to draw:** the odd thing in the story, not only the building. Combwell is the statue that frightened the servants, and Burton is the minister leading a dead neighbour to the church door while two men can't move.
   - **Only what is known.** Read the accounts again for what things looked like, and look up what was standing at the time. At Burton the west doorway is the one part of the church that was there in 1631, so that is what is drawn, and the rest is kept plain. Where the accounts disagree, draw it so that nobody could say which is right. Old photographs that can't be copied can be looked at, not traced.
-  - **How:** a new scene in `mapO` in `tools/woodcuts/scene.js` (10 and 11 are there to copy), a camera for it, and its moon, name and any light of its own in `cut.py`. In an empty folder, run `node scene.js 12.0 1600`, then `python3 cut.py NAME`. The materials: 1 ground, 2 stone and cloth, 3 and 7 black, 4 roof or yew, 5 white, 8 a pale sheet.
+  - **How:** a new scene in `mapO` in `tools/woodcuts/scene.js` (10 to 17 are there to copy: Combwell, Burton, Charing, Eastry, Woodham Ferrers, Broadwater, the Six Hills and the woe-water), a camera for it, and its moon, name and any light of its own in `cut.py`. In an empty folder, run `node scene.js 12.0 1600`, then `python3 cut.py NAME`. The materials: 1 ground, 2 stone and cloth, 3 and 7 black, 4 roof or yew, 5 white, 8 a pale sheet.
   - **Look at it large, and small, and beside the others.** One pale thing on black, or one dark thing on a light, holds up at 48 wide. Faces that are modelled come out as skulls, so draw a living person's face by hand in `cut.py`. If it looks like another one, change the light or where it's seen from.
   - **Save it three ways** as `img/wood_NAME` (`.jpg` and `.webp` at 960 by 720, `_t.jpg` at 360 by 270). In the place's `im` put `"own": 1` and no `c`, and the page says "Drawn for The Haunted Isles" on it, so nobody takes it for an old print.
   - **It stays in `content/wanted.json`.** When a good photograph turns up, that goes first and the woodcut moves down into the story.
@@ -412,13 +483,25 @@ The ghost face and the picture of the place on a place page are information, not
 
 It begins with something about the county or the place, and then tells one thing, at its own pace, until it's finished. It's written with the skill `haunted-isles-write`, from the accounts, through all five passes and both readers, one county at a time. It isn't a shorter version of an entry, and no length is set. The two that James called good are Suffolk's and Lincolnshire's. The first nine were drafted all at once out of the entries, then cut down and patched, and he called them "terrible". The next two, a sentence each, "still read like they've been compressed". The best things in the ones that replaced them came from the accounts and weren't in our entries: the maid in Mary King's Close who was told that she'd have more company than herself, and the people at Cadbury who wished that a railway would go through the hill.
 
-In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `open` with one paragraph, and `trail` if there is a day out. Leave out `groups` and `lines`: the places then go by kind, and the lines are the ones that cross the county. Add the outline (`<id>.shape.json`) and take the still. The rest can be written later. Only counties with five places or more, never a thin page.
+In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `open` with one paragraph. Leave out `groups` and `lines`: the places then go by kind, and the lines are the ones that cross the county. Add the outline (`<id>.shape.json`) and take the still. The rest can be written later. Only counties with five places or more, never a thin page.
 
 **Writing the rest of a county later** (James, 26 December, on Kent): the first paragraph says something true about the county, then two stories come together to prove it, so that a reader can see why they're side by side. "Great, okay, that works" was the coach and the Grey Lady, both at Oxney Bottom. Four versions went wrong first: a list of stories in a row, a clever line joining several together ("really abstract"), and two stories joined only by a road.
 
 A county with its two files turns up by itself on the map at the top of Places (`tools/isles.py`, with the outline of the isles in `content/isles.json`), in the names under it, and first in the search there.
 
 A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.
+
+## Old customs with a page of their own
+
+`content/customs/<id>.json` makes `customs/<id>/` (`tools/customs.py`). Wassail is the first, asked for by James on 27 December 2026, and is the one to copy. It's told like a Fireside tale, with the same engine (`js/story.js`), and ends on the next time it's held and the way to a ticket. It isn't a Fireside tale: those have nothing to sell in them.
+
+- **It belongs to the Calendar** and isn't in the menu. The ways in are a card at the top of its month on the Calendar, a card on each place in `places`, and a card on the county page of `event.place`.
+- **The address has no year in it.** The date, times, price and ticket link are all in `event`. The day after `event.day` the page says by itself that it has been, and the ticket line on the first screen goes. Put the new date in when it's announced, and change the place's own words, its visiting note and `content/calendar.json` as well.
+- **Anybody who holds the event is named and linked, and the story is ours.** If a page is ever paid for, it says so.
+- **It has to be light enough for a phone.** The first version crashed James's. Its scene has a file of its own (`js/orchard.js`): what keeps still is drawn once and laid down whole, glows and fire are pictures made once, and no more than twelve pan sounds play together. Measure a change with the processor slowed four times.
+- **A sound or a sight waits for its words.** `[[horn|one of them blew a cow's horn]]` brings `horn` in when those words reach the middle of the screen. The name is one of the beat's own, in `s` or `m`.
+- **`"linger": 1`** keeps the picture on the screen after the words have gone up, and `"linger": 2` keeps it a little longer.
+- `{"t": "beat"}` is a button that makes a noise and sends off whatever is in the tree.
 
 ## The page at a wrong address
 

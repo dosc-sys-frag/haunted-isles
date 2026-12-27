@@ -178,3 +178,22 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 
 /* the first words of a tapped tale start below the buttons at the top */
 @media(min-width:900px){.tap .beat{padding-top:112px}}
+
+/* an old custom (customs/): told like a tale, and it ends on the night itself */
+.verse{font:italic 400 1.32rem/1.5 var(--display)!important;color:#f3d9b0;padding-left:16px;border-left:1px solid rgba(233,162,74,.55)}
+.ev-first{align-self:center;display:inline-flex;align-items:center;min-height:44px;color:var(--wisp);font-size:.98rem;text-align:center}
+.beatit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:150px;height:150px;margin:20px auto 4px;border-radius:50%;border:1px solid rgba(233,162,74,.7);background:radial-gradient(circle,rgba(212,143,102,.3),rgba(40,20,8,.6) 72%);color:#ffdcb8;font:400 1.15rem/1.2 var(--display);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.beatit svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.beatit.hit{animation:hit .45s ease-out}.beatit.hit svg{animation:clang .5s linear}
+@keyframes hit{0%{box-shadow:0 0 0 0 rgba(255,190,110,.75)}100%{box-shadow:0 0 0 46px rgba(255,190,110,0)}}
+@keyframes clang{0%,100%{transform:none}15%{transform:rotate(-9deg)}35%{transform:rotate(7deg)}55%{transform:rotate(-5deg)}78%{transform:rotate(3deg)}}
+.ev .ev-by{font-family:var(--caps);letter-spacing:.06em;color:#f3c9a0}.ev .ev-on h2{font-size:2.1rem;margin:2px 0 6px}.ev .ev-day{font-size:1.16rem;margin:0 0 18px}
+.ev-im{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:12px;margin:0 0 18px}
+.ev dl{margin:18px 0 0}.ev dl>div{padding:11px 0;border-top:1px solid rgba(233,226,208,.16)}.ev dt{font-family:var(--caps);letter-spacing:.06em;color:var(--ash);font-size:.95rem}.ev dd{margin:2px 0 0}
+.after .ev-small{margin:10px 0 0;color:var(--ash);font-size:.92rem;text-align:center}.ev .ev-on~h2{margin-top:52px}#night{scroll-margin-top:80px}@media(min-width:900px){#night{scroll-margin-top:130px}}
+.ev-pl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ev-pl a{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;color:var(--wisp);text-decoration:none}.ev-pl img{width:76px;height:76px;object-fit:cover;border-radius:10px}.ev-pl b{display:block;font:400 1.22rem/1.2 var(--display)}.ev-pl small{color:var(--ash)}
+@media(min-width:900px){.ev-first{align-self:flex-start}.ev-im{aspect-ratio:4/3;object-position:50% 16%}.beatit{margin-left:0}.after .ev-small{text-align:left}}
+/* room after the words to look at what they were about */
+.beat.linger{padding-bottom:82vh;padding-bottom:82svh}
+/* the picture stays a little longer before it moves on. js/story.js holds it there for the same length */
+.beat.linger.long{padding-bottom:96vh;padding-bottom:96svh}

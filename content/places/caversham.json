@@ -1,0 +1,70 @@
+{
+ "id": "caversham",
+ "nat": "England",
+ "n": "The angel with one wing",
+ "pl": "Caversham Bridge, Reading, Berkshire",
+ "k": "strange",
+ "era": "1538",
+ "lat": 51.46591,
+ "lon": -0.97713,
+ "tag": "Dr London was sent to clear out the chapel at Caversham, and there was one thing there that he wanted most of all",
+ "text": [
+  "Our Lady of Caversham stood in a chapel close to the Thames, plated all over with silver. She had her own coats, and a cap, and hair. People who came to her to be cured brought her figures made of wax, and these hung all round the chapel, among the crutches that had been left behind, and the shrouds that had been got ready for people who didn't die after all.",
+  "Dr John London arrived in September 1538 to close the chapel. Henry VIII was closing places like this one all over England, and Dr London was one of the men who did it for him. While he was pulling down the statue a dozen more people came in with their wax. He nailed the statue into a chest, to be sent down the river on the next barge. Then there were the relics that the priest used to show to visitors. The dagger that killed King Henry VI was there, still in its sheath, and so was the knife that killed King Edward the Martyr.",
+  "There should have been a piece of the rope that Judas was hanged with, but it was missing, and so was an angel with only one wing. The priest used to tell people that the angel had come to Caversham bringing the head of the spear that went into Christ's side on the cross. Dr London called it the chief relic in the whole kingdom. The priest had taken it home to his abbey, at Notley in Buckinghamshire. Dr London sent a servant there to fetch it, and by the next day he had it. It was sent to the King's men in London with the rest.",
+  "The statue was burned in London. Nobody knows what was done with the angel, and Dr London doesn't seem to have found the rope."
+ ],
+ "visit": "The chapel was beside the river near the bridge, and there's nothing left to see of it. There's a new shrine at the Catholic church in South View Avenue, with a statue of the Virgin that's about five hundred years old. Ask the parish before you go.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Dr John London's letters of 1538, in Three Chapters of Letters, edited by Thomas Wright, 1843",
+   "https://archive.org/details/threechaptersofl00wrig"
+  ],
+  [
+   "The church of Our Lady and St Anne, Caversham, on the shrine",
+   "https://www.ourladyandstanne.org.uk/wp-content/uploads/2015/06/Shrine-history-timeline.pdf"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The statue plated with silver, her coats, cap and hair, the wax, the crutches and the shrouds, a dozen people with wax, the chest and the barge, the dagger and the knife, the halter that Judas was hanged with, the angel with one wing that brought the spearhead, 'the principal relic of idolatry within this realm', fetched back from Notley",
+   "src": "https://archive.org/details/threechaptersofl00wrig"
+  },
+  {
+   "says": "Closed in September 1538; the statue burned in London; the new shrine and its old statue",
+   "src": "https://www.ourladyandstanne.org.uk/wp-content/uploads/2015/06/Shrine-history-timeline.pdf"
+  }
+ ],
+ "im": {
+  "f": "traps-for-catching-eels-across-river",
+  "w": 1100,
+  "h": 655,
+  "c": {
+   "a": "John Leyland, The Thames Illustrated, 1897",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/thamesillustrate00leylrich/page/n181"
+  },
+  "cap": "Traps for catching eels, across the river at Caversham, about 1897",
+  "x": [
+   {
+    "f": "old-bridge-caversham-1859",
+    "w": 1100,
+    "h": 616,
+    "c": {
+     "a": "S. C. Hall, The Book of the Thames, 1859",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bookofthamesfrom00hall/page/n171"
+    },
+    "cap": "The old bridge at Caversham in about 1859"
+   }
+  ]
+ },
+ "ex": null
+}

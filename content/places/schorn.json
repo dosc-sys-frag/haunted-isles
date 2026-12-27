@@ -1,0 +1,73 @@
+{
+ "id": "schorn",
+ "nat": "England",
+ "n": "John Schorne's well",
+ "pl": "North Marston, near Winslow, Buckinghamshire",
+ "k": "folk",
+ "era": "About 1300",
+ "lat": 51.8955,
+ "lon": -0.8729,
+ "tag": "People came from all over England to be cured by a rector who had already died",
+ "text": [
+  "Henry VIII came to North Marston twice when he was a young man, in 1511 and 1521, on a pilgrimage to a country rector who had been dead for two hundred years. The rector's name was John Schorne. He'd prayed so much that his knees had gone as hard as horn, and once, in a drought, he hit the ground with his staff and a spring came up that has never run dry. But what he was famous for all over England was that he had caught the Devil and put him in a boot.",
+  "Nobody ever wrote down how he did it. He was painted on the screens of churches as far away as Norfolk, holding the boot in his hand, with a small black face looking out of the top. At North Marston there was a statue of him blessing the boot, and so many people came there shaking with fever that houses had to be built for them near the well. In 1478 the Dean of Windsor got the Pope's permission to dig Schorne up and take him to Windsor Castle, so that the pilgrims would bring their money there instead. But they went on coming to North Marston, for the statue.",
+  "The pilgrims may have seen it move. A clergyman who went into it all in the 1800s thought that there was a little Devil inside the boot, and that somebody who was out of sight could make him come up and go down again. That would explain an old rhyme that makes fun of Schorne, and says that he juggled with a boot.",
+  "In 1538 the same King was having the shrines pulled down, and one of his men wrote that he'd be sending the statue up to London that week. Nobody knows what happened to it after that. The well is still there, in Schorne Lane, with a pump on it now and an iron boot fixed beside the pump. When you work the handle, the Devil comes up out of the boot."
+ ],
+ "visit": "The well is beside the road in Schorne Lane, and you can go to it at any time. The church that the pilgrims paid for is in the middle of the village. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. Hastings Kelke, Master John Shorne, in Records of Buckinghamshire, about 1860",
+   "https://archive.org/details/recordsbuckingh05socigoog"
+  ],
+  [
+   "North Marston Parish Council, on the well",
+   "https://northmarston.org/the-well.php"
+  ],
+  [
+   "British Holy Wells, on John Schorne's well",
+   "https://britishholywells.co.uk/england/buckinghamshire/johnschorneswellnorthmarston/johnschorneswellnorthmarston.html"
+  ],
+  [
+   "The Religion of Henry VIII, in The Historical Journal, for the King's two visits",
+   "https://www.cambridge.org/core/journals/historical-journal/article/religion-of-henry-viii/E9A46207CD664360B001892A4BE12138/core-reader"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The rhyme on the well; knees like horn; the ague; the chancel; 1478 and Windsor; Dr London's letters of 1538; the toy devil; the screens at Gateley and Cawston",
+   "src": "https://archive.org/details/recordsbuckingh05socigoog"
+  },
+  {
+   "says": "The staff in the drought; the pump, and the devil that comes out of the boot",
+   "src": "https://northmarston.org/the-well.php"
+  },
+  {
+   "says": "Henry VIII came in July 1511 and May 1521",
+   "src": "https://www.cambridge.org/core/journals/historical-journal/article/religion-of-henry-viii/E9A46207CD664360B001892A4BE12138/core-reader"
+  },
+  {
+   "says": "Lodging houses for the pilgrims near the well; the Dean's licence of 1478",
+   "src": "https://britishholywells.co.uk/england/buckinghamshire/johnschorneswellnorthmarston/johnschorneswellnorthmarston.html"
+  }
+ ],
+ "im": {
+  "f": "john-schorn-devil-his-boot-copied",
+  "w": 718,
+  "h": 1100,
+  "c": {
+   "a": "Records of Buckinghamshire, volume 5, 1878",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/recordsbuckingh05socigoog/page/n79"
+  },
+  "cap": "John Schorn with the Devil in his boot, copied from the painted screen at Gateley in Norfolk"
+ },
+ "ex": null
+}

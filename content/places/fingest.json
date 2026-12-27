@@ -1,0 +1,78 @@
+{
+ "id": "fingest",
+ "nat": "England",
+ "n": "The deer park at Fingest",
+ "pl": "Fingest, near High Wycombe, Buckinghamshire",
+ "k": "haunt",
+ "era": "After 1340",
+ "lat": 51.6157,
+ "lon": -0.879,
+ "tag": "The people of Fingest put a curse on a bishop, and one of his own men found out that it had worked",
+ "text": [
+  "Henry Burghersh was Bishop of Lincoln and Chancellor of England, so when he wanted a deer park at Fingest there was nobody to stop him. He put a hedge and a ditch round the land that his neighbours lived off, and he didn't pay them for it. All that they could do was curse him, and they did. He died in 1340.",
+  "Some time after that, one of his squires met a man dressed as a forester, in a short green coat, with a bow and a quiver of arrows and a horn, and saw that it was the Bishop. \"You know that I offended God and wronged the poor when I shut in this park,\" the Bishop said. He told the squire that he'd been made the keeper of it now, and would have to go on looking after it until every bit of the land was given back. He begged him to go to the canons at Lincoln and ask them to do it.",
+  "They knew very well what he had done. They sent one of their number, William Bachelor, to have the hedges pulled up and the ditches filled in, and everybody got their own land back. On his way home he stayed with the Abbot of St Albans and told him the whole story, and that's how it came to be written down, because the monks there kept a chronicle.",
+  "After that the Bishop wasn't seen in his park again. His house used to stand behind the church, close to Chequers Lane, and some people in Fingest say that there are two ghosts in the lane now. One is a woman, and the other is a man dressed in white robes, like a priest."
+ ],
+ "visit": "Fingest is a small village, and the church has a tower that's far too big for it. The Bishop's house stood behind it, on private land. Chequers Lane runs through the middle of the village, past the church, and anybody can walk along it.",
+ "grade": {
+  "last": "In 2016, when people in the village wrote about them",
+  "by": "A squire who had worked for the Bishop, and people in Chequers Lane",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Thomas Walsingham, Historia Anglicana, written at St Albans before 1422",
+   "https://archive.org/details/thomaewalsingham01wals"
+  ],
+  [
+   "The Book of Days, 1863",
+   "https://www.thebookofdays.com/months/may/28.htm"
+  ],
+  [
+   "Fingest Unforgotten, on the ghosts of Fingest",
+   "https://fingestunforgotten.wordpress.com/2016/02/01/the-ghosts-of-fingest/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The park, the hedges and ditches, the curses; the green tunic, bow, quiver, arrows and horn; what he said; the canons; William Bachelor, who told the Abbot of St Albans on his way back",
+   "src": "https://archive.org/details/thomaewalsingham01wals"
+  },
+  {
+   "says": "Bishop of Lincoln and Chancellor, died 1340; not seen in the park again; ruins of the manor house near the church",
+   "src": "https://www.thebookofdays.com/months/may/28.htm"
+  },
+  {
+   "says": "The house behind the church; a woman and a priest-like figure in white robes in Chequers Lane",
+   "src": "https://fingestunforgotten.wordpress.com/2016/02/01/the-ghosts-of-fingest/"
+  }
+ ],
+ "im": {
+  "f": "fingest-church-1910",
+  "w": 929,
+  "h": 1100,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/india.history.resource.111704/page/n219"
+  },
+  "cap": "Fingest church in about 1910",
+  "x": [
+   {
+    "f": "fingest-valley-1910",
+    "w": 1100,
+    "h": 971,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.111704/page/n218"
+    },
+    "cap": "The valley at Fingest in about 1910"
+   }
+  ]
+ },
+ "ex": null
+}

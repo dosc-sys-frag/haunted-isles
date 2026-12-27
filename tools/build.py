@@ -51,6 +51,11 @@ def build():
         t = J(f)
         for p in P:
             if p['id'] == t['place']: p['tale'] = dict(id=t['id'], n=t['title'])
+    # an old custom with a page of its own (tools/customs.py), on the places where it's done
+    for f in glob.glob('content/customs/*.json'):
+        t = J(f)
+        for p in P:
+            if p['id'] in t['places']: p['custom'] = dict(id=t['id'], n=t['title'], k=t['kind'], go=t['begin'])
     # a place with a tale has one way into it, the picture card. Its document opens large instead of going to the same tale
     for p in P:
         if p.get('tale') and p.get('file') and p['file']['to'] == 'story-' + p['tale']['id'] + '.html': p['file']['to'] = None
@@ -65,6 +70,7 @@ def build():
     ALT = J('content/alt.json'); foc = J('content/focus.json'); at = lambda im: im.update(p='%d%% %d%%' % tuple(foc[im['f']])) if im['f'] in foc and foc[im['f']] != [50, 50] else None
     for p in P:
         if p.get('im'): at(p['im']); p['im'].update({'a': ALT[p['im']['f']]} if p['im']['f'] in ALT else {})   # what is in the picture, for search engines and for anybody who can't see it: content/alt.json
+        for x in (p.get('im') or {}).get('x') or []: at(x)
     for im in ph.values(): at(im)
     middle([p['im']['f'] for p in P if p.get('im')] + re.findall(r'"([a-z0-9_]+)"\]', open('js/featured.js', encoding='utf8').read()))
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
@@ -94,7 +100,9 @@ def build():
     json.dump(nights, open('data/nights.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
+    import customs; customs.write()
     import places; places.write()
+    import themes; themes.write()
     import counties; counties.write()
     import head; head.fixed(); head.sitemap()
     import stamp; stamp.stamp()

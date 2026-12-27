@@ -1,0 +1,78 @@
+{
+ "id": "rumwold",
+ "nat": "England",
+ "n": "St Rumbold's Well",
+ "pl": "Buckingham, Buckinghamshire",
+ "k": "folk",
+ "era": "About 650",
+ "lat": 51.9962,
+ "lon": -0.9971,
+ "tag": "A king's grandson was buried at Buckingham because he had asked to be",
+ "text": [
+  "In Henry VIII's time, people who were caught speaking against the Church could be made to go on a pilgrimage for it, and some of them were sent to Buckingham, to the shrine of St Rumbold. The saint was a baby. He'd been born in a field near King's Sutton in about 650, when his mother, who was a daughter of the King of Mercia, was on her way north to see her father.",
+  "As soon as he was born he said, \"I am a Christian,\" three times over in a loud voice, and he asked to be baptised. There was a hollow stone in a hut near by that would have done for a font, but it was much too heavy to move, until the baby told his mother's people to go back and pick it up in the name of the Lord. Then it came quite easily. On the second day of his life he preached them a sermon on how a Christian ought to live. On the third he said that he was dying, and that he wanted to lie for a year in the place where he'd been born and then for two years at Brackley. After that he was to be taken to a place that would one day be called Buckingham.",
+  "So he was dug up twice, and he lay in the old church at Buckingham for centuries, with inns all round it for the people who came to see him. The shrine has gone and so has the church, which fell down in 1776. What's left is the well that they used to drink from, in a field on the edge of the town.",
+  "There's an old stone font in the church at King's Sutton, and it's supposed to be the one that he was baptised in. He was born on 1 November, and he died on the 3rd."
+ ],
+ "visit": "The well is in a field on the edge of the town, with the ruins of a small stone building over it and a board to read. You can walk to it.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The University of Buckingham, on St Rumbold",
+   "https://buckingham.ac.uk/about/history/rumbold"
+  ],
+  [
+   "Browne Willis, The History and Antiquities of Buckingham, 1755",
+   "https://archive.org/details/historyandantiq02willgoog"
+  ],
+  [
+   "Records of Buckinghamshire, on the pilgrims of the 1500s",
+   "https://archive.org/details/recordsbuckingh05socigoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The camp near King's Sutton, the hollow stone, the baptism, the sermon and the three graves; the well",
+   "src": "https://buckingham.ac.uk/about/history/rumbold"
+  },
+  {
+   "says": "The shrine, the miracles and the inns; 1 November",
+   "src": "https://archive.org/details/historyandantiq02willgoog"
+  },
+  {
+   "says": "Heretics sent on pilgrimage to him",
+   "src": "https://archive.org/details/recordsbuckingh05socigoog"
+  }
+ ],
+ "im": {
+  "f": "old-yard-buckingham-1910",
+  "w": 944,
+  "h": 1100,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/india.history.resource.111704/page/n280"
+  },
+  "cap": "An old yard in Buckingham, about 1910",
+  "x": [
+   {
+    "f": "twisted-chimney-old-manor-house-buckingham",
+    "w": 810,
+    "h": 792,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in Buckinghamshire, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.111704/page/n281"
+    },
+    "cap": "The twisted chimney on the old manor house at Buckingham"
+   }
+  ]
+ },
+ "ex": null
+}

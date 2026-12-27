@@ -63,7 +63,7 @@ def place(c, P, new=False):
     miss = [f for f in FIELDS if f not in c]
     if miss: return [f'missing: {", ".join(miss)}'], W
     if not re.fullmatch(r'[a-z0-9]+', c['id']): E.append('id must be plain lower-case letters and numbers')
-    if c['k'] not in ('haunt', 'stones', 'strange'): E.append(f"kind is {c['k']}, not haunt, stones or strange")
+    if c['k'] not in ('haunt', 'folk', 'stones', 'strange'): E.append(f"kind is {c['k']}, not haunt, folk, stones or strange. Which is which is in ADDING.md, 'The four kinds of place'")
     if c['nat'] not in NATS: E.append(f"country is {c['nat']}")
     if not (BOX[0] < c['lon'] < BOX[2] and BOX[1] < c['lat'] < BOX[3]): E.append('outside Britain and Ireland')
     others = [q for q in P if q['id'] != c['id']]
@@ -113,6 +113,12 @@ def place(c, P, new=False):
     if im:
         for f in (f"img/{im['f']}.jpg", f"img/{im['f']}_t.jpg"):
             if not os.path.exists(f): E.append(f'picture missing: {f}')
+        if len(im.get('x') or []) > 4: E.append('more than five pictures')
+        for x in im.get('x') or []:
+            if not x.get('cap'): E.append(f"img/{x.get('f')} has no caption")
+            if not x.get('whole') and x['f'] not in J('content/focus.json'): E.append(f"nobody has said where img/{x['f']} is cropped: python3 tools/focus.py {x['f']}")
+            for f in (f"img/{x['f']}.jpg", f"img/{x['f']}.webp", f"img/{x['f']}_t.jpg"):
+                if not os.path.exists(f): E.append(f'picture missing: {f}')
         if im['f'] not in J('content/alt.json'): E.append(f"content/alt.json has no line saying what is in img/{im['f']}.jpg. Look at the picture and write what's there")
     e, w = language(c); return E + e, W + w
 # ---------- everything joined to the places ----------
@@ -135,13 +141,7 @@ def connected():
         if not 1 <= e['month'] <= 12 or not 0 <= e['day'] <= 31 or e['kind'] not in ('back', 'sun', 'was'): E.append(f"calendar: bad date or kind, {e['label']}")
         E += [f'calendar, {k}: {x}' for x in feasts.faults(e)]   # what the night is called, and how the date is written
         if e['day'] and not k.startswith('h:') and k not in DRAWN[0] & DRAWN[1]: E.append(f"calendar: {k} is on the wheel and has no drawing, or no small icon (js/drawn.js)")
-    for t in J('data/trails.json'):
-        for s in t['stops'] + [t['lead']]:
-            if s not in I: E.append(f"trail {t['id']}: no place called {s}")
-    rows = re.findall(r'"(#r-\w+)": \[([^\]]*)\]', open('js/places.js', encoding='utf8').read())
-    for r, ids in rows:
-        for s in re.findall(r'"(\w+)"', ids):
-            if s not in I: E.append(f'Places page row {r}: no place called {s}')
+    import themes; e, w = themes.faults(); E += e; W += w
     cal = {e['link'] for e in J('content/calendar.json')}; MON = 'January|February|March|April|May|June|July|August|September|October|November|December'
     for p in P:
         t = p['story'] + ' ' + p['rec']
@@ -149,7 +149,7 @@ def connected():
     for h in H:
         if not h['line']: E.append(f"shorter haunting without a line: {h['n']}")
         if not URL.match(h['src'] or ''): W.append(f"credit: no link for {h['n']}")
-    for f in ('patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html'):
+    for f in ('patterns.html', 'about.html', 'places.html', 'themes.html', 'calendar.html'):
         if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
     S = J('content/slugs.json')
     for p in P:
@@ -241,7 +241,7 @@ def main():
             k = re.sub(r':.*|\d+(\.\d+)?', '', w).strip(); kinds.setdefault(k, []).append(c['id'])
             if not brief: print('look at', c['id'] + ':', w)
     import hashlib
-    for p in glob.glob('*.html') + glob.glob('places/*/index.html') + glob.glob('counties/*/index.html'):
+    for p in glob.glob('*.html') + glob.glob('places/*/index.html') + glob.glob('counties/*/index.html') + glob.glob('customs/*/index.html'):
         for f, v in re.findall(r'"((?:js|css)/[\w.-]+)(\?v=\w+)?"', open(p, encoding='utf8').read()):
             if v != '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]: ne += 1; print('ERROR  ', p, 'asks for an old copy of', f + ': run tools/build.py')
     E, W = connected(); e, w = stories(); E += e; W += w; e, w = ancient(); E += e; W += w; ne += len(E)

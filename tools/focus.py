@@ -9,7 +9,7 @@ P = 'content/focus.json'; F = json.load(open(P))
 def names():
     for f in glob.glob('content/places/*.json'):
         im = json.load(open(f)).get('im')
-        if im: yield im['f']
+        if im: yield im['f']; yield from (x['f'] for x in im.get('x') or [])
     for x in json.load(open('content/photos.json')): yield x['f']
 def guess(f):
     s = Image.open(f'img/{f}.jpg').convert('RGB'); w, h = s.size; s.thumbnail((200, 200)); a = np.asarray(s).astype(float) / 255; g = a.mean(-1); H, W = g.shape

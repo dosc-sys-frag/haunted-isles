@@ -1,0 +1,68 @@
+{
+ "id": "southcote",
+ "nat": "England",
+ "n": "Old Mr Blagrave",
+ "pl": "Southcote, Reading, Berkshire",
+ "k": "haunt",
+ "era": "1611 to 1662",
+ "lat": 51.4395,
+ "lon": -1.0165,
+ "tag": "Daniel Blagrave kept losing the house at Southcote, and he had a dead man on his side",
+ "text": [
+  "When old Mr Blagrave died, the house at Southcote should have gone to his nephew Daniel. But Daniel's elder brother got hold of it by some trick, and put other people in to live there, and they began to meet old Mr Blagrave. The house didn't belong to them, he told them, over and over again, and they were to go. The two brothers settled their quarrel very suddenly, and Daniel moved in.",
+  "It was a big house with a moat, a little way outside Reading, and Daniel had it to himself for years. Then the Civil War came. Reading was held for the King, and Daniel was on the other side, so the King gave Southcote to a man who had asked him for it. Old Mr Blagrave was soon there again. He disturbed the new owner and all of his servants, and warned them to give the house up quickly to Daniel Blagrave, who had a right to it. Not long afterwards Parliament's army took Reading, and Daniel came home.",
+  "He sat as one of the judges at the King's trial, and in January 1649 the King's head was cut off. Eleven years later the King's son came back from abroad to take the throne, and the judges had to run for their lives. Daniel got away to Germany, and he died there. His house was given to a stranger.",
+  "In January 1662 people in Reading were saying that old Mr Blagrave had been seen at Southcote again, several times. He'd been dead for fifty years. He was stopping the servants, sometimes in the house and sometimes outside it, and telling them that they would pay for it if they stayed."
+ ],
+ "visit": "The house was pulled down in about 1921, and there are streets where it stood, on the west side of Reading. People live there now, and there's nothing left to see of the old house. John Blagrave, the mathematician, who is thought to be the old man in the story, has a monument in St Laurence's church in the middle of the town, and the figure of him on it has a globe in its hand.",
+ "grade": {
+  "last": "January 1662",
+  "by": "Servants who were working for the new owner of the house",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Mirabilis Annus Secundus, or the Second Year of Prodigies, 1662",
+   "https://archive.org/details/bim_early-english-books-1641-1700_mirabilis-annus-secundus_1662_0"
+  ],
+  [
+   "Royal Berkshire History, Southcote House",
+   "https://www.berkshirehistory.com/castles/southcote_house.html"
+  ],
+  [
+   "Gatehouse Gazetteer, Southcote House",
+   "https://gatehouse-gazetteer.info/English%20sites/3016.html"
+  ],
+  [
+   "Royal Berkshire History, Daniel Blagrave",
+   "https://berkshirehistory.com/bios/dblagrave.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole account: the brother, the settlement, the man who begged the house of the King, the Earl of Essex, the trial, January 1662, the servants warned upon a great penalty",
+   "src": "https://archive.org/details/bim_early-english-books-1641-1700_mirabilis-annus-secundus_1662_0"
+  },
+  {
+   "says": "John Blagrave the mathematician died in 1611; the moated house",
+   "src": "https://www.berkshirehistory.com/castles/southcote_house.html"
+  },
+  {
+   "says": "Pulled down in about 1922; the moated site",
+   "src": "https://gatehouse-gazetteer.info/English%20sites/3016.html"
+  },
+  {
+   "says": "Daniel Blagrave, one of the judges, got away to Aachen and died there in 1668",
+   "src": "https://berkshirehistory.com/bios/dblagrave.html"
+  }
+ ],
+ "im": {
+  "f": "wood_southcote",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "ex": null
+}
