@@ -42,14 +42,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "mey",
-  "w": 900,
-  "h": 675,
+  "f": "dunnet-head-wild-night-few-miles",
+  "w": 694,
+  "h": 1100,
   "c": {
-   "a": "Orikrin1998",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Mey_castle_2.JPG"
-  }
+   "a": "Samuel Smiles, Robert Dick, Baker of Thurso, 1878",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/robertdickbakero00smil_0"
+  },
+  "cap": "Dunnet Head on a wild night, a few miles along the coast from the castle",
+  "x": [
+   {
+    "f": "castle-old-drawing-called-barrogill-castle",
+    "w": 1100,
+    "h": 711,
+    "c": {
+     "a": "Royal Commission on the Ancient Monuments of Scotland, Caithness, 1911",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/secondreportinve00scot"
+    },
+    "cap": "The castle in an old drawing, when it was called Barrogill Castle"
+   },
+   {
+    "f": "mey",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Orikrin1998",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Mey_castle_2.JPG"
+    },
+    "cap": "The Castle of Mey today"
+   }
+  ]
  },
  "ex": null
 }

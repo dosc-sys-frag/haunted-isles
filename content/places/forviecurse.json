@@ -1,0 +1,49 @@
+{
+ "id": "forviecurse",
+ "nat": "Scotland",
+ "n": "The sands of Forvie",
+ "pl": "Forvie, near Collieston, Aberdeenshire",
+ "k": "strange",
+ "era": "August 1413",
+ "lat": 57.33011,
+ "lon": -1.96716,
+ "tag": "Three sisters lost their land, and they cursed it before they went",
+ "text": [
+  "There was a parish at Forvie once, with a church and good farms. The man who owned it died, some time in the Middle Ages, and left it to his three daughters. Somebody took it away from them. They were turned out of the house, and there was nobody who would help them, and before they went they put a curse on the land. They wanted nothing to be found there, ever again, except thistles and rough grass and sand.",
+  "Nothing happened for a long time. Then in August 1413 the wind got up from the east. It blew for nine days. It brought in the sand, and it covered the fields and the houses and the church, and when it stopped there was no parish.",
+  "In about 1570 a preacher called Masson said that it had served them right, for being ignorant and for being Catholics.",
+  "You can walk there. It's a mile or two of enormous dunes with the sea on one side. The sand still moves about, and now and then a bit of wall comes out of it. There isn't much left of the church, only the bottom of the walls. Around it there are a great many thistles."
+ ],
+ "visit": "It's a nature reserve and it's free, with paths from Collieston. Keep to the marked ones. Birds nest there in the summer and there are seals with pups in November and December.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "J. B. Pratt, Buchan, 1870",
+   "https://archive.org/details/buchan00prat"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The three sisters, the rhyme, nine days, August 1413, and the preacher in about 1570",
+   "src": "https://archive.org/details/buchan00prat"
+  }
+ ],
+ "im": {
+  "f": "sand-hills-cruden-bay-before-1911",
+  "w": 1100,
+  "h": 675,
+  "c": {
+   "a": "Alexander Mackie, Aberdeenshire, 1911",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/aberdeenshire00mack/page/n71"
+  },
+  "cap": "Sand hills at Cruden Bay before 1911, a few miles up the coast from Forvie"
+ },
+ "ex": null
+}

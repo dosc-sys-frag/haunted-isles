@@ -1,0 +1,90 @@
+{
+ "id": "carabrownie",
+ "nat": "Scotland",
+ "n": "The Brownie of Cara",
+ "pl": "Isle of Cara, off Gigha, Argyll",
+ "k": "haunt",
+ "era": "Still there",
+ "lat": 55.633,
+ "lon": -5.75,
+ "tag": "When you land you take off your hat and say good morning to him, and you don't tell him if you're a Campbell",
+ "text": [
+  "Nobody lives on Cara now except the Brownie. There's one house, and it had MacDonalds in it for hundreds of years, and he looked after it. He tidied up before visitors came. If the sheets were dirty he pulled them off the beds and threw them outside. If you'd left a bucket of water standing about he tipped it over. He was given warm milk every night. A woman went out late one evening to bring in her cows, and he'd already done it, and tied them all up in the barn.",
+  "If you left a dog indoors overnight it was often dead in the morning. If you made a mess you were slapped in the face in the dark. There were people alive in the 1800s who said that it had happened to them, and that their faces were black the next day. One man woke up on the floor beside the fire with nothing on, and somebody had carried him there out of his bed.",
+  "The people he hated most were the Campbells. They'd wanted the island, and they say on Gigha that when it was being fought over, eight MacDonalds were hanged outside the house while the other side sat inside having their dinner. The Brownie is supposed to be one of the men who were hanged. He's very small, and he wears brown, and he has a long beard. But there's a man on Gigha who thinks that he was a boy, one of the family, who was shot there by accident.",
+  "The house has lost its roof, and there are goats in it. People still go over in boats and canoes. He has a chair at the south end of the island, a big block of stone, where you can sit and look at Ireland. Visitors take off their hats when they land and wish him good morning, or good evening if it's late, and they're careful not to mention their surnames. Things go missing if you forget. A fisherman who drank out of the Brownie's well lost one of the seats from his boat, and it turned up later somewhere else. There have been canoes that floated away in the night, and paddles that were found in the middle of a bramble bush."
+ ],
+ "visit": "Nobody lives on Cara and there's no ferry. People go by kayak, or get somebody on Gigha to take them. The sea round it is dangerous, so don't go unless you know what you're doing.",
+ "grade": {
+  "last": "The 1800s",
+  "by": "People who slept in the house",
+  "temper": 4,
+  "place": 4
+ },
+ "src": [
+  [
+   "J. G. Campbell, Superstitions of the Highlands and Islands, 1900",
+   "https://www.gutenberg.org/ebooks/61730"
+  ],
+  [
+   "John Martin, a Gigha man, on Coast that Shaped the World",
+   "https://coast.scot/stories/tales-of-cara-cara-house"
+  ],
+  [
+   "Marg Greenwood, on the brownie of Gigha and Cara",
+   "https://discoverhighlandsandislands.scot/en/story/the-brownie-of-gigha-and-cara"
+  ],
+  [
+   "A kayaker who camped there, 2013",
+   "https://seakayakphoto.blogspot.com/2013/07/the-brownie-of-cara-correct-way-to.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The house, the sheets, the buckets, the slaps, the cows and the Campbells",
+   "src": "https://www.gutenberg.org/ebooks/61730"
+  },
+  {
+   "says": "The boy who was shot",
+   "src": "https://coast.scot/stories/tales-of-cara-cara-house"
+  },
+  {
+   "says": "The eight MacDonalds, the chair, the beard and the well",
+   "src": "https://discoverhighlandsandislands.scot/en/story/the-brownie-of-gigha-and-cara"
+  },
+  {
+   "says": "Good evening, surnames, canoes and paddles",
+   "src": "https://seakayakphoto.blogspot.com/2013/07/the-brownie-of-cara-correct-way-to.html"
+  },
+  {
+   "says": "People alive in the 1800s had been slapped by him",
+   "src": "https://www.gutenberg.org/ebooks/61730"
+  }
+ ],
+ "im": {
+  "f": "coast-kintyre-glencreggan-drawn-1861-you",
+  "w": 709,
+  "h": 1100,
+  "c": {
+   "a": "Cuthbert Bede, Glencreggan, 1861",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/glencregganorhig01bede/page/n313"
+  },
+  "cap": "The coast of Kintyre at Glencreggan, drawn in 1861. You can see Cara from up there",
+  "x": [
+   {
+    "f": "largie-castle-1861-macdonalds-had-older",
+    "w": 1100,
+    "h": 675,
+    "c": {
+     "a": "Cuthbert Bede, Glencreggan, 1861",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/glencregganorhig02bede/page/n260"
+    },
+    "cap": "Largie Castle in 1861. The Macdonalds had an older one before it, and that had a brownie too"
+   }
+  ]
+ },
+ "ex": null
+}

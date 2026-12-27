@@ -50,7 +50,21 @@
    "a": "Robert Murray",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Duntrune_Castle_-_geograph.org.uk_-_4669295.jpg"
-  }
+  },
+  "cap": "Duntrune from the water",
+  "x": [
+   {
+    "f": "duntrune-behind-old-curved-wall-drawn",
+    "w": 1100,
+    "h": 770,
+    "c": {
+     "a": "MacGibbon and Ross, The Castellated and Domestic Architecture of Scotland, vol. 3, 1889",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes03macguoft/page/n111"
+    },
+    "cap": "Duntrune behind its old curved wall, drawn before 1889"
+   }
+  ]
  },
  "ex": null
 }

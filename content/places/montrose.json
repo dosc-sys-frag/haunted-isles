@@ -38,7 +38,22 @@
    "a": "Kevan Dickin",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:MASHC.jpg"
-  }
+  },
+  "cap": "The old huts at Montrose",
+  "x": [
+   {
+    "f": "cover-old-book-royal-flying-corps",
+    "w": 822,
+    "h": 1100,
+    "c": {
+     "a": "The Work and Training of the Royal Flying Corps, Illustrated London News",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/4ece8e1f-1904-5177-ade8-1492aedcfb59.jpeg"
+    },
+    "cap": "The cover of an old book about the Royal Flying Corps, which the airman at Montrose belonged to",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

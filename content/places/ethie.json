@@ -58,7 +58,21 @@
    "a": "chdphd",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Ethie_Castle_(August_2021).jpg"
-  }
+  },
+  "cap": "Ethie Castle from the garden",
+  "x": [
+   {
+    "f": "ethie-castle-drawn-1880s",
+    "w": 1100,
+    "h": 578,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes02macg/page/n421"
+    },
+    "cap": "Ethie Castle, drawn in the 1880s"
+   }
+  ]
  },
  "ex": null
 }

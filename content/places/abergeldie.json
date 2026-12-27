@@ -50,7 +50,21 @@
    "a": "Nigel Corby",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Abergeldie_Castle_after_the_flood_-_geograph.org.uk_-_4801607.jpg"
-  }
+  },
+  "cap": "Abergeldie from across the river",
+  "x": [
+   {
+    "f": "old-tower-abergeldie-drawn-1880s",
+    "w": 1100,
+    "h": 836,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1887",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes02macg/page/n69"
+    },
+    "cap": "The old tower at Abergeldie, drawn in the 1880s"
+   }
+  ]
  },
  "ex": null
 }

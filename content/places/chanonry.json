@@ -36,7 +36,21 @@
    "a": "Shirehorse at English Wikipedia",
    "l": "GFDL",
    "u": "https://commons.wikimedia.org/wiki/File:Chanonry_Point2006-11.jpg"
-  }
+  },
+  "cap": "The point from the hill above Fortrose",
+  "x": [
+   {
+    "f": "what-left-cathedral-fortrose-mile-or",
+    "w": 891,
+    "h": 1100,
+    "c": {
+     "a": "MacGibbon and Ross, The Ecclesiastical Architecture of Scotland, 1896",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/ecclesiasticalar02macguoft"
+    },
+    "cap": "What is left of the cathedral at Fortrose, a mile or so from the point, in the 1890s"
+   }
+  ]
  },
  "ex": null
 }

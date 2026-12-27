@@ -30,14 +30,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "glamis",
-  "w": 900,
-  "h": 600,
+  "f": "corner-crypt-glamis-before-1902",
+  "w": 821,
+  "h": 1100,
   "c": {
-   "a": "Worldfootage",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG"
-  }
+   "a": "A. H. Malan, More Famous Homes of Great Britain, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/cu31924015196631/page/n128"
+  },
+  "cap": "A corner of the crypt at Glamis, before 1902",
+  "x": [
+   {
+    "f": "looking-down-crypt-glamis-before-1902",
+    "w": 1100,
+    "h": 830,
+    "c": {
+     "a": "A. H. Malan, More Famous Homes of Great Britain, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924015196631/page/n126"
+    },
+    "cap": "Looking down the crypt at Glamis, before 1902. The servants used to eat in here"
+   },
+   {
+    "f": "glamis-1850-all-towers",
+    "w": 1100,
+    "h": 758,
+    "c": {
+     "a": "R. W. Billings, 1852",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gri_33125013643560/page/n286"
+    },
+    "cap": "Glamis about 1850, with all its towers"
+   },
+   {
+    "f": "glamis",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Worldfootage",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG"
+    },
+    "cap": "Glamis Castle today"
+   }
+  ]
  },
  "ex": null
 }

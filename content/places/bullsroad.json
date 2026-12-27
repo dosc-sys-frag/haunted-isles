@@ -1,0 +1,75 @@
+{
+ "id": "bullsroad",
+ "nat": "Scotland",
+ "n": "The road that the bulls took",
+ "pl": "the Necropolis, Glasgow",
+ "k": "strange",
+ "era": "The 500s to the 1980s",
+ "lat": 55.8628,
+ "lon": -4.2313,
+ "tag": "Two wild bulls went straight across country with a dead man on a cart, and somebody tried to find the way that they went",
+ "text": [
+  "In the 500s St Mungo had to bury a holy man called Fergus, and he didn't know where. He put him on a cart, and harnessed two wild bulls to it, and told them to take him wherever God wanted. They set off, and nobody led them. They went in a straight line across country, where there wasn't any path, and they stopped at an old graveyard above a stream. That was where he buried Fergus, and Glasgow grew up round it.",
+  "In the 1970s a Glasgow printer called Harry Bell went looking for the road that they had taken. He was interested in leys, and he spent his Sundays on his bike with a map and a ruler. He'd begun with the Devil's Plantation, a round mound with trees on it by the road to Eaglesham. When he was young he'd always pedalled faster going past that in the dark. He laid his ruler against it on the map, and found two castles and an old church, all in a row.",
+  "He looked for the bulls' road on all the old maps, and he couldn't find it. Then one wet day he was on the top deck of a bus, going past Queen's Park. The windows were steamed up. The last thing that he'd noticed was the trees on the hill there, where there's an old earthwork. He put out his hand and wiped the glass in front of him, and there was the green roof of the cathedral, two miles away, straight ahead. When he got home he drew a line from the hill to the Necropolis, which is the graveyard beside the cathedral. He carried it on, and it came to a very old ford over the River Carron, near Denny. Fergus had come from somewhere up there, and Harry Bell thought that he'd found it.",
+  "After that he found lines all over Glasgow, and a great many of them met at the Necropolis. He was up there so often that he thought the man on the gate must take him for a vampire. He tried dowsing one of them with a forked stick. Somebody came round the corner, and he pretended that it was a dog lead.",
+  "He never said what they were for. Archaeologists didn't believe in them. If you have enough old places on a map, you can draw a line through some of them wherever you like, and he said so himself. He's dead now. You can stand where the lines cross, beside John Knox on his column, and look for the trees in Queen's Park."
+ ],
+ "visit": "The Necropolis is on the hill beside the cathedral, and it's free. It's shut at night. The Devil's Plantation is on farmland off the road to Eaglesham, so look at that from the road.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Harry Bell, Glasgow's Secret Geometry, 1984",
+   "https://www.oocities.org/alignedsites/geometry.doc"
+  ],
+  [
+   "Jocelin of Furness, Life of Kentigern, about 1180, as Bell gives it",
+   "https://www.oocities.org/alignedsites/geometry.doc"
+  ],
+  [
+   "Ronnie Scott, University of Glasgow, 2003",
+   "https://www.gla.ac.uk/research/az/esharp/esharp/1/scott/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The bus, the lines, the mound, the ford, the gateman and the dog lead",
+   "src": "https://www.oocities.org/alignedsites/geometry.doc"
+  },
+  {
+   "says": "The bulls and the body of Fergus",
+   "src": "https://www.oocities.org/alignedsites/geometry.doc"
+  }
+ ],
+ "im": {
+  "f": "glasgow-cathedral-1783-stands-where-bulls",
+  "w": 1100,
+  "h": 837,
+  "c": {
+   "a": "From an engraving of 1783, in Old Glasgow, by Andrew Macgeorge, 1888",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/oldglasgowplacep0000andr_v1v8/page/n132"
+  },
+  "cap": "Glasgow Cathedral in 1783. It stands where the bulls are said to have stopped",
+  "x": [
+   {
+    "f": "two-oxen-cart-old-print-they",
+    "w": 1100,
+    "h": 600,
+    "c": {
+     "a": "Old etching, artist not named",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/670a2d56-4344-5237-8df1-7c0fd0f8a5d6.jpeg"
+    },
+    "cap": "Two oxen and a cart in an old print. They aren't the saint's bulls"
+   }
+  ]
+ },
+ "ex": null
+}

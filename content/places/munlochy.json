@@ -31,14 +31,15 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "munlochy",
-  "w": 900,
-  "h": 549,
+  "f": "rags-tied-trees-holy-well-near",
+  "w": 1100,
+  "h": 737,
   "c": {
-   "a": "Dr Julian Paren",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Post_Office_and_High_Street%2C_Munlochy.jpg"
-  }
+   "a": "Photograph by Kilgannon, in Traces of the Elder Faiths of Ireland by W. G. Wood-Martin, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/cu31924092530553"
+  },
+  "cap": "Rags tied to the trees at a holy well near Sligo in Ireland, in November 1900. It isn't the one at Munlochy"
  },
  "ex": null
 }

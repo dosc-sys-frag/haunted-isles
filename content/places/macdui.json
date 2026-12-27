@@ -29,14 +29,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "macdui",
-  "w": 900,
-  "h": 639,
+  "f": "cairngorms-before-1914-way-up-lairig",
+  "w": 1100,
+  "h": 605,
   "c": {
-   "a": "Mick Knapton",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Ben_Macdui_from_Derry_Cairngorm.jpg"
-  }
+   "a": "A. L. Bagley, Walks and Scrambles in the Highlands, 1914",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/walksscramblesinbagl/page/n49"
+  },
+  "cap": "The Cairngorms before 1914, with the way up to the Lairig Ghru far off in the mist. Ben Macdui is above it",
+  "x": [
+   {
+    "f": "macdui",
+    "w": 900,
+    "h": 639,
+    "c": {
+     "a": "Mick Knapton",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Ben_Macdui_from_Derry_Cairngorm.jpg"
+    },
+    "cap": "Ben Macdui today"
+   }
+  ]
  },
  "ex": null
 }

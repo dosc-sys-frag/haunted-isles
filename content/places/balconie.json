@@ -1,0 +1,50 @@
+{
+ "id": "balconie",
+ "nat": "Scotland",
+ "n": "The Lady of Balconie",
+ "pl": "Black Rock Gorge, Evanton, Highland",
+ "k": "haunt",
+ "era": "The 1600s",
+ "lat": 57.67,
+ "lon": -4.36,
+ "tag": "She threw the maid her keys, and went over the edge with a man in green",
+ "text": [
+  "The river at Evanton runs through a crack in the rock more than a hundred feet deep, and so narrow that boys used to climb across it on the branches. In most places you can't see the water. You can hear it. In the 1600s the lady from the big house at Balconie used to walk there every day by herself, and nobody liked it, and nobody quite liked her.",
+  "Then she began to be very friendly to one of the maids, a young Highland girl. One evening she took her along. They got to the edge just as the sun was going down. She said that there was a path to the bottom, and that it was one of the finest places in the world, and she wanted to show it to her. The girl wouldn't go. The lady got hold of her arm, and she was much stronger than she looked, and she began to pull. \"There is no escape,\" she said.",
+  "There was a man standing behind them, in green. He was the Devil, and she'd promised him somebody. He said that the girl wouldn't do. It had to be somebody who was willing, and the lady knew that, and she would have to come herself. She let go of the girl at once. She undid the big bunch of keys from her belt, and threw it up the bank, and looked round once at what was left of the sun. Then she went over with him. The keys had hit a boulder and sunk into it as if it was butter. People used to be shown the mark. They searched for days with torches, and there wasn't anything to find.",
+  "About ten years afterwards a man called Donald was fishing below the gorge. He worked for a mean old lady, and the fish were supposed to be hers. He hid the best ones under a bush, for his mother, and took her the rest, and said that there weren't any more. When he went back for them something had dragged them away. There were scales on the grass. He followed them in between the rocks, along a path that he'd never seen before, and it got darker and darker until he came to a cave. There were two enormous dogs asleep at the front of it. His fish were on an iron table, and the lady was sitting beside them on an iron chair, with a chain on her ankle.",
+  "He said that he'd take her home. She said that all the men in the Highlands couldn't move her. Then she told him to look at the dogs. They'd got up. She broke some dough off a lump on the table and threw it to them, and waved to him to run. He got out just before dark. Nobody has seen her since."
+ ],
+ "visit": "There's a walk of about three miles through the wood from the car park in Evanton. The drops are sheer, so keep children and dogs close. One of the bridges was shut in 2023, so ask before you go.",
+ "grade": {
+  "last": "The 1600s",
+  "by": "A servant called Donald",
+  "temper": 4,
+  "place": 2
+ },
+ "src": [
+  [
+   "Hugh Miller, Scenes and Legends of the North of Scotland, 1835",
+   "https://archive.org/details/sceneslegendsofn00milluoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "All of it",
+   "src": "https://archive.org/details/sceneslegendsofn00milluoft"
+  }
+ ],
+ "im": {
+  "f": "way-into-black-rock-gorge-photograph",
+  "w": 715,
+  "h": 1100,
+  "c": {
+   "a": "Engraving from a photograph by G. W. Wilson",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/1ca47b57-73cd-519b-af16-6f2606b68137.jpeg"
+  },
+  "cap": "The way into the Black Rock Gorge, from a photograph taken in Victorian times"
+ },
+ "ex": null
+}

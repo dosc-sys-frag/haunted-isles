@@ -1,0 +1,72 @@
+{
+ "id": "airlieweem",
+ "nat": "Scotland",
+ "n": "The hearth that swallowed things",
+ "pl": "Barns of Airlie, near Kirriemuir, Angus",
+ "k": "stones",
+ "era": "About 1800",
+ "lat": 56.652,
+ "lon": -3.1245,
+ "tag": "She burnt whatever she could get, and there were never any ashes",
+ "text": [
+  "There was a poor couple in a cottage near Airlie, in about 1800, and it was haunted. They never saw anybody. But whatever the wife put on the fire, there weren't any ashes in the morning. If she dropped a pin by the hearth it was gone. She was making oatcakes one day, and one of them slid off the toasting iron. She watched it fall, and it went into the floor.",
+  "She ran out screaming. People came from all over the glen, men and women and children, and they stood about and talked it over for a long time. In the end they decided that there was only one thing to do. They pulled the house down. They had it flat in no time, and there was nobody in it, not a ghost or a devil or anything else.",
+  "One of the lads had stayed behind to look at the floor. There was a long black crack beside the hearthstone. He got a pick and lifted the slab, and there was the oatcake, and years of ashes, and all her pins. They were lying on the floor of a stone passage that went away into the dark. There were bones in it, and strange cups, and hammers made of stone.",
+  "The passage had been made about two thousand years before, and nobody is certain what they wanted it for. There's another one very near there that you can still get into, under a field, sixty-five feet long. One of the stones in its roof has things cut into it that look like snakes.",
+  "The one under the cottage has gone. The stones were taken for building. Nobody wrote down where the couple went to live."
+ ],
+ "visit": "The one that's left is under a farmer's field, so you'd have to ask at the farm. The one under the cottage has gone.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Andrew Jervise, on the antiquities of Airlie, as given by The Northern Antiquarian",
+   "https://www.thenorthernantiquarian.org/tag/angus/page/5/"
+  ],
+  [
+   "Andrew Jervise, Memorials of Angus and Mearns, 1885",
+   "https://archive.org/details/memorialsofangus02jervuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The ashes, the pins, the oatcake, the house pulled down and the lad; the one that's left",
+   "src": "https://www.thenorthernantiquarian.org/tag/angus/page/5/"
+  },
+  {
+   "says": "About 1800, the bones, cups and stone hammers",
+   "src": "https://archive.org/details/memorialsofangus02jervuoft"
+  }
+ ],
+ "im": {
+  "f": "dark-hole-built-into-wall-earth",
+  "w": 724,
+  "h": 594,
+  "c": {
+   "a": "Joseph Anderson, Scotland in Pagan Times, 1883",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/scotlandinpagant00andeiala/page/n328"
+  },
+  "cap": "A dark hole built into the wall of an earth house at Crichton, near Edinburgh. It isn't the one at Airlie",
+  "x": [
+   {
+    "f": "earth-house-culsh-aberdeenshire-drawn-if",
+    "w": 1015,
+    "h": 936,
+    "c": {
+     "a": "Joseph Anderson, Scotland in Pagan Times, 1883",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scotlandinpagant00andeiala/page/n312"
+    },
+    "cap": "An earth house at Culsh in Aberdeenshire, drawn as if you were looking straight down into it. It isn't the one at Airlie",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

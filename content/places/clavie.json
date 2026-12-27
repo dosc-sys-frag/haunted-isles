@@ -1,0 +1,78 @@
+{
+ "id": "clavie",
+ "nat": "Scotland",
+ "n": "The Burning of the Clavie",
+ "pl": "Burghead, near Elgin, Moray",
+ "k": "strange",
+ "era": "Every 11 January",
+ "lat": 57.70353,
+ "lon": -3.49756,
+ "tag": "They run through the town with a barrel of burning tar, and no stranger can touch it",
+ "text": [
+  "At Burghead they have New Year's Eve on 11 January. That was the date before the calendar was changed, in 1752, and the people there saw no reason to move it. When it gets dark some of the men make the Clavie. It's half a tar barrel, nailed on top of a pole. The nail's been made for it by a blacksmith, and it has to be knocked in with a stone. Nothing can be bought. It's all borrowed or given. If your family isn't from Burghead you can look, but that's all.",
+  "They fill it with wood and tar, and somebody brings a piece of burning peat from a house near by, always the same house. When it's roaring one of them puts his head up underneath and lifts it, and runs. It drips fire down his back. They go round all the old streets, taking turns. It was always bad luck if anybody stumbled, for him and for the whole town, for a year. At some of the doors they stop, and pull out a burning stick and hand it in. People keep them in the fireplace, and send bits of them to relations in Australia.",
+  "It finishes on a green mound at the end of the headland, inside a fort that the Picts built. There's a stone pillar on it with a hole for the pole. They pour more tar on. The whole hill catches fire, and the flames run down the sides of it. Then they break it up, and everybody runs in to get a piece before it goes out.",
+  "In the 1700s the Church said that it was worshipping idols, and that they would be punished. In 1867 a man wrote that it was dying out. They're still at it. Nobody can tell you what the word clavie means."
+ ],
+ "visit": "Anybody can come and watch, and it's free. It starts at about six in the evening on 11 January, or the day before if that's a Sunday. Keep back, and don't wear anything that you mind about.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Evening Dispatch, 1889, in the Folk-Lore Journal",
+   "https://archive.org/details/folklorejournal07folkuoft"
+  ],
+  [
+   "Robert Young, Notes on Burghead, 1867",
+   "https://archive.org/details/notesonburgheada1867youn"
+  ],
+  [
+   "J. M. Mackinlay, Folklore of Scottish Lochs and Springs, 1893",
+   "https://archive.org/details/folkloreofscotti00mackuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Nothing bought, no strangers, the stone, the peat, the run, the hill and the pieces",
+   "src": "https://archive.org/details/folklorejournal07folkuoft"
+  },
+  {
+   "says": "That it was dying out, in 1867",
+   "src": "https://archive.org/details/notesonburgheada1867youn"
+  },
+  {
+   "says": "No hammer, bad luck to stumble, and the Church",
+   "src": "https://archive.org/details/folkloreofscotti00mackuoft"
+  }
+ ],
+ "im": {
+  "f": "big-fire-night-isnt-burghead",
+  "w": 995,
+  "h": 1100,
+  "c": {
+   "a": "Photographer not known",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5e55851a-0b01-5a5b-b6ba-2a2d4bde27c8.jpeg"
+  },
+  "cap": "A big fire at night. It isn't Burghead",
+  "x": [
+   {
+    "f": "bull-cut-into-stone-more-than",
+    "w": 1018,
+    "h": 1100,
+    "c": {
+     "a": "John Stuart, Sculptured Stones of Scotland, 1856",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/sculpturedstones01stua/page/n164"
+    },
+    "cap": "A bull cut into a stone more than a thousand years ago and found at Burghead"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,58 @@
+{
+ "id": "rutherglencakes",
+ "nat": "Scotland",
+ "n": "The Queen of the sour cakes",
+ "pl": "Main Street, Rutherglen, South Lanarkshire",
+ "k": "strange",
+ "era": "Until the 1850s or later",
+ "lat": 55.8286,
+ "lon": -4.2145,
+ "tag": "They could only be baked at night, by women sitting in a ring, and nobody else could cross the line",
+ "text": [
+  "Rutherglen had a fair at St Luke's, in the middle of October, and a night or two before it the women baked the sour cakes. They were never made at any other time of the year. The oatmeal had been put to soak eight or ten days before, so that it would go sour. They waited until the sun had set. Then they drew a line right round the part of the room where they were going to work, and you couldn't step over it. If you did, you had to pay for the drinks.",
+  "There were six or eight of them. They sat down on the floor in a ring, with their feet to the fire and a board on their knees. One was the Queen, and she did the toasting, and the others were her maidens. The one on the east side was called the Todler, and the next one was the Hodler, and the Queen gave names to all the rest.",
+  "The Todler took a ball of dough and patted it flat and threw it on to the next woman's board. She beat it out a bit thinner and threw it on, and it went round like that, the way the sun goes, until it got to the Queen, and by that time it was as thin as paper. Sometimes one was so thin that it went up the chimney. They beat in time with each other, and sang. The first one of the night was always given to some man in the town whose wife was carrying on with somebody else, and they said who. It kept bad luck off the others.",
+  "They didn't eat the rest. They gave them away to strangers who had come for the fair. The minister wrote it down in 1793, and he couldn't think why anybody would go to so much trouble for something that was hardly a mouthful. He thought it was very old. In the Bible there are women who bake cakes for the Queen of Heaven, who was somebody else's goddess, and God is extremely angry with them. The minister wondered if the women of Rutherglen were still baking them for her.",
+  "Nobody wrote down when it stopped. A man from Glasgow saw them do it in the Thistle Inn in the 1850s, and he'd eaten a good many of the cakes. He said that they were rather nice."
+ ],
+ "visit": "It was done in houses and inns along Main Street, which is always open. There's nothing there to show for it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "David Ure, minister, The History of Rutherglen, 1793",
+   "https://archive.org/details/10282200bsb"
+  ],
+  [
+   "Hugh Macdonald, Rambles Round Glasgow, 1856",
+   "https://archive.org/details/ramblesroundgla00mdogoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "All of the baking, the line, the names and the Queen of Heaven",
+   "src": "https://archive.org/details/10282200bsb"
+  },
+  {
+   "says": "The Thistle Inn in the 1850s, and what they tasted like",
+   "src": "https://archive.org/details/ramblesroundgla00mdogoog"
+  }
+ ],
+ "im": {
+  "f": "people-sitting-round-fire-old-drawing",
+  "w": 593,
+  "h": 415,
+  "c": {
+   "a": "Artist not named",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/1b803847-1296-5861-b4ea-67dee5bf24c6.jpeg"
+  },
+  "cap": "People sitting round a fire, in an old drawing. It isn't Rutherglen"
+ },
+ "ex": null
+}

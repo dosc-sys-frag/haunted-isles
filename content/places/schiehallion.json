@@ -37,7 +37,21 @@
    "a": "Andrew2606",
    "l": "CC BY 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Schiehallion_01.jpg"
-  }
+  },
+  "cap": "Schiehallion today",
+  "x": [
+   {
+    "f": "schiehallion-before-1912-river-below",
+    "w": 1100,
+    "h": 727,
+    "c": {
+     "a": "Peter Macnair, Perthshire, 1912",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/perthshire00macnuoft/page/n67"
+    },
+    "cap": "Schiehallion before 1912, with the river below it"
+   }
+  ]
  },
  "ex": null
 }

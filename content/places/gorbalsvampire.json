@@ -1,0 +1,73 @@
+{
+ "id": "gorbalsvampire",
+ "nat": "Scotland",
+ "n": "The Gorbals Vampire",
+ "pl": "Southern Necropolis, Caledonia Road, Glasgow",
+ "k": "haunt",
+ "era": "September 1954",
+ "lat": 55.8436,
+ "lon": -4.2472,
+ "tag": "It was seven feet tall with iron teeth, and it had eaten two boys, so the children went in to kill it",
+ "text": [
+  "On 23 September 1954 somebody rang the police about the noise in the big graveyard in the Gorbals. When the constable got there he found hundreds of children in it, going up and down between the graves. They'd come straight from school. The oldest were about fourteen, and the smallest could hardly walk. They had knives, and sharpened sticks, and crosses, and a good many had brought their dogs.",
+  "They told him that they were looking for a vampire. He was seven feet tall and he had iron teeth, and he had already killed two boys and eaten them. Nobody seemed to know which two boys they were.",
+  "There was an ironworks behind the wall, and every time that they opened the furnace the whole sky went red, and the smoke came over and the gravestones seemed to jump. It was foggy, and there was a smell of burning. When it lit up they all screamed. More police came, and they couldn't do anything with them. In the end it rained, and a headmaster came out and told them not to be ridiculous, and they went home. They were back the next night, and the night after that, but there were fewer of them each time.",
+  "One of them said, when he was grown up, that he hadn't had any idea what a vampire was. He was just going to cut off its head.",
+  "No child was missing. People said that it was the fault of American comics, and Parliament passed a law against them, and it's still the law. But they asked some of the children afterwards, and none of them had read one. Their grandparents used to talk about somebody who lived round there, long before there were any comics. They called him the Man with the Iron Teeth."
+ ],
+ "visit": "The Southern Necropolis is a public cemetery on Caledonia Road, and it's shut at night. Look up the times before you go.",
+ "grade": {
+  "last": "September 1954",
+  "by": "Hundreds of children",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "David Castleton, from the papers and people who were there",
+   "https://www.davidcastleton.net/gorbals-vampire-glasgow-southern-necropolis/"
+  ],
+  [
+   "Mental Floss, from the papers of the time",
+   "https://www.mentalfloss.com/history/scotland-gorbals-vampire-hunt"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The constable, the crowds, the ironworks, the headmaster, the three nights and the law",
+   "src": "https://www.davidcastleton.net/gorbals-vampire-glasgow-southern-necropolis/"
+  },
+  {
+   "says": "The dogs, the two boys, and the Man with the Iron Teeth",
+   "src": "https://www.mentalfloss.com/history/scotland-gorbals-vampire-hunt"
+  }
+ ],
+ "im": {
+  "f": "front-vampire-story-sold-for-penny",
+  "w": 812,
+  "h": 1100,
+  "c": {
+   "a": "Varney the Vampire, 1840s",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/e1e3c3a8-ffb3-53d3-96ba-705ad20ecf2f.jpeg"
+  },
+  "cap": "The front of a vampire story sold for a penny in the 1840s. The children weren't hunting this one",
+  "whole": 1,
+  "x": [
+   {
+    "f": "vampire-old-american-print-mans-head",
+    "w": 1100,
+    "h": 639,
+    "c": {
+     "a": "Rosenthal and Kramer, 1800s",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/20f7ec5f-484a-5c64-b496-d5b7cdf2282f.jpeg"
+    },
+    "cap": "A vampire in an old American print, with a man's head and a bat's wings",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,59 @@
+{
+ "id": "hamiltonmummy",
+ "nat": "Scotland",
+ "n": "The Duke who was made a mummy",
+ "pl": "Hamilton Mausoleum, Hamilton, South Lanarkshire",
+ "k": "strange",
+ "era": "1836 to 1921",
+ "lat": 55.7833,
+ "lon": -4.0316,
+ "tag": "He bought the coffin for the British Museum, and when they didn't want it he got in to see if he'd fit",
+ "text": [
+  "In 1836 the tenth Duke of Hamilton went to Paris and bought an Egyptian coffin. It was a great stone one, and he was getting it for the British Museum, who thought that it had belonged to a queen. When it arrived it turned out to be somebody much less important, a lady called Iret-irw, and they were disappointed. He gave them their money back and kept it himself, in his house in London.",
+  "They say that he used to lie down in it. He was over six feet tall, and it was too short for him, so he had the masons in to cut some of the stone away. Then he began to build somewhere to put it. It was at Hamilton, and it was a hundred and twenty feet high, with a dome on it. Not long before he died he went out and bought the spices for embalming him.",
+  "He died in London in 1852, and they embalmed him like a Pharaoh. He still wouldn't fit. They had to chip out a bit more, and in the end there was no room for a wooden coffin, and he went into the stone one just as he was. He had written out the whole ceremony himself. The building took another four years to finish. They put him in there all the same, and bricked him up, and the builders worked round him.",
+  "It was meant to be a chapel too, but nobody could ever hold a service in there because of the echo. It goes on for fifteen seconds. If one person sings it sounds like a choir, and when they shut the doors it's like thunder, and somebody can whisper to you from the far side of the room.",
+  "There were coal mines underneath, and it started to sink. In 1921 they took everybody out and buried them in the town cemetery. He's there now, in the family plot with the others, and he's still inside her coffin."
+ ],
+ "visit": "You can only go in on a guided tour, and you have to book it through the museum in Hamilton. Sing something when you get there.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "On the Hamilton Mausoleum, at Skirret",
+   "https://skirret.com/archive/misc/misc-h/hamiltonmausoleum2.html"
+  ],
+  [
+   "South Lanarkshire Leisure and Culture, who run it",
+   "https://slleisureandculture.co.uk/info/201/hamilton_mausoleum/232/did_you_know"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Paris in 1836, the lady Iret-irw, trying it for size, the spices, the echo, and 1921",
+   "src": "https://skirret.com/archive/misc/misc-h/hamiltonmausoleum2.html"
+  },
+  {
+   "says": "Over six feet tall, no coffin, the ceremony, bricked up for four years, the coal mines",
+   "src": "https://slleisureandculture.co.uk/info/201/hamilton_mausoleum/232/did_you_know"
+  }
+ ],
+ "im": {
+  "f": "egyptian-coffin-made-painted-wood-isnt",
+  "w": 554,
+  "h": 1100,
+  "c": {
+   "a": "Egyptian coffin, photographer not named",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/cc289ba2-3d4e-5a0d-89d2-2e06d10ade98.jpeg"
+  },
+  "cap": "An Egyptian coffin made of painted wood. It isn't the Duke's, which was stone",
+  "whole": 1
+ },
+ "ex": null
+}

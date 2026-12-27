@@ -51,14 +51,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "dunstaffnage",
-  "w": 900,
-  "h": 900,
+  "f": "dunstaffnage-across-water-old-engraving",
+  "w": 1100,
+  "h": 771,
   "c": {
-   "a": "Raibeart MacAoidh",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Dunstaffnage_Castle_-_geograph.org.uk_-_7933659.jpg"
-  }
+   "a": "William Miller after W. Brown, 1800s",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/fcba2886-f0c1-5e30-883d-c05bff41a63b.jpeg"
+  },
+  "cap": "Dunstaffnage across the water, in an old engraving",
+  "x": [
+   {
+    "f": "dunstaffnage-hill-1800-one-bent-tree",
+    "w": 1100,
+    "h": 837,
+    "c": {
+     "a": "Thomas Garnett, Observations on a Tour through the Highlands, 1800",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22011948_0001/page/n178"
+    },
+    "cap": "Dunstaffnage from the hill in 1800, with one bent tree"
+   },
+   {
+    "f": "dunstaffnage",
+    "w": 900,
+    "h": 900,
+    "c": {
+     "a": "Raibeart MacAoidh",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Dunstaffnage_Castle_-_geograph.org.uk_-_7933659.jpg"
+    },
+    "cap": "The walls of Dunstaffnage"
+   }
+  ]
  },
  "ex": null
 }

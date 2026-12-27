@@ -1,0 +1,90 @@
+{
+ "id": "baulmuluy",
+ "nat": "Scotland",
+ "n": "The green stone of Arran",
+ "pl": "Holy Isle, Lamlash, Isle of Arran",
+ "k": "strange",
+ "era": "Until the 1850s",
+ "lat": 55.527,
+ "lon": -5.077,
+ "tag": "If you were going to die, the stone got out of the bed by itself",
+ "text": [
+  "In about 1700 a woman called Margaret Miller, on Arran, had a green stone the size of a goose's egg. She kept it wrapped up in clean linen, with a piece of woollen cloth round that, and it was locked in her chest. It had belonged to St Molaise, who lived in a cave on Holy Isle, in Lamlash Bay. She lent it to people when they were ill.",
+  "You put it in bed with you, against the place where it hurt. If you were going to get better, it stayed there. If you weren't, it got out by itself, and in the morning they'd find it somewhere else.",
+  "People swore on it as well, and nobody who swore on the stone would dare to tell a lie. The Lords of the Isles used to take it with them when they went to war. They threw it in among the enemy, and the enemy ran away. If they came back, it was thrown again. Margaret's family had looked after it since those days, and it had been handed down from one to the next, and nobody else was allowed to keep it.",
+  "People in Arran were still borrowing it in the 1800s. Then, some time before 1861, it was lent to a gentleman who didn't believe in that kind of thing, and he lost it. Nobody has found it since.",
+  "You can go across to Holy Isle in the boat from Lamlash. The cave's beside the path along the shore, with the saint's well a few feet away. There's a big flat rock in front of the cave with crosses cut into it, and in the books it's called his table. But an old man from Arran said that his mother had always called it the Judgment Stone."
+ ],
+ "visit": "There's a small boat from Lamlash to Holy Isle in the season, so check the times. The cave is beside the path along the shore.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Martin Martin, A Description of the Western Islands of Scotland, 1703",
+   "https://archive.org/details/descriptionofwes01mart"
+  ],
+  [
+   "John McArthur, The Antiquities of Arran, 1861",
+   "https://archive.org/details/antiquitiesofarr00mcariala"
+  ],
+  [
+   "Society of Antiquaries of Scotland, on Holy Isle, 1909",
+   "https://journals.socantscot.org/index.php/psas/article/download/7141/7110/7098"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Margaret Miller, the linen and the chest, the bed, the oaths and the battles",
+   "src": "https://archive.org/details/descriptionofwes01mart"
+  },
+  {
+   "says": "Lost by a gentleman a few years before 1861",
+   "src": "https://archive.org/details/antiquitiesofarr00mcariala"
+  },
+  {
+   "says": "The cave, the well, the rock and the Judgment Stone",
+   "src": "https://journals.socantscot.org/index.php/psas/article/download/7141/7110/7098"
+  }
+ ],
+ "im": {
+  "f": "holy-isle-old-pier-lamlash-painting",
+  "w": 1100,
+  "h": 721,
+  "c": {
+   "a": "J. Lawton Wingate, in Arran of the Bens, the Glens and the Brave, 1911",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/arranofbensglens00macbiala/page/n214"
+  },
+  "cap": "Holy Isle from the old pier at Lamlash, in a painting printed in 1911",
+  "x": [
+   {
+    "f": "judgment-stone-holy-isle-beside-saints",
+    "w": 1100,
+    "h": 772,
+    "c": {
+     "a": "The Book of Arran, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924091786248/page/n372"
+    },
+    "cap": "The Judgment Stone on Holy Isle, beside the saint's cave. It isn't the green stone, which is lost"
+   },
+   {
+    "f": "saints-well-holy-isle-1910",
+    "w": 1100,
+    "h": 739,
+    "c": {
+     "a": "The Book of Arran, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924091786248/page/n372"
+    },
+    "cap": "The saint's well on Holy Isle, about 1910"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -47,14 +47,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "huntingtower",
-  "w": 900,
-  "h": 675,
+  "f": "huntingtower-1850-gap-between-two-towers",
+  "w": 1100,
+  "h": 826,
   "c": {
-   "a": "PaulT (Gunther Tschuch)",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Perth_and_Kinross_Huntingtower_Castle.jpg"
-  }
+   "a": "R. W. Billings, 1852",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/baronialecclesia04bill/page/n222"
+  },
+  "cap": "Huntingtower about 1850. The gap between the two towers had been built up by then",
+  "x": [
+   {
+    "f": "huntingtower",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "PaulT (Gunther Tschuch)",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Perth_and_Kinross_Huntingtower_Castle.jpg"
+    },
+    "cap": "Huntingtower today"
+   }
+  ]
  },
  "ex": null
 }

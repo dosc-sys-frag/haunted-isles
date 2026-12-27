@@ -35,14 +35,16 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "reay",
-  "w": 900,
-  "h": 603,
+  "f": "mermaid-singing-rock-seal-people-listening",
+  "w": 755,
+  "h": 1100,
   "c": {
-   "a": "Dorcas Sinclair",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Reay_Village_-_geograph.org.uk_-_10300.jpg"
-  }
+   "a": "John Duncan, in Wonder Tales from Scottish Myth and Legend, 1917",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/wondertalesfroms00mack"
+  },
+  "cap": "A mermaid singing on a rock, with the seal people listening, in a book of 1917. She isn't the one at Sandside",
+  "whole": 1
  },
  "ex": null
 }

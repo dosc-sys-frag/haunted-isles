@@ -30,14 +30,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "fyvie",
-  "w": 500,
-  "h": 333,
+  "f": "great-stair-fyvie-1850",
+  "w": 846,
+  "h": 1100,
   "c": {
-   "a": "Techsp64",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Fyvie_Castle_Edwardian_splendor.jpg"
-  }
+   "a": "R. W. Billings, 1852",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/gri_33125013643560/page/n280"
+  },
+  "cap": "The great stair at Fyvie, about 1850",
+  "x": [
+   {
+    "f": "front-fyvie-high-above-door-1850",
+    "w": 1100,
+    "h": 871,
+    "c": {
+     "a": "R. W. Billings, 1852",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gri_33125013643560/page/n276"
+    },
+    "cap": "The front of Fyvie high above the door, about 1850"
+   },
+   {
+    "f": "fyvie",
+    "w": 500,
+    "h": 333,
+    "c": {
+     "a": "Techsp64",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Fyvie_Castle_Edwardian_splendor.jpg"
+    },
+    "cap": "Fyvie Castle today"
+   }
+  ]
  },
  "ex": null
 }

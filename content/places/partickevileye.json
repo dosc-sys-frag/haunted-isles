@@ -1,0 +1,74 @@
+{
+ "id": "partickevileye",
+ "nat": "Scotland",
+ "n": "The borrowed sixpence",
+ "pl": "Partick, Glasgow",
+ "k": "strange",
+ "era": "About 1815",
+ "lat": 55.8705,
+ "lon": -4.2995,
+ "tag": "The little boy was wasting away, so they locked the door and sat him in front of the fire",
+ "text": [
+  "James Napier grew up in Partick when it was only a village, and when he was very small he began to waste away, and nobody could tell what was the matter with him. People thought that he'd had a blink of an ill eye. Somebody who could do harm just by looking had looked at him. There was an old woman near by who knew what to do about it, and in about 1815 they sent for her.",
+  "She sent somebody to borrow a sixpence from a neighbour. It was no good unless it was borrowed. They built up the fire and locked the door, and put him on a chair in front of it. From then on nobody was to say a word. She filled a tablespoon with water. She picked up as much salt as would lie on the sixpence, and tipped it in with the coin, and stirred it round with her finger.",
+  "She washed the palms of his hands with it, and the soles of his feet, three times over. He had to taste it three times. Then she drew her wet finger across his forehead. She threw what was left right over the top of the flames, so that it hit the back of the fireplace, and said, \"Guid preserve frae a' skaith.\" It means, God keep us from all harm. They put him to bed, and he got better.",
+  "There was another child in the village who had fits, and it was done differently. The mother thought she knew whose eye had done it, an old woman with a bad temper, and she asked her in to see him. The old woman didn't seem to be sorry for him at all. As she was going out the mother scratched her across the forehead with her nails, hard enough to make it bleed. That would break it, if the blood came. James Napier couldn't remember if the child got well.",
+  "He grew up to be a chemist, and a Fellow of the Royal Society of Edinburgh. He wrote about it when he was nearly seventy. He said that it was all superstition, of course. But he put down every single thing that she did, and in what order."
+ ],
+ "visit": "Partick was a village then, and it's a busy part of Glasgow now. Nobody knows which house it was.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "James Napier, Folk Lore in the West of Scotland, 1879",
+   "https://archive.org/details/folkloreorsuper00napigoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "All of it, told by the man it was done to",
+   "src": "https://archive.org/details/folkloreorsuper00napigoog"
+  }
+ ],
+ "im": {
+  "f": "old-woman-bending-over-dark-room",
+  "w": 821,
+  "h": 1100,
+  "c": {
+   "a": "Édouard Vuillard",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/8f02b31e-1107-5d72-a7a1-62bfc9b4b217.jpeg"
+  },
+  "cap": "An old woman bending over in a dark room, in an old print. It isn't the one in Partick",
+  "x": [
+   {
+    "f": "dead-bell-partick-1726",
+    "w": 786,
+    "h": 1100,
+    "c": {
+     "a": "Charles Taylor, Partick Past and Present, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/partickpastandp00taylgoog/page/n124"
+    },
+    "cap": "The dead bell of Partick, with 1726 on it"
+   },
+   {
+    "f": "old-bridge-bishop-mill-partick-1902",
+    "w": 1100,
+    "h": 640,
+    "c": {
+     "a": "Charles Taylor, Partick Past and Present, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/partickpastandp00taylgoog/page/n78"
+    },
+    "cap": "The old bridge and the Bishop Mill at Partick, by 1902"
+   }
+  ]
+ },
+ "ex": null
+}

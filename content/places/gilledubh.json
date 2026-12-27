@@ -1,0 +1,67 @@
+{
+ "id": "gilledubh",
+ "nat": "Scotland",
+ "n": "The Gille Dubh",
+ "pl": "Loch a Druing, near Rubha Reidh, Gairloch, Highland",
+ "k": "strange",
+ "era": "The 1700s",
+ "lat": 57.8483,
+ "lon": -5.749,
+ "tag": "He was a fairy who had never done any harm, and five lairds went out with guns to shoot him",
+ "text": [
+  "In the second half of the 1700s there was somebody living in the birch woods at the end of Loch a Druing. He had black hair, and he wore leaves and green moss. People saw him for more than forty years. They called him the Gille Dubh, which means the black-haired lad, and they knew that he was a fairy. In all that time he only spoke to one person.",
+  "That was a little girl called Jessie MacRae, who got lost in the wood on a summer night. He found her, and he was very kind to her, and stayed with her until it was light. Then he took her home to her own door.",
+  "Jessie grew up and married the farmer there. After that the big laird of Gairloch, Sir Hector Mackenzie, made up his mind that something had to be done about the Gille Dubh. Nobody has ever said what for. He asked four other lairds to come along, and they were all called Mackenzie as well. They arrived in their kilts, with their guns. They had supper at the farm, beef and mutton, and as there weren't enough knives and forks to go round they used the ones that they kept in their belts. It was Jessie's husband who had to give them their supper. They slept in his barn on heaps of heather.",
+  "They went through the whole of the wood, and they didn't find him. Nobody has written down that he was ever seen again. The birches are still there."
+ ],
+ "visit": "It's a long walk over rough ground, with nobody about, so take a map and good boots. We haven't been able to check the path.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "John H. Dixon, Gairloch, 1886",
+   "https://archive.org/details/gairlochinnorth02dixogoog"
+  ],
+  [
+   "Osgood Mackenzie, A Hundred Years in the Highlands, 1921",
+   "https://archive.org/details/hundredyearsinhi00mackuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The leaves and moss, Jessie MacRae, the five lairds, the supper, the barn and the hunt",
+   "src": "https://archive.org/details/gairlochinnorth02dixogoog"
+  }
+ ],
+ "im": {
+  "f": "jessie-macrae-gille-dubh-wood-drawn",
+  "w": 768,
+  "h": 1100,
+  "c": {
+   "a": "John Duncan, in Wonder Tales from Scottish Myth and Legend, 1917",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/wondertalesfroms00mack"
+  },
+  "cap": "Jessie Macrae and the Gille Dubh in the wood, drawn in 1917 or before",
+  "whole": 1,
+  "x": [
+   {
+    "f": "birch-wood-loch-maree-same-part",
+    "w": 752,
+    "h": 1100,
+    "c": {
+     "a": "Sutton Palmer, in Bonnie Scotland, 1912 edition",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bonniescotlandpa00moncuoft"
+    },
+    "cap": "A birch wood by Loch Maree, in the same part of the Highlands, painted in about 1900"
+   }
+  ]
+ },
+ "ex": null
+}

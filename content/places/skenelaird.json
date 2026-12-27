@@ -1,0 +1,66 @@
+{
+ "id": "skenelaird",
+ "nat": "Scotland",
+ "n": "The coach on the ice",
+ "pl": "Loch of Skene, near Westhill, Aberdeenshire",
+ "k": "strange",
+ "era": "About 1680 to 1724",
+ "lat": 57.15775,
+ "lon": -2.35657,
+ "tag": "He told the coachman to drive straight across, and not to look behind him",
+ "text": [
+  "Alexander Skene had been to Italy and learnt magic, and his neighbours knew it, because he had no shadow. There were always crows with him, or magpies, and they went wherever he did. If you annoyed him he could fix you to the spot. Some people near by had a dance and it kept him awake. So he put a spell on them, and they couldn't stop, and they were still dancing when their feet were bleeding.",
+  "One winter there was a guest at the house. There had been a single night's frost, and the ice on the loch was hardly thick enough to stand on. At midnight Skene sent for his own coachman, who was called Kilgour. He was to drive the visitor to the other side, straight over the loch, and whatever happened he wasn't to look round.",
+  "Kilgour whipped up the horses, and they went out on to the ice, and it held. He drove as fast as he could go, all the way over. The front feet of the horses were on the bank when he looked. It was the Devil who was sitting behind him. He turned into a great black bird and flew off, and the ice went from under the back wheels.",
+  "Some people said that the horses pulled so hard that they got it out. Others said that the coach was still down there. It's a shallow loch with a road beside it. In the 1600s there were bulls living in it as well, and they came out at night, and went back into the water roaring.",
+  "The laird is buried in the churchyard at Kirkton of Skene. The children in the village used to say that if you ran round his gravestone a hundred times he'd get up."
+ ],
+ "visit": "You can see the loch from the road. The churchyard is in Kirkton of Skene. The house is private.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "ScotClans, with what the poet Sheena Blackhall remembered",
+   "https://www.scotclans.com/blogs/bletherskite/the-wizard-lairds-dance-with-the-devil"
+  ],
+  [
+   "Walter Gregor, Folk-Lore of the North-East of Scotland, 1881",
+   "https://archive.org/details/notesonfolkloreo00greg_0"
+  ],
+  [
+   "Memorials of the Family of Skene, 1887",
+   "https://archive.org/details/memorialsoffamil00skenuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "About 1680 to 1724, the shadow, the crows, the dance, Kilgour, the raven and a hundred times round the grave",
+   "src": "https://www.scotclans.com/blogs/bletherskite/the-wizard-lairds-dance-with-the-devil"
+  },
+  {
+   "says": "The coach over one night's ice, told of another laird",
+   "src": "https://archive.org/details/notesonfolkloreo00greg_0"
+  },
+  {
+   "says": "The bulls in the loch, in the 1600s",
+   "src": "https://archive.org/details/memorialsoffamil00skenuoft"
+  }
+ ],
+ "im": {
+  "f": "people-out-frozen-lake-dusk-old",
+  "w": 1100,
+  "h": 527,
+  "c": {
+   "a": "Painter not known",
+   "l": "Public domain",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/d2d4ba35-3379-5179-96b1-7a95611ef94d.jpeg"
+  },
+  "cap": "People out on a frozen lake at dusk, in an old painting. It isn't the Loch of Skene"
+ },
+ "ex": null
+}

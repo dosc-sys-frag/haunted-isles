@@ -34,14 +34,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "alloway",
-  "w": 900,
-  "h": 675,
+  "f": "alloway-kirk-1790-there-were-still",
+  "w": 1100,
+  "h": 794,
   "c": {
-   "a": "Mary and Angus Hogg",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Whare_Ghaists_And_Houlets_Nightly_Cry_-_geograph.org.uk_-_1213346.jpg"
-  }
+   "a": "Francis Grose, The Antiquities of Scotland, vol. 2",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/antiquitiesofsco02gros/page/n53"
+  },
+  "cap": "Alloway kirk about 1790, when there were still some roof beams on it",
+  "x": [
+   {
+    "f": "alloway",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Mary and Angus Hogg",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Whare_Ghaists_And_Houlets_Nightly_Cry_-_geograph.org.uk_-_1213346.jpg"
+    },
+    "cap": "The kirk in its graveyard today"
+   }
+  ]
  },
  "ex": null
 }

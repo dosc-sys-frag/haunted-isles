@@ -58,7 +58,21 @@
    "a": "DeFacto",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_-_south-west_facade.jpg"
-  }
+  },
+  "cap": "Inveraray Castle today",
+  "x": [
+   {
+    "f": "inveraray-1800-castle-small-among-trees",
+    "w": 1100,
+    "h": 824,
+    "c": {
+     "a": "Thomas Garnett, Observations on a Tour through the Highlands, 1800",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22011948_0001/page/n122"
+    },
+    "cap": "Inveraray in 1800, with the castle small among the trees on the right"
+   }
+  ]
  },
  "ex": null
 }

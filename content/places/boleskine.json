@@ -54,7 +54,32 @@
    "a": "Aleister Crowley",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Boleskine_house.png"
-  }
+  },
+  "cap": "Boleskine House in an old photograph",
+  "x": [
+   {
+    "f": "rock-called-dun-gardel-same-side",
+    "w": 1100,
+    "h": 778,
+    "c": {
+     "a": "Charles Cordiner, Remarkable Ruins and Romantic Prospects of North Britain, 1788 to 1795",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/remarkableruins00cord"
+    },
+    "cap": "The rock called Dun Gardel, on the same side of Loch Ness, in the 1780s or 1790s"
+   },
+   {
+    "f": "falls-foyers-just-along-road-old",
+    "w": 701,
+    "h": 1100,
+    "c": {
+     "a": "Henry B. Wimbush, early 1900s. Newberry Library",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/nby_LL7692"
+    },
+    "cap": "The Falls of Foyers, just along the road, on an old postcard"
+   }
+  ]
  },
  "ex": null
 }

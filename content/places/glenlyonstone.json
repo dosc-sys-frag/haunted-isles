@@ -1,0 +1,79 @@
+{
+ "id": "glenlyonstone",
+ "nat": "Scotland",
+ "n": "The stone that stopped bullets",
+ "pl": "Fortingall, Glen Lyon, Perthshire",
+ "k": "strange",
+ "era": "Until 1746",
+ "lat": 56.5986,
+ "lon": -4.0611,
+ "tag": "They were all sprinkled with water from it before the battle, except the tailor",
+ "text": [
+  "The Campbells of Glenlyon had a crystal ball with silver round it. It had come from an Italian wizard, hundreds of years ago. One of the Campbells had been kind to him when somebody else was rude, and he gave it to him to say thank you. When it was put in cold water, the water bubbled as if it was boiling. If the laird sprinkled that water on his men before they went to fight, nothing could touch them.",
+  "When one of the lairds was a boy, his relations at Taymouth Castle said that they'd look after it for him. They kept it for years. In about 1711 his son asked for it back, and what the Earl sent him was a different one. They put it in some water, and it just lay there. The laird rode straight over to Taymouth. He told the Earl what he thought of him, and said that he'd burn down his castle, and he got the right one. But the water didn't save everybody. Some of the Glenlyon men were shot at Sheriffmuir in 1715.",
+  "The stone was used for the last time in 1746. Some men from the glen were going off to join Prince Charles, and they were sprinkled on a Sunday, all but one. He was a tailor. He said that it was superstition, and that it was sinful too. They marched away past the church, with the pipes playing, while everybody else was inside at the service. They fought at Culloden, and every one of them came home without a scratch except the tailor, who was killed in the first charge.",
+  "Sick people used to come more than a hundred miles for it. They had to bring their own water with them, and the laird had to hold the stone himself while it was dipped. The last thing that was written down about it, in 1886, was that a family in Banffshire had it."
+ ],
+ "visit": "The house is private. Fortingall church is open, with a yew tree beside it that's one of the oldest in Europe. We couldn't find out where the stone is now.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Soutar's own words, 1730, in Marshall's Historic Scenes in Perthshire",
+   "https://archive.org/details/bwb_KV-541-151"
+  ],
+  [
+   "Duncan Campbell, The Lairds of Glenlyon, 1886",
+   "https://archive.org/details/lairdsofglenlyon00campuoft"
+  ],
+  [
+   "G. F. Black, Scottish Charms and Amulets",
+   "https://electricscotland.com/History/articles/charms1.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The sprinkling in 1746, and the tailor",
+   "src": "https://archive.org/details/bwb_KV-541-151"
+  },
+  {
+   "says": "The wizard, the false stone in about 1711, Sheriffmuir and the family that had it in 1886",
+   "src": "https://archive.org/details/lairdsofglenlyon00campuoft"
+  },
+  {
+   "says": "A hundred miles, their own water, and the laird's hand",
+   "src": "https://electricscotland.com/History/articles/charms1.htm"
+  }
+ ],
+ "im": {
+  "f": "crystal-ball-that-chiefs-clan-donnachaidh",
+  "w": 822,
+  "h": 803,
+  "c": {
+   "a": "Sir James Simpson, Archaeological Essays, 1872",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/archaeologicales01simp/page/n240"
+  },
+  "cap": "A crystal ball that the chiefs of Clan Donnachaidh took to war. It isn't the Glenlyon one, but it was the same kind of thing",
+  "x": [
+   {
+    "f": "another-perthshire-charm-stone-ardvorlich-people",
+    "w": 688,
+    "h": 1081,
+    "c": {
+     "a": "Sir James Simpson, Archaeological Essays, 1872",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/archaeologicales01simp/page/n241"
+    },
+    "cap": "Another Perthshire charm, the Stone of Ardvorlich. People took home the water that it had been dipped in",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

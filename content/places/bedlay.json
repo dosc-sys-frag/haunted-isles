@@ -49,7 +49,21 @@
    "a": "Thomas Annan, 1870, Glasgow University Library",
    "l": "Out of copyright",
    "u": "https://www.theglasgowstory.com/image/?inum=TGSB00237"
-  }
+  },
+  "cap": "Bedlay in an old photograph",
+  "x": [
+   {
+    "f": "back-bedlay-two-round-towers-drawn",
+    "w": 1100,
+    "h": 881,
+    "c": {
+     "a": "MacGibbon and Ross, The Castellated and Domestic Architecture of Scotland, vol. 3, 1889",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes03macguoft/page/n496"
+    },
+    "cap": "The back of Bedlay with its two round towers, drawn before 1889"
+   }
+  ]
  },
  "ex": null
 }

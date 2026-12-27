@@ -29,14 +29,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "lochness",
-  "w": 900,
-  "h": 596,
+  "f": "urquhart-castle-loch-under-low-cloud",
+  "w": 1100,
+  "h": 479,
   "c": {
-   "a": "Sam Fentress",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:LochNessUrquhart.jpg"
-  }
+   "a": "Wikimedia Commons, photographer's name not given in our copy",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/6184cb2e-c893-59f3-9afe-bfbec674c7ac.jpeg"
+  },
+  "cap": "Urquhart Castle and the loch under low cloud",
+  "x": [
+   {
+    "f": "road-beside-loch-ness-1780s-or",
+    "w": 1100,
+    "h": 770,
+    "c": {
+     "a": "Charles Cordiner, Remarkable Ruins and Romantic Prospects of North Britain, 1788 to 1795",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/remarkableruins00cord"
+    },
+    "cap": "The road beside Loch Ness in the 1780s or 1790s"
+   },
+   {
+    "f": "lochness",
+    "w": 900,
+    "h": 596,
+    "c": {
+     "a": "Sam Fentress",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:LochNessUrquhart.jpg"
+    },
+    "cap": "The loch and Urquhart Castle"
+   }
+  ]
  },
  "ex": null,
  "hear": {

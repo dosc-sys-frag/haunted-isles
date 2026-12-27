@@ -1,0 +1,56 @@
+{
+ "id": "munrofootprints",
+ "nat": "Scotland",
+ "n": "The preacher's footprints",
+ "pl": "Torgyle, Glenmoriston, near Invermoriston, Highland",
+ "k": "strange",
+ "era": "Since the 1820s",
+ "lat": 57.1838,
+ "lon": -4.795,
+ "tag": "He said that the ground he stood on would always show that he was telling the truth",
+ "text": [
+  "Finlay Munro walked all over the Highlands and the islands in the 1820s, preaching out of doors to anybody who would come. In Lewis crowds climbed a hill to hear him. The ministers didn't like it.",
+  "He stopped in Glenmoriston, near the bridge at Torgyle, and some men from the next glen began to shout at him. They said that it was all lies. He told them that the ground that he was standing on would bear witness to the truth of what he'd said until the Day of Judgement.",
+  "The marks of his two feet are still there. They're in clay, in the grass, side by side, and nothing will grow in them. In the 1970s somebody went there and dug up the ground. The footprints came back. In 1999 the local member of the Scottish Parliament wrote to the council about them, because people were always going to see them and couldn't find the place. It's within about fifty yards of the main road, he said, and he thought that there should be a sign."
+ ],
+ "visit": "They're near the main road at Torgyle, and hard to find. We don't know if there's a sign now. It's a fast road, so park properly before you look.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "ScotClans, on the footprints",
+   "https://www.scotclans.com/blogs/bletherskite/the-preachers-footprints"
+  ],
+  [
+   "A letter of 1999, in the Highland record",
+   "https://her.highland.gov.uk/monument/MHG24761"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Finlay Munro, the hecklers, what he said, and the 1970s",
+   "src": "https://www.scotclans.com/blogs/bletherskite/the-preachers-footprints"
+  },
+  {
+   "says": "Fifty metres from the road, and the sign he asked for, in 1999",
+   "src": "https://her.highland.gov.uk/monument/MHG24761"
+  }
+ ],
+ "im": {
+  "f": "minister-preaching-out-doors-highland-glen",
+  "w": 1100,
+  "h": 738,
+  "c": {
+   "a": "Sir George Harvey, who died in 1876",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/ed914d0c-0f4b-5bad-8b0b-6fdf8ca631e0.jpeg"
+  },
+  "cap": "A minister preaching out of doors in a Highland glen in the 1800s. It isn't Finlay Munro"
+ },
+ "ex": null
+}
