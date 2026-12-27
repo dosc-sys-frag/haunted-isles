@@ -45,7 +45,22 @@
   "f": "wood_sixhills",
   "w": 960,
   "h": 720,
-  "own": 1
+  "own": 1,
+  "cap": "The Six Hills under the moon",
+  "x": [
+   {
+    "f": "six-hills-beside-great-north-road",
+    "w": 1100,
+    "h": 424,
+    "c": {
+     "a": "C. G. Harper, The Great North Road, 1922",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bwb_KV-203-485"
+    },
+    "cap": "The Six Hills beside the Great North Road, when there was no town round them",
+    "whole": 1
+   }
+  ]
  },
  "ex": null,
  "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"

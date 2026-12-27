@@ -58,7 +58,21 @@
    "a": "AnemoneProjectors (talk)",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Minsden_Chapel_2_(4648214892).jpg"
-  }
+  },
+  "cap": "What's left of the walls today",
+  "x": [
+   {
+    "f": "what-left-minsden-chapel-1901-lost",
+    "w": 1100,
+    "h": 735,
+    "c": {
+     "a": "F. L. Griggs, Highways and Byways in Hertfordshire, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.111706"
+    },
+    "cap": "What was left of Minsden Chapel in about 1901, lost among the trees"
+   }
+  ]
  },
  "ex": {
   "f": "minsden_monk",

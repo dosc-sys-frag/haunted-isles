@@ -56,14 +56,28 @@
  ],
  "looked": "The printed book has no page to link to; it was read from the copy itself",
  "im": {
-  "f": "pittplace",
-  "w": 640,
-  "h": 428,
+  "f": "ghost-comes-lord-lyttelton-his-bedroom",
+  "w": 777,
+  "h": 1100,
   "c": {
-   "a": "Bill Boaden",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/2560011"
-  }
+   "a": "The Astrologer of the Nineteenth Century, 1825",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/astrologerofnine00raph"
+  },
+  "cap": "The ghost comes to Lord Lyttelton in his bedroom, and points at the clock",
+  "x": [
+   {
+    "f": "thomas-lord-lyttelton-who-told-that",
+    "w": 908,
+    "h": 1100,
+    "c": {
+     "a": "C. G. Harper, Haunted Houses, 1907",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/hauntedhousesta00harpgoog"
+    },
+    "cap": "Thomas, Lord Lyttelton, who was told that he had three days to live"
+   }
+  ]
  },
  "ex": null
 }

@@ -50,7 +50,22 @@
    "a": "Samuel Evershed, 1866",
    "l": "Out of copyright",
    "u": "https://archive.org/details/sussexarchaeolog18suss_0"
-  }
+  },
+  "cap": "The Knucker slayer's gravestone, in a print of 1866",
+  "whole": 1,
+  "x": [
+   {
+    "f": "knucker-hole-1860s-open-pool-fields",
+    "w": 1100,
+    "h": 766,
+    "c": {
+     "a": "Samuel Evershed, Sussex Archaeological Collections, 1867",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/sussexarchaeolog19suss"
+    },
+    "cap": "The Knucker Hole in the 1860s, when it was an open pool in the fields"
+   }
+  ]
  },
  "ex": {
   "f": "knucker-slab-lyminster-church",

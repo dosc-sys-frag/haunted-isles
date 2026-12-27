@@ -50,7 +50,32 @@
    "a": "Ian Rushin",
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/333174"
-  }
+  },
+  "cap": "The old priory today",
+  "x": [
+   {
+    "f": "warbleton-priory-1861-skull-still-upstairs",
+    "w": 1100,
+    "h": 679,
+    "c": {
+     "a": "M. A. Lower, Sussex Archaeological Collections, 1861",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/sussexarchaeolog13suss"
+    },
+    "cap": "Warbleton Priory in 1861, when the skull was still upstairs"
+   },
+   {
+    "f": "blocked-doorway-old-priory-farmyard-warbleton",
+    "w": 905,
+    "h": 1010,
+    "c": {
+     "a": "M. A. Lower, Sussex Archaeological Collections, 1861",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/sussexarchaeolog13suss"
+    },
+    "cap": "A blocked doorway from the old priory, in the farmyard at Warbleton"
+   }
+  ]
  },
  "ex": null
 }

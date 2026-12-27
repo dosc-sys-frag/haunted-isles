@@ -54,7 +54,33 @@
    "a": "J. L. Wimbush, 1900",
    "l": "Out of copyright",
    "u": "https://archive.org/details/sim_strand-magazine_1900-10_20_118"
-  }
+  },
+  "cap": "One of Murrell's bottles blowing up in the fire",
+  "x": [
+   {
+    "f": "page-out-murrells-own-book-conjurations",
+    "w": 856,
+    "h": 1100,
+    "c": {
+     "a": "The Strand Magazine, October 1900",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/sim_strand-magazine_1900-10_20_118"
+    },
+    "cap": "A page out of Murrell's own book of conjurations",
+    "whole": 1
+   },
+   {
+    "f": "going-through-murrells-chest-forty-years",
+    "w": 1059,
+    "h": 1100,
+    "c": {
+     "a": "J. L. Wimbush, The Strand Magazine, October 1900",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/sim_strand-magazine_1900-10_20_118"
+    },
+    "cap": "Going through Murrell's chest, forty years after he died"
+   }
+  ]
  },
  "ex": {
   "f": "stephen-choppen-blacksmith",

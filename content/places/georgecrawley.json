@@ -43,14 +43,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "georgecrawley",
-  "w": 500,
-  "h": 334,
+  "f": "george-crawley-1789-gallows-sign-across",
+  "w": 1100,
+  "h": 818,
   "c": {
-   "a": "Elliot Simpson",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:The_George_Hotel,_Crawley.jpg"
-  }
+   "a": "After Thomas Rowlandson, 1789, in C. G. Harper, The Brighton Road, 1906",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/brightonroadspee00harpuoft"
+  },
+  "cap": "The George at Crawley in 1789, with its gallows sign across the road",
+  "x": [
+   {
+    "f": "georgecrawley",
+    "w": 500,
+    "h": 334,
+    "c": {
+     "a": "Elliot Simpson",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:The_George_Hotel,_Crawley.jpg"
+    },
+    "cap": "The George today"
+   }
+  ]
  },
  "ex": null
 }

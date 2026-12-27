@@ -54,7 +54,34 @@
    "a": "Malc McDonald",
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/6380216"
-  }
+  },
+  "cap": "Brent Pelham church in the mist",
+  "x": [
+   {
+    "f": "tomb-piers-shonks-thickness-church-wall",
+    "w": 1100,
+    "h": 636,
+    "c": {
+     "a": "W. B. Gerish, A Hertfordshire St George, 1900",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/hertfordshiredrag00geriuoft"
+    },
+    "cap": "The tomb of Piers Shonks, in the thickness of the church wall, with his verse painted over it",
+    "whole": 1
+   },
+   {
+    "f": "carved-lid-piers-shonkss-tomb-foot",
+    "w": 1100,
+    "h": 478,
+    "c": {
+     "a": "W. B. Gerish, A Hertfordshire St George, 1900",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/hertfordshiredrag00geriuoft"
+    },
+    "cap": "The carved lid of Piers Shonks's tomb, with the foot of the cross going into the dragon's mouth",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

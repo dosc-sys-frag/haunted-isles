@@ -42,14 +42,28 @@
   }
  ],
  "im": {
-  "f": "fleece-lane-braughing",
-  "w": 640,
-  "h": 480,
+  "f": "braughing-1901",
+  "w": 739,
+  "h": 1100,
   "c": {
-   "a": "Christine Matthews",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/1886655"
-  }
+   "a": "F. L. Griggs, Highways and Byways in Hertfordshire, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/india.history.resource.111706"
+  },
+  "cap": "Braughing in 1901",
+  "x": [
+   {
+    "f": "fleece-lane-braughing",
+    "w": 640,
+    "h": 480,
+    "c": {
+     "a": "Christine Matthews",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/1886655"
+    },
+    "cap": "The top of Fleece Lane, where he was dropped"
+   }
+  ]
  },
  "ex": null
 }

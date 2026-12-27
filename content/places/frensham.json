@@ -58,7 +58,22 @@
    "a": "Alan Varndell",
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/2172661"
-  }
+  },
+  "cap": "The churchyard at Frensham",
+  "x": [
+   {
+    "f": "fairies-cauldron-frensham-church",
+    "w": 985,
+    "h": 926,
+    "c": {
+     "a": "From a photograph by George E. Langrish, in Bygone Surrey, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bygonesurrey00cliniala"
+    },
+    "cap": "The fairies' cauldron in Frensham church",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

@@ -35,14 +35,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "herstmonceux",
-  "w": 900,
-  "h": 675,
+  "f": "gatehouse-herstmonceux-1904-castle-empty-shell",
+  "w": 791,
+  "h": 1100,
   "c": {
-   "a": "Michael Coppins",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Herstmonceux_Castle_with_moat.jpg"
-  }
+   "a": "F. L. Griggs, Highways and Byways in Sussex, 1904",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00lucauoft"
+  },
+  "cap": "The gatehouse at Herstmonceux in 1904, when the castle was an empty shell covered in ivy",
+  "x": [
+   {
+    "f": "inside-castle-1780s-before-stripped-left",
+    "w": 1100,
+    "h": 772,
+    "c": {
+     "a": "Francis Grose, The Antiquities of England and Wales, 1785",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gri_33125014432831"
+    },
+    "cap": "Inside the castle in the 1780s, before it was stripped and left to fall down"
+   },
+   {
+    "f": "courtyard-1851-trees-growing-where-rooms",
+    "w": 1100,
+    "h": 664,
+    "c": {
+     "a": "W. H. Brooke, Sussex Archaeological Collections, 1851",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/sussexarchaeolog04suss"
+    },
+    "cap": "The courtyard in 1851, with trees growing where the rooms had been"
+   },
+   {
+    "f": "herstmonceux",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Michael Coppins",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Herstmonceux_Castle_with_moat.jpg"
+    },
+    "cap": "The castle in its moat today"
+   }
+  ]
  },
  "ex": null
 }

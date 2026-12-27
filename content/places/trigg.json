@@ -62,7 +62,21 @@
    "a": "Wikimedia Commons",
    "l": "See the file page",
    "u": "https://commons.wikimedia.org/wiki/File:Henry_Trigg%27s_coffin.JPG"
-  }
+  },
+  "cap": "Henry Trigg's coffin, up in the rafters",
+  "x": [
+   {
+    "f": "two-men-henry-triggs-barn-his",
+    "w": 1083,
+    "h": 1100,
+    "c": {
+     "a": "C. G. Harper, The Great North Road, 1922",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bwb_KV-203-485"
+    },
+    "cap": "Two men in Henry Trigg's barn, with his coffin up in the rafters over their heads"
+   }
+  ]
  },
  "ex": {
   "f": "henry-trigg-barn-stevenage",

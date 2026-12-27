@@ -46,7 +46,21 @@
    "a": "Prioryman",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Chanctonbury_Ring_bank_south-west_view.jpg"
-  }
+  },
+  "cap": "The ring of beeches in winter",
+  "x": [
+   {
+    "f": "chanctonbury-ring-top-hill-seen-below",
+    "w": 1100,
+    "h": 919,
+    "c": {
+     "a": "F. L. Griggs, Highways and Byways in Sussex, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00lucauoft"
+    },
+    "cap": "Chanctonbury Ring on top of its hill, seen from below in 1903"
+   }
+  ]
  },
  "ex": null
 }

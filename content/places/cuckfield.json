@@ -43,14 +43,39 @@
   }
  ],
  "im": {
-  "f": "cuckfield-churchyard",
-  "w": 640,
-  "h": 480,
+  "f": "avenue-cuckfield-place-which-said-be",
+  "w": 902,
+  "h": 1100,
   "c": {
-   "a": "Basher Eyre",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/4785453"
-  }
+   "a": "C. G. Harper, The Brighton Road, 1906",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/brightonroadspee00harpuoft"
+  },
+  "cap": "The avenue at Cuckfield Place, which was said to be haunted, in 1906",
+  "x": [
+   {
+    "f": "cuckfield-1789-church-behind-houses",
+    "w": 1100,
+    "h": 845,
+    "c": {
+     "a": "After Thomas Rowlandson, 1789, in C. G. Harper, The Brighton Road, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/brightonroadspee00harpuoft"
+    },
+    "cap": "Cuckfield in 1789, with the church behind the houses"
+   },
+   {
+    "f": "cuckfield-churchyard",
+    "w": 640,
+    "h": 480,
+    "c": {
+     "a": "Basher Eyre",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/4785453"
+    },
+    "cap": "Cuckfield churchyard in winter"
+   }
+  ]
  },
  "ex": null
 }

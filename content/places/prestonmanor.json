@@ -67,7 +67,21 @@
    "a": "The Voice of Hassocks",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Preston_Manor,_Preston_Village,_Brighton_(IoE_Code_481074).jpg"
-  }
+  },
+  "cap": "Preston Manor today",
+  "x": [
+   {
+    "f": "inside-church-next-door-1851-old",
+    "w": 633,
+    "h": 564,
+    "c": {
+     "a": "R. H. Nibbs, 1851",
+     "l": "Out of copyright",
+     "u": "https://huggingface.co/datasets/Spawning/PD12M"
+    },
+    "cap": "Inside the church next door in 1851, with old paintings on the wall"
+   }
+  ]
  },
  "ex": null
 }

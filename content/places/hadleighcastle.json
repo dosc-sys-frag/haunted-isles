@@ -42,14 +42,39 @@
   }
  ],
  "im": {
-  "f": "hadleigh-castle-tower",
-  "w": 480,
-  "h": 640,
+  "f": "two-towers-early-1800s-ivy-hanging",
+  "w": 597,
+  "h": 412,
   "c": {
-   "a": "John Myers",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/386690"
-  }
+   "a": "J. Greig, for The Antiquarian and Topographical Cabinet, early 1800s",
+   "l": "Out of copyright",
+   "u": "https://huggingface.co/datasets/Spawning/PD12M"
+  },
+  "cap": "The two towers in the early 1800s, with ivy hanging off them and the Thames behind",
+  "x": [
+   {
+    "f": "hadleigh-castle-fields-below-1783",
+    "w": 727,
+    "h": 492,
+    "c": {
+     "a": "Published by S. Hooper, 1783",
+     "l": "Out of copyright",
+     "u": "https://huggingface.co/datasets/Spawning/PD12M"
+    },
+    "cap": "Hadleigh Castle from the fields below it, in 1783"
+   },
+   {
+    "f": "hadleigh-castle-tower",
+    "w": 480,
+    "h": 640,
+    "c": {
+     "a": "John Myers",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/386690"
+    },
+    "cap": "The broken tower today"
+   }
+  ]
  },
  "ex": null
 }

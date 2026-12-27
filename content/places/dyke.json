@@ -37,7 +37,21 @@
    "a": "Val Vannet",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Devil%27s_Dyke_-_geograph.org.uk_-_30789.jpg"
-  }
+  },
+  "cap": "The Dyke, looking down the valley",
+  "x": [
+   {
+    "f": "country-that-devil-wanted-drown-top",
+    "w": 936,
+    "h": 1100,
+    "c": {
+     "a": "F. L. Griggs, Highways and Byways in Sussex, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00lucauoft"
+    },
+    "cap": "The country that the Devil wanted to drown, from the top of the Dyke, with Poynings below"
+   }
+  ]
  },
  "ex": null
 }
