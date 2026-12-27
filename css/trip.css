@@ -63,9 +63,9 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .btn.go{background:rgba(212,143,102,.16);border-color:rgba(233,162,74,.75);color:#f3c9a0}.btn:disabled{opacity:.35;cursor:default}
 @media(min-width:760px){.pl-bar{bottom:14px;max-width:520px}.pl-add{grid-template-columns:1fr 1fr}.pl-themes{grid-template-columns:repeat(4,1fr)}}
 
-.pl-stops .grip{align-self:stretch;margin:-8px -4px -8px -8px;width:34px;display:grid;place-items:center;color:var(--ash);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pl-stops .no:is(.grip~.no){align-self:stretch;display:grid;place-items:center;margin:-8px -6px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pl-stops li:has(.grip) .op{-webkit-user-drag:none}.pl-stops .grip{align-self:stretch;margin:-8px -4px -8px -8px;width:38px;display:grid;place-items:center;color:var(--ash);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pl-stops .grip svg{width:20px;height:20px;stroke-width:2.6}
-.pl-stops.dragging li{transition:transform .16s}.pl-stops li.drag{transition:none;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px var(--rose);background:#1b211e}
+.pl-stops.dragging li{transition:transform .18s ease-out}.pl-stops li.drag{transition:none;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px var(--rose);background:#1b211e}
 .pl-stops.dragging{-webkit-user-select:none;user-select:none}
 
 /* ---------- a trip's own page ---------- */
@@ -164,7 +164,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 .pl-stops .op{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;grid-column:3/5;color:inherit;text-decoration:none}
 .pl-stops li{grid-template-columns:22px 18px 48px minmax(0,1fr) auto}
 .pl-add .op{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;color:inherit;text-decoration:none}.pl-add li:has(.op){grid-template-columns:minmax(0,1fr) auto}
-.pl-add .rd{display:block;margin-top:5px;color:var(--wisp);font-size:.88rem;text-decoration:underline;text-underline-offset:3px}.op:hover b{color:var(--wisp)}
+.pl-add .rd{display:block;margin-top:5px;color:var(--wisp);font-size:.88rem;text-decoration:underline;text-underline-offset:3px}@media(hover:hover){.op:hover b{color:var(--wisp)}}
 /* the planner, when it is about one trip: its name at the top, then its stops, then more places */
 body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8rem);margin-top:22px}#picktitle{font-size:1.8rem}
 .pl-det{margin:14px 0 0;border:1px solid var(--moss);border-radius:12px;background:var(--bog);padding:0 14px}.pl-det summary{display:flex;align-items:center;min-height:48px;cursor:pointer;color:var(--wisp);list-style:none}.pl-det summary::-webkit-details-marker{display:none}.pl-det summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1}.pl-det[open] summary::after{content:"\2212"}.pl-det .pl-form{margin:0 0 18px}
