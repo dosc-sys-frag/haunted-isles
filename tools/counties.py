@@ -88,7 +88,7 @@ def page(c):
 <link href="css/base.css" rel="stylesheet">
 <link href="css/read.css" rel="stylesheet">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="css/maplibre-4.7.1.css" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="css/county.css" rel="stylesheet">
 <link href="css/themes.css" rel="stylesheet">
 </head>

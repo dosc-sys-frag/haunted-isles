@@ -460,7 +460,7 @@ The ghost face and the picture of the place on a place page are information, not
 
 ## Files and their marks
 
-`tools/build.py` ends by marking every script and style sheet a page asks for with what is in it (`js/nav.js?v=1a2b3c4d`, from `tools/stamp.py`). The mark keeps a page and its scripts together on phones that have an older copy. So: change a script, then run `python3 tools/build.py` before publishing, even if nothing else changed. Never write a `?v=` by hand. `tools/check.py` says if a page is out of step.
+`tools/build.py` ends by marking every script and style sheet a page asks for with what is in it (`js/nav.js?v=1a2b3c4d`, from `tools/stamp.py`). The mark keeps a page and its scripts together on phones that have an older copy. So: change a script, then run `python3 tools/build.py` before publishing, even if nothing else changed. Never write a `?v=` by hand. `tools/check.py` says if a page is out of step. **The map's software is our own copy** (`js/maplibre-4.7.1.js`, `css/maplibre-4.7.1.css`; James, 27 December), so that the map doesn't wait on another company's server. It has its version in its name and no mark, and phones keep it. To change the version, add the new files under a new name and change the name everywhere it's asked for: `index.html`, `js/`, `tools/`.
 
 ## Pages for search engines
 

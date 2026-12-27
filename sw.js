@@ -8,8 +8,8 @@ self.addEventListener("fetch", (e) => {
   if (!/\/(img|audio)\//.test(u.pathname)) {
     if (!/(\/|\.html|\.js|\.css|\.json)$/.test(u.pathname) || /sw\.js$/.test(u.pathname)) return;
     const k = u.origin + u.pathname;
-    /* a script or a style sheet with its mark on it (tools/stamp.py) never changes, so a kept copy is used at once. A new mark is a new file; the one before it is kept too, for a page that is still open */
-    if (/^\?v=\w+$/.test(u.search)) {
+    /* a script or a style sheet with its mark on it (tools/stamp.py) never changes, so a kept copy is used at once. So is one with its version in its name (js/maplibre-4.7.1.js). A new mark is a new file; the one before it is kept too, for a page that is still open */
+    if (/^\?v=\w+$/.test(u.search) || /-\d+\.\d+\.\d+\.(js|css)$/.test(u.pathname)) {
       e.respondWith(caches.open(LAST).then(async (c) => {
         const hit = await c.match(e.request.url); if (hit) return hit;
         const ask = (q) => fetch(q).then((r) => { if (r.status === 200 && r.type === "basic" && !r.redirected) { const copy = r.clone(); c.put(e.request.url, copy).then(() => c.keys()).then((all) => all.filter((x) => { const y = new URL(x.url); return y.pathname === u.pathname && y.search; }).slice(0, -2).forEach((x) => c.delete(x))).catch(() => {}); } return r; });
