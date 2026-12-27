@@ -42,7 +42,7 @@ James, 27 December 2026: "A god or a dragon isn't the same as a haunting, even i
 - **Where two fit, go by what the piece is mostly about.** Herne was a dead keeper once, but people mean the horned hunter, so he's folklore. A house where the Devil came to play cards and a girl has walked ever since is a haunting.
 - **A county with no hauntings doesn't get one by calling something else a haunting.** Look for the ones that are missing.
 - Folklore is only graded if something is said to be met there, the same as everything else.
-- The map, its key, Places, the county pages and every count come from this one word. Nothing is listed by hand. The stills of the county maps are the one thing to take again (`tools/still.py`, one county to a run, because a long run stops part of the way).
+- The map, its key, Places, the county pages and every count come from this one word. Nothing is listed by hand. The stills of the county maps are the one thing to take again (`tools/still.py`).
 
 ### Putting something live
 
