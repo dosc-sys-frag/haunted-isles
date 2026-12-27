@@ -26,6 +26,7 @@ These are things he has really said about earlier pieces, so that you know how h
 - "When you say our Halloween, that makes it sound like we're from UK or something, but we're the ferryman"
 - "Written well. I've got no issues with it, but I'm not too sure why it's in there either" (of an old woman who could make butter come, where nothing much happened)
 - "Starts off okay, and then it starts listing... and it starts to lose its coherence" (of a county's opening, from "The dead in Meath keep their hours as well")
+- "This is the same shit cadence and wording that I've flagged over and over. It also doesn't make sense seeing as no one said they were ghosts" (of "They were real foxes, not ghosts")
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
