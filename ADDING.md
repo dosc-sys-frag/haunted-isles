@@ -28,6 +28,22 @@ This is the one flow for all of it, whichever chat is doing the work: a place, a
 6. **Its county.** If the county has a page, the place is on it already: take the still of its map again with `tools/still.py`, and put the place in a group by hand if that county has them. If this is the fifth place in a county, the county is ready for a page of its own. `check.py --brief` names any that are. See "Starting a county".
 7. **Push to `draft`.** James looks. It goes live only when he says so, and only what he said. See "Putting something live", below: `draft` holds places that aren't ready.
 
+### The four kinds of place
+
+James, 27 December 2026: "A god or a dragon isn't the same as a haunting, even if it returns." So the question is what it is, and not whether it comes back. In a place's file it's `k`, and `check.py` refuses anything else.
+
+| | `k` | What goes in it |
+| --- | --- | --- |
+| **Hauntings** | `haunt` | The dead, and whatever else haunts a place: ghosts, phantom armies and coaches, black dogs, noisy spirits in a house. Nobody has to be named as having seen it |
+| **Folklore** | `folk` | Giants, dragons, fairies and brownies, mermaids, water-horses, hags, the Devil, gods, saints and heroes such as Arthur. And what people did about them: charms, cures, curses, witches and wise men, holy wells, omens, old customs |
+| **Strange places** | `strange` | What nobody can explain and nobody tells as an old tale: lights in the sky, big cats, prints in the snow, people who vanished, odd things that are on record |
+| **Stones and tombs** | `stones` | Stone circles, standing stones, barrows and forts, whatever is told about them |
+
+- **Where two fit, go by what the piece is mostly about.** Herne was a dead keeper once, but people mean the horned hunter, so he's folklore. A house where the Devil came to play cards and a girl has walked ever since is a haunting.
+- **A county with no hauntings doesn't get one by calling something else a haunting.** Look for the ones that are missing.
+- Folklore is only graded if something is said to be met there, the same as everything else.
+- The map, its key, Places, the county pages and every count come from this one word. Nothing is listed by hand.
+
 ### Putting something live
 
 **Don't push `draft` to `main` while `draft` holds anything that James hasn't passed.** Since 27 December 2026 it holds about 400 places that he is going through county by county, and all of them would go. `claude/BRIEF-next-chat.md` says what is waiting.
@@ -319,7 +335,7 @@ Nothing is graded where something cruel really happened to real people: witch tr
  "calendar": []}
 ```
 
-`k` is `haunt`, `stones` or `strange`. The others are shorter:
+`k` is `haunt`, `folk`, `strange` or `stones`: see "The four kinds of place", above. The others are shorter:
 
 ```json
 {"type": "haunt", "n": "", "lat": 0, "lon": 0, "line": "10 to 55 words", "src": "https://...", "what": "inn in Kent"}
@@ -334,7 +350,7 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 ## The light on the map
 
-`js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
+`js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, folklore is leaf green, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
 
 **Zoomed right out, crowded lights draw in and dim** (James, 27 December 2026: "it's all burning together"). `crowd()` in `js/light.js` counts what is near each light, of the kinds that are showing. It works in full up to zoom 5.2 and has gone by 6.6, so nothing closer in is changed. New places are counted by themselves.
 

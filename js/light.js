@@ -10,7 +10,7 @@ window.Light = function (map, opt) {
   let wisps = [], embers = [], rings = [], nextWisp = 2600, nextPing = 3600, nextRun = 1800, runs = [];
 
   /* ---------- sprites, painted once ---------- */
-  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], road: [206, 170, 252], bone: [255, 244, 222], snow: [214, 226, 246], mist: [74, 146, 146], sea: [48, 96, 124] };
+  const COL = { haunt: [150, 226, 214], stones: [236, 200, 104], strange: [255, 142, 82], folk: [146, 204, 104], crop: [240, 208, 110], trail: [255, 74, 124], witch: [186, 146, 232], road: [206, 170, 252], bone: [255, 244, 222], snow: [214, 226, 246], mist: [74, 146, 146], sea: [48, 96, 124] };
   const rgba = (k, a) => "rgba(" + COL[k].join(",") + "," + a + ")";
   const page = (s) => { const x = document.createElement("canvas"); x.width = x.height = s; return [x, x.getContext("2d")]; };
   function blob(g, x, y, r, k, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(k, a)); q.addColorStop(0.35, rgba(k, a * 0.42)); q.addColorStop(0.7, rgba(k, a * 0.1)); q.addColorStop(1, rgba(k, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
@@ -23,7 +23,7 @@ window.Light = function (map, opt) {
   const swirl = () => Array.from({ length: 6 }, () => { const [x, g] = page(128); g.globalCompositeOperation = "lighter"; const n = 46 + S() * 30, gap = S() * TAU, wide = 0.5 + S() * 1.1, r0 = 34 + S() * 8, tw = S() < 0.5 ? 1 : -1; for (let i = 0; i < n; i++) { const a = (i / n) * TAU, miss = Math.max(0, 1 - Math.abs(((a - gap + TAU * 1.5) % TAU) - Math.PI) / wide), d = r0 + (S() - 0.5) * 11 + Math.sin(a * 3 + gap) * 3; blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 5 + S() * 7, "crop", (0.1 + S() * 0.2) * (1 - miss * 0.9)); }
     for (let i = 0; i < 34; i++) { const u = i / 34, a = gap + tw * u * TAU * 1.6, d = 4 + u * (r0 - 6); blob(g, 64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 4 + S() * 5, "crop", 0.05 + S() * 0.1); } blob(g, 64, 64, 26, "crop", 0.12); return x; });
   const SWIRL = swirl();
-  const HALO = {}, CORE = {}, RING = {}; for (const k of ["haunt", "stones", "strange", "crop", "witch"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
+  const HALO = {}, CORE = {}, RING = {}; for (const k of ["haunt", "folk", "stones", "strange", "crop", "witch"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
   /* the featured ghost (js/featured.js): a paler, wider light than her neighbours, and snow coming down round her */
   const FT = window.HI_FEATURED, SNOWH = FT && halo("snow"), FLAKE = FT && (() => { const [x, g] = page(32); blob(g, 16, 16, 15, "snow", 1); return x; })();
   /* it snows round every place in her row (Places), and the nearer you go the thicker it falls. One set of flakes serves them all: each place sees it from a different corner. */
@@ -93,7 +93,7 @@ window.Light = function (map, opt) {
 
     if (opt.clip) c.restore();
     /* the lights */
-    const cr = 4.9 + near * 9, hr = 19 + near * 36, far = clamp((FAR1 - z) / (FAR1 - FAR0), 0, 1), shows = { haunt: see.place && see.haunt, stones: see.place && see.stones, strange: see.place && see.strange, pin: see.pin, anc: see.anc, crop: see.crop, cropf: see.cropf };
+    const cr = 4.9 + near * 9, hr = 19 + near * 36, far = clamp((FAR1 - z) / (FAR1 - FAR0), 0, 1), shows = { haunt: see.place && see.haunt, stones: see.place && see.stones, strange: see.place && see.strange, folk: see.place && see.folk, pin: see.pin, anc: see.anc, crop: see.crop, cropf: see.cropf };
     for (const p of pts) { const on = see[p.sort] && (p.sort !== "place" || see[p.k]); p.f += ((on ? 1 : 0) - p.f) * (calm || moving ? 1 : 0.09); if (p.f < 0.01) continue;
       const wx = Math.sin(sec * (0.35 + p.h * 0.4) + p.h2 * TAU) * (1 + near * 1.6), wy = Math.cos(sec * (0.3 + p.h3 * 0.4) + p.h * TAU) * (1 + near * 1.6), x = X(p) + wx, y = Y(p) + wy; p.sx = x; p.sy = y; if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { p.off = true; continue; } p.off = false;
       const b = clamp((t - p.born) / 1100, 0, 1); if (!b) continue; const flash = b < 1 ? Math.sin(b * Math.PI) * 0.8 : 0;

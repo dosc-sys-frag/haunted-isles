@@ -4,7 +4,7 @@ It holds pieces from a public website about haunted and strange places. For each
 
 1. The line under the title, read before anything else. Who or what is it about? (If there isn't one, take the first sentence.) Then read the title, that line and the first paragraph together. Does the title or the line tell you what happens, or give away the best thing in the piece before you get to it? Is anything told to you twice?
 2. The question for this kind of piece:
-   - A haunting or a strange place: what is strange about it? If it's only a good piece of history, or a brave or sad story, say so.
+   - A haunting, a piece of folklore or a strange place: what is strange about it? If it's only a good piece of history, or a brave or sad story, say so.
    - A ley line or an old road: what is odd or interesting about this line, more than that it's straight or old? Can you tell what is known from what somebody claimed?
    - An old stone, mound or circle: what is said to happen or to have happened here, more than its size and its age?
    - A told story: where did your attention drop, and what did the last screen leave you with?

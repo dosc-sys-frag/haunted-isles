@@ -63,7 +63,7 @@ def place(c, P, new=False):
     miss = [f for f in FIELDS if f not in c]
     if miss: return [f'missing: {", ".join(miss)}'], W
     if not re.fullmatch(r'[a-z0-9]+', c['id']): E.append('id must be plain lower-case letters and numbers')
-    if c['k'] not in ('haunt', 'stones', 'strange'): E.append(f"kind is {c['k']}, not haunt, stones or strange")
+    if c['k'] not in ('haunt', 'folk', 'stones', 'strange'): E.append(f"kind is {c['k']}, not haunt, folk, stones or strange. Which is which is in ADDING.md, 'The four kinds of place'")
     if c['nat'] not in NATS: E.append(f"country is {c['nat']}")
     if not (BOX[0] < c['lon'] < BOX[2] and BOX[1] < c['lat'] < BOX[3]): E.append('outside Britain and Ireland')
     others = [q for q in P if q['id'] != c['id']]

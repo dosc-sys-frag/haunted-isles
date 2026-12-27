@@ -12,7 +12,7 @@ def thin(P, t):
     if m < t: return [P[0], P[-1]]
     i = far.index(m) + 1; return thin(P[:i + 1], t)[:-1] + thin(P[i:], t)
 def path(R, d): return ''.join('M' + 'L'.join(f'{x:.{d}f} {y:.{d}f}' for x, y in r) + 'Z' for r in R if len(r) > 3)
-COL = dict(haunt='a9d8d2', strange='ff9a62', stones='e8c868')
+COL = dict(haunt='a9d8d2', strange='ff9a62', folk='a3cf7a', stones='e8c868')
 def html():
     C = sorted(counties.all_(), key=lambda c: c['n']); out, cards, names = [], [], []
     n = {c['id']: [p for p in G['places'] if p['pl'].split(',')[-1].strip() in c['ends']] for c in C}; first = max(C, key=lambda c: len(n[c['id']]))['id']
