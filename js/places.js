@@ -2,6 +2,7 @@
 (async function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
+  const went = window.WENT && WENT[location.hash.slice(1)]; if (went) { location.replace(went); return; }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
   const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" style="background:url(img/' + f + '_t.jpg) center/cover' + (at ? ";object-position:" + at : "") + '" alt="">';
@@ -35,15 +36,15 @@
   /* a star on each card, so a place can be kept without leaving the list (James, 25 December) */
   const star = (p) => (window.Trips && p.id ? '<button type="button" class="pc-star fav" data-fav="' + esc(p.id) + '" aria-pressed="' + Trips.isFav(p.id) + '" aria-label="' + (Trips.isFav(p.id) ? "Take " + esc(p.n) + " out of your favourites" : "Keep " + esc(p.n) + " in your favourites") + '">' + Trips.MARK + "</button>" : "");
   const line = (p) => '<li><a href="' + (p.u ? "places/" + p.u + '/" data-p="' + p.id : p.href || Trips.onMap(p)) + '"><span class="ph">' + (p.im || p.et || p.pic ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et ? p.et.f : p.pic) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>";
-  /* The page has three faces: the front of it, one theme (#t-road), and the list, which is there for #every, for a search and for a filter. Each has an address, so Back works. */
-  const H1 = $(".view h1"), TL = [...document.querySelectorAll(".tl")], TITLE = document.title; H1.before($("#pback")); let homeY = 0, inside = false, drawn = "";
+  /* The page has two faces: the front of it, and the list, which is there for #every, for a search and for a filter. Each has an address, so Back works. */
+  const H1 = $(".view h1"); H1.before($("#pback")); let homeY = 0, inside = false, drawn = "";
   const finding = () => !!(st.q || st.nat || st.k !== "all");
   function face() {
-    const h = location.hash.slice(1), t = !finding() && TL.find((x) => "t-" + x.id.slice(2) === h), list = finding() || h === "every" || h === "fav";
-    $("#themes").hidden = !!t || list; TL.forEach((x) => (x.hidden = x !== t)); $("#plist").hidden = !list; $("#pf").hidden = !!t; $("#pf").classList.toggle("stuck", list); $("#pback").hidden = !t && !(list && !finding());
-    H1.textContent = t ? t.dataset.n : list && !finding() ? "Every place" : "Places"; document.title = t ? t.dataset.n + " | The Haunted Isles" : TITLE;
+    const h = location.hash.slice(1), list = finding() || h === "every" || h === "fav";
+    $("#themes").hidden = list; $("#plist").hidden = !list; $("#pf").classList.toggle("stuck", list); $("#pback").hidden = !(list && !finding());
+    H1.textContent = list && !finding() ? "Every place" : "Places"; 
     const n = (st.k !== "all") + !!st.nat; $("#pfb span").textContent = n ? "Filter (" + n + ")" : "Filter"; $("#pfb").classList.toggle("on", !!n);
-    if (list) draw(); else $("#cohit").hidden = true; return t || list;
+    if (list) draw(); else $("#cohit").hidden = true; return list;
   }
   function draw() {
     const now = JSON.stringify([st, ANC.length, st.k === "fav" && window.Trips ? Trips.favIds() : 0]); if (now === drawn) return; drawn = now;
@@ -68,7 +69,6 @@
   $("#pback a").addEventListener("click", (e) => { e.preventDefault(); if (inside) history.back(); else { history.pushState(null, "", location.pathname); turned(); } });
   function turned() { if (location.hash === "#fav" && st.k !== "fav") document.querySelector('#pk [data-k="fav"]').click(); const deep = face(); if (!deep) inside = false; scrollTo({ top: deep ? 0 : homeY, behavior: "instant" }); if (deep) { H1.tabIndex = -1; H1.focus({ preventScroll: true }); } }
   addEventListener("hashchange", turned);
-  TL.forEach((t) => t.querySelectorAll("a[data-p]").forEach((a) => { const p = by[a.dataset.p]; if (p) a.insertAdjacentHTML("beforebegin", star(p)); }));
   $("#all").addEventListener("click", (e) => { const b = e.target.closest(".pc-star"); if (!b) return; e.preventDefault(); const id = b.dataset.fav, on = Trips.setFav(id, !Trips.isFav(id)), n = (b.getAttribute("aria-label") || "").replace(/^(Take|Keep) | (out of|in) your favourites$/g, ""); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Take " + n + " out of" : "Keep " + n + " in") + " your favourites"); said(on); });
   /* the same message as on the map, saying where it went */
   let note = null; const said = (on) => { if (note) note.remove(); note = document.createElement("div"); note.className = "toast"; note.setAttribute("role", "status"); note.innerHTML = on ? 'Kept in <a href="account.html">Your Haunted Isles</a>' : "Taken out of your favourites"; document.body.appendChild(note); const mine = note; setTimeout(() => mine.remove(), on ? 5000 : 1800); };

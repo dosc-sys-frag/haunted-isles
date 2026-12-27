@@ -4,7 +4,6 @@
   const I = {
     map: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/>',
     places: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>',
-    trails: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
     trips: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
     sightings: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
     stories: '<path d="M12 3c3 3.600 5.500 6.200 5.500 10a5.500 5.500 0 0 1-11 0c0-2 1-3.700 2.400-5 .2 1.700.9 2.700 2 3C11 8.500 11 5.500 12 3z"/><path d="M6 21l12-2.500M6 18.500L18 21"/>',
@@ -16,8 +15,8 @@
   const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first in More, lit, with a lantern. The ghost diary is reached from it (James, 25 December) */
-  const MORE = [["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["trails", "Trails", "trails.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
-  const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^diary$/, "account");
+  const MORE = [["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
   const inMore = MORE.some((p) => p[0] === here);
@@ -62,7 +61,7 @@
   addEventListener("load", () => setTimeout(() => { if (window.Ahead) Ahead(MAIN.concat(MORE).filter((p) => p[0] !== here).map((p) => p[2]).concat(["trip.html"])); }, 3000));
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
-  const NAMED = { calendar: "Calendar", places: "Places", scariest: "Scariest", trails: "Trails", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
+  const NAMED = { calendar: "Calendar", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), n = document.body.dataset.back || NAMED[document.body.dataset.page]; if (!a || !n) return; try { sessionStorage.setItem("hi-back", JSON.stringify([n, location.pathname + location.search + (document.body.dataset.page === "places" && !document.body.dataset.back ? location.hash : ""), Date.now()])); } catch (x) { /* no storage */ } }, true);
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });

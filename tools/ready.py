@@ -1,4 +1,4 @@
-"""The one way in for anything new, whatever kind it is: a place, a short haunting, an old stone, a ley or road, a told story, a Patterns piece, a trail, a date, an old print.
+"""The one way in for anything new, whatever kind it is: a place, a short haunting, an old stone, a ley or road, a told story, a Patterns piece, a theme, a date, an old print.
 Get it into content/ first (tools/add.py for places, short hauntings, crop circles and dates; by hand for the rest), then:
 
     python3 tools/ready.py                    what is new or changed, and what each still needs
@@ -8,7 +8,7 @@ Get it into content/ first (tools/add.py for places, short hauntings, crop circl
     python3 tools/ready.py ID --looked        say the sheet of pictures has been looked at
 
 What has been done is kept in content/ready.json beside a mark of the words and the pictures. Change either, and that one needs doing again.
-ID is a place's id, or kind:id for the others, such as haunt:cloisters, stone:arthursstonedorstone, line:stmichael, story:oxney, piece:leys, trail:kent."""
+ID is a place's id, or kind:id for the others, such as haunt:cloisters, stone:arthursstonedorstone, line:stmichael, story:oxney, piece:leys, theme:kent-coast."""
 import glob, hashlib, http.server, json, os, re, socket, sys, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import J, ROOT, build
@@ -46,7 +46,7 @@ def everything():
         D['piece:' + (k[1] if k else re.sub(r'\W+', '-', t.lower())[:28].strip('-'))] = ([t] + [strip(p) for p in re.findall(r'<(?:p|figcaption)[^>]*>(.*?)</(?:p|figcaption)>', x, re.S)], [{'f': f} for f in re.findall(r'src="img/([\w-]+)\.', x)], ['patterns.html'])
     for f in glob.glob('content/counties/*.json'):
         if not f.endswith('.shape.json'): c = J(f); D['county:' + c['id']] = ([c['n']] + c['open'], [], [f"counties/{c['id']}/"])
-    for t in J('data/trails.json'): D['trail:' + t['id']] = ([t['n'], t['intro']], [(J(f"content/places/{t['lead']}.json") or {}).get('im')], ['trails.html'])
+    for t in J('content/themes.json'): D['theme:' + t['id']] = ([t['n'], t['line'], t['open']], [(J(f"content/places/{t['img']}.json") or {}).get('im')], ['themes.html', f"themes/{t['id']}/"])
     for c in J('content/calendar.json'): D['date:' + re.sub(r'\W+', '-', f"{c['month']}-{c.get('day', '')}-{c['label']}".lower())[:40].strip('-')] = ([c['label'], c['text']], [], ['calendar.html'])
     return {k: (w, pics(p), o) for k, (w, p, o) in D.items()}
 def file_mark(F): return mark([[f, [hashlib.sha1(open(p, 'rb').read()).hexdigest()[:10] for p in sorted(glob.glob(f'img/{f}.*') + glob.glob(f'img/{f}_t.*'))]] for f in F] + [J('content/focus.json').get(f) for f in F])
@@ -57,7 +57,7 @@ def needs(D, B, k):
     if ':' not in k: N += nights.wants(k)
     return N
 # ---------- pictures ----------
-LISTS = ['places.html', 'places.html#every', 'trails.html', 'patterns.html', 'stories.html', 'pictures.html', 'scariest.html', 'about.html']
+LISTS = ['places.html', 'places.html#every', 'themes.html', 'patterns.html', 'stories.html', 'pictures.html', 'scariest.html', 'about.html']
 FIND = '''async(F)=>{const hit=(s)=>F.find(f=>new RegExp('/'+f+'(_t)?\\\\.(webp|jpg|png)').test('/'+s));
 document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;delete i.dataset.src});const L=[...document.images].filter(i=>hit(i.getAttribute('src')||''));L.forEach(i=>i.loading='eager');await Promise.all(L.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,6000)})));await new Promise(r=>setTimeout(r,500));
 return L.map((i,n)=>{i.dataset.rdy=n;const c=getComputedStyle(i),w=i.offsetWidth,h=i.offsetHeight,a=w/h,m=i.naturalWidth/i.naturalHeight,p=c.objectPosition.split(' ').map(parseFloat);
@@ -152,7 +152,7 @@ def main():
         print('1. Built and checked'); R = build(); stop = check.main(); D = everything()
         print('\n2. What it is joined to'); on = R.get('on', {})
         for k in keys: print(f'  {k}:', 'on ' + ', '.join(x[1] for x in on[k.split(':')[-1]]) if k.split(':')[-1] in on else 'not on a ley or an old road')
-        print('  The table "What is joined to what" in ADDING.md has the parts done by hand: trails, themed rows, an older short haunting at the same spot.')
+        print('  The table "What is joined to what" in ADDING.md has the parts done by hand: themes, an older short haunting at the same spot.')
     bad, made = pictures(keys, D, '--all' not in a); print('\n3. Pictures'); [print('  PUT RIGHT:', x) for x in sorted(set(bad))] or print('  nothing wrong that can be measured')
     for o, n in made: print(f'  LOOK AT {o}: {n} ways it is shown. Has anybody lost a head, or a tower its top?')
     dated = [k for k in keys if ':' not in k and nights.of(k)]

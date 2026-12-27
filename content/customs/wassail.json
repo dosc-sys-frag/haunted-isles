@@ -17,6 +17,8 @@
   "pans": {},
   "horn": {},
   "irons": {},
+  "guns": {},
+  "chirp": {},
   "hearth": {}
  },
  "bed": "SA1|80.45.0|wind.62.0.45.0.30.60.45.34|owl.66.0.99.0.30.88|ghost.44.0.95.0.42.92.25",
@@ -35,7 +37,7 @@
    "b": [
     {
      "t": "p",
-     "x": "People who kept orchards used to say that the apple trees went to sleep for the winter, and that while they slept, bad spirits came to live in the bare branches. If nobody drove them out, they'd spoil the next year's apples. So on one of the long nights after Christmas everybody went out to the orchard in the dark, and made enough noise to wake the trees and frighten off whatever was in them."
+     "x": "On one of the long nights after Christmas, people used to go out to the orchard in the dark and shout, blow horns and beat the apple trees with sticks. Bad spirits got into the branches in the winter, and if they were left there they'd spoil the next year's apples. The noise was to drive them out, and to wake up the trees."
     }
    ]
   },
@@ -121,13 +123,14 @@
     "near": 1
    },
    "m": {
-    "moan": 0.14
+    "moan": 0.14,
+    "guns": 1
    },
    "bed": 0.9,
    "b": [
     {
      "t": "p",
-     "x": "Farmers in Devon went out with guns on the eve of Twelfth Night. They took their men with them, and a milk pail full of hot cider with roasted apples hissing in it, and they all stood round one of the best trees in the orchard. They sang to it, drank to the next crop and threw some of the cider over the branches for luck, and then they loaded the guns with powder and no shot and fired them up into the tree."
+     "x": "Farmers in Devon went out with guns on the eve of Twelfth Night. They took their men with them, and a milk pail full of hot cider with roasted apples hissing in it, and they all stood round one of the best trees in the orchard. They sang to it, drank to the next crop and threw some of the cider over the branches for luck, and then they loaded the guns with powder and no shot and [[guns|fired them up into the tree]]."
     },
     {
      "t": "img",
@@ -147,24 +150,26 @@
     "near": 1
    },
    "m": {
-    "moan": 0.3
+    "moan": 0.3,
+    "chirp": 0.8
    },
    "bed": 1.1,
    "b": [
     {
      "t": "p",
-     "x": "The guns were for the bad spirits. There were good ones up there as well, and people left toast in the branches for them, soaked in cider. Some said that the toast was for the robins, and that the robins were the good spirits. In Devon a small boy used to be lifted up into the tree to ask for more, calling out “Tit, tit, more to eat” like a bird."
+     "x": "The guns were for the bad spirits. There were good ones up there as well, and people left toast in the branches for them, soaked in cider. Some said that the toast was for the robins, and that the robins were the good spirits. In Devon a small boy used to be lifted up into the tree to ask for more, calling out [[chirp|“Tit, tit, more to eat” like a bird]]."
     }
    ]
   },
   {
    "id": "somerset",
    "wide": 1,
-   "linger": 1,
+   "linger": 2,
    "s": {
     "walk": 1.6,
     "eyes": 1,
     "tam": 1,
+    "look": 1,
     "near": 0.15
    },
    "m": {
@@ -174,7 +179,7 @@
    "b": [
     {
      "t": "p",
-     "x": "In Somerset they say that the Apple Tree Man lives in the oldest tree in an orchard, and that whether there are any apples next year is up to him. One Christmas Eve a farmer there gave the last of his cider to the trees in his orchard. [[tam|The Apple Tree Man spoke to him]], and told him where there was gold buried."
+     "x": "[[tam|In Somerset]] they say that the Apple Tree Man lives in the oldest tree in an orchard, and that whether there are any apples next year is up to him. One Christmas Eve a farmer there gave the last of his cider to the trees in his orchard. The Apple Tree Man spoke to him, and told him where [[look|there was gold buried]]."
     }
    ]
   },
@@ -267,7 +272,7 @@
    "b": [
     {
      "t": "p",
-     "x": "When it goes quiet the Wassail Master comes forward with his torch, in a crown of leaves and feathers, and [[fire|the bonfires are lit]]. The light climbs up through the branches until there's nowhere left for anything to hide. The trees are awake now. In the spring they'll be covered in blossom, and in the autumn there'll be apples. And by the winter, when the leaves have come down, the spirits will be back in the branches."
+     "x": "[[fire|When it goes quiet]] the Wassail Master comes forward with his torch, in a crown of leaves and feathers, and the bonfires are lit. The light climbs up through the branches until there's nowhere left for anything to hide. The trees are awake now. In the spring they'll be covered in blossom, and in the autumn there'll be apples. And by the winter, when the leaves have come down, the spirits will be back in the branches."
     }
    ]
   }

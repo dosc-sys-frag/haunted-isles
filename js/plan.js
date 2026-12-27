@@ -1,119 +1,86 @@
-/* The Haunted Isles: the road trip planner. Favourites and trips are kept on this phone or computer (js/trips.js). */
+/* The Haunted Isles: the Trips page. It has two faces: the front of it, with their own trips and a few themes, and #choose, where places are found and put on a trip. Favourites and trips are kept on this phone or computer (js/trips.js), and the trip in hand is js/panel.js. */
 (async function () {
   "use strict";
-  const $ = (s) => document.querySelector(s);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const [G, TR] = await Promise.all([Get("data/guide.json"), Get("data/trails.json").catch(() => [])]);
-  const P = await Trips.world(G), by = Object.fromEntries(P.map((p) => [p.id, p]));
-  const known = (d) => { d.s = d.s.filter((x) => by[x]); return d; };   /* a place that has come off the map */
-  const blank = () => ({ k: "", n: "", d: "", w: "", s: [] }), copy = (t) => known({ k: t.k, n: t.n || "", d: t.d || "", w: t.w || "", s: t.s.slice() });
-  /* the page is either about one trip, whose name is at the top of it, or about all of them. Which one is in the address, so that coming back to it finds the same thing. */
-  let D = blank();
-  /* interests, in the order somebody planning a day out is likely to want them */
-  const THEMES = [["r-road", "Haunted roads"], ["r-stay", "Stay the night"], ["r-dusk", "Good at dusk"], ["r-seen", "The famous ones"], ["r-beasts", "Big cats, dragons and black dogs"], ["r-sky", "Lights in the sky"], ["r-witch", "Witches"], ["r-little", "Fairies"], ["r-heard", "Heard, not seen"], ["r-devil", "The Devil"], ["r-water", "Lakes, rivers and coast"], ["r-sea", "Mermaids and seal people"], ["r-wells", "Holy wells"], ["r-sleep", "Sleeping kings and knights"]]
-    .map(([id, n]) => ({ id, n, p: (window.Rows["#" + id] || []).map((x) => by[x]).filter(Boolean) })).concat([["Stone circles and standing stones", (p) => (p.anc && p.g6 < 2) || ["avebury", "stonehenge", "rollright", "castlerigg", "longmeg", "stanton", "brodgar", "callanish", "nineladies", "menantol"].includes(p.id)], ["Tombs, forts and mounds", (p) => (p.anc && p.g6 > 1) || ["newgrange", "loughcrew", "kitscoty", "coldrum", "pentreifan", "bryncelli", "wayland", "arthurstone"].includes(p.id)]].map(([n, f], i) => ({ id: "anc" + i, n, p: P.filter(f).sort((a, b) => !!a.anc - !!b.anc || a.n.localeCompare(b.n)) }))).filter((t) => t.p.length);
-  let src = "themes", q = "", theme = null, from = null, near = null, asked = null, landed = false, adding = false, afresh = false, naming = false, all = false, towns = null;
-
-  function at() { history.replaceState(history.state, "", location.pathname + (D.k && D.s.length ? "#k=" + D.k : "")); }
-  /* arriving with something to open: a kept trip, a ready-made trail, or a trip from a link */
-  (function arrive() {
-    const h = location.hash.slice(1); if (!h) return; if (h === "new") { afresh = true; at(); return; }
-    if (h.startsWith("k=")) { const t = Trips.get(h.slice(2).split("&")[0]); if (t) D = copy(t); adding = /&add$/.test(h); naming = /&name$/.test(h); }
-    else if (h.startsWith("from=")) { const t = TR.find((x) => x.id === h.slice(5)); if (t) D = Trips.startFrom(t.n, t.stops.filter((x) => by[x])); }
-    landed = D.s.length > 0; if (landed) D = Trips.setDraft(D); at();
-  })();
-
-  const stops = () => D.s.map((x) => by[x]);
-  const store = () => { D = Trips.setDraft(D); at(); };
+  const $ = (s) => document.querySelector(s), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* a trail from before there were themes */
+  { const h = location.hash; if (h.startsWith("#from=")) { location.replace((window.WENT && WENT["t-" + h.slice(6)]) || "themes.html"); return; } }
+  const PG = Get("data/guide.json"), P = await Trips.world(await PG), M = Object.fromEntries(P.map((p) => [p.id, p])), by = (x) => M[x];
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
+  let src = "find", q = "", at = null, asked = null, most = 14, note = "", towns = 0, choosing = false, all = false, homeY = 0;
+  let T = null, pick = null, picking = null, mini = null;
 
+  /* ---------- arriving. A link can bring a trip with it (#k=), ask for a new one (#new) or for the ones already kept (#mine) */
+  let name = false; { const h = location.hash.slice(1);
+    if (h.startsWith("k=")) { const k = h.slice(2).split("&")[0], t = Trips.get(k); try { if (t) sessionStorage.setItem("hi-now", JSON.stringify({ k })); } catch (e) {} name = !!t && /&name$/.test(h); history.replaceState(history.state, "", location.pathname + (t ? "#choose" : "")); }
+    else if (h === "new") { try { sessionStorage.setItem("hi-now", JSON.stringify({ k: "", f: 1 })); } catch (e) {} history.replaceState(history.state, "", location.pathname + "#choose"); } }
+  const panel = Panel({ side: $("#side"), by, map: () => src !== "map", changed: () => { if (choosing) { drawAdd(); if (pick) pick.draw(); } } });
+  addEventListener("hi-synced", () => drawMine()); addEventListener("pageshow", (e) => { if (e.persisted) drawMine(); });
+
+  /* ---------- the front ---------- */
   function drawMine() {
-    const on = D.s.length > 0, L = Trips.list().filter((t) => !on || t.k !== D.k), few = !all && L.length > (on ? 2 : 4); $("#mineh").textContent = on ? "Other trips" : "Road trips";
-    $("#mine").hidden = !L.length; $("#allmine").hidden = !few; $("#allmine").textContent = "All " + L.length + " trips";
-    $("#minelist").innerHTML = (few ? L.slice(0, on ? 2 : 4) : L).map((t) => "<li>" + Trips.card(t, (x) => by[x]) + '<span class="ch"><button type="button" data-ch="' + t.k + '">Change it</button><button type="button" data-rm="' + t.k + '">Delete it</button></span></li>').join("");
+    const L = Trips.list(), t = L[0], st = (x) => x.s.map(by).filter(Boolean), line = (x) => { const S = st(x); return [x.d ? esc(Trips.longDate(x.d)) : "", S.length + (S.length === 1 ? " stop" : " stops"), S.length > 1 ? "about " + Trips.say(Trips.total(S) * Trips.ROAD) : ""].filter(Boolean).join(" &middot; "); };
+    $("#mine").hidden = !L.length; $("#own").classList.toggle("q", !!L.length); $("#ownh").textContent = L.length ? "Start another trip" : "Start your own trip"; if (!L.length) return;
+    const last = $("#last"), S = st(t); if (last.dataset.k !== Trips.link(t)) { last.dataset.k = Trips.link(t); last.innerHTML = '<a class="mm" href="' + esc(Trips.link(t)) + '" tabindex="-1" aria-hidden="true"><span class="tp-map" id="mmap"></span></a><div class="x"><b>' + esc(Trips.title(t, S)) + "</b><small>" + line(t) + '</small><a class="pn-go" href="' + esc(Trips.link(t)) + '">Carry on with this trip</a></div>'; mini = null; if (S.length) TripMap({ box: $("#mmap"), stops: () => S }).then((m) => { mini = m; }); }
+    const rest = all ? L : L.slice(1, 3); $("#oth").innerHTML = rest.map((x) => { const a = st(x), p = a.find((y) => y.im) || a[0]; return '<li><a href="' + esc(Trips.link(x)) + '"><span class="ph">' + (p ? thumb(p) : "") + "</span><span><b>" + esc(Trips.title(x, a)) + "</b><small>" + line(x) + '</small></span><span class="o">Open</span></a>' + (all ? '<button type="button" data-rm="' + x.k + '">Delete it</button>' : "") + "</li>"; }).join("");
+    $("#allmine").textContent = all ? "Show fewer" : L.length > 1 ? "All your trips" : "Delete this trip"; $("#signup").hidden = !!(window.Account && Account.has());
   }
-  function drawStops() {
-    const S = stops(), n = S.length;
-    $("#pcount").textContent = n + (n === 1 ? " stop" : " stops") + (n > 1 ? ", about " + Trips.say(Trips.total(S) * Trips.ROAD) + "." : "");
-    list(); $("#yname").textContent = n ? Trips.title(D, S) : "";
-    $("#picktitle").textContent = n ? "Add more places" : !Trips.list().length ? "" : afresh ? "A new road trip" : "Choose places for a road trip"; $("#swap").hidden = !n; $("#onto").textContent = n ? "They'll go on your trip " + Trips.title(D, S) + "." : ""; $("#picktitle").hidden = !$("#picktitle").textContent;
-    $("#yours").hidden = $("#bar").hidden = !n; $("#pn").placeholder = n ? Trips.title({ n: "" }, S) : ""; $("#barsum").innerHTML = '<span class="bn"><i>This trip: </i>' + esc(Trips.title(D, S)) + '</span><span class="bc">' + n + (n === 1 ? " stop" : " stops") + (n > 1 ? " \u00b7 about " + Trips.say(Trips.total(S) * Trips.ROAD) : "") + "</span>"; $("#sort").hidden = n < 3;
-  }
-  /* about one trip: its stops, then more places, then the others. About all of them: the trips, then the places. */
-  /* on a phone the bar stays at the bottom, by the thumb. Where the menu is at the top, so is the bar: it sits under the trip's own stops and stays under the menu from there on */
-  const wide = matchMedia("(min-width:900px)");
-  function arrange() { const bar = $("#bar"), want = D.s.length ? ["#yours", "#pick", "#mine"] : ["#mine", "#pick", "#yours"]; if (D.s.length) want.splice(wide.matches ? 1 : 3, 0, "#bar"); else want.push("#bar"); const box = bar.parentNode, now = [...box.children].filter((x) => want.includes("#" + x.id)), end = now[now.length - 1].nextSibling; if (now.map((x) => "#" + x.id).join() !== want.join()) want.forEach((x) => box.insertBefore($(x), end)); }
-  wide.addEventListener("change", arrange);
-  function card(p, far) {
-    const inn = D.s.includes(p.id);
-    return '<li><a class="op" href="' + Trips.onMap(p) + '" data-open="' + p.id + '"><span class="ph">' + thumb(p) + '</span><span class="tx"><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + (far != null ? " &middot; " + Trips.say(far) + " away" : "") + '</span><span class="tg">' + esc(p.tag) + "</span>" + (p.g && p.g[3] === 0 ? '<span class="priv">Private. Leave it be</span>' : "") + '<span class="rd">Read about it</span></span></a><button type="button" class="add" data-add="' + p.id + '"' + (inn ? " disabled" : "") + ">" + (inn ? "Added" : "Add") + "</button>" + (inn && asked === p.id ? '<button type="button" class="more" data-near="' + p.id + '">See what else is near here</button>' : "") + "</li>";
-  }
-  function drawAdd() {
-    document.querySelectorAll("#src button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === src));
-    $("#pq").hidden = src !== "find"; $("#inside").hidden = !(src === "themes" && theme); document.querySelector('#src [data-s="near"]').hidden = !D.s.length;
-    const last = by[D.s[D.s.length - 1]]; let h = "", note = "", tiles = "";
-    const byMiles = (a, list) => list.map((p) => [p, Trips.miles(a, p)]).sort((x, y) => x[1] - y[1]);
-    if (src === "themes" && !theme) tiles = THEMES.map((t) => '<li><button type="button" data-th="' + t.id + '"><img loading="lazy" src="img/' + t.p.find((p) => p.im).im.f + '_t.jpg" alt=""><b>' + esc(t.n) + "</b><small>" + t.p.length + " places</small></button></li>").join("");
-    else if (src === "themes") { $("#inname").textContent = theme.n; h = from ? byMiles(from, theme.p).map((x) => card(x[0], x[0] === from ? null : x[1])).join("") : theme.p.map((p) => card(p)).join(""); if (from) note = "Nearest to " + from.n + " first."; }
-    else if (src === "fav") { const F = Trips.favIds().map((x) => by[x]).filter(Boolean); h = F.map((p) => card(p)).join(""); if (!F.length) note = "No favourites yet. Open anything on the map and tap the star at the top to keep it."; }
-    else if (src === "near") { const a = near || last; if (a) { note = "Nearest to " + a.n + "."; h = byMiles(a, P.filter((p) => p !== a)).slice(0, 14).map((x) => card(x[0], x[1])).join(""); } }
-    else if (src === "find") {
-      const words = q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?")));
-      const L = words.length ? P.filter((p) => words.every((w) => w.test([p.n, p.pl, p.nat, p.tag, p.story].join(" ").toLowerCase()))) : [];
-      const plain = (t) => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g, ""), k = plain(q).trim(), t = towns && k.length > 2 && (towns.find((x) => plain(x[0]) === k) || (!L.length && towns.find((x) => plain(x[0]).startsWith(k))));
-      const round = t ? byMiles({ lon: t[1], lat: t[2] }, P).slice(0, 14) : [];
-      if (t) { h = round.map((x) => card(x[0], x[1])).join(""); note = "Nearest to " + t[0] + "."; } else h = L.slice(0, 30).map((p) => card(p)).join("");
-      if (!t) note = !words.length ? "Type a name, a town or a county." : !L.length ? "Nothing matches. Try another word." : L.length > 30 ? "The first 30 of " + L.length + ". Add a word to narrow it." : "";
-    } else if (src === "trail") h = TR.map((t) => { const lead = by[t.lead] || by[t.stops[0]]; return '<li><span class="ph">' + (lead ? thumb(lead) : "") + '</span><span class="tx"><b>' + esc(t.n) + '</b><span class="pl">' + esc(t.how) + " &middot; " + t.stops.length + ' stops</span><span class="tg">' + esc(t.intro) + '</span></span><button type="button" class="add" data-trail="' + t.id + '">Add</button></li>'; }).join("");
-    $("#themes").innerHTML = tiles; $("#add").innerHTML = h; $("#addnote").textContent = note; $("#addnote").hidden = !note;
-  }
-  const draw = () => { arrange(); drawMine(); drawStops(); drawAdd(); };
-  const list = Order($("#stops"), { stops, thumb, esc, move: (s) => { D.s = s; store(); draw(); if (!s.length) at(); }, open: (p) => Entry.open(p) });
-  /* the button somebody pressed stays under their finger when the page above it changes */
-  const top = (id) => { const b = $('#add [data-add="' + id + '"]'); return b ? b.getBoundingClientRect().top : null; }, back = (id, y) => { const z = top(id); if (y !== null && z !== null) scrollBy({ top: z - y, behavior: "instant" }); }, steady = (id, f) => { const y = top(id); f(); back(id, y); };
-  /* with a trip on the page, a place goes straight on it. With none, and trips already kept, ask which one, unless they have just said that they want a new one */
-  const add = (id) => { if (D.s.includes(id)) return; if (!D.s.length && !afresh && Trips.list().length) { const y = top(id); Trips.choose({ ids: [id], by: (x) => by[x], added: (t) => { D = copy(t); asked = id; at(); fill(); draw(); }, undone: () => { D = blank(); asked = null; at(); fill(); draw(); }, closed: () => requestAnimationFrame(() => back(id, y)) }); return; } if (D.s.length >= 24) { $("#addnote").hidden = false; $("#addnote").textContent = "A trip holds 24 stops at most."; return; } steady(id, () => { D.s.push(id); asked = id; afresh = false; store(); draw(); }); };
-  /* which trip the places are going on, changed without leaving the list */
-  function swap() {
-    const l = Layer("<h3>Which trip are you adding to?</h3>" + '<ul class="ly-trips"><li><button type="button" data-t=""><b>Start a new road trip</b></button></li>' + Trips.list().map((t) => { const S = t.s.map((x) => by[x]).filter(Boolean), me = t.k === D.k; return '<li><button type="button" data-t="' + t.k + '"' + (me ? " disabled" : "") + "><b>" + esc(Trips.title(t, S)) + "</b><small>" + (me ? "You're adding to this one now" : S.length + (S.length === 1 ? " stop" : " stops") + (t.d ? ", " + esc(Trips.longDate(t.d)) : "")) + "</small></button></li>"; }).join("") + "</ul>", { cls: "sheet", label: "Which trip are you adding to?" });
-    l.body.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const t = b.dataset.t && Trips.get(b.dataset.t); afresh = !t; D = t ? copy(t) : blank(); if (t) store(); else at(); asked = null; fill(); l.close(); draw(); go("#pick"); });
-  }
-
-  const fill = () => [["#pn", D.n], ["#pd", D.d], ["#pw", D.w]].forEach(([s, v]) => { if (document.activeElement !== $(s)) $(s).value = v; });
-  /* something changed on another device, or on another page: take the newest */
-  const again = () => { if (document.querySelector(".pl-stops.dragging")) return; const t = D.k && Trips.get(D.k); if (D.k) D = t ? copy(t) : blank(); fill(); draw(); };
-  fill();
-  [["#pn", "n"], ["#pd", "d"], ["#pw", "w"]].forEach(([s, k]) => $(s).addEventListener("input", (e) => { D[k] = e.target.value.trim(); store(); drawMine(); drawStops(); }));
-  $("#pq").addEventListener("input", (e) => { q = e.target.value.trim(); drawAdd(); });
-  const go = (sel) => $(sel).scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
-  const lastStop = () => by[D.s[D.s.length - 1]] || null;
-  const needTowns = () => { if (!towns) { towns = []; Get("data/towns.json").then((d) => { towns = d; drawAdd(); }).catch(() => { towns = null; }); } };
-  $("#src").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; src = b.dataset.s; theme = near = null; if (src === "find") needTowns(); drawAdd(); if (src === "find") $("#pq").focus(); });
-  $("#themes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; theme = THEMES.find((t) => t.id === b.dataset.th); from = lastStop(); drawAdd(); go("#pick"); });
-  $("#back").addEventListener("click", () => { theme = null; drawAdd(); go("#pick"); });
-  $("#barsum").addEventListener("click", () => go("#yours"));
-  $("#another").addEventListener("click", () => go("#pick"));
-  $("#allmine").addEventListener("click", () => { all = true; drawMine(); });
+  $("#allmine").addEventListener("click", () => { const L = Trips.list(); if (L.length === 1) return gone(L[0].k); all = !all; drawMine(); });
+  $("#oth").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) gone(b.dataset.rm); });
+  function gone(k) { if (!confirm("Delete this trip, with any notes and pictures you added to it?")) return; Trips.remove(k); if (window.Diary) Diary.forget(k); panel.again(); all = all && Trips.list().length > 1; drawMine(); }
   $("#signup a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (e) {} });
+  /* starting: always a new trip. The ones already kept are above it */
+  const start = (s, w) => { panel.fresh(); src = s; q = w || ""; at = null; asked = null; go(); if (s === "near") me(); };
+  $("#ownf").addEventListener("submit", (e) => { e.preventDefault(); start("find", $("#oq").value.trim()); });
+  $("#own").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) start(b.dataset.s); });
+  $("#thnear").addEventListener("click", async () => { try { await Panel.me(); location.href = "themes.html#near"; } catch (m) { $("#thnote").textContent = m; $("#thnote").hidden = false; } });
+
+  /* ---------- the address. Back goes from choosing to the front, and coming back from a theme or a trip finds the same list */
+  const address = () => location.pathname + (choosing ? "#choose" + (src === "find" ? (q ? "=find:" + encodeURIComponent(q) : "") : "=" + src) : "");
+  const here = () => history.replaceState(history.state, "", address());
+  function go() { if (!choosing) { homeY = scrollY; choosing = true; history.pushState({ in: 1 }, "", address()); } else here(); face(); scrollTo({ top: 0, behavior: "instant" }); const f = $("#pq"); if (src === "find" && !q) f.focus({ preventScroll: true }); }
+  function face() {
+    $("#home").hidden = choosing; $("#choose").hidden = !choosing; document.body.classList.toggle("choosing", choosing); document.body.classList.toggle("mapping", choosing && src === "map"); $("#pmapbox").hidden = !(choosing && src === "map");
+    if (choosing) { $("#pq").value = q; drawAdd(); panel.plot(); if (src === "map") theMap(); } else { drawMine(); if (mini) mini.fit(); }
+  }
+  function turned() { const h = location.hash; const was = choosing, s = src; choosing = /^#choose/.test(h); if (choosing) { const v = decodeURIComponent((h.match(/^#choose=(.*)$/) || [])[1] || ""); src = v.startsWith("find:") || !v ? "find" : /^(near|map|themes|fav)$/.test(v) ? v : "find"; q = v.startsWith("find:") ? v.slice(5) : ""; if (src === "near" && !at) me(); } if (was === choosing && s === src && was) return; face(); if (was && !choosing) scrollTo({ top: homeY, behavior: "instant" }); }
+  addEventListener("popstate", () => { if (document.querySelector(".ly")) return; turned(); });
+  $("#chback").addEventListener("click", (e) => { e.preventDefault(); if (history.state && history.state.in) history.back(); else { choosing = false; history.replaceState(null, "", location.pathname); face(); scrollTo({ top: 0, behavior: "instant" }); } });
+
+  /* ---------- choosing ---------- */
+  function card(p, far) {
+    const inn = panel.has(p.id);
+    return '<li><a class="op" href="' + Trips.onMap(p) + '" data-open="' + p.id + '"><span class="ph">' + thumb(p) + '</span><span class="tx"><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + (far != null ? " &middot; " + Trips.say(far * Trips.ROAD) + " away" : "") + '</span><span class="tg">' + esc(p.tag) + "</span>" + (p.g && p.g[3] === 0 ? '<span class="priv">Private. Leave it be</span>' : "") + '<span class="rd">Read about it</span></span></a><button type="button" class="add" data-add="' + p.id + '"' + (inn ? " disabled" : "") + ">" + (inn ? "Added" : "Add") + "</button>" + (inn && asked === p.id ? '<button type="button" class="more" data-near="' + p.id + '">See what else is near here</button>' : "") + "</li>";
+  }
+  const byMiles = (a, L) => L.map((p) => [p, Trips.miles(a, p)]).sort((x, y) => x[1] - y[1]), words = (s) => s.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?")));
+  async function drawAdd() {
+    const no = ++towns; document.querySelectorAll("#src button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === src && !(src === "near" && at && at.id))); if (src === "map") { $("#add").innerHTML = $("#thlist").innerHTML = ""; $("#addnote").hidden = $("#moreb").hidden = true; return; }
+    let h = "", t = "", say = "", more = false; const round = (a, L) => { const N = byMiles(a, L.filter((p) => p !== a)); more = N.length > most; return N.slice(0, most).map((x) => card(x[0], x[1])).join(""); };
+    if (src === "find") {
+      const W = words(q), L = W.length ? P.filter((p) => W.every((w) => w.test([p.n, p.pl, p.nat, p.tag, p.story].join(" ").toLowerCase()))) : [], a = q ? await Panel.town(q, !L.length) : null; if (no !== towns) return;
+      if (a) { h = round(a, P); say = "Nearest to " + a.n + "."; } else if (!W.length) { const l = panel.last(); if (l) { h = round(l, P); say = "Nearest to " + l.n + "."; } else say = "Type a town, a county or the name of a ghost."; }
+      else { L.sort((x, y) => W.filter((w) => w.test(y.n.toLowerCase())).length - W.filter((w) => w.test(x.n.toLowerCase())).length); h = L.slice(0, most + 16).map((p) => card(p)).join(""); more = L.length > most + 16; say = L.length ? L.length + (L.length === 1 ? " place." : " places.") : "Nothing matches. Try another word."; }
+    } else if (src === "near") { if (at) { h = round(at, P); say = "Nearest to " + at.n + "."; } else say = note || "Looking for where you are."; }
+    else if (src === "fav") { const F = Trips.favIds().map(by).filter(Boolean); h = F.map((p) => card(p)).join(""); if (!F.length) say = "No favourites yet. Open anything on the map and tap the star at the top to keep it."; }
+    else if (src === "themes") { T = T || (await Themes(M)); if (no !== towns) return; const a = panel.last() || at, s = T.sort(T.T, a); t = s.near.concat(s.wide, s.far).map((x) => T.row(x, a && s.D.get(x), a)).join(""); if (a) say = "Nearest to " + a.n + " first."; }
+    $("#add").innerHTML = h; $("#thlist").innerHTML = t; $("#addnote").textContent = say; $("#addnote").hidden = !say; $("#moreb").hidden = !more; $("#thmore").hidden = src !== "themes";
+  }
+  async function me() { note = ""; at = null; try { at = await Panel.me(); } catch (m) { note = m; } if (choosing && src === "near") drawAdd(); if (choosing && src === "map" && at && pick) pick.to(at); }
+  async function theMap() {
+    if (!picking) picking = PickMap({ box: $("#pmapbox"), card: $("#pkcard"), P, panel, shown: () => choosing && src === "map" }).then((m) => { pick = m; }, () => { picking = null; $("#pmapbox").classList.add("lost"); });
+    const first = !pick; await picking; if (!pick) return; pick.size(); if (first) { const a = panel.last() || at; if (a) pick.map.jumpTo({ center: [a.lon, a.lat], zoom: 9 }); if (q) find(); }
+  }
+  /* a search while the map is up goes there */
+  async function find() { const a = await Panel.town(q, false); if (a) return pick.to(a); const W = words(q), L = W.length ? P.filter((p) => W.every((w) => w.test((p.n + " " + p.pl).toLowerCase()))) : []; if (L.length) { L.sort((x, y) => !!x.anc - !!y.anc || !!x.short - !!y.short); pick.pick(L[0], 10); } else { const b = q && (await Panel.town(q, true)); if (b) pick.to(b); } }
+  let wait = 0; $("#pq").addEventListener("input", (e) => { q = e.target.value.trim(); most = 14; if (src === "map") return; src = "find"; here(); clearTimeout(wait); wait = setTimeout(drawAdd, 120); });
+  $("#pf").addEventListener("submit", (e) => { e.preventDefault(); $("#pq").blur(); if (src === "map") { if (pick) find(); } else drawAdd(); });
+  $("#src").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; src = b.dataset.s; most = 14; at = src === "near" ? null : at; here(); face(); if (src === "near") me(); if (src === "find" && !q) $("#pq").focus(); });
+  $("#moreb").addEventListener("click", () => { most += 20; drawAdd(); });
   $("#add").addEventListener("click", (e) => {
-    const a = e.target.closest("[data-open]"); if (a) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const id = a.dataset.open, inn = D.s.includes(id); Entry.open(by[id], inn ? {} : { button: D.s.length ? "Add it to " + Trips.title(D, stops()) : !afresh && Trips.list().length ? "Add it to a road trip" : "Start a road trip here", press: () => add(id) }); return; }
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.near) { near = by[b.dataset.near]; src = "near"; drawAdd(); go("#pick"); }
-    else if (b.dataset.add) add(b.dataset.add);
-    else if (b.dataset.trail) { const t = TR.find((x) => x.id === b.dataset.trail); Trips.choose({ ids: t.stops.filter((x) => by[x]), n: t.n, by: (x) => by[x], added: (x) => { D = copy(x); afresh = false; at(); fill(); draw(); }, undone: again }); }
+    const a = e.target.closest("[data-open]"); if (a) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Panel.read(panel, by(a.dataset.open)); return; }
+    const b = e.target.closest("button"); if (!b) return; if (b.dataset.near) { at = by(b.dataset.near); src = "near"; most = 14; drawAdd(); $("#pf").scrollIntoView({ block: "start" }); return; }
+    /* the button they pressed stays under their finger */
+    const id = b.dataset.add, y = b.getBoundingClientRect().top; asked = id; panel.add(id, () => requestAnimationFrame(() => { const z = $('#add [data-add="' + id + '"]'); if (z) scrollBy({ top: z.getBoundingClientRect().top - y, behavior: "instant" }); }));
   });
-  $("#sort").addEventListener("click", () => { D.s = Trips.shortest(stops()).map((p) => p.id); store(); draw(); });
-  $("#see").addEventListener("click", () => { if (!D.s.length) return; store(); location.href = Trips.link(D); });
-  $("#swap").addEventListener("click", swap);
-  $("#clear").addEventListener("click", () => { D = blank(); afresh = true; at(); fill(); src = "themes"; theme = near = null; draw(); go("#pick"); });
-  $("#minelist").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.ch) { const t = Trips.get(b.dataset.ch); if (!t) return; D = copy(t); store(); fill(); src = "themes"; theme = near = null; draw(); go("#yours"); }
-    else if (b.dataset.rm && confirm("Delete this trip, with any notes and pictures you added to it?")) { Trips.remove(b.dataset.rm); if (window.Diary) Diary.forget(b.dataset.rm); if (D.k === b.dataset.rm) { D = blank(); at(); fill(); } draw(); }
-  });
-  addEventListener("pageshow", (e) => { if (e.persisted) again(); });
-  addEventListener("hi-synced", again);
-  if (window.Account && Account.has()) $("#signup").hidden = true;
-  draw(); if (landed) $(adding ? "#pick" : "#yours").scrollIntoView();
-  if (landed && naming) { const d = $(".pl-det"); d.open = true; d.scrollIntoView({ block: "center" }); $("#pn").focus({ preventScroll: true }); }
+  if (/^#choose/.test(location.hash)) turned(); else { face(); if (location.hash === "#mine" && !$("#mine").hidden) $("#mine").scrollIntoView(); }
+  if (name) panel.open(true);
 })();

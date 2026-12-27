@@ -18,8 +18,6 @@
   {"n": "The Weald and Romney Marsh", "s": "The Weald", "ids": ["pluckley", "gibbetoak", "combwell", "bilsington", "hever", "aldingtonknoll", "romneyheart"]},
   {"n": "The Medway and the Downs", "s": "The Medway", "ids": ["bluebell", "kitscoty", "rochester", "leeds", "coldrum", "chislehurst", "chathamlady"]}
  ],
- "trail": "kentcoast",
- "trails": ["kent"],
  "tales": ["oxney"],
  "lines": ["r-doverrich", "r-stonestreet", "r-lympne", "r-oldfolk", "r-watling", "r-pilgrims", "r-richborough", "r-reculver", "coldrum", "r-deal", "r-crete", "m-kent2"]
 }

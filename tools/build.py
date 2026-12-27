@@ -102,6 +102,7 @@ def build():
     import stories; stories.write()
     import customs; customs.write()
     import places; places.write()
+    import themes; themes.write()
     import counties; counties.write()
     import head; head.fixed(); head.sitemap()
     import stamp; stamp.stamp()
