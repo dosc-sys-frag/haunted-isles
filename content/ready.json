@@ -554,6 +554,11 @@
 "words": "6e9ba97800",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
 },
+"date:1-23-wassail-saturday-23-january-2027": {
+"words": "c145379e72",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:1-5-5-january-1900": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -589,9 +594,24 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "62110399b6"
 },
+"date:10-31-halloween-31-october": {
+"words": "4ffd4d09a3",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
+"date:10-31-halloween-31-october-1590": {
+"words": "0bb7af0764",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:10-31-samhain-31-october": {
 "words": "4bc5d0df99",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:10-31-samhain-halloween-31-october": {
+"words": "3967cbf829",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:11-0-early-november": {
 "pictures": "97d170e155",
@@ -608,10 +628,20 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "d85ac1ca75"
 },
+"date:11-0-samhain-early-november": {
+"words": "bbc1910239",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:11-2-2-november": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "fd1d710ac6"
+},
+"date:11-2-all-souls-day-2-november": {
+"words": "0c791e7df4",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:11-27-27-november-1779": {
 "words": "05c98ae4ec",
@@ -627,6 +657,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8f3dcbb354"
 },
+"date:12-21-winter-solstice-about-21-december": {
+"words": "267a9f7a8b",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:12-22-22-december-1550": {
 "words": "6528dc7ef2",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
@@ -640,6 +675,16 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "a2f0c44e4c"
+},
+"date:12-24-christmas-eve-24-december": {
+"words": "f24345c51d",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
+"date:12-24-christmas-eve-24-december-1969": {
+"words": "68a8ee84d9",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:12-25-christmas": {
 "pictures": "97d170e155",
@@ -661,6 +706,26 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b223746f64"
 },
+"date:12-25-christmas-day-25-december": {
+"words": "397754bc16",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
+"date:12-25-christmas-day-25-december-1642": {
+"words": "fbf2b6c95b",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
+"date:12-25-christmas-day-25-december-1763": {
+"words": "4449964eb0",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
+"date:12-25-christmas-day-25-december-1964": {
+"words": "08b58b07f4",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:12-25-christmas-morning-1964": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -676,10 +741,25 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "151e6143ab"
 },
+"date:12-26-boxing-day-26-december-1900": {
+"words": "df118d6253",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
+"date:12-26-boxing-day-26-december-1980": {
+"words": "04c6dbd596",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:12-31-new-year-s-eve": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "19cf11fd1b"
+},
+"date:12-31-new-year-s-eve-31-december": {
+"words": "2debdcd2bb",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:2-0-early-february": {
 "pictures": "97d170e155",
@@ -704,6 +784,11 @@
 "date:2-1-imbolc-1-february": {
 "words": "7eb02c1c35",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:2-1-imbolc-st-brigid-s-day-1-february": {
+"words": "9520e3595c",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:2-4-4-february-1977": {
 "pictures": "97d170e155",
@@ -730,10 +815,20 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "2f2ca5e198"
 },
+"date:3-17-st-patrick-s-day-17-march": {
+"words": "e0101b712d",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:3-20-about-20-march": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "c9f8bba66b"
+},
+"date:3-20-spring-equinox-about-20-march": {
+"words": "80bf912988",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:4-0-easter": {
 "pictures": "97d170e155",
@@ -748,6 +843,11 @@
 "date:4-24-st-mark-s-eve": {
 "words": "5ffc886aad",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:4-24-st-mark-s-eve-24-april": {
+"words": "55b99925de",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:5-0-early-may": {
 "pictures": "97d170e155",
@@ -767,6 +867,11 @@
 "date:5-1-beltane-1-may": {
 "words": "9ed4e157d0",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:5-1-beltane-may-day-1-may": {
+"words": "1f60e2001f",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:5-1-may-day-1-may": {
 "words": "17881f3917",
@@ -802,9 +907,24 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8dbd029e0b"
 },
+"date:6-21-summer-solstice-about-21-june": {
+"words": "bf1aceccf4",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
 "date:6-23-midsummer-eve": {
 "words": "833c78ffa7",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:6-23-midsummer-eve-23-june": {
+"words": "af81c41fd7",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
+},
+"date:6-23-midsummer-eve-23-june-1745": {
+"words": "4d54c531d2",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:6-23-midsummer-s-evening-1745": {
 "pictures": "97d170e155",
@@ -815,6 +935,11 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "e6b57cc695"
+},
+"date:6-23-st-john-s-eve-midsummer-eve-23-june": {
+"words": "d17ff6503d",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:7-0-july-1990": {
 "pictures": "97d170e155",
@@ -830,6 +955,11 @@
 "pictures": "97d170e155",
 "said": "read afresh 25 December 2026, left as it is",
 "words": "b5c116b2ac"
+},
+"date:7-31-lughnasa-about-31-july": {
+"words": "0a18fdafd7",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "date:7-31-lughnasa-the-end-of-july": {
 "words": "120c67d4af",
@@ -879,6 +1009,11 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "1d16f43d2b"
+},
+"date:9-22-autumn-equinox-about-22-september": {
+"words": "579936101b",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Warminster",
+"pictures": "97d170e155"
 },
 "deadmanswalk": {
 "pictures": "1f09687203",

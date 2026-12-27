@@ -30,15 +30,17 @@ window.Light = function (map, opt) {
   const SNOWY = new Set(FT && FT.snow ? [FT.id].concat(FT.row ? FT.row.list.map((x) => x[0]) : []) : []);
   const flakes = SNOWY.size ? Array.from({ length: 620 }, (_, i) => ({ li: i % 8 ? i % 3 ? 0 : 1 : 2, x: R() * 2, y: R() * 2, v: 0.75 + R() * 0.5, ph: R() * TAU, sw: 0.5 + R() * 1.1, a: 0.5 + R() * 0.5 })) : []; let gust = 0, gustT = 0, gustN = 5, snowT = 0;
   const DEPTH = [[0.95, 1.9, 13], [1, 2.9, 22], [0.55, 5.4, 38]]; /* strength, size, speed */
-  function snowAll(sec, near) {
+  let snowF = 1; /* fades in and out when it is switched on the map */
+  function snowAll(sec, near, on, few) {
+    snowF = calm ? +on : clamp(snowF + (on ? 0.06 : -0.06), 0, 1); if (!snowF) return;
     const deep = clamp((z - 4.4) / 8.6, 0, 1), r = 26 + deep * 70 + deep * deep * 150, dt = clamp(sec - snowT, 0, 0.06); snowT = sec;
     const here = pts.filter((p) => p.sort === "place" && SNOWY.has(p.id) && p.f > 0.05 && p.sx > -r && p.sx < W + r && p.sy > -r && p.sy < H + r); if (!here.length) return;
     if (sec > gustN) { gustT = gustT ? 0 : 0.55 + R() * 0.45; gustN = sec + (gustT ? 3 + R() * 3.5 : 9 + R() * 13); } gust += (gustT - gust) * Math.min(1, dt * (gustT ? 0.9 : 0.5));
     for (const f of flakes) { const s = DEPTH[f.li][2] * f.v * (0.6 + near * 0.9) / r; f.ph += dt * f.sw; f.y = (f.y + s * (1 + 0.3 * gust) * dt) % 2; f.x = (f.x + (Math.cos(f.ph) * 4 + 3 + gust * (26 + 34 * f.li)) / r * dt + 2) % 2; }
     for (const p of here) {
-      const mine = p.id === FT.id, n = Math.round((mine ? 60 : 26) + 180 * deep + 400 * deep * deep), ox2 = p.h * 2, oy2 = p.h2 * 2, k0 = (p.h3 * 97) | 0;
+      const mine = p.id === FT.id, n = Math.round((mine ? 60 : 26) * few + 180 * deep + 400 * deep * deep), ox2 = p.h * 2, oy2 = p.h2 * 2, k0 = (p.h3 * 97) | 0;
       for (let i = 0; i < n && i < flakes.length; i++) { const f = flakes[(i + k0) % flakes.length], D2 = DEPTH[f.li], x = ((f.x + ox2) % 2) - 1, y = ((f.y + oy2) % 2) - 1, e = clamp(1.05 - Math.hypot(x, y), 0, 1); if (e < 0.03) continue;
-        put(FLAKE, p.sx + x * r, p.sy + y * r, D2[1] * (mine ? 1.05 : 0.95) * (1 + deep * 0.5), Math.min(1, e * 2.6) * Math.min(1, f.a * 1.25) * D2[0] * p.f); }
+        put(FLAKE, p.sx + x * r, p.sy + y * r, D2[1] * (mine ? 1.05 : 0.95) * (1 + deep * 0.5), Math.min(1, e * 2.6) * Math.min(1, f.a * 1.25) * D2[0] * p.f * snowF); }
     }
   }
   const MIST = cloud("mist"), SEA = cloud("sea"); RING.bone = ring("bone"); CORE.bone = core("bone");
@@ -50,7 +52,15 @@ window.Light = function (map, opt) {
   function add(sort, k, list) {
     pts = pts.filter((p) => p.sort !== sort);
     list.forEach((o) => { const h = Math.abs(Math.sin(o.lon * 91.7 + o.lat * 47.3) * 43758.5) % 1, h2 = (h * 97.13) % 1, h3 = (h * 641.7) % 1; pts.push({ sort, k: k || o.k, id: o.id, x: mx(o.lon), y: my(o.lat), n: o.w || 1, h, h2, h3, v: (h * 5) | 0, born: calm ? 0 : 300 + (58.5 - o.lat) * 90 + h2 * 1500, f: 0 }); });
-    pts.forEach((p) => { let n = 0; for (const q of pts) if (q !== p && Math.abs(q.x - p.x) < 0.0009 && Math.abs(q.y - p.y) < 0.0009) n += q.sort === "witch" ? (p.sort === "witch" ? 0.5 : 0) : p.sort === "witch" ? 0 : q.sort === "crop" ? 0.35 : 1; p.c = n; }); pts.sort((a, b) => (a.sort === "place") - (b.sort === "place")); kick();
+    pts.forEach((p) => { let n = 0; for (const q of pts) if (q !== p && Math.abs(q.x - p.x) < 0.0009 && Math.abs(q.y - p.y) < 0.0009) n += q.sort === "witch" ? (p.sort === "witch" ? 0.5 : 0) : p.sort === "witch" ? 0 : q.sort === "crop" ? 0.35 : 1; p.c = n; }); pts.sort((a, b) => (a.sort === "place") - (b.sort === "place")); crowd(); kick();
+  }
+  /* With the whole country on the screen the lights lie on top of each other, and all that light added together burned out to white (James, 27 December 2026).
+     So each light knows how crowded it is, by the kinds that are showing, and when the map is zoomed right out it draws in and dims by that much. From zoom 6.6 inwards nothing is changed. */
+  const FAR0 = 5.2, FAR1 = 6.6, REACH = 0.0013, CROWD = { place: 1, pin: 0.6, anc: 0.35, crop: 0.12, cropf: 0.3 }, kin = (p) => p.sort === "place" ? p.k : p.sort;
+  function crowd() {
+    const cells = new Map(), key = (i, j) => i * 100003 + j, at = (v) => Math.floor(v / (REACH * 2));
+    for (const p of pts) { p.near = {}; if (!CROWD[p.sort]) continue; const k = key(at(p.x), at(p.y)); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
+    for (const p of pts) for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of cells.get(key(at(p.x) + i, at(p.y) + j)) || []) { if (q === p) continue; const d = ((q.x - p.x) ** 2 + (q.y - p.y) ** 2) / (REACH * REACH); if (d < 4) p.near[kin(q)] = (p.near[kin(q)] || 0) + CROWD[q.sort] * Math.exp(-d); }
   }
   function lines(L) { leys = L.map((l) => ({ id: l.id, k: l.k, bend: l.id === "apollo" || !!l.bend, road: l.k === "road" || l.k === "path", p: l.ll.map((q) => [mx(q[0]), my(q[1])]), h: R() })); if (fogs) fogs.activity(pts.filter((p) => p.sort === "place" || p.sort === "pin" || p.sort === "anc").map((p) => [p.x, p.y, p.sort === "place" ? 1 : 0.6]), leys.map((l) => l.bend ? l.p : [l.p[0], l.p[l.p.length - 1]])); }
   /* the mist: big slow clouds that belong to the map, thickest where the hauntings are */
@@ -83,7 +93,7 @@ window.Light = function (map, opt) {
 
     if (opt.clip) c.restore();
     /* the lights */
-    const cr = 4.9 + near * 9, hr = 19 + near * 36;
+    const cr = 4.9 + near * 9, hr = 19 + near * 36, far = clamp((FAR1 - z) / (FAR1 - FAR0), 0, 1), shows = { haunt: see.place && see.haunt, stones: see.place && see.stones, strange: see.place && see.strange, pin: see.pin, anc: see.anc, crop: see.crop, cropf: see.cropf };
     for (const p of pts) { const on = see[p.sort] && (p.sort !== "place" || see[p.k]); p.f += ((on ? 1 : 0) - p.f) * (calm || moving ? 1 : 0.09); if (p.f < 0.01) continue;
       const wx = Math.sin(sec * (0.35 + p.h * 0.4) + p.h2 * TAU) * (1 + near * 1.6), wy = Math.cos(sec * (0.3 + p.h3 * 0.4) + p.h * TAU) * (1 + near * 1.6), x = X(p) + wx, y = Y(p) + wy; p.sx = x; p.sy = y; if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { p.off = true; continue; } p.off = false;
       const b = clamp((t - p.born) / 1100, 0, 1); if (!b) continue; const flash = b < 1 ? Math.sin(b * Math.PI) * 0.8 : 0;
@@ -92,11 +102,13 @@ window.Light = function (map, opt) {
       let br = 0.72 + 0.2 * Math.sin(sec * (0.55 + p.h * 0.7) + p.h2 * TAU) + 0.12 * Math.sin(sec * (1.3 + p.h3) + p.h * 30); if (p.k === "strange") br += 0.1 * Math.sin(sec * 7.3 + p.h * 50) * Math.sin(sec * 2.9 + p.h2 * 20); if (p.k === "stones") br = 0.8 + 0.16 * Math.sin(sec * (0.3 + p.h * 0.25) + p.h2 * TAU);
       if (p.hit) { const q = (t - p.hit) / 1500; if (q < 1) br += (1 - q) * (1 - q) * 0.9; else p.hit = 0; }
       const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
-      const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1);
-      if (p.sort !== "crop" || z > 9) turn(HALO[p.k][p.v], x, y, rh, a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin, p.h * TAU + sec * (p.h2 - 0.5) * 0.35);
+      let m = 0; if (far && !mine) for (const k in p.near) if (shows[k]) m += p.near[k]; m = p.m = p.m === undefined || calm || moving ? m : p.m + (m - p.m) * 0.09;
+      const less = (k, low) => 1 - far * (1 - Math.max(low, 1 / (1 + k * m))), dimH = less(0.07, 0.36), dimC = less(0.02, 0.66), smallH = less(0.006, 0.94), smallC = less(0.035, 0.74);
+      const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1) * smallH;
+      if (p.sort !== "crop" || z > 9) turn(HALO[p.k][p.v], x, y, rh, a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin * dimH, p.h * TAU + sec * (p.h2 - 0.5) * 0.35);
       if (FT && p.sort === "place" && p.id === FT.id) { const s = 0.5 + 0.5 * Math.sin(sec * 0.42); turn(SNOWH[p.v], x, y, rh * (1.9 + 0.5 * s), a * (0.34 + 0.3 * s), sec * 0.12); put(RING.bone, x, y, rh * (0.75 + 0.12 * s), a * (0.1 + 0.12 * s)); }
       if ((p.sort === "crop" || p.sort === "cropf") && z > 7.4) turn(SWIRL[(p.h2 * 6) | 0], x, y, (5 + near * 11) * big * (0.75 + p.h3 * 0.55) * (0.95 + 0.06 * br), a * (0.75 + 0.5 * br) * clamp((z - 7.4) / 1.2, 0, 1), p.h * TAU + sec * (p.h - 0.5) * 0.25);
-      put(CORE[p.k], x, y, cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1), a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin));
+      put(CORE[p.k], x, y, cr * Q[0] * big * (0.86 + br * 0.2 + flash * 0.7) * (mine ? 1.35 : 1) * smallC, a * (0.62 + 0.42 * br + flash) * (0.3 + 0.7 * thin) * dimC);
       if (p.sort === "place" && p.k === "strange" && !calm && !moving && embers.length < 70 && R() < 0.0035 * (1 + near * 5)) embers.push({ p, x: (R() - 0.5) * 4, t, d: 1800 + R() * 1900, s: (R() - 0.5) * 14, u: 12 + R() * 18 + near * 22, w: R() * TAU });
     }
     /* a trail: three threads that wander round each other from stop to stop, thick in some places and thin in others, and never quite still */
@@ -108,7 +120,7 @@ window.Light = function (map, opt) {
           for (let q = 1; q <= n; q++) { const u = q / n, v = 0.5 + 0.5 * Math.sin(u * L / 23 + h * 40 + k * 3 - A * 0.5) * Math.sin(u * L / 61 + k * 5 + A * 0.13); c.strokeStyle = rgba("trail", 1); c.globalAlpha = (k ? 0.3 + 0.45 * v : 0.8 + 0.2 * v) * rise; c.lineWidth = k ? 0.8 + 1.5 * v : 2.1 + 2.7 * v; c.beginPath(); c.moveTo(pt[q - 1][0], pt[q - 1][1]); c.lineTo(pt[q][0], pt[q][1]); c.stroke(); } } } }
     if (spot) { const x = X(spot), y = Y(spot), q = (sec % 2.6) / 2.6; put(CORE.bone, x, y, 13, 0.7); put(RING.bone, x, y, 16 + q * 26, (1 - q) * 0.75); }
     if (sel && !calm) { const p = pts.find((o) => o.sort === "place" && o.id === sel); if (p && !p.off) { const q = (sec % 2.8) / 2.8; put(RING[p.k], p.sx, p.sy, 14 + q * 34, (1 - q) * 0.7); } }
-    if (flakes.length) snowAll(sec, near);
+    if (flakes.length) snowAll(sec, near, see.snow !== false, 1 - far * 0.45);
     if (calm) return;
 
     embers = embers.filter((e) => { const p = (t - e.t) / e.d; if (p >= 1) return false; if (!e.p.off && e.p.f > 0.5) { const x = e.p.sx + e.x + e.s * p + Math.sin(p * 9 + e.w) * 2.4, y = e.p.sy - e.u * p; put(CORE.strange, x, y, 2.5 * (1 - p * 0.5), Math.sin(Math.PI * Math.min(1, p * 1.3)) * 0.9 * (1 - p * 0.4)); } return true; });

@@ -34,13 +34,29 @@ James, 26 December 2026: "If there's a date attributed to it, then we obviously 
 
 A date of its own is a night when something is said to come back, a sunrise or a gathering, or the day the thing happened. A date that is only passing (when a book came out, when a house was sold) isn't one. All of it is about one place, so a short haunting or an old stone that turns out to have a night is worth writing up as a full place first.
 
-1. **On the calendar.** Add it to `calendar` in the draft, or with a draft of type `calendar`. `kind` is `back` if it is said to return, `sun` for a sunrise or a gathering, `was` if it only happened then. Use `was` for a real person's death, even if they are said to walk. `day` is 0 when there is only a month or the day moves, like Easter: it goes in the list, and not on the wheel or the map.
-2. **A drawing.** In `js/drawn.js`, in `D`, under the place's id. **Look at the photograph of the place first, and draw that.** Arthur's Stone was drawn as a slab on three legs, and James said that it "looks really odd and unrecognisable". It shows the thing the story is about, in detail and lit from inside like the others, never a plain symbol: he found flat icons "too crude". Everything in it comes from the entry. It stands on y = 0 with its middle at x = 0, and moves a little. Then say in `TILE` which part makes the small icon, and check that it can be told apart at 20 wide. Every place has its own, because the same picture two nights running "looks odd".
+1. **On the calendar.** Add it to `calendar` in the draft, or with a draft of type `calendar`. `kind` is `back` if it is said to return, `sun` for a sunrise or a gathering, `was` if it only happened then. Use `was` for a real person's death, even if they are said to walk. `day` is 0 when there is only a month or the day moves, like Easter: it goes in the list, and not on the wheel or the map. **How to write the label is below, under "What each night is called".**
+2. **A drawing.** In `js/drawn.js`, in `D`, under the place's id. **Look at the photograph of the place first, and draw that.** Arthur's Stone was drawn as a slab on three legs, and James said that it "looks really odd and unrecognisable". It shows the thing the story is about, in detail and lit from inside like the others, never a plain symbol: he found flat icons "too crude". Everything in it comes from the entry. It stands on y = 0 with its middle at x = 0, and moves a little. Then say in `TILE` which part makes the small icon, and check that it can be told apart at 20 wide. Every place has its own, because the same picture two nights running "looks odd". `scene` and `ground` at the top of `D` make the sky and the earth. **The small icon has to be filled right to its foot,** with nothing jammed against an edge: `python3 tools/icons.py` puts them all on one sheet and names any with a dark strip.
 3. **The date in the words.** The site lights it wherever the story says it ("19 May", "New Year's Eve", "the first of May"). It glows on that night only. On every other day it is ordinary words, with nothing to tap and no count of the nights left: James, 26 December 2026, "if somebody has to wait, you know, most of a year to get there, it just doesn't make sense". If the story only says "every year on that day", put the date in where it belongs. A new way of saying a date goes in `ALSO` or `ORD` in `js/night.js`.
+
+#### What each night is called
+
+James, 27 December 2026, on finding Halloween written five ways: "I prefer the old words, and I prefer the names of the festivals... So always make sure that we include those if those are the right terms." The names are in `tools/feasts.py`, and `check.py` refuses a label that doesn't follow these.
+
+- **The name of the night, a comma, and the date.** "Halloween, 31 October". If it happened once, the year goes last: "Halloween, 31 October 1590".
+- **Use the old name where the place or the story does,** with the everyday one in brackets: "Samhain (Halloween), 31 October", "Beltane (May Day), 1 May", "Childermas (Holy Innocents' Day), 28 December". Samhain, Beltane, Lughnasa and Imbolc are for Ireland and the Gaelic parts of Scotland. Calan Mai and Hen Galan are for Wales. England has May Day and Halloween.
+- **The sun's days** are "Winter solstice, about 21 December", because the day moves by one or two.
+- **A village's own night** keeps its own name: "Deadman's Day, 20 November", "St Obert's Eve, 10 December".
+- **If the name would be wrong for that year or place,** leave it out and put `"plain": 1` in the entry. Nobody in Blairgowrie said Boxing Day in 1730.
+- **"Old" means the old calendar,** and nothing older than that. In 1752 eleven days were taken out, and people who wouldn't change went on keeping Christmas on 5 January. Don't call it pagan.
+- A date with no feast is only the date: "27 December 1981".
+
+The heading on the card is the place's own name, with where it is underneath, both taken from the place. `where` in the entry isn't shown. "Said to return", "Sunrises and gatherings" or "On this date" always shows. The middle of the wheel takes its name from the same list.
+
+**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings side by side. On a night with three or more they go slowly past, two at a time (`parade` in `js/year.js`). On the ring each place is a light, and they stand one beyond another, so the height of a spike says how much is on that night. James likes that, so keep it.
 
 The site does the rest from those three: the icon on the map on its night, the place on the wheel with that night's moon, the icon on its card, "Tonight" or "On this day in 1913" at the top of the entry, and the date glowing in the story. Nothing is listed by hand anywhere else.
 
-`tools/ready.py ID` stops if any of the three is missing, asks about a date in the words that isn't on the calendar, and makes one picture of the wheel, the map and the words as they'll be on the night. To try any night on any page, end the address in `?on=12-31`, and `?on=off` to stop. `content/undrawn.json` holds the places from before 26 December 2026 that are still waiting for a drawing. Take a place out of it when it's drawn, and never add one.
+`tools/ready.py ID` stops if any of the three is missing, asks about a date in the words that isn't on the calendar, and makes one picture of the wheel, the map and the words as they'll be on the night. To try any night on any page, end the address in `?on=12-31`, and `?on=off` to stop. Every place with a day has its drawing since 27 December 2026. `content/undrawn.json` now only holds six older places that don't say their date in their words (`words`). Never add to it.
 
 `python3 tools/ready.py` with nothing after it lists whatever is new or changed and not finished, in any chat's work. `check.py` gives the number. It should be nought before anything goes live. The record is `content/ready.json`: it holds a mark of the words and pictures, so a later change opens that piece again by itself.
 
@@ -299,6 +315,12 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 `js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
 
+**Zoomed right out, crowded lights draw in and dim** (James, 27 December 2026: "it's all burning together"). `crowd()` in `js/light.js` counts what is near each light, of the kinds that are showing. It works in full up to zoom 5.2 and has gone by 6.6, so nothing closer in is changed. New places are counted by themselves.
+
+**The credit on a main picture:** a short one sits on the picture, and one of more than 40 letters goes underneath by itself (`by` in `js/entry.js`). "Photo" is left off when the credit starts with Etching, Engraving, Drawn and so on.
+
+**The moon beside Calendar in the menu,** and on More while Calendar is behind it, shows on the days that have something in the calendar (`moon` in `js/nav.js`, from `data/nights.json`). A new date in the calendar is picked up by itself. `?on=12-31` tries another day.
+
 `js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place and the snow round every place in its row on the map. Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
 
 ## The Places page
@@ -309,7 +331,7 @@ James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible
 
 ## The two controls on the map
 
-The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, mist). A new kind of place goes in the row, never in the panel.
+The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, mist, and snow while the featured ghost has any). A new kind of place goes in the row, never in the panel.
 
 Crop circles come from `data/crops.json`. The archives' own pages are what is worth seeing, so every one that can be tapped has a link that works, and the third value on a report says that its page has photographs. The checker refuses one with no page.
 

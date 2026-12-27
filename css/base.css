@@ -205,7 +205,7 @@ html.ly-on{overflow:hidden}
 @keyframes ntflare{0%{color:inherit;text-shadow:none}30%{color:#fff6e4;text-shadow:0 0 12px #ffd08a,0 0 34px #ff8c2e,0 0 70px #ff7a1e}100%{color:#ffc27a}}
 .nt-spark{position:absolute;top:35%;width:var(--s);height:var(--s);border-radius:50%;background:#ffd59a;box-shadow:0 0 7px 2px rgba(255,140,46,.8);opacity:0;pointer-events:none;animation:ntspark 2s ease-out forwards}
 @keyframes ntspark{12%{opacity:1}60%{opacity:.85}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
-.nt-now{display:flex;align-items:center;gap:12px;margin:2px 0 14px;font:400 1.5rem/1 var(--display);color:#ffc27a;text-shadow:0 0 18px rgba(255,130,40,.7)}
+.nt-now{display:flex;align-items:center;gap:14px;margin:26px 0 24px 3px;font:400 1.5rem/1 var(--display);color:#ffc27a;text-shadow:0 0 18px rgba(255,130,40,.7)}
 .nt-now canvas{border-radius:10px;box-shadow:0 0 0 1px rgba(255,140,46,.55),0 0 20px rgba(255,140,46,.6);animation:ntbox 3s ease-in-out infinite}
 @keyframes ntbox{50%{box-shadow:0 0 0 1px rgba(255,170,90,.9),0 0 34px rgba(255,140,46,.9)}}
 
@@ -220,3 +220,13 @@ html.ly-on{overflow:hidden}
 .knot:hover,.knot:focus-visible{color:var(--bone)}.knot:hover i b{animation:none}
 @keyframes knot{0%,34%{opacity:0;transform:scaleY(0)}40%,64%{opacity:1;transform:none}66%{transform:scaleY(.08)}68%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){.knot i b{animation:none}}
+/* the moon beside Calendar on a day when something comes back or happened (js/nav.js). On More it sits to the left, because the light for kept places is on the right */
+[data-moon]{position:relative}
+.sn-more[data-moon]::before,.sn-links a[data-moon]::after,.sn-menu a[data-moon]::after{content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset -3.5px -1.5px 0 0 #f6e6bd;filter:drop-shadow(0 0 4px rgba(246,226,170,.95));transform:rotate(-12deg)}
+.sn-more[data-moon]::before{position:absolute;top:6px;left:calc(50% - 23px)}
+.sn-links a[data-moon]::after{position:absolute;top:3px;right:1px}
+.sn-menu a[data-moon]::after{width:15px;height:15px;margin-left:10px;box-shadow:inset -4.5px -2px 0 0 #f6e6bd}
+@media(min-width:900px){.sn-more[data-moon]::before{top:4px;left:auto;right:2px}.sn-more[data-moon][data-yours]::after{left:4px}}
+/* a long credit, under its picture and not on it */
+:is(.detail,.ly.entry,.pp) p.cred.under{margin:0 2px 16px;font-size:.8rem;line-height:1.45;color:var(--ash);text-align:center;text-wrap:balance}
+.d-img:has(+.cred.under){margin-bottom:8px!important}.d-img:has(+.cred.under):after{content:none!important}

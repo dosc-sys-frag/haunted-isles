@@ -38,6 +38,16 @@
   /* a small light on More once anything has been kept, so that people who missed the message can find it (James, 25 December) */
   const kept = () => { let on = false; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"); on = Object.keys(f).some((k) => f[k] && f[k][1]); } catch (e) {} if (on) btn.dataset.yours = "1"; else delete btn.dataset.yours; };
   kept(); ["hi-kept", "hi-synced", "storage", "pageshow"].forEach((e) => addEventListener(e, kept));
+  /* a small moon beside Calendar, and on More while Calendar is behind it, on the days when something comes back or happened (James, 27 December). The days are the calendar's own. ?on=12-31 tries another day, as it does in js/night.js */
+  const moon = async () => {
+    let on = new URLSearchParams(location.search).get("on"), n = new Date(), yes = null; try { on = on || sessionStorage.getItem("hi-on"); } catch (e) {}
+    const day = /^\d+-\d+$/.test(on || "") ? on.split("-").map(Number).join("-") : n.getMonth() + 1 + "-" + n.getDate();
+    try { const k = (sessionStorage.getItem("hi-moon") || "").split(":"); if (k[0] === day) yes = k[1] === "1"; } catch (e) {}
+    if (yes === null) { try { yes = Object.values(await (await fetch("data/nights.json")).json()).some((l) => l.some((x) => x[1] && x[0] + "-" + x[1] === day)); } catch (e) { return; } try { sessionStorage.setItem("hi-moon", day + ":" + (yes ? 1 : 0)); } catch (e) {} }
+    document.querySelectorAll('.site-nav a[href="calendar.html"],.sn-menu a[href="calendar.html"]').forEach((a) => { const w = a.querySelector(".vh"); if (w) w.remove(); if (yes) { a.dataset.moon = "1"; a.insertAdjacentHTML("beforeend", '<b class="vh">, there is something on this date</b>'); } else delete a.dataset.moon; });
+    if (yes && here !== "calendar") btn.dataset.moon = "1"; else delete btn.dataset.moon;
+  };
+  moon(); addEventListener("pageshow", (e) => { if (e.persisted) moon(); });
   shade.addEventListener("click", () => set(false));
   menu.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { e.preventDefault(); location.href = a.href; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });

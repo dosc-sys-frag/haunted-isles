@@ -202,19 +202,23 @@ page('plan.html','trips','Haunted road trips','Choose haunted houses, stones and
 page('account.html','account','Your Haunted Isles','Your favourites, road trips and ghost diary on The Haunted Isles, and signing in to have them on any phone or computer.','<section class="ferry" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in" id="fyin"></div></section>',('js/trips.js','js/diary.js','js/account.js','js/ferry.js'),'<meta name="robots" content="noindex">\n<link href="css/ferry.css" rel="stylesheet">\n')
 page('no-more.html','','No more invitations','No more invitations from the ferryman.','<section class="ferry" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in" id="fyin" data-stop="1"></div></section>',('js/account.js','js/ferry.js'),'<meta name="robots" content="noindex">\n<link href="css/ferry.css" rel="stylesheet">\n')
 page('trip.html','trip','A haunted road trip','A road trip round haunted and strange places in England, Scotland, Wales and Ireland.','<article class="trip" id="trip"></article>',('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','js/grades.js','js/trips.js','js/diary.js','js/account.js','js/entry.js','js/order.js','js/threads.js','js/trip.js'),'<meta name="robots" content="noindex">\n<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">\n'+TRIPCSS)
-CAL=[(e['month'],e['day'],e['label'],e['kind'],e['where'],e['link'],e['text']) for e in json.load(open('content/calendar.json'))]
+import feasts
+_C=json.load(open('content/calendar.json')); CAL=[(e['month'],e['day'],e['label'],e['kind'],e['link'],e['text']) for e in _C]
+_FE={}   # what each night is called in the middle of the wheel: tools/feasts.py
+for e in _C: _FE.setdefault((e['month'],e['day']),[]).append(e)
+_FE={k:feasts.wheel(v) for k,v in _FE.items()}
 import json as J,unicodedata,html
-g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}
+g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] for h in g['haunts']}; WHO={**{'h:'+h[2]:(h[2],h[7]) for h in g['haunts']},**{p['id']:(p['n'],p['pl']) for p in g['places']}}   # every card is headed with the place's own name, and says where it is under it
 slug=lambda n: re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',n.lower())).strip('-')
 MN='January February March April May June July August September October November December'.split()
 KN=dict(back='Said to return',sun='Sunrises and gatherings',was='On this date')
 out=''
 for m,mn in enumerate(MN,1):
     out+=f'<section class="month" id="{mn.lower()}" data-m="{m}"><h3>{mn}</h3><ul class="cal">'
-    for _,d,l,k,n,i,t in sorted((e for e in CAL if e[0]==m),key=lambda e:e[1] or 0):
+    for _,d,l,k,i,t in sorted((e for e in CAL if e[0]==m),key=lambda e:e[1] or 0):
         if i.startswith('h:'): assert i[2:] in HN,i; u='h-'+slug(i[2:])
         else: assert i in PI,i; u='p-'+i
-        out+=f'<li data-d="{d}" data-k="{k}"><a href="index.html#{u}"><span class="cd">{html.escape(l,False)}<i>{KN[k]}</i></span><b>{html.escape(n,False)}</b><span>{html.escape(t,False)}</span></a></li>'
+        out+=f'<li data-d="{d}" data-k="{k}"{f' data-f="{html.escape(_FE[m,d])}"' if _FE[m,d] else ''}><a href="index.html#{u}"><span class="cd">{html.escape(l,False)}<i>{KN[k]}</i></span><b>{html.escape(WHO[i][0],False)}</b><small>{html.escape(WHO[i][1],False)}</small><span>{html.escape(t,False)}</span></a></li>'
     out+='</ul></section>'
 jump='<div id="year" hidden></div><div id="ctop"></div><div class="gbar" id="cbar"><div class="fchips" id="mjump" role="group" aria-label="Month"><button type="button" data-m="0" aria-pressed="false">All year</button>'+''.join(f'<button type="button" data-m="{j}" aria-pressed="false">{x}</button>' for j,x in enumerate(MN,1))+'</div><div class="gsel"><select id="ck" aria-label="Kind of date" style="grid-column:1/-1"><option value="">Every kind of date</option>'+''.join(f'<option value="{k}">{v}</option>' for k,v in KN.items())+'</select></div></div><p class="count" id="ccount" role="status"></p>'
 page('calendar.html','calendar','Calendar','The nights they come back: ghosts, lakes, stones and strange lights through the year in England, Scotland, Wales and Ireland.',sec('','Calendar','The nights when something is said to return, and the dates when things happened.',jump+'<div id="months">'+out+'</div>')+more(('index.html','Open the map'),('trails.html','Plan a day out')),('js/drawn.js','js/night.js','js/year.js','js/calendar.js'))
