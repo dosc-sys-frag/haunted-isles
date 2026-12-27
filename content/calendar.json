@@ -817,5 +817,59 @@
   "where": "Broadwater, Worthing",
   "link": "broadwater",
   "text": "The skeletons get up from under the old oak at midnight and dance round it until the cock crows."
+ },
+ {
+  "month": 10,
+  "day": 3,
+  "label": "3 October 1811",
+  "kind": "was",
+  "where": "The river Orwell, Ipswich",
+  "link": "colson",
+  "text": "Thomas Colson wouldn't leave his sinking boat, because he was wearing charms against witches."
+ },
+ {
+  "month": 11,
+  "day": 20,
+  "label": "Deadman's Day, 20 November",
+  "kind": "was",
+  "where": "Goldbrook Bridge, Hoxne",
+  "link": "goldbrook",
+  "text": "King Edmund was given away by the moonlight on his gold spurs, and killed. No wedding party would cross the bridge again."
+ },
+ {
+  "month": 1,
+  "day": 6,
+  "label": "The Haxey Hood, 6 January",
+  "kind": "sun",
+  "where": "Haxey, Lincolnshire",
+  "link": "haxeyhood",
+  "text": "The Fool makes his speech in the smoke of a straw fire, and then hundreds of people push the Hood to one of the pubs."
+ },
+ {
+  "month": 11,
+  "day": 3,
+  "label": "3 November 1805",
+  "kind": "was",
+  "where": "Near Saxilby",
+  "link": "tomotter",
+  "text": "Mary Kirkham was married, and by the next morning she was dead. People said that the stake which killed her walked every year."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve",
+  "kind": "back",
+  "where": "Clare College, Cambridge",
+  "link": "claregreene",
+  "text": "Robert Greene goes from room to room, picking up the bones that the students took."
+ },
+ {
+  "month": 2,
+  "day": 0,
+  "label": "Shrove Tuesday",
+  "kind": "back",
+  "where": "Conger Hill, Toddington",
+  "link": "congerhill",
+  "text": "The old woman inside the hill fries her pancakes, and you can hear them if you put your ear to the grass. The day moves with Easter, and is in February or March."
  }
 ]

@@ -1,0 +1,70 @@
+{
+ "id": "claregreene",
+ "nat": "England",
+ "n": "The bones at Clare College",
+ "pl": "Clare College, Cambridge, Cambridgeshire",
+ "k": "haunt",
+ "era": "1730 to now",
+ "lat": 52.2053,
+ "lon": 0.11406,
+ "tag": "He left the college his money, if they would keep his skeleton where people could see it",
+ "text": [
+  "Robert Greene was a Fellow of Clare who wrote long books to show that Isaac Newton had got it all wrong, and nobody read them. When he died in 1730 he left orders about himself. The surgeons were to cut him up. The flesh was to be buried, and his bones were to be put together again and kept in the college, with his books.",
+  "There was a skeleton in a cupboard near the hall for a long time after that. The undergraduates found it, and one of them took a bone home as a souvenir, and then another one did. Every so often the college put in some of somebody else's bones to fill up the gaps. In 1890 there was a fire, and nobody has seen any of it since.",
+  "The Master of Clare told a room full of librarians about it in 1930. Every year on Christmas Eve, he said, Greene comes back and goes from room to room, picking up the pieces of himself.",
+  "But the college seems never to have done what he asked. It took the money, and it still gives a cup as a prize with his name on it. The skeleton in the cupboard was somebody else's, and so were all the bones that went in afterwards. Nobody knows who it is that he's putting back together."
+ ],
+ "visit": "Clare is a working college. Visitors can usually go in to see the court and the gardens, and there's a charge at busy times of year. Look up the opening times before you travel.",
+ "grade": {
+  "last": "No single date",
+  "by": "Students at Clare, whose rooms he goes through on Christmas Eve",
+  "temper": 2,
+  "place": 2
+ },
+ "src": [
+  [
+   "The Master of Clare in 1930, in Mike Petty's Cambridgeshire Scrapbook",
+   "https://archive.org/details/a-cambridgeshire-scrapbook-1897-1990-by-mike-petty.-revised-2023"
+  ],
+  [
+   "Capturing Cambridge, on Clare College",
+   "https://capturingcambridge.org/centre/trinity-lane/clare-college/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The cupboard above the hall, the souvenirs, the other bones, Christmas Eve and room to room",
+   "src": "https://archive.org/details/a-cambridgeshire-scrapbook-1897-1990-by-mike-petty.-revised-2023"
+  },
+  {
+   "says": "Robert Greene, died 1730, his books against Newton, his orders, none of it done, somebody else's skeleton, the fire of 1890, the Greene Cups",
+   "src": "https://capturingcambridge.org/centre/trinity-lane/clare-college/"
+  }
+ ],
+ "im": {
+  "f": "gate-clare-college-backs",
+  "w": 878,
+  "h": 1100,
+  "c": {
+   "a": "F. L. Griggs, in Highways and Byways in Cambridge and Ely, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00conyuoft/page/n36"
+  },
+  "cap": "The gate of Clare College on the Backs",
+  "x": [
+   {
+    "f": "clare-college-across-river-1890s",
+    "w": 1100,
+    "h": 807,
+    "c": {
+     "a": "J. R. Wardale, Clare College, 1899",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/clarecollege00wardrich/page/n88"
+    },
+    "cap": "Clare College from across the river, in the 1890s"
+   }
+  ]
+ },
+ "ex": null
+}

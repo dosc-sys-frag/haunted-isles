@@ -34,6 +34,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "dee9de8ae2"
 },
+"alderfen": {
+"pictures": "bbf9ea874c",
+"words": "a71dfa32d4",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "alderley": {
 "pictures": "3122a71a10",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -43,6 +48,11 @@
 "words": "889d7cf587",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "ab287596d1"
+},
+"aldrethwitch": {
+"pictures": "0d6d9db28b",
+"words": "53300edd61",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "alloway": {
 "pictures": "ccaef113fa",
@@ -104,6 +114,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "1e80d8bf60"
 },
+"beaumonttree": {
+"pictures": "fb7322ba46",
+"words": "d18f8044d2",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "bedlay": {
 "pictures": "be8a392e62",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -149,6 +164,11 @@
 "said": "read by the two readers, 26 December 2026, left as it is",
 "words": "05e2ff1412"
 },
+"blackhunt": {
+"pictures": "dd5192c251",
+"words": "bb2aeb2b1e",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "blaskets": {
 "pictures": "a2a7f98c52",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -166,8 +186,8 @@
 },
 "blythburgh": {
 "pictures": "d4f4438bc4",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
-"words": "a24a58bcaf"
+"said": "Two facts put right from the oldest account and the pieces read again. Nothing gives itself away.",
+"words": "7f4120891e"
 },
 "bodmin": {
 "pictures": "163f986b8e",
@@ -183,6 +203,11 @@
 "pictures": "ab8dbbd55b",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b608336fd5"
+},
+"bolingbrokehare": {
+"pictures": "3c2a5194b5",
+"words": "c6a5f720ca",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "bonnybridge": {
 "pictures": "b8aa2fdbc9",
@@ -324,6 +349,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "0288ff6db5"
 },
+"callowpit": {
+"pictures": "f6dfb3a073",
+"words": "e4fcc50762",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "canewdon": {
 "pictures": "d7889aa445",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -414,6 +444,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3fbabd6c1d"
 },
+"claregreene": {
+"pictures": "fa72053e9f",
+"words": "426e931594",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "cleary": {
 "pictures": "c79c9bbf45",
 "said": "read by the two readers, 26 December 2026, left as it is",
@@ -449,6 +484,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "5f4b06fd59"
 },
+"colson": {
+"pictures": "7b38bdb6ea",
+"words": "98d7c36e60",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "combwell": {
 "pictures": "fd26bb2f3f",
 "words": "532c580d04",
@@ -458,6 +498,11 @@
 "pictures": "ee0a91ae32",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "c650613563"
+},
+"congerhill": {
+"pictures": "78650fd344",
+"words": "1c708301c5",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "cooneen": {
 "pictures": "1411f76e3e",
@@ -483,6 +528,14 @@
 "words": "55bd21c089",
 "said": "Written again from the accounts on 26 December, evening, after James called the first ones terrible. Five passes, story reader once, sentence reader three times."
 },
+"county:bedfordshire": {
+"words": "259dc4dd98",
+"said": "Read by both readers and once more after the last change."
+},
+"county:cambridgeshire": {
+"words": "2d9f970647",
+"said": "Read by both readers and once more after the last change."
+},
 "county:cornwall": {
 "words": "9084736cb6",
 "said": "Written again from the accounts on 26 December, evening, after James called the first ones terrible. Five passes, story reader once, sentence reader three times."
@@ -494,6 +547,10 @@
 "county:devon": {
 "words": "bbd5edacdb",
 "said": "Written again from the accounts on 26 December, evening, after James called the first ones terrible. Five passes, story reader once, sentence reader three times."
+},
+"county:eastyorkshire": {
+"words": "77217576a6",
+"said": "Read by both readers and once more after the last change."
 },
 "county:edinburgh": {
 "words": "864b91cefd",
@@ -520,6 +577,10 @@
 "county:london": {
 "words": "5a6f3f0eea",
 "said": "Written again from the accounts on 26 December, evening, after James called the first ones terrible. Five passes, story reader once, sentence reader three times."
+},
+"county:norfolk": {
+"words": "8f5a40f974",
+"said": "Read by both readers and once more after the last change."
 },
 "county:orkney": {
 "words": "a4dd2cfc89",
@@ -566,6 +627,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3eab774787"
 },
+"croftwod": {
+"pictures": "d6a3d7c950",
+"words": "34636c5b7e",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "crossoak": {
 "words": "55c044a3a9",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
@@ -580,6 +646,11 @@
 "pictures": "c7ec1697c6",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "e55f5b546c"
+},
+"daddywitch": {
+"pictures": "979d297243",
+"words": "d7492b371e",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "dalby": {
 "pictures": "a79f778186",
@@ -634,6 +705,10 @@
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "97d170e155"
 },
+"date:1-6-the-haxey-hood-6-january": {
+"words": "88ceacd2e6",
+"said": "Read on the calendar as it will be on the night."
+},
 "date:10-0-all-month": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -653,6 +728,10 @@
 "words": "ae2163820a",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
 "pictures": "97d170e155"
+},
+"date:10-3-3-october-1811": {
+"words": "23a5a75d2f",
+"said": "Read on the calendar as it will be on the night."
 },
 "date:10-31-31-october": {
 "pictures": "97d170e155",
@@ -693,9 +772,17 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "fd1d710ac6"
 },
+"date:11-20-deadman-s-day-20-november": {
+"words": "6449b50311",
+"said": "Read on the calendar as it will be on the night."
+},
 "date:11-27-27-november-1779": {
 "words": "05c98ae4ec",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:11-3-3-november-1805": {
+"words": "b0f9e6c15e",
+"said": "Read on the calendar as it will be on the night."
 },
 "date:11-9-9-november-1979": {
 "pictures": "97d170e155",
@@ -723,8 +810,8 @@
 },
 "date:12-24-christmas-eve": {
 "pictures": "97d170e155",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
-"words": "8cab460f20"
+"said": "Read on the calendar as it will be on the night.",
+"words": "498a24f035"
 },
 "date:12-24-christmas-eve-1969": {
 "pictures": "97d170e155",
@@ -790,6 +877,10 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "235029d63a"
+},
+"date:2-0-shrove-tuesday": {
+"words": "d8ad8fe77f",
+"said": "Read on the calendar."
 },
 "date:2-1-1-february": {
 "pictures": "97d170e155",
@@ -1007,7 +1098,7 @@
 "words": "59c34ba21e"
 },
 "ditchlingwitch": {
-"pictures": "4341d06b06",
+"pictures": "e42f71b969",
 "words": "7cb705a4b3",
 "said": "read by the two readers, 26 December 2026, left as it is"
 },
@@ -1040,6 +1131,11 @@
 "pictures": "a1d630b871",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "25c6c02230"
+},
+"drakestone": {
+"pictures": "291028ddc6",
+"words": "20abd7f178",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "drury": {
 "pictures": "5a7793de81",
@@ -1216,6 +1312,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "35bbaeb69d"
 },
+"goldbrook": {
+"pictures": "7710035149",
+"words": "22a1bd8d9d",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "goldenfleece": {
 "pictures": "6aee56b3ce",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -1230,6 +1331,11 @@
 "pictures": "03c8f1f68c",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "7b6673636a"
+},
+"gorefield": {
+"pictures": "95f6958cb5",
+"words": "e508642700",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "grannykempockstone": {
 "pictures": "02b549e638",
@@ -1285,6 +1391,11 @@
 "pictures": "093e8db2ec",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8081540c2b"
+},
+"happisburgh": {
+"pictures": "84718f277b",
+"words": "42db480253",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "haunt:abingdonbridge": {
 "pictures": "88ebc074e2",
@@ -1465,6 +1576,11 @@
 "pictures": "27ed96c1ed",
 "said": "read by the two readers, 26 December 2026, left as it is",
 "words": "19c1a1c536"
+},
+"haxeyhood": {
+"pictures": "8f22d16811",
+"words": "bb91d03a38",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "hellfire": {
 "pictures": "b94db5847a",
@@ -1650,6 +1766,11 @@
 "pictures": "3b234e5768",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "67980c1da3"
+},
+"leech": {
+"pictures": "ace290bf59",
+"words": "8cf20e8cdc",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "leeds": {
 "pictures": "d183695902",
@@ -2369,6 +2490,11 @@
 "words": "a7f0171f67",
 "said": "read by the two readers, 26 December 2026, left as it is"
 },
+"malekin": {
+"pictures": "5246b5be7a",
+"words": "3cb95d59c1",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "marykings": {
 "pictures": "01155e514f",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2499,6 +2625,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "ed39915479"
 },
+"odell": {
+"pictures": "8a975fbe27",
+"words": "bb171edbe7",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "odonoghue": {
 "pictures": "e6ab96673f",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2514,6 +2645,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "f49045d9c2"
 },
+"orford": {
+"pictures": "e8875d328a",
+"words": "326878ebc4",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "overtoun": {
 "pictures": "4ad749c784",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2528,6 +2664,11 @@
 "pictures": "808da3f46a",
 "said": "read by the two readers, 26 December 2026, left as it is",
 "words": "b0dfbaab9c"
+},
+"panacea": {
+"pictures": "007949113c",
+"words": "c10e713a2d",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "pendle": {
 "pictures": "02b9ca946d",
@@ -2649,6 +2790,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "55ee99015c"
 },
+"ravenserodd": {
+"pictures": "26acb54266",
+"words": "9904a47d2b",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "raynham": {
 "pictures": "07d1a0c31b",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2754,6 +2900,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "e4ced0d678"
 },
+"shingay": {
+"pictures": "565392d136",
+"words": "b7edc61909",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "shipwrights": {
 "pictures": "5c2d8f359a",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2766,8 +2917,8 @@
 },
 "shrieking": {
 "pictures": "6e63346c71",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
-"words": "192524ddc6"
+"said": "Two facts put right from the oldest account and the pieces read again. Nothing gives itself away.",
+"words": "2a7205d2a5"
 },
 "silburyhill": {
 "pictures": "f7bbb57072",
@@ -2788,6 +2939,11 @@
 "pictures": "2b92bd7107",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "833846ac40"
+},
+"skipsea": {
+"pictures": "b8fc08edcc",
+"words": "0824680793",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "skirrid": {
 "pictures": "521988d6a2",
@@ -2823,6 +2979,11 @@
 "pictures": "04e67bb39f",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "05e8770798"
+},
+"stbenet": {
+"pictures": "26445395a1",
+"words": "c7e2288adc",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "steddyhole": {
 "words": "f85d1b8589",
@@ -3586,6 +3747,11 @@
 "said": "read by the two readers, 26 December 2026, and the changed lines read again",
 "words": "20eef7ef0d"
 },
+"sudburycat": {
+"pictures": "17f24148c8",
+"words": "79c4361c0d",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "suleskerry": {
 "pictures": "840942020c",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -3595,6 +3761,11 @@
 "pictures": "4a3c7d3328",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "775205e749"
+},
+"swinecharmer": {
+"pictures": "6077ec28d0",
+"words": "8846766e03",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "talbot": {
 "pictures": "175164c333",
@@ -3621,10 +3792,25 @@
 "said": "read by the two readers, 26 December 2026, and the changed lines read again",
 "pictures": "e6e0246bde"
 },
+"tetfordbee": {
+"pictures": "14a8173966",
+"words": "ce05a4bcf6",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
+"tiddymun": {
+"pictures": "eb737624ad",
+"words": "f775ad9598",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "tinkinswood": {
 "pictures": "a7a6d4157f",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "df18d0038b"
+},
+"toadmen": {
+"pictures": "bad140a39a",
+"words": "22160bacda",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "todmorden": {
 "pictures": "d39fc59cb2",
@@ -3635,6 +3821,11 @@
 "pictures": "82eb3f8d37",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "cd7bc79249"
+},
+"tomotter": {
+"pictures": "3c692c195a",
+"words": "7033dee94f",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "tower": {
 "pictures": "d113d3e8a5",
@@ -3657,12 +3848,12 @@
 "words": "df9996ce85"
 },
 "trail:kent": {
-"pictures": "54b8bfce35",
+"pictures": "f8c956cea9",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b9e4b45187"
 },
 "trail:kentcoast": {
-"pictures": "fae2fd87d3",
+"pictures": "99bbc7642b",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "2d8ed5c47b"
 },
@@ -3756,10 +3947,25 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3cee0385f6"
 },
+"willyhowe": {
+"pictures": "675b1cc3e7",
+"words": "0f0bdbe124",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
 "winefride": {
 "pictures": "714bd493d1",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b42ee08770"
+},
+"winfarthing": {
+"pictures": "3cb1669c94",
+"words": "4ae00b9f38",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
+},
+"winterton": {
+"pictures": "387c6544a6",
+"words": "ad782b9395",
+"said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "wistman": {
 "pictures": "80c29b10ed",

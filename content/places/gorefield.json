@@ -1,0 +1,57 @@
+{
+ "id": "gorefield",
+ "nat": "England",
+ "n": "The trouble at Gorefield",
+ "pl": "Gorefield, near Wisbech, Cambridgeshire",
+ "k": "haunt",
+ "era": "February 1923",
+ "lat": 52.68582,
+ "lon": 0.09978,
+ "tag": "The furniture had begun to walk about, so a newspaper paid a wise woman to break the spell",
+ "text": [
+  "The farmer's old mother noticed first that her caps had moved from one side of her bedroom to the other, and nobody had touched them. That was on 12 February 1923, in a farmhouse near Wisbech, and before long it was the piano. For three days the heavy things in that house wouldn't stay where they were. Washstands went over, and pictures came down, and a barometer dropped off the kitchen wall, and most of the crockery in the pantry was smashed. The farmer's daughter was fourteen. She put her jewellery in a bucket to keep it safe, and when she looked away the bucket went across the room.",
+  "\"Someone's witching you, Joe,\" a neighbour told the farmer. The reporters who came down from London were amazed at how many people said the same. A man in Wisbech showed one of them a brown jar that had been found under a hearthstone in the town, with a cork stuck full of pins, for keeping witches off. Two of the farmer's nephews, both big men, sat up all night, and they heard things being moved about upstairs. Sir Arthur Conan Doyle wrote to say that the girl ought to be sent away for a rest, but she'd already gone, on the second morning.",
+  "The News of the World found a wise woman called Harriet Holmes, who was fifty-nine, and paid her to break the spell. Nobody seems to have written down how she did it.",
+  "On 5 March, three weeks after it began, she was found outside her own house, lying on her face in a ditch. There were six inches of water in it, and she had drowned. When people worked it out afterwards, they said that whatever had been in the farmhouse had been busy again somewhere near when she died."
+ ],
+ "visit": "Gorefield is a village near Wisbech. The farmhouse was a private home, so the pin is on the middle of the village and not on the house.",
+ "grade": {
+  "last": "February 1923",
+  "by": "A farmer and his family, their neighbours, and the reporters who came down from London",
+  "temper": 3,
+  "place": 0
+ },
+ "src": [
+  [
+   "Capturing Cambridge, with the newspapers of 1923",
+   "https://capturingcambridge.org/fenland/gorefield/north-view-turnover-bank-gorefield/"
+  ],
+  [
+   "Mike Petty, A Cambridgeshire Scrapbook, for 22 and 23 February 1923",
+   "https://archive.org/details/a-cambridgeshire-scrapbook-1897-1990-by-mike-petty.-revised-2023"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Three days from 12 February; the caps, the piano, the pictures, the barometer, the crockery, the bucket; the nephews; Conan Doyle",
+   "src": "https://archive.org/details/a-cambridgeshire-scrapbook-1897-1990-by-mike-petty.-revised-2023"
+  },
+  {
+   "says": "Olive, fourteen, sent away the morning after; the neighbour's words; the bottle at Wisbech; Harriet Holmes, fifty-nine, paid by the News of the World; found on 5 March in six inches of water",
+   "src": "https://capturingcambridge.org/fenland/gorefield/north-view-turnover-bank-gorefield/"
+  }
+ ],
+ "im": {
+  "f": "witch-work-among-her-bottles-jars",
+  "w": 770,
+  "h": 1100,
+  "c": {
+   "a": "William Unger, etching, 1800s. Wellcome Collection",
+   "l": "Public domain",
+   "u": "https://wellcomecollection.org/works/a4rndpeb"
+  },
+  "cap": "A witch at work among her bottles and jars. It's an old etching, and it isn't the wise woman from Gorefield"
+ },
+ "ex": null
+}

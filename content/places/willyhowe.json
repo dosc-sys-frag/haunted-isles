@@ -1,0 +1,65 @@
+{
+ "id": "willyhowe",
+ "nat": "England",
+ "n": "Willy Howe",
+ "pl": "Near Wold Newton, East Yorkshire",
+ "k": "stones",
+ "era": "About 1120 to now",
+ "lat": 54.1361,
+ "lon": -0.3766,
+ "tag": "A man looked in at a door in the side of the hill, and they offered him a cup",
+ "text": [
+  "He'd been to see a friend in the next village, and he was riding home late at night and wasn't very sober. As he came past the big mound that they call Willy Howe he heard people singing. There was a door open in the side of it, and he got close enough to look in. There was a great hall inside, full of light, and men and women were feasting in it. One of the servants saw him standing there and brought him a cup.",
+  "He took it, but he knew better than to drink from it. He poured out what was in it, and kept the cup, and rode away as fast as he could. All of them came after him. But he had a good horse, and he got back to the village with it.",
+  "William of Newburgh was born a few miles away in 1136, and he'd known this story since he was a boy. He knew what had become of the cup as well. Nobody could say what it was made of, or what colour it was, and it wasn't the shape of any other cup. It was given to King Henry I, and then to the King of Scots, who was the Queen's brother, and it was kept in the treasury of Scotland for years, until Henry II wanted to see it, and was given it.",
+  "They say that if you run round the mound nine times, and then put your ear to it, you can hear the fairies singing inside. People have dug into it for gold. They got as far as an iron chest once, and hitched up a team of horses, and the man who was driving them shouted, \"Whether God will or no, we'll have this ark.\" All the ropes broke, and the chest went down again. In 1857 a lord had it opened, and in the villages they were frightened of what would come of it, but he found nothing. In 1887 it was opened once more, and there was a deep grave in the middle, cut into the chalk and never disturbed. There was nobody in it."
+ ],
+ "visit": "The mound is beside the road between Burton Fleming and Wold Newton, and it's nearly 50 feet high. It's on farmland and it's protected, so look from the road, and never dig or use a metal detector there.",
+ "grade": {
+  "last": "In the time of Henry I",
+  "by": "A man riding home at night, who looked in at the door",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "William of Newburgh, 1190s, in County Folk-Lore: East Riding",
+   "https://archive.org/details/india.history.resource.88095"
+  ],
+  [
+   "Thomas Wright, who was at the digging in 1857",
+   "https://archive.org/details/essaysonarchaeol01wrig"
+  ],
+  [
+   "Ancient Monuments, on Willy Howe",
+   "https://ancientmonuments.uk/106255-willy-howe-round-barrow-thwing"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole story: the friend, the singing, the door, the cup poured out, the chase, Henry I, David and William of Scotland, Henry II",
+   "src": "https://archive.org/details/india.history.resource.88095"
+  },
+  {
+   "says": "The chest, the team and the rhyme; nine times round; the villagers' alarm in 1857",
+   "src": "https://archive.org/details/essaysonarchaeol01wrig"
+  },
+  {
+   "says": "Nothing found in 1857; the empty grave of 1887; its height",
+   "src": "https://ancientmonuments.uk/106255-willy-howe-round-barrow-thwing"
+  }
+ ],
+ "im": {
+  "f": "elves-dancing-night-book-1555",
+  "w": 1100,
+  "h": 552,
+  "c": {
+   "a": "Olaus Magnus, Historia de gentibus septentrionalibus, 1555",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/per_witchcraft-in-europe-and-america_magnus-olaus_1555_600/page/n197"
+  },
+  "cap": "Elves dancing by night, from a book of 1555"
+ },
+ "ex": null
+}

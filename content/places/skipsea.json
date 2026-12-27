@@ -1,0 +1,65 @@
+{
+ "id": "skipsea",
+ "nat": "England",
+ "n": "The footprints at Skipsea Castle",
+ "pl": "Skipsea Brough, near Hornsea, East Yorkshire",
+ "k": "haunt",
+ "era": "1808",
+ "lat": 53.9787,
+ "lon": -0.2296,
+ "tag": "The village kept two dead men's footprints open with a spade, so that they wouldn't come back",
+ "text": [
+  "Two men killed each other on the bank of the old castle at Skipsea, and the marks of their feet were left in the ground where they'd stood. Some said that they were brothers, fighting over their father's land, and others that it was about a woman. Nobody could say when. But for as long as anybody remembered, the people of Skipsea had gone up there with a spade and kept those footprints open. If they were ever allowed to fill up, the two of them would come back, and they'd be angry, and they'd walk there at night.",
+  "Somebody else walks there as well. The castle belonged to a Fleming called Drogo, who had married a niece of William the Conqueror, and he's said to have poisoned her and run away over the sea, and she's never left. In about 1808 a man was riding to Bridlington on a March afternoon when he saw a young woman dressed in white, walking ahead of him down the hill. He was curious, and he followed her for a hundred yards or more. There was a stream at the bottom, and he kept his eyes on her to see how she'd get across it. She got as far as the water, and then she wasn't there.",
+  "Ten years later he was telling some people about it, and when he'd finished, the lady of the house said that a servant of hers had met her too. The servant had set out along that road one November, two hours before it was light. His horse had shied so hard that it nearly threw him. When he looked round to see what had frightened it, there was a fine lady in white standing close beside him, with something like a black veil over her face. He could never say how he got to Skipsea. He walked up and down the street there until it was day, and somebody came who was going the same way.",
+  "The boys of the village called her Awd Molly. They said that she broke down every stile that was put in her way, so they made the last one very strong."
+ ],
+ "visit": "English Heritage looks after the castle, and it's free. It's a great mound and a long bank in the fields at Skipsea Brough, with cattle and wet ground. We couldn't find out whether anybody keeps the footprints open now.",
+ "grade": {
+  "last": "In about 1813, before it was light",
+  "by": "A man riding to Bridlington in the afternoon, and a servant on the same road",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Bigland and Poulson on the footprints, in County Folk-Lore: East Riding, 1912",
+   "https://archive.org/details/india.history.resource.88095"
+  ],
+  [
+   "The letter of 1818 about the white lady, in Nicholson's Folk Lore of East Yorkshire",
+   "https://archive.org/details/folkloreofeastyo00nich"
+  ],
+  [
+   "English Heritage, on Skipsea Castle",
+   "https://www.english-heritage.org.uk/visit/places/skipsea-castle/history/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The footmarks kept open with a spade; the angry spirits who would come back; the brothers and the lands; Drogo and the King's niece; Awd Molly and the stiles",
+   "src": "https://archive.org/details/india.history.resource.88095"
+  },
+  {
+   "says": "The rider in March about 1808, the hill, the stream; the servant in November about 1813, the black veil",
+   "src": "https://archive.org/details/folkloreofeastyo00nich"
+  },
+  {
+   "says": "Drogo built it in about 1086",
+   "src": "https://www.english-heritage.org.uk/visit/places/skipsea-castle/history/"
+  }
+ ],
+ "im": {
+  "f": "two-men-fighting-german-swordfighting-book",
+  "w": 597,
+  "h": 778,
+  "c": {
+   "a": "Royal Armouries manuscript I.33, about 1300, by way of Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/2b487241-2278-564b-a4c3-05ef31231a86.jpeg"
+  },
+  "cap": "Two men fighting, from a German sword-fighting book of about 1300"
+ },
+ "ex": null
+}

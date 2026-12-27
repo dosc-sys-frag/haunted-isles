@@ -1,0 +1,57 @@
+{
+ "id": "tetfordbee",
+ "nat": "England",
+ "n": "The wise man's bumble-bee",
+ "pl": "Tetford, near Horncastle, Lincolnshire",
+ "k": "strange",
+ "era": "1800s",
+ "lat": 53.2535,
+ "lon": -0.0019,
+ "tag": "Something was wrong with his mother's leg, so he went to ask a man who kept a bee in a cupboard",
+ "text": [
+  "Jack had a hare in front of him on the road from Somersby one evening, some time in the 1800s, and he couldn't shoot it. He put the gun up twice, and both times something stopped him. So he gave the gun to his friend Joe, who fired, and hit the hare in the leg, and it got away. When Jack came home to Tetford his mother was sitting by the fire, bent over with pain. Her leg had started to hurt a few minutes before, she said, all of a sudden.",
+  "It was worse in the morning. She told him to get the stocking out of the chest, and gave him a crown from it, and sent him to the wise man, some miles off in the town. The wise man took him into a back room and opened a big book on the table. Jack couldn't read, but it wouldn't have helped him if he could, because it wasn't in any letters that he'd ever seen. Then the man went to the cupboard in the corner, and put his head inside, and muttered to something. He threw the door open, and out flew a bumble-bee.",
+  "It buzzed round and round the room, and then it settled on the book. The wise man bent down and looked at the letters that it was standing on. He asked Jack when he'd shot the hare. Jack said that he hadn't. The man looked again. \"No,\" he said, \"but it was your gun.\" And he told him that a good spirit had stopped him from firing, because his mother was a witch, and the hare was her.",
+  "The cure was a hedgehog's leg. Jack had to catch a hedgehog and saw the leg off with a comb, and his mother had to rub her own leg with the hedgehog's. He went home and did it, stopping at a pub or two on the way, and she got better. People in Tetford remembered her cottage, which was near the church. There was a hole for the cat at the bottom of the door, and that was how she used to go out."
+ ],
+ "visit": "Tetford is a village in the Wolds, with an old church and a pub, the White Hart. Nobody knows now which cottage it was.",
+ "grade": {
+  "last": "Only in the story",
+  "by": "Two poachers on the road from Somersby, who shot at a hare",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "J. Conway Walter, Records of Parishes Round Horncastle, 1904",
+   "https://www.gutenberg.org/ebooks/62502"
+  ],
+  [
+   "County Folk-Lore: Lincolnshire, 1908",
+   "https://archive.org/details/india.history.resource.88094"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole story: Jack and Joe, the gun, the leg, the stocking and the crown, the wise man's book and cupboard, the bee, the hedgehog and the comb",
+   "src": "https://www.gutenberg.org/ebooks/62502"
+  },
+  {
+   "says": "A second telling, with the cottage near the church and the cat hole",
+   "src": "https://archive.org/details/india.history.resource.88094"
+  }
+ ],
+ "im": {
+  "f": "bees-book-1658",
+  "w": 893,
+  "h": 1100,
+  "c": {
+   "a": "Edward Topsell's History of Four-footed Beasts and Serpents, 1658",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyoffourfoo00tops/page/n653"
+  },
+  "cap": "Bees, from a book of 1658"
+ },
+ "ex": null
+}

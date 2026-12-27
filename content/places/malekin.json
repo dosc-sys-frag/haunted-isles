@@ -1,0 +1,49 @@
+{
+ "id": "malekin",
+ "nat": "England",
+ "n": "Malekin",
+ "pl": "Dagworth, near Stowmarket, Suffolk",
+ "k": "haunt",
+ "era": "1190s",
+ "lat": 52.2125,
+ "lon": 0.9799,
+ "tag": "There was a small voice in the house, and it said that it had been stolen from a field",
+ "text": [
+  "Sir Osbern de Bradwell's wife was very frightened of it at first, and so was everybody else in the house. It had the voice of a child about a year old, and it came out of the air and talked to them. It said that it was called Malekin. This was at Dagworth in the 1190s, and it went on for so long that they got used to it. They laughed at the things that it said, and it told them what people had been up to when they thought that nobody knew.",
+  "It spoke English the way everybody did in that part of Suffolk, and sometimes it spoke Latin, and talked about the Bible with the chaplain. They could hear it and feel it, but they couldn't see it. It was always asking for something to eat and drink. They used to leave some on the lid of a certain chest, and when they looked again it had gone.",
+  "One of the maids begged to be allowed to see it. It wouldn't let her until she'd sworn by God that she wouldn't touch it or try to hold on to it. Then it let her look, once, and it was a very small child in a white tunic.",
+  "It told them that it had been born at Lavenham. Its mother had taken it out to the fields with her when she was reaping, and left it by itself at the edge of the corn, and it was snatched away. The woman who took it wasn't human. It had lived with her for seven years, and it called her its mother now, and they had a house close by, but nobody could see them, because they wore a kind of cap that hid them. She used to scold it for coming to talk to people. In another seven years, it said, it would come back and live with human beings as it had before. The chaplain told all this to Ralph of Coggeshall, who wrote it down, and Ralph doesn't say whether it ever came."
+ ],
+ "visit": "Dagworth is a few houses on a lane between Stowmarket and Haughley. The hall there now is a private house, and it isn't the one that Sir Osbern lived in, so please stay on the road.",
+ "grade": {
+  "last": "In the 1190s",
+  "by": "A knight's whole household, who heard it talking, and one maid who saw it",
+  "temper": 2,
+  "place": 0
+ },
+ "src": [
+  [
+   "Ralph of Coggeshall's chronicle, written in about 1200, in our own translation",
+   "https://archive.org/details/radulphidecogges0002jose"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "King Richard's time, Dagworth, Sir Osbern de Bradwell, the voice of a child a year old, the mother near by, English and Latin, the Scriptures, the chest, the maid and the white tunic, Lavenham, the edge of the field, seven years and seven more, the cap; from the chaplain",
+   "src": "https://archive.org/details/radulphidecogges0002jose"
+  }
+ ],
+ "im": {
+  "f": "fairy-child-who-came-down-chimney",
+  "w": 487,
+  "h": 642,
+  "c": {
+   "a": "John D. Batten, in More English Fairy Tales, 1894",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/moreenglishfairy00jacorich/page/n43"
+  },
+  "cap": "A fairy child who came down a chimney in another old English story. She had a small shrill voice too"
+ },
+ "ex": null
+}

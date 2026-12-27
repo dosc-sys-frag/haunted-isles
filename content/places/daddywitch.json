@@ -1,0 +1,71 @@
+{
+ "id": "daddywitch",
+ "nat": "England",
+ "n": "Daddy Witch's grave",
+ "pl": "Horseheath, near Linton, Cambridgeshire",
+ "k": "strange",
+ "era": "Before 1915",
+ "lat": 52.0955,
+ "lon": 0.3552,
+ "tag": "They buried her under the road, and it has never been wet there since",
+ "text": [
+  "The lane that goes from Horseheath to Horseheath Green is dry in one place, even when it's raining. Daddy Witch is buried there, in the middle of the road, and it's the heat of her body. She was a bony old woman, half dressed in rags, who had a hut beside the sheep pond, and she'd learned most of what she knew out of a book called The Devil's Plantation.",
+  "Catherine Parsons lived in the village, and in 1915 she read out to the antiquaries at Cambridge what her neighbours had told her about it. The neighbours hadn't liked telling her. There was still a witch in the parish, and nobody went past that one's door without saying something pleasant. She had five imps, which had come to her from her sister. They'd been brought to Horseheath in a box tied up with cord, and she'd sat on it all the way and wouldn't let anybody touch it. They were called Bonnie, Blue Cap, Red Cap, Jupiter and Venus, and they were something like white mice.",
+  "One day she asked the rag-and-bone man where he was going, and he told her to mind her own business. He hadn't gone half a mile before he heard something coming along behind him in the hedge. He turned round and chased it. It ran all the way back to her cottage, where she was standing in the doorway, and she picked it up and put it inside her dress.",
+  "A witch couldn't die until somebody had taken her imps, and nobody wanted them. There had been one at West Wickham, a few miles off, who was longing to be dead, and her neighbours tried putting her imps in a hot oven. They screamed so much that they had to be let out. There wasn't a mark on them, but the old woman was covered in burns. In the end they were put into the coffin with her, and buried in West Wickham churchyard.",
+  "Children at Horseheath were told to nod nine times when they went past Daddy Witch, for luck."
+ ],
+ "visit": "It's an ordinary lane between Horseheath and Horseheath Green, with no sign or stone, so watch for cars. The dry place is near the old sheep pond.",
+ "grade": {
+  "last": "In 1935, when children were still told about it",
+  "by": "People in Horseheath, who know where the road stays dry",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Catherine Parsons, Notes on Cambridgeshire Witchcraft, 1915",
+   "https://archive.org/details/proceedingsofcam1819camb"
+  ],
+  [
+   "Hidden East Anglia, on Horseheath",
+   "https://hiddenea.com/cambsh.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The grave in the road, the heat of her body, The Devil's Plantation; the five imps and the box; the rag-and-bone man; the oven and the coffin at West Wickham",
+   "src": "https://archive.org/details/proceedingsofcam1819camb"
+  },
+  {
+   "says": "Nod nine times, from a scrapbook of 1935",
+   "src": "https://hiddenea.com/cambsh.htm"
+  }
+ ],
+ "im": {
+  "f": "witch-devil-their-black-beast-cheap",
+  "w": 1100,
+  "h": 934,
+  "c": {
+   "a": "John Ashton, Chap-books of the Eighteenth Century, 1882",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/chapbooksofeight00ashtuoft/page/n54"
+  },
+  "cap": "A witch, the Devil and their black beast, from a cheap book of the 1700s",
+  "x": [
+   {
+    "f": "devil-little-doll-each-hand-imps",
+    "w": 1065,
+    "h": 921,
+    "c": {
+     "a": "John Ashton, Chap-books of the Eighteenth Century, 1882",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/chapbooksofeight00ashtuoft/page/n54"
+    },
+    "cap": "The Devil with a little doll in each hand, and imps flying over, from a cheap book of the 1700s"
+   }
+  ]
+ },
+ "ex": null
+}

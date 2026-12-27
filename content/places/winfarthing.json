@@ -1,0 +1,53 @@
+{
+ "id": "winfarthing",
+ "nat": "England",
+ "n": "The Good Sword of Winfarthing",
+ "pl": "Winfarthing, near Diss, Norfolk",
+ "k": "strange",
+ "era": "Before 1540",
+ "lat": 52.4287,
+ "lon": 1.1012,
+ "tag": "People went to it when they'd lost a horse, or when they wanted to lose a husband",
+ "text": [
+  "If your horse had been stolen, or had got out and strayed, you went to Winfarthing and asked the sword. It was kept in a chapel in the south aisle of the church. People came to it from miles around with presents, about anything that they had lost, and knelt down in front of it and kissed it. They called it the Good Sword.",
+  "The old people of the village said that it had belonged to a thief, and Thomas Becon heard them tell the story when he was a child, some time in the early 1500s. The thief had run to the churchyard for sanctuary, where nobody was allowed to lay hands on him, and there were men set to watch it so that he couldn't get away. They were careless, and he did, and he left his sword behind. It was put in an old chest. Becon thought that the parson and the clerk had got it out again because they could see that there was money in it.",
+  "A wife who was tired of her husband could go to it as well. She had to light a candle in front of the sword every Sunday for a year, and it would shorten his life. If she missed one, then all the others had been for nothing."
+ ],
+ "visit": "The sword has gone, and nobody seems to know what became of it. The church is St Mary's, in the village. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Thomas Becon, The Reliques of Rome, 1563, in Blomefield's History of Norfolk",
+   "https://archive.org/details/b33519742_0001"
+  ],
+  [
+   "Norfolk Archaeology, on the county's pilgrimages",
+   "https://archive.org/details/norfolkarhcaolo00socigoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Good Sword, the pilgrimage, the kissing, things lost and horses stolen or strayed; the candle every Sunday for a year, or all was in vain; the thief, the churchyard, the watchmen, the chest, the parson and the clerk; the chapel in the south aisle",
+   "src": "https://archive.org/details/b33519742_0001"
+  }
+ ],
+ "im": {
+  "f": "sword-1400-nobody-drew-one",
+  "w": 591,
+  "h": 1100,
+  "c": {
+   "a": "Cleveland Museum of Art, 1921.1252",
+   "l": "CC0, Cleveland Museum of Art",
+   "u": "https://www.clevelandart.org/art/1921.1252"
+  },
+  "cap": "A sword of about 1400. Nobody drew the one at Winfarthing, and it was lost long ago",
+  "whole": 1
+ },
+ "ex": null
+}

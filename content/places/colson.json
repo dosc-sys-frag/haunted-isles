@@ -1,0 +1,70 @@
+{
+ "id": "colson",
+ "nat": "England",
+ "n": "The fisherman in the charms",
+ "pl": "The river Orwell, Ipswich, Suffolk",
+ "k": "strange",
+ "era": "1811",
+ "lat": 52.0535,
+ "lon": 1.1625,
+ "tag": "He wore horse bones and written spells to keep the witches off him, and he trusted them in a storm",
+ "text": [
+  "Everybody in Ipswich called him Robinson Crusoe. His real name was Thomas Colson, and he was tall and thin with very sharp eyes, and lived by fishing on the Orwell in a boat that he'd put together himself from whatever he could find. His arms and legs were tied round with the bones of horses, and rings, and bits of writing, and so was nearly all the rest of him. There was a horseshoe nailed to the boat.",
+  "It was all to keep the witches off. If you stopped to talk to him he'd tell you that he could see them, hovering round him as he spoke and looking for a way to hurt him. He was a mild, honest man, and not an ignorant one. He'd been a wool-comber, a weaver and a soldier, and he'd read King James's book on demons and Joseph Glanvill's on witches, and could quote them at you.",
+  "He wrote down who had started it, underneath a charm for making a girl fall in love, which wants new wax and the powder of a dead man, and a swallow's heart to go under the left arm. Sixteen years before, he said, some witches at Needham Market had used that charm on him, and they'd tormented him ever since and lamed him many times. They'd told him themselves that they had used the bones of a woman who was hanged on Rushmere Heath. He was ready to swear to it.",
+  "On 3 October 1811 a storm drove his boat on to the mud. It was an old and leaky thing, and people saw him there and begged him to get out of it while he could. He wouldn't, because he had his charms. Then the tide went out, and took the boat off into deep water with him still in it, and he drowned."
+ ],
+ "visit": "Colson lived in the parish of St Clement's, close to the old docks at Ipswich, and the pin is there. Nobody wrote down where the boat went down. If you walk beside the Orwell, keep off the mud, because the tide comes in fast.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "James Ford, The Suffolk Garland, 1818",
+   "https://archive.org/details/suffolkgarlando00fordgoog"
+  ],
+  [
+   "Lady Gurdon, County Folk-Lore: Suffolk, 1893",
+   "https://archive.org/details/countyfolklore00folkuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Thomas Colson, called Robinson Crusoe; the trades; the boat; the horse bones, rings, amulets and spells; the horseshoe; King James and Glanvill; the witches hovering; 3 October 1811",
+   "src": "https://archive.org/details/suffolkgarlando00fordgoog"
+  },
+  {
+   "says": "The love charm in his own handwriting, the witches of Needham Market sixteen years before, and the bones of a woman who suffered at Rushmere",
+   "src": "https://archive.org/details/countyfolklore00folkuoft"
+  }
+ ],
+ "im": {
+  "f": "robinson-crusoe-cheap-book-1700s-what",
+  "w": 668,
+  "h": 1100,
+  "c": {
+   "a": "John Ashton, Chap-books of the Eighteenth Century, 1882",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/chapbooksofeight00ashtuoft/page/n435"
+  },
+  "cap": "Robinson Crusoe, from a cheap book of the 1700s. It's what they called Colson in Ipswich",
+  "x": [
+   {
+    "f": "freston-tower-which-stands-over-orwell",
+    "w": 658,
+    "h": 1100,
+    "c": {
+     "a": "Thomas Cromwell, Excursions in the County of Suffolk, 1818",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/excursionsincoun01cromiala/page/n180"
+    },
+    "cap": "Freston Tower, which stands over the Orwell below Ipswich, in 1818"
+   }
+  ]
+ },
+ "ex": null
+}

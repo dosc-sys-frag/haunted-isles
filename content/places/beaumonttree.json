@@ -1,0 +1,61 @@
+{
+ "id": "beaumonttree",
+ "nat": "England",
+ "n": "The Beaumont Tree",
+ "pl": "Between Flitton and Silsoe, Bedfordshire",
+ "k": "strange",
+ "era": "1751 to the 1930s",
+ "lat": 52.0105,
+ "lon": -0.4425,
+ "tag": "It grew out of a dead man's heart, and people went there at midnight to leave their fever behind",
+ "text": [
+  "The ague was a shivering fever, and people caught it on the wet ground round Flitton. If you had it, you went to the Beaumont Tree in the middle of the night, and took a nail with you and one of your own hairs. When the church clock began to strike twelve you hammered the hair into the trunk. Some people used a toenail instead of a hair. It was supposed to cure you.",
+  "It was an elm, and it stood where the lanes cross between Flitton and Silsoe. There was a man underneath it. He'd been a highwayman, and nobody ever found out his name. In April 1751 he and two others had been robbing people on their way home from Ampthill Fair, and that evening they sat on their horses outside the George at Silsoe and drank three pints of wine. A quarter of a mile up the road the other two shot him. He had a halfpenny in his pocket, and a ticket from the turnpike at Maidstone in his boot. At a public house where the three of them had stopped that morning, people remembered him cutting up a sheep, so neatly that they took him for a London butcher.",
+  "They're said to have buried him at the crossroads. Somebody cut a stake out of the hedge and drove it through his heart. It was fresh elm, and it took root.",
+  "By the 1930s the tree was only a stump. There are some pieces of it in a museum store in Cambridge, with the nails still in them. One of the nails has black hair wound round it."
+ ],
+ "visit": "A carved post and a plaque mark the place, beside the road between Flitton and Silsoe. Mind the traffic. The pieces of the tree are kept in the stores of the Museum of Archaeology and Anthropology in Cambridge, and they aren't on show.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Bedfordshire Archives, on the Beaumont Tree",
+   "https://bedsarchives.bedford.gov.uk/CommunityHistories/Flitton/TheBeaumontTreeFlitton.aspx"
+  ],
+  [
+   "The letter of 1751 about the killing",
+   "https://bedsarchives.bedford.gov.uk/CommunityHistories/Silsoe/MurderOfAHighwayman.aspx"
+  ],
+  [
+   "Museum of Archaeology and Anthropology, Cambridge",
+   "https://collections.maa.cam.ac.uk/documents/10551"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The highwayman of 1751, the stake, the elm, the ague, the nail and the hair or toenail at midnight; a stump by the 1930s; the pieces with nails and black hair; the post of 2004",
+   "src": "https://bedsarchives.bedford.gov.uk/CommunityHistories/Flitton/TheBeaumontTreeFlitton.aspx"
+  },
+  {
+   "says": "Ampthill Fair, April 1751; the George, three pints of wine; shot by his friends; the halfpenny, the ticket and the sheep",
+   "src": "https://bedsarchives.bedford.gov.uk/CommunityHistories/Silsoe/MurderOfAHighwayman.aspx"
+  }
+ ],
+ "im": {
+  "f": "highwayman-cheap-book-1700s-this-captain",
+  "w": 959,
+  "h": 1100,
+  "c": {
+   "a": "John Ashton, Chap-books of the Eighteenth Century, 1882",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/chapbooksofeight00ashtuoft/page/n450"
+  },
+  "cap": "A highwayman, from a cheap book of the 1700s. This is Captain Hind, and nobody knows what the man at Flitton looked like"
+ },
+ "ex": null
+}

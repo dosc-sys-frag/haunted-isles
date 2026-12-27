@@ -1,0 +1,58 @@
+{
+ "id": "stbenet",
+ "nat": "England",
+ "n": "The monk with the spirit books",
+ "pl": "St Benet's Abbey, near Ludham, Norfolk",
+ "k": "strange",
+ "era": "1527",
+ "lat": 52.6861,
+ "lon": 1.5251,
+ "tag": "A monk who couldn't get up for morning prayers was lent a sword, a ring and two books for raising spirits",
+ "text": [
+  "William Stapleton was a monk at St Benet's, out on the marshes beside the Bure, and he wasn't a good one. He was always being punished for lying in bed when he should have been in church. In about 1527 a man called Denys of Hofton brought him two books, the Thesaurus Spirituum and the Secreta Secretorum, along with a little ring, a plate, a circle and a sword. They were for \"the art of digging\", which meant calling up the spirits that sat on buried treasure and making them give it up. Stapleton kept them at the abbey for half a year.",
+  "Then he asked the abbot to let him go, and set off that same night to find Denys. For the next year or two he went round Norfolk with his books, and with a boy who could see spirits. At Sidestrand the lady who owned the land sent for them and told them to leave it alone. In a house in Norwich they called on the spirit of the treasure to show itself, and it didn't come. Stapleton supposed that there wasn't any treasure there.",
+  "What he really wanted was a better book. The parson of Lessingham had one, and he and another priest had used it to raise three spirits at once, called Andrew Malchus, Oberion and Inchubus. Two of them were quite willing to talk. Oberion wouldn't say a word. The priests asked Andrew Malchus why Oberion wouldn't speak, and he told them that Oberion belonged to Cardinal Wolsey. Stapleton got hold of that book in the end, and tried it, and nothing came.",
+  "Wolsey was the most powerful man in England after the King. The Duke of Norfolk was ill at the time, and one of his servants had put it into his head that the Cardinal had set a spirit on him. So he sent for Stapleton, who saw his chance, and told the Duke that he'd made a wax figure of him and blessed it, to drive the spirit out. That was a lie, as he admitted later. The Duke asked him whether the Cardinal really did keep a spirit. Then he made him write everything down in a letter to Wolsey, and sent him off with it.",
+  "We still have the letter. By the time he wrote it he'd been in prison, for walking out on a lord who had taken him on to find treasure, and his books were gone. Sir Thomas More had the plate that was made for calling Oberion, and he was keeping it. Stapleton begged the Cardinal for mercy. He swore that he'd never known him to have a spirit, and that all he'd ever heard was that Oberion, when they raised him, wouldn't speak."
+ ],
+ "visit": "Free, and open all year in daylight. The ruins are out on the marsh at the end of a long, narrow track from Ludham (NR29 5NU), and you can come by boat. There are often cattle, so keep dogs on a lead. A windmill was built inside the old gatehouse, and that's gone to ruin too.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Stapleton's letter to Cardinal Wolsey, in Norfolk Archaeology, 1847",
+   "https://archive.org/details/norfolkarchaeol04socigoog"
+  ],
+  [
+   "Norfolk Archaeological Trust, on visiting",
+   "https://www.norfarchtrust.org.uk/project/st-benets-abbey/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole letter: the two books, the ring, the plate, the circle and the sword; half a year; Sidestrand, Felmingham, Norwich; the parson of Lessingham; Andrew Malchus, Oberion and Inchubus; the Duke of Norfolk and the wax image; Sir Thomas More; arrested for leaving Lord Leonard",
+   "src": "https://archive.org/details/norfolkarchaeol04socigoog"
+  },
+  {
+   "says": "Open all year, free",
+   "src": "https://www.visitnorthnorfolk.com/see-and-do/st-benets-abbey-p2277561"
+  }
+ ],
+ "im": {
+  "f": "man-gown-working-spell-his-books",
+  "w": 1100,
+  "h": 539,
+  "c": {
+   "a": "Stephen Millar, wood engraving. Wellcome Collection",
+   "l": "Public domain",
+   "u": "https://wellcomecollection.org/works/p7kfv5ku"
+  },
+  "cap": "A man in a gown working a spell with his books and a skull. It's a Victorian picture, and it isn't Stapleton"
+ },
+ "ex": null
+}

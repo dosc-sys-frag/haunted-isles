@@ -1,0 +1,66 @@
+{
+ "id": "goldbrook",
+ "nat": "England",
+ "n": "Goldbrook Bridge",
+ "pl": "Hoxne, near Eye, Suffolk",
+ "k": "haunt",
+ "era": "869",
+ "lat": 52.3469,
+ "lon": 1.1977,
+ "tag": "No bride in Hoxne would cross it, because of what the King said when they found him underneath",
+ "text": [
+  "Wedding parties at Hoxne always went the long way round to church. The short way was over a little bridge on the Goldbrook, and no bride or groom would set foot on it. They were still keeping to that in 1846, and anybody in the village could tell you why.",
+  "King Edmund of East Anglia had lost to the Danes, in the year 869, and he was hiding under that bridge. He might have got away. But there was a moon, and a newly married couple who were walking home across the bridge saw something shining in the water. It was the King's gold spurs. They told the Danes where he was.",
+  "As he was dragged out he put a curse on every couple who crossed that bridge on their way to be married or on their way back. Then the Danes tied him to a tree, and killed him, and cut off his head. It was found afterwards between the paws of a grey wolf. He died on 20 November, and in East Anglia they used to call that Deadman's Day.",
+  "An old oak in a field near by was always said to have been the tree. It fell down in 1848, and there was a piece of iron inside it that people took for the head of an arrow. The bridge has been rebuilt since the King's time. On a moonlit night you can still see his spurs shining under the water."
+ ],
+ "visit": "The bridge carries a small road over the Goldbrook, just south of Hoxne, and there are cars. A stone cross stands in a field near by, where the oak used to be.",
+ "grade": {
+  "last": "No single date",
+  "by": "People who have looked over the bridge by moonlight, and seen the gold shining",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Alfred Suckling, The History and Antiquities of the County of Suffolk, 1846",
+   "https://archive.org/details/historyantiquiti01suckuoft"
+  ],
+  [
+   "The Suffolk Garland, 1818, in County Folk-Lore: Suffolk",
+   "https://archive.org/details/countyfolklore00folkuoft"
+  ],
+  [
+   "Hidden East Anglia, on Hoxne",
+   "https://hiddenea.com/suffolkh.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The bridge, the golden spurs, the newly married couple by moonlight, the curse, and no couple bold enough to that day, 1846",
+   "src": "https://archive.org/details/historyantiquiti01suckuoft"
+  },
+  {
+   "says": "The long way round; the armour still to be seen glimmering in the brook",
+   "src": "https://archive.org/details/countyfolklore00folkuoft"
+  },
+  {
+   "says": "The oak that fell in 1848, the iron, the cross, the wolf, 20 November and Deadman's Day; the rebuilt bridge",
+   "src": "https://hiddenea.com/suffolkh.htm"
+  }
+ ],
+ "im": {
+  "f": "wolf-book-1658",
+  "w": 1100,
+  "h": 535,
+  "c": {
+   "a": "Edward Topsell's History of Four-footed Beasts and Serpents, 1658",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyoffourfoo00tops/page/n583"
+  },
+  "cap": "A wolf, from a book of 1658",
+  "whole": 1
+ },
+ "ex": null
+}

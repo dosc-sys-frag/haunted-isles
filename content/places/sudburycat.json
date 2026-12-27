@@ -1,0 +1,56 @@
+{
+ "id": "sudburycat",
+ "nat": "England",
+ "n": "The cat under the floor",
+ "pl": "The Mill Hotel, Sudbury, Suffolk",
+ "k": "strange",
+ "era": "About 1700 to now",
+ "lat": 52.0387,
+ "lon": 0.724,
+ "tag": "Things went wrong whenever the builders took it out",
+ "text": [
+  "In the floor of the Mill Hotel, close to the reception desk, there's a pane of glass with a cat lying underneath it. It's been dead for about three hundred years. When the mill was being built, somebody shut it up among the timbers, because a cat in the walls of a new building was supposed to keep out witches and fire. It came to light in 1971, when the mill was being turned into a hotel, and it was sold to a shop near by.",
+  "When the cat had gone, a big beam came down in the mill, and did so much damage that the work had to stop. The shop had one piece of bad luck after another, and then it caught fire and burned. The cat was got out of the ruins, not much the worse. By that time people had made up their minds about it, and it was given back. On 15 November 1975 it was buried again under the floor of the hotel, and there was no more trouble.",
+  "Then in 1999 the floor needed mending, and the cat had to come out for about two weeks. There was an explosion in the road outside. The manager's office was flooded, and then it was flooded again. The workman who had lifted the cat out had a bad accident. They put it back as fast as they could."
+ ],
+ "visit": "The Mill is a working hotel with a restaurant and a bar, beside the river in Sudbury. The cat is near reception. If you aren't staying there, ask first.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "East Anglian Daily Times, with the wording of the hotel's plaque",
+   "https://eadt.co.uk/news/21401996.suffolk-pubs-hotels-mummified-cats-walls"
+  ],
+  [
+   "Strange Company, Disaster at the Mill Hotel",
+   "https://strangeco.blogspot.com/2025/06/disaster-at-mill-hotel-or-why-you-never.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Found when the mill was converted in 1971, there for nearly 300 years, buried again on 15 November 1975; the shop, the fire, and the cat that came through it",
+   "src": "https://eadt.co.uk/news/21401996.suffolk-pubs-hotels-mummified-cats-walls"
+  },
+  {
+   "says": "The beam that fell and stopped the work; 1999, two weeks, the explosion in the road, the floods in the office and the workman's accident",
+   "src": "https://strangeco.blogspot.com/2025/06/disaster-at-mill-hotel-or-why-you-never.html"
+  }
+ ],
+ "im": {
+  "f": "cat-book-1658",
+  "w": 723,
+  "h": 1100,
+  "c": {
+   "a": "Edward Topsell's History of Four-footed Beasts and Serpents, 1658",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyoffourfoo00tops/page/n96"
+  },
+  "cap": "A cat, from a book of 1658"
+ },
+ "ex": null
+}

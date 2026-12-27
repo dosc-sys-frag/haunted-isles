@@ -1,0 +1,78 @@
+{
+ "id": "ravenserodd",
+ "nat": "England",
+ "n": "Ravenser Odd",
+ "pl": "Off Spurn Head, East Yorkshire",
+ "k": "strange",
+ "era": "1235 to 1362",
+ "lat": 53.5746,
+ "lon": 0.1099,
+ "tag": "The sea made an island and people built a town on it, and then the sea wanted it back",
+ "text": [
+  "In about 1235 the sea threw up a bank of sand and stones at the mouth of the Humber and left it there. The Earl of Albemarle claimed it and began to build on it, and before long there was a town, with a chapel and a great many ships. It was called Ravenser Odd. A causeway of round yellow stones joined it to the land, so low that it was hardly out of the water. The King made it a borough, and it sent men to Parliament.",
+  "The abbot of Meaux wrote that it was the wickedest place on that coast, and that it lived by piracy.",
+  "By the 1350s the sea was coming over it. It got into the chapel yard and washed the dead out of their graves, and they were taken over to Easington and buried again. The tides came higher every fortnight, until there were days when the water stood up all round the town like a wall. When the people saw that, they ran together with the cross and whatever was left in the chapel, and walked round with the priest carrying the body of Christ in his hands, crying and begging for mercy. It held off, that time. After that they began to leave, a few every day, with everything that they could carry.",
+  "A great storm in January 1362 is said to have finished it. The chapel's three bells had been sold by then to churches on the mainland, at Easington and Aldbrough. The abbot wrote about thirty years later that there was hardly a trace of the place to be found. People from the University of Hull have been searching the sea bed for it since 2021, and they haven't found it yet."
+ ],
+ "visit": "Spurn is a long spit of sand with a lighthouse, and a nature reserve. High tides can cover the way across, so check the tide times with Yorkshire Wildlife Trust before you walk out. The town was somewhere off the end of it.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Thomas Burton of Meaux, writing in about 1396, in our own translation",
+   "https://archive.org/details/chronicamonaster0003edwa"
+  ],
+  [
+   "Thomas Sheppard, The Lost Towns of the Yorkshire Coast, 1912",
+   "https://archive.org/details/losttownsofyorks00sheprich"
+  ],
+  [
+   "The Conversation, on the search for Ravenser Odd",
+   "https://theconversation.com/ravenser-odd-the-medieval-city-yorkshire-lost-to-the-sea-224410"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The flood like a wall, the procession with the relics and the body of Christ, the leaving, the sandy road with round yellow stones, hardly a trace",
+   "src": "https://archive.org/details/chronicamonaster0003edwa"
+  },
+  {
+   "says": "The island cast up and the Earl of Albemarle; piracies; the dead washed out and buried at Easington; the bells",
+   "src": "https://archive.org/details/losttownsofyorks00sheprich"
+  },
+  {
+   "says": "A borough in 1299, the storm of January 1362, the search since 2021",
+   "src": "https://theconversation.com/ravenser-odd-the-medieval-city-yorkshire-lost-to-the-sea-224410"
+  }
+ ],
+ "im": {
+  "f": "old-cross-kilnsea-up-coast-drowned",
+  "w": 811,
+  "h": 1100,
+  "c": {
+   "a": "Thomas Sheppard, The Lost Towns of the Yorkshire Coast, 1912",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/losttownsofyorks00sheprich/page/n125"
+  },
+  "cap": "The old cross at Kilnsea, up the coast from the drowned town, drawn in 1818 at the edge of the sea",
+  "x": [
+   {
+    "f": "kilnsea-church-1826-half-gone-edge",
+    "w": 1100,
+    "h": 676,
+    "c": {
+     "a": "Thomas Sheppard, The Lost Towns of the Yorkshire Coast, 1912",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/losttownsofyorks00sheprich/page/n123"
+    },
+    "cap": "Kilnsea church in 1826, half gone, at the edge of the cliff"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,85 @@
+{
+ "id": "tiddymun",
+ "nat": "England",
+ "n": "Tiddy Mun",
+ "pl": "The Ancholme carrs, near Redbourne, Lincolnshire",
+ "k": "strange",
+ "era": "1600s to 1800s",
+ "lat": 53.46,
+ "lon": -0.4733,
+ "tag": "When the marsh was drained the children began to die, and people went out in the dark to say that they were sorry",
+ "text": [
+  "He lived in the deep green water-holes in the bog, and he was no bigger than a child of three. He had long white hair and a white beard, all tangled, and he came out in the evenings when the mist rose, limping along in a grey gown. You heard him before you saw him, because he laughed like a lapwing. People were a little afraid of him, but he did them no harm. When the floods came up to their doors they'd go out at the new moon and call to him, \"Tiddy Mun without a name, the water's through!\" and by the morning it had gone down.",
+  "Then the Dutchmen came to drain the marsh, and everybody said that it was asking for trouble. The Dutchmen started to disappear, one after another, and nobody ever found them. More of them came, and the dykes got longer and the bog dried out, and there was nowhere left for Tiddy Mun to live. After that things went wrong for the people too. Their cows sickened, and their pigs, and the roofs fell in, and at last the babies began to die.",
+  "So they agreed to meet at the edge of the new dyke, at the next new moon, and every one of them brought a jug of fresh water. When it was quite dark they held on to one another and called out, \"Tiddy Mun without a name, here's water for thee, take thy spell undone,\" and poured it in. It was very quiet. Then there was crying all round them in the dark, like a lot of little babies with nobody to comfort them. The mothers said that it was their own dead children, and some of them felt small cold hands. And after that, from down by the river, they heard a lapwing. The children who were ill got better, and so did the cows.",
+  "An old woman who had lived there all her life told this to Marie Clothilde Balfour, the doctor's wife at Redbourne, in the 1880s. She wouldn't own up to it when her grandchildren were listening, but every new moon when she was young she'd gone out and poured water in the dyke herself. Nobody else ever wrote it down, and some people have wondered since whether Mrs Balfour made it up. The old woman said that she'd seen him once, going by in the fog. She was too old to walk out there any more by then, and nobody else went."
+ ],
+ "visit": "You can look out over the drained land from the bridge at Brandy Wharf, where the road crosses the New River Ancholme. The water is deep and the banks are soft.",
+ "grade": {
+  "last": "Some time before 1889, when she was an old woman",
+  "by": "An old woman who had lived beside the marsh all her life",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "M. C. Balfour, Legends of the Cars, in Folk-Lore, 1891",
+   "https://cantab.net/users/michael.behrend/repubs/balfour_lincs_cars/pages/tiddy_mun.html"
+  ],
+  [
+   "Mrs Balfour's introduction",
+   "https://cantab.net/users/michael.behrend/repubs/balfour_lincs_cars/pages/intro1.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole tale in the old woman's words; no bigger than a child of three, the white hair, the grey gown, the lapwing's cry; the new moon; the Dutchmen; the cattle, the thatch and the babies; the jugs of water and the words; seen in the fog",
+   "src": "https://cantab.net/users/michael.behrend/repubs/balfour_lincs_cars/pages/tiddy_mun.html"
+  },
+  {
+   "says": "The old woman wouldn't own up to it in front of her grandchildren; dead by 1891",
+   "src": "https://cantab.net/users/michael.behrend/repubs/balfour_lincs_cars/pages/intro1.html"
+  },
+  {
+   "says": "Mrs Balfour lived at Redbourne from 1887 to 1889; some have doubted her tales",
+   "src": "https://cantab.net/users/michael.behrend/repubs/balfour_lincs_cars/pages/authenticity.html"
+  }
+ ],
+ "im": {
+  "f": "buried-moon-held-down-lincolnshire-bog",
+  "w": 1100,
+  "h": 866,
+  "c": {
+   "a": "John D. Batten, in More English Fairy Tales, 1894",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/moreenglishfairy00jacorich/page/n137"
+  },
+  "cap": "The Buried Moon, held down in a Lincolnshire bog. It's another story from the same marshes",
+  "x": [
+   {
+    "f": "lapwing-marsh-thomas-bewick-tiddy-mun",
+    "w": 1100,
+    "h": 758,
+    "c": {
+     "a": "Thomas Bewick, History of British Birds, 1797",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bim_eighteenth-century_history-of-british-birds_beilby-ralph_1797/page/n355"
+    },
+    "cap": "A lapwing on the marsh, by Thomas Bewick. Tiddy Mun laughed like one"
+   },
+   {
+    "f": "reeds-water-end-day-this-taken",
+    "w": 1100,
+    "h": 864,
+    "c": {
+     "a": "P. H. Emerson, Marsh Leaves, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/marshleaves00emeriala/page/n181"
+    },
+    "cap": "Reeds and water at the end of the day. This was taken in the 1890s in the Norfolk and Suffolk marshes, not on the Ancholme"
+   }
+  ]
+ },
+ "ex": null
+}

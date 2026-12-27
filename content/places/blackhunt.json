@@ -1,0 +1,62 @@
+{
+ "id": "blackhunt",
+ "nat": "England",
+ "n": "The black huntsmen of Peterborough",
+ "pl": "The Cathedral, Peterborough, Cambridgeshire",
+ "k": "haunt",
+ "era": "1127",
+ "lat": 52.57248,
+ "lon": -0.23948,
+ "tag": "The monks had been given an abbot whom they hated, and a black hunt came into the woods with him",
+ "text": [
+  "The monks of Peterborough kept a chronicle, and when the King sent them a new abbot in 1127 they wrote down what they thought of him. He was called Henry, and he had an abbey in France already. He lived at Peterborough, they said, as a drone lives in a hive, and everything that he could lay hands on he sent away over the sea.",
+  "\"Let nobody think it strange that we tell the truth,\" the writer went on. It was known all over the country, he said. As soon as the abbot arrived, on a Sunday in February, people began to see huntsmen. They were black and huge and hideous, and they rode on black horses and black bucks, and their hounds were black too, with wide staring eyes. They were in the deer park at Peterborough itself, and in all the woods from there to Stamford, which is twelve miles.",
+  "\"This was his coming in,\" the chronicle says. \"Of his going out we can't say anything yet. God will provide.\" It was five years before the King sent him home.",
+  "All that first spring the monks could hear hunting horns at night. Sensible men sat up to keep watch, and they said that there might have been twenty of them out there blowing, or thirty. It had begun on the day that the abbot came, and it went on through Lent until Easter."
+ ],
+ "visit": "The abbey church is Peterborough Cathedral now, and it's open to visitors most days. Look up the opening times before you travel.",
+ "grade": {
+  "last": "In the spring of 1127",
+  "by": "The monks of Peterborough, and the men who sat up at night to watch",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Anglo-Saxon Chronicle for 1127, written at Peterborough",
+   "https://archive.org/details/saxonchroniclewi00ingr"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Abbot Henry, the drone in the hive; the Sunday; the black hunters, horses, bucks and hounds; the deer park and the woods to Stamford; the horns; twenty or thirty; Lent to Easter; God will provide",
+   "src": "https://archive.org/details/saxonchroniclewi00ingr"
+  }
+ ],
+ "im": {
+  "f": "peterborough-cathedral-graveyard-1820s",
+  "w": 775,
+  "h": 1100,
+  "c": {
+   "a": "John Britton's history of Peterborough Cathedral, 1828",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyantiquiti00brit_11/page/n104"
+  },
+  "cap": "Peterborough Cathedral and its graveyard in the 1820s",
+  "x": [
+   {
+    "f": "inside-cathedral-among-pillars-that-monks",
+    "w": 817,
+    "h": 1100,
+    "c": {
+     "a": "John Britton's history of Peterborough Cathedral, 1828",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyantiquiti00brit_11/page/n40"
+    },
+    "cap": "Inside the cathedral, among the pillars that the monks built"
+   }
+  ]
+ },
+ "ex": null
+}

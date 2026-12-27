@@ -1,0 +1,49 @@
+{
+ "id": "odell",
+ "nat": "England",
+ "n": "Sir Rowland Alston",
+ "pl": "All Saints church, Odell, Bedfordshire",
+ "k": "haunt",
+ "era": "1700s to 2044",
+ "lat": 52.21184,
+ "lon": -0.58649,
+ "tag": "He got into the church through the keyhole, and the Devil only just missed him",
+ "text": [
+  "Twelve clergymen lay in wait for Sir Rowland Alston one night with a bell, a book and candles. He'd been a wicked man when he was alive, and he was worse now. He walked through walls, and through the trunks of trees, in the middle of the day, and he had ridden his black horse into the hall of Odell Castle and left the marks of its hooves in the stone floor. They caught him, and put him in a pond on Odell Wold.",
+  "He stayed in it for more than a hundred years. If you went by, you could hear him snoring. Then he got tired of being wet and climbed out, and the Devil was there on the bank.",
+  "They ran all round the country, with the Devil getting closer, until Sir Rowland got to Odell church and went in through the keyhole. The Devil was so angry that he took hold of the porch and shook it. The marks that people show you, on the stone at the side of the door, are where his fingers were.",
+  "Sir Rowland only comes out once in a hundred years now, and drives round his land in a carriage and pair. He was due in 1944, and the next time is 2044."
+ ],
+ "visit": "All Saints church is beside the High Street in Odell, and the marks are said to be on the stone of the porch. The castle has gone, and the house that stands there now is private.",
+ "grade": {
+  "last": "No single date",
+  "by": "People in Odell, who used to hear him snoring in a pond",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Bedfordshire Archives, from the Ampthill and Flitwick Times, 1984",
+   "https://bedsarchives.bedford.gov.uk/CommunityHistories/Odell/Ghost-of-Odell.aspx"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Through walls and trees, the black horse in the hall, the twelve clergymen, the pond on Odell Wold, the snoring, the keyhole, the five fingers, the carriage, 2044",
+   "src": "https://bedsarchives.bedford.gov.uk/CommunityHistories/Odell/Ghost-of-Odell.aspx"
+  }
+ ],
+ "im": {
+  "f": "devil-coming-doctor-faustus-wood-cheap",
+  "w": 1045,
+  "h": 651,
+  "c": {
+   "a": "John Ashton, Chap-books of the Eighteenth Century, 1882",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/chapbooksofeight00ashtuoft/page/n58"
+  },
+  "cap": "The Devil coming to Doctor Faustus in a wood, from a cheap book of the 1700s"
+ },
+ "ex": null
+}

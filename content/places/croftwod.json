@@ -1,0 +1,54 @@
+{
+ "id": "croftwod",
+ "nat": "England",
+ "n": "Three horseshoes and a hammer",
+ "pl": "Croft, near Skegness, Lincolnshire",
+ "k": "strange",
+ "era": "1858",
+ "lat": 53.1326,
+ "lon": 0.2545,
+ "tag": "An old woman in the marsh had a better cure for fever than quinine, and she used a hammer and three horseshoes",
+ "text": [
+  "Every autumn the ague went through the marsh villages, and people shook with it. Robert Heanley's mother kept quinine in the house and gave it out to anybody who was ill. In about 1858, when he was a boy of ten or so, she sent him with a bottle for Mary Atkin's grandson. Mary wouldn't have it. She said that she knew something a good deal better than that mucky bitter stuff, and she took him to see.",
+  "The boy was in an old four-poster bed. Three horseshoes had been nailed to the foot of it with their points upwards, and there was a hammer fixed across them. When the Old One came to shake him, she said, they would hold him as fast as the church steeple. It was a charm. She took the hammer in her left hand, and tapped the shoes, and said:",
+  "\"Father, Son and Holy Ghost, nail the Devil to this post. Thrice I smite with Holy Crook, with this mell I thrice do knock, one for God, and one for Wod, and one for Lok.\"",
+  "A mell is a hammer. Heanley became a clergyman, and when he wrote it down more than forty years later it was the last two names that interested him. He took them for Woden and Loki, the old gods, who would have come to Lincolnshire with the Danes. He doesn't say whether the boy got better.",
+  "A waggoner once threw his burnt breakfast in Mary Atkin's face, and she told him to wait until he got to the top of Cowbank with his horses. They stopped dead there, sweating and shaking, and wouldn't go on until he'd walked back and begged her on his knees. In 1885, when she was dying, she sent for Heanley, because the Devil had come for her and she wanted him driven off. She told Heanley that he'd fixed the Devil as fast as she had ever fixed anybody. But the Devil would be back for her, she said, as soon as Heanley was gone. She died that night, screaming that he'd got her."
+ ],
+ "visit": "Croft is a small village near Wainfleet, with a big old church. The pin is on the church, because nobody wrote down which cottage it was.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "R. M. Heanley, in County Folk-Lore: Lincolnshire, 1908",
+   "https://archive.org/details/india.history.resource.88094"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Autumn 1858 or 1859, the ague, the quinine, the four-poster, the three horseshoes and the hammer, the left hand, the whole charm; the waggoner and the breakfast; the deathbed in 1885 and her last words",
+   "src": "https://archive.org/details/india.history.resource.88094"
+  },
+  {
+   "says": "Heanley was born at Croft in 1848",
+   "src": "https://tellinghistory.co.uk/content/story-collectors"
+  }
+ ],
+ "im": {
+  "f": "ague-fever-thomas-rowlandson-drew-them",
+  "w": 1100,
+  "h": 763,
+  "c": {
+   "a": "Thomas Rowlandson, 1788. Wellcome Collection",
+   "l": "Public domain",
+   "u": "https://wellcomecollection.org/works/ywb7skge"
+  },
+  "cap": "Ague and Fever, as Thomas Rowlandson drew them. The Ague is the blue snake, winding itself round the man at the fire"
+ },
+ "ex": null
+}

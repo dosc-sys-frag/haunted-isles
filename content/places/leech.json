@@ -1,0 +1,63 @@
+{
+ "id": "leech",
+ "nat": "England",
+ "n": "Mr Leech and the griffins",
+ "pl": "Great Raveley, near Ramsey, Cambridgeshire",
+ "k": "strange",
+ "era": "1662",
+ "lat": 52.41353,
+ "lon": -0.15895,
+ "tag": "He said that the Devil could take whoever went out of the door, and then he went out himself",
+ "text": [
+  "In 1662 John Leech of Raveley was on his way to the fair at Whittlesey, where he meant to do some drinking, and he made a neighbour stop at an inn with him on the way so that he could start early. By eleven o'clock he was very merry. His friend asked what time it was. \"Let the Devil take him who goes out of this house today,\" said Leech. A little while after that he called for his horse. His friend reminded him of what he'd said, and he laughed. He was so heavy, he said, that the Devil wouldn't be able to carry him half the way to the fair.",
+  "About two miles down the road it began to trouble him. He thought that he ought to turn back, and he rode about for the rest of the day, first one way and then the other, until it was dark and he didn't know where he was. At one or two in the morning he saw two creatures standing in front of him, like griffins. A voice told him three times to remember his oath. He fell off his horse. They got hold of him between them and carried him up into the air, and over Whittlesey Mere, and over Ramsey Mere.",
+  "Some farm servants at Doddington, twelve miles away, went out in the morning to see to the ploughs. They found him lying on the harrows with no clothes on, covered in blood. They put him to bed, and when he could speak he told them who he was. But he grew wilder and wilder, and when the minister came up to pray with him Leech knocked the man down and beat him. They tied him to the bed, and he broke the ropes. After that nobody dared to go in, and they locked the door.",
+  "In the morning they listened at it, and there wasn't a sound. So they thought that he was asleep. He was lying on the bed with his neck broken, and every bone in his body was out of its joint. It was all printed in London that same year, and six men of Doddington had signed their names to it, to say that they'd seen him."
+ ],
+ "visit": "Great Raveley is an ordinary village, with nothing to mark it. The two great lakes that he was carried over have both been drained since, and they're farmland.",
+ "grade": {
+  "last": "In 1662",
+  "by": "John Leech, and the six men who signed their names to it",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "A Strange and True Relation of One Mr. John Leech, 1662, in Saunders's Legends and Traditions of Huntingdonshire",
+   "https://archive.org/details/legendstradition00saun"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whole pamphlet: the inn, eleven o'clock, the oath, two miles, the griffins, the voice three times, the two meres, the harrows, the minister, the ropes, the locked door, his neck and his bones, and the six names",
+   "src": "https://archive.org/details/legendstradition00saun"
+  }
+ ],
+ "im": {
+  "f": "front-page-pamphlet-mr-leech-printed",
+  "w": 708,
+  "h": 1100,
+  "c": {
+   "a": "W. H. B. Saunders, Legends and Traditions of Huntingdonshire, 1888",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/legendstradition00saun/page/n23"
+  },
+  "cap": "The front page of the pamphlet about Mr Leech, printed in 1662",
+  "whole": 1,
+  "x": [
+   {
+    "f": "griffin-man-claws-old-woodcut",
+    "w": 1100,
+    "h": 687,
+    "c": {
+     "a": "John Ashton, Curious Creatures in Zoology, 1890",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/curiouscreatures00ashtuoft/page/n202"
+    },
+    "cap": "A griffin with a man in its claws, from an old woodcut"
+   }
+  ]
+ },
+ "ex": null
+}
