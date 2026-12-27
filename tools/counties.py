@@ -35,7 +35,7 @@ def groups(c):
     for p in P:
         if p['id'] not in named: g[min(range(len(g)), key=lambda n: (mid[n][0] - p['lat']) ** 2 + ((mid[n][1] - p['lon']) * .63) ** 2)].append(p)
     return g
-KINDS = (('haunt', 'Hauntings', '#a9d8d2'), ('folk', 'Folklore', '#a3cf7a'), ('strange', 'Strange places', '#ff9a62'), ('stones', 'Stones and tombs', '#e8c868'), ('ley', 'Ley lines', '#cfba5c'), ('road', 'Old roads', '#b99bd8'), ('crop', 'Crop circles', '#f0d27a'))
+KINDS = (('haunt', 'Hauntings', '#a9d8d2'), ('folk', 'Folklore', '#7fa9ee'), ('strange', 'Strange places', '#ff9a62'), ('stones', 'Stones and tombs', '#e8c868'), ('ley', 'Ley lines', '#cfba5c'), ('road', 'Old roads', '#b99bd8'), ('crop', 'Crop circles', '#f0d27a'))
 def themap(c, S, g):
     """The same map as the front page (js/light.js), kept to the county. js/county.js draws it."""
     box = lambda P: [round(v, 4) for v in (min(p['lon'] for p in P), min(p['lat'] for p in P), max(p['lon'] for p in P), max(p['lat'] for p in P))]

@@ -349,7 +349,9 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 ## The light on the map
 
-`js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, folklore is leaf green, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
+`js/light.js` draws every marker as a living light over the map. The flat circles in `js/app.js` are still there, invisible, so that taps work: a new kind of marker needs both. Hauntings are blue-green and send wisps to each other, folklore is a deeper blue, strange places are orange and give off embers, stones are gold and slow, ley lines are threads with light running along them. It stops when the page is hidden and holds still for anyone who has asked their phone for less movement.
+
+**From far out the map is cold blue** (James, 27 December 2026: "it looks more like a Christmas tree at the moment than a spooky isle"). Folklore, stones and crop circles are all the same faint blue there. The hauntings keep their own colour and are the brightest, and the strange places are orange counterpoints among them (`KEEP` in `js/light.js`; James, 20:31). The ley lines and old roads are the only other colour. The colours of the kinds come through from zoom 5.9 to 7.4, or straight away when somebody taps a kind (`tint` in `js/light.js`). County maps always show the colours. The place that is open and the featured ghost keep their own. **Don't give a new kind a bright colour from far out,** however many are added.
 
 **Zoomed right out, crowded lights draw in and dim** (James, 27 December 2026: "it's all burning together"). `crowd()` in `js/light.js` counts what is near each light, of the kinds that are showing. It works in full up to zoom 5.2 and has gone by 6.6, so nothing closer in is changed. New places are counted by themselves.
 
