@@ -5,6 +5,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json,math,html
 _c=json.load(open('data/crops.json')); _N=[(x[0],x[1],d[0]) for x in _c['c'] for d in x[5]]; CROPS=len(_N)
 CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CROPY=[int(d[-4:]) for _,_,d in _N]
+import customs
 from head import head as HEAD_, seen, crumbs, NOSCRIPT, SLUG
 def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
     for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
@@ -162,7 +163,7 @@ places='''<div id="all"><div class="pf" id="pf"><div class="pf-row"><label class
 <div id="pfp" class="pf-p" hidden><div class="fchips" id="pk" role="group" aria-label="Kind of place"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="haunt" aria-pressed="false">Hauntings</button><button type="button" data-k="folk" aria-pressed="false">Folklore</button><button type="button" data-k="stones" aria-pressed="false">Stones</button><button type="button" data-k="strange" aria-pressed="false">Strange places</button><button type="button" data-k="fav" aria-pressed="false">Favourites</button></div>
 <div class="r"><label><span>Country</span><select id="pn"><option value="">Every country</option></select></label><label><span>Order</span><select id="ps"><option value="az">A to Z</option><option value="north">North to south</option></select></label></div></div></div>
 <p class="pback" id="pback" hidden><a href="places.html">&larr; Places</a></p><div id="cohit" hidden></div>
-<div id="themes">'''+seasonal()+_SC+isles.html()+_TILES+f'''<p class="p-all"><a class="btn go" href="places.html#every">See all {_N} places</a></p></div>'''+f'''<div id="plist" hidden><p class="count" id="pcount" aria-live="polite">{_N} places</p><p class="count" id="favin" hidden><a href="account.html#in">Sign in to have them on your other devices</a></p><ul class="cards" id="cards">'''+cards()+'''</ul>
+<div id="themes">'''+seasonal()+customs.soon()+_SC+isles.html()+_TILES+f'''<p class="p-all"><a class="btn go" href="places.html#every">See all {_N} places</a></p></div>'''+f'''<div id="plist" hidden><p class="count" id="pcount" aria-live="polite">{_N} places</p><p class="count" id="favin" hidden><a href="account.html#in">Sign in to have them on your other devices</a></p><ul class="cards" id="cards">'''+cards()+'''</ul>
 <div id="owrap" hidden><h3 style="margin-top:34px">Other old stones and places</h3><ul class="cards" id="ocards"></ul></div><div id="hwrap"><h3 style="margin-top:34px">More hauntings</h3><ul class="srcs" id="hlist">'''+shorter()+'''</ul></div></div></div><noscript><style>#plist{display:block!important}</style></noscript>'''
 page('places.html','places','Places','Haunted houses, stone circles and strange places across England, Scotland, Wales and Ireland, and what people have seen there.',sec('','Places','',places),('js/trips.js','js/account.js','js/featured.js','js/places.js'))
 # the page for an address that isn't there. The live site shows it by itself, and draft/worker.js does the same. It can be asked for from any depth, so everything on it starts from the top
@@ -176,7 +177,7 @@ plan='''<section class="view"><div class="wrap" id="home">
 <section id="mine" hidden><h2 class="mine-h">Your trips</h2><div class="mine" id="last"></div><div class="oths"><ul id="oth"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup"><a href="account.html#in">Sign in to have them on your other devices</a></span></p></div></section>
 <section class="own" id="own"><h2 id="ownh">Start your own trip</h2><form class="f" id="ownf" role="search"><label class="vh" for="oq">Where do you want to go?</label><input id="oq" type="search" placeholder="A town, a county or a ghost" autocomplete="off" enterkeyhint="go"><button class="own-go">Start</button></form><p class="pl-quiet"><button type="button" data-s="near">Near me</button><button type="button" data-s="map">Choose on the map</button><button type="button" data-s="fav">Favourites</button></p></section></div>
 <div class="th-h"><h2>Suggested trips</h2><div class="fchips"><button type="button" id="thnear">Near me</button></div></div><p class="th-sub">We've put together some suggestions. As far as we know, everybody who went has come back.</p><p class="count" id="thnote" role="status" hidden></p>
-'''+themes.front(True)+'''<div class="th-h"><h2>Themes</h2></div><p class="th-sub">One kind of haunting, wherever in these islands it turns up.</p>
+'''+themes.front(True)+customs.soon()+'''<div class="th-h"><h2>Themes</h2></div><p class="th-sub">One kind of haunting, wherever in these islands it turns up.</p>
 '''+themes.front(False)+'''<p class="th-find"><a class="btn" href="themes.html">See them all</a></p>
 <p class="cred pl-cred">The Drummer of Tedworth, from <a href="https://commons.wikimedia.org/wiki/File:Devil_and_Drum_from_Saducismus_Triumphatus.png" rel="noopener">Joseph Glanvill</a>'s Saducismus Triumphatus, 1681. The werewolf, from a German woodcut of 1722.</p></div>
 <div class="wrap" id="choose" hidden><p class="th-back"><a href="plan.html" id="chback">&larr; Trips</a></p>
@@ -209,7 +210,6 @@ g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] f
 slug=lambda n: re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',n.lower())).strip('-')
 MN='January February March April May June July August September October November December'.split()
 KN=dict(back='Said to return',sun='Sunrises and gatherings',was='On this date')
-import customs
 CUST={}   # an old custom's own page, at the top of its month
 for c in customs.all_(): CUST.setdefault(int(c['event']['day'][5:7]),''); CUST[int(c['event']['day'][5:7])]+=customs.card(c)
 out=''
@@ -220,7 +220,7 @@ for m,mn in enumerate(MN,1):
         else: assert i in PI,i; u='p-'+i
         out+=f'<li data-d="{d}" data-k="{k}"{f' data-f="{html.escape(_FE[m,d])}"' if _FE[m,d] else ''}><a href="index.html#{u}"><span class="cd">{html.escape(l,False)}<i>{KN[k]}</i></span><b>{html.escape(WHO[i][0],False)}</b><small>{html.escape(WHO[i][1],False)}</small><span>{html.escape(t,False)}</span></a></li>'
     out+='</ul></section>'
-jump='<div id="year" hidden></div><div id="ctop"></div><div class="gbar" id="cbar"><div class="fchips" id="mjump" role="group" aria-label="Month"><button type="button" data-m="0" aria-pressed="false">All year</button>'+''.join(f'<button type="button" data-m="{j}" aria-pressed="false">{x}</button>' for j,x in enumerate(MN,1))+'</div><div class="gsel"><select id="ck" aria-label="Kind of date" style="grid-column:1/-1"><option value="">Every kind of date</option>'+''.join(f'<option value="{k}">{v}</option>' for k,v in KN.items())+'</select></div></div><p class="count" id="ccount" role="status"></p>'
+jump='<div id="year" hidden></div>'+customs.soon()+'<div id="ctop"></div><div class="gbar" id="cbar"><div class="fchips" id="mjump" role="group" aria-label="Month"><button type="button" data-m="0" aria-pressed="false">All year</button>'+''.join(f'<button type="button" data-m="{j}" aria-pressed="false">{x}</button>' for j,x in enumerate(MN,1))+'</div><div class="gsel"><select id="ck" aria-label="Kind of date" style="grid-column:1/-1"><option value="">Every kind of date</option>'+''.join(f'<option value="{k}">{v}</option>' for k,v in KN.items())+'</select></div></div><p class="count" id="ccount" role="status"></p>'
 page('calendar.html','calendar','Calendar','The nights they come back: ghosts, lakes, stones and strange lights through the year in England, Scotland, Wales and Ireland.',sec('','Calendar','The nights when something is said to return, and the dates when things happened.',jump+'<div id="months">'+out+'</div>')+more(('index.html','Open the map'),('plan.html','Plan a road trip')),('js/drawn.js','js/night.js','js/year.js','js/calendar.js'))
 print('calendar',len(CAL))
 
