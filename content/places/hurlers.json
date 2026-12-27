@@ -65,7 +65,21 @@
    "a": "Murgatroyd49",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Hurlers_2017.jpg"
-  }
+  },
+  "cap": "The Hurlers under heavy cloud",
+  "x": [
+   {
+    "f": "cheesewring-old-print-mans-there-show",
+    "w": 1100,
+    "h": 744,
+    "c": {
+     "a": "Old engraving, in Sabine Baring-Gould, A Book of the West: Cornwall",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bookwest01barigoog/page/n145"
+    },
+    "cap": "The Cheesewring in an old print. The man's there to show how big it is"
+   }
+  ]
  },
  "ex": null
 }

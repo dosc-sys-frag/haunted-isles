@@ -68,7 +68,21 @@
    "a": "Simon Barnes",
    "l": "CC BY-SA 2.0",
    "u": "https://www.geograph.org.uk/photo/394357"
-  }
+  },
+  "cap": "Sunrise over the downs",
+  "x": [
+   {
+    "f": "different-sorts-burial-mound-that-there",
+    "w": 1012,
+    "h": 724,
+    "c": {
+     "a": "Wood engraving in Charles Knight, Old England, 1845",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/oldenglandpictor01knig/page/n21"
+    },
+    "cap": "The different sorts of burial mound that there are on the downs, all put into one picture. It isn't Bottlebush Down itself"
+   }
+  ]
  },
  "ex": null
 }

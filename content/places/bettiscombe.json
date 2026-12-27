@@ -30,14 +30,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "bettiscombe",
-  "w": 900,
-  "h": 600,
+  "f": "skull-photographed-1910",
+  "w": 763,
+  "h": 1100,
   "c": {
-   "a": "Mike Searle",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Bettiscombe_-_Church_of_St_Stephen_-_geograph.org.uk_-_1224315.jpg"
-  }
+   "a": "Photograph in the Proceedings of the Dorset Natural History and Antiquarian Field Club, 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/proceedings31dorsuoft/page/n279"
+  },
+  "cap": "The skull, photographed in about 1910",
+  "x": [
+   {
+    "f": "house-bettiscombe-where-skull-kept-1910",
+    "w": 1100,
+    "h": 725,
+    "c": {
+     "a": "Photograph in the Proceedings of the Dorset Natural History and Antiquarian Field Club, 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/proceedings31dorsuoft/page/n279"
+    },
+    "cap": "The house at Bettiscombe where the skull is kept, in about 1910"
+   },
+   {
+    "f": "bettiscombe",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Mike Searle",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Bettiscombe_-_Church_of_St_Stephen_-_geograph.org.uk_-_1224315.jpg"
+    },
+    "cap": "The church at Bettiscombe"
+   }
+  ]
  },
  "ex": null
 }

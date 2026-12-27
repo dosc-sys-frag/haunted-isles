@@ -1,0 +1,71 @@
+{
+ "id": "dodge",
+ "nat": "England",
+ "n": "Parson Dodge",
+ "pl": "St Tallan's Church, Talland, near Looe, Cornwall",
+ "k": "haunt",
+ "era": "Early 1700s",
+ "lat": 50.338,
+ "lon": -4.4974,
+ "tag": "He was the vicar, and at night he chased ghosts along the lanes with a whip",
+ "text": [
+  "Richard Dodge was the vicar of Talland for years and years, and he knew about ghosts. He could call them up, and he could send them away to the bottom of the Red Sea by nodding his head. Nobody liked to be out in the lanes there at midnight. You might meet him, and there'd be things running and flying along in front of him, all sorts of shapes, and he'd be coming after them with a whip.",
+  "The rector of Lanreath wrote to him for help. Two men there had gone to law over a piece of moor, and one of them had lost, and it had killed him. Now he was driving across it every night in a black coach, and there were no heads on the horses. A very religious man had gone up there to get rid of him, and he'd lost his mind.",
+  "Dodge and the rector rode up to Blackadown one night and waited. Nothing came. In the end they gave up, and Dodge said goodnight to him and set off home. About a mile down the road his horse stopped, and she wouldn't go on, whatever he did. So he let go of the reins. She turned round and galloped back to the moor with him as fast as she could go.",
+  "There was the coach, with the horses, and the rector was lying on the ground in front of it. The driver was bending over him. Dodge started to say a prayer. \"Dodge is come!\" said the driver. \"I must begone!\" He got back up on his seat and drove away, and nobody ever saw him again. The rector couldn't speak for some time, and what he said didn't make any sense at first, but he got over it.",
+  "Dodge lived to be 92. He's buried at Talland, where the church is by itself on the hill above the bay."
+ ],
+ "visit": "The church is by itself above the bay, on the coast path between Looe and Polperro. The moor was on the other side of Lanreath.",
+ "grade": {
+  "last": "Early 1700s",
+  "by": "Richard Dodge and the rector of Lanreath",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Thomas Bond, Topographical and Historical Sketches of East and West Looe, 1823",
+   "https://archive.org/details/topographicalan00bondgoog"
+  ],
+  [
+   "Robert Hunt, Popular Romances of the West of England, 1865",
+   "https://archive.org/details/popularromanceso00huntuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The whip, the Red Sea, and the gravestone",
+   "src": "https://archive.org/details/topographicalan00bondgoog"
+  },
+  {
+   "says": "The coach, the horse that turned back, and what the driver said, in the early 1700s",
+   "src": "https://archive.org/details/popularromanceso00huntuoft"
+  }
+ ],
+ "im": {
+  "f": "talland-church-where-dodge-vicar-towers",
+  "w": 1100,
+  "h": 895,
+  "c": {
+   "a": "Charles G. Harper, The Cornish Coast (South), 1910",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/cornishcoastsout00harpuoft/page/n70"
+  },
+  "cap": "Talland church, where Dodge was the vicar. The tower's built up the bank and joined on by a porch",
+  "x": [
+   {
+    "f": "coach-horses-caught-storm-night-mail",
+    "w": 1100,
+    "h": 757,
+    "c": {
+     "a": "After James Pollard, 1827",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/b0234937-c071-5303-bef9-5d1def039837.jpeg"
+    },
+    "cap": "A coach and horses caught in a storm at night. It's the mail on Newmarket Heath, and it isn't the one that Dodge met"
+   }
+  ]
+ },
+ "ex": null
+}

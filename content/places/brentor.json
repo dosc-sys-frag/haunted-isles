@@ -29,14 +29,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "brentor",
-  "w": 900,
-  "h": 600,
+  "f": "church-just-below-1900",
+  "w": 732,
+  "h": 1100,
   "c": {
-   "a": "Tony Atkin",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Brent_Tor_-_geograph.org.uk_-_183206.jpg"
-  }
+   "a": "T. A. Falcon, Dartmoor Illustrated, 1900",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/dartmoorillustra00falcuoft/page/n218"
+  },
+  "cap": "The church from just below it, in about 1900",
+  "x": [
+   {
+    "f": "tor-wet-ground-below-church-top",
+    "w": 1100,
+    "h": 754,
+    "c": {
+     "a": "Gustave A. Tozer, in Sabine Baring-Gould, A Book of Dartmoor, 1907 edition",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bookofdartmoor00bari/page/n138"
+    },
+    "cap": "The tor from the wet ground below, with the church on top"
+   },
+   {
+    "f": "brentor",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Tony Atkin",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Brent_Tor_-_geograph.org.uk_-_183206.jpg"
+    },
+    "cap": "The church on its rock"
+   }
+  ]
  },
  "ex": null
 }

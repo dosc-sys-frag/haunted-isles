@@ -61,7 +61,22 @@
    "a": "Joe D, modified by JimChampion",
    "l": "CC BY-SA 2.5",
    "u": "https://commons.wikimedia.org/wiki/File:Somerset_cadbury_castle_modified.jpg"
-  }
+  },
+  "cap": "Cadbury Castle across the fields",
+  "x": [
+   {
+    "f": "hill-1723-great-banks-called-camalet",
+    "w": 1100,
+    "h": 287,
+    "c": {
+     "a": "William Stukeley, Itinerarium Curiosum, drawn in 1723",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/itinerariumcurio12stuk/page/n408"
+    },
+    "cap": "The hill in 1723, with its great banks, when it was called Camalet Castle",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

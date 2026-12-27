@@ -1,0 +1,63 @@
+{
+ "id": "perks",
+ "nat": "England",
+ "n": "The little maidens at the crossroads",
+ "pl": "Mangotsfield, near Bristol, Gloucestershire",
+ "k": "strange",
+ "era": "1690s",
+ "lat": 51.48354,
+ "lon": -2.48457,
+ "tag": "He went out at midnight and called up spirits, and they sang for him, and then he wanted one of his own",
+ "text": [
+  "Thomas Perks was a gunsmith who lived with his father at Mangotsfield, and he was very good at sums. In about 1690, when he was twenty, he had a friend who was a clergyman, called Arthur Bedford. One day Thomas came and asked him if it was wrong to talk to spirits. Bedford said that it was. Thomas said that he'd been doing it, and he couldn't see any harm in them.",
+  "He had a book that told him how. He went out to a crossroads in the middle of the night with a candle and a lantern, and he drew a circle round himself with a special chalk so that nothing could get in. When he called them they came. They were girls, a foot and a half high, and they played all round the edge of it. They had shrill voices, like old women. He asked them if there was a Heaven, and they said that it was a place of great happiness. He asked them about Hell, and they said that he mustn't ask that. Then they went behind a bush and sang for him. He'd never heard anything like it.",
+  "He wanted Bedford to come and hear them. He'd be quite safe, he said. Bedford didn't dare. He thought that Thomas might be mad, so he gave him a hard question about the stars, and Thomas got it right.",
+  "Three months later he came back, and Bedford hardly knew him. He'd wanted a spirit of his own. The book said that he had to make another book, out of parchment that had never been used for anything, and ask a spirit what it was called, and write the name on the first page. Then it would come whenever he opened the book. He got one, and it was called Malchi. But he couldn't stop the others. They came faster and faster, and they were snakes and lions and bears, and they threw fire at him. It was December. He stood there in his circle until it got light.",
+  "He was never well again, and he died of it. Bedford wrote to a bishop about him in 1703. If the bishop ever told anybody, he said, would he please be kind, because Thomas had been a good man. Sixty years later something was tormenting two little girls at an inn in Bristol, a few miles away. When they asked it what it was called it said Malchi."
+ ],
+ "visit": "Mangotsfield is part of the edge of Bristol now, with streets all round the church. Nobody wrote down which crossroads it was.",
+ "grade": {
+  "last": "In the 1690s",
+  "by": "Thomas Perks, by himself",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Henry Durbin, A Narrative of Some Extraordinary Things, 1800",
+   "https://archive.org/details/bim_eighteenth-century_a-narrative-of-some-extr_durbin-henry_1800"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "All of it, from Arthur Bedford's letter of 1703 about the 1690s, printed with the story of the Lamb",
+   "src": "https://archive.org/details/bim_eighteenth-century_a-narrative-of-some-extr_durbin-henry_1800"
+  }
+ ],
+ "im": {
+  "f": "two-men-stand-magic-circle-call",
+  "w": 901,
+  "h": 1100,
+  "c": {
+   "a": "Ames after Sibly, late 1700s",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/148fe753-fa50-5e88-a5dc-e3ce12a4e962.jpeg"
+  },
+  "cap": "Two men stand in a magic circle and call up the dead. It isn't Thomas Perks, but he drew a circle like it",
+  "x": [
+   {
+    "f": "leaning-tower-temple-church-bristol-where",
+    "w": 968,
+    "h": 1100,
+    "c": {
+     "a": "Nicholls and Taylor, Bristol Past and Present, vol. 2, 1881",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bristol-past-and-present-2/page/n150"
+    },
+    "cap": "The leaning tower of Temple Church in Bristol, where Arthur Bedford was the vicar"
+   }
+  ]
+ },
+ "ex": null
+}

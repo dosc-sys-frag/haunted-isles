@@ -29,14 +29,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "westkennet",
-  "w": 900,
-  "h": 596,
+  "f": "inside-barrow-1859-looking-out-somebody",
+  "w": 1053,
+  "h": 1100,
   "c": {
-   "a": "Jarkeld",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:1010628-WestKennettLongbarrow_%2814%29.jpg"
-  }
+   "a": "Wood engraving in the Wiltshire Archaeological Magazine, 1867",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/wiltshirearchaeo10arc/page/n163"
+  },
+  "cap": "Inside the barrow in 1859, looking out. Somebody has left a spade against the wall",
+  "x": [
+   {
+    "f": "way-roof-off-passage",
+    "w": 633,
+    "h": 1100,
+    "c": {
+     "a": "Wood engraving in the Wiltshire Archaeological Magazine, 1867",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/wiltshirearchaeo10arc/page/n161"
+    },
+    "cap": "The way in, when the roof was off the passage"
+   },
+   {
+    "f": "westkennet",
+    "w": 900,
+    "h": 596,
+    "c": {
+     "a": "Jarkeld",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:1010628-WestKennettLongbarrow_%2814%29.jpg"
+    },
+    "cap": "The barrow from outside"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,58 @@
+{
+ "id": "roundway",
+ "nat": "England",
+ "n": "The headless man of Roundway Hill",
+ "pl": "Roundway Hill, near Devizes, Wiltshire",
+ "k": "haunt",
+ "era": "1847 or 1848",
+ "lat": 51.37802,
+ "lon": -1.97328,
+ "tag": "He walked along beside them with his head under his arm, and always disappeared at the same place",
+ "text": [
+  "If you were crossing Roundway Hill in the dark you might find that there was a man going the same way, with his head under his arm. People who met him couldn't help following him. When he got to one particular spot he disappeared. There was nothing there but grass.",
+  "A farmer called Richard Coward knew three people that it had happened to. The last time was in 1847 or 1848. The place where the ghost disappeared was on his land. The ground was about six inches higher there than it was all round, and you'd never notice unless you were looking for it.",
+  "In 1855 he let some people dig. There was nothing for the first five feet. Then they found a man, lying on his side with his knees bent up and one hand beside his face. He'd been there for four thousand years. He was over seventy when he died, and he was six feet tall, and the doctor who looked at his bones said that he must have been enormously strong. He had a bronze dagger by his hand, with a bit of black dust round it that had been the sheath. There was a flint arrowhead a few inches from his skull.",
+  "His head was where it should have been. All the same, people had been following a dead man to that spot, and there was a dead man in it.",
+  "Everything that they found with him is in the museum in Devizes. The farmer wrote about the ghost forty years later, and he didn't say if it had been seen since."
+ ],
+ "visit": "There's a track over the hill, with an old fort and a long view. The spot itself is in a field and there's nothing to see. What they found is in the Wiltshire Museum in Devizes.",
+ "grade": {
+  "last": "1847 or 1848",
+  "by": "Three people whom the farmer knew",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Wiltshire Archaeological Magazine, 1895, on what Richard Coward wrote",
+   "https://archive.org/details/wiltshirearchaeo28arch"
+  ],
+  [
+   "William Cunnington, on the barrow opened in 1855",
+   "https://archive.org/details/wiltshirearchaeo03wilt"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The man, the place where he disappeared, and the last time, in 1847 or 1848",
+   "src": "https://archive.org/details/wiltshirearchaeo28arch"
+  },
+  {
+   "says": "The grave, the old man, the dagger and the arrowhead, in 1855",
+   "src": "https://archive.org/details/wiltshirearchaeo03wilt"
+  }
+ ],
+ "im": {
+  "f": "somebody-else-who-buried-like-man",
+  "w": 595,
+  "h": 1100,
+  "c": {
+   "a": "Wood engraving in Llewellynn Jewitt, Grave-Mounds and Their Contents, 1870",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b21904777/page/n43"
+  },
+  "cap": "Somebody else who was buried like the man on Roundway Hill, with his knees bent and his hand by his face. It isn't him"
+ },
+ "ex": null
+}

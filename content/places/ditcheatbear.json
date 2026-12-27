@@ -1,0 +1,84 @@
+{
+ "id": "ditcheatbear",
+ "nat": "England",
+ "n": "The bear with no head",
+ "pl": "Ditcheat, near Shepton Mallet, Somerset",
+ "k": "haunt",
+ "era": "May 1584",
+ "lat": 51.12504,
+ "lon": -2.53625,
+ "tag": "A bear with no head got her out of bed and rolled her through the house like a hoop",
+ "text": [
+  "In May 1584 a farmer's wife at Ditcheat called Margaret Cooper had been away for a few days, and when she came home she wasn't herself. She talked all day and all night about an old coin that her little boy had found. She wanted it, and she wanted her wedding ring. Her husband knelt down and prayed, and she shouted over the top of him. When they'd got her quiet she said that she'd been out chasing a bear away. It didn't have a head.",
+  "On the night of Sunday 24 May the candle went out. She called to her husband that there was something in the room like a snail, and it was carrying a light. He fetched his brother and her sister, and they brought another candle, and they couldn't see anything. \"If you see nothing now,\" she said, \"you shall see something by and by.\"",
+  "Then a bear came up to the bed. It had no head and no tail. Her husband hit it with a stool, and it sounded as if he'd hit a mattress. It took her out of the bed, and pushed her head down between her knees, and rolled her along like a hoop, through three rooms and down the stairs. They could hear the two of them down there in the hall, and there was a terrible smell, and flames. It went on for a quarter of an hour. None of them dared to go down.",
+  "\"Now he is gone,\" she said, and she came back up by herself and got into bed. Later on she cried, and said that she was sorry for everything that she'd ever done wrong, and the bear didn't come back.",
+  "There were seven of them there that night, and they all put their names to it, and it was printed in London that year with a picture of the bear. Thirty years later another printer took the date out and sold it again as news. In the 1880s a man who had read it very carefully said that Mrs Cooper had had a fit."
+ ],
+ "visit": "It's a village with a big old church in the middle. Nobody knows which house it was.",
+ "grade": {
+  "last": "24 May 1584",
+  "by": "Seven people, who all signed it",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Emanuel Green, On some Somerset Chap-Books, 1878, with the words of 1584",
+   "https://archive.org/details/proceedingsofsom2324some"
+  ],
+  [
+   "The Archaeological Journal, 1886, on the same",
+   "https://archive.org/details/archaeologicaljo43brit"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The coin, the snail, the bear, the stairs, and the printer in 1614",
+   "src": "https://archive.org/details/proceedingsofsom2324some"
+  },
+  {
+   "says": "Margaret Cooper's name, and the man who said that it was a fit",
+   "src": "https://archive.org/details/archaeologicaljo43brit"
+  }
+ ],
+ "im": {
+  "f": "bear-without-head-printed-1584",
+  "w": 697,
+  "h": 533,
+  "c": {
+   "a": "Woodcut of 1584, from Ernest E. Baker's copy, 1886",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/atrueandmostdre00bakegoog/page/n9"
+  },
+  "cap": "The bear without a head, as it was printed in 1584",
+  "whole": 1,
+  "x": [
+   {
+    "f": "front-page-pamphlet-that-sold-london",
+    "w": 695,
+    "h": 1100,
+    "c": {
+     "a": "Thomas Nelson, London, 1584, from Ernest E. Baker's copy, 1886",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/atrueandmostdre00bakegoog/page/n9"
+    },
+    "cap": "The front page of the pamphlet that was sold in London in 1584",
+    "whole": 1
+   },
+   {
+    "f": "church-manor-house-ditcheat",
+    "w": 1100,
+    "h": 697,
+    "c": {
+     "a": "Nelly Erichsen, Highways and Byways in Somerset, 1912",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/india.history.resource.117214/page/n238"
+    },
+    "cap": "The church and the manor house at Ditcheat"
+   }
+  ]
+ },
+ "ex": null
+}

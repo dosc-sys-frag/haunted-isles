@@ -29,14 +29,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "stonehenge",
-  "w": 900,
-  "h": 675,
+  "f": "stonehenge-thunderstorm-shepherd-lying-ground-some",
+  "w": 1100,
+  "h": 765,
   "c": {
-   "a": "Stefan Kühn",
-   "l": "GFDL",
-   "u": "https://commons.wikimedia.org/wiki/File:Stonehenge_Total.jpg"
-  }
+   "a": "Robert Wallis after J. M. W. Turner, 1829",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/c230a12e-9564-59ef-af51-5f755e88c766.jpeg"
+  },
+  "cap": "Stonehenge in a thunderstorm. The shepherd is lying on the ground with some of his sheep, and his dog is howling",
+  "x": [
+   {
+    "f": "stonehenge-just-getting-light",
+    "w": 1100,
+    "h": 797,
+    "c": {
+     "a": "Frank Short after J. M. W. Turner, 1897",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/6be068ad-4fa4-5818-b68e-3102cbf7811b.jpeg"
+    },
+    "cap": "Stonehenge when it's just getting light"
+   },
+   {
+    "f": "among-stones-1867",
+    "w": 1100,
+    "h": 810,
+    "c": {
+     "a": "Ordnance Survey, 1867",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/853eb463-882e-5af1-9e41-476818f0b3d8.jpeg"
+    },
+    "cap": "In among the stones in 1867"
+   },
+   {
+    "f": "stonehenge",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Stefan Kühn",
+     "l": "GFDL",
+     "u": "https://commons.wikimedia.org/wiki/File:Stonehenge_Total.jpg"
+    },
+    "cap": "Stonehenge today"
+   }
+  ]
  },
  "ex": null
 }

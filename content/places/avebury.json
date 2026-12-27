@@ -33,14 +33,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "avebury",
-  "w": 900,
-  "h": 600,
+  "f": "how-somebody-1840s-thought-that-avebury",
+  "w": 939,
+  "h": 596,
   "c": {
-   "a": "MikPeach",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Wiltshire-Avebury.jpg"
-  }
+   "a": "Wood engraving in Charles Knight, Old England, 1845",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/oldenglandpictor01knig/page/n22"
+  },
+  "cap": "How somebody in the 1840s thought that Avebury looked when all the stones were standing",
+  "x": [
+   {
+    "f": "some-stones-avebury-before-buried-ones",
+    "w": 1100,
+    "h": 896,
+    "c": {
+     "a": "Nelly Erichsen, in Edward Hutton, Highways and Byways in Wiltshire, 1917",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysi00hutt/page/n334"
+    },
+    "cap": "Some of the stones at Avebury, before the buried ones were dug up again"
+   },
+   {
+    "f": "avebury",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "MikPeach",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Wiltshire-Avebury.jpg"
+    },
+    "cap": "Avebury from the air"
+   }
+  ]
  },
  "ex": {
   "f": "silbury",

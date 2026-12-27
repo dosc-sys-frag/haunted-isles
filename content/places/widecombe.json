@@ -1,0 +1,90 @@
+{
+ "id": "widecombe",
+ "nat": "England",
+ "n": "The fire in the church",
+ "pl": "St Pancras' Church, Widecombe-in-the-Moor, Dartmoor, Devon",
+ "k": "strange",
+ "era": "21 October 1638",
+ "lat": 50.57678,
+ "lon": -3.81084,
+ "tag": "The church was wrecked and full of smoke, and the vicar thought that they should finish the prayers",
+ "text": [
+  "On the afternoon of Sunday 21 October 1638 it got so dark in the church at Widecombe that nobody could read. Then there was thunder, like cannons, and a ball of fire came in at the window and went right through the church. It smelled of brimstone. People fell down on top of each other. They thought that it was the end of the world, and that they were already in Hell.",
+  "Some people were burnt and their clothes weren't touched, and some had their clothes burnt off them and weren't hurt at all. A boy had half his hat taken off. Benches were turned upside down with people still sitting on them. The vicar wasn't touched, and his wife, who was sitting near him, was badly burnt. Stones came off the tower as if a hundred men were throwing them. At least four people died.",
+  "When it was over there wasn't a sound. Then a man called Ralph Rouse, who sold wine, stood up. \"Neighbours,\" he said, \"in the name of God, shall we venture out of the church?\" The vicar said that it was best to finish the prayers, because it would be better to die there than anywhere else. They looked round at what was left of it, and they went outside.",
+  "People could read about it in London within a month, and nobody said anything about the Devil. He came into it later. There was a man at Widecombe, people say, who gambled, and he'd made a bargain. If he ever went to sleep in church, the Devil could take him away.",
+  "That Sunday a tall man on a black horse stopped at the inn at Poundsgate and asked the way. When he drank his ale they could hear it hiss as it went down. The gambler was asleep in his seat with the cards still in his hand. The stranger tied his horse to the tower, and picked him up, and went out through the roof with him. When they looked in the till at the inn, the money that he'd paid with had turned into dead leaves."
+ ],
+ "visit": "The church is in the middle of the village, and it's one of the best known on Dartmoor. Inside there are old boards with a poem about the storm.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "A True Relation, printed in London in 1638, in Devon and Cornwall Notes and Queries",
+   "https://archive.org/details/devoncornwallnot03exetuoft"
+  ],
+  [
+   "Arthur H. Norway, Highways and Byways in Devon and Cornwall, 1897",
+   "https://archive.org/details/highwaysbywaysi00norw"
+  ],
+  [
+   "Dartmoor National Park, the legend of the evil rider",
+   "https://www.dartmoor.gov.uk/learning/dartmoor-legends/the-legend-of-the-evil-rider"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Everything that happened in the church on 21 October 1638, and what they said afterwards",
+   "src": "https://archive.org/details/devoncornwallnot03exetuoft"
+  },
+  {
+   "says": "The Devil, and the stories that came later",
+   "src": "https://archive.org/details/highwaysbywaysi00norw"
+  },
+  {
+   "says": "The rider",
+   "src": "https://www.dartmoor.gov.uk/learning/dartmoor-legends/the-legend-of-the-evil-rider"
+  }
+ ],
+ "im": {
+  "f": "storm-widecombe-old-woodcut-stones-are",
+  "w": 1100,
+  "h": 708,
+  "c": {
+   "a": "From Richard Burton's Admirable Curiosities, 1684, reprinted in 1905",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/devoncornwallnot03exetuoft/page/n118"
+  },
+  "cap": "The storm at Widecombe, in an old woodcut. Stones are flying off the tower, there's a cloud of fire in the church, and the vicar's still in the pulpit",
+  "x": [
+   {
+    "f": "top-another-old-print-dots-show",
+    "w": 1100,
+    "h": 1099,
+    "c": {
+     "a": "Old print of the storm of 1638, reprinted in 1905",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/devoncornwallnot03exetuoft/page/n125"
+    },
+    "cap": "The top of another old print of it. The dots show which way the ball of fire went"
+   },
+   {
+    "f": "old-well-widecombe-1900",
+    "w": 731,
+    "h": 1100,
+    "c": {
+     "a": "T. A. Falcon, Dartmoor Illustrated, 1900",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/dartmoorillustra00falcuoft/page/n114"
+    },
+    "cap": "The old well at Widecombe, in about 1900"
+   }
+  ]
+ },
+ "ex": null
+}

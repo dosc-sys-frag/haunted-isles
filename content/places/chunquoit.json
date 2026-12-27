@@ -42,14 +42,28 @@
   }
  ],
  "im": {
-  "f": "chunquoit",
-  "w": 900,
-  "h": 450,
+  "f": "quoit-1870-under-dark-sky",
+  "w": 1100,
+  "h": 690,
   "c": {
-   "a": "Jim Champion (treehouse1977)",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Chun_Quoit.jpg"
-  }
+   "a": "J. T. Blight, in W. C. Borlase, Naenia Cornubiae, 1872",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/naeniacornubiaed00borluoft/page/n77"
+  },
+  "cap": "The quoit in about 1870, under a dark sky",
+  "x": [
+   {
+    "f": "chunquoit",
+    "w": 900,
+    "h": 450,
+    "c": {
+     "a": "Jim Champion (treehouse1977)",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Chun_Quoit.jpg"
+    },
+    "cap": "Chûn Quoit today"
+   }
+  ]
  },
  "ex": null
 }

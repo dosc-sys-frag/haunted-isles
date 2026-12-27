@@ -53,7 +53,21 @@
    "a": "The original uploader was Rbrwr at English Wikipedia.",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Durdham_Down_(750px).jpg"
-  }
+  },
+  "cap": "The Downs today",
+  "x": [
+   {
+    "f": "view-downs-two-hundred-years-ago",
+    "w": 1100,
+    "h": 673,
+    "c": {
+     "a": "Harriden after G.W. Manby, early 1800s",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/03c09a69-210d-5b1c-ab5d-eb51c6b033d1.jpeg"
+    },
+    "cap": "The view from the Downs about two hundred years ago"
+   }
+  ]
  },
  "ex": null
 }

@@ -45,7 +45,21 @@
    "a": "Jim Linwood",
    "l": "CC BY 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:The_Royal_Castle_Hotel,_Dartmouth.jpg"
-  }
+  },
+  "cap": "The hotel today",
+  "x": [
+   {
+    "f": "dartmouth-1830-real-coaches-still-came",
+    "w": 1100,
+    "h": 683,
+    "c": {
+     "a": "Thomas Allom, in Devonshire and Cornwall Illustrated, 1832",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/devonshirecornwa00britrich/page/n126"
+    },
+    "cap": "Dartmouth in about 1830, when real coaches still came"
+   }
+  ]
  },
  "ex": null
 }

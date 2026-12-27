@@ -1,0 +1,62 @@
+{
+ "id": "shebbear",
+ "nat": "England",
+ "n": "The Devil's Stone",
+ "pl": "Shebbear, near Holsworthy, Devon",
+ "k": "strange",
+ "era": "5 November, every year",
+ "lat": 50.86142,
+ "lon": -4.22025,
+ "tag": "They turn it over once a year in case the Devil has got underneath it",
+ "text": [
+  "There's a big lump of rock under an oak tree outside the churchyard at Shebbear, and it weighs more than half a ton. It isn't like any other stone near there. People say that the Devil was carrying it. He was running away from Northlew, because it was so cold there that he thought he'd catch his death, and he dropped it.",
+  "On the evening of 5 November the bell-ringers go up into the tower and ring all the bells at once, any old how, to make as much noise as they can. Then they come out with crowbars and turn the stone over. The Devil might have got underneath it since last year. If they don't do it something terrible will happen to the village, or the crops will fail.",
+  "In November 1939, when the war had just started, they left it alone. The news was so bad that a week later they all went out and turned it over.",
+  "It took nine of them in 2024. One had been fetched at the last minute because they were short, and he'd done it many times, and so had his father. He was a month away from being ninety.",
+  "Nobody knows how old it is. The people who used to go round Devon writing down things like that never mentioned it."
+ ],
+ "visit": "The stone is under a tree in the middle of the village, next to the churchyard, and you can see it at any time. People come to watch on 5 November, in the evening.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Shebbear village, on the stone",
+   "https://www.shebbearvillage.co.uk/people/the-devils-stone/"
+  ],
+  [
+   "Towers and Bells of Devon, on the ringers",
+   "https://archive.org/details/bells-of-devon-vol-1-crop-adjshrp-2"
+  ],
+  [
+   "Ralph Whitlock, The Folklore of Devon, 1977",
+   "https://archive.org/details/folkloreofdevon0000whit"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Northlew, the cold, the crops, and the nine people in 2024",
+   "src": "https://www.shebbearvillage.co.uk/people/the-devils-stone/"
+  },
+  {
+   "says": "The bells, the crowbars and the year they left it",
+   "src": "https://archive.org/details/bells-of-devon-vol-1-crop-adjshrp-2"
+  }
+ ],
+ "im": {
+  "f": "devil-air-print-1600s-hes-got",
+  "w": 1100,
+  "h": 624,
+  "c": {
+   "a": "After Jacques Callot, The Temptation of St Anthony, Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/acf6de24-b1cb-5eaf-b8b5-ebcec69788cd.jpeg"
+  },
+  "cap": "The Devil in the air, in a print from the 1600s. He's got a chain and not a stone, and it wasn't made for Shebbear"
+ },
+ "ex": null
+}

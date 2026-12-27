@@ -42,7 +42,22 @@
    "a": "Brian Robert Marshall",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Alton_Barnes_White_Horse_-_geograph.org.uk_-_1744619.jpg"
-  }
+  },
+  "cap": "The white horse on the hill above Alton Barnes",
+  "x": [
+   {
+    "f": "pamphlet-1678-field-oats-hertfordshire-that",
+    "w": 466,
+    "h": 656,
+    "c": {
+     "a": "The Mowing-Devil, 1678",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/218ef517-a8ad-5804-824f-9b058d3530ab.jpeg"
+    },
+    "cap": "A pamphlet from 1678 about a field of oats in Hertfordshire that the Devil was supposed to have cut in one night",
+    "whole": 1
+   }
+  ]
  },
  "ex": {
   "f": "x_crop",

@@ -1,0 +1,99 @@
+{
+ "id": "witchladder",
+ "nat": "England",
+ "n": "The witches' ladder",
+ "pl": "Wellington, Somerset",
+ "k": "strange",
+ "era": "Found about 1878",
+ "lat": 50.97291,
+ "lon": -3.24472,
+ "tag": "It was a rope with feathers in it, and it was hidden in the roof with six brooms and an armchair",
+ "text": [
+  "In about 1878 some workmen were pulling down an old farmhouse in Wellington. The walls were made of mud and they were very thick. Between the bedroom ceiling and the thatch they found a space with no way into it. There were six brooms in it, and an old armchair, and a rope laid out on the floor beside them. The rope had feathers sticking out of it all the way along, goose and crow.",
+  "The workmen knew what it was as soon as they saw it. The brooms were for the witches to ride, they said, and the chair was for them to sit down in, and the rope was for climbing over the roof. It was a witches' ladder.",
+  "A doctor got hold of the rope, and he tried to find out more. He'd been told of two women who were supposed to be witches, and they both died before he could ask them. An old woman said that witches used a candle with pins in it, and an onion with pins in it, and a rope with feathers. She wouldn't tell him what any of them was for. When a professor called Edward Tylor showed it to a lot of learned men in 1887, two of them stood up and said that it was for frightening deer.",
+  "Tylor didn't believe them. His wife's family came from Wellington, and he knew what went on there. In April 1872 some men were drinking at the Barley Mow, just outside the town, when the wind blew something down the chimney. It was four onions. They were stuck all over with pins, and each of them had a piece of paper on it with somebody's name. When you hung one up in the smoke it dried out, and so did the person. The landlord had done it. One of the names belonged to a magistrate who wanted to stop people drinking.",
+  "The rope is in the Pitt Rivers Museum in Oxford now, and so is one of the onions. It has a shoemaker's name on it."
+ ],
+ "visit": "There's nothing to see in Wellington, and the house was pulled down. The rope and the onion are in the Pitt Rivers Museum in Oxford, which is free.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Abraham Colles, A Witches' Ladder, The Folk-Lore Journal, 1887",
+   "https://archive.org/details/folklorejournal05folkuoft"
+  ],
+  [
+   "F. T. Elworthy, The Evil Eye, 1895",
+   "https://archive.org/details/evileyeaccountof00elwo"
+  ],
+  [
+   "Pitt Rivers Museum, on the onion",
+   "https://web.prm.ox.ac.uk/england/englishness-tylors-onion.html"
+  ],
+  [
+   "Pitt Rivers Museum, on the ladder",
+   "https://web.prm.ox.ac.uk/england/englishness-witchs-ladder.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The roof, the brooms, the chair, the rope and the old woman",
+   "src": "https://archive.org/details/folklorejournal05folkuoft"
+  },
+  {
+   "says": "How the onion works",
+   "src": "https://archive.org/details/evileyeaccountof00elwo"
+  },
+  {
+   "says": "The Barley Mow, in April 1872, and the landlord",
+   "src": "https://web.prm.ox.ac.uk/england/englishness-tylors-onion.html"
+  },
+  {
+   "says": "The two men who stood up in 1887",
+   "src": "https://web.prm.ox.ac.uk/england/englishness-witchs-ladder.html"
+  }
+ ],
+ "im": {
+  "f": "rope-feathers-that-found-roof-wellington",
+  "w": 282,
+  "h": 1100,
+  "c": {
+   "a": "The Folk-Lore Journal, vol. 5, 1887",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/folklorejournal05folkuoft/page/n8"
+  },
+  "cap": "The rope with feathers in it that was found in the roof at Wellington",
+  "whole": 1,
+  "x": [
+   {
+    "f": "pigs-heart-stuck-full-pins-thorns",
+    "w": 725,
+    "h": 855,
+    "c": {
+     "a": "F.T. Elworthy, The Evil Eye, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/evileyeaccountof00elwo/page/n70"
+    },
+    "cap": "A pig's heart stuck full of pins and thorns, found up a chimney at Ashbrittle, a few miles from Wellington"
+   },
+   {
+    "f": "another-heart-nail-through-chimney-staplegrove",
+    "w": 898,
+    "h": 960,
+    "c": {
+     "a": "F.T. Elworthy, The Evil Eye, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/evileyeaccountof00elwo/page/n71"
+    },
+    "cap": "Another heart, with a nail through it, from a chimney at Staplegrove near Taunton"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,84 @@
+{
+ "id": "wulfric",
+ "nat": "England",
+ "n": "The hermit in the iron shirt",
+ "pl": "St Michael's Church, Haselbury Plucknett, Somerset",
+ "k": "strange",
+ "era": "1125 to 1154",
+ "lat": 50.89541,
+ "lon": -2.75303,
+ "tag": "He lived in one room for 29 years, and he could see what was happening down at the river",
+ "text": [
+  "Wulfric was a priest who liked hunting much better than he liked praying. One day when he was out with his dogs a beggar asked him for one of the new coins. He said that he didn't know if he had any. \"Look in your purse,\" said the beggar, \"and you'll find two and a half.\" He looked, and there they were. After that he gave it all up. In 1125 he went into a small room on the cold side of the church at Haselbury, and he never came out again.",
+  "A knight gave him a shirt made of iron rings, and he wore it next to his skin. He said his prayers at night sitting in a tub of cold water. The shirt came down so far that he couldn't kneel. He told the knight to cut a piece off the bottom with a pair of scissors, and it cut like cloth. People came and begged for the rings that fell off, because they made you better.",
+  "He told Henry I that he hadn't got long to live, and he was right. He told Stephen that he was going to be king. A boy who had been sent to him with three loaves only gave him one, and when he went back for the other two they'd turned into stones.",
+  "There was a man who had sold himself to the Devil. He was sorry, and he set out to see Wulfric. When he was crossing the river at Haselbury something took hold of him and held him under the water. Wulfric was shut up in his room, and nobody had told him, but he knew. He sent his priest running down there with a cross and some holy water. They got the man out, and he went home forgiven.",
+  "A mouse was chewing his cloak once, and he shouted at it, and it ran up to his feet and died. He died himself on 20 February 1154. The monks from Montacute came to take his body away, because a saint was worth a lot of money. The priest at Haselbury wouldn't let them have him. He buried him under the floor of his room, and then he moved him, and later on he moved him again. Wulfric is somewhere at the west end of the church, and nobody knows where."
+ ],
+ "visit": "It's the village church, near Crewkerne. His room was on the north side, where the vestry is.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "C. H. Poole, Customs, Superstitions, and Legends of Somerset, 1877",
+   "https://archive.org/details/customssupersti00poolgoog"
+  ],
+  [
+   "S. Baring-Gould, The Lives of the Saints, February",
+   "https://www.gutenberg.org/ebooks/45604"
+  ],
+  [
+   "Off the Beaten Track in Somerset, on where he is now",
+   "https://offthebeatentrackinsomerset.blogspot.com/2025/04/wulfric-of-haselbury.html"
+  ],
+  [
+   "University of Exeter, on a visit to his church",
+   "https://sites.exeter.ac.uk/medievalstudies/2017/06/03/anchorites-monks-and-medievalists-a-day-trip-to-haselbury-plucknett-and-forde-abbey/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The iron shirt, the scissors, the loaves, the river and the mouse",
+   "src": "https://archive.org/details/customssupersti00poolgoog"
+  },
+  {
+   "says": "The beggar and the two and a half coins",
+   "src": "https://www.gutenberg.org/ebooks/45604"
+  },
+  {
+   "says": "20 February 1154, and the priest who moved him twice",
+   "src": "https://offthebeatentrackinsomerset.blogspot.com/2025/04/wulfric-of-haselbury.html"
+  }
+ ],
+ "im": {
+  "f": "devil-comes-hermits-door-isnt",
+  "w": 1100,
+  "h": 803,
+  "c": {
+   "a": "Medieval drawing, in Rotha Mary Clay, The Hermits and Anchorites of England, 1914",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b28987342/page/n197"
+  },
+  "cap": "The Devil comes to a hermit's door. It isn't Wulfric, but he lived like this",
+  "x": [
+   {
+    "f": "king-asks-hermit-whats-going-happen",
+    "w": 1100,
+    "h": 1079,
+    "c": {
+     "a": "Medieval drawing, in Rotha Mary Clay, The Hermits and Anchorites of England, 1914",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b28987342/page/n236"
+    },
+    "cap": "A king asks a hermit what's going to happen. This is St Guthlac, but two kings did the same with Wulfric",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

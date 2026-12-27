@@ -12,6 +12,7 @@
   "It snowed hard over south Devon on the night of 8 February 1855, and when people opened their doors in the morning something had been past. There was a line of small hoofprints in the snow, one directly in front of another, as if whatever made them had been walking on two legs along a tightrope. They followed the line down the street, and it went on into the next village, and out across the fields.",
   "Whatever it was, it didn't go round things. The prints went up to a wall fourteen feet high and carried on from the other side of it, with the snow on the top untouched, or else they went along the top. They went over the roofs of houses. They came up to one side of a haystack and went on from the other. In one place they led into a drainpipe four inches wide and came out at the far end. They reached the bank of the Exe, where it's two miles across, and there they were again on the opposite shore.",
   "By evening everybody knew whose feet they were. Men went out with guns and dogs to follow the trail, and one pack of hounds is said to have come back out of a wood howling. People wouldn't leave their houses after dark.",
+  "It had happened in Devon before. In 1850 somebody wrote to a magazine about the Dewerstone, a great rock on the southern edge of Dartmoor. There had been deep snow, and there were prints in it going all the way up to the top. One of them was a bare human foot, and the other was a cloven hoof.",
   "Donkeys, badgers, mice and a runaway balloon have all been suggested. The marks were reported from more than thirty places, and the vicar of Clyst St George kept letters and tracings of them in a box, which was found again in the 1950s."
  ],
  "visit": "Topsham, Lympstone and Exmouth are on the Exe Estuary Trail, on foot or by bike.",
@@ -25,19 +26,29 @@
   [
    "Wikipedia",
    "https://en.wikipedia.org/wiki/Devil's_Footprints"
+  ],
+  [
+   "A note from 1850 on the Dewerstone, printed again by the Devonshire Association in 1876",
+   "https://archive.org/details/ReportTransactionsOfTheDevonshireAssociationVol81876"
   ]
  ],
  "checked": null,
- "claims": [],
- "im": {
-  "f": "hoofmarks",
-  "w": 500,
-  "h": 159,
-  "c": {
-   "a": "Raimond Spekking",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Topsham._Ferry_Road%2C_River_Exe-9172-74.jpg"
+ "claims": [
+  {
+   "says": "The bare foot and the cloven hoof on the Dewerstone, in 1850",
+   "src": "https://archive.org/details/ReportTransactionsOfTheDevonshireAssociationVol81876"
   }
+ ],
+ "im": {
+  "f": "dewerstone-edge-dartmoor-people-were-already",
+  "w": 810,
+  "h": 1100,
+  "c": {
+   "a": "In Samuel Rowe, A Perambulation of Dartmoor, 1896 edition",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/perambulationofa00rowe/page/n227"
+  },
+  "cap": "The Dewerstone, on the edge of Dartmoor. People were already saying in 1850 that the Devil had left his prints in the snow here"
  },
  "ex": null
 }

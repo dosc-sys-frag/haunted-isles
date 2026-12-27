@@ -1,0 +1,82 @@
+{
+ "id": "howard",
+ "nat": "England",
+ "n": "Lady Howard and the blade of grass",
+ "pl": "Okehampton Castle, Okehampton, Devon",
+ "k": "haunt",
+ "era": "Told since the early 1800s",
+ "lat": 50.73085,
+ "lon": -4.00815,
+ "tag": "She has to pick all the grass in the park, and she can only carry one blade a night",
+ "text": [
+  "Lady Howard lived in Tavistock in the 1600s, and she still can't rest. Every night at twelve o'clock she runs out of the old gateway of her house as a hound, and goes along the edge of the moor to Okehampton, sixteen miles away. She picks one blade of grass in the castle park, and carries it back in her mouth, and she has to be home before the cock crows. When she's picked every blade of grass in the park she'll have finished, and the world will end.",
+  "She must have done something very wicked, and in the 1820s nobody in Tavistock could tell you what it was. But nearly all the old people had seen her, or knew somebody who had. Some of them had seen her as a calf. A good many had seen a sack of wool, rolling along the road from the gateway, and it was full of eyes.",
+  "Sometimes she had a coach, and it was made of bones. One old man said that he'd seen her go by in it scores of times. A lady who was walking home from a party one night heard the church clock strike twelve as she was going past the gateway, and the hound came out.",
+  "Sabine Baring-Gould heard about her when he was a boy. In his story the coachman had no head, and a black dog ran in front of them breathing fire, and if the coach stopped at your door somebody in the house would be dead by the morning. When he was older he went and found the list of everything that Lady Howard owned when she died. She'd never had a coach.",
+  "The castle is a ruin on a hill above the river. There's still plenty of grass."
+ ],
+ "visit": "English Heritage looks after the castle. There's a charge, and it's usually shut in the winter. The old gateway is in Tavistock, beside the main road.",
+ "grade": {
+  "last": "The early 1800s",
+  "by": "A lady going home from a party, and most of Tavistock",
+  "temper": 2,
+  "place": 2
+ },
+ "src": [
+  [
+   "Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+   "https://www.gutenberg.org/ebooks/48507"
+  ],
+  [
+   "Mrs Bray, Legends, Superstitions and Sketches of Devonshire, 1838",
+   "https://archive.org/details/legendssuperstit02brayuoft"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The hound, the grass, the coach, the old man, and the list of what she owned, from the early 1800s",
+   "src": "https://www.gutenberg.org/ebooks/48507"
+  },
+  {
+   "says": "The calf, and the sack full of eyes",
+   "src": "https://archive.org/details/legendssuperstit02brayuoft"
+  }
+ ],
+ "im": {
+  "f": "gateway-okehampton-castle-1900",
+  "w": 741,
+  "h": 1100,
+  "c": {
+   "a": "T. A. Falcon, Dartmoor Illustrated, 1900",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/dartmoorillustra00falcuoft/page/n246"
+  },
+  "cap": "A gateway in Okehampton Castle, in about 1900",
+  "x": [
+   {
+    "f": "lady-howard-she-alive",
+    "w": 791,
+    "h": 1100,
+    "c": {
+     "a": "After Van Dyck, in Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/devonshirecharac00bariuoft/page/n250"
+    },
+    "cap": "Lady Howard when she was alive"
+   },
+   {
+    "f": "castle-1830-hill-above-river",
+    "w": 1100,
+    "h": 679,
+    "c": {
+     "a": "Thomas Allom, in Devonshire and Cornwall Illustrated, 1832",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/devonshirecornwa00britrich/page/n122"
+    },
+    "cap": "The castle in about 1830, on its hill above the river"
+   }
+  ]
+ },
+ "ex": null
+}

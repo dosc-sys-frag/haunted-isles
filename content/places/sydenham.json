@@ -1,0 +1,72 @@
+{
+ "id": "sydenham",
+ "nat": "England",
+ "n": "The Major who came back late",
+ "pl": "Dulverton, Somerset",
+ "k": "haunt",
+ "era": "1600s",
+ "lat": 51.04014,
+ "lon": -3.55016,
+ "tag": "He'd promised to be there on the third night, and it took him six weeks",
+ "text": [
+  "Major Sydenham of Dulverton and his friend Captain Dyke used to argue about whether there was a God. That was in the 1600s, when you could get into trouble for asking. They were clever men, and they'd never been able to settle it. So they agreed that whoever died first would come back and tell the other one. He'd come on the third night after his funeral, between twelve and one, to the little summer house in the Major's garden.",
+  "It was the Major who died. On the third night the Captain went to stay at the house with his cousin, who was a doctor. He asked the servant for the two biggest candles that they had. The doctor told him not to go. The Captain put his watch where he could see it, and at half past eleven he got up, and took a candle in each hand, and went out by the back door. He came in again two and a half hours later. There hadn't been anybody there. \"But I know,\" he said, \"that my Major would surely have come, had he been able.\"",
+  "Six weeks later he took his son to school at Eton, and the doctor went with him, and they stayed at an inn. On the last morning the Captain was a long time getting up. When he came to the doctor's room his hair was on end, and he was shaking all over. \"I have seen my Major,\" he said.",
+  "Somebody had pulled back the curtains of his bed and called him Cap, which was the Major's name for him. \"I could not come at the time appointed,\" the Major said, \"but I am now come to tell you that there is a God, and a very just and terrible one.\" If the Captain didn't turn over a new leaf he'd find out how terrible. Then he walked up and down. There was a sword on the table that he'd given to the Captain. He pulled it out and looked at it. \"Cap, Cap,\" he said, \"this sword did not use to be kept after this manner when it was mine.\" Then he vanished.",
+  "The Captain hardly touched his dinner that day. He'd always been a cheerful man, and he never was again. He lived for two more years."
+ ],
+ "visit": "Dulverton is a small town on the edge of Exmoor. We don't know which house was the Major's.",
+ "grade": {
+  "last": "The 1600s, at an inn at Eton",
+  "by": "Captain Dyke",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Joseph Glanvill, Saducismus Triumphatus, with James Douch's letter",
+   "https://archive.org/details/bim_early-english-books-1641-1700_saducismus-triumphatus_glanvill-joseph_1700"
+  ],
+  [
+   "Emanuel Green, On some Somerset Chap-Books, 1878, with the words of 1584",
+   "https://archive.org/details/proceedingsofsom2324some"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The promise, the candles, the curtains and the sword, from the cousin who was there in the 1600s",
+   "src": "https://archive.org/details/bim_early-english-books-1641-1700_saducismus-triumphatus_glanvill-joseph_1700"
+  },
+  {
+   "says": "Sold at fairs as a penny book in 1788",
+   "src": "https://archive.org/details/proceedingsofsom2324some"
+  }
+ ],
+ "im": {
+  "f": "ghost-comes-somebodys-bedside-old-french",
+  "w": 1100,
+  "h": 841,
+  "c": {
+   "a": "La Beauce and Minne, 1800s",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/398e813c-2131-5f74-9585-74be4586fe82.jpeg"
+  },
+  "cap": "A ghost comes to somebody's bedside. It's an old French print and not the Major",
+  "x": [
+   {
+    "f": "book-that-majors-story-told",
+    "w": 579,
+    "h": 1100,
+    "c": {
+     "a": "Joseph Glanvill, Saducismus Triumphatus, edition of 1700",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/saducismustriump00glan/page/n8"
+    },
+    "cap": "The book that the Major's story was told in",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

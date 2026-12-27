@@ -30,14 +30,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "knowlton",
-  "w": 900,
-  "h": 675,
+  "f": "knowlton-church-1890s-covered-ivy",
+  "w": 1100,
+  "h": 850,
   "c": {
-   "a": "Chris Gunns",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Remains_of_Knowlton_church_and_henge_-_geograph.org.uk_-_1295979.jpg"
-  }
+   "a": "Photograph in the Proceedings of the Dorset Natural History and Antiquarian Field Club, 1896",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/proceedings17dorsuoft/page/n235"
+  },
+  "cap": "Knowlton church in the 1890s, when it was covered in ivy",
+  "x": [
+   {
+    "f": "knowlton",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Chris Gunns",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Remains_of_Knowlton_church_and_henge_-_geograph.org.uk_-_1295979.jpg"
+    },
+    "cap": "Knowlton church today"
+   }
+  ]
  },
  "ex": null
 }

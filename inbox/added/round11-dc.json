@@ -1,0 +1,1000 @@
+[
+ {
+  "type": "place",
+  "id": "pellar",
+  "nat": "England",
+  "n": "The Pellar of Helston",
+  "pl": "Helston, Cornwall",
+  "k": "strange",
+  "era": "Until 1856",
+  "lat": 50.10066,
+  "lon": -5.27578,
+  "tag": "People came to her every spring to be made safe from witches, and she'd learnt it from her family, who'd learnt it from a mermaid",
+  "text": [
+   "A pellar was somebody who could take a spell off you, and in the first half of the 1800s the most famous one in Cornwall was a woman at Helston called Tammy Blee. People went to see her at the end of March. The sun was coming back then, and there were twelve hours of daylight, and that was when a pellar was strongest. You paid her, and she made you safe from witches for a year.",
+   "What you took home was a piece of parchment, two or three inches long, folded up in a little bag. You wore it on your chest. An old lady who had one died, and somebody looked inside. There was a drawing of a thing like a bird with four wings. It was sitting on a big egg, and it was holding out a smaller one with its foot. Underneath was one of the names of God. Others had five words on them, SATOR AREPO TENET OPERA ROTAS, written in a square, so that you can read them forwards or backwards or up or down. The pellars couldn't have told you what any of it meant.",
+   "If you were too ill to come, Tammy got on her horse and brought you your parchment, and it was put in your pillow. She found thieves as well. If you'd had something stolen, you only had to tell people that you were going to the pellar, and quite often it was given back.",
+   "She had a husband who did it too, called James Thomas. He had to leave that part of Cornwall in a hurry when the magistrates were after him. She said that he'd never been any good without her, because she was the one with the real pellar blood.",
+   "She said that she came from an old family of pellars, and the first of them was a man from Cury, near the Lizard. He found a mermaid in a pool with the tide going out, and he carried her down to the sea on his back, and she gave him three wishes. He didn't ask for money. He wanted to be able to break spells, and cure people, and catch thieves. She gave him her comb, so that he could call her if he needed to know anything else. In the 1860s the family still had it, and they'd show it to you. Some people said that it was a bit of a shark's jaw."
+  ],
+  "visit": "Helston is an ordinary market town, and nobody knows which house was hers. A portrait of her belongs to the Royal Cornwall Museum in Truro.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Bottrell, Stories and Folk-Lore of West Cornwall, 1880",
+    "https://www.gutenberg.org/ebooks/75799"
+   ],
+   [
+    "Robert Hunt, Popular Romances of the West of England, 1865",
+    "https://archive.org/details/popularromanceso00huntuoft"
+   ],
+   [
+    "Robert Hunt, the second series, 1865",
+    "https://www.gutenberg.org/ebooks/59033"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The end of March, the parchment, the bird, the five words and the pillow",
+    "src": "https://www.gutenberg.org/ebooks/75799"
+   },
+   {
+    "says": "The mermaid, the comb and the shark's jaw",
+    "src": "https://archive.org/details/popularromanceso00huntuoft"
+   },
+   {
+    "says": "Her husband, and the real pellar blood",
+    "src": "https://www.gutenberg.org/ebooks/59033"
+   }
+  ],
+  "im": {
+   "f": "charm-like-ones-pellars-gave-out",
+   "w": 1000,
+   "h": 994,
+   "c": {
+    "a": "Woodcut in William Bottrell, Stories and Folk-Lore of West Cornwall, 1880",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/cu31924029890559/page/n200"
+   },
+   "cap": "A charm like the ones the pellars gave out. The magic word gets shorter until there's only one letter left",
+   "x": [
+    {
+     "f": "witches-their-way-through-night-book",
+     "w": 693,
+     "h": 1100,
+     "c": {
+      "a": "George Cruikshank, in Robert Hunt, Popular Romances of the West of England",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cu31924029890609/page/n256"
+     },
+     "cap": "Witches on their way through the night, from a book of Cornish stories. A pellar was who you went to if you thought that one was after you"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "dodge",
+  "nat": "England",
+  "n": "Parson Dodge",
+  "pl": "St Tallan's Church, Talland, near Looe, Cornwall",
+  "k": "haunt",
+  "era": "Early 1700s",
+  "lat": 50.338,
+  "lon": -4.4974,
+  "tag": "He was the vicar, and at night he chased ghosts along the lanes with a whip",
+  "text": [
+   "Richard Dodge was the vicar of Talland for years and years, and he knew about ghosts. He could call them up, and he could send them away to the bottom of the Red Sea by nodding his head. Nobody liked to be out in the lanes there at midnight. You might meet him, and there'd be things running and flying along in front of him, all sorts of shapes, and he'd be coming after them with a whip.",
+   "The rector of Lanreath wrote to him for help. Two men there had gone to law over a piece of moor, and one of them had lost, and it had killed him. Now he was driving across it every night in a black coach, and there were no heads on the horses. A very religious man had gone up there to get rid of him, and he'd lost his mind.",
+   "Dodge and the rector rode up to Blackadown one night and waited. Nothing came. In the end they gave up, and Dodge said goodnight to him and set off home. About a mile down the road his horse stopped, and she wouldn't go on, whatever he did. So he let go of the reins. She turned round and galloped back to the moor with him as fast as she could go.",
+   "There was the coach, with the horses, and the rector was lying on the ground in front of it. The driver was bending over him. Dodge started to say a prayer. \"Dodge is come!\" said the driver. \"I must begone!\" He got back up on his seat and drove away, and nobody ever saw him again. The rector couldn't speak for some time, and what he said didn't make any sense at first, but he got over it.",
+   "Dodge lived to be 92. He's buried at Talland, where the church is by itself on the hill above the bay."
+  ],
+  "visit": "The church is by itself above the bay, on the coast path between Looe and Polperro. The moor was on the other side of Lanreath.",
+  "grade": {
+   "last": "Early 1700s",
+   "by": "Richard Dodge and the rector of Lanreath",
+   "temper": 4,
+   "place": 1
+  },
+  "src": [
+   [
+    "Thomas Bond, Topographical and Historical Sketches of East and West Looe, 1823",
+    "https://archive.org/details/topographicalan00bondgoog"
+   ],
+   [
+    "Robert Hunt, Popular Romances of the West of England, 1865",
+    "https://archive.org/details/popularromanceso00huntuoft"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The whip, the Red Sea, and the gravestone",
+    "src": "https://archive.org/details/topographicalan00bondgoog"
+   },
+   {
+    "says": "The coach, the horse that turned back, and what the driver said, in the early 1700s",
+    "src": "https://archive.org/details/popularromanceso00huntuoft"
+   }
+  ],
+  "im": {
+   "f": "talland-church-where-dodge-vicar-towers",
+   "w": 1100,
+   "h": 895,
+   "c": {
+    "a": "Charles G. Harper, The Cornish Coast (South), 1910",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/cornishcoastsout00harpuoft/page/n70"
+   },
+   "cap": "Talland church, where Dodge was the vicar. The tower's built up the bank and joined on by a porch",
+   "x": [
+    {
+     "f": "coach-horses-caught-storm-night-mail",
+     "w": 1100,
+     "h": 757,
+     "c": {
+      "a": "After James Pollard, 1827",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/b0234937-c071-5303-bef9-5d1def039837.jpeg"
+     },
+     "cap": "A coach and horses caught in a storm at night. It's the mail on Newmarket Heath, and it isn't the one that Dodge met"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "botathen",
+  "nat": "England",
+  "n": "Dorothy Dingley",
+  "pl": "South Petherwin, near Launceston, Cornwall",
+  "k": "haunt",
+  "era": "June and July 1665",
+  "lat": 50.61229,
+  "lon": -4.39087,
+  "tag": "Every morning on his way to school he met a woman who had been dead for eight years",
+  "text": [
+   "In 1665 there was a boy called Bligh who lived at Botathan, near Launceston, and he had stopped talking and wouldn't go to school. His parents thought that he was being lazy. They asked a clergyman called John Ruddle to speak to him. The boy cried. There was a woman who walked past him in one of the fields, he said, two or three times every day. She never said anything, and she always stepped off the path to let him by. He'd known her when he was small. Her name was Dorothy Dingley, and she'd been dead for eight years.",
+   "He'd tried going to school by the lane, and then she was in the lane. If anybody would only come with him, he said, they'd see her too.",
+   "Ruddle got up at five the next morning and went. She came towards them and went by, and he didn't dare to speak to her, or to look round. He had some business in Launceston, and he was away for three weeks. When he came back he took the boy and both his parents. They were halfway across the field when she came over the stile. The dog barked and ran away. She wasn't walking. She slid along, Ruddle said, like children on ice. The old couple had been at her funeral, and they knew her face at once.",
+   "The next day he went by himself, and he did speak to her. She stopped, and she answered him, in a voice that he could hardly hear. They talked for a quarter of an hour. They met once more that evening, after sunset, and she never came again.",
+   "He wrote all that down, and he didn't say what she'd told him. Two hundred years later another Cornish vicar, R. S. Hawker, brought out the diary that Ruddle was supposed to have kept. It's got a magic circle in it, and a secret letter from the bishop, and Dorothy says that the plague is coming. Hawker had almost certainly made it up. The place is still a farm. In the 1890s there was a line across the field that they called Dorothy's path, and when a new boy came to work there they told him about her to frighten him."
+  ],
+  "visit": "South Petherwin is a small village with a big church, near Launceston. The field is on a private farm, so we haven't marked it.",
+  "grade": {
+   "last": "July 1665",
+   "by": "The boy, both his parents, the parson and a dog",
+   "temper": 3,
+   "place": 1
+  },
+  "src": [
+   [
+    "Sabine Baring-Gould, Cornish Characters, 1909, with John Ruddle's own words",
+    "https://www.gutenberg.org/ebooks/41775"
+   ],
+   [
+    "R. S. Hawker, The Botathen Ghost",
+    "https://www.gutenberg.org/ebooks/45316"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The boy, the field, the stile, the ice, the quarter of an hour, and Dorothy's path, in July 1665",
+    "src": "https://www.gutenberg.org/ebooks/41775"
+   },
+   {
+    "says": "The circle, the bishop and the plague",
+    "src": "https://www.gutenberg.org/ebooks/45316"
+   }
+  ],
+  "im": {
+   "f": "clergyman-who-went-meet-her-sabine",
+   "w": 819,
+   "h": 1100,
+   "c": {
+    "a": "Old portrait, in R. S. Hawker, Footprints of Former Men in Far Cornwall, 1903",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/footprintsofform00hawbuoft/page/n210"
+   },
+   "cap": "The clergyman who went to meet her. Sabine Baring-Gould owned this portrait and said it was him",
+   "x": [
+    {
+     "f": "launceston-castle-1830-botathan-few-miles",
+     "w": 1100,
+     "h": 687,
+     "c": {
+      "a": "Thomas Allom, in Devonshire and Cornwall Illustrated, 1832",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/devonshirecornwa00britrich/page/n172"
+     },
+     "cap": "Launceston Castle in about 1830. Botathan is a few miles away"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "porthcurno",
+  "nat": "England",
+  "n": "The ship that sailed up the valley",
+  "pl": "Porthcurno, near Land's End, Cornwall",
+  "k": "haunt",
+  "era": "Last seen about 1830",
+  "lat": 50.05047,
+  "lon": -5.65859,
+  "tag": "It came in through the waves when it was getting dark, and it didn't stop at the beach",
+  "text": [
+   "People didn't like to be in the valley at Porthcurno after dark. When the mist was coming up off the wet ground a ship would come in from the sea. It was black, with one mast and square sails, and usually it had a small boat behind it. It came straight through the breakers and up the sand, and then it went on over the fields as if they were water. There was never anybody on deck. It went up past Bodelan, and turned towards a farm called Chygwidden, a mile from the sea, and there it vanished like smoke. If you'd seen it you had bad luck afterwards.",
+   "In the old days there used to be several of these ships, and they were a warning, and if you counted them you knew how many ships of raiders were on their way.",
+   "Later on people said that the ship belonged to a man who had come home from sea to live at Chygwidden. He'd been a pirate, most people thought. He had chests of money, and a servant who never spoke to anybody but him. They kept a boat at Porthcurno, and they liked to go out in it when there was a storm. In the winter they hunted at night with a pack of hounds, and you'd hear them going across the moor.",
+   "When he died the servant got some men to carry the coffin to the churchyard. The dogs came too, and stood round the grave. The first bit of earth went in, and the servant and the dogs vanished, all of them together. The boat had gone from the beach as well.",
+   "A man from Penberth told somebody in the 1860s that he'd seen the ship himself, thirty years before. He was one of a good many. Nobody seems to have seen it since then."
+  ],
+  "visit": "The beach is open to everybody, and the coast path goes along the top. The farm up the valley is private.",
+  "grade": {
+   "last": "About 1830",
+   "by": "A man from Penberth, and a lot of old people",
+   "temper": 3,
+   "place": 1
+  },
+  "src": [
+   [
+    "Robert Hunt, the second series, 1865",
+    "https://www.gutenberg.org/ebooks/59033"
+   ],
+   [
+    "William Bottrell, Traditions and Hearthside Stories of West Cornwall, 1873",
+    "https://www.gutenberg.org/ebooks/41761"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The ship, the boat behind it, the coffin and the dogs, seen about 1830",
+    "src": "https://www.gutenberg.org/ebooks/59033"
+   },
+   {
+    "says": "The warning, the storms and the hounds",
+    "src": "https://www.gutenberg.org/ebooks/41761"
+   }
+  ],
+  "im": {
+   "f": "ship-one-mast-beach-nanjizal-few",
+   "w": 1100,
+   "h": 939,
+   "c": {
+    "a": "J. T. Blight, A Week at the Land's End, 1861",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/weekatlandsend00blig/page/n146"
+   },
+   "cap": "A ship with one mast on the beach at Nanjizal, a few miles along the coast from Porthcurno. It's a real one",
+   "x": [
+    {
+     "f": "treryn-dinas-headland-other-side-bay",
+     "w": 1100,
+     "h": 792,
+     "c": {
+      "a": "J. T. Blight, A Week at the Land's End, 1861",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/weekatlandsend00blig/page/n178"
+     },
+     "cap": "Treryn Dinas, the headland on the other side of the bay from Porthcurno"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "shovell",
+  "nat": "England",
+  "n": "The Admiral's grave",
+  "pl": "Porth Hellick, St Mary's, Isles of Scilly",
+  "k": "strange",
+  "era": "22 October 1707",
+  "lat": 49.91756,
+  "lon": -6.28425,
+  "tag": "They were going to hang a sailor for saying that they were lost, and he asked if somebody would read him a psalm",
+  "text": [
+   "In October 1707 Admiral Sir Cloudesley Shovell was bringing his fleet home from the Mediterranean, and one of his sailors, who came from Scilly, told an officer that they were going the wrong way. If they went on, he said, they'd be on the rocks. The Admiral didn't want to be told his business by a common sailor. He had him hanged.",
+   "Before they did it the man asked for one thing. He wanted somebody to read him a psalm. They let him choose, and he chose the 109th. It's a curse. It asks for a man's days to be few, and for his children to be beggars. He said it after the chaplain, word for word, in a loud voice, and he said that nobody who had watched him hang would ever get to land. They sewed him up in his hammock with a cannonball and put him over the side.",
+   "The weather had been fine. It got dark, and the wind came up, and somebody looked over the back of the ship and saw him. He'd come out of the hammock, and he was floating along behind them on his back with his face towards them. He kept up with them all the way.",
+   "On the night of 22 October the flagship hit the Gilstone, and sank in a few minutes, and three others went down as well. Nearly two thousand men were drowned. The Admiral was washed up eight miles away on the beach at Porth Hellick. Some people said that he was still alive. An old woman told the parson when she was dying that she'd found him there, and that she'd killed him for his ring.",
+   "The ship really was wrecked, but there isn't a word about the sailor in any of the papers from the time. They buried the Admiral in the sand, and later on he was moved to Westminster Abbey. The hollow where he had been never filled up, however hard it blew. There was grass all round it, but none would grow on the grave."
+  ],
+  "visit": "The beach is on the east side of St Mary's, and the path round the island goes past it. There's a stone where he was buried.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Bottrell, Traditions and Hearthside Stories of West Cornwall, 1873",
+    "https://www.gutenberg.org/ebooks/41761"
+   ],
+   [
+    "M. A. Courtney, Cornish Feasts and Folk-Lore, 1890",
+    "https://www.gutenberg.org/ebooks/54637"
+   ],
+   [
+    "Jessie Mothersole, The Isles of Scilly, 1910",
+    "https://archive.org/details/islesofscillythe00moth"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The warning, the psalm, the hammock and the wreck on 22 October 1707",
+    "src": "https://www.gutenberg.org/ebooks/41761"
+   },
+   {
+    "says": "The old woman and the ring",
+    "src": "https://www.gutenberg.org/ebooks/54637"
+   },
+   {
+    "says": "The hollow and the grass",
+    "src": "https://archive.org/details/islesofscillythe00moth"
+   }
+  ],
+  "im": {
+   "f": "wreck-moonlight-this-isnt-admirals-ship",
+   "w": 1031,
+   "h": 758,
+   "c": {
+    "a": "Caspar David Friedrich, about 1835",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/ab75c5a2-0eac-54a1-8624-247228a619b0.jpeg"
+   },
+   "cap": "A wreck in the moonlight. This isn't the Admiral's ship, and it was painted more than a hundred years later",
+   "x": [
+    {
+     "f": "sir-cloudesley-shovell-little-picture-underneath",
+     "w": 587,
+     "h": 900,
+     "c": {
+      "a": "Engraved by J. Chapman, about 1800",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/494cb3a9-4998-539a-9cdc-c9e53730cbfc.jpeg"
+     },
+     "cap": "Sir Cloudesley Shovell. The little picture underneath him is the ship going on to the rocks"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 10,
+    "day": 22,
+    "label": "22 October 1707",
+    "kind": "was",
+    "where": "Isles of Scilly",
+    "link": "shovell",
+    "text": "The Admiral's ship hit the rocks, with somebody floating along behind it."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "rabbit",
+  "nat": "England",
+  "n": "The white rabbit",
+  "pl": "St Petroc's Church, Egloshayle, near Wadebridge, Cornwall",
+  "k": "haunt",
+  "era": "Told in 1897",
+  "lat": 50.51276,
+  "lon": -4.82117,
+  "tag": "It looks like somebody's pet, and when the moon's bright it follows people home",
+  "text": [
+   "If there's a bright moon you might see a white rabbit beside the churchyard wall at Egloshayle, playing in the grass where the lane meets the main road. It has long ears and pink eyes, and it isn't afraid of anybody. It sits up and looks at you. Nobody who lives there would ever touch it. If it comes hopping along behind them they walk a bit faster.",
+   "A postman was late one night, and it followed him, and he couldn't make it go away. He was so frightened that he hit it as hard as he could with his stick. He felt the stick come down on its back. It was the stick that broke. It went into splinters, as if he'd hit a rock, and the rabbit was still there.",
+   "Some young men were drinking at the inn in Wadebridge, and somebody told a stranger about the rabbit. He thought that it was the silliest thing he'd ever heard, and he said that he'd go and shoot it. There was a gun on the wall, and they loaded it for him, and stood at the door and watched him go off over the bridge in the moonlight, whistling. Then they went in and sat down, and none of them felt like drinking. After a while they went after him.",
+   "They were nearly at the church when they heard a shot and a scream. There was nobody in the road, and nobody in the lane. They called him. Then one of them climbed over the churchyard wall, and he was lying on the other side of it, dead. The gun was beside him, and he'd been shot with it.",
+   "He's been seen there since, leaning on the wall and taking aim at something in the long grass."
+  ],
+  "visit": "The church is beside the road, a mile up the river from Wadebridge. If you see a rabbit, leave it alone.",
+  "grade": {
+   "last": "Told in 1897",
+   "by": "A postman, and a man with a gun",
+   "temper": 4,
+   "place": 1
+  },
+  "src": [
+   [
+    "Arthur H. Norway, Highways and Byways in Devon and Cornwall, 1897",
+    "https://archive.org/details/highwaysbywaysi00norw"
+   ],
+   [
+    "Along the Camel, 1977, for people still telling it",
+    "https://archive.org/details/alongcamel0000unse"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "All of it, as it was told in 1897",
+    "src": "https://archive.org/details/highwaysbywaysi00norw"
+   }
+  ],
+  "im": {
+   "f": "lane-near-wadebridge-drawings-same-page",
+   "w": 1100,
+   "h": 716,
+   "c": {
+    "a": "Joseph Pennell, in A. H. Norway, Highways and Byways in Devon and Cornwall, 1897",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/highwaysbywaysi00norw/page/n361"
+   },
+   "cap": "A lane near Wadebridge. The drawing's on the same page as the white rabbit in the book that told the story in 1897",
+   "x": [
+    {
+     "f": "rabbits-under-old-tree-dutch-print",
+     "w": 1100,
+     "h": 619,
+     "c": {
+      "a": "Old Dutch etching, maker's name not read, Rijksmuseum",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/a4dd7358-8202-5692-8a6d-e0264269a577.jpeg"
+     },
+     "cap": "Rabbits under an old tree, in a Dutch print. None of them is the one at Egloshayle"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "widecombe",
+  "nat": "England",
+  "n": "The fire in the church",
+  "pl": "St Pancras' Church, Widecombe-in-the-Moor, Dartmoor, Devon",
+  "k": "strange",
+  "era": "21 October 1638",
+  "lat": 50.57678,
+  "lon": -3.81084,
+  "tag": "The church was wrecked and full of smoke, and the vicar thought that they should finish the prayers",
+  "text": [
+   "On the afternoon of Sunday 21 October 1638 it got so dark in the church at Widecombe that nobody could read. Then there was thunder, like cannons, and a ball of fire came in at the window and went right through the church. It smelled of brimstone. People fell down on top of each other. They thought that it was the end of the world, and that they were already in Hell.",
+   "Some people were burnt and their clothes weren't touched, and some had their clothes burnt off them and weren't hurt at all. A boy had half his hat taken off. Benches were turned upside down with people still sitting on them. The vicar wasn't touched, and his wife, who was sitting near him, was badly burnt. Stones came off the tower as if a hundred men were throwing them. At least four people died.",
+   "When it was over there wasn't a sound. Then a man called Ralph Rouse, who sold wine, stood up. \"Neighbours,\" he said, \"in the name of God, shall we venture out of the church?\" The vicar said that it was best to finish the prayers, because it would be better to die there than anywhere else. They looked round at what was left of it, and they went outside.",
+   "People could read about it in London within a month, and nobody said anything about the Devil. He came into it later. There was a man at Widecombe, people say, who gambled, and he'd made a bargain. If he ever went to sleep in church, the Devil could take him away.",
+   "That Sunday a tall man on a black horse stopped at the inn at Poundsgate and asked the way. When he drank his ale they could hear it hiss as it went down. The gambler was asleep in his seat with the cards still in his hand. The stranger tied his horse to the tower, and picked him up, and went out through the roof with him. When they looked in the till at the inn, the money that he'd paid with had turned into dead leaves."
+  ],
+  "visit": "The church is in the middle of the village, and it's one of the best known on Dartmoor. Inside there are old boards with a poem about the storm.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "A True Relation, printed in London in 1638, in Devon and Cornwall Notes and Queries",
+    "https://archive.org/details/devoncornwallnot03exetuoft"
+   ],
+   [
+    "Arthur H. Norway, Highways and Byways in Devon and Cornwall, 1897",
+    "https://archive.org/details/highwaysbywaysi00norw"
+   ],
+   [
+    "Dartmoor National Park, the legend of the evil rider",
+    "https://www.dartmoor.gov.uk/learning/dartmoor-legends/the-legend-of-the-evil-rider"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Everything that happened in the church on 21 October 1638, and what they said afterwards",
+    "src": "https://archive.org/details/devoncornwallnot03exetuoft"
+   },
+   {
+    "says": "The Devil, and the stories that came later",
+    "src": "https://archive.org/details/highwaysbywaysi00norw"
+   },
+   {
+    "says": "The rider",
+    "src": "https://www.dartmoor.gov.uk/learning/dartmoor-legends/the-legend-of-the-evil-rider"
+   }
+  ],
+  "im": {
+   "f": "storm-widecombe-old-woodcut-stones-are",
+   "w": 1100,
+   "h": 708,
+   "c": {
+    "a": "From Richard Burton's Admirable Curiosities, 1684, reprinted in 1905",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/devoncornwallnot03exetuoft/page/n118"
+   },
+   "cap": "The storm at Widecombe, in an old woodcut. Stones are flying off the tower, there's a cloud of fire in the church, and the vicar's still in the pulpit",
+   "x": [
+    {
+     "f": "top-another-old-print-dots-show",
+     "w": 1100,
+     "h": 1099,
+     "c": {
+      "a": "Old print of the storm of 1638, reprinted in 1905",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/devoncornwallnot03exetuoft/page/n125"
+     },
+     "cap": "The top of another old print of it. The dots show which way the ball of fire went"
+    },
+    {
+     "f": "old-well-widecombe-1900",
+     "w": 731,
+     "h": 1100,
+     "c": {
+      "a": "T. A. Falcon, Dartmoor Illustrated, 1900",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/dartmoorillustra00falcuoft/page/n114"
+     },
+     "cap": "The old well at Widecombe, in about 1900"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 10,
+    "day": 21,
+    "label": "21 October 1638",
+    "kind": "was",
+    "where": "Widecombe-in-the-Moor, Devon",
+    "link": "widecombe",
+    "text": "A ball of fire went right through the church in the middle of the prayers."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "spreyton",
+  "nat": "England",
+  "n": "The shoelace that crawled",
+  "pl": "Spreyton, near Okehampton, Devon",
+  "k": "haunt",
+  "era": "1682 to 1683",
+  "lat": 50.75542,
+  "lon": -3.84305,
+  "tag": "A dead man asked him for a favour, and then the dead man's wife came as well",
+  "text": [
+   "In November 1682 a young servant called Francis Fey was in a field at Spreyton when he met his master's father, who was dead. The old man had the stick that he used to kill moles with. He was quite friendly. He'd left some people ten shillings each in his will, he said, and they hadn't had it. So Francis had them paid. There was a sister near Totnes, too, who was to have twenty.",
+   "The sister wouldn't take it, because she thought that it came from the Devil. So the old man told Francis to buy her a ring with the money. She took that. He'd also said that his second wife, who was dead as well, was a wicked woman. The man who wrote the story down had known her, and he'd thought that she was a good woman.",
+   "Then she came. She walked up and down the passage in the farmhouse in ordinary clothes, and sometimes she was a dog with fire coming out of its mouth. She pushed Francis's head down the back of the bed, and it took several people to get it out. She got the most expensive wig in the house out of its box and tore it to bits. One day his shoelace came out of his shoe by itself, and threw itself across the room, and the other one started to crawl after it. A maid caught hold of it. It curled round her hand like an eel.",
+   "On Easter Eve he was coming home and he disappeared. They found him half an hour later, up to his waist in a bog, whistling and singing. One of his shoes was at the front of the house and one was at the back, and his wig was at the top of a tree. She'd picked him up by his coat, he told them, and taken him up so high that the farm looked as small as a haystack.",
+   "A neighbour wrote a letter about it in May 1683, and that's where it ends. A man who printed it the next year tried to find out if Francis was still alive, and he couldn't. Some people have always thought that he did it all himself."
+  ],
+  "visit": "It's a small village on the north side of Dartmoor. Nobody knows which farm it was.",
+  "grade": {
+   "last": "Easter 1683",
+   "by": "Francis Fey, and everybody in the house",
+   "temper": 4,
+   "place": 1
+  },
+  "src": [
+   [
+    "Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+    "https://www.gutenberg.org/ebooks/48507"
+   ],
+   [
+    "Richard Bovet, Pandaemonium, or the Devil's Cloyster, 1684",
+    "https://archive.org/details/bim_early-english-books-1641-1700_pandmonium-or-the-devi_bovet-richard_1684"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The moles, the ring, the wig, the shoelace and the bog, up to Easter 1683",
+    "src": "https://www.gutenberg.org/ebooks/48507"
+   },
+   {
+    "says": "The man who tried to find out if he was alive",
+    "src": "https://archive.org/details/bim_early-english-books-1641-1700_pandmonium-or-the-devi_bovet-richard_1684"
+   }
+  ],
+  "im": {
+   "f": "bog-black-water-north-dartmoor-few",
+   "w": 1100,
+   "h": 763,
+   "c": {
+    "a": "In Samuel Rowe, A Perambulation of Dartmoor, 1896 edition",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/perambulationofa00rowe/page/n125"
+   },
+   "cap": "Bog and black water on the north of Dartmoor, a few miles south of Spreyton. This is Cranmere Pool, and it isn't where they found him",
+   "x": [
+    {
+     "f": "book-that-letter-francis-fey-printed",
+     "w": 665,
+     "h": 1100,
+     "c": {
+      "a": "Title page of Richard Bovet, Pandaemonium, 1684",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/bim_early-english-books-1641-1700_pandmonium-or-the-devi_bovet-richard_1684/page/n1"
+     },
+     "cap": "The book that the letter about Francis Fey was printed in",
+     "whole": 1
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "frithelstock",
+  "nat": "England",
+  "n": "The image in the wood",
+  "pl": "Frithelstock Priory, near Great Torrington, Devon",
+  "k": "strange",
+  "era": "1351 to 1352",
+  "lat": 50.95411,
+  "lon": -4.18801,
+  "tag": "The monks had built a chapel in the trees, and the bishop didn't think that it was the Virgin Mary inside",
+  "text": [
+   "In 1351 the Bishop of Exeter found out that the monks at Frithelstock had built something in the wood outside their walls. They called it a chapel. It had an altar in it, and an image, and they'd never asked him if they could. People were leaving their own churches to go there. They came on pilgrimage from all round, and they gave money, and he'd heard that what went on in there was fortune telling and sorcery.",
+   "He was furious. It wasn't a chapel, he said, it was a house of idols. He sent three priests, and the monks said how sorry they were, and carried out the altar and the image in front of them.",
+   "In January he found out that the building was still there. So he wrote again, and this time he said what he thought the image was. It wasn't the humble and obedient Virgin. It was more like Eve, who was proud and did as she liked, or Diana, who had no shame. Diana was the old goddess of the woods and the moon, and churchmen used to say that witches rode with her at night. One of the monks had paid for it all himself, out of his pocket money. They had twenty days to pull it down.",
+   "He may only have meant that she was too pretty. He never said what she looked like, and nobody else did either. The last letter is from one of the priests, to say that he's given them the message. It doesn't say if they did it, or what became of her.",
+   "The walls of the priory are still standing next to the village church. Nobody knows where the chapel was."
+  ],
+  "visit": "The ruins of the priory are beside the parish church, and you can see them from the churchyard. Nobody knows where the chapel was, so there's nothing to look for in the woods.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Register of John de Grandisson, Bishop of Exeter, 1351 to 1352",
+    "https://archive.org/details/registerofjohnde00cath"
+   ],
+   [
+    "The same, with the bishop's letters",
+    "https://archive.org/details/05089497.1331.emory.edu"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The chapel in the wood, the three priests, Eve and Diana, and the twenty days",
+    "src": "https://archive.org/details/registerofjohnde00cath"
+   }
+  ],
+  "im": {
+   "f": "frithelstock-1830-church-left-whats-left",
+   "w": 1100,
+   "h": 688,
+   "c": {
+    "a": "Thomas Allom, in Devonshire and Cornwall Illustrated, 1832",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/devonshirecornwa00britrich/page/n119"
+   },
+   "cap": "Frithelstock in about 1830, with the church on the left and what's left of the priory next to it",
+   "x": [
+    {
+     "f": "diana-her-women-her-dogs-old",
+     "w": 1100,
+     "h": 627,
+     "c": {
+      "a": "Old print, maker not known",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/cfd81d9f-8411-5c54-96f2-93b5a6febbd8.png"
+     },
+     "cap": "Diana with her women and her dogs, in an old print. It's who the bishop thought of, and it isn't the image from the wood"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "voaden",
+  "nat": "England",
+  "n": "Mariann Voaden",
+  "pl": "Bratton Clovelly, Devon",
+  "k": "strange",
+  "era": "Until about 1900",
+  "lat": 50.70481,
+  "lon": -4.17606,
+  "tag": "She lived in the ruins of her house and slept in a chest, and people sent her their blood to be blessed",
+  "text": [
+   "In the 1870s and 1880s there was a white witch at Bratton Clovelly called Mariann Voaden. A white witch was one who was on your side. She had a house of her own, and the thatch was full of holes. The farmers would have mended it for nothing. She wouldn't have it. \"God made the sky,\" she said, \"and that is the best roof of all.\"",
+   "The stairs rotted, and she used a ladder. The vicar told her that it was dangerous. There were two angels sitting on it every night, she said, to look after her. Then the ladder went, and then the roof came down, and she lived underneath what was left of it and got in and out by the window. In the end she slept in an old oak chest, with the lid propped open on a brick. She had a red scarf and a red petticoat and very dark eyes.",
+   "She could stop blood, and cure burns with a rhyme about three angels. If a child had whooping cough she cut some hair off the cross on a donkey's back and sewed it up in a bag for them to wear. If somebody was bleeding a long way off you sent her a handkerchief with the blood on it, and she blessed it, and the bleeding stopped. The postman used to bring them. He walked along with one hand held out in front of him, because it wouldn't work if anybody else touched it.",
+   "Nobody paid her, but she always had enough to eat. She'd stop a child on the way home from school and tell it that she'd known another one just like it, with the same red cheeks, and it had shrivelled up like an apple and died. The next day the child's mother would send her a chicken.",
+   "The writer Sabine Baring-Gould was a friend of hers, and they had their photograph taken together in the ruins. She'd promised him her book of charms. One day the huntsmen stopped at the gate and shouted for her, as they always did, and she'd just lit a fire on the floor to make some tea. She went out to talk to them. When she turned round the house was on fire. The chest was burnt, and so was the book. They took her to the workhouse. Baring-Gould said that they kept her very clean in there."
+  ],
+  "visit": "It's a small village with a big church. There's nothing left of her house.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+    "https://www.gutenberg.org/ebooks/48507"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "All of it, from Sabine Baring-Gould, who knew her",
+    "src": "https://www.gutenberg.org/ebooks/48507"
+   }
+  ],
+  "im": {
+   "f": "mariann-voaden-doorway-her-house",
+   "w": 1100,
+   "h": 827,
+   "c": {
+    "a": "In Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/devonshirecharac00bariuoft/page/n116"
+   },
+   "cap": "Mariann Voaden in the doorway of her house",
+   "x": [
+    {
+     "f": "house-lane-rafters-are-bare-she",
+     "w": 1100,
+     "h": 813,
+     "c": {
+      "a": "In Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/devonshirecharac00bariuoft/page/n116"
+     },
+     "cap": "The house from the lane. The rafters are bare, and she was still living in it"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "shebbear",
+  "nat": "England",
+  "n": "The Devil's Stone",
+  "pl": "Shebbear, near Holsworthy, Devon",
+  "k": "strange",
+  "era": "5 November, every year",
+  "lat": 50.86142,
+  "lon": -4.22025,
+  "tag": "They turn it over once a year in case the Devil has got underneath it",
+  "text": [
+   "There's a big lump of rock under an oak tree outside the churchyard at Shebbear, and it weighs more than half a ton. It isn't like any other stone near there. People say that the Devil was carrying it. He was running away from Northlew, because it was so cold there that he thought he'd catch his death, and he dropped it.",
+   "On the evening of 5 November the bell-ringers go up into the tower and ring all the bells at once, any old how, to make as much noise as they can. Then they come out with crowbars and turn the stone over. The Devil might have got underneath it since last year. If they don't do it something terrible will happen to the village, or the crops will fail.",
+   "In November 1939, when the war had just started, they left it alone. The news was so bad that a week later they all went out and turned it over.",
+   "It took nine of them in 2024. One had been fetched at the last minute because they were short, and he'd done it many times, and so had his father. He was a month away from being ninety.",
+   "Nobody knows how old it is. The people who used to go round Devon writing down things like that never mentioned it."
+  ],
+  "visit": "The stone is under a tree in the middle of the village, next to the churchyard, and you can see it at any time. People come to watch on 5 November, in the evening.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Shebbear village, on the stone",
+    "https://www.shebbearvillage.co.uk/people/the-devils-stone/"
+   ],
+   [
+    "Towers and Bells of Devon, on the ringers",
+    "https://archive.org/details/bells-of-devon-vol-1-crop-adjshrp-2"
+   ],
+   [
+    "Ralph Whitlock, The Folklore of Devon, 1977",
+    "https://archive.org/details/folkloreofdevon0000whit"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Northlew, the cold, the crops, and the nine people in 2024",
+    "src": "https://www.shebbearvillage.co.uk/people/the-devils-stone/"
+   },
+   {
+    "says": "The bells, the crowbars and the year they left it",
+    "src": "https://archive.org/details/bells-of-devon-vol-1-crop-adjshrp-2"
+   }
+  ],
+  "im": {
+   "f": "devil-air-print-1600s-hes-got",
+   "w": 1100,
+   "h": 624,
+   "c": {
+    "a": "After Jacques Callot, The Temptation of St Anthony, Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/acf6de24-b1cb-5eaf-b8b5-ebcec69788cd.jpeg"
+   },
+   "cap": "The Devil in the air, in a print from the 1600s. He's got a chain and not a stone, and it wasn't made for Shebbear"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 11,
+    "day": 5,
+    "label": "5 November",
+    "kind": "sun",
+    "where": "Shebbear, Devon",
+    "link": "shebbear",
+    "text": "The bell-ringers turn the stone over, in case the Devil has got underneath it."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "howard",
+  "nat": "England",
+  "n": "Lady Howard and the blade of grass",
+  "pl": "Okehampton Castle, Okehampton, Devon",
+  "k": "haunt",
+  "era": "Told since the early 1800s",
+  "lat": 50.73085,
+  "lon": -4.00815,
+  "tag": "She has to pick all the grass in the park, and she can only carry one blade a night",
+  "text": [
+   "Lady Howard lived in Tavistock in the 1600s, and she still can't rest. Every night at twelve o'clock she runs out of the old gateway of her house as a hound, and goes along the edge of the moor to Okehampton, sixteen miles away. She picks one blade of grass in the castle park, and carries it back in her mouth, and she has to be home before the cock crows. When she's picked every blade of grass in the park she'll have finished, and the world will end.",
+   "She must have done something very wicked, and in the 1820s nobody in Tavistock could tell you what it was. But nearly all the old people had seen her, or knew somebody who had. Some of them had seen her as a calf. A good many had seen a sack of wool, rolling along the road from the gateway, and it was full of eyes.",
+   "Sometimes she had a coach, and it was made of bones. One old man said that he'd seen her go by in it scores of times. A lady who was walking home from a party one night heard the church clock strike twelve as she was going past the gateway, and the hound came out.",
+   "Sabine Baring-Gould heard about her when he was a boy. In his story the coachman had no head, and a black dog ran in front of them breathing fire, and if the coach stopped at your door somebody in the house would be dead by the morning. When he was older he went and found the list of everything that Lady Howard owned when she died. She'd never had a coach.",
+   "The castle is a ruin on a hill above the river. There's still plenty of grass."
+  ],
+  "visit": "English Heritage looks after the castle. There's a charge, and it's usually shut in the winter. The old gateway is in Tavistock, beside the main road.",
+  "grade": {
+   "last": "The early 1800s",
+   "by": "A lady going home from a party, and most of Tavistock",
+   "temper": 2,
+   "place": 2
+  },
+  "src": [
+   [
+    "Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+    "https://www.gutenberg.org/ebooks/48507"
+   ],
+   [
+    "Mrs Bray, Legends, Superstitions and Sketches of Devonshire, 1838",
+    "https://archive.org/details/legendssuperstit02brayuoft"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The hound, the grass, the coach, the old man, and the list of what she owned, from the early 1800s",
+    "src": "https://www.gutenberg.org/ebooks/48507"
+   },
+   {
+    "says": "The calf, and the sack full of eyes",
+    "src": "https://archive.org/details/legendssuperstit02brayuoft"
+   }
+  ],
+  "im": {
+   "f": "gateway-okehampton-castle-1900",
+   "w": 741,
+   "h": 1100,
+   "c": {
+    "a": "T. A. Falcon, Dartmoor Illustrated, 1900",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/dartmoorillustra00falcuoft/page/n246"
+   },
+   "cap": "A gateway in Okehampton Castle, in about 1900",
+   "x": [
+    {
+     "f": "lady-howard-she-alive",
+     "w": 791,
+     "h": 1100,
+     "c": {
+      "a": "After Van Dyck, in Sabine Baring-Gould, Devonshire Characters and Strange Events, 1908",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/devonshirecharac00bariuoft/page/n250"
+     },
+     "cap": "Lady Howard when she was alive"
+    },
+    {
+     "f": "castle-1830-hill-above-river",
+     "w": 1100,
+     "h": 679,
+     "c": {
+      "a": "Thomas Allom, in Devonshire and Cornwall Illustrated, 1832",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/devonshirecornwa00britrich/page/n122"
+     },
+     "cap": "The castle in about 1830, on its hill above the river"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "flyingcross",
+  "nat": "England",
+  "n": "The light that the police chased",
+  "pl": "Anvil Corner, near Holsworthy, Devon",
+  "k": "strange",
+  "era": "24 October 1967",
+  "lat": 50.81446,
+  "lon": -4.31216,
+  "tag": "They couldn't catch it at ninety miles an hour, so they woke somebody up to make sure that it was there",
+  "text": [
+   "At ten past four in the morning on 24 October 1967 two policemen were driving along the road from Holsworthy to Hatherleigh, and at Anvil Corner they saw a very bright light above the trees. It was keeping up with them. They wound the window down to have a better look, and then they called the police station and went after it. It stayed just in front, however fast they drove, and they got up to ninety. One of them said that it was the shape of a star. The other said that it was like looking at a star through wet glass, and that nothing in the sky was as bright except the sun and the moon.",
+   "It sank down behind the trees, and they thought that it had landed. What they found was a farmhouse with a light on. When they drove on, the thing that they were chasing was back in the sky.",
+   "They wanted somebody else to see it. A few miles further on there was a man asleep in his car at the side of the road, and they got him to wake up and look. He saw it. So did some more policemen, at Okehampton. The whole thing had gone on for nearly an hour.",
+   "The next morning eleven policemen in other counties said that they'd seen lights as well, and the one that a policeman in Sussex saw was the shape of a cross. A question was asked in Parliament. Some astronomers from Plymouth drove along the same road at the same time in the morning. They said that it was Venus, coming and going between the clouds.",
+   "The two policemen said that it wasn't."
+  ],
+  "visit": "It's an ordinary corner on the road from Holsworthy to Hatherleigh, and there's nowhere safe to stop on it.",
+  "grade": {
+   "last": "24 October 1967",
+   "by": "Two policemen, and a man they woke up",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "Flying Saucer Review, November to December 1967",
+    "https://archive.org/details/the-flying-saucer-review-ultimate-collection"
+   ],
+   [
+    "Awareness, winter 1967 to 1968",
+    "https://archive.org/details/Awareness_1967-68_Winter"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The chase, the farmhouse, the man asleep, and Venus, on 24 October 1967",
+    "src": "https://archive.org/details/the-flying-saucer-review-ultimate-collection"
+   },
+   {
+    "says": "Ninety miles an hour, the wet glass, the other policemen and Parliament",
+    "src": "https://archive.org/details/Awareness_1967-68_Winter"
+   }
+  ],
+  "im": {
+   "f": "planet-venus-over-tree-thats-what",
+   "w": 1100,
+   "h": 1004,
+   "c": {
+    "a": "Photographer not named, Wikimedia Commons",
+    "l": "CC0",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/a549e36b-a23b-5cb8-bb45-6c6b199efaac.jpeg"
+   },
+   "cap": "The planet Venus over a tree. That's what the astronomers said the policemen saw. This wasn't taken in Devon"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 10,
+    "day": 24,
+    "label": "24 October 1967",
+    "kind": "was",
+    "where": "Holsworthy, Devon",
+    "link": "flyingcross",
+    "text": "Two policemen chased a light at ninety miles an hour, and couldn't catch it."
+   }
+  ]
+ }
+]

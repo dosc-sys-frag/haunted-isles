@@ -1,0 +1,78 @@
+{
+ "id": "gaterem",
+ "nat": "England",
+ "n": "The monks who told him where to dig",
+ "pl": "Glastonbury Abbey, Somerset",
+ "k": "strange",
+ "era": "1907 to 1912",
+ "lat": 51.14639,
+ "lon": -2.71547,
+ "tag": "The monks had been dead for hundreds of years, and he asked them where the lost chapel was",
+ "text": [
+  "In 1907 an architect called Frederick Bligh Bond was going to be put in charge of digging at Glastonbury Abbey. It had been in ruins for nearly four hundred years. There used to be a chapel somewhere at the east end, and there was nothing left of it to see. So on the afternoon of 7 November he asked the monks. A friend of his held a pencil, and Bond put his hand on top of his friend's hand, and they talked about something else.",
+  "The pencil drew a plan of the church. It had a long room at the east end, right behind the altar, and along the middle of it there was a name in Latin, William the monk. Another day they asked how wide it was. It was twenty-seven feet, the pencil said, and thirty-four on the outside. The next year Bond dug there, and he found the walls, just where they were on the plan.",
+  "The monks got some of it wrong, and they didn't always stick to the subject. One of the monks was called Johannes, and he'd died in 1533. He was meant to be mending the church. He used to go off fishing instead and forget about the fish, because he was listening to the birds. The Abbot knew all about it, and didn't say anything.",
+  "Bond's men found a skeleton that had its head in a stone box, and somebody else's skull between its legs. Bond asked who it was. That was Ralph, the pencil said, and he'd killed a man called Eawulf in a fair fight. The skull was Eawulf's. It had rolled there by accident when they were digging Ralph's grave. Ralph had wanted to be buried outside, in the sun, where he used to sit and feed the birds.",
+  "For ten years Bond didn't tell the Church how he'd found it. Then he wrote a book about it, and they didn't like it, and in the end they got rid of him. He'd studied that abbey for a very long time, and there are people who say that he knew where the chapel was all along, without knowing that he knew. The shape of it is marked out in the grass."
+ ],
+ "visit": "The ruins are in the middle of the town. You need a ticket. The chapel is at the far end, behind where the high altar was.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Frederick Bligh Bond, The Gate of Remembrance, 1918",
+   "https://www.gutenberg.org/ebooks/48568"
+  ],
+  [
+   "Psi Encyclopedia, on the writing and what became of Bond",
+   "https://psi-encyclopedia.spr.ac.uk/articles/glastonbury-scripts/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "7 November 1907, the plan, the width, Johannes, Ralph and Eawulf",
+   "src": "https://www.gutenberg.org/ebooks/48568"
+  }
+ ],
+ "im": {
+  "f": "what-left-abbey-church-glastonbury",
+  "w": 834,
+  "h": 1100,
+  "c": {
+   "a": "Frederick Bligh Bond, The Gate of Remembrance, 1918",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/gateofremembranc00bonduoft/page/n7"
+  },
+  "cap": "What was left of the abbey church at Glastonbury",
+  "x": [
+   {
+    "f": "chapel-that-bond-dug-up-marked",
+    "w": 859,
+    "h": 1100,
+    "c": {
+     "a": "Frederick Bligh Bond, The Gate of Remembrance, 1918",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gateofremembranc00bonduoft/page/n78"
+    },
+    "cap": "The chapel that Bond dug up, marked out in the grass"
+   },
+   {
+    "f": "abbey-1723-had-been-empty-for",
+    "w": 1100,
+    "h": 528,
+    "c": {
+     "a": "William Stukeley, Itinerarium Curiosum, drawn in 1723",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/itinerariumcurio12stuk/page/n418"
+    },
+    "cap": "The abbey in 1723, when it had been empty for nearly two hundred years"
+   }
+  ]
+ },
+ "ex": null
+}

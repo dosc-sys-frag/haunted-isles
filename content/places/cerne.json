@@ -37,7 +37,21 @@
    "a": "PeteHarlow",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Cerne-abbas-giant-2001-cropped.jpg"
-  }
+  },
+  "cap": "The giant from the air",
+  "x": [
+   {
+    "f": "old-gatehouse-which-nearly-all-thats",
+    "w": 899,
+    "h": 1100,
+    "c": {
+     "a": "Joseph Pennell, in Frederick Treves, Highways and Byways in Dorset, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00treviala/page/n356"
+    },
+    "cap": "The old gatehouse, which is nearly all that's left of the monastery at Cerne"
+   }
+  ]
  },
  "ex": null
 }

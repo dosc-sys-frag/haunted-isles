@@ -30,14 +30,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "berry",
-  "w": 900,
-  "h": 298,
+  "f": "castle-1830-trees-had-nearly-swallowed",
+  "w": 1100,
+  "h": 681,
   "c": {
-   "a": "J Morley (Smalljim)",
-   "l": "CC BY 2.5",
-   "u": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_01.jpg"
-  }
+   "a": "Thomas Allom, in Devonshire and Cornwall Illustrated, 1832",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/devonshirecornwa00britrich/page/n158"
+  },
+  "cap": "The castle in about 1830, when the trees had nearly swallowed it",
+  "x": [
+   {
+    "f": "berry",
+    "w": 900,
+    "h": 298,
+    "c": {
+     "a": "J Morley (Smalljim)",
+     "l": "CC BY 2.5",
+     "u": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_01.jpg"
+    },
+    "cap": "Berry Pomeroy Castle"
+   }
+  ]
  },
  "ex": null
 }

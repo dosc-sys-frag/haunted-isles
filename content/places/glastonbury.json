@@ -37,7 +37,21 @@
    "a": "Jim Champion",
    "l": "GFDL",
    "u": "https://commons.wikimedia.org/wiki/File:Summit_of_glastonbury_tor.jpg"
-  }
+  },
+  "cap": "The path up the Tor",
+  "x": [
+   {
+    "f": "tor-1723-standing-over-ruins-abbey",
+    "w": 1100,
+    "h": 689,
+    "c": {
+     "a": "William Stukeley, Itinerarium Curiosum, drawn in 1723",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/itinerariumcurio12stuk/page/n414"
+    },
+    "cap": "The Tor in 1723, standing over the ruins of the abbey"
+   }
+  ]
  },
  "ex": null
 }

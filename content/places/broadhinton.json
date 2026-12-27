@@ -1,0 +1,74 @@
+{
+ "id": "broadhinton",
+ "nat": "England",
+ "n": "The family with no hands",
+ "pl": "St Peter's Church, Broad Hinton, Wiltshire",
+ "k": "strange",
+ "era": "1590s and 1766",
+ "lat": 51.48808,
+ "lon": -1.84857,
+ "tag": "He's carved on the tomb with his wife and their eight children, and she's the only one who has hands",
+ "text": [
+  "In the church at Broad Hinton there's a big stone tomb with Sir Thomas Wroughton and his wife kneeling on it, and their eight children in a row underneath. She has her hands. He hasn't got any, and nor have the children. Their arms just stop.",
+  "He came home one day, people say, and found his wife reading the Bible. He was so angry that he threw it on the fire. His hands withered after that, and every one of their children was born without any. She's still holding the book.",
+  "Another explanation is that somebody knocked them off with a hammer in the Civil War. He was carved with his hands together, praying, and there were people then who thought that it was wicked to have a statue that prayed. They may have left her alone because she was only reading.",
+  "In 1766 somebody broke into the church in the night and took all the silver. There was an advertisement in the paper, and a reward of ten guineas, and nothing happened. So the churchwardens went to Corsham, twenty miles away, to see a cunning man, who could find things by magic. He told them to go home and let everybody know that the door would be left open for a week. If it wasn't all back in the chest by then he'd come himself, with his divining rods and everything else that he needed, and he'd find out who had done it.",
+  "It all came back. Nobody ever said who had brought it."
+ ],
+ "visit": "The tomb is inside the parish church. We don't know how often it's open.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Strange History, on the tomb",
+   "https://strangehistory.net/2014/07/17/image-hands-havent"
+  ],
+  [
+   "Wiltshire Archaeological Magazine, 1928",
+   "https://archive.org/details/wiltshirearchaeo441927"
+  ],
+  [
+   "E. H. Goddard, Church Plate of North Wilts, 1891",
+   "https://archive.org/details/wiltshirearchaeo2518godd"
+  ],
+  [
+   "John Aubrey, Wiltshire: the Topographical Collections",
+   "https://archive.org/details/aubrey-1862-wiltshire"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Bible, his hands, and the people with hammers",
+   "src": "https://strangehistory.net/2014/07/17/image-hands-havent"
+  },
+  {
+   "says": "The children",
+   "src": "https://archive.org/details/wiltshirearchaeo441927"
+  },
+  {
+   "says": "The silver, the reward and the cunning man of Corsham, in 1766",
+   "src": "https://archive.org/details/wiltshirearchaeo2518godd"
+  },
+  {
+   "says": "Four sons and four daughters",
+   "src": "https://archive.org/details/aubrey-1862-wiltshire"
+  }
+ ],
+ "im": {
+  "f": "another-wiltshire-family-tisbury-same-time",
+  "w": 1079,
+  "h": 1100,
+  "c": {
+   "a": "Edward Kite, The Monumental Brasses of Wiltshire, 1860",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/monumentalbrasse00kite/page/n186"
+  },
+  "cap": "Another Wiltshire family, at Tisbury, from about the same time. They've still got their hands. It isn't the tomb at Broad Hinton"
+ },
+ "ex": null
+}

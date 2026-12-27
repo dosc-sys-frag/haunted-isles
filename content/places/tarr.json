@@ -41,7 +41,21 @@
    "a": "Stefan Kühn (1975–)",
    "l": "GFDL",
    "u": "https://commons.wikimedia.org/wiki/File:Tarr_Steps_01.jpg"
-  }
+  },
+  "cap": "The bridge today",
+  "x": [
+   {
+    "f": "bridge-1890-one-person-bank",
+    "w": 1100,
+    "h": 686,
+    "c": {
+     "a": "J.Ll.W. Page, An Exploration of Exmoor, 1890",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/anexplorationex01pagegoog/page/n119"
+    },
+    "cap": "The bridge in 1890, with one person on the bank"
+   }
+  ]
  },
  "ex": null
 }

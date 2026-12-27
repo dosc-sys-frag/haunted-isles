@@ -1,0 +1,67 @@
+{
+ "id": "beaminsterboy",
+ "nat": "England",
+ "n": "The boy with the pen",
+ "pl": "St Mary's Church, Beaminster, Dorset",
+ "k": "haunt",
+ "era": "22 June 1728",
+ "lat": 50.80842,
+ "lon": -2.7409,
+ "tag": "Five of the boys at his school saw him sitting next to his coffin, and his brother threw a stone at him",
+ "text": [
+  "The school at Beaminster used to be in the gallery of the church. John Daniel was a pupil there, and he was about fourteen when he was found dead in a field near his house. His father had died not long before and left him some land. His stepmother said that he had fits. So he was buried, on 1 June 1728, and that was all.",
+  "Three weeks later, on 22 June, the lessons had finished and twelve of the boys were playing ball in the churchyard. Four of them went back in to look for old pens. They heard a noise like somebody banging a brass pan, and they ran out. Then all of them heard a man walking about in there in big boots, and then a minister preaching, and people singing psalms. The church was empty. They went on with their game. After a while one of them went in to get his book, and there was a coffin on a bench.",
+  "They all crowded into the doorway, and five of them could see John. He was sitting a little way behind the coffin with a pen in his hand and a book in front of him. \"There sits our John,\" his little brother said, \"with just such a coat on as I have.\" He picked up a stone and threw it at him. \"Take it,\" he said. Then John had gone, and it was dark in the church for two or three minutes.",
+  "His family had never been sure how he died, and now they went to a magistrate. He questioned the boys one at a time, and they all said the same, down to the hinges on the coffin. One of the five had only just come to the school, and he'd never seen John in his life. He described him perfectly, and he said that there was a white rag tied round one of his hands. None of the others had noticed that. The woman who'd laid John out swore that she had taken it off his hand herself.",
+  "So they dug him up. Two women said that they'd seen a black mark round his neck when he was found, and so did the man who put him in his coffin. The jury decided that he'd been strangled. The neighbours thought that it was his stepmother. She used to sing all day long, they said, and she'd stopped. A few weeks after that a girl saw a woman open the door of the school and look in. She described her, and the neighbours said that it was John's own mother, who had died when he was a baby.",
+  "Nobody was ever arrested. The old papers at the Dorset History Centre show that the stepmother asked for John's land and got it. She married again the next year, and lived in Beaminster until she was 78."
+ ],
+ "visit": "It's the parish church, in the middle of the town, with a famous carved tower. The school moved out of it a few years afterwards.",
+ "grade": {
+  "last": "22 June 1728",
+  "by": "Five boys from his school",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Richard Hine, The History of Beaminster, 1914, with the account of 1728",
+   "https://archive.org/details/historyofbeamins00hine"
+  ],
+  [
+   "Dorset History Centre, the other account of 1728",
+   "https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=4404"
+  ],
+  [
+   "Dorset History Centre, on what became of his stepmother",
+   "https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=4413"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The noises, the coffin, the stone, the white rag and the verdict, in June 1728",
+   "src": "https://archive.org/details/historyofbeamins00hine"
+  },
+  {
+   "says": "The stepmother who stopped singing, and the woman at the door",
+   "src": "https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=4404"
+  },
+  {
+   "says": "His burial, the land, the second marriage and her death at 78",
+   "src": "https://news.dorsetcouncil.gov.uk/dorset-history-centre-blog/?p=4413"
+  }
+ ],
+ "im": {
+  "f": "beaminster-church-gravestones-where-boys-were",
+  "w": 712,
+  "h": 1100,
+  "c": {
+   "a": "Engraving from the Gentleman's Magazine, in Richard Hine, The History of Beaminster, 1914",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyofbeamins00hine/page/n86"
+  },
+  "cap": "Beaminster church, with the gravestones where the boys were playing ball"
+ },
+ "ex": null
+}

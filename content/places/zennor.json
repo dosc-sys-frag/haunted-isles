@@ -37,7 +37,34 @@
    "a": "Jim Champion",
    "l": "GFDL",
    "u": "https://commons.wikimedia.org/wiki/File:Zennor_from_trewey_hill_cornwall.jpg"
-  }
+  },
+  "cap": "Zennor and its church, with the sea behind",
+  "x": [
+   {
+    "f": "mermaid-old-bench-end-church-her",
+    "w": 590,
+    "h": 1100,
+    "c": {
+     "a": "Charles G. Harper, The Cornish Coast (North), 1910",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924028027054/page/n291"
+    },
+    "cap": "The mermaid on the old bench end in the church, with her comb and her looking glass. Her face has been worn away",
+    "whole": 1
+   },
+   {
+    "f": "zennor-quoit-old-tomb-moor-above",
+    "w": 1100,
+    "h": 685,
+    "c": {
+     "a": "J. T. Blight, Ancient Crosses and Other Antiquities in the West of Cornwall, 1858",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/ancientcrossesot00blig/page/n142"
+    },
+    "cap": "Zennor Quoit, the old tomb on the moor above the village. The top stone has slid off",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }
