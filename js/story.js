@@ -22,7 +22,7 @@
     };
     /* the noises of a house at night, made here: bare feet, knuckles on a board, somebody walking overhead, boxes going down the stairs. Nothing keeps time and nothing repeats. */
     /* the sounds of the bus: the conductor's bell, the engine pulling and easing, and at the end a car telling its driver something. The two bells are made the same way. */
-    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1, pans: 1, horn: 1, irons: 1, guns: 1 };
+    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1, pans: 1, horn: 1, irons: 1, guns: 1, chirp: 1 };
     /* blows on pots and pans. Each is worked out once and kept, and only so many are let sound together: the first version made every one from scratch, and a few quick taps had four hundred going at once, which broke up the sound on a phone. to: where it goes. v: how loud. kind: "near" for the reader's own pan */
     const PAN = { made: null, up: [], MAX: 12 };
     function pans() {
@@ -34,7 +34,7 @@
       const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = L[rand() * L.length | 0]; s.playbackRate.value = 0.94 + rand() * 0.12; g.gain.value = v; s.connect(g); g.connect(to); s.start(); PAN.up.push({ s, g, end: now + s.buffer.duration }); s.onended = () => { s.disconnect(); g.disconnect(); };
     }
     function roadNoise(n, g, send, set) {
-      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1, pans: 0.55, horn: 1.3, irons: 0.9, guns: 1.2 }[n];
+      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1, pans: 0.55, horn: 1.3, irons: 0.9, guns: 1.2, chirp: 0.6 }[n];
       const ding = (t, f, a, d, parts) => parts.forEach(([r, v, k]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * r; e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a * v, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0002, t + d * k); o.connect(e); e.connect(g); o.start(t); o.stop(t + d * k + 0.05); });
       if (n === "engine") {
         /* an old diesel a little way off: it never holds one note, it pulls, eases and drops */
@@ -57,10 +57,16 @@
         timer = setTimeout(blow, 150); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
       }
       if (n === "guns") {
-        /* four old guns, loaded with powder and no shot, let off raggedly across an orchard. Once, and not again until the reader has gone away and come back */
+        /* four old guns, loaded with powder and no shot, let off raggedly across an orchard, and again when they've had time to load. Not again after that until the reader has gone away and come back */
         let fired = false; const boom = (t, v, pan) => { const z = ac.createBufferSource(), lp = ac.createBiquadFilter(), e = ac.createGain(), o = ac.createOscillator(), oe = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = pan; z.buffer = SACore.noise(ac, "brown", 3); lp.type = "lowpass"; lp.Q.value = 0.4; lp.frequency.setValueAtTime(3400, t); lp.frequency.exponentialRampToValueAtTime(260, t + 0.32); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(v, t + 0.004); e.gain.exponentialRampToValueAtTime(v * 0.22, t + 0.13); e.gain.exponentialRampToValueAtTime(0.0002, t + 1.1);
           o.frequency.setValueAtTime(112, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22); oe.gain.setValueAtTime(0.0001, t); oe.gain.linearRampToValueAtTime(v * 0.7, t + 0.006); oe.gain.exponentialRampToValueAtTime(0.0002, t + 0.4); z.connect(lp); lp.connect(e); e.connect(p); o.connect(oe); oe.connect(p); p.connect(g); z.start(t, rand()); z.stop(t + 1.15); o.start(t); o.stop(t + 0.45); };
-        return { set: (v) => { lvl = v; set(v > 0.3 ? 1 : v); if (v < 0.03) fired = false; else if (v > 0.6 && !fired && alive) { fired = true; let t = ac.currentTime + 0.12; [[0.13, -0.35], [0.095, 0.4], [0.115, 0.05], [0.07, -0.6]].forEach(([a, x]) => { boom(t, a, x); t += 0.16 + rand() * 0.42; }); } }, stop: () => { alive = false; } };
+        return { set: (v) => { lvl = v; set(v > 0.3 ? 1 : v); if (v < 0.03) fired = false; else if (v > 0.6 && !fired && alive) { fired = true; let t = ac.currentTime + 0.12; [[0.13, -0.35], [0.095, 0.4], [0.115, 0.05], [0.07, -0.6]].forEach(([a, x]) => { boom(t, a, x); t += 0.16 + rand() * 0.42; }); t += 2.6 + rand() * 0.8; [[0.11, 0.3], [0.085, -0.5], [0.1, -0.1]].forEach(([a, x]) => { boom(t, a, x); t += 0.2 + rand() * 0.45; }); } }, stop: () => { alive = false; } };
+      }
+      if (n === "chirp") {
+        /* a small bird somewhere up in the tree: two thin notes and a run of short ones, then nothing for a while. Quiet */
+        const note = (t, f, f2, d, v) => { const o = ac.createOscillator(), e = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2, t + d); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(v, t + 0.008); e.gain.exponentialRampToValueAtTime(0.0002, t + d); o.connect(e); e.connect(g); o.start(t); o.stop(t + d + 0.02); };
+        const sing = () => { if (!alive) return; if (lvl < 0.3) { timer = setTimeout(sing, 150); return; } let t = ac.currentTime + 0.05; const k = 0.95 + rand() * 0.1, c = 3 + (rand() * 3 | 0); for (let i = 0; i < 2; i++) { note(t, 5600 * k, 5000 * k, 0.09, 0.05); t += 0.16 + rand() * 0.03; } t += 0.05; for (let i = 0; i < c; i++) { note(t, 4300 * k, 3500 * k, 0.05, 0.042 * (1 - i * 0.1)); t += 0.075; } timer = setTimeout(sing, 2200 + rand() * 2600); };
+        timer = setTimeout(sing, 150); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
       }
       if (n === "irons") {
         /* rusty iron taking a weight as the wind turns it: a slow creak that catches and slips. Seldom, and never twice the same */
@@ -244,9 +250,9 @@
   function place() {
     if (tap) { const b = beats[Math.max(0, cur)]; KEYS.forEach((k) => (aim[k] = val(b, k))); Snd.want(begun ? b.m : {}, b.bed); return; }
     /* where the middle of the screen is among the parts of the story */
-    const mid = innerHeight * 0.55; let i = 0, k = 0; const c = els.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
+    const mid = innerHeight * 0.55; let i = 0, k = 0; const hold = els.map((e) => (e.classList.contains("long") ? innerHeight * 0.75 : 0)), c = els.map((e, n) => { const r = e.getBoundingClientRect(); return r.top + (r.height - hold[n]) / 2; });
     while (i < c.length - 1 && c[i + 1] < mid) i++;
-    if (i < c.length - 1) k = clamp((mid - c[i]) / (c[i + 1] - c[i]), 0, 1); k = clamp((k - 0.2) / 0.6, 0, 1); k = k * k * (3 - 2 * k);
+    if (i < c.length - 1) k = clamp((mid - c[i] - hold[i]) / (c[i + 1] - c[i] - hold[i]), 0, 1); k = clamp((k - 0.2) / 0.6, 0, 1); k = k * k * (3 - 2 * k);
     const a = beats[i], b = beats[i + 1] || a; const j = Math.min(i + 1, beats.length - 1), cued = cues.length > 0; KEYS.forEach((q) => (aim[q] = mix(val(a, q) * (cued ? due(i, q) : 1), val(b, q) * (cued ? due(j, q) : 1), k)));
     const m = {}; new Set([...Object.keys(a.m), ...Object.keys(b.m)]).forEach((n) => (m[n] = mix((a.m[n] || 0) * (cued ? due(i, n) : 1), (b.m[n] || 0) * (cued ? due(j, n) : 1), k))); Snd.want(begun ? m : {}, mix(a.bed, b.bed, k));
     const n = k > 0.5 ? Math.min(i + 1, beats.length - 1) : i; if (n !== cur) { cur = n; Snd.room(beats[n].room); (beats[n].poke || []).forEach((x) => setTimeout(() => Snd.poke(x), 1200)); }

@@ -18,6 +18,7 @@
   "horn": {},
   "irons": {},
   "guns": {},
+  "chirp": {},
   "hearth": {}
  },
  "bed": "SA1|80.45.0|wind.62.0.45.0.30.60.45.34|owl.66.0.99.0.30.88|ghost.44.0.95.0.42.92.25",
@@ -36,7 +37,7 @@
    "b": [
     {
      "t": "p",
-     "x": "People who kept orchards used to say that the apple trees went to sleep for the winter, and that while they slept, bad spirits came to live in the bare branches. If nobody drove them out, they'd spoil the next year's apples. So on one of the long nights after Christmas everybody went out to the orchard in the dark, and made enough noise to wake the trees and frighten off whatever was in them."
+     "x": "On one of the long nights after Christmas, people used to go out to the orchard in the dark and shout, blow horns and beat the apple trees with sticks. Bad spirits got into the branches in the winter, and if they were left there they'd spoil the next year's apples. The noise was to drive them out, and to wake up the trees."
     }
    ]
   },
@@ -149,20 +150,21 @@
     "near": 1
    },
    "m": {
-    "moan": 0.3
+    "moan": 0.3,
+    "chirp": 0.8
    },
    "bed": 1.1,
    "b": [
     {
      "t": "p",
-     "x": "The guns were for the bad spirits. There were good ones up there as well, and people left toast in the branches for them, soaked in cider. Some said that the toast was for the robins, and that the robins were the good spirits. In Devon a small boy used to be lifted up into the tree to ask for more, calling out “Tit, tit, more to eat” like a bird."
+     "x": "The guns were for the bad spirits. There were good ones up there as well, and people left toast in the branches for them, soaked in cider. Some said that the toast was for the robins, and that the robins were the good spirits. In Devon a small boy used to be lifted up into the tree to ask for more, calling out [[chirp|“Tit, tit, more to eat” like a bird]]."
     }
    ]
   },
   {
    "id": "somerset",
    "wide": 1,
-   "linger": 1,
+   "linger": 2,
    "s": {
     "walk": 1.6,
     "eyes": 1,

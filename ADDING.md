@@ -495,6 +495,7 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 - **Anybody who holds the event is named and linked, and the story is ours.** If a page is ever paid for, it says so.
 - **It has to be light enough for a phone.** The first version crashed James's. Its scene has a file of its own (`js/orchard.js`): what keeps still is drawn once and laid down whole, glows and fire are pictures made once, and no more than twelve pan sounds play together. Measure a change with the processor slowed four times.
 - **A sound or a sight waits for its words.** `[[horn|one of them blew a cow's horn]]` brings `horn` in when those words reach the middle of the screen. The name is one of the beat's own, in `s` or `m`.
+- **`"linger": 1`** keeps the picture on the screen after the words have gone up, and `"linger": 2` keeps it for most of another screen.
 - `{"t": "beat"}` is a button that makes a noise and sends off whatever is in the tree.
 
 ## The page at a wrong address

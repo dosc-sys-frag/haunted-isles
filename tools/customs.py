@@ -22,7 +22,7 @@ def data(c):
 def write():
     G = {p['id']: p for p in J('data/guide.json')['places']}
     for c in all_():
-        v = c['event']; url = f'customs/{c["id"]}/'; beats = ''.join(f'<section class="beat{" wide" if b.get("wide") else ""}{" linger" if b.get("linger") else ""}" id="{b["id"]}"><div class="say">{"".join(part(x) for x in b["b"])}</div></section>\n' for b in c['beats'])
+        v = c['event']; url = f'customs/{c["id"]}/'; beats = ''.join(f'<section class="beat{" wide" if b.get("wide") else ""}{" linger" if b.get("linger") else ""}{" long" if b.get("linger") == 2 else ""}" id="{b["id"]}"><div class="say">{"".join(part(x) for x in b["b"])}</div></section>\n' for b in c['beats'])
         run = {k: c[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['custom'] = 1; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in c['beats']]
         links = ''.join(f'<li><a href="places/{G[i]["u"]}/" data-p="{i}"><img loading="lazy" src="img/{G[i]["im"]["f"]}_t.jpg" alt=""' + (f' style="object-position:{G[i]["im"]["p"]}"' if G[i]['im'].get('p') else '') + f'><span><b>{e(G[i]["n"])}</b><small>{e(G[i]["pl"])}</small></span></a></li>' for i in c['places'] if i in G)
         im = v['im']
