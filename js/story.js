@@ -246,12 +246,12 @@
   const KEYS = [...new Set(beats.flatMap((b) => Object.keys(b.s)))], st = {}; const val = (b, k) => (b && b.s[k]) || 0;
   /* a few words that something waits for: <span data-cue="horn">. That sound, or that part of the scene, comes in as those words reach the middle of the screen, and not when the screen they're on does */
   const cues = $$("[data-cue]").map((e) => ({ e, n: e.dataset.cue, b: els.indexOf(e.closest(".beat")) })), due = (i, n) => { const c = cues.find((c) => c.b === i && c.n === n); return c ? clamp((innerHeight * 0.68 - c.e.getBoundingClientRect().top) / (innerHeight * 0.16), 0, 1) : 1; };
-  let aim = {}, pop = 0, held = 0, holding = false;
+  let aim = {}, way = 0, wayTo = 0, pop = 0, held = 0, holding = false;
   function place() {
     if (tap) { const b = beats[Math.max(0, cur)]; KEYS.forEach((k) => (aim[k] = val(b, k))); Snd.want(begun ? b.m : {}, b.bed); return; }
     /* where the middle of the screen is among the parts of the story */
-    const mid = innerHeight * 0.55; let i = 0, k = 0; const hold = els.map((e) => (e.classList.contains("long") ? innerHeight * 0.3 : 0)), c = els.map((e, n) => { const r = e.getBoundingClientRect(); return r.top + (r.height - hold[n]) / 2; });
-    while (i < c.length - 1 && c[i + 1] < mid) i++;
+    const mid = innerHeight * 0.55; let i = 0, k = 0; const hold = els.map((e) => (e.classList.contains("long") ? innerHeight * 0.14 : 0)), c = els.map((e, n) => { const r = e.getBoundingClientRect(); return r.top + (r.height - hold[n]) / 2; });
+    wayTo = c.length > 1 ? clamp((mid - c[0]) / (c[c.length - 1] - c[0]), 0, 1) : 0; while (i < c.length - 1 && c[i + 1] < mid) i++;
     if (i < c.length - 1) k = clamp((mid - c[i] - hold[i]) / (c[i + 1] - c[i] - hold[i]), 0, 1); k = clamp((k - 0.2) / 0.6, 0, 1); k = k * k * (3 - 2 * k);
     const a = beats[i], b = beats[i + 1] || a; const j = Math.min(i + 1, beats.length - 1), cued = cues.length > 0; KEYS.forEach((q) => (aim[q] = mix(val(a, q) * (cued ? due(i, q) : 1), val(b, q) * (cued ? due(j, q) : 1), k)));
     const m = {}; new Set([...Object.keys(a.m), ...Object.keys(b.m)]).forEach((n) => (m[n] = mix((a.m[n] || 0) * (cued ? due(i, n) : 1), (b.m[n] || 0) * (cued ? due(j, n) : 1), k))); Snd.want(begun ? m : {}, mix(a.bed, b.bed, k));
@@ -266,7 +266,7 @@
     raf = 0; if (document.hidden) return; if (!calm) raf = requestAnimationFrame(frame); if (n - last < 31 && !dirty) return; const dt = Math.min(0.1, (n - last) / 1000); last = n; dirty = false;
     held += ((holding ? 1 : 0) - held) * Math.min(1, dt * 3); pop = Math.max(0, pop - dt * 0.7);
     KEYS.forEach((k) => { st[k] += ((aim[k] == null ? st[k] : aim[k]) - st[k]) * (calm ? 1 : Math.min(1, dt * (tap ? 1.3 : 5))); });
-    const s = Object.assign({}, st, { pop }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
+    way += (wayTo - way) * (calm ? 1 : Math.min(1, dt * 3)); const s = Object.assign({}, st, { pop, way }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
     scene.draw(s, (n - t0) / 1000);
   }
   function kick() { if (!gone && !raf) raf = requestAnimationFrame(frame); }
