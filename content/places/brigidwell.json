@@ -37,7 +37,21 @@
    "a": "Liscannorman",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Entrance_to_St_Brigids_Well.JPG"
-  }
+  },
+  "cap": "The gate to the well",
+  "x": [
+   {
+    "f": "st-bridgets-well-county-clare-sketched",
+    "w": 1001,
+    "h": 994,
+    "c": {
+     "a": "Pencil sketch of 1824, in W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, vol. 2, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924092530553/page/n110"
+    },
+    "cap": "A St Bridget's well in County Clare, sketched in 1824. The book doesn't say whether it's this one"
+   }
+  ]
  },
  "ex": null
 }

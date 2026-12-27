@@ -44,14 +44,28 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "shelbourne",
-  "w": 900,
-  "h": 851,
+  "f": "shelbourne-1890s",
+  "w": 1100,
+  "h": 870,
   "c": {
-   "a": "Type17",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Shelbourne,-Dublin.jpg"
-  }
+   "a": "John F. Finerty, Ireland in Pictures, 1898",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/irelandinpicture00fine/page/n195"
+  },
+  "cap": "The Shelbourne in the 1890s",
+  "x": [
+   {
+    "f": "shelbourne",
+    "w": 900,
+    "h": 851,
+    "c": {
+     "a": "Type17",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Shelbourne,-Dublin.jpg"
+    },
+    "cap": "The Shelbourne today"
+   }
+  ]
  },
  "ex": null
 }

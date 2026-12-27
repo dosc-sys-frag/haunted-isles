@@ -1,0 +1,78 @@
+{
+ "id": "clopook",
+ "nat": "Ireland",
+ "n": "The fleece that rolled",
+ "pl": "The Dun of Clopook, near Luggacurren, County Laois",
+ "k": "strange",
+ "era": "Written down in 1856",
+ "lat": 52.96466,
+ "lon": -7.1314,
+ "tag": "It came out of the cave by itself and went across the fields, buzzing",
+ "text": [
+  "There's a great rock at Clopook with a fort on the top and a cave underneath, and there was something in the cave. It looked like the fleece off a sheep. It came rolling out and went right across the fields, faster than anybody could run, and it made a buzzing noise. Every animal that heard it was terrified.",
+  "In about 1800 some gentlemen came from a learned society in Dublin to find out what was in there. They used gunpowder. They'd got a hundred and fifty yards into the hill when something came at them out of the dark, and they all ran. They said that it was like a cat, but it wasn't one.",
+  "The master of the school near there, long before that, was a magician. He'd turn one of the boys into a hare, and have him hunted by a gentleman's hounds. When the boy went home for the holidays he told his father. The father came with his friends on a hunting day and asked to see his son. The master said that he was out hunting. They rode after the hounds and stopped them, and the father told the magician that he'd kill him if he didn't turn the boy back. He did it. The boy walked up to them, crying. When the father saw him he rode straight at the master. The man turned into a big, savage cat, and ran for the rock, and went into the cave. He never came out.",
+  "The man who wrote that down in 1856 didn't say if it was the same cat."
+ ],
+ "visit": "The rock is covered in trees and it's on private land, so look from the road. Don't go into the cave.",
+ "grade": {
+  "last": "About 1800",
+  "by": "Some gentlemen from Dublin with gunpowder",
+  "temper": 4,
+  "place": 0
+ },
+ "src": [
+  [
+   "Daniel O'Byrne, The History of the Queen's County, 1856",
+   "https://archive.org/details/daniel-o-byrnes-history-of-the-queens-county-1856"
+  ],
+  [
+   "John O'Hanlon, Irish Folk Lore, 1870",
+   "https://archive.org/details/IrishFolkLoreTraditions"
+  ],
+  [
+   "irishhistory.com, on the fort today",
+   "https://irishhistory.com/places/hillfort-clopook-co-laois"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The fleece, the gunpowder, the schoolmaster and the hare; it was about 1800 when they came from Dublin",
+   "src": "https://archive.org/details/daniel-o-byrnes-history-of-the-queens-county-1856"
+  },
+  {
+   "says": "The same school of magic, told again",
+   "src": "https://archive.org/details/IrishFolkLoreTraditions"
+  },
+  {
+   "says": "The fort and the cave on the old maps",
+   "src": "https://irishhistory.com/places/hillfort-clopook-co-laois"
+  }
+ ],
+ "im": {
+  "f": "ruined-church-clopook-1900",
+  "w": 1100,
+  "h": 842,
+  "c": {
+   "a": "Photograph by E. O'Leary, in John O'Hanlon, History of the Queen's County, 1907",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyofqueensc01ohan/page/n792"
+  },
+  "cap": "The ruined church at Clopook, in about 1900",
+  "x": [
+   {
+    "f": "mouth-cave-knockmore-county-fermanagh-isnt",
+    "w": 1100,
+    "h": 731,
+    "c": {
+     "a": "Photograph by R. J. Welch, in W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, 1901",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/tracesofelderfai01wood/page/n79"
+    },
+    "cap": "The mouth of a cave at Knockmore, County Fermanagh. It isn't Clopook"
+   }
+  ]
+ },
+ "ex": null
+}

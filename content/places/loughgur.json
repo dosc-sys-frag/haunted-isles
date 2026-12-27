@@ -36,7 +36,44 @@
    "a": "Unknown",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Lough_gur.jpg"
-  }
+  },
+  "cap": "Lough Gur under heavy cloud",
+  "x": [
+   {
+    "f": "black-castle-lough-gur-1840",
+    "w": 1100,
+    "h": 822,
+    "c": {
+     "a": "T. Crofton Croker, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012709_0001/page/n486"
+    },
+    "cap": "The Black Castle at Lough Gur about 1840"
+   },
+   {
+    "f": "old-tomb-lake-that-people-called",
+    "w": 1100,
+    "h": 286,
+    "c": {
+     "a": "T. Crofton Croker, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012709_0001/page/n488"
+    },
+    "cap": "An old tomb by the lake that people called Edward and Grace's bed. An old woman had lived in it for years",
+    "whole": 1
+   },
+   {
+    "f": "man-looking-down-into-lake-moonlight",
+    "w": 1041,
+    "h": 678,
+    "c": {
+     "a": "Wood engraving in T. Crofton Croker, Fairy Legends, 1838",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/fairylegendstrad00crokiala/page/n168"
+    },
+    "cap": "A man looking down into a lake by moonlight at a town under the water. It's from an old book that tells the Lough Gur story, but it isn't Lough Gur"
+   }
+  ]
  },
  "ex": null
 }

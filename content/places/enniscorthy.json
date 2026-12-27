@@ -1,0 +1,81 @@
+{
+ "id": "enniscorthy",
+ "nat": "Ireland",
+ "n": "The bed that ran",
+ "pl": "Enniscorthy, County Wexford",
+ "k": "haunt",
+ "era": "July 1910",
+ "lat": 52.49999,
+ "lon": -6.569,
+ "tag": "There were three of them in it, for safety, and it went across the floor with them",
+ "text": [
+  "In July 1910 a young carpenter called John Randall went to lodge in a house in Enniscorthy, in a room with two other men. On the fourth night they'd just put the light out when something pulled off his bedclothes. He told the other two to stop it, and they said that it wasn't them. Then they lit a match, and John's blankets were on the other side of the room, under the window, and their own bed had moved.",
+  "There was a tapping noise that got faster and faster. He didn't want to be by himself, so he got in with the other two. They blew out the light, and the bed ran right out into the middle of the floor with all three of them in it. It was a big iron one, and it had lost one of its wheels. The maid said that she couldn't shift it without somebody to help her. She could hear it going, from the room next door.",
+  "It went on for three weeks. A reporter from the local paper asked if he could spend a night there, and he brought a friend who had a bicycle shop and who didn't believe a word of it. They looked under the beds for strings, and they sat in the dark on two chairs. At half past eleven the tapping began. \"The clothes are leaving me again,\" said John. \"I can't hold them. I'm going with them.\" The man with the bicycles struck a light. John was sliding off the end of the bed, flat on his back, quite slowly, with all the blankets on top of him. He was wet with sweat.",
+  "John left at the end of the month. He'd lost ten pounds. It didn't happen in his new lodgings, and nothing had ever happened in that house before he came. A professor from Dublin went down and questioned all of them, and the maid signed a statement. The man with the bicycle shop said that he'd gone there to catch somebody playing a trick, and nobody had been playing one."
+ ],
+ "visit": "The house was in Court Street. It's an ordinary street where people live, so we haven't said which one it was.",
+ "grade": {
+  "last": "July 1910",
+  "by": "John Randall, the maid, and a reporter from the local paper",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "W. F. Barrett, Poltergeists, Old and New, Society for Psychical Research, 1911",
+   "https://archive.org/details/proceedingsofsoc25soci"
+  ],
+  [
+   "Fortean Ireland, from the newspapers of 1910",
+   "https://forteanireland.blogspot.com/2016/10/the-journalist-and-poltergeist.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The bed, the reporter, the man with the bicycle shop and the professor, in July 1910",
+   "src": "https://archive.org/details/proceedingsofsoc25soci"
+  },
+  {
+   "says": "What the newspapers said",
+   "src": "https://forteanireland.blogspot.com/2016/10/the-journalist-and-poltergeist.html"
+  }
+ ],
+ "im": {
+  "f": "old-bed-dark-isnt-one-court",
+  "w": 868,
+  "h": 1100,
+  "c": {
+   "a": "Old photograph, maker not named, from Wikimedia Commons by way of PD12M",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/65b64fdc-8719-56c6-9e11-8c93880d6a9a.jpeg"
+  },
+  "cap": "An old bed in the dark. It isn't the one in Court Street",
+  "x": [
+   {
+    "f": "enniscorthy-1840",
+    "w": 1100,
+    "h": 856,
+    "c": {
+     "a": "Thomas Creswick, in Mr and Mrs S. C. Hall, Ireland, about 1842",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/ireland02halluoft/page/n196"
+    },
+    "cap": "Enniscorthy in about 1840"
+   },
+   {
+    "f": "castle-bridge-enniscorthy-1790s",
+    "w": 1100,
+    "h": 692,
+    "c": {
+     "a": "Engraving in Francis Grose, The Antiquities of Ireland, 1791 to 1795",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/antiquitiesofire02gros/page/n353"
+    },
+    "cap": "The castle and the bridge at Enniscorthy in the 1790s"
+   }
+  ]
+ },
+ "ex": null
+}

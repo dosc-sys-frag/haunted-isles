@@ -36,7 +36,21 @@
    "a": "Joe King",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:Hell_Fire_Club_Dublin_at_Dawn.jpg"
-  }
+  },
+  "cap": "The Hell Fire Club in the early morning",
+  "x": [
+   {
+    "f": "hell-fire-club-1904",
+    "w": 1100,
+    "h": 544,
+    "c": {
+     "a": "Weston St John Joyce, The Neighbourhood of Dublin, 1921",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/neighbourhoodofd0000joyc/page/n146"
+    },
+    "cap": "The Hell Fire Club in 1904"
+   }
+  ]
  },
  "ex": null
 }

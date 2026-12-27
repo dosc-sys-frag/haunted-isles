@@ -37,14 +37,50 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "odonoghue",
-  "w": 900,
-  "h": 675,
+  "f": "odonoghue-riding-over-lake-may-morning",
+  "w": 1100,
+  "h": 729,
   "c": {
-   "a": "Dumphasizer",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Ross_Castle_on_Lough_Leane_%2815242590587%29.jpg"
-  }
+   "a": "J. R. Herbert, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22012709_0001/page/n256"
+  },
+  "cap": "O'Donoghue riding over the lake on May morning, with the dancers in front of him",
+  "x": [
+   {
+    "f": "odonoghues-horse-turned-stone-lake",
+    "w": 1100,
+    "h": 646,
+    "c": {
+     "a": "R. D. Tongue, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012709_0001/page/n257"
+    },
+    "cap": "O'Donoghue's horse, turned to stone in the lake"
+   },
+   {
+    "f": "ross-castle-evening-1840",
+    "w": 1100,
+    "h": 747,
+    "c": {
+     "a": "W. H. Bartlett, The Scenery and Antiquities of Ireland, vol. 2, 1842",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012539_0002/page/n50"
+    },
+    "cap": "Ross Castle in the evening about 1840"
+   },
+   {
+    "f": "odonoghue",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Dumphasizer",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Ross_Castle_on_Lough_Leane_%2815242590587%29.jpg"
+    },
+    "cap": "Ross Castle, where he lived"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,73 @@
+{
+ "id": "fintantree",
+ "nat": "Ireland",
+ "n": "The well that moved into a tree",
+ "pl": "Clonenagh, near Mountrath, County Laois",
+ "k": "strange",
+ "era": "Until 1994",
+ "lat": 53.0112,
+ "lon": -7.4205,
+ "tag": "He filled in the holy well, and the water came up again inside a tree",
+ "text": [
+  "St Fintan had a well in a field at Clonenagh, and people kept walking across the field to get to it. The man who owned the field got tired of them, and he filled it in. The water came up again on the other side of the road, inside a sycamore tree. It was in the hollow where the branches start, ten feet off the ground, and it never dried up.",
+  "So they climbed the tree. You put your hand in the water and made a wish, and tied a rag to a branch. Then somebody hammered a coin into the trunk, and other people did the same. The metal poisoned it. It blew down in 1994. Some shoots have come up from the bottom since, and there are still coins in the stump.",
+  "There's another well of his four miles away, at Cromogue, with a trout in it. A woman once took the trout home in her kettle by mistake. She put the kettle on the fire, and it wouldn't get hot, whatever she did. She poked about in it with a fork to see what was wrong, and stuck it in the trout's eye. She took it back, and it's had only the one eye since then.",
+  "At midnight on 24 December, every Christmas, the saint comes back and says Mass in the ruins. Nobody has ever seen him, but people have heard it."
+ ],
+ "visit": "It's in a lay-by on the old Dublin road between Mountrath and Portlaoise, and you can park there. Please don't hammer anything into it.",
+ "grade": {
+  "last": "Every Christmas, at midnight",
+  "by": "People who have heard him and not seen him",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "John O'Hanlon and Edward O'Leary, History of the Queen's County, 1907",
+   "https://archive.org/details/historyofqueensc01ohan"
+  ],
+  [
+   "Laois County Library, Saint Fintan's Wells",
+   "https://askaboutireland.ie/reading-room/history-heritage/folklore-of-ireland/tales-customs-and-beliefs/saint-fintans-wells"
+  ],
+  [
+   "Daniel O'Byrne, The History of the Queen's County, 1856",
+   "https://archive.org/details/daniel-o-byrnes-history-of-the-queens-county-1856"
+  ],
+  [
+   "The Standing Stone, on Clonenagh",
+   "https://www.thestandingstone.ie/2009/08/clonenagh-church-and-cross-slabs-co.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Mass at midnight on 24 December",
+   "src": "https://archive.org/details/historyofqueensc01ohan"
+  },
+  {
+   "says": "The field, the sycamore, the coins and 1994",
+   "src": "https://askaboutireland.ie/reading-room/history-heritage/folklore-of-ireland/tales-customs-and-beliefs/saint-fintans-wells"
+  },
+  {
+   "says": "The trout and the kettle",
+   "src": "https://archive.org/details/daniel-o-byrnes-history-of-the-queens-county-1856"
+  },
+  {
+   "says": "Where it is, and the stump",
+   "src": "https://www.thestandingstone.ie/2009/08/clonenagh-church-and-cross-slabs-co.html"
+  }
+ ],
+ "im": {
+  "f": "big-bell-tree-borrisokane-county-tipperary",
+  "w": 944,
+  "h": 793,
+  "c": {
+   "a": "Dublin Penny Journal, 1833, reprinted in W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, 1901",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/tracesofelderfai02woodiala/page/n182"
+  },
+  "cap": "The Big Bell Tree at Borrisokane, County Tipperary, in 1833. It's another old ash that nobody would harm"
+ },
+ "ex": null
+}

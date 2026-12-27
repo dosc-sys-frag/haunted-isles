@@ -1,0 +1,71 @@
+{
+ "id": "wicklowoxman",
+ "nat": "Ireland",
+ "n": "The man with hooves",
+ "pl": "The Black Castle, Wicklow, County Wicklow",
+ "k": "strange",
+ "era": "1170s",
+ "lat": 52.98107,
+ "lon": -6.03083,
+ "tag": "He came to the castle every day for his dinner, and picked it up in his hooves",
+ "text": [
+  "In the 1170s there was a man who came to dinner every day at the castle in Wicklow. He had hooves where his hands should have been, and he had hooves on his feet. There was no hair on his head, only a bit of fluff. His eyes were big and round, and he had no nose, just two holes. When he tried to say something he lowed like a cow. He picked up his food with his hooves, and he did it very neatly.",
+  "The castle belonged to a Norman called Maurice FitzGerald, who hadn't been in Ireland for long. He let him come. His young men thought that it was very funny. They used to shout at the people in the town about it, and ask them which of them had been the father, and which of the cows was the mother.",
+  "In the end the people of the town couldn't bear it any more, and somebody killed him, in secret. That was written down in about 1188 by a priest called Gerald, who never had a good word to say for the Irish. He said that the man had done nothing to deserve it.",
+  "Nobody ever wrote down his name. What's left of the castle is on a rock at the edge of the sea."
+ ],
+ "visit": "The ruin is on the rocks at the end of the town, and you can walk out to it at any time. Mind the cliff edge.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Gerald of Wales, The Topography of Ireland, about 1188",
+   "https://archive.org/details/historicalworksc00girauoft"
+  ],
+  [
+   "Beachcombing's Bizarre History Blog, with another translation",
+   "https://www.strangehistory.net/2012/07/27/the-cow-man-of-wicklow-and-his-sad-end"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The man, his hooves, the castle, and how he died",
+   "src": "https://archive.org/details/historicalworksc00girauoft"
+  },
+  {
+   "says": "The young men, and what they shouted",
+   "src": "https://www.strangehistory.net/2012/07/27/the-cow-man-of-wicklow-and-his-sad-end"
+  }
+ ],
+ "im": {
+  "f": "old-abbey-wicklow-town-1793-castle",
+  "w": 1100,
+  "h": 774,
+  "c": {
+   "a": "Engraving in Francis Grose, The Antiquities of Ireland, 1791 to 1795",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/antiquitiesofire02gros/page/n184"
+  },
+  "cap": "The old abbey in Wicklow town, in 1793. The castle is on the rocks nearby",
+  "x": [
+   {
+    "f": "ox-old-book-animals",
+    "w": 799,
+    "h": 568,
+    "c": {
+     "a": "Old woodcut, maker not named, from Wikimedia Commons by way of PD12M",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/9585ac49-480f-52df-affb-aef49ac679b1.png"
+    },
+    "cap": "An ox, from an old book of animals",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

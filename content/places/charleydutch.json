@@ -1,0 +1,53 @@
+{
+ "id": "charleydutch",
+ "nat": "Ireland",
+ "n": "Charley the Dutchman",
+ "pl": "Ballingrane, near Rathkeale, County Limerick",
+ "k": "strange",
+ "era": "Told in 1841",
+ "lat": 52.54806,
+ "lon": -8.93569,
+ "tag": "He'd open one of his father's books, and the room would be full of live crows",
+ "text": [
+  "In 1709 some German families were brought to Limerick to farm. They were Protestants who had lost everything in the wars at home, and they built clean houses and kept their cows indoors, and they slept between two feather beds. They spoke German to each other for a hundred years. When they died they had their Bibles buried with them. The neighbours thought that they were very strange, and that there was nothing they couldn't do if they felt like it.",
+  "One of them was a wise man who looked after an orchard at Ballingrane. People called him Charley the Dutchman, though he wasn't Dutch. If he opened one of his father's books the room filled up with crows. He could turn a cat into a woman and back again while you were looking the other way. He could take the face off one man and put it on another. He hatched ducks out of hens' eggs. He could make men walk out of a stone wall. He never got anything out of it. He did it because it was funny.",
+  "The man who told all that to some visitors, in about 1840, didn't mind it much. Charley's people had a lot of learning, he said, and he might as well use it. What he couldn't forgive was the women. They'd do anything for a bottle of his medicine. There were dozens of men in every village who were better looking. Charley hardly looked at the girls at all, and they followed him about. Nobody else had a chance.",
+  "Charley left the country in the end. The man who was telling them all this said that it was a shame. The Germans were such steady, sensible people, he said, and yet they were so superstitious."
+ ],
+ "visit": "Ballingrane is a small place near Rathkeale, where some of the German families still live. Nobody wrote down which house was his.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Mr and Mrs S. C. Hall, Ireland: its Scenery, Character, &c., 1841",
+   "https://archive.org/details/b22012709_0001"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Charley, the crows, the ducks, the women, and what the man said at the end",
+   "src": "https://archive.org/details/b22012709_0001"
+  },
+  {
+   "says": "The German families, their Bibles and the feather beds",
+   "src": "https://archive.org/details/b22012709_0001"
+  }
+ ],
+ "im": {
+  "f": "woman-who-found-water-stick-girl",
+  "w": 1100,
+  "h": 826,
+  "c": {
+   "a": "C. H. Weigall, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22012709_0001/page/n455"
+  },
+  "cap": "A woman who found water with a stick, and a girl waiting for her to speak. The Halls met them in Limerick. Neither of them is Charley"
+ },
+ "ex": null
+}

@@ -58,7 +58,32 @@
    "a": "Yvonne Ní Mhuiregán",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Dowth.jpg"
-  }
+  },
+  "cap": "The mound at Dowth under a storm",
+  "x": [
+   {
+    "f": "dowth-before-1847-ruin-tea-house",
+    "w": 1100,
+    "h": 695,
+    "c": {
+     "a": "Engraving in William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/beautiesofboynei00wild/page/n239"
+    },
+    "cap": "Dowth before 1847, with the ruin of the tea house on top"
+   },
+   {
+    "f": "way-into-tomb-dowth-1840s",
+    "w": 786,
+    "h": 1090,
+    "c": {
+     "a": "Engraved by Hanlon for William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/beautiesofboynei00wild/page/n241"
+    },
+    "cap": "The way into the tomb at Dowth, in the 1840s"
+   }
+  ]
  },
  "ex": null
 }

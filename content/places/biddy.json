@@ -30,14 +30,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "biddy",
-  "w": 900,
-  "h": 675,
+  "f": "irish-cabin-1840s-biddy-early-alive",
+  "w": 1100,
+  "h": 672,
   "c": {
-   "a": "Richard Webb",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Feakle_-_An_Fhiacail_-_geograph.org.uk_-_293810.jpg"
-  }
+   "a": "C. Weigall, in Mr and Mrs S. C. Hall, Ireland, vol. 3, 1846",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22012709_0003/page/n359"
+  },
+  "cap": "An Irish cabin in the 1840s, when Biddy Early was alive. It isn't hers",
+  "x": [
+   {
+    "f": "biddy",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Richard Webb",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Feakle_-_An_Fhiacail_-_geograph.org.uk_-_293810.jpg"
+    },
+    "cap": "The main street of Feakle, where she lived near by"
+   }
+  ]
  },
  "ex": null
 }

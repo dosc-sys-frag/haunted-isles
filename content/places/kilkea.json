@@ -1,0 +1,90 @@
+{
+ "id": "kilkea",
+ "nat": "Ireland",
+ "n": "The Wizard Earl",
+ "pl": "Kilkea Castle, near Castledermot, County Kildare",
+ "k": "strange",
+ "era": "1500s",
+ "lat": 52.94369,
+ "lon": -6.88628,
+ "tag": "His wife asked him to show her what he could do, and he told her not to be frightened",
+ "text": [
+  "Gerald, the 11th Earl of Kildare, who died in 1585, had a room at the top of a tower at Kilkea where he did magic. His wife wanted to see some. She kept asking him. In the end he said that he'd show her, but if she was frightened she'd never see him again.",
+  "First he made the stream come up through the floor until it was as high as her mouth. She sat still. Then a friend of theirs who was dead opened the door and came in, and shook hands with her. She sat still. A great wet snake came out from under her chair, and wound itself round her until its head was on her shoulder, and hissed in her face. She didn't move. So he told her to shut her eyes, and he stamped on the floor three times. When she looked he wasn't there, and there was a little bird on her shoulder, singing. A black cat ran out and jumped at it. She fainted. And that was the last that she saw of him.",
+  "He's asleep in a cave with his knights. Every seven years they come out, and he rides to Kilkea on a white horse with silver shoes, up the stairs and into his room. If you're staying there and you hear hooves on the stairs, don't open the door.",
+  "In 1849 the castle was being mended, and the workmen knocked through a wall beside a room that was called the Puckawn's, which means the billy goat's. They found a dozen old bottles bricked up inside it. They had long necks and fat round bottoms, and they were full of something like treacle. Nobody wanted to be the first. One man tried a drop, and nothing happened to him, and then they fought over the rest.",
+  "It's a hotel now. There's a stone high up by the gate with ugly little creatures carved on it. They're there so that people with the evil eye will look at them first."
+ ],
+ "visit": "The castle is a hotel, and you can stay the night there.",
+ "grade": {
+  "last": "Every seven years, in the story",
+  "by": "The people who hear him on the stairs",
+  "temper": 2,
+  "place": 3
+ },
+ "src": [
+  [
+   "Lord Walter FitzGerald, Kilkea Castle, Journal of the County Kildare Archaeological Society",
+   "https://archive.org/details/journalofcountyk02coun"
+  ],
+  [
+   "The Legend of the Wizard Earl of Kildare, the same journal",
+   "https://archive.org/details/journalofcountyk6190coun"
+  ],
+  [
+   "Lord Walter FitzGerald, Mullaghmast, the same journal, 1895",
+   "https://archive.org/details/journalofcountyk01coun"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The room, the bottles in the wall in 1849, and the Evil Eye Stone",
+   "src": "https://archive.org/details/journalofcountyk02coun"
+  },
+  {
+   "says": "The water, the dead friend, the snake and the cat",
+   "src": "https://archive.org/details/journalofcountyk6190coun"
+  },
+  {
+   "says": "The cave, the knights and the silver shoes",
+   "src": "https://archive.org/details/journalofcountyk01coun"
+  }
+ ],
+ "im": {
+  "f": "kilkea-castle-1890s-haunted-wing-part",
+  "w": 781,
+  "h": 1100,
+  "c": {
+   "a": "Journal of the County Kildare Archaeological Society, 1896 to 1899",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/journalofcountyk02coun/page/n56"
+  },
+  "cap": "Kilkea Castle in the 1890s. The haunted wing is the part under the ivy",
+  "x": [
+   {
+    "f": "evil-eye-stone-wall",
+    "w": 1100,
+    "h": 872,
+    "c": {
+     "a": "Journal of the County Kildare Archaeological Society, 1896 to 1899",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/journalofcountyk02coun/page/n51"
+    },
+    "cap": "The Evil Eye Stone, in the wall at Kilkea"
+   },
+   {
+    "f": "kilkea-1792-before-mended",
+    "w": 1100,
+    "h": 789,
+    "c": {
+     "a": "Engraving in Francis Grose, The Antiquities of Ireland, 1791 to 1795",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/antiquitiesofire01gros/page/n392"
+    },
+    "cap": "Kilkea in 1792, before it was mended"
+   }
+  ]
+ },
+ "ex": null
+}

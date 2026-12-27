@@ -1,0 +1,78 @@
+{
+ "id": "kilmorecrosses",
+ "nat": "Ireland",
+ "n": "The tree full of crosses",
+ "pl": "Kilmore, County Wexford",
+ "k": "strange",
+ "era": "Still done",
+ "lat": 52.18776,
+ "lon": -6.56215,
+ "tag": "They make them out of the wood that was left over from the coffin",
+ "text": [
+  "Outside the village of Kilmore, by the side of the road, there's a hazel tree that's covered in small wooden crosses. Every one of them is for somebody who has died.",
+  "When there was a funeral the carpenter who'd made the coffin used the ends of the boards to make a cross. It might be a foot or two high, and it was painted. The family walked at the front with it. At the crossroads nearest to the graveyard they stopped and put it in a tree, and then they went on.",
+  "The old place for it was a bush at Brandy Cross, on the road to the graveyard at Grange. When that graveyard was full, in 1952, and they started to bury people at Kilmore, they chose another tree and carried on. There used to be one at Bannow as well, further along the coast, but the road there has fallen into the sea.",
+  "Nobody knows how it began. They'll tell you that it was Charlemagne, or pilgrims coming home from Spain. There's hardly anywhere else in Ireland where it's done. Some of the crosses are new."
+ ],
+ "visit": "The hazel tree is by the road just outside Kilmore, and there's room to stop. Some of the crosses are for people who died not long ago, so look, and leave everything where it is.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Visions of the Past, with Thomas Doyle of Ballyask in the 1930s",
+   "https://visionsofthepastblog.com/2023/12/15/grange-church-wexford-ireland"
+  ],
+  [
+   "John Ward and Rose Hurley, on the Norman Way",
+   "https://audioboom.com/posts/5750600"
+  ],
+  [
+   "Kilkenny Archaeological Society, on Bannow, 1849 to 1851",
+   "https://archive.org/details/transactionsofthekilkennyarch1"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The carpenter, the walk, Brandy Cross and 1952",
+   "src": "https://visionsofthepastblog.com/2023/12/15/grange-church-wexford-ireland"
+  },
+  {
+   "says": "The tree at Kilmore, Charlemagne and the pilgrims",
+   "src": "https://audioboom.com/posts/5750600"
+  },
+  {
+   "says": "Bannow",
+   "src": "https://archive.org/details/transactionsofthekilkennyarch1"
+  }
+ ],
+ "im": {
+  "f": "funeral-crosses-heaped-up-behind-stones",
+  "w": 1093,
+  "h": 1074,
+  "c": {
+   "a": "Drawn by George Du Noyer, Journal of the Royal Society of Antiquaries of Ireland, 1894",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/journalofroyalso24royauoft/page/n490"
+  },
+  "cap": "Funeral crosses heaped up behind the stones at Bannow, a few miles from Kilmore",
+  "x": [
+   {
+    "f": "same-thing-cong-county-mayo-under",
+    "w": 846,
+    "h": 1100,
+    "c": {
+     "a": "Journal of the Royal Society of Antiquaries of Ireland, 1894",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/journalofroyalso24royauoft/page/n493"
+    },
+    "cap": "The same thing at Cong in County Mayo, under an ash tree"
+   }
+  ]
+ },
+ "ex": null
+}

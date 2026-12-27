@@ -1,0 +1,63 @@
+{
+ "id": "keeranwell",
+ "nat": "Ireland",
+ "n": "The tree that bled",
+ "pl": "St Kieran's Well, Castlekeeran, near Kells, County Meath",
+ "k": "strange",
+ "era": "About 1840",
+ "lat": 53.7368,
+ "lon": -6.9519,
+ "tag": "Thousands of people came with bottles, to get some of the blood",
+ "text": [
+  "St Kieran's Well is at the bottom of a green bank near Kells, and there used to be an enormous old ash tree leaning over it. In about 1840 word went round that the tree was bleeding. Thousands of people came, from all over Meath and from the counties on every side, and they brought bottles. The blood would cure things that no doctor could. Nobody seems to have written down whether they got any.",
+  "There were trout in the well. The oldest people in the place said that they'd always been there, and they had never grown. They weighed half a pound each when their grandfathers were boys, and they still weighed half a pound. Every year when the well was cleaned out somebody lifted them out, very carefully, and put them back.",
+  "There are some tall stone crosses by the old church. St Kieran had them made, and St Columba, who had a church of his own at Kells, was jealous. He came over at night and took them, one at a time. He'd got three. The fourth time St Kieran woke up, and ran after him, and caught him in the middle of the river with the bottom of a cross on his back. They fought about it. Columba was younger, but Kieran wouldn't let go. In the end Columba threw it down in the water and went home.",
+  "It's still in the river. You can see it when the water's low. The other three are at Kells."
+ ],
+ "visit": "The well is beside the road at Castlekeeran, west of Kells, and the crosses are in the old graveyard close by.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Sir William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+   "https://archive.org/details/beautiesofboynei00wild"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The tree, the bottles, the trout and the crosses",
+   "src": "https://archive.org/details/beautiesofboynei00wild"
+  }
+ ],
+ "im": {
+  "f": "ash-tree-over-well-1840s",
+  "w": 1049,
+  "h": 779,
+  "c": {
+   "a": "Engraved by Hanlon for William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/beautiesofboynei00wild/page/n176"
+  },
+  "cap": "The ash tree over the well, in the 1840s",
+  "x": [
+   {
+    "f": "south-cross-graveyard-castlekeeran",
+    "w": 526,
+    "h": 1100,
+    "c": {
+     "a": "Engraving in William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/beautiesofboynei00wild/page/n174"
+    },
+    "cap": "The south cross in the graveyard at Castlekeeran",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

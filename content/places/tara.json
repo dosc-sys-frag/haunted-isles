@@ -29,14 +29,29 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "tara",
-  "w": 330,
-  "h": 247,
+  "f": "old-church-hill-tara-1790s",
+  "w": 1100,
+  "h": 780,
   "c": {
-   "a": "Patrick Brown",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Collinaditara.jpg"
-  }
+   "a": "Engraving in Francis Grose, The Antiquities of Ireland, 1791 to 1795",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/antiquitiesofire02gros/page/n336"
+  },
+  "cap": "The old church on the Hill of Tara in the 1790s",
+  "x": [
+   {
+    "f": "stone-tara-1840s",
+    "w": 592,
+    "h": 756,
+    "c": {
+     "a": "Engraving in William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/beautiesofboynei00wild/page/n159"
+    },
+    "cap": "The stone at Tara, in the 1840s",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

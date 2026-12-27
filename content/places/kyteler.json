@@ -34,14 +34,40 @@
  "checked": "2026-12-22",
  "claims": [],
  "im": {
-  "f": "kyteler",
-  "w": 900,
-  "h": 620,
+  "f": "st-canices-cathedral-kilkenny-1790s-bishop",
+  "w": 1100,
+  "h": 741,
   "c": {
-   "a": "Elisa.rolle",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Kyteler%27s_Inn.jpg"
-  }
+   "a": "Engraving in Francis Grose, The Antiquities of Ireland, 1791 to 1795",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/antiquitiesofire01gros/page/n173"
+  },
+  "cap": "St Canice's Cathedral in Kilkenny, in the 1790s. The bishop who went after her had his seat here",
+  "x": [
+   {
+    "f": "gravestone-jose-de-keteller-1280-who",
+    "w": 686,
+    "h": 1100,
+    "c": {
+     "a": "Rubbing by Colonel Vigors, Journal of the Royal Society of Antiquaries of Ireland, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/journalofroyalso1895roya/page/n99"
+    },
+    "cap": "The gravestone of Jose de Keteller, 1280, who may have been her father",
+    "whole": 1
+   },
+   {
+    "f": "kyteler",
+    "w": 900,
+    "h": 620,
+    "c": {
+     "a": "Elisa.rolle",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Kyteler%27s_Inn.jpg"
+    },
+    "cap": "The inn in Kilkenny that has her name"
+   }
+  ]
  },
  "ex": null
 }

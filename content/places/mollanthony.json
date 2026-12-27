@@ -1,0 +1,66 @@
+{
+ "id": "mollanthony",
+ "nat": "Ireland",
+ "n": "Moll Anthony's three bottles",
+ "pl": "Hill of Grange, near Kildare, County Kildare",
+ "k": "strange",
+ "era": "Until 1878",
+ "lat": 53.20478,
+ "lon": -6.86092,
+ "tag": "She'd only let you take two of them home at once, because nobody could look after three",
+ "text": [
+  "Moll Anthony lived near the Red Hills in Kildare, and people came to her from all over Ireland. She knew who you were when you came in, and who was ill, before you'd opened your mouth. She could cure fits and strokes. If somebody else had tried already she wouldn't touch it. Sometimes she said that it would be better to let the cow die, because if she cured it one of your family would go instead.",
+  "She gave you medicine, made out of plants, and it came in three porter bottles. They were half a crown each, and you had to pay in silver. She only gave you two. You had to go home and come back for the third. You had to walk, however far it was, and you couldn't sit down, and the bottles couldn't leave your hands. If you fell asleep they'd be gone when you woke up. There was one place on the road that was about three quarters of a mile long, and she told you where it was. It would be very hard to get past that.",
+  "Two old men who had done it said the same thing to a neighbour, years afterwards. It was a perfectly ordinary bit of road. Their feet hurt terribly, and they wanted to lie down more than they'd ever wanted anything. If they had to they were to go along it on their hands and knees. The second time was twice as bad. There were voices, and people laughing just behind the hedge.",
+  "Then you had to hide the third bottle. Whoever was ill would drink out of the first two as good as gold, but they'd do anything to smash that one. You poured what was left of it out of doors, into the wind, so that nobody could ever tread on it.",
+  "One of the old men had been there for his sow, and the other had been for his child. The sow got better, and so did the child. Moll Anthony died in 1878."
+ ],
+ "visit": "She's buried in the churchyard at Milltown, beside the road. Her house was on the Hill of Grange, and people have lived there since, so leave it alone.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lord Walter FitzGerald, Moll Anthony, Journal of the County Kildare Archaeological Society",
+   "https://archive.org/details/journalofcountyk08coun"
+  ],
+  [
+   "John O'Hanlon, Irish Folk Lore, 1870",
+   "https://archive.org/details/IrishFolkLoreTraditions"
+  ],
+  [
+   "Wikipedia, for her gravestone and the year she died",
+   "https://en.wikipedia.org/wiki/Moll_Anthony"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The three bottles, the bit of road, the voices, the sow and the child",
+   "src": "https://archive.org/details/journalofcountyk08coun"
+  },
+  {
+   "says": "How she knew who you were",
+   "src": "https://archive.org/details/IrishFolkLoreTraditions"
+  },
+  {
+   "says": "She died in 1878",
+   "src": "https://en.wikipedia.org/wiki/Moll_Anthony"
+  }
+ ],
+ "im": {
+  "f": "poll-pishogue-another-wise-woman-county",
+  "w": 1100,
+  "h": 933,
+  "c": {
+   "a": "Drawn by J. Timbrell for Mr and Mrs S. C. Hall, Ireland, about 1842",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/ireland02halluoft/page/n305"
+  },
+  "cap": "Poll the Pishogue, another wise woman from County Kildare, in the 1840s. It isn't Moll Anthony"
+ },
+ "ex": null
+}

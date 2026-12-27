@@ -38,14 +38,15 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "latoon",
-  "w": 500,
-  "h": 156,
+  "f": "lone-sacred-tree-clenor-county-cork",
+  "w": 1100,
+  "h": 785,
   "c": {
-   "a": "Graham Horn, cropped",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:N18_at_Latoon_-_geograph.org.uk_-_1876501.jpg"
-  }
+   "a": "Photograph in W. G. Wood-Martin, Traces of the Elder Faiths of Ireland, vol. 2, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/cu31924092530553/page/n179"
+  },
+  "cap": "A lone sacred tree at Clenor in County Cork. It's an ash, and it isn't the Latoon bush"
  },
  "ex": null
 }

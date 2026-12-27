@@ -1,0 +1,59 @@
+{
+ "id": "murrainstone",
+ "nat": "Ireland",
+ "n": "The stolen fairy stone",
+ "pl": "Kyrl's Quay, Cork, County Cork",
+ "k": "strange",
+ "era": "15 April 1840",
+ "lat": 51.90098,
+ "lon": -8.47715,
+ "tag": "She took him to court for it, and she told the magistrates that he was going to melt",
+ "text": [
+  "On 15 April 1840 a lady called Mrs McAuliffe came to the police court in Cork to say that a man called Con Sheehan had something of hers and he wouldn't give it back. It was a very small stone, and she kept it in a silver box so that the daylight couldn't see it. She was descended from the kings of Cork, she said. The fairies had given it to one of them when he was out hunting, eight hundred years ago.",
+  "They were laughing at her by then. A lawyer asked her what it was for. It cured cattle, she told him. You rubbed it on the cow's back, in the shape of a cross, on three mornings, before you'd had anything to eat. A friend of hers in the country had some sick cows. He'd known the right word to say to her, so she'd had to lend it to him. The lawyer wanted to know what the word was. She couldn't tell him that, she said, because he didn't believe in it.",
+  "The cows got well, and he'd sent it back with a boy. The boy had gone to the wrong house. That was where Con Sheehan came in.",
+  "He hadn't turned up. The lawyer asked her if there was anything that she'd like to add. She said that if he didn't send it home, he and everybody belonging to him would thaw like ice.",
+  "The magistrates said that there was nothing they could do. She wasn't the only person in Cork who had something like that for sick cows. The city itself used to own a stone, and in 1618 somebody had pawned it. Two others went to the museum in Dublin, and they're made of silver, in the shape of caterpillars. Nobody wrote down whether she ever got hers back, or how Con Sheehan was."
+ ],
+ "visit": "Kyrl's Quay is an ordinary street beside the north channel of the river, in the middle of the city.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "John Windele, Irish Medical Superstition, Kilkenny Archaeological Society",
+   "https://archive.org/details/thejournalofthekilkennyns5"
+  ],
+  [
+   "Robert Day, Charms Employed in Cattle Diseases, 1904",
+   "https://archive.org/details/journal04socigoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Everything that was said in court on 15 April 1840, and the caterpillars",
+   "src": "https://archive.org/details/thejournalofthekilkennyns5"
+  },
+  {
+   "says": "The stone that the city pawned in 1618",
+   "src": "https://archive.org/details/journal04socigoog"
+  }
+ ],
+ "im": {
+  "f": "two-silver-caterpillars-crystal-blood-stone",
+  "w": 723,
+  "h": 1100,
+  "c": {
+   "a": "Journal of the Kilkenny and South-East of Ireland Archaeological Society, vol. 5, 1865",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/thejournalofthekilkennyns5/page/n366"
+  },
+  "cap": "Two silver caterpillars, a crystal and a blood stone, all used round Cork to cure sick cattle or stop bleeding. They're charms like the one in the story, and it isn't known to be among them",
+  "whole": 1
+ },
+ "ex": null
+}

@@ -1,0 +1,91 @@
+{
+ "id": "ardmore",
+ "nat": "Ireland",
+ "n": "The stone that floated from Rome",
+ "pl": "Ardmore, County Waterford",
+ "k": "strange",
+ "era": "24 July, St Declan's Day",
+ "lat": 51.95012,
+ "lon": -7.71971,
+ "tag": "It had a bell on it when it came, and people used to crawl under it at low tide",
+ "text": [
+  "There's a boulder on the beach at Ardmore, resting on two smaller ones, with a gap underneath it. It got there by floating. St Declan had been in Rome, and he'd left his bell behind, and he prayed for it. The stone came all the way to Ireland across the sea with the bell on it, and his robes, and a lighted candle.",
+  "On 24 July, St Declan's Day, people crawled under it. You could only do it at low tide. You had to lie on your face and pull yourself through. If you'd got anything stolen on you, or if you had something on your conscience, you'd stick. If you got through three times your back would never hurt you again. A man who sat on the beach in the 1830s and counted got to eleven hundred in one day.",
+  "There's a tower in the graveyard, and it's nearly a hundred feet high. St Declan built it in one night. It would have gone right up to heaven, but an old woman came out in the morning to pick herbs, and asked him what he was doing. He picked her up and threw her on to the top of it, and never put on another stone. There were bones up there until about 1800, and people said that they were hers.",
+  "On St Declan's Day there were tents all along the shore, and barrels of whiskey, and fights. When the man who'd been counting went home that night there were three houses on fire."
+ ],
+ "visit": "The stone is on the open beach, and you can only get to it at low tide. The tower is in the graveyard up the hill. Don't try to crawl under it if the tide's coming in.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Mr and Mrs S. C. Hall, Ireland: its Scenery, Character, &c., 1841",
+   "https://archive.org/details/b22012709_0001"
+  ],
+  [
+   "Thomas Crofton Croker, Researches in the South of Ireland, 1824",
+   "https://archive.org/details/researchesinsout00crok"
+  ],
+  [
+   "Patrick Power, Life of St Declan of Ardmore, 1914",
+   "https://archive.org/details/lifeofstdeclanof16cart"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Eleven hundred people, the tents and the fires on 24 July",
+   "src": "https://archive.org/details/b22012709_0001"
+  },
+  {
+   "says": "The old woman on top of the tower",
+   "src": "https://archive.org/details/researchesinsout00crok"
+  },
+  {
+   "says": "The bell, the candle and the stone",
+   "src": "https://archive.org/details/lifeofstdeclanof16cart"
+  }
+ ],
+ "im": {
+  "f": "round-tower-old-church-ardmore-1824",
+  "w": 791,
+  "h": 1100,
+  "c": {
+   "a": "T. Crofton Croker, Researches in the South of Ireland, 1824",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/researchesinsout00crok/page/n195"
+  },
+  "cap": "The round tower and the old church at Ardmore in 1824",
+  "whole": 1,
+  "x": [
+   {
+    "f": "stone-that-floated-rome-propped-two",
+    "w": 712,
+    "h": 522,
+    "c": {
+     "a": "Wood engraving in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012709_0001/page/n366"
+    },
+    "cap": "The stone that floated from Rome, propped on two rocks. People crawled through the gap underneath",
+    "whole": 1
+   },
+   {
+    "f": "st-declans-well-ardmore-1840",
+    "w": 1100,
+    "h": 761,
+    "c": {
+     "a": "Lady Deane, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012709_0001/page/n366"
+    },
+    "cap": "St Declan's well at Ardmore about 1840"
+   }
+  ]
+ },
+ "ex": null
+}

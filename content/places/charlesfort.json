@@ -37,7 +37,22 @@
    "a": "Millars",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Kinsale_-_Charles_Fort_-_20080318142732.jpg"
-  }
+  },
+  "cap": "The bridge and the gate of the fort",
+  "x": [
+   {
+    "f": "charles-fort-water-1840",
+    "w": 1100,
+    "h": 537,
+    "c": {
+     "a": "W. Willes, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012709_0001/page/n168"
+    },
+    "cap": "Charles Fort from the water about 1840",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

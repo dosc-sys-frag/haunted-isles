@@ -1,0 +1,78 @@
+{
+ "id": "ossorywolves",
+ "nat": "Ireland",
+ "n": "The wolves who asked for a priest",
+ "pl": "Kilmanagh, County Kilkenny",
+ "k": "strange",
+ "era": "About 1182",
+ "lat": 52.62055,
+ "lon": -7.42491,
+ "tag": "A wolf came up to his fire in the middle of a wood and told him not to be frightened",
+ "text": [
+  "In about 1182 a priest was walking from Ulster to Meath with a boy, and it got dark while they were in a wood. They lit a fire under a tree. A wolf came out of the dark and walked up to them. \"Don't be afraid,\" it said. The priest asked it, in God's name, what it was.",
+  "It came from Ossory, it said, which is Kilkenny now. St Natal, who had a monastery at Kilmanagh, had put a curse on the people there. Every seven years two of them, a man and a woman, had to turn into wolves and go away and live in the woods. If they were still alive at the end of it they could go home, and somebody else had to go. He was one of them, and the woman was dying not far away. She wanted a priest.",
+  "He followed it, shaking, to a hollow tree. There was an old she-wolf lying in there, and she was groaning like a woman. He said the prayers for her. But he said that he couldn't give her communion, because he hadn't brought any. That wasn't true. The wolf pointed to the little bag that was hanging round the priest's neck. It put its claws into her fur, and peeled it back, from her head down to her waist, and there was an old woman inside. So he gave her communion. Then the wolf folded the skin up again, and she was a wolf.",
+  "It sat by the fire with them all night and talked, and in the morning it showed them the way out of the wood. Two years later the bishops of Ireland met to decide if he'd done right. They couldn't, and they sent him to ask the Pope. Nobody wrote down what the Pope said, or if the wolf ever got home."
+ ],
+ "visit": "Kilmanagh is a small village west of Kilkenny. The monastery has gone. Nobody knows which wood it was, only that it was on the way to Meath.",
+ "grade": {
+  "last": "About 1182",
+  "by": "A priest and the boy who was with him",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Gerald of Wales, The Topography of Ireland, about 1188",
+   "https://archive.org/details/historicalworksc00girauoft"
+  ],
+  [
+   "William Carrigan, History and Antiquities of the Diocese of Ossory, 1905",
+   "https://archive.org/details/historyantiquiti0003revw"
+  ],
+  [
+   "P. W. Joyce, The Wonders of Ireland, 1911",
+   "https://libraryireland.booksulster.com/Wonders/Man-Wolves.php"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The wood, the fire, the wolf, the old woman and the bishops, about 1182",
+   "src": "https://archive.org/details/historicalworksc00girauoft"
+  },
+  {
+   "says": "St Natal and his monastery at Kilmanagh",
+   "src": "https://archive.org/details/historyantiquiti0003revw"
+  },
+  {
+   "says": "The wolves of Ossory in the old Irish lists",
+   "src": "https://libraryireland.booksulster.com/Wonders/Man-Wolves.php"
+  }
+ ],
+ "im": {
+  "f": "wolf-water-night-painted-america-isnt",
+  "w": 1100,
+  "h": 846,
+  "c": {
+   "a": "Frederic Remington, about 1909",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/b8d28257-77bd-5af2-bfb1-55793e46ccdd.jpeg"
+  },
+  "cap": "A wolf by the water at night, painted in America. It isn't the wolf of Ossory",
+  "x": [
+   {
+    "f": "old-drawing-wolf-very-small-lamb",
+    "w": 1100,
+    "h": 793,
+    "c": {
+     "a": "Wellcome Collection, maker not named",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/c1eacefd-fdfd-5842-8243-fec9c78d1d31.jpeg"
+    },
+    "cap": "An old drawing of a wolf with a very small lamb"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -58,7 +58,22 @@
    "a": "VisionsofthePast",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:11._Labbacallee_Wedge_Tomb%2C_Co._Cork.jpg"
-  }
+  },
+  "cap": "The hag's bed today",
+  "x": [
+   {
+    "f": "hags-bed-looked-before-trees-grew",
+    "w": 1100,
+    "h": 479,
+    "c": {
+     "a": "G. Wilkinson, in W. C. Borlase, The Dolmens of Ireland, vol. 1, 1897",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/dolmensirelandt00borlgoog/page/n54"
+    },
+    "cap": "The hag's bed as it looked before the trees grew round it",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

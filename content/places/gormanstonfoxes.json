@@ -1,0 +1,62 @@
+{
+ "id": "gormanstonfoxes",
+ "nat": "Ireland",
+ "n": "The foxes at Gormanston",
+ "pl": "Gormanston Castle, County Meath",
+ "k": "strange",
+ "era": "28 October 1907",
+ "lat": 53.634,
+ "lon": -6.2371,
+ "tag": "Whenever the head of the family was dying they came in from the fields and sat round the house",
+ "text": [
+  "The Prestons lived at Gormanston for five hundred years, and they had a fox on their coat of arms. In 1860 the old Viscount was dying. The foxes started to come in from the woods in twos. They sat under his bedroom window and howled all night. In the morning they were lying about on the grass. They walked through the middle of the hens and didn't touch one. When he'd been buried they went away.",
+  "In 1876 his son was ill. One day he seemed a good deal better, and everybody was pleased. Then somebody heard barking under the window. He died that night.",
+  "The next one died in Dublin, on 28 October 1907. At about eight o'clock that evening the coachman and the gardener at Gormanston saw seven or eight foxes round the front of the house, and there were some more crying among the yew trees.",
+  "They brought him home, and his son Richard sat up with the coffin in the chapel. At three in the morning he heard what he thought was a lot of people walking about on the gravel, very quietly. Then something was sniffing at the bottom of the door, and scratching. He opened it. There was a fox sitting on the path, looking at him, and another one just behind it in the dark. He went to the other door, and there were two there. They were so close that he could have touched them with his foot. He shut it. It went on until five o'clock and then it stopped."
+ ],
+ "visit": "The castle was a school for a long time, and it isn't open to visitors.",
+ "grade": {
+  "last": "October 1907",
+  "by": "Richard Preston, the coachman and the gardener",
+  "temper": 2,
+  "place": 0
+ },
+ "src": [
+  [
+   "St John D. Seymour and Harry Neligan, True Irish Ghost Stories, 1914",
+   "https://www.gutenberg.org/ebooks/14099"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "1860, 1876 and October 1907, all from the family and the people who worked there",
+   "src": "https://www.gutenberg.org/ebooks/14099"
+  }
+ ],
+ "im": {
+  "f": "fox-woods-one-minute-past-nine",
+  "w": 1100,
+  "h": 575,
+  "c": {
+   "a": "Trail camera photograph, 31 March 2020, from iNaturalist",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/373e976d-78c3-5ae5-a871-673f15462e11.jpeg"
+  },
+  "cap": "A fox in the woods at one minute past nine at night, caught by an automatic camera. It isn't one of Gormanston's",
+  "x": [
+   {
+    "f": "another-fox-going-dark-isnt-gormanston",
+    "w": 1100,
+    "h": 733,
+    "c": {
+     "a": "Trail camera photograph, from iNaturalist",
+     "l": "CC0",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/1ee22c90-d61e-5117-bf5b-1647611ad0b6.jpeg"
+    },
+    "cap": "Another fox, going by in the dark. It isn't at Gormanston either"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,81 @@
+{
+ "id": "carrigogunnell",
+ "nat": "Ireland",
+ "n": "The Rock of the Candle",
+ "pl": "Carrigogunnell Castle, near Clarina, County Limerick",
+ "k": "strange",
+ "era": "Told in 1825",
+ "lat": 52.64642,
+ "lon": -8.74252,
+ "tag": "She lit it every night, and if you saw it you were dead in the morning",
+ "text": [
+  "Before there was a castle on Carrigogunnell a witch lived up there. Every evening when it got dark she lit a candle, and it could be seen right across the Shannon and for miles on this side. If you caught sight of it, even for a second, you didn't live until the morning. People shut their doors before the sun went down. There weren't many of them left.",
+  "In those days Finn and his army looked after Ireland, and he sent a man called Regan to put it out. Regan had a cap that had been charmed three times, and when he looked up at the rock it came down over his eyes. He had to climb it blind. He felt his way up, and got hold of the candle, and threw it in the river. Then the cap came off. She was standing there with her arms out. He jumped, and he landed two miles away. She tore off a piece of the rock and threw it after him, and in the 1820s they could still show you where it came down. It had the marks of her fingers in it.",
+  "There was a caretaker at the castle in about 1840 who said that it was St Patrick who had put it out. It was late, and he knocked at a cottage on the other side of the river. The old woman inside wouldn't open the door. She'd gladly have let him in, she said, but life was as sweet to her at 67 as it was at 15. He asked her where the candle was, and he turned round and looked straight at it, and it went out. The witch screamed so loudly that there were waves on the river, and then she went out as well.",
+  "Either way it's been out for a very long time. But people who had to go past the rock at night still turned their faces the other way."
+ ],
+ "visit": "The ruin is on a rock near Clarina, and you can see it from miles away, as they could see her. We don't know if you can climb up to it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Thomas Crofton Croker, Fairy Legends of the South of Ireland, 1825",
+   "https://www.gutenberg.org/ebooks/39752"
+  ],
+  [
+   "Mr and Mrs S. C. Hall, Ireland: its Scenery, Character, &c., 1841",
+   "https://archive.org/details/b22012709_0001"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The candle, Regan, the cap and the marks of her fingers",
+   "src": "https://www.gutenberg.org/ebooks/39752"
+  },
+  {
+   "says": "St Patrick, the old woman of 67, and turning your face away",
+   "src": "https://archive.org/details/b22012709_0001"
+  }
+ ],
+ "im": {
+  "f": "rock-candle-1840-broken-castle-top",
+  "w": 1100,
+  "h": 778,
+  "c": {
+   "a": "W. H. Bartlett, The Scenery and Antiquities of Ireland, vol. 2, 1842",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22012539_0002/page/n425"
+  },
+  "cap": "The Rock of the Candle about 1840, with the broken castle on top",
+  "x": [
+   {
+    "f": "castle-against-sky-looked-somebody-coming",
+    "w": 1100,
+    "h": 701,
+    "c": {
+     "a": "T. Crofton Croker, in Mr and Mrs S. C. Hall, Ireland, vol. 1, 1846",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22012709_0001/page/n470"
+    },
+    "cap": "The castle against the sky, as it looked to somebody coming along below"
+   },
+   {
+    "f": "rock-castle-1790s",
+    "w": 1100,
+    "h": 771,
+    "c": {
+     "a": "Francis Grose, The Antiquities of Ireland, vol. 2, 1791",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/antiquitiesofire02gros/page/n138"
+    },
+    "cap": "The rock and the castle in the 1790s"
+   }
+  ]
+ },
+ "ex": null
+}
