@@ -131,7 +131,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Farmers in Devon went out with guns on the eve of Twelfth Night. They took their men with them, and a milk pail full of hot cider with roasted apples hissing in it, and they all stood round one of the best trees in the orchard. They sang to it, drank to the next crop and threw some of the cider over the branches for luck, and then they loaded the guns with powder and no shot and [[guns|fired them up into the tree]]."
+     "x": "Farmers in Devon went out with guns on the eve of Twelfth Night. They took a milk pail full of hot cider, with roasted apples hissing in it, and stood round one of the best trees in the orchard. They sang to it, drank to the next crop and threw some of the cider over the branches for luck, and then they loaded the guns with powder and no shot and [[guns|fired them up into the tree]]."
     },
     {
      "t": "img",
@@ -285,12 +285,12 @@
   "start": "2027-01-23T17:45:00+00:00",
   "end": "2027-01-23T21:30:00+00:00",
   "label": "Saturday 23 January 2027",
-  "by": "Nightingale Cider",
+  "by": "Nightingale Cider Company",
   "near": "Tenterden, Kent",
   "postcode": "TN30 7DH",
   "url": "https://www.nightingalecider.com/pages/wassail",
   "price": "20.50",
-  "say": "This is the ninth wassail that Nightingale Cider have held. Once everybody's back from the orchard there's a fire at the farm, with music from Ashford Folk, Morris dancing by the Jolly Boys, hot food and a bar.",
+  "say": "This is the Nightingale Cider Company's ninth wassail. Once everybody's back from the orchard there's a fire at the farm, with music from Ashford Folk, Morris dancing by the Jolly Boys, hot food and a bar.",
   "facts": [
    [
     "Tickets",
@@ -319,7 +319,7 @@
    "h": 1170,
    "alt": "A man in a crown of leaves and feathers holds up a burning torch beside a bonfire, with people watching from the dark"
   },
-  "over": "The last one was on Saturday 23 January 2027. It's held in January, and Nightingale Cider give the next date on their own page."
+  "over": "The last one was on Saturday 23 January 2027. It's held in January, and the Nightingale Cider Company give the next date on their own page."
  },
  "places": [
   "gibbetoak",
@@ -383,7 +383,7 @@
   },
   {
    "what": "The wassail in 2027, and Kent in the 1400s",
-   "who": "Nightingale Cider",
+   "who": "Nightingale Cider Company",
    "url": "https://www.nightingalecider.com/pages/wassail"
   }
  ]

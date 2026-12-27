@@ -29,8 +29,20 @@
       if (PAN.made) return PAN.made; const sr = 22050, one = (f, len, bright) => { const n = sr * len | 0, b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); let top = 0; for (const [m, a, l] of [[1, 1, 0.3], [1.83, 0.7, 0.24], [2.71, 0.5, 0.17], [3.64, 0.34 * bright, 0.11], [5.2, 0.24 * bright, 0.06]]) { const w = 2 * Math.PI * f * m * (0.985 + rand() * 0.03) / sr, p = rand() * 6, k = Math.exp(-1 / (sr * l * 0.42)); let e = a; for (let i = 0; i < n; i++) { d[i] += Math.sin(p + w * i) * e; e *= k; } } let e = 1.1 * bright; for (let i = 0; i < 700; i++) { d[i] += (rand() * 2 - 1) * e; e *= 0.993; } for (let i = 0; i < 40; i++) d[i] *= i / 40; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); for (let i = 0; i < n; i++) d[i] *= 0.9 / top * Math.min(1, (n - i) / 900); return b; };
       return (PAN.made = { near: [312, 342, 371].map((f) => one(f, 0.62, 1)), far: [215, 262, 318, 384, 447].map((f) => one(f, 0.4, 0.35)) });
     }
+    /* what else people bring to a wassail: two pan lids, a handbell, a wooden rattle for scaring birds, an old tub and a horn. Each is made once and kept */
+    function odds() {
+      if (PAN.odd) return PAN.odd; const sr = 22050, make = (len, fill) => { const n = sr * len | 0, b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); fill(d, n); let top = 0.001; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); for (let i = 0; i < n; i++) d[i] *= 0.9 / top * Math.min(1, (n - i) / 900); return b; };
+      const ring = (d, n, at, f, parts, hiss) => { const o = at * sr | 0; for (const [m, a, l] of parts) { const w = 2 * Math.PI * f * m / sr, k = Math.exp(-1 / (sr * l)); let e = a; for (let i = o; i < n; i++) { d[i] += Math.sin(w * (i - o)) * e * Math.min(1, (i - o) / 30); e *= k; } } let e = hiss; for (let i = o; i < Math.min(n, o + 1500); i++) { d[i] += (rand() * 2 - 1) * e; e *= 0.996; } };
+      const LID = [[1, 0.8, 0.16], [1.47, 0.7, 0.2], [2.09, 0.6, 0.15], [2.56, 0.5, 0.11], [3.41, 0.4, 0.08]], BELL = [[1, 1, 0.34], [2.01, 0.35, 0.22], [2.76, 0.45, 0.16], [5.4, 0.16, 0.06]], TUB = [[1, 1, 0.09], [1.7, 0.7, 0.06], [3.3, 0.5, 0.035]];
+      return (PAN.odd = [
+        [0.085, make(0.75, (d, n) => { ring(d, n, 0, 790, LID, 0.9); ring(d, n, 0.13, 830, LID, 0.7); })],
+        [0.06, make(1.1, (d, n) => { [0, 0.2, 0.43].forEach((t, i) => ring(d, n, t, 1180 * (i % 2 ? 1.012 : 1), BELL, 0.05)); })],
+        [0.09, make(0.95, (d, n) => { for (let t = 0; t < 0.85; t += 0.036 + rand() * 0.012) ring(d, n, t, 1250 + rand() * 260, [[1, 0.7, 0.005], [2.3, 0.4, 0.003]], 0.7); })],
+        [0.15, make(0.6, (d, n) => { [0, 0.21].forEach((t) => ring(d, n, t, 172, TUB, 0.35)); })],
+        [0.075, make(0.85, (d, n) => { for (let h = 1; h < 8; h++) { let p = 0; for (let i = 0; i < n; i++) { const q = i / n, fr = 226 * (0.9 + 0.1 * Math.min(1, q * 7)) * (q > 0.8 ? 1 - (q - 0.8) * 0.5 : 1); p += 2 * Math.PI * fr * h / sr; d[i] += Math.sin(p) / (h * (1 + h * 0.18)) * Math.min(1, q * 9) * Math.min(1, (1 - q) * 5); } } })]]);
+    }
     function clang(to, v, kind) {
-      const L = pans()[kind], now = ac.currentTime; PAN.up = PAN.up.filter((x) => x.end > now); if (PAN.up.length >= PAN.MAX) { if (kind !== "near") return; const x = PAN.up.shift(); try { x.g.gain.cancelScheduledValues(now); x.g.gain.setTargetAtTime(0, now, 0.012); x.s.stop(now + 0.06); } catch (e) {} }
+      const L = kind.push ? kind : pans()[kind], now = ac.currentTime; PAN.up = PAN.up.filter((x) => x.end > now); if (PAN.up.length >= PAN.MAX) { if (kind !== "near") return; const x = PAN.up.shift(); try { x.g.gain.cancelScheduledValues(now); x.g.gain.setTargetAtTime(0, now, 0.012); x.s.stop(now + 0.06); } catch (e) {} }
       const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = L[rand() * L.length | 0]; s.playbackRate.value = 0.94 + rand() * 0.12; g.gain.value = v; s.connect(g); g.connect(to); s.start(); PAN.up.push({ s, g, end: now + s.buffer.duration }); s.onended = () => { s.disconnect(); g.disconnect(); };
     }
     function roadNoise(n, g, send, set) {
@@ -209,7 +221,7 @@
     function warm() {
       const c = SACore.ctx(); if (!c) return; ac = c; const wait = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 30);
       if (D.layers.whale) whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
-      if (D.layers.pans) wait(pans);
+      if (D.layers.pans) { wait(pans); wait(odds); }
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
       SACore.decode(D.bed).rows.forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
       Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n] && !ROAD[n] && !BATTLE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
@@ -219,7 +231,7 @@
       warm, get on() { return on; },
       start() { ac = SACore.ctx(); if (!ac) return false; prep(); tapePrime(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
       /* the reader's own pan, near to, and then everybody else's */
-      strike() { if (!on || !bus) return; if (!PAN.g) { PAN.g = ac.createGain(); PAN.g.gain.value = 0.9; PAN.g.connect(bus.input); const w = ac.createGain(); w.gain.value = 0.3; PAN.g.connect(w); w.connect(bus.send); } clang(PAN.g, 0.27, "near"); const t = ac.currentTime; if (t < (PAN.next || 0)) return; PAN.next = t + 1.6; for (let i = 0; i < 9; i++) setTimeout(() => { if (on) clang(PAN.g, 0.09 + rand() * 0.12, "far"); }, 150 + Math.pow(rand(), 0.8) * 1900); },
+      strike() { if (!on || !bus) return; if (!PAN.g) { PAN.g = ac.createGain(); PAN.g.gain.value = 0.9; PAN.g.connect(bus.input); const w = ac.createGain(); w.gain.value = 0.3; PAN.g.connect(w); w.connect(bus.send); } clang(PAN.g, 0.145, "near"); const t = ac.currentTime; PAN.hits = (PAN.hits || 0) + 1; if (PAN.hits > 1 && t > (PAN.odder || 0) && rand() < 0.6) { const L = odds(); let i = rand() * L.length | 0; if (i === PAN.was) i = (i + 1) % L.length; PAN.was = i; PAN.odder = t + 0.45; setTimeout(() => { if (on) clang(PAN.g, L[i][0], [L[i][1]]); }, 60 + rand() * 170); } if (t < (PAN.next || 0)) return; PAN.next = t + 1.6; for (let i = 0; i < 9; i++) setTimeout(() => { if (on) clang(PAN.g, 0.05 + rand() * 0.07, "far"); }, 150 + Math.pow(rand(), 0.8) * 1900); },
       cut() { on = false; clearInterval(tick); if (tapeEl) tapeEl.pause(); if (ac) ac.suspend(); },
       stop() { on = false; clearInterval(tick); if (tapeEl) setTimeout(() => { if (!on) tapeEl.pause(); }, 700); if (out) out.gain.setTargetAtTime(0, ac.currentTime, 0.2); setTimeout(() => { if (!on && ac) ac.suspend(); }, 900); },
       want(m, b) { want = m; bedWant = b == null ? 1 : b; }, room(r) { if (bus && r !== room) { room = r; bus.setRoom(r || "open"); bed.setRoom(r || "open"); } }, hold(v) { hold = v; if (on) step(); }, duck(v) { duck = v; },
