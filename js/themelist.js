@@ -1,4 +1,4 @@
-/* The Haunted Isles: the themes, as rows in a list. Used by the Trips page and by "Find a theme". */
+/* The Haunted Isles: the themes, as rows in a list. Used by the Trips page and by Suggestions (themes.html). */
 window.Themes = async function (by) {
   "use strict";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
