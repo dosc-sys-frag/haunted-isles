@@ -52,7 +52,7 @@ James, 27 December 2026, on finding Halloween written five ways: "I prefer the o
 
 The heading on the card is the place's own name, with where it is underneath, both taken from the place. `where` in the entry isn't shown. "Said to return", "Sunrises and gatherings" or "On this date" always shows. The middle of the wheel takes its name from the same list.
 
-**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings at the most.
+**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings side by side. On a night with three or more they go slowly past, two at a time (`parade` in `js/year.js`), and the night is one light on the ring that burns bigger the more there is on it.
 
 The site does the rest from those three: the icon on the map on its night, the place on the wheel with that night's moon, the icon on its card, "Tonight" or "On this day in 1913" at the top of the entry, and the date glowing in the story. Nothing is listed by hand anywhere else.
 
