@@ -21,6 +21,11 @@ These are things he has really said about earlier pieces, so that you know how h
 - "To look at them, you'd have said they were anybody's. It's like, what does that mean?"
 - "It's almost baby-like language" (of "When they got there the boat had gone. There was only the sea where it had been, and they were very frightened.")
 - "Just because it was before they had matches doesn't mean that they didn't have something to light their pipes with"
+- "Doesn't really scan or track correctly" (of "The gates were already open, and he nearly went through the side of the car trying to get back in", as a last line)
+- "It's a bit odd, that one" (of "There was a candle in it, and the candle was lit")
+- "When you say our Halloween, that makes it sound like we're from UK or something, but we're the ferryman"
+- "Written well. I've got no issues with it, but I'm not too sure why it's in there either" (of an old woman who could make butter come, where nothing much happened)
+- "Starts off okay, and then it starts listing... and it starts to lose its coherence" (of a county's opening, from "The dead in Meath keep their hours as well")
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
