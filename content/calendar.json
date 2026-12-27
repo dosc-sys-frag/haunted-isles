@@ -15,7 +15,8 @@
   "kind": "was",
   "where": "Sandwood Bay",
   "link": "sandwood",
-  "text": "Alexander Gunn was looking for a sheep when his dog lay down at his feet. There was a mermaid on the ledge above him."
+  "text": "Alexander Gunn was looking for a sheep when his dog lay down at his feet. There was a mermaid on the ledge above him.",
+  "plain": 1
  },
  {
   "month": 1,
@@ -47,7 +48,7 @@
  {
   "month": 2,
   "day": 1,
-  "label": "Imbolc, 1 February",
+  "label": "Imbolc (St Brigid's Day), 1 February",
   "kind": "sun",
   "where": "St Brigid's Well",
   "link": "brigidwell",
@@ -101,7 +102,7 @@
  {
   "month": 3,
   "day": 20,
-  "label": "About 20 March",
+  "label": "Spring equinox, about 20 March",
   "kind": "sun",
   "where": "Loughcrew",
   "link": "loughcrew",
@@ -155,7 +156,7 @@
  {
   "month": 5,
   "day": 1,
-  "label": "Beltane, 1 May",
+  "label": "Beltane (May Day), 1 May",
   "kind": "back",
   "where": "O'Donoghue of the Lake",
   "link": "odonoghue",
@@ -218,7 +219,7 @@
  {
   "month": 6,
   "day": 21,
-  "label": "About 21 June",
+  "label": "Summer solstice, about 21 June",
   "kind": "back",
   "where": "West Kennet Long Barrow",
   "link": "westkennet",
@@ -227,7 +228,7 @@
  {
   "month": 6,
   "day": 21,
-  "label": "About 21 June",
+  "label": "Summer solstice, about 21 June",
   "kind": "back",
   "where": "Calanais",
   "link": "callanish",
@@ -236,7 +237,7 @@
  {
   "month": 6,
   "day": 23,
-  "label": "Midsummer's evening 1745",
+  "label": "Midsummer Eve, 23 June 1745",
   "kind": "was",
   "where": "Souther Fell",
   "link": "soutra",
@@ -290,7 +291,7 @@
  {
   "month": 7,
   "day": 31,
-  "label": "Lughnasa, the end of July",
+  "label": "Lughnasa, about 31 July",
   "kind": "sun",
   "where": "St Brigid's Well",
   "link": "brigidwell",
@@ -362,7 +363,7 @@
  {
   "month": 9,
   "day": 22,
-  "label": "About 22 September",
+  "label": "Autumn equinox, about 22 September",
   "kind": "sun",
   "where": "Loughcrew",
   "link": "loughcrew",
@@ -380,7 +381,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "Samhain, 31 October",
+  "label": "Samhain (Halloween), 31 October",
   "kind": "back",
   "where": "Oweynagat",
   "link": "oweynagat",
@@ -389,7 +390,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "Samhain, 31 October",
+  "label": "Samhain (Halloween), 31 October",
   "kind": "back",
   "where": "Hill of Tara",
   "link": "tara",
@@ -398,7 +399,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "31 October",
+  "label": "Halloween, 31 October",
   "kind": "back",
   "where": "Canewdon",
   "link": "canewdon",
@@ -407,7 +408,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "Halloween 1590",
+  "label": "Halloween, 31 October 1590",
   "kind": "was",
   "where": "The Auld Kirk, North Berwick",
   "link": "northberwick",
@@ -416,7 +417,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "31 October",
+  "label": "Halloween, 31 October",
   "kind": "sun",
   "where": "Pendle Hill",
   "link": "pendle",
@@ -452,7 +453,7 @@
  {
   "month": 11,
   "day": 2,
-  "label": "2 November",
+  "label": "All Souls' Day, 2 November",
   "kind": "back",
   "where": "Prestbury",
   "link": "prestbury",
@@ -470,7 +471,7 @@
  {
   "month": 11,
   "day": 0,
-  "label": "Early November",
+  "label": "Samhain, early November",
   "kind": "sun",
   "where": "Hill of Tara",
   "link": "tara",
@@ -497,7 +498,7 @@
  {
   "month": 12,
   "day": 21,
-  "label": "About 21 December",
+  "label": "Winter solstice, about 21 December",
   "kind": "sun",
   "where": "Newgrange",
   "link": "newgrange",
@@ -506,7 +507,7 @@
  {
   "month": 12,
   "day": 21,
-  "label": "About 21 December",
+  "label": "Winter solstice, about 21 December",
   "kind": "sun",
   "where": "Maeshowe",
   "link": "brodgar",
@@ -515,7 +516,7 @@
  {
   "month": 12,
   "day": 21,
-  "label": "About 21 December",
+  "label": "Winter solstice, about 21 December",
   "kind": "sun",
   "where": "Slieve Gullion",
   "link": "gullion",
@@ -524,7 +525,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Hever Castle",
   "link": "hever",
@@ -533,7 +534,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Rochester Castle",
   "link": "rochester",
@@ -542,7 +543,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Bradley Woods",
   "link": "bradley",
@@ -551,7 +552,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve 1969",
+  "label": "Christmas Eve, 24 December 1969",
   "kind": "was",
   "where": "Highgate Cemetery",
   "link": "highgate",
@@ -560,7 +561,7 @@
  {
   "month": 12,
   "day": 25,
-  "label": "Christmas",
+  "label": "Christmas Day, 25 December",
   "kind": "back",
   "where": "Prestbury",
   "link": "prestbury",
@@ -569,7 +570,7 @@
  {
   "month": 12,
   "day": 25,
-  "label": "Christmas 1642",
+  "label": "Christmas Day, 25 December 1642",
   "kind": "was",
   "where": "Edge Hill",
   "link": "edgehill",
@@ -578,16 +579,16 @@
  {
   "month": 12,
   "day": 25,
-  "label": "Christmas morning 1964",
+  "label": "Christmas Day, 25 December 1964",
   "kind": "was",
   "where": "Warminster",
   "link": "warminster",
-  "text": "People woke to a sound like chains being dragged over their roofs."
+  "text": "People were woken before it was light by a sound like chains being dragged over their roofs."
  },
  {
   "month": 12,
   "day": 25,
-  "label": "Christmas Day 1763",
+  "label": "Christmas Day, 25 December 1763",
   "kind": "was",
   "where": "Leith Hall",
   "link": "leithhall",
@@ -596,7 +597,7 @@
  {
   "month": 12,
   "day": 26,
-  "label": "After Christmas 1980",
+  "label": "Boxing Day, 26 December 1980",
   "kind": "was",
   "where": "Rendlesham Forest",
   "link": "rendlesham",
@@ -605,7 +606,7 @@
  {
   "month": 12,
   "day": 26,
-  "label": "Boxing Day 1900",
+  "label": "Boxing Day, 26 December 1900",
   "kind": "was",
   "where": "The Flannan Isles",
   "link": "flannan",
@@ -614,7 +615,7 @@
  {
   "month": 12,
   "day": 31,
-  "label": "New Year's Eve",
+  "label": "New Year's Eve, 31 December",
   "kind": "back",
   "where": "Arthur's Stone",
   "link": "arthurstone",
@@ -623,7 +624,7 @@
  {
   "month": 12,
   "day": 31,
-  "label": "New Year's Eve",
+  "label": "New Year's Eve, 31 December",
   "kind": "back",
   "where": "Knighton Gorges",
   "link": "knighton",
@@ -632,7 +633,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Beaulieu Abbey",
   "link": "beaulieu",
@@ -641,7 +642,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "Halloween",
+  "label": "Halloween, 31 October",
   "kind": "back",
   "where": "Hertfordshire",
   "link": "minsden",
@@ -650,7 +651,7 @@
  {
   "month": 3,
   "day": 17,
-  "label": "17 March",
+  "label": "St Patrick's Day, 17 March",
   "kind": "back",
   "where": "The Old Ferry Boat Inn",
   "link": "ferryboat",
@@ -659,7 +660,7 @@
  {
   "month": 6,
   "day": 23,
-  "label": "St John's Eve",
+  "label": "St John's Eve (Midsummer Eve), 23 June",
   "kind": "back",
   "where": "Tynemouth",
   "link": "jinglinggeordie",
@@ -668,7 +669,7 @@
  {
   "month": 12,
   "day": 25,
-  "label": "Christmas Day",
+  "label": "Christmas Day, 25 December",
   "kind": "back",
   "where": "Wemyss Castle",
   "link": "wemyss",
@@ -677,7 +678,7 @@
  {
   "month": 12,
   "day": 25,
-  "label": "Christmas Day",
+  "label": "Christmas Day, 25 December",
   "kind": "back",
   "where": "Cobden's Hotel",
   "link": "cobdens",
@@ -686,7 +687,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Cadbury Castle",
   "link": "cadburycastle",
@@ -713,7 +714,7 @@
  {
   "month": 4,
   "day": 24,
-  "label": "St Mark's Eve",
+  "label": "St Mark's Eve, 24 April",
   "kind": "back",
   "where": "Burton by Lincoln",
   "link": "burtonlincoln",
@@ -731,7 +732,7 @@
  {
   "month": 6,
   "day": 23,
-  "label": "Midsummer Eve",
+  "label": "Midsummer Eve, 23 June",
   "kind": "back",
   "where": "Chanctonbury Ring",
   "link": "chanctonbury",
@@ -740,7 +741,7 @@
  {
   "month": 1,
   "day": 23,
-  "label": "Saturday 23 January 2027",
+  "label": "Wassail, Saturday 23 January 2027",
   "kind": "sun",
   "where": "Gibbet Oak, Tenterden",
   "link": "gibbetoak",
@@ -767,7 +768,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Rumbald night, Christmas Eve",
+  "label": "Rumbald Night (Christmas Eve), 24 December",
   "kind": "was",
   "where": "Folkestone harbour",
   "link": "rumbaldnight",
@@ -812,7 +813,7 @@
  {
   "month": 6,
   "day": 23,
-  "label": "Midsummer Eve",
+  "label": "Midsummer Eve, 23 June",
   "kind": "back",
   "where": "Broadwater, Worthing",
   "link": "broadwater",
@@ -839,7 +840,7 @@
  {
   "month": 1,
   "day": 6,
-  "label": "The Haxey Hood, 6 January",
+  "label": "Twelfth Day, 6 January",
   "kind": "sun",
   "where": "Haxey, Lincolnshire",
   "link": "haxeyhood",
@@ -857,7 +858,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Clare College, Cambridge",
   "link": "claregreene",
@@ -956,7 +957,7 @@
  {
   "month": 6,
   "day": 24,
-  "label": "Midsummer Day, 24 June",
+  "label": "Midsummer Day, 24 June 1694",
   "kind": "was",
   "where": "Torrington Square, London",
   "link": "fortyfootsteps",
@@ -983,11 +984,11 @@
  {
   "month": 1,
   "day": 5,
-  "label": "Old Christmas morning, 5 January",
+  "label": "Old Christmas Day, 5 January",
   "kind": "back",
   "where": "Cadnam, New Forest",
   "link": "cadnamoak",
-  "text": "The oak at Cadnam put out green leaves in the middle of the winter, on this one morning."
+  "text": "The oak at Cadnam put out green leaves in the middle of the winter, on this one morning. It was the old Christmas Day, from before the calendar was changed."
  },
  {
   "month": 5,
@@ -1001,7 +1002,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Bradwell, Derbyshire",
   "link": "lumbboggart",
@@ -1091,7 +1092,7 @@
  {
   "month": 5,
   "day": 1,
-  "label": "May morning, 1 May",
+  "label": "May Day, 1 May",
   "kind": "sun",
   "where": "The Bawdstone, near Leek",
   "link": "bawdstone",
@@ -1100,11 +1101,11 @@
  {
   "month": 11,
   "day": 11,
-  "label": "11 November, before sunrise",
+  "label": "Martinmas, 11 November",
   "kind": "sun",
   "where": "Knightlow Hill, Warwickshire",
   "link": "wrothsilver",
-  "text": "Twenty-five villages drop their coins in the hole in the stone. If one of them forgot, it owed a white bull with red ears."
+  "text": "Before sunrise twenty-five villages drop their coins in the hole in the stone. If one of them forgot, it owed a white bull with red ears."
  },
  {
   "month": 2,
@@ -1181,7 +1182,7 @@
  {
   "month": 1,
   "day": 13,
-  "label": "Old New Year, 13 January",
+  "label": "Hen Galan (Old New Year), 13 January",
   "kind": "sun",
   "where": "Llangynwyd, near Maesteg",
   "link": "llangynwydmari",
@@ -1199,7 +1200,7 @@
  {
   "month": 5,
   "day": 1,
-  "label": "May Day, 1 May",
+  "label": "Calan Mai (May Day), 1 May",
   "kind": "was",
   "where": "Llyn Cwm Llwch, under Pen y Fan",
   "link": "cwmllwch",
@@ -1235,7 +1236,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve, at midnight",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Llandyfrydog, Anglesey",
   "link": "thiefstone",
@@ -1271,7 +1272,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "Christmas Eve",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Dewsbury Minster",
   "link": "devilsknell",
@@ -1325,7 +1326,7 @@
  {
   "month": 11,
   "day": 1,
-  "label": "All Souls, 1 November",
+  "label": "All Souls' Eve, 1 November",
   "kind": "back",
   "where": "Antrobus, Cheshire",
   "link": "soulcakers",
@@ -1343,7 +1344,7 @@
  {
   "month": 7,
   "day": 4,
-  "label": "4 July",
+  "label": "Old Midsummer Eve, 4 July",
   "kind": "sun",
   "where": "Whalton, near Morpeth",
   "link": "whaltonfire",
@@ -1379,7 +1380,7 @@
  {
   "month": 7,
   "day": 25,
-  "label": "25 July 1603",
+  "label": "St James's Day, 25 July 1603",
   "kind": "was",
   "where": "Drumelzier, near Broughton",
   "link": "merlingrave",
@@ -1388,7 +1389,7 @@
  {
   "month": 5,
   "day": 1,
-  "label": "1 May 1695",
+  "label": "Beltane (May Day), 1 May 1695",
   "kind": "was",
   "where": "Auchencairn, near Castle Douglas",
   "link": "rerrick",
@@ -1518,12 +1519,13 @@
   "kind": "was",
   "where": "Blairgowrie, Perthshire",
   "link": "mauseghost",
-  "text": "They buried the bones that the dog had told William Soutar about, and a hundred people came."
+  "text": "They buried the bones that the dog had told William Soutar about, and a hundred people came.",
+  "plain": 1
  },
  {
   "month": 5,
   "day": 0,
-  "label": "The beginning of May",
+  "label": "Beltane, the beginning of May",
   "kind": "sun",
   "where": "Glen Cailliche, Glen Lyon",
   "link": "tighnambodach",
@@ -1532,7 +1534,7 @@
  {
   "month": 10,
   "day": 31,
-  "label": "Hallowe'en",
+  "label": "Samhain (Halloween), 31 October",
   "kind": "sun",
   "where": "Glen Cailliche, Glen Lyon",
   "link": "tighnambodach",
@@ -1559,7 +1561,7 @@
  {
   "month": 1,
   "day": 11,
-  "label": "11 January",
+  "label": "Old New Year's Eve, 11 January",
   "kind": "sun",
   "where": "Burghead, near Elgin",
   "link": "clavie",
@@ -1577,7 +1579,7 @@
  {
   "month": 3,
   "day": 25,
-  "label": "25 March 1738",
+  "label": "Lady Day, 25 March 1738",
   "kind": "was",
   "where": "Kilronan, County Roscommon",
   "link": "carolanskull",
@@ -1622,7 +1624,7 @@
  {
   "month": 9,
   "day": 29,
-  "label": "29 September 1662",
+  "label": "Michaelmas, 29 September 1662",
   "kind": "was",
   "where": "Drum Bridge, near Belfast",
   "link": "haddocksghost",
@@ -1658,7 +1660,7 @@
  {
   "month": 12,
   "day": 31,
-  "label": "New Year's Eve, 31 December",
+  "label": "Hogmanay (New Year's Eve), 31 December",
   "kind": "back",
   "where": "Birsay, Orkney",
   "link": "quoybune",
@@ -1694,7 +1696,7 @@
  {
   "month": 8,
   "day": 1,
-  "label": "1 August",
+  "label": "Lughnasa, 1 August",
   "kind": "sun",
   "where": "Teltown, County Meath",
   "link": "teltown",
@@ -1712,7 +1714,7 @@
  {
   "month": 12,
   "day": 24,
-  "label": "24 December",
+  "label": "Christmas Eve, 24 December",
   "kind": "back",
   "where": "Clonenagh, County Laois",
   "link": "fintantree",
@@ -1721,7 +1723,7 @@
  {
   "month": 5,
   "day": 1,
-  "label": "1 May",
+  "label": "Beltane (May Day), 1 May",
   "kind": "sun",
   "where": "Lough Fergus, County Clare",
   "link": "loughfergus",
@@ -1748,7 +1750,7 @@
  {
   "month": 7,
   "day": 24,
-  "label": "24 July",
+  "label": "St Declan's Day, 24 July",
   "kind": "sun",
   "where": "Ardmore, County Waterford",
   "link": "ardmore",
@@ -1775,7 +1777,7 @@
  {
   "month": 12,
   "day": 28,
-  "label": "28 December",
+  "label": "Childermas (Holy Innocents' Day), 28 December",
   "kind": "was",
   "where": "Salisbury Cathedral",
   "link": "boybishop",
@@ -1802,7 +1804,7 @@
  {
   "month": 2,
   "day": 20,
-  "label": "20 February",
+  "label": "St Wulfric's Day, 20 February",
   "kind": "was",
   "where": "Haselbury Plucknett, Somerset",
   "link": "wulfric",
@@ -1829,7 +1831,7 @@
  {
   "month": 11,
   "day": 5,
-  "label": "5 November",
+  "label": "Bonfire Night, 5 November",
   "kind": "sun",
   "where": "Shebbear, Devon",
   "link": "shebbear",

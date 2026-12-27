@@ -134,10 +134,13 @@ def connected():
     for p in P:
         if len(p['near']) != 6 or any(n[0] not in I for n in p['near']): E.append(f"{p['id']}: nearby places are wrong")
     hs = {slug(h['n']) for h in H}
+    import feasts, nights; DRAWN = nights.drawn()
     for e in J('content/calendar.json'):
         k = e['link']; ok = slug(k[2:]) in hs if k.startswith('h:') else k in I
         if not ok: E.append(f"calendar: {e['label']} links to {k}, which is not there")
         if not 1 <= e['month'] <= 12 or not 0 <= e['day'] <= 31 or e['kind'] not in ('back', 'sun', 'was'): E.append(f"calendar: bad date or kind, {e['label']}")
+        E += [f'calendar, {k}: {x}' for x in feasts.faults(e)]   # what the night is called, and how the date is written
+        if e['day'] and not k.startswith('h:') and k not in DRAWN[0] & DRAWN[1]: E.append(f"calendar: {k} is on the wheel and has no drawing, or no small icon (js/drawn.js)")
     for t in J('data/trails.json'):
         for s in t['stops'] + [t['lead']]:
             if s not in I: E.append(f"trail {t['id']}: no place called {s}")

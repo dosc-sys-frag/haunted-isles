@@ -33,7 +33,7 @@
   const nearest = (a) => L.reduce((b, x) => (Math.abs(wrap(x.a - a)) < Math.abs(wrap(b.a - a)) ? x : b));
   function show(x) {
     if (x === cur) return; cur = x; came = performance.now(); const aw = Night.away(x.m, x.d); x.p = phase(aw.t);
-    yt.querySelector("b").textContent = (x.m === 12 && x.d === 24 && "Christmas Eve") || (x.m === 12 && x.d === 31 && "New Year’s Eve") || (x.m === 12 && x.d === 25 && "Christmas") || (x.m === 10 && x.d === 31 && "Halloween") || x.d + " " + MON[x.m - 1];
+    const f = x.li[0].dataset.f, day = x.d + " " + MON[x.m - 1]; yt.querySelector("b").textContent = f || day; yt.classList.toggle("long", (f || "").length > 17); /* the name of the night: tools/feasts.py */
     yt.querySelector("span").innerHTML = aw.say + "<br>" + moonName(x.p); yt.classList.toggle("hot", aw.n === 0);
     if (navigator.vibrate && drag) try { navigator.vibrate(6); } catch (e) { /* not on this phone */ }
   }
@@ -56,7 +56,7 @@
     g.fillStyle = "#ffb060"; g.beginPath(); g.moveTo(c - 6, c - R + S * 0.095); g.lineTo(c + 6, c - R + S * 0.095); g.lineTo(c, c - R + S * 0.074); g.fill();
     if (!cur) return;
     /* the middle: the moon, the ground, and whatever comes up out of it */
-    const I = cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565, m = I.length ? (calm ? 1 : ease((n - came) / 1100)) : 0, mx = c + S * 0.125 * m, my = S * (0.375 - 0.082 * m), mr = S * (0.105 - 0.03 * m); g.save(); g.globalAlpha = calm ? 1 : ease((n - came) / 700); moon(mx, my, mr, cur.p); g.restore();
+    /* two at the most, side by side: any more run out over the ring */ const I = cur.icons.length ? cur.icons.slice(0, 2).map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565, m = I.length ? (calm ? 1 : ease((n - came) / 1100)) : 0, mx = c + S * 0.125 * m, my = S * (0.375 - 0.082 * m), mr = S * (0.105 - 0.03 * m); g.save(); g.globalAlpha = calm ? 1 : ease((n - came) / 700); moon(mx, my, mr, cur.p); g.restore();
     /* the bigger drawings, coming up out of the ground */
     if (I.length) { const wide = I.length > 1 ? 0.31 : I[0] === "ghost" ? 0.2 : I[0] === "blickling" ? 0.6 : 0.52, tall = S * 0.27, q = g.createRadialGradient(c, gy, 0, c, gy, S * 0.27); q.addColorStop(0, "rgba(255,140,46," + 0.36 * e + ")"); q.addColorStop(1, "rgba(255,140,46,0)"); g.save(); g.beginPath(); g.rect(0, 0, S, gy); g.clip(); g.fillStyle = q; g.fillRect(c - S * 0.27, gy - S * 0.27, S * 0.54, S * 0.27); g.restore();
       g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.forEach((id, i) => Drawn.draw(g, id, c + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); }
