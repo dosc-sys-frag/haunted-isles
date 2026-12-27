@@ -53,7 +53,7 @@
    "b": [
     {
      "t": "p",
-     "x": "They called it wassailing. When people drank together they used to wish each other “wæs hæl”, which is Old English for “be in good health”, and on that night they went out and said it to the trees. The first record of a wassail is said to come from Kent, in the 1400s."
+     "x": "They called it wassailing. When people drank together they used to wish each other “wæs hæl”, which is Old English for “be in good health”, and on that night they went out and said it to the trees. It's said to have been done in Kent since the 1400s."
     }
    ]
   },
@@ -97,7 +97,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Nearly a hundred years later boys were still doing it, and over the border in Sussex a clergyman was giving them money. Giles Moore, the rector of Horsted Keynes, wrote in his account book that he'd given sixpence to the howling boys on the day after Christmas in 1670. Howling was the Sussex name for wassailing. The boys in his village used to stand in a ring round each apple tree and rap it with their sticks, while [[horn|one of them blew a cow's horn]] and the rest called out:"
+     "x": "Nearly a hundred years later people were still singing to the apple trees. Giles Moore, the rector of Horsted Keynes in Sussex, wrote in his account book that he'd given sixpence to the howling boys on the day after Christmas in 1670. Howling was the Sussex name for wassailing. In his village they used to stand in a ring round each apple tree and rap it with their sticks, while [[horn|one of them blew a cow's horn]] and the rest called out:"
     },
     {
      "t": "verse",
@@ -153,7 +153,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The guns were for the bad spirits. There were good ones up there as well, and people left toast in the branches for them, soaked in cider. Some said that the toast was for the robins, and that the robins were the good spirits. In Devon a small boy used to be lifted up into the tree to call out “Tit, tit, more to eat”, and nobody wrote down whether he was supposed to be a bird or the spirit of the tree."
+     "x": "The guns were for the bad spirits. There were good ones up there as well, and people left toast in the branches for them, soaked in cider. Some said that the toast was for the robins, and that the robins were the good spirits. In Devon a small boy used to be lifted up into the tree to ask for more, calling out “Tit, tit, more to eat” like a bird."
     }
    ]
   },
@@ -174,7 +174,7 @@
    "b": [
     {
      "t": "p",
-     "x": "In Somerset they say that the Apple Tree Man lives in the oldest tree in an orchard, and that whether there are any apples next year is up to him. There's a story about a farmer who went out on Christmas Eve and gave the last of his cider to the trees. [[tam|The Apple Tree Man spoke to him]], and told him where there was gold buried."
+     "x": "In Somerset they say that the Apple Tree Man lives in the oldest tree in an orchard, and that whether there are any apples next year is up to him. One Christmas Eve a farmer there gave the last of his cider to the trees in his orchard. [[tam|The Apple Tree Man spoke to him]], and told him where there was gold buried."
     }
    ]
   },
@@ -255,18 +255,19 @@
     "ring": 1,
     "pyres": 1,
     "fire": 1,
-    "eyes": 0.12,
+    "master": 1,
+    "eyes": 1,
     "near": 0
    },
    "m": {
     "hearth": 0.7,
-    "moan": 0.12
+    "moan": 0.16
    },
-   "bed": 0.8,
+   "bed": 0.9,
    "b": [
     {
      "t": "p",
-     "x": "When it goes quiet [[fire|they put the torches to the bonfires]], and for the first time that night you can see right up into the trees."
+     "x": "When it goes quiet the Wassail Master comes forward with his torch, in a crown of leaves and feathers, and [[fire|the bonfires are lit]]. The light climbs up through the branches until there's nowhere left for anything to hide. The trees are awake now. In the spring they'll be covered in blossom, and in the autumn there'll be apples. And by the winter, when the leaves have come down, the spirits will be back in the branches."
     }
    ]
   }
