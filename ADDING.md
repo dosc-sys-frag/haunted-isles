@@ -66,7 +66,7 @@ James, 27 December 2026, on finding Halloween written five ways: "I prefer the o
 
 The heading on the card is the place's own name, with where it is underneath, both taken from the place. `where` in the entry isn't shown. "Said to return", "Sunrises and gatherings" or "On this date" always shows. The middle of the wheel takes its name from the same list.
 
-**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings side by side. On a night with three or more they go slowly past, two at a time (`parade` in `js/year.js`). On the ring each place is a light, and they stand one beyond another, so the height of a spike says how much is on that night. James likes that, so keep it.
+**What goes where.** An exact day puts it on the wheel, on the map on its night, and in the list, and it must have a drawing. A month, or a day that moves, puts it in the list only. The wheel shows two drawings side by side. On a night with three or more they go slowly past, two at a time (`parade` in `js/year.js`). On the ring each place is a light, and they stand one beyond another, so the height of a spike says how much is on that night. James likes that, so keep it. The moon stays in one place and goes through its phases as the wheel turns, stopping on the real one for the night (`sky` in `js/year.js`). It is large only when there is no drawing, and never starts again from large on each night.
 
 The site does the rest from those three: the icon on the map on its night, the place on the wheel with that night's moon, the icon on its card, "Tonight" or "On this day in 1913" at the top of the entry, and the date glowing in the story. Nothing is listed by hand anywhere else.
 
@@ -452,6 +452,15 @@ In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `
 A county with its two files turns up by itself on the map at the top of Places (`tools/isles.py`, with the outline of the isles in `content/isles.json`), in the names under it, and first in the search there.
 
 A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.
+
+## Old customs with a page of their own
+
+`content/customs/<id>.json` makes `customs/<id>/` (`tools/customs.py`). Wassail is the first, asked for by James on 27 December 2026, and is the one to copy. It's told like a Fireside tale, with the same engine (`js/story.js`), and ends on the next time it's held and the way to a ticket. It isn't a Fireside tale: those have nothing to sell in them.
+
+- **It belongs to the Calendar** and isn't in the menu. The ways in are a card at the top of its month on the Calendar, a card on each place in `places`, and a card on the county page of `event.place`.
+- **The address has no year in it.** The date, times, price and ticket link are all in `event`. The day after `event.day` the page says by itself that it has been, and the ticket line on the first screen goes. Put the new date in when it's announced, and change the place's own words, its visiting note and `content/calendar.json` as well.
+- **Anybody who holds the event is named and linked, and the story is ours.** If a page is ever paid for, it says so.
+- Its scene is `orchard` in `js/scenes.js`. `{"t": "beat"}` is a button that makes a noise and sends off whatever is in the tree.
 
 ## The page at a wrong address
 

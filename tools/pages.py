@@ -212,9 +212,12 @@ g=J.load(open('data/guide.json')); PI={p['id'] for p in g['places']}; HN={h[2] f
 slug=lambda n: re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',n.lower())).strip('-')
 MN='January February March April May June July August September October November December'.split()
 KN=dict(back='Said to return',sun='Sunrises and gatherings',was='On this date')
+import customs
+CUST={}   # an old custom's own page, at the top of its month
+for c in customs.all_(): CUST.setdefault(int(c['event']['day'][5:7]),''); CUST[int(c['event']['day'][5:7])]+=customs.card(c)
 out=''
 for m,mn in enumerate(MN,1):
-    out+=f'<section class="month" id="{mn.lower()}" data-m="{m}"><h3>{mn}</h3><ul class="cal">'
+    out+=f'<section class="month" id="{mn.lower()}" data-m="{m}"><h3>{mn}</h3>{CUST.get(m,"")}<ul class="cal">'
     for _,d,l,k,i,t in sorted((e for e in CAL if e[0]==m),key=lambda e:e[1] or 0):
         if i.startswith('h:'): assert i[2:] in HN,i; u='h-'+slug(i[2:])
         else: assert i in PI,i; u='p-'+i

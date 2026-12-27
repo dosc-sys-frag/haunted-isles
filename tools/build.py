@@ -51,6 +51,11 @@ def build():
         t = J(f)
         for p in P:
             if p['id'] == t['place']: p['tale'] = dict(id=t['id'], n=t['title'])
+    # an old custom with a page of its own (tools/customs.py), on the places where it's done
+    for f in glob.glob('content/customs/*.json'):
+        t = J(f)
+        for p in P:
+            if p['id'] in t['places']: p['custom'] = dict(id=t['id'], n=t['title'], k=t['kind'], go=t['begin'])
     # a place with a tale has one way into it, the picture card. Its document opens large instead of going to the same tale
     for p in P:
         if p.get('tale') and p.get('file') and p['file']['to'] == 'story-' + p['tale']['id'] + '.html': p['file']['to'] = None
@@ -95,6 +100,7 @@ def build():
     json.dump(nights, open('data/nights.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
+    import customs; customs.write()
     import places; places.write()
     import counties; counties.write()
     import head; head.fixed(); head.sitemap()
