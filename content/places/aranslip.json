@@ -1,0 +1,62 @@
+{
+ "id": "aranslip",
+ "n": "The slip at Inis Meáin",
+ "pl": "Inis Meáin, Aran Islands, County Galway",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "About 1900",
+ "tag": "An old woman saw her drowned son riding a horse down to the sea",
+ "text": [
+  "An old woman on Inis Meáin was down by the sea when some horses were being brought to a boat, and she saw her own son riding on one of them. He had drowned some time before. She didn't tell anybody what she'd seen.",
+  "The horses had been sold, and one of the islanders was going with them to help land them on the next island. He had to catch them first. He caught his own horse, and then he caught the one that her son was riding.",
+  "He went across behind the big boat, towed on a rope in a light rowing boat called a curragh. Out in the sound the wind came down on them, and the curragh filled with water and sank. He was still swimming when the others turned back for him, but he went under before they could reach him.",
+  "Two days later a boy on the island had a dream about him. In the dream he'd been found at a place called the Sandy Head, and they had carried him up to a house and hung his shoes on a nail to dry. The boy told all this to the writer J. M. Synge, in about 1900. By then the man really had been found. It took three weeks, and he was at the Sandy Head."
+ ],
+ "lat": 53.08136,
+ "lon": -9.57228,
+ "visit": "Boats go to Inis Meáin from Rossaveel all year, and from Doolin in the season. There is an old slip on the east side of the island, which is probably the one in the story. The cottage where Synge stayed is open in the summer.",
+ "grade": {
+  "last": "About 1900, when it was told to J. M. Synge",
+  "by": "An old woman at the slip, whose own son had been drowned",
+  "temper": 1,
+  "place": 4
+ },
+ "src": [
+  [
+   "J. M. Synge, The Aran Islands, 1907",
+   "https://www.gutenberg.org/ebooks/4381"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The horses, the old woman's son, the rope, the sails, the dream, and the body at the Sandy Head after three weeks; Synge was there between 1898 and 1901, so about 1900",
+   "src": "https://www.gutenberg.org/ebooks/4381"
+  }
+ ],
+ "im": {
+  "f": "curragh-landing-cow-aran-islands-1900",
+  "w": 1100,
+  "h": 723,
+  "c": {
+   "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n172"
+  },
+  "cap": "A curragh at the Aran Islands in about 1900, with a cow swimming behind it",
+  "x": [
+   {
+    "f": "men-horse-cart-aran-islands-1900",
+    "w": 1100,
+    "h": 732,
+    "c": {
+     "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n176"
+    },
+    "cap": "Men with a horse and cart on the Aran Islands, in about 1900"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -108,5 +108,28 @@
   "kind": "place",
   "try": [],
   "note": "Bradfield church or the old rectory"
+ },
+ {
+  "place": "benmore",
+  "kind": "place",
+  "try": [],
+  "note": "An old road near Gort, or Coole Park at dusk"
+ },
+ {
+  "place": "kilchreest",
+  "kind": "place",
+  "try": [],
+  "note": "a bridge at Kilchreest, or Kilmacduagh at dusk"
+ },
+ {
+  "place": "renvyle",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Renvyle House Hotel.jpg"
+   ]
+  ],
+  "note": "the house in an old photograph, from the sea side"
  }
 ]

@@ -775,6 +775,15 @@
   "text": "William Edden was killed on his way home from market. His wife was miles away, and she heard his voice."
  },
  {
+  "month": 4,
+  "day": 0,
+  "label": "April 1668",
+  "kind": "was",
+  "where": "Carna, Connemara",
+  "link": "hybrasil",
+  "text": "Murrough O'Ley was taken to Hy Brasil by strangers in a boat, and came back after two days."
+ },
+ {
   "month": 9,
   "day": 19,
   "label": "19 September 1694",
@@ -836,5 +845,14 @@
   "where": "Caversham, Berkshire",
   "link": "caversham",
   "text": "Henry VIII's man nailed the silver statue into a chest, and sent a servant after the angel with one wing."
+ },
+ {
+  "month": 7,
+  "day": 16,
+  "label": "St Mac Dara's Day, 16 July",
+  "kind": "sun",
+  "where": "St Mac Dara's Island",
+  "link": "macdara",
+  "text": "Nobody fishes. The boats go out to the island for Mass and are blessed."
  }
 ]

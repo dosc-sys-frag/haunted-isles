@@ -4,7 +4,7 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"623466831e",
+"e5a36b19cb",
 "2026-12-27"
 ],
 "counties/argyll/index.html": [
@@ -34,6 +34,10 @@
 "counties/edinburgh/index.html": [
 "3b50b22f12",
 "2026-12-26"
+],
+"counties/galway/index.html": [
+"b842c99569",
+"2026-12-27"
 ],
 "counties/kent/index.html": [
 "cb4ae702bd",
@@ -131,6 +135,14 @@
 "c847aefd00",
 "2026-12-26"
 ],
+"place:arancock": [
+"9b2ab26fca",
+"2026-12-27"
+],
+"place:aranslip": [
+"5c208c8a45",
+"2026-12-27"
+],
 "place:arthurstone": [
 "9ae10df100",
 "2026-12-26"
@@ -171,6 +183,10 @@
 "25625cb761",
 "2026-12-26"
 ],
+"place:beetlebattle": [
+"952ca22b9c",
+"2026-12-27"
+],
 "place:belgrave": [
 "ea35827da8",
 "2026-12-26"
@@ -178,6 +194,10 @@
 "place:bella": [
 "52b5b388aa",
 "2026-12-26"
+],
+"place:benmore": [
+"ff421551f4",
+"2026-12-27"
 ],
 "place:berkeley": [
 "740726d74e",
@@ -491,6 +511,10 @@
 "db1c77c83a",
 "2026-12-26"
 ],
+"place:cursingsaints": [
+"2215f3089c",
+"2026-12-27"
+],
 "place:dalby": [
 "8153c8f265",
 "2026-12-26"
@@ -803,6 +827,10 @@
 "53bb85a266",
 "2026-12-27"
 ],
+"place:hybrasil": [
+"9976f12e67",
+"2026-12-27"
+],
 "place:hylton": [
 "7252325dcc",
 "2026-12-26"
@@ -825,6 +853,10 @@
 ],
 "place:kennetspells": [
 "153c08645c",
+"2026-12-27"
+],
+"place:kilchreest": [
+"cbd345fc82",
 "2026-12-27"
 ],
 "place:kilmainham": [
@@ -935,6 +967,10 @@
 "e35f4036d1",
 "2026-12-26"
 ],
+"place:macdara": [
+"1d7aeec454",
+"2026-12-27"
+],
 "place:macdui": [
 "f414c254e1",
 "2026-12-26"
@@ -954,6 +990,10 @@
 "place:mawnan": [
 "c9b982486e",
 "2026-12-26"
+],
+"place:mcdonagh": [
+"53f836ae1d",
+"2026-12-27"
 ],
 "place:meggernie": [
 "69f80e5cb5",
@@ -1146,6 +1186,10 @@
 "place:rendlesham": [
 "aca10804a7",
 "2026-12-26"
+],
+"place:renvyle": [
+"cf1efb44b6",
+"2026-12-27"
 ],
 "place:rhossili": [
 "433420cc64",
@@ -1391,6 +1435,10 @@
 "0d2ec1434e",
 "2026-12-26"
 ],
+"place:whitetrout": [
+"b1c0f6ea9b",
+"2026-12-27"
+],
 "place:wicklowgaol": [
 "a123f499a7",
 "2026-12-26"
@@ -1424,11 +1472,11 @@
 "2026-12-26"
 ],
 "places.html": [
-"89da722850",
+"7f91b36e71",
 "2026-12-27"
 ],
 "plan.html": [
-"a34a00f75a",
+"aa212f0002",
 "2026-12-27"
 ],
 "privacy.html": [
@@ -1436,7 +1484,7 @@
 "2026-12-27"
 ],
 "scariest.html": [
-"ca4c00834f",
+"2591c29594",
 "2026-12-27"
 ],
 "sightings.html": [
@@ -1480,7 +1528,7 @@
 "2026-12-26"
 ],
 "themes.html": [
-"be14420471",
+"0cd15d02b3",
 "2026-12-27"
 ],
 "themes/antrim/index.html": [
@@ -1512,7 +1560,7 @@
 "2026-12-27"
 ],
 "themes/fairies/index.html": [
-"3d246807e8",
+"9ef1528213",
 "2026-12-27"
 ],
 "themes/famous/index.html": [
@@ -1528,7 +1576,7 @@
 "2026-12-27"
 ],
 "themes/haunted-roads/index.html": [
-"65f10bbc45",
+"ed4652b5e5",
 "2026-12-27"
 ],
 "themes/heard-not-seen/index.html": [
@@ -1568,7 +1616,7 @@
 "2026-12-27"
 ],
 "themes/stay-the-night/index.html": [
-"8a4278fc93",
+"dde24ee17f",
 "2026-12-27"
 ],
 "themes/stone-circles/index.html": [
@@ -1584,7 +1632,7 @@
 "2026-12-27"
 ],
 "themes/water/index.html": [
-"4e8b089187",
+"d4667385b4",
 "2026-12-27"
 ],
 "themes/witches/index.html": [

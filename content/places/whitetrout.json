@@ -1,0 +1,84 @@
+{
+ "id": "whitetrout",
+ "nat": "Ireland",
+ "n": "The white trout of Cong",
+ "pl": "The Pigeon Hole, near Cong, County Galway",
+ "k": "folk",
+ "era": "Told in 1831",
+ "lat": 53.54221,
+ "lon": -9.30696,
+ "tag": "Nobody in Cong would touch the white trout in their river, until a soldier caught it for his dinner",
+ "text": [
+  "The soldier had been told to leave the white trout alone. It had been in the river at Cong for longer than the oldest person in the village could remember, and nobody had ever heard of another one that colour, so people had decided it must be a fairy and no one would harm it. He thought that was very funny. He swore he'd catch it and eat it for his dinner, and he did catch it, and took it home and put it in the frying pan.",
+  "The trout squealed when it went in, and he laughed at that too. When he thought one side was done he turned it over, and there wasn't a mark on it. He did the other side and that was no different. He turned it over and over, and in the end he decided it might taste better than it looked, and stuck his knife in.",
+  "There was a terrible scream, and the fish jumped out of the pan into the middle of the floor. Where it landed a woman stood up, dressed in white with a gold band in her hair, and blood was running down her arm.",
+  "\"Look where you cut me,\" she said. She asked him why he couldn't have left her in the river, where it was cool and she had her duty to do. She was watching for her true love, who was coming to her by water, and if he came while she was away and she missed him, she would turn the soldier into a minnow and hunt him for as long as grass grew or water ran.",
+  "He begged for mercy. She told him to mend his ways and take her back to where he'd found her, and he asked how he could have the heart to drown a beautiful lady like her. But she'd already gone, and the little trout was lying on the floor. He put it on a clean plate and ran all the way to the river, frightened that her lover would come before he got there. When he threw it in, the water turned red for a while, until the stream washed it clear.",
+  "Samuel Lover, who wrote the story down in the nineteenth century, said the trout still had a small red mark on its side. The soldier never could stomach fish again. He left the army in time and became a hermit, and they say he spent his days praying for the white trout's soul.",
+  "There had once been a lady in a castle on the lake at Cong, who was going to marry a king's son. He was murdered before the wedding and his body was thrown into the lake. She went out of her mind with grief, and then one day nobody saw her any more, and people said the fairies had taken her. It was some time after that that the white trout was first seen in the river, waiting for him."
+ ],
+ "visit": "The Pigeon Hole is in the woods west of Cong. There are steps down into it, and they're wet and dark, so take a torch and go slowly.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. B. Yeats, Fairy and Folk Tales, with Samuel Lover's story of 1831",
+   "https://www.gutenberg.org/ebooks/33887"
+  ],
+  [
+   "Sir William Wilde, Lough Corrib, 1867",
+   "https://archive.org/details/loughcorribitssh00wildiala"
+  ],
+  [
+   "Caesar Otway, A Tour in Connaught, 1839",
+   "https://archive.org/details/atourinconnaugh00otwagoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The lady, the soldier, the frying pan, the mark and the river",
+   "src": "https://www.gutenberg.org/ebooks/33887"
+  }
+ ],
+ "im": {
+  "f": "down-pigeon-hole-looking-back-up",
+  "w": 511,
+  "h": 1100,
+  "c": {
+   "a": "J. Harris Stone, Connemara, 1906",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/connemaraneighbo00ston/page/n182"
+  },
+  "cap": "Down in the Pigeon Hole, looking back up the steps to the daylight",
+  "x": [
+   {
+    "f": "trout-turns-into-woman-shows-soldier",
+    "w": 942,
+    "h": 1100,
+    "c": {
+     "a": "Samuel Lover, Legends and Stories of Ireland, 1831",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/legendsstories00love/page/n72"
+    },
+    "cap": "The trout turns into a woman and shows the soldier where he cut her, in the first book to print the story"
+   },
+   {
+    "f": "way-down-into-pigeon-hole-among",
+    "w": 542,
+    "h": 1100,
+    "c": {
+     "a": "J. Harris Stone, Connemara, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/connemaraneighbo00ston/page/n181"
+    },
+    "cap": "The way down into the Pigeon Hole, among the trees"
+   }
+  ]
+ },
+ "ex": null
+}
