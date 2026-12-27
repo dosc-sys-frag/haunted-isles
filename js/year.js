@@ -51,6 +51,16 @@
     sg.globalCompositeOperation = "destination-in"; sg.fillStyle = f; sg.fillRect(0, 0, S, S); g.drawImage(strip, 0, 0, S, S);
   }
 
+  /* One moon, which stays where it is. As the wheel turns it goes through its phases, as fast or as slowly as the wheel goes, and it stops on the real one for the night. It is large only when there is nothing to stand in front of it, and draws back once when something comes (James, 27 December 2026: "you should watch it wax and wane in front of you") */
+  const LUNE = 366 / 29.530588853, near = (a) => a - Math.round(a); let lune = null, back = 0, was = 0, then = 0;
+  const under = () => { let k = ((rot / TAU * 366 + 0.5) % 366 + 366) % 366; if (k < 1 - 1e-6) k += 366; const d = Math.floor(k + 1e-6); let m = 11; while (START[m] >= d) m--; return phase(new Date(Night.away(m + 1, d - START[m]).t.getTime() + Math.max(0, k - d) * 864e5)); };
+  function sky(n, busy) {
+    const dt = Math.min(60, Math.max(0, n - then)), real = under(), go = wrap(rot - was) / TAU * LUNE, top = 0.0026 * dt; was = rot; then = n;
+    if (lune === null || calm) { lune = real; if (calm) back = busy ? 1 : 0; }
+    else { lune += clamp(go, -top, top); /* the slower it turns, the closer it keeps to the real one */ const fast = top ? Math.min(1, Math.abs(go) / top) : 0; lune += near(real - lune) * (1 - Math.exp(-dt / 110)) * (1 - fast); if (Math.abs(near(real - lune)) < 0.0004) lune = real; }
+    lune = ((lune % 1) + 1) % 1; back = clamp(back + (busy ? 1 : -1) * dt / 1100, 0, 1); const m = back * back * (3 - 2 * back), c = S / 2; moon(c + S * 0.125 * m, S * (0.375 - 0.082 * m), S * (0.105 - 0.03 * m), lune);
+  }
+
   function draw(n) {
     const c = S / 2, R = S * 0.395; g.setTransform(D, 0, 0, D, PAD * D, PAD * D); g.clearRect(-PAD, -PAD, S + PAD * 2, S + PAD * 2);
     /* the ring: a tick for every night of the year, and the months */
@@ -68,7 +78,7 @@
     g.fillStyle = "#ffb060"; g.beginPath(); g.moveTo(c - 6, c - R + S * 0.095); g.lineTo(c + 6, c - R + S * 0.095); g.lineTo(c, c - R + S * 0.074); g.fill();
     if (!cur) return;
     /* the middle: the moon, the ground, and whatever comes up out of it */
-    const I = cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565, m = I.length ? (calm ? 1 : ease((n - came) / 1100)) : 0, mx = c + S * 0.125 * m, my = S * (0.375 - 0.082 * m), mr = S * (0.105 - 0.03 * m); g.save(); g.globalAlpha = calm ? 1 : ease((n - came) / 700); moon(mx, my, mr, cur.p); g.restore();
+    const I = cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565; sky(n, I.length > 0);
     /* the bigger drawings, coming up out of the ground */
     if (I.length) { const wide = I.length > 1 ? 0.31 : I[0] === "ghost" ? 0.2 : I[0] === "blickling" ? 0.6 : 0.52, tall = S * 0.27, q = g.createRadialGradient(c, gy, 0, c, gy, S * 0.27); q.addColorStop(0, "rgba(255,140,46," + 0.36 * e + ")"); q.addColorStop(1, "rgba(255,140,46,0)"); g.save(); g.beginPath(); g.rect(0, 0, S, gy); g.clip(); g.fillStyle = q; g.fillRect(c - S * 0.27, gy - S * 0.27, S * 0.54, S * 0.27); g.restore();
       g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.length > 2 ? parade(I, n, c, gy + (1 - e) * tall) : I.forEach((id, i) => Drawn.draw(g, id, c + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); }
