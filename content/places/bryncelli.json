@@ -29,14 +29,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "bryncelli",
-  "w": 330,
-  "h": 220,
+  "f": "way-bryn-celli-ddu-1911-tree",
+  "w": 1100,
+  "h": 723,
   "c": {
-   "a": "Jensketch",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Bryn_Ceilli_Ddu.jpg"
-  }
+   "a": "E. Neil Baynes, The Megalithic Remains of Anglesey, 1911",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/cu31924029933011/page/n26"
+  },
+  "cap": "The way in to Bryn Celli Ddu in about 1911, with a tree growing across it",
+  "x": [
+   {
+    "f": "bryn-celli-ddu-across-field-1911",
+    "w": 1100,
+    "h": 581,
+    "c": {
+     "a": "E. Neil Baynes, The Megalithic Remains of Anglesey, 1911",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924029933011/page/n22"
+    },
+    "cap": "Bryn Celli Ddu from across the field in about 1911, hidden under its trees"
+   }
+  ]
  },
  "ex": null
 }

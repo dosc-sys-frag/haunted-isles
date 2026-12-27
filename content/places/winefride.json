@@ -30,14 +30,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "winefride",
-  "w": 500,
-  "h": 503,
+  "f": "st-winefrides-well-1800s-church-tower",
+  "w": 870,
+  "h": 1100,
   "c": {
-   "a": "Llywelyn2000",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:St_Winefride%27s_Well%2C_Wales_-_Ffynnon_Gwenffrewi%2C_Treffynnon%2C_Sir_y_Fflint_40.jpg"
-  }
+   "a": "Lithograph, maker not known, Wellcome Collection",
+   "l": "Public Domain Mark",
+   "u": "https://iiif.wellcomecollection.org/image/V0012662/full/full/0/default.jpg"
+  },
+  "cap": "St Winefride's Well in the 1800s, with the church tower over it",
+  "x": [
+   {
+    "f": "winefride",
+    "w": 500,
+    "h": 503,
+    "c": {
+     "a": "Llywelyn2000",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:St_Winefride%27s_Well%2C_Wales_-_Ffynnon_Gwenffrewi%2C_Treffynnon%2C_Sir_y_Fflint_40.jpg"
+    },
+    "cap": "The bathing pool and the arches"
+   }
+  ]
  },
  "ex": null
 }

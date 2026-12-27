@@ -1,0 +1,79 @@
+{
+ "id": "bodvoc",
+ "nat": "Wales",
+ "n": "The stone that you mustn't read",
+ "pl": "Mynydd Margam, near Port Talbot, Neath Port Talbot",
+ "k": "stones",
+ "era": "About 550",
+ "lat": 51.58579,
+ "lon": -3.6892,
+ "tag": "Anybody who read what it said would be dead soon afterwards",
+ "text": [
+  "There's a stone about four feet high on the top of the mountain above Margam, beside the old road along the ridge, and it has writing on it. People who lived round there knew better than to read it. They said that if you did you'd die, and that it wouldn't take long.",
+  "William Camden put it in his great book about Britain. He gave the warning, and told his readers to take care. Then he printed the words of the inscription, so that everybody who had bought the book had read them.",
+  "A professor called Westwood went up to look for it in the 1800s, and walked about for hours. Somebody had knocked it over, and he only found it because a man who was passing told him where it was. He read it as well. It's a man's gravestone, about fifteen hundred years old, and every A on it is upside down. Later on a man who was making a map cut his own mark in the back of it.",
+  "None of them seems to have come to any harm. The stone on the mountain now is a copy, and the real one is in the museum at Margam."
+ ],
+ "visit": "The copy stands on the open mountain, beside the old ridge road through the forest. The real one is in the Stones Museum at Margam, which is only open on some days. Look up the opening times before you travel. If you don't want to read it, stand behind it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Camden, Britannia, the English edition of 1695",
+   "https://archive.org/details/bim_early-english-books-1641-1700_camdens-britannia-_camden-william_1695"
+  ],
+  [
+   "J. O. Westwood, Lapidarium Walliae, 1879",
+   "https://archive.org/details/lapidariumwalli00assogoog"
+  ],
+  [
+   "The Margam Stones Museum, on Wikipedia",
+   "https://en.wikipedia.org/wiki/Margam_Stones_Museum"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The warning that anybody who reads it will die soon after, and the inscription",
+   "src": "https://archive.org/details/bim_early-english-books-1641-1700_camdens-britannia-_camden-william_1695"
+  },
+  {
+   "says": "The hours of looking, the stone thrown down, the man who was passing, the A's upside down, the date",
+   "src": "https://archive.org/details/lapidariumwalli00assogoog"
+  },
+  {
+   "says": "The mark cut in the back, the museum, and the copy on the mountain",
+   "src": "https://en.wikipedia.org/wiki/Margam_Stones_Museum"
+  }
+ ],
+ "im": {
+  "f": "ruins-margam-abbey-down-below-mountain",
+  "w": 1100,
+  "h": 681,
+  "c": {
+   "a": "H. Gastineau, in Wales Illustrated, 1830",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/walesillustrated01gast/page/n301"
+  },
+  "cap": "The ruins of Margam Abbey, down below the mountain, in about 1830",
+  "x": [
+   {
+    "f": "stone-what-says-printed-1695-dont",
+    "w": 586,
+    "h": 1100,
+    "c": {
+     "a": "Camden's Britannia, 1695",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bim_early-english-books-1641-1700_camdens-britannia-_camden-william_1695/page/n610"
+    },
+    "cap": "The stone and what it says, as it was printed in 1695. Don't look at it for too long",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

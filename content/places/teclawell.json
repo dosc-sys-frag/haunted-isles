@@ -1,0 +1,81 @@
+{
+ "id": "teclawell",
+ "nat": "Wales",
+ "n": "The hen under the altar",
+ "pl": "St Tecla, Llandegla, near Ruthin, Denbighshire",
+ "k": "strange",
+ "era": "Until about 1813",
+ "lat": 53.06189,
+ "lon": -3.19969,
+ "tag": "You slept in the church with a hen, and in the morning the hen had your fits",
+ "text": [
+  "If you had fits you went to Llandegla on a Friday, after the sun had gone down, and you took a chicken in a basket. It was a cock for a man and a hen for a woman. St Tecla's Well is just across the field from the church. People washed in it, and dropped in fourpence, and carried the bird round it three times in the dark, saying the Lord's Prayer.",
+  "Then you went into the church and lay down under the altar, with the big Bible for a pillow and a carpet to keep you warm, and stayed there until it got light. The chicken was in there with you. In the morning you went home and left it behind.",
+  "It had the fits now. A boy called John Abraham did this in the 1600s, when he was thirteen, and he never had another fit. He grew up to be a blacksmith at Llangollen. In 1749 the church gave orders that nobody was to be let in at night, and that didn't make much difference. In 1855 there was still an old man who could remember seeing the birds staggering about in the mornings.",
+  "You can still go to the well. It was dug out in 1935, and it was full of pins and coins and pieces of white stone."
+ ],
+ "visit": "The well is signposted across a field from the lane near the church. The church is in the middle of the village.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Baring-Gould and Fisher, The Lives of the British Saints, volume 4, 1913",
+   "https://archive.org/details/livesofbritishsa04bariuoft"
+  ],
+  [
+   "Wirt Sikes, British Goblins, 1880",
+   "https://www.gutenberg.org/ebooks/34704"
+  ],
+  [
+   "Curious Clwyd, on St Tegla's Well",
+   "https://www.mythslegendsodditiesnorth-east-wales.co.uk/st-tegla-s-well"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Edward Lhuyd in 1699 on John Abraham the smith; a cock for a man and a hen for a woman; Bishop Maddox on the well, fourpence, the Bible and the carpet; the order of 1749",
+   "src": "https://archive.org/details/livesofbritishsa04bariuoft"
+  },
+  {
+   "says": "The old man who remembered the birds staggering, told in 1855",
+   "src": "https://www.gutenberg.org/ebooks/34704"
+  },
+  {
+   "says": "Dug out in 1935, with pins, coins and white stones; how to find it",
+   "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/st-tegla-s-well"
+  }
+ ],
+ "im": {
+  "f": "cockerel-print-1690-isnt-one-llandegla",
+  "w": 1100,
+  "h": 787,
+  "c": {
+   "a": "Francis Place, after Francis Barlow, about 1690. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/k2fwa3mq"
+  },
+  "cap": "A cockerel, in a print from about 1690. It isn't one from Llandegla",
+  "x": [
+   {
+    "f": "inside-st-davids-cathedral-other-end",
+    "w": 672,
+    "h": 1100,
+    "c": {
+     "a": "H. Gastineau, in Wales Illustrated, 1830",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/walesillustrated01gast/page/n445"
+    },
+    "cap": "Inside St David's Cathedral, at the other end of Wales, in about 1830. The church at Llandegla is much smaller"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "llandeglafly"
+ ]
+}

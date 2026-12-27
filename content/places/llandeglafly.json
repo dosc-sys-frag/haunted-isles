@@ -1,0 +1,57 @@
+{
+ "id": "llandeglafly",
+ "nat": "Wales",
+ "n": "The ghost in the box",
+ "pl": "Llandegla, near Ruthin, Denbighshire",
+ "k": "haunt",
+ "era": "The early 1800s",
+ "lat": 53.06277,
+ "lon": -3.20121,
+ "tag": "The ghost can come out when the tree by the bridge has grown as high as the wall",
+ "text": [
+  "In the early 1800s the old rectory at Llandegla had a ghost that threw the plates about, and nobody could sleep. So they sent for Mr Griffiths. He was a minister near by, and he was good at this. At one farm he'd had a ghost that came at him as a lion, and then as an enormous dog, and he had got it to come back as a fly, and shut it in his tobacco box. This one was harder. It was something different every night, and he couldn't get near it.",
+  "Then one night it came as a fly, and he caught it, and shut it in a little box.",
+  "He put the box under a huge stone in the river, just below the bridge, and he told it that it had to stay there until a tree that was growing beside the bridge was as tall as the wall at the side of the road. It wasn't a big tree. After that, whenever the children went past on their way to school, they used to pull the top off the tree. They were still doing it in the 1890s, when their teacher told the story to a clergyman who wrote such things down.",
+  "Nobody does it now. There are a lot of trees by the bridge, and they're all higher than the wall."
+ ],
+ "visit": "The bridge is on the road through the village, and you can look over the wall. The old rectory is somebody's home.",
+ "grade": {
+  "last": "The early 1800s",
+  "by": "Mr Griffiths, who was waiting for it",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "Elias Owen, Welsh Folk-Lore, 1896",
+   "https://www.gutenberg.org/ebooks/20096"
+  ],
+  [
+   "Curious Clwyd, on the Reverend Griffiths",
+   "https://www.mythslegendsodditiesnorth-east-wales.co.uk/reverend-griffiths"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Griffiths, the ghost in many forms, the fly, the box, the stone below the bridge, the tree and the parapet, the children nipping the top off; the lion and the mastiff at Ffrith farm",
+   "src": "https://www.gutenberg.org/ebooks/20096"
+  },
+  {
+   "says": "The plates, and the trees by the bridge now",
+   "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/reverend-griffiths"
+  }
+ ],
+ "im": {
+  "f": "pont-y-glyn-bridge-same-part",
+  "w": 749,
+  "h": 1100,
+  "c": {
+   "a": "H. Gastineau, in Wales Illustrated, 1830",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/walesillustrated01gast/page/n47"
+  },
+  "cap": "Pont y Glyn, a bridge in the same part of Wales, in about 1830. It isn't the one at Llandegla"
+ },
+ "ex": null
+}

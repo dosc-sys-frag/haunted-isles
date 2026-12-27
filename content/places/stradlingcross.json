@@ -1,0 +1,90 @@
+{
+ "id": "stradlingcross",
+ "nat": "Wales",
+ "n": "The cross in the ash tree",
+ "pl": "St Donat's, near Llantwit Major, Vale of Glamorgan",
+ "k": "strange",
+ "era": "1559",
+ "lat": 51.4019,
+ "lon": -3.53056,
+ "tag": "A storm split Sir Thomas Stradling's tree, and because of what was inside it he was sent to the Tower of London",
+ "text": [
+  "An old ash tree came down in a gale in the park at St Donat's in the spring of 1559, and split from top to bottom. There was a cross in it. It was in the grain of the wood, a bit more than a foot long, and when they looked at the other half there was the same cross in that. Nobody had carved it. It had been growing there in the middle of the tree.",
+  "Queen Elizabeth had been on the throne for a few months, and she was having the crosses taken out of all the churches. Sir Thomas Stradling, who owned the park, was a Catholic. People came in crowds to look at the cross, and Sir Thomas had four pictures of it painted.",
+  "The Queen's government put him in the Tower for that. They also sent two men down to Wales to examine the tree, and in June 1561 they were in the park at St Donat's, looking at it and writing down what everybody said on oath. Nobody said that it had been done with a knife. Sir Thomas wrote to the Queen and begged her to let him go, and he got out in 1563.",
+  "Copies of the pictures had gone all over the country by then. An archdeacon who was in prison for being a Catholic had one, and he kept it inside his clothes, against his chest."
+ ],
+ "visit": "St Donat's Castle is a college now, and you can't wander round it. The church is in the little valley underneath, and you can walk down to that. There's said to be a stone cross in a wall on St Donat's Road, put there in memory of the one in the tree.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The State Papers of Elizabeth I, for 1561",
+   "https://archive.org/details/sim_great-britain-public-record-mary-elizabeth-i-and-james-i_1547-1580"
+  ],
+  [
+   "Nicholas Harpsfield, Dialogi Sex, the printing of 1573",
+   "https://archive.org/details/bub_gb_JmWVx87DTQwC"
+  ],
+  [
+   "People's Collection Wales, on the cross in the wall",
+   "https://www.peoplescollection.wales/items/13331"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Sir Thomas in the Tower for having four pictures made; the two men sent to the park, and what they were told on 5 June 1561",
+   "src": "https://archive.org/details/sim_great-britain-public-record-mary-elizabeth-i-and-james-i_1547-1580"
+  },
+  {
+   "says": "The ash thrown down in 1559, split, a cross longer than a man's foot in both halves, the crowds, the pictures carried everywhere, and the one that he had in his bosom",
+   "src": "https://archive.org/details/bub_gb_JmWVx87DTQwC"
+  },
+  {
+   "says": "Let out in 1563",
+   "src": "https://www.peoplescollection.wales/items/13331"
+  }
+ ],
+ "im": {
+  "f": "old-stone-cross-churchyard-st-donats",
+  "w": 858,
+  "h": 1100,
+  "c": {
+   "a": "H. Gastineau, in Wales Illustrated, 1830",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/walesillustrated01gast/page/n349"
+  },
+  "cap": "The old stone cross in the churchyard at St Donat's, in about 1830",
+  "x": [
+   {
+    "f": "page-book-1573-latin-bottom-says",
+    "w": 1100,
+    "h": 1006,
+    "c": {
+     "a": "Nicholas Harpsfield, Dialogi Sex, 1573",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bub_gb_JmWVx87DTQwC/page/n435"
+    },
+    "cap": "A page from a book of 1573. The Latin at the bottom says that a picture of the cross comes next, and the picture isn't there",
+    "whole": 1
+   },
+   {
+    "f": "old-watch-tower-st-donats-castle",
+    "w": 658,
+    "h": 532,
+    "c": {
+     "a": "Engraving, 1700s, maker not known",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/6b9f9a08-607c-5e8d-9bc5-05e391bac330.jpeg"
+    },
+    "cap": "The old watch tower at St Donat's Castle, in an old print"
+   }
+  ]
+ },
+ "ex": null
+}

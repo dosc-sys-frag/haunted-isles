@@ -1,0 +1,58 @@
+{
+ "id": "llangynwydmari",
+ "nat": "Wales",
+ "n": "The Mari Lwyd at Llangynwyd",
+ "pl": "Llangynwyd, near Maesteg, Bridgend",
+ "k": "strange",
+ "era": "New Year's Eve and 13 January",
+ "lat": 51.58801,
+ "lon": -3.63404,
+ "tag": "There's a dead horse at the door, and it won't go away unless you can beat it at poetry",
+ "text": [
+  "She comes in the dark, in the middle of the winter. There's a knock, and outside there's a horse's skull on a pole, with a white sheet hanging down from it and ribbons on its head, and its jaws snap. There's a man underneath, but you can't see him. This is the Mari Lwyd. She has people with her, and they start to sing.",
+  "They want to come in. The people in the house have barred the door, and they have to sing back, to the same tune, and say why they can't. There isn't any beer, they say, and there isn't any cake. The ones outside make up another verse, and it's usually an insult. It can go on for a long time. When the people in the house can't think of anything else to say they've lost, and they have to open the door, and she comes in with her jaws going, and everybody has a drink.",
+  "It used to be done all over the south of Wales. In most places it stopped, and it's been started again since. At Llangynwyd they say that it never really stopped at all. In the 1880s the vicar still had the bowl that they used to drink out of. It had eighteen handles, so that everybody could hold it at once.",
+  "The Mari Lwyd comes out on New Year's Eve, and again on 13 January, which is when New Year was before they changed the calendar in 1752. Nobody knows how old she is. Some people think that her name means the grey mare, and other people say that it's Holy Mary."
+ ],
+ "visit": "She comes to the pub in the old village on the hill, on New Year's Eve and on or about 13 January. The day and the time can change, so ring the Corner House first.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "T. C. Evans, History of Llangynwyd Parish, 1887",
+   "https://archive.org/details/historyllangynw00evangoog"
+  ],
+  [
+   "Calendar Customs, on the Mari Lwyd",
+   "https://calendarcustoms.com/?p=2543"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The horse's head, the white drapery, the doors barred, the conflict of wits, the bowl with eighteen handles at the vicarage; The change of calendar in 1752",
+   "src": "https://archive.org/details/historyllangynw00evangoog"
+  },
+  {
+   "says": "31 December and 13 January, the Corner House, and Llangynwyd as the place where it hardly stopped",
+   "src": "https://calendarcustoms.com/?p=2543"
+  }
+ ],
+ "im": {
+  "f": "horses-skull-german-wall-chart-1877",
+  "w": 783,
+  "h": 1100,
+  "c": {
+   "a": "H. J. Ruprecht, 1877. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/v7gdf2du"
+  },
+  "cap": "A horse's skull, from a German wall chart of 1877. The Mari Lwyd is made with a real one, but this isn't it",
+  "whole": 1
+ },
+ "ex": null
+}

@@ -1,0 +1,90 @@
+{
+ "id": "cwrtycadno",
+ "nat": "Wales",
+ "n": "Dr Harries and the chained book",
+ "pl": "St Cynwyl, Caio, near Lampeter, Carmarthenshire",
+ "k": "strange",
+ "era": "1785 to 1839",
+ "lat": 52.04172,
+ "lon": -3.93213,
+ "tag": "He knew which day he was going to die in an accident, so he stayed in bed",
+ "text": [
+  "People came to Dr Harries at Cwrt y Cadno from all over Wales, some of them on foot, forty miles across the mountains. He really was a doctor. He could also tell you where your cows had got to, or who had your ring. Once a girl was missing and nobody could find her. He said that her sweetheart had killed her, and buried her beside a stream, under a tree with a bees' nest in it. They dug there and found her, and the sweetheart confessed. The magistrates wanted to know how the doctor had known, and they had him up in court. He offered to tell them when they were all going to die, if they'd give him the hour that they were born. They let him go.",
+  "He had a great many books, and one of them was chained up and padlocked. He was afraid of it himself. He only opened it once a year. On that day he used to go into the wood with a friend who was a schoolmaster, and they drew a circle and stood in it. When he unlocked the book there was thunder and lightning all down the valley.",
+  "The stars had told him that he would be killed in an accident on 11 May 1839. So when the day came he went to bed, because nothing could happen to him there. He was woken up by people shouting that the house was on fire. He ran out and got a ladder and went up it to throw water on the roof, and the ladder slipped, and the fall killed him.",
+  "They carried him to Caio to be buried. As they came near the church the coffin suddenly got lighter. The men who were carrying it said that the Devil had come for him, and there was nobody in it any more. One of his other books, full of spells, is in the National Library at Aberystwyth. But when somebody went to the house to look for the one with the chain, it had gone."
+ ],
+ "visit": "He's buried at Caio, near the east window of the church, in the middle of the village. The house where he lived is a few miles up the valley, and it's private.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "F. S. Price, History of Caio, 1904",
+   "https://archive.org/details/historycaiocarm00pricgoog"
+  ],
+  [
+   "The Dictionary of Welsh Biography, on John Harries",
+   "https://biography.wales/article/s14-HARR-JOH-1839"
+  ],
+  [
+   "J. Ceredig Davies, Folk-Lore of West and Mid-Wales, 1911",
+   "https://www.gutenberg.org/ebooks/53915"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The patients, the murdered girl and the bees' nest, the court at Llandovery, the ring, the day in bed, the fire, the ladder, and the coffin that got lighter",
+   "src": "https://archive.org/details/historycaiocarm00pricgoog"
+  },
+  {
+   "says": "Born 1785, died 11 May 1839 aged 54; the padlocked book opened once a year; his books in the National Library",
+   "src": "https://biography.wales/article/s14-HARR-JOH-1839"
+  },
+  {
+   "says": "The chained book, the schoolmaster, the circle in the wood, thunder and lightning",
+   "src": "https://www.gutenberg.org/ebooks/53915"
+  }
+ ],
+ "im": {
+  "f": "death-holding-out-skull-astrologer-set",
+  "w": 809,
+  "h": 1035,
+  "c": {
+   "a": "Hans Holbein, 1500s. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/jgngwvu4"
+  },
+  "cap": "Death holding out a skull to an astrologer, from a set of prints made in the 1500s. He isn't Dr Harries",
+  "whole": 1,
+  "x": [
+   {
+    "f": "magician-his-book-standing-circle-print",
+    "w": 1100,
+    "h": 1096,
+    "c": {
+     "a": "Woodcut, about 1700 to 1720, maker not known. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/fuaf6chz"
+    },
+    "cap": "A magician with his book, standing in a circle, in a print from the early 1700s. He isn't Dr Harries"
+   },
+   {
+    "f": "river-cothi-pumsaint-few-miles-down",
+    "w": 1100,
+    "h": 732,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in South Wales, 1903",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbyways00brad/page/n214"
+    },
+    "cap": "The river Cothi at Pumsaint, a few miles down the valley, in about 1903"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,66 @@
+{
+ "id": "afanc",
+ "nat": "Wales",
+ "n": "The pool of the afanc",
+ "pl": "Llyn yr Afanc, near Betws-y-Coed, Conwy",
+ "k": "strange",
+ "era": "Written down in 1693",
+ "lat": 53.07629,
+ "lon": -3.79548,
+ "tag": "Nothing would kill the monster in the river, so a girl sat down beside the water and let it put its head on her knees",
+ "text": [
+  "There was a monster in a deep pool in the river Conwy, just above Betws-y-Coed. It drowned the cattle, and spears wouldn't go into it. It was called the afanc, and it had claws, and it could talk. Nobody could get it to come out until a girl went and sat on the bank by herself. It came up out of the water and lay down with its head on her knees, and put one of its claws on her breast, and went to sleep.",
+  "The men had been hiding, and they crept up and put chains on it. When it woke up and saw what they'd done, it jumped back into the pool, and it still had hold of her. It tore her breast off, and nobody ever says if she lived. But the chains were long, and the other end was fastened to two huge oxen, and they began to pull. The men had pulled as well, and when it was out on the bank they began to argue about which of them had pulled the hardest. The afanc spoke. \"If it hadn't been for the oxen,\" it said, \"you would never have got me out of the pool.\"",
+  "The oxen dragged it over the mountains to Glaslyn, the lake right up under the top of Snowdon. On the way over the pass one of them pulled so hard that its eye fell out, and there's a pool where it fell. It never dries up, and it's always as deep as your knee. There used to be a tune for the harp that sounded like the oxen groaning.",
+  "The afanc went into the lake, and it's still there. A goat swam out into that lake once, and went round and round like a top until it drowned. A man saw somebody out on it in a boat, fishing, in a red cap. Whoever it was, the sight of him was enough. The man who had seen him went out of his mind, and in a few days he was dead."
+ ],
+ "visit": "The pool is in the river beside the main road just south of Betws-y-Coed. The water is fast and very deep, and the road is busy, so look from the bridge. Glaslyn is on the Miners' Track up Snowdon.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Edward Lhuyd's letter of 1693, in Rhys, Celtic Folklore",
+   "https://www.gutenberg.org/ebooks/55025"
+  ],
+  [
+   "Rhys on the afanc at Trefriw",
+   "https://www.gutenberg.org/ebooks/55025#afanc"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The girl, the head on her knees, the chains, the claw, the two oxen, what the afanc said, the eye, the pool as deep as your knee, the tune for the harp, Glaslyn, the goat, and the man in the red cap",
+   "src": "https://www.gutenberg.org/ebooks/55025"
+  }
+ ],
+ "im": {
+  "f": "falls-river-conwy-near-betwsycoed-1830",
+  "w": 810,
+  "h": 1100,
+  "c": {
+   "a": "H. Gastineau, in Wales Illustrated, 1830",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/walesillustrated01gast/page/n189"
+  },
+  "cap": "The falls on the river Conwy, near Betws-y-Coed, in about 1830",
+  "x": [
+   {
+    "f": "way-into-fairy-glen-betwsycoed-drawn",
+    "w": 1051,
+    "h": 720,
+    "c": {
+     "a": "Joseph Pennell, in Highways and Byways in North Wales, 1898",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924028053829/page/n267"
+    },
+    "cap": "The way into the Fairy Glen at Betws-y-Coed, drawn in the 1890s"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,54 @@
+{
+ "id": "wingedserpents",
+ "nat": "Wales",
+ "n": "The winged serpents of Penllyn",
+ "pl": "Penllyn, near Cowbridge, Vale of Glamorgan",
+ "k": "strange",
+ "era": "Until about 1850",
+ "lat": 51.47652,
+ "lon": -3.48048,
+ "tag": "They were covered in jewels, and they took the chickens, so the farmers shot them",
+ "text": [
+  "There were serpents with wings in the woods round Penllyn Castle, and they were very beautiful. When they were asleep they lay in a coil, and looked as if they were covered in jewels. If you disturbed them they slid away, sparkling all over. If you made them angry they flew at you, over your head, with their wings spread out, and there were eyes on the wings like the ones on a peacock's tail. Nobody seems to have said how big they were.",
+  "An old man at Penllyn, who died in about 1900, had heard all about them when he was a boy. He was quite firm that it wasn't a story to frighten children. His father and his uncles had killed some. They were as bad as foxes, he said, because they came into the farmyards after the hens, and people had gone on shooting them until there weren't any left.",
+  "There was an old woman who said the same thing about the woods at Penmark, ten miles away. There had been a king and a queen of them there. Her grandfather and his brother waited for a whole day at Porthkerry to shoot one. They hit it and it fell, and then it got up again and went for her great-uncle, hitting him in the face with its wings, until they managed to kill it.",
+  "They kept the skin. She had seen it when she was a girl, and it had feathers on. When her grandfather died somebody threw it away."
+ ],
+ "visit": "Penllyn is a small village, and the castle and its woods are private. Porthkerry, where the other one was shot, is a country park near Barry that anybody can walk in.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Marie Trevelyan, Folk-Lore and Folk-Stories of Wales, 1909",
+   "https://archive.org/details/afl2317.0001.001.umich.edu"
+  ],
+  [
+   "The same, on dragons and serpents in the rest of Wales",
+   "https://archive.org/details/afl2317.0001.001.umich.edu?q=winged+serpents"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The old man of Penllyn, the jewels, the eyes like a peacock's, as bad as foxes; the old woman of Penmark, the king and queen, the whole day at Porthkerry, the skin and the feathers; The old people who told of them, about 1900",
+   "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+  }
+ ],
+ "im": {
+  "f": "serpents-dragon-book-snakes-printed-1613",
+  "w": 1100,
+  "h": 648,
+  "c": {
+   "a": "After Conrad Gessner, 1613. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/gqfdkq3a"
+  },
+  "cap": "Serpents and a dragon, from a book about snakes printed in 1613. They aren't the ones at Penllyn",
+  "whole": 1
+ },
+ "ex": null
+}

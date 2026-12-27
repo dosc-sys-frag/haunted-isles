@@ -1150,5 +1150,95 @@
   "where": "Rushton Spencer, near Leek",
   "link": "meaykin",
   "text": "Thomas Meaykin was buried today, and his pony knew that there was something wrong."
+ },
+ {
+  "month": 6,
+  "day": 0,
+  "label": "The night before Corpus Christi",
+  "kind": "back",
+  "where": "Christchurch, above Caerleon",
+  "link": "christchurchnight",
+  "text": "Sick people used to lie on the gravestone from sunset until morning. It didn't work on any other night."
+ },
+ {
+  "month": 5,
+  "day": 18,
+  "label": "18 May 1909",
+  "kind": "was",
+  "where": "Caerphilly Mountain",
+  "link": "caerphillyairship",
+  "text": "Something long was lying in the grass at eleven o'clock at night, and two men in fur coats got in and flew off in it."
+ },
+ {
+  "month": 11,
+  "day": 14,
+  "label": "14 November 1877",
+  "kind": "was",
+  "where": "Llandaff, Cardiff",
+  "link": "llandaffgwrach",
+  "text": "She beat on a window with her wings at midnight, and then she went in at the door of the inn."
+ },
+ {
+  "month": 1,
+  "day": 13,
+  "label": "Old New Year, 13 January",
+  "kind": "sun",
+  "where": "Llangynwyd, near Maesteg",
+  "link": "llangynwydmari",
+  "text": "A horse's skull in a white sheet comes to the door, and you have to beat her at making up verses, or let her in."
+ },
+ {
+  "month": 5,
+  "day": 11,
+  "label": "11 May 1839",
+  "kind": "was",
+  "where": "Caio, Carmarthenshire",
+  "link": "cwrtycadno",
+  "text": "Dr Harries knew that he'd be killed in an accident today, so he went to bed."
+ },
+ {
+  "month": 5,
+  "day": 1,
+  "label": "May Day, 1 May",
+  "kind": "was",
+  "where": "Llyn Cwm Llwch, under Pen y Fan",
+  "link": "cwmllwch",
+  "text": "There used to be a door open in the rock beside the lake today, and it led to an island that nobody can see."
+ },
+ {
+  "month": 6,
+  "day": 0,
+  "label": "Midsummer, 1757",
+  "kind": "was",
+  "where": "Bodfari, Denbighshire",
+  "link": "caecaled",
+  "text": "Four children saw some little people dancing in a field at noon, and one of them came after the children."
+ },
+ {
+  "month": 1,
+  "day": 25,
+  "label": "St Dwynwen's Day, 25 January",
+  "kind": "sun",
+  "where": "Llanddwyn Island, Anglesey",
+  "link": "eelwell",
+  "text": "She looks after people in love. There were eels in her well that could tell you who you were going to marry."
+ },
+ {
+  "month": 12,
+  "day": 0,
+  "label": "Christmas 1693",
+  "kind": "was",
+  "where": "Harlech, Gwynedd",
+  "link": "harlechfire",
+  "text": "A blue fire began to come in over the sea at night, and burn the haystacks."
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "label": "Christmas Eve, at midnight",
+  "kind": "back",
+  "where": "Llandyfrydog, Anglesey",
+  "link": "thiefstone",
+  "text": "When he hears the clock strike twelve the stone runs three times round the field, with the Bible still on his back."
  }
 ]

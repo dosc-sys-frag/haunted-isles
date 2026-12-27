@@ -1,0 +1,58 @@
+{
+ "id": "eelwell",
+ "nat": "Wales",
+ "n": "The eels of St Dwynwen's Well",
+ "pl": "Llanddwyn Island, near Newborough, Anglesey",
+ "k": "strange",
+ "era": "The 1700s",
+ "lat": 53.13707,
+ "lon": -4.41276,
+ "tag": "A girl put her handkerchief on the water, and two eels came out to show her who she was going to marry",
+ "text": [
+  "St Dwynwen looks after people in love, and her day is 25 January. She had a well on Llanddwyn Island, at the far end of the beach. If you wanted to know who you were going to marry you went there, and there was an old woman from Newborough who looked after it. She told you to spread your handkerchief on the top of the water. Then you both waited for the eels.",
+  "When one girl went there in the 1700s an eel came out of the north side of the well. A little while afterwards another one came out of the south side, and the two of them met on the bottom. The old woman knew what that meant. The girl's husband would be a stranger, she said, and he would come from the south of Caernarfonshire.",
+  "The sand has blown into the well since then, and nobody can use it any more. There's a spring on the island that people will show you, but it may not be the same one.",
+  "Not long after the girl had been there, three brothers from the south of Caernarfonshire came to live near by. One of them started calling at the house, and she married him. It was their son who wrote this down."
+ ],
+ "visit": "Llanddwyn is at the far end of Newborough beach. It's a long walk over the sand, and the highest tides cut it off, so look at the tide table first. The saint's church is a ruin on the island.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "William Williams, about 1800, in The Lives of the British Saints, volume 2",
+   "https://archive.org/details/livesofbritishsa02bariuoft"
+  ],
+  [
+   "John Rhys, Celtic Folklore, Welsh and Manx, 1901",
+   "https://www.gutenberg.org/ebooks/55025"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The woman from Newborough, the handkerchief, the eel from the north and the eel from the south, the stranger, the three brothers, 'my father and mother', and the sand",
+   "src": "https://archive.org/details/livesofbritishsa02bariuoft"
+  },
+  {
+   "says": "The other wells with an eel in them",
+   "src": "https://www.gutenberg.org/ebooks/55025"
+  }
+ ],
+ "im": {
+  "f": "spotted-eel-old-print-isnt-one",
+  "w": 579,
+  "h": 1100,
+  "c": {
+   "a": "Coloured etching, maker not known. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/b22kvhud"
+  },
+  "cap": "A spotted eel, in an old print. It isn't one from the well",
+  "whole": 1
+ },
+ "ex": null
+}

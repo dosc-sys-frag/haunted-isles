@@ -1,0 +1,73 @@
+{
+ "id": "robbersgrave",
+ "nat": "Wales",
+ "n": "The Robber's Grave",
+ "pl": "St Nicholas, Montgomery, Powys",
+ "k": "strange",
+ "era": "1821",
+ "lat": 52.56095,
+ "lon": -3.14671,
+ "tag": "John Davies said that if he was innocent no grass would grow on his grave",
+ "text": [
+  "John Davies was hanged at Montgomery in 1821 for robbing a man on the road. He said that he hadn't done it. Two men had sworn that he had, and he had nobody to speak for him. He told the court that he had prayed for a sign. If he was innocent, he said, the grass wouldn't cover him for a generation. As they hanged him it went dark, and there was a clap of thunder, and the crowd ran.",
+  "They buried him in a corner of the churchyard. The grass grew all round, and there was a bare patch in the middle in the shape of a coffin. After thirty years somebody laid turf on it, and the turf died. In 1874 a man who owned land near by asked round the town to find out if anybody was keeping it bare on purpose, and they all said no.",
+  "It was still bare in 1924. By then people came from all over the country to look at it. The sexton sold postcards. It was his job to look after the grass, and his name was J. Davies as well.",
+  "The grass has grown over it since then, but it's still thin in places."
+ ],
+ "visit": "It's in the churchyard at Montgomery, not far from the gate, and you can go in at any time.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Wirt Sikes, British Goblins, 1880",
+   "https://www.gutenberg.org/ebooks/34704"
+  ],
+  [
+   "R. J. More, in Original Poems by Olive, 1874",
+   "https://archive.org/details/originalpoems00oliv"
+  ],
+  [
+   "A visitor who saw the grave in 1924",
+   "https://banneroftruth.org/uk/?p=2613"
+  ],
+  [
+   "Mid Wales My Way, on the Robber's Grave",
+   "https://www.midwalesmyway.com/robbersgrave"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The prayer, a generation without grass, thirty years bare in the shape of a coffin, the turf that died; Printed in 1874",
+   "src": "https://www.gutenberg.org/ebooks/34704"
+  },
+  {
+   "says": "The man who asked if anybody kept it bare",
+   "src": "https://archive.org/details/originalpoems00oliv"
+  },
+  {
+   "says": "Still bare in 1924; the darkness and the thunder",
+   "src": "https://banneroftruth.org/uk/?p=2613"
+  },
+  {
+   "says": "John Davies, hanged in 1821; grassed over now",
+   "src": "https://www.midwalesmyway.com/robbersgrave"
+  }
+ ],
+ "im": {
+  "f": "montgomery-castle-hill-1830-few-years",
+  "w": 1100,
+  "h": 681,
+  "c": {
+   "a": "H. Gastineau, in Wales Illustrated, 1830",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/walesillustrated01gast/page/n193"
+  },
+  "cap": "Montgomery and its castle hill in about 1830, a few years after the hanging"
+ },
+ "ex": null
+}

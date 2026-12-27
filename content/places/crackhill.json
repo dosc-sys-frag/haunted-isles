@@ -1,0 +1,53 @@
+{
+ "id": "crackhill",
+ "nat": "Wales",
+ "n": "The thing on Crack Hill",
+ "pl": "Crack Hill, near Bridgend, Vale of Glamorgan",
+ "k": "haunt",
+ "era": "No single date, in the 1800s",
+ "lat": 51.4845,
+ "lon": -3.5385,
+ "tag": "Halfway up the hill in the dark something jumped on his back",
+ "text": [
+  "A man was walking home from Bridgend one autumn night in the 1800s, with nothing to carry, because the shop hadn't had what he wanted. When he started up Crack Hill he couldn't understand why it was such hard work. The road was dry and he felt perfectly well. Halfway up, something jumped on his back and pressed down between his shoulders. He looked over his right shoulder and there was a shape there, holding on to him.",
+  "He tried to shake it off and it got heavier. By the time he was near the top he was pouring with sweat and he could hardly put one foot in front of the other. He crossed his arms on his chest and shouted out to God to take it away, and it went. When he turned round there was a great dark bundle, like a short fat man in a cloak, rolling away down the hill. It fell into the quarry at the bottom and blew up, and sparks came out all over the road. When he got home he told an old man who lived near him, and the old man said that his father used to tell the same story.",
+  "Some time after that an engineer who was working on the railway drove up there in the dark with a horse and trap. Something landed in the back. He thought that it was somebody after a lift, and he called out, and nobody answered. The horse could hardly pull. At the top it stood still, shaking all over, and he got down, and by the light of the moon he saw a huge bundle going down the hill towards the quarry, and heard the bang.",
+  "The two men never met. Marie Trevelyan, who collected stories, heard it from both of them, and in 1896 she told the engineer about the other man. He'd never heard of him."
+ ],
+ "visit": "It's the main road from Bridgend to Cowbridge, and it's fast. Drive up it, and don't stop.",
+ "grade": {
+  "last": "In the 1800s",
+  "by": "A man walking home, and an engineer in a trap",
+  "temper": 4,
+  "place": 5
+ },
+ "src": [
+  [
+   "Marie Trevelyan, Folk-Lore and Folk-Stories of Wales, 1909",
+   "https://archive.org/details/afl2317.0001.001.umich.edu"
+  ],
+  [
+   "The same, on the devil on the Crack",
+   "https://archive.org/details/afl2317.0001.001.umich.edu?q=crack+hill"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Welshman, the weight, the crossed arms, the bundle, the quarry, the explosion, the old neighbour; the civil engineer, the horse, the bundle, and 1896",
+   "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+  }
+ ],
+ "im": {
+  "f": "cart-trouble-hill-nightfall-print-1600s",
+  "w": 1100,
+  "h": 777,
+  "c": {
+   "a": "Schelte a Bolswert, after Rubens, 1600s. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/hyqjf3ef"
+  },
+  "cap": "A cart in trouble on a hill at nightfall, in a print from the 1600s. It isn't Crack Hill"
+ },
+ "ex": null
+}

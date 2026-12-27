@@ -1,0 +1,70 @@
+{
+ "id": "llangar",
+ "nat": "Wales",
+ "n": "Where the white stag ran",
+ "pl": "Llangar Old Church, near Corwen, Denbighshire",
+ "k": "strange",
+ "era": "Written down in 1729",
+ "lat": 52.97123,
+ "lon": -3.39592,
+ "tag": "The stones of the new church went missing every night, until somebody told them to go and look for a white stag",
+ "text": [
+  "They began to build the church down by the bridge at Cynwyd. Whatever they put up in the day had gone in the morning, and nobody could find the stones. This happened again and again. They asked somebody who knew about such things, and he said that they were in the wrong place. He told them to go out hunting until they found a white stag, and to build the church on the spot where they found it.",
+  "The stag got up out of a thicket on the bank above the river. They marked the place and went after him. He ran a long way, right round the valley, with the dogs behind him, and he was killed on a hill that's still called the Hill of the Slaughter. After that they made the edge of the parish follow the way that he had run. In 1729 a clergyman wrote this down for the bishop, to explain where the boundary was.",
+  "The church was built on the bank where the stag had been lying, and it's still there, all by itself in a field, with a skeleton painted on the wall inside.",
+  "In 1859 the people of the parish wanted a new church, somewhere easier to get to. They built it at Cynwyd, by the bridge. It stayed up."
+ ],
+ "visit": "Cadw looks after the old church. It's kept locked, and it's opened for visitors on some days in the summer, with Rug Chapel, which is close by. Look up the opening times before you travel.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Elias Owen, Welsh Folk-Lore, 1896",
+   "https://www.gutenberg.org/ebooks/20096"
+  ],
+  [
+   "Curious Clwyd, on the white stag of Llangar",
+   "https://www.mythslegendsodditiesnorth-east-wales.co.uk/white-stag-of-llangar"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The stones gone in the night, the white stag, the rural dean's paper of 1729, the bounds of the parish, the Hill of Slaughter",
+   "src": "https://www.gutenberg.org/ebooks/20096"
+  },
+  {
+   "says": "The cunning man, the thicket, and the new church at Cynwyd in 1859",
+   "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/white-stag-of-llangar"
+  }
+ ],
+ "im": {
+  "f": "stag-hounds-german-print-1742-isnt",
+  "w": 1031,
+  "h": 1100,
+  "c": {
+   "a": "J. E. Ridinger, 1742. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/bcawsnym"
+  },
+  "cap": "A stag with the hounds on it, in a German print of 1742. It isn't the white stag of Llangar",
+  "x": [
+   {
+    "f": "corwen-next-place-llangar-1830",
+    "w": 1100,
+    "h": 687,
+    "c": {
+     "a": "H. Gastineau, in Wales Illustrated, 1830",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/walesillustrated01gast/page/n97"
+    },
+    "cap": "Corwen, the next place to Llangar, in about 1830"
+   }
+  ]
+ },
+ "ex": null
+}

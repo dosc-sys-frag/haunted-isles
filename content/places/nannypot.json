@@ -1,0 +1,70 @@
+{
+ "id": "nannypot",
+ "nat": "Wales",
+ "n": "Nanney Roberts's pot",
+ "pl": "Penrhos, near Holyhead, Anglesey",
+ "k": "strange",
+ "era": "Found in 1871",
+ "lat": 53.30602,
+ "lon": -4.61346,
+ "tag": "Somebody had cursed Nanney Roberts, and hidden the curse where she would never find it",
+ "text": [
+  "A labourer called Edward Morris was digging away an old bank at Penrhos, near Holyhead, in October 1871, and there was a little black pot in the middle of it. It had a piece of slate for a lid. Somebody had scratched NANNEY ROBERTS on the slate, and then turned it over and scratched it again on the other side. Inside there was a dried-up frog, with forty pins stuck in it.",
+  "People there knew exactly what it was. The frog had been alive when the pins went in. If you hated somebody you made a pot like that, with their name on the lid, and hid it, and from then on they were cursed. The only way out was to find the pot. There was a man near Llanberis who had a special glass that he looked in, and if you paid him he would tell you where yours was.",
+  "Mr Stanley, the Member of Parliament, owned the land, and he wrote about it to a magazine. He asked the people who worked for him. They told him that girls did it to other girls, when two of them wanted the same man.",
+  "He was probably her landlord, but he never said who she was, or if anything had happened to her. The frog has been lost. The pot and the slate belong to the museum at Bangor, and you can still read the name."
+ ],
+ "visit": "The bank was on a farm on the old Penrhos estate, by the sea outside Holyhead, and nobody wrote down which one it was. The pot belongs to Storiel, the museum at Bangor. Ask them if it's on show before you go.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. O. Stanley, in Notes and Queries, 30 March 1872",
+   "https://archive.org/details/sim_notes-and-queries_1872-03-30_9_222"
+  ],
+  [
+   "Storiel, Bangor, on the cursing pot",
+   "https://www.storiel.cymru/blog/cursing-pot/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Edward Morris, the black pipkin, the slate with NANNEY ROBERTS on both sides, the frog, forty pins, the man near Llanberis with the glass, and the girls; 1871",
+   "src": "https://archive.org/details/sim_notes-and-queries_1872-03-30_9_222"
+  },
+  {
+   "says": "The frog lost, the landlord of both, and the pot at Storiel since 1944",
+   "src": "https://www.storiel.cymru/blog/cursing-pot/"
+  }
+ ],
+ "im": {
+  "f": "toad-frog-print-1808-frog-isnt",
+  "w": 1100,
+  "h": 578,
+  "c": {
+   "a": "John Scott, 1808. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/m59mne95"
+  },
+  "cap": "A toad and a frog, in a print of 1808. The frog isn't the one from the pot",
+  "x": [
+   {
+    "f": "south-stack-moonlight-near-holyhead-1830",
+    "w": 1100,
+    "h": 667,
+    "c": {
+     "a": "H. Gastineau, in Wales Illustrated, 1830",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/walesillustrated01gast/page/n165"
+    },
+    "cap": "South Stack by moonlight, near Holyhead, in about 1830"
+   }
+  ]
+ },
+ "ex": null
+}

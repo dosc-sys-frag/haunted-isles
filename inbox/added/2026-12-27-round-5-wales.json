@@ -1,0 +1,2884 @@
+[
+ {
+  "type": "place",
+  "id": "christchurchnight",
+  "nat": "Wales",
+  "n": "The night on the gravestone",
+  "pl": "Holy Trinity, Christchurch, near Caerleon, Newport",
+  "k": "strange",
+  "era": "Until about 1810",
+  "lat": 51.59927,
+  "lon": -2.94466,
+  "tag": "People who were ill lay on a gravestone all night in the church, and when the squire locked them out the bells began to ring",
+  "text": [
+   "On the night before Corpus Christi, early in the summer of 1803, a traveller called Edward Donovan went up the hill to Christchurch to see an old gravestone, and the door was already open. There was a young man lying on it. He was in his nightcap, on the bare stone, shivering, with his hands up in the air, and his friends were kneeling and sitting all round him. They were watching his face.",
+   "He had fits, and he'd come from the other side of the hills. If you were ill, and you lay on that stone from sunset until morning, it would cure you. It had a man and his wife carved on it, John and Isabella Colmer, who had died in 1376, and nobody could say why it should be them. It only worked on that one night in the year. One year there had been twenty-two people, and if there wasn't room for all of you it was enough to have an arm or a leg touching. The young man had a child of two beside him, whose legs were weak.",
+   "About sixty years before that the squire, Mr Van of Llanwern, had decided that it was all nonsense. He gave orders that nobody was to go, and he had the doors of the church locked. At midnight the bells started. There was nobody in the tower, and they rang without stopping until it got light, and people heard them for miles. He never tried to stop it again.",
+   "One of the friends followed Donovan out into the churchyard and asked him, very anxiously, if he thought that it would do any good. Donovan didn't like to say. He never heard how the young man got on. The church has been on fire twice since then, but the stone is still there, and it's so worn that you can't read the names."
+  ],
+  "visit": "It's a working parish church on the hill above Caerleon. We don't know when it's left open, so ask the parish first if you want to see the stone.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Edward Donovan, Descriptive Excursions through South Wales and Monmouthshire, 1805",
+    "https://archive.org/details/b22039077_0001"
+   ],
+   [
+    "William Coxe, An Historical Tour in Monmouthshire, 1801",
+    "https://archive.org/details/historicaltourin00coxe"
+   ],
+   [
+    "The Church Monuments Society, on the stone",
+    "https://churchmonumentssociety.org/2018/10/26/stories-from-stones-part-2"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The young man in his nightcap, the friends, the child of two with the rickets, twenty-two people, sunset to morning, the one night before Trinity Thursday; Squire Van, the locked doors and the bells; 1803",
+    "src": "https://archive.org/details/b22039077_0001"
+   },
+   {
+    "says": "Children laid on the stone all night, sixteen in 1770",
+    "src": "https://archive.org/details/historicaltourin00coxe"
+   },
+   {
+    "says": "John Colmer and Isabella, who died in 1376; too worn to read",
+    "src": "https://churchmonumentssociety.org/2018/10/26/stories-from-stones-part-2"
+   },
+   {
+    "says": "The fires of 1877 and 1949",
+    "src": "https://britishlistedbuildings.co.uk/300003072-church-of-the-holy-trinity-caerleon"
+   }
+  ],
+  "im": {
+   "f": "gravestone-that-sick-people-lay-all",
+   "w": 514,
+   "h": 1100,
+   "c": {
+    "a": "Edward Donovan, Descriptive Excursions through South Wales and Monmouthshire, 1805",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/b22039077_0001/page/n239"
+   },
+   "cap": "The gravestone that sick people lay on all night, drawn in about 1804",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 6,
+    "day": 0,
+    "label": "The night before Corpus Christi",
+    "kind": "back",
+    "where": "Christchurch, above Caerleon",
+    "link": "christchurchnight",
+    "text": "Sick people used to lie on the gravestone from sunset until morning. It didn't work on any other night."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "stradlingcross",
+  "nat": "Wales",
+  "n": "The cross in the ash tree",
+  "pl": "St Donat's, near Llantwit Major, Vale of Glamorgan",
+  "k": "strange",
+  "era": "1559",
+  "lat": 51.4019,
+  "lon": -3.53056,
+  "tag": "A storm split Sir Thomas Stradling's tree, and because of what was inside it he was sent to the Tower of London",
+  "text": [
+   "An old ash tree came down in a gale in the park at St Donat's in the spring of 1559, and split from top to bottom. There was a cross in it. It was in the grain of the wood, a bit more than a foot long, and when they looked at the other half there was the same cross in that. Nobody had carved it. It had been growing there in the middle of the tree.",
+   "Queen Elizabeth had been on the throne for a few months, and she was having the crosses taken out of all the churches. Sir Thomas Stradling, who owned the park, was a Catholic. People came in crowds to look at the cross, and Sir Thomas had four pictures of it painted.",
+   "The Queen's government put him in the Tower for that. They also sent two men down to Wales to examine the tree, and in June 1561 they were in the park at St Donat's, looking at it and writing down what everybody said on oath. Nobody said that it had been done with a knife. Sir Thomas wrote to the Queen and begged her to let him go, and he got out in 1563.",
+   "Copies of the pictures had gone all over the country by then. An archdeacon who was in prison for being a Catholic had one, and he kept it inside his clothes, against his chest."
+  ],
+  "visit": "St Donat's Castle is a college now, and you can't wander round it. The church is in the little valley underneath, and you can walk down to that. There's said to be a stone cross in a wall on St Donat's Road, put there in memory of the one in the tree.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The State Papers of Elizabeth I, for 1561",
+    "https://archive.org/details/sim_great-britain-public-record-mary-elizabeth-i-and-james-i_1547-1580"
+   ],
+   [
+    "Nicholas Harpsfield, Dialogi Sex, the printing of 1573",
+    "https://archive.org/details/bub_gb_JmWVx87DTQwC"
+   ],
+   [
+    "People's Collection Wales, on the cross in the wall",
+    "https://www.peoplescollection.wales/items/13331"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Sir Thomas in the Tower for having four pictures made; the two men sent to the park, and what they were told on 5 June 1561",
+    "src": "https://archive.org/details/sim_great-britain-public-record-mary-elizabeth-i-and-james-i_1547-1580"
+   },
+   {
+    "says": "The ash thrown down in 1559, split, a cross longer than a man's foot in both halves, the crowds, the pictures carried everywhere, and the one that he had in his bosom",
+    "src": "https://archive.org/details/bub_gb_JmWVx87DTQwC"
+   },
+   {
+    "says": "Let out in 1563",
+    "src": "https://www.peoplescollection.wales/items/13331"
+   }
+  ],
+  "im": {
+   "f": "old-stone-cross-churchyard-st-donats",
+   "w": 858,
+   "h": 1100,
+   "c": {
+    "a": "H. Gastineau, in Wales Illustrated, 1830",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/walesillustrated01gast/page/n349"
+   },
+   "cap": "The old stone cross in the churchyard at St Donat's, in about 1830",
+   "x": [
+    {
+     "f": "page-book-1573-latin-bottom-says",
+     "w": 1100,
+     "h": 1006,
+     "c": {
+      "a": "Nicholas Harpsfield, Dialogi Sex, 1573",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/bub_gb_JmWVx87DTQwC/page/n435"
+     },
+     "cap": "A page from a book of 1573. The Latin at the bottom says that a picture of the cross comes next, and the picture isn't there",
+     "whole": 1
+    },
+    {
+     "f": "old-watch-tower-st-donats-castle",
+     "w": 658,
+     "h": 532,
+     "c": {
+      "a": "Engraving, 1700s, maker not known",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/6b9f9a08-607c-5e8d-9bc5-05e391bac330.jpeg"
+     },
+     "cap": "The old watch tower at St Donat's Castle, in an old print"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "meilyr",
+  "nat": "Wales",
+  "n": "The man who could see lies",
+  "pl": "Caerleon, near Newport, Newport",
+  "k": "haunt",
+  "era": "Before 1188",
+  "lat": 51.60806,
+  "lon": -2.95648,
+  "tag": "When somebody told a lie, he could see a little devil jumping up and down on the person's tongue",
+  "text": [
+   "One Palm Sunday night Meilyr met a girl whom he'd been in love with for a long time. He had his arms round her when she turned into something rough and hairy, and he went out of his mind. He was mad for years. They cured him in the end, at the church at St Davids, but from then on he could see devils.",
+   "Mostly they were huntsmen. They went about on foot with horns hung round their necks, and what they hunted was souls. He knew them all by name and he used to talk to them. If anybody told a lie in front of him he could see a devil dancing on the person's tongue. He couldn't read, but if you gave him a book with something untrue in it he would put his finger on the place. He said that a devil was pointing to it.",
+   "When there were too many of them, somebody would lay the Gospel of St John on his chest, and they flew off like birds. Once somebody took the Gospel away and put Geoffrey of Monmouth's history of Britain there. That's the one with King Arthur in it, and a good many people thought that Geoffrey had made it up. The devils came back at once, more than there had ever been before, and they sat all over him and all over the book.",
+   "A priest called Gerald of Wales wrote this down. He came through Caerleon in 1188, when there were people living who had known Meilyr. The devils used to tell Meilyr what was going to happen as well, and usually they were right. Meilyr warned a Welsh lord called Hywel that he was going to be wounded at Usk, but told him not to worry, because he wouldn't die of it. Hywel was wounded, and he died of it."
+  ],
+  "visit": "You can walk round the Roman amphitheatre at Caerleon, and it's free. Gerald only says that Meilyr lived near the town, so nobody knows where. Look up the opening times before you travel.",
+  "grade": {
+   "last": "Before 1188",
+   "by": "Meilyr, who saw them every day",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "Gerald of Wales, The Itinerary through Wales, about 1191",
+    "https://www.gutenberg.org/ebooks/1148"
+   ],
+   [
+    "The same, on Meilyr of Caerleon, in Hoare's translation",
+    "https://www.gutenberg.org/files/1148/1148-h/1148-h.htm"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Palm Sunday night, the girl, the madness, St David's, the huntsmen with horns, the devil on the tongue, the false place in the book, the Gospel of St John and Geoffrey's history, and Hywel's wound at Usk; Gerald came through in 1188",
+    "src": "https://www.gutenberg.org/ebooks/1148"
+   }
+  ],
+  "im": {
+   "f": "man-asleep-owls-bats-coming-up",
+   "w": 729,
+   "h": 1100,
+   "c": {
+    "a": "Francisco Goya, 1796 to 1798. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/ymgpybmf"
+   },
+   "cap": "A man asleep with owls and bats coming up behind him. It isn't Meilyr. It was made in Spain in the 1790s",
+   "x": [
+    {
+     "f": "caerleon-river-usk-1800",
+     "w": 1100,
+     "h": 756,
+     "c": {
+      "a": "Sir Richard Colt Hoare, in An Historical Tour in Monmouthshire by William Coxe, 1801",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/historicaltourin00coxe/page/n215"
+     },
+     "cap": "Caerleon and the river Usk in 1800"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "pwcatrwyn",
+  "nat": "Wales",
+  "n": "The Pwca of the Trwyn",
+  "pl": "Above Abercarn, near Newport, Caerphilly",
+  "k": "haunt",
+  "era": "Before 1750",
+  "lat": 51.6661,
+  "lon": -3.1005,
+  "tag": "There was a voice in the oven, and at night something played the fiddle",
+  "text": [
+   "A pwca is a sort of goblin, and this one came to a farm called the Trwyn, on the mountain above Abercarn, in the early 1700s. It started by knocking at Job John Harry's door, some time before Christmas. They kept getting up to answer it and there was never anybody there. Then one night, when they opened the door, it spoke. After that it lived in the oven beside the fire.",
+   "A neighbour brought his gun and sat in the corner to shoot it. Job was on his way home, and in the lane a voice told him that there was a man in the house with a gun, and that he should come and see him get a beating. When he got there stones were flying about the kitchen, and every one of them hit the neighbour, and nobody else. An old man said that he was going to stick his knife in the thing. \"Thou fool,\" it said, \"how can thou stick what thou cannot see?\"",
+   "After a time they got used to it, and rather enjoyed it. At night it played the fiddle. It told them things that they didn't know. There had been a murder in the valley, and a neighbour's wife got somebody to ask it who had done it. It wouldn't say. It only said that it knew who had sent him, and called her Worldly Blanche. She was fond of money, and everybody called her that from then on. They say in the valley that some of the maids were comparing their hands once, to see whose was the whitest, and a board moved in the ceiling and a hand came down that was smaller and whiter than any of them, with a gold ring on the little finger.",
+   "On the Wednesday after Easter it said, \"Farewell, Job,\" and it went. The minister who wrote all this down asked Job's son David about it, long afterwards. David said that it was his brother Harry's fault. Harry had got hold of a spell. He'd been trying to do something quite different with it, David said, and that was what came."
+  ],
+  "visit": "It was a farm in what's now forest on the mountain above Abercarn, and we don't know if the house is still standing. If it is, somebody may live there, so the pin is only near it. There are paths through the forest.",
+  "grade": {
+   "last": "The Wednesday after Easter, before 1750",
+   "by": "Job John Harry and his family",
+   "temper": 3,
+   "place": 0
+  },
+  "src": [
+   [
+    "Edmund Jones, A Relation of Apparitions of Spirits, 1780",
+    "https://archive.org/details/ARelationOfApparitionsOfSpirits_831"
+   ],
+   [
+    "Wirt Sikes, British Goblins, 1880",
+    "https://www.gutenberg.org/ebooks/34704"
+   ],
+   [
+    "John Rhys, Celtic Folklore, volume 2, 1901",
+    "https://www.gutenberg.org/ebooks/55989"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The knocking, the oven, the man with the gun, the stones, the old man with the knife, the fiddle, Blanch y Byd, Farewell Job, and Harry's spell; It was before 1750",
+    "src": "https://archive.org/details/ARelationOfApparitionsOfSpirits_831"
+   },
+   {
+    "says": "The hand with the gold ring on the little finger",
+    "src": "https://www.gutenberg.org/ebooks/34704"
+   },
+   {
+    "says": "The later story, with the wise man who pulled it out by the nose",
+    "src": "https://www.gutenberg.org/ebooks/55989"
+   }
+  ],
+  "im": {
+   "f": "pwca-light-leading-man-edge-cliff",
+   "w": 1100,
+   "h": 917,
+   "c": {
+    "a": "T. H. Thomas, in British Goblins by Wirt Sikes, 1880",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/britishgoblinswe00sikeuoft/page/n38"
+   },
+   "cap": "A pwca with a light, leading a man to the edge of a cliff. It's from another Welsh story, not the one about the Trwyn"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "juanwhite",
+  "nat": "Wales",
+  "n": "The Old Woman of the Mountain",
+  "pl": "Mynydd Llanhilleth, near Abertillery, Blaenau Gwent",
+  "k": "haunt",
+  "era": "Until about 1770",
+  "lat": 51.7109,
+  "lon": -3.13265,
+  "tag": "She was always a little way in front of you, and by the time you knew who she was you were lost",
+  "text": [
+   "When there was a mist on the mountain above Llanhilleth you'd see a poor old woman walking in front of you. She had a hat with four corners, and her apron thrown over her shoulder, and she was carrying a wooden can for milk. You were glad to see her, because she'd know the way. So you walked faster to catch her up. She never got any nearer, and she never looked round.",
+   "Sometimes she called out, \"Wow up!\" You'd hear it close to your ear, and a moment later you'd hear it again on the other side of the valley. The road began to look different. People thought that they were nearly home and found that they'd been walking the other way for hours. They said that she was a woman called Juan White, who used to live round there and was a witch. She was dead. Nobody had been led astray on the mountain until after that.",
+   "Robert Williams of Llangattock ran after her one night on the Black Mountain, and put his foot in a bog, and he heard her laugh. Then for some reason he got out his knife, and she vanished. When he looked round he saw that he was in the most dangerous part of the whole mountain.",
+   "Edmund Jones, who wrote this down, was a minister, and she had caught him as well. He had been crossing the mountain at Llanhilleth all his life, and it's only a mile and a half long, and he was lost on it in broad daylight two or three times. The next time that there was a mist he shouted at her to do her worst, and he got home. By the 1770s, when he was old, people hardly ever saw her. He said that so many people had taken to going to chapel that she'd had to go down into the coal pits."
+  ],
+  "visit": "There's a road over the top of the mountain, past the old church of St Illtyd. It's open and it gets thick mist, so take a map, and don't follow anybody.",
+  "grade": {
+   "last": "About 1770",
+   "by": "People crossing the mountain in the mist",
+   "temper": 4,
+   "place": 5
+  },
+  "src": [
+   [
+    "Edmund Jones, A Relation of Apparitions of Spirits, 1780",
+    "https://archive.org/details/ARelationOfApparitionsOfSpirits_831"
+   ],
+   [
+    "Wirt Sikes, British Goblins, 1880",
+    "https://www.gutenberg.org/ebooks/34704"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The hat with four corners, the apron, the wooden can, Wow up, Juan White, Robert Williams and the knife, and the times that Jones lost his own way; driven down into the coal pits; The hauntings, up to about 1770",
+    "src": "https://archive.org/details/ARelationOfApparitionsOfSpirits_831"
+   },
+   {
+    "says": "Who she was said to be, and how he had it from Jones",
+    "src": "https://www.gutenberg.org/ebooks/34704"
+   }
+  ],
+  "im": {
+   "f": "old-woman-mountain-two-people-road",
+   "w": 643,
+   "h": 960,
+   "c": {
+    "a": "T. H. Thomas, in British Goblins by Wirt Sikes, 1880",
+    "l": "Out of copyright",
+    "u": "https://www.gutenberg.org/ebooks/34704"
+   },
+   "cap": "The Old Woman of the Mountain, and two people on the road below who have seen her",
+   "whole": 1,
+   "x": [
+    {
+     "f": "old-woman-llanuwchllyn-north-wales-1898",
+     "w": 552,
+     "h": 699,
+     "c": {
+      "a": "From a photograph of 1898, in Highways and Byways in North Wales, 1898",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cu31924028053829/page/n460"
+     },
+     "cap": "An old woman at Llanuwchllyn in north Wales in 1898, in the sort of tall hat people used to wear. She isn't the one on the mountain",
+     "whole": 1
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "wingedserpents",
+  "nat": "Wales",
+  "n": "The winged serpents of Penllyn",
+  "pl": "Penllyn, near Cowbridge, Vale of Glamorgan",
+  "k": "strange",
+  "era": "Until about 1850",
+  "lat": 51.47652,
+  "lon": -3.48048,
+  "tag": "They were covered in jewels, and they took the chickens, so the farmers shot them",
+  "text": [
+   "There were serpents with wings in the woods round Penllyn Castle, and they were very beautiful. When they were asleep they lay in a coil, and looked as if they were covered in jewels. If you disturbed them they slid away, sparkling all over. If you made them angry they flew at you, over your head, with their wings spread out, and there were eyes on the wings like the ones on a peacock's tail. Nobody seems to have said how big they were.",
+   "An old man at Penllyn, who died in about 1900, had heard all about them when he was a boy. He was quite firm that it wasn't a story to frighten children. His father and his uncles had killed some. They were as bad as foxes, he said, because they came into the farmyards after the hens, and people had gone on shooting them until there weren't any left.",
+   "There was an old woman who said the same thing about the woods at Penmark, ten miles away. There had been a king and a queen of them there. Her grandfather and his brother waited for a whole day at Porthkerry to shoot one. They hit it and it fell, and then it got up again and went for her great-uncle, hitting him in the face with its wings, until they managed to kill it.",
+   "They kept the skin. She had seen it when she was a girl, and it had feathers on. When her grandfather died somebody threw it away."
+  ],
+  "visit": "Penllyn is a small village, and the castle and its woods are private. Porthkerry, where the other one was shot, is a country park near Barry that anybody can walk in.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Marie Trevelyan, Folk-Lore and Folk-Stories of Wales, 1909",
+    "https://archive.org/details/afl2317.0001.001.umich.edu"
+   ],
+   [
+    "The same, on dragons and serpents in the rest of Wales",
+    "https://archive.org/details/afl2317.0001.001.umich.edu?q=winged+serpents"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The old man of Penllyn, the jewels, the eyes like a peacock's, as bad as foxes; the old woman of Penmark, the king and queen, the whole day at Porthkerry, the skin and the feathers; The old people who told of them, about 1900",
+    "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+   }
+  ],
+  "im": {
+   "f": "serpents-dragon-book-snakes-printed-1613",
+   "w": 1100,
+   "h": 648,
+   "c": {
+    "a": "After Conrad Gessner, 1613. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/gqfdkq3a"
+   },
+   "cap": "Serpents and a dragon, from a book about snakes printed in 1613. They aren't the ones at Penllyn",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "ogmoregold",
+  "nat": "Wales",
+  "n": "The river that takes the dead's money",
+  "pl": "Ogmore Castle, near Bridgend, Vale of Glamorgan",
+  "k": "haunt",
+  "era": "Until the 1800s",
+  "lat": 51.48058,
+  "lon": -3.61175,
+  "tag": "A dead woman wanted her money thrown in the river, and her daughter-in-law threw it the wrong way",
+  "text": [
+   "If you died in the Vale of Glamorgan and there was money of yours that nobody knew about, you couldn't rest. Somebody living had to take it and throw it in the river Ogmore, which runs into the sea below the old castle. No other river would do, and it had to be thrown downstream.",
+   "Barbara was the wife of the tailor at Llantwit Major. When her mother-in-law was dying she gave Barbara a bag of money to share out among the family, and after she was dead Barbara kept it and said nothing. So the old woman's ghost pinched her all night long. Barbara got thinner and thinner. In the end she said that she'd take the money to the Ogmore, and the ghost picked her up and carried her there through the air, so high that she could see down on to the church tower. When they got there Barbara was in such a state that she threw the bag up the river and not down.",
+   "The bell-ringers found her in Church Lane, wet through, with sand in her hair. She'd been thrown about in a whirlwind. She never had any peace from then on. She could hear the old woman knocking at the door. If she wouldn't open it a crow used to come down the chimney and beat her about the head, and she wouldn't let anybody kill it, because it was her mother-in-law.",
+   "There was a woman at St Donat's who used to share her cottage with an old miser, and when he died he wouldn't let her alone. One night, when the neighbours were in there praying, she put her arm up the chimney, pulled out a bag of money and flew out of the door with it. She came back tired and covered in wet sand. He had held her up over the river, and she had thrown it the right way. Then he'd smiled, she said, and taken off his hat to her, and given her his arm all the way home."
+  ],
+  "visit": "You can look round the ruins of Ogmore Castle for nothing. There are old stepping stones across the smaller river beside it, and they go under at high water, so watch the tide.",
+  "grade": {
+   "last": "The 1830s",
+   "by": "The tailor's wife at Llantwit Major",
+   "temper": 3,
+   "place": 1
+  },
+  "src": [
+   [
+    "Charles Redwood, The Vale of Glamorgan, 1839",
+    "https://archive.org/details/valeglamorgansc00redwgoog"
+   ],
+   [
+    "Marie Trevelyan, Folk-Lore and Folk-Stories of Wales, 1909",
+    "https://archive.org/details/afl2317.0001.001.umich.edu"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The river Ogmore and no other, downstream; the tailor's wife, the bell-ringers, the whirlwind; the woman at St Donat's, the bag in the chimney, and the ghost who took off his hat",
+    "src": "https://archive.org/details/valeglamorgansc00redwgoog"
+   },
+   {
+    "says": "Barbara, her mother-in-law, the money to be shared, the pinching, the crow in the chimney",
+    "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+   }
+  ],
+  "im": {
+   "f": "ogmore-castle-beside-river-1776",
+   "w": 924,
+   "h": 615,
+   "c": {
+    "a": "S. Hooper, engraved by Godfrey, 1776",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/a6b73d09-9cdc-52f3-a290-750039c13764.jpeg"
+   },
+   "cap": "Ogmore Castle, beside the river, in 1776"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "bodvoc",
+  "nat": "Wales",
+  "n": "The stone that you mustn't read",
+  "pl": "Mynydd Margam, near Port Talbot, Neath Port Talbot",
+  "k": "stones",
+  "era": "About 550",
+  "lat": 51.58579,
+  "lon": -3.6892,
+  "tag": "Anybody who read what it said would be dead soon afterwards",
+  "text": [
+   "There's a stone about four feet high on the top of the mountain above Margam, beside the old road along the ridge, and it has writing on it. People who lived round there knew better than to read it. They said that if you did you'd die, and that it wouldn't take long.",
+   "William Camden put it in his great book about Britain. He gave the warning, and told his readers to take care. Then he printed the words of the inscription, so that everybody who had bought the book had read them.",
+   "A professor called Westwood went up to look for it in the 1800s, and walked about for hours. Somebody had knocked it over, and he only found it because a man who was passing told him where it was. He read it as well. It's a man's gravestone, about fifteen hundred years old, and every A on it is upside down. Later on a man who was making a map cut his own mark in the back of it.",
+   "None of them seems to have come to any harm. The stone on the mountain now is a copy, and the real one is in the museum at Margam."
+  ],
+  "visit": "The copy stands on the open mountain, beside the old ridge road through the forest. The real one is in the Stones Museum at Margam, which is only open on some days. Look up the opening times before you travel. If you don't want to read it, stand behind it.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Camden, Britannia, the English edition of 1695",
+    "https://archive.org/details/bim_early-english-books-1641-1700_camdens-britannia-_camden-william_1695"
+   ],
+   [
+    "J. O. Westwood, Lapidarium Walliae, 1879",
+    "https://archive.org/details/lapidariumwalli00assogoog"
+   ],
+   [
+    "The Margam Stones Museum, on Wikipedia",
+    "https://en.wikipedia.org/wiki/Margam_Stones_Museum"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The warning that anybody who reads it will die soon after, and the inscription",
+    "src": "https://archive.org/details/bim_early-english-books-1641-1700_camdens-britannia-_camden-william_1695"
+   },
+   {
+    "says": "The hours of looking, the stone thrown down, the man who was passing, the A's upside down, the date",
+    "src": "https://archive.org/details/lapidariumwalli00assogoog"
+   },
+   {
+    "says": "The mark cut in the back, the museum, and the copy on the mountain",
+    "src": "https://en.wikipedia.org/wiki/Margam_Stones_Museum"
+   }
+  ],
+  "im": {
+   "f": "ruins-margam-abbey-down-below-mountain",
+   "w": 1100,
+   "h": 681,
+   "c": {
+    "a": "H. Gastineau, in Wales Illustrated, 1830",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/walesillustrated01gast/page/n301"
+   },
+   "cap": "The ruins of Margam Abbey, down below the mountain, in about 1830",
+   "x": [
+    {
+     "f": "stone-what-says-printed-1695-dont",
+     "w": 586,
+     "h": 1100,
+     "c": {
+      "a": "Camden's Britannia, 1695",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/bim_early-english-books-1641-1700_camdens-britannia-_camden-william_1695/page/n610"
+     },
+     "cap": "The stone and what it says, as it was printed in 1695. Don't look at it for too long",
+     "whole": 1
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "caerphillyairship",
+  "nat": "Wales",
+  "n": "The two men on Caerphilly Mountain",
+  "pl": "Caerphilly Mountain, near Cardiff, Caerphilly",
+  "k": "strange",
+  "era": "18 May 1909",
+  "lat": 51.56229,
+  "lon": -3.22333,
+  "tag": "They had fur coats on, and they were shouting in a language that he'd never heard",
+  "text": [
+   "Charles Lethbridge worked at the docks in Cardiff, and when there was no work he took a Punch and Judy show round the villages. At about eleven o'clock on the night of 18 May 1909 he was pushing it home over the top of Caerphilly Mountain. There was something lying on the grass beside the road. It was a long tube, about forty-five feet from end to end, and there were two men bending over something in front of it.",
+   "They had big fur coats on, and fur caps pulled down tight. When he was twenty yards away they jumped up and began shouting at each other. It wasn't English. The tube went up off the ground, and they ran and jumped into a little carriage that was hanging underneath it. When it had got clear of the telegraph wires it put on two lights, and it went off towards Cardiff.",
+   "The next day he took some reporters up there. The grass had been torn up as if something heavy had been dragged over it, and there were things lying about: a red label with French on it, half of a letter, and a lot of newspaper cuttings about airships and the German army. People all over the country were seeing airships that month, and most of them thought that the Germans had sent them.",
+   "That summer a man in London said that he had a secret airship, and that it was the one on the mountain, but he never showed it to anybody. The papers went back to ask Charles Lethbridge. He was sure of what he'd seen. He couldn't go down to the docks for work without somebody making a joke about it, he said, and he was sick of the whole thing."
+  ],
+  "visit": "It's open common at the top of the hill, beside the road between Caerphilly and Cardiff, and people walk their dogs there.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Airminded, on what the showman saw, from the newspapers of May 1909",
+    "https://airminded.org/2014/11/17/what-the-showman-saw/"
+   ],
+   [
+    "Museum Wales, The Airship Mystery",
+    "https://museum.wales/collections/online/object/9a78984f-7e46-318a-8ce3-150ceda668a5"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Charles Lethbridge, the Punch and Judy show, eleven at night on 18 May 1909, the tube, the fur coats, the carriage, the two lights, the marks in the grass, the things found, and the man who said it was his",
+    "src": "https://airminded.org/2014/11/17/what-the-showman-saw/"
+   }
+  ],
+  "im": {
+   "f": "two-men-car-french-airship-1880s",
+   "w": 728,
+   "h": 1100,
+   "c": {
+    "a": "Engraving by E. A. Tilly, 1880s. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/fgc2equ7"
+   },
+   "cap": "Two men in the car of a French airship in the 1880s. It isn't the one on Caerphilly Mountain",
+   "whole": 1,
+   "x": [
+    {
+     "f": "punch-judy-show-italy-1700s-this",
+     "w": 895,
+     "h": 1100,
+     "c": {
+      "a": "Giovanni Volpato, after Francesco Maggiotto, 1700s. Wellcome Collection",
+      "l": "Out of copyright",
+      "u": "https://wellcomecollection.org/works/e9e3c69j"
+     },
+     "cap": "A Punch and Judy show in Italy in the 1700s. This isn't the docker's, but he had one with him"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 5,
+    "day": 18,
+    "label": "18 May 1909",
+    "kind": "was",
+    "where": "Caerphilly Mountain",
+    "link": "caerphillyairship",
+    "text": "Something long was lying in the grass at eleven o'clock at night, and two men in fur coats got in and flew off in it."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "llandaffgwrach",
+  "nat": "Wales",
+  "n": "The Gwrach y Rhibyn at Llandaff",
+  "pl": "Llandaff, Cardiff",
+  "k": "haunt",
+  "era": "14 November 1877",
+  "lat": 51.49575,
+  "lon": -3.21785,
+  "tag": "She beat on the window with her wings at midnight, and then she went down the street to the inn",
+  "text": [
+   "A farmer was staying with a friend at Llandaff on the night of 14 November 1877. At midnight something screeched outside, and his window shook. He got out of bed and threw it open. A woman was going past in the air, and she looked back at him over her shoulder. She had wings, and long red hair, and a face like chalk and teeth like tusks, and a long black gown that trailed behind her, and as far as he could see there was no body in it.",
+   "People in Wales call her the Gwrach y Rhibyn, and when she comes somebody in the place is going to die. She went and flapped at the window of the next house. He stayed where he was, looking down the dark street, and he saw her go in at the door of the Cow and Snuffers. He watched for a long time, and she didn't come out.",
+   "In the morning they told him that the landlord was dead. He'd died in the night. His name was Llewellyn, and his family had had the inn for three hundred years. The farmer told this to the American consul at Cardiff, whom he met on a walk the next summer. She only comes for the old families, he said."
+  ],
+  "visit": "The pin is on the cathedral, which is open to visitors. The inn was a little way down the hill, and it isn't there now.",
+  "grade": {
+   "last": "14 November 1877",
+   "by": "A farmer who was staying with a friend",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "Wirt Sikes, British Goblins, 1880",
+    "https://www.gutenberg.org/ebooks/34704"
+   ],
+   [
+    "Cardiff Records, volume 5, on the Cow and Snuffers",
+    "https://archive.org/details/cardiffrecordsbe05card"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The farmer's story, told in the summer of 1878: midnight, the screech, red hair, face like chalk, tusks, the gown, the wings, the inn door, Llewellyn, three hundred years, the old stock; 14 November 1877",
+    "src": "https://www.gutenberg.org/ebooks/34704"
+   },
+   {
+    "says": "The Cow and Snuffers at Llandaff",
+    "src": "https://archive.org/details/cardiffrecordsbe05card"
+   }
+  ],
+  "im": {
+   "f": "llandaff-cathedral-half-ruins-1830",
+   "w": 707,
+   "h": 1100,
+   "c": {
+    "a": "H. Gastineau, engraved by S. Lacey, about 1830",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/96441400-4eb9-56c9-ac30-9d0ed4c06f49.jpeg"
+   },
+   "cap": "Llandaff Cathedral half in ruins, in about 1830"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 11,
+    "day": 14,
+    "label": "14 November 1877",
+    "kind": "was",
+    "where": "Llandaff, Cardiff",
+    "link": "llandaffgwrach",
+    "text": "She beat on a window with her wings at midnight, and then she went in at the door of the inn."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "crackhill",
+  "nat": "Wales",
+  "n": "The thing on Crack Hill",
+  "pl": "Crack Hill, near Bridgend, Vale of Glamorgan",
+  "k": "haunt",
+  "era": "No single date, in the 1800s",
+  "lat": 51.4845,
+  "lon": -3.5385,
+  "tag": "Halfway up the hill in the dark something jumped on his back",
+  "text": [
+   "A man was walking home from Bridgend one autumn night in the 1800s, with nothing to carry, because the shop hadn't had what he wanted. When he started up Crack Hill he couldn't understand why it was such hard work. The road was dry and he felt perfectly well. Halfway up, something jumped on his back and pressed down between his shoulders. He looked over his right shoulder and there was a shape there, holding on to him.",
+   "He tried to shake it off and it got heavier. By the time he was near the top he was pouring with sweat and he could hardly put one foot in front of the other. He crossed his arms on his chest and shouted out to God to take it away, and it went. When he turned round there was a great dark bundle, like a short fat man in a cloak, rolling away down the hill. It fell into the quarry at the bottom and blew up, and sparks came out all over the road. When he got home he told an old man who lived near him, and the old man said that his father used to tell the same story.",
+   "Some time after that an engineer who was working on the railway drove up there in the dark with a horse and trap. Something landed in the back. He thought that it was somebody after a lift, and he called out, and nobody answered. The horse could hardly pull. At the top it stood still, shaking all over, and he got down, and by the light of the moon he saw a huge bundle going down the hill towards the quarry, and heard the bang.",
+   "The two men never met. Marie Trevelyan, who collected stories, heard it from both of them, and in 1896 she told the engineer about the other man. He'd never heard of him."
+  ],
+  "visit": "It's the main road from Bridgend to Cowbridge, and it's fast. Drive up it, and don't stop.",
+  "grade": {
+   "last": "In the 1800s",
+   "by": "A man walking home, and an engineer in a trap",
+   "temper": 4,
+   "place": 5
+  },
+  "src": [
+   [
+    "Marie Trevelyan, Folk-Lore and Folk-Stories of Wales, 1909",
+    "https://archive.org/details/afl2317.0001.001.umich.edu"
+   ],
+   [
+    "The same, on the devil on the Crack",
+    "https://archive.org/details/afl2317.0001.001.umich.edu?q=crack+hill"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The Welshman, the weight, the crossed arms, the bundle, the quarry, the explosion, the old neighbour; the civil engineer, the horse, the bundle, and 1896",
+    "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+   }
+  ],
+  "im": {
+   "f": "cart-trouble-hill-nightfall-print-1600s",
+   "w": 1100,
+   "h": 777,
+   "c": {
+    "a": "Schelte a Bolswert, after Rubens, 1600s. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/hyqjf3ef"
+   },
+   "cap": "A cart in trouble on a hill at nightfall, in a print from the 1600s. It isn't Crack Hill"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "llangynwydmari",
+  "nat": "Wales",
+  "n": "The Mari Lwyd at Llangynwyd",
+  "pl": "Llangynwyd, near Maesteg, Bridgend",
+  "k": "strange",
+  "era": "New Year's Eve and 13 January",
+  "lat": 51.58801,
+  "lon": -3.63404,
+  "tag": "There's a dead horse at the door, and it won't go away unless you can beat it at poetry",
+  "text": [
+   "She comes in the dark, in the middle of the winter. There's a knock, and outside there's a horse's skull on a pole, with a white sheet hanging down from it and ribbons on its head, and its jaws snap. There's a man underneath, but you can't see him. This is the Mari Lwyd. She has people with her, and they start to sing.",
+   "They want to come in. The people in the house have barred the door, and they have to sing back, to the same tune, and say why they can't. There isn't any beer, they say, and there isn't any cake. The ones outside make up another verse, and it's usually an insult. It can go on for a long time. When the people in the house can't think of anything else to say they've lost, and they have to open the door, and she comes in with her jaws going, and everybody has a drink.",
+   "It used to be done all over the south of Wales. In most places it stopped, and it's been started again since. At Llangynwyd they say that it never really stopped at all. In the 1880s the vicar still had the bowl that they used to drink out of. It had eighteen handles, so that everybody could hold it at once.",
+   "The Mari Lwyd comes out on New Year's Eve, and again on 13 January, which is when New Year was before they changed the calendar in 1752. Nobody knows how old she is. Some people think that her name means the grey mare, and other people say that it's Holy Mary."
+  ],
+  "visit": "She comes to the pub in the old village on the hill, on New Year's Eve and on or about 13 January. The day and the time can change, so ring the Corner House first.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "T. C. Evans, History of Llangynwyd Parish, 1887",
+    "https://archive.org/details/historyllangynw00evangoog"
+   ],
+   [
+    "Calendar Customs, on the Mari Lwyd",
+    "https://calendarcustoms.com/?p=2543"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The horse's head, the white drapery, the doors barred, the conflict of wits, the bowl with eighteen handles at the vicarage; The change of calendar in 1752",
+    "src": "https://archive.org/details/historyllangynw00evangoog"
+   },
+   {
+    "says": "31 December and 13 January, the Corner House, and Llangynwyd as the place where it hardly stopped",
+    "src": "https://calendarcustoms.com/?p=2543"
+   }
+  ],
+  "im": {
+   "f": "horses-skull-german-wall-chart-1877",
+   "w": 783,
+   "h": 1100,
+   "c": {
+    "a": "H. J. Ruprecht, 1877. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/v7gdf2du"
+   },
+   "cap": "A horse's skull, from a German wall chart of 1877. The Mari Lwyd is made with a real one, but this isn't it",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 1,
+    "day": 13,
+    "label": "Old New Year, 13 January",
+    "kind": "sun",
+    "where": "Llangynwyd, near Maesteg",
+    "link": "llangynwydmari",
+    "text": "A horse's skull in a white sheet comes to the door, and you have to beat her at making up verses, or let her in."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "barrysmiths",
+  "nat": "Wales",
+  "n": "The smiths inside the rock",
+  "pl": "Barry Island, near Barry, Vale of Glamorgan",
+  "k": "strange",
+  "era": "About 1188",
+  "lat": 51.38967,
+  "lon": -3.28129,
+  "tag": "If you put your ear against the rock you could hear hammers",
+  "text": [
+   "Gerald of Wales, who wrote down a great many strange things in the 1100s, was really called Gerald de Barri. His family owned Barry Island and got their name from it. There was nothing on it then but a saint's grave and a chapel covered in ivy. Near the way on to the island there was a rock with a small crack in it, he said, and if you put your ear to the crack you could hear blacksmiths working inside. You could hear the bellows going, and the hammers, and tools being ground, and the fire roaring in the furnace.",
+   "You would think that it was only the sea getting in underneath, he said. But it went on just the same whether the tide was in or out. He didn't say who the blacksmiths were supposed to be.",
+   "The saint was called Baruc, and he was drowned when he was coming over to the island in a boat. There was a well with his name. If you had bad eyes you went to it on Ascension Day, and washed them, and dropped in a pin. By the 1800s there was an inn on the island, and the man who kept it cleaned out the well once and got a whole pint of pins.",
+   "There's a funfair on the island now. Gerald seems to be the last person who heard the smiths, and nobody knows where the crack is."
+  ],
+  "visit": "It's a seaside resort with a station and a funfair. You can walk out along Friars Point, where the pin is, and put your ear to anything you like. Keep off the rocks when the tide is coming in.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Gerald of Wales, The Itinerary through Wales, about 1191",
+    "https://www.gutenberg.org/ebooks/1148"
+   ],
+   [
+    "Wirt Sikes, British Goblins, 1880",
+    "https://www.gutenberg.org/ebooks/34704"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The de Barri family, St Baroc and the chapel in ivy, the small cavity, the smiths, bellows, hammers, grinding, furnaces, at the ebb and the flow",
+    "src": "https://www.gutenberg.org/ebooks/1148"
+   },
+   {
+    "says": "The well, Holy Thursday, the pins, the pint of them, and Baruc drowned from a boat",
+    "src": "https://www.gutenberg.org/ebooks/34704"
+   }
+  ],
+  "im": {
+   "f": "men-working-forge-lancashire-1850s",
+   "w": 1100,
+   "h": 837,
+   "c": {
+    "a": "James Sharples, 1859. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/ujptbmmm"
+   },
+   "cap": "Men working in a forge in Lancashire in the 1850s",
+   "x": [
+    {
+     "f": "cave-sea-mumbles-further-along-same",
+     "w": 1100,
+     "h": 632,
+     "c": {
+      "a": "Edward Donovan, Descriptive Excursions through South Wales and Monmouthshire, 1805",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/b22039077_0002/page/n127"
+     },
+     "cap": "A cave by the sea at the Mumbles, further along the same coast, in about 1804. It isn't the one at Barry"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "parcymarw",
+  "nat": "Wales",
+  "n": "The Field of the Dead",
+  "pl": "Parc y Meirw, Llanllawer, near Fishguard, Pembrokeshire",
+  "k": "stones",
+  "era": "About 2000 BC",
+  "lat": 51.98551,
+  "lon": -4.9156,
+  "tag": "Nobody would walk past the stones after dark, so there was another path, for the night",
+  "text": [
+   "Eight great stones stand in a line at the edge of a lane near Fishguard. They're up to sixteen feet long, and four of them are still upright, and a bank has been built up round them so that they look like part of the hedge. The field is called Parc y Meirw, which means the Field of the Dead. If you go along there at night you'll meet a woman in white.",
+   "A battle was fought here once, people said, because two armies both wanted the stones. Close by there was a tomb. A man who was writing the history of the county pulled it to pieces in about 1800 to see what was in it.",
+   "In the daytime people walked straight past. When it was dark they turned off just before they got to the stones, and went over the fields, and came back into the lane when they were safely on the other side. One visitor in the 1860s said that it took them nearly a mile out of their way. They'd done it for so many years that there was a proper path there, and when the land was fenced in somebody had to put stiles on it."
+  ],
+  "visit": "They're in the hedge bank beside a narrow lane, and you can see them from the road. There's no parking to speak of.",
+  "grade": {
+   "last": "In the 1880s",
+   "by": "Anybody who was rash enough to go that way at night",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "E. L. Barnwell, in Archaeologia Cambrensis, 1868",
+    "https://archive.org/details/archaeologiacamb1868unse"
+   ],
+   [
+    "Edward Laws, The History of Little England beyond Wales, 1888",
+    "https://archive.org/details/b21781023"
+   ],
+   [
+    "The Somersetshire Archaeological Society, 1876, on the stiles",
+    "https://archive.org/details/proceedings21some"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The Field of the Dead, the battle for the stones, the lady in white, the detour of nearly a mile, the cromlech that Fenton pulled down, sixteen feet; The carriage, about 1800",
+    "src": "https://archive.org/details/archaeologiacamb1868unse"
+   },
+   {
+    "says": "Eight stones, four standing, the ghost still believed in, the path time out of mind",
+    "src": "https://archive.org/details/b21781023"
+   },
+   {
+    "says": "The path with its own stiles",
+    "src": "https://archive.org/details/proceedings21some"
+   }
+  ],
+  "im": {
+   "f": "stones-1866-man-dog-tallest-one",
+   "w": 1100,
+   "h": 404,
+   "c": {
+    "a": "J. T. Blight, in Archaeologia Cambrensis, 1868",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/archaeologiacamb1868unse/page/n207"
+   },
+   "cap": "The stones in 1866, with a man and a dog at the tallest one",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "fourstones",
+  "nat": "Wales",
+  "n": "The Four Stones",
+  "pl": "Walton, near New Radnor, Powys",
+  "k": "stones",
+  "era": "About 2000 BC",
+  "lat": 52.2398,
+  "lon": -3.1037,
+  "tag": "When they hear the church bells they get up and go down to the pool for a drink",
+  "text": [
+   "Four fat stones stand in the corner of a field at Walton, as if they were having a conversation. Four kings are buried under them. If you stamp on the ground in the middle it sounds hollow. And when they hear the bells of Old Radnor church they go down to Hindwell Pool to drink.",
+   "It was in the pub at Walton, in about 1870, that somebody told Alfred Watkins about the stones going down to drink. He was a boy, driving round the villages for his father's brewery, and he'd stopped his horse at the corner of the field to look at them. He couldn't think what they were for. He said that he was still wondering about it fifty years later.",
+   "Then in 1921 he had his idea about leys, the straight lines that he thought people had laid out across the country before the Romans. It made him famous, and it was the Four Stones that he went back to. He got down behind them and looked along the tops, over one and then the next. They were pointing at things, he said. One pair looked straight along the main road through Walton, and on across Herefordshire to the Roman town at Kenchester. He thought that there might be five lines altogether, and that somebody had set the stones up as a signpost.",
+   "Nobody who studies old stones thinks that he was right, and nobody knows what they were for."
+  ],
+  "visit": "They're in the corner of a field beside a lane north-west of Walton, and you can see them over the hedge.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Alfred Watkins, The Old Straight Track, 1925",
+    "https://archive.org/details/the-old-straight-track"
+   ],
+   [
+    "Alfred Watkins, Early British Trackways, 1922",
+    "https://www.gutenberg.org/ebooks/69934"
+   ],
+   [
+    "Archaeologia Cambrensis, 1874, on the Four Stones",
+    "https://archive.org/details/archaeologiacamb1874unse"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The four kings, the hollow ground, Old Radnor bells and Hindwell Pool, told at the Crown at Walton fifty years before; the line through Walton to Kenchester; Watkins heard it at Walton in about 1870",
+    "src": "https://archive.org/details/the-old-straight-track"
+   },
+   {
+    "says": "The boy on his father's brewery round who stopped his horse, and the five lines",
+    "src": "https://www.gutenberg.org/ebooks/69934"
+   },
+   {
+    "says": "Four boulders, and the name in 1707; 1921",
+    "src": "https://archive.org/details/archaeologiacamb1874unse"
+   }
+  ],
+  "im": {
+   "f": "four-stones-1874",
+   "w": 1100,
+   "h": 692,
+   "c": {
+    "a": "Archaeologia Cambrensis, 1874",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/archaeologiacamb1874unse/page/n263"
+   },
+   "cap": "The Four Stones in 1874",
+   "x": [
+    {
+     "f": "looking-down-valley-new-radnor-few",
+     "w": 970,
+     "h": 591,
+     "c": {
+      "a": "H. Gastineau, engraved by S. Lacey, about 1830",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/2f125195-c7e8-5304-b1c5-7f153c295746.jpeg"
+     },
+     "cap": "Looking down the valley at New Radnor, a few miles from the stones, in about 1830"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "gethincandle",
+  "nat": "Wales",
+  "n": "John Gethin's candle",
+  "pl": "Mynydd y Drum, Ystradgynlais, near Swansea, Powys",
+  "k": "strange",
+  "era": "No single date",
+  "lat": 51.78426,
+  "lon": -3.71196,
+  "tag": "The Devil said that he'd let John Gethin go for as long as the candle lasted, so they blew it out",
+  "text": [
+   "There was a conjuror at Ystradgynlais who had an iron hand. He'd heard that there was treasure in Mynydd y Drum, and he wanted somebody brave to sit up on the mountain with him for a night while he got it. John Gethin said that he'd go. The conjuror drew two rings on the grass, touching one another, like a figure of eight. He stood in one and put John Gethin in the other, and told him that whatever he saw he wasn't to step out of it. Then he opened his books.",
+   "First there was a bull, a monstrous one, bellowing. John Gethin stood where he was, and it went away. Then there was a wheel of fire, and it came straight at him. He dodged, and one foot went over the line.",
+   "The wheel was the Devil. He got hold of John Gethin and began to drag him off, and the conjuror caught hold of the other end of him and pulled. The Devil was winning. So the conjuror asked if he could keep John Gethin for just as long as it took their bit of candle to burn down. It was only a stump, and the Devil said yes, and let go. The conjuror blew it out.",
+   "John Gethin took the candle home and put it away in a cool place, and never lit it. But it began to get smaller. He took to his bed. He wasted away as the candle did, and they both came to an end on the same day. There was nothing left to bury. They put a lump of clay in the coffin, so that people wouldn't talk."
+  ],
+  "visit": "It's an open hill above Ystradgynlais, partly worked for coal, and there's nothing to mark the place.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "John Rhys, Celtic Folklore, Welsh and Manx, 1901",
+    "https://www.gutenberg.org/ebooks/55025"
+   ],
+   [
+    "J. Ceredig Davies, Folk-Lore of West and Mid-Wales, 1911",
+    "https://www.gutenberg.org/ebooks/53915"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The man with the iron hand, the treasure, the two rings like a figure of eight, the bull, the wheel of fire, the candle, the cool place, the lump of clay",
+    "src": "https://www.gutenberg.org/ebooks/55025"
+   },
+   {
+    "says": "Other conjurors and their rings",
+    "src": "https://www.gutenberg.org/ebooks/53915"
+   }
+  ],
+  "im": {
+   "f": "people-window-reading-one-candle-old",
+   "w": 819,
+   "h": 1100,
+   "c": {
+    "a": "After Adriaen van Ostade, who died in 1685. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/sycbntsd"
+   },
+   "cap": "People at a window reading by one candle, in an old Dutch print. It isn't John Gethin's",
+   "x": [
+    {
+     "f": "dying-man-demon-coming-for-him",
+     "w": 881,
+     "h": 1100,
+     "c": {
+      "a": "Etching, maker not known. Wellcome Collection",
+      "l": "Out of copyright",
+      "u": "https://wellcomecollection.org/works/shzqya9g"
+     },
+     "cap": "A dying man with a demon coming for him, in an old Spanish print. He isn't John Gethin"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "llangurig",
+  "nat": "Wales",
+  "n": "Old Savage's ham",
+  "pl": "St Curig, Llangurig, near Llanidloes, Powys",
+  "k": "strange",
+  "era": "1759 to 1849",
+  "lat": 52.40628,
+  "lon": -3.60693,
+  "tag": "He said that he could find anything that had been stolen, so some young men stole his ham",
+  "text": [
+   "If somebody had put a spell on your pig you went to Edward Savage at Llangurig. He was a gunsmith and a herb doctor, and he had some books. For one man he wrote a charm on a piece of paper, and told him to rub it all over the pig, from its head to its tail, and then push it into a crack in the wall of the sty. After that he was to pull out some of the bristles, put them between two flat irons and leave them on the fire all night. Whoever had done it wouldn't get any sleep. In the morning the woman next door but two came round to say that she'd been awake all night with toothache. The pig got better.",
+   "People came to him from three counties to find out who had stolen their things, and he was very proud of it. So one Sunday, when he was out, some young men got into his house and took down the ham that was hanging from the ceiling. They hid it, and went round telling everybody that it had gone.",
+   "Savage was furious. He said that horns would grow on their heads, and that they'd all go blind in one eye. He looked in his books day after day. When he went out people shouted after him, \"Savage, where's your ham?\" It was his wife who found the ham. She was changing the straw in the mattress on their own bed, and it was in there. He was reading at the time. \"Well done, the old books!\" he said. \"They never failed me yet!\"",
+   "He was ninety when he died, in 1849, and he's buried in the churchyard. His grandson took over, and there was a conjuror at Llangurig until about 1900. The last one charged ten shillings. A farmer went to him because somebody had put the evil eye on his cows, and he was shown the man's face in a mirror and asked if he'd like him killed. The farmer said no, not killed."
+  ],
+  "visit": "The church is in the middle of the village, on the road from Llanidloes to Aberystwyth. He's in the churchyard with his wife, but we haven't checked if you can still find the stone.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Edward Hamer, A Parochial Account of Llangurig, in the Montgomeryshire Collections, 1870",
+    "https://archive.org/details/collectionshist06unkngoog"
+   ],
+   [
+    "J. Ceredig Davies, Folk-Lore of West and Mid-Wales, 1911",
+    "https://www.gutenberg.org/ebooks/53915"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Edward Savage, 1759 to 1849, gunsmith and herb doctor, the pig, the charm, the bristles between flat irons, the neighbour with toothache, the ham, the horns, 'Well done the old books', and the grandson; Still told about 1900",
+    "src": "https://archive.org/details/collectionshist06unkngoog"
+   },
+   {
+    "says": "The last conjuror, ten shillings, the mirror, and the offer to kill him",
+    "src": "https://www.gutenberg.org/ebooks/53915"
+   }
+  ],
+  "im": {
+   "f": "john-lambe-who-known-conjuror-london",
+   "w": 1032,
+   "h": 1100,
+   "c": {
+    "a": "Published by J. Caulfield, 1823. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/zkv9n9dk"
+   },
+   "cap": "John Lambe, who was known as a conjuror in London in the 1600s. He isn't Old Savage",
+   "x": [
+    {
+     "f": "river-wye-near-rhayader-down-valley",
+     "w": 1100,
+     "h": 756,
+     "c": {
+      "a": "Thomas Roscoe, Wanderings and Excursions in South Wales, 1854 edition",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/wanderingsexc00rosc/page/n108"
+     },
+     "cap": "The river Wye near Rhayader, down the valley from Llangurig, in the 1830s"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "cwrtycadno",
+  "nat": "Wales",
+  "n": "Dr Harries and the chained book",
+  "pl": "St Cynwyl, Caio, near Lampeter, Carmarthenshire",
+  "k": "strange",
+  "era": "1785 to 1839",
+  "lat": 52.04172,
+  "lon": -3.93213,
+  "tag": "He knew which day he was going to die in an accident, so he stayed in bed",
+  "text": [
+   "People came to Dr Harries at Cwrt y Cadno from all over Wales, some of them on foot, forty miles across the mountains. He really was a doctor. He could also tell you where your cows had got to, or who had your ring. Once a girl was missing and nobody could find her. He said that her sweetheart had killed her, and buried her beside a stream, under a tree with a bees' nest in it. They dug there and found her, and the sweetheart confessed. The magistrates wanted to know how the doctor had known, and they had him up in court. He offered to tell them when they were all going to die, if they'd give him the hour that they were born. They let him go.",
+   "He had a great many books, and one of them was chained up and padlocked. He was afraid of it himself. He only opened it once a year. On that day he used to go into the wood with a friend who was a schoolmaster, and they drew a circle and stood in it. When he unlocked the book there was thunder and lightning all down the valley.",
+   "The stars had told him that he would be killed in an accident on 11 May 1839. So when the day came he went to bed, because nothing could happen to him there. He was woken up by people shouting that the house was on fire. He ran out and got a ladder and went up it to throw water on the roof, and the ladder slipped, and the fall killed him.",
+   "They carried him to Caio to be buried. As they came near the church the coffin suddenly got lighter. The men who were carrying it said that the Devil had come for him, and there was nobody in it any more. One of his other books, full of spells, is in the National Library at Aberystwyth. But when somebody went to the house to look for the one with the chain, it had gone."
+  ],
+  "visit": "He's buried at Caio, near the east window of the church, in the middle of the village. The house where he lived is a few miles up the valley, and it's private.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "F. S. Price, History of Caio, 1904",
+    "https://archive.org/details/historycaiocarm00pricgoog"
+   ],
+   [
+    "The Dictionary of Welsh Biography, on John Harries",
+    "https://biography.wales/article/s14-HARR-JOH-1839"
+   ],
+   [
+    "J. Ceredig Davies, Folk-Lore of West and Mid-Wales, 1911",
+    "https://www.gutenberg.org/ebooks/53915"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The patients, the murdered girl and the bees' nest, the court at Llandovery, the ring, the day in bed, the fire, the ladder, and the coffin that got lighter",
+    "src": "https://archive.org/details/historycaiocarm00pricgoog"
+   },
+   {
+    "says": "Born 1785, died 11 May 1839 aged 54; the padlocked book opened once a year; his books in the National Library",
+    "src": "https://biography.wales/article/s14-HARR-JOH-1839"
+   },
+   {
+    "says": "The chained book, the schoolmaster, the circle in the wood, thunder and lightning",
+    "src": "https://www.gutenberg.org/ebooks/53915"
+   }
+  ],
+  "im": {
+   "f": "death-holding-out-skull-astrologer-set",
+   "w": 809,
+   "h": 1035,
+   "c": {
+    "a": "Hans Holbein, 1500s. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/jgngwvu4"
+   },
+   "cap": "Death holding out a skull to an astrologer, from a set of prints made in the 1500s. He isn't Dr Harries",
+   "whole": 1,
+   "x": [
+    {
+     "f": "magician-his-book-standing-circle-print",
+     "w": 1100,
+     "h": 1096,
+     "c": {
+      "a": "Woodcut, about 1700 to 1720, maker not known. Wellcome Collection",
+      "l": "Out of copyright",
+      "u": "https://wellcomecollection.org/works/fuaf6chz"
+     },
+     "cap": "A magician with his book, standing in a circle, in a print from the early 1700s. He isn't Dr Harries"
+    },
+    {
+     "f": "river-cothi-pumsaint-few-miles-down",
+     "w": 1100,
+     "h": 732,
+     "c": {
+      "a": "F. L. Griggs, in Highways and Byways in South Wales, 1903",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highwaysbyways00brad/page/n214"
+     },
+     "cap": "The river Cothi at Pumsaint, a few miles down the valley, in about 1903"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 5,
+    "day": 11,
+    "label": "11 May 1839",
+    "kind": "was",
+    "where": "Caio, Carmarthenshire",
+    "link": "cwrtycadno",
+    "text": "Dr Harries knew that he'd be killed in an accident today, so he went to bed."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "cynon",
+  "nat": "Wales",
+  "n": "The spirit under the stone",
+  "pl": "Lake Vyrnwy, Llanwddyn, near Welshpool, Powys",
+  "k": "haunt",
+  "era": "The 1880s",
+  "lat": 52.7605,
+  "lon": -3.4545,
+  "tag": "They blew up the rock that it was shut under, and everybody stood back to see what would come out",
+  "text": [
+   "There was a spirit at a farm called Cynon, in the valley of the Vyrnwy, and it was so savage that hardly anybody would live there. It pulled the slates off the roof and threw them at people. In the end a conjuror called Dic Spot shut it up inside the quill of a feather, and he put that in the river, under a rock that weighed fifteen or twenty tons. It was to stay there until the river ran dry.",
+   "In the 1880s Liverpool wanted the valley for a reservoir, and the rock was just where they were going to build the dam. A man wrote to the papers to say that he hoped the workmen would be careful with their pickaxes. The Welsh ones didn't want to go near it. The English and Irish ones thought that this was very funny. They dug a new channel for the water, and the bed of the river dried up. So now the river really had run dry. Then they drilled a hole in the rock and filled it with dynamite.",
+   "It took two goes. When the smoke had cleared there was a pool of water where the rock had been, and the water was moving. The Welshmen backed away with their eyes on it. A big frog climbed out. It sat up on a piece of the broken stone and rubbed its eyes with its front feet, as if it had been asleep for a very long time.",
+   "Nobody would touch it. Who had ever seen a frog do that? And why wasn't it dead? They stood there and watched it rubbing its eyes until somebody chased it off. For nights afterwards, when people went by, they could hear a noise like heavy chains being dragged along the ground."
+  ],
+  "visit": "You can walk or drive across the dam at Lake Vyrnwy, and the rock was in the river just below it. There's nothing left of it, and the old village is under the lake.",
+  "grade": {
+   "last": "In the 1880s",
+   "by": "The men who were building the dam",
+   "temper": 3,
+   "place": 1
+  },
+  "src": [
+   [
+    "Elias Owen, Welsh Folk-Lore, 1896",
+    "https://www.gutenberg.org/ebooks/20096"
+   ],
+   [
+    "Thomas H. Evans, on Llanwddyn, in the Montgomeryshire Collections, 1874",
+    "https://archive.org/details/collectionshisto07powy"
+   ],
+   [
+    "Bye-Gones, about 1881, on the spirit under the bridge",
+    "https://archive.org/details/byegonesrelating1880unse"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Dic Spot, the quill, the ghost stone of fifteen or twenty tons, the river turned aside, two blasts, the pool, the frog rubbing its eyes, and the chains",
+    "src": "https://www.gutenberg.org/ebooks/20096"
+   },
+   {
+    "says": "The spirits that were put down in the parish, and the terms",
+    "src": "https://archive.org/details/collectionshisto07powy"
+   },
+   {
+    "says": "The slates, and the hope that the navvies would be careful",
+    "src": "https://archive.org/details/byegonesrelating1880unse"
+   }
+  ],
+  "im": {
+   "f": "bull-frog-print-1802-isnt-one",
+   "w": 1100,
+   "h": 786,
+   "c": {
+    "a": "James Heath, 1802. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/zjhtrdjh"
+   },
+   "cap": "A bull frog, in a print of 1802. It isn't the one at Llanwddyn",
+   "x": [
+    {
+     "f": "dam-that-liverpool-built-lake-vyrnwy",
+     "w": 1061,
+     "h": 666,
+     "c": {
+      "a": "Joseph Pennell, in Highways and Byways in North Wales, 1898",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cu31924028053829/page/n480"
+     },
+     "cap": "The dam that Liverpool built at Lake Vyrnwy, drawn in the 1890s"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "whitekitty",
+  "nat": "Wales",
+  "n": "White Kitty",
+  "pl": "Pumlumon, near Ponterwyd, Ceredigion",
+  "k": "haunt",
+  "era": "1705",
+  "lat": 52.49504,
+  "lon": -3.75304,
+  "tag": "The shepherds would go anywhere on the mountain, except up one little stream",
+  "text": [
+   "In 1829 a man who had gone fishing on Pumlumon wanted to try a stream that came down through the rocks beside a ruined cottage. He had two shepherds with him, Evan and Lewis Jones. They stopped. \"In the name of heaven, sir, don't go,\" said Lewis. \"You'll meet White Kitty.\" He went up without them. He didn't see her. But when he came down they were still standing where he'd left them, and he asked them who she was.",
+   "Her name was Catrin Humphrey, and a hundred and twenty years before that she had lived in the cottage with her husband, Rowlant. They'd been married for less than a year, and she was expecting a baby. One day in the autumn of 1705 she walked over the mountain to the market at Machynlleth, with some chickens to sell, so that she could buy a few things for it. She came back with some of the other shepherds' wives, and said goodbye to the last of them two miles from home. She had the dog with her. Then it got dark, and there was the worst thunderstorm that anybody could remember.",
+   "Rowlant was out looking for her all night. Just before it got light the dog came scratching at the door by itself. It ran a little way and came back, and ran again, until he followed it. It took him over the hill to the edge of a bog. Her basket was standing there with the shopping still in it. Out in the middle of the bog there was one corner of the red cloak that she'd been married in.",
+   "When there's a really bad storm she's out there, all in white, going past on the wind."
+  ],
+  "visit": "It's a wild part of the mountain above the Nant-y-moch reservoir, without paths, and the bogs are deep. That's what killed her. You can look up at Pumlumon from the road by the water.",
+  "grade": {
+   "last": "In the 1820s",
+   "by": "Two shepherds who wouldn't go near",
+   "temper": 1,
+   "place": 5
+  },
+  "src": [
+   [
+    "The Cambrian Quarterly Magazine, October 1829",
+    "https://archive.org/details/cambrianquarter03unkngoog"
+   ],
+   [
+    "The County Times, on White Kitty",
+    "https://www.bracknellnews.co.uk/news/18835566.haunted-powys---five-tales-fright-horror-halloween/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The fisherman, Evan and Lewis Jones, Catrin and Rowlant Humphrey, the autumn of 1705, Machynlleth market, the storm, the dog, the basket and the red cloak, and the figure in white in the storms; 1829",
+    "src": "https://archive.org/details/cambrianquarter03unkngoog"
+   },
+   {
+    "says": "The story as it's told now",
+    "src": "https://www.bracknellnews.co.uk/news/18835566.haunted-powys---five-tales-fright-horror-halloween/"
+   }
+  ],
+  "im": {
+   "f": "falls-river-rheidol-which-comes-down",
+   "w": 860,
+   "h": 1100,
+   "c": {
+    "a": "Thomas Roscoe, Wanderings and Excursions in South Wales, 1854 edition",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/wanderingsexc00rosc/page/n96"
+   },
+   "cap": "The falls on the river Rheidol, which comes down off Pumlumon, in the 1830s. It isn't White Kitty's stream",
+   "x": [
+    {
+     "f": "top-river-towy-same-empty-hills",
+     "w": 1100,
+     "h": 763,
+     "c": {
+      "a": "F. L. Griggs, in Highways and Byways in South Wales, 1903",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highwaysbyways00brad/page/n135"
+     },
+     "cap": "The top of the river Towy, in the same empty hills further south, in about 1903"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "hmsasp",
+  "nat": "Wales",
+  "n": "The ghost who left the ship",
+  "pl": "Pembroke Dock, Pembrokeshire",
+  "k": "haunt",
+  "era": "1857",
+  "lat": 51.695,
+  "lon": -4.951,
+  "tag": "She frightened the sailors for seven years, and then one night a sentry saw her walk off the ship",
+  "text": [
+   "The men at the dockyard didn't want to work on the Asp. She was only a small ship, and the Navy was sending her out in 1850 to make charts of the coast. They told Captain Alldridge that the ship was haunted. He said that he didn't care about ghosts.",
+   "There was a cabin opposite his that used to be for ladies, when the ship carried passengers. He'd be sitting in the evening with a book, and it would sound as if there was somebody drunk in there, falling over the furniture. There was never anybody. Then the lookout saw a woman standing up on the box over the paddle wheel, with one finger pointing at the sky. You could see through her. After that sailors kept running away. The captain didn't mind the noises, and rather enjoyed them, until one night he was lying awake in the dark and somebody put a hand on his forehead.",
+   "In 1857 they brought the Asp in to Pembroke to be mended. On the first night a sentry saw a woman get up on the paddle box and point. Then she stepped on to the shore and came towards him along the path. He held out his gun and asked who was there. She walked through it. She went past two more sentries and into the old churchyard, and climbed up on a grave, and stood there pointing until she faded away.",
+   "Nobody ever saw or heard her on the ship again. Before the Navy bought the Asp the ship used to carry people between Scotland and Ireland. One day, when everybody had got off, the stewardess went in to tidy the ladies' cabin, and there was a young woman in one of the beds with her throat cut. They never found out who had done it, or what her name was."
+  ],
+  "visit": "The old dockyard is partly a port and partly offices, and the wall and the gate are still there. You can walk round the outside of it.",
+  "grade": {
+   "last": "1857",
+   "by": "Three sentries on the dockyard wall",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "Captain Alldridge's letter of 1867, in Davies, Folk-Lore of West and Mid-Wales",
+    "https://www.gutenberg.org/ebooks/53915"
+   ],
+   [
+    "Rita Singer, on the haunting of the Asp",
+    "https://bydbach.hcommons.org/?p=146"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "1850, the dockyard men, the noises in the ladies' cabin, the woman on the paddle box, the men who ran away, the hand on his forehead, Pembroke in 1857, the three sentries, the old churchyard, and the young woman in the berth",
+    "src": "https://www.gutenberg.org/ebooks/53915"
+   },
+   {
+    "says": "Who Captain Alldridge was, and the packet boat before the Navy had it",
+    "src": "https://bydbach.hcommons.org/?p=146"
+   }
+  ],
+  "im": {
+   "f": "navys-dockyard-pembroke-dock-old-print",
+   "w": 788,
+   "h": 455,
+   "c": {
+    "a": "Drawn by C. Norris, early 1800s. The print is in the National Library of Wales",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/29ac9b9f-edab-51ec-8220-3f025df81f3b.jpeg"
+   },
+   "cap": "The navy's dockyard at Pembroke Dock, in an old print",
+   "x": [
+    {
+     "f": "ships-milford-haven-same-stretch-water",
+     "w": 1100,
+     "h": 668,
+     "c": {
+      "a": "H. Gastineau, in Wales Illustrated, 1830",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/walesillustrated01gast/page/n425"
+     },
+     "cap": "Ships in Milford Haven, on the same stretch of water, in about 1830"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "toadstown",
+  "nat": "Wales",
+  "n": "The town of the toads",
+  "pl": "Trellyffaint, near Newport, Pembrokeshire",
+  "k": "strange",
+  "era": "Before 1188",
+  "lat": 52.04785,
+  "lon": -4.79819,
+  "tag": "They hung him up in a tree in a bag to keep the toads off, and the toads climbed the tree",
+  "text": [
+   "There was a tall young man called Seisyllt Longshanks who fell ill, and toads began to come to him. It was as if every toad in the county had been told where he was. His friends sat round the bed and killed them, and the more they killed the more there were. In the end they were too tired to go on. So they found a tall tree and stripped all the leaves off it, and they put him in a bag and hauled him up to the top.",
+   "The toads went up the tree. They ate him, and left the bones.",
+   "A priest called Gerald, who had travelled all over Wales, wrote that down in about 1190. He said that it had happened in his own time, in this part of Pembrokeshire. People say that it was at the farm called Trellyffaint, which means the town of the toads. For generations there was a marble toad on the wall there, over the parlour fireplace. It was dark green, and as big as a real one. Somebody in the family had sent it from Italy. In the 1800s it was cut out of the wall and taken away, and the last that anybody heard of it was in Haverfordwest in 1907."
+  ],
+  "visit": "The pin is on the old tomb, which is on farmland near the coast, and we don't know if there's a right of way to it. The farm is private.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Gerald of Wales, The Itinerary through Wales, about 1191",
+    "https://www.gutenberg.org/ebooks/1148"
+   ],
+   [
+    "Archaeologia Cambrensis, 1864, on Trellyffaint",
+    "https://archive.org/details/archaeologiacamb1864unse"
+   ],
+   [
+    "Emily Pritchard, The History of St Dogmaels Abbey, 1907",
+    "https://archive.org/details/historystdogmae01pritgoog"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Seisyllt Long Leg, the toads, the tree stripped of its leaves, the bag, the bones; Gerald, about 1190",
+    "src": "https://www.gutenberg.org/ebooks/1148"
+   },
+   {
+    "says": "The dark marble toad over the parlour fireplace, in the middle of a painting of the place, sent from Italy",
+    "src": "https://archive.org/details/archaeologiacamb1864unse"
+   },
+   {
+    "says": "Green-veined marble, as big as life, cut out, at Haverfordwest in 1907",
+    "src": "https://archive.org/details/historystdogmae01pritgoog"
+   }
+  ],
+  "im": {
+   "f": "toad-old-print-isnt-one-toads",
+   "w": 1100,
+   "h": 671,
+   "c": {
+    "a": "Josiah Wood Whymper, 1800s. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/rewu5h9c"
+   },
+   "cap": "A toad, in an old print. It isn't one of the toads of Trellyffaint",
+   "x": [
+    {
+     "f": "church-yews-nevern-village-nearby-1903",
+     "w": 1100,
+     "h": 752,
+     "c": {
+      "a": "F. L. Griggs, in Highways and Byways in South Wales, 1903",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highwaysbyways00brad/page/n304"
+     },
+     "cap": "The church and the yews at Nevern, the village nearby, in about 1903"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "teiloskull",
+  "nat": "Wales",
+  "n": "The saint's skull",
+  "pl": "Llandeilo Llwydarth, near Maenclochog, Pembrokeshire",
+  "k": "strange",
+  "era": "Until about 1910",
+  "lat": 51.909,
+  "lon": -4.762,
+  "tag": "The water wouldn't cure you unless you drank it out of the skull",
+  "text": [
+   "There was a well at Llandeilo, near Maenclochog, that cured whooping cough. A man called John Rhys went to see it in the 1880s, and he asked the farmer's wife if there was anything special that you had to do. Somebody in the family had to give you the water, she said, and it had to be somebody who was born in the house. He asked what you drank it out of. \"The skull,\" she said. He asked what skull. \"St Teilo's skull. Here it is.\" And she gave it to him to hold.",
+   "They said that a servant girl had brought it there. She came from the farm, and she was looking after St Teilo in Carmarthenshire when he was dying. He told her to wait for a year, and then take his skull home with her, and it would do people good. The family at the farm had kept it for longer than anybody could remember. They were called Melchior. They didn't believe in it themselves, but if somebody came and asked they didn't like to say no.",
+   "A man in Swansea had a son with consumption, and he drove him all the way there in a carriage. The boy drank the water and they went home, and he was no better. Then somebody asked them what he'd drunk it out of. So they drove all the way back, and did it properly, and he was cured.",
+   "The skull isn't at the farm any more. It got as far as Australia, and in 1994 it was brought back to Wales, and it's in Llandaff Cathedral now, in a silver stand. Some experts had a look at it once. They said that it was very old, and worn smooth by people's hands, and that it was almost certainly a woman's."
+  ],
+  "visit": "The church is a ruin beside a private farm, and the pin is only close to it. The skull is in the St Teilo Chapel at Llandaff Cathedral, in Cardiff, and you can go and see it.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "John Rhys, Celtic Folklore, Welsh and Manx, 1901",
+    "https://www.gutenberg.org/ebooks/55025"
+   ],
+   [
+    "J. Ceredig Davies, Folk-Lore of West and Mid-Wales, 1911",
+    "https://www.gutenberg.org/ebooks/53915"
+   ],
+   [
+    "Llandaff Cathedral, on the St Teilo Chapel",
+    "https://www.llandaffcathedral.org.uk/chapels/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The farmer's wife, born in the house, 'Here it is', the Melchior family, and the servant girl",
+    "src": "https://www.gutenberg.org/ebooks/55025"
+   },
+   {
+    "says": "The father from Swansea who had to come twice, whooping cough",
+    "src": "https://www.gutenberg.org/ebooks/53915"
+   },
+   {
+    "says": "The skull at Llandaff, back from Australia in 1994",
+    "src": "https://www.llandaffcathedral.org.uk/chapels/"
+   },
+   {
+    "says": "Almost certainly a woman's, and worn smooth",
+    "src": "https://insearchofholywellsandhealingsprings.com/2014/04/08/the-veneration-of-water-in-12-objects-number-four-st-teilos-skull/"
+   }
+  ],
+  "im": {
+   "f": "skull-old-print-isnt-st-teilos",
+   "w": 871,
+   "h": 1100,
+   "c": {
+    "a": "Engraving, maker not known. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/zs6gser7"
+   },
+   "cap": "A skull, in an old print. It isn't St Teilo's",
+   "whole": 1,
+   "x": [
+    {
+     "f": "st-govans-cliffs-other-end-pembrokeshire",
+     "w": 1100,
+     "h": 1011,
+     "c": {
+      "a": "Richard Fenton, A Historical Tour through Pembrokeshire, 1811",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/b22013179/page/n464"
+     },
+     "cap": "St Govan's, on the cliffs at the other end of Pembrokeshire, in about 1811. People went there to be cured too"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "robbersgrave",
+  "nat": "Wales",
+  "n": "The Robber's Grave",
+  "pl": "St Nicholas, Montgomery, Powys",
+  "k": "strange",
+  "era": "1821",
+  "lat": 52.56095,
+  "lon": -3.14671,
+  "tag": "John Davies said that if he was innocent no grass would grow on his grave",
+  "text": [
+   "John Davies was hanged at Montgomery in 1821 for robbing a man on the road. He said that he hadn't done it. Two men had sworn that he had, and he had nobody to speak for him. He told the court that he had prayed for a sign. If he was innocent, he said, the grass wouldn't cover him for a generation. As they hanged him it went dark, and there was a clap of thunder, and the crowd ran.",
+   "They buried him in a corner of the churchyard. The grass grew all round, and there was a bare patch in the middle in the shape of a coffin. After thirty years somebody laid turf on it, and the turf died. In 1874 a man who owned land near by asked round the town to find out if anybody was keeping it bare on purpose, and they all said no.",
+   "It was still bare in 1924. By then people came from all over the country to look at it. The sexton sold postcards. It was his job to look after the grass, and his name was J. Davies as well.",
+   "The grass has grown over it since then, but it's still thin in places."
+  ],
+  "visit": "It's in the churchyard at Montgomery, not far from the gate, and you can go in at any time.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Wirt Sikes, British Goblins, 1880",
+    "https://www.gutenberg.org/ebooks/34704"
+   ],
+   [
+    "R. J. More, in Original Poems by Olive, 1874",
+    "https://archive.org/details/originalpoems00oliv"
+   ],
+   [
+    "A visitor who saw the grave in 1924",
+    "https://banneroftruth.org/uk/?p=2613"
+   ],
+   [
+    "Mid Wales My Way, on the Robber's Grave",
+    "https://www.midwalesmyway.com/robbersgrave"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The prayer, a generation without grass, thirty years bare in the shape of a coffin, the turf that died; Printed in 1874",
+    "src": "https://www.gutenberg.org/ebooks/34704"
+   },
+   {
+    "says": "The man who asked if anybody kept it bare",
+    "src": "https://archive.org/details/originalpoems00oliv"
+   },
+   {
+    "says": "Still bare in 1924; the darkness and the thunder",
+    "src": "https://banneroftruth.org/uk/?p=2613"
+   },
+   {
+    "says": "John Davies, hanged in 1821; grassed over now",
+    "src": "https://www.midwalesmyway.com/robbersgrave"
+   }
+  ],
+  "im": {
+   "f": "montgomery-castle-hill-1830-few-years",
+   "w": 1100,
+   "h": 681,
+   "c": {
+    "a": "H. Gastineau, in Wales Illustrated, 1830",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/walesillustrated01gast/page/n193"
+   },
+   "cap": "Montgomery and its castle hill in about 1830, a few years after the hanging"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "cwmllwch",
+  "nat": "Wales",
+  "n": "The man in the armchair",
+  "pl": "Llyn Cwm Llwch, near Brecon, Powys",
+  "k": "strange",
+  "era": "No single date",
+  "lat": 51.88764,
+  "lon": -3.45167,
+  "tag": "They were letting the water out of the lake, and somebody came up in the middle of it to complain",
+  "text": [
+   "There's a small round lake under Pen y Fan, in a hollow with the mountain straight up behind it. No bird will go near it, and no animal will drink there. The shepherds were saying so in 1592.",
+   "One day in the year, on 1 May, there was a door open in the rock beside the lake. If you went in, a passage took you underneath the water and up on to an island in the middle, that nobody can see from the shore. It had a garden, and the people who lived there were very beautiful and very polite. They gave you fruit, and played music, and told you what was going to happen to you. You could stay as long as you liked. All they asked was that you didn't take anything away.",
+   "One of the visitors was given a flower, and he put it in his pocket. When he stepped out on to the ordinary ground it wasn't there, and he had lost his mind. The people on the island were just as polite as ever to everybody else, and said goodbye, and shut the door. It has never opened since.",
+   "A long time afterwards some men wanted to see what was at the bottom, and they began to dig a trench to let the water out. They'd got a good way through the bank when a man came up in the middle of the lake. He had a red coat on, and he was sitting in an armchair. He said that if they didn't leave him in peace he would drown the town of Brecon. They went home. The trench is still there, ten feet deep."
+  ],
+  "visit": "It's a walk of an hour or more from the car park at Cwm Gwdi or Cwm Llwch, on the north side of Pen y Fan. The weather turns very quickly up there, and people have died on this mountain. Go in daylight, with a map.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "John Rhys, Celtic Folklore, Welsh and Manx, 1901",
+    "https://www.gutenberg.org/ebooks/55025"
+   ],
+   [
+    "Edward Davies, The Mythology and Rites of the British Druids, 1809",
+    "https://archive.org/details/mythologyritesof00daviiala"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The trench, the red coat, the armchair, the threat to drown Brecon, the gully ten feet deep, and no bird near the lake in 1592",
+    "src": "https://www.gutenberg.org/ebooks/55025"
+   },
+   {
+    "says": "The door open one day a year, May Day, the island, the garden, the fruit and music, and the flower",
+    "src": "https://archive.org/details/mythologyritesof00daviiala"
+   }
+  ],
+  "im": {
+   "f": "fairy-another-welsh-lake-coming-ashore",
+   "w": 782,
+   "h": 1100,
+   "c": {
+    "a": "T. H. Thomas, in British Goblins by Wirt Sikes, 1880",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/britishgoblinswe00sikeuoft/page/n57"
+   },
+   "cap": "The fairy of another Welsh lake, coming ashore to a young man. It isn't Llyn Cwm Llwch",
+   "x": [
+    {
+     "f": "pen-y-fan-llangorse-lake-front",
+     "w": 884,
+     "h": 1100,
+     "c": {
+      "a": "F. L. Griggs, in Highways and Byways in South Wales, 1903",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/highwaysbyways00brad/page/n414"
+     },
+     "cap": "Pen y Fan, with Llangorse Lake in front, in about 1903. Llyn Cwm Llwch is a smaller lake, close under the mountain"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 5,
+    "day": 1,
+    "label": "May Day, 1 May",
+    "kind": "was",
+    "where": "Llyn Cwm Llwch, under Pen y Fan",
+    "link": "cwmllwch",
+    "text": "There used to be a door open in the rock beside the lake today, and it led to an island that nobody can see."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "stackpolesimon",
+  "nat": "Wales",
+  "n": "Simon the steward",
+  "pl": "Stackpole, near Pembroke, Pembrokeshire",
+  "k": "haunt",
+  "era": "Before 1188",
+  "lat": 51.63842,
+  "lon": -4.91018,
+  "tag": "He was the best servant that they'd ever had, and nobody knew where he went at night",
+  "text": [
+   "A young man with red hair turned up at Sir Elidor's house at Stackpole one day, took the keys from the person who was supposed to have them, and began to run everything. He said that his name was Simon. He was wonderful at it. Whatever Sir Elidor or his wife thought that they'd like for dinner, it came, and they hadn't said anything. \"You wished for it,\" he used to say, \"and you shall have it.\" Nothing ever ran out.",
+   "He knew where they kept their money, too, and he told them off about it. What was the point in being mean with it, he said, when they were going to die so soon? He gave the best food and drink to the servants and the farm workers, because they were the people who had done the work. He never went to church, and he never said a prayer. He didn't sleep in the house. But he was always there in the morning.",
+   "So one night somebody followed him. Simon was standing beside the mill pond, having a conversation, and there was nobody with him.",
+   "They sent for him in the morning and told him that he had to go. He'd been there for forty days. He handed back the keys, and they asked him who he was. He said that his mother was a farmer's wife in that parish. A demon had come to her once, looking exactly like her husband, and it was the demon who was his father. Then he went, and nobody knows where. His mother was still alive, so they asked her. She said that it was true."
+  ],
+  "visit": "The big house has gone. The National Trust looks after the estate, and you can walk round the lakes and down to the sea. Sir Elidor's church is in the village.",
+  "grade": {
+   "last": "Before 1188",
+   "by": "Sir Elidor and everybody in his house",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "Gerald of Wales, The Itinerary through Wales, about 1191",
+    "https://www.gutenberg.org/ebooks/1148"
+   ],
+   [
+    "J. Ceredig Davies, Folk-Lore of West and Mid-Wales, 1911",
+    "https://www.gutenberg.org/ebooks/53915"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The red-haired young man called Simon, the keys, 'You wished it', the hoards, the best food for the servants, no church, the mill and the pool, forty days, the demon in the husband's shape, and his mother; Gerald, before 1188",
+    "src": "https://www.gutenberg.org/ebooks/1148"
+   },
+   {
+    "says": "The house at Stackpole and its later ghosts",
+    "src": "https://www.gutenberg.org/ebooks/53915"
+   }
+  ],
+  "im": {
+   "f": "stackpole-court-lake-1811-long-after",
+   "w": 1100,
+   "h": 746,
+   "c": {
+    "a": "Richard Fenton, A Historical Tour through Pembrokeshire, 1811",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/b22013179/page/n470"
+   },
+   "cap": "Stackpole Court and the lake in about 1811, long after Simon. The house has gone now"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "moldghost",
+  "nat": "Wales",
+  "n": "The golden ghost",
+  "pl": "Bryn yr Ellyllon, Mold, Flintshire",
+  "k": "haunt",
+  "era": "Until 1833",
+  "lat": 53.16709,
+  "lon": -3.13321,
+  "tag": "Nobody would cross the field at night, because of a giant in a coat of gold",
+  "text": [
+   "There was a mound in a field beside the Chester road, just outside Mold, and it was called the Goblins' Hill. People went the long way round. In about 1808 a woman was taking her husband home from the pub, and something crossed the road in front of them and went up on to the mound. It was enormous, and it had on a coat of gold that shone like the sun. She was so frightened that she had a fit. He was sober at once. She told people about it the next morning, and one of them was a farmer called John Langford. The vicar looked into it afterwards, and he was sure that she'd told this story years before anybody dug there.",
+   "A girl called Nancy saw it too, when she was bringing in the cows. A dressmaker met it on her way home one night, and they say that she was never right in the head again.",
+   "In 1833 John Langford was farming the field himself, and he told his men to shovel the top off the mound to fill in a hole. They came to some very big stones, and under the stones there were bones, and round the bones there was a cape made of gold. It was all beaten out of one piece, and it was four thousand years old, though nobody knew that. Langford threw it in the hedge while they had their dinner. People broke bits off it and had them made into rings.",
+   "Nancy was on her deathbed by then. Somebody went and told her that they'd dug up the ghost, and she was very pleased. The cape has been put back together, and it's in the British Museum. It would only fit a small woman, or a child."
+  ],
+  "visit": "The mound was levelled a long time ago, and there are houses beside the Chester road where it was. The cape is in the British Museum, in London, and it's free to go in.",
+  "grade": {
+   "last": "In the 1820s",
+   "by": "A dressmaker on her way home at night",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "The vicar of Mold and John Langford, in Archaeologia, volume 26, 1836",
+    "https://archive.org/details/s2id13276850"
+   ],
+   [
+    "Curious Clwyd, on the Mold gold cape",
+    "https://www.mythslegendsodditiesnorth-east-wales.co.uk/mold-gold-cape"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The woman and her husband, the coat of gold like the sun, told years before, to John Langford among others; the stones, the bones, the hedge, the rings; found on 11 October 1833; 1808",
+    "src": "https://archive.org/details/s2id13276850"
+   },
+   {
+    "says": "Nancy, the dressmaker, the path that nobody used, the deathbed; the British Museum; a woman or a young person",
+    "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/mold-gold-cape"
+   }
+  ],
+  "im": {
+   "f": "part-gold-cape-mound-drawn-full",
+   "w": 903,
+   "h": 1100,
+   "c": {
+    "a": "Archaeologia, volume 26, 1836",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/s2id13276850/page/n540"
+   },
+   "cap": "Part of the gold cape from the mound, drawn at its full size in 1836",
+   "x": [
+    {
+     "f": "pieces-cape-they-were-1836",
+     "w": 1100,
+     "h": 703,
+     "c": {
+      "a": "Archaeologia, volume 26, 1836",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/s2id13276850/page/n538"
+     },
+     "cap": "The pieces of the cape, as they were in 1836",
+     "whole": 1
+    },
+    {
+     "f": "mold-1830-few-years-before-mound",
+     "w": 1100,
+     "h": 648,
+     "c": {
+      "a": "H. Gastineau, in Wales Illustrated, 1830",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/walesillustrated01gast/page/n117"
+     },
+     "cap": "Mold in about 1830, a few years before the mound was dug into"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "caecaled",
+  "nat": "Wales",
+  "n": "The red dancers",
+  "pl": "Bodfari, near Denbigh, Denbighshire",
+  "k": "strange",
+  "era": "1757",
+  "lat": 53.20539,
+  "lon": -3.35669,
+  "tag": "Four children saw some little people in red dancing in a field, and one of the dancers stopped and ran at them",
+  "text": [
+   "Edward Williams was a clergyman, and the head of a college, and he didn't believe things easily. But there was something that he'd seen when he was six, on a summer's day in 1757, and he could never explain it. He was playing under a hedge near Bodfari with his sister and the two girls from next door. It was about noon. One of them looked up, and there were people dancing in the middle of the field.",
+   "There seemed to be seven or eight couples, but they were going so fast that it was hard to count. They were all in red, like soldiers, with red and yellow spotted handkerchiefs tied round their heads, and white ones in their hands. They were about as big as the children who were watching, but they weren't children.",
+   "Then one of them came away from the rest and began to run towards the hedge. The children made for the stile. Edward was the smallest, and he was last. He looked back and it was right behind him, with an old, dark, fierce face. His sister got him under her arm and dragged him over, and it leaned across the stile and reached out for him. It didn't come over.",
+   "They ran into the house screaming, and everybody left their dinner and went straight out to look. There was nobody in the field. Nobody for miles around had seen any soldiers, or any dancers. He wrote it all down when he was a student, and again when he was old, and he hardly changed anything. The other three always told it the same way too. He never found out what they were."
+  ],
+  "visit": "It's farmland, with houses near by, so look over the hedges from the lanes between Bodfari and Llandyrnog and don't go in.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Elias Owen, Welsh Folk-Lore, 1896",
+    "https://www.gutenberg.org/ebooks/20096"
+   ],
+   [
+    "Edmund Jones, 1780, with the letter of 1772",
+    "https://archive.org/details/bim_eighteenth-century_a-relation-of-apparition_jones-edmund_1780"
+   ],
+   [
+    "Curious Clwyd, on the goblins of Bodfari",
+    "https://www.mythslegendsodditiesnorth-east-wales.co.uk/bodfari-goblins"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "His own account when he was old: midsummer 1757, noon, seven or eight couples in red, the handkerchiefs, the stile, the grim face, the men who left their dinner, and his unknowables",
+    "src": "https://www.gutenberg.org/ebooks/20096"
+   },
+   {
+    "says": "The letter that he wrote as a student in 1772",
+    "src": "https://archive.org/details/bim_eighteenth-century_a-relation-of-apparition_jones-edmund_1780"
+   }
+  ],
+  "im": {
+   "f": "small-welsh-goblins-mines-drawing-1879",
+   "w": 1100,
+   "h": 331,
+   "c": {
+    "a": "T. H. Thomas, in British Goblins by Wirt Sikes, 1880",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/britishgoblinswe00sikeuoft/page/n38"
+   },
+   "cap": "Small Welsh goblins of the mines, in a drawing of 1879. They aren't the red dancers",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 6,
+    "day": 0,
+    "label": "Midsummer, 1757",
+    "kind": "was",
+    "where": "Bodfari, Denbighshire",
+    "link": "caecaled",
+    "text": "Four children saw some little people dancing in a field at noon, and one of them came after the children."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "elianwell",
+  "nat": "Wales",
+  "n": "The cursing well",
+  "pl": "Llanelian-yn-Rhos, near Colwyn Bay, Conwy",
+  "k": "strange",
+  "era": "Until 1829",
+  "lat": 53.273,
+  "lon": -3.709,
+  "tag": "For a few shillings you could have your enemy's name put in the well, and your enemy always got to hear about it",
+  "text": [
+   "If you hated somebody you went to St Elian's Well. It was in the corner of a field near Colwyn Bay, with a high wall round it, and there was always a person who looked after it. You paid, and you said the name. The keeper wrote it on a bit of parchment and folded it up in a piece of lead. He tied that to a slate with the initials scratched on it, and dropped it in the water, and said your curse over it.",
+   "After that you only had to wait. Sooner or later somebody would tell your enemies that their names were in the well. They'd have a bad back, or the cow would die, and they'd think of it, and before long they couldn't eat. The only thing that they could do was to go to the well themselves and pay to have the name taken out. They had to read two psalms and walk round it three times, and then the keeper emptied out all the water and gave them the slate with their own initials on it. They were told to go home and read the Book of Job for three Fridays.",
+   "In the 1700s it was said to make nearly three hundred pounds a year. People came from England and from Ireland. Rich men were careful how they treated the poor, for fear of being put in the well.",
+   "The well was filled in in 1829. That didn't stop it, because a man who lived near by led the water into his own garden and went on taking the money. The last keeper was a tailor called Jac. He said that he'd learned how to raise the Devil from a doctor in Oswestry. You told everybody that you could do it, and then you kept quiet, and people did the rest. It worked so well that it frightened him. \"They looked upon me as if I were a god,\" he said. When he was old he had the whole thing printed in a book, and said that it was a fraud."
+  ],
+  "visit": "The well was filled in, and it's on farmland, so there's nothing to visit. The church is in Llanelian, and you can go into the churchyard. The pin is only near the well.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Baring-Gould and Fisher, The Lives of the British Saints, volume 2, 1908",
+    "https://archive.org/details/livesofbritishsa02bariuoft"
+   ],
+   [
+    "Elias Owen, Welsh Folk-Lore, 1896",
+    "https://www.gutenberg.org/ebooks/20096"
+   ],
+   [
+    "Britain Express, on the well",
+    "https://www.britainexpress.com/heritage-travel-article.htm?travel=5475"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The corner of the field, the wall, the parchment, the lead and the slate, the psalms, three times round, the Book of Job, three hundred pounds, January 1829, John Evans the tailor",
+    "src": "https://archive.org/details/livesofbritishsa02bariuoft"
+   },
+   {
+    "says": "The doctor from Oswestry, and 'as if I were a god'",
+    "src": "https://www.gutenberg.org/ebooks/20096"
+   },
+   {
+    "says": "The neighbour who took the water into his garden",
+    "src": "https://www.britainexpress.com/heritage-travel-article.htm?travel=5475"
+   }
+  ],
+  "im": {
+   "f": "st-govans-well-pembrokeshire-1830-healing",
+   "w": 1100,
+   "h": 692,
+   "c": {
+    "a": "H. Gastineau, in Wales Illustrated, 1830",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/walesillustrated01gast/page/n417"
+   },
+   "cap": "St Govan's Well in Pembrokeshire, in about 1830. It's a healing well, and it isn't the one at Llanelian"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "llandeglafly",
+  "nat": "Wales",
+  "n": "The ghost in the box",
+  "pl": "Llandegla, near Ruthin, Denbighshire",
+  "k": "haunt",
+  "era": "The early 1800s",
+  "lat": 53.06277,
+  "lon": -3.20121,
+  "tag": "The ghost can come out when the tree by the bridge has grown as high as the wall",
+  "text": [
+   "In the early 1800s the old rectory at Llandegla had a ghost that threw the plates about, and nobody could sleep. So they sent for Mr Griffiths. He was a minister near by, and he was good at this. At one farm he'd had a ghost that came at him as a lion, and then as an enormous dog, and he had got it to come back as a fly, and shut it in his tobacco box. This one was harder. It was something different every night, and he couldn't get near it.",
+   "Then one night it came as a fly, and he caught it, and shut it in a little box.",
+   "He put the box under a huge stone in the river, just below the bridge, and he told it that it had to stay there until a tree that was growing beside the bridge was as tall as the wall at the side of the road. It wasn't a big tree. After that, whenever the children went past on their way to school, they used to pull the top off the tree. They were still doing it in the 1890s, when their teacher told the story to a clergyman who wrote such things down.",
+   "Nobody does it now. There are a lot of trees by the bridge, and they're all higher than the wall."
+  ],
+  "visit": "The bridge is on the road through the village, and you can look over the wall. The old rectory is somebody's home.",
+  "grade": {
+   "last": "The early 1800s",
+   "by": "Mr Griffiths, who was waiting for it",
+   "temper": 3,
+   "place": 1
+  },
+  "src": [
+   [
+    "Elias Owen, Welsh Folk-Lore, 1896",
+    "https://www.gutenberg.org/ebooks/20096"
+   ],
+   [
+    "Curious Clwyd, on the Reverend Griffiths",
+    "https://www.mythslegendsodditiesnorth-east-wales.co.uk/reverend-griffiths"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Griffiths, the ghost in many forms, the fly, the box, the stone below the bridge, the tree and the parapet, the children nipping the top off; the lion and the mastiff at Ffrith farm",
+    "src": "https://www.gutenberg.org/ebooks/20096"
+   },
+   {
+    "says": "The plates, and the trees by the bridge now",
+    "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/reverend-griffiths"
+   }
+  ],
+  "im": {
+   "f": "pont-y-glyn-bridge-same-part",
+   "w": 749,
+   "h": 1100,
+   "c": {
+    "a": "H. Gastineau, in Wales Illustrated, 1830",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/walesillustrated01gast/page/n47"
+   },
+   "cap": "Pont y Glyn, a bridge in the same part of Wales, in about 1830. It isn't the one at Llandegla"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "teclawell",
+  "nat": "Wales",
+  "n": "The hen under the altar",
+  "pl": "St Tecla, Llandegla, near Ruthin, Denbighshire",
+  "k": "strange",
+  "era": "Until about 1813",
+  "lat": 53.06189,
+  "lon": -3.19969,
+  "tag": "You slept in the church with a hen, and in the morning the hen had your fits",
+  "text": [
+   "If you had fits you went to Llandegla on a Friday, after the sun had gone down, and you took a chicken in a basket. It was a cock for a man and a hen for a woman. St Tecla's Well is just across the field from the church. People washed in it, and dropped in fourpence, and carried the bird round it three times in the dark, saying the Lord's Prayer.",
+   "Then you went into the church and lay down under the altar, with the big Bible for a pillow and a carpet to keep you warm, and stayed there until it got light. The chicken was in there with you. In the morning you went home and left it behind.",
+   "It had the fits now. A boy called John Abraham did this in the 1600s, when he was thirteen, and he never had another fit. He grew up to be a blacksmith at Llangollen. In 1749 the church gave orders that nobody was to be let in at night, and that didn't make much difference. In 1855 there was still an old man who could remember seeing the birds staggering about in the mornings.",
+   "You can still go to the well. It was dug out in 1935, and it was full of pins and coins and pieces of white stone."
+  ],
+  "visit": "The well is signposted across a field from the lane near the church. The church is in the middle of the village.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Baring-Gould and Fisher, The Lives of the British Saints, volume 4, 1913",
+    "https://archive.org/details/livesofbritishsa04bariuoft"
+   ],
+   [
+    "Wirt Sikes, British Goblins, 1880",
+    "https://www.gutenberg.org/ebooks/34704"
+   ],
+   [
+    "Curious Clwyd, on St Tegla's Well",
+    "https://www.mythslegendsodditiesnorth-east-wales.co.uk/st-tegla-s-well"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Edward Lhuyd in 1699 on John Abraham the smith; a cock for a man and a hen for a woman; Bishop Maddox on the well, fourpence, the Bible and the carpet; the order of 1749",
+    "src": "https://archive.org/details/livesofbritishsa04bariuoft"
+   },
+   {
+    "says": "The old man who remembered the birds staggering, told in 1855",
+    "src": "https://www.gutenberg.org/ebooks/34704"
+   },
+   {
+    "says": "Dug out in 1935, with pins, coins and white stones; how to find it",
+    "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/st-tegla-s-well"
+   }
+  ],
+  "im": {
+   "f": "cockerel-print-1690-isnt-one-llandegla",
+   "w": 1100,
+   "h": 787,
+   "c": {
+    "a": "Francis Place, after Francis Barlow, about 1690. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/k2fwa3mq"
+   },
+   "cap": "A cockerel, in a print from about 1690. It isn't one from Llandegla",
+   "x": [
+    {
+     "f": "inside-st-davids-cathedral-other-end",
+     "w": 672,
+     "h": 1100,
+     "c": {
+      "a": "H. Gastineau, in Wales Illustrated, 1830",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/walesillustrated01gast/page/n445"
+     },
+     "cap": "Inside St David's Cathedral, at the other end of Wales, in about 1830. The church at Llandegla is much smaller"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "llandeglafly"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "eelwell",
+  "nat": "Wales",
+  "n": "The eels of St Dwynwen's Well",
+  "pl": "Llanddwyn Island, near Newborough, Anglesey",
+  "k": "strange",
+  "era": "The 1700s",
+  "lat": 53.13707,
+  "lon": -4.41276,
+  "tag": "A girl put her handkerchief on the water, and two eels came out to show her who she was going to marry",
+  "text": [
+   "St Dwynwen looks after people in love, and her day is 25 January. She had a well on Llanddwyn Island, at the far end of the beach. If you wanted to know who you were going to marry you went there, and there was an old woman from Newborough who looked after it. She told you to spread your handkerchief on the top of the water. Then you both waited for the eels.",
+   "When one girl went there in the 1700s an eel came out of the north side of the well. A little while afterwards another one came out of the south side, and the two of them met on the bottom. The old woman knew what that meant. The girl's husband would be a stranger, she said, and he would come from the south of Caernarfonshire.",
+   "The sand has blown into the well since then, and nobody can use it any more. There's a spring on the island that people will show you, but it may not be the same one.",
+   "Not long after the girl had been there, three brothers from the south of Caernarfonshire came to live near by. One of them started calling at the house, and she married him. It was their son who wrote this down."
+  ],
+  "visit": "Llanddwyn is at the far end of Newborough beach. It's a long walk over the sand, and the highest tides cut it off, so look at the tide table first. The saint's church is a ruin on the island.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "William Williams, about 1800, in The Lives of the British Saints, volume 2",
+    "https://archive.org/details/livesofbritishsa02bariuoft"
+   ],
+   [
+    "John Rhys, Celtic Folklore, Welsh and Manx, 1901",
+    "https://www.gutenberg.org/ebooks/55025"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The woman from Newborough, the handkerchief, the eel from the north and the eel from the south, the stranger, the three brothers, 'my father and mother', and the sand",
+    "src": "https://archive.org/details/livesofbritishsa02bariuoft"
+   },
+   {
+    "says": "The other wells with an eel in them",
+    "src": "https://www.gutenberg.org/ebooks/55025"
+   }
+  ],
+  "im": {
+   "f": "spotted-eel-old-print-isnt-one",
+   "w": 579,
+   "h": 1100,
+   "c": {
+    "a": "Coloured etching, maker not known. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/b22kvhud"
+   },
+   "cap": "A spotted eel, in an old print. It isn't one from the well",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 1,
+    "day": 25,
+    "label": "St Dwynwen's Day, 25 January",
+    "kind": "sun",
+    "where": "Llanddwyn Island, Anglesey",
+    "link": "eelwell",
+    "text": "She looks after people in love. There were eels in her well that could tell you who you were going to marry."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "harlechfire",
+  "nat": "Wales",
+  "n": "The blue fire at Harlech",
+  "pl": "Harlech, Gwynedd",
+  "k": "strange",
+  "era": "Christmas 1693 to 1694",
+  "lat": 52.85996,
+  "lon": -4.10914,
+  "tag": "It came across the sea at night and burned the haystacks, and you could stand in it and not be hurt",
+  "text": [
+   "The fire came in from the sea to Harlech at Christmas in 1693. It was blue, and quite weak, and it crept over the marsh in the dark until it got to a haystack, and burned it. It burned sixteen of them, and two barns. The men who ran up to save the hay found that they could walk right into it. It didn't hurt them at all.",
+   "People sat up at night on the shore to find out where it came from. It was coming over eight or nine miles of open water, from a marsh on the other side of the bay, whatever the weather was. In the summer it only came once or twice a week, and it was nearly always on a Saturday or a Sunday. Wherever it had been the grass was poisonous. The cows that ate it died, and so did the sheep and the horses and the goats.",
+   "Then somebody noticed that it didn't like noise. So they blew horns at it, and beat drums, and let off guns, and it went away. After that they hardly lost any hay.",
+   "But every few nights it came back, for eight months and more. Just before it began there had been swarms of locusts in Wales, and a great many of them had been drowned in the sea. Edward Lhuyd, a Welshman at Oxford who collected such things, wondered if they had poisoned the air. He had never heard of a fire like it. At Harlech they said that it was witches."
+  ],
+  "visit": "You can see the whole of it from Harlech Castle, which is open to visitors with a ticket: the marsh, the bay, and the shore that the fire came from. Look up the opening times before you travel.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Maurice Jones and Edward Lhuyd, in Gibson's edition of Camden's Britannia",
+    "https://archive.org/details/bim_eighteenth-century_britannia-or-a-chorogra_camden-william_1722_2"
+   ],
+   [
+    "Edward Lhuyd in the Philosophical Transactions, 1694",
+    "https://archive.org/details/s3id13654280"
+   ],
+   [
+    "Edmund Jones, 1780, on the fire at Harlech",
+    "https://archive.org/details/bim_eighteenth-century_a-relation-of-apparition_jones-edmund_1780"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Christmas 1693, sixteen ricks and two barns, the weak blue flame, walking into it, eight or nine miles over the sea, Saturdays and Sundays, the poisoned grass, horns and guns, eight months, the locusts",
+    "src": "https://archive.org/details/bim_eighteenth-century_britannia-or-a-chorogra_camden-william_1722_2"
+   },
+   {
+    "says": "Still there on 23 August 1694",
+    "src": "https://archive.org/details/s3id13654280"
+   },
+   {
+    "says": "People said that it was witchcraft",
+    "src": "https://archive.org/details/bim_eighteenth-century_a-relation-of-apparition_jones-edmund_1780"
+   }
+  ],
+  "im": {
+   "f": "harlech-castle-marsh-sea-behind-1830s",
+   "w": 1100,
+   "h": 720,
+   "c": {
+    "a": "J. M. W. Turner, engraved by W. R. Smith, 1830s",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/e7ea95a1-1f0b-58fe-ba7e-bf85179bccf8.jpeg"
+   },
+   "cap": "Harlech Castle, with the marsh and the sea behind it, in the 1830s",
+   "x": [
+    {
+     "f": "harlech-castle-1830-low-ground-right",
+     "w": 854,
+     "h": 510,
+     "c": {
+      "a": "H. Gastineau, about 1830",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/d26c68ac-5b9a-5fc1-ac49-b2acd4553a60.jpeg"
+     },
+     "cap": "Harlech Castle in about 1830. The low ground on the right is what the fire came across"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 12,
+    "day": 0,
+    "label": "Christmas 1693",
+    "kind": "was",
+    "where": "Harlech, Gwynedd",
+    "link": "harlechfire",
+    "text": "A blue fire began to come in over the sea at night, and burn the haystacks."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "thiefstone",
+  "nat": "Wales",
+  "n": "The thief of Llandyfrydog",
+  "pl": "Carreg Leidr, near Llandyfrydog, Llannerch-y-medd, Anglesey",
+  "k": "stones",
+  "era": "About 2000 BC",
+  "lat": 53.33275,
+  "lon": -4.33364,
+  "tag": "He'd stolen the Bible out of the church, and he still has it on his back",
+  "text": [
+   "There's a stone in the corner of a field near Llandyfrydog that looks like a man bending over with a sack on his shoulder. That's what it is. He'd broken into the church one night and taken the Bible, and he was going along the road with it on his back when he saw somebody coming. So he got into the field to hide, and St Tyfrydog, whose church it was, turned him to stone.",
+   "At midnight on Christmas Eve he hears the church clock strike, and he runs round the field three times and back to his place. In one of the old accounts he isn't by himself. There are devils after him, with red-hot pitchforks.",
+   "In the 1780s a man was crossing the same field with his daughter, looking for a cow that they'd lost, and there were some little men there, riding round and round in a ring on ponies. The girl went closer to see, and she was gone. A magician told him to come back a year later, on the same night, with a rope tied round him and four strong men to hold the other end. There she was, riding round with the others. He ran in and got hold of her, and they pulled him out. She asked him if he'd found the cow."
+  ],
+  "visit": "It's in a farmer's field on a quiet lane, about a mile from the church, with a hedge in front of it and nowhere to park. Look over the hedge and don't go in.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "R. P. Hampton Roberts, in Notes and Queries, 27 December 1879",
+    "https://archive.org/details/notesqueries5122unse"
+   ],
+   [
+    "Baring-Gould and Fisher, The Lives of the British Saints, volume 4, 1913",
+    "https://archive.org/details/livesofbritishsa04bariuoft"
+   ],
+   [
+    "John Rhys, Celtic Folklore, Welsh and Manx, 1901",
+    "https://www.gutenberg.org/ebooks/55025"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The Bible, the person coming, turned to stone, Christmas Eve at twelve, three times round",
+    "src": "https://archive.org/details/notesqueries5122unse"
+   },
+   {
+    "says": "The sack on his shoulder, and the demons with red-hot pitchforks",
+    "src": "https://archive.org/details/livesofbritishsa04bariuoft"
+   },
+   {
+    "says": "Ifan Gruffydd's daughter in the same field, the little men on ponies, the rope, the cow",
+    "src": "https://www.gutenberg.org/ebooks/55025"
+   },
+   {
+    "says": "About five feet high, in a field by a lane",
+    "src": "https://www.themodernantiquarian.com/site/2343"
+   }
+  ],
+  "im": {
+   "f": "stone-1867-looks-like-man-sack",
+   "w": 992,
+   "h": 1088,
+   "c": {
+    "a": "W. Wynn Williams, in Archaeologia Cambrensis, 1867",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/archaeologiacam02powegoog/page/n399"
+   },
+   "cap": "The stone in 1867. It looks like a man with a sack on his back",
+   "whole": 1
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 12,
+    "day": 24,
+    "label": "Christmas Eve, at midnight",
+    "kind": "back",
+    "where": "Llandyfrydog, Anglesey",
+    "link": "thiefstone",
+    "text": "When he hears the clock strike twelve the stone runs three times round the field, with the Bible still on his back."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "nannypot",
+  "nat": "Wales",
+  "n": "Nanney Roberts's pot",
+  "pl": "Penrhos, near Holyhead, Anglesey",
+  "k": "strange",
+  "era": "Found in 1871",
+  "lat": 53.30602,
+  "lon": -4.61346,
+  "tag": "Somebody had cursed Nanney Roberts, and hidden the curse where she would never find it",
+  "text": [
+   "A labourer called Edward Morris was digging away an old bank at Penrhos, near Holyhead, in October 1871, and there was a little black pot in the middle of it. It had a piece of slate for a lid. Somebody had scratched NANNEY ROBERTS on the slate, and then turned it over and scratched it again on the other side. Inside there was a dried-up frog, with forty pins stuck in it.",
+   "People there knew exactly what it was. The frog had been alive when the pins went in. If you hated somebody you made a pot like that, with their name on the lid, and hid it, and from then on they were cursed. The only way out was to find the pot. There was a man near Llanberis who had a special glass that he looked in, and if you paid him he would tell you where yours was.",
+   "Mr Stanley, the Member of Parliament, owned the land, and he wrote about it to a magazine. He asked the people who worked for him. They told him that girls did it to other girls, when two of them wanted the same man.",
+   "He was probably her landlord, but he never said who she was, or if anything had happened to her. The frog has been lost. The pot and the slate belong to the museum at Bangor, and you can still read the name."
+  ],
+  "visit": "The bank was on a farm on the old Penrhos estate, by the sea outside Holyhead, and nobody wrote down which one it was. The pot belongs to Storiel, the museum at Bangor. Ask them if it's on show before you go.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "W. O. Stanley, in Notes and Queries, 30 March 1872",
+    "https://archive.org/details/sim_notes-and-queries_1872-03-30_9_222"
+   ],
+   [
+    "Storiel, Bangor, on the cursing pot",
+    "https://www.storiel.cymru/blog/cursing-pot/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Edward Morris, the black pipkin, the slate with NANNEY ROBERTS on both sides, the frog, forty pins, the man near Llanberis with the glass, and the girls; 1871",
+    "src": "https://archive.org/details/sim_notes-and-queries_1872-03-30_9_222"
+   },
+   {
+    "says": "The frog lost, the landlord of both, and the pot at Storiel since 1944",
+    "src": "https://www.storiel.cymru/blog/cursing-pot/"
+   }
+  ],
+  "im": {
+   "f": "toad-frog-print-1808-frog-isnt",
+   "w": 1100,
+   "h": 578,
+   "c": {
+    "a": "John Scott, 1808. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/m59mne95"
+   },
+   "cap": "A toad and a frog, in a print of 1808. The frog isn't the one from the pot",
+   "x": [
+    {
+     "f": "south-stack-moonlight-near-holyhead-1830",
+     "w": 1100,
+     "h": 667,
+     "c": {
+      "a": "H. Gastineau, in Wales Illustrated, 1830",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/walesillustrated01gast/page/n165"
+     },
+     "cap": "South Stack by moonlight, near Holyhead, in about 1830"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "llangar",
+  "nat": "Wales",
+  "n": "Where the white stag ran",
+  "pl": "Llangar Old Church, near Corwen, Denbighshire",
+  "k": "strange",
+  "era": "Written down in 1729",
+  "lat": 52.97123,
+  "lon": -3.39592,
+  "tag": "The stones of the new church went missing every night, until somebody told them to go and look for a white stag",
+  "text": [
+   "They began to build the church down by the bridge at Cynwyd. Whatever they put up in the day had gone in the morning, and nobody could find the stones. This happened again and again. They asked somebody who knew about such things, and he said that they were in the wrong place. He told them to go out hunting until they found a white stag, and to build the church on the spot where they found it.",
+   "The stag got up out of a thicket on the bank above the river. They marked the place and went after him. He ran a long way, right round the valley, with the dogs behind him, and he was killed on a hill that's still called the Hill of the Slaughter. After that they made the edge of the parish follow the way that he had run. In 1729 a clergyman wrote this down for the bishop, to explain where the boundary was.",
+   "The church was built on the bank where the stag had been lying, and it's still there, all by itself in a field, with a skeleton painted on the wall inside.",
+   "In 1859 the people of the parish wanted a new church, somewhere easier to get to. They built it at Cynwyd, by the bridge. It stayed up."
+  ],
+  "visit": "Cadw looks after the old church. It's kept locked, and it's opened for visitors on some days in the summer, with Rug Chapel, which is close by. Look up the opening times before you travel.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Elias Owen, Welsh Folk-Lore, 1896",
+    "https://www.gutenberg.org/ebooks/20096"
+   ],
+   [
+    "Curious Clwyd, on the white stag of Llangar",
+    "https://www.mythslegendsodditiesnorth-east-wales.co.uk/white-stag-of-llangar"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The stones gone in the night, the white stag, the rural dean's paper of 1729, the bounds of the parish, the Hill of Slaughter",
+    "src": "https://www.gutenberg.org/ebooks/20096"
+   },
+   {
+    "says": "The cunning man, the thicket, and the new church at Cynwyd in 1859",
+    "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/white-stag-of-llangar"
+   }
+  ],
+  "im": {
+   "f": "stag-hounds-german-print-1742-isnt",
+   "w": 1031,
+   "h": 1100,
+   "c": {
+    "a": "J. E. Ridinger, 1742. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/bcawsnym"
+   },
+   "cap": "A stag with the hounds on it, in a German print of 1742. It isn't the white stag of Llangar",
+   "x": [
+    {
+     "f": "corwen-next-place-llangar-1830",
+     "w": 1100,
+     "h": 687,
+     "c": {
+      "a": "H. Gastineau, in Wales Illustrated, 1830",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/walesillustrated01gast/page/n97"
+     },
+     "cap": "Corwen, the next place to Llangar, in about 1830"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "nannauoak",
+  "nat": "Wales",
+  "n": "The hollow oak of Nannau",
+  "pl": "Nannau, near Dolgellau, Gwynedd",
+  "k": "haunt",
+  "era": "About 1402 to 1813",
+  "lat": 52.76988,
+  "lon": -3.87288,
+  "tag": "He went for a walk in the park with his cousin, and it was forty years before anybody found him",
+  "text": [
+   "Owain Glyndŵr was fighting the English in about 1402, and his cousin, Hywel Sele of Nannau, was on the other side. An abbot got the two of them to meet and make friends. They went for a walk in the park, and Owain saw a deer, and said that it would be a good one for Hywel, who was the best shot in the country. Hywel aimed at the deer. Then he turned round and shot Owain in the chest.",
+   "Owain had armour on underneath his clothes. He burned Hywel's house down, and Hywel was never seen again. His family looked everywhere, and nobody would tell them anything. Forty years later there was a skeleton found inside a hollow oak in the park. It was a big man's, and Hywel had been a big man. Nobody knows if he was alive when he was put in there.",
+   "People called it the hollow oak of the demon. Noises came out of it at night, and there was fire over the top of it. It was twenty-seven feet round, and by the 1770s it was so old and so split that it looked like the doorway of a church. Nobody liked to pass it in the dark.",
+   "It came down in a storm in 1813. The squire kept the wood, and he had it made into cups, with silver on them, and people drank out of them at his parties. One of them is in the museum in Cardiff."
+  ],
+  "visit": "The tree has gone and the house is private. The Precipice Walk goes round the hill beside it, past a lake, and anybody can do it. There's a very long drop on one side.",
+  "grade": {
+   "last": "1813, when the tree fell",
+   "by": "People who went by it at night",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "Thomas Pennant, Tours in Wales, volume 3",
+    "https://archive.org/details/toursinwales03penn"
+   ],
+   [
+    "Thomas Pennant on the oak as he saw it",
+    "https://archive.org/details/toursinwales02penn"
+   ],
+   [
+    "Elias Owen, Welsh Folk-Lore, 1896",
+    "https://www.gutenberg.org/ebooks/20096"
+   ],
+   [
+    "Museum Wales, on the cup",
+    "https://museum.wales/collections/online/object/10abc794-bf08-3828-a36b-d92fc93a632d"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "Owain Glyndwr and Hywel Sele, the abbot, the deer, the arrow, the armour, the house burned, forty years, the skeleton in the oak; 1402",
+    "src": "https://archive.org/details/toursinwales03penn"
+   },
+   {
+    "says": "Twenty-seven and a half feet round, and like a gothic arch",
+    "src": "https://archive.org/details/toursinwales02penn"
+   },
+   {
+    "says": "The noises, and the fire over it",
+    "src": "https://www.gutenberg.org/ebooks/20096"
+   },
+   {
+    "says": "The storm of 1813, and the cups with silver on them",
+    "src": "https://museum.wales/collections/online/object/10abc794-bf08-3828-a36b-d92fc93a632d"
+   }
+  ],
+  "im": {
+   "f": "old-oak-oxfordshire-1805-isnt-one",
+   "w": 834,
+   "h": 1100,
+   "c": {
+    "a": "William Delamotte, 1806. Wellcome Collection",
+    "l": "Out of copyright",
+    "u": "https://wellcomecollection.org/works/g4hx9sdn"
+   },
+   "cap": "An old oak in Oxfordshire in 1805. It isn't the one at Nannau, which fell in 1813"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "afanc",
+  "nat": "Wales",
+  "n": "The pool of the afanc",
+  "pl": "Llyn yr Afanc, near Betws-y-Coed, Conwy",
+  "k": "strange",
+  "era": "Written down in 1693",
+  "lat": 53.07629,
+  "lon": -3.79548,
+  "tag": "Nothing would kill the monster in the river, so a girl sat down beside the water and let it put its head on her knees",
+  "text": [
+   "There was a monster in a deep pool in the river Conwy, just above Betws-y-Coed. It drowned the cattle, and spears wouldn't go into it. It was called the afanc, and it had claws, and it could talk. Nobody could get it to come out until a girl went and sat on the bank by herself. It came up out of the water and lay down with its head on her knees, and put one of its claws on her breast, and went to sleep.",
+   "The men had been hiding, and they crept up and put chains on it. When it woke up and saw what they'd done, it jumped back into the pool, and it still had hold of her. It tore her breast off, and nobody ever says if she lived. But the chains were long, and the other end was fastened to two huge oxen, and they began to pull. The men had pulled as well, and when it was out on the bank they began to argue about which of them had pulled the hardest. The afanc spoke. \"If it hadn't been for the oxen,\" it said, \"you would never have got me out of the pool.\"",
+   "The oxen dragged it over the mountains to Glaslyn, the lake right up under the top of Snowdon. On the way over the pass one of them pulled so hard that its eye fell out, and there's a pool where it fell. It never dries up, and it's always as deep as your knee. There used to be a tune for the harp that sounded like the oxen groaning.",
+   "The afanc went into the lake, and it's still there. A goat swam out into that lake once, and went round and round like a top until it drowned. A man saw somebody out on it in a boat, fishing, in a red cap. Whoever it was, the sight of him was enough. The man who had seen him went out of his mind, and in a few days he was dead."
+  ],
+  "visit": "The pool is in the river beside the main road just south of Betws-y-Coed. The water is fast and very deep, and the road is busy, so look from the bridge. Glaslyn is on the Miners' Track up Snowdon.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Edward Lhuyd's letter of 1693, in Rhys, Celtic Folklore",
+    "https://www.gutenberg.org/ebooks/55025"
+   ],
+   [
+    "Rhys on the afanc at Trefriw",
+    "https://www.gutenberg.org/ebooks/55025#afanc"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The girl, the head on her knees, the chains, the claw, the two oxen, what the afanc said, the eye, the pool as deep as your knee, the tune for the harp, Glaslyn, the goat, and the man in the red cap",
+    "src": "https://www.gutenberg.org/ebooks/55025"
+   }
+  ],
+  "im": {
+   "f": "falls-river-conwy-near-betwsycoed-1830",
+   "w": 810,
+   "h": 1100,
+   "c": {
+    "a": "H. Gastineau, in Wales Illustrated, 1830",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/walesillustrated01gast/page/n189"
+   },
+   "cap": "The falls on the river Conwy, near Betws-y-Coed, in about 1830",
+   "x": [
+    {
+     "f": "way-into-fairy-glen-betwsycoed-drawn",
+     "w": 1051,
+     "h": 720,
+     "c": {
+      "a": "Joseph Pennell, in Highways and Byways in North Wales, 1898",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/cu31924028053829/page/n267"
+     },
+     "cap": "The way into the Fairy Glen at Betws-y-Coed, drawn in the 1890s"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "huwllwyd",
+  "nat": "Wales",
+  "n": "Huw Llwyd's books",
+  "pl": "Ceunant Cynfal, near Llan Ffestiniog, Gwynedd",
+  "k": "strange",
+  "era": "About 1620",
+  "lat": 52.95158,
+  "lon": -3.92806,
+  "tag": "He couldn't die until his books were in the river, and his daughter told him that she'd done it",
+  "text": [
+   "There's a tall pillar of rock standing in the river below Ffestiniog, in a dark gorge with the water going past on both sides, and it's called Huw Llwyd's Pulpit. He died in about 1620. He was a soldier, and he wrote poems, and he was a magician, and at night he used to climb up on that rock and call to his spirits.",
+   "He had a rival, an archdeacon called Edmwnd Prys, who could do magic as well. Huw put his head out of an inn window once, when the archdeacon was riding by, and asked him in for a drink. The archdeacon made two horns grow on Huw's head, so that he couldn't get it back in, and left him there for hours. So Huw waited in the water mill with a couple of devils, and when the archdeacon came past they held him under the spout.",
+   "When Huw was dying he sent for one of his daughters. She was the one who liked reading. He told her to take his books of magic and throw them in the river. She got as far as the bridge, and she couldn't do it. She hid them, and went back and said that it was done. \"What did you see?\" he asked. She said that she hadn't seen anything. \"Then you haven't thrown them in,\" he said, \"and I can't die until you do.\"",
+   "So she went back, and this time she let go. Before the books touched the water two hands came up out of the pool, and caught them, and took them down. She went and told him what she'd seen. He said that now he knew that she had really done it, and he died."
+  ],
+  "visit": "There's a path from Llan Ffestiniog down to the waterfall, and you can see the pillar from it. It's steep, and the rocks are always wet, so take care near the edge.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Elias Owen, Welsh Folk-Lore, 1896",
+    "https://www.gutenberg.org/ebooks/20096"
+   ],
+   [
+    "Thomas Pennant, Tours in Wales, volume 2",
+    "https://archive.org/details/toursinwales02penn"
+   ],
+   [
+    "Marie Trevelyan, Folk-Lore and Folk-Stories of Wales, 1909",
+    "https://archive.org/details/afl2317.0001.001.umich.edu"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The two daughters, the books, the bridge, the lie, the two hands, and 'I can now die in peace'",
+    "src": "https://www.gutenberg.org/ebooks/20096"
+   },
+   {
+    "says": "The pillar in the torrent called Pulpit Hugh Llwyd Cynfael",
+    "src": "https://archive.org/details/toursinwales02penn"
+   },
+   {
+    "says": "The archdeacon Edmund Pryse, the horns, the mill, and his death in 1620",
+    "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+   }
+  ],
+  "im": {
+   "f": "huw-llwyds-pulpit-standing-river-old",
+   "w": 1100,
+   "h": 739,
+   "c": {
+    "a": "Thomas Pennant, Tours in Wales, 1883 edition, volume 2",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/toursinwales02penn/page/n307"
+   },
+   "cap": "Huw Llwyd's pulpit, standing in the river, in an old engraving"
+  },
+  "ex": null,
+  "calendar": []
+ }
+]

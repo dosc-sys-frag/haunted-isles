@@ -1,0 +1,57 @@
+{
+ "id": "ogmoregold",
+ "nat": "Wales",
+ "n": "The river that takes the dead's money",
+ "pl": "Ogmore Castle, near Bridgend, Vale of Glamorgan",
+ "k": "haunt",
+ "era": "Until the 1800s",
+ "lat": 51.48058,
+ "lon": -3.61175,
+ "tag": "A dead woman wanted her money thrown in the river, and her daughter-in-law threw it the wrong way",
+ "text": [
+  "If you died in the Vale of Glamorgan and there was money of yours that nobody knew about, you couldn't rest. Somebody living had to take it and throw it in the river Ogmore, which runs into the sea below the old castle. No other river would do, and it had to be thrown downstream.",
+  "Barbara was the wife of the tailor at Llantwit Major. When her mother-in-law was dying she gave Barbara a bag of money to share out among the family, and after she was dead Barbara kept it and said nothing. So the old woman's ghost pinched her all night long. Barbara got thinner and thinner. In the end she said that she'd take the money to the Ogmore, and the ghost picked her up and carried her there through the air, so high that she could see down on to the church tower. When they got there Barbara was in such a state that she threw the bag up the river and not down.",
+  "The bell-ringers found her in Church Lane, wet through, with sand in her hair. She'd been thrown about in a whirlwind. She never had any peace from then on. She could hear the old woman knocking at the door. If she wouldn't open it a crow used to come down the chimney and beat her about the head, and she wouldn't let anybody kill it, because it was her mother-in-law.",
+  "There was a woman at St Donat's who used to share her cottage with an old miser, and when he died he wouldn't let her alone. One night, when the neighbours were in there praying, she put her arm up the chimney, pulled out a bag of money and flew out of the door with it. She came back tired and covered in wet sand. He had held her up over the river, and she had thrown it the right way. Then he'd smiled, she said, and taken off his hat to her, and given her his arm all the way home."
+ ],
+ "visit": "You can look round the ruins of Ogmore Castle for nothing. There are old stepping stones across the smaller river beside it, and they go under at high water, so watch the tide.",
+ "grade": {
+  "last": "The 1830s",
+  "by": "The tailor's wife at Llantwit Major",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "Charles Redwood, The Vale of Glamorgan, 1839",
+   "https://archive.org/details/valeglamorgansc00redwgoog"
+  ],
+  [
+   "Marie Trevelyan, Folk-Lore and Folk-Stories of Wales, 1909",
+   "https://archive.org/details/afl2317.0001.001.umich.edu"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The river Ogmore and no other, downstream; the tailor's wife, the bell-ringers, the whirlwind; the woman at St Donat's, the bag in the chimney, and the ghost who took off his hat",
+   "src": "https://archive.org/details/valeglamorgansc00redwgoog"
+  },
+  {
+   "says": "Barbara, her mother-in-law, the money to be shared, the pinching, the crow in the chimney",
+   "src": "https://archive.org/details/afl2317.0001.001.umich.edu"
+  }
+ ],
+ "im": {
+  "f": "ogmore-castle-beside-river-1776",
+  "w": 924,
+  "h": 615,
+  "c": {
+   "a": "S. Hooper, engraved by Godfrey, 1776",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/a6b73d09-9cdc-52f3-a290-750039c13764.jpeg"
+  },
+  "cap": "Ogmore Castle, beside the river, in 1776"
+ },
+ "ex": null
+}

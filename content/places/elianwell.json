@@ -1,0 +1,65 @@
+{
+ "id": "elianwell",
+ "nat": "Wales",
+ "n": "The cursing well",
+ "pl": "Llanelian-yn-Rhos, near Colwyn Bay, Conwy",
+ "k": "strange",
+ "era": "Until 1829",
+ "lat": 53.273,
+ "lon": -3.709,
+ "tag": "For a few shillings you could have your enemy's name put in the well, and your enemy always got to hear about it",
+ "text": [
+  "If you hated somebody you went to St Elian's Well. It was in the corner of a field near Colwyn Bay, with a high wall round it, and there was always a person who looked after it. You paid, and you said the name. The keeper wrote it on a bit of parchment and folded it up in a piece of lead. He tied that to a slate with the initials scratched on it, and dropped it in the water, and said your curse over it.",
+  "After that you only had to wait. Sooner or later somebody would tell your enemies that their names were in the well. They'd have a bad back, or the cow would die, and they'd think of it, and before long they couldn't eat. The only thing that they could do was to go to the well themselves and pay to have the name taken out. They had to read two psalms and walk round it three times, and then the keeper emptied out all the water and gave them the slate with their own initials on it. They were told to go home and read the Book of Job for three Fridays.",
+  "In the 1700s it was said to make nearly three hundred pounds a year. People came from England and from Ireland. Rich men were careful how they treated the poor, for fear of being put in the well.",
+  "The well was filled in in 1829. That didn't stop it, because a man who lived near by led the water into his own garden and went on taking the money. The last keeper was a tailor called Jac. He said that he'd learned how to raise the Devil from a doctor in Oswestry. You told everybody that you could do it, and then you kept quiet, and people did the rest. It worked so well that it frightened him. \"They looked upon me as if I were a god,\" he said. When he was old he had the whole thing printed in a book, and said that it was a fraud."
+ ],
+ "visit": "The well was filled in, and it's on farmland, so there's nothing to visit. The church is in Llanelian, and you can go into the churchyard. The pin is only near the well.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Baring-Gould and Fisher, The Lives of the British Saints, volume 2, 1908",
+   "https://archive.org/details/livesofbritishsa02bariuoft"
+  ],
+  [
+   "Elias Owen, Welsh Folk-Lore, 1896",
+   "https://www.gutenberg.org/ebooks/20096"
+  ],
+  [
+   "Britain Express, on the well",
+   "https://www.britainexpress.com/heritage-travel-article.htm?travel=5475"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The corner of the field, the wall, the parchment, the lead and the slate, the psalms, three times round, the Book of Job, three hundred pounds, January 1829, John Evans the tailor",
+   "src": "https://archive.org/details/livesofbritishsa02bariuoft"
+  },
+  {
+   "says": "The doctor from Oswestry, and 'as if I were a god'",
+   "src": "https://www.gutenberg.org/ebooks/20096"
+  },
+  {
+   "says": "The neighbour who took the water into his garden",
+   "src": "https://www.britainexpress.com/heritage-travel-article.htm?travel=5475"
+  }
+ ],
+ "im": {
+  "f": "st-govans-well-pembrokeshire-1830-healing",
+  "w": 1100,
+  "h": 692,
+  "c": {
+   "a": "H. Gastineau, in Wales Illustrated, 1830",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/walesillustrated01gast/page/n417"
+  },
+  "cap": "St Govan's Well in Pembrokeshire, in about 1830. It's a healing well, and it isn't the one at Llanelian"
+ },
+ "ex": null
+}

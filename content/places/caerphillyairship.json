@@ -1,0 +1,67 @@
+{
+ "id": "caerphillyairship",
+ "nat": "Wales",
+ "n": "The two men on Caerphilly Mountain",
+ "pl": "Caerphilly Mountain, near Cardiff, Caerphilly",
+ "k": "strange",
+ "era": "18 May 1909",
+ "lat": 51.56229,
+ "lon": -3.22333,
+ "tag": "They had fur coats on, and they were shouting in a language that he'd never heard",
+ "text": [
+  "Charles Lethbridge worked at the docks in Cardiff, and when there was no work he took a Punch and Judy show round the villages. At about eleven o'clock on the night of 18 May 1909 he was pushing it home over the top of Caerphilly Mountain. There was something lying on the grass beside the road. It was a long tube, about forty-five feet from end to end, and there were two men bending over something in front of it.",
+  "They had big fur coats on, and fur caps pulled down tight. When he was twenty yards away they jumped up and began shouting at each other. It wasn't English. The tube went up off the ground, and they ran and jumped into a little carriage that was hanging underneath it. When it had got clear of the telegraph wires it put on two lights, and it went off towards Cardiff.",
+  "The next day he took some reporters up there. The grass had been torn up as if something heavy had been dragged over it, and there were things lying about: a red label with French on it, half of a letter, and a lot of newspaper cuttings about airships and the German army. People all over the country were seeing airships that month, and most of them thought that the Germans had sent them.",
+  "That summer a man in London said that he had a secret airship, and that it was the one on the mountain, but he never showed it to anybody. The papers went back to ask Charles Lethbridge. He was sure of what he'd seen. He couldn't go down to the docks for work without somebody making a joke about it, he said, and he was sick of the whole thing."
+ ],
+ "visit": "It's open common at the top of the hill, beside the road between Caerphilly and Cardiff, and people walk their dogs there.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Airminded, on what the showman saw, from the newspapers of May 1909",
+   "https://airminded.org/2014/11/17/what-the-showman-saw/"
+  ],
+  [
+   "Museum Wales, The Airship Mystery",
+   "https://museum.wales/collections/online/object/9a78984f-7e46-318a-8ce3-150ceda668a5"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Charles Lethbridge, the Punch and Judy show, eleven at night on 18 May 1909, the tube, the fur coats, the carriage, the two lights, the marks in the grass, the things found, and the man who said it was his",
+   "src": "https://airminded.org/2014/11/17/what-the-showman-saw/"
+  }
+ ],
+ "im": {
+  "f": "two-men-car-french-airship-1880s",
+  "w": 728,
+  "h": 1100,
+  "c": {
+   "a": "Engraving by E. A. Tilly, 1880s. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/fgc2equ7"
+  },
+  "cap": "Two men in the car of a French airship in the 1880s. It isn't the one on Caerphilly Mountain",
+  "whole": 1,
+  "x": [
+   {
+    "f": "punch-judy-show-italy-1700s-this",
+    "w": 895,
+    "h": 1100,
+    "c": {
+     "a": "Giovanni Volpato, after Francesco Maggiotto, 1700s. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/e9e3c69j"
+    },
+    "cap": "A Punch and Judy show in Italy in the 1700s. This isn't the docker's, but he had one with him"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,70 @@
+{
+ "id": "llangurig",
+ "nat": "Wales",
+ "n": "Old Savage's ham",
+ "pl": "St Curig, Llangurig, near Llanidloes, Powys",
+ "k": "strange",
+ "era": "1759 to 1849",
+ "lat": 52.40628,
+ "lon": -3.60693,
+ "tag": "He said that he could find anything that had been stolen, so some young men stole his ham",
+ "text": [
+  "If somebody had put a spell on your pig you went to Edward Savage at Llangurig. He was a gunsmith and a herb doctor, and he had some books. For one man he wrote a charm on a piece of paper, and told him to rub it all over the pig, from its head to its tail, and then push it into a crack in the wall of the sty. After that he was to pull out some of the bristles, put them between two flat irons and leave them on the fire all night. Whoever had done it wouldn't get any sleep. In the morning the woman next door but two came round to say that she'd been awake all night with toothache. The pig got better.",
+  "People came to him from three counties to find out who had stolen their things, and he was very proud of it. So one Sunday, when he was out, some young men got into his house and took down the ham that was hanging from the ceiling. They hid it, and went round telling everybody that it had gone.",
+  "Savage was furious. He said that horns would grow on their heads, and that they'd all go blind in one eye. He looked in his books day after day. When he went out people shouted after him, \"Savage, where's your ham?\" It was his wife who found the ham. She was changing the straw in the mattress on their own bed, and it was in there. He was reading at the time. \"Well done, the old books!\" he said. \"They never failed me yet!\"",
+  "He was ninety when he died, in 1849, and he's buried in the churchyard. His grandson took over, and there was a conjuror at Llangurig until about 1900. The last one charged ten shillings. A farmer went to him because somebody had put the evil eye on his cows, and he was shown the man's face in a mirror and asked if he'd like him killed. The farmer said no, not killed."
+ ],
+ "visit": "The church is in the middle of the village, on the road from Llanidloes to Aberystwyth. He's in the churchyard with his wife, but we haven't checked if you can still find the stone.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Edward Hamer, A Parochial Account of Llangurig, in the Montgomeryshire Collections, 1870",
+   "https://archive.org/details/collectionshist06unkngoog"
+  ],
+  [
+   "J. Ceredig Davies, Folk-Lore of West and Mid-Wales, 1911",
+   "https://www.gutenberg.org/ebooks/53915"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Edward Savage, 1759 to 1849, gunsmith and herb doctor, the pig, the charm, the bristles between flat irons, the neighbour with toothache, the ham, the horns, 'Well done the old books', and the grandson; Still told about 1900",
+   "src": "https://archive.org/details/collectionshist06unkngoog"
+  },
+  {
+   "says": "The last conjuror, ten shillings, the mirror, and the offer to kill him",
+   "src": "https://www.gutenberg.org/ebooks/53915"
+  }
+ ],
+ "im": {
+  "f": "john-lambe-who-known-conjuror-london",
+  "w": 1032,
+  "h": 1100,
+  "c": {
+   "a": "Published by J. Caulfield, 1823. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/zkv9n9dk"
+  },
+  "cap": "John Lambe, who was known as a conjuror in London in the 1600s. He isn't Old Savage",
+  "x": [
+   {
+    "f": "river-wye-near-rhayader-down-valley",
+    "w": 1100,
+    "h": 756,
+    "c": {
+     "a": "Thomas Roscoe, Wanderings and Excursions in South Wales, 1854 edition",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/wanderingsexc00rosc/page/n108"
+    },
+    "cap": "The river Wye near Rhayader, down the valley from Llangurig, in the 1830s"
+   }
+  ]
+ },
+ "ex": null
+}

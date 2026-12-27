@@ -1,0 +1,66 @@
+{
+ "id": "meilyr",
+ "nat": "Wales",
+ "n": "The man who could see lies",
+ "pl": "Caerleon, near Newport, Newport",
+ "k": "haunt",
+ "era": "Before 1188",
+ "lat": 51.60806,
+ "lon": -2.95648,
+ "tag": "When somebody told a lie, he could see a little devil jumping up and down on the person's tongue",
+ "text": [
+  "One Palm Sunday night Meilyr met a girl whom he'd been in love with for a long time. He had his arms round her when she turned into something rough and hairy, and he went out of his mind. He was mad for years. They cured him in the end, at the church at St Davids, but from then on he could see devils.",
+  "Mostly they were huntsmen. They went about on foot with horns hung round their necks, and what they hunted was souls. He knew them all by name and he used to talk to them. If anybody told a lie in front of him he could see a devil dancing on the person's tongue. He couldn't read, but if you gave him a book with something untrue in it he would put his finger on the place. He said that a devil was pointing to it.",
+  "When there were too many of them, somebody would lay the Gospel of St John on his chest, and they flew off like birds. Once somebody took the Gospel away and put Geoffrey of Monmouth's history of Britain there. That's the one with King Arthur in it, and a good many people thought that Geoffrey had made it up. The devils came back at once, more than there had ever been before, and they sat all over him and all over the book.",
+  "A priest called Gerald of Wales wrote this down. He came through Caerleon in 1188, when there were people living who had known Meilyr. The devils used to tell Meilyr what was going to happen as well, and usually they were right. Meilyr warned a Welsh lord called Hywel that he was going to be wounded at Usk, but told him not to worry, because he wouldn't die of it. Hywel was wounded, and he died of it."
+ ],
+ "visit": "You can walk round the Roman amphitheatre at Caerleon, and it's free. Gerald only says that Meilyr lived near the town, so nobody knows where. Look up the opening times before you travel.",
+ "grade": {
+  "last": "Before 1188",
+  "by": "Meilyr, who saw them every day",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Gerald of Wales, The Itinerary through Wales, about 1191",
+   "https://www.gutenberg.org/ebooks/1148"
+  ],
+  [
+   "The same, on Meilyr of Caerleon, in Hoare's translation",
+   "https://www.gutenberg.org/files/1148/1148-h/1148-h.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Palm Sunday night, the girl, the madness, St David's, the huntsmen with horns, the devil on the tongue, the false place in the book, the Gospel of St John and Geoffrey's history, and Hywel's wound at Usk; Gerald came through in 1188",
+   "src": "https://www.gutenberg.org/ebooks/1148"
+  }
+ ],
+ "im": {
+  "f": "man-asleep-owls-bats-coming-up",
+  "w": 729,
+  "h": 1100,
+  "c": {
+   "a": "Francisco Goya, 1796 to 1798. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/ymgpybmf"
+  },
+  "cap": "A man asleep with owls and bats coming up behind him. It isn't Meilyr. It was made in Spain in the 1790s",
+  "x": [
+   {
+    "f": "caerleon-river-usk-1800",
+    "w": 1100,
+    "h": 756,
+    "c": {
+     "a": "Sir Richard Colt Hoare, in An Historical Tour in Monmouthshire by William Coxe, 1801",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historicaltourin00coxe/page/n215"
+    },
+    "cap": "Caerleon and the river Usk in 1800"
+   }
+  ]
+ },
+ "ex": null
+}

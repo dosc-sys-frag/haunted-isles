@@ -36,7 +36,22 @@
    "a": "The Red Fairy",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:The_bridges_Ceredigion.png"
-  }
+  },
+  "cap": "The three bridges, one on top of another",
+  "x": [
+   {
+    "f": "megan-rolls-loaf-over-bridge-her",
+    "w": 692,
+    "h": 1100,
+    "c": {
+     "a": "Willy Pogany, in The Welsh Fairy Book by W. Jenkyn Thomas (first published 1907)",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bwb_KU-688-755/page/n307"
+    },
+    "cap": "Megan rolls the loaf over the bridge and her dog goes after it, while the Devil watches",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,70 @@
+{
+ "id": "barrysmiths",
+ "nat": "Wales",
+ "n": "The smiths inside the rock",
+ "pl": "Barry Island, near Barry, Vale of Glamorgan",
+ "k": "strange",
+ "era": "About 1188",
+ "lat": 51.38967,
+ "lon": -3.28129,
+ "tag": "If you put your ear against the rock you could hear hammers",
+ "text": [
+  "Gerald of Wales, who wrote down a great many strange things in the 1100s, was really called Gerald de Barri. His family owned Barry Island and got their name from it. There was nothing on it then but a saint's grave and a chapel covered in ivy. Near the way on to the island there was a rock with a small crack in it, he said, and if you put your ear to the crack you could hear blacksmiths working inside. You could hear the bellows going, and the hammers, and tools being ground, and the fire roaring in the furnace.",
+  "You would think that it was only the sea getting in underneath, he said. But it went on just the same whether the tide was in or out. He didn't say who the blacksmiths were supposed to be.",
+  "The saint was called Baruc, and he was drowned when he was coming over to the island in a boat. There was a well with his name. If you had bad eyes you went to it on Ascension Day, and washed them, and dropped in a pin. By the 1800s there was an inn on the island, and the man who kept it cleaned out the well once and got a whole pint of pins.",
+  "There's a funfair on the island now. Gerald seems to be the last person who heard the smiths, and nobody knows where the crack is."
+ ],
+ "visit": "It's a seaside resort with a station and a funfair. You can walk out along Friars Point, where the pin is, and put your ear to anything you like. Keep off the rocks when the tide is coming in.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Gerald of Wales, The Itinerary through Wales, about 1191",
+   "https://www.gutenberg.org/ebooks/1148"
+  ],
+  [
+   "Wirt Sikes, British Goblins, 1880",
+   "https://www.gutenberg.org/ebooks/34704"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The de Barri family, St Baroc and the chapel in ivy, the small cavity, the smiths, bellows, hammers, grinding, furnaces, at the ebb and the flow",
+   "src": "https://www.gutenberg.org/ebooks/1148"
+  },
+  {
+   "says": "The well, Holy Thursday, the pins, the pint of them, and Baruc drowned from a boat",
+   "src": "https://www.gutenberg.org/ebooks/34704"
+  }
+ ],
+ "im": {
+  "f": "men-working-forge-lancashire-1850s",
+  "w": 1100,
+  "h": 837,
+  "c": {
+   "a": "James Sharples, 1859. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/ujptbmmm"
+  },
+  "cap": "Men working in a forge in Lancashire in the 1850s",
+  "x": [
+   {
+    "f": "cave-sea-mumbles-further-along-same",
+    "w": 1100,
+    "h": 632,
+    "c": {
+     "a": "Edward Donovan, Descriptive Excursions through South Wales and Monmouthshire, 1805",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22039077_0002/page/n127"
+    },
+    "cap": "A cave by the sea at the Mumbles, further along the same coast, in about 1804. It isn't the one at Barry"
+   }
+  ]
+ },
+ "ex": null
+}

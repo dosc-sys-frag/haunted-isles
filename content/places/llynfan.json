@@ -38,7 +38,22 @@
    "a": "SNappa2006",
    "l": "CC BY 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Llyn_y_Fan_Fach_%281323880330%29.jpg"
-  }
+  },
+  "cap": "The lake under its cliffs",
+  "x": [
+   {
+    "f": "woman-lake-combs-her-hair-over",
+    "w": 725,
+    "h": 1100,
+    "c": {
+     "a": "Willy Pogany, in The Welsh Fairy Book by W. Jenkyn Thomas (first published 1907)",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bwb_KU-688-755/page/n19"
+    },
+    "cap": "The woman from the lake combs her hair over the water while the young man holds out his bread",
+    "whole": 1
+   }
+  ]
  },
  "ex": null
 }

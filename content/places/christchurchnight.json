@@ -1,0 +1,70 @@
+{
+ "id": "christchurchnight",
+ "nat": "Wales",
+ "n": "The night on the gravestone",
+ "pl": "Holy Trinity, Christchurch, near Caerleon, Newport",
+ "k": "strange",
+ "era": "Until about 1810",
+ "lat": 51.59927,
+ "lon": -2.94466,
+ "tag": "People who were ill lay on a gravestone all night in the church, and when the squire locked them out the bells began to ring",
+ "text": [
+  "On the night before Corpus Christi, early in the summer of 1803, a traveller called Edward Donovan went up the hill to Christchurch to see an old gravestone, and the door was already open. There was a young man lying on it. He was in his nightcap, on the bare stone, shivering, with his hands up in the air, and his friends were kneeling and sitting all round him. They were watching his face.",
+  "He had fits, and he'd come from the other side of the hills. If you were ill, and you lay on that stone from sunset until morning, it would cure you. It had a man and his wife carved on it, John and Isabella Colmer, who had died in 1376, and nobody could say why it should be them. It only worked on that one night in the year. One year there had been twenty-two people, and if there wasn't room for all of you it was enough to have an arm or a leg touching. The young man had a child of two beside him, whose legs were weak.",
+  "About sixty years before that the squire, Mr Van of Llanwern, had decided that it was all nonsense. He gave orders that nobody was to go, and he had the doors of the church locked. At midnight the bells started. There was nobody in the tower, and they rang without stopping until it got light, and people heard them for miles. He never tried to stop it again.",
+  "One of the friends followed Donovan out into the churchyard and asked him, very anxiously, if he thought that it would do any good. Donovan didn't like to say. He never heard how the young man got on. The church has been on fire twice since then, but the stone is still there, and it's so worn that you can't read the names."
+ ],
+ "visit": "It's a working parish church on the hill above Caerleon. We don't know when it's left open, so ask the parish first if you want to see the stone.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Edward Donovan, Descriptive Excursions through South Wales and Monmouthshire, 1805",
+   "https://archive.org/details/b22039077_0001"
+  ],
+  [
+   "William Coxe, An Historical Tour in Monmouthshire, 1801",
+   "https://archive.org/details/historicaltourin00coxe"
+  ],
+  [
+   "The Church Monuments Society, on the stone",
+   "https://churchmonumentssociety.org/2018/10/26/stories-from-stones-part-2"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The young man in his nightcap, the friends, the child of two with the rickets, twenty-two people, sunset to morning, the one night before Trinity Thursday; Squire Van, the locked doors and the bells; 1803",
+   "src": "https://archive.org/details/b22039077_0001"
+  },
+  {
+   "says": "Children laid on the stone all night, sixteen in 1770",
+   "src": "https://archive.org/details/historicaltourin00coxe"
+  },
+  {
+   "says": "John Colmer and Isabella, who died in 1376; too worn to read",
+   "src": "https://churchmonumentssociety.org/2018/10/26/stories-from-stones-part-2"
+  },
+  {
+   "says": "The fires of 1877 and 1949",
+   "src": "https://britishlistedbuildings.co.uk/300003072-church-of-the-holy-trinity-caerleon"
+  }
+ ],
+ "im": {
+  "f": "gravestone-that-sick-people-lay-all",
+  "w": 514,
+  "h": 1100,
+  "c": {
+   "a": "Edward Donovan, Descriptive Excursions through South Wales and Monmouthshire, 1805",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22039077_0001/page/n239"
+  },
+  "cap": "The gravestone that sick people lay on all night, drawn in about 1804",
+  "whole": 1
+ },
+ "ex": null
+}

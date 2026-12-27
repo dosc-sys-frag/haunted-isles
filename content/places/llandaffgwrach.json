@@ -1,0 +1,56 @@
+{
+ "id": "llandaffgwrach",
+ "nat": "Wales",
+ "n": "The Gwrach y Rhibyn at Llandaff",
+ "pl": "Llandaff, Cardiff",
+ "k": "haunt",
+ "era": "14 November 1877",
+ "lat": 51.49575,
+ "lon": -3.21785,
+ "tag": "She beat on the window with her wings at midnight, and then she went down the street to the inn",
+ "text": [
+  "A farmer was staying with a friend at Llandaff on the night of 14 November 1877. At midnight something screeched outside, and his window shook. He got out of bed and threw it open. A woman was going past in the air, and she looked back at him over her shoulder. She had wings, and long red hair, and a face like chalk and teeth like tusks, and a long black gown that trailed behind her, and as far as he could see there was no body in it.",
+  "People in Wales call her the Gwrach y Rhibyn, and when she comes somebody in the place is going to die. She went and flapped at the window of the next house. He stayed where he was, looking down the dark street, and he saw her go in at the door of the Cow and Snuffers. He watched for a long time, and she didn't come out.",
+  "In the morning they told him that the landlord was dead. He'd died in the night. His name was Llewellyn, and his family had had the inn for three hundred years. The farmer told this to the American consul at Cardiff, whom he met on a walk the next summer. She only comes for the old families, he said."
+ ],
+ "visit": "The pin is on the cathedral, which is open to visitors. The inn was a little way down the hill, and it isn't there now.",
+ "grade": {
+  "last": "14 November 1877",
+  "by": "A farmer who was staying with a friend",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Wirt Sikes, British Goblins, 1880",
+   "https://www.gutenberg.org/ebooks/34704"
+  ],
+  [
+   "Cardiff Records, volume 5, on the Cow and Snuffers",
+   "https://archive.org/details/cardiffrecordsbe05card"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The farmer's story, told in the summer of 1878: midnight, the screech, red hair, face like chalk, tusks, the gown, the wings, the inn door, Llewellyn, three hundred years, the old stock; 14 November 1877",
+   "src": "https://www.gutenberg.org/ebooks/34704"
+  },
+  {
+   "says": "The Cow and Snuffers at Llandaff",
+   "src": "https://archive.org/details/cardiffrecordsbe05card"
+  }
+ ],
+ "im": {
+  "f": "llandaff-cathedral-half-ruins-1830",
+  "w": 707,
+  "h": 1100,
+  "c": {
+   "a": "H. Gastineau, engraved by S. Lacey, about 1830",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/96441400-4eb9-56c9-ac30-9d0ed4c06f49.jpeg"
+  },
+  "cap": "Llandaff Cathedral half in ruins, in about 1830"
+ },
+ "ex": null
+}

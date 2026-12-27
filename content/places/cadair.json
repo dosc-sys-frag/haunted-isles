@@ -30,14 +30,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "cadair",
-  "w": 900,
-  "h": 600,
+  "f": "precipice-cadair-idris-before-1913",
+  "w": 758,
+  "h": 1100,
   "c": {
-   "a": "Entopos",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Cadair_Idris_from_Bwlch_y_Rhiwgyr.jpg"
-  }
+   "a": "A. Morris, Merionethshire, 1913",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/merionethshire00morruoft/page/n48"
+  },
+  "cap": "The precipice on Cadair Idris, before 1913",
+  "x": [
+   {
+    "f": "talyllyn-lake-foot-cadair-idris",
+    "w": 1100,
+    "h": 754,
+    "c": {
+     "a": "David Cox, engraved by W. Radclyffe, in Thomas Roscoe, Wanderings and Excursions in North Wales, 1853 printing",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/wanderingsexcurs00rosciala/page/n436"
+    },
+    "cap": "Tal-y-llyn, the lake at the foot of Cadair Idris"
+   },
+   {
+    "f": "cadair",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Entopos",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Cadair_Idris_from_Bwlch_y_Rhiwgyr.jpg"
+    },
+    "cap": "Cadair Idris with snow along the top"
+   }
+  ]
  },
  "ex": null
 }

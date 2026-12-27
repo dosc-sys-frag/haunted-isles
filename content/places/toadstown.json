@@ -1,0 +1,77 @@
+{
+ "id": "toadstown",
+ "nat": "Wales",
+ "n": "The town of the toads",
+ "pl": "Trellyffaint, near Newport, Pembrokeshire",
+ "k": "strange",
+ "era": "Before 1188",
+ "lat": 52.04785,
+ "lon": -4.79819,
+ "tag": "They hung him up in a tree in a bag to keep the toads off, and the toads climbed the tree",
+ "text": [
+  "There was a tall young man called Seisyllt Longshanks who fell ill, and toads began to come to him. It was as if every toad in the county had been told where he was. His friends sat round the bed and killed them, and the more they killed the more there were. In the end they were too tired to go on. So they found a tall tree and stripped all the leaves off it, and they put him in a bag and hauled him up to the top.",
+  "The toads went up the tree. They ate him, and left the bones.",
+  "A priest called Gerald, who had travelled all over Wales, wrote that down in about 1190. He said that it had happened in his own time, in this part of Pembrokeshire. People say that it was at the farm called Trellyffaint, which means the town of the toads. For generations there was a marble toad on the wall there, over the parlour fireplace. It was dark green, and as big as a real one. Somebody in the family had sent it from Italy. In the 1800s it was cut out of the wall and taken away, and the last that anybody heard of it was in Haverfordwest in 1907."
+ ],
+ "visit": "The pin is on the old tomb, which is on farmland near the coast, and we don't know if there's a right of way to it. The farm is private.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Gerald of Wales, The Itinerary through Wales, about 1191",
+   "https://www.gutenberg.org/ebooks/1148"
+  ],
+  [
+   "Archaeologia Cambrensis, 1864, on Trellyffaint",
+   "https://archive.org/details/archaeologiacamb1864unse"
+  ],
+  [
+   "Emily Pritchard, The History of St Dogmaels Abbey, 1907",
+   "https://archive.org/details/historystdogmae01pritgoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Seisyllt Long Leg, the toads, the tree stripped of its leaves, the bag, the bones; Gerald, about 1190",
+   "src": "https://www.gutenberg.org/ebooks/1148"
+  },
+  {
+   "says": "The dark marble toad over the parlour fireplace, in the middle of a painting of the place, sent from Italy",
+   "src": "https://archive.org/details/archaeologiacamb1864unse"
+  },
+  {
+   "says": "Green-veined marble, as big as life, cut out, at Haverfordwest in 1907",
+   "src": "https://archive.org/details/historystdogmae01pritgoog"
+  }
+ ],
+ "im": {
+  "f": "toad-old-print-isnt-one-toads",
+  "w": 1100,
+  "h": 671,
+  "c": {
+   "a": "Josiah Wood Whymper, 1800s. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/rewu5h9c"
+  },
+  "cap": "A toad, in an old print. It isn't one of the toads of Trellyffaint",
+  "x": [
+   {
+    "f": "church-yews-nevern-village-nearby-1903",
+    "w": 1100,
+    "h": 752,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in South Wales, 1903",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbyways00brad/page/n304"
+    },
+    "cap": "The church and the yews at Nevern, the village nearby, in about 1903"
+   }
+  ]
+ },
+ "ex": null
+}

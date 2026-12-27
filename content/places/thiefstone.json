@@ -1,0 +1,69 @@
+{
+ "id": "thiefstone",
+ "nat": "Wales",
+ "n": "The thief of Llandyfrydog",
+ "pl": "Carreg Leidr, near Llandyfrydog, Llannerch-y-medd, Anglesey",
+ "k": "stones",
+ "era": "About 2000 BC",
+ "lat": 53.33275,
+ "lon": -4.33364,
+ "tag": "He'd stolen the Bible out of the church, and he still has it on his back",
+ "text": [
+  "There's a stone in the corner of a field near Llandyfrydog that looks like a man bending over with a sack on his shoulder. That's what it is. He'd broken into the church one night and taken the Bible, and he was going along the road with it on his back when he saw somebody coming. So he got into the field to hide, and St Tyfrydog, whose church it was, turned him to stone.",
+  "At midnight on Christmas Eve he hears the church clock strike, and he runs round the field three times and back to his place. In one of the old accounts he isn't by himself. There are devils after him, with red-hot pitchforks.",
+  "In the 1780s a man was crossing the same field with his daughter, looking for a cow that they'd lost, and there were some little men there, riding round and round in a ring on ponies. The girl went closer to see, and she was gone. A magician told him to come back a year later, on the same night, with a rope tied round him and four strong men to hold the other end. There she was, riding round with the others. He ran in and got hold of her, and they pulled him out. She asked him if he'd found the cow."
+ ],
+ "visit": "It's in a farmer's field on a quiet lane, about a mile from the church, with a hedge in front of it and nowhere to park. Look over the hedge and don't go in.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "R. P. Hampton Roberts, in Notes and Queries, 27 December 1879",
+   "https://archive.org/details/notesqueries5122unse"
+  ],
+  [
+   "Baring-Gould and Fisher, The Lives of the British Saints, volume 4, 1913",
+   "https://archive.org/details/livesofbritishsa04bariuoft"
+  ],
+  [
+   "John Rhys, Celtic Folklore, Welsh and Manx, 1901",
+   "https://www.gutenberg.org/ebooks/55025"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Bible, the person coming, turned to stone, Christmas Eve at twelve, three times round",
+   "src": "https://archive.org/details/notesqueries5122unse"
+  },
+  {
+   "says": "The sack on his shoulder, and the demons with red-hot pitchforks",
+   "src": "https://archive.org/details/livesofbritishsa04bariuoft"
+  },
+  {
+   "says": "Ifan Gruffydd's daughter in the same field, the little men on ponies, the rope, the cow",
+   "src": "https://www.gutenberg.org/ebooks/55025"
+  },
+  {
+   "says": "About five feet high, in a field by a lane",
+   "src": "https://www.themodernantiquarian.com/site/2343"
+  }
+ ],
+ "im": {
+  "f": "stone-1867-looks-like-man-sack",
+  "w": 992,
+  "h": 1088,
+  "c": {
+   "a": "W. Wynn Williams, in Archaeologia Cambrensis, 1867",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/archaeologiacam02powegoog/page/n399"
+  },
+  "cap": "The stone in 1867. It looks like a man with a sack on his back",
+  "whole": 1
+ },
+ "ex": null
+}

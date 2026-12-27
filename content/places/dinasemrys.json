@@ -30,14 +30,29 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "dinasemrys",
-  "w": 900,
-  "h": 600,
+  "f": "king-lludd-watches-two-dragons-fight",
+  "w": 750,
+  "h": 1100,
   "c": {
-   "a": "Martinvl",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Dinas_Emrys_Spring_2016.jpg"
-  }
+   "a": "The Boy's Mabinogion, edited by Sidney Lanier, 1881",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/boysmabinogionbe00lani/page/n239"
+  },
+  "cap": "King Lludd watches the two dragons fight. In the old tale he buried them at Dinas Emrys",
+  "whole": 1,
+  "x": [
+   {
+    "f": "dinasemrys",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Martinvl",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Dinas_Emrys_Spring_2016.jpg"
+    },
+    "cap": "Dinas Emrys"
+   }
+  ]
  },
  "ex": null
 }

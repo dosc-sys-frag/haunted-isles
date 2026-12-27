@@ -1,0 +1,72 @@
+{
+ "id": "juanwhite",
+ "nat": "Wales",
+ "n": "The Old Woman of the Mountain",
+ "pl": "Mynydd Llanhilleth, near Abertillery, Blaenau Gwent",
+ "k": "haunt",
+ "era": "Until about 1770",
+ "lat": 51.7109,
+ "lon": -3.13265,
+ "tag": "She was always a little way in front of you, and by the time you knew who she was you were lost",
+ "text": [
+  "When there was a mist on the mountain above Llanhilleth you'd see a poor old woman walking in front of you. She had a hat with four corners, and her apron thrown over her shoulder, and she was carrying a wooden can for milk. You were glad to see her, because she'd know the way. So you walked faster to catch her up. She never got any nearer, and she never looked round.",
+  "Sometimes she called out, \"Wow up!\" You'd hear it close to your ear, and a moment later you'd hear it again on the other side of the valley. The road began to look different. People thought that they were nearly home and found that they'd been walking the other way for hours. They said that she was a woman called Juan White, who used to live round there and was a witch. She was dead. Nobody had been led astray on the mountain until after that.",
+  "Robert Williams of Llangattock ran after her one night on the Black Mountain, and put his foot in a bog, and he heard her laugh. Then for some reason he got out his knife, and she vanished. When he looked round he saw that he was in the most dangerous part of the whole mountain.",
+  "Edmund Jones, who wrote this down, was a minister, and she had caught him as well. He had been crossing the mountain at Llanhilleth all his life, and it's only a mile and a half long, and he was lost on it in broad daylight two or three times. The next time that there was a mist he shouted at her to do her worst, and he got home. By the 1770s, when he was old, people hardly ever saw her. He said that so many people had taken to going to chapel that she'd had to go down into the coal pits."
+ ],
+ "visit": "There's a road over the top of the mountain, past the old church of St Illtyd. It's open and it gets thick mist, so take a map, and don't follow anybody.",
+ "grade": {
+  "last": "About 1770",
+  "by": "People crossing the mountain in the mist",
+  "temper": 4,
+  "place": 5
+ },
+ "src": [
+  [
+   "Edmund Jones, A Relation of Apparitions of Spirits, 1780",
+   "https://archive.org/details/ARelationOfApparitionsOfSpirits_831"
+  ],
+  [
+   "Wirt Sikes, British Goblins, 1880",
+   "https://www.gutenberg.org/ebooks/34704"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The hat with four corners, the apron, the wooden can, Wow up, Juan White, Robert Williams and the knife, and the times that Jones lost his own way; driven down into the coal pits; The hauntings, up to about 1770",
+   "src": "https://archive.org/details/ARelationOfApparitionsOfSpirits_831"
+  },
+  {
+   "says": "Who she was said to be, and how he had it from Jones",
+   "src": "https://www.gutenberg.org/ebooks/34704"
+  }
+ ],
+ "im": {
+  "f": "old-woman-mountain-two-people-road",
+  "w": 643,
+  "h": 960,
+  "c": {
+   "a": "T. H. Thomas, in British Goblins by Wirt Sikes, 1880",
+   "l": "Out of copyright",
+   "u": "https://www.gutenberg.org/ebooks/34704"
+  },
+  "cap": "The Old Woman of the Mountain, and two people on the road below who have seen her",
+  "whole": 1,
+  "x": [
+   {
+    "f": "old-woman-llanuwchllyn-north-wales-1898",
+    "w": 552,
+    "h": 699,
+    "c": {
+     "a": "From a photograph of 1898, in Highways and Byways in North Wales, 1898",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924028053829/page/n460"
+    },
+    "cap": "An old woman at Llanuwchllyn in north Wales in 1898, in the sort of tall hat people used to wear. She isn't the one on the mountain",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

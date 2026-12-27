@@ -1,0 +1,82 @@
+{
+ "id": "moldghost",
+ "nat": "Wales",
+ "n": "The golden ghost",
+ "pl": "Bryn yr Ellyllon, Mold, Flintshire",
+ "k": "haunt",
+ "era": "Until 1833",
+ "lat": 53.16709,
+ "lon": -3.13321,
+ "tag": "Nobody would cross the field at night, because of a giant in a coat of gold",
+ "text": [
+  "There was a mound in a field beside the Chester road, just outside Mold, and it was called the Goblins' Hill. People went the long way round. In about 1808 a woman was taking her husband home from the pub, and something crossed the road in front of them and went up on to the mound. It was enormous, and it had on a coat of gold that shone like the sun. She was so frightened that she had a fit. He was sober at once. She told people about it the next morning, and one of them was a farmer called John Langford. The vicar looked into it afterwards, and he was sure that she'd told this story years before anybody dug there.",
+  "A girl called Nancy saw it too, when she was bringing in the cows. A dressmaker met it on her way home one night, and they say that she was never right in the head again.",
+  "In 1833 John Langford was farming the field himself, and he told his men to shovel the top off the mound to fill in a hole. They came to some very big stones, and under the stones there were bones, and round the bones there was a cape made of gold. It was all beaten out of one piece, and it was four thousand years old, though nobody knew that. Langford threw it in the hedge while they had their dinner. People broke bits off it and had them made into rings.",
+  "Nancy was on her deathbed by then. Somebody went and told her that they'd dug up the ghost, and she was very pleased. The cape has been put back together, and it's in the British Museum. It would only fit a small woman, or a child."
+ ],
+ "visit": "The mound was levelled a long time ago, and there are houses beside the Chester road where it was. The cape is in the British Museum, in London, and it's free to go in.",
+ "grade": {
+  "last": "In the 1820s",
+  "by": "A dressmaker on her way home at night",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "The vicar of Mold and John Langford, in Archaeologia, volume 26, 1836",
+   "https://archive.org/details/s2id13276850"
+  ],
+  [
+   "Curious Clwyd, on the Mold gold cape",
+   "https://www.mythslegendsodditiesnorth-east-wales.co.uk/mold-gold-cape"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The woman and her husband, the coat of gold like the sun, told years before, to John Langford among others; the stones, the bones, the hedge, the rings; found on 11 October 1833; 1808",
+   "src": "https://archive.org/details/s2id13276850"
+  },
+  {
+   "says": "Nancy, the dressmaker, the path that nobody used, the deathbed; the British Museum; a woman or a young person",
+   "src": "https://www.mythslegendsodditiesnorth-east-wales.co.uk/mold-gold-cape"
+  }
+ ],
+ "im": {
+  "f": "part-gold-cape-mound-drawn-full",
+  "w": 903,
+  "h": 1100,
+  "c": {
+   "a": "Archaeologia, volume 26, 1836",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/s2id13276850/page/n540"
+  },
+  "cap": "Part of the gold cape from the mound, drawn at its full size in 1836",
+  "x": [
+   {
+    "f": "pieces-cape-they-were-1836",
+    "w": 1100,
+    "h": 703,
+    "c": {
+     "a": "Archaeologia, volume 26, 1836",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/s2id13276850/page/n538"
+    },
+    "cap": "The pieces of the cape, as they were in 1836",
+    "whole": 1
+   },
+   {
+    "f": "mold-1830-few-years-before-mound",
+    "w": 1100,
+    "h": 648,
+    "c": {
+     "a": "H. Gastineau, in Wales Illustrated, 1830",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/walesillustrated01gast/page/n117"
+    },
+    "cap": "Mold in about 1830, a few years before the mound was dug into"
+   }
+  ]
+ },
+ "ex": null
+}

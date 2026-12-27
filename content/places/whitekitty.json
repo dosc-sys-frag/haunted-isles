@@ -1,0 +1,70 @@
+{
+ "id": "whitekitty",
+ "nat": "Wales",
+ "n": "White Kitty",
+ "pl": "Pumlumon, near Ponterwyd, Ceredigion",
+ "k": "haunt",
+ "era": "1705",
+ "lat": 52.49504,
+ "lon": -3.75304,
+ "tag": "The shepherds would go anywhere on the mountain, except up one little stream",
+ "text": [
+  "In 1829 a man who had gone fishing on Pumlumon wanted to try a stream that came down through the rocks beside a ruined cottage. He had two shepherds with him, Evan and Lewis Jones. They stopped. \"In the name of heaven, sir, don't go,\" said Lewis. \"You'll meet White Kitty.\" He went up without them. He didn't see her. But when he came down they were still standing where he'd left them, and he asked them who she was.",
+  "Her name was Catrin Humphrey, and a hundred and twenty years before that she had lived in the cottage with her husband, Rowlant. They'd been married for less than a year, and she was expecting a baby. One day in the autumn of 1705 she walked over the mountain to the market at Machynlleth, with some chickens to sell, so that she could buy a few things for it. She came back with some of the other shepherds' wives, and said goodbye to the last of them two miles from home. She had the dog with her. Then it got dark, and there was the worst thunderstorm that anybody could remember.",
+  "Rowlant was out looking for her all night. Just before it got light the dog came scratching at the door by itself. It ran a little way and came back, and ran again, until he followed it. It took him over the hill to the edge of a bog. Her basket was standing there with the shopping still in it. Out in the middle of the bog there was one corner of the red cloak that she'd been married in.",
+  "When there's a really bad storm she's out there, all in white, going past on the wind."
+ ],
+ "visit": "It's a wild part of the mountain above the Nant-y-moch reservoir, without paths, and the bogs are deep. That's what killed her. You can look up at Pumlumon from the road by the water.",
+ "grade": {
+  "last": "In the 1820s",
+  "by": "Two shepherds who wouldn't go near",
+  "temper": 1,
+  "place": 5
+ },
+ "src": [
+  [
+   "The Cambrian Quarterly Magazine, October 1829",
+   "https://archive.org/details/cambrianquarter03unkngoog"
+  ],
+  [
+   "The County Times, on White Kitty",
+   "https://www.bracknellnews.co.uk/news/18835566.haunted-powys---five-tales-fright-horror-halloween/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The fisherman, Evan and Lewis Jones, Catrin and Rowlant Humphrey, the autumn of 1705, Machynlleth market, the storm, the dog, the basket and the red cloak, and the figure in white in the storms; 1829",
+   "src": "https://archive.org/details/cambrianquarter03unkngoog"
+  },
+  {
+   "says": "The story as it's told now",
+   "src": "https://www.bracknellnews.co.uk/news/18835566.haunted-powys---five-tales-fright-horror-halloween/"
+  }
+ ],
+ "im": {
+  "f": "falls-river-rheidol-which-comes-down",
+  "w": 860,
+  "h": 1100,
+  "c": {
+   "a": "Thomas Roscoe, Wanderings and Excursions in South Wales, 1854 edition",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/wanderingsexc00rosc/page/n96"
+  },
+  "cap": "The falls on the river Rheidol, which comes down off Pumlumon, in the 1830s. It isn't White Kitty's stream",
+  "x": [
+   {
+    "f": "top-river-towy-same-empty-hills",
+    "w": 1100,
+    "h": 763,
+    "c": {
+     "a": "F. L. Griggs, in Highways and Byways in South Wales, 1903",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbyways00brad/page/n135"
+    },
+    "cap": "The top of the river Towy, in the same empty hills further south, in about 1903"
+   }
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,65 @@
+{
+ "id": "parcymarw",
+ "nat": "Wales",
+ "n": "The Field of the Dead",
+ "pl": "Parc y Meirw, Llanllawer, near Fishguard, Pembrokeshire",
+ "k": "stones",
+ "era": "About 2000 BC",
+ "lat": 51.98551,
+ "lon": -4.9156,
+ "tag": "Nobody would walk past the stones after dark, so there was another path, for the night",
+ "text": [
+  "Eight great stones stand in a line at the edge of a lane near Fishguard. They're up to sixteen feet long, and four of them are still upright, and a bank has been built up round them so that they look like part of the hedge. The field is called Parc y Meirw, which means the Field of the Dead. If you go along there at night you'll meet a woman in white.",
+  "A battle was fought here once, people said, because two armies both wanted the stones. Close by there was a tomb. A man who was writing the history of the county pulled it to pieces in about 1800 to see what was in it.",
+  "In the daytime people walked straight past. When it was dark they turned off just before they got to the stones, and went over the fields, and came back into the lane when they were safely on the other side. One visitor in the 1860s said that it took them nearly a mile out of their way. They'd done it for so many years that there was a proper path there, and when the land was fenced in somebody had to put stiles on it."
+ ],
+ "visit": "They're in the hedge bank beside a narrow lane, and you can see them from the road. There's no parking to speak of.",
+ "grade": {
+  "last": "In the 1880s",
+  "by": "Anybody who was rash enough to go that way at night",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "E. L. Barnwell, in Archaeologia Cambrensis, 1868",
+   "https://archive.org/details/archaeologiacamb1868unse"
+  ],
+  [
+   "Edward Laws, The History of Little England beyond Wales, 1888",
+   "https://archive.org/details/b21781023"
+  ],
+  [
+   "The Somersetshire Archaeological Society, 1876, on the stiles",
+   "https://archive.org/details/proceedings21some"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Field of the Dead, the battle for the stones, the lady in white, the detour of nearly a mile, the cromlech that Fenton pulled down, sixteen feet; The carriage, about 1800",
+   "src": "https://archive.org/details/archaeologiacamb1868unse"
+  },
+  {
+   "says": "Eight stones, four standing, the ghost still believed in, the path time out of mind",
+   "src": "https://archive.org/details/b21781023"
+  },
+  {
+   "says": "The path with its own stiles",
+   "src": "https://archive.org/details/proceedings21some"
+  }
+ ],
+ "im": {
+  "f": "stones-1866-man-dog-tallest-one",
+  "w": 1100,
+  "h": 404,
+  "c": {
+   "a": "J. T. Blight, in Archaeologia Cambrensis, 1868",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/archaeologiacamb1868unse/page/n207"
+  },
+  "cap": "The stones in 1866, with a man and a dog at the tallest one",
+  "whole": 1
+ },
+ "ex": null
+}

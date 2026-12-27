@@ -49,7 +49,21 @@
    "a": "Clint Budd from About 15 miles North of Swansea, Wales",
    "l": "CC BY 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Newton_House,_Dynefwr_Parc_-_Feb_2019_-_EXPLORED_-_Flickr_-_Clint_Budd.jpg"
-  }
+  },
+  "cap": "Newton House among its trees",
+  "x": [
+   {
+    "f": "newton-house-1820s-plain-white-called",
+    "w": 1100,
+    "h": 749,
+    "c": {
+     "a": "J. P. Neale, Views of the Seats of Noblemen and Gentlemen, 1820s",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gri_33125012648107/page/n243"
+    },
+    "cap": "Newton House in the 1820s, when it was plain and white and called Dinevor Castle"
+   }
+  ]
  },
  "ex": null
 }

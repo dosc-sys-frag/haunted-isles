@@ -39,14 +39,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "rhossili",
-  "w": 500,
-  "h": 281,
+  "f": "worms-head-cliffs-drawn-1814",
+  "w": 1100,
+  "h": 726,
   "c": {
-   "a": "Llywelyn2000",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Worm%27s_Head_%28Welsh_-_Pen_Pyrrod%29%2C_Rhossili%2C_Penrhyn_G%C5%B5yr%2C_Cymru_%28Wales%29_24.jpg"
-  }
+   "a": "William Daniell, A Voyage Round Great Britain, volume 1, 1814",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/voyageroundgreat01aytorich/page/n112"
+  },
+  "cap": "The Worm's Head from the cliffs, drawn in about 1814",
+  "x": [
+   {
+    "f": "rhossili",
+    "w": 500,
+    "h": 281,
+    "c": {
+     "a": "Llywelyn2000",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Worm%27s_Head_%28Welsh_-_Pen_Pyrrod%29%2C_Rhossili%2C_Penrhyn_G%C5%B5yr%2C_Cymru_%28Wales%29_24.jpg"
+    },
+    "cap": "The Worm's Head from the air"
+   }
+  ]
  },
  "ex": null
 }
