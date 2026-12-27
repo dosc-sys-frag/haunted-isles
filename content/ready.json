@@ -1300,6 +1300,16 @@
 "words": "8dc4880c4c",
 "said": "Read through both readers and once more at the end; mended"
 },
+"date:1-11-old-new-year-s-eve-11-january": {
+"words": "f336c58af4",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:1-13-hen-galan-old-new-year-13-january": {
+"words": "33de3bdd24",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:1-13-old-new-year-13-january": {
 "words": "6715948bee",
 "said": "Read through both readers and once more at the end; mended"
@@ -1317,6 +1327,11 @@
 "words": "6e9ba97800",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
 },
+"date:1-23-wassail-saturday-23-january-2027": {
+"words": "c145379e72",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:1-25-st-dwynwen-s-day-25-january": {
 "words": "f7c16ba954",
 "said": "Read through both readers and once more at the end; mended"
@@ -1325,6 +1340,11 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8934a48390"
+},
+"date:1-5-old-christmas-day-5-january": {
+"words": "1ded15cd14",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:1-5-old-christmas-eve-5-january": {
 "words": "b83a433e6d",
@@ -1338,6 +1358,11 @@
 "date:1-6-the-haxey-hood-6-january": {
 "words": "88ceacd2e6",
 "said": "Read on the calendar as it will be on the night."
+},
+"date:1-6-twelfth-day-6-january": {
+"words": "dbdf25b03c",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:1-6-twelfth-day-6-january-1533": {
 "words": "ffd32292ba",
@@ -1427,9 +1452,24 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "62110399b6"
 },
+"date:10-31-halloween-31-october": {
+"words": "4ffd4d09a3",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:10-31-halloween-31-october-1590": {
+"words": "0bb7af0764",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:10-31-samhain-31-october": {
 "words": "4bc5d0df99",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
+},
+"date:10-31-samhain-halloween-31-october": {
+"words": "dee1c68d0f",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:11-0-early-november": {
 "pictures": "97d170e155",
@@ -1446,9 +1486,19 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "d85ac1ca75"
 },
+"date:11-0-samhain-early-november": {
+"words": "bbc1910239",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:11-1-all-souls-1-november": {
 "words": "6387261c69",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:11-1-all-souls-eve-1-november": {
+"words": "7101e1e5da",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:11-1-st-rumbold-s-birthday-1-november": {
 "words": "eb4d0536cf",
@@ -1463,6 +1513,11 @@
 "words": "a543b5d4ab",
 "said": "Read through both readers and once more at the end; mended"
 },
+"date:11-11-martinmas-11-november": {
+"words": "7ee4b3c892",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:11-14-14-november-1877": {
 "words": "74281077d9",
 "said": "Read through both readers and once more at the end; mended"
@@ -1475,6 +1530,11 @@
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "fd1d710ac6"
+},
+"date:11-2-all-souls-day-2-november": {
+"words": "0c791e7df4",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:11-20-deadman-s-day-20-november": {
 "words": "6449b50311",
@@ -1491,6 +1551,11 @@
 "date:11-5-5-november": {
 "words": "eb37fa4e9c",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:11-5-bonfire-night-5-november": {
+"words": "9a7df61058",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:11-7-7-november-1907": {
 "words": "1542293ce3",
@@ -1532,6 +1597,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8f3dcbb354"
 },
+"date:12-21-winter-solstice-about-21-december": {
+"words": "267a9f7a8b",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:12-22-22-december-1550": {
 "words": "6528dc7ef2",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
@@ -1554,6 +1624,16 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "a2f0c44e4c"
 },
+"date:12-24-christmas-eve-24-december": {
+"words": "0a75e7c33f",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:12-24-christmas-eve-24-december-1969": {
+"words": "68a8ee84d9",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:12-24-christmas-eve-at-midnight": {
 "words": "8a4a153101",
 "said": "Read through both readers and once more at the end; mended"
@@ -1561,6 +1641,11 @@
 "date:12-24-rumbald-night-christmas-eve": {
 "words": "a2c6f095cd",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
+"pictures": "97d170e155"
+},
+"date:12-24-rumbald-night-christmas-eve-24-dec": {
+"words": "8e18899f0d",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
 "pictures": "97d170e155"
 },
 "date:12-25-christmas": {
@@ -1583,6 +1668,26 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b223746f64"
 },
+"date:12-25-christmas-day-25-december": {
+"words": "397754bc16",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:12-25-christmas-day-25-december-1642": {
+"words": "fbf2b6c95b",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:12-25-christmas-day-25-december-1763": {
+"words": "4449964eb0",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:12-25-christmas-day-25-december-1964": {
+"words": "08b58b07f4",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:12-25-christmas-morning-1964": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -1602,6 +1707,16 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "151e6143ab"
 },
+"date:12-26-boxing-day-26-december-1900": {
+"words": "df118d6253",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:12-26-boxing-day-26-december-1980": {
+"words": "04c6dbd596",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:12-27-27-december-1981": {
 "words": "92c11c7eb0",
 "said": "Read with their places by both readers; the line on the calendar makes sense alone"
@@ -1610,14 +1725,25 @@
 "words": "27d71af784",
 "said": "Read through both readers and once more at the end; mended"
 },
+"date:12-28-childermas-holy-innocents-day-28-d": {
+"words": "69a4966196",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:12-31-hogmanay-new-year-s-eve-31-decembe": {
+"words": "34e6aab278",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:12-31-new-year-s-eve": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "19cf11fd1b"
 },
 "date:12-31-new-year-s-eve-31-december": {
-"words": "be7fa39601",
-"said": "Read through both readers and once more at the end; mended"
+"words": "2debdcd2bb",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:2-0-early-february": {
 "pictures": "97d170e155",
@@ -1655,6 +1781,11 @@
 "words": "7eb02c1c35",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
 },
+"date:2-1-imbolc-st-brigid-s-day-1-february": {
+"words": "9520e3595c",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:2-16-16-february-1642": {
 "words": "975b546dce",
 "said": "Read through both readers and once more at the end; mended"
@@ -1670,6 +1801,11 @@
 "date:2-20-20-february": {
 "words": "63487f1c35",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:2-20-st-wulfric-s-day-20-february": {
+"words": "3e4543ae26",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:2-24-24-february-1716": {
 "words": "1ba7361e83",
@@ -1720,6 +1856,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "2f2ca5e198"
 },
+"date:3-17-st-patrick-s-day-17-march": {
+"words": "e0101b712d",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:3-17-st-patrick-s-day-17-march-1497": {
 "words": "963e17a850",
 "said": "Read through both readers and once more at the end; mended"
@@ -1733,9 +1874,19 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "c9f8bba66b"
 },
+"date:3-20-spring-equinox-about-20-march": {
+"words": "80bf912988",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:3-25-25-march-1738": {
 "words": "a320238677",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:3-25-lady-day-25-march-1738": {
+"words": "092e0b9a3b",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:3-27-27-march-1742": {
 "words": "6d272667af",
@@ -1775,6 +1926,11 @@
 "words": "5ffc886aad",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
 },
+"date:4-24-st-mark-s-eve-24-april": {
+"words": "55b99925de",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:4-4-4-april-1957": {
 "words": "48476a32d0",
 "said": "Read through both readers and once more at the end; mended"
@@ -1782,6 +1938,11 @@
 "date:5-0-a-tuesday-in-may-1973": {
 "words": "53633ad0c8",
 "said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
+"date:5-0-beltane-the-beginning-of-may": {
+"words": "4b59027958",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:5-0-early-may": {
 "pictures": "97d170e155",
@@ -1822,9 +1983,25 @@
 "words": "9ed4e157d0",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
 },
+"date:5-1-beltane-may-day-1-may": {
+"words": "38c452316c",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:5-1-beltane-may-day-1-may-1695": {
+"words": "4f7a305894",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:5-1-calan-mai-may-day-1-may": {
+"words": "ed53d847fd",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:5-1-may-day-1-may": {
-"words": "514e44c8fc",
-"said": "Read through both readers and once more at the end; mended"
+"words": "36f0c79135",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:5-1-may-morning-1-may": {
 "words": "87ccd85fa7",
@@ -1913,6 +2090,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "8dbd029e0b"
 },
+"date:6-21-summer-solstice-about-21-june": {
+"words": "bf1aceccf4",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:6-22-22-june-1728": {
 "words": "7d0146ff63",
 "said": "Read through both readers and once more at the end; mended"
@@ -1920,6 +2102,16 @@
 "date:6-23-midsummer-eve": {
 "words": "69f2eaadc8",
 "said": "Two readers and a last reader, 26 December 2026. Contradictions, repeats and lines with two people called he were mended and read once more",
+"pictures": "97d170e155"
+},
+"date:6-23-midsummer-eve-23-june": {
+"words": "c1d8f8d7a5",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:6-23-midsummer-eve-23-june-1745": {
+"words": "4d54c531d2",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
 "pictures": "97d170e155"
 },
 "date:6-23-midsummer-s-evening-1745": {
@@ -1932,9 +2124,19 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "e6b57cc695"
 },
+"date:6-23-st-john-s-eve-midsummer-eve-23-june": {
+"words": "d17ff6503d",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:6-24-midsummer-day-24-june": {
 "words": "cf61ead1e2",
 "said": "Read with their places by both readers; the line on the calendar makes sense alone"
+},
+"date:6-24-midsummer-day-24-june-1694": {
+"words": "1cf0415bea",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:6-30-30-june-1921": {
 "words": "706b6bd511",
@@ -1962,9 +2164,19 @@
 "words": "4cfda6d70e",
 "said": "Read through both readers and once more at the end; mended"
 },
+"date:7-24-st-declan-s-day-24-july": {
+"words": "292d72177f",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:7-25-25-july-1603": {
 "words": "dc29f263f4",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:7-25-st-james-s-day-25-july-1603": {
+"words": "9acd24da9c",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:7-25-st-james-s-night-25-july": {
 "words": "2c1700f87f",
@@ -1975,6 +2187,11 @@
 "said": "read afresh 25 December 2026, left as it is",
 "words": "b5c116b2ac"
 },
+"date:7-31-lughnasa-about-31-july": {
+"words": "0a18fdafd7",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:7-31-lughnasa-the-end-of-july": {
 "words": "120c67d4af",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
@@ -1982,6 +2199,11 @@
 "date:7-4-4-july": {
 "words": "b1e27ee888",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:7-4-old-midsummer-eve-4-july": {
+"words": "77899a4227",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:7-5-5-july-1577": {
 "words": "0bd9ad98bd",
@@ -2017,6 +2239,11 @@
 "date:8-1-1-august": {
 "words": "c97611eb7c",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:8-1-lughnasa-1-august": {
+"words": "fc4a8afeb6",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:8-16-16-august-1660": {
 "words": "130e50fac8",
@@ -2089,6 +2316,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "1d16f43d2b"
 },
+"date:9-22-autumn-equinox-about-22-september": {
+"words": "579936101b",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
 "date:9-23-23-september-1954": {
 "words": "6fc019be2c",
 "said": "Read through both readers and once more at the end; mended"
@@ -2104,6 +2336,11 @@
 "date:9-29-29-september-1662": {
 "words": "3998c59118",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:9-29-michaelmas-29-september-1662": {
+"words": "268d29b2e5",
+"said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
 },
 "date:9-3-3-september-1651": {
 "words": "5a3ef531a2",
