@@ -85,8 +85,8 @@
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "aldworth": {
-"words": "6452cb0531",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "5a8f7fad8f",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
 "pictures": "907efaa877"
 },
 "alkmund": {
@@ -319,6 +319,11 @@
 "said": "Both readers, all BAD ones mended, last reading clean",
 "pictures": "ddb044460b"
 },
+"bisham": {
+"words": "e8cbc7f998",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "f4ea76934e"
+},
 "bishoptonfairyhill": {
 "pictures": "5a6dcbc84c",
 "words": "e2c3a6b47a",
@@ -438,6 +443,11 @@
 "pictures": "5d304d1cf5",
 "words": "177ff274bf",
 "said": "Read through both readers and once more at the end; mended"
+},
+"bradfield": {
+"words": "ac8d7a5c8f",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "cca391bb89"
 },
 "bradfordcharm": {
 "pictures": "52dca3b203",
@@ -710,8 +720,8 @@
 "words": "afc1eadf24"
 },
 "caversham": {
-"words": "6dddbc3d83",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "98420ddba1",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
 "pictures": "f21566ba58"
 },
 "cerne": {
@@ -885,8 +895,8 @@
 "said": "Both readers have been through it and what they found was mended. Nothing gives the ending away too soon."
 },
 "combegibbet": {
-"words": "b917139b50",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "f95d533d35",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
 "pictures": "17fb249a08"
 },
 "combwell": {
@@ -950,8 +960,9 @@
 "said": "Read by both readers and once more after the last change."
 },
 "county:berkshire": {
-"words": "1b9d21092c",
-"said": "Both readers, both mended: who said it, how the scales worked, what the old man said"
+"words": "2db4ebd897",
+"said": "Read after the last change",
+"pictures": "97d170e155"
 },
 "county:buckinghamshire": {
 "words": "d9f1ea0d1f",
@@ -1287,6 +1298,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "3acdf3b67d"
 },
+"date:1-0-january-1662": {
+"words": "7d13868c49",
+"said": "Read after the last change",
+"pictures": "97d170e155"
+},
 "date:1-0-january-1762": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -1539,6 +1555,11 @@
 "date:11-2-all-souls-day-2-november": {
 "words": "0c791e7df4",
 "said": "27 December: the label now has the name of the night and the date (tools/feasts.py). Read by Claude, not by the two readers. New words at Cadnam, Knightlow Hill and Warminster",
+"pictures": "97d170e155"
+},
+"date:11-2-all-souls-day-2-november-1907": {
+"words": "900527c3b2",
+"said": "Read after the last change",
 "pictures": "97d170e155"
 },
 "date:11-20-deadman-s-day-20-november": {
@@ -1897,6 +1918,11 @@
 "words": "6d272667af",
 "said": "Read through both readers and once more at the end; mended"
 },
+"date:3-6-6-march-1676": {
+"words": "9976eea9ac",
+"said": "Read after the last change",
+"pictures": "97d170e155"
+},
 "date:4-0-april-1668": {
 "words": "a3af10530f",
 "said": "Read through both readers and once more at the end; mended"
@@ -2218,6 +2244,11 @@
 "words": "f22940dd08",
 "said": "Read through both readers and once more at the end; mended"
 },
+"date:8-0-august-1649": {
+"words": "a42dbcd0d2",
+"said": "Read after the last change",
+"pictures": "97d170e155"
+},
 "date:8-0-august-1678": {
 "words": "7febe548f6",
 "said": "Read through both readers and once more at the end; mended"
@@ -2263,6 +2294,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "b52289c5d3"
 },
+"date:8-23-23-august-1628": {
+"words": "f3b1292180",
+"said": "Read after the last change",
+"pictures": "97d170e155"
+},
 "date:8-4-4-august-1577": {
 "pictures": "97d170e155",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -2284,6 +2320,11 @@
 "date:9-0-late-september-1507": {
 "words": "1a94b1144f",
 "said": "Read through both readers and once more at the end; mended"
+},
+"date:9-0-september-1538": {
+"words": "fd8792313d",
+"said": "Read after the last change",
+"pictures": "97d170e155"
 },
 "date:9-0-september-1874": {
 "words": "dfaddbb284",
@@ -3223,7 +3264,7 @@
 },
 "herne": {
 "pictures": "f959ec7e23",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
 "words": "e9e06582e7"
 },
 "herstmonceux": {
@@ -3281,6 +3322,11 @@
 "words": "b39808b66c",
 "said": "Read through both readers and once more at the end; mended"
 },
+"hoebenham": {
+"words": "73733a5eaa",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "d9593f2dbb"
+},
 "holypool": {
 "pictures": "2758ab36ac",
 "words": "ac5a37b4ae",
@@ -3325,6 +3371,11 @@
 "pictures": "dbb920f703",
 "said": "Read through both readers and once more at the end; mended",
 "words": "4a2324c021"
+},
+"hurley": {
+"words": "628deb4c5a",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "26a9b8f892"
 },
 "huwllwyd": {
 "pictures": "bb6dfcb303",
@@ -3392,8 +3443,8 @@
 "said": "Read through both readers and once more at the end; mended"
 },
 "kennetspells": {
-"words": "1fab34aee6",
-"said": "Both readers, all BAD ones mended, last reading clean",
+"words": "ea122aa02f",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
 "pictures": "743da896d1"
 },
 "kilkea": {
@@ -4679,6 +4730,11 @@
 "words": "d7e514e49e",
 "said": "Read through both readers and once more at the end; mended"
 },
+"ostrich": {
+"words": "0b35d454c7",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "d6efed5b54"
+},
 "overtoun": {
 "pictures": "4ad749c784",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -5233,6 +5289,11 @@
 "pictures": "8a04f22301",
 "words": "9a183934d3",
 "said": "Read through both readers and once more at the end; mended"
+},
+"southcote": {
+"words": "30e73943fb",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "99ce3d335c"
 },
 "soutra": {
 "pictures": "7cac0f3cce",
@@ -6081,6 +6142,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "775205e749"
 },
+"swallowfield": {
+"words": "9ad3bfad8b",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "2d1a8cd4e3"
+},
 "swinecharmer": {
 "pictures": "6077ec28d0",
 "words": "8846766e03",
@@ -6321,6 +6387,11 @@
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "ab8cd2bc02"
 },
+"wellhouse": {
+"words": "a070f81563",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "35f2aefe7c"
+},
 "wemyss": {
 "pictures": "6392a33b1a",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
@@ -6425,6 +6496,11 @@
 "pictures": "470ab9f70d",
 "words": "e41019f763",
 "said": "Read through both readers and once more at the end; mended"
+},
+"windsorcastle": {
+"words": "933942eaf2",
+"said": "Both readers, and the sentences again after the last change. Nothing given away too early",
+"pictures": "56955f3d3a"
 },
 "winefride": {
 "pictures": "7d3bd53fa3",

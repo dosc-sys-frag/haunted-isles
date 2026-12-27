@@ -4,7 +4,7 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"fb080e41af",
+"11558dfb49",
 "2026-12-27"
 ],
 "counties/aberdeenshire/index.html": [
@@ -28,7 +28,7 @@
 "2026-12-27"
 ],
 "counties/berkshire/index.html": [
-"98ac58fe89",
+"82f84fcd05",
 "2026-12-27"
 ],
 "counties/buckinghamshire/index.html": [
@@ -316,7 +316,7 @@
 "2026-12-27"
 ],
 "place:aldworth": [
-"7f1498de24",
+"4a9cee610a",
 "2026-12-27"
 ],
 "place:alkmund": [
@@ -503,6 +503,10 @@
 "edeb3a5b59",
 "2026-12-27"
 ],
+"place:bisham": [
+"9c8e3839fb",
+"2026-12-27"
+],
 "place:bishoptonfairyhill": [
 "959ee698f2",
 "2026-12-27"
@@ -597,6 +601,10 @@
 ],
 "place:boybishop": [
 "538b9f318b",
+"2026-12-27"
+],
+"place:bradfield": [
+"15fe49cb40",
 "2026-12-27"
 ],
 "place:bradfordcharm": [
@@ -816,7 +824,7 @@
 "2026-12-26"
 ],
 "place:caversham": [
-"2543a65835",
+"9715cfbc60",
 "2026-12-27"
 ],
 "place:cerne": [
@@ -956,7 +964,7 @@
 "2026-12-27"
 ],
 "place:combegibbet": [
-"a9a68b55a3",
+"bd7fcd5c0b",
 "2026-12-27"
 ],
 "place:combwell": [
@@ -1683,6 +1691,10 @@
 "d7e15d06a2",
 "2026-12-27"
 ],
+"place:hoebenham": [
+"e1f79f01ce",
+"2026-12-27"
+],
 "place:holypool": [
 "80cd75142c",
 "2026-12-27"
@@ -1718,6 +1730,10 @@
 "place:hurlers": [
 "0ea825c868",
 "2026-12-26"
+],
+"place:hurley": [
+"53bb85a266",
+"2026-12-27"
 ],
 "place:huwllwyd": [
 "b5aad9ec51",
@@ -1772,7 +1788,7 @@
 "2026-12-27"
 ],
 "place:kennetspells": [
-"f98dd08ce0",
+"153c08645c",
 "2026-12-27"
 ],
 "place:kilkea": [
@@ -2299,6 +2315,10 @@
 "22fe7f11f6",
 "2026-12-27"
 ],
+"place:ostrich": [
+"c244a6d50b",
+"2026-12-27"
+],
 "place:overtoun": [
 "d7295a134b",
 "2026-12-26"
@@ -2695,6 +2715,10 @@
 "83b6a0738f",
 "2026-12-27"
 ],
+"place:southcote": [
+"feea402e15",
+"2026-12-27"
+],
 "place:soutra": [
 "04d8405b77",
 "2026-12-27"
@@ -2790,6 +2814,10 @@
 "place:suttonhoo": [
 "1bd63466b6",
 "2026-12-26"
+],
+"place:swallowfield": [
+"e42f2b9ddd",
+"2026-12-27"
 ],
 "place:swinecharmer": [
 "87d9383c50",
@@ -2951,6 +2979,10 @@
 "7a177137d6",
 "2026-12-26"
 ],
+"place:wellhouse": [
+"edc42acaae",
+"2026-12-27"
+],
 "place:wemyss": [
 "87ae8c13bf",
 "2026-12-26"
@@ -3033,6 +3065,10 @@
 ],
 "place:windsellers": [
 "e1a0fcf373",
+"2026-12-27"
+],
+"place:windsorcastle": [
+"5d7a1b14d1",
 "2026-12-27"
 ],
 "place:winefride": [
@@ -3124,7 +3160,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"ba5ebb7081",
+"60b1191621",
 "2026-12-27"
 ],
 "plan.html": [
