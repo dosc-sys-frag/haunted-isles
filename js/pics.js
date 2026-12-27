@@ -25,7 +25,10 @@
   "use strict";
   const off = new AbortController(), had = new Set(), net = navigator.connection || {}; let line = Promise.resolve();
   addEventListener("hi-leaving", () => off.abort());
-  window.MAPPARTS = ["data/guide.json", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "index.html", "data/trails.json", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css", "https://tiles.openfreemap.org/styles/dark", "data/ancient.json"];
+  /* where the old trails and the old rows on Places went, when they became themes (27 December 2026) */
+  const W = { kent: "medway", kentcoast: "kent-coast", wiltshire: "avebury", edinburgh: "edinburgh", london: "london", west: "dartmoor", boyne: "boyne", antrim: "antrim", road: "haunted-roads", stay: "stay-the-night", dusk: "good-at-dusk", seen: "famous", beasts: "beasts", sky: "lights-in-the-sky", witch: "witches", little: "fairies", heard: "heard-not-seen", devil: "the-devil", water: "water", sea: "sea-people", wells: "holy-wells", sleep: "sleeping-kings" };
+  window.WENT = Object.fromEntries(Object.keys(W).map((k) => ["t-" + k, "themes/" + W[k] + "/"]));
+  window.MAPPARTS = ["data/guide.json", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "index.html", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css", "https://tiles.openfreemap.org/styles/dark", "data/ancient.json"];
   window.Ahead = (list) => { if (net.saveData || /2g/.test(net.effectiveType || "")) return; for (const u of list) if (u && !had.has(u)) { had.add(u); line = line.then(() => off.signal.aborted ? 0 : fetch(u, { priority: "low", signal: off.signal }).then((r) => (/\.html$/.test(u) ? r.text().then((t) => Ahead(t.match(/(?:js|css)\/[\w.-]+\?v=\w+/g) || [])) : r.arrayBuffer())).catch(() => {})); } };
 })();
 /* The moment somebody taps a link to another page, everything that is being drawn here stops, so that the phone has nothing else to do but open it. */

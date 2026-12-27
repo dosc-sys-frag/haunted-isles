@@ -16,16 +16,16 @@ window.Order = function (list, o) {
     o.move(s); if (to >= 0) { const f = list.querySelector("[data-" + what + '="' + to + '"]'); if (f && !f.disabled) f.focus({ preventScroll: true }); }
   });
   list.addEventListener("order", (e) => o.move(e.detail));
-  let g = null;
+  let g = null; const inn = () => list.closest(".ly-in,.th-r"), sat = () => { const b = inn(); return scrollY + (b ? b.scrollTop : 0); };   /* the list can be in a box that scrolls by itself, on the way to the bottom of a long trip */
   list.addEventListener("pointerdown", (e) => {
     const grip = e.target.closest(".grip"); if (!grip || g) return; const li = grip.closest("li"), items = [...list.children], i = items.indexOf(li), rects = items.map((x) => x.getBoundingClientRect());
-    g = { id: e.pointerId, li, i, to: i, y: e.clientY, s: scrollY, items, rects, step: rects[i].height + 8 };
+    g = { id: e.pointerId, li, i, to: i, y: e.clientY, s: sat(), items, rects, step: rects[i].height + 8 };
     try { grip.setPointerCapture(e.pointerId); } catch (x) {} li.classList.add("drag"); list.classList.add("dragging"); e.preventDefault();
   });
   list.addEventListener("pointermove", (e) => {
     if (!g || e.pointerId !== g.id) return;
-    if (e.clientY < 90) scrollBy(0, -10); else if (e.clientY > innerHeight - 150) scrollBy(0, 10);
-    const dy = e.clientY - g.y + scrollY - g.s, r = g.rects[g.i], c = r.top + r.height / 2 + dy; let to = g.i;
+    const bx = inn(), r0 = bx && bx.getBoundingClientRect(); if (e.clientY < (bx ? r0.top + 60 : 90)) (bx || window).scrollBy(0, -10); else if (e.clientY > (bx ? r0.bottom - 60 : innerHeight - 150)) (bx || window).scrollBy(0, 10);
+    const dy = e.clientY - g.y + sat() - g.s, r = g.rects[g.i], c = r.top + r.height / 2 + dy; let to = g.i;
     g.rects.forEach((q, j) => { const m = q.top + q.height / 2; if (j < g.i && c < m) to = Math.min(to, j); if (j > g.i && c > m) to = Math.max(to, j); });
     g.to = to; g.li.style.transform = "translateY(" + dy + "px)";
     g.items.forEach((x, j) => { if (j !== g.i) x.style.transform = j >= to && j < g.i ? "translateY(" + g.step + "px)" : j <= to && j > g.i ? "translateY(-" + g.step + "px)" : ""; });

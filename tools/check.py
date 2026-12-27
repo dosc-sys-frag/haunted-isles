@@ -141,13 +141,7 @@ def connected():
         if not 1 <= e['month'] <= 12 or not 0 <= e['day'] <= 31 or e['kind'] not in ('back', 'sun', 'was'): E.append(f"calendar: bad date or kind, {e['label']}")
         E += [f'calendar, {k}: {x}' for x in feasts.faults(e)]   # what the night is called, and how the date is written
         if e['day'] and not k.startswith('h:') and k not in DRAWN[0] & DRAWN[1]: E.append(f"calendar: {k} is on the wheel and has no drawing, or no small icon (js/drawn.js)")
-    for t in J('data/trails.json'):
-        for s in t['stops'] + [t['lead']]:
-            if s not in I: E.append(f"trail {t['id']}: no place called {s}")
-    rows = re.findall(r'"(#r-\w+)": \[([^\]]*)\]', open('js/places.js', encoding='utf8').read())
-    for r, ids in rows:
-        for s in re.findall(r'"(\w+)"', ids):
-            if s not in I: E.append(f'Places page row {r}: no place called {s}')
+    import themes; e, w = themes.faults(); E += e; W += w
     cal = {e['link'] for e in J('content/calendar.json')}; MON = 'January|February|March|April|May|June|July|August|September|October|November|December'
     for p in P:
         t = p['story'] + ' ' + p['rec']
@@ -155,7 +149,7 @@ def connected():
     for h in H:
         if not h['line']: E.append(f"shorter haunting without a line: {h['n']}")
         if not URL.match(h['src'] or ''): W.append(f"credit: no link for {h['n']}")
-    for f in ('patterns.html', 'about.html', 'places.html', 'trails.html', 'calendar.html'):
+    for f in ('patterns.html', 'about.html', 'places.html', 'themes.html', 'calendar.html'):
         if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
     S = J('content/slugs.json')
     for p in P:

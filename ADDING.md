@@ -14,14 +14,14 @@ The live site is https://thehauntedisles.co.uk. Where the project stands, and wh
 
 ## Anything new comes in this way
 
-This is the one flow for all of it, whichever chat is doing the work: a place, a short haunting, an old stone, a ley or road and its story, a told story, a Patterns piece, a trail, a calendar date, a picture. Changing the words or the picture of something that's already here counts too. (James, 25 December 2026: "a centralised source".)
+This is the one flow for all of it, whichever chat is doing the work: a place, a short haunting, an old stone, a ley or road and its story, a told story, a Patterns piece, a theme, a calendar date, a picture. Changing the words or the picture of something that's already here counts too. (James, 25 December 2026: "a centralised source".)
 
 1. **Find it and write it.** If a source or a picture library refuses, don't stop: go down the lists under "When a source says no", and start every sitting with `python3 tools/picture.py wanted`, which fetches the pictures that couldn't be had last time. Nothing below applies while it's being written. The skill `haunted-isles-write` has the method, and no check here is to be kept in mind while drafting.
-2. **Put it in `content/`.** `tools/add.py` for places, short hauntings, crop circles and dates. By hand for the rest: `ancient.json`, `lines.json`, `stories/`, `data/trails.json`, and Patterns in `tools/pages.py`.
+2. **Put it in `content/`.** `tools/add.py` for places, short hauntings, crop circles and dates. By hand for the rest: `ancient.json`, `lines.json`, `stories/`, `themes.json`, and Patterns in `tools/pages.py`.
 3. **Run `python3 tools/ready.py ID`.** One command, four parts:
    - builds and checks the whole site
    - says which leys and old roads it stands on, and reminds you of the joins made by hand (the table below)
-   - opens its pictures on a phone and on a computer everywhere they are used (the map panel, its own page, a trip, the Places list and rows, Trails, Patterns, tales) and stops on anything cut in the wrong place, squashed, blurred, missing or with a pale strip down one side. It also makes one sheet of all of them. **Open the sheet and look.** Then `--looked`. If a head or a tower is lost, change its numbers in `content/focus.json`, run `tools/focus.py NAME`, and do it again
+   - opens its pictures on a phone and on a computer everywhere they are used (the map panel, its own page, a trip, the Places list, the themes, Patterns, tales) and stops on anything cut in the wrong place, squashed, blurred, missing or with a pale strip down one side. It also makes one sheet of all of them. **Open the sheet and look.** Then `--looked`. If a head or a tower is lost, change its numbers in `content/focus.json`, run `tools/focus.py NAME`, and do it again
    - prints the piece in the order a visitor meets it, with four questions
 4. **The two readers, then your own reading.** Two people who have never seen it read it, one after the other: `tools/readers/README.md`. This goes for every kind of thing, a county's opening as well as a haunting. The second one reads after the last change of all. Then read it once yourself, as somebody who knows nothing about it, and answer the questions. Then `--read "what you found"`. See "Reading it afterwards".
 5. **For search engines, once the words are finished and not before.** A title and description in `content/search.json` for a full place, a line in `content/alt.json` saying what is in its main picture, and its address in `content/slugs.json` looked at before it's live, because it can't change afterwards. See "Pages for search engines" and "What is in a picture". `check.py` stops without the first two.
@@ -133,8 +133,7 @@ On 25 December 2026 every entry was read afresh. 63 were changed because they ga
 | Places page | One more card | Built |
 | Calendar, its wheel, the icon on the map and the date lit in the story | Needs a `calendar` entry, a drawing in `js/drawn.js` and the date in the words: see "If it has a date of its own" | Built from those |
 | Leys, sun lines, old roads and corpse roads | Every place, short haunting and old stone is measured against every line. A line lists what stands on it, and the place says which lines it is on. `add.py` says which | Built, `tools/lines.py` |
-| Trails | `add.py` says which ones pass within 25 km | By hand, `data/trails.json` |
-| Theme tiles on the Places page, and the list behind each | | By hand, `js/rows.js`, which the road trip planner uses too. A new theme needs a name and a picture in `_TH` in `tools/pages.py`, a dark one |
+| Themes | `add.py` says which local ones pass within 25 km. The ones that are all over the country are a matter of what the place is about, so read down the list | By hand, `places` in `content/themes.json` |
 | The scariest row on the Places page | | By hand, the list beside `_SC` in `tools/pages.py`. Only temper 5, and the darkest pictures first |
 | The county's page, its count and its lights, on the page and on the map at the top of Places | One more | Built. The still of the map is by hand, `tools/still.py` |
 | What Google shows, and what is in the picture | | By hand, `content/search.json` and `content/alt.json`. `check.py` stops without them |
@@ -380,6 +379,18 @@ The top of a page never explains the site or tells people how to use it. It open
 
 The list is always about somewhere, and says where: "Near you" or "Around Edenbridge", nearest first, in miles. Only what can be seen on the map counts, not what is behind the tray. On a place page the story comes first. Share is an icon at the top and Directions sits under the visiting note.
 
+## Themes
+
+A theme is a way into a road trip: a coast, a town, or one kind of haunting anywhere in the country. **A theme is ours and a trip is theirs.** Somebody opens one and takes whichever places they like, and nobody has to use one at all. They took the place of the trails and of "By interest" on 27 December 2026.
+
+- **One file, `content/themes.json`.** `id` (its address, never changed once it's live), `n`, `line`, `open`, `img` (the place whose picture it has) and `places`. If the places can be done together it has `near: 1`, a `time` in words, and `tags` from `afternoon`, `weekend`, `day` and `foot`. `order: 1` means that they're in the order you'd come to them, and the map draws a line between them. `front` puts it on the Trips page, 1 for the large one and 2 to 5 for the small ones. "With a bed for the night" is worked out from the gradings.
+- `tools/themes.py` makes the page for each (`themes/<id>/`), "Find a theme" (`themes.html`), the tiles on Places and the themes on a county's page, which are the local ones with two or more of its places. `check.py` stops on a place that isn't there, a missing picture or a missing part.
+- **Don't be too neat about it.** James, 27 December: "the way that people think, not the way that is neat and tidy". A stretch of coast with all sorts along it is a theme. So is a town.
+- **The opening is particular, and it finishes what it starts.** The first go stopped every story just before the strange part, and both readers said so. Two or three stories told as far as the odd thing is right. The card line says something that the opening doesn't say over again. It goes through the two readers like everything else.
+- **When a county is finished, look for its themes**, and put its new places into the ones that are there already.
+- **Pink is a theme and amber is a trip**, on every map. The trip's map is `js/tripmap.js`, the same one on the trip's own page, beside the list and on a theme. The trip in hand is `js/panel.js`: a bar and a sheet on a phone, a column on a computer. Choosing on the map is `js/pickmap.js`.
+- Old links to trails (`trails.html#edinburgh`, `index.html#t-kentcoast`, `plan.html#from=`) and to the old rows on Places (`places.html#t-road`) go to the theme that took their place: `WENT` in `js/pics.js`.
+
 ## The scariest places
 
 `scariest.html` is in the main bar and is built from the gradings. The five faces are the filter. Every graded place shows a slim strip under its opening line, which is not a link.
@@ -412,7 +423,7 @@ The ghost face and the picture of the place on a place page are information, not
 
 ## Pages must never arrive empty
 
-- Anything that can be written into the page by `tools/pages.py` is (Trails is). Lists that are too big for that ask for their file with `Get()` from `js/pics.js`, which tries again and says so if it fails. Never use a bare `fetch` for a page's main content.
+- Anything that can be written into the page by `tools/pages.py` is (the themes are). Lists that are too big for that ask for their file with `Get()` from `js/pics.js`, which tries again and says so if it fails. Never use a bare `fetch` for a page's main content.
 - `sw.js` always asks the site first and keeps the last good copy for when the connection drops.
 - After publishing, open every page on the live site, not only the one that changed.
 
@@ -467,7 +478,7 @@ The ghost face and the picture of the place on a place page are information, not
 
 It begins with something about the county or the place, and then tells one thing, at its own pace, until it's finished. It's written with the skill `haunted-isles-write`, from the accounts, through all five passes and both readers, one county at a time. It isn't a shorter version of an entry, and no length is set. The two that James called good are Suffolk's and Lincolnshire's. The first nine were drafted all at once out of the entries, then cut down and patched, and he called them "terrible". The next two, a sentence each, "still read like they've been compressed". The best things in the ones that replaced them came from the accounts and weren't in our entries: the maid in Mary King's Close who was told that she'd have more company than herself, and the people at Cadbury who wished that a railway would go through the hill.
 
-In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `open` with one paragraph, and `trail` if there is a day out. Leave out `groups` and `lines`: the places then go by kind, and the lines are the ones that cross the county. Add the outline (`<id>.shape.json`) and take the still. The rest can be written later. Only counties with five places or more, never a thin page.
+In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `open` with one paragraph. Leave out `groups` and `lines`: the places then go by kind, and the lines are the ones that cross the county. Add the outline (`<id>.shape.json`) and take the still. The rest can be written later. Only counties with five places or more, never a thin page.
 
 **Writing the rest of a county later** (James, 26 December, on Kent): the first paragraph says something true about the county, then two stories come together to prove it, so that a reader can see why they're side by side. "Great, okay, that works" was the coach and the Grey Lady, both at Oxney Bottom. Four versions went wrong first: a list of stories in a row, a clever line joining several together ("really abstract"), and two stories joined only by a road.
 

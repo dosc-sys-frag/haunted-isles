@@ -24,9 +24,9 @@
   const J = (u) => Get(u);
   const styleOn = J("https://tiles.openfreemap.org/styles/dark"); styleOn.catch(() => {});
   const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
-  const [G, T] = await Promise.all([J("data/guide.json"), J("data/trails.json").catch(() => [])]);
+  const G = await J("data/guide.json");
   G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
-  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9], ask: h[11] })), leyById = Object.fromEntries(L.map((l) => [l.id, l])), trailById = Object.fromEntries(T.map((t) => [t.id, t]));
+  const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9], ask: h[11] })), leyById = Object.fromEntries(L.map((l) => [l.id, l]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true, snow: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
 
@@ -46,8 +46,8 @@
   const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
   function setSnap(s) { snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
-  /* Put the tray away and let go of whatever was selected. A trail stays drawn, so its stops can be walked on the map. */
-  function closeSheet() { if (st.trail) { st.view = "trail"; highlight(null, null); spot(null); history.replaceState(null, "", "#t-" + st.trail); } else { history.replaceState(null, "", location.pathname + location.search); renderList(); } setSnap(wide() ? snap : "peek"); }
+  /* Put the tray away and let go of whatever was selected. */
+  function closeSheet() { history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" ? 64 : 30 });
   const offs = () => { const p = padding(); return [(p.left - p.right) / 2, (p.top - p.bottom) / 2]; };
   (function drag() {
@@ -111,7 +111,7 @@
   }
   /* the button on the map says what it will open */
   function nameButton() {
-    const t = $("#b-list").lastElementChild; if (st.trail) { t.textContent = "Trail"; return; } if (st.q) { t.textContent = "Search results"; return; }
+    const t = $("#b-list").lastElementChild; if (st.q) { t.textContent = "Search results"; return; }
     if (st.on.size === 2 && st.on.has("ley") && st.on.has("road")) { t.textContent = "Lines and roads"; return; } if (only("ley")) { t.textContent = "The ley lines"; return; } if (only("road")) { t.textContent = "The old roads"; return; } if (only("witch")) { t.textContent = "The accused"; return; } if (far()) { t.textContent = "All " + things().length + " places"; return; }
     const a = around(), n = a.here.length + a.cc.length; t.textContent = (n ? n + (n === 1 ? " place" : " places") + (a.name ? " around " : " ") : "Nearest to ") + (a.name || "here");
   }
@@ -177,8 +177,8 @@
   }
   function detailTop(prev, next, onShare, fav, from) {
     const d = el("div", "d-top");
-    d.innerHTML = backTo(from ? BACKTO[leyById[from].k] || "The line" : sentBy ? sentBy[0] : st.trail ? "Trail" : "List") + '<span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
-    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (from) { spot(null); openLey(from); return; } if (sentBy) { goBack(); return; } if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
+    d.innerHTML = backTo(from ? BACKTO[leyById[from].k] || "The line" : sentBy ? sentBy[0] : "List") + '<span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
+    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (from) { spot(null); openLey(from); return; } if (sentBy) { goBack(); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next); d.querySelector('[data-a="share"]').addEventListener("click", onShare);
     favButton(d, fav); fitBack(d);
     return d;
@@ -294,32 +294,6 @@
     { const kk = isRoad(l) ? "road" : "ley"; if (!want(kk)) setKinds([...st.on, kk]); } if (st.heat) setHeat(false);
     highlight(null, id); fitLey(l);
   }
-  function openTrail(id) {
-    const t = trailById[id]; if (!t) return; st.view = "trail"; st.cur = id;
-    const stops = t.stops.map((x) => byId[x]); st.order = t.stops.slice();
-    let km = 0; for (let i = 1; i < stops.length; i++) km += kmBetween([stops[i - 1].lon, stops[i - 1].lat], [stops[i].lon, stops[i].lat]);
-    head.innerHTML = '<span><b>' + esc(t.n) + '</b><small>' + esc(t.how) + " &middot; " + stops.length + " stops</small></span>";
-    const w = el("div", "detail"), top = el("div", "d-top", '<button type="button" data-a="back">&larr; All places</button><a href="trails.html">All trails</a>');
-    top.querySelector("button").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); st.trail = null; setTrail(null); renderList(); });
-    w.appendChild(top);
-    const pts = stops.map((p) => p.lat + "," + p.lon);
-    const dir = "https://www.google.com/maps/dir/?api=1&origin=" + pts[0] + "&destination=" + pts[pts.length - 1] + (pts.length > 2 ? "&waypoints=" + pts.slice(1, -1).join("%7C") : "");
-    const c = el("div", null, '<div class="eyebrow tr">trail</div><h2>' + esc(t.n) + '</h2><p class="pl">' + esc(t.how) + ". Best time: " + esc(t.when) + '.</p><p>' + esc(t.intro) + '</p><div class="acts"><button type="button" class="warm" data-a="trip">Make this a road trip</button><a href="' + dir + '" rel="noopener">Directions</a><button type="button" data-a="share">Share</button></div><h3>The stops</h3><ol class="stops">' +
-      stops.map((p) => '<li><button type="button" data-go="' + p.id + '"><span><b>' + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><small>" + esc(p.visit) + "</small></span></button></li>").join("") + "</ol><p>" + esc(t.tip) + '</p><p class="pl" style="font-size:.9rem">About ' + Trips.say(km * 0.621371 * Trips.ROAD) + " in all.</p>");
-    w.appendChild(c);
-    c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go)));
-    c.querySelector('[data-a="share"]').addEventListener("click", () => share(t.n, t.intro));
-    c.querySelector('[data-a="trip"]').addEventListener("click", () => Trips.choose({ ids: t.stops, n: t.n, by: anyPlace }));
-    body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half");
-    st.trail = t.id; highlight(null, null); setTrail(t);
-    const b = new maplibregl.LngLatBounds(); stops.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: padding(), maxZoom: 14, duration: 800 });
-  }
-  function setTrail(t) {
-    const src = map.getSource("trail"); if (!src) return;
-    if (!t) { src.setData(fc([])); if (lights) lights.trail(null); return; }
-    const stops = t.stops.map((x) => byId[x]); if (lights) lights.trail(stops);
-    src.setData(fc([{ type: "Feature", geometry: { type: "LineString", coordinates: stops.map((p) => [p.lon, p.lat]) }, properties: {} }].concat(stops.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i: String(i + 1) } })))));
-  }
   function fitLey(l) { const b = new maplibregl.LngLatBounds(); l.ll.forEach((q) => b.extend(q)); map.fitBounds(b, { padding: padding(), maxZoom: 14, duration: 800 }); }
   async function share(title, text) {
     const url = location.href;
@@ -367,7 +341,6 @@
     map.addSource("crop", { type: "geojson", data: fc([{ type: "Feature", geometry: { type: "LineString", coordinates: circlePoly(G.crop, 22) }, properties: { n: "crop circle country" } }]) });
     map.addSource("places", { type: "geojson", data: fc(P.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { id: p.id, k: p.k, n: p.n } }))) });
     map.addSource("me", { type: "geojson", data: fc([]) });
-    map.addSource("trail", { type: "geojson", data: fc([]) });
 
     map.addLayer({ id: "haunts", type: "heatmap", source: "haunts", maxzoom: 12, paint: {
       "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 4, 16, 8, 38, 11, 60], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 9, 1],
@@ -410,18 +383,12 @@
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 17], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     map.addLayer({ id: "places", type: "circle", source: "places", paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
-    /* trails are rose: the one colour nothing else on the map has. A dark edge under the line keeps it clear of the lights it runs through */
-    map.addLayer({ id: "trail-edge", type: "line", source: "trail", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#0b0f0e", "line-width": 9, "line-opacity": 0.6, "line-blur": 3 } }, "places-sel");
-    map.addLayer({ id: "trail-line", type: "line", source: "trail", filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#ff3f74", "line-width": 2.5, "line-opacity": 1 } }, "places-sel");
-    map.addLayer({ id: "trail-no", type: "symbol", source: "trail", filter: ["==", ["geometry-type"], "Point"], layout: { "text-field": ["get", "i"], "text-font": FONT, "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#0d100f" } });
     map.addLayer({ id: "me", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#e9e2d0", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 3 } });
 
     /* The markers people see are drawn by js/light.js. These stay so that they can be tapped. */
     for (const id of ["witches", "anc", "pins", "crops", "cropf", "spot", "places-sel", "places"]) { map.setPaintProperty(id, "circle-opacity", 0); map.setPaintProperty(id, "circle-stroke-opacity", 0); }
     for (const id of ["leys", "leys-built", "ley-hot"]) map.setPaintProperty(id, "line-opacity", 0);
     map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
-    map.setPaintProperty("trail-no", "text-color", "#fff6e2"); map.setPaintProperty("trail-no", "text-halo-color", "#a02648"); map.setPaintProperty("trail-no", "text-halo-width", 2);
-    map.setPaintProperty("trail-line", "line-opacity", 0); map.setPaintProperty("trail-edge", "line-width", 16); map.setPaintProperty("trail-edge", "line-blur", 9); map.setPaintProperty("trail-edge", "line-opacity", 0.55);
     const up = () => !st.heat || map.getZoom() > 8.4;
     lights = Light(map, { covered: () => !wide() && snap === "full", see: () => ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), leyOnly: st.on.size > 0 && [...st.on].every((k) => k === "ley" || k === "road"), glow: !st.heat && st.look.mist, snow: st.look.snow, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     if (location.hash.length > 3) lights.ready();
@@ -442,7 +409,7 @@
       if (lf.length) { openLey(lf[0].properties.id); return; }
       const wf = map.getLayoutProperty("witches", "visibility") === "visible" ? map.queryRenderedFeatures(box, { layers: ["witches"] }) : [];
       if (wf.length) toast(wf[0].properties.n + " accused of witchcraft, " + (wf[0].properties.pl || "this place"));
-      else if (wide() ? st.view !== "list" && !st.trail : snap !== "peek") closeSheet();
+      else if (wide() ? st.view !== "list" : snap !== "peek") closeSheet();
     });
     for (const id of ["places", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", (e) => { if (e.originalEvent && st.where === "me") st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
@@ -450,7 +417,7 @@
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     layerVis(); placeFilter();
     /* a place opened before the map was here is left as it is being read; the map only goes to it */
-    if (early) { const x = st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null; if (!x) { renderList(); return; } if (st.trail) setTrail(trailById[st.trail]); highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
+    if (early) { const x = st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null; if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
     setSnap(wide() ? "half" : "peek");
     if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
@@ -459,7 +426,7 @@
   /* ---------- controls ---------- */
   document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => {
     /* One tap shows just that kind. Another kind can be added to it, and tapping a lit one takes it off again. */
-    const k = c.dataset.k; if (st.heat) setHeat(false); c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); setKinds(k === "all" ? [] : st.on.has(k) ? [...st.on].filter((x) => x !== k) : [...st.on, k]); if (st.view !== "list" && !st.trail) closeSheet(); renderList();
+    const k = c.dataset.k; if (st.heat) setHeat(false); c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); setKinds(k === "all" ? [] : st.on.has(k) ? [...st.on].filter((x) => x !== k) : [...st.on, k]); if (st.view !== "list") closeSheet(); renderList();
   }));
   $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.on.size || st.heat)) { setHeat(false); setKinds([]); } renderList(); getTowns(); goTown(); if (st.q && snap === "peek") setSnap("half"); });
   $("#q").addEventListener("focus", getTowns);
@@ -478,7 +445,6 @@
     if (st.view === "list") renderList();
   });
   $("#b-list").addEventListener("click", () => {
-    if (st.trail) { openTrail(st.trail); setSnap("half"); return; }
     /* keep what was in the middle of the map in the middle of what is left when the tray comes up */
     const mid = clearView().mid; st.where = "map"; setSnap("half"); renderList(); if (!far() && !st.q) map.easeTo({ center: mid, offset: offs(), duration: 450 });
   });
@@ -494,9 +460,9 @@
 
   /* ---------- deep links ---------- */
   function route() { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h);
-    /* a stop opened from the Trails page keeps its trail */
-    if (way && trailById[way[1]] && byId[way[2]]) { if (window.maplibregl) openTrail(way[1]); else { st.trail = way[1]; st.order = trailById[way[1]].stops.slice(); } openPlace(way[2], true); return true; }
-    if (h.startsWith("c-")) { const x = CC.find((y) => y.lon + "," + y.lat === h.slice(2)); if (x) { openCrop(x.i); map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 0 }); return true; } } if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (/^[pas]-/.test(h) && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } if (h.startsWith("t-") && trailById[h.slice(2)]) { openTrail(h.slice(2)); return true; } return false; }
+    /* a trail from before there were themes: one of its stops opens by itself, and the trail goes to the theme that took its place */
+    if (way && byId[way[2]]) { openPlace(way[2], true); return true; } if (window.WENT && WENT[h]) { location.replace(WENT[h]); return true; }
+    if (h.startsWith("c-")) { const x = CC.find((y) => y.lon + "," + y.lat === h.slice(2)); if (x) { openCrop(x.i); map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 0 }); return true; } } if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (/^[pas]-/.test(h) && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
   if (first) { early = true; if (wide()) setSnap("half"); route(); }
 
