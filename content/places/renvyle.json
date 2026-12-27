@@ -1,0 +1,77 @@
+{
+ "id": "renvyle",
+ "n": "Renvyle House",
+ "pl": "Renvyle, Connemara, County Galway",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "1917 to now",
+ "tag": "The poet Yeats came to stay with his wife, and they had a talk with the ghost",
+ "text": [
+  "Oliver St John Gogarty was a Dublin surgeon who wrote poems, and in 1917 he bought a long, low house at the very edge of the Atlantic. Doors opened there by themselves, and the servants had the sheets pulled off their beds. One night Gogarty woke up and heard somebody with a limp coming slowly along the passage towards his room. He lit a candle and went out to look, and it was blown out at once. His arms and legs grew so heavy, there in the dark, that he said it was like exercising with rubber ropes.",
+  "W. B. Yeats was a friend of his, and Mrs Yeats was a medium. When they came to stay they asked the ghost what the matter was, and the answers came in automatic writing. It didn't like having strangers in the house. It would show itself to Mrs Yeats, though, and she went into the haunted room alone. A mist gathered by the fireplace and turned into a boy of about fourteen, very pale, with red hair.",
+  "He was one of the Blakes, who had owned Renvyle before Gogarty. In one telling his name was Athelstone, and he said that he'd be quiet if they brought him incense and flowers. The stories don't agree about how he died.",
+  "In 1923, in the Civil War, the house was burned to the ground. Gogarty built it again and opened it as a hotel, and it has been full of strangers since 1930. Some of them have complained that there's somebody else in Room 27. One woman was putting on her make-up in there when she found that a man was watching her, and he wasn't a living one."
+ ],
+ "lat": 53.60952,
+ "lon": -10.00124,
+ "visit": "Renvyle House is a hotel, on a road that runs out to the sea north of Clifden. It usually closes for part of the winter, so look at its website before you travel.",
+ "grade": {
+  "last": "Some time before 1965, in Room 27",
+  "by": "Oliver St John Gogarty in the passage, Mrs Yeats by the fire, and a guest at her mirror",
+  "temper": 4,
+  "place": 3
+ },
+ "src": [
+  [
+   "Visit Galway, on Yeats and Renvyle House",
+   "https://www.visitgalway.ie/explore/places-of-interest/haunted-and-paranormal/wb-yeats-and-the-strangler/"
+  ],
+  [
+   "The Irish Times, An Irishman's Diary, on Room 27",
+   "https://www.irishtimes.com/opinion/an-irishman-s-diary-1.132828"
+  ],
+  [
+   "Tales of the Wild Atlantic Way, on the name and the incense",
+   "https://taleswildatlantic.wordpress.com/2016/07/29/renvyle/"
+  ],
+  [
+   "Haunted Ireland, on Renvyle",
+   "https://haunted-britain.com/Western_Ireland.htm"
+  ],
+  [
+   "IrishCentral, on what Gogarty heard",
+   "https://irishcentral.com/roots/history/halloween-haunted-ireland"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The doors, the sheets, Mrs Yeats and the pale boy with red hair",
+   "src": "https://www.visitgalway.ie/explore/places-of-interest/haunted-and-paranormal/wb-yeats-and-the-strangler/"
+  },
+  {
+   "says": "The limp, the candle and the rubber ropes",
+   "src": "https://irishcentral.com/roots/history/halloween-haunted-ireland"
+  },
+  {
+   "says": "The automatic writing, and that it objected to strangers in the house",
+   "src": "https://haunted-britain.com/Western_Ireland.htm"
+  },
+  {
+   "says": "Athelstone Blake, the incense and flowers, 1917, the fire of 1923 and the opening in 1930",
+   "src": "https://taleswildatlantic.wordpress.com/2016/07/29/renvyle/"
+  },
+  {
+   "says": "Room 27, the make-up, and the visit of 1965",
+   "src": "https://www.irishtimes.com/opinion/an-irishman-s-diary-1.132828"
+  }
+ ],
+ "im": {
+  "f": "wood_renvyle",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "looked": "Gogarty's own book, As I Was Going Down Sackville Street, is only lent on archive.org and couldn't be opened, so this rests on later tellings. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused, 27 December 2026",
+ "ex": null
+}

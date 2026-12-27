@@ -1,0 +1,62 @@
+{
+ "id": "aranslip",
+ "n": "The slip at Inis Meáin",
+ "pl": "Inis Meáin, Aran Islands, County Galway",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "About 1900",
+ "tag": "An old woman saw something when the horses were brought down to the boat, and she kept it to herself",
+ "text": [
+  "When a man was drowned off Inis Meáin, it was natural to ask if he'd been seen on the island since. The writer J. M. Synge asked it about a young man who'd been lost there not long before, and the boy he was talking to said no, nobody had. But there had been something queer on the day that the young man died.",
+  "Some men had come over from the south island to buy horses. The young man was going to help them land the horses on the other side, and before he left, his dog came and sat beside him on the rocks and cried. Nobody on Aran likes to hear that. Then the horses were brought down to the slip where the boats go out. An old woman who was watching saw her own son riding on one of them, and he'd been drowned a while before. She didn't tell anybody. The young man caught his own horse first, and after that he caught the one that her son was on.",
+  "The horses went in a big sailing boat, and he was towed along behind it in a curragh, which is only a light frame covered in tarred cloth. Out in the sound the wind came down on them, and the curragh was dragged through the waves and began to fill. The men on the big boat were all shouting different things, and the one who was holding the rope let it go. They dropped their sails so that they could pick him up, but by then they were too far away, and they had to put them up again and tack back to where he was swimming round and round. He sank for the third time before they reached him.",
+  "Two days after the drowning, the boy who told Synge all this had a dream. In the dream they found the body at a place called the Sandy Head, and carried it up to a house, and took off the shoes and hung them on a nail to dry. The sea kept the young man for three weeks. Then he was washed up, and it was at the Sandy Head."
+ ],
+ "lat": 53.08136,
+ "lon": -9.57228,
+ "visit": "Boats go to Inis Meáin from Rossaveel all year, and from Doolin in the season. There is an old slip on the east side of the island, which is probably the one in the story. The cottage where Synge stayed is open in the summer.",
+ "grade": {
+  "last": "About 1900, when it was told to J. M. Synge",
+  "by": "An old woman at the slip, whose own son had been drowned",
+  "temper": 1,
+  "place": 4
+ },
+ "src": [
+  [
+   "J. M. Synge, The Aran Islands, 1907",
+   "https://www.gutenberg.org/ebooks/4381"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The dog, the horses, the old woman's son, the rope, the sails, the dream, and the body at the Sandy Head after three weeks; Synge was there between 1898 and 1901, so about 1900",
+   "src": "https://www.gutenberg.org/ebooks/4381"
+  }
+ ],
+ "im": {
+  "f": "curragh-landing-cow-aran-islands-1900",
+  "w": 1100,
+  "h": 723,
+  "c": {
+   "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n172"
+  },
+  "cap": "A curragh at the Aran Islands in about 1900, with a cow swimming behind it",
+  "x": [
+   {
+    "f": "men-horse-cart-aran-islands-1900",
+    "w": 1100,
+    "h": 732,
+    "c": {
+     "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n176"
+    },
+    "cap": "Men with a horse and cart on the Aran Islands, in about 1900"
+   }
+  ]
+ },
+ "ex": null
+}

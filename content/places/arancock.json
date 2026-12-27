@@ -1,19 +1,18 @@
 {
  "id": "arancock",
  "nat": "Ireland",
- "n": "The boats that weren't there",
+ "n": "The other boats",
  "pl": "Inis Meáin, Aran Islands, County Galway",
  "k": "folk",
  "era": "Told in 1898",
  "lat": 53.08373,
  "lon": -9.58919,
- "tag": "Some of the boats out at night belonged to the fairies, so a man took his cockerel fishing",
+ "tag": "Some of the boats that were out at night didn't belong to anybody on the island",
  "text": [
-  "When the men of Aran were out fishing at night there were often other boats near them. They looked like anybody's boats, but there were fairies in them. Nobody ever talked to you from one of them, and they never stayed after one o'clock in the morning. If you rowed over to have a word they weren't there.",
-  "They said on Aran that a cock always crows at one in the morning on 1 March. So a man on one of the islands took his cock out with him that night, to see what the other boats would do. They were all round him, with their nets down. The bird crowed, and there was nothing on the water but him. \"That is how they were detected,\" said the man who told the story.",
-  "He had it from people on the middle island. He said that he didn't believe in fairies himself, but if you stayed on that island for long enough you'd start to. There's everything in the sea that there is on the land, they told him. On a calm day you can look down and see their cattle. Three men caught a horse in their nets one night when they were after mackerel, and they let it go. Some people in Kinvara found that their oats were being eaten. They sat up to watch, and it was five or six horses that had come up out of the sea.",
-  "A fisherman once threw a stone at a black gull, out there, when the sea was covered with them, and hit it on the head. His boat went down until the water was over the oars, and he only just got home. Those were no right gulls, he said.",
-  "It was as well to take holy water in the boat, and a pinch of salt. An old man called Pat Dirane said that there was something else, and that he'd never told it to anybody in the world. You stick a needle in under the collar of your coat, and not one of them can touch you."
+  "When the men of Inis Meáin went fishing at night there were often other boats out there with them. They looked like anybody's boats, but the crews were fairies. If you rowed over to ask for a light for your pipe there was only the sea. And however good the fishing was, they never stayed later than one o'clock in the morning.",
+  "On Aran they said that a cock always crows at one in the morning on the first of March. So one year a man took his own bird out in the boat with him, to see what the fairies would do. He sat and waited, with their boats all round him. When it crowed they vanished, every one of them. \"That is how they were detected,\" said the fisherman who told Lady Gregory about it, on the pier at Kilronan.",
+  "He didn't believe in these things himself, he said, but the people of Inis Meáin would make you believe them. They told him that whatever there is on the land, the fairies have the same in the sea. On a calm day you could look down over the side and see their cattle, and their pigs.",
+  "It was an old man on that island, Pat Dirane, who took the writer J. M. Synge aside in about 1898 and told him how to be safe from the fairies. He'd never told it to anybody in the world. You take a sharp needle and stick it in under the collar of your coat, and not one of them will have any power over you."
  ],
  "visit": "Boats go to Inis Meáin from Rossaveel all year, and from Doolin in the season. You can walk round the whole of it in a day.",
  "grade": {
@@ -24,23 +23,23 @@
  },
  "src": [
   [
-   "Lady Gregory, Visions and Beliefs in the West of Ireland, 1920",
+   "Lady Gregory, Visions and Beliefs in the West of Ireland, first series, 1920",
    "https://www.gutenberg.org/ebooks/43973"
   ],
   [
    "J. M. Synge, The Aran Islands, 1907",
-   "https://archive.org/details/aranislands12syng"
+   "https://www.gutenberg.org/ebooks/4381"
   ]
  ],
  "checked": "2026-12-27",
  "claims": [
   {
-   "says": "The boats, the cock, the horses, the oats and the black gulls, as they were told in 1898",
+   "says": "The boats, the cock, what's under the sea, and what he said about Inis Meáin",
    "src": "https://www.gutenberg.org/ebooks/43973"
   },
   {
-   "says": "Pat Dirane and the needle",
-   "src": "https://archive.org/details/aranislands12syng"
+   "says": "The light for a pipe, and Pat Dirane and the needle",
+   "src": "https://www.gutenberg.org/ebooks/4381"
   }
  ],
  "im": {

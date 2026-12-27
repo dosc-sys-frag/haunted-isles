@@ -33,7 +33,7 @@ def add(d, pic):
         moved = [p['n'] for p in P if sum(km(p, q) < km(p, d) for q in P if q is not p) < 3]; T.append('nearby places change for: ' + (', '.join(moved) or 'nobody'))
         if cal: save('content/calendar.json', J('content/calendar.json') + cal); T.append(f'calendar: {len(cal)} added')
         I = {p['id']: p for p in P}; near = {t['n'] for t in J('content/themes.json') if t.get('near') for s in t['places'] if s in I and km(I[s], d) < 25}
-        if near: T.append('could go in a theme (content/themes.json), as well as any that fits what it's about: ' + ', '.join(sorted(near)))
+        if near: T.append("could go in a theme (content/themes.json), as well as any that fits what it's about: " + ', '.join(sorted(near)))
         import lines; S = J('content/site.json')['leys']; M = J('content/lines.json'); [l.update(M.get(l['id'], {})) for l in S]; on = lines.join(S, [['p', d['id'], d['n'], d['lon'], d['lat']]]).get(d['id'], [])
         T.append('leys and old roads: ' + ('now on ' + ', '.join(x[1] for x in on) + '. Built by itself; if it is not truly on one, name it in that line\'s "off" in content/lines.json' if on else 'not on any'))
         hs = [h['n'] for h in J('content/haunts.json') if km(h, d) < .35]

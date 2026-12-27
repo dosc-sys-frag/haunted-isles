@@ -1,0 +1,78 @@
+{
+ "id": "mcdonagh",
+ "n": "McDonagh's store",
+ "pl": "Merchants Road, Galway",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "Told around 1900",
+ "tag": "A Connemara man went to sea without paying his bill",
+ "text": [
+  "There was a man in Connemara who had come home from Boston, and he went into McDonagh's, the big store beside the docks in Galway, for three pounds' worth of cable. He was taking it out towards Aran, with two turf boats going along beside him, and it was a dead calm day. A wave swept him off his own boat. The men with him saw him come up once, straight up, as if he'd been pushed. Then something took him down again, and that was the last they saw of him.",
+  "Some time afterwards a friend of his was over in Boston and getting ready to come home. In a crowd of people there he saw the drowned man coming towards him. \"I heard that you were drowned,\" he said.",
+  "\"I am not dead,\" said the man, \"but I was brought here.\" Then he put three guineas into his friend's hand and asked him to take it home to McDonagh in Galway, to pay for the cable. When he'd said that he vanished, and his friend was left holding the money.",
+  "A lot of people on that coast believed that the drowned weren't really dead, and that they'd been taken away to live somewhere else. But they had to pay what they owed like anybody. If you died in debt, they said, your soul weighed more than your body had, and it couldn't get away."
+ ],
+ "lat": 53.2729,
+ "lon": -9.04908,
+ "visit": "Thomas McDonagh and Sons were on Merchants Road, beside the docks, and theirs is probably the store in the story. The old building is still there and it's a protected one, with other businesses in it now.",
+ "grade": {
+  "last": "Some time before 1920, when Lady Gregory's book came out",
+  "by": "A friend from home, in a crowd in Boston",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Lady Gregory, Visions and Beliefs in the West of Ireland, second series, 1920",
+   "https://www.gutenberg.org/ebooks/43974"
+  ],
+  [
+   "Patrick Comerford, on the McDonagh family of Galway",
+   "https://www.patrickcomerford.com/2019/11/finding-links-between-comerfords-of.html"
+  ],
+  [
+   "Excavations.ie, on the old McDonagh building",
+   "https://excavations.ie/report/2002/Galway/0008052/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The cable, the calm sea, Boston, the three guineas, and the weight of a soul that owes money; published in 1920",
+   "src": "https://www.gutenberg.org/ebooks/43974"
+  },
+  {
+   "says": "Thomas McDonagh and Sons of Galway",
+   "src": "https://www.patrickcomerford.com/2019/11/finding-links-between-comerfords-of.html"
+  },
+  {
+   "says": "The protected building on Merchants Road",
+   "src": "https://excavations.ie/report/2002/Galway/0008052/"
+  }
+ ],
+ "im": {
+  "f": "fish-market-galway-1906",
+  "w": 876,
+  "h": 1100,
+  "c": {
+   "a": "J. Harris Stone, Connemara, 1906",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/connemaraneighbo00ston/page/n158"
+  },
+  "cap": "The fish market in Galway, in about 1906",
+  "x": [
+   {
+    "f": "bridge-galway-salmon-nets-1906",
+    "w": 1100,
+    "h": 629,
+    "c": {
+     "a": "J. Harris Stone, Connemara, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/connemaraneighbo00ston/page/n166"
+    },
+    "cap": "A bridge in Galway in about 1906, with nets under it for salmon and eels"
+   }
+  ]
+ },
+ "ex": null
+}

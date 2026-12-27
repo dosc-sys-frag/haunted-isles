@@ -7,12 +7,12 @@
  "era": "Summer 1688",
  "lat": 53.4797,
  "lon": -9.13172,
- "tag": "They'd been told that the fairies were going to fight there, so they came to watch",
+ "tag": "Something came in from the sea in the summer of 1688, and it went to Headford",
  "text": [
-  "Everybody round Headford knew that there was going to be a battle. The fairies of Connacht, who live under Knockma, were going to fight the fairies of Scotland, and it would be at the old friary at Ross. Everybody knew the day. People came from miles away. They sat about there from the morning on, all through a long summer's day, and nothing happened. The sun went down. They were getting up to go home.",
-  "Then the sky went dark, and there was a humming noise. The two armies came over from different sides, and they were beetles. They met above the church. There were thousands and thousands of them, and they fell out of the air dead, and the others came in at the windows until you couldn't see the floor.",
-  "Somebody told that to Sir William Wilde in the 1860s, and he knew what it was. He'd read an old letter from a man in Dublin to a bishop, about the summer of 1688. There was a plague of big brown beetles called cockchafers. They turned up on the coast of Galway, and they got as far as Headford. In the daytime they hung in the trees in lumps. At sunset they all got up together, with a noise like drums a long way off, and it was dark for two or three miles. They ate every leaf in the county, and it looked like the middle of winter. They dropped off the ceiling into people's dinners.",
-  "The man who had told him the story was very surprised to hear that it had really happened."
+  "There were more beetles than anybody had ever seen, big brown ones, and they came in off the sea on the coast of Galway. By the time that they got to Headford they were hanging in lumps from the trees all day long, holding on to one another like bees. At sunset they all went up together, with a noise like drums a long way off, and it was dark for two or three miles round. They ate every green thing there was, until the middle of the summer looked like winter. They got into the houses, and dropped off the ceilings into people's dinners.",
+  "A doctor in Dublin wrote all that down in a letter to a bishop. The people of Headford had their own account of it, and nearly two hundred years later one of them told it to Oscar Wilde's father, Sir William Wilde.",
+  "Word had gone round that the fairies of Connacht, who live under the hill of Knockma, were going to fight the fairies of Scotland. It was to be on a certain day, at the old friary at Ross, and people came from every direction to see it. They sat about there from the morning on, all through a long summer's day, and nothing happened. When the sun went down they gave up and began to go home.",
+  "Then the sky went dark, and it began to hum. Finvarra, the King of the Connacht fairies, had brought his army from one side and the Scots were coming in from the other, all of them in the shape of beetles, and they met above the church. They fell dead out of the air in thousands. Others rushed inside, still fighting, until the whole floor was covered with the dead. Nobody told Wilde which side had won."
  ],
  "visit": "The ruins stand by themselves in the fields near Headford. They're free, and they're some of the best in Ireland.",
  "grade": {
@@ -30,7 +30,7 @@
  "checked": "2026-12-27",
  "claims": [
   {
-   "says": "The battle, as it was told to Sir William Wilde, and the swarm of 1688",
+   "says": "The swarm, as Sir Thomas Molyneux described it, and the battle, as it was told to Sir William Wilde",
    "src": "https://archive.org/details/loughcorribitssh00wildiala"
   }
  ],

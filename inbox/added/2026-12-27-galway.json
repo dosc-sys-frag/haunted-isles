@@ -1,0 +1,416 @@
+[
+ {
+  "type": "place",
+  "id": "benmore",
+  "n": "The road to Benmore",
+  "pl": "near Loughrea, County Galway",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "Told around 1900",
+  "tag": "People around Loughrea knew that you shouldn't look at the coach when it went by",
+  "text": [
+   "A man and his wife were out on the Kinvara road when they saw a carriage coming up behind them with its lamps lit, and they pulled in to the side to let it by. As it went past they saw that nothing was pulling it. There were men sitting up in front where the drivers should be, and none of them had a head.",
+   "Lady Gregory, who wrote plays, lived at Coole near Gort, and she spent more than twenty years writing down what her neighbours told her. The coach came up again and again, and it wasn't always the same. Some nights there were horses, with roses round their heads, and it was full of ladies who let the window up and down and laughed at you. A man on his way into Loughrea saw it full of children, all in white. At Spiddal it turned off the road and ran along the strand. A couple heard it rattle past their house in the night and took it for a neighbour going home to Ballylee Castle, until they asked about it in the morning.",
+   "The thing to do was to turn your head away. Somebody sitting beside the road between Kilcolgan and Oranmore stood up to see who was in it, and he was struck blind. One woman remembered the night that her father was dying. Her mother was sitting up with him, and she heard a carriage go by the door, light and quick. Then it came back down the road again, and this time it sounded heavy.",
+   "An old man called Lambert once heard it going through Loughrea, with horses that had no heads, and he was the one who knew where it went. There's more than one of these coaches, he said. They set out from every part of the country, and they're all driving to the same place. It's called Benmore. It's a few miles north of the town, and all that was there in his day was a ruined house and an old earth fort."
+  ],
+  "lat": 53.26399,
+  "lon": -8.53431,
+  "visit": "Benmore is a townland of private farms about five miles north of Loughrea. The house belonged to the Dalys in the 1700s, and we don't know if any of it is left, so please look from the road.",
+  "grade": {
+   "last": "Some time before 1920, when Lady Gregory's book came out",
+   "by": "People on the roads round Loughrea, Gort and Spiddal, who saw it pass or heard it",
+   "temper": 5,
+   "place": 0
+  },
+  "src": [
+   [
+    "Lady Gregory, Visions and Beliefs in the West of Ireland, second series, 1920",
+    "https://www.gutenberg.org/ebooks/43974"
+   ],
+   [
+    "Landed Estates, University of Galway, on Benmore",
+    "https://landedestates.ie/property/666"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The Kinvara road, the headless men, Loughrea, Spiddal, the ladies and the roses, the children in white, Ballylee, the man struck blind, the coach going light and coming back heavy, and Lambert on Benmore; published in 1920",
+    "src": "https://www.gutenberg.org/ebooks/43974"
+   },
+   {
+    "says": "Benmore was a Daly property in 1778",
+    "src": "https://landedestates.ie/property/666"
+   }
+  ],
+  "calendar": [],
+  "im": {
+   "f": "wood_benmore",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "x": [
+    {
+     "f": "mail-coach-storm-old-print",
+     "w": 1100,
+     "h": 840,
+     "c": {
+      "a": "After George Morland",
+      "l": "Public domain",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/3e5cbb22-bafb-53cc-bcdc-a5ea66de80b8.jpeg"
+     },
+     "cap": "A mail coach in a storm at night, in an old print. It isn't in Galway"
+    }
+   ]
+  },
+  "looked": "The first picture is our own woodcut. For a photograph of the place: archive.org, Hugging Face and Wikimedia Commons, which refused, 27 December 2026"
+ },
+ {
+  "type": "place",
+  "id": "kilchreest",
+  "n": "The bridge at Kilchreest",
+  "pl": "near Loughrea, County Galway",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "Told around 1900",
+  "tag": "Somebody was kept under this bridge for seven years, in all weathers",
+  "text": [
+   "A man was on his way home from Loughrea when he came to the little bridge beyond Kilchreest, and he felt that his wife was close beside him. She'd been dead for fourteen years. He was too frightened to stop and ask her what she wanted, and he hurried on.",
+   "People round there said that a ghost can't tell you what's wrong until somebody living has spoken to it. The dead woman went on to the house where her daughter was, and the girl saw her and fell down in a faint. A cousin was staying there, and she said that if the ghost came again they must ask it what was wrong. It came the next night, and the daughter was too afraid to say a word. When it came for the third time it was the cousin who spoke. \"God bless you,\" she said. \"God bless you.\"",
+   "\"God bless you for saying that,\" said the dead woman, and then she told them where she had been. For the first seven years she'd been kept in a tree. For the next seven she was under the arch of the bridge, with the water running below her, and in all the frost and snow she hadn't had so much as a leaf for shelter.",
+   "She took a black silk handkerchief out of her dress. It was her husband's, and she'd pulled it off his neck when he hurried away from her on the road. She had been going to kill him that night for not stopping to help. Now that the girls had helped her, she said, she'd leave him alone.",
+   "What she wanted was three Masses, and for the girls to go to the graveyard at Kilmacduagh with three crossed sticks with wool on them, and three glasses full of salt. She promised to come once more when she was at rest, and she did. The neighbour who told all this to Lady Gregory knew what she was being punished for. It was no great thing, she said, and that was all she would say."
+  ],
+  "lat": 53.18342,
+  "lon": -8.64265,
+  "visit": "Kilchreest is on the road between Loughrea and Gort. The story doesn't say which bridge it was, and this one is a guess: it's on the Loughrea side of the village. It's a working road, so don't stop on it. Kilmacduagh, with its graveyard and leaning tower, is about fifteen miles away.",
+  "grade": {
+   "last": "Some time before 1920, when Lady Gregory's book came out",
+   "by": "The dead woman's husband on the bridge, and two girls in a house near by",
+   "temper": 5,
+   "place": 1
+  },
+  "src": [
+   [
+    "Lady Gregory, Visions and Beliefs in the West of Ireland, second series, 1920",
+    "https://www.gutenberg.org/ebooks/43974"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "All of it, as Mrs Farley told it to Lady Gregory, who published it in 1920",
+    "src": "https://www.gutenberg.org/ebooks/43974"
+   }
+  ],
+  "calendar": [],
+  "im": {
+   "f": "wood_kilchreest",
+   "w": 960,
+   "h": 720,
+   "own": 1
+  },
+  "looked": "archive.org, Hugging Face and Wikimedia Commons, which refused, 27 December 2026"
+ },
+ {
+  "type": "place",
+  "id": "aranslip",
+  "n": "The slip at Inis Meáin",
+  "pl": "Inis Meáin, Aran Islands, County Galway",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "About 1900",
+  "tag": "An old woman saw something when the horses were brought down to the boat, and she kept it to herself",
+  "text": [
+   "When a man was drowned off Inis Meáin, it was natural to ask if he'd been seen on the island since. The writer J. M. Synge asked it about a young man who'd been lost there not long before, and the boy he was talking to said no, nobody had. But there were queer things about the way that he died.",
+   "Some men had come over from the south island to buy horses. The young man was going to help them land the horses on the other side, and before he left, his dog came and sat beside him on the rocks and cried. Nobody on Aran likes to hear that. Then the horses were brought down to the slip where the boats go out. An old woman who was watching saw her own son riding on one of them, and he'd been drowned a while before. She didn't tell anybody. The young man caught his own horse first, and after that he caught the one that her son was on.",
+   "The horses went in a big sailing boat, and he was towed along behind it in a curragh, which is only a light frame covered in tarred cloth. Out in the sound the wind came down on them, and the curragh was dragged through the waves and began to fill. The men on the big boat were all shouting different things, and the one who was holding the rope let it go. They dropped their sails so that they could pick him up, but by then they were too far away, and they had to put them up again and tack back to where he was swimming round and round. He sank for the third time before they reached him.",
+   "Two days later the boy who was telling Synge about it had a dream. In the dream they found the body at a place called the Sandy Head, and carried it up to a house, and took off the shoes and hung them on a nail to dry. The sea kept the young man for three weeks. Then he was washed up, and it was at the Sandy Head."
+  ],
+  "lat": 53.08136,
+  "lon": -9.57228,
+  "visit": "Boats go to Inis Meáin from Rossaveel all year, and from Doolin in the season. There is an old slip on the east side of the island, which is probably the one in the story. The cottage where Synge stayed is open in the summer.",
+  "grade": {
+   "last": "About 1900, when it was told to J. M. Synge",
+   "by": "An old woman at the slip, whose own son had been drowned",
+   "temper": 1,
+   "place": 4
+  },
+  "src": [
+   [
+    "J. M. Synge, The Aran Islands, 1907",
+    "https://www.gutenberg.org/ebooks/4381"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The dog, the horses, the old woman's son, the rope, the sails, the dream, and the body at the Sandy Head after three weeks; Synge was there between 1898 and 1901, so about 1900",
+    "src": "https://www.gutenberg.org/ebooks/4381"
+   }
+  ],
+  "calendar": [],
+  "im": {
+   "f": "curragh-landing-cow-aran-islands-1900",
+   "w": 1100,
+   "h": 723,
+   "c": {
+    "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n172"
+   },
+   "cap": "A curragh at the Aran Islands in about 1900, with a cow swimming behind it",
+   "x": [
+    {
+     "f": "men-horse-cart-aran-islands-1900",
+     "w": 1100,
+     "h": 732,
+     "c": {
+      "a": "S. G. Bayne, On an Irish Jaunting-Car, 1902",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/onirishjauntingc00bayniala/page/n176"
+     },
+     "cap": "Men with a horse and cart on the Aran Islands, in about 1900"
+    }
+   ]
+  }
+ },
+ {
+  "type": "place",
+  "id": "mcdonagh",
+  "n": "McDonagh's store",
+  "pl": "Merchants Road, Galway",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "Told around 1900",
+  "tag": "A Connemara man went to sea without paying his bill",
+  "text": [
+   "There was a man in Connemara who had come home from Boston, and he went into McDonagh's, the big store beside the docks in Galway, for three pounds' worth of cable. He was taking it out towards Aran, with two turf boats going along beside him, and it was a dead calm day. A wave swept him off the boat. The men with him saw him come up once, straight up, as if he'd been pushed. Then something took him down again, and that was the last they saw of him.",
+   "Some time afterwards a friend of his was over in Boston and getting ready to come home. In a crowd of people there he saw the drowned man coming towards him. \"I heard that you were drowned,\" he said.",
+   "\"I am not dead,\" said the man, \"but I was brought here.\" Then he put three guineas into his friend's hand and asked him to take it home to McDonagh in Galway, to pay for the cable. When he'd said that he vanished, and his friend was left holding the money.",
+   "A lot of people on that coast believed that the drowned weren't really dead, and that they'd been taken away to live somewhere else. But they had to pay what they owed like anybody. If you died in debt, they said, your soul weighed more than your body had, and it couldn't get away."
+  ],
+  "lat": 53.2729,
+  "lon": -9.04908,
+  "visit": "Thomas McDonagh and Sons were on Merchants Road, beside the docks, and theirs is probably the store in the story. The old building is still there and it's a protected one, with other businesses in it now.",
+  "grade": {
+   "last": "Some time before 1920, when Lady Gregory's book came out",
+   "by": "A friend from home, in a crowd in Boston",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "Lady Gregory, Visions and Beliefs in the West of Ireland, second series, 1920",
+    "https://www.gutenberg.org/ebooks/43974"
+   ],
+   [
+    "Patrick Comerford, on the McDonagh family of Galway",
+    "https://www.patrickcomerford.com/2019/11/finding-links-between-comerfords-of.html"
+   ],
+   [
+    "Excavations.ie, on the old McDonagh building",
+    "https://excavations.ie/report/2002/Galway/0008052/"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The cable, the calm sea, Boston, the three guineas, and the weight of a soul that owes money; published in 1920",
+    "src": "https://www.gutenberg.org/ebooks/43974"
+   },
+   {
+    "says": "Thomas McDonagh and Sons of Galway",
+    "src": "https://www.patrickcomerford.com/2019/11/finding-links-between-comerfords-of.html"
+   },
+   {
+    "says": "The protected building on Merchants Road",
+    "src": "https://excavations.ie/report/2002/Galway/0008052/"
+   }
+  ],
+  "calendar": [],
+  "im": {
+   "f": "fish-market-galway-1906",
+   "w": 876,
+   "h": 1100,
+   "c": {
+    "a": "J. Harris Stone, Connemara, 1906",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/connemaraneighbo00ston/page/n158"
+   },
+   "cap": "The fish market in Galway, in about 1906",
+   "x": [
+    {
+     "f": "bridge-galway-salmon-nets-1906",
+     "w": 1100,
+     "h": 629,
+     "c": {
+      "a": "J. Harris Stone, Connemara, 1906",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/connemaraneighbo00ston/page/n166"
+     },
+     "cap": "A bridge in Galway in about 1906, with nets under it for salmon and eels"
+    }
+   ]
+  }
+ },
+ {
+  "type": "place",
+  "id": "renvyle",
+  "n": "Renvyle House",
+  "pl": "Renvyle, Connemara, County Galway",
+  "nat": "Ireland",
+  "k": "haunt",
+  "era": "1917 to now",
+  "tag": "The poet Yeats came to stay with his wife, and they had a talk with the ghost",
+  "text": [
+   "Oliver St John Gogarty was a Dublin surgeon who wrote poems, and in 1917 he bought a long, low house at the very edge of the Atlantic. Doors opened there by themselves, and the servants had the sheets pulled off their beds. One night Gogarty woke up and heard somebody with a limp coming slowly along the passage towards his room. He lit a candle and went out to look, and it was blown out at once. His arms and legs grew so heavy, there in the dark, that he said it was like exercising with rubber ropes.",
+   "W. B. Yeats was a friend of his, and Mrs Yeats was a medium. When they came to stay they asked the ghost what the matter was, and the answers came in automatic writing. It didn't like having strangers in the house. It would show itself to Mrs Yeats, though, and she went into the haunted room alone. A mist gathered by the fireplace and turned into a boy of about fourteen, very pale, with red hair.",
+   "He was one of the Blakes, who had owned Renvyle before Gogarty. In one telling his name was Athelstone, and he said that he'd be quiet if they brought him incense and flowers. The stories don't agree about how he died.",
+   "In 1923, in the Civil War, the house was burned to the ground. Gogarty built it again and opened it as a hotel, and it has been full of strangers since 1930. Some of them have complained that there's somebody else in Room 27. One woman was putting on her make-up in there when she found that a man was watching her, and he wasn't a living one."
+  ],
+  "lat": 53.60952,
+  "lon": -10.00124,
+  "visit": "Renvyle House is a hotel, on a road that runs out to the sea north of Clifden. It usually closes for part of the winter, so look at its website before you travel.",
+  "grade": {
+   "last": "Some time before 1965, in Room 27",
+   "by": "Oliver St John Gogarty in the passage, Mrs Yeats by the fire, and a guest at her mirror",
+   "temper": 4,
+   "place": 3
+  },
+  "src": [
+   [
+    "Visit Galway, on Yeats and Renvyle House",
+    "https://www.visitgalway.ie/explore/places-of-interest/haunted-and-paranormal/wb-yeats-and-the-strangler/"
+   ],
+   [
+    "The Irish Times, An Irishman's Diary, on Room 27",
+    "https://www.irishtimes.com/opinion/an-irishman-s-diary-1.132828"
+   ],
+   [
+    "Tales of the Wild Atlantic Way, on the name and the incense",
+    "https://taleswildatlantic.wordpress.com/2016/07/29/renvyle/"
+   ],
+   [
+    "Haunted Ireland, on Renvyle",
+    "https://haunted-britain.com/Western_Ireland.htm"
+   ],
+   [
+    "IrishCentral, on what Gogarty heard",
+    "https://irishcentral.com/roots/history/halloween-haunted-ireland"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The doors, the sheets, Mrs Yeats and the pale boy with red hair",
+    "src": "https://www.visitgalway.ie/explore/places-of-interest/haunted-and-paranormal/wb-yeats-and-the-strangler/"
+   },
+   {
+    "says": "The limp, the candle and the rubber ropes",
+    "src": "https://irishcentral.com/roots/history/halloween-haunted-ireland"
+   },
+   {
+    "says": "The automatic writing, and that it objected to strangers in the house",
+    "src": "https://haunted-britain.com/Western_Ireland.htm"
+   },
+   {
+    "says": "Athelstone Blake, the incense and flowers, 1917, the fire of 1923 and the opening in 1930",
+    "src": "https://taleswildatlantic.wordpress.com/2016/07/29/renvyle/"
+   },
+   {
+    "says": "Room 27, the make-up, and the visit of 1965",
+    "src": "https://www.irishtimes.com/opinion/an-irishman-s-diary-1.132828"
+   }
+  ],
+  "calendar": [],
+  "im": {
+   "f": "wood_renvyle",
+   "w": 960,
+   "h": 720,
+   "own": 1
+  },
+  "looked": "Gogarty's own book, As I Was Going Down Sackville Street, is only lent on archive.org and couldn't be opened, so this rests on later tellings. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused, 27 December 2026"
+ },
+ {
+  "type": "place",
+  "id": "macdara",
+  "n": "St Mac Dara's Island",
+  "pl": "off Carna, Connemara, County Galway",
+  "nat": "Ireland",
+  "k": "folk",
+  "era": "Early Middle Ages to now",
+  "tag": "The saint who lived on this island likes to be greeted",
+  "text": [
+   "Mac Dara is the saint of the Connemara fishermen, and he has an island of his own off Carna, with nothing on it but a very small stone church. A boat that goes past is supposed to lower its sail three times. In 1672 a captain from the garrison at Galway came by and didn't trouble to do it. The sea threw him about until he swore that he'd bow to the saint the next time, like everybody else, but he was shipwrecked before he got home. A few years after that a fisherman called Gill kept his sail up on purpose, because he had no time for saints. He was sitting in the back of the boat, hardly a mile past the island, when one gust of wind broke the mast, and it came down on his head and killed him. The weather had been fine all day, and it was fine again afterwards.",
+   "Women used to go out to the island for a friend who was in prison. There's a rock on the shore called the Captives' Stone, and if they picked seaweed from it at low tide, the saint would see to it that the prisoner got some help.",
+   "On St Mac Dara's Day, 16 July, nobody fishes. The boats all go out to the island for Mass, and people come home to Carna for it from the other side of the world.",
+   "The fishermen of this coast hated foxes so much that they wouldn't say the word. If one of them saw one, or heard somebody else say it, he stayed at home that day. In Galway there was a butcher who lost money whenever they'd had a good catch, so he used to have a fox carried through the fishermen's streets on a Friday morning, and not a boat went out. The saint's own name seems to have been forgotten among them, because Mac Dara only means that he was Dara's son. He was called Sionnach, which is the Irish for a fox."
+  ],
+  "lat": 53.30397,
+  "lon": -9.92067,
+  "visit": "The island is about a mile and a half off the coast near Carna, and nobody lives on it. The easiest way to see the church is to go on 16 July, when boats take people out from Mace pier. On other days you'd need a boat and calm water, because there's no pier.",
+  "grade": {
+   "last": "Only in the story",
+   "by": "A captain and a fisherman who sailed past without lowering the sail",
+   "temper": 5,
+   "place": 4
+  },
+  "src": [
+   [
+    "Roderic O'Flaherty, West or H-Iar Connaught, 1684, with James Hardiman's notes, 1846",
+    "https://archive.org/details/chorographicalde00ofla"
+   ],
+   [
+    "George Petrie, The Ecclesiastical Architecture of Ireland, 1845",
+    "https://archive.org/details/ecclesiasticalar00petr"
+   ],
+   [
+    "The Irish Times, on St Mac Dara's Day in 2025",
+    "https://www.irishtimes.com/ireland/2025/07/17/here-comes-everybody-connemara-fishermen-lead-seafaring-pilgrimage-to-patron-saint-macdara"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "claims": [
+   {
+    "says": "The three bows of the sail, the captain in 1672, Gill, the Captives' Stone, the saint's own name, and the festival on 16 July",
+    "src": "https://archive.org/details/chorographicalde00ofla"
+   },
+   {
+    "says": "The foxes, the butcher in Galway, and that nobody on the coast knew the saint's name",
+    "src": "https://archive.org/details/chorographicalde00ofla"
+   },
+   {
+    "says": "The little church",
+    "src": "https://archive.org/details/ecclesiasticalar00petr"
+   },
+   {
+    "says": "The boats and the Mass on 16 July, no fishing, and people coming home from all over the world",
+    "src": "https://www.irishtimes.com/ireland/2025/07/17/here-comes-everybody-connemara-fishermen-lead-seafaring-pilgrimage-to-patron-saint-macdara"
+   }
+  ],
+  "calendar": [
+   {
+    "month": 7,
+    "day": 16,
+    "label": "St Mac Dara's Day, 16 July",
+    "kind": "sun",
+    "where": "St Mac Dara's Island",
+    "link": "macdara",
+    "text": "Nobody fishes. The boats go out to the island for Mass and are blessed."
+   }
+  ],
+  "im": {
+   "f": "st-mac-dara-church-island-1845",
+   "w": 1100,
+   "h": 590,
+   "c": {
+    "a": "George Petrie, 1845",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/ecclesiasticalar00petr/page/n215"
+   },
+   "cap": "St Mac Dara's church on his island, drawn in the 1840s"
+  }
+ }
+]

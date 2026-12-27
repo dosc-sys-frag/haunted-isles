@@ -28,7 +28,7 @@ def cut(S,name,seed,V=0,moon=None):
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
     if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84)}[S] if moon is None else moon
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84),24:(420,215,86),25:(800,215,84),26:(-900,-900,10)}[S] if moon is None else moon
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -61,7 +61,7 @@ def cut(S,name,seed,V=0,moon=None):
     if S!=2: ink|=(dark>.9)&~sky; ink&=~((dark<.17)&~sky)
     if S>=3: ink|=(M==3)|(M==7);ink&=~(M==5)
     if S in(5,6,7): ink=np.where(M==4,(tri(yy+.12*xx+w*.6,15)<.42+.5*dark)|(tri(xx+np.floor((yy+.12*xx+w*.6)/15)*11+3*j2,24)<.13),ink)
-    if S in(9,17,23): ink=np.where(M==6,(tri(yy+5*j2+3*np.sin(xx/60),13+(yy-600)/70)<np.clip(.16+.75*dark+.35*(noise(R,120,2)-.5),0,.95))&(noise(R,60,2)>.33),ink)
+    if S in(9,17,23,24): ink=np.where(M==6,(tri(yy+5*j2+3*np.sin(xx/60),13+(yy-600)/70)<np.clip(.16+.75*dark+.35*(noise(R,120,2)-.5),0,.95))&(noise(R,60,2)>.33),ink)
     s_l=tri(skyl,15);near=dm<mr*3.3
     ink=np.where(sky,(s_l<sd+.05*j3)&(sd>.1),ink)
     halo=sky&near&(dm>mr+16);ink=np.where(halo,(tri(ring,17)<.32*np.clip((dm-mr)/(mr*2.2),.15,1)+.18+.08*j3),ink)
@@ -212,7 +212,7 @@ def cut(S,name,seed,V=0,moon=None):
             d.polygon(q([(-74,-30),(-40,-40),(40,-44),(76,-38),(44,-24),(-38,-20)]),fill=255);d.polygon(q([(-34,-38),(-27,-92),(26,-96),(36,-42)]),fill=255)
             for a in(-15,15): d.ellipse([x+(a-4.5)*k,y-7*k,x+(a+4.5)*k,y+3.5*k],fill=255);d.line(q([(a-10,-13+(3 if a<0 else -3)),(a+10,-13+(-3 if a<0 else 3))]),fill=255,width=4)
             d.line(q([(1,-2),(-4,14),(4,16)]),fill=255,width=3);d.ellipse([x-6*k,y+24*k,x+7*k,y+38*k],fill=255)
-    if S in(20,21,23): ink=np.where(M==8,(tri(rock,15)<np.clip((dark-.70)*1.0,0,.17)),ink);ink|=(M==3)|(M==7);e8=binary_dilation(M==8,iterations=5)&(M!=8);ink=np.where(e8,True,ink)
+    if S in(20,21,23,24,26): ink=np.where(M==8,(tri(rock,15)<np.clip((dark-.70)*1.0,0,.17)),ink);ink|=(M==3)|(M==7);e8=binary_dilation(M==8,iterations=5)&(M!=8);ink=np.where(e8,True,ink)
     if S==18:
         # the stone is left pale, and two gibbets and a date are cut into it. The irons hang empty
         ink=np.where(M==8,(tri(rock,14)<np.clip(dark-.42,0,.55))|(noise(R,9,2)>.86),ink)
@@ -262,6 +262,26 @@ def cut(S,name,seed,V=0,moon=None):
         for i in range(9):
             x=cx-150+i*36;h0=rr.uniform(70,170)*(1-abs(i-4)/7);dl.polygon([(x-20,1050),(x-12,1050-h0*.5),(x+rr.uniform(-10,12),1050-h0),(x+14,1050-h0*.45),(x+20,1050)],fill=255)
         ink&=~(np.asarray(Fl)>0)
+    if S==26:
+        # the boy, and the mist he came out of, cut by hand: bare paper for him, and his hair left as strands
+        X,Y=1105,430;P=lambda L:[(X+a,Y+b) for a,b in L]
+        # no legs and no feet: below the coat he's still mist, in strands that go back along the floor to the hearth
+        dw.polygon(P([(-15,52),(15,52),(24,84),(62,102),(80,150),(94,236),(98,306),(86,330),(72,312),(66,236),(60,200),(64,300),(-64,300),(-60,200),(-66,236),(-72,312),(-86,330),(-98,306),(-94,236),(-80,150),(-62,102),(-24,84)]),fill=255)
+        for i in range(15):
+            u=-1+i/7;x0=X+u*58;L=[(x0-t*t*(.7+1.25*(14-i))*.17-16*np.sin(t*.55+i*1.1)*t/12,Y+292+t*(15.5+1.2*np.sin(i*2.1))) for t in np.linspace(0,14,24)]
+            for q in range(23): dw.line([L[q],L[q+1]],fill=255,width=max(3,int(13-q*.45)))
+        dw.ellipse([X-37,Y-52,X+37,Y+66],fill=255)
+        for i in range(17):
+            u=-1+i/8;dw.line(P([(u*14,-74+8*u*u),(u*38,-62+16*u*u),(u*49,-24+14*abs(u)),(u*47,4+10*abs(u))] if abs(u)>.55 else [(u*14,-74+8*u*u),(u*36,-58),(u*40,-30+8*np.sin(i*2.))]),fill=255,width=6,joint='curve')
+        F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+        for i in range(9):
+            u=-1+i/4;df.line(P([(u*22,-58),(u*34,-26+6*np.sin(i*2.3))]),fill=255,width=4)
+        for a in(-15,15): df.ellipse([X+a-7,Y-4,X+a+7,Y+8],fill=255)
+        for i in range(7): df.line(P([(18+i*2,12+i*7),(33-i*1.6,8+i*7)]),fill=255,width=3)
+        df.line(P([(-22,86),(0,126),(22,86)]),fill=255,width=5);df.line(P([(0,128),(0,296)]),fill=255,width=4)
+        for i in range(16): df.line(P([(26+3*np.sin(i),120+i*11),(56,112+i*11)]),fill=255,width=3)
+        for s0 in(-1,1): df.line(P([(s0*60,204),(s0*56,142)]),fill=255,width=5)
+        ink=(ink&~(np.asarray(white)>0))|(np.asarray(F)>0);white=Image.new('L',(W,H));dw=ImageDraw.Draw(white)
     if S==20:
         for (x,y),k in PIG: d.ellipse([x-k,y-k,x+k,y+k],fill=255)
     if S==19:
@@ -312,7 +332,7 @@ def cut(S,name,seed,V=0,moon=None):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-K=dict(zip(range(24),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote'.split()))
+K=dict(zip(range(27),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote kilchreest benmore renvyle'.split()))
 MOON={(0,1):(1180,250,82),(0,2):(1240,330,90),(0,3):(480,300,96),(1,1):(1270,215,80),(1,2):(1330,250,70),(1,3):(1210,280,96),(2,1):(360,230,82),(2,2):(800,190,74),(2,3):(1300,180,70),(3,1):(330,250,82),(3,2):(1290,260,86),(3,3):(400,330,88),(4,1):(340,300,92),(4,2):(1330,230,78),(4,3):(800,230,84),(5,1):(1370,240,76),(5,2):(760,190,68),(5,3):(330,190,64),(6,1):(360,300,98),(6,2):(330,250,80),(6,3):(1390,280,80),(7,1):(420,260,90),(7,2):(1080,260,88),(7,3):(780,280,92),(8,1):(560,290,88),(8,2):(800,250,100),(8,3):(1080,330,84),(8,4):(640,250,92),(9,1):(420,220,86),(9,2):(1180,260,100),(9,3):(820,215,80)}
 # x, foot, lean, length, width, bend: the bent trees that belong in each one
 TREES={0:{2:[(1330,905,1.8,210,26,.03)],3:[(300,900,1.3,170,22,-.04)]},1:{2:[(1440,900,1.9,200,26,.03)],3:[(180,950,1.2,200,28,-.03)]},2:{1:[(1380,1060,1.9,170,24,.04)],2:[(210,1010,1.3,150,22,-.04),(1400,1080,1.8,170,24,.04)],3:[(260,1080,1.2,190,26,-.04)]},3:{1:[(1330,640,2.0,190,24,.04)],2:[(230,820,1.2,230,30,-.03)],3:[(1370,860,1.9,240,32,.03)]},4:{1:[(1420,960,1.9,190,26,.04)],3:[(180,980,1.2,190,26,-.04)]},5:{1:[(150,950,1.3,220,30,-.02)],2:[(1440,960,1.8,260,34,.03)],3:[(190,960,1.25,230,30,-.03)]},6:{1:[(1370,960,1.85,260,34,.03)],2:[(190,900,1.25,240,32,-.03)],3:[(230,930,1.3,250,32,-.03)]},7:{1:[(210,900,1.3,240,32,-.03)],2:[(250,840,1.2,220,30,-.03)],3:[(1400,900,1.85,250,34,.03)]},9:{1:[(1400,700,2.0,170,22,.04)],2:[(1330,640,1.9,170,22,.04)],3:[(230,720,1.2,190,24,-.04)]}}

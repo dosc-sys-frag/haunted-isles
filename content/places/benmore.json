@@ -1,0 +1,66 @@
+{
+ "id": "benmore",
+ "n": "The road to Benmore",
+ "pl": "near Loughrea, County Galway",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "Told around 1900",
+ "tag": "People around Loughrea knew that you shouldn't look at the coach when it went by",
+ "text": [
+  "A man and his wife were out on the Kinvara road when they saw a carriage coming up behind them with its lamps lit, and they pulled in to the side to let it by. As it went past they saw that nothing was pulling it. There were men sitting up in front where the drivers should be, and none of them had a head.",
+  "Lady Gregory, who wrote plays, lived at Coole near Gort, and she spent more than twenty years writing down what her neighbours told her. The coach came up again and again, and it wasn't always the same. Some nights there were horses, with roses round their heads, and it was full of ladies who let the window up and down and laughed at you. A man on his way into Loughrea saw it full of children, all in white. At Spiddal it turned off the road and ran along the strand. A couple heard it rattle past their house in the night and took it for a neighbour going home to Ballylee Castle, until they asked about it in the morning.",
+  "The thing to do was to turn your head away. Somebody sitting beside the road between Kilcolgan and Oranmore stood up to see who was in it, and he was struck blind. One woman remembered the night that her father was dying. Her mother was sitting up with him, and she heard a carriage go by the door, light and quick. Then it came back down the road again, and this time it sounded heavy.",
+  "An old man called Lambert once heard it going through Loughrea, with horses that had no heads, and he was the one who knew where it went. There's more than one of these coaches, he said. They set out from every part of the country, and they're all driving to the same place. It's called Benmore. It's a few miles north of the town, and all that was there in his day was a ruined house and an old earth fort."
+ ],
+ "lat": 53.26399,
+ "lon": -8.53431,
+ "visit": "Benmore is a townland of private farms about five miles north of Loughrea. The house belonged to the Dalys in the 1700s, and we don't know if any of it is left, so please look from the road.",
+ "grade": {
+  "last": "Some time before 1920, when Lady Gregory's book came out",
+  "by": "People on the roads round Loughrea, Gort and Spiddal, who saw it pass or heard it",
+  "temper": 5,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lady Gregory, Visions and Beliefs in the West of Ireland, second series, 1920",
+   "https://www.gutenberg.org/ebooks/43974"
+  ],
+  [
+   "Landed Estates, University of Galway, on Benmore",
+   "https://landedestates.ie/property/666"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The Kinvara road, the headless men, Loughrea, Spiddal, the ladies and the roses, the children in white, Ballylee, the man struck blind, the coach going light and coming back heavy, and Lambert on Benmore; published in 1920",
+   "src": "https://www.gutenberg.org/ebooks/43974"
+  },
+  {
+   "says": "Benmore was a Daly property in 1778",
+   "src": "https://landedestates.ie/property/666"
+  }
+ ],
+ "im": {
+  "f": "wood_benmore",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "x": [
+   {
+    "f": "mail-coach-storm-old-print",
+    "w": 1100,
+    "h": 840,
+    "c": {
+     "a": "After George Morland",
+     "l": "Public domain",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/3e5cbb22-bafb-53cc-bcdc-a5ea66de80b8.jpeg"
+    },
+    "cap": "A mail coach in a storm at night, in an old print. It isn't in Galway"
+   }
+  ]
+ },
+ "looked": "The first picture is our own woodcut. For a photograph of the place: archive.org, Hugging Face and Wikimedia Commons, which refused, 27 December 2026",
+ "ex": null
+}

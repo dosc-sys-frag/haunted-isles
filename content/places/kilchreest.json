@@ -1,0 +1,46 @@
+{
+ "id": "kilchreest",
+ "n": "The bridge at Kilchreest",
+ "pl": "near Loughrea, County Galway",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "Told around 1900",
+ "tag": "Somebody was kept under this bridge for seven years, in all weathers",
+ "text": [
+  "A man was on his way home from Loughrea when he came to the little bridge beyond Kilchreest, and he felt that his wife was close beside him. She'd been dead for fourteen years. He was too frightened to stop and ask her what she wanted, and he hurried on.",
+  "People round there said that a ghost can't tell you what's wrong until somebody living has spoken to it. The dead woman went on to the house where her daughter was, and the girl saw her and fell down in a faint. A cousin was staying there, and she said that if the ghost came again they must ask it what was wrong. It came the next night, and the daughter was too afraid to say a word. When it came for the third time it was the cousin who spoke. \"God bless you,\" she said. \"God bless you.\"",
+  "\"God bless you for saying that,\" said the dead woman, and then she told them where she had been. For the first seven years she'd been kept in a tree. For the next seven she was under the arch of the bridge, with the water running below her, and in all the frost and snow she hadn't had so much as a leaf for shelter.",
+  "She took a black silk handkerchief out of her dress. It was her husband's, and she'd pulled it off his neck when he hurried away from her on the road. She had been going to kill him that night for not stopping to help. Now that the girls had helped her, she said, she'd leave him alone.",
+  "What she wanted was three Masses, and for the girls to go to the graveyard at Kilmacduagh with three crossed sticks with wool on them, and three glasses full of salt. She promised to come once more when she was at rest, and she did. The neighbour who told all this to Lady Gregory knew what she was being punished for. It was no great thing, she said, and that was all she would say."
+ ],
+ "lat": 53.18342,
+ "lon": -8.64265,
+ "visit": "Kilchreest is on the road between Loughrea and Gort. The story doesn't say which bridge it was, and this one is a guess: it's on the Loughrea side of the village. It's a working road, so don't stop on it. Kilmacduagh, with its graveyard and leaning tower, is about fifteen miles away.",
+ "grade": {
+  "last": "Some time before 1920, when Lady Gregory's book came out",
+  "by": "The dead woman's husband on the bridge, and two girls in a house near by",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "Lady Gregory, Visions and Beliefs in the West of Ireland, second series, 1920",
+   "https://www.gutenberg.org/ebooks/43974"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "All of it, as Mrs Farley told it to Lady Gregory, who published it in 1920",
+   "src": "https://www.gutenberg.org/ebooks/43974"
+  }
+ ],
+ "im": {
+  "f": "wood_kilchreest",
+  "w": 960,
+  "h": 720,
+  "own": 1
+ },
+ "looked": "archive.org, Hugging Face and Wikimedia Commons, which refused, 27 December 2026",
+ "ex": null
+}

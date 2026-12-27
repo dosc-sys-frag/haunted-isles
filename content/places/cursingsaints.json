@@ -3,16 +3,16 @@
  "nat": "Ireland",
  "n": "The cursing match",
  "pl": "Kilconnell, near Aughrim, County Galway",
- "k": "stones",
+ "k": "folk",
  "era": "Told in 1839",
  "lat": 53.3327,
  "lon": -8.40086,
- "tag": "The two saints knelt down in a field and wished each other every kind of harm",
+ "tag": "Two saints fell out over some builders",
  "text": [
-  "St Connell and St Kerrill were both going to build a church. Connell had his stone ready first, and he went to see Kerrill, who was seven miles away. He asked if he could borrow Kerrill's masons. When it was Kerrill's turn, he said, he'd send them all back, and his own men as well. So Connell's church went up in no time. Then Kerrill sent for the masons, and Connell said that he was very busy, and he couldn't spare anybody.",
-  "Kerrill came over to Kilconnell, and they shouted at each other in front of everyone. Then they went off to a field called Ballyglass, where there were high rocks, and did it properly. Each of them knelt down in front of a rock and put his face close to it, and began to curse.",
-  "Connell's curse was that there would never be a Monday morning in Kerrill's church without a dead body in it. \"Thank you for that,\" said Kerrill, and he prayed that every one of the bodies would be a blackbird's. So every Monday they found a dead blackbird on the floor. Then he had his own turn. He wished that there would never be a fair in Kilconnell without a fight, and as many black eyes and bloody noses as there were blackbirds in the parish. He got his wish, and people came for miles to join in.",
-  "They'd got so angry that their noses bled, and the blood hit the rock and went into it like a drill. A clergyman who went there in the 1830s was told that you could put your fingers in the holes. The fairies used to dance in that field, and they moved out. It was the noise, people said."
+  "Every fair at Kilconnell ended in a fight. When the cattle had gone and the whiskey had been round, the men of the place went for the men of the next district with sticks. A clergyman called Caesar Otway, who was there in the 1830s, told his readers to look at the heap of old skulls in the friary and notice how thick they were.",
+  "The local people blamed the fighting on two saints. St Connell and St Kerrill were both building churches, seven miles apart, and Connell was ready first. He asked if he could borrow Kerrill's masons, and said that he'd send them back with his own men as well when it was Kerrill's turn. Kerrill agreed. Connell's steeple went up in no time, but when Kerrill wanted the masons he was told that they were busy on a chapel for the Virgin and couldn't be spared.",
+  "They shouted at each other in the village, and when that wasn't enough they went off to a field called Ballyglass, where the fairies used to dance and there was an echo off the rocks. Each of them knelt down with his face up against a stone and began to curse properly. Connell wished that a corpse would be brought to Kerrill's church every Monday before noon, for ever. Kerrill thanked him, and prayed that the corpse would be a blackbird's, and every Monday after that there was a dead blackbird in the church. Then he had his own turn. He prayed that Kilconnell would never see a fair without a fight, and that there would be as many black eyes and bloody noses at it as there were blackbirds in his own parish.",
+  "By the end of it the saints were in such a rage that the blood ran out of their noses, and where it touched the rock it went in like a drill. The holes were still there when Otway came, and they were red. You could put your fingers in them."
  ],
  "visit": "The ruined friary in the village at Kilconnell is open, and it's free. We don't know if the rock with the holes in it can still be found.",
  "grade": {
@@ -24,14 +24,14 @@
  "src": [
   [
    "Caesar Otway, A Tour in Connaught, 1839",
-   "https://archive.org/details/tourinconnaughtc00otwauoft"
+   "https://archive.org/details/atourinconnaugh00otwagoog"
   ]
  ],
  "checked": "2026-12-27",
  "claims": [
   {
-   "says": "All of it, as Caesar Otway was told it in Kilconnell",
-   "src": "https://archive.org/details/tourinconnaughtc00otwauoft"
+   "says": "All of it, as Caesar Otway was told it at Kilconnell",
+   "src": "https://archive.org/details/atourinconnaugh00otwagoog"
   }
  ],
  "im": {
