@@ -1,0 +1,68 @@
+{
+ "id": "bradfordcharm",
+ "nat": "England",
+ "n": "The paper in the barn roof",
+ "pl": "West Bradford, near Clitheroe, Lancashire",
+ "k": "strange",
+ "era": "Found in the early 1800s",
+ "lat": 53.8964,
+ "lon": -2.3897,
+ "tag": "It was a letter in a secret alphabet, and it was addressed to whatever was in there with the cattle",
+ "text": [
+  "Some men were pulling down a barn at West Bradford when a little square of wood fell off one of the beams, and a folded paper dropped out from behind it. It was about the size of a letter. It had been written on all over in black ink, in an alphabet that none of them had ever seen, with strange signs in between, and in the corner there was a square full of characters in red.",
+  "The man who had it couldn't read it either. He sent it to his brother, who worked at the British Museum, and in May 1825 his brother broke the code. The red square was numbers. There were thirty-six of them, and whichever way you added up a row, along or down or from corner to corner, it came to 111. The whole of it came to 666. The signs beside it were for the sun, and for the archangel Michael, and that meant that it had been made to work on a Sunday.",
+  "The rest was a letter. It was to anything that was haunting this person, or this place, or this beast. \"I adjure thee to depart,\" it said, \"without disturbance, molestation, or trouble in the least.\" Then it had the Lord's Prayer in Latin, and on the outside, where you'd put the address, there were three secret names of God.",
+  "It wasn't even very old. He thought that it had been made thirty or forty years before, by some wise man, for a farmer who had something wrong with his cows. There were still several wise men within twenty miles of Blackburn who sold charms like that. People had them in their houses as well, up over the front door. It isn't known if this one worked. It was in a private house at Clitheroe in the 1860s, and nobody seems to have seen it since."
+ ],
+ "visit": "There's nothing to see of the barn. The village is a quiet one on the road north of Clitheroe, and the pin is in the middle of it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Harland and Wilkinson, Lancashire Folk-Lore, 1867",
+   "https://archive.org/details/lancashirefolklo00harlrich"
+  ],
+  [
+   "The same, on a charm over a door near Burnley",
+   "https://archive.org/details/lancashirefolklo00harlrich?q=Burnley"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The barn, the bit of wood, the letter, the cipher read in May 1825, the square of 111 and 666, the sun and Michael, Sunday, the words, the three names of God, thirty or forty years old, and the men near Blackburn; it belonged to Jeremiah Garnett of Clitheroe",
+   "src": "https://archive.org/details/lancashirefolklo00harlrich"
+  }
+ ],
+ "im": {
+  "f": "square-sun-book-magic-1801-same",
+  "w": 1100,
+  "h": 502,
+  "c": {
+   "a": "Francis Barrett, The Magus, 1801",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b22006795/page/n174"
+  },
+  "cap": "The square of the sun, in a book of magic of 1801. It's the same kind of square as the one on the paper in the barn, and every row comes to 111",
+  "whole": 1,
+  "x": [
+   {
+    "f": "charms-for-planets-same-book-one",
+    "w": 963,
+    "h": 1100,
+    "c": {
+     "a": "Francis Barrett, The Magus, 1801",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/b22006795/page/n212"
+    },
+    "cap": "Charms for the planets, from the same book. The one for the sun is on the left in the third row",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

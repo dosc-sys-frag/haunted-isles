@@ -1,0 +1,65 @@
+{
+ "id": "lizziebaty",
+ "nat": "England",
+ "n": "Lizzie Baty's tea set",
+ "pl": "Brampton, near Carlisle, Cumbria",
+ "k": "strange",
+ "era": "1817 to 2010",
+ "lat": 54.94028,
+ "lon": -2.72955,
+ "tag": "A witch left her china to a friend, and anybody in his family who drank from it was lucky",
+ "text": [
+  "Lizzie Baty was the schoolmaster's wife at Brampton, and people went to her when they'd lost something, or wanted to know what was coming. One woman in the market got on the wrong side of her, and her lard wouldn't set. A girl who was going to be married asked her about the dress, and Lizzie said that she'd have a white one soon enough. It was the one that she was buried in.",
+  "In 1817 she was eighty-eight, and dying, and she sent for a builder called John Parker, who had been a good friend to her. She gave him a set of china. If any of his family drank out of it they would have good luck, but it must never leave the family, or whoever got it would be ruined. She was buried in March. It went so dark in the middle of the funeral that they had to light lanterns, and the wind blew them out. The men who carried the coffin swore that there was nothing in it.",
+  "When war was declared in 1939 a woman in Carlisle told her son to get on his bicycle, go over to Brampton and have a cup of tea. She was one of John Parker's family, and the china was in a relation's house. He drank it, and a few days later he joined up. He was in the fighting in Italy, and he used to get a feeling that he ought to move. He'd move, and then a shell would come down where he'd been standing. Five hundred men had gone out there with him, and thirty-seven came home.",
+  "His name was Jim Templeton. He became a fireman, and in 1964 he took a photograph of his little girl on Burgh Marsh with something standing behind her in a white suit, like a spaceman's. He'd seen nobody there. It was in newspapers all over the world. He was still telling people about the tea set when he was ninety. It's never been broken, and it's still in the family."
+ ],
+ "visit": "Brampton is a small market town that anybody can walk round. The china belongs to a family and isn't on show.",
+ "grade": {
+  "last": "March 1817",
+  "by": "The men who carried her coffin",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Daniel Scott, Bygone Cumberland and Westmorland, 1899",
+   "https://archive.org/details/bygonecumberland00scotiala"
+  ],
+  [
+   "The Cumberland News, 10 December 2010, on Mysterious Britain",
+   "https://www.mysteriousbritain.co.uk/?p=3575"
+  ],
+  [
+   "The Solway spaceman photograph",
+   "https://drdavidclarke.co.uk/secret-files/the-solway-spaceman-photograph/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Died in 1817 at 88, the storm, the lanterns blown out, the empty coffin",
+   "src": "https://archive.org/details/bygonecumberland00scotiala"
+  },
+  {
+   "says": "The schoolmaster's wife, the lard, the white dress, John Parker, the china, the bicycle in 1939, 500 went out and 37 came back, the fireman, still in the family and perfect in 2010, and he was 90",
+   "src": "https://www.mysteriousbritain.co.uk/?p=3575"
+  },
+  {
+   "says": "Jim Templeton, fireman of Carlisle, and the photograph of 1964",
+   "src": "https://drdavidclarke.co.uk/secret-files/the-solway-spaceman-photograph/"
+  }
+ ],
+ "im": {
+  "f": "old-woman-telling-girls-fortune-teacup",
+  "w": 1100,
+  "h": 852,
+  "c": {
+   "a": "C. W. Sharpe after N. J. Crowley. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/aam7pvep"
+  },
+  "cap": "An old woman telling a girl's fortune from a teacup. It isn't Lizzie Baty"
+ },
+ "ex": null
+}

@@ -36,7 +36,32 @@
    "a": "Raymond Knapman",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:The_Wizard%27s_Well_at_Alderley_Edge_-_geograph.org.uk_-_3416570.jpg"
-  }
+  },
+  "cap": "The Wizard's Well, under its rock",
+  "x": [
+   {
+    "f": "knights-armour-fast-asleep-old-fairy",
+    "w": 834,
+    "h": 1100,
+    "c": {
+     "a": "John D. Batten, in Joseph Jacobs, More English Fairy Tales, 1894",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/moreenglishfairy00jacoiala/page/n164"
+    },
+    "cap": "Knights in armour, fast asleep, in an old fairy tale book. They aren't the ones at Alderley"
+   },
+   {
+    "f": "old-copper-mines-alderley-edge-1903",
+    "w": 825,
+    "h": 1100,
+    "c": {
+     "a": "Roger Oldham, in T. A. Coward, Picturesque Cheshire, 1903",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/picturesquechesh00cowaiala/page/n389"
+    },
+    "cap": "The old copper mines at Alderley Edge, in about 1903"
+   }
+  ]
  },
  "ex": null
 }

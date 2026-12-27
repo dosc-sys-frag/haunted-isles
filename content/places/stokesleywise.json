@@ -1,0 +1,79 @@
+{
+ "id": "stokesleywise",
+ "nat": "England",
+ "n": "The Wise Man of Stokesley",
+ "pl": "Stokesley, near Middlesbrough, North Yorkshire",
+ "k": "strange",
+ "era": "About 1807 to 1818",
+ "lat": 54.4703,
+ "lon": -1.1908,
+ "tag": "Two men went to see him for a joke, and found that they couldn't get out of their chairs",
+ "text": [
+  "John Wrightson came to Stokesley in about 1807, and kept a little gingerbread shop, and doctored cows, and he knew things. Farmers came from all over the moors to ask him. John Unthank rode eleven miles to see him about his uncle's bullock, and before he could open his mouth Wrightson told him what he'd come for. Then he told him the last words that his uncle had said to him when he left. \"Now, John, you mind and see the galloway gets her oats and eats them before you leave the stable.\" He told him just how the bullock was standing, and what sort of noise it was making. He couldn't cure it, he said. It would die, and when they opened it up they'd find a growth. It did, and they did.",
+  "A miner's shirt was stolen from the top of the pit. Wrightson said that it would be home before he was, and that it had been made by a left-handed woman. It was there when he got in, and the woman who had made it did everything with her left hand.",
+  "Two men from Danby thought that they'd have some sport with old Wrightson. They made up a story to tell him. He was very pleasant to them. It was a cold day, so he sat them down by the fire and gave them a pipe each, and put some more coal on, and talked. After a while it got too hot, and they went to move their chairs back. The chairs wouldn't move. They tried to get up, and they couldn't do that either. He let them roast. Then he said that they'd come for a bit of sport, and that next time they'd think twice, and good day to them, and they found that they could stand.",
+  "He used to say that he was no different from anybody else unless he'd had nothing to eat. In the end he was arrested for hitting somebody, and he never got to the prison. Some said that he fell out of the back of the cart. Some said that he was found dead in his seat, and some that he'd taken poison. One of Wrightson's own charms was kept, for a cow that's been bewitched. You stick a sheep's heart with nine new pins, nine needles and nine nails, and burn it at midnight with the doors and windows shut. If that doesn't work, it says, it's no use going to anybody else."
+ ],
+ "visit": "Stokesley is a market town, and you can walk round it at any time. Nobody knows which cottage was his.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Canon J. C. Atkinson, Forty Years in a Moorland Parish, 1891",
+   "https://archive.org/details/fortyyearsinamo00atkigoog"
+  ],
+  [
+   "William Henderson, Notes on the Folklore of the Northern Counties, 1866",
+   "https://archive.org/details/india.history.resource.84777"
+  ],
+  [
+   "Alice Barrigan, North Yorkshire History, 2025",
+   "https://northyorkshirehistory.blogspot.com/2025/07/john-wrightson-wise-man-of-stokesley.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "John Unthank and the bullock, the galloway's oats, the shirt and the left-handed woman, the two men and the chairs, and the charm with the sheep's heart",
+   "src": "https://archive.org/details/fortyyearsinamo00atkigoog"
+  },
+  {
+   "says": "Only when he was fasting",
+   "src": "https://archive.org/details/india.history.resource.84777"
+  },
+  {
+   "says": "Stokesley in about 1807, the gingerbread shop, and the three stories of his death, about 1818",
+   "src": "https://northyorkshirehistory.blogspot.com/2025/07/john-wrightson-wise-man-of-stokesley.html"
+  }
+ ],
+ "im": {
+  "f": "astrologer-reading-lamplight-print-after-picture",
+  "w": 895,
+  "h": 1100,
+  "c": {
+   "a": "After J. J. van Vliet",
+   "l": "Public domain, Wellcome Collection",
+   "u": "https://wellcomecollection.org/works/dh59y4fc"
+  },
+  "cap": "An astrologer reading by lamplight, in a print after a picture of 1634. It isn't John Wrightson",
+  "x": [
+   {
+    "f": "wizard-his-den-old-print-isnt",
+    "w": 1100,
+    "h": 551,
+    "c": {
+     "a": "Stephen Millar",
+     "l": "Public domain, Wellcome Collection",
+     "u": "https://wellcomecollection.org/works/p7kfv5ku"
+    },
+    "cap": "A wizard in his den, in an old print. It isn't the shop at Stokesley",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

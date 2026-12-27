@@ -1,0 +1,70 @@
+{
+ "id": "grislehurst",
+ "nat": "England",
+ "n": "The grave of the Gristlehurst Boggart",
+ "pl": "Gristlehurst Lane, near Heywood, Greater Manchester",
+ "k": "haunt",
+ "era": "The 1850s",
+ "lat": 53.6069,
+ "lon": -2.2379,
+ "tag": "They put a cockerel in with it, with a stake through it, and it still got out",
+ "text": [
+  "In the 1850s the writer Edwin Waugh went out to Gristlehurst to see where the old hall had been. There was an old weaver there with his wife, and they pointed it out to him. Then the weaver dropped his voice. He showed him a bend in the lane, where there was a hollow and an ash tree. \"That's the very spot wheer Gerzlehus' Boggart's buried,\" he said.",
+  "A boggart is something between a ghost and a bad-tempered fairy, and it moves in with you. This one had been terrible to live with. It let the horses out of their harness, and turned the carts over in the middle of the night, and moved everything about while people were in bed. It had taken a good deal of doing to get it into the ground. There was a cockerel buried with it, with a stake driven through it, and that was supposed to hold it down.",
+  "Waugh said that it couldn't be troubling them any more, then. The old woman said that some people wouldn't believe anything. It was only a fortnight since the farmer's wife had heard something in the dead of the night and been very nearly thrown out of bed. She didn't like to be in the house on her own now, once it began to get dark. There weren't many who would go down that lane at night.",
+  "He asked if nobody had ever thought of digging there, to see. \"Delve?\" the old man said. \"Nawe. Aw'st delve noan theer.\" She said that he wouldn't if she knew anything about it, and nor would anyone else. There was a man who had dug up nearly all the rest of the land round about, and he'd never touched that bit. In the 1960s children in Heywood were still being told about the cockerel."
+ ],
+ "visit": "It's a public lane between Birtle and Heywood. The farm is private, and nothing marks the grave. Leave the ground alone.",
+ "grade": {
+  "last": "The 1850s",
+  "by": "The farmer's wife",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Edwin Waugh, Lancashire Sketches, 1869",
+   "https://archive.org/details/lancashiresketch00waugiala"
+  ],
+  [
+   "Simon Young, The Boggart, 2022",
+   "https://library.oapen.org/bitstream/20.500.12657/53193/1/9781905816958.pdf"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The old weaver and his wife, the ash tree, the cock with a stake through it, the horses and carts, the farmer's wife thrown out of bed a fortnight before, and nobody would dig there; the 1850s",
+   "src": "https://archive.org/details/lancashiresketch00waugiala"
+  },
+  {
+   "says": "Told to children in Heywood in the 1960s",
+   "src": "https://library.oapen.org/bitstream/20.500.12657/53193/1/9781905816958.pdf"
+  }
+ ],
+ "im": {
+  "f": "goblin-riding-horse-book-lancashire-stories",
+  "w": 1100,
+  "h": 790,
+  "c": {
+   "a": "Charles Gliddon, in James Bowker, Goblin Tales of Lancashire, 1878",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/goblintalesoflan00bowkiala/page/n7"
+  },
+  "cap": "A goblin riding a horse, in a book of Lancashire stories. It isn't this very boggart",
+  "x": [
+   {
+    "f": "cockerel-print-1690-isnt-one-that",
+    "w": 1100,
+    "h": 777,
+    "c": {
+     "a": "Francis Place after Francis Barlow, about 1690. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/k2fwa3mq"
+    },
+    "cap": "A cockerel, in a print of about 1690. It isn't the one that was buried"
+   }
+  ]
+ },
+ "ex": null
+}

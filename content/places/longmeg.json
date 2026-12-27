@@ -36,7 +36,21 @@
    "a": "Tumulus",
    "l": "CC BY-SA 3.0",
    "u": "https://commons.wikimedia.org/wiki/File:LongMeg001.jpg"
-  }
+  },
+  "cap": "The whole ring in low sunlight",
+  "x": [
+   {
+    "f": "long-meg-some-her-daughters-drawn",
+    "w": 1100,
+    "h": 583,
+    "c": {
+     "a": "In Edmund Bogg's A Thousand Miles of Wandering, 1898",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924104094754/page/n81"
+    },
+    "cap": "Long Meg and some of her daughters, drawn in the 1890s with a storm getting up"
+   }
+  ]
  },
  "ex": null
 }

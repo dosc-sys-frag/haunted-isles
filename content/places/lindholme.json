@@ -1,0 +1,78 @@
+{
+ "id": "lindholme",
+ "nat": "England",
+ "n": "William of Lindholme",
+ "pl": "Hatfield Moors, near Doncaster, South Yorkshire",
+ "k": "strange",
+ "era": "Until 1727",
+ "lat": 53.5484,
+ "lon": -0.932,
+ "tag": "He dug his own grave, lay down in it, and knocked the prop out from under the stone",
+ "text": [
+  "In the middle of Hatfield Moors there's an island of dry sand, with bog all round it, and a wizard called William lived there. He'd been strange since he was a boy. His mother and father went to the feast at Wroot and left him at home to keep the sparrows off the corn, and he was so angry that he threw a boulder after them. Then he turned up at the feast. He said that the sparrows were all right, because he'd shut them in the barn. When they got home most of the birds were dead, and the rest had turned white. There haven't been any sparrows at Lindholme since.",
+  "His neighbours had to wade to Hatfield. So he said that he'd make them a road. One of them was to get on a horse and gallop to Hatfield, and William would lay the road behind him as fast as he went, but the man mustn't look round. He got a little way, and there was such a noise behind him that he couldn't help it. The stones were flying in all directions, and there was William in the middle of hundreds of little devils in red jackets, laying the road. \"God speed your work,\" the man said. It was the wrong thing to say to a devil. They all vanished, and it was another two hundred years before anybody got a road.",
+  "He had an agreement with the Devil, and he knew when it would run out. He dug a grave in the floor of his house, and propped up an enormous flat stone over it, and got in. Then he pulled the prop away.",
+  "In 1727 some gentlemen went out over the bog to see if it was true. One of them was Samuel Wesley, the rector of Epworth, who'd had a ghost in his own house. They got the stone up with levers. There were the bones of a very big man, and a piece of beaten copper, and a peck of hemp seed. The people who had the house afterwards broke up the stone, and used it for scrubbing the floors."
+ ],
+ "visit": "The house on the island is private, and you can't go to it. The moors round it are a nature reserve with marked paths. Keep to those, because the bog is deep.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. B. Stonehouse, History of the Isle of Axholme, 1839, in County Folk-Lore, volume 5, 1908",
+   "https://archive.org/details/india.history.resource.88094"
+  ],
+  [
+   "George Stovin's letter, printed in 1747, on opening the grave",
+   "https://archive.org/details/historyandtopog00stongoog"
+  ],
+  [
+   "T. Parkinson, Yorkshire Legends and Traditions, 1889",
+   "https://archive.org/details/york00shirelegendsparkrich"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The boulder thrown at Wroot, the sparrows, the road, the devils in red jackets, God speed your work, two hundred years of wading, and the prop",
+   "src": "https://archive.org/details/india.history.resource.88094"
+  },
+  {
+   "says": "1727, Samuel Wesley, the bones, the copper and the hemp seed; the stone broken up for scouring floors",
+   "src": "https://archive.org/details/historyandtopog00stongoog"
+  },
+  {
+   "says": "No sparrows at Lindholme, and they turned white with fright",
+   "src": "https://archive.org/details/york00shirelegendsparkrich"
+  }
+ ],
+ "im": {
+  "f": "devil-resting-road-shoemaker-another-yorkshire",
+  "w": 869,
+  "h": 1100,
+  "c": {
+   "a": "Hugh Thomson, in A. H. Norway, Highways and Byways in Yorkshire, 1899",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00norwuoft"
+  },
+  "cap": "The Devil resting by the road with a shoemaker, from another Yorkshire story. It isn't William",
+  "x": [
+   {
+    "f": "sparrow-old-print",
+    "w": 1100,
+    "h": 922,
+    "c": {
+     "a": "Thomas Bewick, History of British Birds, 1797",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyofbritish11797bewi"
+    },
+    "cap": "A sparrow, in an old print"
+   }
+  ]
+ },
+ "ex": null
+}

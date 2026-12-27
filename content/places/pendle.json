@@ -30,14 +30,39 @@
  "checked": "2026-12-22",
  "claims": [],
  "im": {
-  "f": "pendle",
-  "w": 500,
-  "h": 191,
+  "f": "witch-carrying-girl-off-through-night",
+  "w": 703,
+  "h": 1100,
   "c": {
-   "a": "Charles Rawding",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Pendle_hill.jpg"
-  }
+   "a": "John Gilbert, in W. Harrison Ainsworth, The Lancashire Witches",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/lancashirewitche00ainsuoft/page/n355"
+  },
+  "cap": "A witch carrying a girl off through the night on a broomstick, in a novel about the Pendle witches",
+  "x": [
+   {
+    "f": "witches-round-their-cauldron-same-novel",
+    "w": 727,
+    "h": 1100,
+    "c": {
+     "a": "John Gilbert, in W. Harrison Ainsworth, The Lancashire Witches",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/lancashirewitche00ainsuoft/page/n220"
+    },
+    "cap": "The witches round their cauldron, from the same novel. The real people weren't accused of anything like this"
+   },
+   {
+    "f": "old-chattox-talking-gravedigger-while-man",
+    "w": 707,
+    "h": 1100,
+    "c": {
+     "a": "John Gilbert, in W. Harrison Ainsworth, The Lancashire Witches",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/lancashirewitche00ainsuoft/page/n275"
+    },
+    "cap": "Old Chattox talking to the gravedigger, while a man listens behind them, from the same novel"
+   }
+  ]
  },
  "ex": {
   "f": "x_pendlewitches",

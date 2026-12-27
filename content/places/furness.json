@@ -50,14 +50,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "furness",
-  "w": 900,
-  "h": 424,
+  "f": "somebody-long-dark-cloak-door-furness",
+  "w": 1033,
+  "h": 1100,
   "c": {
-   "a": "Geni",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Barrow-in-Furness_-_Furness_Abbey_-_20281224192239.jpg"
-  }
+   "a": "William Henry Fox Talbot, 1850s. Art Institute of Chicago",
+   "l": "CC0",
+   "u": "https://www.artic.edu/artworks/47535"
+  },
+  "cap": "Somebody in a long dark cloak at a door in Furness Abbey, in the 1850s",
+  "x": [
+   {
+    "f": "way-into-chapter-house-furness-abbey",
+    "w": 886,
+    "h": 1100,
+    "c": {
+     "a": "In Shaw's Tourist's Picturesque Guide to Furness Abbey, 1872",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924104091354/page/n84"
+    },
+    "cap": "The way into the chapter house at Furness Abbey, in the 1870s"
+   },
+   {
+    "f": "furness",
+    "w": 900,
+    "h": 424,
+    "c": {
+     "a": "Geni",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Barrow-in-Furness_-_Furness_Abbey_-_20281224192239.jpg"
+    },
+    "cap": "The ruins of the abbey in their valley"
+   }
+  ]
  },
  "ex": null
 }

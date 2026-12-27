@@ -1,0 +1,92 @@
+{
+ "id": "oldpam",
+ "nat": "England",
+ "n": "Old Pam",
+ "pl": "Threshfield School, near Grassington, North Yorkshire",
+ "k": "haunt",
+ "era": "By 1869",
+ "lat": 54.0667,
+ "lon": -2.0054,
+ "tag": "When the schoolmaster had gone home, somebody else took the class",
+ "text": [
+  "Daniel Cooper was going past Threshfield school very late one night, on his way back from the pub, and all the windows were lit up. He looked in. There was something sitting in the master's chair, playing the fiddle. It was about three feet high, like a wizened old man, or a monkey, and it was covered in soft hair the colour of a mole, but bluer. In front of it there was a whole class of little ones just the same, dancing.",
+  "Then he sneezed. They all came out after him. He ran for Our Lady's Well, which is close by, and stood in the middle of it, because they didn't dare go into that. They stood round the edge and waited for him until the first cock crowed.",
+  "The children called it Old Pam. It walked about in the room upstairs during lessons, and there was a little door high up in the wall, and if that door moved at all the whole school stopped breathing. A parson called Smith once left his sermon behind and went back for it in the dark, and Pam caught him and dragged him all round the schoolroom by the ears. So the next day he left a bottle of brandy on the desk. When he came back Pam was dead drunk, and he killed it, and buried it in the corner of the playground. The boys used to show people the place. But Pam was back before long, and it never left the parson alone after that.",
+  "There were people who said that Pam had been a man once, and a good fiddler. The parson got drunk one night and murdered him, and put him under the hawthorn. It's still the village school. The children there in the 1970s still knew about him."
+ ],
+ "visit": "It's the village primary school, so don't go in. You can see it from the road, and it's best not to stop there in school hours.",
+ "grade": {
+  "last": "Talked of into the 1970s",
+  "by": "Daniel Cooper of Linton",
+  "temper": 1,
+  "place": 0
+ },
+ "src": [
+  [
+   "J. H. Dixon, Chronicles and Stories of the Craven Dales, 1881",
+   "https://archive.org/details/chronicles-and-stories-of-the-craven-dal-1881"
+  ],
+  [
+   "Bailey John Harker, Rambles in Upper Wharfedale, 1869",
+   "https://archive.org/details/ramblesinupperw00harkgoog"
+  ],
+  [
+   "Faery Folklorist, on the later tellings",
+   "https://faeryfolklorist.blogspot.com/2021/06"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Daniel Cooper, the fiddle, three feet high, the colour of a mole, Our Lady's Well, the brandy and the grave in the corner of the playground",
+   "src": "https://archive.org/details/chronicles-and-stories-of-the-craven-dal-1881"
+  },
+  {
+   "says": "The dancing, the room upstairs, the little door, the parson dragged about, and the fiddler he murdered; 1869",
+   "src": "https://archive.org/details/ramblesinupperw00harkgoog"
+  },
+  {
+   "says": "Still known in the 1970s",
+   "src": "https://faeryfolklorist.blogspot.com/2021/06"
+  }
+ ],
+ "im": {
+  "f": "goblin-drawn-coal-man-wales-who",
+  "w": 831,
+  "h": 1100,
+  "c": {
+   "a": "Wirt Sikes, British Goblins, 1880",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/britishgoblinswe00sikerich"
+  },
+  "cap": "A goblin, drawn in coal by a man in Wales who said that he knew what one looked like. It isn't Old Pam",
+  "x": [
+   {
+    "f": "old-man-playing-fiddle-print-1802",
+    "w": 754,
+    "h": 1100,
+    "c": {
+     "a": "David Deuchar, 1802",
+     "l": "Public domain, Wellcome Collection",
+     "u": "https://wellcomecollection.org/works/gxrg3nys"
+    },
+    "cap": "An old man playing the fiddle, in a print of 1802. It isn't Old Pam"
+   },
+   {
+    "f": "street-threshfield-drawn-more-than-hundred",
+    "w": 1100,
+    "h": 730,
+    "c": {
+     "a": "Edmund Bogg, Two Thousand Miles in Wharfedale, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/twothousandmiles00bogg"
+    },
+    "cap": "The street at Threshfield, drawn more than a hundred years ago"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "grassingtonbarguest"
+ ]
+}

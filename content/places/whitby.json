@@ -11,6 +11,7 @@
  "text": [
   "Bram Stoker came to Whitby for a holiday in the summer of 1890, and he had a novel on his mind. He sat on the cliff and talked to the old sailors. In the library he came across a book with the name Dracula in it, and wrote it down in his notes, which still survive. So when the Count needed to get to England, it was here that Stoker landed him. The ship comes in through a storm with a dead man lashed to the wheel, and an immense black dog leaps from it on to the sand and goes bounding up the 199 steps towards the abbey.",
   "There was a black dog in Whitby already. It's called the barguest, and it runs through the streets on the worst nights of the year. Most people never hear it. Anyone who does hear it howl hasn't long to live.",
+  "The fishermen said that when a Whitby seaman was buried, a coach came for him on the night after the funeral. It had six black horses, and two men riding in front with torches, and a driver so wrapped up in black velvet that you couldn't see his face, and there were people inside. It went straight to the churchyard, whatever was in the way. The people got out, and walked three times round the new grave, and when they got back in the dead man was with them. Then they drove down the church steps, along the edge, and over the cliff into the sea.",
   "Up at the abbey itself, on certain mornings, St Hild can be seen at one of the high windows with her shroud wrapped round her. She was the abbess here thirteen hundred years ago, and there were so many snakes on the cliff that she turned them all to stone. They're the coiled fossils that you can pick up on the beach."
  ],
  "visit": "English Heritage, ticketed. The churchyard beside it is free.",
@@ -24,19 +25,75 @@
   [
    "Wikipedia",
    "https://en.wikipedia.org/wiki/Whitby_Abbey"
+  ],
+  [
+   "The Whitby Repository, 1831, in Mrs Gutch, County Folk-Lore, volume 2, 1901",
+   "https://archive.org/details/india.history.resource.84703"
   ]
  ],
  "checked": null,
- "claims": [],
- "im": {
-  "f": "whitby",
-  "w": 900,
-  "h": 539,
-  "c": {
-   "a": "aude",
-   "l": "CC BY-SA 3.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Whitby_Abbey_%28ruins%29_2013-09-04_11-25-09.jpg"
+ "claims": [
+  {
+   "says": "The coach, the six black horses, the outriders and torches, the black velvet, three times round the grave, the church steps and the cliff; printed in 1831",
+   "src": "https://archive.org/details/india.history.resource.84703"
   }
+ ],
+ "im": {
+  "f": "abbey-cliff-light-goes-painted-1904",
+  "w": 1100,
+  "h": 718,
+  "c": {
+   "a": "Gordon Home, Yorkshire Coast and Moorland Scenes, 1904",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/yorkshirecoastmo00homeuoft"
+  },
+  "cap": "The abbey on its cliff as the light goes, painted in about 1904",
+  "x": [
+   {
+    "f": "looking-down-church-steps-evening-painted",
+    "w": 774,
+    "h": 1100,
+    "c": {
+     "a": "Gordon Home, Yorkshire Coast and Moorland Scenes, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/yorkshirecoastmo00homeuoft"
+    },
+    "cap": "Looking down the church steps in the evening, painted in about 1904"
+   },
+   {
+    "f": "whitby-abbey-victorian-photograph",
+    "w": 1100,
+    "h": 774,
+    "c": {
+     "a": "Unknown",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/e25267f2-ee2d-540e-8967-18a8ce1d981e.jpeg"
+    },
+    "cap": "Whitby Abbey in a Victorian photograph"
+   },
+   {
+    "f": "inside-abbey-old-print",
+    "w": 779,
+    "h": 1100,
+    "c": {
+     "a": "William Grainge, The Castles and Abbeys of Yorkshire, 1855",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castlesabbeysofy00grai"
+    },
+    "cap": "Inside the abbey, in an old print"
+   },
+   {
+    "f": "whitby",
+    "w": 900,
+    "h": 539,
+    "c": {
+     "a": "aude",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Whitby_Abbey_%28ruins%29_2013-09-04_11-25-09.jpg"
+    },
+    "cap": "The ruins of the abbey"
+   }
+  ]
  },
  "ex": null
 }

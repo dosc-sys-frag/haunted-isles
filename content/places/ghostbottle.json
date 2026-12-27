@@ -1,0 +1,66 @@
+{
+ "id": "ghostbottle",
+ "nat": "England",
+ "n": "The blacksmith who bottled a ghost",
+ "pl": "Nether Alderley, Cheshire",
+ "k": "haunt",
+ "era": "The early 1800s",
+ "lat": 53.2821,
+ "lon": -2.2389,
+ "tag": "The first bottle leaked, because he'd made it in the middle of the night so that nobody would see",
+ "text": [
+  "There was a gamekeeper called Firbank at Nether Alderley, and he was dying, and he was jealous. He made his wife promise that when he was dead she wouldn't marry a certain man. She promised. Then he died, and she married him.",
+  "After that when they sat by the fire in the evening a chair would come across the floor by itself and stop at the hearth. Somebody would begin to show in it, very faintly at first, and it was Firbank. He never said a word. He looked at her, and then he looked at him, and then he looked at her again. They stood it as long as they could, and then they went to the rector. He told them that it served them right. But he said that he'd see what he could do, and he went round to the blacksmith and ordered a large iron bottle.",
+  "The blacksmith didn't like it. He knew that people would call him the ghost bottler for the rest of his life. So he made it at midnight, when there was nobody about. They all went to the house with it, and Firbank came in as usual, and the rector read over him, and he went into the bottle as good as gold. The blacksmith screwed the top on, and they buried him near the church.",
+  "He was back the next night, and he was a good deal worse. The rector sent for the blacksmith and asked him how he'd made it. When he heard, he said that nothing that was made in secret could ever be ghost-tight. Firbank had known that, and it was why he'd gone in so quietly. So the blacksmith had to make another one in broad daylight, with the whole village looking on. Firbank could see that this one would hold him, and he asked if he could have a little freedom. So they said that he might come out as a small bird, and fly a certain way round a beech tree in the wood where the bottle was buried, and no further. People used to hear him in there, chirping."
+ ],
+ "visit": "The church at Nether Alderley is just off the main road, and you can walk into the churchyard. Nobody knows which tree it is. Leave the ground alone.",
+ "grade": {
+  "last": "The early 1800s",
+  "by": "His widow, and her new husband",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "T. J., in the Stockport Advertiser's Notes and Queries, 1881",
+   "https://archive.org/details/advertisernotes01unkngoog"
+  ],
+  [
+   "The same, in Cheshire Notes and Queries, 1881",
+   "https://archive.org/details/cheshirenotesan03unkngoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Firbank the gamekeeper, the promise, the chair, the rector, the blacksmith at midnight, ghost bottler, the first bottle, not ghost-tight, the second made by day, the small bird and the beech tree",
+   "src": "https://archive.org/details/advertisernotes01unkngoog"
+  }
+ ],
+ "im": {
+  "f": "blacksmiths-forge-nobody-french-print-1768",
+  "w": 841,
+  "h": 1100,
+  "c": {
+   "a": "Benard after Harguinier, 1768. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/sp4sumf9"
+  },
+  "cap": "A blacksmith's forge with nobody in it, in a French print of 1768. It isn't the one at Nether Alderley",
+  "x": [
+   {
+    "f": "ghost-laid-print-1827-different-ghost",
+    "w": 1100,
+    "h": 817,
+    "c": {
+     "a": "E. Portbury after F. P. Stephanoff, 1827. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/cn336prt"
+    },
+    "cap": "The Ghost Laid, a print of 1827. It's a different ghost"
+   }
+  ]
+ },
+ "ex": null
+}

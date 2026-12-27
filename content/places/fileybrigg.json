@@ -1,0 +1,81 @@
+{
+ "id": "fileybrigg",
+ "nat": "England",
+ "n": "The thing on Filey Brigg",
+ "pl": "Filey Brigg, North Yorkshire",
+ "k": "strange",
+ "era": "February 1934",
+ "lat": 54.216,
+ "lon": -0.26,
+ "tag": "The coastguard threw stones at it, and it went off growling",
+ "text": [
+  "Filey Brigg is a long reef that runs out into the sea under the headland. One night at the end of February in 1934 a coastguard called Harbert was walking home from the lookout on the headland at Filey. He'd missed the path along the top and taken the lower one, by the water. It had just stopped raining. He heard something growling in front of him, like a dozen dogs, and he switched on his torch.",
+  "There was a neck. It was about six yards away from him, and eight feet high, and a yard round, and there was a head on the end of it with enormous eyes. He ran the light along the ground and there was a body going back into the dark, black, with two humps, and short legs with flippers on them. He thought that it was thirty feet long. It looked as startled as he was. He backed off, and then he started throwing stones at it. It growled, and went rolling away down the rocks into the sea. When he got to the top of the cliff he could see its eyes out in the water, three hundred yards off.",
+  "It was in all the papers. The fishermen had been losing their catch that winter, and one of them said that he'd seen something bigger than a motor boat, with a thick neck.",
+  "The newspapers didn't mention that the fishermen at Filey had a tame seal. He was called Bonzo. They'd found him on the Brigg when he was a pup, and he lived in the sheds where they baited the lines, and did tricks for the visitors. He was a grey seal, and they grow very big. A few weeks after that night he was moved to a new home. Nobody seems to have asked the coastguard if they'd met."
+ ],
+ "visit": "The headland is a country park. You can walk out on the Brigg when the tide's going out, but the sea cuts it off from the land end first, so look at the tide tables before you go.",
+ "grade": {
+  "last": "February 1934",
+  "by": "A coastguard called Harbert",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Rob Cornes, from the newspapers of 1934",
+   "https://sealserpents.blogspot.com/2018"
+  ],
+  [
+   "The same, on Bonzo the seal",
+   "https://sealserpents.blogspot.com/2019/01/the-filey-sea-serpent-1934-part-2.html"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The coastguard, the lower path, the growling, the neck, the eyes, the humps, thirty feet, the stones, and what the fishermen said; February 1934",
+   "src": "https://sealserpents.blogspot.com/2018"
+  },
+  {
+   "says": "Bonzo, the sheds, the tricks, a grey seal, moved in the spring of 1934, and not mentioned in the papers",
+   "src": "https://sealserpents.blogspot.com/2019/01/the-filey-sea-serpent-1934-part-2.html"
+  }
+ ],
+ "im": {
+  "f": "filey-brigg-rough-weather-painted-1908",
+  "w": 1100,
+  "h": 742,
+  "c": {
+   "a": "Gordon Home, Yorkshire Vales and Wolds, 1908",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/yorkshirevaleswo00homeuoft"
+  },
+  "cap": "Filey Brigg in rough weather, painted in about 1908",
+  "x": [
+   {
+    "f": "sea-serpent-that-seen-off-greenland",
+    "w": 1100,
+    "h": 938,
+    "c": {
+     "a": "After Bing, in A. C. Oudemans, The Great Sea-Serpent, 1892",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/greatseaserpenth00oude"
+    },
+    "cap": "A sea serpent that was seen off Greenland in 1734. It isn't the one at Filey"
+   },
+   {
+    "f": "seals-walrus-print-1809-bonzo-isnt",
+    "w": 944,
+    "h": 1100,
+    "c": {
+     "a": "J. Scott after Sydenham Edwards, 1809",
+     "l": "Public domain, Wellcome Collection",
+     "u": "https://wellcomecollection.org/works/w76q9d8u"
+    },
+    "cap": "Seals and a walrus, in a print of 1809. Bonzo isn't one of them"
+   }
+  ]
+ },
+ "ex": null
+}

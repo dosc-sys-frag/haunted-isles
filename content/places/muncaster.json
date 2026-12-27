@@ -36,7 +36,21 @@
    "a": "LilyPadFrog",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Muncaster_Castle_%2869621%29.jpg"
-  }
+  },
+  "cap": "The castle and its two towers",
+  "x": [
+   {
+    "f": "church-woods-beside-muncaster-castle-1842",
+    "w": 1100,
+    "h": 731,
+    "c": {
+     "a": "In Samuel Jefferson's History and Antiquities of Allerdale Ward, 1842",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/TheHistoryAndAntiquitiesOfAllerdaleWard/page/n250"
+    },
+    "cap": "The church in the woods beside Muncaster Castle, in 1842"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,90 @@
+{
+ "id": "leprechauns",
+ "nat": "England",
+ "n": "The Liverpool leprechauns",
+ "pl": "Jubilee Drive, Kensington, Liverpool, Merseyside",
+ "k": "strange",
+ "era": "30 June 1964",
+ "lat": 53.4085,
+ "lon": -2.9544,
+ "tag": "Hundreds of children turned up with jam jars to put them in",
+ "text": [
+  "On 30 June 1964, after school, there was a story going round the streets by Jubilee Drive that there were little men in the park. They'd been seen on the bowling green, and some of them had got into the back yards. They were green, with white hats on, and they threw lumps of earth at each other. By the evening there were hundreds of children there. They'd brought jam jars, and fishing nets on canes. They pulled up the bushes to look underneath, and threw stones at anything that moved.",
+  "The park policeman was an Irishman, and he said that he didn't believe in leprechauns himself. He had to put his crash helmet on because of the stones. He sent for more police, and they came in cars and locked the gates, and the children climbed up on to the roof of the reservoir so that they could see over. It was ten o'clock on the second night before they could get them all to go home. A boy from the other side of the city had seen it on the television. He set off with a dozen friends and a dog, and two rabbits in a hutch, because he was going to keep one in there.",
+  "Ten days later they were in a churchyard out at Kirkby. Hundreds of children got in to look for them, and the vicar had to call the police.",
+  "Nobody ever found out who had started it. A small man told the newspaper years afterwards that it was him. He'd been weeding his grandfather's garden in a red waistcoat and a bobble hat, and some children had shouted at him over the wall. But the ones in the park had been green, with white hats, and there had been a great many of them. There are people who were there and still say that they saw them. One of them was at the school beside the park. She said that there were four, sitting on a window ledge over the playground, swinging their legs."
+ ],
+ "visit": "It's an ordinary street, and anybody can walk along it. People live there, so don't hang about by the houses.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "John Rimmer, The strange case of the Liverpool leprechauns, 2023",
+   "https://moremagonia.blogspot.com/2023/11/the-liverpool-leprechauns.html"
+  ],
+  [
+   "The Fairy Investigation Society, with letters of 2009",
+   "https://www.fairyist.com/fairy-sightings/liverpool-leprechaun-scare/"
+  ],
+  [
+   "A newspaper of 1 July 1964, on Beachcombing",
+   "https://strangehistory.net/2012/05/14/the-leprechauns-of-liverpool-and-the-bowling-green-from-hell"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "30 June 1964, the bowling green, the stones, the helmet, the gates, the reservoir, ten o'clock on the second night, the boy with the rabbits, white hats, Kirkby, the man in the red waistcoat, and the girl at the school",
+   "src": "https://moremagonia.blogspot.com/2023/11/the-liverpool-leprechauns.html"
+  },
+  {
+   "says": "The jam jars and the nets on canes",
+   "src": "https://www.fairyist.com/fairy-sightings/liverpool-leprechaun-scare/"
+  },
+  {
+   "says": "The Irish policeman",
+   "src": "https://strangehistory.net/2012/05/14/the-leprechauns-of-liverpool-and-the-bowling-green-from-hell"
+  }
+ ],
+ "im": {
+  "f": "little-men-dancing-round-their-king",
+  "w": 988,
+  "h": 1100,
+  "c": {
+   "a": "Charles Altamont Doyle. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/hmmk6k92"
+  },
+  "cap": "Little men dancing round their king, who's riding on a hedgehog. It was painted in Victorian times, long before anybody saw them in Liverpool",
+  "x": [
+   {
+    "f": "two-men-watching-fairy-funeral-go",
+    "w": 733,
+    "h": 1100,
+    "c": {
+     "a": "Charles Gliddon, in James Bowker, Goblin Tales of Lancashire, 1878",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/goblintalesoflan00bowkiala/page/n96"
+    },
+    "cap": "Two men watching a fairy funeral go by, in a Lancashire story"
+   },
+   {
+    "f": "man-finding-cluricaune-which-sort-leprechaun",
+    "w": 1038,
+    "h": 691,
+    "c": {
+     "a": "Thomas Crofton Croker, Fairy Legends and Traditions of the South of Ireland, 1838",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/fairylegendstrad00crokiala/page/n88"
+    },
+    "cap": "A man finding a cluricaune, which is a sort of leprechaun, sitting on a barrel in his cellar",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

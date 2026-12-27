@@ -1,0 +1,70 @@
+{
+ "id": "whitewells",
+ "nat": "England",
+ "n": "The bathers at White Wells",
+ "pl": "White Wells, Ilkley Moor, West Yorkshire",
+ "k": "strange",
+ "era": "About 1815",
+ "lat": 53.9169,
+ "lon": -1.8218,
+ "tag": "The key wouldn't turn, and when he got the door open there were people in the water",
+ "text": [
+  "William Butterfield looked after the baths on the moor above Ilkley, where people came to sit in the cold spring water for their health. He went up and unlocked the door first thing every day. One midsummer morning, in about 1815, he noticed on the way up how loudly all the birds were singing. When he put the key in the lock it went round and round. He took it out and looked at it, and it was the right one. He pushed the door, and somebody pushed it back.",
+  "In the end he put his shoulder to it and it flew open. The water was full of little people. They were about eighteen inches high, and dressed in green from head to foot, and they were having a bath with all their clothes on, and chattering, and he couldn't make out a word of it. Some of them started going over the walls like squirrels. He could see that they were all about to go, and he wanted to say something to them. All he could think of was \"Hallo there!\"",
+  "They went, head over heels, squeaking like a nest of young partridges when you've disturbed it. By the time he got to the door there was nothing on the moor. He went back in and looked to see if any of them had left their clothes behind, but they hadn't, and the water was quite still. So he got the baths ready.",
+  "He didn't tell anybody for a long time. He was afraid that it might mean something bad for his wife or the baby, but nothing happened to them. You can still get into the bath. It's just as cold."
+ ],
+ "visit": "It's a steep mile up from Ilkley station. It's a café now, and it's open when the flag is flying. You can still go in the cold bath if you bring your own things.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Charles Smith, Fairies at Ilkley Wells, in the Folk-Lore Record, 1878",
+   "https://archive.org/details/folklorerecord1187unse"
+  ],
+  [
+   "Visit Bradford, on White Wells",
+   "https://www.visitbradford.com/things-to-do/white-wells-spa-cottage-p1620791"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "William Butterfield, the birds, the key, the door, eighteen inches high in green, Hallo there, the partridges, and his wife and baby; about 1815",
+   "src": "https://archive.org/details/folklorerecord1187unse"
+  },
+  {
+   "says": "The bath now",
+   "src": "https://www.visitbradford.com/things-to-do/white-wells-spa-cottage-p1620791"
+  }
+ ],
+ "im": {
+  "f": "white-wells-itself-moor-book-1885",
+  "w": 1100,
+  "h": 667,
+  "c": {
+   "a": "Robert Collyer and J. Horsfall Turner, Ilkley: Ancient and Modern, 1885",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/ilkleyancientmo00collgoog"
+  },
+  "cap": "White Wells by itself on the moor, in a book of 1885",
+  "x": [
+   {
+    "f": "girl-wales-little-men-green-who",
+    "w": 808,
+    "h": 1100,
+    "c": {
+     "a": "T. H. Thomas, in Wirt Sikes, British Goblins, 1880",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/britishgoblinswe00sikerich"
+    },
+    "cap": "A girl in Wales with the little men in green who danced round her. They aren't the ones from Ilkley"
+   }
+  ]
+ },
+ "ex": null
+}

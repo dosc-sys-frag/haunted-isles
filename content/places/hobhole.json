@@ -1,0 +1,93 @@
+{
+ "id": "hobhole",
+ "nat": "England",
+ "n": "Hob Hole",
+ "pl": "Runswick Bay, near Whitby, North Yorkshire",
+ "k": "strange",
+ "era": "Until the 1850s",
+ "lat": 54.529,
+ "lon": -0.74,
+ "tag": "If your child had whooping cough, you carried it along the beach and asked the thing in the cave",
+ "text": [
+  "There's a hole in the cliff halfway round Runswick Bay, and a Hob lived in it. He was a small brown hairy thing, if he was like the others on those moors. Mostly he liked to get people to come into the cave and look, so that the tide would catch them. But he could take away the whooping cough. A mother would carry the child along the sand and stand at the mouth of the cave, and she had to say it in a low voice. \"Hob-hole Hob, my bairn's gotten t' kink cough. Tak 't off, tak 't off.\"",
+  "Sometimes he wouldn't. Then you caught a hairy caterpillar and tied it up in a little bag, alive, and hung it round the child's neck, and as it withered the cough would wither too. If that didn't work you gave the child a roast mouse. And if it was still coughing after that, you passed it nine times under a donkey, nine mornings running. It was cold on the beach for somebody who was ill, so people used to bring the donkey indoors, and stand it in front of the kitchen fire.",
+  "By the 1850s it was only the grandmothers who could remember going to him. Men were digging for jet in the cliff then, and they'd taken most of his cave away. It used to go back more than a hundred feet, and there were only a few yards left."
+ ],
+ "visit": "The hole is a walk along the beach from the village. Go when the tide's going out, because it comes right up to the cliff. Don't stand underneath, because bits fall off.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Mrs Gutch, County Folk-Lore, volume 2, 1901",
+   "https://archive.org/details/india.history.resource.84703"
+  ],
+  [
+   "F. K. Robinson, Glossary of Whitby, 1855",
+   "https://archive.org/details/aglossaryyorksh01robgoog"
+  ],
+  [
+   "William Henderson, Notes on the Folk-Lore of the Northern Counties, 1879",
+   "https://archive.org/details/notesonfolkloreo00hendiala"
+  ],
+  [
+   "John Leyland, The Yorkshire Coast, 1892",
+   "https://archive.org/details/isbn_9780559592768"
+  ],
+  [
+   "Canon J. C. Atkinson, Forty Years in a Moorland Parish, 1891, on another Hob",
+   "https://archive.org/details/fortyyearsinamo00atkigoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The words, the hairy worm, the mouse, the donkey, the kitchen fire, the grandmothers, and the jet-diggers, by the 1850s",
+   "src": "https://archive.org/details/india.history.resource.84703"
+  },
+  {
+   "says": "In a low voice",
+   "src": "https://archive.org/details/notesonfolkloreo00hendiala"
+  },
+  {
+   "says": "Nine mornings running",
+   "src": "https://archive.org/details/aglossaryyorksh01robgoog"
+  },
+  {
+   "says": "He liked to get people into the cave so that the tide would drown them",
+   "src": "https://archive.org/details/isbn_9780559592768"
+  },
+  {
+   "says": "The small brown hairy Hob",
+   "src": "https://archive.org/details/fortyyearsinamo00atkigoog"
+  }
+ ],
+ "im": {
+  "f": "runswick-bay-under-heavy-sky-painted",
+  "w": 1100,
+  "h": 824,
+  "c": {
+   "a": "Gordon Home, Yorkshire Coast and Moorland Scenes, 1904",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/yorkshirecoastmo00homeuoft"
+  },
+  "cap": "Runswick Bay under a heavy sky, painted in about 1904",
+  "x": [
+   {
+    "f": "runswick-looking-down-over-roofs-bay",
+    "w": 947,
+    "h": 1100,
+    "c": {
+     "a": "A. H. Norway, Highways and Byways in Yorkshire, 1899",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00norwuoft"
+    },
+    "cap": "Runswick, looking down over the roofs to the bay"
+   }
+  ]
+ },
+ "ex": null
+}

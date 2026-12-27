@@ -1,0 +1,82 @@
+{
+ "id": "cartmelfell",
+ "nat": "England",
+ "n": "The thief on the chapel roof",
+ "pl": "St Anthony's, Cartmel Fell, near Bowland Bridge, Cumbria",
+ "k": "strange",
+ "era": "Before 1874",
+ "lat": 54.28485,
+ "lon": -2.89773,
+ "tag": "The wise man was in the pub, and he said to go and shout it from a gravestone",
+ "text": [
+  "There was a man on Cartmel Fell who was good at finding things that had been stolen, and they called him the wise man. When a cottage near the chapel was broken into, the man who lived there went to look for him, and found him in the Bowling Green, having a drink. He charged a pot or two of beer. Then he said what was to be done.",
+  "The next Sunday, as everybody was coming out of St Anthony's, the cottager got up on a tombstone. He shouted that if he didn't have his things back in a week, then on the following Sunday, in the middle of the morning service, the thief would find himself sitting on the roof of the chapel. He'd have no choice about it. The wise man had fixed it.",
+  "He had it all back before the Sunday came.",
+  "There used to be somebody like that in every village round here. They could show you a thief's face in a black mirror. They could make him walk round the market cross in front of everybody with what he'd taken on his shoulders, unless he'd had the sense to put a piece of turf on his head. But if you went to ask one of them for help you had to be home by midnight. There was always a storm after it, and the Devil might be with you all the way back."
+ ],
+ "visit": "It's a small old church on the fell, with a big carved pew that has a roof of its own. It's a working parish church. We don't know when it's left open.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "H. S. Cowper, Hawkshead, 1899",
+   "https://archive.org/details/hawksheadthenort00cowpuoft"
+  ],
+  [
+   "John Briggs of Kendal, Remains, 1825",
+   "https://archive.org/details/remainsofjohnbri00brigiala"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The burglary, the Bowling Green, a pot or two of beer, the tombstone, the roof of the chapel, and the things given back; written down by a man whose notebook ends in 1874",
+   "src": "https://archive.org/details/hawksheadthenort00cowpuoft"
+  },
+  {
+   "says": "The black mirror, the market cross, the green sod, home by midnight, the storm and the Devil",
+   "src": "https://archive.org/details/remainsofjohnbri00brigiala"
+  }
+ ],
+ "im": {
+  "f": "inside-st-anthonys-cartmel-fell-1870s",
+  "w": 1100,
+  "h": 744,
+  "c": {
+   "a": "Photograph in the Transactions of the Cumberland and Westmorland Antiquarian and Archaeological Society, volume 2, 1870s",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/s7287id1398141/page/n520"
+  },
+  "cap": "Inside St Anthony's on Cartmel Fell in the 1870s, with one of the old family pews",
+  "x": [
+   {
+    "f": "wise-man-showing-woman-something-mirror",
+    "w": 630,
+    "h": 1100,
+    "c": {
+     "a": "After Edward Burne-Jones, 1890s. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/q6abtncz"
+    },
+    "cap": "A wise man showing a woman something in a mirror. It's a painting by Burne-Jones, and nobody from Cartmel Fell",
+    "whole": 1
+   },
+   {
+    "f": "east-window-st-anthonys-photographed-1870s",
+    "w": 1100,
+    "h": 747,
+    "c": {
+     "a": "Photograph in the Transactions of the Cumberland and Westmorland Antiquarian and Archaeological Society, volume 2, 1870s",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/s7287id1398141/page/n516"
+    },
+    "cap": "The east window at St Anthony's, photographed in the 1870s. It was put together out of broken pieces of old glass"
+   }
+  ]
+ },
+ "ex": null
+}

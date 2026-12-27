@@ -1,0 +1,89 @@
+{
+ "id": "pegsneddle",
+ "nat": "England",
+ "n": "Peg Sneddle",
+ "pl": "Crackenthorpe, near Appleby, Cumbria",
+ "k": "haunt",
+ "era": "The First World War",
+ "lat": 54.59025,
+ "lon": -2.52457,
+ "tag": "She has 999 years to do under a stone in the river, and one night off every year",
+ "text": [
+  "When there's a storm coming off the fells above Appleby, it's Peg in a temper, and when the weather's fine she's in a good mood. She was a Mrs Machell. Her husband had been a great man, who tore up Oliver Cromwell's orders in front of everybody in the middle of the court, and when he died she thought that she'd been cheated out of what he had left her. She began to turn up in the house after she was dead, and it always meant that the head of the family was going to die.",
+  "They put her under a big stone in the River Eden, below the hall, and told her to stay there for 999 years. It didn't hold her altogether. People met her carriage on the Appleby road, going very fast, with amber lights in it. It turned off among the trees, and the lights went out.",
+  "Richard Atkinson used to keep the tollgate at Crackenthorpe when he was a boy. Everybody called him Brockham Dick. For the rest of his life he told people about the one night in the year when she came through. The Helm Wind would be blowing, which is the one that comes down off the fell and doesn't stop for days, and she came up to the gate, very much offended, and went through. He told it so well that people still talked about it long after he was dead, but nobody wrote the rest of it down.",
+  "The family said later that they'd got the wrong woman, and that Peg was somebody much older. By the 1880s the stone couldn't be found, or not for certain. In the First World War there were wounded soldiers at Appleby, and they kept coming in at night and saying that they'd seen her."
+ ],
+ "visit": "The hall is private. You can go through the village on the public road. The Helm Wind blows mostly in the winter and the spring.",
+ "grade": {
+  "last": "The First World War",
+  "by": "Wounded soldiers at Appleby",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Daniel Scott, Bygone Cumberland and Westmorland, 1899",
+   "https://archive.org/details/bygonecumberland00scotiala"
+  ],
+  [
+   "Edward Bellasis, on the Machells, in the Cumberland and Westmorland society's Transactions, 1886",
+   "https://archive.org/details/s7287id1398147"
+  ],
+  [
+   "Westwood and Simpson, The Penguin Book of Ghosts, 2005, as given online",
+   "https://occult-world.com/?p=150912"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The husband and Cromwell's charter, the death of the head of the family, 999 years, the amber lights, the wood, Brockham Dick and the one night when the helm wind blew, storms and fine weather",
+   "src": "https://archive.org/details/bygonecumberland00scotiala"
+  },
+  {
+   "says": "The older Peg, and the stone that couldn't be found by 1886",
+   "src": "https://archive.org/details/s7287id1398147"
+  },
+  {
+   "says": "The soldiers of the First World War",
+   "src": "https://occult-world.com/?p=150912"
+  }
+ ],
+ "im": {
+  "f": "high-cup-gill-1830s-fells-above",
+  "w": 1100,
+  "h": 678,
+  "c": {
+   "a": "Thomas Allom, in Westmorland, Cumberland, Durham, and Northumberland Illustrated, 1830s",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/westmorlandcumbe00rose/page/n200"
+  },
+  "cap": "High Cup Gill in the 1830s, on the fells above Appleby, with rain coming",
+  "x": [
+   {
+    "f": "somebody-white-horse-caught-thunderstorm-patterdale",
+    "w": 1100,
+    "h": 680,
+    "c": {
+     "a": "Thomas Allom, in Westmorland, Cumberland, Durham, and Northumberland Illustrated, 1830s",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/westmorlandcumbe00rose/page/n259"
+    },
+    "cap": "Somebody on a white horse caught in a thunderstorm at Patterdale, on the other side of the county"
+   },
+   {
+    "f": "river-eden-appleby-1830s-pegs-stone",
+    "w": 1100,
+    "h": 693,
+    "c": {
+     "a": "Thomas Allom, in Westmorland, Cumberland, Durham, and Northumberland Illustrated, 1830s",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/westmorlandcumbe00rose/page/n128"
+    },
+    "cap": "The River Eden at Appleby in the 1830s. Peg's stone was a little way downstream"
+   }
+  ]
+ },
+ "ex": null
+}

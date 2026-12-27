@@ -1,0 +1,66 @@
+{
+ "id": "stockportbottles",
+ "nat": "England",
+ "n": "The bottles under the road",
+ "pl": "Hollywood Park, Edgeley, Stockport, Greater Manchester",
+ "k": "strange",
+ "era": "1857",
+ "lat": 53.4057,
+ "lon": -2.17,
+ "tag": "One of the people who came to see them said that he'd been bewitched by his mother",
+ "text": [
+  "In 1857 they were lowering a road at Edgeley, and one of the workmen dug up a glass bottle. It was full of something purple, and it rattled. He put it to one side and thought about it. Then he dug up another one, bigger than the first. They'd both been buried upside down, with only six inches of earth over them, in the middle of the public road, opposite the gates of a big house.",
+  "A gentleman had them looked at. It was urine, mixed with dragon's blood, which is a red gum that you could buy from a chemist, and at the bottom of it there were a great many brass pins. They were for a lover who had let somebody down. Every one of the pins was supposed to go into his heart. Not far off they found a rag stuffed with more pins, and it was so rotten that it fell to bits when they touched it.",
+  "Half of Stockport came to have a look at them. There was a man who said that his mother had put a spell on him, and had told him so herself, and he could hardly breathe. He hoped that one of these was his. A woman said that it had happened to her sister, and the bottle was at the bottom of the river, under the arch of the bridge, where nobody could get at it. So her sister had gone to a wise woman, who called up some spirits. They came past the girl one after the other, and one of them stopped in front of her for some time. The wise woman spoke to it, and it went away, and the girl was better.",
+  "There was a fortune-teller too, and she knew exactly what was in them. She said that it was no good only finding them. They had to be broken over running water, and the glass thrown in as well, and then all the harm would go back to whoever had made them. The man from the newspaper took one of them away, and promised to do it. He kept it in his office instead, and put a line in the paper to say that people could come in and see it."
+ ],
+ "visit": "Hollywood Park is a small public park near the station. The road goes along the side of it.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Stockport Advertiser, 1857, printed again in Cheshire Notes and Queries, 1881",
+   "https://archive.org/details/cheshirenotesan03unkngoog"
+  ],
+  [
+   "The same, in the Advertiser's Notes and Queries, 1881",
+   "https://archive.org/details/advertisernotes01unkngoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The two bottles, upside down, six inches down, dragon's blood, urine and pins, the rag, the visitors, the man bewitched by his mother, the sister and the bridge, running water, and the bottle in the newspaper office; 1857",
+   "src": "https://archive.org/details/cheshirenotesan03unkngoog"
+  }
+ ],
+ "im": {
+  "f": "witch-her-table-her-bottles-jars",
+  "w": 842,
+  "h": 1100,
+  "c": {
+   "a": "William Unger. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/a4rndpeb"
+  },
+  "cap": "A witch at her table with her bottles and jars, in an old etching. She isn't the Stockport one",
+  "x": [
+   {
+    "f": "lady-who-has-gone-see-fortuneteller",
+    "w": 682,
+    "h": 1100,
+    "c": {
+     "a": "Maker not known, 1700s. Wellcome Collection",
+     "l": "Out of copyright",
+     "u": "https://wellcomecollection.org/works/v2cmg4a7"
+    },
+    "cap": "A lady who has gone to see a fortune-teller, in a print from the 1700s. It wasn't in Stockport"
+   }
+  ]
+ },
+ "ex": null
+}

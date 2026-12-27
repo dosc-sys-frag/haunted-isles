@@ -1,0 +1,74 @@
+{
+ "id": "cursingstone",
+ "nat": "England",
+ "n": "The Cursing Stone",
+ "pl": "Castle Way subway, Carlisle, Cumbria",
+ "k": "strange",
+ "era": "Since 2001",
+ "lat": 54.8964,
+ "lon": -2.9412,
+ "tag": "You can only read it by walking round it the wrong way",
+ "text": [
+  "In the 1520s the Archbishop of Glasgow got tired of the families who lived by robbing each other along the border, and he cursed them. It took more than a thousand words, and it was read out in every church. He cursed them walking and riding, eating and sleeping. He cursed every bit of their bodies from the tops of their heads to the soles of their feet, and their wives, their servants, their hens, their ploughs and their cabbages. Nobody has ever taken it back.",
+  "When Carlisle wanted something for the millennium, an artist called Gordon Young, who comes from some of those families himself, had 383 words of it cut into a boulder. It weighs over seven tonnes, and it's in the subway between the castle and the museum. The writing goes round and round it. If you want to read it you have to walk round it with the words, and that takes you against the sun, which is how it has always been done by people who meant harm.",
+  "It was put there in 2001, and that was the year of the foot and mouth, when the farms round Carlisle lost nearly all their animals. After that some of the factories shut, and Carlisle United went down. Then in January 2005 the rivers came up in the night and flooded the city, and three people died. The Bishop of Carlisle said that the words had real power, and that the Archbishop of Glasgow ought to come and undo them. The archbishop died before he could come. A councillor wanted it moved outside the city, or smashed. The artist said that if he thought it had changed the result of one Carlisle United match he'd have done that himself.",
+  "They kept it. There's a blessing now, on the door of a pump house a little way off."
+ ],
+ "visit": "It's in the subway under Castle Way, between Tullie museum and the castle. It's free, and you can walk through at any time.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Robert Farrah, The Archbishop's Stone and the Great Curse, Northern Earth",
+   "https://northernearth.co.uk/?p=2020"
+  ],
+  [
+   "AFP, 2 March 2005",
+   "https://mg.co.za/article/2005-03-02-town-ponders-destroying-cursing-stone/"
+  ],
+  [
+   "Cumbria Crack, March 2025",
+   "https://cumbriacrack.com/2025/03/04/has-carlisles-cursing-stone-been-stolen/"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The curse of the 1520s, over a thousand words, 383 of them cut; Gordon Young; seven and a half tonnes; read against the sun; the bishop; the archbishop who died; the blessing on the pump house; put there in 2001",
+   "src": "https://northernearth.co.uk/?p=2020"
+  },
+  {
+   "says": "Foot and mouth, the factories, Carlisle United, the flood of January 2005 and three deaths, the motion to move or destroy it, and what the artist said",
+   "src": "https://mg.co.za/article/2005-03-02-town-ponders-destroying-cursing-stone/"
+  }
+ ],
+ "im": {
+  "f": "armed-riders-outside-burning-tower-book",
+  "w": 693,
+  "h": 1004,
+  "c": {
+   "a": "Charles Oliver Murray, in Border Ballads, 1895",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/borderballadswi00langgoog/page/n144"
+  },
+  "cap": "Armed riders outside a burning tower, in a book of old Border ballads. The families who were cursed lived like this",
+  "x": [
+   {
+    "f": "carlisle-castle-old-print-stone-subway",
+    "w": 1100,
+    "h": 609,
+    "c": {
+     "a": "Old engraving, 1700s",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/621dc267-5248-501b-a7e4-cfe9ca63c253.jpeg"
+    },
+    "cap": "Carlisle Castle in an old print. The stone is in the subway beside it"
+   }
+  ]
+ },
+ "ex": null
+}

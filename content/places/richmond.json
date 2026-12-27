@@ -30,14 +30,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "richmond",
-  "w": 900,
-  "h": 675,
+  "f": "great-keep-richmond-early-1800s",
+  "w": 981,
+  "h": 1100,
   "c": {
-   "a": "Dylan Moore",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Bailey_and_keep%2C_Richmond_Castle_-_geograph.org.uk_-_1318287.jpg"
-  }
+   "a": "Harry Speight, Romantic Richmondshire, 1897",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/romanticrichmon00speigoog"
+  },
+  "cap": "The great keep at Richmond, early in the 1800s",
+  "x": [
+   {
+    "f": "castle-above-river-painted-1906",
+    "w": 844,
+    "h": 1100,
+    "c": {
+     "a": "Gordon Home, Yorkshire Dales and Fells, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/yorkshiredalesfe00home"
+    },
+    "cap": "The castle above the river, painted in about 1906"
+   },
+   {
+    "f": "richmond",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Dylan Moore",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Bailey_and_keep%2C_Richmond_Castle_-_geograph.org.uk_-_1318287.jpg"
+    },
+    "cap": "The keep over the courtyard"
+   }
+  ]
  },
  "ex": null
 }

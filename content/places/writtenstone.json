@@ -1,0 +1,62 @@
+{
+ "id": "writtenstone",
+ "nat": "England",
+ "n": "The Written Stone",
+ "pl": "Written Stone Lane, Dilworth, near Longridge, Lancashire",
+ "k": "stones",
+ "era": "Since 1655",
+ "lat": 53.8353,
+ "lon": -2.5683,
+ "tag": "It says that it's to lie there for ever, and one farmer thought that it would do for his butter",
+ "text": [
+  "There's a stone lying on the bank at the side of a lane near Longridge, nine feet long and two feet wide, with enormous letters cut along the side of it. \"Ravffe Radcliffe laid this stone to lye for ever,\" it says, and the year, 1655. It doesn't say what's underneath.",
+  "People say that somebody was murdered there. Nobody knows who it was, or who did it. He was put in the ground, and he wouldn't stay quiet, and Ralph Radcliffe had the stone put on top of him. After that there was no more trouble.",
+  "Then there was a farmer who looked at it, and thought that it was just what he wanted for his dairy, because a long cold stone is a good thing to stand butter on. So he had it moved indoors. That night everything that was on it fell over. Whatever they stood there, pots or pans or jugs, it was tipped up and emptied, and then the pots themselves began to dance about and clatter, and they went on until the morning. They did it the next night too. Nobody got any sleep. He had it carried back up the lane and put down where it had come from, and it stopped.",
+  "In the 1870s there was a young woman living at the farm almost by herself, and she said that she'd never seen or heard anything. If people did what was right in this world, she said, they had nothing to be afraid of. The stone is still in the lane."
+ ],
+ "visit": "It's on the bank beside the lane, by the entrance to a farm, and you can see it without going in. The farm is private.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Harland and Wilkinson, Lancashire Legends, 1873",
+   "https://archive.org/details/lancashirelegen00harlgoog"
+  ],
+  [
+   "Simon Young, The Boggart, 2022",
+   "https://library.oapen.org/bitstream/20.500.12657/53193/1/9781905816958.pdf"
+  ],
+  [
+   "Historic England, on the stone",
+   "https://historicengland.org.uk/listing/the-list/list-entry/1147440"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Nine feet by two, the writing, 1655, the murder, the buttery stone, the dancing pots, taken back, and the young woman at the farm; 1870s",
+   "src": "https://archive.org/details/lancashirelegen00harlgoog"
+  },
+  {
+   "says": "Whoever moves it will be in trouble",
+   "src": "https://library.oapen.org/bitstream/20.500.12657/53193/1/9781905816958.pdf"
+  }
+ ],
+ "im": {
+  "f": "written-stone-lane-drawn-1888",
+  "w": 1100,
+  "h": 803,
+  "c": {
+   "a": "Tom C. Smith, A History of Longridge and District, 1888",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/historyoflongrid00smit/page/n45"
+  },
+  "cap": "The Written Stone in its lane, drawn in about 1888",
+  "whole": 1
+ },
+ "ex": null
+}

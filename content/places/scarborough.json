@@ -42,14 +42,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "scarborough",
-  "w": 900,
-  "h": 600,
+  "f": "bay-scarborough-1798-castle-hill-far",
+  "w": 1100,
+  "h": 682,
   "c": {
-   "a": "Benjamin Smith",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Scarborough_-_Castle_-_3.jpg"
-  }
+   "a": "Thomas Hinderwell, The History and Antiquities of Scarborough, 1798",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b28769521"
+  },
+  "cap": "The bay at Scarborough in 1798, with the castle on the hill at the far end",
+  "x": [
+   {
+    "f": "harbour-castle-hill-under-grey-sky",
+    "w": 1100,
+    "h": 723,
+    "c": {
+     "a": "Gordon Home, Yorkshire Coast and Moorland Scenes, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/yorkshirecoastmo00homeuoft"
+    },
+    "cap": "The harbour and the castle hill under a grey sky, painted in about 1904"
+   },
+   {
+    "f": "scarborough",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Benjamin Smith",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Scarborough_-_Castle_-_3.jpg"
+    },
+    "cap": "The castle on the headland"
+   }
+  ]
  },
  "ex": null
 }

@@ -33,14 +33,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "castlerigg",
-  "w": 900,
-  "h": 600,
+  "f": "stones-castlerigg-1830s-moon-low-over",
+  "w": 1100,
+  "h": 684,
   "c": {
-   "a": "Mike Peel (www.mikepeel.net)",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Castlerigg_Stone_Circle_2015_18.jpg"
-  }
+   "a": "Thomas Allom, in Westmorland, Cumberland, Durham, and Northumberland Illustrated, 1830s",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/westmorlandcumbe00rose/page/n376"
+  },
+  "cap": "The stones at Castlerigg in the 1830s, with the moon low over the fells",
+  "x": [
+   {
+    "f": "castlerigg",
+    "w": 900,
+    "h": 600,
+    "c": {
+     "a": "Mike Peel (www.mikepeel.net)",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Castlerigg_Stone_Circle_2015_18.jpg"
+    },
+    "cap": "The stones with the fells behind them"
+   }
+  ]
  },
  "ex": null
 }

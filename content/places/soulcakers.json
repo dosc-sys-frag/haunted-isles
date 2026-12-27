@@ -1,0 +1,70 @@
+{
+ "id": "soulcakers",
+ "nat": "England",
+ "n": "The Wild Horse of Antrobus",
+ "pl": "The Antrobus Arms, Antrobus, near Northwich, Cheshire",
+ "k": "strange",
+ "era": "Every November",
+ "lat": 53.3125,
+ "lon": -2.5469,
+ "tag": "He comes in last, when there's hardly room to stand, and he has real teeth",
+ "text": [
+  "On the night of All Souls, when the dead of your family could come back and sit by your fire, people in Cheshire used to bake cakes for them. Then men came round to the doors and sang for the cakes, and they brought a horse with them. It was a real horse's skull, painted black, with the jaws wired so that they snapped. There was a man under a blanket behind it.",
+  "More than forty villages had one. The gangs didn't like each other, and one village would steal another's horse. Then the First World War came, and in most of the villages there weren't enough men left afterwards to do it.",
+  "At Antrobus they still go out. It begins on the first of November, and then it's the next two weekends, and they do three pubs in a night. King George kills the Black Prince, and a doctor brings him back to life. Then the door opens again, and it's the Wild Horse. He's called Dick. His driver tells everybody what a fine animal he is, and Dick goes for the people at the front.",
+  "People say that everybody in the play is supposed to be dead already, King George and the doctor as well."
+ ],
+ "visit": "They go round the pubs near Antrobus on the first of November and the two weekends after it, usually from about half past eight. It's free. The list comes out in late October.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Calendar Customs, on the Antrobus Soulcakers",
+   "https://calendarcustoms.com/articles/antrobus-soulcakers/"
+  ],
+  [
+   "Sue Wilkes, on the soulcakers of Cheshire, 2013",
+   "https://suewilkes.blogspot.com/2013/10/cheshire-soulcakers_31.html"
+  ],
+  [
+   "Peter Kennedy, who recorded them in 1954",
+   "https://folktrax-archive.org/menus/cassprogs/107cheshire.htm"
+  ],
+  [
+   "The Cheshire Sheaf, 1896, with the song",
+   "https://archive.org/details/cheshiresheaf00unkngoog"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "1 November and two weekends, three pubs a night, King George, the Black Prince, the doctor, and Dick the Wild Horse",
+   "src": "https://calendarcustoms.com/articles/antrobus-soulcakers/"
+  },
+  {
+   "says": "The souls who came back, the cakes, more than forty villages, the war, the skull and its jaws, and that the characters are the dead",
+   "src": "https://suewilkes.blogspot.com/2013/10/cheshire-soulcakers_31.html"
+  },
+  {
+   "says": "The villages stole each other's horses",
+   "src": "https://folktrax-archive.org/menus/cassprogs/107cheshire.htm"
+  }
+ ],
+ "im": {
+  "f": "bones-horse-walking-print-first-made",
+  "w": 606,
+  "h": 1100,
+  "c": {
+   "a": "George Stubbs, The Anatomy of the Horse",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/b33544049/page/n76"
+  },
+  "cap": "The bones of a horse, walking, in a print first made in 1766. The Wild Horse only has the skull",
+  "whole": 1
+ },
+ "ex": null
+}

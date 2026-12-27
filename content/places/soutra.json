@@ -10,7 +10,7 @@
  "tag": "Twenty-six people watched an army go over the hill",
  "text": [
   "It was Midsummer's evening in 1745, and as light as day. Somebody in the valley happened to look up at Souther Fell, and saw soldiers. They were coming over the top of the hill from the north end, in ranks, with horsemen beside them, and there were officers riding up and down to keep them in order. There were even carriages, on ground where nobody in his right mind would have tried to take one.",
-  "A farm servant had seen something of the sort a few years earlier and had been laughed at. This time he ran for the neighbours. Twenty-six people stood there in the end and watched. The line came on at one end of the ridge and went out of sight at the other, and there was always more of it, for hours, until it was too dark to see.",
+  "A farm servant had seen the same thing on a Midsummer's evening ten years before, and they'd all laughed at him. Two years after that his master saw it, and they laughed at him too. So this time the family sent for the neighbours. Twenty-six people stood there in the end and watched. The line came on at one end of the ridge and went out of sight at the other, and there was always more of it, for hours, until it was too dark to see.",
   "In the morning they climbed up to look for the tracks. The ground was soft after rain, and an army had just been over it, with horses. There wasn't one footprint. There wasn't a hoofmark or a rut, or so much as a bent blade of grass.",
   "Bonnie Prince Charlie was on his way to Scotland that summer, and some people have wondered whether it was a mirage, and what everybody saw was his men drilling on some beach far away. The people who had stood and watched swore before a magistrate to what they'd seen, all of them."
  ],
@@ -25,10 +25,19 @@
   [
    "Wikipedia",
    "https://en.wikipedia.org/wiki/Souther_Fell"
+  ],
+  [
+   "Harriet Martineau, A Complete Guide to the English Lakes, 1855",
+   "https://archive.org/details/cu31924103707737"
   ]
  ],
  "checked": null,
- "claims": [],
+ "claims": [
+  {
+   "says": "The servant on Midsummer Eve 1735, the master and his family in 1737, and the twenty-six people sent for in 1745",
+   "src": "https://archive.org/details/cu31924103707737"
+  }
+ ],
  "im": {
   "f": "soutra",
   "w": 900,

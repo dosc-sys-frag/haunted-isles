@@ -1,0 +1,79 @@
+{
+ "id": "ballawhane",
+ "nat": "Isle of Man",
+ "n": "The fairy doctor of Ballawhane",
+ "pl": "Ballawhane, near Andreas, Isle of Man",
+ "k": "strange",
+ "era": "1797 to the 1880s",
+ "lat": 54.3817,
+ "lon": -4.4685,
+ "tag": "Farmers wouldn't sow their fields until he'd been to look at the seed",
+ "text": [
+  "Mr Teare was a little old man in a hat that was too big for him, on a pony that never hurried, and everything he had on was made of brown wool straight off the sheep. Half the farmers on the island waited for him in the spring. The ground would be ready and the weather would be changing, and still they left it, because he couldn't be everywhere at once and they didn't dare to put the seed in until he'd said something over it.",
+  "If somebody was ill you sent a messenger to him. The messenger mustn't eat or drink on the way, or tell anybody where he was going, and the person at home would start to get better at the moment that Teare was told. In 1833 the innkeeper at Laxey was losing all his wheat to the sparrows. Teare went out to the field by himself for a while, and came back and said that they wouldn't bother him any more. The miners and the paper-makers thought that this was very funny. They watched that field for the rest of the summer. The sparrows came in crowds and sat all round it, looking at the corn, and not one of them went in.",
+  "A Scottish writer called Joseph Train met him that year. The magistrate who was with them made Teare swear an oath, there and then in the inn, that he never called on evil spirits to help him. He swore it quite happily. The potatoes had failed all over the island that summer, and Teare said that the fairies had done it, and that all the ones he was looking after had come up. He gave Train a tip for finding his way in the dark. You carry a bone out of the head of a fish called a wrasse.",
+  "The family had a book of charms. They said that it came from a French captain, whose ship was wrecked below the farm, and who gave it to them for saving his men. Fishermen used to come at night and roll about on his herb garden, for luck, before they went to sea. His son Charley had the gift after him. One night he came out of a pub at Ramsey and walked straight into the harbour, and that was the end of him. His widow went on with it."
+ ],
+ "visit": "It's a private farm north of Andreas. You can see it from the public road.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Joseph Train, Historical and Statistical Account of the Isle of Man, 1845",
+   "https://isle-of-man.com/manxnotebook/fulltext/tr1844/ch18.htm"
+  ],
+  [
+   "W. W. Gill, A Second Manx Scrapbook, 1932",
+   "https://isle-of-man.com/manxnotebook/fulltext/scrap2/ch05_5.htm"
+  ],
+  [
+   "W. W. Gill, A Third Manx Scrapbook",
+   "https://isle-of-man.com/manxnotebook/fulltext/scrap3/ch22.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The hat, the pony, the undyed wool, the seed, the messenger, the sparrows at Laxey in 1833, the oath, the potatoes and the bone of the fish; Feltham in 1797",
+   "src": "https://isle-of-man.com/manxnotebook/fulltext/tr1844/ch18.htm"
+  },
+  {
+   "says": "The herb garden and the fishermen, Charley, the harbour and the widow",
+   "src": "https://isle-of-man.com/manxnotebook/fulltext/scrap2/ch05_5.htm"
+  },
+  {
+   "says": "The French captain's book",
+   "src": "https://isle-of-man.com/manxnotebook/fulltext/scrap3/ch22.htm"
+  }
+ ],
+ "im": {
+  "f": "hills-isle-man-seen-andreas-drawn",
+  "w": 1100,
+  "h": 585,
+  "c": {
+   "a": "J. G. Cumming, The Isle of Man, 1848",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/isleofmanitshist00cumm/page/n284"
+  },
+  "cap": "The hills of the Isle of Man seen from Andreas, drawn in the 1840s",
+  "x": [
+   {
+    "f": "ballan-wrasse-bone-head-one-meant",
+    "w": 1100,
+    "h": 470,
+    "c": {
+     "a": "Jonathan Couch, A History of the Fishes of the British Islands, volume 3, 1869",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historyoffisheso03couc/page/n40"
+    },
+    "cap": "A ballan wrasse. A bone from the head of one was meant to stop you losing your way in the dark",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

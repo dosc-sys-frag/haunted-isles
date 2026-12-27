@@ -1,0 +1,69 @@
+{
+ "id": "oldmaidshill",
+ "nat": "Isle of Man",
+ "n": "The Old Maids' Hill",
+ "pl": "Cronk Sumark, Sulby, Isle of Man",
+ "k": "stones",
+ "era": "Until the 1800s",
+ "lat": 54.3174,
+ "lon": -4.4739,
+ "tag": "On the night of Good Friday they walked round it in a ring, singing, and it wasn't always a man that they were asking for",
+ "text": [
+  "The hill stands by itself where Sulby Glen comes out into the flat country, steep and rocky, with an old fort on the top of it. On Good Friday, after dark, women who wanted husbands used to come out from the farms round about, and go round the bottom of it in a ring, singing. It was called the Old Maids' Hill, and there's a field on the side of it that was called the Old Maids' Walk. Walter Gill asked about it in the 1920s. People remembered it being done, but no one would tell him what they had sung.",
+  "On misty days there was a man in a grey cloak on the top, and you could see him from the road. They called him the Grey Man. Gill wondered if he was the one they were singing to.",
+  "When Gill's book came out he had a letter from a friend, who had heard more about it from a grandmother. It wasn't always an ordinary husband that they wanted, she had said. If you went round the hill in the right way it was the first step to becoming a witch, and the husband was the Devil, or else he was the Grey Man. There were good stories about the hill and there were bad ones, the letter said, and it was better not to talk about some of them."
+ ],
+ "visit": "There's a stile and a brown sign beside the road at Sulby. The way up is short, steep and rocky. It's open all the time.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "W. W. Gill, A Manx Scrapbook, 1929",
+   "https://isle-of-man.com/manxnotebook/fulltext/scrap1/ch04_le.htm"
+  ],
+  [
+   "W. W. Gill, A Second Manx Scrapbook, 1932, with the letter",
+   "https://isle-of-man.com/manxnotebook/fulltext/scrap2/ch05_2.htm"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "Good Friday night, the ring, the singing, the name, and the Grey Man; 1920s",
+   "src": "https://isle-of-man.com/manxnotebook/fulltext/scrap1/ch04_le.htm"
+  },
+  {
+   "says": "The first step to being a witch, the Devil, the field, and better not talked about",
+   "src": "https://isle-of-man.com/manxnotebook/fulltext/scrap2/ch05_2.htm"
+  }
+ ],
+ "im": {
+  "f": "women-dancing-hand-hand-devils-book",
+  "w": 1100,
+  "h": 893,
+  "c": {
+   "a": "Francesco Maria Guazzo, Compendium Maleficarum, 1608",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/compendiummalefi00guaz/page/n61"
+  },
+  "cap": "Women dancing hand in hand with devils, in a book about witches of 1608. It isn't this hill",
+  "x": [
+   {
+    "f": "looking-up-sulby-glen-towards-snaefell",
+    "w": 835,
+    "h": 1100,
+    "c": {
+     "a": "Donald Maxwell, in Agnes Herbert, The Isle of Man, 1909",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/isleofman0000dona/page/n52"
+    },
+    "cap": "Looking up Sulby Glen towards Snaefell, painted in about 1909. The Old Maids' Hill is at the other end of the glen"
+   }
+  ]
+ },
+ "ex": null
+}

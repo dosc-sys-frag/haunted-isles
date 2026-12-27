@@ -1,0 +1,70 @@
+{
+ "id": "hawesbridge",
+ "nat": "England",
+ "n": "The ghosts under Hawes Bridge",
+ "pl": "near Natland, Kendal, Cumbria",
+ "k": "haunt",
+ "era": "Told by 1821",
+ "lat": 54.29501,
+ "lon": -2.75194,
+ "tag": "This was where Kendal put its ghosts, and they had to stay there for as long as the ivy was green",
+ "text": [
+  "The Kent goes through a narrow gap in the rock below Hawes Bridge, and it's black and very deep. If you had a ghost anywhere round Kendal, that was where it was sent. A priest had to bring it there, and he told it that it was to lie in the trough under the bridge while the ivy was green. Ivy doesn't die back in the winter, so that was meant to be for good. A man in Kendal in the 1820s said that a great many had been chained up down there.",
+  "The worst of them were a man and his wife from Natland. They hated each other, and she poisoned him. After that he came back every night and beat her black and blue, which he'd never been able to do when he was alive, and before long she was dead as well. The village thought that would be the end of it. But then there were two of them in the house. You could hear them fighting in the middle of the day. There were two footballs that went up to the ceiling and down again with nobody near them, as if they were being kicked, and nobody would go to the chapel, because it was next door.",
+  "So the parson went in. He had the chapel Bible in one hand, and in the other a rusty old sword that some Scotsman had left behind. The pair of them came out to him, and he walked them down to the river and put them under the bridge together.",
+  "They do get out now and then. Some people thought that a bit of the ivy must have died."
+ ],
+ "visit": "The road goes over the bridge between Natland and Helsington, and you can look down from it. The rock is slippery and the river's fast and deep, so stay on the bridge.",
+ "grade": {
+  "last": "Told by 1821",
+  "by": "The village of Natland, in the daytime",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Lonsdale Magazine, volume 2, about 1821",
+   "https://archive.org/details/lonsdalemagazine2182unse"
+  ],
+  [
+   "John Briggs of Kendal, Remains, 1825",
+   "https://archive.org/details/remainsofjohnbri00brigiala"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The poisoned husband, the beating, the footballs, the chapel next door, the Bible and the rusty sword, the ivy, and that they get out; 1821",
+   "src": "https://archive.org/details/lonsdalemagazine2182unse"
+  },
+  {
+   "says": "The usual place in the county for putting spirits; chained in the trough; while ivy was green; 1820s",
+   "src": "https://archive.org/details/remainsofjohnbri00brigiala"
+  }
+ ],
+ "im": {
+  "f": "husband-wife-fighting-old-print-they",
+  "w": 1100,
+  "h": 934,
+  "c": {
+   "a": "Crispijn de Passe after Maarten de Vos, 1500s. Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/tj54fjfc"
+  },
+  "cap": "A husband and wife fighting, in an old print. They aren't the couple from Natland",
+  "x": [
+   {
+    "f": "kent-kendal-1830s-ruins-castle-hawes",
+    "w": 1100,
+    "h": 695,
+    "c": {
+     "a": "Thomas Allom, in Westmorland, Cumberland, Durham, and Northumberland Illustrated, 1830s",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/westmorlandcumbe00rose/page/n55"
+    },
+    "cap": "The Kent at Kendal in the 1830s, from the ruins of the castle. Hawes Bridge is a few miles further down"
+   }
+  ]
+ },
+ "ex": null
+}

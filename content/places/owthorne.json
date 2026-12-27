@@ -1,0 +1,70 @@
+{
+ "id": "owthorne",
+ "nat": "England",
+ "n": "The churchyard on the beach",
+ "pl": "Owthorne, Withernsea, Holderness, East Yorkshire",
+ "k": "strange",
+ "era": "1786 to 1838",
+ "lat": 53.7355,
+ "lon": 0.0335,
+ "tag": "After a storm the old people went down to the sand to see who had come out",
+ "text": [
+  "The sea got as far as the churchyard at Owthorne in 1786. After that it took a bit more of it every winter. The graves came out of the cliff a few at a time, and there were bones sticking out of the clay above your head, and one spring a robin made her nest in a skull there, and brought up her family in it.",
+  "When there had been a bad storm in the night, very old people used to come down in the morning and walk slowly along the beach, looking. The old people could tell who some of the dead were, because they'd known them years before, when they were children themselves. Nobody wrote down how they could tell.",
+  "The parson and the clerk are supposed to have had a fight over the lead off a rector's coffin. In 1800 somebody was paid for fifteen days' work, carting bones to a new churchyard inland at Rimswell. Then on 16 February 1816 there was a terrible storm, and the end of the church fell over the edge and took a great many of the coffins with it, and they were all over the sand.",
+  "By 1826 there were two gravestones left. One of them said, \"I must lie here till Christ appear.\" Twelve years after that there was hardly anything. It's all out under the sea now, a long way past the end of the promenade."
+ ],
+ "visit": "It was past the north end of the promenade at Withernsea, where the sea is now. The cliffs fall without warning. Don't go near the edge, or walk underneath them.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Thomas Sheppard, The Lost Towns of the Yorkshire Coast, 1912",
+   "https://archive.org/details/losttownsofyorks00sheprich"
+  ],
+  [
+   "Samuel Lewis, Topographical Dictionary, 1835",
+   "https://www.genuki.org.uk/big/eng/YKS/ERY/Owthorne/Owthorne35"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The old people on the shore, the robin in the skull, the lead coffin, fifteen days carting bones in 1800, the storm of 1816, two gravestones in 1826, hardly anything in 1838; 1786",
+   "src": "https://archive.org/details/losttownsofyorks00sheprich"
+  },
+  {
+   "says": "16 February 1816",
+   "src": "https://www.genuki.org.uk/big/eng/YKS/ERY/Owthorne/Owthorne35"
+  }
+ ],
+ "im": {
+  "f": "owthorne-church-1806-sea",
+  "w": 1100,
+  "h": 710,
+  "c": {
+   "a": "After George Poulson, in Thomas Sheppard, The Lost Towns of the Yorkshire Coast, 1912",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/losttownsofyorks00sheprich"
+  },
+  "cap": "Owthorne church in 1806, from the sea",
+  "x": [
+   {
+    "f": "owthorne-church-1800-cliff-nearly-up",
+    "w": 785,
+    "h": 1100,
+    "c": {
+     "a": "Thomas Sheppard, The Lost Towns of the Yorkshire Coast, 1912",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/losttownsofyorks00sheprich"
+    },
+    "cap": "Owthorne church in 1800, with the cliff nearly up to the wall"
+   }
+  ]
+ },
+ "ex": null
+}

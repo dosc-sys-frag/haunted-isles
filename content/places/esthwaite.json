@@ -1,0 +1,66 @@
+{
+ "id": "esthwaite",
+ "nat": "England",
+ "n": "The old lady in the snow",
+ "pl": "Waterside, Esthwaite Water, near Hawkshead, Cumbria",
+ "k": "haunt",
+ "era": "Before 1899",
+ "lat": 54.357,
+ "lon": -2.978,
+ "tag": "The vicar said good night to her, and then he looked back at the footprints",
+ "text": [
+  "One of the vicars of Hawkshead was walking home from Sawrey by the lake. It was early spring, and there had been a little snow, enough to make the road white, and the moon was out. An old lady was in front of him in an old-fashioned bonnet. He took her for somebody from the parish. He said good night as he went past, and she didn't answer, so he turned round to see who it was.",
+  "It was the face of somebody dead, and the eyes were round and red and shone like the lamp on the back of a carriage. She went through a gap in the wall. He was a brave man, and he went up to it and looked, and there was nobody on the other side. Then he looked back down the road the way they had both come. There was only one line of footprints in the snow.",
+  "Other people have met a man in light blue on that bit of the road, and a white fox, and an animal that was something between a calf and a donkey. Most often it's a white calf. It vanishes, and then there's a noise like a whole cartload of stones being tipped into the lake.",
+  "An old woman who used to live in the poorhouse there said that it was Roger Dugdale, who was murdered crossing the water. But he had only drowned, by accident, and it had been going on for years before that. The man who wrote all this down in 1899 lived close by. He said that horses always shied there, his own as well, and that it was hard work to get cattle past the place at all."
+ ],
+ "visit": "The road from Hawkshead to Near Sawrey runs along the lake. It's narrow and there's no pavement, so it's no place to walk in the dark.",
+ "grade": {
+  "last": "Before 1899",
+  "by": "A vicar of Hawkshead",
+  "temper": 3,
+  "place": 1
+ },
+ "src": [
+  [
+   "H. S. Cowper, Hawkshead, 1899",
+   "https://archive.org/details/hawksheadthenort00cowpuoft"
+  ],
+  [
+   "The same, on old Nelly, who jumped into carts on this road",
+   "https://archive.org/details/hawksheadthenort00cowpuoft?q=Nelly"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The vicar, the bonnet, the red eyes, one line of footprints, the man in light blue, the fox, the calf and the load of stones, Roger Dugdale, and the horses and cattle; printed in 1899",
+   "src": "https://archive.org/details/hawksheadthenort00cowpuoft"
+  }
+ ],
+ "im": {
+  "f": "misty-morning-hawkshead-drawn-1900",
+  "w": 1100,
+  "h": 681,
+  "c": {
+   "a": "Joseph Pennell, in Highways and Byways in the Lake District, 1901",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00brad/page/n225"
+  },
+  "cap": "A misty morning at Hawkshead, drawn about 1900",
+  "x": [
+   {
+    "f": "esthwaite-water-1890s",
+    "w": 1100,
+    "h": 826,
+    "c": {
+     "a": "Messrs Brunskill, in H. S. Cowper's Hawkshead, 1899",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/hawksheadthenort00cowpuoft/page/n60"
+    },
+    "cap": "Esthwaite Water in the 1890s"
+   }
+  ]
+ },
+ "ex": null
+}

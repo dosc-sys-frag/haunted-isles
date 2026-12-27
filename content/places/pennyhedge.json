@@ -1,0 +1,81 @@
+{
+ "id": "pennyhedge",
+ "nat": "England",
+ "n": "The Penny Hedge",
+ "pl": "Church Street, Whitby Harbour, North Yorkshire",
+ "k": "strange",
+ "era": "Every year, the day before Ascension Day",
+ "lat": 54.4855,
+ "lon": -0.6105,
+ "tag": "They build it in the mud, and it has to stand for three tides, because of what was done to the hermit",
+ "text": [
+  "Three gentlemen were hunting a wild boar in the woods at Eskdaleside in 1159, and it ran into a chapel and died there. A hermit lived in the chapel. He shut the door to keep the dogs out, and went on with his prayers. When the three of them came up and found out what he'd done they were so furious that they beat him with their spears.",
+  "He lived just long enough to forgive them. But he said what they'd have to do. Every year, on the day before Ascension Day, they were to go to the wood at sunrise and cut stakes with a knife that cost a penny. They were to carry them on their own backs to Whitby, and before nine o'clock they had to make a hedge with them at the edge of the water, strong enough to stand for three tides. A man would blow a horn, and shout \"Out on you!\" three times, for what they had done. Their children would have to do it after them, and so on for ever. If they missed a year they would lose all their land. There was only one way out of it. If the tide was ever right up at nine o'clock that morning, so that they couldn't plant it, they were let off for good.",
+  "It's still done. Two people go down on to the mud beside Church Street at about half past eight in the morning, and they knock in the hazel and weave it, and it takes them twenty minutes. Then the horn is blown, and somebody shouts, \"Out on ye! Out on ye! Out on ye!\"",
+  "In 1981 the tide was right up, and they couldn't plant it. That ought to have been the end of it, but they were back the next year. There was very likely never a hermit at all. The paper with the story on it turned up in the 1700s, and nobody could find out where it had come from."
+ ],
+ "visit": "You can watch from the pavement on Church Street, and it's free. Be there by half past eight. In 2027 it's on Wednesday 5 May.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Mrs Gutch, County Folk-Lore, volume 2, 1901",
+   "https://archive.org/details/india.history.resource.84703"
+  ],
+  [
+   "Calendar Customs, on the Penny Hedge",
+   "https://calendarcustoms.com/articles/whitby-penny-hedge/"
+  ],
+  [
+   "Wikipedia, on 1981",
+   "https://en.wikipedia.org/wiki/Penny_Hedge"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The three gentlemen, the boar, the hermit, 1159, the penny knife, three tides, the horn, and that it ends if the tide is full",
+   "src": "https://archive.org/details/india.history.resource.84703"
+  },
+  {
+   "says": "Half past eight to nine, hazel, Church Street, and the doubt about the hermit",
+   "src": "https://calendarcustoms.com/articles/whitby-penny-hedge/"
+  },
+  {
+   "says": "The tide of 1981",
+   "src": "https://en.wikipedia.org/wiki/Penny_Hedge"
+  }
+ ],
+ "im": {
+  "f": "whitby-harbour-abbey-above-drawn-1890s",
+  "w": 914,
+  "h": 1100,
+  "c": {
+   "a": "Joseph Pennell, in A. H. Norway, Highways and Byways in Yorkshire, 1899",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/highwaysbywaysin00norwuoft"
+  },
+  "cap": "Whitby harbour with the abbey above it, drawn in the 1890s",
+  "x": [
+   {
+    "f": "old-town-hall-church-street-across",
+    "w": 714,
+    "h": 1100,
+    "c": {
+     "a": "Gordon Home, Yorkshire Coast and Moorland Scenes, 1904",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/yorkshirecoastmo00homeuoft"
+    },
+    "cap": "The old town hall in Church Street, from across the harbour, painted in about 1904"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "whitby"
+ ]
+}

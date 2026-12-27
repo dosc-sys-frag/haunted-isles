@@ -13,7 +13,8 @@
   "One May morning he was lying on Huntly Bank, with nothing much to do, when he saw a woman riding towards him on a grey horse. She was so beautiful that he pulled off his hat and called her the Queen of Heaven. There were silver bells on the horse's mane, fifty-nine of them. She told him that he'd got it wrong. She was the Queen of Elfland, and she had only come out hunting.",
   "He kissed her under the Eildon Tree, although she'd warned him that if he did he would belong to her, and then he had to go with her. They went in under the hill. They rode for a long time in the dark, and waded through rivers up to the knee, and he could hear the sea roaring but couldn't see the sun or the moon.",
   "It seemed to him that he was there for three days. When she told him that he had to go home, it had been seven years. She gave him an apple for his wages, and said that it would give him a tongue that couldn't lie. He said that this was going to be very awkward for a man who had to buy and sell. After that he told people what was going to happen, and it did.",
-  "One evening, when he was an old man, somebody ran in to say that a white hart and a hind were walking down the village street. He got up from the table and went out and followed them into the forest, and he's never been seen since."
+  "One evening, when he was an old man, somebody ran in to say that a white hart and a hind were walking down the village street. He got up from the table and went out and followed them into the forest, and he's never been seen since.",
+  "A long time after that, a horse dealer sold a black horse to a very old man in old-fashioned clothes. The old man told him to come for the money at midnight, to a hump on the side of the Eildons called the Lucken Hare. The dealer went, and was paid in coins that nobody had used for hundreds of years. Then the old man asked him if he'd like to see where he lived. They went in under the hill. There were rows and rows of stalls, with a horse standing in every one, perfectly still, and a man in armour lying asleep at its feet. At the far end a sword and a horn were hanging up. The horse dealer took down the horn and blew it. All the horses stamped and shook their bridles, and the men began to get up, and he was so frightened that he dropped it. A voice said that he was a coward, and that he should have drawn the sword first. Then a great wind blew him out of the hill, and he could never find the way in again. People say that the old man was Thomas."
  ],
  "visit": "Free. A path goes up from Melrose. The Rhymer's Stone is beside the old road to the east.",
  "grade": {
@@ -30,10 +31,19 @@
   [
    "Wikipedia",
    "https://en.wikipedia.org/wiki/Eildon_Hill"
+  ],
+  [
+   "Walter Scott, Letters on Demonology and Witchcraft, 1830",
+   "https://archive.org/details/lettersondemonol00sco"
   ]
  ],
  "checked": null,
- "claims": [],
+ "claims": [
+  {
+   "says": "The horse dealer, the Lucken Hare, the old coins, the sleeping men, the horn and the sword",
+   "src": "https://archive.org/details/lettersondemonol00sco"
+  }
+ ],
  "im": {
   "f": "eildon",
   "w": 900,
