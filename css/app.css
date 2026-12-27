@@ -57,6 +57,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 
 .d-top{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:space-between;padding:0 0 10px;margin:0 -12px 2px;padding-left:12px;padding-right:12px;background:var(--peat);box-shadow:0 6px 10px -4px var(--peat)}
 .d-top button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--moss);background:var(--bog);cursor:pointer;font-family:var(--caps);letter-spacing:.06em;white-space:nowrap}
+/* the way back gives up its room before the arrows do; js/app.js fits its name */
+.d-top .to{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:7px;text-align:left}.d-top .to i{font-style:normal;flex:none}.d-top .to b{font-weight:400;min-width:0;white-space:normal;line-height:1.1}.d-top>span{flex:none}#shbody{overflow-x:hidden}
 .d-img{position:relative;border-radius:12px;overflow:hidden;background:#070908;margin-bottom:10px}
 .d-img img{width:100%;height:auto;max-height:52vh;object-fit:cover;filter:saturate(.85)}
 .d-img .cred{position:absolute;right:8px;bottom:6px;text-shadow:0 1px 2px #000}

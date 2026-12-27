@@ -168,12 +168,19 @@
   let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
   const goBack = () => { const from = document.referrer && new URL(document.referrer).pathname === new URL(sentBy[1], location.href).pathname; if (from && history.length > 1) history.back(); else location.href = sentBy[1]; };
   let viaLine = null; const BACKTO = { road: "The road", path: "The path" };
+  /* the way back, with the name of where it goes. A long name gets smaller, then takes two lines, and on the narrowest phones just says Back, so that it never pushes the arrows off the edge */
+  const backTo = (n) => '<button type="button" class="to" data-a="back" aria-label="Back to ' + n + '"><i aria-hidden="true">&larr;</i><b data-n="' + n + '">' + n + "</b></button>";
+  function fitBack(d) {
+    const b = d.querySelector(".to b"); if (!b) return;
+    const fit = () => { if (!d.clientWidth) return; const over = () => b.scrollWidth > b.clientWidth + 1 || b.offsetHeight > 36; b.textContent = b.dataset.n; b.style.fontSize = ""; for (let s = 16; s > 12 && over(); ) b.style.fontSize = --s + "px"; if (over()) { b.style.fontSize = ""; b.textContent = "Back"; } };
+    let w = 0; new ResizeObserver(() => { if (d.clientWidth !== w) { w = d.clientWidth; fit(); } }).observe(d); if (document.fonts) document.fonts.ready.then(fit);
+  }
   function detailTop(prev, next, onShare, fav, from) {
     const d = el("div", "d-top");
-    d.innerHTML = '<button type="button" data-a="back">&larr; ' + (from ? BACKTO[leyById[from].k] || "The line" : sentBy ? sentBy[0] : st.trail ? "Trail" : "List") + '</button><span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
+    d.innerHTML = backTo(from ? BACKTO[leyById[from].k] || "The line" : sentBy ? sentBy[0] : st.trail ? "Trail" : "List") + '<span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" data-a="prev" aria-label="Previous">&lsaquo;</button> <button type="button" data-a="next" aria-label="Next">&rsaquo;</button></span>';
     d.querySelector('[data-a="back"]').addEventListener("click", () => { if (from) { spot(null); openLey(from); return; } if (sentBy) { goBack(); return; } if (st.trail) { history.replaceState(null, "", "#t-" + st.trail); openTrail(st.trail); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next); d.querySelector('[data-a="share"]').addEventListener("click", onShare);
-    favButton(d, fav);
+    favButton(d, fav); fitBack(d);
     return d;
   }
   /* the leys and old roads a place stands on, each one opening. LINESOF is made from what tools/lines.py worked out */
@@ -222,8 +229,8 @@
   function openSimple(kind, x, eyebrow, text, link, keep) {
     st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search); const from = viaLine; viaLine = null;
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + eyebrow + "</small></span>";
-    const w = el("div", "detail"), top = el("div", "d-top", '<button type="button">&larr; ' + (from ? BACKTO[leyById[from].k] || "The line" : sentBy ? sentBy[0] : "List") + "</button>" + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
-    top.firstChild.addEventListener("click", () => { spot(null); if (from) openLey(from); else if (sentBy) goBack(); else renderList(); }); w.appendChild(top);
+    const w = el("div", "detail"), top = el("div", "d-top", backTo(from ? BACKTO[leyById[from].k] || "The line" : sentBy ? sentBy[0] : "List") + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
+    top.firstChild.addEventListener("click", () => { spot(null); if (from) openLey(from); else if (sentBy) goBack(); else renderList(); }); w.appendChild(top); fitBack(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
     const c = el("div", null, text + onLines(x.id) + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>" + (link ? '<p class="golink"><a class="out" href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + goTo(x) + (keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + Entry.ask(x));
     const pi = c.querySelector(".d-img img"); if (pi) { const ok = () => pi.classList.remove("in"); if (pi.complete && pi.naturalWidth) ok(); else pi.addEventListener("load", ok); }
