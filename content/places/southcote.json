@@ -62,7 +62,8 @@
   "f": "wood_southcote",
   "w": 960,
   "h": 720,
-  "own": 1
+  "own": 1,
+  "cap": "Old Mr Blagrave on the bridge at Southcote"
  },
  "ex": null
 }

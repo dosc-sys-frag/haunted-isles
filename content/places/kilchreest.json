@@ -5,13 +5,13 @@
  "nat": "Ireland",
  "k": "haunt",
  "era": "Told around 1900",
- "tag": "Somebody was kept under this bridge for seven years, in all weathers",
+ "tag": "A dead woman was kept under the arch of this bridge for seven years",
  "text": [
-  "A man was on his way home from Loughrea when he came to the little bridge beyond Kilchreest, and he felt that his wife was close beside him. She'd been dead for fourteen years. He was too frightened to stop and ask her what she wanted, and he hurried on.",
-  "People round there said that a ghost can't tell you what's wrong until somebody living has spoken to it. The dead woman went on to the house where her daughter was, and the girl saw her and fell down in a faint. A cousin was staying there, and she said that if the ghost came again they must ask it what was wrong. It came the next night, and the daughter was too afraid to say a word. When it came for the third time it was the cousin who spoke. \"God bless you,\" she said. \"God bless you.\"",
-  "\"God bless you for saying that,\" said the dead woman, and then she told them where she had been. For the first seven years she'd been kept in a tree. For the next seven she was under the arch of the bridge, with the water running below her, and in all the frost and snow she hadn't had so much as a leaf for shelter.",
-  "She took a black silk handkerchief out of her dress. It was her husband's, and she'd pulled it off his neck when he hurried away from her on the road. She had been going to kill him that night for not stopping to help. Now that the girls had helped her, she said, she'd leave him alone.",
-  "What she wanted was three Masses, and for the girls to go to the graveyard at Kilmacduagh with three crossed sticks with wool on them, and three glasses full of salt. She promised to come once more when she was at rest, and she did. The neighbour who told all this to Lady Gregory knew what she was being punished for. It was no great thing, she said, and that was all she would say."
+  "On the little bridge beyond Kilchreest a man who was going home from Loughrea felt that his wife was close beside him. She'd been dead for fourteen years. He was too frightened to stop and ask her what she wanted, and he hurried on.",
+  "People round there said that the dead can't tell you what's wrong until somebody living has spoken to them. His wife went on to the house where their daughter was, and the girl saw her and fell down in a faint. A cousin was staying there, and she said that if the dead woman came again they must ask her what the matter was. She came the next night, and the daughter was too afraid to say a word. On the third night it was the cousin who spoke. \"God bless you,\" she said. \"God bless you.\"",
+  "\"God bless you for saying that,\" said the dead woman, and then she told them where she had been. For seven years she'd been kept in a tree. For seven more she was under the arch of the bridge, with the water running below her, and when there was frost or snow she had nothing to shelter her, not so much as a leaf. She was being punished, though she hadn't done any great harm.",
+  "She took a black silk handkerchief out of her dress. It was her husband's, and she'd pulled it off his neck when he hurried away from her on the road. She would have killed him that very night, she said, because he wouldn't stop and help her. Now that the girls had helped her she'd leave him alone.",
+  "She asked for three Masses to be said. The girls were to go to the graveyard at Kilmacduagh as well, with three glasses full of salt, and three crossed sticks with wool on them. When she was at rest, she said, they'd see her once more, and they did."
  ],
  "lat": 53.18342,
  "lon": -8.64265,
@@ -39,7 +39,8 @@
   "f": "wood_kilchreest",
   "w": 960,
   "h": 720,
-  "own": 1
+  "own": 1,
+  "cap": "The dead woman under the bridge, and her husband hurrying over the top"
  },
  "looked": "archive.org, Hugging Face and Wikimedia Commons, which refused, 27 December 2026",
  "ex": null

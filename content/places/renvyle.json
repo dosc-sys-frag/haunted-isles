@@ -5,12 +5,12 @@
  "nat": "Ireland",
  "k": "haunt",
  "era": "1917 to now",
- "tag": "The poet Yeats came to stay with his wife, and they had a talk with the ghost",
+ "tag": "The poet Yeats and his wife came to stay, and they asked the ghost what the matter was",
  "text": [
-  "Oliver St John Gogarty was a Dublin surgeon who wrote poems, and in 1917 he bought a long, low house at the very edge of the Atlantic. Doors opened there by themselves, and the servants had the sheets pulled off their beds. One night Gogarty woke up and heard somebody with a limp coming slowly along the passage towards his room. He lit a candle and went out to look, and it was blown out at once. His arms and legs grew so heavy, there in the dark, that he said it was like exercising with rubber ropes.",
-  "W. B. Yeats was a friend of his, and Mrs Yeats was a medium. When they came to stay they asked the ghost what the matter was, and the answers came in automatic writing. It didn't like having strangers in the house. It would show itself to Mrs Yeats, though, and she went into the haunted room alone. A mist gathered by the fireplace and turned into a boy of about fourteen, very pale, with red hair.",
-  "He was one of the Blakes, who had owned Renvyle before Gogarty. In one telling his name was Athelstone, and he said that he'd be quiet if they brought him incense and flowers. The stories don't agree about how he died.",
-  "In 1923, in the Civil War, the house was burned to the ground. Gogarty built it again and opened it as a hotel, and it has been full of strangers since 1930. Some of them have complained that there's somebody else in Room 27. One woman was putting on her make-up in there when she found that a man was watching her, and he wasn't a living one."
+  "Oliver St John Gogarty was a Dublin surgeon who wrote poems, and in 1917 he bought a long, low house at the very edge of the Atlantic. The doors opened by themselves, and the servants' sheets were pulled off their beds. One night Gogarty woke up and heard somebody with a limp coming slowly along the passage towards his room. He lit a candle and went out to look, and it was blown out at once. His arms and legs went heavy, as if he was exercising with rubber ropes.",
+  "W. B. Yeats was a friend of his, and Mrs Yeats was a medium, who let the dead write with her hand. When they came to stay, the ghost wrote that it didn't like having strangers in the house. But it was willing to show itself to Mrs Yeats, and she went into the haunted room alone. A mist gathered by the fireplace and turned into a boy of about fourteen, very pale, with red hair.",
+  "He was one of the Blakes, who had owned Renvyle before Gogarty. One account says that his name was Athelstone, and that he promised to be quiet if they brought him incense and flowers.",
+  "In 1923, in the Civil War, the house was burned to the ground. Gogarty built it again, and it has been a hotel since 1930. Some of the guests have complained of a ghost in Room 27. One woman was putting on her make-up in there when she saw that the ghost of a man was watching her."
  ],
  "lat": 53.60952,
  "lon": -10.00124,
@@ -70,7 +70,8 @@
   "f": "wood_renvyle",
   "w": 960,
   "h": 720,
-  "own": 1
+  "own": 1,
+  "cap": "The pale boy who came out of the mist by the fireplace at Renvyle"
  },
  "looked": "Gogarty's own book, As I Was Going Down Sackville Street, is only lent on archive.org and couldn't be opened, so this rests on later tellings. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused, 27 December 2026",
  "ex": null

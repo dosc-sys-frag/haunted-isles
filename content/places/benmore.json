@@ -5,12 +5,12 @@
  "nat": "Ireland",
  "k": "haunt",
  "era": "Told around 1900",
- "tag": "People around Loughrea knew that you shouldn't look at the coach when it went by",
+ "tag": "People turned their heads away when the headless coachmen drove by",
  "text": [
   "A man and his wife were out on the Kinvara road when they saw a carriage coming up behind them with its lamps lit, and they pulled in to the side to let it by. As it went past they saw that nothing was pulling it. There were men sitting up in front where the drivers should be, and none of them had a head.",
-  "Lady Gregory, who wrote plays, lived at Coole near Gort, and she spent more than twenty years writing down what her neighbours told her. The coach came up again and again, and it wasn't always the same. Some nights there were horses, with roses round their heads, and it was full of ladies who let the window up and down and laughed at you. A man on his way into Loughrea saw it full of children, all in white. At Spiddal it turned off the road and ran along the strand. A couple heard it rattle past their house in the night and took it for a neighbour going home to Ballylee Castle, until they asked about it in the morning.",
-  "The thing to do was to turn your head away. Somebody sitting beside the road between Kilcolgan and Oranmore stood up to see who was in it, and he was struck blind. One woman remembered the night that her father was dying. Her mother was sitting up with him, and she heard a carriage go by the door, light and quick. Then it came back down the road again, and this time it sounded heavy.",
-  "An old man called Lambert once heard it going through Loughrea, with horses that had no heads, and he was the one who knew where it went. There's more than one of these coaches, he said. They set out from every part of the country, and they're all driving to the same place. It's called Benmore. It's a few miles north of the town, and all that was there in his day was a ruined house and an old earth fort."
+  "Lady Gregory, who wrote plays and lived at Coole near Gort, was told about this coach over and over again by her neighbours, and it wasn't always the same. One woman met it at night with roses round the horses' heads, full of ladies who let the window up and down and laughed at her. Somebody else saw it full of children, all in white. At Spiddal it turned off the road and ran along the strand. A husband and wife heard it rattle past their house in the night and took it for a neighbour going home to Ballylee Castle. In the morning they asked, and it hadn't been him.",
+  "A man who was sitting beside the road between Kilcolgan and Oranmore stood up to look at it, and he was struck blind. He should have turned his head away, said the woman who told Lady Gregory about him. She'd heard it go past herself at eleven one night, when she was sitting up mending a boot, and she wouldn't look out. On the night that her father was dying, her mother heard it too. It went by the door light and quick, and when it came back down the road it sounded heavier.",
+  "An old man called Lambert once heard the coach going through Loughrea, with horses that had no heads, and he knew where it was going. Coaches like it set out from every part of the country, he said, and they're all driving to Benmore, a few miles north of the town. All that was there in his day was a ruined house and an old earth fort."
  ],
  "lat": 53.26399,
  "lon": -8.53431,
@@ -47,6 +47,7 @@
   "w": 960,
   "h": 720,
   "own": 1,
+  "cap": "The headless coachman and his headless horses passing the old house at Benmore",
   "x": [
    {
     "f": "mail-coach-storm-old-print",

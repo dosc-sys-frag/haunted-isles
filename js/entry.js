@@ -30,7 +30,7 @@ window.Entry = (function () {
   };
   /* who the picture is by. A short one sits on the picture. A long one goes under it, where it can be read (James, 27 December 2026). "Photo" isn't said of an etching */
   const NOTPHOTO = /^(Etching|Engrav|Drawn|Drawing|Sketch|Woodcut|Painting|Watercolour|Lithograph|From |Photograph|Mapmaker)/;
-  const by = (p) => { const c = p.im.c; if (!c) return p.im.own ? ["Drawn for The Haunted Isles", 0] : null; const k = c.p || (NOTPHOTO.test(c.a || "") ? "" : "Photo"); return [(k ? k + ": " : "") + credit(c), (k + (c.a || "") + (c.l || "")).length > 40]; };
+  const by = (p) => { const c = p.im.c; if (!c) return p.im.own ? [(p.im.cap ? esc(p.im.cap) + ". " : "") + "Drawn for The Haunted Isles", !!p.im.cap] : null; const k = c.p || (NOTPHOTO.test(c.a || "") ? "" : "Photo"); return [(k ? k + ": " : "") + credit(c), (k + (c.a || "") + (c.l || "")).length > 40]; };
   const photo = (p) => p.im && p.im.x && p.story ? several(p) : p.im ? '<div class="d-img' + (p.im.w < 480 || p.im.h > p.im.w ? " small" : "") + '" style="background-image:url(img/' + p.im.f + '_t.jpg)"><img class="in" src="img/' + p.im.f + '.webp" width="' + p.im.w + '" height="' + p.im.h + '" alt="' + esc(p.im.a || p.n) + '">' + (by(p) && !by(p)[1] ? '<span class="cred">' + by(p)[0] + "</span>" : "") + "</div>" + (by(p) && by(p)[1] ? '<p class="cred under">' + by(p)[0] + "</p>" : "") : "";
   /* a second or third photograph of a short place, under its words */
   const rest = (p) => ((p.im && !p.story && p.im.x) || []).map((x) => '<figure class="ex"><img loading="lazy" src="img/' + x.f + '.webp" width="' + x.w + '" height="' + x.h + '" alt="' + esc(x.cap) + '"><figcaption>' + esc(x.cap) + ". " + credit(x.c) + "</figcaption></figure>").join("");

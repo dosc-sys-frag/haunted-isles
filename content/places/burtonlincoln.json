@@ -38,7 +38,8 @@
  "im": {
   "f": "wood_burton",
   "w": 960,
-  "h": 720, "own": 1
+  "h": 720, "own": 1,
+  "cap": "The minister leading one of the dead to the church door at Burton"
  },
  "ex": null
 }

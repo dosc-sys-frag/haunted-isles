@@ -88,3 +88,15 @@ The statue is supposed to have been made in the cook's honour, with a pestle and
 Read enough of these stories and you keep meeting the same sort of people. A woman in Lancashire has been waiting for her husband for four hundred years. An old man in Edinburgh is still minding the stage door. Most of them have no idea that we're here. A few of them do.
 
 At Airth Castle people have heard children playing in rooms 3, 4, 9 and 23 when there weren't any children in the building.
+
+
+## The slip at Inis Meáin
+Aran Islands, County Galway
+
+*An old woman saw something when the horses were brought down to the boat, and she kept it to herself*
+
+The horses were brought down to the slip where the boats go out. An old woman who was watching saw her own son riding on one of them, and he'd been drowned a while before.
+
+## County Galway (the opening of the county's page)
+
+County Galway has cattle country on one side of it and the bare rocks of Connemara and the islands on the other, and all over it people used to say that the dead don't go far. An old man told Lady Gregory about the son of a man called Burke, who was dead, but people kept meeting him. He sent a message to his father. Burke had been hunting for a paper for days, and it had slipped down between a desk and the wall. He looked, and there it was, and after that he believed that it really was his son.

@@ -114,6 +114,7 @@ def place(c, P, new=False):
         for f in (f"img/{im['f']}.jpg", f"img/{im['f']}_t.jpg"):
             if not os.path.exists(f): E.append(f'picture missing: {f}')
         if len(im.get('x') or []) > 4: E.append('more than five pictures')
+        if im.get('own') and not im.get('cap'): E.append(f"img/{im['f']} was drawn for the site and has no caption saying what it shows")
         for x in im.get('x') or []:
             if not x.get('cap'): E.append(f"img/{x.get('f')} has no caption")
             if not x.get('whole') and x['f'] not in J('content/focus.json'): E.append(f"nobody has said where img/{x['f']} is cropped: python3 tools/focus.py {x['f']}")
