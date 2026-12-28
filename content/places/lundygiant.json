@@ -1,0 +1,71 @@
+{
+ "id": "lundygiant",
+ "nat": "England",
+ "n": "The Giants' Graves on Lundy",
+ "pl": "Lundy, Devon",
+ "k": "folk",
+ "era": "1856",
+ "lat": 51.1655,
+ "lon": -4.6665,
+ "tag": "Workmen building a farmyard wall dug up a skeleton that was more than eight feet long",
+ "text": [
+  "In 1856 Mr Heaven, whose family owned Lundy, was sent for by some workmen. They'd been digging the foundations for a wall at the farm, on the top of the island, and about two feet down they had come to two graves made of granite, each with a great slab for a lid and a pile of limpet shells heaped over it.",
+  "The bigger grave was ten feet long. There was a skeleton in it, lying with its head in a hollow cut into a granite block, like a pillow, and its feet resting on another block. Mr Heaven watched the men measure it, and it came to eight feet two inches.",
+  "Then one of the men picked up the shin bone and stood it against his own leg, and it reached from his foot to halfway up his thigh. When the giant's jaw was held up to his face, it covered his chin and his beard as well.",
+  "The second grave was eight feet long, and Mr Heaven, who knew something about anatomy, thought that the skeleton in it was a woman's. She'd been very tall too, but nobody took much notice of her beside the giant. Close by were seven more people, all of ordinary height and buried without any stone over them, and at the end of the row was a pit full of the bones of men, women and children, with glass and copper beads among them and a single bead of gold. Then the bones were covered up again.",
+  "In 1928 somebody went back to dig for the Giants' Graves, and in 1933 there was another try. Both times they found skeletons, but they were other people's, and the coins and pottery with them seemed to be from the 1400s. A ten-foot granite grave ought to be a hard thing to lose on an island that size, but there was no sign of it, or of the giant."
+ ],
+ "visit": "The island's boat goes from Bideford and Ilfracombe between spring and autumn, and there's a helicopter from Hartland Point in winter. The farm is in the village at the south end. Nothing marks the graves.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "J. Ll. W. Page, The Coasts of Devon and Lundy Island, 1895",
+   "https://archive.org/details/cu31924028031346"
+  ],
+  [
+   "Keith Gardner, The Giants' Graves, Lundy Field Society",
+   "https://lfs-resources.s3.amazonaws.com/ar49/LFS_Annual_Report_Vol_49_Part_16.pdf"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The graves found in 1856, the granite pillow, eight feet two inches, the shin bone and the jawbone, the second skeleton, the seven others, the pit and the beads",
+   "src": "https://archive.org/details/cu31924028031346"
+  },
+  {
+   "says": "The digs of 1928 and 1933, and the burials that seemed to be from the 1400s (Keith Gardner)",
+   "src": "https://lfs-resources.s3.amazonaws.com/ar49/LFS_Annual_Report_Vol_49_Part_16.pdf"
+  }
+ ],
+ "im": {
+  "f": "the-templar-rock-lundy-1895",
+  "w": 925,
+  "h": 1100,
+  "c": {
+   "a": "Alexander Ansted, in The Coasts of Devon and Lundy Island, 1895",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/coastsofdevonlun00pageuoft/page/n288"
+  },
+  "cap": "The Templar, a rock on Lundy that looks like a face, drawn in 1895",
+  "x": [
+   {
+    "f": "lundy-on-the-horizon-from-hartland-point",
+    "w": 909,
+    "h": 1100,
+    "c": {
+     "a": "Alexander Ansted, in The Coasts of Devon and Lundy Island, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/coastsofdevonlun00pageuoft/page/n212"
+    },
+    "cap": "Lundy on the horizon, from Hartland Point, drawn in 1895"
+   }
+  ]
+ },
+ "ex": null
+}

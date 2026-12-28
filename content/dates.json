@@ -4,7 +4,7 @@
 "2026-12-26"
 ],
 "almanac.html": [
-"8f443ee1d0",
+"aef44f62db",
 "2026-12-28"
 ],
 "counties/aberdeenshire/index.html": [
@@ -64,8 +64,8 @@
 "2026-12-27"
 ],
 "counties/devon/index.html": [
-"26bfc3cc81",
-"2026-12-27"
+"b3905744e6",
+"2026-12-28"
 ],
 "counties/dorset/index.html": [
 "80586f1500",
@@ -136,8 +136,8 @@
 "2026-12-27"
 ],
 "counties/london/index.html": [
-"e4f50a72d4",
-"2026-12-27"
+"de6d11ea7e",
+"2026-12-28"
 ],
 "counties/meath/index.html": [
 "adf020ea8f",
@@ -164,12 +164,12 @@
 "2026-12-27"
 ],
 "counties/pembrokeshire/index.html": [
-"e3020895d9",
-"2026-12-27"
+"45accf8842",
+"2026-12-28"
 ],
 "counties/perthshire/index.html": [
-"36d76206ac",
-"2026-12-27"
+"5d40b8c3aa",
+"2026-12-28"
 ],
 "counties/powys/index.html": [
 "b72444806b",
@@ -216,8 +216,8 @@
 "2026-12-27"
 ],
 "counties/valeofglamorgan/index.html": [
-"110a016652",
-"2026-12-27"
+"f8f524fab5",
+"2026-12-28"
 ],
 "counties/warwickshire/index.html": [
 "75b9554740",
@@ -330,6 +330,10 @@
 "place:aldworth": [
 "4a9cee610a",
 "2026-12-27"
+],
+"place:alfege": [
+"0ce2cd9a5a",
+"2026-12-28"
 ],
 "place:alkmund": [
 "c2cfca4d18",
@@ -1143,6 +1147,10 @@
 "ee7d9786f2",
 "2026-12-27"
 ],
+"place:deilskirkyard": [
+"e3d62f3235",
+"2026-12-28"
+],
 "place:derwentwaterslights": [
 "a50b692dac",
 "2026-12-27"
@@ -1254,6 +1262,10 @@
 "place:dunluce": [
 "a582e3d113",
 "2026-12-26"
+],
+"place:dunsinane": [
+"ee502efa98",
+"2026-12-28"
 ],
 "place:dunstaffnage": [
 "3b21634815",
@@ -2051,6 +2063,10 @@
 "d8ccc40239",
 "2026-12-27"
 ],
+"place:llantwitanwyl": [
+"53b384c64b",
+"2026-12-28"
+],
 "place:llynfan": [
 "9d5fe1726c",
 "2026-12-26"
@@ -2110,6 +2126,10 @@
 "place:lumley": [
 "e35f4036d1",
 "2026-12-26"
+],
+"place:lundygiant": [
+"a867227751",
+"2026-12-28"
 ],
 "place:macdara": [
 "1d7aeec454",
@@ -2579,6 +2599,10 @@
 "963bd1965f",
 "2026-12-26"
 ],
+"place:ratcliffvicar": [
+"957ddbcb71",
+"2026-12-28"
+],
 "place:rathvilly": [
 "031e66ee05",
 "2026-12-27"
@@ -2855,6 +2879,10 @@
 "8c41291d76",
 "2026-12-27"
 ],
+"place:stakedman": [
+"598931a433",
+"2026-12-28"
+],
 "place:standingstonesofsten": [
 "4c170bef6a",
 "2026-12-26"
@@ -3066,6 +3094,10 @@
 "place:tulloch": [
 "25fd757df2",
 "2026-12-26"
+],
+"place:twrchtrwyth": [
+"fbc874fcf2",
+"2026-12-28"
 ],
 "place:uleycurses": [
 "520bec53f1",
@@ -3300,7 +3332,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"fa8c835dc5",
+"3ce15f8ea5",
 "2026-12-28"
 ],
 "plan.html": [

@@ -305,6 +305,11 @@
 234,
 234
 ],
+"crowd-round-a-bonfire-old-print": [
+255,
+255,
+255
+],
 "crystal-ball-that-chiefs-clan-donnachaidh": [
 239,
 239,
@@ -505,6 +510,11 @@
 200,
 176
 ],
+"greenwich-church-drawing-old-notes": [
+240,
+223,
+191
+],
 "greta-valley-stainmore-up-above-bowes": [
 207,
 204,
@@ -645,6 +655,11 @@
 254,
 254
 ],
+"kilhwch-and-olwen-boar-hunt-1877": [
+255,
+255,
+255
+],
 "kilnsea-church-1826-half-gone-edge": [
 244,
 243,
@@ -720,10 +735,20 @@
 253,
 253
 ],
+"llantwit-major-town-hall-old-engraving": [
+211,
+212,
+207
+],
 "long-meg-some-her-daughters-drawn": [
 226,
 222,
 211
+],
+"lundy-on-the-horizon-from-hartland-point": [
+248,
+248,
+248
 ],
 "mad-dog-drawn-life-old-book": [
 243,
@@ -1265,6 +1290,11 @@
 250,
 250
 ],
+"the-templar-rock-lundy-1895": [
+248,
+248,
+248
+],
 "thomas-lord-lyttelton-who-told-that": [
 254,
 254,
@@ -1374,6 +1404,11 @@
 246,
 233,
 195
+],
+"viking-ships-at-sea-woodcut": [
+252,
+252,
+252
 ],
 "warboys_witch": [
 254,
@@ -1534,6 +1569,7 @@
 "sand-hills-cruden-bay-before-1911",
 "solway",
 "stkevins",
-"warboys"
+"warboys",
+"dunsinane-hill-old-fort-on-top"
 ]
 }

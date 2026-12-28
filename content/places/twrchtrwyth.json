@@ -1,0 +1,72 @@
+{
+ "id": "twrchtrwyth",
+ "nat": "Wales",
+ "n": "The Boar of the Preseli Hills",
+ "pl": "Cwmcerwyn and Cerrig Marchogion, Pembrokeshire",
+ "k": "folk",
+ "era": "King Arthur's time, people say",
+ "lat": 51.957,
+ "lon": -4.7655,
+ "tag": "King Arthur's men chased a giant boar up here, and people say the ones it killed are now the rocks on the ridge",
+ "text": [
+  "King Arthur had come to the Preseli Hills after a boar, because his cousin Culhwch wanted to get married. The girl was called Olwen and her father was a giant, who knew that he'd die on the day of her wedding. So the giant made a list of things that nobody could do, and told Culhwch that he could have her when he'd done them all. The giant's hair was so wild that there was only one comb and one pair of scissors in the world that would go through it, and Culhwch had to fetch them. They were between the ears of the boar.",
+  "It was called Twrch Trwyth, which you say roughly as \"toork troo-ith\". Arthur told his men that it had once been a king, and that God had turned it into a pig for its sins. They'd already fought it in Ireland for nine days and nine nights, and then it had crossed the sea to Wales.",
+  "Arthur sent his men out across the hills with the dogs, his own dog Cavall among them. They came up with the boar at Cwmcerwyn, the hollow under the highest top, and there it stopped running and turned round. It killed four of Arthur's champions. Then it made a second stand in the same place and killed four more, and one of those was Gwydre, Arthur's son. The boar was wounded this time, but it got away.",
+  "Arthur kept after it, and it went on killing his men. They got the scissors off it in the River Severn and the comb in Cornwall, and then they drove it into the sea, and nobody ever found out where it went. Culhwch married Olwen, and the giant had his head cut off.",
+  "The men who were killed at Cwmcerwyn are still up there. There's a rocky outcrop on the Preseli ridge called Cerrig Marchogion, the rocks of the knights, and people say that those are Arthur's men, and that the boar turned them into stone."
+ ],
+ "visit": "An old track called the Golden Road runs along the top of the hills, and the rocks are beside it. It's open country with nowhere to shelter, and it's boggy, so take boots and a map, and don't go up in fog.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Culhwch and Olwen, in The Mabinogion, translated by Lady Charlotte Guest",
+   "https://www.gutenberg.org/ebooks/5160"
+  ],
+  [
+   "Visit Pembrokeshire, myths and legends",
+   "https://www.visitpembrokeshire.com/articles/pembrokeshire-myths-and-legends"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The giant and his hair, the comb and the scissors, the king turned into a boar, Ireland, Cwmcerwyn, Gwydre, the Severn, Cornwall and the sea",
+   "src": "https://www.gutenberg.org/ebooks/5160"
+  },
+  {
+   "says": "Cerrig Marchogion, and the knights turned to stone",
+   "src": "https://www.visitpembrokeshire.com/articles/pembrokeshire-myths-and-legends"
+  }
+ ],
+ "im": {
+  "f": "wild-boar-and-hounds-old-engraving",
+  "w": 1100,
+  "h": 804,
+  "c": {
+   "a": "W. French, after J. Jackson",
+   "l": "Out of copyright",
+   "u": "https://huggingface.co/datasets/Spawning/PD12M"
+  },
+  "cap": "A wild boar fighting off the dogs, in an old engraving",
+  "x": [
+   {
+    "f": "kilhwch-and-olwen-boar-hunt-1877",
+    "w": 1100,
+    "h": 886,
+    "c": {
+     "a": "The Mabinogion, 1877",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/bub_gb_Ip4CAAAAQAAJ/page/n238"
+    },
+    "cap": "Arthur's men catching up with the boar, from a book of 1877",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null
+}

@@ -354,8 +354,95 @@
   ],
   "note": "the church in the wilderness"
  },
- {"place": "hampton", "kind": "place", "try": [["commons", "The Haunted Gallery.png"]], "note": "taken off on 28 December 2026 because the old picture had no permission. By Herbert Railton, in W. H. Hutton's Hampton Court, 1897"},
- {"place": "newinn", "kind": "place", "try": [["commons", "New Inn, Northgate Street - geograph.org.uk - 396300.jpg"]], "note": "taken off on 28 December 2026 because the old picture had no permission. Alan Longbottom, 1973, CC BY-SA 2.0"},
- {"place": "blaskets", "kind": "place", "try": [], "note": "taken off on 28 December 2026 because the old picture had no permission for a site that earns money (CC BY-NC). For the tale: men with a canvas boat"},
- {"place": "ghosthill", "kind": "place", "try": [["commons", "St. Peter and St. Paul church, Temple Ewell - geograph.org.uk - 4538785.jpg"], ["commons", "Temple Ewell from across the valley - geograph.org.uk - 3527401.jpg"]], "note": "It has three old pictures already. A photograph of the church below the hill would be a fourth. Commons was refusing on 28 December 2026"}
+ {
+  "place": "hampton",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "The Haunted Gallery.png"
+   ]
+  ],
+  "note": "taken off on 28 December 2026 because the old picture had no permission. By Herbert Railton, in W. H. Hutton's Hampton Court, 1897"
+ },
+ {
+  "place": "newinn",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "New Inn, Northgate Street - geograph.org.uk - 396300.jpg"
+   ]
+  ],
+  "note": "taken off on 28 December 2026 because the old picture had no permission. Alan Longbottom, 1973, CC BY-SA 2.0"
+ },
+ {
+  "place": "blaskets",
+  "kind": "place",
+  "try": [],
+  "note": "taken off on 28 December 2026 because the old picture had no permission for a site that earns money (CC BY-NC). For the tale: men with a canvas boat"
+ },
+ {
+  "place": "ghosthill",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "St. Peter and St. Paul church, Temple Ewell - geograph.org.uk - 4538785.jpg"
+   ],
+   [
+    "commons",
+    "Temple Ewell from across the valley - geograph.org.uk - 3527401.jpg"
+   ]
+  ],
+  "note": "It has three old pictures already. A photograph of the church below the hill would be a fourth. Commons was refusing on 28 December 2026"
+ },
+ {
+  "place": "deilskirkyard",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Glasgow. Queen's Park Ponds.jpg"
+   ]
+  ],
+  "note": "the pond in about 1910, over the marsh. Put it first"
+ },
+ {
+  "place": "twrchtrwyth",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "View from Carn Menyn eastwards towards Foel Drigarn and Y Frenni 2011.jpg"
+   ],
+   [
+    "commons",
+    "Moorland with view of Foel Cwmcerwyn - geograph.org.uk - 1447660.jpg"
+   ]
+  ],
+  "note": "the hills themselves"
+ },
+ {
+  "place": "llantwitanwyl",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Llantwit Major Beach, Oct 2023 01.jpg"
+   ]
+  ],
+  "note": "the beach"
+ },
+ {
+  "place": "alfege",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Memorial to Saint Alfege in the Church of Saint Alfege, Greenwich.jpg"
+   ]
+  ],
+  "note": "where he is said to have died"
+ }
 ]
