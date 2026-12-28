@@ -372,8 +372,6 @@ vec2 mapO(vec3 p){vec2 d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)))*.8,1.);
   float f=ell(h-vec3(0,1.06,-.12),vec3(.34,.30,.26));d=U(d,vec2(f*.8,2.));for(int i=-1;i<2;i++)d=U(d,vec2(ell(h-vec3(.27*float(i),1.06-.10*abs(float(i)),-.36),vec3(i==0?.17:.115,i==0?.17:.115,.07)),5.));
   float s=cap(h,vec3(0,1.25,.45),vec3(0,1.82,.22),.27);for(int i=-1;i<2;i+=2){float o=float(i);s=smn(s,cap(h,vec3(.24*o,1.86,.2),vec3(.60*o,1.58,.12),.105),.07);s=smn(s,cap(h,vec3(.60*o,1.58,.12),vec3(.56*o,1.34,-.10),.085),.05);s=smn(s,cap(h,vec3(.22*o,1.12,.4),vec3(.50*o,.98,.0),.14),.07);s=smn(s,cap(h,vec3(.50*o,.98,.0),vec3(.36*o,.42,.35),.10),.05);}d=U(d,vec2(s*.7,8.));
   float hd=ell(h-vec3(0,2.24,.10),vec3(.27,.31,.29));d=U(d,vec2(hd*.8,8.));
-  /* the poacher on the bank */
-  vec3 m=p-vec3(-1.98,.50,-.9);float k=cap(m,vec3(0,.28,0),vec3(.12,.74,0),.20);k=smn(k,cap(m,vec3(0,.24,-.1),vec3(.38,.34,-.1),.13),.06);k=smn(k,cap(m,vec3(.38,.34,-.1),vec3(.34,-.06,-.1),.09),.05);k=smn(k,cap(m,vec3(.14,.72,-.12),vec3(.46,.62,-.16),.07),.05);k=smn(k,ell(m-vec3(.20,1.06,0),vec3(.14,.17,.14)),.05);k=min(k,min(ell(m-vec3(.22,1.18,0),vec3(.22,.05,.18)),ell(m-vec3(.18,1.22,0),vec3(.16,.08,.16))));d=U(d,vec2(k*.65,7.));
  }
  if(S==34){ /* Sandford Street: the cellar, the mouth of the tunnel, and the dog that won't come down to it */
   d=vec2(p.y,1.);float n=.05*(fb(p*2.2)-.5);vec2 u=p.xy-vec2(.35,1.25);float rr=u.y>0.?length(u*vec2(1.,.96)):abs(u.x);float wl=1.6-p.z;float hole=max(max(rr-1.22,-p.y-.5),abs(p.z-3.)-2.2);wl=max(wl,-hole);wl+=(rr<1.62&&p.y>0.?.05*smoothstep(.84,1.,abs(fract(u.y>0.?atan(u.x,u.y)*4.6:u.y*3.6)-.5)*2.):brk(p.xy*1.25)*.9)*step(1.22,rr)-n;d=U(d,vec2(wl*.55,2.));d=U(d,vec2(max(rr-1.25,abs(p.z-2.1)-.05),3.));
@@ -382,13 +380,11 @@ vec2 mapO(vec3 p){vec2 d=vec2((p.y-(.10*(fb(vec3(p.xz*.7,1.))-.5)))*.8,1.);
   /* the dog, sitting on the bottom step with its back to the wall */
   vec3 g=p-vec3(-2.2,.10,-.25);g.xz=rt(.35)*g.xz;float w=cap(g,vec3(-.30,.30,0),vec3(.06,.80,0),.24);w=smn(w,ell(g-vec3(-.34,.24,0),vec3(.32,.26,.27)),.08);w=smn(w,cap(g,vec3(.10,.72,-.11),vec3(.16,.04,-.12),.075),.05);w=smn(w,cap(g,vec3(.06,.72,.12),vec3(.10,.04,.12),.075),.05);w=smn(w,cap(g,vec3(-.24,.12,-.24),vec3(.02,.06,-.26),.08),.05);w=smn(w,cap(g,vec3(.02,.86,0),vec3(-.02,1.14,0),.17),.07);w=smn(w,ell(g-vec3(.02,1.26,0),vec3(.21,.18,.17)),.05);w=smn(w,cap(g,vec3(.10,1.21,0),vec3(.36,1.12,0),.085),.05);w=smn(w,cap(g,vec3(-.10,1.36,-.13),vec3(-.20,1.12,-.17),.05),.03);w=smn(w,cap(g,vec3(-.58,.12,-.05),vec3(-.80,.06,-.25),.05),.05);d=U(d,vec2(w*.65,7.));
  }
- if(S==35){ /* Clamps-in-the-Wood: the old woman by a low fire, and the light that came out of the wall */
+ if(S==35){ /* Clamps-in-the-Wood: a low fire, and the light that came out of the wall */
   d=vec2(p.y,2.);float n=.12*(fb(p*1.8)-.5);float wl=1.9-p.z+brk(p.xy*vec2(.62,.52))*1.1-n;d=U(d,vec2(wl*.55,2.));
   vec3 q=p-vec3(-1.25,1.55,1.55);float c=bx(q,vec3(1.25,1.9,.42),.02)-n*.5;c=max(c,-bx(p-vec3(-1.25,.62,1.2),vec3(.72,.78,.72),.02));c=min(c,bx(p-vec3(-1.25,1.62,1.08),vec3(1.42,.10,.30),.02));d=U(d,vec2(c*.6,2.));d=U(d,vec2(bx(p-vec3(-1.25,.7,1.86),vec3(.70,.74,.05),0.),3.));
   for(int i=0;i<3;i++){float k=float(i);d=U(d,vec2((cap(p,vec3(-1.65+.12*k,.14+.08*k,1.30),vec3(-.85-.1*k,.12+.09*k,1.42),.07)-.04*(fb(p*4.)-.5))*.7,7.));}
   for(int i=0;i<5;i++){float k=float(i)-2.;d=U(d,vec2(cone(p-vec3(-1.25+.12*k,.24,1.38),.30-.05*k*k+.05*sin(k*4.),.08,.005)*.7,5.));}
-  vec3 h=p-vec3(-2.38,0,.1);float w=cone(h-vec3(.10,.0,0),.95,.46,.24);w=smn(w,cap(h,vec3(-.02,.80,0),vec3(.10,1.22,0),.22),.10);w=smn(w,ell(h-vec3(.10,1.30,0),vec3(.24,.16,.24)),.08);w=smn(w,ell(h-vec3(.20,1.58,0),vec3(.17,.19,.17)),.04);w=smn(w,cap(h,vec3(.12,1.20,-.2),vec3(.36,.92,-.24),.085),.05);w=smn(w,cap(h,vec3(.36,.92,-.24),vec3(.62,.96,-.16),.06),.04);w=smn(w,cap(h,vec3(.05,.72,-.1),vec3(.56,.70,-.1),.20),.10);w=smn(w,cap(h,vec3(.56,.70,-.1),vec3(.62,.10,-.1),.20),.10);d=U(d,vec2(w*.65,8.));
-  float ch=min(bx(h-vec3(-.32,.85,0),vec3(.05,.85,.32),.02),bx(h-vec3(-.20,.48,0),vec3(.12,.05,.34),.02));d=U(d,vec2(ch*.8,7.));
  }
  if(S==36){ /* Bellamour: a bedroom in the old hall, somebody sitting up in bed, and the woman in black robes */
   d=vec2(p.y,2.);float n=.05*(fb(p*2.)-.5);float wl=2.1-p.z-n;vec3 q=p-vec3(-2.0,2.15,2.1);wl=max(wl,-bx(q,vec3(.62,.80,.9),.01));d=U(d,vec2(wl*.7,2.));d=U(d,vec2(bx(q-vec3(0,0,.25),vec3(.62,.80,.03),0.),5.));d=U(d,vec2(min(min(bx(q-vec3(0,0,.05),vec3(.04,.80,.05),0.),bx(q-vec3(0,.1,.05),vec3(.62,.035,.05),0.)),min(max(bx(q,vec3(.72,.90,.07),0.),-bx(q,vec3(.62,.80,.3),0.)),bx(q-vec3(0,-.93,-.08),vec3(.82,.05,.16),0.))),7.));

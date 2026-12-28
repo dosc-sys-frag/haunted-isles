@@ -465,10 +465,6 @@ def cut(S,name,seed,V=0,moon=None):
                 for a in(-9,9): dg.ellipse([x+a*k-3.4,y-137*k-3.4,x+a*k+3.4,y-137*k+3.4],fill=255)
                 dg.line([(x-15*k,y-104*k),(x-17*k,y-40*k)],fill=255,width=4)
             ink&=~(np.asarray(G2)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
-            # her cap and her face, turned to the wall
-            ys,xs=np.where(M==8);t0=ys.min();xh=np.median(xs[ys<t0+70]);q=lambda L:[(xh+a,t0+b) for a,b in L]
-            bl(q([(-46,86),(-54,40),(-30,2),(16,-4),(40,22),(30,40),(10,34),(-2,70),(-20,92)]),5);bl(q([(38,48),(48,62),(40,68)]),3);dot(df,xh+26,t0+48,3.6);bl(q([(24,84),(38,82)]),3)
-            bl(q([(-30,130),(-44,250),(-60,400)]),4);bl(q([(20,140),(8,260),(60,300)]),4)
         if S==36:
             # what light there is comes in at the window, and she takes it all
             gx,gy=430,420;gd=np.hypot(xx-gx,(yy-gy))+8*j2;far=np.clip((gd-150)/900,0,1)

@@ -47,11 +47,15 @@
   }
  ],
  "im": {
-  "f": "wood_prestonmoore",
-  "w": 960,
-  "h": 720,
-  "own": 1,
-  "cap": "Preston Moore coming along the road at Weston, and Mrs Bennett and Annie standing back to let him by"
+  "f": "man-going-away-up-a-road-etching",
+  "w": 815,
+  "h": 1100,
+  "c": {
+   "a": "Old etching. Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/5c397e4c-d18c-5e29-aa07-7d7ec5ab22ee.jpeg"
+  },
+  "cap": "A man walking away up a country road, in an old etching"
  },
  "ex": null,
  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
