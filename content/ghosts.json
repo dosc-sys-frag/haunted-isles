@@ -1,0 +1,771 @@
+{
+"newark": [
+"unseen"
+],
+"lumley": [
+"lady"
+],
+"bradley": [
+"lady",
+"black"
+],
+"beaulieu": [
+"monk",
+"grey"
+],
+"brocketarms": [
+"monk"
+],
+"marykings": [
+"unseen"
+],
+"airth": [
+"lady"
+],
+"shrieking": [
+"lady",
+"white"
+],
+"tulloch": [
+"unseen"
+],
+"hinton": [
+"unseen"
+],
+"wicklowgaol": [
+"child"
+],
+"southcote": [
+"man"
+],
+"treasurer": [
+"army"
+],
+"farthingloe": [
+"lady"
+],
+"boleskine": [
+"thing"
+],
+"raynham": [
+"lady",
+"brown"
+],
+"fingest": [
+"unseen"
+],
+"berry": [
+"lady",
+"blue"
+],
+"dover": [
+"headless"
+],
+"oxney": [
+"man",
+"grey"
+],
+"burtonlincoln": [
+"unseen"
+],
+"chislehurst": [
+"unseen"
+],
+"richmond": [
+"unseen"
+],
+"elspeth": [
+"lady"
+],
+"ram": [
+"unseen"
+],
+"dunstaffnage": [
+"lady",
+"green"
+],
+"bluebell": [
+"lady"
+],
+"schooner": [
+"unseen"
+],
+"manmonkey": [
+"thing"
+],
+"elsham": [
+"soldier"
+],
+"chambercombe": [
+"unseen"
+],
+"kidsgrove": [
+"unseen"
+],
+"coininghouse": [
+"unseen"
+],
+"ferryboat": [
+"lady"
+],
+"guildhall": [
+"unseen"
+],
+"kingshead": [
+"soldier"
+],
+"bodmin": [
+"lady"
+],
+"linlithgow": [
+"half"
+],
+"jinglinggeordie": [
+"unseen"
+],
+"rochester": [
+"lady"
+],
+"prestonmanor": [
+"lady",
+"white"
+],
+"whirlypit": [
+"coach"
+],
+"nobleedden": [
+"man"
+],
+"talbot": [
+"lady"
+],
+"alloway": [
+"unseen"
+],
+"muncaster": [
+"unseen"
+],
+"craighouse": [
+"lady"
+],
+"queensberry": [
+"unseen"
+],
+"pittplace": [
+"man"
+],
+"calverton": [
+"unseen"
+],
+"gunby": [
+"man"
+],
+"windsorcastle": [
+"man"
+],
+"hylton": [
+"unseen"
+],
+"littleport": [
+"hound"
+],
+"wemyss": [
+"lady",
+"green"
+],
+"shipwrights": [
+"man"
+],
+"scarborough": [
+"legs"
+],
+"redlion": [
+"headless"
+],
+"hurley": [
+"monk"
+],
+"queens": [
+"monk"
+],
+"formby": [
+"hound"
+],
+"renvyle": [
+"lady"
+],
+"tower": [
+"light"
+],
+"adamsgrave": [
+"army"
+],
+"furness": [
+"monk"
+],
+"burfordpriory": [
+"unseen"
+],
+"goldenfleece": [
+"soldier"
+],
+"berkeley": [
+"thing"
+],
+"lichfieldclose": [
+"lady"
+],
+"deadmanswalk": [
+"half"
+],
+"gapdog": [
+"hound"
+],
+"wellhouse": [
+"rider"
+],
+"holyrood": [
+"lady"
+],
+"hexham": [
+"thing"
+],
+"borthwick": [
+"unseen"
+],
+"pointofayr": [
+"man"
+],
+"lud": [
+"unseen"
+],
+"belgrave": [
+"lady",
+"black"
+],
+"epworth": [
+"unseen"
+],
+"brucecastle": [
+"lady"
+],
+"kinneil": [
+"lady"
+],
+"skirrid": [
+"unseen"
+],
+"abergeldie": [
+"lady"
+],
+"jaysgrave": [
+"unseen"
+],
+"castlegrant": [
+"unseen"
+],
+"plasteg": [
+"lady",
+"white"
+],
+"burtonagnes": [
+"unseen"
+],
+"prestbury": [
+"rider"
+],
+"comlongon": [
+"lady",
+"green"
+],
+"ethie": [
+"unseen"
+],
+"mey": [
+"lady",
+"green"
+],
+"ackergill": [
+"lady"
+],
+"westland": [
+"unseen"
+],
+"organ": [
+"unseen"
+],
+"hellfire": [
+"man"
+],
+"whiterabbit": [
+"hare"
+],
+"hever": [
+"lady"
+],
+"bettiscombe": [
+"unseen"
+],
+"glamis": [
+"unseen"
+],
+"culzean": [
+"unseen"
+],
+"newtonhouse": [
+"unseen"
+],
+"shelbourne": [
+"child"
+],
+"chillingham": [
+"child"
+],
+"ordsall": [
+"lady",
+"white"
+],
+"kilmainham": [
+"light"
+],
+"creslow": [
+"unseen"
+],
+"galdenoch": [
+"unseen"
+],
+"ostrich": [
+"lady"
+],
+"chenies": [
+"unseen"
+],
+"ross": [
+"unseen"
+],
+"abbeyhouse": [
+"unseen"
+],
+"cooneen": [
+"unseen"
+],
+"clamps": [
+"light"
+],
+"suttonhoo": [
+"army"
+],
+"coeffin": [
+"lady"
+],
+"cocklane": [
+"unseen"
+],
+"knighton": [
+"coach"
+],
+"montrose": [
+"soldier"
+],
+"stkevins": [
+"light"
+],
+"netley": [
+"unseen"
+],
+"bellamour": [
+"lady",
+"black"
+],
+"richborough": [
+"army"
+],
+"navanroad": [
+"lady"
+],
+"stocksbridge": [
+"monk"
+],
+"greyfriars": [
+"unseen"
+],
+"highgate": [
+"man"
+],
+"soutra": [
+"army"
+],
+"hampton": [
+"lady"
+],
+"goodrich": [
+"lady"
+],
+"rhossili": [
+"rider"
+],
+"stirling": [
+"lady",
+"green"
+],
+"leeds": [
+"hound"
+],
+"fyvie": [
+"lady"
+],
+"ghosthill": [
+"rider"
+],
+"playhouse": [
+"man",
+"grey"
+],
+"mcdonagh": [
+"man"
+],
+"cortachy": [
+"unseen"
+],
+"borley": [
+"monk"
+],
+"barnbougle": [
+"hound"
+],
+"royalcastle": [
+"coach"
+],
+"blythburgh": [
+"hound"
+],
+"bilsington": [
+"monk"
+],
+"dolphin": [
+"half"
+],
+"herstmonceux": [
+"soldier"
+],
+"prestonmoore": [
+"man"
+],
+"hellfirecaves": [
+"man"
+],
+"burford": [
+"coach"
+],
+"blickling": [
+"headless"
+],
+"georgecrawley": [
+"unseen"
+],
+"hillhouse": [
+"thing"
+],
+"edgehill": [
+"army"
+],
+"wymering": [
+"rider"
+],
+"claydon": [
+"man"
+],
+"huntingtower": [
+"lady"
+],
+"newstead": [
+"monk"
+],
+"durdhamdown": [
+"man"
+],
+"leap": [
+"thing"
+],
+"edinburghcastle": [
+"unseen"
+],
+"tantallon": [
+"lady"
+],
+"vaults": [
+"man"
+],
+"ballechin": [
+"hound"
+],
+"dunluce": [
+"lady"
+],
+"hoebenham": [
+"hound"
+],
+"charleville": [
+"child"
+],
+"minsden": [
+"unseen"
+],
+"meggernie": [
+"lady"
+],
+"ballygally": [
+"lady"
+],
+"darkentry": [
+"lady"
+],
+"goodwin": [
+"unseen"
+],
+"neidpath": [
+"lady"
+],
+"bearhotel": [
+"lady"
+],
+"leithhall": [
+"soldier"
+],
+"a75": [
+"thing"
+],
+"bedlay": [
+"unseen"
+],
+"duckettsgrove": [
+"unseen"
+],
+"carleton": [
+"lady"
+],
+"macdui": [
+"thing"
+],
+"bisham": [
+"lady"
+],
+"rufford": [
+"lady",
+"grey"
+],
+"eastkirkby": [
+"soldier"
+],
+"loftus": [
+"man"
+],
+"balgonie": [
+"unseen"
+],
+"llancaiach": [
+"unseen"
+],
+"ledwidge": [
+"man"
+],
+"benmore": [
+"coach"
+],
+"grenadier": [
+"soldier"
+],
+"inveraray": [
+"unseen"
+],
+"eastbridge": [
+"unseen"
+],
+"craigdarroch": [
+"lady"
+],
+"bottlebush": [
+"rider"
+],
+"reculver": [
+"unseen"
+],
+"headlessrider": [
+"headless"
+],
+"oldbank": [
+"lady"
+],
+"coombes": [
+"man"
+],
+"mermaidinn": [
+"lady",
+"grey"
+],
+"swallowfield": [
+"man"
+],
+"aranslip": [
+"rider"
+],
+"pluckley": [
+"lady",
+"red"
+],
+"cobdens": [
+"lady"
+],
+"minster": [
+"man"
+],
+"creechhill": [
+"thing"
+],
+"drury": [
+"man",
+"grey"
+],
+"charlesfort": [
+"lady"
+],
+"bramshill": [
+"lady",
+"white"
+],
+"mollyleigh": [
+"lady"
+],
+"enfield": [
+"unseen"
+],
+"springhill": [
+"lady"
+],
+"kilchreest": [
+"lady"
+],
+"newinn": [
+"unseen"
+],
+"duntrune": [
+"man"
+],
+"willington": [
+"unseen"
+],
+"cloisters": [
+"unseen"
+],
+"flaskhighgate": [
+"lady"
+],
+"shardendlake": [
+"man"
+],
+"ringlestoneinn": [
+"unseen"
+],
+"royallyceumtheatre": [
+"lady",
+"blue"
+],
+"newcollegelane": [
+"soldier"
+],
+"oldfarmhousesouthamp": [
+"unseen"
+],
+"meldrumhouse": [
+"lady",
+"white"
+],
+"punchbowllancashire": [
+"man"
+],
+"menacuddle": [
+"hound"
+],
+"lowerbell": [
+"lady"
+],
+"lochlevencastle": [
+"lady"
+],
+"lochnellcastle": [
+"unseen"
+],
+"knockcastle": [
+"lady",
+"green"
+],
+"macduffscastle": [
+"lady",
+"grey"
+],
+"lennoxtower": [
+"lady",
+"white"
+],
+"northambridge": [
+"lady"
+],
+"garletoncastle": [
+"man"
+],
+"owainglyndwrhotel": [
+"lady"
+],
+"ardblaircastle": [
+"lady"
+],
+"brimscastle": [
+"lady",
+"white"
+],
+"duckerson": [
+"unseen"
+],
+"glasshayes": [
+"lady"
+],
+"gulliverstavern": [
+"man"
+],
+"craigcrookcastle": [
+"man"
+],
+"dornochcastle": [
+"man"
+],
+"eastgatehotel": [
+"soldier"
+],
+"chirtonhall": [
+"unseen"
+],
+"clonbeithcastle": [
+"rider"
+],
+"elthampalace": [
+"man"
+],
+"carbisdalecastle": [
+"lady"
+],
+"bursledon": [
+"lady"
+],
+"abingdonbridge": [
+"half"
+],
+"ardrossancastle": [
+"man"
+],
+"portlickcastle": [
+"light"
+],
+"kilgobbincastle": [
+"soldier"
+]
+}

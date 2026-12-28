@@ -1,0 +1,81 @@
+{
+ "id": "ghosthill",
+ "n": "Ghost Hill",
+ "pl": "Temple Ewell, near Dover, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1776 to 1783",
+ "lat": 51.1509,
+ "lon": 1.2518,
+ "tag": "A dead man waited on this hill for the woman he loved, and she grew old going to meet him",
+ "text": [
+  "Elizabeth Worthington's father owned the Ship Hotel, on the quay at Dover harbour, and during the American War of Independence she was in love with a despatch rider called Tom. He called on her before he left for London with an important message that had come over from France. Somebody drugged him so that he couldn't take it, though the story doesn't say who, and Elizabeth set off with the message herself.",
+  "The old London road goes up the valley of the River Dour, and she had gone three miles along it, as far as Temple Ewell, when she had an accident at the foot of the hill above the church. By the time she was brought back to Dover she was frozen, and everybody took her for dead. Tom still had the drug in him, but he took the message and rode all the way to London with it, and once he had delivered it he collapsed from exhaustion and died.",
+  "Elizabeth was alive after all, and very slowly she got better. Tom's ghost came back to Temple Ewell, to the foot of the hill where she'd had her accident, and she used to go and meet him there. She went on meeting him until she was an old woman and died herself.",
+  "People in the village say that the two of them are still up there, on the hill that's called Ghost Hill because of them, and that they go about it together on one horse. The young man in front is Tom, as handsome as ever, and the old woman sitting up behind him is Elizabeth."
+ ],
+ "visit": "A wood on the hill above the church at Temple Ewell. Church Hill climbs up towards it from the village. We don't know how much of the wood is open to walkers, so keep to the paths.",
+ "grade": {
+  "last": "No single date",
+  "by": "People in Temple Ewell, who tell of a young man on a horse with an old woman riding behind him",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Dover Historian, on Temple Ewell and the River Dour",
+   "https://doverhistorian.com/2016/08/16/river-dour-part-ii-the-walk-section-i-temple-ewell-to-buckland/"
+  ],
+  [
+   "Lorraine Sencicle, Haunted Dover (2009)",
+   "https://www.goodreads.com/book/show/21077632-haunted-dover"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "A young man on a horse with an older woman pillion haunts Ghost Hill; Tom drugged, Elizabeth Worthington took the message, had an accident at the foot of the hill and was returned to Dover frozen and lifeless; Tom delivered it, collapsed and died; she recovered slowly; his ghost came back to Temple Ewell and they met until she died; the hill is named after them and their horse",
+   "src": "https://doverhistorian.com/2016/08/16/river-dour-part-ii-the-walk-section-i-temple-ewell-to-buckland/"
+  },
+  {
+   "says": "Where the wood called Ghost Hill is",
+   "src": "https://www.openstreetmap.org/way/67571508"
+  }
+ ],
+ "im": {
+  "f": "dover-road-moonrise",
+  "w": 1200,
+  "h": 792,
+  "cap": "The old London road at moonrise, a few miles above Temple Ewell",
+  "c": {
+   "a": "Charles G. Harper, The Dover Road",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/doverroadannalso00harp"
+  },
+  "x": [
+   {
+    "f": "dover-harbour-quay-1820",
+    "w": 1200,
+    "h": 778,
+    "cap": "The quay at Dover in about 1820, with the castle on the hill behind",
+    "c": {
+     "a": "John Gendall, Art Institute of Chicago",
+     "l": "Out of copyright",
+     "u": "https://www.artic.edu/artworks/61258"
+    }
+   },
+   {
+    "f": "dover-express-ship-hotel",
+    "w": 1200,
+    "h": 826,
+    "cap": "The Dover and London coach in 1832, with the name of the Ship Hotel painted on the back of it",
+    "c": {
+     "a": "Charles B. Newhouse, Art Institute of Chicago",
+     "l": "Out of copyright",
+     "u": "https://www.artic.edu/artworks/39124"
+    }
+   }
+  ]
+ },
+ "ex": null
+}
