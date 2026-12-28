@@ -34,10 +34,10 @@ window.Walk = (() => {
   const HZ = 25, LEN = 60, buf = []; let next = 0, sum = 0, many = 0, beat = 0, last = 0;
   /* up: how hard the phone is being pushed up, without its weight. Gives nothing back: ask rate() */
   function sway(up, now) {
-    if (!next || Math.abs(now - next) > 600) { next = now; buf.length = 0; sum = many = 0; beat = 0; } sum += up; many++; if (now < next + 1000 / HZ) return; next += 1000 / HZ; buf.push(sum / many); sum = many = 0; if (buf.length > LEN) buf.shift(); if (buf.length < LEN * 0.7 || now - last < 240) return; last = now;
+    if (!next || Math.abs(now - next) > 600) { next = now; buf.length = 0; sum = many = 0; beat = last = 0; } sum += up; many++; if (now < next + 1000 / HZ) return; next += 1000 / HZ; buf.push(sum / many); sum = many = 0; if (buf.length > LEN) buf.shift(); if (buf.length < LEN * 0.7 || now - last < 240) return; last = now;
     const n = buf.length, s = buf.map((_, i) => { let a = 0, k = 0, b = 0, l = 0; for (let j = i - 1; j <= i + 1; j++) if (j >= 0 && j < n) { a += buf[j]; k++; } for (let j = i - 12; j <= i + 12; j++) if (j >= 0 && j < n) { b += buf[j]; l++; } return a / k - b / l; }), e = Math.sqrt(s.reduce((x, y) => x + y * y, 0) / n); if (e < 0.09 || e > 6) { beat = 0; return; }
     let top = 0, lag = 0; const C = []; for (let L = 7; L <= 25; L++) { let a = 0, b = 0, c = 0; for (let i = L; i < n; i++) { a += s[i] * s[i - L]; b += s[i] * s[i]; c += s[i - L] * s[i - L]; } C[L] = a / Math.sqrt(b * c || 1); }
-    for (let L = 9; L <= 24; L++) if (C[L] > C[L - 1] && C[L] >= C[L + 1] && C[L] > top + 0.08) { top = C[L]; lag = L; } beat = top > 0.55 ? HZ / lag : 0;
+    for (let L = 9; L <= 24; L++) if (C[L] > C[L - 1] && C[L] >= C[L + 1] && C[L] > top + 0.08) { top = C[L]; lag = L; } beat = top > 0.62 ? HZ / lag : 0;
   }
   return { see, sway, shift, blank, rate: () => beat, pace: () => pace, back: () => pace < -0.3 };
 })();
