@@ -35,7 +35,12 @@
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };
   btn.addEventListener("click", () => set(menu.hidden));
   /* a small light on More once anything has been kept, so that people who missed the message can find it (James, 25 December) */
-  const kept = () => { let on = false; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"); on = Object.keys(f).some((k) => f[k] && f[k][1]); } catch (e) {} if (on) btn.dataset.yours = "1"; else delete btn.dataset.yours; };
+  /* a trip counts as well as a favourite, and for somebody with no account the menu says what the light means: it is only on this phone (James, 28 December) */
+  const kept = () => {
+    let on = false, lone = false; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"); on = Object.keys(f).some((k) => f[k] && f[k][1]) || (JSON.parse(localStorage.getItem("hi-trips") || "[]") || []).some((t) => t && !t.gone && (t.s || []).length); lone = on && !localStorage.getItem("hi-auth"); } catch (e) {}
+    if (on) btn.dataset.yours = "1"; else delete btn.dataset.yours;
+    document.querySelectorAll("a[data-you]").forEach((a) => { const s = a.querySelector(".sn-lone"); if (lone) { a.dataset.lone = "1"; if (!s) a.insertAdjacentHTML("beforeend", '<small class="sn-lone">Only on this ' + (matchMedia("(min-width:760px)").matches ? "computer" : "phone") + "</small>"); } else { delete a.dataset.lone; if (s) s.remove(); } });
+  };
   kept(); ["hi-kept", "hi-synced", "storage", "pageshow"].forEach((e) => addEventListener(e, kept));
   /* a small moon beside Calendar, and on More while Calendar is behind it, on the days when something comes back or happened (James, 27 December). The days are the calendar's own. ?on=12-31 tries another day, as it does in js/night.js */
   const moon = async () => {
