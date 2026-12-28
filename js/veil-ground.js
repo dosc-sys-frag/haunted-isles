@@ -27,6 +27,7 @@ window.Ground = function (cv) {
   function mix(a, x, y) { const i = x | 0, j = y | 0, u = x - i, v = y - j, q = j * 768 + i; return (a[q] * (1 - u) + a[q + 1] * u) * (1 - v) + (a[q + 768] * (1 - u) + a[q + 769] * u) * v; }
   const fall = (d) => d * d * 0.87 / 12742000;   /* the curve of the earth */
   /* the height of the ground there, against the ground at their feet */
+  /* the few buildings that come through the veil: js/veil-walls.js */ let WALL = null; const raise = () => WALL.raise(me, (e, no) => { const k = lv.length ? pick(e, no) : null; return (k ? mix(k[0].a, k[1], k[2]) - base : 0) - fall(Math.hypot(e, no)); });
   let OX = 0, OY = 0;   /* how far they have come since the ground was laid out. It slides under them, and isn't made again until they have gone a good way */
   const shift = (e, n) => { OX = e; OY = n; };
   function at(e, no) { e += OX; no += OY; const d = Math.hypot(e, no), k = me && lv.length ? pick(e, no) : null; return (k ? mix(k[0].a, k[1], k[2]) - base : 0) - fall(d); }
@@ -38,7 +39,7 @@ window.Ground = function (cv) {
     }
     /* how much moonlight each piece of ground gets, for the hills that are drawn when the camera's off. The light's low, in the south-west, so that a slope and the one behind it are never the same */
     for (let i = 0; i < AZ; i += 2) for (let j = 0; j < RG; j += 2) { const q = i * RG + j, a = (i * RG + Math.min(RG - 2, j + 2)) * 5, a0 = (i * RG + Math.max(0, j - 2)) * 5, b = (((i + 2) % AZ) * RG + j) * 5, b0 = (((i + AZ - 2) % AZ) * RG + j) * 5, x1 = P[a] - P[a0], y1 = P[a + 1] - P[a0 + 1], z1 = P[a + 2] - P[a0 + 2], x2 = P[b] - P[b0], y2 = P[b + 1] - P[b0 + 1], z2 = P[b + 2] - P[b0 + 2]; let X_ = y1 * z2 - z1 * y2, Y_ = z1 * x2 - x1 * z2, Z_ = x1 * y2 - y1 * x2; const L = Math.hypot(X_, Y_, Z_) * (Z_ < 0 ? -1 : 1) || 1; X_ /= L; Y_ /= L; LIT[q] = Math.max(-1, Math.min(1, (-0.75 * X_ - 0.66 * Y_) * 3.2)); }
-    dirty = true; eyeAt = null;
+    dirty = true; eyeAt = null; if (WALL) raise();
   }
   function here(p) { me = p; OX = OY = 0; if (from && lv.length > 2 && Math.hypot((p.lat - from.lat) * M, (p.lon - from.lon) * M * Math.cos(p.lat * RAD)) < 450) { spread(); return; }   /* the heights they have still cover it: walking on a bit mustn't fetch and work out everything again */ from = p; lv = []; const id = ++turnN; spread(); (async () => { for (const z of [10, 13, 15, 14]) { if (id !== turnN) return; await level(z, id).catch(() => { api.failed = true; }); } })(); }
   /* the steepest ground between them and each ring, so that it's known what is behind a hill */
@@ -75,13 +76,15 @@ window.Ground = function (cv) {
   const vl = gl.createVertexArray(); gl.bindVertexArray(vl); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 40, 12);
   let lost = false; cv.addEventListener("webglcontextlost", () => { lost = true; });
   /* V: right, up and forward. f: dots to a unit of slope. t: seconds. scan: seconds since the scan began, or below nought */
-  api.draw = function (V, f, W, Hh, z, t, far, scan, solid) {   /* solid: how strong the dots are when the hills are drawn too, or nothing when the camera shows them */
+  api.walls = (d) => { if (!WALL) { if (!d) return; WALL = Walls(gl, CAM, make, M); } WALL.set(d); if (me) raise(); }; api.walled = () => !!WALL && WALL.on(); api.behind = (e, no, z) => !!WALL && WALL.behind(e, no, z, eyeAt === null ? 1.6 : eyeAt, OX, OY); api.wall = () => WALL && WALL.size();
+  api.draw = function (V, f, W, Hh, z, t, far, scan, solid, soft = 1) {   /* soft: how strong the dots are over the camera, when there are walls to draw as well */   /* solid: how strong the dots are when the hills are drawn too, or nothing when the camera shows them */
     if (lost) return; const D = Math.min(api.lite ? 0.8 : 1.2, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(Hh * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
     gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P); gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, LIT); dirty = false; }
     gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
     const put = (x) => { gl.useProgram(x.p); gl.uniform3fv(x.u.R, V.r); gl.uniform3fv(x.u.U, V.u); gl.uniform3fv(x.u.F, V.f); gl.uniform2f(x.u.K, 2 * f / W, 2 * f / Hh); gl.uniform1f(x.u.E, z); gl.uniform2f(x.u.O, OX, OY); };
     put(solid ? hills : land); gl.disable(gl.BLEND); if (!solid) gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
-    put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.uniform1f(motes.u.G, solid || 1); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
+    put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.uniform1f(motes.u.G, solid || soft); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
+    if (WALL && WALL.on()) WALL.draw(put, t, D, solid ? 1 : 0.95);
   };
   return api;
 };

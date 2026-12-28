@@ -1,0 +1,197 @@
+{
+ "_": "Dover Castle beyond the veil. James, 28 December 2026, 21:56: \"Like a building that's so impregnated with history it makes it through the veil\". tools/walls.py reads this, fetches the outlines from OpenStreetMap, and writes dover.json beside it. id: the way's number there. h: metres high. w: how strongly it comes through, 0 to 1, by how much has happened there. c: 1 if it has battlements. The keep is 25.3 m (English Heritage) and the rest are near enough.",
+ "box": [
+  1.3165,
+  51.125,
+  1.3265,
+  51.1325
+ ],
+ "parts": [
+  {
+   "id": 64003114,
+   "n": "The keep",
+   "h": 25.3,
+   "w": 1,
+   "c": 1,
+   "flat": 1,
+   "turrets": {
+    "at": [
+     [
+      1.3213243,
+      51.129747
+     ],
+     [
+      1.321081,
+      51.1295933
+     ],
+     [
+      1.3212814,
+      51.1294667
+     ],
+     [
+      1.3216249,
+      51.1295843
+     ]
+    ],
+    "wide": 9,
+    "turn": 45,
+    "up": 4.5
+   }
+  },
+  {
+   "id": 64003112,
+   "n": "The inner wall and its towers",
+   "h": 11,
+   "w": 0.72,
+   "c": 1
+  },
+  {
+   "id": 64003110,
+   "n": "The inner wall, east",
+   "h": 11,
+   "w": 0.72,
+   "c": 1
+  },
+  {
+   "id": 126828382,
+   "n": "Colton's Gate",
+   "h": 11,
+   "w": 0.55,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 114943047,
+   "n": "The Roman lighthouse",
+   "h": 18,
+   "w": 0.8,
+   "flat": 1
+  },
+  {
+   "id": 1463963139,
+   "n": "St Mary in Castro",
+   "h": 10,
+   "w": 0.6,
+   "flat": 1
+  },
+  {
+   "id": 39218993,
+   "n": "Constable's Gate",
+   "h": 16,
+   "w": 0.6,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 410806762,
+   "n": "Peverell's Tower",
+   "h": 12,
+   "w": 0.55,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 410806763,
+   "n": "A tower on the west wall",
+   "h": 11,
+   "w": 0.5,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 410806767,
+   "n": "Avranches Tower",
+   "h": 9,
+   "w": 0.45,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 63985337,
+   "n": "Fitzwilliam Gate",
+   "h": 10,
+   "w": 0.45,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 64003109,
+   "n": "A tower on the north wall",
+   "h": 9,
+   "w": 0.4,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 126832133,
+   "n": "Canon's Gate",
+   "h": 11,
+   "w": 0.35,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 93055982,
+   "n": "The outer wall, west",
+   "h": 8,
+   "w": 0.5,
+   "c": 1
+  },
+  {
+   "id": 93055986,
+   "n": "The outer wall, east, which was cut down for cannon",
+   "h": 5,
+   "w": 0.3
+  },
+  {
+   "id": 1250075000,
+   "n": "The outer wall, north-west",
+   "h": 8,
+   "w": 0.4,
+   "c": 1
+  },
+  {
+   "id": 1303720015,
+   "n": "The outer wall, north",
+   "h": 8,
+   "w": 0.4,
+   "c": 1
+  },
+  {
+   "id": 1250074999,
+   "n": "The outer wall, by the cliff",
+   "h": 7,
+   "w": 0.3,
+   "c": 1
+  }
+ ],
+ "spots": [
+  {
+   "id": "drummer",
+   "gk": "headless",
+   "who": "The drummer boy",
+   "near": "the drummer boy",
+   "tag": "A headless boy, still drumming",
+   "way": 93055982,
+   "from": 7,
+   "to": 13,
+   "up": 7.2,
+   "text": "One night he was sent through the castle by himself, carrying some money, or else it was a message. In the morning he was found lying there with his head cut off. He still walks the battlements, and more often it's only the drum that you hear, going along the wall ahead of you in the dark."
+  },
+  {
+   "id": "tunnels",
+   "gk": "operator",
+   "who": "The man in the tunnels",
+   "near": "the man in the tunnels",
+   "tag": "In wartime uniform, and still at work",
+   "ll": [
+    1.3232797,
+    51.1264771
+   ],
+   "radio": 1,
+   "glow": 1,
+   "text": "Deep down in the tunnels under the cliff, people have met a man in wartime uniform who was busy checking the equipment and took no notice of them. Some thought that he was one of the guides.",
+   "after": "This is the way in. You go down on a timed tour."
+  }
+ ]
+}
