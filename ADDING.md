@@ -222,6 +222,10 @@ A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman s
 - **The coins are kept with the favourites,** as `coinknucker` and so on, and `coinstar` when it has been turned over, so that they follow an account with no change to the database. `Trips.favIds()` leaves them out. A place's own page doesn't load `js/account.js`, so `carry()` in `js/coins.js` fetches it when somebody signed in picks one up, or the coin would wait on that phone until they opened another page. `tools/try-coins.py` tries all of it on two devices with a made-up account: run it after any change to the coins, the favourites or the account.
 - **The button under the star** goes to Cantre'r Gwaelod at Borth until the Fireside tale is written. Then change `to` and `go` in `star()`.
 
+## What About loads
+
+James, 28 December 2026: it "loads really slowly when you first go there". It fetched all of the map's data to fill the list of who took the pictures, which is folded away, and pictures several times bigger than they're drawn. The list is fetched when somebody opens it now (`js/read.js`). The top picture is `img/ab_wood_s.webp`, and each card in "From the files" has a small copy, `img/NAME_f.jpg`, which `tools/pages.py` makes by itself the first time. If a picture on a card is changed, delete its `_f.jpg` and build again.
+
 ## The camera test
 
 `veil.html` draws the leys, old roads, shapes and places over what a phone's camera sees (James, 28 December 2026: "It worked really well"). Live since 28 December 2026, and in the middle of a phone's bar. What it says hasn't been through the readers. It reads the same `data/` files as the map, so nothing is added to it by hand.

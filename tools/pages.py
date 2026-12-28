@@ -102,10 +102,17 @@ def _patmap():
 page('patterns.html','patterns','Patterns','The ghosts of England, Scotland, Wales and Ireland, and what they have in common: some are waiting for somebody, some are still at work, and some of them know that you are there. Then strange lights, green ladies and crop circles.',open('content/patterns.html',encoding='utf8').read().replace('@MAPD@',_patmap())+more(('index.html','Open the map'),('plan.html','Plan a road trip')),('js/coach.js','js/patterns.js',),extra='<link href="css/patterns.css" rel="stylesheet">\n')
 
 def _cta(x): h=x.get("href") or ''; return 'Fireside tale' if x.get('story') or h.startswith('story-') else 'See more old pictures' if h=='pictures.html' else 'See it on the map'
-def _file(x): return f'<li><a href="{x.get("href") or ("story-"+x["story"]+".html" if x.get("story") else "index.html#p-"+x["place"])}"><img loading="lazy" src="img/{x["f"]}.jpg" alt="{x["alt"]}"><span class="fd">{x["when"]} &middot; {x["where"]}</span><b>{x["title"]}</b><span>{x["line"]}</span><span class="fgo">{_cta(x)}</span></a></li>'
+# the cards draw these pictures 236 by 170 from the top, so they get a small copy of their own (_f), made here the first time
+def _small(f):
+    p=f'img/{f}_f.jpg'
+    if not os.path.exists(p):
+        from PIL import Image
+        im=Image.open(f'img/{f}.jpg').convert('RGB'); w,h=im.size; h=min(h,round(w*.86)); W=min(560,w); im.crop((0,0,w,h)).resize((W,round(h*W/w)),Image.LANCZOS).save(p,quality=70)
+    return p
+def _file(x): return f'<li><a href="{x.get("href") or ("story-"+x["story"]+".html" if x.get("story") else "index.html#p-"+x["place"])}"><img loading="lazy" src="{_small(x["f"])}" alt="{x["alt"]}"><span class="fd">{x["when"]} &middot; {x["where"]}</span><b>{x["title"]}</b><span>{x["line"]}</span><span class="fgo">{_cta(x)}</span></a></li>'
 FILES='<div class="wrap"><h2 class="ab-h">From the files</h2><ul class="files">\n'+'\n'.join(_file(x) for x in json.load(open('content/files.json',encoding='utf8')) if x.get('shelf',1))+'\n</ul>'
 about='''<section class="ab ab-top"><div class="wrap ab-in">
-<figure class="ab-pic"><img src="img/ab_wood.webp" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="1280" height="960"><i class="mist"></i><figcaption class="cred" id="hero-cred"></figcaption></figure>
+<figure class="ab-pic"><img src="img/ab_wood_s.webp" fetchpriority="high" alt="Wistman's Wood on Dartmoor: stunted oaks and boulders covered in moss" width="1280" height="960"><i class="mist"></i><figcaption class="cred">Wistman's Wood. Photo: <a href="https://commons.wikimedia.org/wiki/File:Wistman%27s_Wood_in_winter.jpg" rel="noopener">alex jane from london, uk</a>, CC BY-SA 2.0</figcaption></figure>
 <div class="ab-t"><h1>The Haunted <em>Isles</em></h1>
 <p class="by">A homage to <a href="https://openlibrary.org/works/OL2679442W" rel="noopener"><i>The Secret Country</i></a> by Janet and Colin Bord. By James Easley.</p>
 <p>The Haunted Isles is a map of the stranger side of these islands.</p>
@@ -114,7 +121,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 </div></div></section>
 <section class="ab">
 '''+FILES+'''
-<a class="ab-fire" href="stories.html"><img loading="lazy" src="img/fireside.jpg" alt=""><span><b>Fireside tales</b><i class="btn">Come and sit by the fire</i></span></a>
+<a class="ab-fire" href="stories.html"><img loading="lazy" src="img/fireside.webp" alt=""><span><b>Fireside tales</b><i class="btn">Come and sit by the fire</i></span></a>
 <h2 class="ab-h">Beyond the veil</h2><p>Hold your phone up and look through it. The ley lines and the old roads run off across the ground in front of you, and whatever is said to haunt the place is standing where people saw it.</p><p><a href="veil.html">Look beyond the veil</a></p>
 <h2 class="ab-h" id="contact">Get in touch</h2><p>Everything that's sent to the site goes to the ferryman. If you've seen a ghost, or you know a story that ought to be on the map, or something here is wrong, tell him.</p><p><a href="sightings.html">Go to the ferryman</a></p>
 <div class="ab-go"><a class="btn go" href="index.html">Open the map</a></div>
