@@ -4,7 +4,7 @@
 "2026-12-28"
 ],
 "almanac.html": [
-"b853f07494",
+"1969465605",
 "2026-12-28"
 ],
 "counties/argyll/index.html": [
@@ -28,8 +28,8 @@
 "2026-12-26"
 ],
 "counties/devon/index.html": [
-"8d9f3c5a93",
-"2026-12-26"
+"a33b4bd09d",
+"2026-12-28"
 ],
 "counties/edinburgh/index.html": [
 "3b50b22f12",
@@ -48,8 +48,8 @@
 "2026-12-26"
 ],
 "counties/london/index.html": [
-"55d648c91a",
-"2026-12-26"
+"8484adbeae",
+"2026-12-28"
 ],
 "counties/meath/index.html": [
 "adf020ea8f",
@@ -134,6 +134,10 @@
 "place:aldworth": [
 "4a9cee610a",
 "2026-12-27"
+],
+"place:alfege": [
+"0ce2cd9a5a",
+"2026-12-28"
 ],
 "place:alloway": [
 "4345b5f8c3",
@@ -571,6 +575,10 @@
 "a2298ea811",
 "2026-12-22"
 ],
+"place:deilskirkyard": [
+"e3d62f3235",
+"2026-12-28"
+],
 "place:devilsbridge": [
 "192d266b8b",
 "2026-12-26"
@@ -626,6 +634,10 @@
 "place:dunluce": [
 "a582e3d113",
 "2026-12-26"
+],
+"place:dunsinane": [
+"ee502efa98",
+"2026-12-28"
 ],
 "place:dunstaffnage": [
 "3b21634815",
@@ -1035,6 +1047,10 @@
 "071598f0e9",
 "2026-12-26"
 ],
+"place:llantwitanwyl": [
+"dc5e99088d",
+"2026-12-28"
+],
 "place:llynfan": [
 "9d5fe1726c",
 "2026-12-26"
@@ -1066,6 +1082,10 @@
 "place:lumley": [
 "e35f4036d1",
 "2026-12-26"
+],
+"place:lundygiant": [
+"a867227751",
+"2026-12-28"
 ],
 "place:macdara": [
 "1d7aeec454",
@@ -1291,6 +1311,10 @@
 "963bd1965f",
 "2026-12-26"
 ],
+"place:ratcliffvicar": [
+"957ddbcb71",
+"2026-12-28"
+],
 "place:raynham": [
 "8797714ece",
 "2026-12-26"
@@ -1431,6 +1455,10 @@
 "350f40b795",
 "2026-12-26"
 ],
+"place:stakedman": [
+"598931a433",
+"2026-12-28"
+],
 "place:standingstonesofsten": [
 "4c170bef6a",
 "2026-12-26"
@@ -1543,6 +1571,10 @@
 "25fd757df2",
 "2026-12-26"
 ],
+"place:twrchtrwyth": [
+"fbc874fcf2",
+"2026-12-28"
+],
 "place:vaults": [
 "7ed5b11880",
 "2026-12-26"
@@ -1632,7 +1664,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"98e00eba5a",
+"6f0951d70e",
 "2026-12-28"
 ],
 "plan.html": [

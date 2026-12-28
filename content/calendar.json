@@ -1017,5 +1017,32 @@
   "where": "Wearyall Hill",
   "link": "wearyallthorn",
   "text": "Somebody went up the hill in the dark and sawed every branch off the holy thorn."
+ },
+ {
+  "month": 4,
+  "day": 19,
+  "label": "19 April 1012",
+  "kind": "was",
+  "where": "Greenwich",
+  "link": "alfege",
+  "text": "The Danes killed the archbishop, and stuck an oar in the ground overnight to find out if he was a saint."
+ },
+ {
+  "month": 12,
+  "day": 31,
+  "label": "New Year's Eve, 31 December 1811",
+  "kind": "was",
+  "where": "St George-in-the-East, London",
+  "link": "stakedman",
+  "text": "Ten thousand people watched a dead man go by on a cart, on his way to be buried at a crossroads."
+ },
+ {
+  "month": 5,
+  "day": 3,
+  "label": "Llantwit's Anwyl, 3 May",
+  "kind": "sun",
+  "where": "Llantwit Major",
+  "link": "llantwitanwyl",
+  "text": "Every year until the 1850s, the town burned a figure of a pirate in the meadows by the sea."
  }
 ]
