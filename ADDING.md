@@ -197,6 +197,7 @@ Agreed with James on 25 December 2026, after mock-ups. A screen is for reading t
 
 - **White is for reading.** Nothing that can be tapped is white.
 - **One warm thing on a screen** (class `warm`, amber outline on a dark amber tint, never filled solid: James found the solid one too loud). It is the way onward: the Fireside tale card if the place has one, otherwise "Add to a road trip"; "Show the whole line" on a ley or road; "Make this a road trip" on a trail; "See it on the map" on a place's own page.
+- **The amber button and Directions sit side by side** under the visiting note (`.gos`), never one on top of the other (James, 28 December: "squashed up").
 - **Blue is for everything else that can be tapped** and keeps you on the site or gets you there: Directions, Share, a place on a line.
 - **Grey with a small arrow leaves the site:** sources, "Read more about it", the book or person named under an old or a second picture, "Watch" and "Hear it" buttons, tickets. The credit on a photograph, and the long lists of credits on About, Pictures and the tales, are grey with no arrow (James, 26 December).
 - **The line under the title is white,** because it is not a link.
@@ -414,6 +415,8 @@ A theme is a way into a road trip: a coast, a town, or one kind of haunting anyw
 ## Pictures
 
 Each photograph is kept three ways: `.webp` (shown), `.jpg` (the fallback) and `_t.jpg` (the small one, shown behind while the big one arrives). `js/pics.js` tries a failed picture again by itself, and `sw.js` keeps pictures and sounds on the phone. If a picture is replaced under the same name, raise the number in `sw.js`.
+
+**No picture on a white background** (James, 28 December 2026: "they jump out too much compared to the rest of the site"). Old engravings, drawings and book pages go on cream, all the same shade: `python3 tools/paper.py NAME` as soon as the picture is in `img/`, before `focus.py`. Use `--ink` for black ink on yellow paper. The ink stays dark. Photographs are left alone, unless a thing was photographed on white. `check.py` stops on a picture that looks like ink on white; if it's a photograph with a pale sky, put its name in `photo` in `content/paper.json`.
 
 **Which picture goes first** (James, 26 December): the spookiest or most atmospheric. Mist, dusk, bare trees, stone and ivy, an old black and white. Woods and green are fine. Not a blue sky at noon, a party, a car park or the middle of a town. Where there are several good ones, three to five at most, each with its credit. Never add a poor one for the sake of it.
 
