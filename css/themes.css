@@ -71,3 +71,6 @@ body.at-home .th-bar{display:none!important}body.at-home.has-bar.page{padding-bo
 
 /* on a phone the lantern and the sound are at the top right (css/base.css), and with the map up the search box is right under them */
 @media(max-width:899px){body.fmapping #ff{padding-right:108px}}
+
+/* a small laptop's window hasn't the width for two columns of places: their names went under "Add" */
+@media(min-width:900px) and (max-width:1179px){.th-two .pl-add{grid-template-columns:1fr}}

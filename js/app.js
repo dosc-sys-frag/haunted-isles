@@ -104,6 +104,11 @@
     try { for (const f of map.querySourceFeatures("openmaptiles", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", rank]] })) { const c = f.geometry.coordinates, d = kmBetween([q.lng, q.lat], c) * (f.properties.class === "village" || f.properties.class === "suburb" ? 1.7 : 1); if (d < bd) { bd = d; best = { n: f.properties["name:en"] || f.properties.name, at: c }; } } } catch (e) {}
     return best && bd < (z > 9 ? 26 : 45) ? best : null;
   }
+  /* Near me holds while they look round it: zooming in, or moving about among what's near them, is still near them (James, 28 December 2026). It gives way to "This area" only when the middle of the map is further off than the furthest of their thirty, or they've gone right out to the whole country */
+  function gone() {
+    if (!st.me || far()) return true; const m = clearView().mid, l = things().map((o) => kmBetween(st.me, [o.lon, o.lat])).sort((a, b) => a - b);
+    return kmBetween(st.me, [m.lng, m.lat]) > Math.max(15, l[Math.min(29, l.length - 1)] || 0);
+  }
   /* everything with something to read, in one list, whatever kind it is */
   const things = () => [].concat(P.filter((p) => want(p.k)).map((p) => ({ t: "p", x: p, lon: p.lon, lat: p.lat })), want("haunt") ? H.map((h) => ({ t: "h", x: h, lon: h.lon, lat: h.lat })) : [], want("stones") ? A.map((a) => ({ t: "a", x: a, lon: a.lon, lat: a.lat })) : [], want("crop") ? CF.map((c) => ({ t: "f", x: c, lon: c.lon, lat: c.lat })) : []);
   function around() {
@@ -223,7 +228,7 @@
     map.easeTo({ center: at, zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 600 });
   }
   function readCard() {
-    const o = cardList[cardAt]; if (!o || st.view !== "card") return; cardBack = true; st.order = cardList.filter((q) => q.t === "p").map((q) => q.x.id);
+    const o = cardList[cardAt]; if (!o || st.view !== "card") return; cardBack = !wide(); st.order = cardList.filter((q) => q.t === "p").map((q) => q.x.id);
     if (o.t === "p") openPlace(o.x.id); else if (o.t === "h") openHaunt(o.x.i); else openAncient(o.x.i); setSnap("half");
   }
   function openPlace(id, fromHash) {
@@ -459,7 +464,7 @@
       else if (wide() ? st.view !== "list" : snap !== "peek") closeSheet();
     });
     for (const id of ["places", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
-    map.on("moveend", (e) => { if (e.originalEvent && st.where === "me") st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
+    map.on("moveend", (e) => { if (e.originalEvent && st.where === "me" && gone()) st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
     /* town names arrive with the map's own pieces, sometimes just after it has stopped */
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     /* Secret geometry: js/shapes.js, with what it needs from here */
@@ -521,6 +526,8 @@
     navigator.geolocation.getCurrentPosition((pos) => { st.me = [pos.coords.longitude, pos.coords.latitude]; if (map.getSource("me")) map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }])); show(); }, (err) => toast(err && err.code === 1 ? "Location is switched off for this site. Turn it on for your browser in your phone's settings, then press this again. Or search for a town." : "Couldn't find where you are this time. Try again, or search for a town.", err && err.code === 1 ? 9000 : 5000), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   }
   $("#b-locate").addEventListener("click", locate);
+  /* a tablet turned round, or a window pulled wider: the card and the opened search box are only for a phone's width */
+  matchMedia("(min-width:900px)").addEventListener("change", () => { if (!wide()) return; finder(false); if (st.view === "card") readCard(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!fd.hidden) { finder(false); $("#q").blur(); } else if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
 
   /* ---------- deep links ---------- */

@@ -200,3 +200,6 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 
 /* on a phone the lantern is at the top right of every page (css/base.css), so the sound's button moves along and is only its sign */
 @media(max-width:899.98px){.st-top{padding-right:66px}.st-top #snd{width:46px;height:46px;min-height:0;padding:0;justify-content:center;border-radius:12px;border-color:var(--moss)}.st-top #snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* on a computer, clear of the menu and the way back, however short the window */
+@media(min-width:900px){body.st.tap .cover{padding-top:max(15vh,calc(var(--navh) + 76px))}}
