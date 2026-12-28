@@ -53,7 +53,21 @@
    "a": "David Smith",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Galleried_courtyard_of_the_New_Inn,_Gloucester_(geograph_5236897).jpg"
-  }
+  },
+  "cap": "The courtyard today",
+  "x": [
+   {
+    "f": "courtyard-new-inn-gloucester-1906",
+    "w": 1100,
+    "h": 778,
+    "c": {
+     "a": "Charles G. Harper, The Old Inns of Old England, 1906",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cu31924070683937/page/n130"
+    },
+    "cap": "The courtyard of the New Inn, drawn in about 1906"
+   }
+  ]
  },
  "ex": null,
  "hear": [

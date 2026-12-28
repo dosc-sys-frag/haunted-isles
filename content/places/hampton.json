@@ -37,14 +37,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "hampton",
-  "w": 900,
-  "h": 352,
+  "f": "haunted-gallery-hampton-court-1897",
+  "w": 1100,
+  "h": 988,
   "c": {
-   "a": "Ricardalovesmonuments",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_%283%29.jpg"
-  }
+   "a": "Ernest Law, A Short History of Hampton Court, 1897",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/hamptoncourt0000erne/page/n128"
+  },
+  "cap": "The Haunted Gallery, drawn in 1897",
+  "x": [
+   {
+    "f": "hampton",
+    "w": 900,
+    "h": 352,
+    "c": {
+     "a": "Ricardalovesmonuments",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_%283%29.jpg"
+    },
+    "cap": "Hampton Court Palace from the front"
+   }
+  ]
  },
  "ex": null,
  "hear": [
