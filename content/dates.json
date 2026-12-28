@@ -4,7 +4,7 @@
 "2026-12-28"
 ],
 "almanac.html": [
-"1969465605",
+"5aea918b97",
 "2026-12-28"
 ],
 "counties/argyll/index.html": [
@@ -40,7 +40,7 @@
 "2026-12-27"
 ],
 "counties/kent/index.html": [
-"bec2c85656",
+"150ec2007c",
 "2026-12-28"
 ],
 "counties/lincolnshire/index.html": [
@@ -1627,6 +1627,10 @@
 "0d2ec1434e",
 "2026-12-26"
 ],
+"place:whitehorsebearsted": [
+"6fe2d4487c",
+"2026-12-28"
+],
 "place:whiterabbit": [
 "c28790c264",
 "2026-12-28"
@@ -1668,7 +1672,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"09d35e786d",
+"eab6dcf57a",
 "2026-12-28"
 ],
 "plan.html": [
