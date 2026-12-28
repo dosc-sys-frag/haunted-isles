@@ -651,6 +651,8 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 **Walking indoors** (19:26) is `js/veil-walk.js`. A phone's position is no use in a house, so three things say how far they've gone: a step that's hard enough to feel, the beat of a soft walk, and the camera's picture getting bigger as they go forward. While the phone only knows where it is to within about 15 metres or worse, it isn't allowed to pull them back. `python3 tools/test/walk.py` tries it with made-up walks. Only a real phone can say if it's right.
 
+**Secret and sacred** (agreed with James, 28 December, 20:41). Sacred geometry is the shapes: the circle, the almond, the triangle, the star. Secret geometry is those shapes hiding somewhere, on the map or in front of the phone. So every button and heading says "Secret geometry", and "sacred geometry" only comes in where the shapes are explained. Never say that everything on the map is sacred: the serpent at Avebury and the Zodiac are pictures.
+
 **A shape that's been found stays** when its words are shut, a little quieter, until another scan (19:31). A tap on it brings the words back, and "Clear the shape" is in there with them. It isn't a button on the screen, because that was "really intrusive" (20:02).
 
 **Reading about something from the camera** opens on top of it (`window.open`, with the opener kept), and the way back is "The veil", the same word as the menu (James, 28 December, 18:56), which shuts it. Never send the camera page itself somewhere else: an iPhone asks for everything again.
