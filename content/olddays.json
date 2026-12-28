@@ -470,7 +470,7 @@
   "name": "New Year's Eve",
   "text": "Open the back door just before midnight to let the old year out, and the front door to let the new one in. Then wait. The first person over the step brings the luck for the whole year, and you want him tall and dark, with a piece of coal in his hand. Don't let anybody out until he's been in.",
   "before": "The first person who comes into the house after midnight on New Year's Eve brings your luck for the year. He ought to be tall and dark, and he should have a piece of coal with him. Somebody had better find one.",
-  "mark": "door",
+  "mark": "foot",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (the North of England, and Scotland)",
   "names": {
    "sc": "Hogmanay",

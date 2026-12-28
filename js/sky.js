@@ -70,17 +70,18 @@ const SIGNS=[
  ()=>[ringOf(1),starOf(9,4,1),starOf(9,2,1),poly(9),ringOf(.174),ringOf(1.06),...spoke(9,1,1.06,-Math.PI/2)],
  ()=>{const o=[ringOf(1),ringOf(1.05)];for(const q of[1,.382,.146]){const f=q===.382?Math.PI:0;o.push(turn(starOf(5,2,q),f),turn(poly(5,q),f))}return o}          /* pentagrams, one inside another, for ever */
 ];
-let glow=null,SG=[],sgn=0,lastSign=-1,buf=null,flashed=0;
+let glow=null,SG=[],sgn=0,lastSign=-1,lastSeat=-1,buf=null,flashed=0;
 const spark=()=>{if(glow)return glow;glow=mk(32,32);const x=glow.getContext("2d"),q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,"rgba(255,250,232,1)");q.addColorStop(.16,"rgba(255,232,178,.75)");q.addColorStop(.5,"rgba(255,214,140,.16)");q.addColorStop(1,"rgba(255,214,140,0)");x.fillStyle=q;x.fillRect(0,0,32,32);return glow};
-function newSign(now,still){let i;do i=Math.floor(RR()*SIGNS.length);while(i===lastSign);lastSign=i;const ls=SIGNS[i](),wideOne=false,R=Math.min(W*(W>800?.17:.36),A.sky*.46)*(.8+RR()*.3),m=R*(wideOne?2:1.12)+10,k=mk(m*2*D,m*2*D),x=k.getContext("2d"),day=st.time==="day",c=RR()<.3?"186,226,222":"246,206,128";x.scale(D,D);x.translate(m,m);x.lineCap="round";
+function newSign(now,still){let i;do i=Math.floor(RR()*SIGNS.length);while(i===lastSign);lastSign=i;const ls=SIGNS[i](),wideOne=false,R=(W>800?Math.min(W*.3,A.sky*1.15):Math.min(W*.68,A.sky*.98))*(.86+RR()*.28),m=R*(wideOne?2:1.12)+10,k=mk(m*2*D,m*2*D),x=k.getContext("2d"),day=st.time==="day",c=RR()<.3?"186,226,222":"246,206,128";x.scale(D,D);x.translate(m,m);x.lineCap="round";
  /* true lines, a little brighter in one place than another, as a ley is */
  const h0=RR()*50,bits=ls.map(l=>{const o=[];for(let j=1;j<l.length;j++){const a=l[j-1],b=l[j],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])*R/9));for(let i=j>1?1:0;i<=n;i++){const v=i/n,X=(a[0]+(b[0]-a[0])*v)*R,Y=(a[1]+(b[1]-a[1])*v)*R;o.push([X,Y,Math.max(.3,Math.min(1,.7+.4*Math.sin(X*.016+h0)*Math.cos(Y*.019+h0*2)))])}}return o});
  const go=()=>{for(const l of bits)for(let j=1;j<l.length;j++){x.globalAlpha=l[j][2];x.beginPath();x.moveTo(l[j-1][0],l[j-1][1]);x.lineTo(l[j][0],l[j][1]);x.stroke()}x.globalAlpha=1};
  for(const[w,a,cc]of[[8,.05,c],[3,.13,c],[.8,.85,"255,240,206"]]){x.strokeStyle=`rgba(${cc},${a})`;x.lineWidth=w;go()}
  /* where the lines meet: these are what glitters */
  const pts=ls.flatMap(l=>l.length>2&&l.length<14?l:[]).map(p=>({x:p[0]*R,y:p[1]*R,h:RR()*6,s:.7+RR()*1.3})),runs=ls.filter(l=>(l.length>2&&l.length<14)||(l.length>60&&RR()<.3)).map(l=>({l,v:.05+RR()*.06,o:RR()}));
- const night=!day&&st.time!=="dusk"&&st.time!=="dawn"&&st.up!==false,x0=W>800?W*(.14+RR()*(night?.42:.7)):W*(night?.2+RR()*.3:.26+RR()*.46);
- return{k,m,R,pts,runs,x:x0,y:A.sky*(.4+RR()*.14),t:now,d:still?1e12:17000+RR()*9000,a:RR()*TAU*(wideOne?.04:1),w:(RR()<.5?-1:1)*(wideOne?.004:.018+RR()*.02),f:.93+RR()*.05,c1:RR()*900,sl:(RR()-.5)*.08}}
+ /* always bigger than the sky it's in, and cut off by the edge of it: a corner, the top or a side (James, 28 December: "so that they feel bigger") */
+ const seats=W>800?[[.17,-.1],[.4,-.2],[.52,.02],[.64,-.16],[.75,-.05]]:[[.04,.06],[.96,.04],[.5,-.12],[-.04,.42],[1.04,.38],[.24,-.06],[.78,-.08]];let q;do q=Math.floor(RR()*seats.length);while(q===lastSeat||SG.some(o=>Math.abs(o.x-seats[q][0]*W)<W*(W>800?.2:.45)));lastSeat=q;const x0=W*(seats[q][0]+(RR()-.5)*.08);
+ return{k,m,R,pts,runs,x:x0,y:A.sky*(seats[q][1]+(RR()-.5)*.08),t:now,d:still?1e12:17000+RR()*9000,a:RR()*TAU*(wideOne?.04:1),w:(RR()<.5?-1:1)*(wideOne?.004:.018+RR()*.02),f:.93+RR()*.05,c1:RR()*900,sl:(RR()-.5)*.08}}
 function signs(now,t,dim){if(now>sgn&&!A.st5&&SG.length<2){SG.push(newSign(now,calm));sgn=calm?1/0:now+(W>800?9000:15000)+RR()*9000}
  if(!SG.length)return;const bh=Math.ceil(A.sky*1.12);if(!buf||buf.width!==Math.round(W*D)||buf.height!==Math.round(bh*D))buf=mk(Math.round(W*D),Math.round(bh*D));const b=buf.getContext("2d");
  b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation="source-over";b.clearRect(0,0,buf.width,buf.height);
@@ -92,6 +93,8 @@ function signs(now,t,dim){if(now>sgn&&!A.st5&&SG.length<2){SG.push(newSign(now,c
   if(!calm)for(const l of q.runs){const n=l.l.length-1;for(let j=0;j<7;j++){const u=((t*l.v+l.o-j*.006)%1+1)%1*n,o=Math.floor(u),A0=l.l[o],B0=l.l[Math.min(n,o+1)],w=u-o,[X,Y]=at((A0[0]+(B0[0]-A0[0])*w)*q.R,(A0[1]+(B0[1]-A0[1])*w)*q.R),z=4.6-j*.45;b.globalAlpha=v*.8*(1-j/7);b.drawImage(sp,X-z,Y-z,z*2,z*2)}}}
  /* the cloud goes across the front, thick here and thin there */
  b.setTransform(D,0,0,D,0,0);b.globalCompositeOperation="destination-out";const kw=A.clR.width,o=(A.cx*.7+t*5)%kw;b.globalAlpha=.62;for(let i=-1;i<2;i++)b.drawImage(A.clM,i*kw+o,-bh*.12,kw,bh*1.3);b.globalAlpha=1;
+ /* and they sink away towards the land. The cloud's thickest at the top, so without this the low part was the brightest (James, 28 December, 15:33) */
+ {const v=b.createLinearGradient(0,0,0,bh);v.addColorStop(0,"#000");v.addColorStop(.3,"rgba(0,0,0,.8)");v.addColorStop(.55,"rgba(0,0,0,.42)");v.addColorStop(.8,"rgba(0,0,0,.08)");v.addColorStop(.92,"rgba(0,0,0,0)");b.globalCompositeOperation="destination-in";b.fillStyle=v;b.fillRect(0,0,W,bh)}
  g.globalCompositeOperation="lighter";g.globalAlpha=Math.min(1,dim*(1+flashed*1.2));g.drawImage(buf,0,0,W,bh);g.globalAlpha=1;g.globalCompositeOperation="source-over"}
 const once={};function now_and_then(k,now,a,b){if(!once[k]){once[k]=now+a*400+RR()*a*600;return 0}if(now>once[k]){once[k]=now+a*1000+RR()*(b-a)*1000;return 1}return 0}
 function frame(now){
@@ -107,7 +110,7 @@ function frame(now){
   if(now_and_then("shoot",now,16,40))A.sh={t:now,x:W*(.35+RR()*.5),y:H*(.05+RR()*.15)};if(A.sh){const k=(now-A.sh.t)/750;if(k>1)A.sh=0;else{const x=A.sh.x-k*120,y=A.sh.y+k*48,q=g.createLinearGradient(x,y,x+46,y-18);q.addColorStop(0,`rgba(240,244,255,${.9*(1-k)*c})`);q.addColorStop(1,"rgba(240,244,255,0)");g.strokeStyle=q;g.lineWidth=1.2;g.beginPath();g.moveTo(x,y);g.lineTo(x+46,y-18);g.stroke()}}}
  /* the moon, breathing softly */const mv=(st.time==="night"||st.time==="eve")&&st.up!==false&&moon&&moon.width?1:0,ml=(1-Math.cos((st.phase==null?.69:st.phase)*Math.PI*2))/2,mx=W*.72,my=A.sky*.36,mr=Math.min(34,H*.1);
  if(mv){const br=.75+.25*Math.sin(t/2.3),k=1-r*.55-f*.35-s*.3,q=g.createRadialGradient(mx,my,mr*.8,mx,my,mr*(4+f*2.5));q.addColorStop(0,`rgba(208,220,245,${.4*br*k*Math.min(1,.15+ml)})`);q.addColorStop(1,"rgba(200,214,245,0)");g.fillStyle=q;g.fillRect(0,0,W,H);g.globalAlpha=Math.max(.2,k);const mo=face();g.drawImage(mo,mx-mr*1.04,my-mr*1.04,mr*2.08,mr*2.08);g.globalAlpha=1}
- signs(now,t,(st.time==="day"?.55:.5)*(1-.25*r-.4*f-.25*s));
+ signs(now,t,(st.time==="day"?.68:.6)*(1-.25*r-.4*f-.25*s));
  /* cloud: low and heavy for rain, pale for snow, torn and quick in the wind */
  if(st.time==="day"){const q=.6*(1-r)*(1-s)*(1-c*.6);wide(A.clR,q,.45,dt,-H*.03);wide(A.clW,q*.9,.9,dt,-H*.01)}wide(A.clR,r*(.75+.25*I.r),1,dt,-H*.02);wide(A.clS,s*(.6+.4*I.s),.8,dt,-H*.02);if(st.time!=="day")wide(A.clS,cl*.5,.35,dt,-H*.03);wide(A.clW,cl*.6,.6,dt,-H*.02);wide(A.clW,w*.9,2.1,dt,-H*.04);wide(A.clW,w*.55+c*.16,1.2,dt,-H*.01);
  if(r>.02||s>.02){g.fillStyle=`rgba(${C.tint},${(st.time==="day"?.3:st.time==="dawn"?.45:.3)*r*(.6+.4*I.r)+(st.time==="dawn"||st.time==="day"?.3:.1)*s})`;g.fillRect(0,0,W,H)}

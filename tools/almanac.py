@@ -43,6 +43,7 @@ M = dict(
  shoe='<path d="M6 28h22c2 0 2-3 0-4-4-2-8-2-9-6l-1-9H8c1 6-1 11-2 19z"/><path d="M6 25.500h23M12.500 12h4M12.700 14.500h4.200M13 17h5M8 9l-1-3M18 9l1-3M8 28v2.500h6V28"/>',
  knots='<path d="M2 18c3-2 4 1 6 0M12 18c3 1 3-2 5 0M21 18c2 1 3-1 5 0M29 17c1-1 2 1 3 1"/><path d="M8 18c-2-5 5-6 4 0s-6 5-4 0c1-2 3-2 4 0M17 18c-2-5 5-6 4 0s-6 5-4 0c1-2 3-2 4 0M25 18c-2-5 5-6 4 0s-6 5-4 0c1-2 3-2 4 0"/>',
  daisy='<circle cx="17" cy="17" r="13.500"/>' + R(6, 'M17 17Q10.250 10.250 17 3.500Q23.750 10.250 17 17'),
+ foot='<path d="M10 30V5.500h15V30M6 30h23M3.500 33h28"/><path d="M10 5.500L3.500 8v24.500L10 30M8 19v1.500"/><path fill="currentColor" stroke-width=".6" d="M17.700 10.200a2.100 2.300 0 1 1-.01 0zM14.300 29.500l.5-7-1-.5.4-6c.2-1.800 1.600-2.400 3.500-2.400s3.300.6 3.500 2.400l.4 6-1 .5.5 7h-2.300l-1.100-6-1.100 6z"/><path d="M21.500 21.500h2.200v2h-2.200z" fill="currentColor"/>',
  vv='<path d="M4 6l8 22L20 6M13 6l8 22 9-22M2.500 6h4M28 6h3.500"/>')
 WX = dict(fog=['richborough', 'scarborough', 'macdui', 'elspeth', 'tinto', 'coininghouse'], thunder=['culzean', 'rhossili', 'blythburgh', 'borth', 'northberwick', 'longmeg', 'beaulieu'], rain=['greyfriars', 'soutra', 'knock', 'goodrich', 'wemyss'],
  snow=['hoofmarks', 'brodgar', 'kilchreest', 'corryvreckan'], wind=['reculver', 'barnbougle', 'coeffin', 'blaskets', 'dunluce', 'aranslip'], clear=['loughgur', 'tinkinswood', 'cadair', 'bucklandshag', 'arthurstone'])   # each was read, and that weather is part of what happens there
