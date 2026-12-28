@@ -4,7 +4,7 @@
 "2026-12-28"
 ],
 "almanac.html": [
-"e775fa208c",
+"f2530fe6de",
 "2026-12-28"
 ],
 "counties/aberdeenshire/index.html": [
@@ -124,7 +124,7 @@
 "2026-12-27"
 ],
 "counties/kent/index.html": [
-"bd21a4f599",
+"2d99fcb52a",
 "2026-12-28"
 ],
 "counties/lancashire/index.html": [
@@ -3187,6 +3187,10 @@
 "0ea27ac963",
 "2026-12-27"
 ],
+"place:whitehorsebearsted": [
+"e5f021f8e6",
+"2026-12-28"
+],
 "place:whitekitty": [
 "553db7bea1",
 "2026-12-27"
@@ -3332,7 +3336,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"7170aced3f",
+"e27bebe896",
 "2026-12-28"
 ],
 "plan.html": [

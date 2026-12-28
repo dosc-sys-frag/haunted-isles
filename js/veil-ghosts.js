@@ -5,7 +5,7 @@
 window.Ghosts = (function () {
   "use strict";
   const TAU = Math.PI * 2, HAZE = {}, SETS = {};
-  const NAMES = { lady: "A woman", man: "A man", monk: "A monk", child: "A child", soldier: "A soldier", airman: "An airman", operator: "A wartime radio", headless: "No head", half: "Only half of somebody", legs: "Only the legs", rider: "A rider", coach: "The death coach", army: "An army", hound: "The black dog", hare: "The white hare", thing: "Something else", light: "A light", unseen: "Nobody there" };
+  const NAMES = { lady: "A woman", man: "A man", clown: "A clown", monk: "A monk", child: "A child", soldier: "A soldier", airman: "An airman", operator: "A wartime radio", headless: "No head", half: "Only half of somebody", legs: "Only the legs", rider: "A rider", coach: "The death coach", army: "An army", hound: "The black dog", hare: "The white hare", thing: "Something else", light: "A light", unseen: "Nobody there" };
   const TINT = { white: "226,236,244", grey: "176,190,204", green: "140,214,164", blue: "128,176,246", brown: "214,178,136", red: "240,150,132", pink: "244,178,196", black: "" };
   const TALL = { rider: 1.36, coach: 1.36, hound: 0.84, hare: 0.34, thing: 1.12, child: 0.68, army: 1, light: 1 };
   const dab = (rgb) => HAZE[rgb] || (HAZE[rgb] = (() => { const v = document.createElement("canvas"); v.width = v.height = 96; const g = v.getContext("2d"), q = g.createRadialGradient(48, 48, 0, 48, 48, 48); for (let i = 0; i <= 8; i++) q.addColorStop(i / 8, "rgba(" + rgb + "," + Math.pow(1 - i / 8, 1.9).toFixed(3) + ")"); g.fillStyle = q; g.fillRect(0, 0, 96, 96); return v; })());
@@ -30,6 +30,8 @@ window.Ghosts = (function () {
     else if (kind === "operator") { head(0.05, 0.735, 0.95, 0.34); for (let i = 0; i < 20; i++) { const g = Math.PI * (0.04 + 0.92 * i / 19); put(0.05 + 0.07 * Math.cos(g), 0.745 + 0.072 * Math.sin(g), 0.027, 0.13); } put(0.035, 0.735, 0.046, 0.42); limb(0.02, 0.65, -0.12, 0.36, 0.13, 0.16, 26, 0.075); limb(-0.13, 0.33, 0.16, 0.335, 0.1, 0.085, 14, 0.1); limb(0.16, 0.33, 0.15, 0.03, 0.075, 0.055, 11, 0.15); limb(0.15, 0.03, 0.22, 0.02, 0.05, 0.04, 4, 0.18);
       limb(0, 0.6, 0.14, 0.45, 0.06, 0.05, 7, 0.2); limb(0.14, 0.45, 0.33, 0.52, 0.045, 0.035, 8, 0.24); limb(-0.24, 0.29, -0.06, 0.29, 0.03, 0.03, 7, 0.14); limb(-0.22, 0.28, -0.22, 0.02, 0.022, 0.022, 7, 0.1); limb(0.27, 0.4, 0.66, 0.4, 0.024, 0.024, 14, 0.18); limb(0.63, 0.39, 0.63, 0.02, 0.022, 0.022, 9, 0.1);
       for (const [a, b, c, d] of [[0.36, 0.43, 0.6, 0.43], [0.36, 0.64, 0.6, 0.64], [0.36, 0.43, 0.36, 0.64], [0.6, 0.43, 0.6, 0.64]]) limb(a, b, c, d, 0.022, 0.022, 9, 0.22); P.lamps = [[0.42, 0.57]]; }
+    /* the dead clown of Bearsted Green: a man with a tall pointed hat and a big soft ruff, and wide in the leg. Pale, and no colours */
+    else if (kind === "clown") { man(0, 1, true); legs(0, 1.15, 0.16); for (let i = 0; i < 22; i++) { const g = TAU * i / 22; put(0.125 * Math.cos(g), 0.832 + 0.026 * Math.sin(g), 0.036, 0.24); } for (let i = 0; i < 18; i++) { const k = i / 17, w = 0.062 * (1 - k) + 0.008; put(-0.01 + (i % 3 - 1) * w * 0.8 + 0.03 * k, 1.0 + 0.2 * k, 0.05 - 0.026 * k, 0.2); } put(0.022, 1.215, 0.026, 0.42); body([[0.6, 0.13], [0.42, 0.2], [0.24, 0.21], [0.12, 0.13]], 26, 0.13, 0); }
     else if (kind === "headless") { man(0, 1, false); legs(0, 1, 0.1); head(0.2, 0.56, 0.95, 0.36); }
     else if (kind === "monk") { [[-0.07, 0.9], [0.07, 0.9], [-0.05, 0.98], [0.05, 0.98], [0, 1.02], [-0.08, 0.84], [0.08, 0.84]].forEach(([x, y]) => put(x, y, 0.066, 0.3)); body(ROBE, 66, 0.2, -0.05); limb(-0.15, 0.72, -0.01, 0.6, 0.06, 0.06, 7, 0.15); limb(0.15, 0.72, 0.01, 0.6, 0.06, 0.06, 7, 0.15); }
     else if (kind === "child") { head(0, 0.86, 1.65, 0.3); body([[0.72, 0.07], [0.66, 0.15], [0.5, 0.15], [0.3, 0.21], [0.16, 0.23]], 44, 0.2, -0.1); limb(-0.07, 0.18, -0.08, 0.02, 0.05, 0.04, 5, 0.12); limb(0.07, 0.18, 0.08, 0.02, 0.05, 0.04, 5, 0.12); }
@@ -106,7 +108,7 @@ window.Ghosts = (function () {
       c.globalAlpha = 1; return G;
     }
     const P = set(kind), G = calm ? 1 : sure(t, s), few = h < 70 ? 3 : h < 140 ? 2 : 1, big = few === 1 ? 1 : few === 2 ? 1.25 : 1.6, up = few === 1 ? 1 : few === 2 ? 1.6 : 2.2, sway = (o.lean || 0) + (calm ? 0 : Math.sin(t * 0.43 + s) * 0.035 + Math.sin(t * 0.19 + s * 2) * 0.05);
-    const gait = 1.5, thin = o.float && /lady|man|monk|child|soldier|headless/.test(kind) && kind !== "operator" /* in a room there are chairs and tables in the way, and the camera can't tell what is in front. So they thin out to nothing below the waist, and never seem to stand on top of the furniture */, spots = [], loose = P.loose || 0;
+    const gait = 1.5, thin = o.float && /lady|man|clown|monk|child|soldier|headless/.test(kind) && kind !== "operator" /* in a room there are chairs and tables in the way, and the camera can't tell what is in front. So they thin out to nothing below the waist, and never seem to stand on top of the furniture */, spots = [], loose = P.loose || 0;
     for (let i = 0; i < P.length; i += few) { const p = P[i];
       /* some of it lets go before the rest, and the feet before the head */
       const g = smooth(G * 1.7 - 0.7 * (0.65 * p.u + 0.35 * (1 - p.y))) * (1 - loose * (0.5 + 0.5 * Math.sin(t * 0.5 + p.v * 9))), m = 1 - g, F = p.v * TAU;
@@ -120,7 +122,7 @@ window.Ghosts = (function () {
     if (P.eyes) { const b = smooth(G * 1.6 - 0.35) * (Math.sin(t * 0.9 + s) + Math.sin(t * 2.3) > -1.5 ? 1 : 0); for (const [X, Y] of P.eyes) { const U = x + (X + sway * Y) * h * (o.flip ? -1 : 1), V = y - Y * h; spot(P.eye, U, V, h * 0.075, 0.5 * b * a); spot(P.eye, U, V, h * 0.026, b * a); spot("255,240,210", U, V, h * 0.011, 0.9 * b * a); } }
     if (P.lamps) for (const [X, Y] of P.lamps) { const f = kind === "operator" ? (0.45 + 0.12 * Math.sin(t * 9) * Math.sin(t * 2.3)) : 1; spot("255,176,90", x + X * h, y - Y * h, h * 0.16, 0.4 * f * a); spot("255,226,170", x + X * h, y - Y * h, h * (f < 1 ? 0.022 : 0.035), 0.9 * a); }
     /* two dark places where the eyes would be, and only when it's nearly all there */
-    if (/lady|man|child|soldier|half/.test(kind) && few === 1 && !o.back) { const v = smooth(G * 2.4 - 1.35) * 0.3 * a, k = kind === "child" ? 1.5 : 1, Y = kind === "child" ? 0.86 : 0.925; c.globalCompositeOperation = "source-over"; for (const X of [-0.021, 0.021]) spot("6,12,18", x + (X * k + sway * Y) * h, y - Y * h, h * 0.024 * k, v, 1.3); }
+    if (/lady|man|clown|child|soldier|half/.test(kind) && few === 1 && !o.back) { const v = smooth(G * 2.4 - 1.35) * 0.3 * a, k = kind === "child" ? 1.5 : 1, Y = kind === "child" ? 0.86 : 0.925; c.globalCompositeOperation = "source-over"; for (const X of [-0.021, 0.021]) spot("6,12,18", x + (X * k + sway * Y) * h, y - Y * h, h * 0.024 * k, v, 1.3); }
     if (kind === "monk" && few === 1) { c.globalCompositeOperation = "source-over"; spot("4,8,12", x + sway * 0.9 * h, y - 0.905 * h, h * 0.062, 0.8 * smooth(G * 2 - 0.9) * a, 1.25); }
     c.globalAlpha = 1; c.globalCompositeOperation = was; return G;
   }

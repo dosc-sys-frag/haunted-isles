@@ -1583,11 +1583,14 @@
  "young-knight-door-cave-his-sword": [50, 0],
  "zennor": [51, 50],
  "zennor-quoit-old-tomb-moor-above": [50, 50],
-"haunted-gallery-hampton-court-1897": [72, 60],
-"great-hall-leicester-guildhall-1906": [72, 50],
-"courtyard-new-inn-gloucester-1906": [35, 50],
-"white-figure-haunted-house-redon-1896": [30, 40],
-"rocks-inishvickillane-1925": [42, 50],
+ "haunted-gallery-hampton-court-1897": [72, 60],
+ "great-hall-leicester-guildhall-1906": [72, 50],
+ "courtyard-new-inn-gloucester-1906": [35, 50],
+ "white-figure-haunted-house-redon-1896": [30, 40],
+ "rocks-inishvickillane-1925": [42, 50],
  "wood_broadhaven": [50, 50],
- "wood_todmorden": [32, 50]
-}
+ "wood_todmorden": [32, 50],
+ "dead-clown-1900-calendar": [50, 8],
+ "two-laughing-clowns": [2, 50],
+ "white-horse-bearsted-1910": [5, 50],
+ "white-horse-bearsted": [40, 50]}
