@@ -154,7 +154,7 @@ def connected():
     for h in H:
         if not h['line']: E.append(f"shorter haunting without a line: {h['n']}")
         if not URL.match(h['src'] or ''): W.append(f"credit: no link for {h['n']}")
-    for f in ('patterns.html', 'about.html', 'places.html', 'themes.html', 'calendar.html'):
+    for f in ('patterns.html', 'about.html', 'places.html', 'themes.html', 'almanac.html'):
         if '@CROP' in open(f, encoding='utf8').read(): E.append(f'{f}: a total was not filled in')
     S = J('content/slugs.json')
     for p in P:

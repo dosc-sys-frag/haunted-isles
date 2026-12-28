@@ -520,6 +520,17 @@ The ghost face and the picture of the place on a place page are information, not
 
 **Every caption stands by itself** (James, 24 December). Whoever reads it may not have seen the one beside it, and may not know the story. Say who the people are, where it happened and what story it belongs to. Never "the same witches", "again", "another one" or "there was already a second part", which only make sense to somebody who knows the rest.
 
+## The almanac
+
+`almanac.html` took the calendar's place on 28 December 2026 (James: "Do them all... Let's just get it on and live"). `calendar.html` passes people on, with whatever was on the end of its address.
+
+- **What is where.** `js/almanac.js` finds what belongs to tonight, `js/sky.js` is the moving picture and its weather, `js/heavens.js` works out the sun and the moon, and `tools/almanac.py` writes the old days on the page and `data/almanac.json`. The wheel and the list of nights are still the calendar's: `js/year.js`, `js/calendar.js` and `content/calendar.json`.
+- **To look at another night:** `?on=10-31&hr=23.5&wx=snow&town=Galway`. `wx` is fog, thunder, rain, snow, wind, clear or cloud.
+- **The old days** are in `content/olddays.json`, and the top of `tools/almanac.py` says what each one has. One gets in if people did something about it at the door, the hearth or in the field, and something was thought to be abroad. It needs a source. It's told as if it's still going on, and it goes by the name it has where the reader is. A new one needs a drawing in `M`. Leave out names from the last century: Mabon, Ostara, Litha.
+- **The pictures** are James's: one place at four times of day, and with snow. He painted the day one with snow, and `tools/almanac/snow.py` lit it for the other three. `tools/almanac/cut.py` cuts each into layers. The originals are on the branch `claude/almanac-pictures`.
+- **The weather** is MET Norway's, asked for only once a town is given, and kept for half an hour at least. Its credit has to stay. A place that belongs to a kind of weather goes in `WX` in `tools/almanac.py`, once its story has been read and the weather is really part of it.
+- **A ghost with a night of its own** is left out of "Nearest" on every other night. That comes from the calendar.
+
 ## Files and their marks
 
 `tools/build.py` ends by marking every script and style sheet a page asks for with what is in it (`js/nav.js?v=1a2b3c4d`, from `tools/stamp.py`). The mark keeps a page and its scripts together on phones that have an older copy. So: change a script, then run `python3 tools/build.py` before publishing, even if nothing else changed. Never write a `?v=` by hand. `tools/check.py` says if a page is out of step. **The map's software is our own copy** (`js/maplibre-4.7.1.js`, `css/maplibre-4.7.1.css`; James, 27 December), so that the map doesn't wait on another company's server. It has its version in its name and no mark, and phones keep it. To change the version, add the new files under a new name and change the name everywhere it's asked for: `index.html`, `js/`, `tools/`.
