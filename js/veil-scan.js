@@ -49,14 +49,42 @@ window.Scan = (function () {
       best() { const g = kinds.map((k) => Object.assign(real[k], { odds: beat[k] / TIMES })).filter((r) => r.odds <= RARE).sort((a, b) => a.odds + (last.includes(a.kind) ? 0.2 : 0) - b.odds - (last.includes(b.kind) ? 0.2 : 0) || b.on.length - a.on.length); return g[0] || null; } };
   }
   const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), cap = (s) => s[0].toUpperCase() + s.slice(1);
-  /* James, 28 December: "it's all very practical. It should be a bit more arcane, or at least a bit mysterious". Everything here about who did what is true: Watkins's afternoon in 1921, Michell's ring and its oak, Euclid's first proposition, the vesica piscis round Christ, the star on cradles and in Goethe's Faust */
-  const SAY = {
-    line: (n) => ["The old straight track", cap(num(n)) + " of them are standing on one line. Alfred Watkins saw the hills of Herefordshire strung together like this one afternoon in 1921, and he spent the rest of his life believing that somebody had walked there first."],
-    circle: (n) => ["A ring", cap(num(n)) + " of them are standing round the same empty place, and every one is as far from it as the rest. John Michell once found a ring like this that was more than a hundred miles across. An old oak was growing in the middle of it."],
-    triangle: () => ["The first figure", "Three of them, and not one is nearer to the second than it is to the third. It's the first thing that Euclid teaches anybody to draw. Everything else in his book has to wait until it's done."],
-    almond: () => ["The vesica", "There are two circles here, and each goes through the heart of the other. The almond where they cross is the vesica piscis. Painters used to put Christ inside it, coming through from the other side. Something is standing at both ends of this one."],
-    star: (n) => ["The star with five points", "People scratched it on doors and cradles, to keep out whatever comes at night. " + (n === 5 ? "All five of the points on this one are taken, so nothing gets in." : "One of the points on this one is open. That's how the Devil got in to Faust.")]
+  /* James, 28 December: "it's all very practical. It should be a bit more arcane", then "that could be randomized, and also I'm not totally sure that the user knows what it is you're referring to".
+     So look() says first what the lights in front of them are, and then comes one of several old things about that shape, a different one each time. Every one is true, or is really told:
+     Watkins: The Old Straight Track (1925), his dodmen and the Long Man. Michell's oak. The ring near Alnwick: Keightley, The Fairy Mythology, "nothing will induce them to venture a tenth run"; the one at Brington: Sternberg's Northamptonshire. The triangle and the circle: the Lesser Key of Solomon. Abracadabra: Serenus Sammonicus. Bligh Bond: The Gate of Remembrance, and the lid at Chalice Well, 1919. The endless knot: Sir Gawain and the Green Knight. Faust: Goethe */
+  const look = (n) => "Look at the " + num(n) + " lights. Each one is on the edge or the corner of something in front of you, and ";
+  const LORE = {
+    line: { see: (n) => look(n) + "they all fall on one line.", old: [
+      ["The old straight track", "Alfred Watkins saw the hills of Herefordshire strung together like this one afternoon in 1921, and he spent the rest of his life believing that somebody had walked there first."],
+      ["The dodman's line", "Alfred Watkins thought that lines like this were laid out by men who went about with a staff in each hand. He believed that the Long Man of Wilmington, on his hill in Sussex, is a picture of one of them."],
+      ["The fairies' road", "In Ireland there were ways that belonged to the fairies, from one of their hills to the next. People took care never to build a house on one, because whoever lived there would have no peace."]] },
+    circle: { see: (n) => look(n) + "they stand in a ring, all as far as each other from an empty place in the middle.", old: [
+      ["A ring with nothing in it", "John Michell once found a ring like this that was more than a hundred miles across. An old oak was growing in the middle of it."],
+      ["The tenth time round", "There was a fairy ring near Alnwick that the children used to run round nine times. Nothing would make them do it a tenth."],
+      ["The magician's circle", "A magician drew a circle on the floor and stood inside it before he called anything up. Whatever came couldn't get in, so long as he didn't step out."],
+      ["What they heard at Brington", "In Northamptonshire they said that if you ran nine times round the fairies' ring at Brington, on the first night of the full moon, you'd hear them under the ground, laughing."]] },
+    triangle: { see: () => look(3) + "they're all exactly as far from each other.", old: [
+      ["The first figure", "It's the first thing that Euclid teaches anybody to draw. Everything else in his book has to wait until it's done."],
+      ["Where it had to stand", "The old books of magic have a triangle drawn on the floor, a little way outside the circle. It was for whatever was being called. It had to come and stand in there, where it could be seen."],
+      ["The word that wastes away", "Abracadabra was written out in this shape, with a letter less on every line until there was only one. People wore it round their necks, and the fever was supposed to dwindle as the word did."]] },
+    almond: { see: () => "Look at the four lights. Each one is on the edge or the corner of something in front of you. Two of them are the middles of these circles, and the other two are the places where the circles cross.", old: [
+      ["The vesica", "The almond between them is called the vesica piscis. Painters used to put Christ inside it, as if he were coming through from the other side."],
+      ["The lid of the Chalice Well", "This is on the lid of the Chalice Well at Glastonbury. Frederick Bligh Bond drew it, and he was the man who said that dead monks had told him where to dig in the abbey."],
+      ["Two worlds and a door", "Some people take one circle for this world and the other for the next. The almond is where they both are at once."]] },
+    star: { see: (n) => look(n) + (n === 5 ? "together they make every point of a star." : "together they make four points of a star. There's nothing at the fifth."), old: [
+      ["The star with five points", "People scratched it on doors and cradles, to keep out whatever comes at night.", " On this one nothing's been left open.", " One of the points on this one is open, and in Faust that's how the Devil got in."],
+      ["The endless knot", "Sir Gawain had it on his shield when he went to find the Green Knight. The English called it the endless knot, because the line goes round for ever and never comes to a stop.", "", " This one has a gap in it."]] }
   };
+  const NONE = [["It's keeping to itself", "Every one of the old shapes has been tried against what's in front of you, and none of them would hold. Sometimes it's only a few steps to one side."], ["Not from here", "There's nothing drawn in this. The old shapes were all tried on it, and each of them slipped off. Turn a little way round, and try again."], ["Nothing answers", "The lines were drawn and the circles were turned, and nothing in front of you would stand on them. Another day it might. So might the next field."]];
+  const was = {}, pick = (k, A) => { let i; do i = Math.floor(Math.random() * A.length); while (A.length > 1 && i === was[k]); was[k] = i; return A[i]; };
+  const say_ = (r) => { const L = LORE[r.kind], n = r.on.length, o = pick(r.kind, L.old); return [o[0], L.see(n), o[1] + (o.length > 2 ? o[n === 5 ? 2 : 3] : "")]; }, none = () => pick("none", NONE);
   const odds = (r) => { const k = Math.round(r.odds * TIMES); return "Chance was given forty tries at making one as true as this. It " + (k ? "managed it " + (k === 1 ? "once" : k === 2 ? "twice" : num(k) + " times") + "." : "never did."); };
-  return { points, thin, find, judge, odds, say: (r) => SAY[r.kind](r.on.length) };
+  /* a made-up one of each kind, for trying the page out. Its points are found by the same search as a real one */
+  function sample(kind, area) {
+    const [x0, y0, x1, y1] = area, m = Math.min(x1 - x0, y1 - y0), x = (x0 + x1) / 2, y = (y0 + y1) / 2, R = Math.random, r = m * 0.4, t = R() * TAU, at = (n, k, q = r, X = x, Y = y) => Array.from({ length: n }, (_, i) => ({ x: X + q * Math.cos(t + (k ? k[i] : i / n) * TAU), y: Y + q * Math.sin(t + (k ? k[i] : i / n) * TAU) }));
+    let P = kind === "line" ? [-0.46, -0.2, 0.08, 0.3, 0.47].map((k) => ({ x: x + k * m * 0.95 * Math.cos(0.3), y: y + k * m * 0.95 * Math.sin(0.3) })) : kind === "circle" ? at(6, [0, 0.13, 0.33, 0.5, 0.62, 0.84]) : kind === "triangle" ? at(3) : kind === "star" ? at(5) : kind === "almond" ? [{ x: x - r * 0.45, y }, { x: x + r * 0.45, y }, { x, y: y - r * 0.9 * 0.8660254 }, { x, y: y + r * 0.9 * 0.8660254 }] : [];
+    const r_ = kind === "none" ? null : find(P, area)[kind], on = P; for (let i = 0; i < 60 && P.length < on.length + 9; i++) { const q = { x: x0 + R() * (x1 - x0), y: y0 + R() * (y1 - y0) }; if (P.every((p) => hyp(p.x - q.x, p.y - q.y) > m * 0.1)) P = P.concat([q]); }
+    return { P, r: r_ && Object.assign(r_, { odds: 0.025 }) };
+  }
+  return { sample, points, thin, find, judge, odds, say: say_, none, lore: LORE };
 })();

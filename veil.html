@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css?v=512c0e56" rel="stylesheet">
-<link href="css/veil.css?v=25f43222" rel="stylesheet">
+<link href="css/veil.css?v=a0652300" rel="stylesheet">
 </head>
 <body class="veil">
 <div id="land" aria-hidden="true"></div>
@@ -26,6 +26,7 @@
   <p>Stand still in one safe place in daylight, away from roads, railways, water and steep edges. If it leads you somewhere, it points straight there, so keep to the paths and look up while you walk.</p>
   <p id="to" hidden></p>
   <button type="button" id="go" disabled>Loading the map&hellip;</button>
+  <button type="button" id="ex" hidden>Try the ghosts one by one</button>
   <p class="v-sm">Your phone will ask about motion, the camera and your location. Allow all three. What the camera sees never leaves your phone. To draw the hills, it asks a public map of heights for the squares around you, and Historic England for its list if you switch on Ancient sites.</p>
   <p class="v-sm">Not there yet? Try it as if you were standing at:</p>
   <div class="v-from" id="from"></div>
@@ -37,6 +38,7 @@
 <div id="aim" hidden><div><b></b><small></small></div><button type="button">Stop</button></div>
 <button type="button" id="as" hidden>Show me Coldrum's lines for now</button>
 <button type="button" id="put" hidden>Put a ghost there</button>
+<section id="try" hidden aria-label="Try them out"><label>How near<input id="near" type="range" min="0" max="100" value="86"></label><div></div></section>
 <section id="card" hidden aria-live="polite"></section>
 
 <section id="foot" hidden>
@@ -50,10 +52,11 @@
   <div class="v-bar"><button type="button" id="stop">Turn the camera off</button><button type="button" id="scan">Scan</button><span><button type="button" id="zero" hidden>Back to the compass</button><button type="button" id="snd"></button></span></div>
 </section>
 <script src="js/sounds.js?v=943ca428"></script>
-<script src="js/veil-sound.js?v=8a514910"></script>
+<script src="js/veil-sound.js?v=9ea5474a"></script>
 <script src="js/veil-layers.js?v=db175596"></script>
 <script src="js/veil-ground.js?v=fbc9e299"></script>
-<script src="js/veil-scan.js?v=15a2217e"></script>
-<script src="js/veil.js?v=671223a8"></script>
+<script src="js/veil-ghosts.js?v=d8912357"></script>
+<script src="js/veil-scan.js?v=f189138e"></script>
+<script src="js/veil.js?v=5723fb9a"></script>
 </body>
 </html>

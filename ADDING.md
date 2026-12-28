@@ -223,6 +223,8 @@ The shapes that people have seen in the land, as a layer on the map with its own
 - **Checks:** `python3 tools/test/veil.py` and `node tools/test/scan.js`. Only a real phone can check the compass, the camera, the speed and the sound.
 - **Before it goes live,** `privacy.html` has to cover the camera, the compass, and that the heights are asked for by area from Amazon's copy of the public map. The plan is on the project page `claude/BRIEF-phone-camera.md`.
 
+**What the ghost at each place looks like.** `content/ghosts.json` has every haunting by its id, with what a phone shows when it finds it: `lady`, `man`, `monk`, `child`, `soldier`, `headless`, `half`, `legs`, `rider`, `coach`, `army`, `hound`, `hare`, `thing`, `light` or `unseen`, and a colour after it if people give one (a Green Lady). It goes by what people there say they saw, and never by what would look best. If things are only heard, felt or moved, it's `unseen`: footprints come, and nobody is in them. Give a new haunting its line. They're drawn in `js/veil-ghosts.js` as mist that keeps forgetting its shape, and never as a picture (James, 28 December: the first was "a little bit too solid and not amorphous enough"). Nothing said about a hollow way mentions how it was found.
+
 ## Colour and order on a screen
 
 Agreed with James on 25 December 2026, after mock-ups. A screen is for reading the story first, going further second, and going there third.

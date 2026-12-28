@@ -28,6 +28,7 @@ These are things he has really said about earlier pieces, so that you know how h
 - "Starts off okay, and then it starts listing... and it starts to lose its coherence" (of a county's opening, from "The dead in Meath keep their hours as well")
 - "This is the same shit cadence and wording that I've flagged over and over. It also doesn't make sense seeing as no one said they were ghosts" (of "They were real foxes, not ghosts")
 - "This line is a bit explanatory" (of the line under a title: "A man was walking home along the river at Winchester when three women came after him, and one of them crippled him without touching him")
+- "There's a few of those ones, those short lines that keep turning up. She got about three miles. The message still had to go. But Elizabeth wasn't dead. So overall it's okay, but it's got too much of that going on" (of a piece where three paragraphs out of six opened on a clipped line like those)
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:

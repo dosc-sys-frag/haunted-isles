@@ -39,11 +39,17 @@ window.VeilSound = (function () {
     if (now > next && k > 0.12) { breath(pan, inside ? 0.15 + 0.1 * Math.random() : 0.05 + 0.18 * k * k); next = now + (inside ? 13 + Math.random() * 20 : 7 + Math.random() * (18 - 9 * k)); }
     if (Math.abs(v - level) < 0.03) return; level = v; FEEL.forEach((f, i) => near.L[i].set("vol", f[3] * Math.max(0, Math.min(1, (v - f[2]) / 0.3)) * (0.55 + 0.45 * v)));
   }
+  /* one footstep on an old floor, for somebody who can't be seen: a dull knock a long way down, and the board giving after it */
+  function step(v) {
+    if (!on || !out || v < 0.02) return; const now = ac.currentTime + 0.02, R = Math.random, g = ac.createGain(), o = ac.createOscillator(), e = ac.createGain(); g.gain.value = Math.min(0.5, v); g.connect(pan || out);
+    o.frequency.setValueAtTime(86 + 12 * R(), now); o.frequency.exponentialRampToValueAtTime(42, now + 0.13); e.gain.setValueAtTime(0, now); e.gain.linearRampToValueAtTime(0.9, now + 0.008); e.gain.exponentialRampToValueAtTime(0.001, now + 0.26); o.connect(e).connect(g); o.start(now); o.stop(now + 0.3);
+    const n = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.12), ac.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (R() * 2 - 1) * Math.pow(1 - i / d.length, 3); const b = ac.createBufferSource(), f = ac.createBiquadFilter(), k = ac.createGain(); b.buffer = n; f.type = "lowpass"; f.frequency.value = 420; k.gain.value = 0.35; b.connect(f).connect(k).connect(g); b.start(now + 0.012); setTimeout(() => g.disconnect(), 900);
+  }
   function quiet() { if (!near) return; const n = near, p = pan; near = pan = null; n.L.forEach((L) => L.set("vol", 0)); setTimeout(() => { n.L.forEach((L) => L.remove()); p.disconnect(); }, 2500); }
   function tap(kind) {
     if (!on || !bus) return; if (kind === "haunt" || kind === "strange") return breath(out, kind === "haunt" ? 0.2 : 0.15); const [type, p] = TAP[kind] || TAP.ley, L = taps[kind] || (taps[kind] = { L: add(bus, type, Object.assign({}, p, { often: 0, vol: 0 })), t: 0 }); clearTimeout(L.t); L.L.set("vol", p.vol); if (L.L.gen && L.L.gen.poke) L.L.gen.poke(true); L.t = setTimeout(() => L.L.set("vol", 0), 8000);
   }
   function stop() { if (!on) return; on = false; timers.forEach(clearTimeout); timers = []; quiet(); const o = out, R = rows.concat(Object.values(taps).map((x) => x.L)); out = bus = null; rows = []; taps = {}; if (o) { o.gain.cancelScheduledValues(ac.currentTime); o.gain.setTargetAtTime(0, ac.currentTime, 0.3); setTimeout(() => { R.forEach((L) => L.remove()); o.disconnect(); if (!on) ac.suspend(); }, 1300); } }
   document.addEventListener("visibilitychange", () => { if (on && ac) document.hidden ? ac.suspend() : ac.resume(); });
-  return { start, stop, feel, quiet, tap, breath: () => breath(out, 0.2), loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.map((L) => L.p && L.p.vol) }), ac: () => ac, out: () => out };
+  return { start, stop, step, feel, quiet, tap, breath: () => breath(out, 0.2), loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.map((L) => L.p && L.p.vol) }), ac: () => ac, out: () => out };
 })();
