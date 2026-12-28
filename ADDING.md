@@ -655,6 +655,10 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 **A shape that's been found stays** when its words are shut, a little quieter, until another scan (19:31). A tap on it brings the words back, and "Clear the shape" is in there with them. It isn't a button on the screen, because that was "really intrusive" (20:02).
 
+**The wartime radio** (James, 28 December, 21:02) is the one from Strange Advantages. It comes in within about a mile and a half of the places in `RADIO` in `js/veil.js`, and turning the phone tunes it. A place goes on the list only if a wartime station, radar or airfield is in its own story. Give it the word that its Morse spells.
+
+**Room to look** (21:00). No ghost comes nearer than about eight feet, the lady in the house stops while she's looked at, and turning round on the spot isn't counted as walking.
+
 **Reading about something from the camera** opens on top of it (`window.open`, with the opener kept), and the way back is "The veil", the same word as the menu (James, 28 December, 18:56), which shuts it. Never send the camera page itself somewhere else: an iPhone asks for everything again.
 
 **Keeping it light.** James, 28 December: "it's killing the processor". So: one filter on the camera and no blend modes over it; the glowing sheet (`#see`) is drawn at about a phone's own size and never at three times it, with only the names sharp, on `#words`; thirty drawings a second; smoke at a quarter size; no layout read in the drawing loop; and `pace()` goes down a step on a phone that can't keep up. **The sound counts too:** it was the biggest part of all, so the wind is a file (`audio/bed_0dd85226.mp3`, which the map uses as well) and nothing plays on and on that's made live. Before adding anything to it, count what it draws and how much of the screen it covers.
