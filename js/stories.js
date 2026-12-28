@@ -1,12 +1,13 @@
 /* The Haunted Isles: the night sky and the fire behind the list of stories. Stops when it is out of sight. */
 (function () {
   "use strict";
-  /* Fetch the map and every story once the list is on the screen, so that opening one doesn't wait for anything. */
-  setTimeout(() => Ahead(["index.html", "data/guide.json", "js/maplibre-4.7.1.js"].concat([...document.querySelectorAll(".door")].map((a) => a.getAttribute("href")), "audio/humpback.mp3")), 1200);
+  /* Fetch every story, and later the map, so that opening one doesn't wait for anything. Not in the first few seconds: that's when the fire is lit and the sound comes up, and a phone hasn't the room for all of it at once (James, 28 December 2026: it was making things "lag and clash") */
+  setTimeout(() => Ahead([...document.querySelectorAll(".door")].map((a) => a.getAttribute("href"))), 5000);
+  setTimeout(() => Ahead(["index.html", "data/guide.json", "js/maplibre-4.7.1.js", "audio/humpback.mp3"]), 11000);
   addEventListener("hi-leaving", () => { stop(true); });
   const cv = document.getElementById("scene"), sc = Scenes.moor(cv, innerWidth < 900 && innerHeight > innerWidth ? 0.05 : 0), calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let W = 0, H = 0, last = 0, on = true;
   const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); if (innerWidth === W && Math.abs(innerHeight - H) < 120) return; W = innerWidth; H = Math.max(innerHeight, cv.clientHeight); cv.width = W * d; cv.height = H * d; sc.size(cv.width, cv.height); };
-  const f = (n) => { const see = !document.hidden && scrollY < innerHeight * 0.9; if (see && n - last > 31) { last = n; sc.draw({ fire: 0.75, eyes: 0.5 }, n / 1000); } if (!calm && !document.hidden) requestAnimationFrame(f); };
+  const f = (n) => { const see = !document.hidden && scrollY < innerHeight * 0.9; if (see && n - last > 47 /* twenty pictures a second, as in the tales */) { last = n; sc.draw({ fire: 0.75, eyes: 0.5 }, n / 1000); } if (!calm && !document.hidden) requestAnimationFrame(f); };
   size(); addEventListener("resize", size); requestAnimationFrame(f); document.addEventListener("visibilitychange", () => { if (!document.hidden && !calm) requestAnimationFrame(f); });
 
   /* ---------- the sound of it: the fire close to, wind and an owl a long way off, and now and then something in the grass where the eyes are ---------- */
@@ -25,8 +26,8 @@
     if (going || !loud || !window.SACore) return; ac = SACore.ctx(); if (!ac) return; going = true; ac.resume();
     out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); const fg = ac.createGain(); fg.gain.value = 0.62; fg.connect(out); fire = FireSound(ac, fg);
     /* James's own Far Shore mix, with only its wind and its owl */
-    const m = SACore.decode("SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80"), bg = ac.createGain(); bg.gain.value = 0.62; bg.connect(out); bed = { bus: SACore.Bus(ac, bg), rows: [] }; bed.bus.setVolume(m.vol); bed.bus.setEcho(m.echo); bed.bus.setPhone(false);
-    m.rows.forEach((r, i) => setTimeout(() => { if (going) { const L = bed.bus.add(r.type, r.p); L.start(); bed.rows.push(L); } }, 80 * (i + 1)));
+    const m = SACore.decode("SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80"), bg = ac.createGain(); bg.gain.value = 0.62; bg.connect(out); bed = { bus: null, rows: [] };
+    /* the owl's echo takes a moment to build, so it waits until the fire is going */ const B = bed, put1 = (r) => { if (!B.bus) { B.bus = SACore.Bus(ac, bg); B.bus.setVolume(m.vol); B.bus.setEcho(m.echo); B.bus.setPhone(false); } const L = B.bus.add(r.type, r.p); L.start(); return L; }; m.rows.forEach((r, i) => { if (r.type === "wind" && window.NightLoop) B.rows.push(NightLoop(ac, bg, WINDFILE, () => put1(r))); else setTimeout(() => { if (going && bed === B) B.rows.push(put1(r)); }, 1500 + rand() * 14000); });
     out.gain.setTargetAtTime(1, ac.currentTime, 1.1); setTimeout(near, 2500); grass = setTimeout(rustle, 9000 + rand() * 9000);
   }
   function stop(now) { if (!going) return; going = false; clearTimeout(grass); const o = out, F = fire, B = bed, x = ac; o.gain.cancelScheduledValues(x.currentTime); o.gain.setTargetAtTime(0, x.currentTime, now ? 0.03 : 0.25); F.stop(); setTimeout(() => { B.rows.forEach((L) => L.remove()); o.disconnect(); if (!going) x.suspend(); }, now ? 120 : 1300); }
