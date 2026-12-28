@@ -40,6 +40,7 @@ These are things he has really said about earlier pieces, so that you know how h
 - "It starts each one with the man's name which reads badly" (of three short pieces side by side, each opening on "John Billingsley")
 - "This line seems out of context" (of "If you draw lines on a map between three of them, you get a long, thin triangle, more than four and a half miles from end to end", which came before anybody had been told what the three places were)
 - "This is also badly worded" (of a last line, "so he took it for the giant, back on the ground again")
+- "This line sucks" (of "Nobody wrote down what had made the noise, or whether anyone was hurt.", which stopped the story to say what isn't known)
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
