@@ -48,10 +48,12 @@ window.Light = function (map, opt) {
   /* ---------- where things are ---------- */
   const mx = (lon) => lon / 360 + 0.5, my = (lat) => 0.5 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / TAU;
   /* size and brightness of each sort: [core, halo, brightness] */
-  const SORT = { place: [1, 1, 1], pin: [0.58, 0.64, 0.92], anc: [0.38, 0.36, 0.5], crop: [0.3, 0.34, 0.42], cropf: [0.62, 0.6, 0.8], witch: [0.4, 0.5, 0.55] };
+  const SORT = { ghost: [0.8, 0.72, 1], place: [1, 1, 1], pin: [0.58, 0.64, 0.92], anc: [0.38, 0.36, 0.5], crop: [0.3, 0.34, 0.42], cropf: [0.62, 0.6, 0.8], witch: [0.4, 0.5, 0.55] };
+  /* a big place with more than one ghost is one light from far off, and close in it parts into one for each of them, where each was seen (James, 28 December 2026, 22:30: "when you zoom in you should see some separation between them"). PART: the zooms it happens between */
+  const PART = [12.4, 13.6];
   function add(sort, k, list) {
     pts = pts.filter((p) => p.sort !== sort);
-    list.forEach((o) => { const h = Math.abs(Math.sin(o.lon * 91.7 + o.lat * 47.3) * 43758.5) % 1, h2 = (h * 97.13) % 1, h3 = (h * 641.7) % 1; pts.push({ sort, k: k || o.k, id: o.id, x: mx(o.lon), y: my(o.lat), n: o.w || 1, h, h2, h3, v: (h * 5) | 0, born: calm ? 0 : 300 + (58.5 - o.lat) * 90 + h2 * 1500, f: 0 }); });
+    list.forEach((o) => { const h = Math.abs(Math.sin(o.lon * 91.7 + o.lat * 47.3) * 43758.5) % 1, h2 = (h * 97.13) % 1, h3 = (h * 641.7) % 1; pts.push({ sort, k: k || o.k, id: o.id, x: mx(o.lon), y: my(o.lat), n: o.w || 1, h, h2, h3, v: (h * 5) | 0, sp: !!o.sp, home: o.home && [mx(o.home.lon), my(o.home.lat)], born: calm ? 0 : 300 + (58.5 - o.lat) * 90 + h2 * 1500, f: 0 }); });
     pts.forEach((p) => { let n = 0; for (const q of pts) if (q !== p && Math.abs(q.x - p.x) < 0.0009 && Math.abs(q.y - p.y) < 0.0009) n += q.sort === "witch" ? (p.sort === "witch" ? 0.5 : 0) : p.sort === "witch" ? 0 : q.sort === "crop" ? 0.35 : 1; p.c = n; }); pts.sort((a, b) => (a.sort === "place") - (b.sort === "place")); crowd(); kick();
   }
   /* With the whole country on the screen the lights lie on top of each other, and all that light added together burned out to white (James, 27 December 2026).
@@ -101,14 +103,14 @@ window.Light = function (map, opt) {
     /* the lights */
     const want = see.tint ? 1 : clamp((z - COLD0) / (COLD1 - COLD0), 0, 1); tint = tint < 0 || calm || Math.abs(want - tint) < 0.01 ? want : tint + (want - tint) * 0.12;
     const cr = 4.9 + near * 9, hr = 19 + near * 36, far = clamp((FAR1 - z) / (FAR1 - FAR0), 0, 1), shows = { haunt: see.place && see.haunt, stones: see.place && see.stones, strange: see.place && see.strange, folk: see.place && see.folk, pin: see.pin, anc: see.anc, crop: see.crop, cropf: see.cropf };
-    for (const p of pts) { const on = see[p.sort] && (p.sort !== "place" || see[p.k]); p.f += ((on ? see.quiet || 1 : 0) - p.f) * (calm || moving ? 1 : 0.09); if (p.f < 0.01) continue;
-      const wx = Math.sin(sec * (0.35 + p.h * 0.4) + p.h2 * TAU) * (1 + near * 1.6), wy = Math.cos(sec * (0.3 + p.h3 * 0.4) + p.h * TAU) * (1 + near * 1.6), x = X(p) + wx, y = Y(p) + wy; p.sx = x; p.sy = y; if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { p.off = true; continue; } p.off = false;
+    for (const p of pts) { const on = p.sort === "ghost" ? see.place && see.haunt : see[p.sort] && (p.sort !== "place" || see[p.k]); p.f += ((on ? see.quiet || 1 : 0) - p.f) * (calm || moving ? 1 : 0.09); if (p.f < 0.01) continue;
+      const wx = Math.sin(sec * (0.35 + p.h * 0.4) + p.h2 * TAU) * (1 + near * 1.6), wy = Math.cos(sec * (0.3 + p.h3 * 0.4) + p.h * TAU) * (1 + near * 1.6), from = p.home && z < PART[1] ? Math.max(0, 1 - (z - PART[0]) / (PART[1] - PART[0])) : 0, x = X(p) + wx + (from ? (p.home[0] - p.x) * ws * from : 0), y = Y(p) + wy + (from ? (p.home[1] - p.y) * ws * from : 0); p.sx = x; p.sy = y; if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { p.off = true; continue; } p.off = false;
       const b = clamp((t - p.born) / 1100, 0, 1); if (!b) continue; const flash = b < 1 ? Math.sin(b * Math.PI) * 0.8 : 0;
       const Q = SORT[p.sort], thin = 1 - Math.min(0.8, (p.c || 0) * 0.075) * (1 - near * 0.8), big = p.sort === "crop" || p.sort === "witch" ? 1 + Math.min(1.2, Math.sqrt(p.n) * 0.12) : 1;
       /* breathing: slow, uneven, and out of step with its neighbours. The strange places gutter a little, like a candle. */
       let br = 0.72 + 0.2 * Math.sin(sec * (0.55 + p.h * 0.7) + p.h2 * TAU) + 0.12 * Math.sin(sec * (1.3 + p.h3) + p.h * 30); if (p.k === "strange") br += 0.1 * Math.sin(sec * 7.3 + p.h * 50) * Math.sin(sec * 2.9 + p.h2 * 20); if (p.k === "stones") br = 0.8 + 0.16 * Math.sin(sec * (0.3 + p.h * 0.25) + p.h2 * TAU);
       if (p.hit) { const q = (t - p.hit) / 1500; if (q < 1) br += (1 - q) * (1 - q) * 0.9; else p.hit = 0; }
-      const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, a = Q[2] * p.f * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
+      const mine = sel && p.sort === "place" && p.id === sel, dim = sel && !mine ? 0.72 : 1, apart = p.sp || p.sort === "ghost" ? clamp((z - PART[0]) / (PART[1] - PART[0]), 0, 1) : 0, a = Q[2] * p.f * (p.sort === "ghost" ? apart : 1 - apart * 0.9) * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
       let m = 0; if (far && !mine) for (const k in p.near) if (shows[k]) m += p.near[k]; m = p.m = p.m === undefined || calm || moving ? m : p.m + (m - p.m) * 0.09;
       const less = (k, low) => 1 - far * (1 - Math.max(low, 1 / (1 + k * m))), dimH = less(0.07, 0.36), dimC = less(0.02, 0.66), smallH = less(0.006, 0.94), smallC = less(0.035, 0.74);
       const own = mine || (FT && p.id === FT.id && p.sort === "place") ? 1 : Math.max(tint, KEEP[p.k] ? KEEP[p.k][0] : 0), lift = KEEP[p.k] && !mine ? 1 + (KEEP[p.k][1] + p.h3 * p.h3 * (KEEP[p.k][2] - KEEP[p.k][1]) - 1) * (1 - tint) : 1, vary = p.h3 > 0.86 ? 1.25 : 0.3 + p.h3 * 0.45;   /* own: how much of its own colour it shows */

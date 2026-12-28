@@ -90,7 +90,7 @@ def build():
     os.makedirs('data/walls', exist_ok=True)
     for f in sorted(glob.glob('content/walls/*.json')):
         if f.endswith('.src.json'): continue
-        i = os.path.basename(f)[:-5]; q = [p for p in P if p['id'] == i]; assert q, f'{f} is for a place that is not on the map'; q[0]['wl'] = 1; json.dump(J(f), open('data/walls/' + i + '.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+        i = os.path.basename(f)[:-5]; q = [p for p in P if p['id'] == i]; assert q, f'{f} is for a place that is not on the map'; q[0]['wl'] = 1; q[0]['sp'] = [dict(id=s['id'], n=s['who'], lon=c[0], lat=c[1], tag=s['tag'], t=s['text'], a=s.get('after', '')) for s in J(f)['spots'] for c in [s['go'][len(s['go']) // 2] if 'go' in s else s['ll']]]; json.dump(J(f), open('data/walls/' + i + '.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     ids = [p['id'] for p in P] + [a['id'] for a in ANCIENT] + [h['id'] for h in HS]; assert len(set(ids)) == len(ids), 'two places have the same id'
     glow = [[h[0], h[1]] for h in H] + [[p['lon'], p['lat']] for p in P if p['k'] != 'stones']
     S = J('content/site.json')
