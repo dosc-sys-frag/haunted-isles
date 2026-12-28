@@ -143,7 +143,7 @@
     st.order = items.concat(more).filter((o) => o.t === "p").map((o) => o.x.id);
     head.innerHTML = "<span><b>" + esc(title) + "</b><small>" + sub + "</small></span>";
     body.textContent = "";
-    if (plain) { const tabs = el("div", "where", '<button type="button" data-w="me" aria-pressed="' + (st.where === "me") + '">Near me</button><button type="button" data-w="map" aria-pressed="' + (st.where !== "me") + '">This area</button>'); tabs.addEventListener("click", (e) => { const w = e.target.dataset.w; if (w === "me") locate(); else if (w) { st.where = "map"; renderList(); } }); body.appendChild(tabs); }
+    if (plain) { const tabs = el("div", "where", '<button type="button" data-w="me" aria-pressed="' + (st.where === "me") + '">Near me</button><button type="button" data-w="map" aria-pressed="' + (st.where !== "me") + '">This area</button>'); tabs.addEventListener("click", (e) => { const w = e.target.dataset.w; if (w === "me") locate(); else if (w) { st.where = "map"; renderList(); } }); body.appendChild(tabs); if (st.where === "me") body.appendChild(el("div", "nearveil", veilLink())); }
     const OPEN = { p: (x) => openPlace(x.id), h: (x) => openHaunt(x.i), a: (x) => openAncient(x.i), f: (x) => openCropStory(x.i), c: (x) => openCrop(x.i) };
     const row = (o) => {
       const x = o.x, li = el("li"), b = el("button", "row"); b.type = "button"; const k = o.t === "p" ? x.k : o.t === "h" ? "haunt" : o.t === "a" ? "stones" : "crop";
@@ -166,7 +166,9 @@
   }
 
   /* ---------- detail views ---------- */
-  const ICON = { share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>', trip: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>' };
+  const ICON = { share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>', veil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c5.200 5.400 5.200 13.600 0 19-5.200-5.400-5.200-13.600 0-19z"/><circle cx="12" cy="12" r="1.500"/></svg>', trip: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>' };
+  /* the camera page, Beyond the veil. Only on something that can be held up (.byv in css/base.css), and only to where it's right to lead somebody (tools/build.py) */
+  const veilLink = (to) => '<p class="golink byv"><a href="veil.html' + (to ? "?to=" + to : "") + '">' + ICON.veil + "Look beyond the veil</a></p>";
   /* what can be done with a place, side by side (James, 28 December) */
   const gos = (h) => '<div class="gos">' + h + "</div>";
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;destination=" + x.lat + "," + x.lon);
@@ -211,7 +213,7 @@
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += Entry.story(p);
     if (window.Grades) h += Grades.facts(p.g, esc);
-    h += Entry.visit(p) + gos((window.Trips ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + goTo(p));
+    h += Entry.visit(p) + gos((window.Trips ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + goTo(p) + (p.led ? veilLink(p.id) : ""));
     h += onLines(p.id);
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>" + Entry.src(p);
     const c = el("div", null, h); w.appendChild(c);
@@ -285,7 +287,7 @@
     /* what stands on it that is not already named as one of its places: worked out by tools/lines.py every time the site is built */
     const named = new Set(stops.filter(Boolean).map((f) => f.id)), also = (l.on || []).filter((o) => !named.has(o[1])), goOn = (o) => o[0] === "p" ? openPlace(o[1]) : o[0] === "a" ? (A.find((x) => x.id === o[1]) || {}).i != null && openAncient(A.find((x) => x.id === o[1]).i) : openHaunt(H.find((x) => x.id === o[1]).i);
     let h = (l.im ? Entry.photo({ im: l.im, n: l.n }) : "") + '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>" + (l.story || []).map((t) => "<p>" + esc(t) + "</p>").join("");
-    h += '<div class="acts"><button type="button" class="warm" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
+    h += '<div class="acts"><button type="button" class="warm" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>' + veilLink();
     h += "<h3>" + (l.k === "sky" || l.k === "path" || l.k === "road" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m, i) => "<li>" + (stops[i] ? '<button type="button" class="lk" data-stop="' + i + '">' + esc(m) + "</button>" : esc(m)) + "</li>").join("") + "</ol>";
     /* each with its picture and its line, as in the list, so that a road or a ley can be followed from one thing to the next */
     const thing = (o) => o[0] === "p" ? byId[o[1]] : o[0] === "a" ? A.find((x) => x.id === o[1]) : H.find((x) => x.id === o[1]);

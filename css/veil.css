@@ -91,3 +91,6 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #card.v-scan p{margin-top:7px}
 @media (max-height:480px){#card.v-scan{max-height:60vh;right:auto;width:46vw}}
 .trying #card.v-scan{background:#0a0e10}
+#start h2{font-size:1.35rem;margin:14px 0 0}
+#start details{color:var(--ash)}#start summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#start details p{margin:0 0 10px!important}
+.v-go2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.v-get{display:inline-flex;align-items:center;min-height:44px}
