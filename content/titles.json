@@ -14,8 +14,8 @@
  "themes.html": {
   "title": "Haunted road trips by theme: coasts, towns and ghosts"
  },
- "calendar.html": {
-  "title": "Ghost calendar: the nights they come back"
+ "almanac.html": {
+  "title": "Tonight's almanac: a calendar of ghosts and old days"
  },
  "patterns.html": {
   "title": "Patterns: ghosts, witches, ley lines and crop circles",
@@ -60,5 +60,9 @@
  "story-willington.html": {
   "title": "The night at Willington Mill: a haunted house in 1840",
   "desc": "In 1840 a doctor who didn't believe in ghosts sat up all night in a haunted mill near Newcastle. By one they were carrying him down the stairs."
+ },
+ "veil.html": {
+  "title": "Beyond the veil: ghosts and ley lines through your phone",
+  "desc": "Hold your phone up and see the ley lines, old roads and ghosts around you, laid over the real hills. It can lead you to one, or look for hidden shapes."
  }
 }

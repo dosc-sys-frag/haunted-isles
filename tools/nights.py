@@ -36,7 +36,7 @@ def sheet(ids, port_page):
     for i in ids:
         if i not in drawn()[0] or not of(i): continue
         e = of(i)[0]; on = f"?on={e['month']}-{e['day']}"; S = []
-        for u, js in ((f'calendar.html{on}', None), (f'index.html{on}#p-{i}', None), (f'index.html{on}&again=1#p-{i}', "(document.querySelector('.nt-date.hot')||document.body).scrollIntoView({block:'center'})")):
+        for u, js in ((f'almanac.html{on}', None), (f'index.html{on}#p-{i}', None), (f'index.html{on}&again=1#p-{i}', "(document.querySelector('.nt-date.hot')||document.body).scrollIntoView({block:'center'})")):
             g = port_page(u); g.wait_for_timeout(5200)
             if js: g.evaluate(js); g.wait_for_timeout(900)
             S.append(Image.open(io.BytesIO(g.screenshot())).convert('RGB')); g.context.close()

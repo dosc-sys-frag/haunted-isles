@@ -1,10 +1,10 @@
 {
 "about.html": [
-"498b78c48e",
-"2026-12-26"
+"65c9bdd1cd",
+"2026-12-28"
 ],
-"calendar.html": [
-"da526cd972",
+"almanac.html": [
+"8f443ee1d0",
 "2026-12-28"
 ],
 "counties/aberdeenshire/index.html": [
@@ -240,7 +240,7 @@
 "2026-12-27"
 ],
 "customs/wassail/index.html": [
-"ffc40a0bcf",
+"772b387c91",
 "2026-12-28"
 ],
 "ghost-guide.html": [
@@ -248,7 +248,7 @@
 "2026-12-27"
 ],
 "index.html": [
-"9fc688135b",
+"66f295adae",
 "2026-12-28"
 ],
 "patterns.html": [
@@ -3308,7 +3308,7 @@
 "2026-12-28"
 ],
 "privacy.html": [
-"34e0b29fef",
+"22aadc9c36",
 "2026-12-28"
 ],
 "scariest.html": [
@@ -3506,5 +3506,9 @@
 "themes/york/index.html": [
 "19ca585c4f",
 "2026-12-27"
+],
+"veil.html": [
+"42338434f1",
+"2026-12-28"
 ]
 }

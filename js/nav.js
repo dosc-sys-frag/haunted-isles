@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const I = {
+    almanac: '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><path d="M17 4v4M15 6h4"/>',
     map: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/>',
     places: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>',
     trips: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
@@ -12,10 +13,11 @@
     /* a lantern, for the page that is the visitor's own */
     account: '<path d="M9.5 6.5h5M10 6.5V5a2 2 0 0 1 4 0v1.5M8.5 9h7l1 9.5h-9zM7 18.5h10M12 12.2c1.2 1.3 1.6 2.3 1.6 3.1a1.6 1.6 0 0 1-3.2 0c0-.8.4-1.8 1.6-3.1z"/>',
   };
-  const MAIN = [["map", "Map", "index.html"], ["places", "Places", "places.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
+  /* the almanac is in the bar, and Places comes first under More (James, 28 December 2026) */
+  const MAIN = [["almanac", "Almanac", "almanac.html"], ["map", "Map", "index.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first in More, lit, with a lantern. The ghost diary is reached from it (James, 25 December) */
-  const MORE = [["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["calendar", "Calendar", "calendar.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const MORE = [["places", "Places", "places.html"], ["veil", "Beyond the veil", "veil.html"], ["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
@@ -23,13 +25,13 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
-    MORE.map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
+    MORE.filter((p) => p[0] !== "veil").map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu"' + (inMore ? ' data-on="1"' : "") + ">" + icon("more") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
   /* The phone menu lives outside the bar, as its own layer, so nothing in the bar can swallow its taps. */
   const shade = document.createElement("div"); shade.className = "sn-shade"; shade.hidden = true;
   const menu = document.createElement("div"); menu.className = "sn-menu"; menu.id = "sn-menu"; menu.hidden = true;
-  menu.innerHTML = MORE.map((p) => link(p, false)).join("");
+  menu.innerHTML = MORE.map((p) => (p[0] === "veil" ? link(p, false).replace("<a ", '<a class="byv" ') : link(p, false))).join("");   /* the camera page is only for something that can be held up */
   document.body.appendChild(shade); document.body.appendChild(menu);
   const btn = nav.querySelector(".sn-more");
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };
@@ -42,14 +44,14 @@
     document.querySelectorAll("a[data-you]").forEach((a) => { const s = a.querySelector(".sn-lone"); if (lone) { a.dataset.lone = "1"; if (!s) a.insertAdjacentHTML("beforeend", '<small class="sn-lone">Only on this ' + (matchMedia("(min-width:760px)").matches ? "computer" : "phone") + "</small>"); } else { delete a.dataset.lone; if (s) s.remove(); } });
   };
   kept(); ["hi-kept", "hi-synced", "storage", "pageshow"].forEach((e) => addEventListener(e, kept));
-  /* a small moon beside Calendar, and on More while Calendar is behind it, on the days when something comes back or happened (James, 27 December). The days are the calendar's own. ?on=12-31 tries another day, as it does in js/night.js */
+  /* a small moon beside Almanac on the days when something comes back or happened (James, 27 December). The days are the calendar's own. ?on=12-31 tries another day, as it does in js/night.js */
   const moon = async () => {
     let on = new URLSearchParams(location.search).get("on"), n = new Date(), yes = null; try { on = on || sessionStorage.getItem("hi-on"); } catch (e) {}
     const day = /^\d+-\d+$/.test(on || "") ? on.split("-").map(Number).join("-") : n.getMonth() + 1 + "-" + n.getDate();
     try { const k = (sessionStorage.getItem("hi-moon") || "").split(":"); if (k[0] === day) yes = k[1] === "1"; } catch (e) {}
     if (yes === null) { try { yes = Object.values(await (await fetch("data/nights.json")).json()).some((l) => l.some((x) => x[1] && x[0] + "-" + x[1] === day)); } catch (e) { return; } try { sessionStorage.setItem("hi-moon", day + ":" + (yes ? 1 : 0)); } catch (e) {} }
-    document.querySelectorAll('.site-nav a[href="calendar.html"],.sn-menu a[href="calendar.html"]').forEach((a) => { const w = a.querySelector(".vh"); if (w) w.remove(); if (yes) { a.dataset.moon = "1"; a.insertAdjacentHTML("beforeend", '<b class="vh">, there is something on this date</b>'); } else delete a.dataset.moon; });
-    if (yes && here !== "calendar") btn.dataset.moon = "1"; else delete btn.dataset.moon;
+    document.querySelectorAll('.site-nav a[href="almanac.html"],.sn-menu a[href="almanac.html"]').forEach((a) => { const w = a.querySelector(".vh"); if (w) w.remove(); if (yes) { a.dataset.moon = "1"; a.insertAdjacentHTML("beforeend", '<b class="vh">, there is something on this date</b>'); } else delete a.dataset.moon; });
+    delete btn.dataset.moon;
   };
   moon(); addEventListener("pageshow", (e) => { if (e.persisted) moon(); });
   shade.addEventListener("click", () => set(false));
@@ -67,7 +69,7 @@
   addEventListener("load", () => setTimeout(() => { if (!window.LATER) Menu(); }, 3000));
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
-  const NAMED = { calendar: "Calendar", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
+  const NAMED = { almanac: "Almanac", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), n = document.body.dataset.back || NAMED[document.body.dataset.page]; if (!a || !n) return; try { sessionStorage.setItem("hi-back", JSON.stringify([n, location.pathname + location.search + (document.body.dataset.page === "places" && !document.body.dataset.back ? location.hash : ""), Date.now()])); } catch (x) { /* no storage */ } }, true);
   /* the arrow at the top of a suggested trip or a theme goes back to the page that sent them there, by its name: "← County Meath" (James, 28 December 2026). From the list of suggestions, or from outside, it says "← Suggestions" */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href*="themes/"]'); if (!a || document.body.dataset.page === "theme") return; const n = document.body.dataset.page === "trips" ? "Trips" : document.body.dataset.page === "themes" ? "" : document.body.dataset.back || NAMED[document.body.dataset.page]; try { if (n) sessionStorage.setItem("hi-from", JSON.stringify([new URL(a.href, location.href).pathname, n, location.pathname + location.search])); else sessionStorage.removeItem("hi-from"); } catch (x) { /* no storage */ } }, true);

@@ -520,6 +520,22 @@ The ghost face and the picture of the place on a place page are information, not
 
 **Every caption stands by itself** (James, 24 December). Whoever reads it may not have seen the one beside it, and may not know the story. Say who the people are, where it happened and what story it belongs to. Never "the same witches", "again", "another one" or "there was already a second part", which only make sense to somebody who knows the rest.
 
+## The almanac
+
+`almanac.html` took the calendar's place on 28 December 2026 (James: "Do them all... Let's just get it on and live"). `calendar.html` passes people on, with whatever was on the end of its address.
+
+- **What is where.** `js/almanac.js` finds what belongs to tonight, `js/sky.js` is the moving picture and its weather, `js/heavens.js` works out the sun and the moon, and `tools/almanac.py` writes the old days on the page and `data/almanac.json`. The wheel is still the calendar's: `js/year.js` and `content/calendar.json`.
+- **Only what's coming up** (James, 28 December, 14:08 to 14:12: "Otherwise, where's our time and place thing gone?"). The page has the next three old days, and up to four that are due back, nearest first when there's a town or county. **Nothing is on it twice.** The full lists are on the page but hidden, because the wheel reads them: never show them again. Turning the wheel to an old day tells it there and then, with nothing to tap through to. Headings aren't labels, such as "Every night with something on it".
+- **The night you were born** gives a mark (the week, the sun's sign and that night's moon), the old lore with its sources in a comment, and what was about in their time. Nothing they put in is kept or sent.
+- **The signs in the sky** are `SIGNS` in `js/sky.js`: faint, behind the cloud, never the six-pointed star. **There's no drawn stand-in for the paintings any more.** Until they've come it stays dark.
+- **The etchings and the handwriting** go through the filter `etch` (`tools/almanac.py`), which wears them away. The hand is La Belle Aurore.
+- **Counties** for the town box are in `data/counties.json`.
+- **To look at another night:** `?on=10-31&hr=23.5&wx=snow&town=Galway`. `wx` is fog, thunder, rain, snow, wind, clear or cloud.
+- **The old days** are in `content/olddays.json`, and the top of `tools/almanac.py` says what each one has. One gets in if people did something about it at the door, the hearth or in the field, and something was thought to be abroad. It needs a source. It's told as if it's still going on, and it goes by the name it has where the reader is. A new one needs a drawing in `M`. Leave out names from the last century: Mabon, Ostara, Litha.
+- **The pictures** are James's: one place at four times of day, and with snow. He painted the day one with snow, and `tools/almanac/snow.py` lit it for the other three. `tools/almanac/cut.py` cuts each into layers. The originals are on the branch `claude/almanac-pictures`.
+- **The weather** is MET Norway's, asked for only once a town is given, and kept for half an hour at least. Its credit has to stay. A place that belongs to a kind of weather goes in `WX` in `tools/almanac.py`, once its story has been read and the weather is really part of it.
+- **A ghost with a night of its own** is left out of "Nearest" on every other night. That comes from the calendar.
+
 ## Files and their marks
 
 `tools/build.py` ends by marking every script and style sheet a page asks for with what is in it (`js/nav.js?v=1a2b3c4d`, from `tools/stamp.py`). The mark keeps a page and its scripts together on phones that have an older copy. So: change a script, then run `python3 tools/build.py` before publishing, even if nothing else changed. Never write a `?v=` by hand. `tools/check.py` says if a page is out of step. **The map's software is our own copy** (`js/maplibre-4.7.1.js`, `css/maplibre-4.7.1.css`; James, 27 December), so that the map doesn't wait on another company's server. It has its version in its name and no mark, and phones keep it. To change the version, add the new files under a new name and change the name everywhere it's asked for: `index.html`, `js/`, `tools/`.
@@ -579,5 +595,7 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 ## What is in a picture
 
 `content/alt.json` has a line for every place's main picture, saying what is really in it. Search engines and people who can't see the picture read it. Look at the picture before writing it, and don't call it the place if it shows something near by. `check.py` stops at a picture with no line. `tools/build.py` makes the middle-sized copy for the rows (`_m.webp`) by itself.
+
+**Beyond the veil: where it turns up** (James, 28 December, 14:16: "make sure it turns up wherever it needs to turn up"). The page is called "Beyond the veil", and the link to it always says "Look beyond the veil", except on the almanac. It's a button on the map, and it's in the phone's More menu, Near me, a place's entry and its own page, a ley or an old road, a trip, the almanac under the nearest hauntings, and About. **Everything that leads to it has the class `byv`, which hides it on a computer,** where the page itself says that it's made for a phone. `veil.html?to=ID` leads to one place, and `?to=ID,ID` to several. `tools/build.py` marks the places that it may lead to (`led`): never one that's private or dangerous, or whose visiting note says anything like it, because it points straight there. The map's button says its name until somebody has pressed Start once (`hi-veil-used`).
 
 **What the scan looks for.** `js/veil-eye.js` finds what stands out in the camera's picture (long edges, roof points, tops against the sky, arches, circles, doorways) and `js/veil-scan.js` tries the old shapes on them. Every shape has a line saying what the lights are, then one of several old things about it, and each of those has to be true or really told. A shape is only kept when nudged copies hardly ever do as well. If nothing holds, the best of what nearly did is shown dimmer, and the card says that it's a faint one. `node tools/test/scan.js` has to say "as it should be".

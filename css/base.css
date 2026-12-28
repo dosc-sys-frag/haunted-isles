@@ -265,3 +265,6 @@ main:has(.month:not([hidden]) .tale) .soon{display:none}
 /* what the light on More means, for somebody with no account */
 .sn-menu a[data-you] .sn-lone{margin-left:auto;padding-left:12px;font:400 .85rem/1.2 var(--body);letter-spacing:0;text-transform:none;color:#e9a24a;white-space:nowrap}
 .sn-links a[data-you] .sn-lone{display:none}.sn-links a[data-you][data-lone]::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#e9a24a;box-shadow:0 0 7px 1px rgba(233,162,74,.8);vertical-align:middle}
+
+/* anything that leads to the camera page is only for a phone or a tablet */
+@media (hover:hover) and (pointer:fine){.byv{display:none!important}}

@@ -21,7 +21,7 @@ def data(c):
     ev = {'@type': 'Event', 'name': v['name'], 'startDate': v['start'], 'endDate': v['end'], 'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'description': v['say'], 'image': head.SITE + f'img/{v["im"]["f"]}.jpg', 'url': v['url'],
           'location': {'@type': 'Place', 'name': 'Gibbet Oak Farm', 'address': {'@type': 'PostalAddress', 'streetAddress': 'Appledore Road', 'addressLocality': 'Tenterden', 'addressRegion': 'Kent', 'postalCode': v['postcode'], 'addressCountry': 'GB'}, 'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lon']}},
           'organizer': {'@type': 'Organization', 'name': v['by'], 'url': v['url']}, 'offers': {'@type': 'Offer', 'url': v['url'], 'price': v['price'], 'priceCurrency': 'GBP'}}
-    return head.ld(art, ev, head.trail(('Calendar', 'calendar.html'), (c['title'], f'customs/{c["id"]}/')))
+    return head.ld(art, ev, head.trail(('Almanac', 'almanac.html'), (c['title'], f'customs/{c["id"]}/')))
 def write():
     G = {p['id']: p for p in J('data/guide.json')['places']}
     for c in all_():
@@ -52,9 +52,9 @@ def write():
 <link href="css/base.css" rel="stylesheet">
 <link href="css/story.css" rel="stylesheet">
 </head>
-<body class="st scroll custom" data-page="calendar">
+<body class="st scroll custom" data-page="almanac">
 <canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
-<header class="st-top"><a href="calendar.html">&larr; Calendar</a>{SND}</header>
+<header class="st-top"><a href="almanac.html">&larr; Almanac</a>{SND}</header>
 <main>
 <section class="cover"><div class="eyebrow">{e(c["where"])} &middot; {e(c["when"])}</div><h1>{e(c["title"])}</h1><p class="tag">{e(c["tag"])}</p><button type="button" class="go" id="go">{e(c["begin"])}</button><a class="ev-first" href="{url}#night" data-next>{e(v["near"].split(",")[0])}, {e(v["label"].split(" ",1)[1])}: tickets</a></section>
 {beats}{after}

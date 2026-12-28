@@ -4,14 +4,16 @@
 (function () {
   "use strict";
   const pid = (a) => a.dataset.p || (a.getAttribute("href").match(/#p-([\w-]+)/) || [])[1];
+  /* an old day with nothing else on it has its scratched mark in the middle (tools/almanac.py) */
+  const SEAL = {}, seal = (s) => { if (!SEAL[s]) { const i = new Image(); i.onload = () => dirty(); i.src = "data:image/svg+xml," + encodeURIComponent(s.replace(/>/, '><filter id="e" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G" result="a"/><feTurbulence type="fractalNoise" baseFrequency=".16 .24" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 0 -.8" result="w"/><feComposite in="a" in2="w" operator="in" result="d"/><feComponentTransfer in="a" result="f"><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode in="f"/><feMergeNode in="d"/></feMerge></filter><g filter="url(#e)">').replace("</svg>", "</g></svg>").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" fill="none" stroke="#dcc48f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" ')); SEAL[s] = i; } return SEAL[s]; };
   const box = document.getElementById("year"); if (!box || !window.Night) return;
   const TAU = Math.PI * 2, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (x) => { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
   const LEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], MON = "January February March April May June July August September October November December".split(" "), START = LEN.map((_, i) => LEN.slice(0, i).reduce((a, b) => a + b, 0));
-  const at = (m, d) => (START[m - 1] + d - 0.5) / 366 * TAU, COL = { back: "255,150,60", sun: "226,200,96", was: "150,220,210" };
+  const at = (m, d) => (START[m - 1] + d - 0.5) / 366 * TAU, COL = { back: "255,150,60", sun: "226,200,96", was: "150,220,210", old: "214,196,255" };
   /* the nights, from the list below */
   const by = {}; document.querySelectorAll("#months .month").forEach((s) => s.querySelectorAll("li").forEach((li) => { const d = +li.dataset.d, m = +s.dataset.m; if (!d) return; const k = m + "-" + d; (by[k] = by[k] || { m, d, a: at(m, d), li: [] }).li.push(li); }));
   const L = Object.values(by).sort((a, b) => a.a - b.a); if (!L.length) return;
-  L.forEach((x) => { x.kind = ["back", "sun", "was"].find((k) => x.li.some((l) => l.dataset.k === k)); x.icons = [...new Set(x.li.map((l) => pid(l.querySelector("a"))).filter((p) => Drawn.D[p]))]; });
+  L.forEach((x) => { x.kind = ["back", "sun", "was", "old"].find((k) => x.li.some((l) => l.dataset.k === k)); x.mark = (x.li.find((l) => l.dataset.mark) || { dataset: {} }).dataset.mark; x.icons = [...new Set(x.li.map((l) => pid(l.querySelector("a"))).filter((p) => Drawn.D[p]))]; });
   box.innerHTML = '<div class="yw" aria-hidden="true"><canvas class="yc"></canvas><div class="yr"></div><div class="yz"></div><div class="yt"><b></b><span></span></div></div><div class="yb"><button type="button" data-g="-1">&larr; Earlier</button><button type="button" data-g="1">Later &rarr;</button></div><ul class="cal" aria-live="polite"></ul>'; box.hidden = false;
   const w = box.querySelector(".yw"), ring = w.querySelector(".yr"), cv = w.querySelector("canvas"), g = cv.getContext("2d"), yt = w.querySelector(".yt"), ul = box.querySelector("ul");
   /* the picture is a little bigger than the wheel all round, so that the tallest spike has room */
@@ -92,6 +94,7 @@
     /* the bigger drawings, coming up out of the ground */
     if (I.length) { const [wide, left] = I.length > 1 ? [0.31, 0] : fit(I[0]), tall = S * 0.27, q = g.createRadialGradient(c, gy, 0, c, gy, S * 0.27); q.addColorStop(0, "rgba(255,140,46," + 0.36 * e + ")"); q.addColorStop(1, "rgba(255,140,46,0)"); g.save(); g.beginPath(); g.rect(0, 0, S, gy); g.clip(); g.fillStyle = q; g.fillRect(c - S * 0.27, gy - S * 0.27, S * 0.54, S * 0.27); g.restore();
       g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.length > 2 ? parade(I, n, c, gy + (1 - e) * tall) : I.forEach((id, i) => Drawn.draw(g, id, c + left * S + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); }
+    if (!I.length && cur.mark) { const im = seal(cur.mark), w2 = S * 0.2; if (im.complete && im.naturalWidth) { const h = g.createRadialGradient(c - S * 0.04, gy - S * 0.1, 0, c - S * 0.04, gy - S * 0.1, S * 0.17); h.addColorStop(0, "rgba(214,176,110," + 0.2 * e + ")"); h.addColorStop(1, "rgba(214,176,110,0)"); g.fillStyle = h; g.fillRect(c - S * 0.25, gy - S * 0.28, S * 0.42, S * 0.28); g.globalAlpha = e; g.drawImage(im, c - S * 0.04 - w2 / 2, gy - w2 - S * 0.012 + (1 - e) * S * 0.05, w2, w2); g.globalAlpha = 1; } }
     const q = g.createLinearGradient(c - S * 0.22, 0, c + S * 0.22, 0); q.addColorStop(0, "rgba(169,216,210,0)"); q.addColorStop(0.5, "rgba(169,216,210,.75)"); q.addColorStop(1, "rgba(169,216,210,0)"); g.fillStyle = q; g.fillRect(c - S * 0.22, gy, S * 0.44, 1.2);
   }
   let last = 0; function frame(n) {
