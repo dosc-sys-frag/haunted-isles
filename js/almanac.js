@@ -106,6 +106,8 @@
     $("#al-town").hidden = !!town; $("#al-at").hidden = !town; if (town) $("#al-at b").textContent = town.n;
     /* the old day: tonight's own takes the top of the page, and the next one is a line in the margin. In the small hours it's still the night before */
     const R = round(k.eve), T = R.filter((x) => x[1] === 0), A = R.find((x) => x[1] === -1), B = R.find((x) => x[1] > 0), old = $("#al-old"), near = $("#al-near"); old.textContent = near.textContent = "";
+    /* who lit the lantern: fog, thunder and snow, the night of an old day, and about one other night in four for no reason that anybody knows. Never in a high wind. By day, only for fog and thunder */
+    { const h = Math.imul(Math.floor(Date.UTC(k.eve.getFullYear(), k.eve.getMonth(), k.eve.getDate()) / 864e5), 2654435761) >>> 28, lost = W === "fog" || W === "thunder"; S.set({ lamp: W !== "wind" && (k.time === "day" ? lost : lost || W === "snow" || T.length > 0 || h < 4) }); }
     for (const [o] of T) { const n = E("section", "al-day"); n.innerHTML = o.svg; n.append(E("h2", "", called(o)), E("p", "", told(o))); if (o.more) { const m = E("p"); m.innerHTML = o.more; n.append(m); } old.append(n); }
     if (!T.length && A && A[0].after) near.append(E("p", "al-last", "Last night was " + called(A[0]) + ". " + A[0].after));
     UP = R.filter((x) => x[1] > 0 && x[1] < 45).slice(0, 4); EVE = k.eve; WHEN = (o, n) => (n > 1 ? cap(nights(n)) : (k.time === "night" || (k.time === "dawn" && k.eve.getDate() !== k.d.getDate()) ? (/Eve$|Night$|moon$/.test(called(o)) ? "When it gets dark again" : "When it gets light") : /Eve$|Night$|moon$/.test(called(o)) ? "Tomorrow night" : "Tomorrow")); once();
