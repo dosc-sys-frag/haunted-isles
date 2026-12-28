@@ -643,6 +643,12 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 **The words on the camera's cards are plain** (James, 18:57, on the hollow way: "gobbledygook wording"; 19:00: check the others). Somebody standing in a field reads them once. No Latin, no old spelling and no name that isn't explained, and nothing clever for a last line.
 
+**The hills** (James, 28 December, 19:23: "are we supposed to show hills with this rather than a flat horizon"). With the camera on, the real ones show. With it off, `js/veil-ground.js` draws them from the real heights. Whatever stands on the ground takes its height from `soil()`, so it follows the slope, and one in somebody's own house, or tried out with the camera on, stands on a flat floor. **Something behind a hill fades and is never cut off by the top of it** (19:25: "those things look odd when you do that").
+
+**Walking indoors** (19:26) is `js/veil-walk.js`. A phone's position is no use in a house, so three things say how far they've gone: a step that's hard enough to feel, the beat of a soft walk, and the camera's picture getting bigger as they go forward. While the phone only knows where it is to within about 15 metres or worse, it isn't allowed to pull them back. `python3 tools/test/walk.py` tries it with made-up walks. Only a real phone can say if it's right.
+
+**A shape that's been found stays** when its words are shut, a little quieter, until "Clear the shape" or another scan (19:31). A tap on it brings the words back.
+
 **Reading about something from the camera** opens on top of it (`window.open`, with the opener kept), and the way back is "The veil", the same word as the menu (James, 28 December, 18:56), which shuts it. Never send the camera page itself somewhere else: an iPhone asks for everything again.
 
 **Keeping it light.** James, 28 December: "it's killing the processor". So: one filter on the camera and no blend modes over it; the glowing sheet (`#see`) is drawn at about a phone's own size and never at three times it, with only the names sharp, on `#words`; thirty drawings a second; smoke at a quarter size; no layout read in the drawing loop; and `pace()` goes down a step on a phone that can't keep up. **The sound counts too:** it was the biggest part of all, so the wind is a file (`audio/bed_0dd85226.mp3`, which the map uses as well) and nothing plays on and on that's made live. Before adding anything to it, count what it draws and how much of the screen it covers.
