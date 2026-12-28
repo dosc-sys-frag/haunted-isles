@@ -1,7 +1,8 @@
-// The ferryman: everything the site sends by email. { do: "code" | "invite" | "stop" }
+// The ferryman: everything the site sends by email. { do: "code" | "invite" | "stop" | "tell" }
 // Open to anybody, so codes are held back by address, by connection and by day. Invitations are only for somebody who is signed in, and only a few a day.
 import { admin, cors, isEmail, json, scramble, send } from "./send.ts";
-import { codeMail, inviteMail, SITE } from "./mail.ts";
+import { codeMail, inviteMail, reportMail, SITE } from "./mail.ts";
+const FERRYMAN = "ferryman@thehauntedisles.co.uk";
 const clean = (s: unknown, n: number) => String(s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, n);
 const linky = (s: string) => /https?:|www\.|\b[a-z0-9-]+\.(com|co|net|org|io|uk|ru|xyz|info|biz|shop|top|link|me|ly|app|site|online)\b/i.test(s);
 // deno-lint-ignore no-explicit-any
@@ -49,9 +50,23 @@ async function stop(req: Request, b: Any) {
   return json(req, { ok: true });
 }
 
+// What somebody sent him from their ghost diary is already in `reports`, put there by the person themselves. This reads their own row and passes it on to his address, once.
+async function tell(req: Request, b: Any) {
+  const sb = admin(), { data: { user } } = await sb.auth.getUser((req.headers.get("authorization") || "").replace(/^Bearer /i, ""));
+  if (!user?.email) return json(req, { error: "sign-in" }, 401);
+  if (!/^[0-9a-f-]{36}$/.test(b.id || "")) return json(req, { error: "id" }, 400);
+  const { data: r, error } = await sb.from("reports").select("id,words,name,may_show,pictures,sent_at,told").eq("id", b.id).eq("user_id", user.id).maybeSingle();
+  if (error) throw error; if (!r) return json(req, { error: "id" }, 404);
+  if (r.told) return json(req, { ok: true });
+  if (!Deno.env.get("RESEND_API_KEY")) return json(req, { error: "off" }, 503);
+  if (!(await send(FERRYMAN, reportMail({ words: r.words, name: r.name, show: r.may_show, pictures: r.pictures, from: user.email, at: r.sent_at }), user.email))) return json(req, { error: "send" }, 502);
+  await sb.from("reports").update({ told: new Date().toISOString() }).eq("id", r.id);
+  return json(req, { ok: true });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(req) });
   if (req.method !== "POST") return json(req, { error: "post" }, 405);
-  try { const b = await req.json(), f = { code, invite, stop }[b.do as "code"]; return f ? await f(req, b) : json(req, { error: "do" }, 400); }
+  try { const b = await req.json(), f = { code, invite, stop, tell }[b.do as "code"]; return f ? await f(req, b) : json(req, { error: "do" }, 400); }
   catch (e) { console.error(e); return json(req, { error: "broken" }, 500); }
 });

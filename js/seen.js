@@ -20,7 +20,7 @@
   const spare = (v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem("hi-page") || "null"); if (v) localStorage.setItem("hi-page", JSON.stringify(v)); else localStorage.removeItem("hi-page"); } catch (e) {} return null; };
   async function save() {
     clearTimeout(wait); wait = 0; const e = now; if (!e) return true; const t = text(); if (!t && !e.p.length && !e.at) return true; e.t = t;
-    try { await Diary.put(e); if (!wait) spare(null); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); say(some(e) ? "Saved in the ghost diary" : ""); return true; } catch (x) { say("That couldn't be saved. Your device may be out of space.", true); return false; }
+    try { await Diary.put(e); if (!wait) spare(null); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); say(some(e) ? (Account.has() ? "Saved in the ghost diary" : "Saved on this " + Trips.DEV) : ""); return true; } catch (x) { say("That couldn't be saved. Your device may be out of space.", true); return false; }
   }
   function write(e) {
     now = e || { k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: "", p: [] }; now.p = now.p || [];
