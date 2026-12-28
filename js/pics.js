@@ -29,16 +29,16 @@
   const W = { kent: "medway", kentcoast: "kent-coast", wiltshire: "avebury", edinburgh: "edinburgh", london: "london", west: "dartmoor", boyne: "boyne", antrim: "antrim", road: "haunted-roads", stay: "stay-the-night", dusk: "good-at-dusk", seen: "famous", beasts: "beasts", sky: "lights-in-the-sky", witch: "witches", little: "fairies", heard: "heard-not-seen", devil: "the-devil", water: "water", sea: "sea-people", wells: "holy-wells", sleep: "sleeping-kings" };
   window.WENT = Object.fromEntries(Object.keys(W).map((k) => ["t-" + k, "themes/" + W[k] + "/"]));
   window.MAPPARTS = ["data/guide.json", "js/maplibre-4.7.1.js", "index.html", "css/maplibre-4.7.1.css", "https://tiles.openfreemap.org/styles/dark", "data/ancient.json"];
-  window.Ahead = (list) => { if (net.saveData || /2g/.test(net.effectiveType || "")) return; for (const u of list) if (u && !had.has(u)) { had.add(u); line = line.then(() => off.signal.aborted ? 0 : fetch(u, { priority: "low", signal: off.signal }).then((r) => (/\.html$/.test(u) ? r.text().then((t) => Ahead(t.match(/(?:js|css)\/[\w.-]+\?v=\w+/g) || [])) : r.arrayBuffer())).catch(() => {})); } };
+  window.Ahead = (list) => { if (net.saveData || /2g/.test(net.effectiveType || "")) return; for (const u of list) if (u && !had.has(u)) { had.add(u); line = line.then(() => off.signal.aborted ? 0 : fetch(u, { priority: "low", signal: off.signal }).then((r) => (/(\.html|\/)$/.test(u) ? r.text().then((t) => Ahead(t.match(/(?:js|css)\/[\w.-]+\?v=\w+/g) || [])) : r.arrayBuffer())).catch(() => {})); } };
 })();
 /* The moment somebody taps a link to another page, everything that is being drawn here stops, so that the phone has nothing else to do but open it. */
 (function () {
   "use strict";
   const raf = window.requestAnimationFrame.bind(window); let held = null, back = 0, sure = false;
   window.requestAnimationFrame = (f) => (held ? (held.push(f), 0) : raf(f));
-  const free = () => { clearTimeout(back); sure = false; if (!held) return; const h = held; held = null; h.forEach(raf); document.querySelectorAll(".going").forEach((a) => a.classList.remove("going")); };
+  const free = () => { clearTimeout(back); sure = false; if (!held) return; const h = held; held = null; h.forEach(raf); document.querySelectorAll(".going,.touched").forEach((a) => a.classList.remove("going", "touched")); };
   /* a finger on a link is enough to stop the drawing. If it turns out to be a scroll, it starts again. */
-  const touch = (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a && !held) { held = []; sure = false; clearTimeout(back); back = setTimeout(free, 1500); } }, not = () => { if (held && !sure) free(); };
+  const touch = (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) a.classList.add("touched"); if (a && !held) { held = []; sure = false; clearTimeout(back); back = setTimeout(free, 1500); } }, not = () => { if (sure) return; document.querySelectorAll(".touched").forEach((a) => a.classList.remove("touched")); if (held) free(); };
   addEventListener("touchstart", touch, { passive: true }); addEventListener("touchmove", not, { passive: true }); addEventListener("touchcancel", not); addEventListener("touchend", () => setTimeout(not, 350));
   addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]"); if (!a || sure || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute("download")) return;
@@ -47,4 +47,13 @@
     a.classList.add("going"); sure = true; held = held || []; clearTimeout(back); dispatchEvent(new Event("hi-leaving")); back = setTimeout(free, 6000);
   });
   addEventListener("pageshow", free);
+})();
+/* A big card for a Fireside tale or an old custom: its page is fetched as the card comes near the screen, so that a tap opens it at once (James, 27 December 2026: "really unresponsive").
+   Tales(root) does the same for cards that have just been written in, such as the ones in a place's panel. */
+(function () {
+  "use strict";
+  const eye = "IntersectionObserver" in window ? new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { eye.unobserve(x.target); Ahead([x.target.getAttribute("href")]); } }), { rootMargin: "500px 0px" }) : null;
+  window.Tales = (root) => { if (eye) root.querySelectorAll("a.tale").forEach((a) => eye.observe(a)); };
+  const go = () => setTimeout(() => Tales(document), 600);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();

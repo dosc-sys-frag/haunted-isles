@@ -246,6 +246,14 @@ html.ly-on{overflow:hidden}
 /* the way to an old custom's own page, from a place, a county or the calendar */
 .tale em{display:block;font-style:normal;font-size:.95rem;line-height:1.4;color:#e2dac6}
 .month .tale{aspect-ratio:auto;min-height:262px}
+/* a finger on the card shows straight away, and it stays lit until the page opens */
+.tale{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s,border-color .12s}.tale img{transition:filter .12s}.tale i{transition:background .12s,color .12s}
+.tale:is(.touched,.going,:active){transform:scale(.985);border-color:#ffc774}.tale:is(.touched,.going,:active) img{filter:brightness(1.25)}.tale:is(.touched,.going,:active) i{background:rgba(233,162,74,.55);color:#fff4e0}
+.tale.going i::after{content:"";display:inline-block;width:.75em;height:.75em;margin-left:.6em;vertical-align:-.08em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:talego .8s linear infinite}@keyframes talego{to{transform:rotate(1turn)}}
+/* the wassail picture stays at the top of its card, so that the two men's heads are clear of the words (James, 27 December 2026) */
+:is(#_,.tale[href*="customs/"]){min-height:352px;aspect-ratio:auto}
+:is(#_,.tale[href*="customs/"]) img{inset:-14px 0 auto;height:234px;object-position:40% 0;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+@media(min-width:700px){:is(#_,.tale[href*="customs/"]){min-height:450px}:is(#_,.tale[href*="customs/"]) img{inset:0 0 auto;height:450px;object-position:50% 45%}}
 /* an old custom's card on Trips and Places, until the night has been (tools/customs.py) */
 .soon{margin:36px 0 0}.soon h2{margin:0 0 12px;font-size:1.8rem}.soon .tale{margin:0;aspect-ratio:auto;min-height:270px}#themes .soon h2{font-size:1.5rem}@media(min-width:700px){.soon .tale{min-height:340px}}
 /* on the Calendar it is under the wheel, except when its own month is showing, which has the card at the top */
