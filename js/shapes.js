@@ -11,14 +11,17 @@ window.Shapes = function (o) {
   const loop = (c, mi) => Array.from({ length: 121 }, (_, i) => at(c, mi, (i / 120) * Math.PI * 2));
 
   /* ---------- the shapes ---------- */
-  function load(D) {
-    S = D.map((s) => {
+  const BRASS = "246,196,104";
+  const ready = (s) => {
       s.strokes = (s.lines || []).concat(s.path ? [s.path] : []); if (s.ring) { s.strokes.push(loop(s.ring.o, s.ring.mi)); if (s.ring.signs) s.inner = loop(s.ring.o, s.ring.mi * 0.78); } if (s.poly) s.strokes.push(s.poly.concat([s.poly[0]]));
       const all = s.strokes.flat(); s.box = s.view || [[Math.min(...all.map((q) => q[0])), Math.min(...all.map((q) => q[1]))], [Math.max(...all.map((q) => q[0])), Math.max(...all.map((q) => q[1]))]];
       return s;
-    });
-    t0 = performance.now(); light();
-  }
+  };
+  function load(D) { S = D.map(ready); t0 = performance.now(); light(); if (window.Coins) Coins.join(map, { star, begin }); }
+  /* The ferryman's star (js/coins.js). It isn't here at all until somebody has found the five coins. first: the coin is turning over now, so the map goes to it and waits */
+  let slow = false;
+  function star(first) { if (!by("ferryman")) S.push(ready(Coins.star())); if (!first) return; slow = true; open("ferryman", -1, true); from = performance.now() + 1e9; }
+  function begin() { from = performance.now(); const shown = () => { if (!document.body.classList.contains("star-rising")) return; removeEventListener("pointerdown", skip, true); document.body.classList.remove("star-rising"); document.body.classList.add("star-up"); setTimeout(() => document.body.classList.remove("star-up"), 1900); slow = false; }, skip = () => { from = performance.now() - 60000; setTimeout(shown, 500); }; setTimeout(() => addEventListener("pointerdown", skip, true), 2400); setTimeout(shown, calm ? 0 : 12400); }
   const by = (id) => S.find((s) => s.id === id);
   /* one light on a shape, as something that can be read */
   function thing(s, i) {
@@ -48,8 +51,9 @@ window.Shapes = function (o) {
       head.innerHTML = bar("shape", s.n, i + 1 + " of " + n, "The place before", "The next place") + '<div class="g-sp' + (x.pic ? "" : " no") + '">' + (x.pic ? '<img src="img/' + x.pic + '"' + (x.im ? o.crop(x.im) : "") + ' alt="">' : "") + "<div><b>" + esc(x.n) + "</b><small>" + esc(x.pl) + "</small>" + (x.tag ? '<p class="g-tag">' + esc(x.tag) + "</p>" : "") + '</div></div><p class="g-sh">' + esc(x.short) + "</p>" + (x.to ? '<div class="g-ft"><button type="button" class="g-go' + (x.t === "x" ? " far" : "") + '" data-g="read">' + esc(x.go) + "</button></div>" : "");
       body.innerHTML = '<div class="detail">' + onIt(s) + "</div>";
     } else {
-      head.innerHTML = bar("all", "All the shapes", S.indexOf(s) + 1 + " of " + S.length, "The shape before", "The next shape") + '<b class="g-n">' + esc(s.n) + "</b><small>Seen by " + esc(s.who) + " " + esc(s.when) + '</small><p class="g-tag">' + esc(s.tag) + '</p><div class="g-ft"><button type="button" class="g-lk" data-g="more"><span class="g-op">Read about it</span><span class="g-cl">Close</span></button></div>';
-      body.innerHTML = '<div class="detail">' + s.story.map((t) => "<p>" + esc(t) + "</p>").join("") + onIt(s) + "<h3>Read more</h3><ul class=\"links\">" + s.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul></div>";
+      if (s.star) head.innerHTML = bar("all", "All the shapes", S.indexOf(s) + 1 + " of " + S.length, "The shape before", "The next shape") + '<b class="g-n">' + esc(s.n) + '</b><p class="g-st">' + esc(s.story[0]) + '</p><div class="g-ft"><button type="button" class="g-go" data-g="tale">' + esc(s.go) + "</button></div>";
+      else head.innerHTML = bar("all", "All the shapes", S.indexOf(s) + 1 + " of " + S.length, "The shape before", "The next shape") + '<b class="g-n">' + esc(s.n) + "</b><small>Seen by " + esc(s.who) + " " + esc(s.when) + '</small><p class="g-tag">' + esc(s.tag) + '</p><div class="g-ft"><button type="button" class="g-lk" data-g="more"><span class="g-op">Read about it</span><span class="g-cl">Close</span></button></div>';
+      body.innerHTML = s.star ? '<div class="detail">' + onIt(s) + "</div>" : '<div class="detail">' + s.story.map((t) => "<p>" + esc(t) + "</p>").join("") + onIt(s) + "<h3>Read more</h3><ul class=\"links\">" + s.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul></div>";
     }
     body.scrollTop = 0; o.snap(wide() ? "half" : "slim"); fly(quick ? 0 : 1100); light(); return true;
   }
@@ -57,6 +61,7 @@ window.Shapes = function (o) {
     const g = e.target.closest("[data-g]"), r = e.target.closest("[data-s]"); if (!cur) return;
     if (r) return void open(cur.id, +r.dataset.s); if (!g) return; const n = cur.on.length, k = g.dataset.g, d = k === "prev" ? -1 : 1;
     if (k === "all") all(); else if (k === "shape") open(cur.id); else if (k === "more") o.snap(o.snapped() === "slim" ? "half" : "slim");
+    else if (k === "tale") { back = true; o.read(cur.to, "#g-" + cur.id, []); }
     else if (k === "read") { const x = thing(cur, spot), at = "#g-" + cur.id + "/" + x.id; back = true; o.read(x.to, at, cur.on.filter((q) => q[0] === "p").map((q) => q[1])); }
     else if (spot >= 0) open(cur.id, (spot + d + n) % n); else open(S[(S.indexOf(cur) + d + S.length) % S.length].id);
   }
@@ -101,13 +106,23 @@ window.Shapes = function (o) {
     const halo = (q, r, rgb, a, w) => { const g = c.createRadialGradient(q[0], q[1], Math.max(0, r - w), q[0], q[1], r + w); g.addColorStop(0, "rgba(" + rgb + ",0)"); g.addColorStop(0.5, "rgba(" + rgb + "," + a + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)"); c.fillStyle = g; c.beginPath(); c.arc(q[0], q[1], r + w, 0, 7); c.fill(); };
     const glow = (q, r, rgb, a) => { const g = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, "rgba(" + rgb + "," + a + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)"); c.fillStyle = g; c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); };
     const signs = (s, u, a) => { const R = s.ring; line(s.inner.map(P1), u, [a * 0.12, 5, a, 1], 4.1); for (let i = 0; i < 12; i++) { const g = (i / 12) * Math.PI * 2 + 0.26; line([P1(at(R.o, R.mi * 0.78, g)), P1(at(R.o, R.mi, g))], u >= 1 ? 1 : 0, [a * 0.1, 4, a * 0.8, 1], i * 0.7); } }, P1 = (q) => P(q[0], q[1]);
+    /* the ferryman's star: a line at a time, from the first place that was found, and never lifted. Then a light leaves each of the five for the middle, and the sea lights up */
+    const five = (s, k) => {
+      const e = calm ? 99 : ((now - from) / 1000) * (slow ? 1 : 2.2), Q = s.pts.map((p) => P(p.lon, p.lat)), m = P(s.mid[0], s.mid[1]), go = ez((e - 8) / 2.8), lit = ez((e - 10.3) / 1.6), puff = dab(BRASS), blob = (q, r, img, a) => { if (a <= 0) return; c.globalAlpha = Math.min(1, a); c.drawImage(img, q[0] - r, q[1] - r, r * 2, r * 2); c.globalAlpha = 1; };
+      s.strokes.forEach((l, i) => line(l.map(P1), ez((e - 1 - i * 1.32) / 1.3), [0.44 * k, 12, k, 1.3], i * 1.3 + 0.4, BRASS)); c.globalCompositeOperation = "lighter";
+      Q.forEach((q, i) => { const u = ez((e - 0.2 - i * 0.14) / 0.9); blob(q, 26 + (calm ? 0 : 2 * Math.sin(sec * 1.6 + i)), puff, 0.8 * u * k * (1 - 0.4 * go)); blob(q, 7, dab("255,246,220"), u * k); if (spot === i) halo(q, 15, "255,207,135", 0.95, 3); });
+      if (go > 0 && go < 1) Q.forEach((q) => { for (let j = 0; j < 9; j++) { const z = ez(Math.max(0, (e - 8) / 2.8 - j * 0.024)); blob([q[0] + (m[0] - q[0]) * z, q[1] + (m[1] - q[1]) * z], 14 - j, dab("255,236,196"), (1 - j / 9) * 0.95 * Math.min(1, (1 - go) * 6)); } });
+      if (lit > 0) { const sea = dab("110,214,226"); blob(m, 58 + (calm ? 0 : 5 * Math.sin(sec * 0.9)), sea, 0.75 * lit * k); blob(m, 10, dab("226,255,252"), 0.85 * lit * k); if (!calm) for (let j = 0; j < 3; j++) { const z = (sec / 5 + j / 3) % 1; halo(m, 8 + z * 46, "140,222,230", (1 - z) * 0.3 * Math.min(1, z * 5) * lit * k, 3.5); } }
+      c.globalCompositeOperation = "source-over";
+    };
     if (!one) {
       /* all of them at once. With everything else on the map they're faint from far out and come up as you go closer, and tapping the button brings them straight up (James, 28 December 2026), as the coloured lights do */
       const up = v.only || v.picked ? 1 : 0.2 + 0.8 * Math.max(0, Math.min(1, (map.getZoom() - 5.9) / 1.5));
-      S.forEach((s, i) => { const u = calm ? 1 : ez((now - t0 - 300 - i * 260) / 1900), k = up, Q = s.strokes.map((l) => l.map(P1)); Q.forEach((l) => line(l, u, [0.36 * k, 9, k, 1.1], i * 1.3 + 0.4)); if (s.inner) signs(s, u, 0.35 * k); const X = Q.flat(), x = X.map((q) => q[0]), y = X.map((q) => q[1]), b = [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)], m = Math.max(b[2] - b[0], b[3] - b[1]) < 34 ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null; if (m) { glow(m, 17, WHITE, 0.5 * u * k); halo(m, 8.5 + (calm ? 0 : 0.7 * Math.sin(now / 900 + i * 2)), WHITE, 0.62 * u * k, 3.2); } HIT.push([s, Q, m]); });
+      S.forEach((s, i) => { const u = calm ? 1 : ez((now - t0 - 300 - i * 260) / 1900), k = up, Q = s.strokes.map((l) => l.map(P1)); Q.forEach((l) => line(l, u, [0.36 * k, 9, k, 1.1], i * 1.3 + 0.4, s.star && BRASS)); if (s.inner) signs(s, u, 0.35 * k); const X = Q.flat(), x = X.map((q) => q[0]), y = X.map((q) => q[1]), b = [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)], m = Math.max(b[2] - b[0], b[3] - b[1]) < 34 ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null; if (m) { glow(m, 17, WHITE, 0.5 * u * k); halo(m, 8.5 + (calm ? 0 : 0.7 * Math.sin(now / 900 + i * 2)), WHITE, 0.62 * u * k, 3.2); } HIT.push([s, Q, m]); });
     } else {
       const s = one, u = calm ? 1 : ez((now - from - 700) / 2400), w = calm ? 1 : ez((now - from - 2300) / 1000), k = back && v.view !== "shape" ? 0.45 : 1; c.globalAlpha = 1;
       const full = [0.42 * k, 13, k, 1.5], thin = [0.28 * k, 9, 0.8 * k, 1.1], n = S.indexOf(s) * 1.3 + 0.4;
+      if (s.star) { five(s, k); c.restore(); return; }
       if (s.poly) { const T = s.poly.concat([s.poly[0]]).map(P1); (s.lines || []).forEach((l, i) => line(l.map(P1), u, thin, n + i)); const X = T.slice(1).map((q) => q[0]), Y = T.slice(1).map((q) => q[1]), mid = [X.reduce((a, b) => a + b) / X.length, Y.reduce((a, b) => a + b) / Y.length], R = Math.max(...T.map((q) => Math.hypot(q[0] - mid[0], q[1] - mid[1]))) || 1, air = c.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], R), b = (0.17 + 0.03 * Math.sin(sec * 0.7)) * w * k; air.addColorStop(0, "rgba(" + WHITE + "," + b + ")"); air.addColorStop(0.5, "rgba(" + WHITE + "," + b * 0.4 + ")"); air.addColorStop(1, "rgba(" + WHITE + ",0)"); c.fillStyle = air; c.beginPath(); T.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.fill(); line(T, w, full, n); } else s.strokes.forEach((l) => line(l.map(P1), u, full, n));
       if (s.inner) signs(s, u, 0.6 * k);
       if (s.ring && s.ring.spokes) { const m = P1(s.ring.o); s.pts.forEach((p) => line([m, P(p.lon, p.lat)], u >= 1 ? 1 : 0, [0.05 * k, 5, 0.34 * k, 1], p.lat)); }
@@ -136,7 +151,7 @@ window.Shapes = function (o) {
   /* the list of them, for the tray and for a search */
   function rows(ok) {
     const L = S.filter((s) => !ok || ok(s.n + " " + s.who + " " + s.tag + " " + s.pts.map((p) => p.n).join(" "))); if (!L.length) return null;
-    const ul = el("ul", "rows"); L.forEach((s) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph geo">' + small(s) + '</span><span><b>' + esc(s.n) + '</b><span class="pl">Seen by ' + esc(s.who) + " " + esc(s.when) + '</span><span class="tg">' + esc(s.tag) + "</span></span>"; b.addEventListener("click", () => open(s.id)); li.appendChild(b); ul.appendChild(li); }); return ul;
+    const ul = el("ul", "rows"); L.forEach((s) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph geo' + (s.star ? " brass" : "") + '">' + small(s) + '</span><span><b>' + esc(s.n) + '</b><span class="pl">' + (s.star ? "Found by you" : "Seen by " + esc(s.who) + " " + esc(s.when)) + '</span><span class="tg">' + esc(s.tag) + "</span></span>"; b.addEventListener("click", () => open(s.id)); li.appendChild(b); ul.appendChild(li); }); return ul;
   }
   return { load, open, off, draw, tap, rows, has: () => S.length, name: (h) => (by(h.slice(3).split("/")[0]) || { n: "The shape" }).n, again: () => cur && !back && open(cur.id, spot, true), stats: () => ({ cur: cur && cur.id, spot, back }) };
 };

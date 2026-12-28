@@ -207,7 +207,18 @@ The shapes that people have seen in the land, as a layer on the map with its own
 - **A point with no entry of its own** has an id that starts with `x-`, a few words in `x` that make sense read alone, and the id of the nearest story in `near`. When it gets an entry, take the `x-` id off the point and put the place's id in `on`.
 - **Say whose idea it was.** Never that the land made it, and never that it's proved.
 - **The way back:** a place opened from a shape has the shape's name at the top, and that and the phone's own Back both return to the same light.
-- **The ferryman's star isn't on the layer.** Nothing about it is to show until it has been found.
+- **The ferryman's star isn't on the layer** until somebody has found it. See the next section.
+
+## The ferryman's star
+
+A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman style and everything around it"). `js/coins.js` and `css/coins.css` have all of it but the drawing, which is `five()` in `js/shapes.js`.
+
+- **Never move or delete `knucker`, `brigidwell`, `scarborough`, `shovell` or `carabrownie`.** They're the five points. `check.py` stops if one goes. If the words of one change, make sure that its clue in `js/coins.js` still leads there: the site's search has to find it by something in the clue.
+- **It's a secret.** Nothing about it goes in a list, a count, a search result, the sitemap, a share picture or an email. It's the ninth shape only for somebody who has turned the coin over.
+- **Where the coin lies:** in the space after the last word of a paragraph, whichever has the most room, never the first. It's the same on a place's own page and in the map's panel. James likes how hidden it is, so leave its size and its place alone.
+- **Nothing about it is sudden** (James: "a bit harsh", and "a little bit more natural and organic in the way that it does things"). It glints slowly, as if by candlelight, it comes up out of the dark, and it never cuts to black. The back of the coin is the same drawing as the map (4.15 to a degree, round 4.7 west and 53.55 north), so it grows until its isles lie over the real ones and opens from the middle. If `img/coin-back.webp` is drawn again, keep those numbers.
+- **The coins are kept with the favourites,** as `coinknucker` and so on, and `coinstar` when it has been turned over, so that they follow an account with no change to the database. `Trips.favIds()` leaves them out.
+- **The button under the star** goes to Cantre'r Gwaelod at Borth until the Fireside tale is written. Then change `to` and `go` in `star()`.
 
 ## The camera test
 
