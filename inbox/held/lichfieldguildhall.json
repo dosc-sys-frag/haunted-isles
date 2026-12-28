@@ -68,5 +68,15 @@
   "lichfieldcavalier",
   "darwin",
   "foxlichfield"
- ]
+ ],
+ "held": {
+  "why": "Held back 28 December 2026: too many for Staffordshire (James, 09:41)",
+  "calendar": [],
+  "search": {
+   "title": "Lichfield Guildhall: the sheriff's wife",
+   "desc": "She's said to have been murdered on the stairs down to the old gaol at Lichfield Guildhall. It's in the council's meeting rooms that people see her."
+  },
+  "slug": "sheriffs-wife-at-lichfield-guildhall",
+  "themes": []
+ }
 }

@@ -4,7 +4,7 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"b605ed9d04",
+"d965d9f56f",
 "2026-12-28"
 ],
 "counties/aberdeenshire/index.html": [
@@ -192,7 +192,7 @@
 "2026-12-27"
 ],
 "counties/staffordshire/index.html": [
-"4d7af3009e",
+"656daffba8",
 "2026-12-28"
 ],
 "counties/stirling/index.html": [
@@ -875,10 +875,6 @@
 "04a7954700",
 "2026-12-26"
 ],
-"place:charlesblood": [
-"d25ea7b259",
-"2026-12-28"
-],
 "place:charlesfort": [
 "e05704bcf9",
 "2026-12-26"
@@ -1126,10 +1122,6 @@
 "place:darkentry": [
 "e363807e81",
 "2026-12-26"
-],
-"place:darwin": [
-"ac4ed67151",
-"2026-12-28"
 ],
 "place:dassettlight": [
 "910bdd69d1",
@@ -1991,16 +1983,8 @@
 "f8e445a112",
 "2026-12-27"
 ],
-"place:lichfieldcavalier": [
-"df0ea23168",
-"2026-12-28"
-],
 "place:lichfieldclose": [
 "c7329f9702",
-"2026-12-28"
-],
-"place:lichfieldguildhall": [
-"a68f2e1d7b",
 "2026-12-28"
 ],
 "place:lilley": [
@@ -2727,10 +2711,6 @@
 "eb38a78413",
 "2026-12-27"
 ],
-"place:scythebee": [
-"6776c026e3",
-"2026-12-28"
-],
 "place:selborne": [
 "f36046c737",
 "2026-12-27"
@@ -2738,10 +2718,6 @@
 "place:semerwater": [
 "5b82ab536f",
 "2026-12-26"
-],
-"place:sevensprings": [
-"fd7e50e66d",
-"2026-12-28"
 ],
 "place:sewerpigs": [
 "f5d5d8c7a6",
@@ -3300,7 +3276,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"432f395ecc",
+"c4a7ec854f",
 "2026-12-28"
 ],
 "plan.html": [
@@ -3356,7 +3332,7 @@
 "2026-12-28"
 ],
 "themes.html": [
-"b73ad2a3ce",
+"2f499edf96",
 "2026-12-28"
 ],
 "themes/antrim/index.html": [
@@ -3424,7 +3400,7 @@
 "2026-12-28"
 ],
 "themes/heard-not-seen/index.html": [
-"89ed414047",
+"6aeea16579",
 "2026-12-28"
 ],
 "themes/holy-wells/index.html": [
