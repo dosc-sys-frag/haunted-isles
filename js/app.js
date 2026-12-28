@@ -32,8 +32,10 @@
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
   const FONT = ["Noto Sans Regular"];
+  /* the ghosts of a big place that each have a spot of their own: content/walls/, the same ones that the veil uses. #k-dover-drummer opens on one of them */
+  const GHOSTS = P.flatMap((p) => (p.sp || []).map((s) => Object.assign({ p, home: p, key: p.id + "-" + s.id, pl: p.n + ", " + p.pl }, s))), ghostAt = (k) => GHOSTS.find((g) => g.key === k) || null;
   /* A link to one place opens on that place. It doesn't start with the whole country and travel. */
-  const first = (() => { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h), p = way ? byId[way[2]] : h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("s-") ? H.find((x) => x.id === h.slice(2)) : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
+  const first = (() => { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h), p = way ? byId[way[2]] : h.startsWith("p-") ? byId[h.slice(2)] : h.startsWith("k-") ? ghostAt(h.slice(2)) : h.startsWith("s-") ? H.find((x) => x.id === h.slice(2)) : h.startsWith("h-") ? H.find((x) => slug(x.n) === h.slice(2)) : null; return p || null; })();
   /* until the map is here, this stands in for it: it remembers what is to be listened for, and lets the rest go by */
   const later = [], C0 = first ? { lng: first.lon, lat: first.lat } : { lng: -3.6, lat: 54.6 }, FAKE = { on: (...a) => { later.push(["on", a]); }, once: (...a) => { later.push(["once", a]); }, getZoom: () => (first ? 9 : 4.6), getCenter: () => C0, unproject: () => C0, project: () => ({ x: innerWidth / 2, y: innerHeight / 3 }), getCanvas: () => document.createElement("canvas"), querySourceFeatures: () => [], queryRenderedFeatures: () => [] };
   let map = new Proxy({}, { get: (o, k) => FAKE[k] || (() => undefined) });
@@ -227,6 +229,15 @@
     if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
     map.easeTo({ center: at, zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 600 });
   }
+  /* one ghost of several at the same place. Its own few words, on a phone and a computer alike, and the way on is to the whole story */
+  function openGhost(g) {
+    cardList = GHOSTS.filter((x) => x.p === g.p).map((x) => ({ t: "k", x })); cardAt = cardList.findIndex((q) => q.x === g); cardBack = false; viaLine = null; onShape = false; st.view = "card"; st.cur = g.key; history.replaceState(null, "", "#k-" + g.key);
+    head.innerHTML = "<span><b>" + esc(g.n) + "</b><small>" + esc(g.pl) + '</small></span><span class="cd-step"><button type="button" data-by="-1" aria-label="The ghost before"' + (cardAt ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" data-by="1" aria-label="The next ghost here"' + (cardAt < cardList.length - 1 ? "" : " disabled") + ">" + ARROW[1] + "</button></span>";
+    head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openGhost(q.x); }));
+    const c = el("div", "card", '<p class="cd-tag" style="margin-top:0">' + esc(g.tag) + "</p><p>" + esc(g.t) + "</p>" + (g.a ? "<p>" + esc(g.a) + "</p>" : "") + '<div class="cd-go"><button type="button" class="cd-read" data-a="whole">Read about ' + esc(g.p.n) + "</button>" + (g.p.led ? veilLink(g.p.id) : "") + "</div>");
+    c.querySelector('[data-a="whole"]').addEventListener("click", () => { spot(null); if (wide()) openPlace(g.p.id); else { openPlace(g.p.id); setSnap("half"); } });
+    body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap(wide() ? "half" : "card"); highlight(null, null); spot(g); map.easeTo({ center: [g.lon, g.lat], zoom: Math.max(map.getZoom(), 15), offset: offs(), duration: 600 });
+  }
   function readCard() {
     const o = cardList[cardAt]; if (!o || st.view !== "card") return; cardBack = !wide(); st.order = cardList.filter((q) => q.t === "p").map((q) => q.x.id);
     if (o.t === "p") openPlace(o.x.id); else if (o.t === "h") openHaunt(o.x.i); else openAncient(o.x.i); setSnap("half");
@@ -369,7 +380,7 @@
   function layerVis() {
     const v = (on) => (on ? "visible" : "none");
     map.setLayoutProperty("haunts", "visibility", v(false)); map.setLayoutProperty("heatview", "visibility", v(st.heat));
-    for (const id of ["pins", "pins-l"]) map.setLayoutProperty(id, "visibility", v(want("haunt")));
+    for (const id of ["pins", "pins-l", "ghosts", "ghosts-l"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", v(want("haunt")));
     for (const id of ["anc", "anc-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && want("stones")));
     for (const id of ["leys", "leys-built", "leys-hit", "ley-hot", "ley-pts", "ley-pts-l"]) map.setLayoutProperty(id, "visibility", v(!st.heat && (want("ley") || want("road"))));
     if (map.getLayer("leys-hit")) map.setFilter("leys-hit", want("ley") && want("road") ? null : want("road") ? ["in", ["get", "k"], ["literal", ["road", "path"]]] : ["!", ["in", ["get", "k"], ["literal", ["road", "path"]]]]);
@@ -433,6 +444,8 @@
     map.addLayer({ id: "places-sel", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 17], "circle-color": "rgba(233,226,208,.18)", "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2 } });
     map.addLayer({ id: "places", type: "circle", source: "places", paint: { "circle-radius": rad, "circle-color": col, "circle-stroke-color": "#0d100f", "circle-stroke-width": 1.5 } });
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
+    if (GHOSTS.length) { map.addSource("ghosts", { type: "geojson", data: fc(GHOSTS.map((g) => ({ type: "Feature", geometry: { type: "Point", coordinates: [g.lon, g.lat] }, properties: { key: g.key, n: g.n, k: "haunt" } }))) }); map.addLayer({ id: "ghosts", type: "circle", source: "ghosts", minzoom: 13, paint: { "circle-radius": 14, "circle-opacity": 0 } });
+      map.addLayer({ id: "ghosts-l", type: "symbol", source: "ghosts", minzoom: 13, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#cfe6e1", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } }); }
     map.addLayer({ id: "me", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#e9e2d0", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 3 } });
 
     /* The markers people see are drawn by js/light.js. These stay so that they can be tapped. */
@@ -442,11 +455,12 @@
     const up = () => !st.heat || map.getZoom() > 8.4;
     lights = Light(map, { covered: () => !wide() && snap === "full", shapes: (c, P, v) => shapes && shapes.draw(c, P, Object.assign(v, { view: st.view, on: !st.heat && want("geo"), picked: st.on.has("geo"), only: only("geo") || (st.on.has("geo") && lined()), ley: want("ley") })), see: () => st.view === "shape" ? { place: true, haunt: true, folk: true, stones: true, strange: true, quiet: 0.3, ley: want("ley"), road: want("road"), tint: false, glow: st.look.mist, snow: false } : ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), tint: st.on.size > 0, leyOnly: st.on.size > 0 && lined(), glow: !st.heat && st.look.mist, snow: st.look.snow, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     if (location.hash.length > 3) lights.ready();
-    lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
+    lights.add("place", null, P); lights.add("pin", "haunt", H); if (GHOSTS.length) lights.add("ghost", "haunt", GHOSTS); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     map.on("click", (e) => {
       const pad = 14, box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
       if (st.view === "shape") { shapes.tap(e.point); return; }
+      const gf = map.getLayer("ghosts") ? map.queryRenderedFeatures(box, { layers: ["ghosts"] }) : []; if (gf.length) { openGhost(ghostAt(gf[0].properties.key)); return; }
       const pf = map.queryRenderedFeatures(box, { layers: ["places"] });
       if (pf.length) { let best = pf[0], bd = 1e9; for (const f of pf) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = f; } } if (wide()) openPlace(best.properties.id); else openCard({ t: "p", x: byId[best.properties.id] }); return; }
       const near = (layer) => { const f = map.queryRenderedFeatures(box, { layers: [layer] }); let best = null, bd = 1e9; for (const x of f) { const q = map.project(x.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = x; } } return best; };
@@ -463,7 +477,7 @@
       if (wf.length) toast(wf[0].properties.n + " accused of witchcraft, " + (wf[0].properties.pl || "this place"));
       else if (wide() ? st.view !== "list" : snap !== "peek") closeSheet();
     });
-    for (const id of ["places", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
+    for (const id of ["places", "ghosts", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", (e) => { if (e.originalEvent && st.where === "me" && gone()) st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
     /* town names arrive with the map's own pieces, sometimes just after it has stopped */
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
@@ -474,7 +488,7 @@
     Get("data/shapes.json").then((d) => { shapes.load(d); if (location.hash.startsWith("#g-")) route(); else if (st.view === "list" && (snap !== "peek" || wide())) renderList(); }).catch(() => {});
     layerVis(); placeFilter();
     /* a place opened before the map was here is left as it is being read; the map only goes to it */
-    if (early) { const x = st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null; if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
+    if (early) { const k = st.view === "card" ? ghostAt(st.cur) : null, x = k || (st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null); if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: k ? 15 : st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
     setSnap(wide() ? "half" : "peek");
     if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 76, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
@@ -535,6 +549,7 @@
     /* a trail from before there were themes: one of its stops opens by itself, and the trail goes to the theme that took its place */
     if (way && byId[way[2]]) { openPlace(way[2], true); return true; } if (window.WENT && WENT[h]) { location.replace(WENT[h]); return true; }
     if (h.startsWith("g-") && shapes && shapes.has()) { const g = h.slice(2).split("/"); if (shapes.open(g[0], g[1])) return true; }
+    if (h.startsWith("k-")) { const g = ghostAt(h.slice(2)); if (g) { openGhost(g); return true; } }
     if (h.startsWith("c-")) { const x = CC.find((y) => y.lon + "," + y.lat === h.slice(2)); if (x) { openCrop(x.i); map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 0 }); return true; } } if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (/^[pas]-/.test(h) && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } return false; }
   addEventListener("hashchange", () => { route() || renderList(); });
   if (first) { early = true; if (wide()) setSnap("half"); route(); }
