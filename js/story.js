@@ -22,7 +22,7 @@
     };
     /* the noises of a house at night, made here: bare feet, knuckles on a board, somebody walking overhead, boxes going down the stairs. Nothing keeps time and nothing repeats. */
     /* the sounds of the bus: the conductor's bell, the engine pulling and easing, and at the end a car telling its driver something. The two bells are made the same way. */
-    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1, pans: 1, horn: 1, irons: 1, guns: 1, chirp: 1 };
+    const ROAD = { bell: 1, engine: 1, warn: 1, moan: 1, pans: 1, horn: 1, irons: 1, guns: 1, chirp: 1, tam: 1 };
     /* blows on pots and pans. Each is worked out once and kept, and only so many are let sound together: the first version made every one from scratch, and a few quick taps had four hundred going at once, which broke up the sound on a phone. to: where it goes. v: how loud. kind: "near" for the reader's own pan */
     const PAN = { made: null, up: [], MAX: 12 };
     function pans() {
@@ -46,7 +46,7 @@
       const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = L[rand() * L.length | 0]; s.playbackRate.value = 0.94 + rand() * 0.12; g.gain.value = v; s.connect(g); g.connect(to); s.start(); PAN.up.push({ s, g, end: now + s.buffer.duration }); s.onended = () => { s.disconnect(); g.disconnect(); };
     }
     function roadNoise(n, g, send, set) {
-      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1, pans: 0.55, horn: 1.3, irons: 0.9, guns: 1.2, chirp: 0.6 }[n];
+      let alive = true, lvl = 0, timer = 0, rung = false; send.gain.value = { bell: 0.7, engine: 0.12, warn: 0.5, moan: 1.1, pans: 0.55, horn: 1.3, irons: 0.9, guns: 1.2, chirp: 0.6, tam: 0.8 }[n];
       const ding = (t, f, a, d, parts) => parts.forEach(([r, v, k]) => { const o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f * r; e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(a * v, t + 0.004); e.gain.exponentialRampToValueAtTime(0.0002, t + d * k); o.connect(e); e.connect(g); o.start(t); o.stop(t + d * k + 0.05); });
       if (n === "engine") {
         /* an old diesel a little way off: it never holds one note, it pulls, eases and drops */
@@ -79,6 +79,23 @@
         const note = (t, f, f2, d, v) => { const o = ac.createOscillator(), e = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2, t + d); e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(v, t + 0.008); e.gain.exponentialRampToValueAtTime(0.0002, t + d); o.connect(e); e.connect(g); o.start(t); o.stop(t + d + 0.02); };
         const sing = () => { if (!alive) return; if (lvl < 0.3) { timer = setTimeout(sing, 150); return; } let t = ac.currentTime + 0.05; const k = 0.95 + rand() * 0.1, c = 3 + (rand() * 3 | 0); for (let i = 0; i < 2; i++) { note(t, 5600 * k, 5000 * k, 0.09, 0.03); t += 0.16 + rand() * 0.03; } t += 0.05; for (let i = 0; i < c; i++) { note(t, 4300 * k, 3500 * k, 0.05, 0.025 * (1 - i * 0.1)); t += 0.075; } timer = setTimeout(sing, 2200 + rand() * 2600); };
         timer = setTimeout(sing, 150); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
+      }
+      if (n === "tam") {
+        /* the Apple Tree Man, while his face is in the trunk: a slow, low groaning that goes up and down as if there were words in it (James, 28 December 2026). A rough voice, through the shapes that a mouth makes, with the wood creaking as each word starts. The pitch is low, but most of what's heard is between 250 and 1100, because a phone can't play much under that */
+        const lp = ac.createBiquadFilter(), nz = SACore.noise(ac, "white", 2), M = [[300, 620], [460, 800], [560, 960], [390, 1040], [340, 760]]; lp.type = "lowpass"; lp.frequency.value = 1300; lp.Q.value = 0.3; lp.connect(g);
+        const say = () => { if (!alive) return; if (lvl < 0.12) { timer = setTimeout(say, 300); return; }
+          const t0 = ac.currentTime + 0.05, k = 3 + (rand() * 4 | 0), f = 80 + rand() * 12, e = ac.createGain(), am = ac.createGain(), src = ac.createGain(), saw = [1, 1.007, 0.5].map((m, i) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = "sawtooth"; a.gain.value = [0.5, 0.42, 0.3][i]; o.connect(a); a.connect(src); return [o, m]; });
+          /* the roughness: it catches as it goes, like a branch rubbing on another */
+          const rub = ac.createOscillator(), rg = ac.createGain(); rub.type = "triangle"; rub.frequency.value = 19 + rand() * 6; rg.gain.value = 0.3; am.gain.value = 0.7; rub.connect(rg); rg.connect(am.gain);
+          const mouth = [[7, 1], [8, 0.5]].map(([q, a]) => { const b = ac.createBiquadFilter(), v = ac.createGain(); b.type = "bandpass"; b.Q.value = q; v.gain.value = a; src.connect(b); b.connect(v); v.connect(am); return b; }); am.connect(e); e.connect(lp);
+          const pitch = (v, at) => saw.forEach(([o, m]) => o.frequency.linearRampToValueAtTime(f * m * v, at)), shape = (w, at) => mouth.forEach((b, i) => b.frequency.linearRampToValueAtTime(M[w][i], at));
+          let t = t0, w = rand() * M.length | 0, last = 0.9; saw.forEach(([o, m]) => o.frequency.setValueAtTime(f * m * last, t)); mouth.forEach((b, i) => b.frequency.setValueAtTime(M[w][i], t)); e.gain.setValueAtTime(0.0001, t);
+          for (let i = 0; i < k; i++) { const end = i === k - 1, d = (end ? 1.5 : 0.65) + rand() * 0.75, v = 0.55 + rand() * 0.45, up = end ? 1.02 : last > 1.08 ? 0.86 + rand() * 0.12 : 1.1 + rand() * 0.24; w = (w + 1 + (rand() * (M.length - 1) | 0)) % M.length;
+            for (let j = 0, q = t; j < 3 + rand() * 4; j++) { const c = ac.createBufferSource(), a = ac.createGain(), b = ac.createBiquadFilter(); b.type = "bandpass"; b.Q.value = 5; b.frequency.value = 330 + rand() * 260; c.buffer = nz; a.gain.setValueAtTime(0.2 * v, q); a.gain.exponentialRampToValueAtTime(0.001, q + 0.016); c.connect(b); b.connect(a); a.connect(lp); c.start(q, rand()); c.stop(q + 0.02); q += 0.018 + rand() * 0.03; }
+            pitch(up, t + d * 0.45); pitch(end ? 0.72 : up * 0.95, t + d); shape(w, t + d * 0.5); e.gain.linearRampToValueAtTime(v, t + d * 0.32); e.gain.linearRampToValueAtTime(v * 0.75, t + d * 0.7); t += d; e.gain.linearRampToValueAtTime(end ? 0.0001 : v * (0.12 + rand() * 0.25), t); last = up; }
+          [...saw.map((x) => x[0]), rub].forEach((o) => { o.start(t0); o.stop(t + 0.1); }); timer = setTimeout(say, (t - t0 + 1.2 + rand() * 2.4) * 1000); };
+        /* he's heard once he can be seen: his face takes a few seconds to come */
+        timer = setTimeout(say, 2300); return { set: (v) => { lvl = v; set(v); }, stop: () => { alive = false; clearTimeout(timer); } };
       }
       if (n === "irons") {
         /* rusty iron taking a weight as the wind turns it: a slow creak that catches and slips. Seldom, and never twice the same */
