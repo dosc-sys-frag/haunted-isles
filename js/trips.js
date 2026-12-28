@@ -158,6 +158,6 @@ window.Trips = (function () {
   /* Kept on this device and nowhere else. The first thing kept on a visit says so in full, and after that it is left alone (James, 27 December 2026: "we can let them do it, but it needs something there to say to save this properly"). */
   const DEV = matchMedia("(min-width:760px)").matches ? "computer" : "phone", JOIN = '<a href="account.html">Get a free account</a>';
   const lone = () => { if (window.Account && Account.has()) return false; try { if (sessionStorage.getItem("hi-said")) return false; sessionStorage.setItem("hi-said", "1"); } catch (e) {} return true; };
-  const kept = () => (lone() ? ["Only on this " + DEV + " for now.", " " + JOIN + " to keep it safe", 8000] : ["Kept in", ' <a href="account.html">Your Haunted Isles</a>', 5000]);
+  const kept = () => (lone() ? ["Only on this " + DEV + " for now.", " " + JOIN + " to keep it safe", 5000] : (window.Account && Account.has() ? ["Kept in", ' <a href="account.html">Your Haunted Isles</a>', 5000] : ["Kept on this " + DEV + ", in", ' <a href="account.html">Your Haunted Isles</a>', 5000]));
   return { world, extras, DEV, JOIN, kept, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();
