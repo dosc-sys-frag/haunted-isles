@@ -44,11 +44,24 @@
   }
  ],
  "im": {
-  "f": "wood_ross",
-  "w": 960,
-  "h": 720,
-  "own": 1,
-  "cap": "Somebody asleep in the tower room at Ross Castle, and the small fingers that touched their eyes"
+  "f": "nightmare-schmidt-after-fuseli",
+  "w": 1200,
+  "h": 1002,
+  "c": {
+   "a": "Stipple engraving by M. J. Schmidt after Henry Fuseli, Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/wu5yny24"
+  },
+  "cap": "The Nightmare, engraved after the painting by Henry Fuseli",
+  "x": [
+   {
+    "f": "wood_ross",
+    "w": 960,
+    "h": 720,
+    "own": 1,
+    "cap": "Somebody asleep in the tower room at Ross Castle, and the small fingers that touched their eyes"
+   }
+  ]
  },
  "looked": "The one account doesn't give a name. George Du Noyer drew the castle in 1864, for the Royal Society of Antiquaries of Ireland, and that would be the picture to have. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
  "ex": null

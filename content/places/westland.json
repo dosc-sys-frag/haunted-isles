@@ -37,11 +37,24 @@
   }
  ],
  "im": {
-  "f": "wood_westland",
-  "w": 960,
-  "h": 720,
-  "own": 1,
-  "cap": "The gates of Westland House, standing open again behind the man who had just barred them"
+  "f": "gate-at-night-somov-1920s",
+  "w": 1000,
+  "h": 828,
+  "c": {
+   "a": "Konstantin Somov, 1920s",
+   "l": "Out of copyright",
+   "u": "https://gallerix.org/album/Somov/pic/glrx-1557336079"
+  },
+  "cap": "A gate at night, painted by Konstantin Somov in the 1920s. It isn't the one at Westland House",
+  "x": [
+   {
+    "f": "wood_westland",
+    "w": 960,
+    "h": 720,
+    "own": 1,
+    "cap": "The gates of Westland House, standing open again behind the man who had just barred them"
+   }
+  ]
  },
  "looked": "For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
  "ex": null
