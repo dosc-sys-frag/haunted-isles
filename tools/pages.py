@@ -39,7 +39,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 def more(*links): return '<div class="wrap"><p class="onward">'+' '.join('<a href="%s">%s</a>'%l for l in links)+'</p></div>'
 def sec(eye,h2,lede,inner): return f'<section class="view"><div class="wrap">{'<div class="eyebrow">'+eye+'</div>' if eye else ''}<h1>{h2}</h1>'+(f'<p class="lede">{lede}</p>' if lede else '')+inner+'</div></section>'
 
-# The ferryman's own page (James, 27 December 2026). His piece was written by the method in tools/readers/. James passed its first paragraph on 27 December; the rest was written again on 28 December, after he found it incoherent, and is waiting for his yes.
+# The ferryman's own page (James, 27 December 2026). His piece was written by the method in tools/readers/. James passed it on 28 December, and the words about the coin paying for safe passage are his: change only what he asks for.
 ferryman='''<section class="ferry tell" id="ferry"><div class="fy-pic" aria-hidden="true"><img src="img/ferry_dark.webp" alt=""><img class="lit" src="img/ferry.webp" alt=""><canvas></canvas></div><div class="fy-in"><div class="eyebrow">Seen a ghost?</div><h1>The ferryman</h1>
 <div class="fy-lede"><p>He's old, with a tangled white beard and eyes that burn, and he poles a boat the colour of rust across the dark water. The dead come down to the bank in a crowd, as many as the leaves that fall at the first frost of autumn. They beg to be taken first, and they hold out their hands towards the far side.</p>
 <p>He takes some of them, and he drives the rest back from the water's edge. The fare is one small coin, and he carries nobody who comes without it. The Greeks buried their dead with a coin in the mouth, to pay for safe passage to the other side.</p>
