@@ -562,3 +562,5 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 ## What is in a picture
 
 `content/alt.json` has a line for every place's main picture, saying what is really in it. Search engines and people who can't see the picture read it. Look at the picture before writing it, and don't call it the place if it shows something near by. `check.py` stops at a picture with no line. `tools/build.py` makes the middle-sized copy for the rows (`_m.webp`) by itself.
+
+**What the scan looks for.** `js/veil-eye.js` finds what stands out in the camera's picture (long edges, roof points, tops against the sky, arches, circles, doorways) and `js/veil-scan.js` tries the old shapes on them. Every shape has a line saying what the lights are, then one of several old things about it, and each of those has to be true or really told. A shape is only kept when nudged copies hardly ever do as well. If nothing holds, the best of what nearly did is shown dimmer, and the card says that it's a faint one. `node tools/test/scan.js` has to say "as it should be".
