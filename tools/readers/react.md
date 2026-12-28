@@ -35,6 +35,8 @@ These are things he has really said about earlier pieces, so that you know how h
 - "This line is terrible and does what we constantly say is bad" (of "The circus was in town.", opening a paragraph straight after one that ended "he's only ever seen when the circus is in town")
 - "So is this" (of the second half of a line under a title: "and in 2009 somebody in the pub may have taken his photograph")
 - "This is just odd to say" (of "Bearsted already had a ghost clown.", opening a paragraph)
+- He cut the end off "A dead clown is supposed to come back to Bearsted Green with the circus, and one afternoon he seemed to turn up in a photograph taken in the pub", and kept only the first half: "Just keep the line as: A dead clown is supposed to come back to Bearsted Green with the circus".
+
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
