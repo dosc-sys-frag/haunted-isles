@@ -9,8 +9,8 @@ window.Scan = (function () {
   const TAU = Math.PI * 2, hyp = Math.hypot;
   function thin(P, gap, most) { const out = []; for (const p of P) { if (out.length >= most) break; if (out.every((q) => hyp(p.x - q.x, p.y - q.y) > gap)) out.push(p); } return out; }
   /* video: what the camera sees. W, H: the screen, which the picture fills. top, foot: how much of the screen is covered */
-  function points(video, W, H, top, foot) {
-    const s = 0.5, w = Math.round(W * s), h = Math.round(H * s), c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d", { willReadFrequently: true }), k = Math.max(w / video.videoWidth, h / video.videoHeight), vw = video.videoWidth * k, vh = video.videoHeight * k;
+  function points(video, W, H, top, foot, zoom = 1) {
+    const s = 0.5, w = Math.round(W * s), h = Math.round(H * s), c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d", { willReadFrequently: true }), k = Math.max(w / video.videoWidth, h / video.videoHeight) * zoom, vw = video.videoWidth * k, vh = video.videoHeight * k;
     g.drawImage(video, (w - vw) / 2, (h - vh) / 2, vw, vh); const d = g.getImageData(0, 0, w, h).data, L = new Float32Array(w * h); for (let i = 0; i < L.length; i++) L[i] = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
     const B = new Float32Array(L); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const q = y * w + x; B[q] = (L[q] * 4 + 2 * (L[q - 1] + L[q + 1] + L[q - w] + L[q + w]) + L[q - w - 1] + L[q - w + 1] + L[q + w - 1] + L[q + w + 1]) / 16; }
     const out = [], a = Math.max(5, Math.round(top * s)), b = Math.min(h - 5, Math.round((H - foot) * s));
