@@ -16,6 +16,8 @@ def branch(d,x,y,a,l,w,r,leaves=None,bend=0):
     if leaves is not None: leaves.append((px,py))
     branch(d,px,py,a+r.uniform(-.4,.4),l*.66,w*.6,r,leaves,bend)
 PIG=[((800,752),9),((735,752),8),((704,836),6),((728,838),6)];EYES=(668,462);FACE=[];late=[];late2=[];tass=[]
+def LAMP(M,Z):
+    y,x=np.where((M==5)&(Z>8));return (float(x.mean()),float(y.mean())) if len(x) else (800.,430.)
 def cut(S,name,seed,V=0,moon=None):
     R=np.random.default_rng(seed);rr=random.Random(seed);v=f'_v{V}' if V else ''
     g=np.asarray(Image.open(f'g{S}{v}_0.png').convert('RGB')).astype(float)/255;N=np.asarray(Image.open(f'g{S}{v}_1.png').convert('RGB')).astype(float)/255*2-1
@@ -28,7 +30,7 @@ def cut(S,name,seed,V=0,moon=None):
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
     if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84),24:(420,215,86),25:(800,215,84),26:(-900,-900,10),27:(330,235,86),28:(800,215,80),29:(-900,-900,10),30:(-900,-900,10),31:(-900,-900,10),32:(-900,-900,10),33:(-900,-900,10),34:(-900,-900,10),35:(-900,-900,10),36:(-900,-900,10),37:(-900,-900,10),38:(-900,-900,10)}[S] if moon is None else moon
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84),24:(420,215,86),25:(800,215,84),26:(-900,-900,10),27:(330,235,86),28:(800,215,80),29:(-900,-900,10),30:(-900,-900,10),31:(-900,-900,10),32:(-900,-900,10),33:(-900,-900,10),34:(-900,-900,10),35:(-900,-900,10),36:(-900,-900,10),37:(-900,-900,10),38:(-900,-900,10),39:(-900,-900,10),40:(-900,-900,10)}[S] if moon is None else moon
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -94,6 +96,17 @@ def cut(S,name,seed,V=0,moon=None):
         # one fire, and everything else in Ireland dark: the night is cut in lines that run out from it
         gx,gy=800,430;gd=np.hypot(xx-gx,(yy-gy)*1.05)+8*j2;ray=tri(np.arctan2(yy-gy,xx-gx)*165+2.5*j2,9.5);far=np.clip((gd-190)/620,0,1)
         ink=np.where(sky,ray<np.clip(.04+1.15*far,.03,.90),ink);ink=np.where(M==1,tri(ground,sp+1)<np.clip(.02+.95*np.clip((np.hypot((xx-gx)*.62,yy-640)-60)/420,0,1)+.30*(dark-.25),.02,.90),ink);ink|=(M==7);ink&=~(M==5)
+    if S==39:
+        # dinner time in February, and wet: rain across a pale sky, and the light on top of the dome going on and off
+        gx,gy=LAMP(M,Z);gd=np.hypot(xx-gx,yy-gy)+6*j2;ray=tri(np.arctan2(yy-gy,xx-gx)*150+2*j2,11);near2=np.clip((250-gd)/150,0,1)
+        rain=(tri(xx+.34*yy+5*j2,21)<np.clip(.20+.30*top+.55*(cl-.5),.06,.62))&(noise(R,70,2)>.34);ink=np.where(sky,np.where(gd<205,(ray<.40)&(gd>44),rain&(gd>225)),ink)
+        ink=np.where(M==8,tri(yy+w*.35-46*ny,12)<np.clip((dark-.30)*.85,0,.52),ink);ink=np.where(M==1,ink&(noise(R,40,2)>.30),ink);ink|=(M==3)|(M==7);ink&=~(M==5)
+    if S==40:
+        # nothing lit in the valley but this. The night is cut in lines that run out from it, and the wet road under it is bright
+        gx,gy=790,470;gd=np.hypot((xx-gx)*.62,yy-gy)+8*j2;ray=tri(np.arctan2(yy-gy,(xx-gx)*.8)*165+2.5*j2,9.5);far=np.clip((gd-120)/470,0,1)
+        ink=np.where(sky,ray<np.clip(.03+1.2*far,.03,.92),ink)
+        pool=np.clip((np.hypot((xx-860)*.50,(yy-740)*1.15)-80)/300,0,1);ink=np.where(M==1,tri(yy+w*.8,14)<np.clip(.02+.98*pool,.02,.93),ink)
+        ink=np.where(M==4,noise(R,15,2)<np.clip(.20+.62*dark+.35*np.clip((np.abs(xx-800)-420)/380,0,1),0,.94),ink);ink|=(M==3)|(M==7);ink&=~(M==5)
     if S==29:
         # the light is the candles on the organ, and the house gets darker the further off it is
         gx,gy=400,640;gd=np.hypot((xx-gx)*.80,yy-gy)+8*j2;far=np.clip((gd-160)/760,0,1)
@@ -211,7 +224,7 @@ def cut(S,name,seed,V=0,moon=None):
             if M[yi,xi]!=2: continue
             q=rr.uniform(5,9);d.polygon([(x+q*math.cos(k*1.2566+rr.uniform(-.2,.2)),y+q*math.sin(k*1.2566)) for k in range(5)],fill=255)
     G1=np.where(M==1)
-    for _ in range(0 if not len(G1[0]) else 60 if S==2 else 0 if S in(29,31,34,35,36) else 130):
+    for _ in range(0 if not len(G1[0]) else 60 if S==2 else 0 if S in(29,31,34,35,36,40) else 130):
         k=rr.randrange(len(G1[0]));y,x=G1[0][k],G1[1][k]
         if Z[y,x]>17: continue
         s=min(1.5,10/max(3,Z[y,x]))
@@ -538,6 +551,9 @@ def cut(S,name,seed,V=0,moon=None):
                 for a in(-50,-12,30): dg.line(r2([(a*.6,300),(a*1.4,460)]),fill=255,width=4)
                 ink&=~(np.asarray(G2)>0);dot(df,xm-24,yt+54,4);bl([(xm-34,yt+42),(xm-18,yt+42)],3);dot(df,xm-30,yt+80,4,5)
         ink|=np.asarray(F)>0
+    if S in(39,40):
+        # a clean edge of light round whatever is black and near, so that it can be told from the dark behind it
+        nr=(M==7)&(Z<10.2) if S==40 else (M==7)&(Z<8.0);nr|=(S==40)&(M==5)&(Z<10.2);ink=np.where(binary_dilation(nr,iterations=6)&~nr,False,ink)
     # cut by hand: soften, warp, and sharpen again
     I=G(ink.astype(float),1.7);I=mc(I,[yy+2.4*j2+1.2*j3,xx+2.4*np.roll(j2,300,1)+1.2*np.roll(j3,90,0)],order=1,mode='nearest')
     I=np.clip((I-.44+.05*j3)/.12,0,1)
@@ -554,7 +570,7 @@ def cut(S,name,seed,V=0,moon=None):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-K=dict(zip(range(39),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote kilchreest benmore renvyle navanroad westland organ tlachtga ross manmonkey keelebank elspeth clamps bellamour coombes prestonmoore'.split()))
+K=dict(zip(range(41),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote kilchreest benmore renvyle navanroad westland organ tlachtga ross manmonkey keelebank elspeth clamps bellamour coombes prestonmoore broadhaven todmorden'.split()))
 MOON={(0,1):(1180,250,82),(0,2):(1240,330,90),(0,3):(480,300,96),(1,1):(1270,215,80),(1,2):(1330,250,70),(1,3):(1210,280,96),(2,1):(360,230,82),(2,2):(800,190,74),(2,3):(1300,180,70),(3,1):(330,250,82),(3,2):(1290,260,86),(3,3):(400,330,88),(4,1):(340,300,92),(4,2):(1330,230,78),(4,3):(800,230,84),(5,1):(1370,240,76),(5,2):(760,190,68),(5,3):(330,190,64),(6,1):(360,300,98),(6,2):(330,250,80),(6,3):(1390,280,80),(7,1):(420,260,90),(7,2):(1080,260,88),(7,3):(780,280,92),(8,1):(560,290,88),(8,2):(800,250,100),(8,3):(1080,330,84),(8,4):(640,250,92),(9,1):(420,220,86),(9,2):(1180,260,100),(9,3):(820,215,80)}
 # x, foot, lean, length, width, bend: the bent trees that belong in each one
 TREES={0:{2:[(1330,905,1.8,210,26,.03)],3:[(300,900,1.3,170,22,-.04)]},1:{2:[(1440,900,1.9,200,26,.03)],3:[(180,950,1.2,200,28,-.03)]},2:{1:[(1380,1060,1.9,170,24,.04)],2:[(210,1010,1.3,150,22,-.04),(1400,1080,1.8,170,24,.04)],3:[(260,1080,1.2,190,26,-.04)]},3:{1:[(1330,640,2.0,190,24,.04)],2:[(230,820,1.2,230,30,-.03)],3:[(1370,860,1.9,240,32,.03)]},4:{1:[(1420,960,1.9,190,26,.04)],3:[(180,980,1.2,190,26,-.04)]},5:{1:[(150,950,1.3,220,30,-.02)],2:[(1440,960,1.8,260,34,.03)],3:[(190,960,1.25,230,30,-.03)]},6:{1:[(1370,960,1.85,260,34,.03)],2:[(190,900,1.25,240,32,-.03)],3:[(230,930,1.3,250,32,-.03)]},7:{1:[(210,900,1.3,240,32,-.03)],2:[(250,840,1.2,220,30,-.03)],3:[(1400,900,1.85,250,34,.03)]},9:{1:[(1400,700,2.0,170,22,.04)],2:[(1330,640,1.9,170,22,.04)],3:[(230,720,1.2,190,24,-.04)]}}

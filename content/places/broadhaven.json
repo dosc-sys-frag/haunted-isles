@@ -30,14 +30,25 @@
  "checked": "2026-12-22",
  "claims": [],
  "im": {
-  "f": "broadhaven",
-  "w": 900,
-  "h": 675,
-  "c": {
-   "a": "Eirian Evans",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Broad_Haven_beach_-_geograph.org.uk_-_7303513.jpg"
-  }
+  "f": "wood_broadhaven",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "Some of the children at the fence in Broad Haven, the thing in the field, and somebody in silver standing by it",
+  "whole": 1,
+  "x": [
+   {
+    "f": "broadhaven",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Eirian Evans",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Broad_Haven_beach_-_geograph.org.uk_-_7303513.jpg"
+    },
+    "cap": "Broad Haven beach"
+   }
+  ]
  },
  "ex": null,
  "hear": [
