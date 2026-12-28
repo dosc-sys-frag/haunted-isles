@@ -124,8 +124,8 @@
 "2026-12-27"
 ],
 "counties/kent/index.html": [
-"8e84eaffe4",
-"2026-12-26"
+"bd21a4f599",
+"2026-12-28"
 ],
 "counties/lancashire/index.html": [
 "ae069e4d12",
@@ -1522,6 +1522,10 @@
 "place:ghostbottle": [
 "88c89063fb",
 "2026-12-27"
+],
+"place:ghosthill": [
+"3988d761cb",
+"2026-12-28"
 ],
 "place:gibbetoak": [
 "a1961b5343",
@@ -3296,7 +3300,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"aa9b81188d",
+"53f3be8df2",
 "2026-12-28"
 ],
 "plan.html": [
