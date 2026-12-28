@@ -3,28 +3,31 @@
    tap(): each kind of thing has a sound of its own when it's touched. Nothing here has a beat, and nothing loops. */
 window.VeilSound = (function () {
   "use strict";
-  const BED = "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.60.0.99.0.35.85";
+  /* James, 28 December: "it's also killing the processor again". Making the wind and a low drone live, with two echoes, took a fifth of a desktop computer by itself. So the wind is the file that the Fireside tales use (tools/bed.py), the drone is three plain low notes, there's one echo and it's short. That's about a thirteenth of the work */
+  const BED = "SA1|80.45.0|owl.60.0.99.0.35.85", WIND = "SA1|80.45.0|wind.46.0.30.0.20.25.15.45";
   /* James, 28 December, on the first ones (his engine's ghost and a choir): "too camp. They should be darker and lower and not as loud". So there are no voices that sing or wail here now */
   const TAP = { stones: ["glass", { vol: 0.34, high: 0.06, many: 0.2, far: 0.8 }], folk: ["glass", { vol: 0.34, high: 0.24, many: 0.3, far: 0.75 }], ley: ["glass", { vol: 0.3, high: 0.12, many: 0.2, far: 0.8 }], road: ["glass", { vol: 0.28, high: 0, many: 0.1, far: 0.85 }], shape: ["glass", { vol: 0.3, high: 0.18, many: 0.3, far: 0.8 }] };
   /* what a place sounds like from a way off, and closer. Each has its own nearness at which it begins */
-  const FEEL = [["cave", { size: 0.85, air: 0.5, move: 0.5 }, 0, 0.42], ["drone", { pitch: 0.12, warm: 0.3, move: 0.55, mood: 0.12 }, 0.18, 0.34], ["whispers", { often: 0.25, far: 0.95, soft: 0.99, drawn: 0.99, many: 0.1, mixlong: 0.99 }, 0.78, 0.16]];
-  let ac = null, out = null, bus = null, near = null, pan = null, rows = [], taps = {}, on = false, loud = true, timers = [], level = -1, room = null, hiss = null, next = 0;
+  const FEEL = [[41, 0.34, 0, 0.5], [55, 0.3, 0.18, 0.5]];   /* a note, how loud, how near it begins, and the most it gets to */
+  let heard = false, ac = null, out = null, bus = null, near = null, pan = null, rows = [], taps = {}, on = false, loud = true, timers = [], level = -1, room = null, hiss = null, next = 0;
   try { loud = localStorage.getItem("hi-sound") !== "off"; } catch (e) { /* private window */ }
   const add = (b, type, p) => { const L = b.add(type, Object.assign({}, SACore.TYPES[type].defs, p)); L.start(); return L; };
+  const short = (b) => { const o = b.send && b.send.buffer; if (!o) return; const n = Math.min(o.length, o.sampleRate * 2.2 | 0), f = o.sampleRate * 0.7 | 0, q = ac.createBuffer(o.numberOfChannels, n, o.sampleRate); for (let c = 0; c < o.numberOfChannels; c++) { const d = o.getChannelData(c).slice(0, n); for (let i = 0; i < f; i++) d[n - 1 - i] *= i / f; q.copyToChannel(d, c); } b.send.buffer = q; };
+  let gust = null; function blow() { const to = out; fetch("audio/bed_0dd85226.mp3").then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then((b) => { if (!on || out !== to) return; const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = 0.25; s.loopEnd = 40.25; s.connect(to); s.start(0, 0.25 + Math.random() * 30); gust = s; }).catch(() => { if (on && out === to) SACore.decode(WIND).rows.forEach((r) => { const L = bus.add(r.type, r.p); L.start(); rows.push(L); }); }); }
   function start() {
-    if (!loud || !window.SACore) return; try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* older phones */ } ac = ac || SACore.ctx(); if (!ac) return; ac.resume(); if (on) return; on = true;
-    timers.push(setTimeout(() => { if (!on) return; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); out.gain.setTargetAtTime(1, ac.currentTime, 1.4); const m = SACore.decode(BED); bus = SACore.Bus(ac, out); bus.setVolume(m.vol); bus.setEcho(m.echo); bus.setPhone(false); m.rows.forEach((r) => { const L = bus.add(r.type, r.p); L.start(); rows.push(L); }); }, 500));
+    if (!loud || !window.SACore) return; try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* older phones */ } ac = ac || SACore.ctx(); if (!ac) return; ac.resume(); if (on) return; on = heard = true;
+    timers.push(setTimeout(() => { if (!on) return; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); out.gain.setTargetAtTime(1, ac.currentTime, 1.4); const m = SACore.decode(BED); bus = SACore.Bus(ac, out); bus.setVolume(m.vol); bus.setEcho(m.echo); bus.setPhone(false); short(bus); blow(); m.rows.forEach((r) => { const L = bus.add(r.type, r.p); L.start(); rows.push(L); }); }, 500));
   }
   /* the part that leads somebody is only made when it's wanted */
   function lead() {
-    if (near || !out) return; pan = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); pan.connect(out); near = { bus: SACore.Bus(ac, pan), L: [] }; near.bus.setVolume(0.8); near.bus.setEcho(0.6); near.bus.setPhone(false); near.L = FEEL.map((f) => add(near.bus, f[0], Object.assign({}, f[1], { vol: 0 }))); level = -1;
+    if (near || !out) return; pan = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); pan.connect(out); near = { n: [], L: FEEL.map(([f, d, from, most]) => { const g = ac.createGain(); g.gain.value = 0; g.connect(pan); const N = [f, f * 1.011, f * 1.502].map((h, i) => { const o = ac.createOscillator(), q = ac.createGain(); o.frequency.value = h; q.gain.value = [1, 0.9, 0.35][i]; o.connect(q).connect(g); o.start(); return o; }); return { from, most, set: (k, v) => g.gain.setTargetAtTime(v * d, ac.currentTime, 1.2), remove: () => { N.forEach((o) => o.stop()); g.disconnect(); } }; }) }; level = -1;
     next = ac.currentTime + 2.5;
   }
   /* something breathing out, slowly, a long way down. Air through a big hollow place, with a rough low note inside it that sinks as it goes. Never the same twice */
   function breath(to, loud_) {
     const now = ac.currentTime + 0.05, R = Math.random, long = 3.6 + R() * 2.6, up = long * (0.3 + R() * 0.15), low = 0.85 + R() * 0.3;
     if (!hiss) { const n = ac.sampleRate * 6; hiss = ac.createBuffer(1, n, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < n; i++) d[i] = R() * 2 - 1; }
-    if (!room) { const n = Math.floor(ac.sampleRate * 4.5), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += (R() * 2 - 1 - y) * (0.16 * (1 - u) + 0.02); d[i] = y * Math.pow(1 - u, 2.6) * Math.min(1, i / 900); } } room = b; }
+    if (!room) { const n = Math.floor(ac.sampleRate * 2.6), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += (R() * 2 - 1 - y) * (0.16 * (1 - u) + 0.02); d[i] = y * Math.pow(1 - u, 2.6) * Math.min(1, i / 900); } } room = b; }
     const out_ = ac.createGain(), wet = ac.createConvolver(), env = ac.createGain(), lp = ac.createBiquadFilter(); wet.buffer = room; lp.type = "lowpass"; lp.frequency.value = 1000; lp.connect(env); env.connect(out_); env.connect(wet).connect(out_); out_.gain.value = loud_; out_.connect(to);
     env.gain.setValueAtTime(0, now); env.gain.linearRampToValueAtTime(1, now + up); env.gain.setTargetAtTime(0, now + up, long * 0.22);
     const src = ac.createBufferSource(); src.buffer = hiss; src.loop = true; src.start(now, R() * 5); src.stop(now + long + 2.5);
@@ -37,7 +40,7 @@ window.VeilSound = (function () {
   function feel(s, side, face, inside) {
     if (!on || !out) return; lead(); const now = ac.currentTime, k = s * (0.3 + 0.7 * face), v = inside ? 0.12 : k; if (pan.pan) pan.pan.setTargetAtTime(side * 0.85, now, 0.15);
     if (now > next && k > 0.12) { breath(pan, inside ? 0.15 + 0.1 * Math.random() : 0.05 + 0.18 * k * k); next = now + (inside ? 13 + Math.random() * 20 : 7 + Math.random() * (18 - 9 * k)); }
-    if (Math.abs(v - level) < 0.03) return; level = v; FEEL.forEach((f, i) => near.L[i].set("vol", f[3] * Math.max(0, Math.min(1, (v - f[2]) / 0.3)) * (0.55 + 0.45 * v)));
+    if (Math.abs(v - level) < 0.03) return; level = v; near.L.forEach((L) => L.set("vol", L.most * Math.max(0, Math.min(1, (v - L.from) / 0.3)) * (0.55 + 0.45 * v)));
   }
   /* one footstep on an old floor, for somebody who can't be seen: a dull knock a long way down, and the board giving after it */
   function step(v) {
@@ -49,7 +52,8 @@ window.VeilSound = (function () {
   function tap(kind) {
     if (!on || !bus) return; if (kind === "haunt" || kind === "strange") return breath(out, kind === "haunt" ? 0.2 : 0.15); const [type, p] = TAP[kind] || TAP.ley, L = taps[kind] || (taps[kind] = { L: add(bus, type, Object.assign({}, p, { often: 0, vol: 0 })), t: 0 }); clearTimeout(L.t); L.L.set("vol", p.vol); if (L.L.gen && L.L.gen.poke) L.L.gen.poke(true); L.t = setTimeout(() => L.L.set("vol", 0), 8000);
   }
-  function stop() { if (!on) return; on = false; timers.forEach(clearTimeout); timers = []; quiet(); const o = out, R = rows.concat(Object.values(taps).map((x) => x.L)); out = bus = null; rows = []; taps = {}; if (o) { o.gain.cancelScheduledValues(ac.currentTime); o.gain.setTargetAtTime(0, ac.currentTime, 0.3); setTimeout(() => { R.forEach((L) => L.remove()); o.disconnect(); if (!on) ac.suspend(); }, 1300); } }
+  function stop() { if (!on) return; on = false; timers.forEach(clearTimeout); timers = []; quiet(); const o = out, R = rows.concat(Object.values(taps).map((x) => x.L)); out = bus = null; rows = []; taps = {}; if (o) { o.gain.cancelScheduledValues(ac.currentTime); o.gain.setTargetAtTime(0, ac.currentTime, 0.3); setTimeout(() => { R.forEach((L) => L.remove()); if (gust && !on) { gust.stop(); gust = null; } o.disconnect(); if (!on) ac.suspend(); }, 1300); } }
   document.addEventListener("visibilitychange", () => { if (on && ac) document.hidden ? ac.suspend() : ac.resume(); });
-  return { start, stop, step, feel, quiet, tap, breath: () => breath(out, 0.2), loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.map((L) => L.p && L.p.vol) }), ac: () => ac, out: () => out };
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("hi-veil-sound", loud && heard ? "1" : "0"); } catch (e) { /* private window */ } });   /* so that the map carries on with it */
+  return { start, stop, step, feel, quiet, tap, breath: () => breath(out, 0.2), loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.length }), ac: () => ac, out: () => out };
 })();

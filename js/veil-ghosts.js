@@ -53,10 +53,10 @@ window.Ghosts = (function () {
 
   let called = -99; const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
   /* how much of itself it has remembered, 0 mist to 1 somebody. Two slow swells that never line up, so there's no telling when */
-  const sure = (t, s) => Math.max(0.06 + 0.94 * smooth(0.5 + 0.42 * Math.sin(t * 0.37 + s) + 0.3 * Math.sin(t * 0.171 + s * 2.3)), 1 - smooth((t - called - 2.6) / 2.6));
+  let low = 0.06; const sure = (t, s) => Math.max(low + (1 - low) * smooth(0.5 + 0.42 * Math.sin(t * 0.37 + s) + 0.3 * Math.sin(t * 0.171 + s * 2.3)), 1 - smooth((t - called - 2.6) / 2.6));
 
   function draw(c, kind, x, y, h, t, a, o = {}) {
-    if (a <= 0.01) return; const s = o.seed || 0, calm = !!o.calm, rgb = TINT[o.tint] || "188,224,236", was = c.globalCompositeOperation;
+    low = o.base || 0.06; if (a <= 0.01) return; const s = o.seed || 0, calm = !!o.calm, rgb = TINT[o.tint] || "188,224,236", was = c.globalCompositeOperation;
     const spot = (col, X, Y, w, v, k = 1) => { if (v > 0.003) { c.globalAlpha = Math.min(1, v); c.drawImage(dab(col), X - w, Y - w * k, w * 2, w * 2 * k); } };
     h *= TALL[kind] || 1;
     if (kind === "light") {   /* a will-o'-the-wisp: a cold little flame that hasn't got anything under it. It hangs, leans, goes on a bit as if it wanted to be followed, and there are one or two more behind it */
@@ -100,17 +100,17 @@ window.Ghosts = (function () {
       c.globalAlpha = 1; return G;
     }
     const P = set(kind), G = calm ? 1 : sure(t, s), few = h < 70 ? 3 : h < 140 ? 2 : 1, big = few === 1 ? 1 : few === 2 ? 1.25 : 1.6, up = few === 1 ? 1 : few === 2 ? 1.6 : 2.2, sway = calm ? 0 : Math.sin(t * 0.43 + s) * 0.035 + Math.sin(t * 0.19 + s * 2) * 0.05;
-    const gait = 1.5, spots = [], loose = P.loose || 0;
+    const gait = 1.5, thin = o.float && /lady|man|monk|child|soldier|headless/.test(kind) /* in a room there are chairs and tables in the way, and the camera can't tell what is in front. So they thin out to nothing below the waist, and never seem to stand on top of the furniture */, spots = [], loose = P.loose || 0;
     for (let i = 0; i < P.length; i += few) { const p = P[i];
       /* some of it lets go before the rest, and the feet before the head */
       const g = smooth(G * 1.7 - 0.7 * (0.65 * p.u + 0.35 * (1 - p.y))) * (1 - loose * (0.5 + 0.5 * Math.sin(t * 0.5 + p.v * 9))), m = 1 - g, F = p.v * TAU;
       let X = p.x + sway * p.y + m * (0.34 * Math.sin(t * 0.21 + F) + 0.13 * Math.sin(t * 0.47 + p.y * 5 + F * 2)) + 0.011 * Math.sin(t * 1.3 + p.y * 8 + F), Y = p.y + m * (0.17 * Math.sin(t * 0.17 + p.u * 9) + 0.1 * Math.sin(t * 0.39 + p.x * 6 + F)) + 0.008 * Math.sin(t * 1.7 + F);
       if (p.leg && !calm) { if (p.leg < 5) X += Math.max(0, 0.5 - p.y) * 0.5 * Math.sin(t * gait + p.leg * 1.7); else Y += 0.022 * Math.abs(Math.sin(t * gait + p.leg * 0.4)); }
-      spots.push([x + X * h, y - Y * h, p.s * h * (1.12 + 1.5 * m) * big, p.a * (0.2 + 0.8 * g) * a * up, p.w]); }
+      spots.push([x + X * h, y - Y * h, p.s * h * (1.12 + 1.5 * m) * big, p.a * (0.2 + 0.8 * g) * a * up * (thin ? smooth((p.y - 0.06) / 0.5) : 1), p.w]); }
     if (P.dark) { c.globalCompositeOperation = "source-over"; spot("2,4,7", x, y - 0.5 * h, h * 0.85, 0.3 * a, 1.1); for (const q of spots) spot("2,4,7", q[0], q[1], q[2], q[3] * 1.15); c.globalCompositeOperation = "lighter"; }
     else { c.globalCompositeOperation = "lighter"; for (const q of spots) spot(q[4] > 0.8 ? "236,246,250" : rgb, q[0], q[1], q[2], q[3] * (0.82 + 0.3 * Math.sin(t * 1.9 + q[4] * 20))); }
     /* what's left of it lying along the ground */
-    if (kind !== "hare" && !P.dark) for (let i = 0; i < 5; i++) spot(rgb, x + h * (0.34 * Math.sin(t * 0.13 + i * 1.7 + s)), y - h * 0.03, h * (0.2 + 0.05 * i), 0.07 * a, 0.3);
+    if (kind !== "hare" && !P.dark && !thin) for (let i = 0; i < 5; i++) spot(rgb, x + h * (0.34 * Math.sin(t * 0.13 + i * 1.7 + s)), y - h * 0.03, h * (0.2 + 0.05 * i), 0.07 * a, 0.3);
     if (P.eyes) { const b = smooth(G * 1.6 - 0.35) * (Math.sin(t * 0.9 + s) + Math.sin(t * 2.3) > -1.5 ? 1 : 0); for (const [X, Y] of P.eyes) { const U = x + (X + sway * Y) * h, V = y - Y * h; spot(P.eye, U, V, h * 0.075, 0.5 * b * a); spot(P.eye, U, V, h * 0.026, b * a); spot("255,240,210", U, V, h * 0.011, 0.9 * b * a); } }
     if (P.lamps) for (const [X, Y] of P.lamps) { spot("255,176,90", x + X * h, y - Y * h, h * 0.16, 0.4 * a); spot("255,226,170", x + X * h, y - Y * h, h * 0.035, 0.9 * a); }
     /* two dark places where the eyes would be, and only when it's nearly all there */
