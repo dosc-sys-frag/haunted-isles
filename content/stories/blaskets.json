@@ -11,7 +11,7 @@
  "inside": [
   "An islander telling it in 1968",
   "Whale song",
-  "A photograph of the men and their boat"
+  "The island, filmed in 1925"
  ],
  "begin": "What did they hear?",
  "layers": {
@@ -45,11 +45,11 @@
     },
     {
      "t": "img",
-     "f": "s_blaskets_boat",
-     "w": 900,
-     "h": 729,
-     "alt": "A black and white photograph of a dozen men and a boy in flat caps carrying a long, light, open boat up from the water, with its thin wooden ribs showing inside",
-     "cap": "Men from the Blasket Islands carrying one of their canvas boats, in 1935."
+     "f": "two-curraghs-off-aran-islands-1900",
+     "w": 1100,
+     "h": 758,
+     "alt": "An old photograph of two long, low, black boats on a flat sea, with three or four men rowing each of them",
+     "cap": "Canvas boats like theirs, off the Aran Islands in about 1900."
     }
    ]
   },
@@ -175,6 +175,14 @@
     {
      "t": "p",
      "x": "There was no boat at all in the story that the islanders told Robin Flower, who used to come over from London to learn Irish from them. They said that the fiddler was at home on Inis Mhic Uibhleáin, and the music went over the roof of his house in the night, and he learned it as it passed. It was a funeral. One of the fairies had died, and the others were carrying the body to the island to be buried."
+    },
+    {
+     "t": "img",
+     "f": "rocks-inishvickillane-1925",
+     "w": 1100,
+     "h": 830,
+     "alt": "Black and white: the sea breaking round dark, jagged rocks at the foot of a cliff",
+     "cap": "The rocks at Inis Mhic Uibhleáin, filmed in August 1925."
     }
    ]
   }
@@ -188,10 +196,16 @@
    "url": "https://www.nps.gov/glba/learn/nature/soundclips.htm"
   },
   {
-   "what": "The photograph of the men with the boat",
-   "who": "Albert Eskeröd, 1935. “The Photographic Collection, B006.18.00038” by Dúchas © National Folklore Collection, UCD",
-   "lic": "CC BY-NC 4.0",
-   "url": "https://www.duchas.ie/en/cbeg/21996"
+   "what": "The photograph of the boats",
+   "who": "S. G. Bayne, <i>On an Irish Jaunting-Car</i>, 1902",
+   "lic": "Out of copyright",
+   "url": "https://archive.org/details/onirishjauntingc00bayniala/page/n186"
+  },
+  {
+   "what": "The rocks, 1925",
+   "who": "From a film by Benjamin T. Gault, Chicago Academy of Sciences",
+   "lic": "CC0",
+   "url": "https://archive.org/details/mf0040crop10fpsa"
   },
   {
    "what": "The whales in winter",

@@ -442,7 +442,6 @@
  "ostrich-inn-colnbrook-1906": [55, 50],
  "overtoun": [48, 50],
  "oweynagat": [52, 50],
- "oxney_ruin": [38, 50],
  "passage-into-one-tombs-loughcrew-roof": [45, 50],
  "pendle": [42, 50],
  "pentreifan": [10, 50],
@@ -586,5 +585,11 @@
  "wreck-moonlight-this-isnt-admirals-ship": [53, 45],
  "dover-road-moonrise": [56, 45],
  "dover-harbour-quay-1820": [12, 60],
- "dover-express-ship-hotel": [2, 60]
+ "dover-express-ship-hotel": [2, 60],
+ "haunted-gallery-hampton-court-1897": [72, 60],
+ "great-hall-leicester-guildhall-1906": [72, 50],
+ "courtyard-new-inn-gloucester-1906": [35, 50],
+ "white-figure-haunted-house-redon-1896": [30, 40],
+ "rocks-inishvickillane-1925": [42, 50],
+ "oxney_court": [38, 50]
 }

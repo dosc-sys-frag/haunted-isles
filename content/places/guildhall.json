@@ -50,29 +50,38 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "guildhall",
-  "w": 500,
-  "h": 332,
+  "f": "great-hall-leicester-guildhall-1906",
+  "w": 1100,
+  "h": 771,
   "c": {
-   "a": "Ashley Dace",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Leicester_the_Guildhall_-_geograph.org.uk_-_2115336.jpg"
-  }
- },
- "ex": {
-  "f": "guildhall_floor",
-  "w": 305,
-  "h": 273,
-  "by": "something crawling along the floor",
-  "cap": "The security camera in the Guildhall, 21 September 2006",
-  "c": {
-   "a": "Spotted: Ghosts, on YouTube",
-   "l": "",
-   "u": "https://www.youtube.com/watch?v=A_vR6ieHyS0"
+   "a": "Mrs J. F. Johnson, in Glimpses of Ancient Leicester, 1906",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/glimpsesofancien0000mrst/page/n196"
   },
-  "to": [
-   "Watch the film",
-   "https://www.youtube.com/watch?v=A_vR6ieHyS0"
+  "cap": "The Great Hall, drawn for a book of 1906",
+  "x": [
+   {
+    "f": "guildhall",
+    "w": 500,
+    "h": 332,
+    "c": {
+     "a": "Ashley Dace",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Leicester_the_Guildhall_-_geograph.org.uk_-_2115336.jpg"
+    },
+    "cap": "The Guildhall from the lane"
+   }
   ]
- }
+ },
+ "ex": null,
+ "hear": [
+  {
+   "by": "something crawling along the floor",
+   "cap": "The security camera's film, 21 September 2006",
+   "to": [
+    "Watch the film",
+    "https://www.youtube.com/watch?v=A_vR6ieHyS0"
+   ]
+  }
+ ]
 }

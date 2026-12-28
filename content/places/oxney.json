@@ -52,15 +52,15 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "oxney_ruin",
-  "w": 854,
-  "h": 650,
+  "f": "oxney_court",
+  "w": 976,
+  "h": 714,
   "c": {
-   "a": "photographer not known, from Conservation News",
-   "l": "",
-   "u": "https://www.conservationnews.co.uk/oxney-court/",
-   "p": "Oxney Court in ruins"
-  }
+   "a": "T. J. Rawlins, for C. Greenwood's Epitome of the History of Kent, 1838",
+   "l": "Out of copyright",
+   "u": "https://www.rostronandedwards.com/shop/Antique_Print/All_Prints/oxney-court-the-seat-of-richard-roffey-esq"
+  },
+  "cap": "Oxney Court in 1838, before the fire"
  },
  "ex": null,
  "hear": [

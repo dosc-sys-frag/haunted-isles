@@ -41,7 +41,21 @@
    "a": "Eileen Henderson",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Inishvickillane.jpg"
-  }
+  },
+  "cap": "Inis Mhic Uibhleáin",
+  "x": [
+   {
+    "f": "rocks-inishvickillane-1925",
+    "w": 1100,
+    "h": 830,
+    "c": {
+     "a": "Benjamin T. Gault, 1925. Chicago Academy of Sciences",
+     "l": "CC0",
+     "u": "https://archive.org/details/mf0040crop10fpsa"
+    },
+    "cap": "The rocks at Inis Mhic Uibhleáin, filmed in August 1925"
+   }
+  ]
  },
  "ex": null,
  "hear": {
