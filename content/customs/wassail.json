@@ -21,6 +21,7 @@
   "chirp": {}, "tam": {},
   "hearth": {}
  },
+ "blow": "audio/bed_wassail.mp3",
  "bed": "SA1|80.45.0|wind.62.0.45.0.30.60.45.34|owl.66.0.99.0.30.88|ghost.44.0.95.0.42.92.25",
  "beats": [
   {
@@ -75,11 +76,11 @@
    "b": [
     {
      "t": "p",
-     "x": "In the little town of Fordwich, just outside Canterbury, it was the boys who went. On New Year's Eve, and again on the eve of Twelfth Night, the 5th of January, they got into other people's orchards, beat the trees and sang to them, so that there would be more fruit the next year."
+     "x": "The boys of Fordwich, a little town just outside Canterbury, used to get into other people's orchards on New Year's Eve, and again on the eve of Twelfth Night, the 5th of January. They beat the trees and sang to them, so that there would be more fruit the next year."
     },
     {
      "t": "p",
-     "x": "Elizabeth I's commissioners for the church called it superstitious, and in January 1577 they ordered the mayor of Fordwich to put a stop to it. A man who joined in would spend a day in prison and pay twenty shillings to the poor. The boys would be whipped."
+     "x": "Elizabeth I's commissioners for the church called it superstitious, and in January 1577 they ordered the mayor of Fordwich to put a stop to it. Any men who joined in would spend a day in prison and pay twenty shillings to the poor, and the boys would be whipped."
     }
    ]
   },

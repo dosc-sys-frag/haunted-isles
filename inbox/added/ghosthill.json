@@ -49,5 +49,40 @@
   }
  ],
  "calendar": [],
- "cap": "A rider crossing a dark hill by moonlight. It isn't Ghost Hill"
+ "cap": "A rider crossing a dark hill by moonlight. It isn't Ghost Hill",
+ "im": {
+  "f": "dover-road-moonrise",
+  "w": 1200,
+  "h": 792,
+  "cap": "The old London road at moonrise, a few miles above Temple Ewell",
+  "c": {
+   "a": "Charles G. Harper, The Dover Road",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/doverroadannalso00harp"
+  },
+  "x": [
+   {
+    "f": "dover-harbour-quay-1820",
+    "w": 1200,
+    "h": 778,
+    "cap": "The quay at Dover in about 1820, with the castle on the hill behind",
+    "c": {
+     "a": "John Gendall, Art Institute of Chicago",
+     "l": "Out of copyright",
+     "u": "https://www.artic.edu/artworks/61258"
+    }
+   },
+   {
+    "f": "dover-express-ship-hotel",
+    "w": 1200,
+    "h": 826,
+    "cap": "The Dover and London coach in 1832, with the name of the Ship Hotel painted on the back of it",
+    "c": {
+     "a": "Charles B. Newhouse, Art Institute of Chicago",
+     "l": "Out of copyright",
+     "u": "https://www.artic.edu/artworks/39124"
+    }
+   }
+  ]
+ }
 }
