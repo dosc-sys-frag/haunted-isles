@@ -1595,6 +1595,11 @@
 "words": "6449b50311",
 "said": "Read on the calendar as it will be on the night."
 },
+"date:11-20-st-edmund-s-day-20-november-869": {
+"pictures": "97d170e155",
+"words": "f6556d0afc",
+"said": "Makes sense read alone."
+},
 "date:11-27-27-november-1779": {
 "words": "05c98ae4ec",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again"
@@ -2666,6 +2671,11 @@
 "said": "Read through both readers and once more at the end; mended",
 "words": "b49f7f7e59"
 },
+"edmundhead": {
+"pictures": "dc674bdd86",
+"words": "0150efb914",
+"said": "Two readers told each one back and a third said yes to all five. Bury and Ellesmere were written again from the top, Tinto three times."
+},
 "eelwell": {
 "pictures": "0e5f7f9fc4",
 "words": "957f0b7fb2",
@@ -2680,6 +2690,11 @@
 "pictures": "74738994c7",
 "words": "be7a251b1b",
 "said": "Read through both readers and once more at the end; mended"
+},
+"ellesmere": {
+"pictures": "6d5d133ff4",
+"words": "59403df4e9",
+"said": "Two readers told each one back and a third said yes to all five. Bury and Ellesmere were written again from the top, Tinto three times."
 },
 "elsdonhorses": {
 "pictures": "ac7f556690",
@@ -3703,8 +3718,8 @@
 },
 "line:belinus": {
 "pictures": "97d170e155",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
-"words": "6c8f985d68"
+"said": "Read by the first and second reader, mended, and told back by a third.",
+"words": "3e774e6423"
 },
 "line:blackwardine": {
 "words": "1748a2e6cf",
@@ -6326,6 +6341,11 @@
 "words": "b9f3ad5d2e",
 "said": "Read through both readers and once more at the end; mended"
 },
+"threewomen": {
+"pictures": "3b23fdcc60",
+"words": "f72f8cb9da",
+"said": "Two readers told each one back and a third said yes to all five. Bury and Ellesmere were written again from the top, Tinto three times."
+},
 "tiddymun": {
 "pictures": "f715f92577",
 "words": "f775ad9598",
@@ -6345,6 +6365,11 @@
 "pictures": "a7a6d4157f",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "df18d0038b"
+},
+"tinto": {
+"pictures": "94b44311ec",
+"words": "2bde6938f9",
+"said": "Two readers told each one back and a third said yes to all five. Bury and Ellesmere were written again from the top, Tinto three times."
 },
 "tlachtga": {
 "pictures": "40b05f9935",
@@ -6510,6 +6535,11 @@
 "pictures": "3530277d1c",
 "said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
 "words": "ab8cd2bc02"
+},
+"wearyallthorn": {
+"pictures": "e8d269694d",
+"words": "2a7577a362",
+"said": "Two readers told each one back and a third said yes to all five. Bury and Ellesmere were written again from the top, Tinto three times."
 },
 "wellhouse": {
 "words": "a070f81563",

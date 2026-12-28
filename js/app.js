@@ -349,7 +349,7 @@
     map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#04080b", "fill-antialias": false } });
     map.addSource("haunts", { type: "geojson", data: fc(G.glow.map((h) => ({ type: "Feature", geometry: { type: "Point", coordinates: h }, properties: {} }))) });
     map.addSource("witches", { type: "geojson", data: fc(G.witches.map((w) => ({ type: "Feature", geometry: { type: "Point", coordinates: [w[0], w[1]] }, properties: { n: w[2], pl: w[3] } }))) });
-    map.addSource("leys", { type: "geojson", data: fc(L.map((l) => ({ type: "Feature", geometry: { type: "LineString", coordinates: l.id === "apollo" || l.bend ? l.ll : [l.ll[0], l.ll[l.ll.length - 1]] }, properties: { id: l.id, k: l.k, n: l.n } }))) });
+    map.addSource("leys", { type: "geojson", data: fc(L.map((l) => ({ type: "Feature", geometry: { type: "LineString", coordinates: l.ll }, properties: { id: l.id, k: l.k, n: l.n } }))) });
     map.addSource("leypts", { type: "geojson", data: fc(L.flatMap((l) => l.ll.map((q, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: q }, properties: { ley: l.id, n: l.m[i] } })))) });
     map.addSource("crop", { type: "geojson", data: fc([{ type: "Feature", geometry: { type: "LineString", coordinates: circlePoly(G.crop, 22) }, properties: { n: "crop circle country" } }]) });
     map.addSource("places", { type: "geojson", data: fc(P.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { id: p.id, k: p.k, n: p.n } }))) });

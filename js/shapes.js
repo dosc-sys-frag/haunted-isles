@@ -13,8 +13,7 @@ window.Shapes = function (o) {
   /* ---------- the shapes ---------- */
   function load(D) {
     S = D.map((s) => {
-      const l = s.ley && o.ley(s.ley); if (l) Object.assign(s, { n: l.n, who: l.who, tag: l.note, story: l.story || [], src: [l.src].concat(l.more || []), pts: l.ll.map((q, i) => ({ n: l.m[i], lon: q[0], lat: q[1], big: s.big.includes(l.m[i]) })), lines: [l.ll] });
-      s.strokes = (s.lines || []).slice(); if (s.ring) { s.strokes.push(loop(s.ring.o, s.ring.mi)); if (s.ring.signs) s.inner = loop(s.ring.o, s.ring.mi * 0.78); } if (s.poly) s.strokes.push(s.poly.concat([s.poly[0]]));
+      s.strokes = (s.lines || []).concat(s.path ? [s.path] : []); if (s.ring) { s.strokes.push(loop(s.ring.o, s.ring.mi)); if (s.ring.signs) s.inner = loop(s.ring.o, s.ring.mi * 0.78); } if (s.poly) s.strokes.push(s.poly.concat([s.poly[0]]));
       const all = s.strokes.flat(); s.box = s.view || [[Math.min(...all.map((q) => q[0])), Math.min(...all.map((q) => q[1]))], [Math.max(...all.map((q) => q[0])), Math.max(...all.map((q) => q[1]))]];
       return s;
     });
@@ -75,33 +74,23 @@ window.Shapes = function (o) {
   /* ---------- drawing, in the same frame as the lights ---------- */
   function draw(c, P, v) {
     const now = performance.now(), one = cur && (back || v.view === "shape") ? cur : null; HIT = []; if (!S.length || !(v.on || one)) return;
-    c.save(); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.lineCap = c.lineJoin = "round"; const taken = [], left = wide() ? 424 : 0;
+    c.save(); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.lineCap = c.lineJoin = "round";
     const line = (Q, u, how, rgb) => { if (u <= 0) return; let L = 0; if (u < 1) for (let i = 1; i < Q.length; i++) L += Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]); if (u < 1) c.setLineDash([L * u, L + 9]); c.beginPath(); Q.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); for (const [w, a] of how) { c.strokeStyle = "rgba(" + (rgb || WHITE) + "," + a + ")"; c.lineWidth = w; c.stroke(); } c.setLineDash([]); };
     const glow = (q, r, rgb, a) => { const g = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, "rgba(" + rgb + "," + a + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)"); c.fillStyle = g; c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); };
-    /* a name goes on whichever side of its light has room, and isn't written at all if none has */
-    const name = (t, q, a, big, must) => {
-      c.font = (big ? 16 : 14) + 'px "IM Fell English",Georgia,serif'; const m = c.measureText(t).width, h = big ? 16 : 14; if (q[0] < left || q[0] > v.W || q[1] < 60 || q[1] > v.H) return null;
-      for (const [x, y] of [[q[0] + 11, q[1] - h / 2], [q[0] - 11 - m, q[1] - h / 2], [q[0] - m / 2, q[1] + 10], [q[0] - m / 2, q[1] - 12 - h], ...(must ? [[Math.max(left + 8, Math.min(v.W - m - 8, q[0] - m / 2)), q[1] + 12]] : [])]) {
-        if (x < left + 6 || x + m > v.W - 6 || taken.some((b) => x < b[2] + 4 && x + m > b[0] - 4 && y < b[3] && y + h > b[1])) continue;
-        taken.push([x, y, x + m, y + h]); c.globalAlpha = a; c.textBaseline = "middle"; c.lineWidth = 4; c.strokeStyle = "#0a0f10"; c.strokeText(t, x, y + h / 2); c.fillStyle = big ? "#fff" : "#c4cdd0"; c.fillText(t, x, y + h / 2); c.globalAlpha = 1; return [x, y, x + m, y + h];
-      } return null;
-    };
     const signs = (s, u, a) => { const R = s.ring; line(s.inner.map(P1), u, [[1, a]]); for (let i = 0; i < 12; i++) { const g = (i / 12) * Math.PI * 2 + 0.26; line([P1(at(R.o, R.mi * 0.78, g)), P1(at(R.o, R.mi, g))], u >= 1 ? 1 : 0, [[1, a * 0.7]]); } }, P1 = (q) => P(q[0], q[1]);
     if (!one) {
-      /* all of them at once, thin and quiet. A line that is showing as a ley already isn't drawn over in silver */
-      S.forEach((s, i) => { const u = calm ? 1 : ez((now - t0 - 300 - i * 260) / 1900), skip = s.ley && v.ley, k = v.only ? 1 : 0.6, Q = s.strokes.map((l) => l.map(P1)); if (!skip) { Q.forEach((l) => line(l, u, [[5, 0.1 * k], [1.3, 0.75 * k]])); if (s.inner) signs(s, u, 0.35 * k); } HIT.push([s, Q, null]); });
-      if (v.only) S.forEach((s, i) => { const a = calm ? 1 : ez((now - t0 - 2000) / 900); HIT[i][2] = name(s.c, P1(s.at), a, true, true); });
+      /* all of them at once, thin and quiet. */
+      S.forEach((s, i) => { const u = calm ? 1 : ez((now - t0 - 300 - i * 260) / 1900), k = v.only ? 1 : 0.6, Q = s.strokes.map((l) => l.map(P1)); Q.forEach((l) => line(l, u, [[5, 0.1 * k], [1.3, 0.75 * k]])); if (s.inner) signs(s, u, 0.35 * k); const X = Q.flat(), x = X.map((q) => q[0]), y = X.map((q) => q[1]), b = [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)], m = Math.max(b[2] - b[0], b[3] - b[1]) < 34 ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null; if (m) { glow(m, 17, WHITE, 0.5 * u * k); c.strokeStyle = "rgba(" + WHITE + "," + 0.8 * u * k + ")"; c.lineWidth = 1.2; c.beginPath(); c.arc(m[0], m[1], 8, 0, 7); c.stroke(); } HIT.push([s, Q, m]); });
     } else {
       const s = one, u = calm ? 1 : ez((now - from - 700) / 2400), w = calm ? 1 : ez((now - from - 2300) / 1000), k = back && v.view !== "shape" ? 0.45 : 1; c.globalAlpha = 1;
       const full = [[9, 0.09 * k], [4, 0.18 * k], [1.6, 0.95 * k]], thin = [[4, 0.12 * k], [1, 0.6 * k]];
-      if (s.poly) { const T = s.poly.concat([s.poly[0]]).map(P1); s.lines.forEach((l) => line(l.map(P1), u, thin)); c.fillStyle = "rgba(" + WHITE + "," + 0.12 * w * k + ")"; c.beginPath(); T.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.fill(); line(T, w, full, "255,255,255"); } else s.strokes.forEach((l) => line(l.map(P1), u, full));
+      if (s.poly) { const T = s.poly.concat([s.poly[0]]).map(P1); (s.lines || []).forEach((l) => line(l.map(P1), u, thin)); c.fillStyle = "rgba(" + WHITE + "," + 0.12 * w * k + ")"; c.beginPath(); T.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.fill(); line(T, w, full, "255,255,255"); } else s.strokes.forEach((l) => line(l.map(P1), u, full));
       if (s.inner) signs(s, u, 0.6 * k);
       if (s.ring && s.ring.spokes) { const m = P1(s.ring.o); s.pts.forEach((p) => line([m, P(p.lon, p.lat)], u >= 1 ? 1 : 0, [[1, 0.24 * k]])); }
       if (k < 1) { c.restore(); return; }
       s.pts.forEach((p) => { const q = P(p.lon, p.lat); glow(q, 13, WHITE, 0.6 * u); c.fillStyle = "rgba(255,255,255," + u + ")"; c.beginPath(); c.arc(q[0], q[1], 2.3, 0, 7); c.fill(); });
       s.on.forEach((x, i) => { if (i === spot) return; const q = P(x[3], x[4]), rgb = COL[x[5]] || COL.x, a = w * (x[6] ? 0.75 : 1); glow(q, 15 + (calm ? 0 : 2 * Math.sin(now / 600 + i)), rgb, 0.75 * a); c.fillStyle = "rgba(" + rgb + "," + a + ")"; c.beginPath(); c.arc(q[0], q[1], 3.3, 0, 7); c.fill(); if (!x[6]) { c.strokeStyle = "rgba(255,255,255," + 0.7 * a + ")"; c.lineWidth = 1; c.beginPath(); c.arc(q[0], q[1], 5.6, 0, 7); c.stroke(); } });
-      if (spot >= 0) { const x = s.on[spot], q = P(x[3], x[4]), rgb = COL[x[5]] || COL.x, b = calm ? 1 : 1 + 0.12 * Math.sin(now / 420); glow(q, 40 * b, rgb, 0.85); c.fillStyle = "#fff"; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fill(); c.strokeStyle = "#ffcf87"; c.lineWidth = 2; c.beginPath(); c.arc(q[0], q[1], 14 * b, 0, 7); c.stroke(); name(x[2], [q[0], q[1] + 8], 1, true, true); }
-      else { const L = s.pts.slice().sort((a, b) => !!b.big - !!a.big); L.forEach((p) => (p.big || v.W > 600) && name(p.n, P(p.lon, p.lat), u, p.big)); }
+      if (spot >= 0) { const x = s.on[spot], q = P(x[3], x[4]), rgb = COL[x[5]] || COL.x, b = calm ? 1 : 1 + 0.12 * Math.sin(now / 420); glow(q, 40 * b, rgb, 0.85); c.fillStyle = "#fff"; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fill(); c.strokeStyle = "#ffcf87"; c.lineWidth = 2; c.beginPath(); c.arc(q[0], q[1], 14 * b, 0, 7); c.stroke(); }
     }
     c.restore();
   }
@@ -110,7 +99,9 @@ window.Shapes = function (o) {
   function tap(pt) {
     const p = [pt.x, pt.y];
     if (cur && !back) { let b = -1, m = 28; cur.on.forEach((x, i) => { const q = map.project([x[3], x[4]]), d = Math.hypot(q.x - p[0], q.y - p[1]); if (d < m) { m = d; b = i; } }); if (b >= 0) open(cur.id, b); else if (spot >= 0) open(cur.id); else all(); return true; }
-    let best = null, m = 18; for (const [s, Q, box] of HIT) { if (box && p[0] > box[0] - 8 && p[0] < box[2] + 8 && p[1] > box[1] - 10 && p[1] < box[3] + 10) { best = s; break; } if (s.ley && Q.hidden) continue; for (const l of Q) for (let i = 1; i < l.length; i++) { const d = near(p, l[i - 1], l[i]) - (s.inner || s.poly ? 6 : 0); if (d < m) { m = d; best = s; } } }
+    /* the shape whose line is nearest. One that's too small to see from this high up is a ring of light, and that has the first say */
+    let best = null, m = 22; for (const [s, , c] of HIT) { const d = c ? Math.hypot(p[0] - c[0], p[1] - c[1]) : 99; if (d < m) { m = d; best = s; } }
+    if (!best) { m = 20; for (const [s, Q] of HIT) for (const l of Q) for (let i = 1; i < l.length; i++) { const d = near(p, l[i - 1], l[i]); if (d < m) { m = d; best = s; } } }
     return best ? open(best.id) : false;
   }
   /* a little drawing of one, for the list */

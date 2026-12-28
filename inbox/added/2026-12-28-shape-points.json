@@ -1,0 +1,432 @@
+[
+ {
+  "type": "place",
+  "id": "edmundhead",
+  "n": "King Edmund's head",
+  "pl": "Bury St Edmunds, Suffolk",
+  "nat": "England",
+  "k": "folk",
+  "era": "About 869",
+  "lat": 52.2441,
+  "lon": 0.719,
+  "tag": "The Danes hid the dead king's head in a wood, and when his people went to look for it, it called out to them",
+  "text": [
+   "When the Danes had gone back to their ships, the people who were still alive came out of hiding and went to find their king. Edmund of the East Angles had refused to give up his treasure and rule under the Danish leader, Hingwar, so he'd been tied to a tree, and the Danes had thrown javelins at him until he bristled like a hedgehog. Then they'd cut off his head. It was 20 November, in about the year 869. The people found his body lying there without it, and that upset them most of all, because they couldn't bury him whole.",
+   "One man had been hidden close by and had seen it all happen. He told them that the Danes had carried the head away with them, and he thought they'd hidden it somewhere in the wood. So everybody went to look, searching through the bushes and the brambles, and they shouted to each other as they went, the way people do in a wood, so as not to get lost. \"Where are you now, friend?\" they called, and the head answered, \"Here, here, here.\"",
+   "It answered every one of them, as often as anybody shouted, and they followed the voice until they came to it. A grey wolf was lying in the brambles with the king's head between his front feet. He was very hungry, but he hadn't dared to taste it, because God had sent him to look after it, and he'd been keeping the other animals away day and night.",
+   "They picked up the head and set off home with it, thanking God, and the wolf walked along behind them as if he was tame. He came as far as the town, and when he'd seen the head safely there he turned round and went back to the wood.",
+   "They put the head beside the body, buried the king in a hurry as best they could, and built a small church over him. Many years later, when the fighting was over, a much better church was ready for him in the town that's now called Bury St Edmunds, and his grave was opened so that he could be moved. He looked as whole as if he was alive. The head that they'd laid beside him had joined on to his neck again, and all there was to show for it was a thin mark like a thread of red silk.",
+   "A great abbey grew up round him, and pilgrims came to it from everywhere until it was closed in 1539. You can walk round the ruins in the Abbey Gardens, in the middle of the town, but nobody knows for certain what happened to the king. He's lost again, and this time it's all of him."
+  ],
+  "visit": "The ruins of the abbey are in the Abbey Gardens, in the middle of the town. They're free to walk round and open every day.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Ælfric's Life of St Edmund, written about 996, translated by W. W. Skeat",
+    "https://archive.org/details/aelfricslivesofs02aelfuoft"
+   ],
+   [
+    "Abbo of Fleury's Life of St Edmund, which Ælfric worked from",
+    "https://sourcebooks.web.fordham.edu/source/870abbo-edmund.asp"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The javelins like a hedgehog's bristles, the hidden man, the head calling Here, here, here, the wolf who followed it to the town, and the red thread round the neck",
+    "src": "https://archive.org/details/aelfricslivesofs02aelfuoft"
+   },
+   {
+    "says": "The king was killed on 20 November",
+    "src": "https://sourcebooks.web.fordham.edu/source/870abbo-edmund.asp"
+   },
+   {
+    "says": "The abbey was closed in 1539",
+    "src": "https://en.wikipedia.org/wiki/Bury_St_Edmunds_Abbey"
+   }
+  ],
+  "calendar": [
+   {
+    "month": 11,
+    "day": 20,
+    "label": "St Edmund's Day, 20 November 869",
+    "kind": "was",
+    "where": "Bury St Edmunds",
+    "link": "edmundhead",
+    "text": "The Danes killed King Edmund and hid his head in a wood. It called out until his people found it."
+   }
+  ],
+  "im": {
+   "f": "wolf-guarding-king-edmund-head",
+   "w": 472,
+   "h": 767,
+   "cap": "The people find the wolf with the king's head between his paws, painted at Bury in about 1130",
+   "c": {
+    "a": "Unknown artist at Bury St Edmunds, about 1130, The Morgan Library and Museum",
+    "l": "Out of copyright",
+    "u": "https://www.themorgan.org/book/export/html/59506"
+   },
+   "x": [
+    {
+     "f": "wolf-following-king-edmund-head-home",
+     "w": 474,
+     "h": 727,
+     "cap": "The wolf walks behind them as they carry the head home",
+     "c": {
+      "a": "Unknown artist at Bury St Edmunds, about 1130, The Morgan Library and Museum",
+      "l": "Out of copyright",
+      "u": "https://www.themorgan.org/book/export/html/59506"
+     }
+    },
+    {
+     "f": "danes-hiding-king-edmund-head",
+     "w": 475,
+     "h": 752,
+     "cap": "The Danes cut off the king's head and hide it in the brambles, and a man in the bushes sees them do it",
+     "c": {
+      "a": "Unknown artist at Bury St Edmunds, about 1130, The Morgan Library and Museum",
+      "l": "Out of copyright",
+      "u": "https://www.themorgan.org/book/export/html/59506"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "type": "place",
+  "id": "threewomen",
+  "n": "The three women by the river",
+  "pl": "Winchester, Hampshire",
+  "nat": "England",
+  "k": "folk",
+  "era": "971",
+  "lat": 51.0607,
+  "lon": -1.3134,
+  "tag": "A man was walking home along the river at Winchester when three women came after him, and one of them crippled him without touching him",
+  "text": [
+   "One hot day in July 971 a man of Winchester walked out to see his horses, which were at grass beside the river. The walk in the midday sun had made him sleepy, so he lay down for a while, and when he woke he looked the animals over and set off for home. It wasn't far.",
+   "Two women were sitting on the river bank ahead of him. They were naked and as dark as soot, with horrible black hair, and when they saw him they stood up and spoke with one voice. \"Come here to us, because we want to say a very few words to you.\"",
+   "He backed away a step at a time, and then he ran. They came after him, shouting that he was going to die, but they were no bigger than ordinary women and they couldn't catch him.",
+   "The third one had been hiding behind a hill further along the road, in case he got past the others. She was as tall as a tower, and beautifully dressed in clothes as white as snow. She told the other two to leave the little man alone, because he wouldn't get away from her. She didn't even chase him. She folded her huge sleeve three times and cracked it at him from the top of the hill, and it missed, but the wind from it brushed his right side. Then all three of them leapt into the river.",
+   "He lay on his face for nearly an hour. When he got up his right arm and leg were useless, and he limped as far as the city gate, leaning on a spear, and fell down again. It took nine men to carry him home.",
+   "No doctor could help him. One night, when he was lying awake with the pain, a shining man with white hair came into his room, dressed as a bishop, and told him to go and keep watch at the Old Minster, beside the tomb of St Swithun, who had been bishop there a hundred years before. So he was carried to the tomb, and he lay there for three nights. On the third one the people who should have been sitting up with him had all fallen asleep, and he'd dozed off himself, when he felt the tomb tremble, and somebody took hold of his bad leg and pulled.",
+   "He woke his friend by the church door and said he was cured, and that he was too frightened to stay there any longer. His friend wasn't sure he could even stand. \"Not only stand,\" he said. \"I could walk perfectly well, if I had my shoe.\"",
+   "Whoever had pulled his leg had pulled the shoe off with it. He walked home without it, and although a lot of people went to look for it afterwards, it was never found. The Old Minster has gone too, but its outline is marked in brick in the grass beside the cathedral, and so is the place where Swithun was buried."
+  ],
+  "visit": "The outline of the Old Minster is in the grass on the north side of the cathedral, and you can walk on it at any time. The river runs past the city walls a few minutes' walk to the east.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Lantfred of Winchester, about 975, in Latin, in Analecta Bollandiana, volume 4, 1885",
+    "https://archive.org/details/sim_analecta-bollandiana_1885_4"
+   ],
+   [
+    "Winchester Cathedral, on the cult of St Swithun",
+    "https://static.winchester-cathedral.org.uk/app/uploads/2024/07/Tom-Watson-The-Cult-of-St-Swithun.pdf"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The horses, the two women and the third, her sleeve, the three nights at the tomb, and the shoe",
+    "src": "https://archive.org/details/sim_analecta-bollandiana_1885_4"
+   },
+   {
+    "says": "The outline of the Old Minster and the place of the tomb beside the cathedral",
+    "src": "https://static.winchester-cathedral.org.uk/app/uploads/2024/07/Tom-Watson-The-Cult-of-St-Swithun.pdf"
+   }
+  ],
+  "calendar": [
+   {
+    "month": 7,
+    "day": 0,
+    "label": "July 971",
+    "kind": "was",
+    "where": "Winchester",
+    "link": "threewomen",
+    "text": "A man went out to see his horses, and three women were waiting for him on the way home."
+   }
+  ],
+  "im": {
+   "f": "three-witches-fuseli-tomkins",
+   "w": 900,
+   "h": 707,
+   "cap": "Three other women whom it was better not to meet: the witches in Macbeth",
+   "c": {
+    "a": "P. W. Tomkins, after Henry Fuseli, 1786",
+    "l": "Out of copyright",
+    "u": "https://huggingface.co/datasets/Spawning/PD12M"
+   },
+   "x": [
+    {
+     "f": "old-minster-winchester-outline",
+     "w": 900,
+     "h": 675,
+     "cap": "The outline of the Old Minster, marked in brick in the grass beside the cathedral",
+     "c": {
+      "a": "JohnArmagh",
+      "l": "CC BY-SA 3.0",
+      "u": "https://commons.wikimedia.org/wiki/File:WinchesterOldMinster.jpg"
+     }
+    },
+    {
+     "f": "winchester-cathedral-old-postcard",
+     "w": 900,
+     "h": 572,
+     "cap": "Winchester Cathedral on an old postcard",
+     "c": {
+      "a": "J. Valentine",
+      "l": "Out of copyright",
+      "u": "https://huggingface.co/datasets/Spawning/PD12M"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "type": "place",
+  "id": "tinto",
+  "n": "The cup on Tinto",
+  "pl": "near Biggar, South Lanarkshire",
+  "nat": "Scotland",
+  "k": "folk",
+  "era": "Printed in 1803",
+  "lat": 55.5917,
+  "lon": -3.6628,
+  "tag": "A tailor with no money for a drink climbed a hill in the dark, because an old rhyme said that there was one waiting at the top",
+  "text": [
+   "Johnie Bell was a tailor who was fond of a drink, and one night a piper came to his house and drank everything in it. Johnie hadn't a penny to buy any more. But he knew where there was a drink to be had for nothing, and that was on the top of Tinto, the big hill that stands by itself above the Clyde in Lanarkshire. There's an old rhyme that tells you where to look, and what to do when you find it.",
+   "“On Tintock-tap there is a mist, and in that mist there is a kist, and in the kist there is a caup, and in the caup there is a drap; tak up the caup, drink aff the drap, and set the caup on Tintock-tap.”",
+   "A kist is a chest and a caup is a cup, so you drink the drop that's in it and then you put the cup back. Johnie said it might belong to the fairies, or a witch, or the Devil, and he didn't care. He put on his blue bonnet, took a stick of rowan wood, which keeps off witches, and set off in the dark.",
+   "He found the chest at the top. A ghastly woman came out of the mist and told him to go home, and he said that right or wrong he'd have the cup. The lid flew up with a clap, and there it was, with a good deal more than a drop in it. It was full to the brim, and he drank it all in one go.",
+   "He never got to put it back. The chest and the cup flew to pieces with a whizz, and that's the last we hear of Johnie Bell. His story was printed as a ballad in Edinburgh in 1803, and it finishes there, with the man who's telling it saying that only God knows what became of him."
+  ],
+  "visit": "A path goes up from the car park at Fallburn, on the north side, and it takes about an hour and a half to get to the top. It's steep near the end, and the mist can come down quickly.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Sir Alexander Boswell, The Spirit of Tintoc, 1803, in his Poetical Works",
+    "https://archive.org/details/poeticalworkssi02boswgoog"
+   ],
+   [
+    "Robert Chambers, Popular Rhymes of Scotland, for the old rhyme",
+    "https://archive.org/details/popularrhymesofs00cham"
+   ],
+   [
+    "The Scottish Journal of Topography, 1847",
+    "https://archive.org/details/scottishjournalo12edin"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The piper, Johnie Bell, the rowan staff, the woman in the mist, the cup, and that nobody knows what became of him",
+    "src": "https://archive.org/details/poeticalworkssi02boswgoog"
+   },
+   {
+    "says": "The rhyme",
+    "src": "https://archive.org/details/popularrhymesofs00cham"
+   },
+   {
+    "says": "Printed in 1803",
+    "src": "https://archive.org/details/poeticalworkssi02boswgoog"
+   }
+  ],
+  "calendar": [],
+  "im": {
+   "f": "loose-stones-in-mist",
+   "w": 900,
+   "h": 602,
+   "cap": "Loose stones on another hill, with the mist down",
+   "c": {
+    "a": "From a collection of out-of-copyright pictures",
+    "l": "Out of copyright",
+    "u": "https://huggingface.co/datasets/Spawning/PD12M"
+   },
+   "x": [
+    {
+     "f": "stones-on-top-of-tinto",
+     "w": 900,
+     "h": 675,
+     "cap": "The enormous heap of stones on the top of Tinto, on a clear day",
+     "c": {
+      "a": "Iain Lees",
+      "l": "CC BY-SA 2.0",
+      "u": "https://commons.wikimedia.org/wiki/File:Tinto_Hill_Summit_-_geograph.org.uk_-_7982874.jpg"
+     }
+    },
+    {
+     "f": "witch-upon-a-mounts-edge-gillray",
+     "w": 652,
+     "h": 900,
+     "cap": "A witch on a hill, drawn as a joke by James Gillray",
+     "c": {
+      "a": "James Gillray, 1791",
+      "l": "Out of copyright",
+      "u": "https://huggingface.co/datasets/Spawning/PD12M"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "type": "place",
+  "id": "ellesmere",
+  "n": "The Mere at Ellesmere",
+  "pl": "Ellesmere, Shropshire",
+  "nat": "England",
+  "k": "folk",
+  "era": "Told in 1874",
+  "lat": 52.9085,
+  "lon": -2.8835,
+  "tag": "A farmer wouldn't let his neighbours have water from the well in his field, and one morning the field had turned into a lake",
+  "text": [
+   "Before there was a lake at Ellesmere there were meadows, and in the middle of one big field there was a well. The water was beautiful, and everybody in the neighbourhood went across the grass with their cans and buckets and took as much as they pleased. They'd done it for years and years. Then a new tenant took over the farm, a churlish man, and he said that all this coming and going was trampling his grass. He put a stop to it, and after that nobody was allowed to draw water there except his own family.",
+   "One morning very soon afterwards, the farmer's wife went out to fetch some and couldn't find the well. The whole field had gone under in the night, and there was one great pool where the grass had been. It never went down again. The farmer had to go on paying the rent for it just as if it was still a field, and so did everybody who had the farm after him, and people said that it was his punishment. The poor people he'd turned away had more water than they could ever carry home, and it was free.",
+   "That's how they tell it in the town, but there's something else down there that the story doesn't explain. A paved road starts at the edge of the Mere and runs out along the bottom. It used to be called the Ladies' Walk, and nobody knows who made it. In the 1830s the swimmers in the town knew it well. They could feel the paving under their feet, and they'd follow it out into the lake until the water came over their heads. The road carried on out there without them, and nobody knew how far it went.",
+   "After that it was nearly forgotten. Then in 1879 a man drowned in the Mere, and divers were sent down to look for his body. They went to the bottom, where the swimmers had never been able to go, and there was the road."
+  ],
+  "visit": "The Mere is beside the town, and there's a path along the edge through Cremorne Gardens. It's open all the time.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Charlotte Burne and Georgina Jackson, Shropshire Folk-Lore, 1883",
+    "https://archive.org/details/shropshirefolkl00burngoog"
+   ],
+   [
+    "Mrs Ellis of Ellesmere, with the older tellings, at Mythstories",
+    "https://mythstories.com/stories/mrs-ellis-of-ellesmere/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The well, the churlish tenant, the rent, the Ladies' Walk, the swimmers, and the divers in 1879",
+    "src": "https://archive.org/details/shropshirefolkl00burngoog"
+   }
+  ],
+  "calendar": [],
+  "im": {
+   "f": "moonlight-on-water-daubigny",
+   "w": 900,
+   "h": 710,
+   "cap": "The moon on dark water, in an old French etching",
+   "c": {
+    "a": "Charles-François Daubigny",
+    "l": "Out of copyright",
+    "u": "https://huggingface.co/datasets/Spawning/PD12M"
+   },
+   "x": [
+    {
+     "f": "mere-at-ellesmere-dead-branches",
+     "w": 900,
+     "h": 675,
+     "cap": "The Mere at Ellesmere, from the gardens on the edge of it",
+     "c": {
+      "a": "Jonathan Hutchins",
+      "l": "CC BY-SA 2.0",
+      "u": "https://commons.wikimedia.org/wiki/File:Ellesmere,_The_Mere_from_Cremorne_Gardens_-_geograph.org.uk_-_4584785.jpg"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "type": "place",
+  "id": "wearyallthorn",
+  "n": "The thorn on Wearyall Hill",
+  "pl": "Glastonbury, Somerset",
+  "nat": "England",
+  "k": "folk",
+  "era": "About 1600 to now",
+  "lat": 51.1412,
+  "lon": -2.7272,
+  "tag": "Men have gone up the hill to cut down the holy thorn, and it put out one man's eye and killed another",
+  "text": [
+   "There was once a thorn tree on the ridge of Wearyall Hill that flowered every Christmas, as well as every spring, and people in Glastonbury said that it had grown out of a walking stick. Joseph of Arimathea, the man who buried Jesus, had come all the way to Britain, and by the time he got to the hill he was worn out. He stuck his staff in the ground, and it took root. In the reign of the first Queen Elizabeth there was a Puritan who couldn't stand the thing, and he went up there to cut it down.",
+   "The tree had two trunks, and he got through the bigger one. But he cut his own leg doing it, and a chip of the wood flew up and put out one of his eyes, and he left the other trunk standing.",
+   "The trunk that he'd cut was lying on the ground, still joined to the tree by a strip of bark, and it went on flowering there for more than thirty years. Then it was taken away and thrown in a ditch, and it budded in the ditch. A year later somebody stole it, and nobody knew who, or where it went.",
+   "In the Civil War a soldier had a go at the tree, and they say that a splinter flew out of it and killed him. By about 1750 there was only a stump left on the hill, but other trees had been grown from it, and they were alive in the town.",
+   "A new thorn, grown from the old ones, was planted on the hill in 1951, and people tied ribbons to it. One night in December 2010 somebody went up in the dark and sawed off every branch. The police never found out who it was. In March the stump put out new shoots, but they kept disappearing, and in 2019 what was left of it was taken away.",
+   "There are still holy thorns down in the town, at the abbey and at St John's church, and they flower twice a year. Every December one of the children from the school cuts a sprig, and it's sent to the King for Christmas."
+  ],
+  "visit": "There's a footpath over the hill from the edge of the town, and it's about twenty minutes' walk from the middle. The tree has gone. The easiest holy thorn to see is in front of St John's church in the High Street.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Charles Eyston, 1722, quoting Richard Broughton, in The History and Antiquities of Glastonbury",
+    "https://archive.org/details/bim_eighteenth-century_the-history-and-antiquit_eyston-charles_1722"
+   ],
+   [
+    "The Glastonbury thorn, on Wikipedia, with its sources",
+    "https://en.wikipedia.org/wiki/Glastonbury_Thorn"
+   ],
+   [
+    "ITV News, April 2012, on the sapling",
+    "https://www.itv.com/news/westcountry/story/2012-04-17/holy-thorn-sapling-vandalised-again/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The Puritan, his leg and his eye, the trunk that went on flowering, the ditch and the theft",
+    "src": "https://en.wikipedia.org/wiki/Glastonbury_Thorn"
+   },
+   {
+    "says": "Branches sawn off one night in December 2010, and nobody was found",
+    "src": "https://www.foxnews.com/world/famous-christian-landmark-tree-chopped-down-in-uk"
+   },
+   {
+    "says": "Only a stump by about 1750, the new thorn in 1951, and the last of it taken away in 2019",
+    "src": "https://en.wikipedia.org/wiki/Glastonbury_Thorn"
+   }
+  ],
+  "calendar": [
+   {
+    "month": 12,
+    "day": 0,
+    "label": "December 2010",
+    "kind": "was",
+    "where": "Wearyall Hill",
+    "link": "wearyallthorn",
+    "text": "Somebody went up the hill in the dark and sawed every branch off the holy thorn."
+   }
+  ],
+  "im": {
+   "f": "holy-thorn-wearyall-hill-ribbons",
+   "w": 640,
+   "h": 480,
+   "cap": "The thorn that was planted in 1951, with ribbons tied round it, before anybody cut it down. The Tor is behind it",
+   "c": {
+    "a": "Ken Grainger",
+    "l": "CC BY-SA 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Glastonbury_Thorn_and_Tor.jpg"
+   }
+  }
+ }
+]

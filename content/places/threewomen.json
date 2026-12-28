@@ -1,0 +1,85 @@
+{
+ "id": "threewomen",
+ "n": "The three women by the river",
+ "pl": "Winchester, Hampshire",
+ "nat": "England",
+ "k": "folk",
+ "era": "971",
+ "lat": 51.0607,
+ "lon": -1.3134,
+ "tag": "A man was walking home along the river at Winchester when three women came after him, and one of them crippled him without touching him",
+ "text": [
+  "One hot day in July 971 a man of Winchester walked out to see his horses, which were at grass beside the river. The walk in the midday sun had made him sleepy, so he lay down for a while, and when he woke he looked the animals over and set off for home. It wasn't far.",
+  "Two women were sitting on the river bank ahead of him. They were naked and as dark as soot, with horrible black hair, and when they saw him they stood up and spoke with one voice. \"Come here to us, because we want to say a very few words to you.\"",
+  "He backed away a step at a time, and then he ran. They came after him, shouting that he was going to die, but they were no bigger than ordinary women and they couldn't catch him.",
+  "The third one had been hiding behind a hill further along the road, in case he got past the others. She was as tall as a tower, and beautifully dressed in clothes as white as snow. She told the other two to leave the little man alone, because he wouldn't get away from her. She didn't even chase him. She folded her huge sleeve three times and cracked it at him from the top of the hill, and it missed, but the wind from it brushed his right side. Then all three of them leapt into the river.",
+  "He lay on his face for nearly an hour. When he got up his right arm and leg were useless, and he limped as far as the city gate, leaning on a spear, and fell down again. It took nine men to carry him home.",
+  "No doctor could help him. One night, when he was lying awake with the pain, a shining man with white hair came into his room, dressed as a bishop, and told him to go and keep watch at the Old Minster, beside the tomb of St Swithun, who had been bishop there a hundred years before. So he was carried to the tomb, and he lay there for three nights. On the third one the people who should have been sitting up with him had all fallen asleep, and he'd dozed off himself, when he felt the tomb tremble, and somebody took hold of his bad leg and pulled.",
+  "He woke his friend by the church door and said he was cured, and that he was too frightened to stay there any longer. His friend wasn't sure he could even stand. \"Not only stand,\" he said. \"I could walk perfectly well, if I had my shoe.\"",
+  "Whoever had pulled his leg had pulled the shoe off with it. He walked home without it, and although a lot of people went to look for it afterwards, it was never found. The Old Minster has gone too, but its outline is marked in brick in the grass beside the cathedral, and so is the place where Swithun was buried."
+ ],
+ "visit": "The outline of the Old Minster is in the grass on the north side of the cathedral, and you can walk on it at any time. The river runs past the city walls a few minutes' walk to the east.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lantfred of Winchester, about 975, in Latin, in Analecta Bollandiana, volume 4, 1885",
+   "https://archive.org/details/sim_analecta-bollandiana_1885_4"
+  ],
+  [
+   "Winchester Cathedral, on the cult of St Swithun",
+   "https://static.winchester-cathedral.org.uk/app/uploads/2024/07/Tom-Watson-The-Cult-of-St-Swithun.pdf"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The horses, the two women and the third, her sleeve, the three nights at the tomb, and the shoe",
+   "src": "https://archive.org/details/sim_analecta-bollandiana_1885_4"
+  },
+  {
+   "says": "The outline of the Old Minster and the place of the tomb beside the cathedral",
+   "src": "https://static.winchester-cathedral.org.uk/app/uploads/2024/07/Tom-Watson-The-Cult-of-St-Swithun.pdf"
+  }
+ ],
+ "im": {
+  "f": "three-witches-fuseli-tomkins",
+  "w": 900,
+  "h": 707,
+  "cap": "Three other women whom it was better not to meet: the witches in Macbeth",
+  "c": {
+   "a": "P. W. Tomkins, after Henry Fuseli, 1786",
+   "l": "Out of copyright",
+   "u": "https://huggingface.co/datasets/Spawning/PD12M"
+  },
+  "x": [
+   {
+    "f": "old-minster-winchester-outline",
+    "w": 900,
+    "h": 675,
+    "cap": "The outline of the Old Minster, marked in brick in the grass beside the cathedral",
+    "c": {
+     "a": "JohnArmagh",
+     "l": "CC BY-SA 3.0",
+     "u": "https://commons.wikimedia.org/wiki/File:WinchesterOldMinster.jpg"
+    }
+   },
+   {
+    "f": "winchester-cathedral-old-postcard",
+    "w": 900,
+    "h": 572,
+    "cap": "Winchester Cathedral on an old postcard",
+    "c": {
+     "a": "J. Valentine",
+     "l": "Out of copyright",
+     "u": "https://huggingface.co/datasets/Spawning/PD12M"
+    }
+   }
+  ]
+ },
+ "ex": null
+}

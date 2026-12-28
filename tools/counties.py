@@ -22,7 +22,7 @@ def _in(A, x, y):
             if (a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]: k = not k
     return k
 def _crosses(l, A):
-    L = l['ll'] if l['id'] == 'apollo' or l.get('bend') else [l['ll'][0], l['ll'][-1]]; A = bulk(A); X = [q[0] for r in A for q in r]; Y = [q[1] for r in A for q in r]
+    L = l['ll']; A = bulk(A); X = [q[0] for r in A for q in r]; Y = [q[1] for r in A for q in r]
     if max(q[0] for q in L) < min(X) or min(q[0] for q in L) > max(X) or max(q[1] for q in L) < min(Y) or min(q[1] for q in L) > max(Y): return False
     return any(_in(A, a[0] + (b[0] - a[0]) * t / 40, a[1] + (b[1] - a[1]) * t / 40) for a, b in zip(L, L[1:]) for t in range(41))
 def of(p):

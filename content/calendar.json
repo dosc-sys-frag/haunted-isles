@@ -1990,5 +1990,32 @@
   "where": "Dieulacres Abbey, Leek",
   "link": "dieulacres",
   "text": "Earl Ranulf died today, and the demons came for him. They had forgotten about his dogs."
+ },
+ {
+  "month": 11,
+  "day": 20,
+  "label": "St Edmund's Day, 20 November 869",
+  "kind": "was",
+  "where": "Bury St Edmunds",
+  "link": "edmundhead",
+  "text": "The Danes killed King Edmund and hid his head in a wood. It called out until his people found it."
+ },
+ {
+  "month": 7,
+  "day": 0,
+  "label": "July 971",
+  "kind": "was",
+  "where": "Winchester",
+  "link": "threewomen",
+  "text": "A man went out to see his horses, and three women were waiting for him on the way home."
+ },
+ {
+  "month": 12,
+  "day": 0,
+  "label": "December 2010",
+  "kind": "was",
+  "where": "Wearyall Hill",
+  "link": "wearyallthorn",
+  "text": "Somebody went up the hill in the dark and sawed every branch off the holy thorn."
  }
 ]
