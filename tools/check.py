@@ -171,6 +171,9 @@ def connected():
             if p['pl'].split(',')[-1].strip() in c['ends'] and p['id'] not in named: W.append(f"county {c['id']}: {p['id']} isn't in a group by name, so it was put with the nearest")
         for n in ('', '_w'):
             if not os.path.exists(f"img/map_{c['id']}{n}.webp"): E.append(f"county {c['id']}: no still of its map. Run tools/still.py")
+    import bed
+    for b in set(bed.beds()):
+        if bed.file(b) and not os.path.exists(bed.file(b)): W.append(f'the wind for "{b[:40]}" is being made live, which is heavy on a phone: run tools/bed.py, then build')
     for n, k in due(P): W.append(f"{n} has {k} places and no county page: see 'Starting a county' in ADDING.md")
     return E, W
 def due(P):
