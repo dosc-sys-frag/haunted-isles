@@ -4,7 +4,7 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"e2278d2a03",
+"f0e9f4abbe",
 "2026-12-28"
 ],
 "counties/argyll/index.html": [
@@ -66,6 +66,10 @@
 "counties/somerset/index.html": [
 "022ad1e4eb",
 "2026-12-26"
+],
+"counties/staffordshire/index.html": [
+"aea2a44ec2",
+"2026-12-28"
 ],
 "counties/suffolk/index.html": [
 "a20602a95f",
@@ -175,6 +179,10 @@
 "742fc7cac4",
 "2026-12-26"
 ],
+"place:bawdstone": [
+"7b87e90870",
+"2026-12-28"
+],
 "place:beaghmore": [
 "fa47625d4b",
 "2026-12-26"
@@ -202,6 +210,10 @@
 "place:bella": [
 "52b5b388aa",
 "2026-12-26"
+],
+"place:bellamour": [
+"85c659aec8",
+"2026-12-28"
 ],
 "place:benmore": [
 "ff421551f4",
@@ -423,6 +435,10 @@
 "208e894f77",
 "2026-12-26"
 ],
+"place:chartley": [
+"0e3c60c9f4",
+"2026-12-28"
+],
 "place:chenies": [
 "3a3510bb3c",
 "2026-12-27"
@@ -438,6 +454,10 @@
 "place:chunquoit": [
 "af97af8819",
 "2026-12-26"
+],
+"place:clamps": [
+"3cd5f6b731",
+"2026-12-28"
 ],
 "place:claydon": [
 "e9d92b435b",
@@ -482,6 +502,10 @@
 "place:comlongon": [
 "19a5f383f4",
 "2026-12-26"
+],
+"place:coombes": [
+"657f5b9c27",
+"2026-12-28"
 ],
 "place:cooneen": [
 "45c7dcdcaa",
@@ -546,6 +570,10 @@
 "place:devilsbridge": [
 "192d266b8b",
 "2026-12-26"
+],
+"place:dieulacres": [
+"3759720cde",
+"2026-12-28"
 ],
 "place:dinasemrys": [
 "76bca6830f",
@@ -651,6 +679,10 @@
 "cc8d0ab5c6",
 "2026-12-26"
 ],
+"place:elspeth": [
+"62cfd87318",
+"2026-12-28"
+],
 "place:enfield": [
 "120b46191e",
 "2026-12-26"
@@ -690,6 +722,10 @@
 "place:formby": [
 "6f0206b850",
 "2026-12-26"
+],
+"place:foxlichfield": [
+"5e3f3cb484",
+"2026-12-28"
 ],
 "place:furness": [
 "9f613c505b",
@@ -779,6 +815,10 @@
 "cc8254f97d",
 "2026-12-26"
 ],
+"place:headlessrider": [
+"4f7f5a2a95",
+"2026-12-28"
+],
 "place:hellfire": [
 "17e6d449ec",
 "2026-12-26"
@@ -867,6 +907,10 @@
 "93b40403e5",
 "2026-12-26"
 ],
+"place:keelebank": [
+"4965ef89b8",
+"2026-12-28"
+],
 "place:keeranwell": [
 "3d87630469",
 "2026-12-28"
@@ -875,6 +919,10 @@
 "153c08645c",
 "2026-12-27"
 ],
+"place:kidsgrove": [
+"52ff1bfd76",
+"2026-12-28"
+],
 "place:kilchreest": [
 "cbd345fc82",
 "2026-12-27"
@@ -882,6 +930,10 @@
 "place:kilmainham": [
 "e386906d6f",
 "2026-12-26"
+],
+"place:kingshead": [
+"1f67a8ec37",
+"2026-12-28"
 ],
 "place:kinneil": [
 "7ba38ccf39",
@@ -942,6 +994,10 @@
 "place:leithhall": [
 "46834c6f51",
 "2026-12-26"
+],
+"place:lichfieldclose": [
+"c7329f9702",
+"2026-12-28"
 ],
 "place:linlithgow": [
 "ba95a5bf89",
@@ -1007,6 +1063,10 @@
 "22fd519584",
 "2026-12-26"
 ],
+"place:manmonkey": [
+"3e16a42a6d",
+"2026-12-28"
+],
 "place:marykings": [
 "39648007f0",
 "2026-12-26"
@@ -1018,6 +1078,10 @@
 "place:mcdonagh": [
 "53f836ae1d",
 "2026-12-27"
+],
+"place:meaykin": [
+"499468f793",
+"2026-12-28"
 ],
 "place:meggernie": [
 "69f80e5cb5",
@@ -1046,6 +1110,10 @@
 "place:mitchells": [
 "81e223a22d",
 "2026-12-26"
+],
+"place:mollyleigh": [
+"917c4d6457",
+"2026-12-28"
 ],
 "place:montrose": [
 "922fd4de56",
@@ -1186,6 +1254,10 @@
 "place:prestonmanor": [
 "f8108974d0",
 "2026-12-26"
+],
+"place:prestonmoore": [
+"395da2726a",
+"2026-12-28"
 ],
 "place:queens": [
 "86a7982ac3",
@@ -1483,6 +1555,10 @@
 "0d2ec1434e",
 "2026-12-26"
 ],
+"place:whiterabbit": [
+"c28790c264",
+"2026-12-28"
+],
 "place:whitetrout": [
 "b1c0f6ea9b",
 "2026-12-27"
@@ -1520,11 +1596,11 @@
 "2026-12-26"
 ],
 "places.html": [
-"a0534dd81d",
+"ec2fedfb97",
 "2026-12-28"
 ],
 "plan.html": [
-"292b662e2a",
+"de5c63df4a",
 "2026-12-28"
 ],
 "privacy.html": [
@@ -1532,7 +1608,7 @@
 "2026-12-28"
 ],
 "scariest.html": [
-"e82d1a4c31",
+"de870e8c87",
 "2026-12-28"
 ],
 "sightings.html": [
@@ -1576,7 +1652,7 @@
 "2026-12-26"
 ],
 "themes.html": [
-"748670dfdb",
+"3b6b059014",
 "2026-12-28"
 ],
 "themes/antrim/index.html": [
@@ -1624,11 +1700,11 @@
 "2026-12-27"
 ],
 "themes/haunted-roads/index.html": [
-"7e756a7361",
+"95721cb905",
 "2026-12-28"
 ],
 "themes/heard-not-seen/index.html": [
-"f6371d561f",
+"6aeea16579",
 "2026-12-28"
 ],
 "themes/holy-wells/index.html": [
@@ -1676,8 +1752,8 @@
 "2026-12-27"
 ],
 "themes/the-devil/index.html": [
-"84f93460dc",
-"2026-12-27"
+"4aeea50b7d",
+"2026-12-28"
 ],
 "themes/water/index.html": [
 "d4667385b4",

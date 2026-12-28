@@ -1,0 +1,54 @@
+{
+ "id": "headlessrider",
+ "n": "The Headless Rider of the Leek moors",
+ "pl": "Morridge, near Leek, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "Before 1862",
+ "tag": "Some nights a headless horseman kept a young man company to his sweetheart's house",
+ "text": [
+  "A man was on his way home from Leek, perhaps with a few drinks inside him, when he saw a neighbour on horseback a little way beyond Leek Edge. He called out and asked for a lift, and he was already up behind the rider when he found that it wasn't his neighbour at all. It was the Headless Rider, who haunted the moors between Leek and Warslow, and by then it was too late to get down. The horse went over fields, hedges and trees in single bounds, so that one moment the man could feel his feet brushing through the topmost twigs, and the next he was flying across the heath. He was found at his own door, groaning and unable to help himself, and so badly battered that he died a few days later.",
+  "So people had good reason to be afraid of the rider. But there was a young man from near Waterhouses whose sweetheart lived three or four miles away, and when he went to see her the rider often came along too. It happened so many times that he got used to it. \"They used to walk agen one another,\" was how it was told on the moors, which means that the two of them went along side by side.",
+  "He mentioned this to a friend, and the friend talked him into letting him come along one night. They set out together, and by and by the young man said, \"He's there!\"",
+  "\"Where?\" whispered the friend, who couldn't see anybody.",
+  "\"Gi's thy hond,\" said the young man, and his friend gave him his hand. As soon as their palms touched he saw the rider, who was right there beside him, and he shrank back in terror from what the other man had been walking with all those nights."
+ ],
+ "lat": 53.112,
+ "lon": -1.956,
+ "visit": "The road along the top of Morridge is open moor on both sides, with nothing on it at night. People who met him were somewhere between Leek and Warslow, and the pin is about halfway.",
+ "grade": {
+  "last": "Some time before 1862, when it was written down",
+  "by": "A young man from near Waterhouses, on his way to see his sweetheart",
+  "temper": 5,
+  "place": 1
+ },
+ "src": [
+  [
+   "John Sleigh, A History of the Ancient Parish of Leek, 1862",
+   "https://archive.org/details/a-history-of-the-ancient-parish-of-leek/page/n190"
+  ],
+  [
+   "Moorlands Old Times, on the headless horseman",
+   "https://moorlandsoldtimes.blogspot.com/2011/06/headless-horseman-stalk-moors.html"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "Printed in 1862: the lift from the wrong neighbour, the young man and his friend, and the hand",
+   "src": "https://archive.org/details/a-history-of-the-ancient-parish-of-leek/page/n190"
+  }
+ ],
+ "im": {
+  "f": "rock-face-roaches-1909",
+  "w": 1100,
+  "h": 812,
+  "c": {
+   "a": "Memorials of Old Staffordshire, edited by W. Beresford, 1909",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/memorialsofoldst00bereuoft/page/n334"
+  },
+  "cap": "The rocks at the Roaches in about 1909, with the moors that the Headless Rider went over behind them"
+ },
+ "ex": null
+}

@@ -1,0 +1,70 @@
+{
+ "id": "lichfieldclose",
+ "n": "The red shawl at the Chancellor's House",
+ "pl": "The Close, Lichfield, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1800s to 1905",
+ "tag": "A clergyman's family kept seeing a woman in their house who wasn't really there",
+ "text": [
+  "Sophia Lonsdale's father was a canon at Lichfield Cathedral, and the family lived beside it in the Close, at the Chancellor's House. Sophia's mother was the one who saw a woman in the back dining room, with long dark hair and a red shawl, who wasn't really there.",
+  "One night the Lonsdales went out to a ball, and a maid sat up late to let them in. She saw the woman too, and after that she wouldn't be left alone in that part of the house.",
+  "Then in 1905 a young governess called Miss Rosamon went into the drawing room with the family dog. All of a sudden the dog howled as though somebody had kicked it. Miss Rosamon looked up, and a tall woman was gliding across the room. She went as far as the wall, gave a sigh, and disappeared into it.",
+  "Sophia told her father about it all. You might expect a clergyman to say it was nonsense, or to be a little frightened, but Canon Lonsdale was only annoyed. It turned out he knew all about her. Nobody had seen her for such a long time, he said, that he'd \"hoped that tiresome thing had gone\", and if she was going to carry on like this he'd really have to see what he could do about it."
+ ],
+ "lat": 52.6861,
+ "lon": -1.8302,
+ "visit": "You can walk round the Close at any time, and the Cathedral is open every day. The houses are private, so look at them from the path. The pin is only near the Chancellor's House.",
+ "grade": {
+  "last": "1905, when the dog howled",
+  "by": "Mrs Lonsdale, a maid who was waiting up, and Miss Rosamon the governess",
+  "temper": 1,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lichfield Discovered, from The Recollections of Sophia Lonsdale, 1936",
+   "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The shawl, the ball, Miss Rosamon and the dog in 1905, and what the Canon said",
+   "src": "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+  }
+ ],
+ "im": {
+  "f": "lichfield-cathedral-west-front-1893",
+  "w": 766,
+  "h": 1100,
+  "c": {
+   "a": "Lichfield and its Cathedral, 1893",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/lichfielditscath00wardrich/page/n46"
+  },
+  "cap": "The front of Lichfield Cathedral in about 1893, when the Lonsdales had lived beside it",
+  "x": [
+   {
+    "f": "lichfield-cathedral-over-pool-engraving",
+    "w": 1100,
+    "h": 949,
+    "c": {
+     "a": "Old engraving. Wikimedia Commons",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/472a8b55-5a4c-57eb-bb52-d7d2f577fbc9.jpeg"
+    },
+    "cap": "Lichfield Cathedral, seen over the pool"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "elspeth",
+  "kingshead",
+  "lichfieldcavalier",
+  "darwin",
+  "foxlichfield",
+  "lichfieldguildhall"
+ ]
+}

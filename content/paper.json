@@ -20,10 +20,20 @@
 255,
 255
 ],
+"brook-in-dark-wood-engraving": [
+153,
+150,
+138
+],
 "claydon-house-1600s-drawing": [
 254,
 253,
 218
+],
+"dark-figure-at-door-old-drawing": [
+252,
+252,
+252
 ],
 "darkentry": [
 236,
@@ -45,6 +55,11 @@
 197,
 197
 ],
+"harecastle-tunnels-canal-1864": [
+247,
+233,
+202
+],
 "haunted-beech-tree-park-windsor": [
 247,
 247,
@@ -59,6 +74,16 @@
 254,
 254,
 254
+],
+"lichfield-cathedral-over-pool-engraving": [
+254,
+254,
+254
+],
+"map-lichfield-1610": [
+238,
+219,
+170
 ],
 "meggernie": [
 254,
@@ -125,6 +150,11 @@
 254,
 254
 ],
+"white-rabbits-old-tree-engraving": [
+250,
+247,
+239
+],
 "willington": [
 240,
 234,
@@ -172,6 +202,7 @@
 "stkevins",
 "warboys",
 "oxney_ruin",
-"s_oxney_ruin"
+"s_oxney_ruin",
+"chartley-castle-1909-which-ferrers-family"
 ]
 }

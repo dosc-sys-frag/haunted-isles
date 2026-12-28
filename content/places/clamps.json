@@ -1,0 +1,51 @@
+{
+ "id": "clamps",
+ "n": "The lights at Clamps-in-the-Wood",
+ "pl": "The Hamps valley, near Ilam, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1800s to 1862",
+ "tag": "The lights that came out of this cottage wall had three little men in them",
+ "text": [
+  "In 1859 an old woman was living with her daughter, her son-in-law and their children in a half-ruined cottage above the river Hamps, near Ilam. On dark winter evenings a light would come out of the wall. It moved to the middle of the floor and flickered there, sometimes lighting up the whole room, and then it sank into the solid rock under the house.",
+  "An old labourer called Clamps had lived there for fifty years before them, and he used to hurry home at night to see what he called his glorious lights. The old woman could see what was inside them. There were usually three short men, as black and shiny as a polished boot, and their hands never stopped moving, which she said was what made the light flicker. They seemed to like coming up to the warm fire. She thought they were harmless and let them come and go.",
+  "Her daughter and son-in-law had laughed at her at first, because they couldn't see anything. She prayed that they would, and soon they were seeing the lights regularly too, but they never saw the men.",
+  "Around Christmas a Captain D. knocked at the door at ten o'clock and asked to sit up and watch. The old woman kept him company until midnight and then went to bed. Some time after two, a round light the size of a lamp globe came out of the wall. It stopped half a yard into the room for a couple of minutes, as if it had noticed him, and went back in. That was the only light he saw. When the old woman got up at five he told her about it, and she said that the light must have been scared of him, because he was a stranger.",
+  "By 1862 the family had gone and the cottage was empty. If the three men still came out of the wall after that, there was no fire for them to come to."
+ ],
+ "lat": 53.069,
+ "lon": -1.86,
+ "visit": "The Manifold Track goes along the bottom of the Hamps valley, and it's flat and easy for walking or a bike. The cottage was empty by 1862 and it isn't on the map now. The pin is only somewhere near it.",
+ "grade": {
+  "last": "About Christmas 1859",
+  "by": "An old woman by her own fire, and a Captain who sat up all night there",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "William Howitt, Berg-Geister, in The Spiritual Magazine, 1862",
+   "https://archive.org/details/spiritualmagazin3186unse/page/n457"
+  ],
+  [
+   "Chambers's Journal, 8 July 1865",
+   "https://archive.org/details/sim_chambers-journal-of-popular-literature-science-and-arts_1865-07-08_2_80/page/n2"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "Clamps, the old woman in 1859, the three men, the empty cottage by 1862, the Captain and the empty cottage",
+   "src": "https://archive.org/details/spiritualmagazin3186unse/page/n457"
+  }
+ ],
+ "im": {
+  "f": "wood_clamps",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "A light coming out of the wall by the fire at Clamps-in-the-Wood, with three little men inside it"
+ },
+ "ex": null,
+ "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+}

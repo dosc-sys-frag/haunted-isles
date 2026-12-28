@@ -900,5 +900,86 @@
   "where": "The Hill of Ward, County Meath",
   "link": "tlachtga",
   "text": "The druids lit a fire here that every other fire in Ireland was lit from. People still walk with torches in Athboy."
+ },
+ {
+  "month": 5,
+  "day": 1,
+  "label": "May Day, 1 May",
+  "kind": "sun",
+  "where": "The Bawdstone, near Leek",
+  "link": "bawdstone",
+  "text": "People walked up here in the dark to crawl under the stone, and knock the Devil off their backs."
+ },
+ {
+  "month": 7,
+  "day": 16,
+  "label": "16 July 1781",
+  "kind": "was",
+  "where": "Rushton Spencer, near Leek",
+  "link": "meaykin",
+  "text": "Thomas Meaykin was buried today, and his pony knew that there was something wrong."
+ },
+ {
+  "month": 6,
+  "day": 28,
+  "label": "28 June 1991",
+  "kind": "was",
+  "where": "Sandford Street, Lichfield",
+  "link": "elspeth",
+  "text": "A girl in a bonnet asked the cleaner what she was doing there, and told her that her name was Elspeth."
+ },
+ {
+  "month": 4,
+  "day": 1,
+  "label": "All Fools' Day, 1 April 1748",
+  "kind": "was",
+  "where": "St John's, Burslem",
+  "link": "mollyleigh",
+  "text": "They buried her, and when they got back to the house she was sitting in the corner with her knitting."
+ },
+ {
+  "month": 8,
+  "day": 0,
+  "label": "August 1833",
+  "kind": "was",
+  "where": "Etruria Grove, Stoke-on-Trent",
+  "link": "whiterabbit",
+  "text": "John Holdcroft set out for home along the canal with his wages in his pocket."
+ },
+ {
+  "month": 1,
+  "day": 21,
+  "label": "21 January 1879",
+  "kind": "was",
+  "where": "High Bridge, near Woodseaves",
+  "link": "manmonkey",
+  "text": "Something black with great white eyes jumped out of the trees onto a carter's horse, and his whip went through it."
+ },
+ {
+  "month": 4,
+  "day": 13,
+  "label": "13 April 1860",
+  "kind": "was",
+  "where": "Weston, near Stafford",
+  "link": "prestonmoore",
+  "text": "Mrs Bennett and Annie stood back to let Preston Moore go by. He had been dead for half an hour."
+ },
+ {
+  "month": 9,
+  "day": 15,
+  "label": "15 September 1905",
+  "kind": "was",
+  "where": "Bellamour Old Hall, near Rugeley",
+  "link": "bellamour",
+  "text": "Charlotte Morrall woke up, and a woman in black robes was beckoning to her. A year later to the night, she came again."
+ },
+ {
+  "month": 10,
+  "day": 26,
+  "label": "26 October 1232",
+  "kind": "was",
+  "where": "Dieulacres Abbey, Leek",
+  "link": "dieulacres",
+  "text": "Earl Ranulf died today, and the demons came for him. They had forgotten about his dogs."
  }
 ]

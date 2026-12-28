@@ -1,0 +1,89 @@
+{
+ "id": "chartley",
+ "nat": "England",
+ "n": "The black calves of Chartley",
+ "pl": "Chartley Castle, near Stafford, Staffordshire",
+ "k": "folk",
+ "era": "1200s to 1905",
+ "lat": 52.854,
+ "lon": -1.9858,
+ "tag": "Black calves born in this white herd meant a death in the owners' family",
+ "text": [
+  "Whenever a calf was born in the park at Chartley, the Ferrers family had good reason to ask what colour it was. They owned a herd of wild cattle there, white all over except for their black muzzles, red ears and the black tips of their horns. But every so often one of the white cows had a black calf, and that meant one of the family would die within the year.",
+  "People said it had started in the time of Henry III, when a Ferrers led the rebel barons against the king and lost to him at Burton Bridge. A black calf had been born that same year. The family lost nearly everything they had, but they kept Chartley and the cattle, and the white cows went on having black calves.",
+  "In July 1874 a clergyman called John Storer came to see the herd. King, the keeper, told him that the black calves were always pure black, \"with not a white hair on them\", and that there had been three of them in the last two years. As far as Storer knew, nobody in the family had come to any harm from those three.",
+  "But he was old enough to remember some of the others. He'd been staying near the Ferrers family's other house nearly forty years before, when several of them had died close together, and everybody there was talking about how many black calves had been born at Chartley. In the spring of 1835 there had been one without a white hair on it, and the Countess Ferrers died soon afterwards."
+ ],
+ "visit": "The ruins of Chartley Castle are on private land, but you can see them from the A518. The cattle live at Ditchingham in Norfolk now.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "John Ingram, The Haunted Homes and Family Traditions of Great Britain",
+   "https://archive.org/details/hauntedhomesfami00iningr"
+  ],
+  [
+   "John Storer, The Wild White Cattle of Great Britain, 1879",
+   "https://archive.org/details/wildwhitecattleo1879stor"
+  ],
+  [
+   "The Ditchingham Estate, on the Chartley herd",
+   "https://ditchinghamestate.com/farm/the-chartley-herd/"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The black calf and a death within the year; the deaths in the Ferrers family, and the Countess in 1835",
+   "src": "https://archive.org/details/hauntedhomesfami00iningr"
+  },
+  {
+   "says": "Told by one of the family; the half circle; all the black calves destroyed",
+   "src": "https://archive.org/details/wildwhitecattleo1879stor"
+  },
+  {
+   "says": "1248, a thousand acres, 1905, the Earl who got them back in the 1970s, and black calves now and then",
+   "src": "https://ditchinghamestate.com/farm/the-chartley-herd/"
+  }
+ ],
+ "im": {
+  "f": "white-cattle-chartley-1870s",
+  "w": 1100,
+  "h": 622,
+  "c": {
+   "a": "From sketches by A. H. Williams, in John Storer, The Wild White Cattle of Great Britain, 1879",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/wildwhitecattleo1879stor/page/n252"
+  },
+  "cap": "The white cattle at Chartley in the 1870s",
+  "x": [
+   {
+    "f": "chartley-castle-1909-which-ferrers-family",
+    "w": 1100,
+    "h": 771,
+    "c": {
+     "a": "Memorials of Old Staffordshire, edited by W. Beresford, 1909",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/memorialsofoldst00bereuoft/page/n242"
+    },
+    "cap": "Chartley Castle in about 1909, which the Ferrers family had for hundreds of years"
+   },
+   {
+    "f": "biggest-bull-chartley-1898-whole-herd",
+    "w": 1100,
+    "h": 764,
+    "c": {
+     "a": "Memorials of Old Staffordshire, edited by W. Beresford, 1909",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/memorialsofoldst00bereuoft/page/n254"
+    },
+    "cap": "The biggest bull at Chartley in 1898. The whole herd was gone seven years later"
+   }
+  ]
+ },
+ "ex": null
+}

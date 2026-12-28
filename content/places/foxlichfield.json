@@ -1,0 +1,71 @@
+{
+ "id": "foxlichfield",
+ "n": "The blood in Lichfield market place",
+ "pl": "Market Square, Lichfield, Staffordshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "Winter 1651",
+ "tag": "Barefoot in winter, a preacher shouted at Lichfield and saw blood in its streets",
+ "text": [
+  "George Fox, who founded the Quakers, was out walking with some friends in the winter of 1651 when he looked up and saw three church spires. He asked what place it was, and they told him it was Lichfield, and he knew at once that God wanted him to go there. He had just spent nearly a year in Derby gaol. He didn't say a word about it to his friends. He waited until they'd gone into the house they were visiting, and then he slipped away over the hedges and ditches towards the spires.",
+  "About a mile from the city he came to a big field where shepherds were keeping sheep, and he felt God telling him to take off his shoes. He stood still at first, because it was winter, but then he took them off and left them with the shepherds, who were trembling.",
+  "It was market day in Lichfield. Fox walked barefoot up and down the streets and round the market place, shouting, \"Woe to the bloody city of Lichfield!\" As he shouted, he saw a channel of blood running down the streets, and the market place looked like a pool of it. Nobody laid a hand on him.",
+  "When he'd said what he was sent to say he walked back to the field, gave the shepherds some money and took his shoes. His feet still felt on fire, and it was a while before he washed them and put his shoes back on.",
+  "Then he began to wonder what it had all been for. There had been fighting in Lichfield in the Civil War, but no worse than in plenty of other towns. It was only later that he came across an answer. People used to say that a thousand Christians had been killed at Lichfield in the time of the Roman emperor Diocletian, and that the city was named after them, because Lichfield meant the field of the dead."
+ ],
+ "lat": 52.68366,
+ "lon": -1.82771,
+ "visit": "The Market Square is open all the time, and there's a plaque to George Fox on the old church of St Mary. Nobody knows which field he left his shoes in.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Journal of George Fox",
+   "https://www.gutenberg.org/ebooks/43031"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The winter of 1651, the three spires, the shoes, the shepherds, the market day, the blood, and Diocletian's thousand Christians",
+   "src": "https://www.gutenberg.org/ebooks/43031"
+  }
+ ],
+ "im": {
+  "f": "minster-spires-lichfield-1893",
+  "w": 768,
+  "h": 1100,
+  "c": {
+   "a": "Lichfield and its Cathedral, 1893",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/lichfielditscath00wardrich/page/n15"
+  },
+  "cap": "The three spires of Lichfield in about 1893. They were what George Fox saw from the road",
+  "x": [
+   {
+    "f": "george-fox-portrait",
+    "w": 669,
+    "h": 1075,
+    "c": {
+     "a": "Old portrait. Wikimedia Commons",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/d21460e3-6d0f-5107-9eb2-4a5fd94f19d7.jpeg"
+    },
+    "cap": "George Fox, who began the Quakers"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "elspeth",
+  "kingshead",
+  "lichfieldclose",
+  "lichfieldcavalier",
+  "darwin",
+  "lichfieldguildhall"
+ ]
+}

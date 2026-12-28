@@ -274,7 +274,10 @@
    "hoebenham",
    "benmore",
    "navanroad",
-   "westland"
+   "westland",
+   "headlessrider",
+   "manmonkey",
+   "prestonmoore"
   ],
   "front": 1
  },
@@ -326,7 +329,8 @@
    "dunstaffnage",
    "beaulieu",
    "cocklane",
-   "organ"
+   "organ",
+   "kidsgrove"
   ]
  },
  {
@@ -386,7 +390,9 @@
    "tarr",
    "stanton",
    "blythburgh",
-   "northberwick"
+   "northberwick",
+   "dieulacres",
+   "bawdstone"
   ],
   "front": 3
  },
