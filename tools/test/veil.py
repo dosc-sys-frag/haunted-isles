@@ -46,6 +46,9 @@ with sync_playwright() as p:
     start(); g.evaluate(SIM, ['ios', 91, -4, 0, 123, 4, 0]); g.mouse.move(200, 300); g.mouse.down(); g.mouse.move(250, 300, steps=5); g.mouse.up(); s = g.evaluate('[Veil.S.hand, Veil.S.held]'); ok('dragging moves it and leaves the compass out', s[1] and s[0] < -1, s); g.wait_for_timeout(400); g.screenshot(path=f'{OUT}/camera.png')
     # a tap says what a thing is, and leads to the site
     k = g.evaluate("(() => { const b = Veil.hit().find(h => /Kit/.test(h[4].name)); return b && [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })()"); ok("Kit's Coty is there to be tapped", bool(k), k); g.touchscreen.tap(*k); g.wait_for_timeout(500); q = g.evaluate("[document.querySelector('#card h2')?.textContent, document.querySelector('#card a')?.getAttribute('href'), Veil.S.held]"); ok('and a tap opens its card', q[0] and 'Kit' in q[0] and os.path.exists(q[1] + 'index.html'), q); g.screenshot(path=f'{OUT}/card.png'); g.click('.v-x')
+    # tapped, and then led there from its own card (James, 28 December, 22:49)
+    g.touchscreen.tap(*k); g.wait_for_timeout(300); ok('the first button on the card is Lead me there', g.evaluate("document.querySelector('#card .v-end').firstElementChild.textContent") == 'Lead me there'); g.tap('[data-c=lead]'); g.wait_for_timeout(1500); ok('and it leads there', g.evaluate("/Kit/.test(Veil.aim().name) && document.querySelector('#card').hidden")); g.screenshot(path=f'{OUT}/led-by-tap.png'); g.evaluate('Veil.leave()')
+    g.evaluate("Veil.card(Object.assign({}, Veil.lights()[0], { noled: true, d: 900 }))"); ok('nowhere private gets a path, and the card says why', 'No path' in g.inner_text('#card') and not g.query_selector('[data-c=lead]')); g.click('.v-x')
     # being led to a place: it points the right way and grows as they get nearer
     g.evaluate("Veil.lead(Veil.lights().find(p => /Kit/.test(p.name)))"); g.wait_for_timeout(3000); q = g.evaluate("[document.querySelector('#aim small').textContent, VeilSound.state()]"); print('led:', q); g.screenshot(path=f'{OUT}/lead-far.png'); lv = [q[1]['level']]
     for lon, n in ((.4900, 'lead-mid'), (.5015, 'lead-near')):
@@ -109,6 +112,14 @@ with sync_playwright() as p:
     # the live address has none of the things for trying it out
     v = b.new_context(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True); lv = v.new_page(); lv.route('https://thehauntedisles.co.uk/**', lambda r: r.fulfill(response=lv.request.get(U.rsplit('/', 1)[0] + '/' + r.request.url.split('.co.uk/')[1])))
     lv.goto('https://thehauntedisles.co.uk/veil.html'); lv.wait_for_selector('#go:not([disabled])'); ok('live: no trying them one by one, and no ghost of your own', not lv.is_visible('#ex') and not lv.is_visible('#from') and not lv.evaluate("[...document.querySelectorAll('#lay button')].some(b => b.textContent === 'Your own ghost')")); v.close()
+    # from a trip: miles off, near a later stop, and near enough
+    for at, to, want in (((51.3217, .3728), 'whitehorsebearsted', 'away'), ((51.2760, .5792), 'dover,whitehorsebearsted', 'White Horse')):
+        y = b.new_context(viewport=dict(width=390, height=844), device_scale_factor=2, is_mobile=True, has_touch=True, geolocation=dict(latitude=at[0], longitude=at[1], accuracy=8), permissions=['geolocation', 'camera']); y.route('**/elevation-tiles-prod/**', heights); q = y.new_page(); q.on('pageerror', lambda e: E.append(str(e)))
+        q.goto(U + '?to=' + to); q.wait_for_selector('#go:not([disabled])'); q.wait_for_timeout(400); q.screenshot(path=f'{OUT}/trip-start-{want[:4]}.png'); q.click('#go'); q.wait_for_function('Veil.S.me'); q.wait_for_timeout(2500); q.screenshot(path=f'{OUT}/trip-{want[:4]}.png')
+        ok('from a trip: ' + want, want in q.inner_text('#card' if want == 'away' else '#aim') and (want != 'away' or 'maps/dir' in q.get_attribute('#card a', 'href')))
+        if want != 'away': # and close by, something that isn't being gone to can still be tapped
+            q.evaluate('Veil.leave()'); q.wait_for_timeout(300); r = q.evaluate("Veil.lights().filter(p => p.d < 200).map(p => p.name)"); ok('a place 170 yards off still has its light', any('White Horse' in n for n in r), r)
+        y.close()
     # each question refused
     y = b.new_context(has_touch=True, is_mobile=True, viewport=dict(width=390, height=844)); g = y.new_page(); g.add_init_script("navigator.mediaDevices.getUserMedia = () => Promise.reject(Object.assign(Error(), { name: 'NotAllowedError' })); DeviceOrientationEvent.requestPermission = () => Promise.resolve('denied'); navigator.geolocation.watchPosition = (a, no) => { no({ code: 1 }); return 1; }")
     g.goto(U); g.wait_for_selector('#go:not([disabled])'); g.click('#go'); g.wait_for_timeout(600); ok('a refusal says what is missing', 'Motion is switched off' in g.inner_text('#say')); g.screenshot(path=f'{OUT}/refused.png')
