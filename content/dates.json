@@ -48,7 +48,7 @@
 "2026-12-26"
 ],
 "counties/london/index.html": [
-"8484adbeae",
+"801d8b8ef3",
 "2026-12-28"
 ],
 "counties/meath/index.html": [
@@ -1535,6 +1535,10 @@
 "6307b244d0",
 "2026-12-26"
 ],
+"place:theatreshoreditch": [
+"ebb32faece",
+"2026-12-28"
+],
 "place:threewomen": [
 "37e8c01faf",
 "2026-12-28"
@@ -1672,7 +1676,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"eab6dcf57a",
+"f2f2edf1f4",
 "2026-12-28"
 ],
 "plan.html": [
