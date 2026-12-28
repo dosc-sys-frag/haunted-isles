@@ -604,8 +604,14 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 **What's only on the test site.** "Your own ghost", "Meet the ghosts one by one" and `?figures=1` don't show at thehauntedisles.co.uk (`TRIAL` in `js/veil.js`, which looks at the address). The files are the same in both places. On the live site the places to stand at are only there on a computer, which would have nothing to look at without them.
 
-**What gathers near a ghost** is `js/veil-near.js`: the edges going dark, dark smoke, specks of light, wisps that go towards it, and now and then a pair of eyes. It grows from about two miles off to beside it. Eyes are rare, small, seldom more than two pairs, and never in the sky.
+**Near a ghost** (`js/veil-near.js`) hardly anything happens, on purpose: the light goes down a little, there's thin mist on the floor and dust in the air, and once in a long while a pair of dull eyes. The first go had coloured sparks, wisps and black smoke, and James said that it was "like a disco for Disney". No colours. If in doubt, take away.
 
-**Keeping it light.** James, 28 December: "it's killing the processor". So: one filter on the camera and no blend modes over it; the glowing sheet (`#see`) is drawn at about a phone's own size and never at three times it, with only the names sharp, on `#words`; thirty drawings a second; smoke at a quarter size; no layout read in the drawing loop; and `pace()` goes down a step on a phone that can't keep up. Before adding anything to it, count what it draws and how much of the screen it covers.
+**Walking up to a ghost.** A web page can't measure how the camera moves, and a position indoors is thirty yards out, so the phone's jolts are counted as steps (`jolt()` in `js/veil.js`), each one two feet or so the way the phone points. A ghost is as big as somebody that far off would be.
+
+**Things seen in the sky** are in `js/veil-sky.js`. `OF` says which place has which. The shape and the way it goes are what the people in that entry said, and nothing else. A new UFO, or any strange thing in the sky, needs its line in `OF`, and one of its own if none of the sixteen fits.
+
+**The ghost in somebody's own house** is called Tace. She's invented, she's on the test site only, and where she is stays in the phone. Never write which house.
+
+**Keeping it light.** James, 28 December: "it's killing the processor". So: one filter on the camera and no blend modes over it; the glowing sheet (`#see`) is drawn at about a phone's own size and never at three times it, with only the names sharp, on `#words`; thirty drawings a second; smoke at a quarter size; no layout read in the drawing loop; and `pace()` goes down a step on a phone that can't keep up. **The sound counts too:** it was the biggest part of all, so the wind is a file (`audio/bed_0dd85226.mp3`, which the map uses as well) and nothing plays on and on that's made live. Before adding anything to it, count what it draws and how much of the screen it covers.
 
 **Nothing in a scan is a ruled line.** `soft()` in `js/veil.js` lays soft lights along it, as the ley lines have.
