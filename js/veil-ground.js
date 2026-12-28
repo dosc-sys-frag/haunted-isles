@@ -84,7 +84,7 @@ window.Ground = function (cv) {
     const put = (x) => { gl.useProgram(x.p); gl.uniform3fv(x.u.R, V.r); gl.uniform3fv(x.u.U, V.u); gl.uniform3fv(x.u.F, V.f); gl.uniform2f(x.u.K, 2 * f / W, 2 * f / Hh); gl.uniform1f(x.u.E, z); gl.uniform2f(x.u.O, OX, OY); };
     put(solid ? hills : land); gl.disable(gl.BLEND); if (!solid) gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
     put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.uniform1f(motes.u.G, solid || soft); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
-    if (WALL && WALL.on()) WALL.draw(put, t, D, solid ? 1 : 0.95);
+    if (WALL && WALL.on()) { WALL.look(hidden, performance.now()); WALL.draw(put, t, D, solid ? 1 : 0.95); }
   };
   return api;
 };

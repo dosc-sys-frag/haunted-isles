@@ -5,9 +5,9 @@
 window.Ghosts = (function () {
   "use strict";
   const TAU = Math.PI * 2, HAZE = {}, SETS = {};
-  const NAMES = { lady: "A woman", man: "A man", clown: "A clown", monk: "A monk", child: "A child", soldier: "A soldier", airman: "An airman", operator: "A wartime radio", headless: "No head", half: "Only half of somebody", legs: "Only the legs", rider: "A rider", coach: "The death coach", army: "An army", hound: "The black dog", hare: "The white hare", thing: "Something else", light: "A light", unseen: "Nobody there" };
+  const NAMES = { lady: "A woman", man: "A man", clown: "A clown", monk: "A monk", child: "A child", soldier: "A soldier", airman: "An airman", operator: "A wartime radio", headless: "No head", drummer: "The drummer boy", half: "Only half of somebody", legs: "Only the legs", rider: "A rider", coach: "The death coach", army: "An army", hound: "The black dog", hare: "The white hare", thing: "Something else", light: "A light", unseen: "Nobody there" };
   const TINT = { white: "226,236,244", grey: "176,190,204", green: "140,214,164", blue: "128,176,246", brown: "214,178,136", red: "240,150,132", pink: "244,178,196", black: "" };
-  const TALL = { clown: 1.04, rider: 1.36, coach: 1.36, hound: 0.84, hare: 0.34, thing: 1.12, child: 0.68, army: 1, light: 1 };
+  const TALL = { clown: 1.04, rider: 1.36, coach: 1.36, hound: 0.84, hare: 0.34, thing: 1.12, child: 0.68, drummer: 0.86, army: 1, light: 1 };
   const dab = (rgb) => HAZE[rgb] || (HAZE[rgb] = (() => { const v = document.createElement("canvas"); v.width = v.height = 96; const g = v.getContext("2d"), q = g.createRadialGradient(48, 48, 0, 48, 48, 48); for (let i = 0; i <= 8; i++) q.addColorStop(i / 8, "rgba(" + rgb + "," + Math.pow(1 - i / 8, 1.9).toFixed(3) + ")"); g.fillStyle = q; g.fillRect(0, 0, 96, 96); return v; })());
 
   /* ---------- the shapes ---------- each is a list of soft spots: where, how big, how bright */
@@ -45,6 +45,12 @@ window.Ghosts = (function () {
       /* what's painted on the face, and it's dark: [x, y, how wide, how much] */
       P.paint = []; for (const q of [-1, 1]) for (let i = -3; i < 4; i++) P.paint.push([q * 0.038, 0.978 + i * 0.008, 0.017 - 0.0025 * Math.abs(i), 0.6]); for (let i = 0; i < 17; i++) { const k = i / 16 * 2 - 1; P.paint.push([k * 0.056, 0.888 + 0.03 * k * k, 0.017 - 0.006 * Math.abs(k), 0.95]); if (Math.abs(k) < 0.75) P.paint.push([k * 0.056, 0.902 + 0.018 * k * k, 0.013, 0.8]); } for (let i = 0; i < 3; i++) P.paint.push([0, 0.937, 0.02, 0.5]);
     }
+    /* the drummer boy of Dover. James, 28 December, 22:26: "I'm not sure how successful the drummer boy is". He'd been a man holding his own head, and nobody says that he carries it. So: a boy in a soldier's coat, nothing at all above the collar, a big drum on his hip, and both sticks going */
+    else if (kind === "drummer") { body([[0.8, 0.05], [0.77, 0.12], [0.68, 0.115], [0.56, 0.075], [0.48, 0.09], [0.4, 0.115]], 44, 0.2, -0.6); limb(-0.055, 0.42, -0.085, 0.03, 0.055, 0.04, 14, 0.26); limb(0.055, 0.42, 0.075, 0.03, 0.055, 0.04, 14, 0.26); limb(-0.085, 0.03, -0.03, 0.02, 0.04, 0.03, 4, 0.26); limb(0.075, 0.03, 0.13, 0.02, 0.04, 0.03, 4, 0.26);
+      limb(-0.05, 0.835, 0.05, 0.835, 0.03, 0.03, 8, 0.34); limb(-0.11, 0.78, 0.1, 0.47, 0.024, 0.024, 16, 0.2);
+      const X = 0.16, Y = 0.385, r = 0.145, d = 0.19; for (const [k, a] of [[0.5, 0.24], [-0.5, 0.17]]) for (let i = 0; i < 48; i++) { const g = TAU * i / 48; put(X + r * Math.cos(g) + k * 0.05, Y + k * d + r * 0.26 * Math.sin(g), 0.021, a); } for (let i = 0; i < 34; i++) put(X + r * 1.8 * (R() - 0.5), Y + d * 0.8 * (R() - 0.5), 0.045, 0.085);
+      limb(-0.115, 0.74, -0.16, 0.6, 0.045, 0.036, 8, 0.2); limb(-0.16, 0.6, -0.01, 0.6, 0.036, 0.03, 8, 0.24); limb(0.115, 0.74, 0.21, 0.63, 0.045, 0.036, 8, 0.2); limb(0.21, 0.63, 0.29, 0.66, 0.034, 0.03, 5, 0.24);
+      const n1 = P.length; limb(-0.01, 0.61, 0.15, 0.53, 0.014, 0.011, 22, 0.34); const n2 = P.length; limb(0.3, 0.66, 0.2, 0.53, 0.014, 0.011, 20, 0.34); P.forEach((p, i) => { if (i >= n1) p.tap = i < n2 ? 1 : 2; }); for (let i = n1; i < P.length; i++) P[i].s = 0.017; for (let i = n1; i < P.length; i++) P[i].far = i < n2 ? (i - n1) / (n2 - n1) : (i - n2) / (P.length - n2); }
     else if (kind === "headless") { man(0, 1, false); legs(0, 1, 0.1); head(0.2, 0.56, 0.95, 0.36); }
     else if (kind === "monk") { [[-0.07, 0.9], [0.07, 0.9], [-0.05, 0.98], [0.05, 0.98], [0, 1.02], [-0.08, 0.84], [0.08, 0.84]].forEach(([x, y]) => put(x, y, 0.066, 0.3)); body(ROBE, 66, 0.2, -0.05); limb(-0.15, 0.72, -0.01, 0.6, 0.06, 0.06, 7, 0.15); limb(0.15, 0.72, 0.01, 0.6, 0.06, 0.06, 7, 0.15); }
     else if (kind === "child") { head(0, 0.86, 1.65, 0.3); body([[0.72, 0.07], [0.66, 0.15], [0.5, 0.15], [0.3, 0.21], [0.16, 0.23]], 44, 0.2, -0.1); limb(-0.07, 0.18, -0.08, 0.02, 0.05, 0.04, 5, 0.12); limb(0.07, 0.18, 0.08, 0.02, 0.05, 0.04, 5, 0.12); }
@@ -120,13 +126,14 @@ window.Ghosts = (function () {
         for (let i = 0; i < 22; i++) { const u = (t * (0.32 + 0.05 * (i % 5)) + i * 0.618) % 1, l = i % 3; spot(rgb, X0 + (0.25 * Math.sin(i * 5) - (kind === "coach" ? 1 : 0.35) - u * 1.3) * h, y - (l ? 0.45 + 0.3 * Math.sin(i * 3.3) + 0.06 * Math.sin(t + i) : 0.03 + 0.08 * u) * h, h * (0.1 + 0.24 * u), (l ? 0.1 : 0.14) * Math.sin(Math.min(1, u * 1.4) * Math.PI) * fade * a, 0.55); } }
       c.globalAlpha = 1; return G;
     }
-    const P = set(kind), G = calm ? 1 : sure(t, s), few = h < 70 ? 3 : h < 140 ? 2 : 1, big = few === 1 ? 1 : few === 2 ? 1.25 : 1.6, up = few === 1 ? 1 : few === 2 ? 1.6 : 2.2, sway = (o.lean || 0) + (calm ? 0 : Math.sin(t * 0.43 + s) * 0.035 + Math.sin(t * 0.19 + s * 2) * 0.05);
+    const P = set(kind), G = calm ? 1 : sure(t, s), few = kind === "drummer" && h > 34 ? 1 : h < 70 ? 3 : h < 140 ? 2 : 1, big = few === 1 ? 1 : few === 2 ? 1.25 : 1.6, up = few === 1 ? 1 : few === 2 ? 1.6 : 2.2, sway = (o.lean || 0) + (calm ? 0 : Math.sin(t * 0.43 + s) * 0.035 + Math.sin(t * 0.19 + s * 2) * 0.05);
     const gait = 1.5, thin = o.float && /lady|man|clown|monk|child|soldier|headless/.test(kind) && kind !== "operator" /* in a room there are chairs and tables in the way, and the camera can't tell what is in front. So they thin out to nothing below the waist, and never seem to stand on top of the furniture */, spots = [], loose = P.loose || 0;
     for (let i = 0; i < P.length; i += few) { const p = P[i];
       /* some of it lets go before the rest, and the feet before the head */
       const g_ = smooth(G * 1.7 - 0.7 * (0.65 * p.u + 0.35 * (1 - p.y))) * (1 - loose * (0.5 + 0.5 * Math.sin(t * 0.5 + p.v * 9))), g = P.keep ? P.keep + (1 - P.keep) * g_ : g_, m = 1 - g, F = p.v * TAU;
       let X = p.x + sway * p.y + m * (0.34 * Math.sin(t * 0.21 + F) + 0.13 * Math.sin(t * 0.47 + p.y * 5 + F * 2)) + 0.011 * Math.sin(t * 1.3 + p.y * 8 + F), Y = p.y + m * (0.17 * Math.sin(t * 0.17 + p.u * 9) + 0.1 * Math.sin(t * 0.39 + p.x * 6 + F)) + 0.008 * Math.sin(t * 1.7 + F);
       if (p.leg && !calm) { if (p.leg < 5) X += Math.max(0, 0.5 - p.y) * 0.5 * Math.sin(t * gait + p.leg * 1.7); else Y += 0.022 * Math.abs(Math.sin(t * gait + p.leg * 0.4)); }
+      if (p.tap && !calm) Y += 0.13 * p.far * Math.pow(Math.abs(Math.sin(t * 4.2 + (p.tap === 2 ? 1.57 : 0))), 1.5);   /* the sticks turn in his hands, one and then the other */
       if (o.flip) X = -X; spots.push([x + X * h, y - Y * h, p.s * h * (1.12 + 1.5 * m) * big, p.a * (0.2 + 0.8 * g) * a * up * (thin ? smooth((p.y - 0.06) / 0.5) : 1), p.w]); }
     if (P.dark) { c.globalCompositeOperation = "source-over"; spot("2,4,7", x, y - 0.5 * h, h * 0.85, 0.3 * a, 1.1); for (const q of spots) spot("2,4,7", q[0], q[1], q[2], q[3] * 1.15); c.globalCompositeOperation = "lighter"; }
     else { c.globalCompositeOperation = "lighter"; for (const q of spots) spot(q[4] > 0.8 ? "236,246,250" : rgb, q[0], q[1], q[2], q[3] * (0.82 + 0.3 * Math.sin(t * 1.9 + q[4] * 20))); }

@@ -6,7 +6,7 @@ S = json.load(open(f'content/walls/{ID}.src.json', encoding='utf8'))
 with urllib.request.urlopen('https://api.openstreetmap.org/api/0.6/map.json?bbox=' + ','.join(map(str, S['box'])), timeout=90) as r: D = json.load(r)['elements']
 N = {e['id']: [round(e['lon'], 7), round(e['lat'], 7)] for e in D if e['type'] == 'node'}; W = {e['id']: e['nodes'] for e in D if e['type'] == 'way'}
 gone = [p['n'] for p in S['parts'] if p['id'] not in W]; assert not gone, f'not in OpenStreetMap any more: {gone}'
-out = dict(parts=[dict(ll=[N[i] for i in W[p['id']]], h=p['h'], w=p['w'], c=p.get('c', 0), flat=p.get('flat', 0)) for p in S['parts']], spots=[])
+out = dict(parts=[dict(ll=[N[i] for i in W[p['id']]][p.get('from', 0):p.get('to', 9999) + 1], ends=p.get('ends', 0), h=p['h'], w=p['w'], c=p.get('c', 0), flat=p.get('flat', 0)) for p in S['parts']], spots=[])
 # the turrets at the corners of a keep: squares standing up out of the top of it
 for p in S['parts']:
     T = p.get('turrets')

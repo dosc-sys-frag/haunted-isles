@@ -53,28 +53,6 @@
    "c": 1
   },
   {
-   "id": 126828382,
-   "n": "Colton's Gate",
-   "h": 11,
-   "w": 0.55,
-   "c": 1,
-   "flat": 1
-  },
-  {
-   "id": 114943047,
-   "n": "The Roman lighthouse",
-   "h": 18,
-   "w": 0.8,
-   "flat": 1
-  },
-  {
-   "id": 1463963139,
-   "n": "St Mary in Castro",
-   "h": 10,
-   "w": 0.6,
-   "flat": 1
-  },
-  {
    "id": 39218993,
    "n": "Constable's Gate",
    "h": 16,
@@ -99,83 +77,27 @@
    "flat": 1
   },
   {
-   "id": 410806767,
-   "n": "Avranches Tower",
-   "h": 9,
-   "w": 0.45,
-   "c": 1,
-   "flat": 1
-  },
-  {
-   "id": 63985337,
-   "n": "Fitzwilliam Gate",
-   "h": 10,
-   "w": 0.45,
-   "c": 1,
-   "flat": 1
-  },
-  {
-   "id": 64003109,
-   "n": "A tower on the north wall",
-   "h": 9,
-   "w": 0.4,
-   "c": 1,
-   "flat": 1
-  },
-  {
-   "id": 126832133,
-   "n": "Canon's Gate",
-   "h": 11,
-   "w": 0.35,
-   "c": 1,
-   "flat": 1
-  },
-  {
    "id": 93055982,
-   "n": "The outer wall, west",
+   "n": "The outer wall, west, where the drummer goes. It fades away at both ends",
    "h": 8,
    "w": 0.5,
-   "c": 1
-  },
-  {
-   "id": 93055986,
-   "n": "The outer wall, east, which was cut down for cannon",
-   "h": 5,
-   "w": 0.3
-  },
-  {
-   "id": 1250075000,
-   "n": "The outer wall, north-west",
-   "h": 8,
-   "w": 0.4,
-   "c": 1
-  },
-  {
-   "id": 1303720015,
-   "n": "The outer wall, north",
-   "h": 8,
-   "w": 0.4,
-   "c": 1
-  },
-  {
-   "id": 1250074999,
-   "n": "The outer wall, by the cliff",
-   "h": 7,
-   "w": 0.3,
-   "c": 1
+   "c": 1,
+   "from": 0,
+   "to": 14,
+   "ends": 28
   }
  ],
  "spots": [
   {
    "id": "drummer",
-   "gk": "headless",
+   "gk": "drummer",
    "who": "The drummer boy",
    "near": "the drummer boy",
    "tag": "A headless boy, still drumming",
    "way": 93055982,
-   "from": 7,
-   "to": 13,
-   "up": 7.2,
+   "from": 8,
+   "to": 12,
+   "up": 7.4,
    "text": "One night he was sent through the castle by himself, carrying some money, or else it was a message. In the morning he was found lying there with his head cut off. He still walks the battlements, and more often it's only the drum that you hear, going along the wall ahead of you in the dark."
   },
   {
@@ -185,13 +107,15 @@
    "near": "the man in the tunnels",
    "tag": "In wartime uniform, and still at work",
    "ll": [
-    1.3232797,
-    51.1264771
+    1.322521,
+    51.126513
    ],
    "radio": 1,
-   "glow": 1,
    "text": "Deep down in the tunnels under the cliff, people have met a man in wartime uniform who was busy checking the equipment and took no notice of them. Some thought that he was one of the guides.",
-   "after": "This is the way in. You go down on a timed tour."
+   "after": "This is the way in. You go down on a timed tour.",
+   "arch": 1
   }
- ]
+ ],
+ "left": "The rest of the outer wall, its gates, the Roman lighthouse and the church were in at first. James, 28 December, 22:25: \"random stuff in the landscape around it where the castle has bits growing out the ground\". From inside the castle the ground hides all but the tops of them. Don't put them back.",
+ "safe": "The marker for the tunnels in OpenStreetMap is on the very edge of the cliff. The man stands well back from it, on the footpath that people use to go in."
 }
