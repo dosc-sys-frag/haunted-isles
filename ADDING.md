@@ -204,6 +204,10 @@ The shapes that people have seen in the land, as a layer on the map with its own
 - **The way back:** a place opened from a shape has the shape's name at the top, and that and the phone's own Back both return to the same light.
 - **The ferryman's star isn't on the layer.** Nothing about it is to show until it has been found.
 
+## The camera test
+
+`veil.html` draws the leys, old roads, shapes and places over what a phone's camera sees (James, 28 December 2026). It's a test on `draft` only, isn't in the menu, and isn't designed. It reads the same `data/` files as the map, so nothing is added to it by hand. How it knows which way the camera points is at the top of `js/veil.js`. `python3 tools/test/veil.py` checks the sums with made-up iPhone and Android readings; only a real phone can check the compass. **Before it goes live,** `privacy.html` has to say what the camera and compass are used for. The plan is on the project page `claude/BRIEF-phone-camera.md`.
+
 ## Colour and order on a screen
 
 Agreed with James on 25 December 2026, after mock-ups. A screen is for reading the story first, going further second, and going there third.

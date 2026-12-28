@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camera test | The Haunted Isles</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="css/base.css?v=512c0e56" rel="stylesheet">
+<link href="css/veil.css?v=faf1b265" rel="stylesheet">
+</head>
+<body class="veil">
+<div id="land" aria-hidden="true"></div>
+<video id="cam" playsinline muted autoplay aria-hidden="true"></video>
+<div id="tint" aria-hidden="true"></div>
+<canvas id="see" role="img" aria-label="Ley lines, old roads and places drawn over what the camera sees"></canvas>
+
+<section id="start">
+  <a class="v-home" href="index.html">&larr; The map</a>
+  <h1>Camera test</h1>
+  <p>Hold your phone up and it draws the ley lines, old roads and haunted places over what the camera sees.</p>
+  <p>Stand still in one safe place in daylight, away from roads, railways, water and steep edges.</p>
+  <button type="button" id="go" disabled>Loading the map&hellip;</button>
+  <p class="v-sm">Your phone will ask about motion, the camera and your location. Allow all three. Nothing leaves your phone, and no picture is kept.</p>
+  <p class="v-sm">Not there yet? Try it as if you were standing at:</p>
+  <div class="v-from" id="from"></div>
+</section>
+
+<div id="say" role="status" hidden></div>
+
+<section id="foot" class="less" hidden>
+  <label class="v-far"><span>Show things up to <b id="farn"></b></span><input id="far" type="range" min="0" max="100" value="46"></label>
+  <dl id="nums"></dl>
+  <div class="v-set">
+    <span>View <button type="button" data-k="fov" data-d="-2" aria-label="Narrower camera view">&minus;</button><b id="fovn"></b><button type="button" data-k="fov" data-d="2" aria-label="Wider camera view">+</button></span>
+    <span>Height <button type="button" data-k="up" data-d="-1" aria-label="Look from lower down">&minus;</button><b id="upn"></b><button type="button" data-k="up" data-d="1" aria-label="Look from higher up">+</button></span>
+  </div>
+  <div class="v-end"><button type="button" id="zero" hidden>Back to the compass</button><button type="button" id="fold">Show the figures</button><button type="button" id="stop">Turn the camera off</button></div>
+</section>
+<script src="js/veil.js?v=1dc1044b"></script>
+</body>
+</html>
