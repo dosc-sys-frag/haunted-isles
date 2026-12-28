@@ -29,14 +29,24 @@
  "checked": "2026-12-22",
  "claims": [],
  "im": {
-  "f": "todmorden",
-  "w": 900,
-  "h": 608,
-  "c": {
-   "a": "Loh93 at English Wikipedia",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Tod_from_golf_course.jpg"
-  }
+  "f": "wood_todmorden",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "The policeman in his car on Burnley Road, and what was in front of him",
+  "x": [
+   {
+    "f": "todmorden",
+    "w": 900,
+    "h": 608,
+    "c": {
+     "a": "Loh93 at English Wikipedia",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Tod_from_golf_course.jpg"
+    },
+    "cap": "Todmorden from the hills"
+   }
+  ]
  },
  "ex": null,
  "hear": [
