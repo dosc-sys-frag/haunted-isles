@@ -196,7 +196,7 @@ What stands on a line is never written by hand. `tools/lines.py` works it out ea
 
 ## Secret geometry
 
-The shapes that people have seen in the land, as a layer on the map with its own button beside Old roads (James, 28 December 2026). On the test site only until he says so. `content/shapes.json` holds them, `tools/shapes.py` works out what stands on each, `js/shapes.js` draws them and writes the card, and `css/shapes.css` is its look. `js/app.js` and `js/light.js` only hand it the map, the tray and the canvas.
+The shapes that people have seen in the land, as a layer on the map with its own button beside Old roads (James, 28 December 2026). Live since 28 December, 12:36. What comes next, the hidden star included, is in `claude/BRIEF-ferryman-star.md`. `content/shapes.json` holds them, `tools/shapes.py` works out what stands on each, `js/shapes.js` draws them and writes the card, and `css/shapes.css` is its look. `js/app.js` and `js/light.js` only hand it the map, the tray and the canvas.
 
 - **Every shape has an address,** `index.html#g-choirs`, and so has every light on it, `#g-choirs/stonehenge`. The ids are `choirs`, `serpent`, `zodiac`, `hawksmoor`, `heath`, `hearts`, `glasgow` and `dartmoor`. Don't change them once they're live.
 - **A straight line is a ley line and never goes here** (James, 28 December 2026: having the Belinus Line in both "feels weird because it's doubling up"). It goes in `content/site.json`, and only shapes come here: a `ring`, a `poly` (a triangle, with `lines` for anything else drawn) or a `path` (a curve that doesn't close).
@@ -563,3 +563,5 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 ## What is in a picture
 
 `content/alt.json` has a line for every place's main picture, saying what is really in it. Search engines and people who can't see the picture read it. Look at the picture before writing it, and don't call it the place if it shows something near by. `check.py` stops at a picture with no line. `tools/build.py` makes the middle-sized copy for the rows (`_m.webp`) by itself.
+
+**What the scan looks for.** `js/veil-eye.js` finds what stands out in the camera's picture (long edges, roof points, tops against the sky, arches, circles, doorways) and `js/veil-scan.js` tries the old shapes on them. Every shape has a line saying what the lights are, then one of several old things about it, and each of those has to be true or really told. A shape is only kept when nudged copies hardly ever do as well. If nothing holds, the best of what nearly did is shown dimmer, and the card says that it's a faint one. `node tools/test/scan.js` has to say "as it should be".
