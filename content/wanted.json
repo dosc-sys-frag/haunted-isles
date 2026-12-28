@@ -353,5 +353,8 @@
    ]
   ],
   "note": "the church in the wilderness"
- }
+ },
+ {"place": "hampton", "kind": "place", "try": [["commons", "The Haunted Gallery.png"]], "note": "taken off on 28 December 2026 because the old picture had no permission. By Herbert Railton, in W. H. Hutton's Hampton Court, 1897"},
+ {"place": "newinn", "kind": "place", "try": [["commons", "New Inn, Northgate Street - geograph.org.uk - 396300.jpg"]], "note": "taken off on 28 December 2026 because the old picture had no permission. Alan Longbottom, 1973, CC BY-SA 2.0"},
+ {"place": "blaskets", "kind": "place", "try": [], "note": "taken off on 28 December 2026 because the old picture had no permission for a site that earns money (CC BY-NC). For the tale: men with a canvas boat"}
 ]

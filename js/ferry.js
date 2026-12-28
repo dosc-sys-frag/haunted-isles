@@ -50,7 +50,7 @@
   function panel(said) {
     const back = !!mem("hi-owner");
     return '<div class="fj">' + (said ? '<p class="fj-why" role="status">' + said + "</p>" : "") +
-      (back ? "<h2>Sign in to Your Haunted Isles</h2>" : '<h2>Save your ghosts, your trips and your diary</h2><p class="fj-l">With a free account you can:</p><ul><li>Keep your favourites, road trips and ghost diary safe</li><li>Open them on any phone or computer</li><li>Send a road trip to a friend</li><li>Tell the ferryman what you\'ve seen</li></ul><div class="fj-fare">' + COIN + "<p>The fare is your email address.</p></div>") +
+      (back ? "<h2>Sign in to Your Haunted Isles</h2>" : '<h2>Save your ghosts, your trips and your diary</h2><p class="fj-l">With a free account you can:</p><ul><li>Keep your favourites, road trips and ghost diary safe</li><li>Open them on any phone or computer</li><li>Send a road trip to a friend</li><li>Tell the ferryman what you\'ve seen</li></ul><div class="fj-fare">' + COIN + "<p>The fare is your email address and a sliver of your soul.</p></div>") +
       '<form id="fjf"><label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" inputmode="email" required value="' + esc(email) + '">' +
       (back ? "" : '<label class="fj-t"><input type="checkbox" id="fjn"><span>' + NEWS + '</span></label><div class="fj-c" id="fjc" hidden><label for="fjs">' + NEAR + '</label><input id="fjs" type="text" list="fjl" maxlength="60" autocomplete="off"><datalist id="fjl"></datalist></div>') +
       '<button class="btn" type="submit">' + (back ? "Send me a code" : "Get a free account") + '</button></form><p class="fy-m" id="fym" role="status"></p><p class="fj-s">The ferryman will email you a code to sign in with. There\'s no password.</p>' +

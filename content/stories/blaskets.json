@@ -10,8 +10,7 @@
  "tag": "A fiddler went to sea one night and came home with a tune that nobody had taught him.",
  "inside": [
   "An islander telling it in 1968",
-  "Whale song",
-  "A photograph of the men and their boat"
+  "Whale song"
  ],
  "begin": "What did they hear?",
  "layers": {
@@ -42,14 +41,6 @@
     {
      "t": "p",
      "x": "One night some fishermen were rowing out to Inis Mhic Uibhleáin, an island off the far end of Kerry with a single house on it, and one of them had brought his fiddle. This was when people still lived on the Blasket Islands, before the last of them left in 1953. The boat was only canvas, stretched over thin wooden ribs and painted with tar, and when you sat in the bottom of it you could feel the whole Atlantic moving about underneath you, like the back of something asleep."
-    },
-    {
-     "t": "img",
-     "f": "s_blaskets_boat",
-     "w": 900,
-     "h": 729,
-     "alt": "A black and white photograph of a dozen men and a boy in flat caps carrying a long, light, open boat up from the water, with its thin wooden ribs showing inside",
-     "cap": "Men from the Blasket Islands carrying one of their canvas boats, in 1935."
     }
    ]
   },
@@ -186,12 +177,6 @@
    "who": "Chris Gabriele, US National Park Service, Glacier Bay, 13 November 2020",
    "lic": "Public domain. Cleaned up a little",
    "url": "https://www.nps.gov/glba/learn/nature/soundclips.htm"
-  },
-  {
-   "what": "The photograph of the men with the boat",
-   "who": "Albert Eskeröd, 1935. “The Photographic Collection, B006.18.00038” by Dúchas © National Folklore Collection, UCD",
-   "lic": "CC BY-NC 4.0",
-   "url": "https://www.duchas.ie/en/cbeg/21996"
   },
   {
    "what": "The whales in winter",
