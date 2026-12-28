@@ -136,7 +136,7 @@
 "2026-12-27"
 ],
 "counties/london/index.html": [
-"de6d11ea7e",
+"6f9914998d",
 "2026-12-28"
 ],
 "counties/meath/index.html": [
@@ -3007,6 +3007,10 @@
 "b32417b585",
 "2026-12-27"
 ],
+"place:theatreshoreditch": [
+"f1749a9767",
+"2026-12-28"
+],
 "place:thiefstone": [
 "f7c1d6810c",
 "2026-12-27"
@@ -3336,7 +3340,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"25365dca08",
+"b71ef1af26",
 "2026-12-28"
 ],
 "plan.html": [
