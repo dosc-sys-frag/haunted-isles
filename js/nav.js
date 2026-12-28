@@ -10,32 +10,38 @@
     stories: '<path d="M12 3c3 3.600 5.500 6.200 5.500 10a5.500 5.500 0 0 1-11 0c0-2 1-3.700 2.400-5 .2 1.700.9 2.700 2 3C11 8.500 11 5.500 12 3z"/><path d="M6 21l12-2.500M6 18.500L18 21"/>',
     scariest: '<path d="M6 21c-.6-5 .3-8 2-10C7.500 6 9.500 3 12 3s4.500 3 4 8c1.700 2 2.600 5 2 10"/><path d="M12 6.500c-2 0-3 2-2.800 4.500.2 2.300 1.400 4 2.800 4s2.600-1.700 2.800-4c.2-2.500-.8-4.500-2.800-4.500z"/><path d="M10.700 10.300l.8.500M13.300 10.300l-.8.500"/>',
     more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+    veil: '<path d="M12 2.500c5.200 5.400 5.200 13.600 0 19-5.200-5.400-5.200-13.600 0-19z"/><circle cx="12" cy="12" r="1.5"/>',
     /* a lantern, for the page that is the visitor's own */
     account: '<path d="M9.5 6.5h5M10 6.5V5a2 2 0 0 1 4 0v1.5M8.5 9h7l1 9.5h-9zM7 18.5h10M12 12.2c1.2 1.3 1.6 2.3 1.6 3.1a1.6 1.6 0 0 1-3.2 0c0-.8.4-1.8 1.6-3.1z"/>',
   };
-  /* the almanac is in the bar, and Places comes first under More (James, 28 December 2026) */
-  const MAIN = [["almanac", "Almanac", "almanac.html"], ["map", "Map", "index.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
+  /* the almanac is in the bar (James, 28 December 2026).
+     On a phone the bar is Almanac, Map, Veil, Tales, Trips, and everything else is behind the lantern at the top right of every page (James, 28 December, 17:48: "Build on the test site now", after mock-ups).
+     Veil is the camera page, Beyond the veil. It's amber, in the middle, the same size as the rest ("I think we should do the level one"), and a computer's bar leaves it out, because the page is for something that can be held up */
+  const MAIN = [["almanac", "Almanac", "almanac.html"], ["map", "Map", "index.html"], ["veil", "Veil", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
-  /* the visitor's own page comes first in More, lit, with a lantern. The ghost diary is reached from it (James, 25 December) */
-  const MORE = [["places", "Places", "places.html"], ["veil", "Beyond the veil", "veil.html"], ["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
+  const MORE = [["account", "Your Haunted Isles", "account.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
-  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
+  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil" aria-label="Beyond the veil"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
   const inMore = MORE.some((p) => p[0] === here);
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
-    MORE.filter((p) => p[0] !== "veil").map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
-    '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu"' + (inMore ? ' data-on="1"' : "") + ">" + icon("more") + "<span>More</span></button></div>";
+    [MORE[1], MORE[0]].concat(MORE.slice(2)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
+    /* More. On a phone it's the lantern, fixed at the top right, and it's still inside the bar so that whatever hides the bar hides it too */
+    '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
   /* The phone menu lives outside the bar, as its own layer, so nothing in the bar can swallow its taps. */
   const shade = document.createElement("div"); shade.className = "sn-shade"; shade.hidden = true;
   const menu = document.createElement("div"); menu.className = "sn-menu"; menu.id = "sn-menu"; menu.hidden = true;
-  menu.innerHTML = MORE.map((p) => (p[0] === "veil" ? link(p, false).replace("<a ", '<a class="byv" ') : link(p, false))).join("");   /* the camera page is only for something that can be held up */
+  menu.innerHTML = MORE.map((p) => link(p, false)).join("");
   document.body.appendChild(shade); document.body.appendChild(menu);
   const btn = nav.querySelector(".sn-more");
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };
   btn.addEventListener("click", () => set(menu.hidden));
+  /* down a long page the lantern gets out of the way of the words, and comes back as soon as they scroll up again */
+  { let ly = 0; const stays = !!document.querySelector(".st-top:not(.hub-snd)"); /* on a tale the way back and the sound stay put beside it, so it does too: going by itself, it looked like a fault (James, 28 December) */ addEventListener("scroll", () => { const y = Math.max(0, scrollY), d = y - ly; if (Math.abs(d) < 6) return; ly = y; btn.classList.toggle("away", d > 0 && y > 90 && menu.hidden && !stays); }, { passive: true }); }
   /* a small light on More once anything has been kept, so that people who missed the message can find it (James, 25 December) */
   /* a trip counts as well as a favourite, and for somebody with no account the menu says what the light means: it is only on this phone (James, 28 December) */
   const kept = () => {
@@ -81,6 +87,7 @@
   })();
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
+
   /* a steady sound (the wind, the almanac's rain) from its file, going round for ever. Made live, the wind alone was two thirds of what the whole mix cost, and rain more than that (28 December 2026). `live` is what to do if the file can't be had */
   const heardOf = {}; window.NightLoop = (ac, to, file, live) => {
     let s = null, off = false; const got = heardOf[file] || (heardOf[file] = fetch(file).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))));
@@ -123,4 +130,10 @@
     addEventListener("pagehide", () => end(true)); addEventListener("pageshow", (e) => { if (e.persisted) { show(); if (want()) begin(); } });
     window.SiteSound = { on: () => going };
   })();
+
+  /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */
+  if (window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && document.body.dataset.page !== "map") {
+    let a = document.querySelector(".pp-back a"); if (!a) { const p = document.createElement("p"); p.className = "pp-back cam"; a = document.createElement("a"); p.append(a); (document.querySelector("main") || document.body).prepend(p); }
+    a.href = "veil.html"; a.textContent = "\u2190 The veil"; a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.close(); setTimeout(() => (location.href = "veil.html"), 400); });
+  }
 })();

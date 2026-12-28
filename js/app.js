@@ -43,7 +43,8 @@
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
   let snap = "peek";
-  const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight };
+  const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight,
+    /* card: only as tall as the card that comes up when a light is touched */ card: () => Math.min(Math.round(innerHeight * 0.52), 26 + head.offsetHeight + (body.firstElementChild ? body.firstElementChild.offsetHeight + 16 : 0)) };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
   function setSnap(s) { snap = s; sheet.dataset.snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. */
@@ -56,6 +57,8 @@
     const down = (e) => { if (wide() || (e.currentTarget === head && e.target.closest("button,a"))) return; on = true; moved = false; y0 = e.clientY; start = cur(); sheet.classList.add("drag"); e.currentTarget.setPointerCapture(e.pointerId); };
     const move = (e) => { if (!on) return; const dy = e.clientY - y0; if (Math.abs(dy) > 4) moved = true; const max = sheet.offsetHeight; t0 = Math.max(0, Math.min(max, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
     const up = (e) => { if (!on) return; on = false; sheet.classList.remove("drag");
+      /* a card: a tap on its top or a pull upwards opens the whole entry, and a pull down puts it away */
+      if (snap === "card") { const dy = t0 - start; if (!moved || dy < -40) readCard(); else if (dy > 40) closeSheet(); else setSnap("card"); return; }
       if (!moved) { setSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half"); return; }
       const dy = t0 - start, vis = sheet.offsetHeight - t0;
       if (dy > 50) { if (snap === "half" || vis < visible.half() * 0.75) closeSheet(); else setSnap("half"); }
@@ -101,6 +104,11 @@
     try { for (const f of map.querySourceFeatures("openmaptiles", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", rank]] })) { const c = f.geometry.coordinates, d = kmBetween([q.lng, q.lat], c) * (f.properties.class === "village" || f.properties.class === "suburb" ? 1.7 : 1); if (d < bd) { bd = d; best = { n: f.properties["name:en"] || f.properties.name, at: c }; } } } catch (e) {}
     return best && bd < (z > 9 ? 26 : 45) ? best : null;
   }
+  /* Near me holds while they look round it: zooming in, or moving about among what's near them, is still near them (James, 28 December 2026). It gives way to "This area" only when the middle of the map is further off than the furthest of their thirty, or they've gone right out to the whole country */
+  function gone() {
+    if (!st.me || far()) return true; const m = clearView().mid, l = things().map((o) => kmBetween(st.me, [o.lon, o.lat])).sort((a, b) => a - b);
+    return kmBetween(st.me, [m.lng, m.lat]) > Math.max(15, l[Math.min(29, l.length - 1)] || 0);
+  }
   /* everything with something to read, in one list, whatever kind it is */
   const things = () => [].concat(P.filter((p) => want(p.k)).map((p) => ({ t: "p", x: p, lon: p.lon, lat: p.lat })), want("haunt") ? H.map((h) => ({ t: "h", x: h, lon: h.lon, lat: h.lat })) : [], want("stones") ? A.map((a) => ({ t: "a", x: a, lon: a.lon, lat: a.lat })) : [], want("crop") ? CF.map((c) => ({ t: "f", x: c, lon: c.lon, lat: c.lat })) : []);
   function around() {
@@ -119,7 +127,7 @@
 
   /* ---------- list view ---------- */
   function renderList() {
-    sentBy = null;
+    sentBy = null; cardBack = false; if (snap === "card") setSnap("half");
     spot(null); st.view = "list"; st.cur = null; nameButton();
     let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !lined() && !only("witch");
     const geo = shapes && ((sch && shapes.rows(townQ() ? matchWhole : matchQ)) || (!sch && st.on.has("geo") && lined() && shapes.rows()));
@@ -175,7 +183,9 @@
   /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
   /* the page that sent them here, if one did just now: its name, and its address with everything that was chosen on it. Forgotten as soon as the map's own list is opened */
   let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
-  const goBack = () => { const from = document.referrer && new URL(document.referrer).pathname === new URL(sentBy[1], location.href).pathname; if (from && history.length > 1) history.back(); else location.href = sentBy[1]; };
+  /* opened from the camera page, on top of it: the way back shuts this, and the camera is still going underneath */
+  if (!sentBy && window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && location.hash.length > 3) sentBy = ["The veil", "veil.html", 0];
+  const goBack = () => { if (window.opener && sentBy[1] === "veil.html") { window.close(); setTimeout(() => (location.href = sentBy[1]), 400); return; } const from = document.referrer && new URL(document.referrer).pathname === new URL(sentBy[1], location.href).pathname; if (from && history.length > 1) history.back(); else location.href = sentBy[1]; };
   let viaLine = null; const BACKTO = { road: "The road", path: "The path" };
   /* or it was opened from a shape of Secret geometry, and "from" is that shape's address. The phone's own Back goes to the same place */
   const fromName = (f) => (f[0] === "#" ? shapes.name(f) : BACKTO[leyById[f].k] || "The line"), fromGo = (f) => (f[0] === "#" ? history.back() : openLey(f));
@@ -188,8 +198,8 @@
   }
   function detailTop(prev, next, onShare, fav, from) {
     const d = el("div", "d-top");
-    d.innerHTML = backTo(from ? fromName(from) : sentBy ? sentBy[0] : "List") + '<span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" class="ic step" data-a="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button> <button type="button" class="ic step" data-a="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5"/></svg></button></span>';
-    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (from) { spot(null); fromGo(from); return; } if (sentBy) { goBack(); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
+    d.innerHTML = backTo(from ? fromName(from) : sentBy ? sentBy[0] : cardBack ? "Map" : "List") + '<span>' + (fav && window.Trips ? '<button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(fav) + '" aria-label="Favourite">' + Trips.MARK + "</button> " : "") + '<button type="button" class="ic" data-a="share" aria-label="Share">' + ICON.share + '</button> <button type="button" class="ic step" data-a="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button> <button type="button" class="ic step" data-a="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5"/></svg></button></span>';
+    d.querySelector('[data-a="back"]').addEventListener("click", () => { if (from) { spot(null); fromGo(from); return; } if (sentBy) { goBack(); return; } if (cardBack && curThing()) { openCard(curThing()); return; } history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "half"); });
     d.querySelector('[data-a="prev"]').addEventListener("click", prev); d.querySelector('[data-a="next"]').addEventListener("click", next); d.querySelector('[data-a="share"]').addEventListener("click", onShare);
     favButton(d, fav); fitBack(d);
     return d;
@@ -198,6 +208,29 @@
   const LINESOF = {}; L.forEach((l) => (l.on || []).forEach((o) => (LINESOF[o[1]] = LINESOF[o[1]] || []).push(l)));
   const onLines = (id) => LINESOF[id] ? '<h3>This place is on</h3><div class="near">' + LINESOF[id].map((l) => '<button type="button" data-ley="' + l.id + '"><span>' + esc(l.n) + "</span><small>" + LEYKIND[l.k] + "</small></button>").join("") + "</div>" : "";
   const wireLines = (c) => c.querySelectorAll("[data-ley]").forEach((b) => b.addEventListener("click", () => openLey(b.dataset.ley)));
+  /* ---------- a light touched on a phone: a card first, and the whole entry only if they ask for it (James, 28 December 2026, after mock-ups).
+     The arrows go to the next nearest place and the one after, never by where the visitor is, because most people have their location switched off. A link to a place, and a place picked from a list, still open in full ---------- */
+  let cardBack = false, cardList = [], cardAt = 0;
+  const curThing = () => (st.view === "place" && byId[st.cur] ? { t: "p", x: byId[st.cur] } : st.view === "haunt1" && H[st.cur] ? { t: "h", x: H[st.cur] } : st.view === "anc1" && A[st.cur] ? { t: "a", x: A[st.cur] } : null);
+  const ARROW = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500l7.500 7.500L9 19.500"/></svg>'];
+  function openCard(o) {
+    const x = o.x, at = [x.lon, x.lat], same = (q) => q.t === o.t && q.x === x; let i = cardList.findIndex(same);
+    if (i < 0) { cardList = things().filter((q) => q.t !== "f").map((q) => Object.assign(q, { km: kmBetween(at, [q.lon, q.lat]) })).sort((a, b) => a.km - b.km).slice(0, 40); i = cardList.findIndex(same); if (i < 0) { cardList.unshift(o); i = 0; } }
+    cardAt = i; cardBack = false; viaLine = null; onShape = false; st.view = "card"; st.cur = o.t === "p" ? x.id : x.i;
+    history.replaceState(null, "", "#" + (o.t === "p" ? "p-" : o.t === "h" ? "s-" : "a-") + x.id);
+    const kind = o.t === "p" ? KIND[x.k][0] : o.t === "h" ? "Haunting" : ANC[x.g], pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : "", tag = o.t === "p" ? x.tag : o.t === "h" ? x.t : x.s;
+    head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + esc(x.pl || "") + '</small></span><span class="cd-step"><button type="button" data-by="-1" aria-label="The place before"' + (i ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" data-by="1" aria-label="The next nearest place"' + (i < cardList.length - 1 ? "" : " disabled") + ">" + ARROW[1] + "</button></span>";
+    head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openCard(q); }));
+    const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + pc + '.jpg"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + (o.t === "p" && x.led ? veilLink(x.id) : "") + "</div>");
+    c.querySelectorAll('[data-a="read"]').forEach((b) => b.addEventListener("click", readCard));
+    body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap("card");
+    if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
+    map.easeTo({ center: at, zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 600 });
+  }
+  function readCard() {
+    const o = cardList[cardAt]; if (!o || st.view !== "card") return; cardBack = !wide(); st.order = cardList.filter((q) => q.t === "p").map((q) => q.x.id);
+    if (o.t === "p") openPlace(o.x.id); else if (o.t === "h") openHaunt(o.x.i); else openAncient(o.x.i); setSnap("half");
+  }
   function openPlace(id, fromHash) {
     spot(null);
     const p = byId[id]; if (!p) return; st.view = "place"; st.cur = id; const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
@@ -241,8 +274,8 @@
   function openSimple(kind, x, eyebrow, text, link, keep) {
     st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search); const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + eyebrow + "</small></span>";
-    const w = el("div", "detail"), top = el("div", "d-top", backTo(from ? fromName(from) : sentBy ? sentBy[0] : "List") + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
-    top.firstChild.addEventListener("click", () => { spot(null); if (from) fromGo(from); else if (sentBy) goBack(); else renderList(); }); w.appendChild(top); fitBack(top);
+    const w = el("div", "detail"), top = el("div", "d-top", backTo(from ? fromName(from) : sentBy ? sentBy[0] : cardBack ? "Map" : "List") + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
+    top.firstChild.addEventListener("click", () => { spot(null); if (from) fromGo(from); else if (sentBy) goBack(); else if (cardBack && curThing()) openCard(curThing()); else renderList(); }); w.appendChild(top); fitBack(top);
     const near = P.map((p) => [kmBetween([x.lon, x.lat], [p.lon, p.lat]), p]).sort((a, b) => a[0] - b[0]).slice(0, 3);
     const c = el("div", null, text + onLines(x.id) + '<h3>Nearby</h3><div class="near">' + near.map((n) => '<button type="button" data-go="' + n[1].id + '"><span>' + esc(n[1].n) + "</span><small>" + miles(n[0]) + "</small></button>").join("") + "</div>" + (link ? '<p class="golink"><a class="out" href="' + esc(link) + '" target="_blank" rel="noopener">Read more about it</a></p>' : "") + gos((keep && window.Trips ? TRIPLINK + ICON.trip + "Add to a road trip</button></p>" : "") + goTo(x)) + Entry.ask(x));
     const pi = c.querySelector(".d-img img"); if (pi) { const ok = () => pi.classList.remove("in"); if (pi.complete && pi.naturalWidth) ok(); else pi.addEventListener("load", ok); }
@@ -415,14 +448,14 @@
       const pad = 14, box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
       if (st.view === "shape") { shapes.tap(e.point); return; }
       const pf = map.queryRenderedFeatures(box, { layers: ["places"] });
-      if (pf.length) { let best = pf[0], bd = 1e9; for (const f of pf) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = f; } } openPlace(best.properties.id); return; }
+      if (pf.length) { let best = pf[0], bd = 1e9; for (const f of pf) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = f; } } if (wide()) openPlace(best.properties.id); else openCard({ t: "p", x: byId[best.properties.id] }); return; }
       const near = (layer) => { const f = map.queryRenderedFeatures(box, { layers: [layer] }); let best = null, bd = 1e9; for (const x of f) { const q = map.project(x.geometry.coordinates), d = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (d < bd) { bd = d; best = x; } } return best; };
-      const hf = near("pins"); if (hf) { openHaunt(hf.properties.i); return; }
+      const hf = near("pins"); if (hf) { if (wide()) openHaunt(hf.properties.i); else openCard({ t: "h", x: H[hf.properties.i] }); return; }
       const near2 = (l) => (map.getLayer(l) ? near(l) : null);
       const ff = near2("cropf"); if (ff) { openCropStory(ff.properties.i); return; }
       const af0 = near("anc"), cf = near2("crops");
       if (cf) { const dist = (f) => { const q = map.project(f.geometry.coordinates); return Math.hypot(q.x - e.point.x, q.y - e.point.y); }; if (!af0 || dist(cf) <= dist(af0)) { openCrop(cf.properties.i); return; } }
-      const af = near("anc"); if (af) { openAncient(af.properties.i); return; }
+      const af = near("anc"); if (af) { if (wide()) openAncient(af.properties.i); else openCard({ t: "a", x: A[af.properties.i] }); return; }
       const lf = map.queryRenderedFeatures(e.point, { layers: ["leys-hit"] });
       if (lf.length) { openLey(lf[0].properties.id); return; }
       if (shapes && !st.heat && want("geo") && shapes.tap(e.point)) return;
@@ -431,7 +464,7 @@
       else if (wide() ? st.view !== "list" : snap !== "peek") closeSheet();
     });
     for (const id of ["places", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
-    map.on("moveend", (e) => { if (e.originalEvent && st.where === "me") st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
+    map.on("moveend", (e) => { if (e.originalEvent && st.where === "me" && gone()) st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
     /* town names arrive with the map's own pieces, sometimes just after it has stopped */
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     /* Secret geometry: js/shapes.js, with what it needs from here */
@@ -443,7 +476,7 @@
     /* a place opened before the map was here is left as it is being read; the map only goes to it */
     if (early) { const x = st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null; if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
     setSnap(wide() ? "half" : "peek");
-    if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 0 });
+    if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 76, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
   });
 
@@ -454,6 +487,19 @@
   }));
   $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.on.size || st.heat)) { setHeat(false); setKinds([]); } renderList(); getTowns(); goTown(); if (st.q && (snap === "peek" || snap === "slim")) setSnap("half"); });
   $("#q").addEventListener("focus", getTowns);
+  /* ---------- the search box, opened (James, 28 December 2026: "search and near me, they're similar actions"). On a phone, finding a place is one thing: touch the box, and the list of everything, Near me and the counties are under it. Nothing lies over the map for them ---------- */
+  const fd = $("#finder"), qx = $("#q-x");
+  function finder(open) {
+    open = !!open && !wide(); if (open === !fd.hidden) return;
+    if (open) { nameButton(); const t = $("#b-list").lastElementChild.textContent; $("#fd-all b").textContent = t; $("#fd-all small").textContent = /^All /.test(t) ? "A to Z" : / place|Nearest to/.test(t) ? "On this bit of the map" : "";
+      const ul = $("#fd-cty"); if (!ul.childElementCount && G.cty && G.cty.length) { ul.innerHTML = G.cty.map((c) => '<li><a href="counties/' + c[0] + '/">' + esc(c[1]) + "</a></li>").join(""); $("#fd-h").hidden = false; } fd.scrollTop = 0; }
+    fd.hidden = qx.hidden = !open; document.body.classList.toggle("finding", open);
+  }
+  $("#q").addEventListener("focus", () => { if (!$("#q").value) finder(true); });
+  $("#q").addEventListener("input", () => finder(!$("#q").value && document.activeElement === $("#q")));
+  const found = (go) => () => { finder(false); $("#q").blur(); go(); };
+  qx.addEventListener("click", found(() => {})); $("#fd-all").addEventListener("click", found(() => $("#b-list").click())); $("#fd-near").addEventListener("click", found(() => locate()));
+  addEventListener("pageshow", (e) => { if (e.persisted) finder(false); });
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
@@ -480,7 +526,9 @@
     navigator.geolocation.getCurrentPosition((pos) => { st.me = [pos.coords.longitude, pos.coords.latitude]; if (map.getSource("me")) map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }])); show(); }, (err) => toast(err && err.code === 1 ? "Location is switched off for this site. Turn it on for your browser in your phone's settings, then press this again. Or search for a town." : "Couldn't find where you are this time. Try again, or search for a town.", err && err.code === 1 ? 9000 : 5000), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   }
   $("#b-locate").addEventListener("click", locate);
-  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
+  /* a tablet turned round, or a window pulled wider: the card and the opened search box are only for a phone's width */
+  matchMedia("(min-width:900px)").addEventListener("change", () => { if (!wide()) return; finder(false); if (st.view === "card") readCard(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!fd.hidden) { finder(false); $("#q").blur(); } else if (!lp.hidden) toggleLayers(false); else closeSheet(); } });
 
   /* ---------- deep links ---------- */
   function route() { const h = location.hash.slice(1), way = /^t-([a-z0-9]+)\/p-([a-z0-9]+)$/.exec(h);
@@ -495,7 +543,9 @@
   const [style] = await Promise.all([styleOn, libOn]);
   if (early) await new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 200); });   /* the place is on the screen before the phone is given the map to draw */
   Ground(style); TOWNS = style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id);
-  map = makeMap(style); map.touchZoomRotate.disableRotation(); window.__map = map; later.forEach(([k, a]) => map[k](...a));
+  map = makeMap(style); map.touchZoomRotate.disableRotation(); window.__map = map;
+  /* the map's credit starts folded into its "i", so that it doesn't lie across the south coast (James's screen, 28 December) */
+  { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 
   /* what people open next from here, fetched once the map has settled: the featured ghost and Places while the title is up, then the first of its pictures */
   map.once("idle", () => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 4).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : [];

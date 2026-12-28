@@ -18,7 +18,7 @@ AMERICAN = r"\b(color|gray|center|neighbor\w*|favorite|traveler\w*|realiz\w*|rec
 sents = lambda t: [s for s in re.split(r'(?<=[.!?])["”\']?\s+(?=["“\'A-Z0-9])', t) if s.strip()]
 def language(c):
     E, W = [], []; paras = c['text']; t = ' '.join(paras); S = sents(t); L = [len(s.split()) for s in S]; words = sum(L)
-    m = re.search(META, re.sub(r'"[^"]*"', '', t) + ' ' + c['tag'] + ' ' + c['visit'], re.I)
+    m = re.search(META, re.sub(r'"[^"]*"', '', t) + ' ' + c['tag'] + ' ' + c['visit'], re.I)   # what somebody says out loud in the story isn't the site talking
     if m: E.append(f'talks about itself or judges the story: "{m[0]}"')
     m = re.search(STOCK, t, re.I)
     if m: W.append(f'stock phrase: "{m[0]}"')
@@ -114,6 +114,7 @@ def place(c, P, new=False):
         for f in (f"img/{im['f']}.jpg", f"img/{im['f']}_t.jpg"):
             if not os.path.exists(f): E.append(f'picture missing: {f}')
         if len(im.get('x') or []) > 4: E.append('more than five pictures')
+        if im.get('own') and not im.get('cap'): E.append(f"img/{im['f']} was drawn for the site and has no caption saying what it shows")
         for x in im.get('x') or []:
             if not x.get('cap'): E.append(f"img/{x.get('f')} has no caption")
             if not x.get('whole') and x['f'] not in J('content/focus.json'): E.append(f"nobody has said where img/{x['f']} is cropped: python3 tools/focus.py {x['f']}")
@@ -263,6 +264,8 @@ def main():
     print(f'\n{len(P)} places, {ne} errors.')
     for k, v in sorted(kinds.items(), key=lambda x: -len(x[1])): print(f'  {len(v):3} {k}')
     if due(P): print('  ready for a county page: ' + ', '.join(f'{n} ({k})' for n, k in due(P)))
+    import counties; long = [c['id'] for c in counties.all_() if len(c['open'][0].split()) > 150]
+    if long: print(f"  {len(long):3} county openings are over 150 words before the map. Is each an overview, or one story told step by step? ({', '.join(long)})")
     print(f'  {len(W):3} mention a date and are not on the calendar')
     if os.path.exists('content/ready.json') and os.path.basename(sys.argv[0]) == 'check.py':
         import ready; D = ready.everything(); B = J(ready.BOOK); n = [k for k in D if ready.needs(D, B, k)]
