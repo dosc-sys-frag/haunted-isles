@@ -203,3 +203,10 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 
 /* on a computer, clear of the menu and the way back, however short the window */
 @media(min-width:900px){body.st.tap .cover{padding-top:max(15vh,calc(var(--navh) + 76px))}}
+/* the tale behind the ferryman's star: the thing to hold is the door that's drawn under it */
+.secret .hold{width:min(54vw,250px);height:min(54vw,250px);margin:44px auto 90px;border:0;background:none;color:#e6f3ef;display:flex;align-items:flex-start;justify-content:center;white-space:nowrap;padding:calc(min(54vw,250px) + 14px) 0 0;text-shadow:0 1px 6px #000,0 0 18px #000,0 0 3px #000}
+.secret .hold.down{transform:none;background:none;color:rgba(230,243,239,.55)}
+.secret .hold:focus-visible{outline:2px solid #a9d8d0;outline-offset:6px}
+.secret #b4 .say{background:none;padding-bottom:0}.secret #b4 .say p{padding:18px 20px;margin:0 -20px;border-radius:18px;background:radial-gradient(100% 100% at 50% 50%,rgba(3,6,8,.78),rgba(3,6,8,.5) 70%,rgba(3,6,8,.1))}
+.secret .beat{min-height:165vh;min-height:165svh}
+.secret .say figure{margin:20px auto 0;max-width:340px}

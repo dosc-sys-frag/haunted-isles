@@ -96,7 +96,7 @@ window.Coins = (function () {
   function star() {
     const F = found(), i = F.length ? RING.indexOf(F[0]) : 0, O = RING.slice(i).concat(RING.slice(0, i));
     return { id: "ferryman", star: 1, n: "The ferryman's star", who: "you", when: "", tag: "Five places where the ferryman puts in, and a country that the sea took in the middle of them", mid: MID, lines: O.map((a, j) => [AT[a], AT[O[(j + 1) % 5]]]), pts: O.map((a) => ({ n: N[a], lon: AT[a][0], lat: AT[a][1], big: 1 })), on: O.map((a) => ["p", a, N[a], AT[a][0], AT[a][1], K[a] || "folk", 0]), src: [],
-      story: ["These are the five places where he puts in, and every one of them is beside water. The middle of the star is out in Cardigan Bay, over a country that the sea took in one night."], to: ["p", "borth"], go: "Read about the drowned country" };
+      story: ["These are the five places where he puts in, and every one of them is beside water. The middle of the star is out in Cardigan Bay, over a country that the sea took in one night."], to: ["u", "story-aberdyfi.html"], go: "Hear about the drowned country" };
   }
 
   /* ---------- Your Haunted Isles ---------- */

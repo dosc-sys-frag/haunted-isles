@@ -3,7 +3,7 @@
   "use strict";
   const D = JSON.parse(document.getElementById("story").textContent), $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
-  const cv = $("#scene"), scene = Scenes[D.scene](cv), beats = D.beats, els = $$(".beat"), tap = D.way === "tap";
+  const cv = $("#scene"), scene = Scenes[D.scene](cv), OWN = Scenes.sounds || {}, SHUT = D.scene === "deep", beats = D.beats, els = $$(".beat"), tap = D.way === "tap";
   let begun = false, gone = false, cur = -1, W = 0, H = 0, dpr = 1;
 
   /* ---------- sound ---------- */
@@ -157,6 +157,7 @@
     function special(n) {
       const g = ac.createGain(); g.gain.value = 0; g.connect(bus.input); const send = ac.createGain(); send.gain.value = 0.2; g.connect(send); send.connect(bus.send);
       const set = (v) => g.gain.setTargetAtTime(v * v * 1.6, ac.currentTime, 0.15); let stop = () => {};
+      if (OWN[n]) return OWN[n](ac, g, send, set);   /* sounds that belong to one tale, in its own scene file */
       if (ROAD[n]) return roadNoise(n, g, send, set);
       if (HOUSE[n]) return houseNoise(n, g, send, set);
       /* the real tape, streamed from where it is kept and played very low under the last screens. A phone ignores a volume set on a
@@ -215,7 +216,7 @@
       const q = el.play(); if (q) q.then(() => { if (!live.tape) el.pause(); }).catch(() => {}); } catch (e) { tapeEl = null; tapeSrc = null; } }
     function get(n) {
       if (live[n]) return live[n];
-      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || n === "tape" || HOUSE[n] || ROAD[n] || BATTLE[n]) return (live[n] = special(n));
+      if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || n === "tape" || OWN[n] || HOUSE[n] || ROAD[n] || BATTLE[n]) return (live[n] = special(n));
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
     /* the echo was nearly five seconds long. The end of it can't be heard over the wind, so it's let go at three and a half, and at two and a half in an old custom */
@@ -246,7 +247,7 @@
       if (D.layers.pans) { wait(pans); wait(odds); } if (F) { const go = () => blow().catch(() => {}), i = document.querySelector(".beat img"); if (!i || i.complete) go(); else ["load", "error"].forEach((n) => i.addEventListener(n, go, { once: true })); }
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
       SACore.decode(D.bed).rows.filter((r) => !kept(r)).forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
-      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n] && !ROAD[n] && !BATTLE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
+      Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !OWN[n] && !HOUSE[n] && !ROAD[n] && !BATTLE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
       const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
     }
     return {
@@ -302,7 +303,7 @@
     raf = 0; if (document.hidden) return; if (!calm) raf = requestAnimationFrame(frame); if (n - last < (hurry(n) ? 31 : 47) && !dirty) return; if (n - last < 400 && hurry(n)) drag += ((n - last > 52 ? 1 : 0) - drag) * 0.04; /* a phone that can't keep up is let off with twenty */ const dt = Math.min(0.1, (n - last) / 1000); last = n; dirty = false;
     held += ((holding ? 1 : 0) - held) * Math.min(1, dt * 3); pop = Math.max(0, pop - dt * 0.7);
     KEYS.forEach((k) => { st[k] += ((aim[k] == null ? st[k] : aim[k]) - st[k]) * (calm ? 1 : Math.min(1, dt * (tap ? 1.3 : 5))); });
-    way += (wayTo - way) * (calm ? 1 : Math.min(1, dt * 3)); const s = Object.assign({}, st, { pop, way }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
+    way += (wayTo - way) * (calm ? 1 : Math.min(1, dt * 3)); const s = Object.assign({}, st, { pop, way }); if (SHUT) { s.held = held; s.door = 1 - (s.open || 0); const h = $(".hold").getBoundingClientRect(); s.hx = (h.left + h.width / 2) * cv.width / innerWidth; s.hy = (h.top + h.height / 2) * cv.width / innerWidth; } else if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
     scene.draw(s, (n - t0) / 1000);
   }
   function kick() { if (!gone && !raf) raf = requestAnimationFrame(frame); }
@@ -331,7 +332,7 @@
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((L) => L.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { rootMargin: "-12% 0px -18% 0px" }); els.forEach((e) => io.observe(e)); } else els.forEach((e) => e.classList.add("in"));
 
   /* ---------- things to press ---------- */
-  $$(".hold").forEach((b) => { const on = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!Snd.on) { begun = true; setLoud(true); } holding = true; b.classList.add("down"); Snd.hold(1); Snd.room("under"); if (calm) { held = 1; dirty = true; kick(); } }, up = () => { if (!holding) return; holding = false; if (calm) { held = 0; dirty = true; kick(); } b.classList.remove("down"); Snd.hold(0); Snd.room((beats[cur] || {}).room); };
+  $$(".hold").forEach((b) => { const on = (e) => { if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!Snd.on) { begun = true; setLoud(true); } holding = true; b.classList.add("down"); Snd.hold(1); if (!SHUT) Snd.room("under"); if (calm) { held = 1; dirty = true; kick(); } }, up = () => { if (!holding) return; holding = false; if (calm) { held = 0; dirty = true; kick(); } b.classList.remove("down"); Snd.hold(0); Snd.room((beats[cur] || {}).room); };
     b.addEventListener("pointerdown", (e) => { try { b.setPointerCapture(e.pointerId); } catch (x) {} on(e); }); b.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false }); ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"].forEach((n) => b.addEventListener(n, up)); b.addEventListener("keydown", on); b.addEventListener("contextmenu", (e) => e.preventDefault()); });
   /* a pan to beat (customs/wassail/): each press is a blow, and what is in the tree goes */
   $$(".beatit").forEach((b) => b.addEventListener("click", () => { if (!Snd.on && loud) { begun = true; play(); } Snd.strike(); if (scene.strike) scene.strike(st.walk || 0); dirty = true; kick(); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); }));
@@ -339,7 +340,7 @@
   $$(".vid").forEach((v) => v.querySelector("button").addEventListener("click", () => { Snd.duck(0); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.yt + "?autoplay=1&rel=0&playsinline=1"; f.title = v.dataset.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; v.querySelector(".vf").replaceChildren(f); }));
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
   /* the story's own pictures come first, and they come with the page. After them the list of stories, which is a tap away the whole time. The map and the rest of the site wait until the last of the story is up, because the Devon picture in the wassail was waiting behind all of it (James, 28 December 2026). js/nav.js leaves it to this as well */
-  window.LATER = true; if (!D.custom) { const list = () => setTimeout(() => Ahead(["stories.html", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src")))), 300); document.readyState === "complete" ? list() : addEventListener("load", list); }
+  window.LATER = true; if (!D.custom) { const list = () => setTimeout(() => D.secret || Ahead(["stories.html", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src")))), 300); document.readyState === "complete" ? list() : addEventListener("load", list); }
   { const rest = () => { window.LATER = false; if (window.Menu) Menu(); Ahead(MAPPARTS); }; if ("IntersectionObserver" in window) { const o = new IntersectionObserver((L) => { if (L.some((x) => x.isIntersecting)) { o.disconnect(); setTimeout(rest, 1500); } }); o.observe(tap ? els[els.length - 1] : $("#after") || els[els.length - 1]); } }
   /* Back: stop the scene and the sound first, so that the phone has nothing else to do, and go back to the list as it was left */
   let late = 0; const quiet = () => { gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } Snd.cut(); };

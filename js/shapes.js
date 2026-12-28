@@ -61,6 +61,7 @@ window.Shapes = function (o) {
     const g = e.target.closest("[data-g]"), r = e.target.closest("[data-s]"); if (!cur) return;
     if (r) return void open(cur.id, +r.dataset.s); if (!g) return; const n = cur.on.length, k = g.dataset.g, d = k === "prev" ? -1 : 1;
     if (k === "all") all(); else if (k === "shape") open(cur.id); else if (k === "more") o.snap(o.snapped() === "slim" ? "half" : "slim");
+    else if (k === "tale" && cur.to[0] === "u") location.href = cur.to[1];
     else if (k === "tale") { back = true; o.read(cur.to, "#g-" + cur.id, []); }
     else if (k === "read") { const x = thing(cur, spot), at = "#g-" + cur.id + "/" + x.id; back = true; o.read(x.to, at, cur.on.filter((q) => q[0] === "p").map((q) => q[1])); }
     else if (spot >= 0) open(cur.id, (spot + d + n) % n); else open(S[(S.indexOf(cur) + d + S.length) % S.length].id);
