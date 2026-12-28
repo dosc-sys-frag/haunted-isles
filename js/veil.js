@@ -106,9 +106,16 @@
   /* ---------- being led to a place ---------- */
   const near_ = () => { const d = Math.max(aim.d, 1); return Math.max(0, Math.min(1, 1 - Math.log(d / 25) / Math.log(320))); };   /* nothing at 5 miles, everything at 25 yards */
   function lead(p) {
-    aim = Object.assign({}, p, { there: false }); if (S.me) { const l = lay(aim.lon, aim.lat); Object.assign(aim, l); if (aim.d > S.far * MI) { $("#far").value = Math.min(100, Math.ceil(Math.log(aim.d / MI * 1.15) / Math.log(150) * 100)); far(); } }
+    aim = Object.assign({}, p, { there: false }); if (S.me) { const l = where(); Object.assign(aim, l); if (aim.d > S.far * MI) { $("#far").value = Math.min(100, Math.ceil(Math.log(aim.d / MI * 1.15) / Math.log(150) * 100)); far(); } }
     shut(); $("#aim b").textContent = aim.name; $("#aim").hidden = false; document.body.classList.add("aimed"); VeilSound.start();
   }
+  /* ---------- a ghost of one's own ---------- veil.html?ghost=1. Made up, to see what one is like close to. It's put in the room by hand, and only this phone knows where: the place is never in the site's code or sent anywhere.
+     Indoors a phone can be thirty yards out, so inside that it's taken to be in the room, a few steps off, in the direction it was put. */
+  const OWN = Q.has("ghost"), STEPS = 3.4; let room = null; try { room = JSON.parse(localStorage.getItem("hi-own-ghost")); } catch (e) { /* private window */ }
+  const own = () => ({ lon: room.lon, lat: room.lat, name: "Somebody in the room", k: "haunt", rank: 0, own: true, id: "own", d: 1e6, az: 0, pl: "Put here by you", text: () => "An artist is said to have lived in the house once, and to have made it bigger. Nobody has ever reported a ghost here. This one is made up, and only this phone knows about it." });
+  function put() { const f = view().f; room = { lat: S.me.lat, lon: S.me.lon, acc: S.acc || 20, az: turn(Math.atan2(f[0], f[1]) / RAD) }; try { localStorage.setItem("hi-own-ghost", JSON.stringify(room)); } catch (e) { /* only until the page closes */ } $("#put").hidden = true; lead(own()); VeilSound.tap("haunt"); }
+  function away() { room = null; try { localStorage.removeItem("hi-own-ghost"); } catch (e) { /* nothing kept */ } shut(); leave(); }
+  function where() { const l = lay(aim.lon, aim.lat); if (!aim.own || !room) return l; aim.inside = l.d < Math.max(aim.inside ? 60 : 38, (S.acc || 0) + 12); return aim.inside ? { d: STEPS, az: room.az, e: STEPS * Math.sin(room.az * RAD), n: STEPS * Math.cos(room.az * RAD) } : l; }
   function leave() { aim = null; $("#aim").hidden = true; document.body.classList.remove("aimed"); VeilSound.quiet(); }
 
   /* ---------- drawing ---------- */
@@ -156,30 +163,31 @@
     const b = paint(220, 520, (q) => { q.fillStyle = "#fff"; q.beginPath(); q.ellipse(110, 62, 23, 30, 0, 0, TAU); q.fill();   /* a head, a neck, sloping shoulders, and a long dress or a cloak */
       q.beginPath(); q.moveTo(101, 84); q.lineTo(119, 84); q.bezierCurveTo(122, 104, 150, 106, 160, 128); q.bezierCurveTo(170, 160, 168, 214, 162, 252); q.bezierCurveTo(166, 330, 184, 420, 190, 520); q.lineTo(30, 520); q.bezierCurveTo(36, 420, 54, 330, 58, 252); q.bezierCurveTo(52, 214, 50, 160, 60, 128); q.bezierCurveTo(70, 106, 98, 104, 101, 84); q.fill(); });
     for (const [z, a] of [[26, 0.55], [11, 0.6], [4, 0.5]]) { g.save(); g.globalAlpha = a; g.shadowColor = "rgb(196,238,242)"; g.shadowBlur = z; g.shadowOffsetX = 1000; g.drawImage(b, -1000, 0); g.restore(); }
+    g.globalCompositeOperation = "destination-out"; for (const x of [101, 119]) { const e = g.createRadialGradient(x, 59, 0, x, 59, 7.5); e.addColorStop(0, "rgba(0,0,0,.85)"); e.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = e; g.fillRect(x - 8, 51, 16, 16); }
     g.globalCompositeOperation = "destination-in"; const f = g.createLinearGradient(0, 0, 0, 520); f.addColorStop(0, "rgba(0,0,0,1)"); f.addColorStop(0.3, "rgba(0,0,0,.8)"); f.addColorStop(0.62, "rgba(0,0,0,.4)"); f.addColorStop(0.95, "rgba(0,0,0,0)"); g.fillStyle = f; g.fillRect(0, 0, 220, 520);
   });
   function figure(x, y, h, t, a) {
     const s = 0.62 + 0.2 * Math.sin(t * 0.9) + 0.18 * Math.sin(t * 2.7), w = h * 220 / 520, N = 52, Y = (i) => Math.round((y - h + i / N * h) * D) / D;
-    for (const [k, o] of [[0, 0.95], [1, 0.3]]) { c.globalAlpha = Math.min(1, a * s * o); for (let i = 0; i < N; i++) { const v = i / N, dx = (Math.sin(t * 1.1 + v * 5 + k * 2) * 0.03 + Math.sin(t * 2.9 - v * 13 + k) * 0.014) * h * v * (1 + k * 2.4) + Math.sin(t * 0.5) * h * 0.012, W_ = w * (1 + k * 0.12); c.drawImage(WHO, 0, i * 10, 220, 10, x - W_ / 2 + dx, Y(i), W_, Y(i + 1) - Y(i)); } } c.globalAlpha = 1;
+    for (const [k, o] of a > 0.6 ? [[0, 1], [0.12, 0.75], [1, 0.4]] : [[0, 0.95], [1, 0.3]]) { c.globalAlpha = Math.min(1, a * s * o); for (let i = 0; i < N; i++) { const v = i / N, dx = (Math.sin(t * 1.1 + v * 5 + k * 2) * 0.03 + Math.sin(t * 2.9 - v * 13 + k) * 0.014) * h * v * (1 + k * 2.4) + Math.sin(t * 0.5) * h * 0.012, W_ = w * (1 + k * 0.12); c.drawImage(WHO, 0, i * 10, 220, 10, x - W_ / 2 + dx, Y(i), W_, Y(i + 1) - Y(i)); } } c.globalAlpha = 1;
   }
   function led(to, px, V, t, ez) {
-    const l = lay(aim.lon, aim.lat), z = land.at(l.e, l.n); Object.assign(aim, l); const s = near_(), az = Math.atan2(V.f[0], V.f[1]) / RAD, off = wrap(l.az - az), rgb = COL[aim.k] || COL.haunt; VeilSound.feel(s, Math.sin(off * RAD), Math.max(0, Math.cos(off * RAD)) ** 2);
+    const l = where(), z = aim.inside ? 0 : land.at(l.e, l.n); Object.assign(aim, l); const s = near_(), az = Math.atan2(V.f[0], V.f[1]) / RAD, off = wrap(l.az - az), rgb = COL[aim.k] || COL.haunt; VeilSound.feel(s, Math.sin(off * RAD), Math.max(0, Math.cos(off * RAD)) ** 2);
     /* a trail of sparks over the ground, going there ahead of you */
     const L = Math.log(Math.min(l.d, 6000) / 5), ue = l.e / l.d, un = l.n / l.d; for (let i = 0; i < 64 && l.d > 12; i++) { const u = calm ? i / 64 : (t * (0.055 + 0.012 * (i % 5)) + i * 0.618) % 1, d = 5 * Math.exp(u * L), w = d * 0.035 * Math.sin(u * 23 + i * 4 + t * 0.6), e = ue * d - un * w, n = un * d + ue * w, p = to(e, n, land.at(e, n) - ez + d * 0.012 * (1 + Math.sin(t * 2 + i))); if (p[2] < 1) continue; const q = px(p); if (q[0] < -20 || q[0] > W + 20) continue; puff(rgb, q[0], q[1], 3.5 + 9 / (1 + d / 40) + 2.5 * Math.sin(t * 6 + i * 7), Math.sin(u * Math.PI) * (0.55 + 0.45 * s)); }
     const v = to(l.e, l.n, z - ez); if (v[2] > 1) { const [x, y] = px(v), r = 44 + 120 * s, h = Math.max(70 + 110 * s, Math.min(H * 0.62, shot.F * 2.1 / l.d)); const who = aim.k === "haunt" || aim.k === "folk"; puff(rgb, x, y - 6, r * (who ? 0.6 : 0.9 + 0.12 * Math.sin(t * 1.4)), (0.5 + 0.4 * s) * (who ? 0.5 : 1));
       for (let i = 0; i < 3; i++) { const u = (t * (0.2 + 0.35 * s) + i / 3) % 1; c.strokeStyle = "rgba(" + rgb + "," + 0.5 * (1 - u) + ")"; c.lineWidth = 1.4; c.beginPath(); c.ellipse(x, y, 10 + u * (50 + 90 * s), (10 + u * (50 + 90 * s)) * 0.3, 0, 0, TAU); c.stroke(); }
       for (let i = 0; i < 6 + 16 * s; i++) { const u = (t * (0.24 + 0.05 * (i % 4)) + i * 0.39) % 1, g = i * 2.4 + t * 0.5; puff(i % 3 ? rgb : "255,226,170", x + Math.cos(g) * (8 + 34 * s) * (1 - u * 0.5), y - u * h * 1.15, 3.6, 0.85 * Math.sin(u * Math.PI)); }
-      if (who) figure(x, y, h, t, 0.45 + 0.55 * s); }
+      if (who) { figure(x, y, h, t, aim.own ? 0.6 + 0.24 * (0.5 + 0.5 * Math.sin(t * 0.31 + Math.sin(t * 0.13) * 2)) : 0.45 + 0.55 * s); HIT.push([x - h * 0.2, y - h, x + h * 0.2, y, aim]); } }
     /* the detector: a thread along the top that shivers, more as you get nearer and turn towards it */
     const face = Math.max(0, Math.cos(off * RAD)) ** 4, amp = (2 + 17 * s) * (0.18 + 0.82 * face), y0 = $("#aim").getBoundingClientRect().bottom + 20; for (const [w, a] of [[6, 0.14], [1.6, 0.95]]) { c.beginPath(); for (let x = 20; x <= W - 20; x += 3) { const m = Math.exp(-(((x - W / 2 - Math.max(-1, Math.min(1, off / 60)) * W * 0.4) / (W * 0.16)) ** 2)), y = y0 + amp * m * (Math.sin(x * 0.19 + t * 9) * 0.6 + Math.sin(x * 0.31 - t * 13.7) * 0.4 + Math.sin(x * 0.07 + t * 3.1) * 0.5); x === 20 ? c.moveTo(x, y) : c.lineTo(x, y); } c.strokeStyle = "rgba(" + rgb + "," + a + ")"; c.lineWidth = w; c.stroke(); }
     if (Math.abs(off) > 24) { const r = off > 0, x = r ? W - 26 : 26, y = H * 0.44, b = 7 * Math.sin(t * 2.6); c.strokeStyle = "rgba(255,226,170,.95)"; c.lineWidth = 2.6; c.beginPath(); c.moveTo(x - (r ? 10 : -10) + (r ? b : -b), y - 17); c.lineTo(x + (r ? b : -b), y); c.lineTo(x - (r ? 10 : -10) + (r ? b : -b), y + 17); c.stroke(); puff(rgb, r ? W : 0, y, 90, 0.4); }
-    const text = l.d < 30 ? "You're there" : say_far(l.d) + " " + PTS[Math.round(l.az / 45) % 8] + (Math.abs(off) < 12 ? ", straight ahead" : Math.abs(off) > 150 ? ", behind you" : off > 0 ? ", to your right" : ", to your left"), el = $("#aim small"); if (el.textContent !== text) el.textContent = text;
-    if (l.d < 30 && !aim.there) { aim.there = true; const p = aim; VeilSound.tap(p.k); setTimeout(() => { if (aim === p && $("#card").hidden && !scan) card(p); }, 1600); }
+    const text = aim.inside ? "In here with you" + (Math.abs(off) < 14 ? ", in front of you" : Math.abs(off) > 140 ? ", behind you" : off > 0 ? ", to your right" : ", to your left") : l.d < 30 ? "You're there" : say_far(l.d) + " " + PTS[Math.round(l.az / 45) % 8] + (Math.abs(off) < 12 ? ", straight ahead" : Math.abs(off) > 150 ? ", behind you" : off > 0 ? ", to your right" : ", to your left"), el = $("#aim small"); if (el.textContent !== text) el.textContent = text;
+    if (l.d < 30 && !aim.there && !aim.own) { aim.there = true; const p = aim; VeilSound.tap(p.k); setTimeout(() => { if (aim === p && $("#card").hidden && !scan) card(p); }, 1600); }
   }
 
-  let shot = { V: null, F: 1 }, was = 0;
+  let indoors = false, shot = { V: null, F: 1 }, was = 0;
   /* the lines are drawn as if from a little way up. Close to a place they are being led to, that comes down to their own eyes, so that the light stands where the place is */
-  const eye = () => land.at(0, 0) + 1.6 + S.up * (aim && S.me ? Math.min(1, Math.max(0, (aim.d - 40) / 700)) : 1);
+  const eye = () => (aim && aim.inside ? 0 : land.at(0, 0)) + 1.6 + S.up * (aim && S.me ? Math.min(1, Math.max(0, (aim.d - 40) / 700)) : 1);
   function draw() {
     const V = view(), F = lens(), R = S.far * MI, now = performance.now(), t = calm ? 3 : now / 1000, dt = Math.min(0.06, (now - was) / 1000 || 0.016), ez = eye(); was = now; shot = { V, F }; land.eye(Math.round(ez * 2) / 2); land.draw(V, F, W, H, ez, t, R, scan ? (now - scan.t0) / 1000 : -1);
     c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); HIT = []; LHIT = [];
@@ -193,7 +201,8 @@
     if (!calm) sky(to, px, V, t);
     const taken = [], TAG = [], ARR = []; c.lineCap = "round";
     /* the lines, laid over the real ground. Light runs along them, away from you, and where a hill is in the way they show through it faintly */
-    for (const L of LINES) {
+    const inn = !!(aim && aim.inside && S.me); if (inn !== indoors) document.body.classList.toggle("indoors", (indoors = inn));   /* in a room there is only the ghost */
+    for (const L of inn ? [] : LINES) {
       let best = null; const on = sel === L ? 1.7 : 1;
       for (const run of L.runs) { let a = to(run[0].e, run[0].n, run[0].z + 0.5 - ez); for (let i = 1; i < run.length; i++) {
         const r = run[i], b = to(r.e, r.n, r.z + 0.5 - ez), s = seg(a, b); a = b; if (!s) continue; const [p, q] = s; if (Math.max(p[0], q[0]) < -60 || Math.min(p[0], q[0]) > W + 60 || Math.max(p[1], q[1]) < -60 || Math.min(p[1], q[1]) > H + 60) continue;
@@ -204,7 +213,7 @@
       } }
       if (best) TAG.push(Object.assign(best, { L }));
     }
-    for (const p of LIGHTS) { const z = p.z - ez, v = to(p.e, p.n, z); if (v[2] < 1) continue; const [x, y] = px(v); if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue; const near = 1 - Math.sqrt(p.d / R), hid = land.hidden(p.e, p.n, p.z + 6); p.hid = hid; light(p, x, y, near, t, (aim && aim.name === p.name ? 0.35 : hid ? 0.5 : 1) * (sel === p ? 1.4 : 1)); ARR.push({ p, x, y, near, hid }); HIT.push([x - 22, y - 22, x + 22, y + 22, p]); }
+    for (const p of inn ? [] : LIGHTS) { const z = p.z - ez, v = to(p.e, p.n, z); if (v[2] < 1) continue; const [x, y] = px(v); if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue; const near = 1 - Math.sqrt(p.d / R), hid = land.hidden(p.e, p.n, p.z + 6); p.hid = hid; light(p, x, y, near, t, (aim && aim.name === p.name ? 0.35 : hid ? 0.5 : 1) * (sel === p ? 1.4 : 1)); ARR.push({ p, x, y, near, hid }); HIT.push([x - 22, y - 22, x + 22, y + 22, p]); }
     if (aim && S.me) led(to, px, V, t, ez);
     if (!calm) wisps(to, px, V, dt, t);
     c.globalCompositeOperation = "source-over";
@@ -262,12 +271,12 @@
 
   /* ---------- the card ---------- what a tap says, and the way on to the site */
   function card(x) {
-    const i = x.im && x.im(), t = x.text ? x.text() : "", b = $("#card"), far = x.line ? (x.d < 30 ? "under your feet" : say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8]) : x.d != null ? say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8] + (x.hid ? ", behind the hills" : "") : "";
-    b.innerHTML = '<button type="button" class="v-x" aria-label="Close">&times;</button><div class="v-top">' + (i ? '<img src="' + esc(i.f) + '" alt=""' + (i.p ? ' style="object-position:' + esc(i.p) + '"' : "") + ">" : "") + "<div><h2>" + esc(x.name) + "</h2>" + (x.pl || far ? "<small>" + [x.pl, far].filter(Boolean).map(esc).join("<br>") + "</small>" : "") + "</div></div>" + (x.tag ? '<p class="v-tag">' + esc(x.tag) + "</p>" : "") + (t ? "<p>" + esc(t) + "</p>" : "") + (x.after ? '<p class="v-sm">' + esc(x.after) + "</p>" : "") + '<div class="v-end">' + (x.href ? '<a class="v-go" href="' + esc(x.href) + '" target="_blank">' + esc(x.go || "Read about it") + "</a>" : "") + (x.lat != null && x.d > 30 && !(aim && aim.name === x.name) ? '<button type="button" data-c="lead">Lead me there</button>' : "") + (x.scan ? '<button type="button" class="v-go" data-c="again">Scan again</button>' : "") + (x.keep ? '<button type="button" data-c="keep">Save the picture</button>' : "") + "</div>";
+    const i = x.im && x.im(), t = x.text ? x.text() : "", b = $("#card"), far = x.own ? "" : x.line ? (x.d < 30 ? "under your feet" : say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8]) : x.d != null ? say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8] + (x.hid ? ", behind the hills" : "") : "";
+    b.innerHTML = '<button type="button" class="v-x" aria-label="Close">&times;</button><div class="v-top">' + (i ? '<img src="' + esc(i.f) + '" alt=""' + (i.p ? ' style="object-position:' + esc(i.p) + '"' : "") + ">" : "") + "<div><h2>" + esc(x.name) + "</h2>" + (x.pl || far ? "<small>" + [x.pl, far].filter(Boolean).map(esc).join("<br>") + "</small>" : "") + "</div></div>" + (x.tag ? '<p class="v-tag">' + esc(x.tag) + "</p>" : "") + (t ? "<p>" + esc(t) + "</p>" : "") + (x.after ? '<p class="v-sm">' + esc(x.after) + "</p>" : "") + '<div class="v-end">' + (x.href ? '<a class="v-go" href="' + esc(x.href) + '" target="_blank">' + esc(x.go || "Read about it") + "</a>" : "") + (x.own ? '<button type="button" data-c="move">Move it</button><button type="button" data-c="gone">Take it away</button>' : x.lat != null && x.d > 30 && !(aim && aim.name === x.name) ? '<button type="button" data-c="lead">Lead me there</button>' : "") + (x.scan ? '<button type="button" class="v-go" data-c="again">Scan again</button>' : "") + (x.keep ? '<button type="button" data-c="keep">Save the picture</button>' : "") + "</div>";
     b.hidden = false; $("#foot").hidden = true;
   }
   function shut() { if ($("#card").hidden && !scan) return; $("#card").hidden = true; $("#foot").hidden = false; sel = null; scan = null; document.body.classList.remove("scanning"); }
-  $("#card").addEventListener("click", (e) => { const k = e.target.closest("[data-c]"); if (e.target.closest(".v-x")) shut(); else if (k && k.dataset.c === "again") begin_scan(); else if (k && k.dataset.c === "lead") lead(sel); else if (k) keep(); });
+  $("#card").addEventListener("click", (e) => { const k = e.target.closest("[data-c]"); if (e.target.closest(".v-x")) shut(); else if (k && k.dataset.c === "again") begin_scan(); else if (k && k.dataset.c === "lead") lead(sel); else if (k && k.dataset.c === "gone") away(); else if (k && k.dataset.c === "move") away(); else if (k) keep(); });
   const gap = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return Math.hypot(p[0] - a[0] - t * x, p[1] - a[1] - t * y); };
   function tap(x, y) {
     if (scan && !scan.done) return; let best = null, m = 1e9; for (const [a, b, c1, d, p] of HIT) if (x > a && x < c1 && y > b && y < d) { const q = Math.hypot(x - (a + c1) / 2, (y - (b + d) / 2) * 1.6); if (q < m) { m = q; best = p; } }
@@ -289,11 +298,11 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]);
 
   /* ---------- plain messages, one at a time ---------- */
-  const TELL = {}; const say = (t) => { const b = $("#say"); b.textContent = t || ""; b.hidden = !t; };
+  let aimed_ = false; const TELL = {}; const say = (t) => { const b = $("#say"); b.textContent = t || ""; b.hidden = !t; };
   function tell() {
     if (!S.on) return; const now = performance.now(); let t = "";
     const going = performance.now() - walking < 4000 && walking; document.body.classList.toggle("walking", !!going); if (going) { t = aim ? "Look up while you walk. Listen for it instead: it gets louder as you get nearer." : "Look up while you walk."; if ($("#say").textContent !== t) say(t); return; }
-    if (live()) delete TELL.motion; $("#as").hidden = !(!S.me && TELL.pos) || !!scan; if (TELL.motion || TELL.cam || TELL.pos) t = [TELL.pos, TELL.motion, TELL.cam].filter(Boolean).join("\n\n"); else if (!S.me) t = "Finding where you are\u2026";
+    if (live()) delete TELL.motion; $("#as").hidden = !(!S.me && TELL.pos) || !!scan; $("#put").hidden = !(OWN && !room && S.me && (live() || S.fake) && !scan && $("#card").hidden); if (OWN && room && S.me && !aim && !aimed_) { aimed_ = true; lead(own()); } if (TELL.motion || TELL.cam || TELL.pos) t = [TELL.pos, TELL.motion, TELL.cam].filter(Boolean).join("\n\n"); else if (!S.me) t = "Finding where you are\u2026";
     else if (!S.fake && M.bad && !S.held) t = "The compass isn't sure of north. Wave the phone in a figure of eight, away from cars and gates."; else if (!S.fake && !live() && now - began > 5000) t = M.q ? "Hold the phone upright, as if you were taking a picture." : "This has no compass, so drag the picture to turn it."; if ($("#say").textContent !== t) say(t);
   }
 
@@ -303,7 +312,7 @@
   /* the order matters: an iPhone only answers about motion straight from a tap, so that one is asked first */
   async function begin(fake) {
     const D0 = window.DeviceOrientationEvent, ask = !fake && D0 && D0.requestPermission ? D0.requestPermission().catch(() => "denied") : null;
-    VeilSound.start(); land.me = null; walking = 0; const to_ = TO && DATA.g.places.find((p) => p.id === TO);
+    VeilSound.start(); land.me = null; walking = 0; aimed_ = false; const to_ = TO && DATA.g.places.find((p) => p.id === TO);
     began = performance.now(); S.on = true; S.fake = !!fake; S.hand = 0; S.held = false; Object.assign(M, { q: null, last: 0, off: null, raw: null, acc: null, bad: false, abs: false, gap: null }); LOG.length = 0; for (const k in TELL) delete TELL[k];
     $("#start").hidden = true; $("#foot").hidden = false; $("#stop").textContent = fake ? "Go back" : "Turn the camera off"; $("#zero").hidden = true; $("#as").hidden = true; $("#card").hidden = true; sel = scan = null; size();
     if (fake) { S.me = { lat: fake.lat, lon: fake.lon }; land.here(S.me); S.look = { az: fake.face, el: fake.tilt == null ? -4 : fake.tilt }; lay_all(); if (to_) lead(goal(to_)); requestAnimationFrame(tick); return; }
@@ -324,7 +333,7 @@
   const TO = Q.get("to"), goal = (p) => ({ lon: p.lon, lat: p.lat, name: p.n, k: p.k, rank: 0, pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/", d: 1e6, az: 0, id: p.k + p.n });   /* veil.html?to=coldrum starts by leading somebody there */
   function end() {
     S.on = false; leave(); VeilSound.stop(); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null; document.body.classList.remove("on-cam"); if (watch) navigator.geolocation.clearWatch(watch); watch = 0; if (lock) lock.release().catch(() => {}); lock = null;
-    removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); say(""); $("#as").hidden = $("#card").hidden = true; sel = scan = null; document.body.classList.remove("scanning"); $("#start").hidden = false; $("#foot").hidden = true;
+    removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); say(""); $("#as").hidden = $("#put").hidden = $("#card").hidden = true; sel = scan = null; document.body.classList.remove("scanning"); $("#start").hidden = false; $("#foot").hidden = true;
   }
   document.addEventListener("visibilitychange", () => { if (!S.on || S.fake || document.hidden) return; M.off = null; if (S.held) { S.held = false; S.hand = 0; $("#zero").hidden = true; } if (stream && stream.getTracks().every((t) => t.readyState === "live")) cam.play().catch(() => {}); else film(); });
   function tick(now) { if (!S.on) return; const V = draw(); if (S.me) figures(V, now); tell(); requestAnimationFrame(tick); }
@@ -337,7 +346,7 @@
       if (live()) { S.hand = wrap(S.hand - dx * per()); S.held = true; $("#zero").hidden = false; } else { S.look.az = turn(S.look.az - dx * per()); S.look.el = Math.max(-80, Math.min(80, S.look.el + dy * per())); } });
     const up = (e) => { if (!a || e.pointerId !== a.id) return; const t = a.far < 10 && e.type === "pointerup"; a = null; if (t) tap(e.clientX, e.clientY); }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }
   $("#zero").onclick = () => { S.hand = 0; S.held = false; M.off = null; $("#zero").hidden = true; };
-  $("#scan").onclick = begin_scan; $("#aim button").onclick = leave;
+  $("#put").onclick = put; $("#scan").onclick = begin_scan; $("#aim button").onclick = leave;
   { const b = $("#snd"), show = () => { b.textContent = VeilSound.loud() ? "Sound on" : "Sound off"; }; b.onclick = () => { VeilSound.turn(); show(); }; show(); }
   $("#stop").onclick = end;
   const far = () => { S.far = Math.pow(150, $("#far").value / 100); S.far = S.far < 10 ? Math.round(S.far * 2) / 2 : Math.round(S.far); $("#farn").textContent = S.far + (S.far === 1 ? " mile" : " miles"); lay_all(); };

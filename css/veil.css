@@ -12,13 +12,13 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #start p{margin:0}
 .v-home{text-decoration:none;padding:10px 0}
 #start .v-sm{font-size:.95rem;color:var(--ash)}
-#go,.v-from button,#foot button,#card button,#as,.v-end a{min-height:44px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(169,216,210,.08);color:var(--wisp);padding:0 14px;cursor:pointer;touch-action:manipulation}
+#go,.v-from button,#foot button,#card button,#as,#put,.v-end a{min-height:44px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(169,216,210,.08);color:var(--wisp);padding:0 14px;cursor:pointer;touch-action:manipulation}
 #go{min-height:52px;padding:0 22px;border-color:#d9a05a;background:rgba(217,144,63,.14);color:#ffcf87;font-size:1.1rem}
 #go:disabled{opacity:.6}
 .v-from{display:flex;flex-wrap:wrap;gap:8px}
 #say{position:fixed;left:16px;right:16px;top:calc(26px + env(safe-area-inset-top,0px));margin:auto;max-width:520px;background:rgba(13,16,15,.9);border:1px solid var(--moss);border-radius:12px;padding:10px 14px;font-size:.98rem;line-height:1.4;white-space:pre-line;pointer-events:none}
 #ground{pointer-events:none}
-#as{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(13,16,15,.88)}
+#as,#put{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(13,16,15,.88)}
 #foot{position:fixed;left:0;right:0;bottom:0;padding:26px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(4,7,10,.8) 34%);font-size:.88rem;line-height:1.35}
 #foot>*{max-width:640px;margin-left:auto;margin-right:auto}
 .v-sl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -35,6 +35,8 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #aim small{font-size:.95rem;color:#d9dedb}
 #aim button{pointer-events:auto;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(13,16,15,.6);color:var(--wisp)}
 .aimed #say{top:calc(140px + env(safe-area-inset-top,0px))}
+.indoors #ground{opacity:.3;transition:opacity 1.5s}
+.indoors .v-sl{visibility:hidden}
 .walking #see,.walking #ground{opacity:.18;transition:opacity .6s}
 .walking #cam{filter:none}
 .walking #tint{opacity:0}

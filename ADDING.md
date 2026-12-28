@@ -215,6 +215,7 @@ The shapes that people have seen in the land, as a layer on the map with its own
 - **`js/veil-ground.js`:** the ground as motes of light, from Terrain Tiles on AWS (free, credited on the first screen). In much of England that's the laser survey, so banks glow gold and ditches violet. Scotland, Ireland and parts of England only have the shape of the hills.
 - **`js/veil-scan.js`:** finds shapes in the picture, on the phone. **Every find is tested against chance there and then,** forty times over, and it says "Nothing here" if scattered dots do as well. Don't loosen that: without it, random dots gave a circle 297 times in 300.
 - **`js/veil-sound.js`:** James's own engine and night wind. No beat and no loop.
+- **A ghost of one's own:** `veil.html?ghost=1` lets somebody put a made-up one in a room, to see one close to. Where it is stays on that phone. **Never write anybody's home, or a place near it, into the site.**
 - **Checks:** `python3 tools/test/veil.py` and `node tools/test/scan.js`. Only a real phone can check the compass, the camera, the speed and the sound.
 - **Before it goes live,** `privacy.html` has to cover the camera, the compass, and that the heights are asked for by area from Amazon's copy of the public map. The plan is on the project page `claude/BRIEF-phone-camera.md`.
 
