@@ -653,7 +653,8 @@ window.Scenes = (function () {
       g.restore();
       g.fillStyle = lg(g, H * 0.76 - up, H - up, [[0, "rgba(3,5,6,0)"], [0.45, "rgba(3,5,6,.86)"], [1, "#030506"]]); g.fillRect(0, H * 0.76 - up, W, H * 0.24 + up + 1);
     }
-    return { size, draw };
+    /* the bus on the move and the coach and horses need every picture they can get */
+    return { size, draw, quick: (s) => (s.run || 0) > 0.05 || (s.coach || 0) > 0.05 };
   }
 
   return { forest, sea, fire, light, church, ridge, house, road, moor: (cv, up) => fire(cv, MOOR, up) };

@@ -1,6 +1,7 @@
 """Writes stories.html and one page for each file in content/stories. Run by build.py.
 hidden=True keeps them out of the menu and out of search engines."""
 import glob, html, json, re
+import bed
 FILES = {x['id']: x for x in __import__('json').load(open('content/files.json', encoding='utf8'))}
 import head
 HIDDEN = False
@@ -33,10 +34,10 @@ def block(b):
     if t == 'link': return f"<div class=\"media\"><a href=\"{e(b['u'])}\" target=\"_blank\" rel=\"noopener\">{b['x']}</a><small>{b['by']}</small></div>"
     if t == 'img' and b.get('file'):
         x = FILES[b['file']]; o = x.get('open')
-        return (f"<figure class=\"filecard\"><a href=\"img/{b['f']}.jpg\" target=\"_blank\"><img loading=\"lazy\" src=\"img/{b['f']}.jpg\" width=\"{b['w']}\" height=\"{b['h']}\" alt=\"{e(b['alt'])}\"></a>"
+        return (f"<figure class=\"filecard\"><a href=\"img/{b['f']}.jpg\" target=\"_blank\"><img fetchpriority=\"low\" decoding=\"async\" src=\"img/{b['f']}.webp\" width=\"{b['w']}\" height=\"{b['h']}\" alt=\"{e(b['alt'])}\"></a>"
                 f"<span class=\"fd\">{x['when']} &middot; {x['where']}</span><b>{x['title']}</b><span>{b.get('cap') or x['line']}</span>"
                 + (f"<a class=\"fo\" href=\"{e(o[2])}\" target=\"_blank\" rel=\"noopener\">{o[0]}</a><small>{o[1]}</small>" if o else "") + "</figure>")
-    if t == 'img': return f"<figure class=\"media\"><a href=\"img/{b['f']}.jpg\" target=\"_blank\"><img loading=\"lazy\" src=\"img/{b['f']}.jpg\" width=\"{b['w']}\" height=\"{b['h']}\" alt=\"{e(b['alt'])}\"></a><small>{b.get('cap', '')}</small></figure>"
+    if t == 'img': return f"<figure class=\"media\"><a href=\"img/{b['f']}.jpg\" target=\"_blank\"><img fetchpriority=\"low\" decoding=\"async\" src=\"img/{b['f']}.webp\" width=\"{b['w']}\" height=\"{b['h']}\" alt=\"{e(b['alt'])}\"></a><small>{b.get('cap', '')}</small></figure>"
     if t == 'audio': return f"<div class=\"media\"><b>{b['label']}</b><audio controls preload=\"none\"><source src=\"{e(b['src'])}\" type=\"audio/mpeg\"><source src=\"{e(b['alt'])}\" type=\"audio/ogg\"></audio><p class=\"gone\" hidden><a href=\"{e(b['page'])}\" rel=\"noopener\">Listen on Wikimedia Commons</a></p><small>{b['by']}. <a href=\"{e(b['page'])}\" target=\"_blank\" rel=\"noopener\">Listen there</a> if it won't play here.</small></div>"
     if t == 'video': return f"<div class=\"media vid\" data-yt=\"{b['yt']}\" data-label=\"{e(b['label'])}\"><b>{b['label']}</b><div class=\"vf\"><button type=\"button\" class=\"go\">Play the film</button></div><small>{b['by']}. <a href=\"https://www.youtube.com/watch?v={b['yt']}\" target=\"_blank\" rel=\"noopener\">Watch it there</a> if it won't play here.</small></div>"
     raise ValueError(t)
@@ -54,7 +55,7 @@ def write():
         after = f'''<section class="after" id="after"{' hidden' if tap else ''}><div>{FIN}<h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a><button type="button" class="st-star" data-star="story{s['id']}"><span></span></button>
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{''.join(f'<li><b>{e(c["what"])}</b>{c["who"] if not c.get("url") else f"""<a href="{e(c['url'])}" target="_blank" rel="noopener">{c['who']}</a>"""}{'<small>'+c['lic']+'</small>' if c['lic'] else ''}</li>' for c in s['credits'])}</ul></div>
 <h2>More fireside tales</h2><ul class="more">{''.join(door(x) for x in S if x['id'] != s['id'])}</ul></div></section>'''
-        run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
+        run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['steady'] = bed.run(s['bed']); run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke', 'ask') if k in b} for b in s['beats']]
         open(f"story-{s['id']}.html", 'w', encoding='utf8').write(HEAD % (*[e(x) for x in head.seen(f"story-{s['id']}.html", s['title'], s['tag'] + ' ' + s['where'] + ', ' + (s['when'][0].lower() + s['when'][1:] if s['when'].startswith('Recorded') else s['when']) + '.')], head.head(f"story-{s['id']}.html", s['title'], s['tag'], 'share_' + s['id'], s['title'], 'article') + head.story(s)) + f'''<body class="st {'tap' if tap else 'scroll'}" data-page="stories">
 {f'<img class="still" src="img/{s["still"]}.jpg" alt="">' if s.get('still') else ''}<canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
 <header class="st-top"><a href="stories.html">&larr; Fireside tales</a>{SND}</header>
