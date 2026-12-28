@@ -87,7 +87,7 @@
     "well": 1
    },
    "m": {
-    "well": 0.46
+    "well": 0.4
    },
    "bed": 0.45,
    "b": [
@@ -112,7 +112,7 @@
     "flood": 1
    },
    "m": {
-    "well": 0.6
+    "well": 0.44
    },
    "bed": 0.5,
    "b": [
@@ -133,7 +133,7 @@
     "woman": 1
    },
    "m": {
-    "weep": 0.52
+    "weep": 0.6
    },
    "bed": 0.8,
    "b": [
@@ -183,7 +183,7 @@
     "bed": 1
    },
    "m": {
-    "weep": 0.85
+    "weep": 0.8
    },
    "bed": 0.62,
    "b": [
@@ -202,16 +202,18 @@
     "plain": 1,
     "open": 1,
     "bed": 1,
-    "near": 1
+    "near": 1,
+    "fill": 1
    },
    "m": {
-    "weep": 0.72
+    "weep": 0.74,
+    "well": 0.25
    },
    "bed": 0.6,
    "b": [
     {
      "t": "p",
-     "x": "The poem stops soon after that, and nobody knows where he went."
+     "x": "The poem stops soon after that, [[fill|and nobody knows where he went.]]"
     }
    ]
   }
