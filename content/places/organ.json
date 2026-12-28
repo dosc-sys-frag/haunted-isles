@@ -39,7 +39,20 @@
   "w": 960,
   "h": 720,
   "own": 1,
-  "cap": "The two sisters at the organ in Navan at midnight, and their dead brother falling down the stairs behind them"
+  "cap": "The two sisters at the organ in Navan at midnight, and their dead brother falling down the stairs behind them",
+  "x": [
+   {
+    "f": "street-in-navan-1900s",
+    "w": 1020,
+    "h": 722,
+    "c": {
+     "a": "Photographer not named, Eason Collection, National Library of Ireland",
+     "l": "No known copyright restrictions",
+     "u": "https://www.flickr.com/photos/nlireland/22726062182"
+    },
+    "cap": "A street in Navan in the early 1900s"
+   }
+  ]
  },
  "looked": "One telling, and it's the only one that could be found. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
  "ex": null

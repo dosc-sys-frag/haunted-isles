@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-const OK = ["https://thehauntedisles.co.uk", "https://www.thehauntedisles.co.uk", "http://localhost:8765"];
+// The test site is on the list so that joining and signing in can be tried there before they go live (28 December 2026).
+const OK = ["https://thehauntedisles.co.uk", "https://www.thehauntedisles.co.uk", "https://haunted-isles-draft.jameseasley001.workers.dev", "http://localhost:8765"];
 export const cors = (req: Request) => ({ "Access-Control-Allow-Origin": OK.includes(req.headers.get("origin") || "") ? req.headers.get("origin")! : OK[0], "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" });
 export const json = (req: Request, o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors(req), "Content-Type": "application/json" } });
 export const admin = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });

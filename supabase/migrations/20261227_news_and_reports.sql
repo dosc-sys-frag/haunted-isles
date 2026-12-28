@@ -59,3 +59,6 @@ grant execute on function public.reports_today() to authenticated;
 
 create policy "reports: read your own" on public.reports for select to authenticated using ((select auth.uid()) = user_id);
 create policy "reports: send your own, five a day" on public.reports for insert to authenticated with check ((select auth.uid()) = user_id and public.reports_today() < 5);
+
+-- 28 December 2026: when a report was passed on to the ferryman's own address by email. Empty means that it hasn't been yet.
+alter table public.reports add column told timestamptz;

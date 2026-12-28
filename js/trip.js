@@ -115,7 +115,7 @@
   const share = () => {
     const f = $("#tsend"); if (!f.hidden) { f.hidden = true; return; } f.hidden = false;
     f.innerHTML = Account.has() ? '<h3>Send an invitation</h3><form id="tform"><label for="si">Your friend\'s email</label><input id="si" type="email" autocomplete="off" required><label for="sf">Your name</label><input id="sf" type="text" maxlength="40" autocomplete="given-name" required><label for="sn">A note, if you like</label><textarea id="sn" rows="2" maxlength="240"></textarea><div class="tp-acts"><button type="submit" class="btn">Send it</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Copy a link instead</button></span></div><p class="count" id="smsg" role="status"></p></form>'
-      : '<h3>Send an invitation</h3><p>Sign in and the ferryman will take it to them.</p><div class="tp-acts"><button type="button" class="btn" id="sgo">Sign in</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Send a link instead</button></span></div>';
+      : '<h3>Send an invitation</h3><p>With a free account, the ferryman will take it to them.</p><div class="tp-acts"><button type="button" class="btn" id="sgo">Get a free account</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Send a link instead</button></span></div>';
     $("#slink").addEventListener("click", sendLink);
     if ($("#sgo")) $("#sgo").addEventListener("click", () => { keepIt(); try { sessionStorage.setItem("hi-back", location.href); } catch (e) {} location.href = "account.html#in"; });
     if ($("#tform")) { $("#sf").value = mem("hi-name"); $("#tform").addEventListener("submit", async (e) => {

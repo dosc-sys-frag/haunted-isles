@@ -72,7 +72,7 @@
   $("#all").addEventListener("click", (e) => { const b = e.target.closest(".pc-star"); if (!b) return; e.preventDefault(); const id = b.dataset.fav, on = Trips.setFav(id, !Trips.isFav(id)), n = (b.getAttribute("aria-label") || "").replace(/^(Take|Keep) | (out of|in) your favourites$/g, ""); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Take " + n + " out of" : "Keep " + n + " in") + " your favourites"); said(on); });
   /* the same message as on the map, saying where it went */
   let note = null; const said = (on) => { if (note) note.remove(); note = document.createElement("div"); note.className = "toast"; note.setAttribute("role", "status"); const k = on ? Trips.kept() : null; note.innerHTML = on ? k[0] + k[1] : "Taken out of your favourites"; document.body.appendChild(note); const mine = note; setTimeout(() => mine.remove(), on ? k[2] : 1800); };
-  $("#favin a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#fav"); } catch (e) {} });
+  $("#favdev").textContent = "Your favourites are only on this " + Trips.DEV + "."; $("#favin a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#fav"); } catch (e) {} });
   addEventListener("hi-synced", () => { drawn = ""; face(); });
   /* coming back from a place: the same search, the same buttons and the same spot */
   const K = "hi-places", nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; let was = null; try { was = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); } catch (e) {}

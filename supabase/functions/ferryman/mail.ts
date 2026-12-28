@@ -68,3 +68,20 @@ ${x.g && x.g[0] ? `<table role="presentation" width="100%" cellpadding="0" cells
     text: `${o.from} is going on a haunted road trip, and wants you to come too.\n\n${title}${day ? "\n" + day : ""}${o.note ? `\n\n"${o.note}"` : ""}\n\n${S.map((x, i) => `${i + 1}. ${x.n}, ${x.pl}\n   ${x.tag}`).join("\n")}\n\nSee the trip: ${o.link}\n\nDon't bring me any more: ${o.stop}\n\nThe Haunted Isles\n${SITE}`,
   };
 }
+
+// What somebody sent the ferryman from their ghost diary, passed on to his own address. It is for James to read, so it is plain.
+export function reportMail(o: { words: string; name: string; show: boolean; pictures: number; from: string; at: string }) {
+  const where = (o.words.match(/^Where:\n([^\n]+)/m) || [])[1] || "", title = where ? "Seen at " + where.slice(0, 70) : "Something somebody saw";
+  const when = new Date(o.at).toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "long", timeStyle: "short" });
+  const facts: [string, string][] = [["From", o.from], ["Name to use", o.name || "None given"], ["May go on the site", o.show ? "Yes, if it's chosen" : "No"], ["Pictures in their diary", String(o.pictures)], ["Sent", when]];
+  return {
+    subject: ("For the ferryman: " + title).slice(0, 120),
+    html: shell({
+      title, pre: o.words.replace(/\s+/g, " ").slice(0, 110), top: "",
+      body: eyebrow("Sent to the ferryman") + h1(title) + o.words.split(/\n{2,}/).map((x) => p(esc(x).replace(/\n/g, "<br>"))).join("") +
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #232c28">` + facts.map(([k, v]) => `<tr><td style="padding:9px 14px 0 0;font-family:${BODY};font-size:14px;line-height:1.4;color:#a8a494;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:9px 0 0;font-family:${BODY};font-size:15px;line-height:1.4;color:#d6cfbd">${esc(v)}</td></tr>`).join("") + "</table>",
+      foot: `Reply to this email to write to them. Nothing goes on the site until they have been asked.<br>${home}`,
+    }),
+    text: `Sent to the ferryman\n\n${o.words}\n\n` + facts.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nReply to this email to write to them. Nothing goes on the site until they have been asked.\n\nThe Haunted Isles\n${SITE}`,
+  };
+}

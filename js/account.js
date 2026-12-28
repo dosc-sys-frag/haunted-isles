@@ -12,7 +12,7 @@ window.Account = (function () {
   async function who() { if (user) return user; if (!has()) return null; const c = await client(), { data } = await c.auth.getSession(); return (user = data.session ? data.session.user : null); }
   async function call(body) {
     const h = { "Content-Type": "application/json", apikey: KEY }; if (user && sb) { const { data } = await sb.auth.getSession(); if (data.session) h.Authorization = "Bearer " + data.session.access_token; }
-    let r; try { r = await fetch(URL_ + "/functions/v1/ferryman", { method: "POST", headers: h, body: JSON.stringify(body) }); } catch (e) { return { error: "offline" }; }
+    let r; try { r = await fetch(URL_ + "/functions/v1/ferryman", { method: "POST", headers: h, body: JSON.stringify(body) }); } catch (e) { return { error: navigator.onLine === false ? "offline" : "refused" }; }   /* a reply that the browser threw away isn't a lost signal */
     return r.json().catch(() => ({ error: "broken" }));
   }
   const ask = (email) => call({ do: "code", email });
@@ -64,7 +64,7 @@ window.Account = (function () {
   /* the box that was ticked before the code was sent */
   async function ticked() { let p = null; try { p = JSON.parse(localStorage.getItem("hi-news")); localStorage.removeItem("hi-news"); } catch (e) {} if (p && Date.now() - p.at < 36e5) await setNews(true, p.county, p.wording); }
   /* What somebody sends the ferryman from their ghost diary. The database takes five a day from a person. */
-  async function tell(o) { if (!(await who())) return { error: "sign-in" }; const { error } = await sb.from("reports").insert({ entry: String(o.entry).slice(0, 60), words: o.words.slice(0, 20000), name: (o.name || "").slice(0, 80), may_show: !!o.show, pictures: o.pictures || 0 }); return error ? { error: error.code === "42501" ? "wait" : "broken" } : { ok: true }; }
+  async function tell(o) { if (!(await who())) return { error: "sign-in" }; const { data, error } = await sb.from("reports").insert({ entry: String(o.entry).slice(0, 60), words: o.words.slice(0, 20000), name: (o.name || "").slice(0, 80), may_show: !!o.show, pictures: o.pictures || 0 }).select("id").single(); if (error) return { error: error.code === "42501" ? "wait" : "broken" }; call({ do: "tell", id: data.id }); return { ok: true }; }   /* it is kept first, and then the ferryman is emailed: if the email fails, it is still kept */
   async function told() { if (!(await who())) return []; const { data } = await sb.from("reports").select("entry,sent_at"); return data || []; }
   return { has, who, ask, enter, out, gone, sync, nudge, news, setNews, tell, told, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
 })();

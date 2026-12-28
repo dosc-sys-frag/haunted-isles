@@ -29,7 +29,7 @@
     $("#allmine").hidden = L.length <= 3; $("#allmine").textContent = all ? "Show fewer" : "All " + L.length + " trips"; $("#signup").hidden = !!(window.Account && Account.has());
   }
   $("#allmine").addEventListener("click", () => { all = !all; drawMine(); });
-  $("#signup a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (e) {} });
+  $("#signdev").textContent = "These are only on this " + Trips.DEV + "."; $("#signup a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (e) {} });
   /* starting: always a new trip. The ones already kept are above it */
   const start = (s, w) => { panel.fresh(); src = s; q = w || ""; at = null; asked = null; go(); if (s === "near") me(); };
   $("#ownf").addEventListener("submit", (e) => { e.preventDefault(); start("find", $("#oq").value.trim()); });
