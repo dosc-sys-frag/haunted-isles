@@ -1,0 +1,59 @@
+{
+ "id": "ghosthill",
+ "n": "Ghost Hill",
+ "pl": "Temple Ewell, near Dover, Kent",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1776 to 1783",
+ "lat": 51.1509,
+ "lon": 1.2518,
+ "tag": "A dead man waited on this hill for the woman he loved, and she grew old going to meet him",
+ "text": [
+  "Elizabeth Worthington's father owned the Ship Hotel, down by the harbour at Dover, and the man she loved was a despatch rider called Tom. During the American War of Independence an important message came over from France, and Tom was to take it to London. He called on Elizabeth before he left, but somebody had drugged him to stop him going, and he was in no state to ride. So Elizabeth took the message herself.",
+  "She got about three miles. At Temple Ewell, where the London road passes the foot of the hill, she had an accident, and by the time she was brought home to Dover she was frozen, and everybody took her for dead.",
+  "The message still had to go. Tom set off with the drug still in him, and he rode all the way to London and handed it over. Then he collapsed from exhaustion and died.",
+  "But Elizabeth wasn't dead. Slowly she got better, and it was Tom who was gone.",
+  "They say in the village that he came back to Temple Ewell, to the place where she'd had her accident, and that she used to go out there to meet him. She went on meeting him for the rest of her life, and she grew old, and he stayed just as he was when he died.",
+  "That went on until she died, and the two of them have been together on the hill above the church ever since. When people see them, they're both on one horse. He's a handsome young man, and the woman riding behind him is very old, and it's because of them that it's called Ghost Hill. She doesn't have to go home to Dover any more."
+ ],
+ "visit": "A wood on the hill above the church at Temple Ewell. Church Hill climbs up towards it from the village. We don't know how much of the wood is open to walkers, so keep to the paths.",
+ "grade": {
+  "last": "No single date",
+  "by": "People in Temple Ewell, who tell of a young man on a horse with an old woman riding behind him",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "The Dover Historian, on Temple Ewell and the River Dour",
+   "https://doverhistorian.com/2016/08/16/river-dour-part-ii-the-walk-section-i-temple-ewell-to-buckland/"
+  ],
+  [
+   "Lorraine Sencicle, Haunted Dover (2009)",
+   "https://www.goodreads.com/book/show/21077632-haunted-dover"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "A young man on a horse with an older woman pillion haunts Ghost Hill; Tom drugged, Elizabeth Worthington took the message, had an accident at the foot of the hill and was returned to Dover frozen and lifeless; Tom delivered it, collapsed and died; she recovered slowly; his ghost came back to Temple Ewell and they met until she died; the hill is named after them and their horse",
+   "src": "https://doverhistorian.com/2016/08/16/river-dour-part-ii-the-walk-section-i-temple-ewell-to-buckland/"
+  },
+  {
+   "says": "Where the wood called Ghost Hill is",
+   "src": "https://www.openstreetmap.org/way/67571508"
+  }
+ ],
+ "im": {
+  "f": "ghosthill",
+  "w": 900,
+  "h": 544,
+  "c": {
+   "a": "Elbridge Kingsley, after a painting by Albert Pinkham Ryder",
+   "l": "Out of copyright",
+   "u": "https://americanart.si.edu/artwork/plodding-homeward-13768"
+  },
+  "cap": "A rider crossing a dark hill by moonlight. It isn't Ghost Hill"
+ },
+ "ex": null
+}

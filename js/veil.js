@@ -12,7 +12,10 @@
   const $ = (s) => document.querySelector(s), RAD = Math.PI / 180, MI = 1609.344, TAU = Math.PI * 2;
   const wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180, turn = (a) => ((a % 360) + 360) % 360;
   const cv = $("#see"), c = cv.getContext("2d"), cam = $("#cam"), Q = new URLSearchParams(location.search);
-  const COL = { haunt: "150,226,214", folk: "104,158,235", strange: "255,142,82", stones: "236,200,104", ley: "255,214,120", road: "206,170,252", shape: "214,228,248" };
+  const COL = { haunt: "150,226,214", folk: "104,158,235", strange: "255,142,82", stones: "236,200,104", ley: "255,214,120", road: "206,170,252", shape: "214,228,248", trail: "178,232,206", old: "232,214,178", crop: "240,208,110", sun: "255,196,96" };
+  /* what is switched on. It is remembered on the phone */
+  const LAY = { places: 1, ley: 1, road: 1, trail: 1, old: 0, crop: 0, sky: 1 }; try { Object.assign(LAY, JSON.parse(localStorage.getItem("hi-veil-layers"))); } catch (e) { /* private window */ }
+  let WAYS = [], waysFor = null, OLD = [], oldAt = null, CROPS = null, SUNS = [], sunsFor = "";
   const land = Ground($("#ground")), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = { me: null, near: 0, acc: null, fake: false, far: 10, fov: 60, up: 30, hand: 0, held: false, look: { az: 0, el: -4 }, on: false };
   let DATA = null, LINES = [], LIGHTS = [], HERE = [], HIT = [], LHIT = [], close = null, sel = null, scan = null, lastKind = [], aim = null, walking = 0, paced = false, W = 0, H = 0, D = 1, watch = 0, stream = null, lock = null, began = 0;
@@ -78,11 +81,25 @@
   /* what a tap says about something, and where on the site it goes */
   const pic = (im, et) => (im ? { f: "img/" + im.f + "_t.jpg", p: im.p } : et ? { f: "img/" + et.f + ".jpg" } : null);
   const few = (t) => { let o = ""; for (const z of (t || "").split("\n\n")[0].match(/[^.!?]+[.!?]+["\u201d\u2019']?\s*/g) || [t || ""]) { if (o && (o + z).length > 210) break; o += z; } return o.trim(); };
+  /* the extra layers fetch or work out what they need when it is first wanted */
+  function gather() {
+    const f = land.fine(); if (!f) { WAYS = []; waysFor = null; } else if (f.a !== waysFor) { waysFor = f.a; WAYS = LAY.trail ? Layers.sunken(f.a, 768, f.m).map((w) => ({ ll: w.P.map(([x, y]) => f.ll(x, y)), long: w.long })) : []; if (!LAY.trail) waysFor = null; }
+    const mi = Math.min(12, Math.max(3, S.far)), k = S.me.lat.toFixed(2) + S.me.lon.toFixed(2) + mi; if (LAY.old && oldAt !== k) { oldAt = k; Layers.protected(S.me.lat, S.me.lon, mi).then((o) => { OLD = o; lay_all(); }).catch(() => { oldAt = null; }); }
+    if (LAY.crop && !CROPS) { CROPS = []; fetch("data/crops.json").then((r) => r.json()).then((d) => { CROPS = d.c.map((x) => ({ lon: x[0], lat: x[1], n: x[2], pl: x[3], d: x[5].map((y) => y[0]), href: "index.html#c-" + x[0] + "," + x[1] })).concat(d.f.map((x) => ({ lon: x[0], lat: x[1], n: x[2], pl: x[3], d: [x[4]], t: x[5], href: x[6], go: "Read the old account" }))); lay_all(); }).catch(() => { CROPS = null; }); }
+    const u = k + land.level(); if (LAY.sky && sunsFor !== u) { sunsFor = u; SUNS = suns(); }
+  }
+  /* where the sun comes up and goes down on the old nights, over the real hills */
+  function suns() {
+    const g = S.me.lon < -5.4 && S.me.lat > 51.3 && S.me.lat < 55.5 || S.me.lat > 56 && S.me.lon < -4.6, y = new Date().getFullYear() + 1, out = [], when = (t) => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "2-digit", hour12: true }).replace(":", ".").replace(/\s?(am|pm)/i, "").trim();
+    for (const [n, m, d, w] of [["Midwinter", 12, 21, "the shortest day"], [g ? "Samhain" : "Halloween", 10, 31, "the night the dead come home"], ["Equinox", 3, 20, "when the day and the night are the same length"], [g ? "Beltane" : "May Day", 5, 1, "when summer comes in"], ["Midsummer", 6, 21, "the longest day"]]) for (const up of [true, false]) {
+      const e = Layers.edge(Date.UTC(y, m - 1, d, 12), S.me.lat, S.me.lon, up, land.skyline); if (!e) continue; const a = e.az * RAD, h = e.alt * RAD; out.push({ name: n + (up ? " sunrise" : " sunset"), sun: true, k: "sun", v: [1e5 * Math.sin(a), 1e5 * Math.cos(a), 1e5 * Math.tan(h)], sub: d + " " + ["", "", "", "March", "", "May", "June", "", "", "", "October", "", "December"][m], id: "sun" + n + up, h: 0.4, pl: d + " " + ["", "", "", "March", "", "May", "June", "", "", "", "October", "", "December"][m] + ", " + w, text: () => (up ? "The sun comes up over the land just here, at about " : "The sun goes down behind the land just here, at about ") + when(e.t) + ". That's by the shape of the hills, and there may be trees in the way." });
+    } return out;
+  }
   function lay_all() {
-    if (!DATA || !S.me) return; const { g, a, s } = DATA, R = S.far * MI, P = [], was = sel && sel.id; LINES = []; HERE = []; close = null;
+    if (!DATA || !S.me) return; gather(); const { g, a, s } = DATA, R = S.far * MI, P = [], was = sel && sel.id; LINES = []; HERE = []; close = null;
     const add = (lon, lat, n, k, rank, info) => { const p = lay(lon, lat); if (p.d > R || P.some((q) => Math.hypot(q.e - p.e, q.n - p.n) < (rank ? 350 : 60))) return; P.push(Object.assign(p, { lon, lat, name: n, k, rank, z: land.at(p.e, p.n), h: (Math.abs(lon * 7919 + lat * 104729) % 1), id: k + n }, info)); };
-    g.places.forEach((p) => add(p.lon, p.lat, p.n, p.k, 0, { pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/" }));
-    g.haunts.forEach((h) => add(h[0], h[1], h[2], "haunt", 0, { pl: h[7], text: () => few(h[3]), im: () => pic(h[9], h[8]), href: "index.html#s-" + h[6] })); a.forEach((h) => add(h[0], h[1], h[2], "stones", 0, { pl: h[7], text: () => few(h[4]), im: () => pic(h[9], h[8]), href: "index.html#a-" + h[6] }));
+    if (LAY.places) g.places.forEach((p) => add(p.lon, p.lat, p.n, p.k, 0, { pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/" }));
+    if (LAY.places) g.haunts.forEach((h) => add(h[0], h[1], h[2], "haunt", 0, { pl: h[7], text: () => few(h[3]), im: () => pic(h[9], h[8]), href: "index.html#s-" + h[6] })); if (LAY.places) a.forEach((h) => add(h[0], h[1], h[2], "stones", 0, { pl: h[7], text: () => few(h[4]), im: () => pic(h[9], h[8]), href: "index.html#a-" + h[6] }));
     const line = (n, k, ll, info) => {
       const L = Object.assign({ n, name: n, line: true, k, runs: [], d: 1e12, id: k + n }, info); let run = [];
       for (let i = 1; i < ll.length; i++) {
@@ -93,12 +110,16 @@
           if (u >= 1) break; m += p.d > R ? Math.max(20, p.d - R) : Math.max(5, p.d * 0.07);
         }
       }
-      if (run.length) L.runs.push(run); if (L.runs.length) LINES.push(L); if (k !== "shape" && (!close || L.d < close.d)) close = L;
+      if (run.length) L.runs.push(run); if (L.runs.length) LINES.push(L); if (k !== "shape" && k !== "trail" && (!close || L.d < close.d)) close = L;
     };
     const WHAT = { ley: "Ley line", long: "Ley line", sky: "Line to the sun", built: "Built in a line", road: "Old road", path: "Corpse road" };
-    g.leys.forEach((l) => { const k = l.k === "road" || l.k === "path" ? "road" : "ley"; line(l.n, k, l.ll, { pl: (WHAT[l.k] || "") + (l.who ? (l.who.length < 60 ? ", " + l.who : "") : ""), text: () => few((l.story || [])[0] || l.note), href: "index.html#l-" + l.id }); l.ll.forEach((q, i) => l.m && l.m[i] && add(q[0], q[1], l.m[i].split(",")[0], k, 1, { pl: "On " + l.n.replace(/^The /, "the "), text: () => few(l.note), go: "Read about " + l.n.replace(/^The /, "the "), href: "index.html#l-" + l.id })); });
+    g.leys.forEach((l) => { const k = l.k === "road" || l.k === "path" ? "road" : "ley"; if (!LAY[k]) return; line(l.n, k, l.ll, { pl: (WHAT[l.k] || "") + (l.who ? (l.who.length < 60 ? ", " + l.who : "") : ""), text: () => few((l.story || [])[0] || l.note), href: "index.html#l-" + l.id }); l.ll.forEach((q, i) => l.m && l.m[i] && add(q[0], q[1], l.m[i].split(",")[0], k, 1, { pl: "On " + l.n.replace(/^The /, "the "), text: () => few(l.note), go: "Read about " + l.n.replace(/^The /, "the "), href: "index.html#l-" + l.id })); });
     const at = (o, mi, t) => [o[0] + mi * Math.sin(t) / (69.17 * Math.cos((o[1] + mi * Math.cos(t) / 138.1) * RAD)), o[1] + mi * Math.cos(t) / 69.05];
-    s.forEach((x) => { if (x.ley) return; const inf = { pl: "Seen by " + x.who + " " + x.when, text: () => x.tag + ".", href: "index.html#g-" + x.id }; if (x.ring) line(x.n, "shape", Array.from({ length: 121 }, (_, i) => at(x.ring.o, x.ring.mi, i / 120 * TAU)), inf); if (x.poly) line(x.n, "shape", x.poly.concat([x.poly[0]]), inf); (x.pts || []).forEach((p) => add(p.lon, p.lat, p.n, "shape", 1, { pl: "On " + x.n.replace(/^The /, "the "), text: () => x.tag + ".", go: "See the shape", href: "index.html#g-" + x.id })); });
+    if (LAY.ley) s.forEach((x) => { if (x.ley) return; const inf = { pl: "Seen by " + x.who + " " + x.when, text: () => x.tag + ".", href: "index.html#g-" + x.id }; if (x.ring) line(x.n, "shape", Array.from({ length: 121 }, (_, i) => at(x.ring.o, x.ring.mi, i / 120 * TAU)), inf); if (x.poly) line(x.n, "shape", x.poly.concat([x.poly[0]]), inf); (x.pts || []).forEach((p) => add(p.lon, p.lat, p.n, "shape", 1, { pl: "On " + x.n.replace(/^The /, "the "), text: () => x.tag + ".", go: "See the shape", href: "index.html#g-" + x.id })); });
+    if (LAY.trail) WAYS.forEach((w, i) => { const n = Math.round(w.long / 0.9144 / 10) * 10; line("A sunken way", "trail", w.ll, { id: "way" + i, pl: n + " yards of it", text: () => "The ground has been worn down along here. The laser survey sees it even where the trees have closed over. A good many of these are lanes, trodden so deep by feet and hooves that they sank. Others are only streams or cuttings, and from the air nobody can tell you which. It may cross private land." }); });
+    LINES.forEach((L) => { if (L.k === "trail") L.runs.forEach((r) => { let s = 0; r.forEach((p, i) => { if (i) s += Math.hypot(p.e - r[i - 1].e, p.n - r[i - 1].n); p.s = s; }); }); });
+    if (LAY.old) OLD.forEach((o) => add(o.lon, o.lat, o.n.length > 34 ? o.n.slice(0, 32).replace(/[\s,]+\S*$/, "") + "\u2026" : o.n, "old", 1, { id: "old" + o.id, pl: "Protected ancient site", tag: o.n.length > 34 ? o.n : "", go: "Read its record", href: "https://historicengland.org.uk/listing/the-list/list-entry/" + o.id }));
+    if (LAY.crop && CROPS) CROPS.forEach((o) => add(o.lon, o.lat, o.n, "crop", 1, { id: "crop" + o.lon + o.lat, pl: (o.t ? "" : "Crop circle, ") + o.pl, text: () => (o.t ? few(o.t) : "One was found here on " + (o.d.length > 4 ? o.d.slice(0, 4).join(", ") + ", and on " + (o.d.length - 4) + " other days" : o.d.length > 1 ? o.d.slice(0, -1).join(", ") + " and " + o.d[o.d.length - 1] : o.d[0]) + "."), go: o.go, href: o.href }));
     LIGHTS = P.filter((p) => p.d > 200).sort((p, q) => p.d - q.d); HERE = P.filter((p) => p.d <= 200); if (was) sel = LIGHTS.concat(HERE, LINES).find((x) => x.id === was) || null;
   }
   land.on = () => S.on && lay_all();
@@ -151,13 +172,30 @@
 
   /* each kind of place has a light that behaves in its own way */
   function light(p, x, y, near, t, dim) {
-    const rgb = COL[p.k] || COL.haunt, s = p.h * 50, b = 0.72 + 0.2 * Math.sin(t * (0.9 + p.h) + s) + 0.12 * Math.sin(t * 5.3 + s * 3), r = (15 + 38 * near) * (p.rank ? 0.7 : 1), a = b * dim * (p.rank ? 0.6 : 1); puff(rgb, x, y, r * (0.9 + 0.15 * b), a); if (p.rank || calm) return;
+    const rgb = COL[p.k] || COL.haunt, s = p.h * 50, b = 0.72 + 0.2 * Math.sin(t * (0.9 + p.h) + s) + 0.12 * Math.sin(t * 5.3 + s * 3), r = (15 + 38 * near) * (p.rank ? 0.7 : 1), a = b * dim * (p.rank ? 0.6 : 1); puff(rgb, x, y, r * (0.9 + 0.15 * b), a); if (p.k === "crop") { for (let i = 0; i < 3; i++) { const q = (7 + i * 8) * (0.7 + near), g = t * (i % 2 ? -0.5 : 0.4) + s; c.strokeStyle = "rgba(" + rgb + "," + (0.75 - i * 0.17) * dim + ")"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x, y, q, q * 0.32, 0, g, g + 5.4); c.stroke(); } return; } if (p.rank || calm) return;
     if (p.k === "haunt") for (let i = 0; i < 9; i++) { const u = (t * 0.16 + i / 9 + p.h) % 1; puff(rgb, x + Math.sin(u * 7 + t * 0.8 + s) * (3 + 12 * u) * (0.6 + near), y - u * (38 + 56 * near), (4 + 10 * u) * (0.7 + near), 0.34 * Math.sin(u * Math.PI) * dim); }   /* breath going up */
     else if (p.k === "strange") for (let i = 0; i < 6; i++) { const u = (t * (0.3 + 0.07 * i) + i * 0.37 + p.h) % 1, g = i * 2.4 + s; puff(rgb, x + Math.cos(g) * u * (18 + 30 * near), y - u * (22 + 40 * near) + u * u * 12, 3.4 * (1 - u * 0.6), 0.9 * (1 - u) * dim); }   /* embers */
     else if (p.k === "folk") for (let i = 0; i < 4; i++) { const g = t * (0.9 + 0.1 * i) + i * TAU / 4 + s, q = 11 + 17 * near; puff(rgb, x + Math.cos(g) * q, y + Math.sin(g) * q * 0.34 - 4, 5, (0.55 + 0.3 * Math.sin(g)) * dim); }   /* a dance in a ring */
     else if (p.k === "stones") { const h = (46 + 76 * near) * (0.86 + 0.14 * Math.sin(t * 0.6 + s)), q = c.createLinearGradient(0, y, 0, y - h); q.addColorStop(0, "rgba(" + rgb + "," + 0.42 * dim + ")"); q.addColorStop(1, "rgba(" + rgb + ",0)"); c.fillStyle = q; const w = 2.4 + 4 * near; c.beginPath(); c.moveTo(x - w, y); c.lineTo(x - w * 0.3, y - h); c.lineTo(x + w * 0.3, y - h); c.lineTo(x + w, y); c.fill(); }   /* a shaft standing on it */
   }
 
+  /* a line of them going along each sunken way, one behind another and never evenly. Close to, they have a shape */
+  function walkers(to, px, t, ez) {
+    for (const L of LINES) { if (L.k !== "trail") continue; for (const r of L.runs) { const T = r[r.length - 1].s, n = Math.min(12, 3 + Math.floor(T / 38)); for (let i = 0; i < n; i++) {
+      const u = ((t * (1.5 + 0.25 * Math.sin(i * 7.3)) + T * ((i * 0.618) % 1) + 9 * Math.sin(t * 0.11 + i * 4)) % (T + 30)) - 15; if (u < 0 || u > T) continue; let k = 1; while (k < r.length - 1 && r[k].s < u) k++; const a = r[k - 1], b = r[k], f = (u - a.s) / (b.s - a.s || 1), e = a.e + (b.e - a.e) * f, m = a.n + (b.n - a.n) * f, z = a.z + (b.z - a.z) * f, v = to(e, m, z - ez); if (v[2] < 2) continue; const [x, y] = px(v); if (x < -30 || x > W + 30 || y < -30 || y > H + 60) continue;
+      const d = Math.hypot(e, m), h = Math.max(d < 330 ? 24 : 0, shot.F * 2 / d), fade = Math.min(1, u / 14, (T - u) / 14) * (land.hidden(e, m, z + 1.5) ? 0.22 : 1), bob = Math.sin(t * 3.1 + i * 2) * Math.min(2, h * 0.02); if (h > 15) figure(x, y + bob, Math.min(h, H * 0.6), t + i * 9, 0.75 * fade); else { puff(COL.trail, x, y - 5 + bob, 7, 0.75 * fade); puff("240,255,246", x, y - 6 + bob, 3, 0.8 * fade); } } } }
+  }
+  /* the sun's way across today's sky, the sun and the moon where they are now, and the places on the skyline that belong to the old nights */
+  let PATH = [], pathDay = "";
+  function heavens(to, px, t, ARR) {
+    const now = Date.now(), la = S.me.lat, lo = S.me.lon, day = new Date().toDateString() + la.toFixed(1) + lo.toFixed(1), dir = (q) => { const a = q.az * RAD, h = q.alt * RAD; return to(1e5 * Math.sin(a) * Math.cos(h), 1e5 * Math.cos(a) * Math.cos(h), 1e5 * Math.sin(h)); };
+    if (day !== pathDay) { pathDay = day; const n = new Date(); n.setHours(0, 0, 0, 0); PATH = Array.from({ length: 96 }, (_, i) => Layers.sun(+n + i * 9e5, la, lo)).filter((q) => q.alt > -0.5); }
+    PATH.forEach((q, i) => { const v = dir(q); if (v[2] < 1) return; const [x, y] = px(v); if (x > -9 && x < W + 9 && y > -9 && y < H) puff(COL.sun, x, y, 3.4, 0.34 + 0.12 * Math.sin(t * 1.1 - i * 0.6)); });
+    const s = Layers.sun(now, la, lo), m = Layers.moon(now, la, lo); for (const [q, r, n, rgb] of [[s, 46, "The sun", COL.sun], [m, 30, "The moon", "214,226,246"]]) { if (q.alt < -1) continue; const v = dir(q); if (v[2] < 1) continue; const [x, y] = px(v); if (x < -60 || x > W + 60 || y < -60 || y > H) continue; puff(rgb, x, y, r + 3 * Math.sin(t * 0.8), 0.8);
+      if (q === m) { const g = Math.cos(q.age * TAU), w = q.age < 0.5 ? 1 : -1; c.save(); c.globalCompositeOperation = "source-over"; c.fillStyle = "rgba(20,30,42,.75)"; c.beginPath(); c.arc(x, y, 9, 0, TAU); c.fill(); c.fillStyle = "rgba(236,240,248,.96)"; c.beginPath(); c.arc(x, y, 9, -TAU / 4, TAU / 4, w < 0); c.ellipse(x, y, 9 * Math.abs(g), 9, 0, TAU / 4, -TAU / 4, g > 0 ? w > 0 : w < 0); c.fill(); c.restore(); }
+      if (Math.abs(x - W / 2) < W / 2 && y > 60) ARR.push({ p: { name: n, sub: "", k: "sun", rank: 1, bare: 1 }, x, y, near: 0.2 }); }
+    for (const p of SUNS) { const v = to(p.v[0], p.v[1], 1e5 * land.rim(Math.atan2(p.v[0], p.v[1]) / RAD) + 260); if (v[2] < 1) continue; const [x, y] = px(v); if (x < -30 || x > W + 30 || y < -20 || y > H) continue; const r = 9 + Math.sin(t * 0.9 + p.v[0]); c.fillStyle = "rgba(255,190,96,.85)"; c.beginPath(); c.arc(x, y, r, Math.PI, 0); c.fill(); puff(COL.sun, x, y, 26, 0.55); for (let i = 0; i < 5; i++) { const g = Math.PI * (1.1 + i * 0.2), a = r + 4, b = r + 8 + 2 * Math.sin(t * 2 + i); c.strokeStyle = "rgba(255,206,130,.7)"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x + Math.cos(g) * a, y + Math.sin(g) * a); c.lineTo(x + Math.cos(g) * b, y + Math.sin(g) * b); c.stroke(); } p.rank = 1; ARR.push({ p, x, y, near: 0.2 }); HIT.push([x - 20, y - 24, x + 20, y + 14, p]); }
+  }
   /* somebody standing there, made of light. It's never quite still and never quite all there */
   const WHO = paint(220, 520, (g) => {
     const b = paint(220, 520, (q) => { q.fillStyle = "#fff"; q.beginPath(); q.ellipse(110, 62, 23, 30, 0, 0, TAU); q.fill();   /* a head, a neck, sloping shoulders, and a long dress or a cloak */
@@ -206,7 +244,7 @@
       let best = null; const on = sel === L ? 1.7 : 1;
       for (const run of L.runs) { let a = to(run[0].e, run[0].n, run[0].z + 0.5 - ez); for (let i = 1; i < run.length; i++) {
         const r = run[i], b = to(r.e, r.n, r.z + 0.5 - ez), s = seg(a, b); a = b; if (!s) continue; const [p, q] = s; if (Math.max(p[0], q[0]) < -60 || Math.min(p[0], q[0]) > W + 60 || Math.max(p[1], q[1]) < -60 || Math.min(p[1], q[1]) > H + 60) continue;
-        const d = (r.d + run[i - 1].d) / 2, hid = land.hidden(r.e, r.n, r.z), f = Math.max(0.14, 1 - Math.sqrt(d / R)) * (hid ? 0.3 : 1) * on, w = Math.max(1.1, Math.min(6, 900 / (d + 160))), g = Math.log(d + 30) * 5.2 - t * 1.9 + L.d % 7, v = Math.pow(0.5 + 0.5 * Math.sin(g), 5), m = 0.62 + 0.38 * Math.sin(g * 0.31 + 2);
+        const way = L.k === "trail" ? 0.45 : 1, d = (r.d + run[i - 1].d) / 2, hid = land.hidden(r.e, r.n, r.z), f = Math.max(0.14, 1 - Math.sqrt(d / R)) * (hid ? 0.3 : 1) * on * way, w = Math.max(1.1, Math.min(6, 900 / (d + 160))), g = Math.log(d + 30) * 5.2 - t * 1.9 + L.d % 7, v = Math.pow(0.5 + 0.5 * Math.sin(g), 5), m = 0.62 + 0.38 * Math.sin(g * 0.31 + 2);
         c.lineCap = "butt"; c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.strokeStyle = "rgba(" + COL[L.k] + "," + (0.07 + 0.1 * v) * f * m + ")"; c.lineWidth = w * 4 + 5; c.stroke(); c.strokeStyle = "rgba(" + COL[L.k] + "," + (0.12 + 0.2 * v) * f * m + ")"; c.lineWidth = w * 1.9 + 2; c.stroke(); c.lineCap = "round"; c.strokeStyle = "rgba(" + COL[L.k] + "," + Math.min(1, (0.16 + 0.6 * f) * m + 0.6 * v * f) + ")"; c.lineWidth = w * 0.7; c.stroke();
         LHIT.push([p, q, L]); if (v > 0.93 && !hid && !calm) puff(COL[L.k], q[0], q[1], 6 + 3 * w, 0.2 * f);
         const y = Math.abs(q[1] - H * 0.6); if (!hid && q[0] > W * 0.12 && q[0] < W * 0.88 && q[1] < H - 170 && (!best || y < best.y)) best = { x: q[0], q: q[1], y, d };
@@ -214,6 +252,8 @@
       if (best) TAG.push(Object.assign(best, { L }));
     }
     for (const p of inn ? [] : LIGHTS) { const z = p.z - ez, v = to(p.e, p.n, z); if (v[2] < 1) continue; const [x, y] = px(v); if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue; const near = 1 - Math.sqrt(p.d / R), hid = land.hidden(p.e, p.n, p.z + 6); p.hid = hid; light(p, x, y, near, t, (aim && aim.name === p.name ? 0.35 : hid ? 0.5 : 1) * (sel === p ? 1.4 : 1)); ARR.push({ p, x, y, near, hid }); HIT.push([x - 22, y - 22, x + 22, y + 22, p]); }
+    if (!inn) walkers(to, px, t, ez);
+    if (LAY.sky && S.me && !inn) heavens(to, px, t, ARR);
     if (aim && S.me) led(to, px, V, t, ez);
     if (!calm) wisps(to, px, V, dt, t);
     c.globalCompositeOperation = "source-over";
@@ -221,15 +261,15 @@
     const busy = scan && now - scan.t0 < 1e9 ? 0.28 : 1;   /* the names step back while a shape is being looked at */
     const free = (x, y, w, h) => !taken.some((b) => x < b[2] + 5 && x + w > b[0] - 5 && y < b[3] + 2 && y + h > b[1] - 2);
     const word = (t, x, y, col) => { c.lineWidth = 4; c.lineJoin = "round"; c.strokeStyle = "rgba(4,8,12,.8)"; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); };
-    c.textBaseline = "top"; let shown = 0;
+    c.textBaseline = "top"; let shown = 0; ARR.sort((a, b) => (a.p.rank || 0) - (b.p.rank || 0));   /* the haunted places are named first, the nearest of them lowest */
     for (const { p, x, y, near, hid } of ARR) {
-      if (shown > 14 || x < 0 || x > W) continue; const rgb = COL[p.k] || COL.haunt, fs = Math.round(14 + 5 * near); c.font = fs + 'px "IM Fell English",Georgia,serif'; const w1 = c.measureText(p.name).width, far = say_far(p.d); c.font = "13px Spectral,Georgia,serif"; const w = Math.max(w1, c.measureText(far).width), h = fs + 17, x0 = Math.max(8, Math.min(W - w - 8, x - w / 2));
-      for (let k = 0; k < 8; k++) { const y0 = y - 30 - 18 * near - h - k * 19; if (y0 < 30 || !free(x0, y0, w, h)) continue; taken.push([x0, y0, x0 + w, y0 + h]); shown++; HIT.push([x0 - 4, y0 - 4, x0 + w + 4, y0 + h + 4, p]); c.globalAlpha = busy * (hid ? 0.72 : 1);
+      if (shown > 14 || x < 0 || x > W) continue; const rgb = COL[p.k] || COL.haunt, fs = Math.round(14 + 5 * near); c.font = fs + 'px "IM Fell English",Georgia,serif'; const w1 = c.measureText(p.name).width, far = p.sub != null ? p.sub : say_far(p.d); c.font = "13px Spectral,Georgia,serif"; const w = Math.max(w1, c.measureText(far).width), h = fs + 17, x0 = Math.max(8, Math.min(W - w - 8, x - w / 2));
+      for (let k = 0; k < 8; k++) { const y0 = y - 30 - 18 * near - h - k * 19; if (y0 < 30 || !free(x0, y0, w, h)) continue; taken.push([x0, y0, x0 + w, y0 + h]); shown++; if (!p.bare) HIT.push([x0 - 4, y0 - 4, x0 + w + 4, y0 + h + 4, p]); c.globalAlpha = busy * (hid ? 0.72 : 1);
         const q = c.createLinearGradient(0, y0 + h, 0, y); q.addColorStop(0, "rgba(" + rgb + ",0)"); q.addColorStop(1, "rgba(" + rgb + ",.6)"); c.strokeStyle = q; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x, y0 + h + 1); c.stroke();
         c.font = fs + 'px "IM Fell English",Georgia,serif'; word(p.name, x0 + (w - w1) / 2, y0, p.rank ? "#d5d9d6" : "#fff"); c.font = "13px Spectral,Georgia,serif"; word(far, x0 + (w - c.measureText(far).width) / 2, y0 + fs + 1, "#c4cdd0"); c.globalAlpha = 1; break; }
     }
     /* the lines' own names, nearest first */
-    c.globalAlpha = busy; c.font = 'italic 15px "IM Fell English",Georgia,serif'; TAG.sort((a, b) => a.d - b.d).slice(0, 6).forEach((t) => { const w = c.measureText(t.L.n).width, x = Math.min(W - w - 8, t.x + 9), y = t.q + 3; if (y > 30 && free(x, y, w, 17)) { taken.push([x, y, x + w, y + 17]); HIT.push([x - 4, y - 8, x + w + 4, y + 26, t.L]); word(t.L.n, x, y, "rgb(" + COL[t.L.k] + ")"); } }); c.globalAlpha = 1;
+    c.globalAlpha = busy; c.font = 'italic 15px "IM Fell English",Georgia,serif'; TAG.sort((a, b) => a.d - b.d).filter((x, i, A) => x.L.k !== "trail" || A.findIndex((y) => y.L.k === "trail") === i).slice(0, 6).forEach((t) => { const w = c.measureText(t.L.n).width, x = Math.min(W - w - 8, t.x + 9), y = t.q + 3; if (y > 30 && free(x, y, w, 17)) { taken.push([x, y, x + w, y + 17]); HIT.push([x - 4, y - 8, x + w + 4, y + 26, t.L]); word(t.L.n, x, y, "rgb(" + COL[t.L.k] + ")"); } }); c.globalAlpha = 1;
     if (scan) found(to, px, now);
     return V;
   }
@@ -272,11 +312,11 @@
   /* ---------- the card ---------- what a tap says, and the way on to the site */
   function card(x) {
     const i = x.im && x.im(), t = x.text ? x.text() : "", b = $("#card"), far = x.own ? "" : x.line ? (x.d < 30 ? "under your feet" : say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8]) : x.d != null ? say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8] + (x.hid ? ", behind the hills" : "") : "";
-    b.innerHTML = '<button type="button" class="v-x" aria-label="Close">&times;</button><div class="v-top">' + (i ? '<img src="' + esc(i.f) + '" alt=""' + (i.p ? ' style="object-position:' + esc(i.p) + '"' : "") + ">" : "") + "<div><h2>" + esc(x.name) + "</h2>" + (x.pl || far ? "<small>" + [x.pl, far].filter(Boolean).map(esc).join("<br>") + "</small>" : "") + "</div></div>" + (x.tag ? '<p class="v-tag">' + esc(x.tag) + "</p>" : "") + (t ? "<p>" + esc(t) + "</p>" : "") + (x.after ? '<p class="v-sm">' + esc(x.after) + "</p>" : "") + '<div class="v-end">' + (x.href ? '<a class="v-go" href="' + esc(x.href) + '" target="_blank">' + esc(x.go || "Read about it") + "</a>" : "") + (x.own ? '<button type="button" data-c="move">Move it</button><button type="button" data-c="gone">Take it away</button>' : x.lat != null && x.d > 30 && !(aim && aim.name === x.name) ? '<button type="button" data-c="lead">Lead me there</button>' : "") + (x.scan ? '<button type="button" class="v-go" data-c="again">Scan again</button>' : "") + (x.keep ? '<button type="button" data-c="keep">Save the picture</button>' : "") + "</div>";
+    b.innerHTML = '<button type="button" class="v-x" aria-label="Close">&times;</button><div class="v-top">' + (i ? '<img src="' + esc(i.f) + '" alt=""' + (i.p ? ' style="object-position:' + esc(i.p) + '"' : "") + ">" : "") + "<div><h2>" + esc(x.name) + "</h2>" + (x.pl || far ? "<small>" + [x.pl, far].filter(Boolean).map(esc).join("<br>") + "</small>" : "") + "</div></div>" + (x.tag ? '<p class="v-tag">' + esc(x.tag) + "</p>" : "") + (t ? "<p>" + esc(t) + "</p>" : "") + (x.after ? '<p class="v-sm">' + esc(x.after) + "</p>" : "") + '<div class="v-end">' + (x.href ? '<a class="v-go" href="' + esc(x.href) + '" target="_blank">' + esc(x.go || "Read about it") + "</a>" : "") + (x.own ? '<button type="button" data-c="move">Move it</button><button type="button" data-c="gone">Take it away</button>' : x.lat != null && x.d > 30 && !(aim && aim.name === x.name) ? '<button type="button" data-c="lead">Lead me there</button>' : "") + (aim && x === aim && aim.there && next() ? '<button type="button" class="v-go" data-c="next">On to ' + esc(next().n) + "</button>" : "") + (x.scan ? '<button type="button" class="v-go" data-c="again">Scan again</button>' : "") + (x.keep ? '<button type="button" data-c="keep">Save the picture</button>' : "") + "</div>";
     b.hidden = false; $("#foot").hidden = true;
   }
   function shut() { if ($("#card").hidden && !scan) return; $("#card").hidden = true; $("#foot").hidden = false; sel = null; scan = null; document.body.classList.remove("scanning"); }
-  $("#card").addEventListener("click", (e) => { const k = e.target.closest("[data-c]"); if (e.target.closest(".v-x")) shut(); else if (k && k.dataset.c === "again") begin_scan(); else if (k && k.dataset.c === "lead") lead(sel); else if (k && k.dataset.c === "gone") away(); else if (k && k.dataset.c === "move") away(); else if (k) keep(); });
+  $("#card").addEventListener("click", (e) => { const k = e.target.closest("[data-c]"); if (e.target.closest(".v-x")) shut(); else if (k && k.dataset.c === "again") begin_scan(); else if (k && k.dataset.c === "lead") lead(sel); else if (k && k.dataset.c === "next") { const n = next(); stop++; lead(goal(n)); } else if (k && k.dataset.c === "gone") away(); else if (k && k.dataset.c === "move") away(); else if (k) keep(); });
   const gap = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return Math.hypot(p[0] - a[0] - t * x, p[1] - a[1] - t * y); };
   function tap(x, y) {
     if (scan && !scan.done) return; let best = null, m = 1e9; for (const [a, b, c1, d, p] of HIT) if (x > a && x < c1 && y > b && y < d) { const q = Math.hypot(x - (a + c1) / 2, (y - (b + d) / 2) * 1.6); if (q < m) { m = q; best = p; } }
@@ -298,12 +338,13 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]);
 
   /* ---------- plain messages, one at a time ---------- */
-  let aimed_ = false; const TELL = {}; const say = (t) => { const b = $("#say"); b.textContent = t || ""; b.hidden = !t; };
+  let quietly = "", quietTill = 0; const hush = (t) => { quietly = t; quietTill = performance.now() + 5000; };
+  let aimed_ = false, stop = 0; const next = () => TO[stop + 1] && DATA.g.places.find((p) => p.id === TO[stop + 1]); const TELL = {}; const say = (t) => { const b = $("#say"); b.textContent = t || ""; b.hidden = !t; };
   function tell() {
     if (!S.on) return; const now = performance.now(); let t = "";
     document.body.classList.toggle("walking", !!walking && performance.now() - walking < 4000);   /* no words: the lights sink a little while they walk, and come back when they stop */
     if (live()) delete TELL.motion; $("#as").hidden = !(!S.me && TELL.pos) || !!scan; $("#put").hidden = !(OWN && !room && S.me && (live() || S.fake) && !scan && $("#card").hidden); if (OWN && room && S.me && !aim && !aimed_) { aimed_ = true; lead(own()); } if (TELL.motion || TELL.cam || TELL.pos) t = [TELL.pos, TELL.motion, TELL.cam].filter(Boolean).join("\n\n"); else if (!S.me) t = "Finding where you are\u2026";
-    else if (!S.fake && M.bad && !S.held) t = "The compass isn't sure of north. Wave the phone in a figure of eight, away from cars and gates."; else if (!S.fake && !live() && now - began > 5000) t = M.q ? "Hold the phone upright, as if you were taking a picture." : "This has no compass, so drag the picture to turn it."; if ($("#say").textContent !== t) say(t);
+    else if (!S.fake && M.bad && !S.held) t = "The compass isn't sure of north. Wave the phone in a figure of eight, away from cars and gates."; else if (!S.fake && !live() && now - began > 5000) t = M.q ? "Hold the phone upright, as if you were taking a picture." : "This has no compass, so drag the picture to turn it."; if (!t && performance.now() < quietTill) t = quietly; if ($("#say").textContent !== t) say(t);
   }
 
   /* ---------- starting and stopping ---------- */
@@ -312,7 +353,7 @@
   /* the order matters: an iPhone only answers about motion straight from a tap, so that one is asked first */
   async function begin(fake) {
     const D0 = window.DeviceOrientationEvent, ask = !fake && D0 && D0.requestPermission ? D0.requestPermission().catch(() => "denied") : null;
-    VeilSound.start(); land.me = null; walking = 0; aimed_ = false; const to_ = TO && DATA.g.places.find((p) => p.id === TO);
+    VeilSound.start(); land.me = null; walking = 0; aimed_ = false; const to_ = TO.length && DATA.g.places.find((p) => p.id === TO[0]); stop = 0;
     began = performance.now(); S.on = true; S.fake = !!fake; S.hand = 0; S.held = false; Object.assign(M, { q: null, last: 0, off: null, raw: null, acc: null, bad: false, abs: false, gap: null }); LOG.length = 0; for (const k in TELL) delete TELL[k];
     $("#start").hidden = true; $("#foot").hidden = false; $("#stop").textContent = fake ? "Go back" : "Turn the camera off"; $("#zero").hidden = true; $("#as").hidden = true; $("#card").hidden = true; sel = scan = null; size();
     if (fake) { S.me = { lat: fake.lat, lon: fake.lon }; land.here(S.me); S.look = { az: fake.face, el: fake.tilt == null ? -4 : fake.tilt }; lay_all(); if (to_) lead(goal(to_)); requestAnimationFrame(tick); return; }
@@ -330,7 +371,7 @@
       if (!S.on) return s.getTracks().forEach((t) => t.stop()); stream = s; cam.srcObject = s; await cam.play().catch(() => {}); document.body.classList.add("on-cam"); delete TELL.cam;
     } catch (e) { TELL.cam = e.name === "NotAllowedError" ? (IOS ? "The camera is switched off for this site. Tap the button beside the address, open the website settings, and set Camera to Allow. The lines still work without it." : "The camera is switched off for this site. Allow it in your browser's settings. The lines still work without it.") : "No camera could be opened. The lines still work without it."; setTimeout(() => delete TELL.cam, 12000); }
   }
-  const TO = Q.get("to"), goal = (p) => ({ lon: p.lon, lat: p.lat, name: p.n, k: p.k, rank: 0, pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/", d: 1e6, az: 0, id: p.k + p.n });   /* veil.html?to=coldrum starts by leading somebody there */
+  const TO = (Q.get("to") || "").split(",").filter(Boolean), goal = (p) => ({ lon: p.lon, lat: p.lat, name: p.n, k: p.k, rank: 0, pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/", d: 1e6, az: 0, id: p.k + p.n });   /* veil.html?to=coldrum starts by leading somebody there */
   function end() {
     S.on = false; leave(); VeilSound.stop(); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null; document.body.classList.remove("on-cam"); if (watch) navigator.geolocation.clearWatch(watch); watch = 0; if (lock) lock.release().catch(() => {}); lock = null;
     removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); say(""); $("#as").hidden = $("#put").hidden = $("#card").hidden = true; sel = scan = null; document.body.classList.remove("scanning"); $("#start").hidden = false; $("#foot").hidden = true;
@@ -346,6 +387,7 @@
       if (live()) { S.hand = wrap(S.hand - dx * per()); S.held = true; $("#zero").hidden = false; } else { S.look.az = turn(S.look.az - dx * per()); S.look.el = Math.max(-80, Math.min(80, S.look.el + dy * per())); } });
     const up = (e) => { if (!a || e.pointerId !== a.id) return; const t = a.far < 10 && e.type === "pointerup"; a = null; if (t) tap(e.clientX, e.clientY); }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }
   $("#zero").onclick = () => { S.hand = 0; S.held = false; M.off = null; $("#zero").hidden = true; };
+  [["places", "Haunted places"], ["ley", "Ley lines"], ["road", "Old roads"], ["trail", "Ghost trails"], ["old", "Ancient sites"], ["crop", "Crop circles"], ["sky", "Sun and moon"]].forEach(([k, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", !!LAY[k]); b.onclick = () => { LAY[k] = LAY[k] ? 0 : 1; b.setAttribute("aria-pressed", !!LAY[k]); try { localStorage.setItem("hi-veil-layers", JSON.stringify(LAY)); } catch (e) { /* private window */ } lay_all(); if (LAY[k] && k === "trail" && land.level() === 15 && !WAYS.length) hush("No sunken ways show near here."); if (LAY[k] && k === "old" && S.me && (S.me.lat > 55.8 || S.me.lon < -5.8)) hush("The list of ancient sites only covers England so far."); }; $("#lay").append(b); });
   $("#put").onclick = put; $("#scan").onclick = begin_scan; $("#aim button").onclick = leave;
   { const b = $("#snd"), show = () => { b.textContent = VeilSound.loud() ? "Sound on" : "Sound off"; }; b.onclick = () => { VeilSound.turn(); show(); }; show(); }
   $("#stop").onclick = end;
@@ -356,10 +398,10 @@
   const dim = () => { const v = +$("#gr").value; document.body.style.setProperty("--gr", v / 100); $("#grn").textContent = v ? v + "%" : "off"; }; try { const v = localStorage.getItem("hi-veil-ground"); if (v !== null) $("#gr").value = v; } catch (e) { /* private window */ } $("#gr").oninput = () => { dim(); try { localStorage.setItem("hi-veil-ground", $("#gr").value); } catch (e) { /* private window */ } }; dim();
   addEventListener("resize", () => S.on && size()); far(); size();
   function ready() {
-    const go = $("#go"), to = TO && DATA.g.places.find((p) => p.id === TO); go.disabled = false; if (to) { $("#to").textContent = "It will lead you to " + to.n + "."; $("#to").hidden = false; } go.textContent = "Start"; go.onclick = () => begin();
-    [["Coldrum", 51.3217, 0.3728, 82], ["Dover, Western Heights", 51.119, 1.3035, 54], ["Avebury", 51.4262, -1.8528, 352], ["Maiden Castle", 50.6972, -2.4672, 200]].forEach(([n, lat, lon, face]) => { const p = { lat, lon }; const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => begin({ lat: p.lat, lon: p.lon, face }); $("#from").append(b); });
+    const go = $("#go"), to = TO.map((i) => DATA.g.places.find((p) => p.id === i)).filter(Boolean); go.disabled = false; if (to.length) { $("#to").textContent = "It will lead you to " + (to.length > 1 ? to.slice(0, -1).map((p) => p.n).join(", ") + " and then " : "") + to[to.length - 1].n + "."; $("#to").hidden = false; } go.textContent = "Start"; go.onclick = () => begin();
+    [["Coldrum", 51.3217, 0.3728, 82], ["Dover, Western Heights", 51.119, 1.3035, 54], ["Avebury", 51.4262, -1.8528, 352], ["Maiden Castle", 50.6972, -2.4672, 200], ["Selborne, on a sunken lane", 51.1014, -0.9573, 118]].forEach(([n, lat, lon, face]) => { const p = { lat, lon }; const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => begin({ lat: p.lat, lon: p.lon, face }); $("#from").append(b); });
     if (Q.get("at")) { const [lat, lon] = Q.get("at").split(",").map(Number); if (isFinite(lat) && isFinite(lon)) begin({ lat, lon, face: +Q.get("face") || 0, tilt: Q.get("tilt") == null ? null : +Q.get("tilt") }); }
   }
   /* for checking the sums without a phone: tools/test/veil.py */
-  window.Veil = { S, M, view, axes, qe, facing, decl, lay, steady, absolute, lights: () => LIGHTS, lines: () => LINES, land, tap, hit: () => HIT, scan: begin_scan, scanned: () => scan, card, keep, lead, leave, aim: () => aim, here };
+  window.Veil = { S, M, view, axes, qe, facing, decl, lay, steady, absolute, lights: () => LIGHTS, lines: () => LINES, land, LAY, ways: () => WAYS, suns: () => SUNS, relay: lay_all, tap, hit: () => HIT, scan: begin_scan, scanned: () => scan, card, keep, lead, leave, aim: () => aim, here };
 })();
