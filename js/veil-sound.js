@@ -4,33 +4,46 @@
 window.VeilSound = (function () {
   "use strict";
   const BED = "SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.60.0.99.0.35.85";
-  const TAP = { haunt: ["ghost", { vol: 0.7, far: 0.55, pack: 0.2 }], stones: ["choir", { vol: 0.62, high: 0.4, vowel: 0.2 }], folk: ["glass", { vol: 0.7, high: 0.62, many: 0.5, far: 0.45 }], strange: ["swell", { vol: 0.62, length: 0.4, bright: 0.6 }], ley: ["glass", { vol: 0.6, high: 0.35, many: 0.3, far: 0.6 }], road: ["glass", { vol: 0.55, high: 0.2, many: 0.2, far: 0.7 }], shape: ["choir", { vol: 0.55, high: 0.62 }] };
+  /* James, 28 December, on the first ones (his engine's ghost and a choir): "too camp. They should be darker and lower and not as loud". So there are no voices that sing or wail here now */
+  const TAP = { stones: ["glass", { vol: 0.34, high: 0.06, many: 0.2, far: 0.8 }], folk: ["glass", { vol: 0.34, high: 0.24, many: 0.3, far: 0.75 }], ley: ["glass", { vol: 0.3, high: 0.12, many: 0.2, far: 0.8 }], road: ["glass", { vol: 0.28, high: 0, many: 0.1, far: 0.85 }], shape: ["glass", { vol: 0.3, high: 0.18, many: 0.3, far: 0.8 }] };
   /* what a place sounds like from a way off, and closer. Each has its own nearness at which it begins */
-  const FEEL = [["glass", { often: 0.55, high: 0.5, many: 0.35, far: 0.75 }, 0, 0.62], ["ghost", { often: 0.4, far: 0.75, pack: 0.3 }, 0.3, 0.72], ["choir", { often: 0.6, high: 0.4, voices: 0.5 }, 0.5, 0.66], ["whispers", { often: 0.5, far: 0.8, soft: 0.9, drawn: 0.95, many: 0.3, mixlong: 0.99 }, 0.72, 0.36]];
-  let ac = null, out = null, bus = null, near = null, pan = null, hum = null, rows = [], taps = {}, on = false, loud = true, timers = [], level = -1;
+  const FEEL = [["cave", { size: 0.85, air: 0.5, move: 0.5 }, 0, 0.42], ["drone", { pitch: 0.12, warm: 0.3, move: 0.55, mood: 0.12 }, 0.18, 0.34], ["whispers", { often: 0.25, far: 0.95, soft: 0.99, drawn: 0.99, many: 0.1, mixlong: 0.99 }, 0.78, 0.16]];
+  let ac = null, out = null, bus = null, near = null, pan = null, rows = [], taps = {}, on = false, loud = true, timers = [], level = -1, room = null, hiss = null, next = 0;
   try { loud = localStorage.getItem("hi-sound") !== "off"; } catch (e) { /* private window */ }
   const add = (b, type, p) => { const L = b.add(type, Object.assign({}, SACore.TYPES[type].defs, p)); L.start(); return L; };
   function start() {
     if (!loud || !window.SACore) return; try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* older phones */ } ac = ac || SACore.ctx(); if (!ac) return; ac.resume(); if (on) return; on = true;
-    timers.push(setTimeout(() => { if (!on) return; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); out.gain.setTargetAtTime(1.5, ac.currentTime, 1.4); const m = SACore.decode(BED); bus = SACore.Bus(ac, out); bus.setVolume(m.vol); bus.setEcho(m.echo); bus.setPhone(false); m.rows.forEach((r) => { const L = bus.add(r.type, r.p); L.start(); rows.push(L); }); }, 500));
+    timers.push(setTimeout(() => { if (!on) return; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); out.gain.setTargetAtTime(1, ac.currentTime, 1.4); const m = SACore.decode(BED); bus = SACore.Bus(ac, out); bus.setVolume(m.vol); bus.setEcho(m.echo); bus.setPhone(false); m.rows.forEach((r) => { const L = bus.add(r.type, r.p); L.start(); rows.push(L); }); }, 500));
   }
   /* the part that leads somebody is only made when it's wanted */
   function lead() {
     if (near || !out) return; pan = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); pan.connect(out); near = { bus: SACore.Bus(ac, pan), L: [] }; near.bus.setVolume(0.8); near.bus.setEcho(0.6); near.bus.setPhone(false); near.L = FEEL.map((f) => add(near.bus, f[0], Object.assign({}, f[1], { vol: 0 }))); level = -1;
-    /* a thin, wavering note under it all, high enough for a phone's speaker. Three voices that never quite agree */
-    hum = ac.createGain(); hum.gain.value = 0; hum.connect(pan); hum.v = [523, 786, 1181].map((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.value = 0; o.connect(g).connect(hum); o.start(); return { o, g, f, i }; });
+    next = ac.currentTime + 2.5;
   }
-  /* s: how near, 0 to 1. side: -1 left to 1 right. face: 0 turned away to 1 straight at it */
-  function feel(s, side, face) {
-    if (!on || !out) return; lead(); const now = ac.currentTime, k = s * (0.3 + 0.7 * face); if (pan.pan) pan.pan.setTargetAtTime(side * 0.85, now, 0.15); const t = now * 0.7;
-    hum.gain.setTargetAtTime(0.004 + 0.05 * k * k, now, 0.25); hum.v.forEach((v) => { v.g.gain.setTargetAtTime(Math.max(0, 0.5 + 0.5 * Math.sin(t * (0.61 + v.i * 0.37) + v.i * 2) * Math.sin(t * 0.23 + v.i)) / (1 + v.i * 0.8), now, 0.2); v.o.frequency.setTargetAtTime(v.f * (1 + 0.012 * Math.sin(t * 0.5 + v.i * 3) + 0.05 * k), now, 0.3); });
-    if (Math.abs(k - level) < 0.03) return; level = k; FEEL.forEach((f, i) => near.L[i].set("vol", f[3] * Math.max(0, Math.min(1, (k - f[2]) / 0.3)) * (0.55 + 0.45 * k)));
+  /* something breathing out, slowly, a long way down. Air through a big hollow place, with a rough low note inside it that sinks as it goes. Never the same twice */
+  function breath(to, loud_) {
+    const now = ac.currentTime + 0.05, R = Math.random, long = 3.6 + R() * 2.6, up = long * (0.3 + R() * 0.15), low = 0.85 + R() * 0.3;
+    if (!hiss) { const n = ac.sampleRate * 6; hiss = ac.createBuffer(1, n, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < n; i++) d[i] = R() * 2 - 1; }
+    if (!room) { const n = Math.floor(ac.sampleRate * 4.5), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += (R() * 2 - 1 - y) * (0.16 * (1 - u) + 0.02); d[i] = y * Math.pow(1 - u, 2.6) * Math.min(1, i / 900); } } room = b; }
+    const out_ = ac.createGain(), wet = ac.createConvolver(), env = ac.createGain(), lp = ac.createBiquadFilter(); wet.buffer = room; lp.type = "lowpass"; lp.frequency.value = 1000; lp.connect(env); env.connect(out_); env.connect(wet).connect(out_); out_.gain.value = loud_; out_.connect(to);
+    env.gain.setValueAtTime(0, now); env.gain.linearRampToValueAtTime(1, now + up); env.gain.setTargetAtTime(0, now + up, long * 0.22);
+    const src = ac.createBufferSource(); src.buffer = hiss; src.loop = true; src.start(now, R() * 5); src.stop(now + long + 2.5);
+    [[250, 5, 1.5], [540, 7, 1.1], [860, 9, 0.35]].forEach(([f, q, a]) => { const b = ac.createBiquadFilter(), g = ac.createGain(); b.type = "bandpass"; b.Q.value = q; b.frequency.setValueAtTime(f * low * 1.12, now); b.frequency.linearRampToValueAtTime(f * low * 0.78, now + long); g.gain.value = a; src.connect(b).connect(g).connect(lp); });
+    [62, 65.7].forEach((f) => { const o = ac.createOscillator(), g = ac.createGain(), b = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * low * 1.06, now); o.frequency.linearRampToValueAtTime(f * low * 0.88, now + long); b.type = "bandpass"; b.frequency.value = 390; b.Q.value = 1.4; g.gain.value = 0.16; o.connect(b).connect(g).connect(lp); o.start(now); o.stop(now + long + 2.5); });
+    setTimeout(() => out_.disconnect(), (long + 8) * 1000);
   }
-  function quiet() { if (!near) return; const n = near, h = hum, p = pan; near = hum = pan = null; n.L.forEach((L) => L.set("vol", 0)); h.gain.setTargetAtTime(0, ac.currentTime, 0.3); setTimeout(() => { n.L.forEach((L) => L.remove()); h.v.forEach((v) => v.o.stop()); p.disconnect(); }, 2500); }
+  /* s: how near, 0 to 1. side: -1 left to 1 right. face: 0 turned away to 1 straight at it. inside: it's in the room with them.
+     Nothing is held on and on (James, 28 December: "The constant wail of the ghost in front of me was wrong"). What grows is how close the breaths are, and how often they come. In a room there is mostly silence, and then one */
+  function feel(s, side, face, inside) {
+    if (!on || !out) return; lead(); const now = ac.currentTime, k = s * (0.3 + 0.7 * face), v = inside ? 0.12 : k; if (pan.pan) pan.pan.setTargetAtTime(side * 0.85, now, 0.15);
+    if (now > next && k > 0.12) { breath(pan, inside ? 0.15 + 0.1 * Math.random() : 0.05 + 0.18 * k * k); next = now + (inside ? 13 + Math.random() * 20 : 7 + Math.random() * (18 - 9 * k)); }
+    if (Math.abs(v - level) < 0.03) return; level = v; FEEL.forEach((f, i) => near.L[i].set("vol", f[3] * Math.max(0, Math.min(1, (v - f[2]) / 0.3)) * (0.55 + 0.45 * v)));
+  }
+  function quiet() { if (!near) return; const n = near, p = pan; near = pan = null; n.L.forEach((L) => L.set("vol", 0)); setTimeout(() => { n.L.forEach((L) => L.remove()); p.disconnect(); }, 2500); }
   function tap(kind) {
-    if (!on || !bus) return; const [type, p] = TAP[kind] || TAP.ley, L = taps[kind] || (taps[kind] = { L: add(bus, type, Object.assign({}, p, { often: 0, vol: 0 })), t: 0 }); clearTimeout(L.t); L.L.set("vol", p.vol); if (L.L.gen && L.L.gen.poke) L.L.gen.poke(true); L.t = setTimeout(() => L.L.set("vol", 0), 8000);
+    if (!on || !bus) return; if (kind === "haunt" || kind === "strange") return breath(out, kind === "haunt" ? 0.2 : 0.15); const [type, p] = TAP[kind] || TAP.ley, L = taps[kind] || (taps[kind] = { L: add(bus, type, Object.assign({}, p, { often: 0, vol: 0 })), t: 0 }); clearTimeout(L.t); L.L.set("vol", p.vol); if (L.L.gen && L.L.gen.poke) L.L.gen.poke(true); L.t = setTimeout(() => L.L.set("vol", 0), 8000);
   }
   function stop() { if (!on) return; on = false; timers.forEach(clearTimeout); timers = []; quiet(); const o = out, R = rows.concat(Object.values(taps).map((x) => x.L)); out = bus = null; rows = []; taps = {}; if (o) { o.gain.cancelScheduledValues(ac.currentTime); o.gain.setTargetAtTime(0, ac.currentTime, 0.3); setTimeout(() => { R.forEach((L) => L.remove()); o.disconnect(); if (!on) ac.suspend(); }, 1300); } }
   document.addEventListener("visibilitychange", () => { if (on && ac) document.hidden ? ac.suspend() : ac.resume(); });
-  return { start, stop, feel, quiet, tap, loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.map((L) => L.p && L.p.vol) }), ac: () => ac, out: () => out };
+  return { start, stop, feel, quiet, tap, breath: () => breath(out, 0.2), loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.map((L) => L.p && L.p.vol) }), ac: () => ac, out: () => out };
 })();

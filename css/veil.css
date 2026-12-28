@@ -21,7 +21,9 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #as,#put{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(13,16,15,.88)}
 #foot{position:fixed;left:0;right:0;bottom:0;padding:26px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(4,7,10,.8) 34%);font-size:.88rem;line-height:1.35}
 #foot>*{max-width:640px;margin-left:auto;margin-right:auto}
-.v-sl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.v-sl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v-sl b{white-space:nowrap}
+#ground{opacity:var(--gr,.5)}
 .v-sl span{color:var(--ash)}
 .v-sl b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
 .v-sl input{display:block;width:100%;height:36px;margin:0;accent-color:var(--wisp)}
@@ -35,11 +37,8 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #aim small{font-size:.95rem;color:#d9dedb}
 #aim button{pointer-events:auto;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(13,16,15,.6);color:var(--wisp)}
 .aimed #say{top:calc(140px + env(safe-area-inset-top,0px))}
-.indoors #ground{opacity:.3;transition:opacity 1.5s}
+.indoors #ground{opacity:calc(var(--gr,.5) * .5);transition:opacity 1.5s}
 .indoors .v-sl{visibility:hidden}
-.walking #see,.walking #ground{opacity:.18;transition:opacity .6s}
-.walking #cam{filter:none}
-.walking #tint{opacity:0}
 #to{font:400 1.25rem/1.3 var(--display)}
 #foot #scan{width:76px;height:76px;border-radius:50%;border:1.5px solid #d9a05a;background:rgba(217,144,63,.16);color:#ffcf87;font-size:1.05rem;box-shadow:0 0 0 5px rgba(217,160,90,.1),0 0 26px rgba(255,190,110,.2)}
 .scanning #foot{opacity:0;pointer-events:none;transition:opacity .3s}
@@ -61,3 +60,6 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #nums dd{margin:0}
 [hidden]{display:none!important}
 @media (max-height:480px){#start{justify-content:flex-start}#card{max-height:80vh}#foot #scan{width:56px;height:56px}.v-bar{margin-top:0}}
+#see{transition:opacity 2.5s}
+.walking #see{opacity:.5}
+.walking #ground{opacity:calc(var(--gr,.5) * .5);transition:opacity 2.5s}

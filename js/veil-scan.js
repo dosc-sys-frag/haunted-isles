@@ -49,13 +49,14 @@ window.Scan = (function () {
       best() { const g = kinds.map((k) => Object.assign(real[k], { odds: beat[k] / TIMES })).filter((r) => r.odds <= RARE).sort((a, b) => a.odds + (last.includes(a.kind) ? 0.2 : 0) - b.odds - (last.includes(b.kind) ? 0.2 : 0) || b.on.length - a.on.length); return g[0] || null; } };
   }
   const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), cap = (s) => s[0].toUpperCase() + s.slice(1);
+  /* James, 28 December: "it's all very practical. It should be a bit more arcane, or at least a bit mysterious". Everything here about who did what is true: Watkins's afternoon in 1921, Michell's ring and its oak, Euclid's first proposition, the vesica piscis round Christ, the star on cradles and in Goethe's Faust */
   const SAY = {
-    line: (n) => ["A straight line", cap(num(n)) + " things in a row. Alfred Watkins, who gave ley lines their name, said that three in a line prove nothing. He wanted four."],
-    circle: (n) => ["A circle", cap(num(n)) + " things, all the same distance from one point. John Michell went looking for a middle like that, and found an old oak tree growing on it."],
-    triangle: () => ["An even triangle", "Three things, all the same distance apart. All it takes is a pair of compasses: two circles, and the third corner is where they cross."],
-    almond: () => ["Two circles and an almond", "Each circle goes through the middle of the other, and there's something standing at both ends of the almond between them. The old masons drew this shape first, and got the others out of it."],
-    star: (n) => ["A five-pointed star", (n === 5 ? "There's something at all five points. " : "There's something at four of its five points. The other one is open. ") + "People used to draw this star on the doorstep to keep the Devil out."]
+    line: (n) => ["The old straight track", cap(num(n)) + " of them are standing on one line. Alfred Watkins saw the hills of Herefordshire strung together like this one afternoon in 1921, and he spent the rest of his life believing that somebody had walked there first."],
+    circle: (n) => ["A ring", cap(num(n)) + " of them are standing round the same empty place, and every one is as far from it as the rest. John Michell once found a ring like this that was more than a hundred miles across. An old oak was growing in the middle of it."],
+    triangle: () => ["The first figure", "Three of them, and not one is nearer to the second than it is to the third. It's the first thing that Euclid teaches anybody to draw. Everything else in his book has to wait until it's done."],
+    almond: () => ["The vesica", "There are two circles here, and each goes through the heart of the other. The almond where they cross is the vesica piscis. Painters used to put Christ inside it, coming through from the other side. Something is standing at both ends of this one."],
+    star: (n) => ["The star with five points", "People scratched it on doors and cradles, to keep out whatever comes at night. " + (n === 5 ? "All five of the points on this one are taken, so nothing gets in." : "One of the points on this one is open. That's how the Devil got in to Faust.")]
   };
-  const odds = (r) => { const k = Math.round(r.odds * TIMES); return k ? "Dots scattered at random made one as good " + (k === 1 ? "once" : k === 2 ? "twice" : num(k) + " times") + " in forty tries." : "In forty tries, dots scattered at random never made one as good."; };
+  const odds = (r) => { const k = Math.round(r.odds * TIMES); return "Chance was given forty tries at making one as true as this. It " + (k ? "managed it " + (k === 1 ? "once" : k === 2 ? "twice" : num(k) + " times") + "." : "never did."); };
   return { points, thin, find, judge, odds, say: (r) => SAY[r.kind](r.on.length) };
 })();

@@ -15,7 +15,7 @@
   const COL = { haunt: "150,226,214", folk: "104,158,235", strange: "255,142,82", stones: "236,200,104", ley: "255,214,120", road: "206,170,252", shape: "214,228,248" };
   const land = Ground($("#ground")), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = { me: null, near: 0, acc: null, fake: false, far: 10, fov: 60, up: 30, hand: 0, held: false, look: { az: 0, el: -4 }, on: false };
-  let DATA = null, LINES = [], LIGHTS = [], HERE = [], HIT = [], LHIT = [], close = null, sel = null, scan = null, lastKind = [], aim = null, walking = 0, W = 0, H = 0, D = 1, watch = 0, stream = null, lock = null, began = 0;
+  let DATA = null, LINES = [], LIGHTS = [], HERE = [], HIT = [], LHIT = [], close = null, sel = null, scan = null, lastKind = [], aim = null, walking = 0, paced = false, W = 0, H = 0, D = 1, watch = 0, stream = null, lock = null, began = 0;
 
   /* ---------- sums on the globe ---------- */
   /* metres east and north of where they're standing, by true direction and distance, so that a place a long way off still lies the right way */
@@ -171,7 +171,7 @@
     for (const [k, o] of a > 0.6 ? [[0, 1], [0.12, 0.75], [1, 0.4]] : [[0, 0.95], [1, 0.3]]) { c.globalAlpha = Math.min(1, a * s * o); for (let i = 0; i < N; i++) { const v = i / N, dx = (Math.sin(t * 1.1 + v * 5 + k * 2) * 0.03 + Math.sin(t * 2.9 - v * 13 + k) * 0.014) * h * v * (1 + k * 2.4) + Math.sin(t * 0.5) * h * 0.012, W_ = w * (1 + k * 0.12); c.drawImage(WHO, 0, i * 10, 220, 10, x - W_ / 2 + dx, Y(i), W_, Y(i + 1) - Y(i)); } } c.globalAlpha = 1;
   }
   function led(to, px, V, t, ez) {
-    const l = where(), z = aim.inside ? 0 : land.at(l.e, l.n); Object.assign(aim, l); const s = near_(), az = Math.atan2(V.f[0], V.f[1]) / RAD, off = wrap(l.az - az), rgb = COL[aim.k] || COL.haunt; VeilSound.feel(s, Math.sin(off * RAD), Math.max(0, Math.cos(off * RAD)) ** 2);
+    const l = where(), z = aim.inside ? 0 : land.at(l.e, l.n); Object.assign(aim, l); const s = near_(), az = Math.atan2(V.f[0], V.f[1]) / RAD, off = wrap(l.az - az), rgb = COL[aim.k] || COL.haunt; VeilSound.feel(s, Math.sin(off * RAD), Math.max(0, Math.cos(off * RAD)) ** 2, aim.inside);
     /* a trail of sparks over the ground, going there ahead of you */
     const L = Math.log(Math.min(l.d, 6000) / 5), ue = l.e / l.d, un = l.n / l.d; for (let i = 0; i < 64 && l.d > 12; i++) { const u = calm ? i / 64 : (t * (0.055 + 0.012 * (i % 5)) + i * 0.618) % 1, d = 5 * Math.exp(u * L), w = d * 0.035 * Math.sin(u * 23 + i * 4 + t * 0.6), e = ue * d - un * w, n = un * d + ue * w, p = to(e, n, land.at(e, n) - ez + d * 0.012 * (1 + Math.sin(t * 2 + i))); if (p[2] < 1) continue; const q = px(p); if (q[0] < -20 || q[0] > W + 20) continue; puff(rgb, q[0], q[1], 3.5 + 9 / (1 + d / 40) + 2.5 * Math.sin(t * 6 + i * 7), Math.sin(u * Math.PI) * (0.55 + 0.45 * s)); }
     const v = to(l.e, l.n, z - ez); if (v[2] > 1) { const [x, y] = px(v), r = 44 + 120 * s, h = Math.max(70 + 110 * s, Math.min(H * 0.62, shot.F * 2.1 / l.d)); const who = aim.k === "haunt" || aim.k === "folk"; puff(rgb, x, y - 6, r * (who ? 0.6 : 0.9 + 0.12 * Math.sin(t * 1.4)), (0.5 + 0.4 * s) * (who ? 0.5 : 1));
@@ -259,12 +259,12 @@
     c.restore(); if (!scan.done && u > (scan.r ? 6.1 : 3.9)) { scan.done = true; document.body.classList.remove("scanning"); told_scan(); }
   }
   function told_scan() {
-    const r = scan.r; if (!r) return card({ name: "Nothing here", text: () => "None of the old rules fitted what's in front of you. Turn a little, or step to one side, and try again.", scan: true }); const [h, t] = Scan.say(r), n = [...new Set(r.on.map((p) => p.name).filter(Boolean))];
-    card({ name: h, text: () => t + (n.length ? " It goes through " + (n.length > 1 ? n.slice(0, -1).join(", ") + " and " : "") + n[n.length - 1] + "." : ""), after: Scan.odds(r) + " Whether it means anything is for you to decide.", scan: true, keep: true });
+    const r = scan.r; if (!r) return card({ name: "It's keeping to itself", text: () => "All the old rules have been tried on it, and none of them would hold. Sometimes it's only a few steps to one side.", scan: true }); const [h, t] = Scan.say(r), n = [...new Set(r.on.map((p) => p.name).filter(Boolean))];
+    card({ name: h, text: () => t, tag: n.length ? (n.length > 1 ? n.slice(0, -1).join(", ") + " and " : "") + n[n.length - 1] + (n.length > 1 ? " are on it" : " is on it") : "", after: Scan.odds(r), scan: true, keep: true });
   }
   /* the picture, with the shape on it, made only when it's asked for and handed to the phone */
   async function keep() {
-    const z = Math.min(2, devicePixelRatio || 1), o = paint(W * z, H * z, (g) => { g.scale(z, z); g.fillStyle = "#0a1420"; g.fillRect(0, 0, W, H); if (document.body.classList.contains("on-cam")) { const k = Math.max(W / cam.videoWidth, H / cam.videoHeight), w = cam.videoWidth * k, h = cam.videoHeight * k; g.drawImage(cam, (W - w) / 2, (H - h) / 2, w, h); g.globalCompositeOperation = "saturation"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply"; g.fillStyle = "#3a5f85"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; } draw(); g.drawImage($("#ground"), 0, 0, W, H); g.drawImage(cv, 0, 0, W, H); g.font = '16px "IM Fell English",Georgia,serif'; g.fillStyle = "rgba(233,226,208,.85)"; g.textAlign = "center"; g.fillText("The Haunted Isles", W / 2, H - 22); });
+    const z = Math.min(2, devicePixelRatio || 1), o = paint(W * z, H * z, (g) => { g.scale(z, z); g.fillStyle = "#0a1420"; g.fillRect(0, 0, W, H); if (document.body.classList.contains("on-cam")) { const k = Math.max(W / cam.videoWidth, H / cam.videoHeight), w = cam.videoWidth * k, h = cam.videoHeight * k; g.drawImage(cam, (W - w) / 2, (H - h) / 2, w, h); g.globalCompositeOperation = "saturation"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply"; g.fillStyle = "#3a5f85"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; } draw(); g.globalAlpha = +getComputedStyle($("#ground")).opacity; g.drawImage($("#ground"), 0, 0, W, H); g.globalAlpha = 1; g.drawImage(cv, 0, 0, W, H); g.font = '16px "IM Fell English",Georgia,serif'; g.fillStyle = "rgba(233,226,208,.85)"; g.textAlign = "center"; g.fillText("The Haunted Isles", W / 2, H - 22); });
     const b = await new Promise((ok) => o.toBlob(ok, "image/jpeg", 0.9)), f = new File([b], "secret-geometry.jpg", { type: "image/jpeg" });
     if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000);
   }
@@ -301,14 +301,14 @@
   let aimed_ = false; const TELL = {}; const say = (t) => { const b = $("#say"); b.textContent = t || ""; b.hidden = !t; };
   function tell() {
     if (!S.on) return; const now = performance.now(); let t = "";
-    const going = performance.now() - walking < 4000 && walking; document.body.classList.toggle("walking", !!going); if (going) { t = aim ? "Look up while you walk. Listen for it instead: it gets louder as you get nearer." : "Look up while you walk."; if ($("#say").textContent !== t) say(t); return; }
+    document.body.classList.toggle("walking", !!walking && performance.now() - walking < 4000);   /* no words: the lights sink a little while they walk, and come back when they stop */
     if (live()) delete TELL.motion; $("#as").hidden = !(!S.me && TELL.pos) || !!scan; $("#put").hidden = !(OWN && !room && S.me && (live() || S.fake) && !scan && $("#card").hidden); if (OWN && room && S.me && !aim && !aimed_) { aimed_ = true; lead(own()); } if (TELL.motion || TELL.cam || TELL.pos) t = [TELL.pos, TELL.motion, TELL.cam].filter(Boolean).join("\n\n"); else if (!S.me) t = "Finding where you are\u2026";
     else if (!S.fake && M.bad && !S.held) t = "The compass isn't sure of north. Wave the phone in a figure of eight, away from cars and gates."; else if (!S.fake && !live() && now - began > 5000) t = M.q ? "Hold the phone upright, as if you were taking a picture." : "This has no compass, so drag the picture to turn it."; if ($("#say").textContent !== t) say(t);
   }
 
   /* ---------- starting and stopping ---------- */
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  function here(p) { const q = { lat: p.coords.latitude, lon: p.coords.longitude }; if (p.coords.speed > 0.6) walking = performance.now(); S.acc = p.coords.accuracy; delete TELL.pos; const old = S.me; if (old) { S.me = old; const m = lay(q.lon, q.lat).d; if (m < Math.max(8, S.acc / 3)) return; } S.me = q; if (!land.me || Math.hypot((land.me.lat - q.lat) * 111195, (land.me.lon - q.lon) * 111195 * Math.cos(q.lat * RAD)) > 45) { land.me = q; land.here(q); } lay_all(); }
+  function here(p) { const q = { lat: p.coords.latitude, lon: p.coords.longitude }; const w = p.coords.speed > 0.8 && p.coords.accuracy < 20; if (w && paced && !(aim && aim.own)) walking = performance.now(); paced = w;   /* two readings running, out of doors: indoors a phone thinks it is walking when it isn't */ S.acc = p.coords.accuracy; delete TELL.pos; const old = S.me; if (old) { S.me = old; const m = lay(q.lon, q.lat).d; if (m < Math.max(8, S.acc / 3)) return; } S.me = q; if (!land.me || Math.hypot((land.me.lat - q.lat) * 111195, (land.me.lon - q.lon) * 111195 * Math.cos(q.lat * RAD)) > 45) { land.me = q; land.here(q); } lay_all(); }
   /* the order matters: an iPhone only answers about motion straight from a tap, so that one is asked first */
   async function begin(fake) {
     const D0 = window.DeviceOrientationEvent, ask = !fake && D0 && D0.requestPermission ? D0.requestPermission().catch(() => "denied") : null;
@@ -352,6 +352,8 @@
   const far = () => { S.far = Math.pow(150, $("#far").value / 100); S.far = S.far < 10 ? Math.round(S.far * 2) / 2 : Math.round(S.far); $("#farn").textContent = S.far + (S.far === 1 ? " mile" : " miles"); lay_all(); };
   $("#far").oninput = far;
   const lift = () => { const v = +$("#up").value; S.up = v ? Math.round(2 * Math.pow(150, v / 100)) : 0; $("#upn").textContent = S.up ? S.up + " m up" : "eye level"; }; $("#up").oninput = lift; lift();
+  /* how bright the ground is. James, 28 December: "a bit too bright". It is remembered on the phone */
+  const dim = () => { const v = +$("#gr").value; document.body.style.setProperty("--gr", v / 100); $("#grn").textContent = v ? v + "%" : "off"; }; try { const v = localStorage.getItem("hi-veil-ground"); if (v !== null) $("#gr").value = v; } catch (e) { /* private window */ } $("#gr").oninput = () => { dim(); try { localStorage.setItem("hi-veil-ground", $("#gr").value); } catch (e) { /* private window */ } }; dim();
   addEventListener("resize", () => S.on && size()); far(); size();
   function ready() {
     const go = $("#go"), to = TO && DATA.g.places.find((p) => p.id === TO); go.disabled = false; if (to) { $("#to").textContent = "It will lead you to " + to.n + "."; $("#to").hidden = false; } go.textContent = "Start"; go.onclick = () => begin();
