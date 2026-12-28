@@ -19,8 +19,10 @@ al[~box&(yy<=hill[None])]=0
 sol=Image.new('L',(W,H));D=ImageDraw.Draw(sol);D.polygon([(383,492),(449,490),(450,553),(575,551),(586,606),(634,590),(642,670),(380,670)],fill=255);al=np.maximum(al,np.asarray(sol)/255.)
 plate=np.where((al[...,None]>.02)|(yy[...,None]>560),S,I);sm=gf(al,1.5)[...,None]>.01;plate=np.where(sm,S,plate)
 Image.fromarray(plate.astype('uint8')).crop((0,0,W,700)).save(f'mock/img/scene_{n}_sky.webp',quality=86)
+# take the old sky out of the edges of the branches
+ea=np.clip(al,.18,1)[...,None];C_=np.where((al[...,None]<.99)&(yy[...,None]<=hill[None,:,None]+2),np.clip((I-(1-ea)*S)/ea,0,255),I)
 def out(a,name):
-    im=np.dstack([I,a*255]).astype('uint8');Image.fromarray(im,'RGBA').save(f'mock/img/scene_{n}_{name}.webp',quality=84,alpha_quality=90,method=6)
+    im=np.dstack([C_,a*255]).astype('uint8');Image.fromarray(im,'RGBA').save(f'mock/img/scene_{n}_{name}.webp',quality=84,alpha_quality=90,method=6)
 out(al,'land')
 # church and its rise, in front of the far mist
 r=Image.new('L',(W,H));D=ImageDraw.Draw(r);D.polygon([(383,488),(449,488),(452,550),(577,549),(588,603),(636,588),(645,668),(760,668),(900,680),(1030,718),(860,735),(600,745),(400,790),(0,790),(0,660),(230,655),(260,645),(380,645)],fill=255);R=np.asarray(r.filter(ImageFilter.GaussianBlur(1.6)))/255.;out(R*al,'mid')
