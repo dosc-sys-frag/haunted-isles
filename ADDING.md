@@ -191,6 +191,17 @@ What happened on 25 December, for the pattern: Wikimedia refused everything for 
 
 What stands on a line is never written by hand. `tools/lines.py` works it out each time the site is built: within 250 m of a ley, sun line or built line; within 500 m of a Roman road's surveyed course (`content/courses.json`, made by `tools/course.py` from the Itiner-e atlas of Roman roads, CC BY 4.0); within 800 m of a trackway or a road of Tara as drawn; within 200 m of a corpse road. So a new place, short haunting or old stone joins its line by itself, and `add.py` says so.
 
+## The ferryman's star
+
+A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman style and everything around it"). `js/coins.js` and `css/coins.css` have all of it but the drawing, which is `five()` in `js/shapes.js`.
+
+- **Never move or delete `knucker`, `brigidwell`, `scarborough`, `shovell` or `carabrownie`.** They're the five points. `check.py` stops if one goes. If the words of one change, make sure that its clue in `js/coins.js` still leads there: the site's search has to find it by something in the clue.
+- **It's a secret.** Nothing about it goes in a list, a count, a search result, the sitemap, a share picture or an email. It's the ninth shape only for somebody who has turned the coin over.
+- **Where the coin lies:** in the space after the last word of a paragraph, whichever has the most room, never the first. It's the same on a place's own page and in the map's panel. James likes how hidden it is, so leave its size and its place alone.
+- **Nothing about it is sudden** (James: "a bit harsh", and "a little bit more natural and organic in the way that it does things"). It glints slowly, as if by candlelight, it comes up out of the dark, and it never cuts to black. The back of the coin is the same drawing as the map (4.15 to a degree, round 4.7 west and 53.55 north), so it grows until its isles lie over the real ones and opens from the middle. If `img/coin-back.webp` is drawn again, keep those numbers.
+- **The coins are kept with the favourites,** as `coinknucker` and so on, and `coinstar` when it has been turned over, so that they follow an account with no change to the database. `Trips.favIds()` leaves them out.
+- **The button under the star** goes to Cantre'r Gwaelod at Borth until the Fireside tale is written. Then change `to` and `go` in `star()`.
+
 ## Colour and order on a screen
 
 Agreed with James on 25 December 2026, after mock-ups. A screen is for reading the story first, going further second, and going there third.

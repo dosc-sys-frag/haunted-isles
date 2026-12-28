@@ -125,6 +125,10 @@ def place(c, P, new=False):
 slug = lambda n: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', n.lower())).strip('-')
 def connected():
     E, W = [], []; G = J('data/guide.json'); P = G['places']; I = {p['id'] for p in P}; C = {os.path.basename(f)[:-5] for f in glob.glob('content/places/*.json')}
+    for i in ('knucker', 'brigidwell', 'scarborough', 'shovell', 'carabrownie'):   # the ferryman's star: js/coins.js
+        if i not in I: E.append(f"{i} has gone, and it's one of the five points of the ferryman's star (ADDING.md)")
+    for f in ['sitemap.xml'] + glob.glob('data/*.json'):
+        if "ferryman's star" in open(f, encoding='utf8').read().lower(): E.append(f"{f} gives away the ferryman's star, which is a secret until somebody finds it")
     H = J('content/haunts.json')
     if I != C: E.append(f'the built file and content/ differ: {sorted(I ^ C)}. Run build.py')
     want = len(H) + sum(p['k'] != 'stones' for p in P)

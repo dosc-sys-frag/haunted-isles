@@ -33,6 +33,9 @@ def data(p):
     return head.ld(art, head.trail(('Places', 'places.html'), (p['n'], f'places/{p["u"]}/')))
 def up(p):
     import counties; c = counties.of(p); return f'<p class="pp-up"><a href="counties/{c["id"]}/">Everything in {e(c["n"])}</a></p>' if c else ''
+# the five places with a coin lying on the page: js/coins.js, and ADDING.md, "The ferryman's star"
+FIVE = {'knucker', 'brigidwell', 'scarborough', 'shovell', 'carabrownie'}
+COIN = ('\n<link href="css/coins.css" rel="stylesheet">', '\n<script src="js/coins.js"></script>')
 def page(p):
     im = p['im']; pic = im['f']; url = f'places/{p["u"]}/'
     h = head.head(url, f'{p["n"]}, {p["pl"]}', p['tag'], pic, im.get('a') or p['n'], 'article').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
@@ -53,7 +56,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css" rel="stylesheet">
-<link href="css/place.css" rel="stylesheet">
+<link href="css/place.css" rel="stylesheet">{COIN[0] if p["id"] in FIVE else ""}
 </head>
 <body class="page" data-page="places">
 <main>
@@ -77,7 +80,7 @@ def page(p):
 {head.NOSCRIPT}
 <script src="js/pics.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/nav.js"></script>
+<script src="js/nav.js"></script>{COIN[1] if p["id"] in FIVE else ""}
 </body>
 </html>
 '''

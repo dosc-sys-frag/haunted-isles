@@ -4,12 +4,12 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"bdbbb893c0",
+"fd68dd47b6",
 "2026-12-28"
 ],
 "counties/argyll/index.html": [
-"f4ad9ea644",
-"2026-12-26"
+"78ceea3bc6",
+"2026-12-28"
 ],
 "counties/berkshire/index.html": [
 "82f84fcd05",
@@ -386,6 +386,10 @@
 "place:canewdon": [
 "c124531fa0",
 "2026-12-26"
+],
+"place:carabrownie": [
+"4e9de9ed4c",
+"2026-12-28"
 ],
 "place:carhampton": [
 "09affef358",
@@ -971,6 +975,10 @@
 "4855580951",
 "2026-12-26"
 ],
+"place:knucker": [
+"8819757442",
+"2026-12-28"
+],
 "place:kyteler": [
 "0a7c9f6158",
 "2026-12-25"
@@ -1375,6 +1383,10 @@
 "0d2fc83107",
 "2026-12-26"
 ],
+"place:shovell": [
+"331f3f9c8e",
+"2026-12-28"
+],
 "place:shrieking": [
 "a5e4635dba",
 "2026-12-26"
@@ -1616,7 +1628,7 @@
 "2026-12-26"
 ],
 "places.html": [
-"05bcc9648a",
+"0494dadada",
 "2026-12-28"
 ],
 "plan.html": [
@@ -1628,7 +1640,7 @@
 "2026-12-28"
 ],
 "scariest.html": [
-"de870e8c87",
+"3e3d09926c",
 "2026-12-28"
 ],
 "sightings.html": [

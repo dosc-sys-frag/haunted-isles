@@ -1514,5 +1514,17 @@
  "wearyallthorn": {
   "title": "The holy thorn on Wearyall Hill, Glastonbury",
   "desc": "A thorn that flowered at Christmas stood on this hill, and men kept coming to cut it down. It put out the eye of one and killed another."
+ },
+ "knucker": {
+  "title": "The Knucker Hole, Lyminster: the dragon and the pie",
+  "desc": "A dragon lived in a pool at Lyminster that never froze and was said to have no bottom. A boy from the village went down there with a very big pie."
+ },
+ "shovell": {
+  "title": "Sir Cloudesley Shovell's grave, Isles of Scilly",
+  "desc": "The Admiral hanged a sailor for telling him that they were lost. The man asked for a psalm first, and he chose the one that's a curse."
+ },
+ "carabrownie": {
+  "title": "The Brownie of Cara, off Gigha: say good morning",
+  "desc": "Nobody lives on Cara now but the Brownie. You take off your hat to him when you land, and you don't tell him if you're a Campbell."
  }
 }
