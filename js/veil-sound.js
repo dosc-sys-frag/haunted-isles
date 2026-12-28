@@ -41,9 +41,9 @@ window.VeilSound = (function () {
   }
   /* one footstep on an old floor, for somebody who can't be seen: a dull knock a long way down, and the board giving after it */
   function step(v) {
-    if (!on || !out || v < 0.02) return; const now = ac.currentTime + 0.02, R = Math.random, g = ac.createGain(), o = ac.createOscillator(), e = ac.createGain(); g.gain.value = Math.min(0.5, v); g.connect(pan || out);
-    o.frequency.setValueAtTime(86 + 12 * R(), now); o.frequency.exponentialRampToValueAtTime(42, now + 0.13); e.gain.setValueAtTime(0, now); e.gain.linearRampToValueAtTime(0.9, now + 0.008); e.gain.exponentialRampToValueAtTime(0.001, now + 0.26); o.connect(e).connect(g); o.start(now); o.stop(now + 0.3);
-    const n = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.12), ac.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (R() * 2 - 1) * Math.pow(1 - i / d.length, 3); const b = ac.createBufferSource(), f = ac.createBiquadFilter(), k = ac.createGain(); b.buffer = n; f.type = "lowpass"; f.frequency.value = 420; k.gain.value = 0.35; b.connect(f).connect(k).connect(g); b.start(now + 0.012); setTimeout(() => g.disconnect(), 900);
+    if (!on || !out || v < 0.02) return; const now = ac.currentTime + 0.02, R = Math.random, g = ac.createGain(), o = ac.createOscillator(), e = ac.createGain(); g.gain.value = Math.min(0.2, v); g.connect(pan || out);
+    o.frequency.setValueAtTime(86 + 12 * R(), now); o.frequency.exponentialRampToValueAtTime(42, now + 0.13); e.gain.setValueAtTime(0, now); e.gain.linearRampToValueAtTime(0.9, now + 0.02); e.gain.exponentialRampToValueAtTime(0.001, now + 0.26); o.connect(e).connect(g); o.start(now); o.stop(now + 0.3);
+    const n = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.12), ac.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (R() * 2 - 1) * Math.pow(1 - i / d.length, 3); const b = ac.createBufferSource(), f = ac.createBiquadFilter(), k = ac.createGain(); b.buffer = n; f.type = "lowpass"; f.frequency.value = 420; k.gain.value = 0.2; b.connect(f).connect(k).connect(g); b.start(now + 0.012); setTimeout(() => g.disconnect(), 900);
   }
   function quiet() { if (!near) return; const n = near, p = pan; near = pan = null; n.L.forEach((L) => L.set("vol", 0)); setTimeout(() => { n.L.forEach((L) => L.remove()); p.disconnect(); }, 2500); }
   function tap(kind) {

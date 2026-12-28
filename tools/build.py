@@ -79,6 +79,10 @@ def build():
     def beside(a):   # the nearest town or village, for the line under the name
         t = min(towns, key=lambda t: km(a, dict(lon=t[1], lat=t[2]))); return (t[0] if km(a, dict(lon=t[1], lat=t[2])) < 1.3 else 'near ' + t[0]) + (', ' + a['cty'] if a.get('cty') and a['cty'] != t[0] else '')
     HS = J('content/haunts.json'); H = [[h['lon'], h['lat'], h['n'], h['line'], h['src'], h['what'], h['id'], beside(h)] + more(h['id'], hs_et, h.get('wood', 'tower')) + [h.get('nat', ''), h.get('ask') or h['n']] for h in HS]
+    # where the camera page may lead somebody (Beyond the veil): it points straight at a place, so never to one that's private or dangerous, or whose visiting note says anything of the kind
+    NOT = re.compile(r"private|dangerous|cliff|not open to|don't go|ask first|military|railway|motorway|by boat|under water|out at sea", re.I)
+    for p in P:
+        if not ((p.get('g') or [0, 0, 0, 1])[3:4] or [1])[0] in (0, 5) and not NOT.search(p.get('visit') or ''): p['led'] = 1
     # what the ghost at each haunted place looks like when a phone finds it (js/veil-ghosts.js): content/ghosts.json. A place that isn't in it has nobody to see, only the feet
     GH = J('content/ghosts.json'); lost = set(GH) - {p['id'] for p in P} - {h['id'] for h in HS}; assert not lost, f'content/ghosts.json has places that are not on the map: {lost}'
     json.dump(GH, open('data/ghosts.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))

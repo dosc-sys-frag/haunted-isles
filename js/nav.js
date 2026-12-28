@@ -17,7 +17,7 @@
   const MAIN = [["almanac", "Almanac", "almanac.html"], ["map", "Map", "index.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first in More, lit, with a lantern. The ghost diary is reached from it (James, 25 December) */
-  const MORE = [["places", "Places", "places.html"], ["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const MORE = [["places", "Places", "places.html"], ["veil", "Beyond the veil", "veil.html"], ["account", "Your Haunted Isles", "account.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
@@ -25,13 +25,13 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
-    MORE.map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
+    MORE.filter((p) => p[0] !== "veil").map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu"' + (inMore ? ' data-on="1"' : "") + ">" + icon("more") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
   /* The phone menu lives outside the bar, as its own layer, so nothing in the bar can swallow its taps. */
   const shade = document.createElement("div"); shade.className = "sn-shade"; shade.hidden = true;
   const menu = document.createElement("div"); menu.className = "sn-menu"; menu.id = "sn-menu"; menu.hidden = true;
-  menu.innerHTML = MORE.map((p) => link(p, false)).join("");
+  menu.innerHTML = MORE.map((p) => (p[0] === "veil" ? link(p, false).replace("<a ", '<a class="byv" ') : link(p, false))).join("");   /* the camera page is only for something that can be held up */
   document.body.appendChild(shade); document.body.appendChild(menu);
   const btn = nav.querySelector(".sn-more");
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };

@@ -92,7 +92,7 @@
     if (wx0) { const c = E("p", "al-src", "The weather is from "), l = E("a", "", "MET Norway"); l.href = "https://www.met.no/en"; c.append(l, "."); w.append(c); }
     const M = MARK[k.time === "dawn" ? "dawn" : wx0 ? W : "clear"]; const mk = $("#al-mark"); mk.textContent = ""; mk.append(mark(svg(M[0]), M[1], M[2]));
     /* a ghost with a night of its own is left out of the nearest, on every other night */
-    const nr = $("#al-close"); nr.textContent = ""; if (town) { const day = k.eve.getMonth() + 1 + "-" + k.eve.getDate(), L = D.near.map((i) => D.p[i]).filter((p) => !p[8] || p[8].includes(day)).sort((a, b) => miles(a) - miles(b)).slice(0, 3); nr.append(E("h2", "", "Nearest to " + town.n + (k.time === "day" ? "" : " tonight"))); L.forEach((p) => nr.append(card(p))); } nr.hidden = !town;
+    const nr = $("#al-close"); nr.textContent = ""; if (town) { const day = k.eve.getMonth() + 1 + "-" + k.eve.getDate(), L = D.near.map((i) => D.p[i]).filter((p) => !p[8] || p[8].includes(day)).sort((a, b) => miles(a) - miles(b)).slice(0, 3); nr.append(E("h2", "", "Nearest to " + town.n + (k.time === "day" ? "" : " tonight"))); L.forEach((p) => nr.append(card(p))); const v = E("a", "al-veil byv", "Look for them from your window"); v.href = "veil.html"; nr.append(v); } nr.hidden = !town;
   }
   /* ---------- giving a town ---------- */
   let TOWNS = null; const plain = (t) => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g, "").trim(), towns = () => TOWNS || (TOWNS = fetch("data/towns.json").then((r) => r.json()).catch(() => { TOWNS = null; return []; }));
