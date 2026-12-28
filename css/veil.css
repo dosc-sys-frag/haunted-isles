@@ -107,7 +107,7 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 .v-bar span{gap:0}#foot .v-bar span button{min-height:40px}#camb{text-align:right}.trying .v-bar{grid-template-columns:1fr 1fr}.trying .v-two{display:none}
 /* the bar at the foot never swallows a tap that was meant for what's behind it. It did, when it got taller (James, 28 December, 16:44) */
 #foot{pointer-events:none}#foot button,#foot input,#foot label,#foot .v-ch{pointer-events:auto}
-#try{z-index:2}.trying .v-bar span{display:flex;gap:18px;justify-content:flex-end}
+#try{z-index:2}.trying .v-bar{grid-template-columns:auto 1fr}.trying .v-bar span{display:flex;gap:16px;justify-content:flex-end}.trying .v-bar button{white-space:nowrap}
 #say{z-index:3}
 
 /* the first page has the site's bar, because the bar is how people get here (James, 28 December 2026). Once the camera's on there's nothing but the camera */
