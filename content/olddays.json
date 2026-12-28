@@ -65,7 +65,7 @@
   "id": "agnes",
   "when": "1-20",
   "name": "St Agnes' Eve",
-  "text": "If you want to know who you're going to marry, tonight's the night to find out. Go to bed without any supper. Take a row of pins out of the cushion one at a time and put them in your sleeve, and say the Lord's Prayer over every one. Don't look behind you on the stairs. You'll see them in a dream.",
+  "text": "If you want to know who you're going to marry, tonight's the night to find out. Go to bed without any supper. Take a row of pins out of the pincushion one at a time and put them in your sleeve, and say the Lord's Prayer over every one. Don't look behind you on the stairs. The person you're going to marry will be in your dream.",
   "before": "A girl who does everything right on St Agnes' Eve will dream about the man she's going to marry. It takes a whole row of pins, so somebody's been saving them up.",
   "mark": "pins",
   "src": "Historic UK: https://www.historic-uk.com/CultureUK/Eve-of-St-Agnes/. The supper and the stairs are from Keats, The Eve of St Agnes, 1820",
@@ -117,7 +117,7 @@
   "id": "ladyday",
   "when": "3-25",
   "name": "Lady Day",
-  "text": "Until 1752 the year began today, and not in January. The rent was due as well. If Good Friday and Lady Day ever fall together something terrible will happen to England, or so the old rhyme says, and they've been known to come within a day of it.",
+  "text": "Until 1752 this was New Year's Day in England, and it was the day that the rent was due. There's an old rhyme about it as well. It says that if Good Friday ever falls on Lady Day, something terrible will happen to England. The last time was in 2016.",
   "before": "For about six hundred years the new year in England began on 25 March, and the rent was due the same morning. If you go by that, there isn't much of this year left.",
   "mark": "eye",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809. The rhyme is \"When Our Lord falls in Our Lady's lap\""
@@ -126,8 +126,8 @@
   "id": "borrowed",
   "when": "3-29",
   "name": "The Borrowed Days",
-  "text": "There was an old brindled cow who lived through the whole of March, and she was so pleased with herself that she said so. March heard her. It borrowed three days from April, and froze her to death with them. These are the three.",
-  "before": "The last three days of March don't belong to it. It borrowed them from April to kill a cow that had been rude about it. Until they're over, don't say that the winter's gone.",
+  "text": "These three days belong to April. There was an old brindled cow who lived through the whole of March, and she was so pleased with herself that she said so. March heard her. It borrowed three days from April, and froze her to death with them.",
+  "before": "An old cow once boasted that she'd got through the whole of March. March heard her, borrowed three days from April, and killed her with the cold. They're the last three days of the month, so don't say that the winter's over until they've gone.",
   "mark": "cow",
   "src": "https://en.wikipedia.org/wiki/The_Old_Cows_Days/The_Days_of_the_Brindled_Cow, from the Ulster Journal of Archaeology and Chambers's Book of Days",
   "nights": 3
@@ -136,7 +136,7 @@
   "id": "goodfriday",
   "when": "easter-2",
   "name": "Good Friday",
-  "text": "Keep one of the buns you bake today and hang it up in the kitchen. It won't ever go mouldy, and the house won't catch fire while it's there. Take it down in a year and hang up the next one.",
+  "text": "Bread that's baked today never goes mouldy, and it looks after the house. Keep back one of the hot cross buns and hang it up in the kitchen, and there won't be a fire while it's there. Take it down in a year and hang up the next one.",
   "before": "A bun that's baked on Good Friday never goes mouldy. People hang one up in the kitchen to keep the house from catching fire, and last year's is due to come down.",
   "mark": "bun",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809, with Poor Robin's Almanac for 1733 (East Yorkshire)"
@@ -200,7 +200,7 @@
   "when": "5-17",
   "name": "The Franklin Nights",
   "text": "A brewer in Devon called Frankan was losing his trade to the cider makers, so he sold his soul to the Devil. What he got for it was three nights of frost in the middle of May, when the apple trees are in flower. Every year the Devil still sends them.",
-  "before": "There are three nights in the middle of May when the frost comes back and kills the apple blossom. In Devon they know whose fault it is. It was a brewer, and he had help.",
+  "before": "There are three nights in the middle of May when the frost comes back and kills the apple blossom. In Devon they blame a brewer. He wanted the cider makers ruined, and he did a deal with the Devil.",
   "mark": "apple",
   "src": "Legendary Dartmoor: https://www.legendarydartmoor.co.uk/2016/03/23/apple_moor/",
   "nights": 3
@@ -300,7 +300,7 @@
   "when": "harvestmoon",
   "name": "The harvest moon",
   "text": "They're cutting the last of the corn by moonlight. People used to think that something lived in the field, and that it moved back into whatever was still standing. So nobody wants to be the one who cuts the last handful. When it's done, a man holds it up over his head and shouts, and all the others shout back. Then it's tied up with ribbon and kept in the farmhouse until next year.",
-  "before": "In Devon and Cornwall nobody wanted to be the one who cut the last of the corn, because of what might be in it. There are a few fields left, and it's getting smaller in there.",
+  "before": "People used to think that something lived in the corn, and that it kept moving into whatever was still standing. There are only a few fields left to cut now, and nobody wants to be the one who cuts the last.",
   "mark": "sheaf",
   "src": "https://en.wikipedia.org/wiki/Crying_the_Neck. That a spirit was in the last sheaf is J. G. Frazer's idea"
  },
@@ -351,10 +351,10 @@
   "id": "samhain",
   "when": "10-31",
   "name": "Halloween",
-  "text": "Tonight you can find out whether it's going to last. Put two nuts in the fire, one for each of you, and give them your names. If they burn quietly side by side, you'll be happy together, and if one of them jumps away, you won't. If you haven't got anybody yet, peel an apple in front of the mirror by a candle. You'll see their face over your shoulder.",
-  "before": "The cattle are down off the hills and the harvest is in. Whatever's still out there after that belongs to somebody else, and there's one night when it comes to the door.",
+  "text": "The dead are about tonight, and people used to ask them questions. Most of them were about love. If you're courting, put two nuts in the fire and give them your names, one each. If they burn quietly side by side, you'll be happy together. If one of them jumps away, you won't. If you're on your own, peel an apple in front of a mirror by the light of a candle, and the person you're going to marry will be looking over your shoulder.",
+  "before": "The dead can come home on the last night of October. So can plenty of other things that nobody's invited. People stay in by the fire, and use the night to find out what's going to happen to them.",
   "mark": "fire",
-  "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809, from Robert Burns's notes to Halloween, 1786",
+  "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809, from Robert Burns's notes to Halloween, 1786; Ireland: Dublin Castle, Halloween in Old Ireland, https://www.dublincastle.ie/halloween-in-old-ireland/, and the National Museum of Ireland",
   "names": {
    "ie": "Samhain",
    "sc": "Samhain (Halloween)",
@@ -362,8 +362,8 @@
    "im": "Hop-tu-Naa"
   },
   "alt": {
-   "ie": "Winter starts tonight, and your dead are coming home. Make up the fire, put out something for them to eat, and let them have the chairs. Don't eat what you've put out for them. Everything else is out there as well, so if you have to go anywhere, cover your face.",
-   "sc": "You can find out tonight who you're going to marry, if you're brave enough. Go by yourself in the dark to the kiln where they dry the corn, and throw in a ball of blue wool. Keep hold of the end and wind it back in. After a while something will take hold of it. Ask who's there, and you'll get a name.",
+   "ie": "Winter starts tonight, and your dead are coming home for the evening. Make up the fire, put out something for them to eat, and let them have the chairs. Don't eat any of it yourself. The fairies are out as well, and they take people. If you have to go anywhere, put on a mask or black your face, so that they'll think you're one of them.",
+   "sc": "People go to a lot of trouble tonight to find out who they're going to marry. This is the frightening way. Go by yourself in the dark to the kiln where they dry the corn, and throw in a ball of blue wool. Keep hold of the end and wind it back in. After a while something at the bottom will take hold of it. Ask who's there, and it'll tell you a name.",
    "wa": "Tonight you can find out whether you'll live through the year. Write your name on a white stone and throw it in the fire. When the fire dies down, run, because the black sow with no tail takes whoever's last. Look for your stone in the morning. If it isn't there, you'll be dead before the year's out.",
    "im": "Something will walk through the house tonight and leave you a message. Rake the ashes smooth before you go to bed, and look for a footprint in the morning. If it points into the room, there'll be a baby. If it points to the door, one of you is going out of it in a coffin."
   },
@@ -394,7 +394,7 @@
   "id": "martin",
   "when": "11-10",
   "name": "St Martin's Eve",
-  "text": "In Ireland, blood keeps bad luck out of the house, and tonight's the night to put it there. Somebody has killed a black cock for St Martin, and put a little of the blood in each corner and on the doorposts. Tomorrow nothing may turn. No spinning, no milling, and no cart on the road, and nobody who minds about St Martin will get on a bicycle.",
+  "text": "In Ireland, people put blood on the house tonight to keep bad luck out of it for a year. They've killed a black cock for St Martin, and put a little in each corner and on the doorposts. Tomorrow is his day, and nothing that has a wheel may turn. There'll be no spinning, no milling and no cart on the road, and some people won't even get on a bicycle.",
   "before": "In parts of Ireland a cock had to be killed for St Martin before his day came, and the blood was put on the doorposts to keep out anything bad. There's one in the yard that's been doing well up to now.",
   "mark": "wheel",
   "src": "RTÉ Brainstorm: https://rte.ie/brainstorm/2019/1108/1089533-martinmas-blood-sacrifice-rites-ireland-november-11th"
@@ -412,8 +412,8 @@
   "id": "thomas",
   "when": "12-20",
   "name": "St Thomas's Eve",
-  "text": "Here's another way to find out who you're going to marry. Peel an onion and stick nine pins in it, one in the middle and eight round the outside. Put it under your pillow, and ask St Thomas nicely. It's a long night to spend with an onion, but you'll dream about them.",
-  "before": "There's another night for finding out who you'll marry, if St Agnes didn't tell you. St Thomas needs an onion and nine pins. Keep a red one back from the pot.",
+  "text": "If you go to bed tonight with an onion, you'll dream about the person you're going to marry. Peel it first, and stick nine pins in it, one in the middle and eight round the outside. Put it under your pillow, and ask St Thomas nicely to show you. It's one of the longest nights of the year, and that's a long time to spend with an onion.",
+  "before": "On the night before St Thomas's Day, girls slept with an onion under the pillow to see who they'd marry. It had to have nine pins in it. Keep a red one back from the pot.",
   "mark": "pins",
   "src": "https://www.fhithich.uk/2017/12/20/st-thomass-day/"
  },
