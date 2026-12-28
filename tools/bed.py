@@ -13,7 +13,7 @@ def file(bed):
 def run(bed):
     """What goes on the page: the file, and which of the sounds are in it. Nothing if it hasn't been made."""
     f = file(bed); has = [x.split('.')[0] for x in steady(bed)[1]]; return dict(f=f, has=has, len=76 if 'music' in has else 40) if f and os.path.exists(f) else None
-def beds(): return [json.load(open(f, encoding='utf8'))['bed'] for f in sorted(glob.glob('content/stories/*.json') + glob.glob('content/customs/*.json'))] + EXTRA
+def beds(): return [json.load(open(f, encoding='utf8'))['bed'] for f in sorted(glob.glob('content/stories/*.json') + glob.glob('content/customs/*.json') + glob.glob('content/hidden/*.json'))] + EXTRA
 JS = '''async ([bed, has, S, sr]) => { const o = new OfflineAudioContext(2, S * sr, sr), m = SACore.decode(bed), b = SACore.Bus(o, o.destination); b.setVolume(m.vol); b.setEcho(m.echo); b.setPhone(false); if (m.feel) b.setFeel(m.feel, m.key | 0);
   m.rows.filter((r) => has.includes(r.type)).forEach((r) => b.add(r.type, r.p).start()); const q = await o.startRendering(), out = []; for (let c = 0; c < 2; c++) { const u = new Uint8Array(q.getChannelData(c).buffer); let s = ""; for (let i = 0; i < u.length; i += 8190) s += btoa(String.fromCharCode(...u.subarray(i, i + 8190))); out.push(s); } return out; }'''
 if __name__ == '__main__':

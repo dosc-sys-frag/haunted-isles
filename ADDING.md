@@ -222,6 +222,13 @@ A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman s
 - **The coins are kept with the favourites,** as `coinknucker` and so on, and `coinstar` when it has been turned over, so that they follow an account with no change to the database. `Trips.favIds()` leaves them out. A place's own page doesn't load `js/account.js`, so `carry()` in `js/coins.js` fetches it when somebody signed in picks one up, or the coin would wait on that phone until they opened another page. `tools/try-coins.py` tries all of it on two devices with a made-up account: run it after any change to the coins, the favourites or the account.
 - **The button under the star** goes to Cantre'r Gwaelod at Borth until the Fireside tale is written. Then change `to` and `go` in `star()`.
 
+**The tale it opens** (James, 28 December 2026: "definitely build it the way that you suggested"). `story-aberdyfi.html`, "The bells of Aberdyfi". Test site only until he says so.
+
+- **It's a secret as well.** The words are in `content/hidden/aberdyfi.json`, and `hidden()` in `tools/stories.py` writes the page. It isn't in `content/stories/`, so it has no door on the Tales page and none on the other tales, and it isn't in search, the sitemap or any count. It has no share picture, and search engines are asked to leave it alone. The star's button opens it (`to` and `go` in `star()`, `js/coins.js`), and the way back is to the star.
+- **The scenery and its own sounds** are in `js/scene-aberdyfi.js`, which only that page loads: `Scenes.deep`, and `Scenes.sounds` for the bells (`toll`), the well and the crying (`weep`). `js/story.js` looks in `Scenes.sounds` first, so another tale can have sounds of its own the same way. The crying never rises and is never loud, and the bells are rung once.
+- **Holding the door:** the button lies over the door that's drawn, and the scene follows it (`s.hx`, `s.hy`, `s.held`). The water sinks while it's held and comes up when it's let go.
+- **The pictures** are `img/ab_*.webp`: old paintings darkened to one night. The page of the poem is the real one, in the Black Book of Carmarthen.
+
 ## What About loads
 
 James, 28 December 2026: it "loads really slowly when you first go there". It fetched all of the map's data to fill the list of who took the pictures, which is folded away, and pictures several times bigger than they're drawn. The list is fetched when somebody opens it now (`js/read.js`). The top picture is `img/ab_wood_s.webp`, and each card in "From the files" has a small copy, `img/NAME_f.jpg`, which `tools/pages.py` makes by itself the first time. If a picture on a card is changed, delete its `_f.jpg` and build again.

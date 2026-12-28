@@ -1,0 +1,289 @@
+{
+ "id": "aberdyfi",
+ "secret": 1,
+ "place": "borth",
+ "scene": "deep",
+ "way": "scroll",
+ "title": "The bells of Aberdyfi",
+ "where": "Cardigan Bay",
+ "when": "1852, and about 1250",
+ "tag": "A girl of seven lay awake at Aberdyfi, hoping to hear the bells of a country under the sea. Hundreds of years before her, a man couldn't sleep because he could hear the girl who drowned it, crying.",
+ "begin": "Listen",
+ "layers": {
+  "sea": {
+   "rough": 0.3,
+   "far": 0.45,
+   "waves": 0.4
+  },
+  "toll": {},
+  "well": {},
+  "weep": {}
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "s": {
+    "room": 1,
+    "lean": 1
+   },
+   "m": {
+    "sea": 0.42
+   },
+   "bed": 0.8,
+   "b": [
+    {
+     "t": "p",
+     "x": "In 1852 a girl of seven was staying at Aberdyfi, on Cardigan Bay, and somebody told her that there was a city under the sea there, and that its bells could be heard at night. [[room|She used to lie awake in bed]], listening for them. [[lean|She tried night after night]] and she never heard a thing, and when she was a grown woman she still remembered it, though she couldn't remember who had told her."
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "s": {
+    "room": 1,
+    "lean": 1,
+    "down": 1,
+    "lamps": 1
+   },
+   "m": {
+    "sea": 0.32
+   },
+   "bed": 0.55,
+   "room": "under",
+   "b": [
+    {
+     "t": "p",
+     "x": "It's a story that everybody knows. The bay was dry land once, with sixteen towns on it, and it lay lower than the sea, so there were walls to keep the water out, and gates in the walls. A man called Seithennin had charge of the gates. One night he got drunk and left them open, and [[lamps|the sea came in over all sixteen towns]]."
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "s": {
+    "room": 1,
+    "lean": 1,
+    "down": 1,
+    "lamps": 1,
+    "tower": 1,
+    "toll": 1
+   },
+   "m": {
+    "toll": 1
+   },
+   "bed": 0.5,
+   "b": [
+    {
+     "t": "p",
+     "x": "Other people did hear the bells. In the 1850s there were visitors from England who'd never been told about the drowned towns, and [[toll|they heard bells ringing]] in the long evenings, and took it that there must be a church somewhere up in the hills. There wasn't one."
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "s": {
+    "down": 1,
+    "lamps": 1,
+    "tower": 1,
+    "well": 1
+   },
+   "m": {
+    "well": 0.46
+   },
+   "bed": 0.45,
+   "b": [
+    {
+     "t": "p",
+     "x": "There's a story like it on the north side of the bay, at Glasfryn, only there it was a well that let the water in. The well had a door over it, which had to be kept shut unless somebody was drawing water, and a woman called Grassi looked after it."
+    },
+    {
+     "t": "hold",
+     "x": "Hold the door shut"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "s": {
+    "down": 1,
+    "lamps": 1,
+    "tower": 1,
+    "well": 1,
+    "open": 1,
+    "flood": 1
+   },
+   "m": {
+    "well": 0.6
+   },
+   "bed": 0.5,
+   "b": [
+    {
+     "t": "p",
+     "x": "One evening she [[open|forgot to close the door]]. [[flood|The water came up out of the well]] and went on coming until it had made a lake, which is still there, and big enough to take a boat out on. Grassi was so sorry for what she'd done that she wandered up and down the high ground, moaning and weeping, and after she was dead people went on hearing her."
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "s": {
+    "down": 1,
+    "well": 1,
+    "open": 1,
+    "flood": 1,
+    "lake": 1,
+    "woman": 1
+   },
+   "m": {
+    "weep": 0.52
+   },
+   "bed": 0.8,
+   "b": [
+    {
+     "t": "p",
+     "x": "They heard her mostly at two in the morning. In the 1800s visitors who were staying at the house beside the lake talked about a strange, sad cry out of doors at that hour, and one of the tenants felt so unsafe that he took his gun and his dog up to his bedroom with him at night."
+    }
+   ]
+  },
+  {
+   "id": "b7",
+   "s": {
+    "down": 1,
+    "well": 1,
+    "plain": 1,
+    "open": 1,
+    "flood": 0.1,
+    "sea": 1
+   },
+   "m": {
+    "sea": 0.62
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "There's a much older telling of how the sea came in, a short poem in Welsh that was written down in about 1250. In that one there was a well out there too, and a girl called Mererid looked after it. One night after supper she let the water out, and [[sea|what came up was the sea]], and it covered the whole of the land, and the poem curses her for it."
+    },
+    {
+     "t": "img",
+     "f": "ab_poem",
+     "w": 832,
+     "h": 1149,
+     "alt": "A page of brown parchment written in black ink, with a large green S where the poem begins",
+     "cap": "The poem begins at the green S. National Library of Wales, Peniarth MS 1"
+    }
+   ]
+  },
+  {
+   "id": "b8",
+   "s": {
+    "down": 1,
+    "sea": 1,
+    "well": 1,
+    "plain": 1,
+    "open": 1,
+    "bed": 1
+   },
+   "m": {
+    "weep": 0.85
+   },
+   "bed": 0.62,
+   "b": [
+    {
+     "t": "p",
+     "x": "The man who's speaking in the poem never gives his name. The land was drowned long before his time, and Mererid must have been dead a long while, but at night he lies in his room and [[weep|he can hear her out there]], crying. He says that it's too much for him, and that he can't rest. Then he says that it's driving him out of his room."
+    }
+   ]
+  },
+  {
+   "id": "b9",
+   "s": {
+    "down": 1,
+    "sea": 1,
+    "well": 1,
+    "plain": 1,
+    "open": 1,
+    "bed": 1,
+    "near": 1
+   },
+   "m": {
+    "weep": 0.72
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "The poem stops soon after that, and nobody knows where he went."
+    }
+   ]
+  }
+ ],
+ "go": "At Borth, across the river from Aberdyfi, the stumps of a drowned forest come up out of the sand when the tide is low.",
+ "credits": [
+  {
+   "what": "The girl at Aberdyfi, and the well at Glasfryn",
+   "who": "Sir John Rhys, Celtic Folklore, 1901",
+   "lic": "",
+   "url": "https://archive.org/details/cu31924092530652"
+  },
+  {
+   "what": "The page of the poem",
+   "who": "The Black Book of Carmarthen, about 1250. National Library of Wales, Peniarth MS 1",
+   "lic": "Public domain",
+   "url": "https://www.library.wales/discover/digital-gallery/manuscripts/the-middle-ages/theblackbookofcarmarthen/"
+  },
+  {
+   "what": "The bay",
+   "who": "A moonlit painting signed W. Brandenburg, 1800s",
+   "lic": "Public domain",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/ca74e663-41de-535f-8728-d4f65cefb60f.jpeg"
+  },
+  {
+   "what": "The girl's room",
+   "who": "A painting in the Nationalmuseum, Sweden. The painter has not been traced",
+   "lic": "Public domain",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/34ff5562-34bf-5540-9721-a839f4943004.jpeg"
+  },
+  {
+   "what": "The drowned town",
+   "who": "St Cuthbert's Church, Wells, drawn by H. Gastineau and engraved by I. Greig, 1816",
+   "lic": "Public domain",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/67de5170-09ce-5fb6-b96f-41e75098bc83.jpeg"
+  },
+  {
+   "what": "The lake",
+   "who": "A painting of a house by a lake in moonlight. The painter has not been traced",
+   "lic": "Public domain",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/dee98941-76c2-5d3c-87b1-4daebce7012d.jpeg"
+  },
+  {
+   "what": "The man's room",
+   "who": "A painting of a bedroom. The painter has not been traced",
+   "lic": "Public domain",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/2e8c73b4-8abd-5524-b2e0-dfc202db13e4.jpeg"
+  },
+  {
+   "what": "The open sea",
+   "who": "A painting of boats at sea by moonlight. The painter has not been traced",
+   "lic": "Public domain",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/4c7ab181-bcb3-503a-bbb0-b50e627c5ec9.jpeg"
+  },
+  {
+   "what": "The stones round the well",
+   "who": "A photograph from Wikimedia Commons",
+   "lic": "CC0",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/cd0e4f3f-12d7-5fd7-b0b5-af8cd7c8d670.jpeg"
+  },
+  {
+   "what": "The door of the well",
+   "who": "A photograph from Wikimedia Commons",
+   "lic": "CC0",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/dd207f6b-b79a-56d0-834b-2255467bc66e.jpeg"
+  },
+  {
+   "what": "The water",
+   "who": "Two photographs from Wikimedia Commons",
+   "lic": "CC0",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/c76efc69-8d6f-5ab2-9106-55dcbd6dd7b8.jpeg"
+  }
+ ],
+ "bed": "SA1|80.45.0|wind.42.0.35.0.18.20.15.55|cave.38.0.50.0.99.43.91"
+}
