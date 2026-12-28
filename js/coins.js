@@ -19,18 +19,20 @@ window.Coins = (function () {
   /* ---------- what's been found ---------- */
   const all = () => { try { return JSON.parse(localStorage.getItem("hi-favs")) || {}; } catch (e) { return {}; } };
   const has = (id) => { const f = all()["coin" + id]; return !!(f && f[1]); };
-  const put = (id) => { const f = all(); f["coin" + id] = [Date.now(), 1]; try { localStorage.setItem("hi-favs", JSON.stringify(f)); } catch (e) {} if (window.Account && Account.nudge) Account.nudge(); };
+  const put = (id) => { const f = all(); f["coin" + id] = [Date.now(), 1]; try { localStorage.setItem("hi-favs", JSON.stringify(f)); } catch (e) {} if (window.Account && Account.nudge) Account.nudge(); else carry(); };
+  /* A place's own page doesn't have js/account.js. For somebody who is signed in it is fetched where a coin lies, so that the coin goes to their account at once, and one that they found on another device isn't still lying there. It sends and fetches as soon as it loads */
+  let going = false; const carry = () => { try { if (going || window.Account || !localStorage.getItem("hi-auth")) return; } catch (e) { return; } going = true; const s = document.createElement("script"); s.src = "js/account.js"; s.onerror = () => { going = false; s.remove(); }; document.head.appendChild(s); };
   const found = () => { const f = all(); return RING.filter(has).sort((a, b) => f["coin" + a][0] - f["coin" + b][0]); };
   const clue = () => { const F = found(); if (!F.length || F.length > 4) return ""; const i = RING.indexOf(F[F.length - 1]); for (let k = 1; k < 5; k++) { const n = RING[(i + k) % 5]; if (!F.includes(n)) return CLUE[n]; } return ""; };
 
   /* ---------- lying on a page ---------- in the empty space after the last word of a paragraph, whichever has the most room, so that it covers nothing and is never in the same spot twice */
   function lay(box, id) {
-    if (!box || !AT[id] || has(id)) return; let w = 0;
+    if (!box || !AT[id] || has(id)) return; let w = 0; carry();
     const set = () => {
       if (!box.isConnected || has(id)) return; const old = box.querySelector(".coin-lie"); if (old) old.remove(); let best = null;
       const P = [...box.querySelectorAll("p")].filter((p) => !p.className && !p.closest("figure,aside,.ask") && p.textContent.length > 90 && !/^Visiting$/.test((p.previousElementSibling || {}).textContent || ""));
       P.forEach((p, i) => { if (!i || (i === P.length - 1 && P.length > 3)) return; const r = document.createRange(); r.selectNodeContents(p); const q = [...r.getClientRects()].pop(), b = p.getBoundingClientRect(); if (!q || !b.width) return; const room = Math.min(b.width, 560) - (q.right - b.left); if (!best || room > best.room) best = { p, room, x: q.right - b.left, y: q.top - b.top + q.height / 2, w: b.width }; });
-      if (!best) return; const s = 29, tight = best.room < 44, c = document.createElement("button"); c.type = "button"; c.className = "coin-lie"; c.setAttribute("aria-label", "A coin");
+      if (!best) return; const s = 29, tight = best.room < 44, c = document.createElement("button"); c.type = "button"; c.className = "coin-lie"; c.dataset.coin = id; c.setAttribute("aria-label", "A coin");
       c.style.cssText = "left:" + (tight ? best.w - s / 2 : best.x + best.room * 0.6) + "px;top:" + (best.y + (tight ? 24 : 5)) + "px;--r:" + [-24, 31, -61, 14, 72][RING.indexOf(id)] + "deg"; c.innerHTML = '<span><img src="img/coin-front.webp" alt=""><i></i></span>';
       c.addEventListener("click", () => take(id, c)); best.p.style.position = "relative"; best.p.appendChild(c);
     };
@@ -113,5 +115,7 @@ window.Coins = (function () {
   let turning = false; if (onMap) { try { turning = sessionStorage.getItem("hi-turn") === "1"; sessionStorage.removeItem("hi-turn"); } catch (e) {} if (turning && found().length === 5) { lift(null, "", () => {}); D.classList.add("on", "turning", "at-once"); turn(); } }
   /* js/shapes.js says when the map is there */
   const join = (m, s) => { map = m; shapes = s; if (has("star") && !D) s.star(false); ready(); };
+  /* something came in from another device */
+  addEventListener("hi-synced", () => { document.querySelectorAll(".coin-lie").forEach((c) => { if (has(c.dataset.coin)) c.remove(); }); if (has("star") && !D && shapes) { shapes.star(false); if (location.hash === "#g-ferryman" && !turning) dispatchEvent(new HashChangeEvent("hashchange")); } });
   return { lay, found, clue, mine, star, join, turning: () => turning, has };
 })();
