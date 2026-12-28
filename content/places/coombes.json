@@ -49,12 +49,24 @@
   }
  ],
  "im": {
-  "f": "wood_coombes",
-  "w": 960,
-  "h": 720,
-  "own": 1,
-  "cap": "The bird at Spirit Hole, singing in the thorn, and the stone in the brook where the ghost was put first"
+  "f": "brook-in-dark-wood-engraving",
+  "w": 1100,
+  "h": 557,
+  "c": {
+   "a": "Old engraving. Rijksmuseum",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/422692fd-c683-536e-b3df-6a9b2a34ccf0.jpeg"
+  },
+  "cap": "A brook in a dark wood, in an old engraving",
+  "x": [
+   {
+    "f": "wood_coombes",
+    "w": 960,
+    "h": 720,
+    "own": 1,
+    "cap": "The bird at Spirit Hole, singing in the thorn, and the stone in the brook where the ghost was put first"
+   }
+  ]
  },
- "ex": null,
- "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ "ex": null
 }

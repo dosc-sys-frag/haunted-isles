@@ -44,12 +44,24 @@
   }
  ],
  "im": {
-  "f": "wood_bellamour",
-  "w": 960,
-  "h": 720,
-  "own": 1,
-  "cap": "The woman in black robes at Bellamour, beckoning to Charlotte Morrall"
+  "f": "dark-figure-at-door-old-drawing",
+  "w": 685,
+  "h": 632,
+  "c": {
+   "a": "Old drawing. Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/98279699-b328-59cf-a421-74f2a79aa435.jpeg"
+  },
+  "cap": "A tall figure in black robes at a door, in an old drawing",
+  "x": [
+   {
+    "f": "wood_bellamour",
+    "w": 960,
+    "h": 720,
+    "own": 1,
+    "cap": "The woman in black robes at Bellamour, beckoning to Charlotte Morrall"
+   }
+  ]
  },
- "ex": null,
- "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ "ex": null
 }

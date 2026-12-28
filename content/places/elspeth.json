@@ -44,12 +44,23 @@
   }
  ],
  "im": {
-  "f": "wood_elspeth",
-  "w": 960,
-  "h": 720,
-  "own": 1,
-  "cap": "Elspeth at the mouth of the tunnel in Sandford Street, and a dog that won't go any closer",
+  "f": "girl-in-bonnet-cassatt",
+  "w": 723,
+  "h": 1100,
+  "c": {
+   "a": "Mary Cassatt. Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/ffb45bfb-3027-596e-bec4-d5830c29fbc5.jpeg"
+  },
+  "cap": "A girl in a bonnet, in an old print. It was a girl in a bonnet that Ann saw in Lichfield",
   "x": [
+   {
+    "f": "wood_elspeth",
+    "w": 960,
+    "h": 720,
+    "own": 1,
+    "cap": "Elspeth at the mouth of the tunnel in Sandford Street, and a dog that won't go any closer"
+   },
    {
     "f": "map-lichfield-1610",
     "w": 1100,
@@ -72,6 +83,5 @@
   "darwin",
   "foxlichfield",
   "lichfieldguildhall"
- ],
- "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ ]
 }
