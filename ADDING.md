@@ -192,6 +192,18 @@ What happened on 25 December, for the pattern: Wikimedia refused everything for 
 
 What stands on a line is never written by hand. `tools/lines.py` works it out each time the site is built: within 250 m of a ley, sun line or built line; within 500 m of a Roman road's surveyed course (`content/courses.json`, made by `tools/course.py` from the Itiner-e atlas of Roman roads, CC BY 4.0); within 800 m of a trackway or a road of Tara as drawn; within 200 m of a corpse road. So a new place, short haunting or old stone joins its line by itself, and `add.py` says so.
 
+## Secret geometry
+
+The shapes that people have seen in the land, as a layer on the map with its own button beside Old roads (James, 28 December 2026). On the test site only until he says so. `content/shapes.json` holds them, `tools/shapes.py` works out what stands on each, `js/shapes.js` draws them and writes the card, and `css/shapes.css` is its look. `js/app.js` and `js/light.js` only hand it the map, the tray and the canvas.
+
+- **Every shape has an address,** `index.html#g-choirs`, and so has every light on it, `#g-choirs/stonehenge`. The ids are `choirs`, `zodiac`, `glasgow`, `stmichael` and `belinus`. Don't change them once they're live.
+- **A long line has one entry.** `"ley": "stmichael"` takes the words, sources and stops from the ley itself, so change them there.
+- **What's on it:** `on` names the places that the shape is made of. For a long line it's whatever `tools/lines.py` puts on that ley. Every full place within `near` miles is added by itself under "Close to it", so a new place joins in without being told.
+- **A point with no entry of its own** has an id that starts with `x-`, a few words in `x` that make sense read alone (say who Michell, Maltwood or Bell was), and the id of the nearest story in `near`.
+- **Say whose idea it was.** Never that the land made it, and never that it's proved.
+- **The way back:** a place opened from a shape has the shape's name at the top, and that and the phone's own Back both return to the same light.
+- **The ferryman's star isn't on the layer.** Nothing about it is to show until it has been found.
+
 ## Colour and order on a screen
 
 Agreed with James on 25 December 2026, after mock-ups. A screen is for reading the story first, going further second, and going there third.
