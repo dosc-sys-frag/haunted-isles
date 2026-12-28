@@ -10,36 +10,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css?v=512c0e56" rel="stylesheet">
-<link href="css/veil.css?v=faf1b265" rel="stylesheet">
+<link href="css/veil.css?v=f3d97707" rel="stylesheet">
 </head>
 <body class="veil">
 <div id="land" aria-hidden="true"></div>
 <video id="cam" playsinline muted autoplay aria-hidden="true"></video>
 <div id="tint" aria-hidden="true"></div>
+<canvas id="ground" aria-hidden="true"></canvas>
 <canvas id="see" role="img" aria-label="Ley lines, old roads and places drawn over what the camera sees"></canvas>
 
 <section id="start">
   <a class="v-home" href="index.html">&larr; The map</a>
   <h1>Camera test</h1>
-  <p>Hold your phone up and it draws the ley lines, old roads and haunted places over what the camera sees.</p>
-  <p>Stand still in one safe place in daylight, away from roads, railways, water and steep edges.</p>
+  <p>Hold your phone up and it draws the ley lines, old roads and haunted places over what the camera sees. Tap one to find out what it is, or to be led there. Press Scan to look for shapes in whatever is in front of you.</p>
+  <p>Stand still in one safe place in daylight, away from roads, railways, water and steep edges. If it leads you somewhere, it points straight there, so keep to the paths and look up while you walk.</p>
+  <p id="to" hidden></p>
   <button type="button" id="go" disabled>Loading the map&hellip;</button>
-  <p class="v-sm">Your phone will ask about motion, the camera and your location. Allow all three. Nothing leaves your phone, and no picture is kept.</p>
+  <p class="v-sm">Your phone will ask about motion, the camera and your location. Allow all three. What the camera sees never leaves your phone. To draw the hills, it asks a public map of heights for the squares around you.</p>
   <p class="v-sm">Not there yet? Try it as if you were standing at:</p>
   <div class="v-from" id="from"></div>
+  <p class="v-sm">Heights of the ground: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" rel="noopener">Terrain Tiles and their sources</a>, with laser surveys by the Environment Agency.</p>
 </section>
 
 <div id="say" role="status" hidden></div>
 
-<section id="foot" class="less" hidden>
-  <label class="v-far"><span>Show things up to <b id="farn"></b></span><input id="far" type="range" min="0" max="100" value="46"></label>
+<div id="aim" hidden><div><b></b><small></small></div><button type="button">Stop</button></div>
+<button type="button" id="as" hidden>Show me Coldrum's lines for now</button>
+<section id="card" hidden aria-live="polite"></section>
+
+<section id="foot" hidden>
   <dl id="nums"></dl>
-  <div class="v-set">
-    <span>View <button type="button" data-k="fov" data-d="-2" aria-label="Narrower camera view">&minus;</button><b id="fovn"></b><button type="button" data-k="fov" data-d="2" aria-label="Wider camera view">+</button></span>
-    <span>Height <button type="button" data-k="up" data-d="-1" aria-label="Look from lower down">&minus;</button><b id="upn"></b><button type="button" data-k="up" data-d="1" aria-label="Look from higher up">+</button></span>
+  <div class="v-sl">
+    <label><span>How far <b id="farn"></b></span><input id="far" type="range" min="0" max="100" value="46"></label>
+    <label><span>Angle <b id="upn"></b></span><input id="up" type="range" min="0" max="100" value="54"></label>
   </div>
-  <div class="v-end"><button type="button" id="zero" hidden>Back to the compass</button><button type="button" id="fold">Show the figures</button><button type="button" id="stop">Turn the camera off</button></div>
+  <div class="v-bar"><button type="button" id="stop">Turn the camera off</button><button type="button" id="scan">Scan</button><span><button type="button" id="zero" hidden>Back to the compass</button><button type="button" id="snd"></button></span></div>
 </section>
-<script src="js/veil.js?v=1dc1044b"></script>
+<script src="js/sounds.js?v=943ca428"></script>
+<script src="js/veil-sound.js?v=56f9493d"></script>
+<script src="js/veil-ground.js?v=5eaa71b2"></script>
+<script src="js/veil-scan.js?v=15e6d80c"></script>
+<script src="js/veil.js?v=0d0c3486"></script>
 </body>
 </html>

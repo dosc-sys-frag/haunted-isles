@@ -1,6 +1,6 @@
 """Checks veil.html (the camera test) without a phone: it feeds the page made-up iPhone and Android readings and compares where it thinks the camera points, then takes pictures.
 Run: python3 tools/test/veil.py [folder for the pictures]. It can't check a real compass or camera."""
-import sys, os, json, threading, http.server, functools
+import sys, os, json, urllib.request, subprocess, threading, http.server, functools
 from playwright.sync_api import sync_playwright
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/veil'; os.makedirs(OUT, exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -22,9 +22,16 @@ SIM = '''([os, az, el, roll, drift, secs, noise]) => { const V = Veil, R = Math.
     if(i>n/2){const q=V.view().f;seen.push(Math.atan2(q[0],q[1])/R);} }
   performance.now=real; const v=V.view(), d=(x,y)=>Math.max(...x.map((q,i)=>Math.abs(q-y[i]))); const b=seen[0], sp=seen.map(x=>((x-b+540)%360+360)%360-180);
   return {az:(Math.atan2(v.f[0],v.f[1])/R+360)%360, el:Math.asin(v.f[2])/R, r:d(v.r,rt), u:d(v.u,up), swing:Math.max(...sp)-Math.min(...sp)}; }'''
+TILES = '/tmp/veil-tiles'; os.makedirs(TILES, exist_ok=True)
+def heights(route):   # the browser here may not be able to reach the heights itself, so they're fetched for it
+    f = TILES + '/' + '_'.join(route.request.url.split('/')[-3:])
+    if not os.path.exists(f):
+        with urllib.request.urlopen(route.request.url, timeout=60) as x: open(f, 'wb').write(x.read())
+    route.fulfill(path=f, headers={'access-control-allow-origin': '*', 'content-type': 'image/png'})
+VIEW = '/tmp/veil-view.mjpeg'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', os.environ.get('VIEW', 'img/kits-coty-behind-railings-1907.webp'), '-t', '1', '-r', '10', '-vf', 'scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,format=yuvj420p', '-q:v', '3', VIEW], check=True)
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'])
-    x = b.new_context(viewport=dict(width=390, height=844), device_scale_factor=2, is_mobile=True, has_touch=True, geolocation=dict(latitude=51.3217, longitude=0.3728, accuracy=8), permissions=['geolocation', 'camera']); g = x.new_page(); E = []; g.on('pageerror', lambda e: E.append(str(e))); g.on('console', lambda m: m.type == 'error' and E.append(m.text))
+    b = p.chromium.launch(args=['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--use-file-for-fake-video-capture=' + VIEW, '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'])
+    x = b.new_context(viewport=dict(width=390, height=844), device_scale_factor=2, is_mobile=True, has_touch=True, geolocation=dict(latitude=51.3217, longitude=0.3728, accuracy=8), permissions=['geolocation', 'camera']); x.route('**/elevation-tiles-prod/**', heights); g = x.new_page(); E = []; g.on('pageerror', lambda e: E.append(str(e))); g.on('console', lambda m: m.type == 'error' and E.append(m.text))
     def start(): g.goto(U); g.wait_for_selector('#go:not([disabled])'); g.click('#go'); g.wait_for_function('Veil.S.me')
     g.goto(U); g.wait_for_selector('#go:not([disabled])'); g.wait_for_timeout(500); g.screenshot(path=f'{OUT}/start.png')
     start(); ok('camera, position and lines all start from one tap', g.evaluate("document.body.classList.contains('on-cam') && Veil.lines().length > 0"))
@@ -37,8 +44,21 @@ with sync_playwright() as p:
     start(); g.evaluate("Object.defineProperty(screen.orientation, 'angle', { get: () => 90, configurable: true })"); r = g.evaluate(SIM, ['android', 91, -4, -90, 20, 8, 0]); v = g.evaluate('Veil.view()'); ok('on its side, the skyline is level', abs(v['r'][2]) < .02 and v['u'][2] > .9, [round(q, 2) for q in v['r'] + v['u']])
     # lining it up by hand
     start(); g.evaluate(SIM, ['ios', 91, -4, 0, 123, 4, 0]); g.mouse.move(200, 300); g.mouse.down(); g.mouse.move(250, 300, steps=5); g.mouse.up(); s = g.evaluate('[Veil.S.hand, Veil.S.held]'); ok('dragging moves it and leaves the compass out', s[1] and s[0] < -1, s); g.wait_for_timeout(400); g.screenshot(path=f'{OUT}/camera.png')
-    for n, at, face, w, h in (('coldrum', '51.3217,0.3728', 91, 390, 844), ('coldrum-line', '51.3217,0.3728', 79, 390, 844), ('bluebell', '51.335,0.4965', 260, 390, 844), ('dover', '51.119,1.3035', 54, 390, 844), ('coldrum-wide', '51.3217,0.3728', 80, 1280, 800), ('coldrum-side', '51.3217,0.3728', 91, 844, 390)):
-        g.set_viewport_size(dict(width=w, height=h)); g.goto(f'{U}?at={at}&face={face}&tilt=-8'); g.wait_for_function("Veil.S.on"); g.wait_for_timeout(700); n == 'bluebell' and g.click('#fold'); g.wait_for_timeout(400); g.screenshot(path=f'{OUT}/{n}.png')
+    # a tap says what a thing is, and leads to the site
+    k = g.evaluate("(() => { const b = Veil.hit().find(h => /Kit/.test(h[4].name)); return b && [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })()"); ok("Kit's Coty is there to be tapped", bool(k), k); g.touchscreen.tap(*k); g.wait_for_timeout(500); q = g.evaluate("[document.querySelector('#card h2')?.textContent, document.querySelector('#card a')?.getAttribute('href'), Veil.S.held]"); ok('and a tap opens its card', q[0] and 'Kit' in q[0] and os.path.exists(q[1] + 'index.html'), q); g.screenshot(path=f'{OUT}/card.png'); g.click('.v-x')
+    # being led to a place: it points the right way and grows as they get nearer
+    g.evaluate("Veil.lead(Veil.lights().find(p => /Kit/.test(p.name)))"); g.wait_for_timeout(3000); q = g.evaluate("[document.querySelector('#aim small').textContent, VeilSound.state()]"); print('led:', q); g.screenshot(path=f'{OUT}/lead-far.png'); lv = [q[1]['level']]
+    for lon, n in ((.4900, 'lead-mid'), (.5015, 'lead-near')):
+        g.evaluate("lon => Veil.here({ coords: { latitude: 51.3201, longitude: lon, accuracy: 5, speed: 0 } })", lon); g.wait_for_timeout(6000); q = g.evaluate("[document.querySelector('#aim small').textContent, VeilSound.state()]"); print('led:', q); lv.append(q[1]['level']); g.screenshot(path=f'{OUT}/{n}.png')
+    ok('its sound grows on the way', lv[0] < lv[1] < lv[2], lv)
+    g.evaluate("Veil.here({ coords: { latitude: 51.32001, longitude: .5025, accuracy: 5, speed: 1.3 } })"); g.wait_for_timeout(700); ok('walking dims it and says to look up', 'Look up' in g.inner_text('#say')); g.wait_for_timeout(5500); ok('and it knows when they are there', g.evaluate("!document.querySelector('#card').hidden && Veil.aim().there")); g.screenshot(path=f'{OUT}/there.png'); g.evaluate("document.querySelector('.v-x').click(); Veil.leave()"); g.wait_for_timeout(300)
+    # the scan, on a real photograph, and with no location at all
+    for i in range(3):
+        g.evaluate('Veil.scan()'); g.wait_for_timeout(1100); i == 0 and g.screenshot(path=f'{OUT}/scan-a.png'); g.wait_for_timeout(1500 if i else 1400); g.wait_for_function('Veil.scanned() && Veil.scanned().done', timeout=40000); print('scan:', g.evaluate("[Veil.scanned().P.length, Veil.scanned().r && Veil.scanned().r.kind, document.querySelector('#card h2').textContent]")); g.screenshot(path=f'{OUT}/scan-{i}.png')
+    with g.expect_download() as dl: g.evaluate("(() => { navigator.canShare = undefined; Veil.keep(); })()")
+    dl.value.save_as(f'{OUT}/kept.jpg'); ok('the picture can be saved', os.path.getsize(f'{OUT}/kept.jpg') > 20000)
+    for n, at, face, tilt, w, h in (('coldrum', '51.3217,0.3728', 82, -8, 390, 844), ('avebury', '51.4262,-1.8528', 352, -14, 390, 844), ('maiden', '50.6972,-2.4672', 200, -12, 390, 844), ('dover', '51.119,1.3035', 54, -8, 390, 844), ('coldrum-wide', '51.3217,0.3728', 80, -8, 1280, 800), ('coldrum-side', '51.3217,0.3728', 91, -8, 844, 390)):
+        g.set_viewport_size(dict(width=w, height=h)); g.goto(f'{U}?at={at}&face={face}&tilt={tilt}'); g.wait_for_function("Veil.S.on"); g.wait_for_function('Veil.land.level() === 15 || Veil.land.failed', timeout=60000); g.wait_for_timeout(2500); g.screenshot(path=f'{OUT}/{n}.png')
     ms = g.evaluate("new Promise(r => { let n = 0, t = performance.now(); const f = () => ++n < 60 ? requestAnimationFrame(f) : r((performance.now() - t) / 60); requestAnimationFrame(f); })"); print('ms a frame', round(ms, 1))
     # each question refused
     y = b.new_context(viewport=dict(width=390, height=844)); g = y.new_page(); g.add_init_script("navigator.mediaDevices.getUserMedia = () => Promise.reject(Object.assign(Error(), { name: 'NotAllowedError' })); DeviceOrientationEvent.requestPermission = () => Promise.resolve('denied'); navigator.geolocation.watchPosition = (a, no) => { no({ code: 1 }); return 1; }")

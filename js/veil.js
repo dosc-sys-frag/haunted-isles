@@ -1,19 +1,21 @@
-/* The Haunted Isles: the camera test (veil.html). Draws the ley lines, old roads, shapes and places over what the phone's camera sees.
-   A test: it answers whether the picture holds still enough to be worth doing. Nothing leaves the phone.
+/* The Haunted Isles: the camera test (veil.html). Draws the ley lines, old roads, shapes and places over what the phone's camera sees, with the ground under them as motes of light (js/veil-ground.js),
+   and looks for shapes in the picture (js/veil-scan.js). James tried the first one on 28 December 2026: "It worked really well", but "it's lacking in magic".
+   The camera's picture never leaves the phone. The heights of the ground are asked for by the square mile or so, from a public map.
 
    How it knows where the camera points. A phone gives two readings. One is steady but doesn't know where north is (deviceorientation: alpha starts anywhere).
    The other knows north but wanders (webkitCompassHeading on an iPhone, deviceorientationabsolute on Android). So the picture turns with the steady one,
    and the compass only corrects it slowly. Once somebody has lined the picture up by hand, the compass is left out until they ask for it back.
 
-   For checking on a computer: veil.html?at=51.3217,0.3728&face=91&tilt=-4 */
+   For checking on a computer: veil.html?at=51.3217,0.3728&face=91&tilt=-4   and &figures=1 for the numbers */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s), RAD = Math.PI / 180, MI = 1609.344, TAU = Math.PI * 2;
   const wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180, turn = (a) => ((a % 360) + 360) % 360;
   const cv = $("#see"), c = cv.getContext("2d"), cam = $("#cam"), Q = new URLSearchParams(location.search);
   const COL = { haunt: "150,226,214", folk: "104,158,235", strange: "255,142,82", stones: "236,200,104", ley: "255,214,120", road: "206,170,252", shape: "214,228,248" };
-  const S = { me: null, near: 0, acc: null, fake: false, far: 10, fov: 60, up: 60, hand: 0, held: false, look: { az: 0, el: -4 }, on: false };
-  let DATA = null, LINES = [], LIGHTS = [], HERE = [], close = null, W = 0, H = 0, D = 1, watch = 0, stream = null, lock = null, began = 0;
+  const land = Ground($("#ground")), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const S = { me: null, near: 0, acc: null, fake: false, far: 10, fov: 60, up: 30, hand: 0, held: false, look: { az: 0, el: -4 }, on: false };
+  let DATA = null, LINES = [], LIGHTS = [], HERE = [], HIT = [], LHIT = [], close = null, sel = null, scan = null, lastKind = [], aim = null, walking = 0, W = 0, H = 0, D = 1, watch = 0, stream = null, lock = null, began = 0;
 
   /* ---------- sums on the globe ---------- */
   /* metres east and north of where they're standing, by true direction and distance, so that a place a long way off still lies the right way */
@@ -73,27 +75,41 @@
   /* ---------- what there is to draw ---------- */
   const got = Promise.all(["guide", "ancient", "shapes"].map((f) => fetch("data/" + f + ".json").then((r) => { if (!r.ok) throw Error(f); return r.json(); }))).then(([g, a, s]) => { DATA = { g, a, s }; ready(); });
   got.catch(() => { $("#go").textContent = "The map didn't load"; say("The map didn't load. Check your signal, then open this page again."); });
+  /* what a tap says about something, and where on the site it goes */
+  const pic = (im, et) => (im ? { f: "img/" + im.f + "_t.jpg", p: im.p } : et ? { f: "img/" + et.f + ".jpg" } : null);
+  const few = (t) => { let o = ""; for (const z of (t || "").split("\n\n")[0].match(/[^.!?]+[.!?]+["\u201d\u2019']?\s*/g) || [t || ""]) { if (o && (o + z).length > 210) break; o += z; } return o.trim(); };
   function lay_all() {
-    if (!DATA || !S.me) return; const { g, a, s } = DATA, R = S.far * MI, P = []; LINES = []; HERE = []; close = null;
-    const add = (lon, lat, n, k, rank) => { const p = lay(lon, lat); if (p.d > R || P.some((q) => Math.hypot(q.e - p.e, q.n - p.n) < (rank ? 350 : 60))) return; P.push(Object.assign(p, { name: n, k, rank })); };
-    g.places.forEach((p) => add(p.lon, p.lat, p.n, p.k, 0)); g.haunts.forEach((h) => add(h[0], h[1], h[2], "haunt", 0)); a.forEach((h) => add(h[0], h[1], h[2], "stones", 0));
-    const line = (n, k, ll) => {
-      const L = { n, k, runs: [], d: 1e12 }; let run = [];
+    if (!DATA || !S.me) return; const { g, a, s } = DATA, R = S.far * MI, P = [], was = sel && sel.id; LINES = []; HERE = []; close = null;
+    const add = (lon, lat, n, k, rank, info) => { const p = lay(lon, lat); if (p.d > R || P.some((q) => Math.hypot(q.e - p.e, q.n - p.n) < (rank ? 350 : 60))) return; P.push(Object.assign(p, { lon, lat, name: n, k, rank, z: land.at(p.e, p.n), h: (Math.abs(lon * 7919 + lat * 104729) % 1), id: k + n }, info)); };
+    g.places.forEach((p) => add(p.lon, p.lat, p.n, p.k, 0, { pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/" }));
+    g.haunts.forEach((h) => add(h[0], h[1], h[2], "haunt", 0, { pl: h[7], text: () => few(h[3]), im: () => pic(h[9], h[8]), href: "index.html#s-" + h[6] })); a.forEach((h) => add(h[0], h[1], h[2], "stones", 0, { pl: h[7], text: () => few(h[4]), im: () => pic(h[9], h[8]), href: "index.html#a-" + h[6] }));
+    const line = (n, k, ll, info) => {
+      const L = Object.assign({ n, name: n, line: true, k, runs: [], d: 1e12, id: k + n }, info); let run = [];
       for (let i = 1; i < ll.length; i++) {
         const [x0, y0] = ll[i - 1], [x1, y1] = ll[i], len = Math.max(1, Math.hypot((x1 - x0) * Math.cos(y0 * RAD), y1 - y0) * 111195);
         for (let m = 0; ;) {   /* short steps close by and long ones far off */
           const u = Math.min(1, m / len), p = lay(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u);
-          if (p.d < L.d) { L.d = p.d; L.az = p.az; } if (p.d <= R) run.push(p); else if (run.length) { L.runs.push(run); run = []; }
+          if (p.d < L.d) { L.d = p.d; L.az = p.az; } if (p.d <= R) { p.z = land.at(p.e, p.n); run.push(p); } else if (run.length) { L.runs.push(run); run = []; }
           if (u >= 1) break; m += p.d > R ? Math.max(20, p.d - R) : Math.max(5, p.d * 0.07);
         }
       }
       if (run.length) L.runs.push(run); if (L.runs.length) LINES.push(L); if (k !== "shape" && (!close || L.d < close.d)) close = L;
     };
-    g.leys.forEach((l) => { const k = l.k === "road" || l.k === "path" ? "road" : "ley"; line(l.n, k, l.ll); l.ll.forEach((q, i) => l.m && l.m[i] && add(q[0], q[1], l.m[i].split(",")[0], k, 1)); });
+    const WHAT = { ley: "Ley line", long: "Ley line", sky: "Line to the sun", built: "Built in a line", road: "Old road", path: "Corpse road" };
+    g.leys.forEach((l) => { const k = l.k === "road" || l.k === "path" ? "road" : "ley"; line(l.n, k, l.ll, { pl: (WHAT[l.k] || "") + (l.who ? (l.who.length < 60 ? ", " + l.who : "") : ""), text: () => few((l.story || [])[0] || l.note), href: "index.html#l-" + l.id }); l.ll.forEach((q, i) => l.m && l.m[i] && add(q[0], q[1], l.m[i].split(",")[0], k, 1, { pl: "On " + l.n.replace(/^The /, "the "), text: () => few(l.note), go: "Read about " + l.n.replace(/^The /, "the "), href: "index.html#l-" + l.id })); });
     const at = (o, mi, t) => [o[0] + mi * Math.sin(t) / (69.17 * Math.cos((o[1] + mi * Math.cos(t) / 138.1) * RAD)), o[1] + mi * Math.cos(t) / 69.05];
-    s.forEach((x) => { if (x.ley) return; if (x.ring) line(x.n, "shape", Array.from({ length: 121 }, (_, i) => at(x.ring.o, x.ring.mi, i / 120 * TAU))); if (x.poly) line(x.n, "shape", x.poly.concat([x.poly[0]])); (x.pts || []).forEach((p) => add(p.lon, p.lat, p.n, "shape", 1)); });
-    LIGHTS = P.filter((p) => p.d > 200).sort((p, q) => p.d - q.d); HERE = P.filter((p) => p.d <= 200);
+    s.forEach((x) => { if (x.ley) return; const inf = { pl: "Seen by " + x.who + " " + x.when, text: () => x.tag + ".", href: "index.html#g-" + x.id }; if (x.ring) line(x.n, "shape", Array.from({ length: 121 }, (_, i) => at(x.ring.o, x.ring.mi, i / 120 * TAU)), inf); if (x.poly) line(x.n, "shape", x.poly.concat([x.poly[0]]), inf); (x.pts || []).forEach((p) => add(p.lon, p.lat, p.n, "shape", 1, { pl: "On " + x.n.replace(/^The /, "the "), text: () => x.tag + ".", go: "See the shape", href: "index.html#g-" + x.id })); });
+    LIGHTS = P.filter((p) => p.d > 200).sort((p, q) => p.d - q.d); HERE = P.filter((p) => p.d <= 200); if (was) sel = LIGHTS.concat(HERE, LINES).find((x) => x.id === was) || null;
   }
+  land.on = () => S.on && lay_all();
+
+  /* ---------- being led to a place ---------- */
+  const near_ = () => { const d = Math.max(aim.d, 1); return Math.max(0, Math.min(1, 1 - Math.log(d / 25) / Math.log(320))); };   /* nothing at 5 miles, everything at 25 yards */
+  function lead(p) {
+    aim = Object.assign({}, p, { there: false }); if (S.me) { const l = lay(aim.lon, aim.lat); Object.assign(aim, l); if (aim.d > S.far * MI) { $("#far").value = Math.min(100, Math.ceil(Math.log(aim.d / MI * 1.15) / Math.log(150) * 100)); far(); } }
+    shut(); $("#aim b").textContent = aim.name; $("#aim").hidden = false; document.body.classList.add("aimed"); VeilSound.start();
+  }
+  function leave() { aim = null; $("#aim").hidden = true; document.body.classList.remove("aimed"); VeilSound.quiet(); }
 
   /* ---------- drawing ---------- */
   const say_far = (d) => (d < 0.1 * MI ? Math.round(d / 0.9144 / 10) * 10 + " yards" : d < 0.5 * MI ? Math.round(d / 0.9144 / 50) * 50 + " yards" : (d / MI < 10 ? (d / MI).toFixed(1) : Math.round(d / MI)) + " miles").replace(/^1\.0 miles/, "1 mile");
@@ -101,50 +117,169 @@
   /* how many dots on the screen one unit of slope is. The figure for the camera's view is for the long side of its picture, and part of that picture is cut off to fill the screen */
   function lens() { let vw = cam.videoWidth, vh = cam.videoHeight; if (!vw || !document.body.classList.contains("on-cam")) { vw = W < H ? 9 : 16; vh = W < H ? 16 : 9; } return Math.max(W / vw, H / vh) * Math.max(vw, vh) / 2 / Math.tan(S.fov * RAD / 2); }
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  /* ---------- things painted once ---------- */
+  const paint = (w, h, f) => { const x = document.createElement("canvas"); x.width = w; x.height = h; f(x.getContext("2d")); return x; };
+  const GLOW = {}, glow = (rgb) => GLOW[rgb] || (GLOW[rgb] = paint(128, 128, (g) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,255,255,1)"); q.addColorStop(0.09, "rgba(" + rgb + ",.95)"); q.addColorStop(0.3, "rgba(" + rgb + ",.34)"); q.addColorStop(0.62, "rgba(" + rgb + ",.09)"); q.addColorStop(1, "rgba(" + rgb + ",0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }));
+  const FOG = paint(512, 160, (g) => { for (let i = 0, r = 5; i < 60; i++) { const n = () => (r = (r * 16807) % 2147483647) / 2147483647, x = 90 + n() * 332, y = 50 + n() * 62, z = 28 + n() * 58, q = g.createRadialGradient(x, y, 0, x, y, z); q.addColorStop(0, "rgba(168,206,224,.085)"); q.addColorStop(1, "rgba(168,206,224,0)"); g.fillStyle = q; g.fillRect(0, 0, 512, 160); } });
+  const puff = (rgb, x, y, r, a) => { if (a <= 0.01) return; c.globalAlpha = Math.min(1, a); c.drawImage(glow(rgb), x - r, y - r, r * 2, r * 2); c.globalAlpha = 1; };
+
+  /* ---------- the wisps ---------- lights that wander about in front of you. They're curious, and they don't like being looked at for long */
+  const WISP = Array.from({ length: 7 }, (_, i) => ({ az: i * 51 + 11, el: -3 + (i % 3) * 3, v: 0, seen: 0, t: i * 9.7, rgb: ["150,226,214", "168,206,255", "255,190,120"][i % 3], tail: [], away: 0 }));
+  function wisps(to, px, V, dt, t) {
+    const az = Math.atan2(V.f[0], V.f[1]) / RAD, el = Math.asin(V.f[2]) / RAD;
+    for (const w of WISP) {
+      const d = wrap(w.az - az), look = Math.hypot(d, w.el - el) < 7; w.seen = look ? w.seen + dt : Math.max(0, w.seen - dt * 0.5); if (w.seen > 2.4 && !w.away) w.away = t; if (w.away && t - w.away > 2.2) { w.away = 0; w.seen = 0; }
+      const go = w.away ? 26 * Math.sin(Math.min(1, (t - w.away) / 2.2) * Math.PI) * (d < 0 ? -1 : 1) : Math.sin(t * 0.23 + w.t) * 2.6 + Math.sin(t * 0.61 + w.t * 3) * 1.7 + (Math.abs(d) > 38 && Math.abs(d) < 80 ? -Math.sign(d) * 1.4 : 0);
+      w.az += go * dt; const wantEl = -1.5 + Math.sin(t * 0.31 + w.t * 2) * 4 + Math.sin(t * 0.83 + w.t) * 1.6 + (w.away ? 5 : 0); w.el += (wantEl - w.el) * Math.min(1, dt * 0.8);
+      const D = 30 + 14 * Math.sin(t * 0.17 + w.t), ce = Math.cos(w.el * RAD), q = [D * Math.sin(w.az * RAD) * ce, D * Math.cos(w.az * RAD) * ce, D * Math.sin(w.el * RAD)]; w.tail.unshift(q); if (w.tail.length > 26) w.tail.pop();
+      const a = (0.55 + 0.45 * Math.sin(t * 1.3 + w.t * 5)) * (w.away ? 0.5 : 1); for (let i = w.tail.length - 1; i >= 0; i -= i > 6 ? 2 : 1) { const p = to(...w.tail[i]); if (p[2] < 1) continue; const [x, y] = px(p), k = 1 - i / 27; puff(w.rgb, x, y, i ? 3 + 7 * k : 17 + 5 * Math.sin(t * 2.1 + w.t), i ? 0.2 * k * a : a); }
+    }
+  }
+  /* now and then something crosses the sky, slowly, and nobody says what it was */
+  const SKY = { next: 24, from: 0, at: 0, el: 0 };
+  function sky(to, px, V, t) {
+    if (t > SKY.next) { SKY.at = t; SKY.from = Math.atan2(V.f[0], V.f[1]) / RAD - 34; SKY.el = 14 + 9 * Math.abs(Math.sin(t)); SKY.next = t + 55 + 40 * Math.abs(Math.sin(t * 3)); } const u = (t - SKY.at) / 13; if (!SKY.at || u > 1) return;
+    for (let i = 0; i < 3; i++) { const a = (SKY.from + 68 * (u * u * (3 - 2 * u)) + (i - 1) * 1.5) * RAD, e = (SKY.el + 3 * Math.sin(u * 5) + (i === 1 ? 1.3 : 0)) * RAD, p = to(1e4 * Math.sin(a) * Math.cos(e), 1e4 * Math.cos(a) * Math.cos(e), 1e4 * Math.sin(e)); if (p[2] > 1) puff("255,176,110", ...px(p), 9 + 3 * Math.sin(t * 5 + i), Math.sin(u * Math.PI) * 0.9); }
+  }
+
+  /* each kind of place has a light that behaves in its own way */
+  function light(p, x, y, near, t, dim) {
+    const rgb = COL[p.k] || COL.haunt, s = p.h * 50, b = 0.72 + 0.2 * Math.sin(t * (0.9 + p.h) + s) + 0.12 * Math.sin(t * 5.3 + s * 3), r = (15 + 38 * near) * (p.rank ? 0.7 : 1), a = b * dim * (p.rank ? 0.6 : 1); puff(rgb, x, y, r * (0.9 + 0.15 * b), a); if (p.rank || calm) return;
+    if (p.k === "haunt") for (let i = 0; i < 9; i++) { const u = (t * 0.16 + i / 9 + p.h) % 1; puff(rgb, x + Math.sin(u * 7 + t * 0.8 + s) * (3 + 12 * u) * (0.6 + near), y - u * (38 + 56 * near), (4 + 10 * u) * (0.7 + near), 0.34 * Math.sin(u * Math.PI) * dim); }   /* breath going up */
+    else if (p.k === "strange") for (let i = 0; i < 6; i++) { const u = (t * (0.3 + 0.07 * i) + i * 0.37 + p.h) % 1, g = i * 2.4 + s; puff(rgb, x + Math.cos(g) * u * (18 + 30 * near), y - u * (22 + 40 * near) + u * u * 12, 3.4 * (1 - u * 0.6), 0.9 * (1 - u) * dim); }   /* embers */
+    else if (p.k === "folk") for (let i = 0; i < 4; i++) { const g = t * (0.9 + 0.1 * i) + i * TAU / 4 + s, q = 11 + 17 * near; puff(rgb, x + Math.cos(g) * q, y + Math.sin(g) * q * 0.34 - 4, 5, (0.55 + 0.3 * Math.sin(g)) * dim); }   /* a dance in a ring */
+    else if (p.k === "stones") { const h = (46 + 76 * near) * (0.86 + 0.14 * Math.sin(t * 0.6 + s)), q = c.createLinearGradient(0, y, 0, y - h); q.addColorStop(0, "rgba(" + rgb + "," + 0.42 * dim + ")"); q.addColorStop(1, "rgba(" + rgb + ",0)"); c.fillStyle = q; const w = 2.4 + 4 * near; c.beginPath(); c.moveTo(x - w, y); c.lineTo(x - w * 0.3, y - h); c.lineTo(x + w * 0.3, y - h); c.lineTo(x + w, y); c.fill(); }   /* a shaft standing on it */
+  }
+
+  /* somebody standing there, made of light. It's never quite still and never quite all there */
+  const WHO = paint(220, 520, (g) => {
+    const b = paint(220, 520, (q) => { q.fillStyle = "#fff"; q.beginPath(); q.ellipse(110, 62, 23, 30, 0, 0, TAU); q.fill();   /* a head, a neck, sloping shoulders, and a long dress or a cloak */
+      q.beginPath(); q.moveTo(101, 84); q.lineTo(119, 84); q.bezierCurveTo(122, 104, 150, 106, 160, 128); q.bezierCurveTo(170, 160, 168, 214, 162, 252); q.bezierCurveTo(166, 330, 184, 420, 190, 520); q.lineTo(30, 520); q.bezierCurveTo(36, 420, 54, 330, 58, 252); q.bezierCurveTo(52, 214, 50, 160, 60, 128); q.bezierCurveTo(70, 106, 98, 104, 101, 84); q.fill(); });
+    for (const [z, a] of [[26, 0.55], [11, 0.6], [4, 0.5]]) { g.save(); g.globalAlpha = a; g.shadowColor = "rgb(196,238,242)"; g.shadowBlur = z; g.shadowOffsetX = 1000; g.drawImage(b, -1000, 0); g.restore(); }
+    g.globalCompositeOperation = "destination-in"; const f = g.createLinearGradient(0, 0, 0, 520); f.addColorStop(0, "rgba(0,0,0,1)"); f.addColorStop(0.3, "rgba(0,0,0,.8)"); f.addColorStop(0.62, "rgba(0,0,0,.4)"); f.addColorStop(0.95, "rgba(0,0,0,0)"); g.fillStyle = f; g.fillRect(0, 0, 220, 520);
+  });
+  function figure(x, y, h, t, a) {
+    const s = 0.62 + 0.2 * Math.sin(t * 0.9) + 0.18 * Math.sin(t * 2.7), w = h * 220 / 520, N = 52, Y = (i) => Math.round((y - h + i / N * h) * D) / D;
+    for (const [k, o] of [[0, 0.95], [1, 0.3]]) { c.globalAlpha = Math.min(1, a * s * o); for (let i = 0; i < N; i++) { const v = i / N, dx = (Math.sin(t * 1.1 + v * 5 + k * 2) * 0.03 + Math.sin(t * 2.9 - v * 13 + k) * 0.014) * h * v * (1 + k * 2.4) + Math.sin(t * 0.5) * h * 0.012, W_ = w * (1 + k * 0.12); c.drawImage(WHO, 0, i * 10, 220, 10, x - W_ / 2 + dx, Y(i), W_, Y(i + 1) - Y(i)); } } c.globalAlpha = 1;
+  }
+  function led(to, px, V, t, ez) {
+    const l = lay(aim.lon, aim.lat), z = land.at(l.e, l.n); Object.assign(aim, l); const s = near_(), az = Math.atan2(V.f[0], V.f[1]) / RAD, off = wrap(l.az - az), rgb = COL[aim.k] || COL.haunt; VeilSound.feel(s, Math.sin(off * RAD), Math.max(0, Math.cos(off * RAD)) ** 2);
+    /* a trail of sparks over the ground, going there ahead of you */
+    const L = Math.log(Math.min(l.d, 6000) / 5), ue = l.e / l.d, un = l.n / l.d; for (let i = 0; i < 64 && l.d > 12; i++) { const u = calm ? i / 64 : (t * (0.055 + 0.012 * (i % 5)) + i * 0.618) % 1, d = 5 * Math.exp(u * L), w = d * 0.035 * Math.sin(u * 23 + i * 4 + t * 0.6), e = ue * d - un * w, n = un * d + ue * w, p = to(e, n, land.at(e, n) - ez + d * 0.012 * (1 + Math.sin(t * 2 + i))); if (p[2] < 1) continue; const q = px(p); if (q[0] < -20 || q[0] > W + 20) continue; puff(rgb, q[0], q[1], 3.5 + 9 / (1 + d / 40) + 2.5 * Math.sin(t * 6 + i * 7), Math.sin(u * Math.PI) * (0.55 + 0.45 * s)); }
+    const v = to(l.e, l.n, z - ez); if (v[2] > 1) { const [x, y] = px(v), r = 44 + 120 * s, h = Math.max(70 + 110 * s, Math.min(H * 0.62, shot.F * 2.1 / l.d)); const who = aim.k === "haunt" || aim.k === "folk"; puff(rgb, x, y - 6, r * (who ? 0.6 : 0.9 + 0.12 * Math.sin(t * 1.4)), (0.5 + 0.4 * s) * (who ? 0.5 : 1));
+      for (let i = 0; i < 3; i++) { const u = (t * (0.2 + 0.35 * s) + i / 3) % 1; c.strokeStyle = "rgba(" + rgb + "," + 0.5 * (1 - u) + ")"; c.lineWidth = 1.4; c.beginPath(); c.ellipse(x, y, 10 + u * (50 + 90 * s), (10 + u * (50 + 90 * s)) * 0.3, 0, 0, TAU); c.stroke(); }
+      for (let i = 0; i < 6 + 16 * s; i++) { const u = (t * (0.24 + 0.05 * (i % 4)) + i * 0.39) % 1, g = i * 2.4 + t * 0.5; puff(i % 3 ? rgb : "255,226,170", x + Math.cos(g) * (8 + 34 * s) * (1 - u * 0.5), y - u * h * 1.15, 3.6, 0.85 * Math.sin(u * Math.PI)); }
+      if (who) figure(x, y, h, t, 0.45 + 0.55 * s); }
+    /* the detector: a thread along the top that shivers, more as you get nearer and turn towards it */
+    const face = Math.max(0, Math.cos(off * RAD)) ** 4, amp = (2 + 17 * s) * (0.18 + 0.82 * face), y0 = $("#aim").getBoundingClientRect().bottom + 20; for (const [w, a] of [[6, 0.14], [1.6, 0.95]]) { c.beginPath(); for (let x = 20; x <= W - 20; x += 3) { const m = Math.exp(-(((x - W / 2 - Math.max(-1, Math.min(1, off / 60)) * W * 0.4) / (W * 0.16)) ** 2)), y = y0 + amp * m * (Math.sin(x * 0.19 + t * 9) * 0.6 + Math.sin(x * 0.31 - t * 13.7) * 0.4 + Math.sin(x * 0.07 + t * 3.1) * 0.5); x === 20 ? c.moveTo(x, y) : c.lineTo(x, y); } c.strokeStyle = "rgba(" + rgb + "," + a + ")"; c.lineWidth = w; c.stroke(); }
+    if (Math.abs(off) > 24) { const r = off > 0, x = r ? W - 26 : 26, y = H * 0.44, b = 7 * Math.sin(t * 2.6); c.strokeStyle = "rgba(255,226,170,.95)"; c.lineWidth = 2.6; c.beginPath(); c.moveTo(x - (r ? 10 : -10) + (r ? b : -b), y - 17); c.lineTo(x + (r ? b : -b), y); c.lineTo(x - (r ? 10 : -10) + (r ? b : -b), y + 17); c.stroke(); puff(rgb, r ? W : 0, y, 90, 0.4); }
+    const text = l.d < 30 ? "You're there" : say_far(l.d) + " " + PTS[Math.round(l.az / 45) % 8] + (Math.abs(off) < 12 ? ", straight ahead" : Math.abs(off) > 150 ? ", behind you" : off > 0 ? ", to your right" : ", to your left"), el = $("#aim small"); if (el.textContent !== text) el.textContent = text;
+    if (l.d < 30 && !aim.there) { aim.there = true; const p = aim; VeilSound.tap(p.k); setTimeout(() => { if (aim === p && $("#card").hidden && !scan) card(p); }, 1600); }
+  }
+
+  let shot = { V: null, F: 1 }, was = 0;
+  /* the lines are drawn as if from a little way up. Close to a place they are being led to, that comes down to their own eyes, so that the light stands where the place is */
+  const eye = () => land.at(0, 0) + 1.6 + S.up * (aim && S.me ? Math.min(1, Math.max(0, (aim.d - 40) / 700)) : 1);
   function draw() {
-    const V = view(), F = lens(), R = S.far * MI; c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); if (!S.me) return V;
+    const V = view(), F = lens(), R = S.far * MI, now = performance.now(), t = calm ? 3 : now / 1000, dt = Math.min(0.06, (now - was) / 1000 || 0.016), ez = eye(); was = now; shot = { V, F }; land.eye(Math.round(ez * 2) / 2); land.draw(V, F, W, H, ez, t, R, scan ? (now - scan.t0) / 1000 : -1);
+    c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); HIT = []; LHIT = [];
     const to = (e, n, z) => { const p = [e, n, z]; return [dot(p, V.r), dot(p, V.u), dot(p, V.f)]; }, px = (p) => [W / 2 + F * p[0] / p[2], H / 2 - F * p[1] / p[2]];
     /* a piece from a to b, with whatever is behind the camera cut off */
     const seg = (a, b) => { const N = 1; if (a[2] < N && b[2] < N) return null; if (a[2] < N || b[2] < N) { const t = (N - a[2]) / (b[2] - a[2]), m = a.map((v, i) => v + (b[i] - v) * t); if (a[2] < N) a = m; else b = m; } return [px(a), px(b)]; };
-    /* the level skyline, faint, to judge the tilt by */
-    if (!live() && !document.body.classList.contains("on-cam")) { const e = Math.asin(V.f[2]); document.getElementById("land").style.transform = "translateY(" + Math.max(-H * 0.49, Math.min(H * 0.49, F * Math.tan(e))) + "px) scaleY(2.2)"; }
-    c.lineCap = "round"; c.lineWidth = 1; c.strokeStyle = "rgba(190,214,236,.28)"; c.beginPath();
-    for (let i = 0; i < 72; i++) { const a = i * 5 * RAD, b = (i + 1) * 5 * RAD, s = seg(to(1e5 * Math.sin(a), 1e5 * Math.cos(a), 0), to(1e5 * Math.sin(b), 1e5 * Math.cos(b), 0)); if (s) { c.moveTo(...s[0]); c.lineTo(...s[1]); } } c.stroke();
-    const taken = [], TAG = [];
-    c.lineCap = "butt";
+    if (!document.body.classList.contains("on-cam")) { const e = Math.asin(V.f[2]); $("#land").style.transform = "translateY(" + Math.max(-H * 0.49, Math.min(H * 0.49, F * Math.tan(e))) + "px) scaleY(2.2)"; }
+    c.globalCompositeOperation = "lighter";
+    /* mist lying along the skyline, and moving */
+    for (let i = 0; i < 16; i++) { const a = (i * 22.5 + t * (0.25 + 0.11 * (i % 4)) * (i % 2 ? 1 : -1)) * RAD, p = to(1e4 * Math.sin(a), 1e4 * Math.cos(a), -110 - 130 * (i % 3)); if (p[2] < 3000) continue; const [x, y] = px(p), w = F * 0.62, h = F * 0.15; c.globalAlpha = 0.36 + 0.22 * Math.sin(t * 0.21 + i * 2); c.drawImage(FOG, x - w / 2, y - h / 2, w, h); } c.globalAlpha = 1;
+    if (!calm) sky(to, px, V, t);
+    const taken = [], TAG = [], ARR = []; c.lineCap = "round";
+    /* the lines, laid over the real ground. Light runs along them, away from you, and where a hill is in the way they show through it faintly */
     for (const L of LINES) {
-      let best = null;
-      for (const run of L.runs) { let a = to(run[0].e, run[0].n, -S.up); for (let i = 1; i < run.length; i++) {
-        const b = to(run[i].e, run[i].n, -S.up), s = seg(a, b); a = b; if (!s) continue; const [p, q] = s; if (Math.max(p[0], q[0]) < -60 || Math.min(p[0], q[0]) > W + 60 || Math.max(p[1], q[1]) < -60 || Math.min(p[1], q[1]) > H + 60) continue;
-        const d = (run[i].d + run[i - 1].d) / 2, f = Math.max(0.16, 1 - Math.sqrt(d / R)), w = Math.max(1.2, Math.min(7, 1500 / (d + 200)));
-        c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.strokeStyle = "rgba(" + COL[L.k] + "," + 0.2 * f + ")"; c.lineWidth = w * 4 + 3; c.stroke(); c.strokeStyle = "rgba(" + COL[L.k] + "," + Math.min(1, 0.25 + 0.8 * f) + ")"; c.lineWidth = w; c.stroke();
-        const y = Math.abs(q[1] - H * 0.62); if (q[0] > W * 0.12 && q[0] < W * 0.88 && q[1] < H - 150 && (!best || y < best.y)) best = { x: q[0], q: q[1], y, d };
+      let best = null; const on = sel === L ? 1.7 : 1;
+      for (const run of L.runs) { let a = to(run[0].e, run[0].n, run[0].z + 0.5 - ez); for (let i = 1; i < run.length; i++) {
+        const r = run[i], b = to(r.e, r.n, r.z + 0.5 - ez), s = seg(a, b); a = b; if (!s) continue; const [p, q] = s; if (Math.max(p[0], q[0]) < -60 || Math.min(p[0], q[0]) > W + 60 || Math.max(p[1], q[1]) < -60 || Math.min(p[1], q[1]) > H + 60) continue;
+        const d = (r.d + run[i - 1].d) / 2, hid = land.hidden(r.e, r.n, r.z), f = Math.max(0.14, 1 - Math.sqrt(d / R)) * (hid ? 0.3 : 1) * on, w = Math.max(1.1, Math.min(6, 900 / (d + 160))), g = Math.log(d + 30) * 5.2 - t * 1.9 + L.d % 7, v = Math.pow(0.5 + 0.5 * Math.sin(g), 5), m = 0.62 + 0.38 * Math.sin(g * 0.31 + 2);
+        c.lineCap = "butt"; c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.strokeStyle = "rgba(" + COL[L.k] + "," + (0.07 + 0.1 * v) * f * m + ")"; c.lineWidth = w * 4 + 5; c.stroke(); c.strokeStyle = "rgba(" + COL[L.k] + "," + (0.12 + 0.2 * v) * f * m + ")"; c.lineWidth = w * 1.9 + 2; c.stroke(); c.lineCap = "round"; c.strokeStyle = "rgba(" + COL[L.k] + "," + Math.min(1, (0.16 + 0.6 * f) * m + 0.6 * v * f) + ")"; c.lineWidth = w * 0.7; c.stroke();
+        LHIT.push([p, q, L]); if (v > 0.93 && !hid && !calm) puff(COL[L.k], q[0], q[1], 6 + 3 * w, 0.2 * f);
+        const y = Math.abs(q[1] - H * 0.6); if (!hid && q[0] > W * 0.12 && q[0] < W * 0.88 && q[1] < H - 170 && (!best || y < best.y)) best = { x: q[0], q: q[1], y, d };
       } }
       if (best) TAG.push(Object.assign(best, { L }));
     }
+    for (const p of LIGHTS) { const z = p.z - ez, v = to(p.e, p.n, z); if (v[2] < 1) continue; const [x, y] = px(v); if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue; const near = 1 - Math.sqrt(p.d / R), hid = land.hidden(p.e, p.n, p.z + 6); p.hid = hid; light(p, x, y, near, t, (aim && aim.name === p.name ? 0.35 : hid ? 0.5 : 1) * (sel === p ? 1.4 : 1)); ARR.push({ p, x, y, near, hid }); HIT.push([x - 22, y - 22, x + 22, y + 22, p]); }
+    if (aim && S.me) led(to, px, V, t, ez);
+    if (!calm) wisps(to, px, V, dt, t);
+    c.globalCompositeOperation = "source-over";
+    if (sel && !sel.line) { const o = ARR.find((o) => o.p === sel); if (o) { c.strokeStyle = "#ffcf87"; c.lineWidth = 1.6; c.beginPath(); c.arc(o.x, o.y, 15 + 1.5 * Math.sin(t * 2.4), 0, TAU); c.stroke(); } }
+    const busy = scan && now - scan.t0 < 1e9 ? 0.28 : 1;   /* the names step back while a shape is being looked at */
     const free = (x, y, w, h) => !taken.some((b) => x < b[2] + 5 && x + w > b[0] - 5 && y < b[3] + 2 && y + h > b[1] - 2);
-    const word = (t, x, y, col) => { c.lineWidth = 4; c.lineJoin = "round"; c.strokeStyle = "rgba(4,8,12,.85)"; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); };
-    /* the places: a light on the skyline at its true direction, and its name on a stem above. The nearest are written first and take the lowest room */
-    c.textBaseline = "top"; const up = V.u[2] < 0 ? -1 : 1; let shown = 0;
-    for (const p of LIGHTS) {
-      const v = to(p.e, p.n, 0); if (v[2] < 1) continue; const [x, y] = px(v); if (x < -20 || x > W + 20 || y < -40 || y > H + 40) continue;
-      const near = 1 - Math.sqrt(p.d / R), r = 9 + 24 * near, rgb = COL[p.k] || COL.haunt, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(0.16, "rgba(" + rgb + ",.9)"); g.addColorStop(0.5, "rgba(" + rgb + ",.25)"); g.addColorStop(1, "rgba(" + rgb + ",0)"); c.globalAlpha = p.rank ? 0.7 : 1; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.globalAlpha = 1;
-      if (shown > 16 || x < 0 || x > W) continue; const fs = Math.round(14 + 5 * near); c.font = fs + 'px "IM Fell English",Georgia,serif'; const w1 = c.measureText(p.name).width, far = say_far(p.d); c.font = "13px Spectral,Georgia,serif"; const w = Math.max(w1, c.measureText(far).width), h = fs + 17, x0 = Math.max(8, Math.min(W - w - 8, x - w / 2));
-      for (let k = 0; k < 8; k++) { const y0 = y - 22 - h - k * 19; if (y0 < 30 || !free(x0, y0, w, h)) continue; taken.push([x0, y0, x0 + w, y0 + h]); shown++;
-        c.strokeStyle = "rgba(" + rgb + ",.45)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x, y0 + h + 1); c.stroke();
-        c.font = fs + 'px "IM Fell English",Georgia,serif'; word(p.name, x0 + (w - w1) / 2, y0, p.rank ? "#d5d9d6" : "#fff"); c.font = "13px Spectral,Georgia,serif"; word(far, x0 + (w - c.measureText(far).width) / 2, y0 + fs + 1, "#c4cdd0"); break; }
+    const word = (t, x, y, col) => { c.lineWidth = 4; c.lineJoin = "round"; c.strokeStyle = "rgba(4,8,12,.8)"; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); };
+    c.textBaseline = "top"; let shown = 0;
+    for (const { p, x, y, near, hid } of ARR) {
+      if (shown > 14 || x < 0 || x > W) continue; const rgb = COL[p.k] || COL.haunt, fs = Math.round(14 + 5 * near); c.font = fs + 'px "IM Fell English",Georgia,serif'; const w1 = c.measureText(p.name).width, far = say_far(p.d); c.font = "13px Spectral,Georgia,serif"; const w = Math.max(w1, c.measureText(far).width), h = fs + 17, x0 = Math.max(8, Math.min(W - w - 8, x - w / 2));
+      for (let k = 0; k < 8; k++) { const y0 = y - 30 - 18 * near - h - k * 19; if (y0 < 30 || !free(x0, y0, w, h)) continue; taken.push([x0, y0, x0 + w, y0 + h]); shown++; HIT.push([x0 - 4, y0 - 4, x0 + w + 4, y0 + h + 4, p]); c.globalAlpha = busy * (hid ? 0.72 : 1);
+        const q = c.createLinearGradient(0, y0 + h, 0, y); q.addColorStop(0, "rgba(" + rgb + ",0)"); q.addColorStop(1, "rgba(" + rgb + ",.6)"); c.strokeStyle = q; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x, y0 + h + 1); c.stroke();
+        c.font = fs + 'px "IM Fell English",Georgia,serif'; word(p.name, x0 + (w - w1) / 2, y0, p.rank ? "#d5d9d6" : "#fff"); c.font = "13px Spectral,Georgia,serif"; word(far, x0 + (w - c.measureText(far).width) / 2, y0 + fs + 1, "#c4cdd0"); c.globalAlpha = 1; break; }
     }
-    /* the lines' own names, nearest first, below the skyline */
-    c.font = 'italic 15px "IM Fell English",Georgia,serif'; TAG.sort((a, b) => a.d - b.d).slice(0, 7).forEach((t) => { const w = c.measureText(t.L.n).width, x = Math.min(W - w - 8, t.x + 9), y = t.q + 3; if (y > 30 && free(x, y, w, 17)) { taken.push([x, y, x + w, y + 17]); word(t.L.n, x, y, "rgb(" + COL[t.L.k] + ")"); } });
+    /* the lines' own names, nearest first */
+    c.globalAlpha = busy; c.font = 'italic 15px "IM Fell English",Georgia,serif'; TAG.sort((a, b) => a.d - b.d).slice(0, 6).forEach((t) => { const w = c.measureText(t.L.n).width, x = Math.min(W - w - 8, t.x + 9), y = t.q + 3; if (y > 30 && free(x, y, w, 17)) { taken.push([x, y, x + w, y + 17]); HIT.push([x - 4, y - 8, x + w + 4, y + 26, t.L]); word(t.L.n, x, y, "rgb(" + COL[t.L.k] + ")"); } }); c.globalAlpha = 1;
+    if (scan) found(to, px, now);
     return V;
   }
 
+  /* ---------- the scan ---------- a light goes across, the edges it finds catch fire, the old rules are tried on them, and one holds or none does */
+  const kept = (Q, V, F) => Q.map(([x, y]) => { const a = (x - W / 2) / F, b = (H / 2 - y) / F; return V.f.map((v, i) => v + a * V.r[i] + b * V.u[i]); });   /* a spot on the screen, kept as a direction, so that it stays where it was when the phone moves */
+  function begin_scan() {
+    shut(); const V = view(), F = lens(), ez = eye(), top = 40, foot = Math.max($("#foot").offsetHeight + 6, H > W ? H * 0.42 : 0); let P = [];
+    const see = (e, n, z) => { const p = [e, n, z - ez], w = dot(p, V.f); if (w < 1) return null; const x = W / 2 + F * dot(p, V.r) / w, y = H / 2 - F * dot(p, V.u) / w; return x > 6 && x < W - 6 && y > top && y < H - foot ? [x, y] : null; };
+    LIGHTS.forEach((p) => { if (P.length > 7) return; const s = see(p.e, p.n, p.z); if (s && P.every((q) => Math.hypot(q.x - s[0], q.y - s[1]) > 26)) P.push({ x: s[0], y: s[1], w: 1e9, name: p.name }); });
+    const film = document.body.classList.contains("on-cam") && cam.videoWidth; if (film) try { P = P.concat(Scan.points(cam, W, H, top, foot)); } catch (e) { /* no picture yet */ }
+    if (S.me && land.level()) P = P.concat(land.marks(see).slice(0, 900).map((p) => Object.assign(p, { ground: true })));
+    P = Scan.thin(P, Math.min(W, H) * 0.06, 28); const J = P.length > 3 ? Scan.judge(P, [10, top, W - 10, H - foot], lastKind) : null;
+    const K = (Q) => kept(Q, V, F); scan = { t0: performance.now(), P: P.map((p) => ({ x: p.x / W, q: K([[p.x, p.y]])[0], name: p.name })), J, K, r: null, lines: [], guide: [], on: [], pairs: Array.from({ length: 16 }, () => [Math.floor(Math.random() * P.length), Math.floor(Math.random() * P.length)]), done: false };
+    document.body.classList.add("scanning");
+  }
+  function found(to, px, now) {
+    if (scan.J && scan.J.step(9)) { const r = (scan.r = scan.J.best()); scan.J = null; if (r) { lastKind = [r.kind, ...lastKind].slice(0, 2); Object.assign(scan, { lines: r.lines.map(scan.K), guide: r.guide.map(scan.K), on: scan.K(r.on.map((p) => [p.x, p.y])) }); } }
+    if (scan.J && now - scan.t0 > 2900) scan.t0 = now - 2900;   /* still working it out */
+    const u = (now - scan.t0) / 1000, sp = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)), at = (q) => { const p = to(...q); return p[2] > 0.05 ? px(p) : null; }; c.save(); c.globalCompositeOperation = "lighter"; c.lineCap = c.lineJoin = "round";
+    if (u < 1.7) { const x = (u / 1.5) * (W + 160) - 80, g = c.createLinearGradient(x - 90, 0, x + 6, 0); g.addColorStop(0, "rgba(150,226,214,0)"); g.addColorStop(0.9, "rgba(150,226,214,.2)"); g.addColorStop(1, "rgba(235,255,250,.75)"); c.fillStyle = g; c.fillRect(x - 90, 0, 96, H); }
+    const fade = scan.r ? 1 - 0.55 * sp((u - 4.6) / 1.5) : 1 - sp((u - 4) / 1.5);
+    for (const p of scan.P) { const a = u * 1.0 - p.x * 1.4; if (a < 0) continue; const s = at(p.q); if (!s) continue; const k = Math.exp(-a * 2.2); puff("190,236,240", s[0], s[1], 7 + 20 * k, (0.5 + 0.5 * k) * fade); }
+    if (u > 1.5 && u < 3.3) { const k = Math.floor((u - 1.5) / 0.12), w = 1 - ((u - 1.5) / 0.12 % 1); for (let j = 0; j < 3; j++) { const q = scan.pairs[(k + j * 5) % 16], a = scan.P[q[0]], b = scan.P[q[1]], A = a && at(a.q), B = b && at(b.q); if (!A || !B || a === b) continue; c.strokeStyle = "rgba(190,226,240," + 0.4 * w + ")"; c.lineWidth = 1; c.beginPath(); if ((k + j) % 2) { c.moveTo(...A); c.lineTo(...B); } else c.arc(A[0], A[1], Math.hypot(B[0] - A[0], B[1] - A[1]), 0, TAU); c.stroke(); } }
+    const run = (Q, v, how) => { if (v <= 0) return; const n = (Q.length - 1) * v, k = Math.floor(n); c.beginPath(); let pen = false, tip = null; for (let i = 0; i <= Math.min(Q.length - 1, k + 1); i++) { let q = Q[i]; if (i > k) { const f = n - k, a = Q[k]; q = a.map((x, j) => x + (q[j] - x) * f); } const s = at(q); if (!s) { pen = false; continue; } pen ? c.lineTo(...s) : c.moveTo(...s); pen = true; tip = s; } for (const [w, a, rgb] of how) { c.strokeStyle = "rgba(" + rgb + "," + a + ")"; c.lineWidth = w; c.stroke(); } if (v < 1 && tip) puff("255,220,150", ...tip, 22, 1); };
+    if (scan.r) { const b = 0.8 + 0.2 * Math.sin(now / 620); scan.guide.forEach((g, i) => run(g, sp((u - 3 - i * 0.12) / 1.5), [[1, 0.34, "200,224,244"]])); scan.lines.forEach((l) => run(l, sp((u - 4) / 1.9), [[15, 0.1 * b, "255,196,104"], [6, 0.22 * b, "255,206,124"], [2, 0.95, "255,232,186"]])); scan.on.forEach((q, i) => { const s = at(q), k = sp((u - 4.2 - i * 0.2) / 0.6); if (s) puff("255,206,124", ...s, 13 + 5 * Math.sin(now / 380 + i), k); }); }
+    c.restore(); if (!scan.done && u > (scan.r ? 6.1 : 3.9)) { scan.done = true; document.body.classList.remove("scanning"); told_scan(); }
+  }
+  function told_scan() {
+    const r = scan.r; if (!r) return card({ name: "Nothing here", text: () => "None of the old rules fitted what's in front of you. Turn a little, or step to one side, and try again.", scan: true }); const [h, t] = Scan.say(r), n = [...new Set(r.on.map((p) => p.name).filter(Boolean))];
+    card({ name: h, text: () => t + (n.length ? " It goes through " + (n.length > 1 ? n.slice(0, -1).join(", ") + " and " : "") + n[n.length - 1] + "." : ""), after: Scan.odds(r) + " Whether it means anything is for you to decide.", scan: true, keep: true });
+  }
+  /* the picture, with the shape on it, made only when it's asked for and handed to the phone */
+  async function keep() {
+    const z = Math.min(2, devicePixelRatio || 1), o = paint(W * z, H * z, (g) => { g.scale(z, z); g.fillStyle = "#0a1420"; g.fillRect(0, 0, W, H); if (document.body.classList.contains("on-cam")) { const k = Math.max(W / cam.videoWidth, H / cam.videoHeight), w = cam.videoWidth * k, h = cam.videoHeight * k; g.drawImage(cam, (W - w) / 2, (H - h) / 2, w, h); g.globalCompositeOperation = "saturation"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply"; g.fillStyle = "#3a5f85"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; } draw(); g.drawImage($("#ground"), 0, 0, W, H); g.drawImage(cv, 0, 0, W, H); g.font = '16px "IM Fell English",Georgia,serif'; g.fillStyle = "rgba(233,226,208,.85)"; g.textAlign = "center"; g.fillText("The Haunted Isles", W / 2, H - 22); });
+    const b = await new Promise((ok) => o.toBlob(ok, "image/jpeg", 0.9)), f = new File([b], "secret-geometry.jpg", { type: "image/jpeg" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000);
+  }
+
+  /* ---------- the card ---------- what a tap says, and the way on to the site */
+  function card(x) {
+    const i = x.im && x.im(), t = x.text ? x.text() : "", b = $("#card"), far = x.line ? (x.d < 30 ? "under your feet" : say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8]) : x.d != null ? say_far(x.d) + " " + PTS[Math.round(x.az / 45) % 8] + (x.hid ? ", behind the hills" : "") : "";
+    b.innerHTML = '<button type="button" class="v-x" aria-label="Close">&times;</button><div class="v-top">' + (i ? '<img src="' + esc(i.f) + '" alt=""' + (i.p ? ' style="object-position:' + esc(i.p) + '"' : "") + ">" : "") + "<div><h2>" + esc(x.name) + "</h2>" + (x.pl || far ? "<small>" + [x.pl, far].filter(Boolean).map(esc).join("<br>") + "</small>" : "") + "</div></div>" + (x.tag ? '<p class="v-tag">' + esc(x.tag) + "</p>" : "") + (t ? "<p>" + esc(t) + "</p>" : "") + (x.after ? '<p class="v-sm">' + esc(x.after) + "</p>" : "") + '<div class="v-end">' + (x.href ? '<a class="v-go" href="' + esc(x.href) + '" target="_blank">' + esc(x.go || "Read about it") + "</a>" : "") + (x.lat != null && x.d > 30 && !(aim && aim.name === x.name) ? '<button type="button" data-c="lead">Lead me there</button>' : "") + (x.scan ? '<button type="button" class="v-go" data-c="again">Scan again</button>' : "") + (x.keep ? '<button type="button" data-c="keep">Save the picture</button>' : "") + "</div>";
+    b.hidden = false; $("#foot").hidden = true;
+  }
+  function shut() { if ($("#card").hidden && !scan) return; $("#card").hidden = true; $("#foot").hidden = false; sel = null; scan = null; document.body.classList.remove("scanning"); }
+  $("#card").addEventListener("click", (e) => { const k = e.target.closest("[data-c]"); if (e.target.closest(".v-x")) shut(); else if (k && k.dataset.c === "again") begin_scan(); else if (k && k.dataset.c === "lead") lead(sel); else if (k) keep(); });
+  const gap = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return Math.hypot(p[0] - a[0] - t * x, p[1] - a[1] - t * y); };
+  function tap(x, y) {
+    if (scan && !scan.done) return; let best = null, m = 1e9; for (const [a, b, c1, d, p] of HIT) if (x > a && x < c1 && y > b && y < d) { const q = Math.hypot(x - (a + c1) / 2, (y - (b + d) / 2) * 1.6); if (q < m) { m = q; best = p; } }
+    if (!best) { m = 20; for (const [a, b, L] of LHIT) { const d = gap([x, y], a, b); if (d < m) { m = d; best = L; } } } if (!best) return shut(); shut(); sel = best; VeilSound.tap(best.k); card(best);
+  }
+
   /* ---------- the figures at the foot ---------- */
-  const PTS = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"], LOG = []; let told = 0;
+  const PTS = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"], LOG = []; const FIG = Q.has("figures"); let told = 0;
   const swing = (k) => { let m = 0, n = LOG.length; if (n < 5) return null; const b = LOG[0][k]; if (b == null) return null; const A = LOG.map((x) => wrap((x[k] == null ? b : x[k]) - b)); m = Math.max(...A) - Math.min(...A); return m.toFixed(1) + "\u00b0"; };
   function figures(V, now) {
     const az = turn(Math.atan2(V.f[0], V.f[1]) / RAD), el = Math.asin(Math.max(-1, Math.min(1, V.f[2]))) / RAD; LOG.push({ t: now, az, raw: M.raw }); while (LOG.length && now - LOG[0].t > 5000) LOG.shift();
-    if (now - told < 250) return; told = now; const row = [], add = (a, b) => row.push("<dt>" + a + "</dt><dd>" + b + "</dd>");
+    if (!FIG || now - told < 250) return; told = now; const row = [], add = (a, b) => row.push("<dt>" + a + "</dt><dd>" + b + "</dd>");
     add("Facing", Math.round(az) % 360 + "\u00b0, " + PTS[Math.round(az / 45) % 8] + (Math.abs(el) < 0.5 ? ", level" : ", tilted " + Math.abs(Math.round(el)) + "\u00b0 " + (el < 0 ? "down" : "up")));
     if (live()) { add("Compass", (M.bad ? "not sure of north" : M.acc > 0 ? "right to within " + Math.round(M.acc) + "\u00b0" : "working, gives no accuracy") + (S.held ? ", not being used" : "")); add("Moved in 5 seconds", "picture " + (swing("az") || "\u2013") + ", compass " + (swing("raw") || "\u2013")); }
     add("Moved by hand", (S.hand > 0 ? "+" : "") + S.hand.toFixed(1) + "\u00b0" + (S.held && M.gap != null ? ", compass now " + Math.abs(M.gap).toFixed(1) + "\u00b0 away" : ""));
@@ -157,24 +292,27 @@
   const TELL = {}; const say = (t) => { const b = $("#say"); b.textContent = t || ""; b.hidden = !t; };
   function tell() {
     if (!S.on) return; const now = performance.now(); let t = "";
-    if (live()) delete TELL.motion; if (TELL.motion || TELL.cam || TELL.pos) t = [TELL.pos, TELL.motion, TELL.cam].filter(Boolean).join("\n\n"); else if (!S.me) t = "Finding where you are\u2026";
+    const going = performance.now() - walking < 4000 && walking; document.body.classList.toggle("walking", !!going); if (going) { t = aim ? "Look up while you walk. Listen for it instead: it gets louder as you get nearer." : "Look up while you walk."; if ($("#say").textContent !== t) say(t); return; }
+    if (live()) delete TELL.motion; $("#as").hidden = !(!S.me && TELL.pos) || !!scan; if (TELL.motion || TELL.cam || TELL.pos) t = [TELL.pos, TELL.motion, TELL.cam].filter(Boolean).join("\n\n"); else if (!S.me) t = "Finding where you are\u2026";
     else if (!S.fake && M.bad && !S.held) t = "The compass isn't sure of north. Wave the phone in a figure of eight, away from cars and gates."; else if (!S.fake && !live() && now - began > 5000) t = M.q ? "Hold the phone upright, as if you were taking a picture." : "This has no compass, so drag the picture to turn it."; if ($("#say").textContent !== t) say(t);
   }
 
   /* ---------- starting and stopping ---------- */
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  function here(p) { const q = { lat: p.coords.latitude, lon: p.coords.longitude }; S.acc = p.coords.accuracy; delete TELL.pos; const old = S.me; if (old) { S.me = old; const m = lay(q.lon, q.lat).d; if (m < Math.max(8, S.acc / 3)) return; } S.me = q; lay_all(); }
+  function here(p) { const q = { lat: p.coords.latitude, lon: p.coords.longitude }; if (p.coords.speed > 0.6) walking = performance.now(); S.acc = p.coords.accuracy; delete TELL.pos; const old = S.me; if (old) { S.me = old; const m = lay(q.lon, q.lat).d; if (m < Math.max(8, S.acc / 3)) return; } S.me = q; if (!land.me || Math.hypot((land.me.lat - q.lat) * 111195, (land.me.lon - q.lon) * 111195 * Math.cos(q.lat * RAD)) > 45) { land.me = q; land.here(q); } lay_all(); }
   /* the order matters: an iPhone only answers about motion straight from a tap, so that one is asked first */
   async function begin(fake) {
     const D0 = window.DeviceOrientationEvent, ask = !fake && D0 && D0.requestPermission ? D0.requestPermission().catch(() => "denied") : null;
+    VeilSound.start(); land.me = null; walking = 0; const to_ = TO && DATA.g.places.find((p) => p.id === TO);
     began = performance.now(); S.on = true; S.fake = !!fake; S.hand = 0; S.held = false; Object.assign(M, { q: null, last: 0, off: null, raw: null, acc: null, bad: false, abs: false, gap: null }); LOG.length = 0; for (const k in TELL) delete TELL[k];
-    $("#start").hidden = true; $("#foot").hidden = false; $("#stop").textContent = fake ? "Go back" : "Turn the camera off"; $("#zero").hidden = true; size();
-    if (fake) { S.me = { lat: fake.lat, lon: fake.lon }; S.look = { az: fake.face, el: fake.tilt == null ? -4 : fake.tilt }; lay_all(); requestAnimationFrame(tick); return; }
+    $("#start").hidden = true; $("#foot").hidden = false; $("#stop").textContent = fake ? "Go back" : "Turn the camera off"; $("#zero").hidden = true; $("#as").hidden = true; $("#card").hidden = true; sel = scan = null; size();
+    if (fake) { S.me = { lat: fake.lat, lon: fake.lon }; land.here(S.me); S.look = { az: fake.face, el: fake.tilt == null ? -4 : fake.tilt }; lay_all(); if (to_) lead(goal(to_)); requestAnimationFrame(tick); return; }
     S.me = null; S.look = { az: 0, el: -4 }; requestAnimationFrame(tick);
+    if (to_) lead(goal(to_));
     if (ask && (await ask) !== "granted") TELL.motion = "Motion is switched off, so the picture can't follow the phone. " + (IOS ? "Close Safari completely, open this page again and choose Allow." : "Allow motion sensors for this site in your browser's settings, then open this page again.") + " Until then, drag to turn it.";
     if (!S.on) return; addEventListener("deviceorientationabsolute", absolute); addEventListener("deviceorientation", steady);
     await film(); if (!S.on) return;
-    if (!navigator.geolocation) TELL.pos = "This browser can't say where you are."; else watch = navigator.geolocation.watchPosition(here, (e) => { if (!S.me) TELL.pos = e.code === 1 ? (IOS ? "It doesn't know where you are. On your iPhone, open Settings, Privacy & Security, Location Services, Safari Websites and choose While Using the App. Then open this page again." : "It doesn't know where you are. Allow location for this site in your browser's settings, then open this page again.") : "Your phone can't find where you are yet. Stand in the open and wait a minute."; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+    if (!navigator.geolocation) TELL.pos = "This browser can't say where you are."; else watch = navigator.geolocation.watchPosition(here, (e) => { if (!S.me) TELL.pos = e.code === 1 ? (IOS ? "It needs your location to show what's round you. In the iPhone's Settings, open Privacy & Security, Location Services, Safari Websites, and choose While Using the App. Then reload this page and press Start. You can still scan without it." : "It needs your location to show what's round you. Allow it for this site in your browser's settings, then reload this page and press Start. You can still scan without it.") : "Your phone can't find where you are yet. You can still scan without it. For the rest, stand in the open and wait a minute."; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
     if (navigator.wakeLock) navigator.wakeLock.request("screen").then((l) => { if (S.on) lock = l; else l.release(); }).catch(() => {});
   }
   async function film() {
@@ -183,32 +321,34 @@
       if (!S.on) return s.getTracks().forEach((t) => t.stop()); stream = s; cam.srcObject = s; await cam.play().catch(() => {}); document.body.classList.add("on-cam"); delete TELL.cam;
     } catch (e) { TELL.cam = e.name === "NotAllowedError" ? (IOS ? "The camera is switched off for this site. Tap the button beside the address, open the website settings, and set Camera to Allow. The lines still work without it." : "The camera is switched off for this site. Allow it in your browser's settings. The lines still work without it.") : "No camera could be opened. The lines still work without it."; setTimeout(() => delete TELL.cam, 12000); }
   }
+  const TO = Q.get("to"), goal = (p) => ({ lon: p.lon, lat: p.lat, name: p.n, k: p.k, rank: 0, pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/", d: 1e6, az: 0, id: p.k + p.n });   /* veil.html?to=coldrum starts by leading somebody there */
   function end() {
-    S.on = false; if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null; document.body.classList.remove("on-cam"); if (watch) navigator.geolocation.clearWatch(watch); watch = 0; if (lock) lock.release().catch(() => {}); lock = null;
-    removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); say(""); $("#start").hidden = false; $("#foot").hidden = true;
+    S.on = false; leave(); VeilSound.stop(); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null; document.body.classList.remove("on-cam"); if (watch) navigator.geolocation.clearWatch(watch); watch = 0; if (lock) lock.release().catch(() => {}); lock = null;
+    removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); say(""); $("#as").hidden = $("#card").hidden = true; sel = scan = null; document.body.classList.remove("scanning"); $("#start").hidden = false; $("#foot").hidden = true;
   }
   document.addEventListener("visibilitychange", () => { if (!S.on || S.fake || document.hidden) return; M.off = null; if (S.held) { S.held = false; S.hand = 0; $("#zero").hidden = true; } if (stream && stream.getTracks().every((t) => t.readyState === "live")) cam.play().catch(() => {}); else film(); });
   function tick(now) { if (!S.on) return; const V = draw(); if (S.me) figures(V, now); tell(); requestAnimationFrame(tick); }
+  $("#as").onclick = () => { S.me = { lat: 51.3217, lon: 0.3728 }; delete TELL.pos; land.here(S.me); lay_all(); };   /* the real camera and compass, with Coldrum's lines */
 
   /* ---------- the controls ---------- */
   { let a = null; const per = () => 1 / lens() / RAD;
-    cv.addEventListener("pointerdown", (e) => { if (!S.on || a) return; a = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
-    cv.addEventListener("pointermove", (e) => { if (!a || e.pointerId !== a.id) return; const dx = e.clientX - a.x, dy = e.clientY - a.y; a.x = e.clientX; a.y = e.clientY; a.moved += Math.abs(dx);
-      if (live()) { if (a.moved < 6) return; S.hand = wrap(S.hand - dx * per()); S.held = true; $("#zero").hidden = false; } else { S.look.az = turn(S.look.az - dx * per()); S.look.el = Math.max(-80, Math.min(80, S.look.el + dy * per())); } });
-    const up = (e) => { if (a && e.pointerId === a.id) a = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }
+    cv.addEventListener("pointerdown", (e) => { if (!S.on || a) return; a = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, x0: e.clientX, y0: e.clientY, far: 0 }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    cv.addEventListener("pointermove", (e) => { if (!a || e.pointerId !== a.id) return; const dx = e.clientX - a.x, dy = e.clientY - a.y; a.x = e.clientX; a.y = e.clientY; a.moved += Math.abs(dx); a.far = Math.max(a.far, Math.hypot(e.clientX - a.x0, e.clientY - a.y0)); if (a.far < 10) return;
+      if (live()) { S.hand = wrap(S.hand - dx * per()); S.held = true; $("#zero").hidden = false; } else { S.look.az = turn(S.look.az - dx * per()); S.look.el = Math.max(-80, Math.min(80, S.look.el + dy * per())); } });
+    const up = (e) => { if (!a || e.pointerId !== a.id) return; const t = a.far < 10 && e.type === "pointerup"; a = null; if (t) tap(e.clientX, e.clientY); }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }
   $("#zero").onclick = () => { S.hand = 0; S.held = false; M.off = null; $("#zero").hidden = true; };
-  $("#fold").onclick = (e) => { const l = $("#foot").classList.toggle("less"); e.target.textContent = l ? "Show the figures" : "Hide the figures"; };
+  $("#scan").onclick = begin_scan; $("#aim button").onclick = leave;
+  { const b = $("#snd"), show = () => { b.textContent = VeilSound.loud() ? "Sound on" : "Sound off"; }; b.onclick = () => { VeilSound.turn(); show(); }; show(); }
   $("#stop").onclick = end;
-  const far = () => { S.far = Math.pow(150, $("#far").value / 100); S.far = S.far < 10 ? Math.round(S.far * 2) / 2 : Math.round(S.far); $("#farn").textContent = S.far + (S.far === 1 ? " mile" : " miles") + " away"; lay_all(); };
+  const far = () => { S.far = Math.pow(150, $("#far").value / 100); S.far = S.far < 10 ? Math.round(S.far * 2) / 2 : Math.round(S.far); $("#farn").textContent = S.far + (S.far === 1 ? " mile" : " miles"); lay_all(); };
   $("#far").oninput = far;
-  const UPS = [2, 10, 30, 60, 100, 200, 400]; const set = () => { $("#fovn").textContent = S.fov + "\u00b0"; $("#upn").textContent = S.up + " m"; };
-  document.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { const d = +b.dataset.d; if (b.dataset.k === "fov") S.fov = Math.max(40, Math.min(90, S.fov + d)); else S.up = UPS[Math.max(0, Math.min(UPS.length - 1, UPS.indexOf(S.up) + d))]; set(); }));
-  addEventListener("resize", () => S.on && size()); set(); far(); size();
+  const lift = () => { const v = +$("#up").value; S.up = v ? Math.round(2 * Math.pow(150, v / 100)) : 0; $("#upn").textContent = S.up ? S.up + " m up" : "eye level"; }; $("#up").oninput = lift; lift();
+  addEventListener("resize", () => S.on && size()); far(); size();
   function ready() {
-    const go = $("#go"); go.disabled = false; go.textContent = "Start"; go.onclick = () => begin();
-    [["Coldrum", "coldrum", 91], ["Blue Bell Hill", "bluebell", 260], ["Dover, Western Heights", "templarchurch", 54]].forEach(([n, id, face]) => { const p = DATA.g.places.find((x) => x.id === id); if (!p) return; const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => begin({ lat: p.lat, lon: p.lon, face }); $("#from").append(b); });
+    const go = $("#go"), to = TO && DATA.g.places.find((p) => p.id === TO); go.disabled = false; if (to) { $("#to").textContent = "It will lead you to " + to.n + "."; $("#to").hidden = false; } go.textContent = "Start"; go.onclick = () => begin();
+    [["Coldrum", 51.3217, 0.3728, 82], ["Dover, Western Heights", 51.119, 1.3035, 54], ["Avebury", 51.4262, -1.8528, 352], ["Maiden Castle", 50.6972, -2.4672, 200]].forEach(([n, lat, lon, face]) => { const p = { lat, lon }; const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => begin({ lat: p.lat, lon: p.lon, face }); $("#from").append(b); });
     if (Q.get("at")) { const [lat, lon] = Q.get("at").split(",").map(Number); if (isFinite(lat) && isFinite(lon)) begin({ lat, lon, face: +Q.get("face") || 0, tilt: Q.get("tilt") == null ? null : +Q.get("tilt") }); }
   }
   /* for checking the sums without a phone: tools/test/veil.py */
-  window.Veil = { S, M, view, axes, qe, facing, decl, lay, steady, absolute, lights: () => LIGHTS, lines: () => LINES };
+  window.Veil = { S, M, view, axes, qe, facing, decl, lay, steady, absolute, lights: () => LIGHTS, lines: () => LINES, land, tap, hit: () => HIT, scan: begin_scan, scanned: () => scan, card, keep, lead, leave, aim: () => aim, here };
 })();

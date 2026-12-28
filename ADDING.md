@@ -206,7 +206,14 @@ The shapes that people have seen in the land, as a layer on the map with its own
 
 ## The camera test
 
-`veil.html` draws the leys, old roads, shapes and places over what a phone's camera sees (James, 28 December 2026). It's a test on `draft` only, isn't in the menu, and isn't designed. It reads the same `data/` files as the map, so nothing is added to it by hand. How it knows which way the camera points is at the top of `js/veil.js`. `python3 tools/test/veil.py` checks the sums with made-up iPhone and Android readings; only a real phone can check the compass. **Before it goes live,** `privacy.html` has to say what the camera and compass are used for. The plan is on the project page `claude/BRIEF-phone-camera.md`.
+`veil.html` draws the leys, old roads, shapes and places over what a phone's camera sees (James, 28 December 2026: "It worked really well"). It's a test on `draft` only, isn't in the menu, and its words haven't been through the readers. It reads the same `data/` files as the map, so nothing is added to it by hand.
+
+- **`js/veil.js`:** which way the camera points, the drawing, the card for a tap, being led to a place, and the wisps. `veil.html?to=coldrum` starts by leading somebody to a place, so a page or a trip can link to it. `?at=51.3217,0.3728&face=82` stands somewhere else, and `&figures=1` shows the numbers.
+- **`js/veil-ground.js`:** the ground as motes of light, from Terrain Tiles on AWS (free, credited on the first screen). In much of England that's the laser survey, so banks glow gold and ditches violet. Scotland, Ireland and parts of England only have the shape of the hills.
+- **`js/veil-scan.js`:** finds shapes in the picture, on the phone. **Every find is tested against chance there and then,** forty times over, and it says "Nothing here" if scattered dots do as well. Don't loosen that: without it, random dots gave a circle 297 times in 300.
+- **`js/veil-sound.js`:** James's own engine and night wind. No beat and no loop.
+- **Checks:** `python3 tools/test/veil.py` and `node tools/test/scan.js`. Only a real phone can check the compass, the camera, the speed and the sound.
+- **Before it goes live,** `privacy.html` has to cover the camera, the compass, and that the heights are asked for by area from Amazon's copy of the public map. The plan is on the project page `claude/BRIEF-phone-camera.md`.
 
 ## Colour and order on a screen
 
