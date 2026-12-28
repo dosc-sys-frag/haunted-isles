@@ -116,5 +116,5 @@ body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-menu,b
 @media(min-width:900px){body.veil #start{padding-top:calc(var(--navh) + 24px);padding-bottom:24px}}
 
 /* with the camera off the real hills are drawn (js/veil-ground.js), so the sky goes on down behind them and there's no flat line */
-.hills #land{background:linear-gradient(#0a1420 0,#16293a 47%,#1a3042 52%,#152636 64%,#05090b 80%)}.hills #ground{opacity:1}.hills.walking #ground{opacity:.8}
+.hills #land{background:linear-gradient(#0a1420 0,#16293a 47%,#1a3042 51.5%,#152636 54%,#070d12 57%,#05090b 80%)}.hills #ground{opacity:1}.hills.walking #ground{opacity:.8}
 .trying:has(#card.v-scan:not([hidden])) #try{display:none}
