@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css?v=d4712107" rel="stylesheet">
-<link href="css/veil.css?v=b09bdcf2" rel="stylesheet">
+<link href="css/veil.css?v=2c0b9156" rel="stylesheet">
 </head>
 <body class="veil">
 <div id="land" aria-hidden="true"></div>
@@ -33,6 +33,7 @@
 <div id="tint" aria-hidden="true"></div>
 <canvas id="ground" aria-hidden="true"></canvas>
 <canvas id="see" role="img" aria-label="Ley lines, old roads and places drawn over what the camera sees"></canvas>
+<canvas id="words" aria-hidden="true"></canvas>
 
 <section id="start">
   <a class="v-home" id="back" href="index.html">&larr; The map</a>
@@ -41,14 +42,21 @@
   <p id="intro">Hold your phone up and look through it. The ley lines and the old roads run off across the ground in front of you, and whatever haunts the place is standing where people saw it.</p>
   <p id="desk" hidden>This is made for a phone, because you have to hold it up and turn round. Open <b>thehauntedisles.co.uk/veil.html</b> on yours. Here you can look round as if you were standing somewhere else.</p>
   <div class="v-go2"><button type="button" id="go" disabled>Loading the map&hellip;</button><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
-  <p class="v-sm" id="safe">Stand still in one safe place in daylight, away from roads, railways, water and steep edges. If it leads you somewhere, it points straight there, so keep to the paths and look up while you walk.</p>
-  <p class="v-sm" id="asks">Your phone will ask about motion, the camera and your location. Allow all three. What the camera sees never leaves your phone. <a href="privacy.html">What does leave it</a></p>
-  <h2>Not out there yet?</h2>
+  <p class="v-sm" id="asks">Your phone will ask about motion, the camera and your location. It needs all three. Stand still somewhere safe while you look.</p>
+  <h2 id="elsewhere" hidden>Not out there yet?</h2>
   <button type="button" id="ex" hidden>Meet the ghosts one by one</button>
-  <p class="v-sm">Or look round as if you were standing at:</p>
-  <div class="v-from" id="from"></div>
+  <p class="v-sm" id="fromp" hidden>Look round as if you were standing at:</p>
+  <div class="v-from" id="from" hidden></div>
+  <div class="v-more">
+  <details><summary>Your privacy</summary>
+  <p>We can't see through your camera. The picture stays on your phone, and nobody records it or keeps it. If you save a picture, it goes to you and nobody else.</p>
+  <p>We aren't told where you are, either. To draw the hills around you, your phone fetches a map from Amazon, so Amazon can tell roughly which area you're in. If you turn on Ancient sites, Historic England can too.</p>
+  <p><a href="privacy.html">Our whole privacy policy</a></p></details>
+  <details><summary>Staying safe</summary>
+  <p>Go in daylight, and keep away from roads, railways, water and steep edges. If it leads you somewhere, it points straight there and doesn't know what's in between, so keep to the paths and look up while you walk.</p></details>
   <details><summary>Where it comes from</summary><p class="v-sm">The horse, its rider and the black dog move as Eadweard Muybridge photographed them in 1887. <a href="https://wellcomecollection.org/works?query=muybridge%20galloping" rel="noopener">Wellcome Collection</a>, out of copyright.</p>
   <p class="v-sm">Heights of the ground: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" rel="noopener">Terrain Tiles and their sources</a>, with laser surveys by the Environment Agency. Ancient sites: Historic England.</p></details>
+  </div>
 </section>
 
 <div id="say" role="status" hidden></div>
@@ -66,17 +74,18 @@
   <div class="v-sl">
     <label><span>How far <b id="farn"></b></span><input id="far" type="range" min="0" max="100" value="46"></label>
     <label><span>Angle <b id="upn"></b></span><input id="up" type="range" min="0" max="100" value="54"></label>
-    <label><span>Ground <b id="grn"></b></span><input id="gr" type="range" min="0" max="100" value="50"></label>
+    <label><span>Ground <b id="grn"></b></span><input id="gr" type="range" min="0" max="100" value="22"></label>
   </div>
   <div class="v-bar"><button type="button" id="stop">&larr; Go back</button><button type="button" id="scan">Scan</button><span><button type="button" id="zero" hidden>Follow my phone again</button><button type="button" id="snd"></button></span></div>
 </section>
 <script src="js/sounds.js?v=943ca428"></script>
-<script src="js/veil-sound.js?v=9ea5474a"></script>
+<script src="js/veil-sound.js?v=fef7302c"></script>
 <script src="js/veil-layers.js?v=db175596"></script>
-<script src="js/veil-ground.js?v=fbc9e299"></script>
+<script src="js/veil-ground.js?v=22e3d3ff"></script>
 <script src="js/veil-eye.js?v=26d22a68"></script>
-<script src="js/veil-ghosts.js?v=b34f4e58"></script>
+<script src="js/veil-ghosts.js?v=b32d8cf5"></script>
 <script src="js/veil-scan.js?v=49f4656a"></script>
-<script src="js/veil.js?v=cc865fcc"></script>
+<script src="js/veil-near.js?v=909082e4"></script>
+<script src="js/veil.js?v=88baf2f6"></script>
 </body>
 </html>
