@@ -81,4 +81,32 @@
   })();
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
+
+  /* ---------- one sound for the whole site, and one switch (James, 28 December 2026: "it just literally plays, not based on page, but across the entire thing") ----------
+     The night from the Far Shore, the same as on the map. The map, the Fireside tales, the stories and the camera page have a sound of their own with this in it, and share the switch (hi-sound in localStorage).
+     It plays once somebody has opened the title screen or pressed the button on this visit, so nobody who comes in from a search is startled. A computer carries straight on from page to page. An iPhone won't let a new page play anything until it's been tapped, so there it comes back with the first tap */
+  (() => {
+    const own = document.querySelector("#b-sound,#snd") || document.querySelector('script[src*="js/story.js"],script[src*="js/veil"]'), get = (S, k) => { try { return S().getItem(k); } catch (e) { return null; } }, put = (S, k, v) => { try { S().setItem(k, v); } catch (e) { /* no storage */ } }, L = () => localStorage, V = () => sessionStorage;
+    const heard = () => get(V, "hi-cover") === "1" || get(V, "hi-heard") === "1", want = () => get(L, "hi-sound") !== "off" && heard();
+    if (own) { const n = () => { if (get(L, "hi-sound") !== "off") put(V, "hi-heard", "1"); }; addEventListener("click", (e) => { if (!(e.target.closest && e.target.closest("a"))) n(); }); return; }
+    const b = document.createElement("button"); b.type = "button"; b.id = "site-snd"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.500v-11L7 10z"/><path class="wv" d="M14.500 9.500a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 9.500l5 5M20 9.500l-5 5"/></svg>';
+    const wide = matchMedia("(min-width:760px)"), seat = () => (wide.matches ? nav.querySelector(".sn-links") : document.body).appendChild(b); seat(); wide.addEventListener("change", seat);
+    const row = document.createElement("button"); row.type = "button"; row.className = "sn-snd"; menu.appendChild(row);   /* and in the menu, for somebody who's a long way down a page */
+    const show = () => { const on = want(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); row.textContent = on ? "Turn the sound off" : "Turn the sound on"; };
+    let ac = null, out = null, rows = [], going = false, busy = null; const tell = () => dispatchEvent(new CustomEvent("hi-sound", { detail: going }));
+    const engine = () => busy || (busy = window.SACore ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/sounds.js"; s.onload = ok; s.onerror = () => { busy = null; no(); }; document.head.appendChild(s); }));
+    function begin() {
+      if (going || !want() || !window.SACore) return; ac = SACore.ctx(); if (!ac) return;
+      const go = () => { if (going || !want() || ac.state !== "running") return; going = true; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); const m = SACore.decode("SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40|ghost.58.0.85.0.46.78.40"), bus = SACore.Bus(ac, out); bus.setVolume(m.vol); bus.setEcho(m.echo); bus.setPhone(false); m.rows.forEach((r) => { const l = bus.add(r.type, r.p); l.start(); rows.push(l); }); out.gain.setTargetAtTime(1.5, ac.currentTime, 0.5); tell(); };
+      if (ac.state === "running") go(); else ac.resume().then(go, () => {});
+    }
+    function end(now) { if (!going) return; going = false; tell(); const o = out, R = rows, x = ac; rows = []; o.gain.cancelScheduledValues(x.currentTime); o.gain.setTargetAtTime(0, x.currentTime, now ? 0.03 : 0.25); setTimeout(() => { R.forEach((l) => l.remove()); o.disconnect(); if (!going) x.suspend(); }, now ? 120 : 1300); }
+    const turn = () => { if (want()) { put(L, "hi-sound", "off"); end(); } else { put(L, "hi-sound", "on"); put(V, "hi-heard", "1"); if (window.SACore) begin(); else engine().then(begin, () => {}); } show(); };
+    b.addEventListener("click", turn); row.addEventListener("click", turn); show();
+    const touch = (e) => { if (going || !want() || (e.target.closest && e.target.closest("a,#site-snd,.sn-snd"))) return; begin(); }; ["pointerup", "touchend", "click", "keydown"].forEach((n) => addEventListener(n, touch, { passive: true }));
+    if (want()) engine().then(begin, () => {});
+    document.addEventListener("visibilitychange", () => { if (going) document.hidden ? ac.suspend() : ac.resume(); });
+    addEventListener("pagehide", () => end(true)); addEventListener("pageshow", (e) => { if (e.persisted) { show(); if (want()) begin(); } });
+    window.SiteSound = { on: () => going };
+  })();
 })();

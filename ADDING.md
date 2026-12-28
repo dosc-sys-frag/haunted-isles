@@ -615,3 +615,11 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 **Keeping it light.** James, 28 December: "it's killing the processor". So: one filter on the camera and no blend modes over it; the glowing sheet (`#see`) is drawn at about a phone's own size and never at three times it, with only the names sharp, on `#words`; thirty drawings a second; smoke at a quarter size; no layout read in the drawing loop; and `pace()` goes down a step on a phone that can't keep up. **The sound counts too:** it was the biggest part of all, so the wind is a file (`audio/bed_0dd85226.mp3`, which the map uses as well) and nothing plays on and on that's made live. Before adding anything to it, count what it draws and how much of the screen it covers.
 
 **Nothing in a scan is a ruled line.** `soft()` in `js/veil.js` lays soft lights along it, as the ley lines have.
+
+## The sound
+
+**One sound for the whole site, and one switch** (James, 28 December 2026, 15:29: "it just literally plays, not based on page, but across the entire thing. And you get a sound thing that you can just turn it off by"). It's at the end of `js/nav.js`, so every page with the menu has it: the button is at the top right on a phone, in the bar on a computer, and in the More menu. The map, the Fireside tales, the stories and the camera page keep a sound of their own, with the same night in it, and use the same switch (`hi-sound`). The almanac adds only its weather.
+
+- It plays once somebody has opened the title screen or pressed a sound button on this visit, never to somebody who has just come in from a search.
+- **Still to do in `js/nav.js`: take the wind from its file.** The map and the camera page do (`audio/bed_0dd85226.mp3`), because making it live is most of what the sound costs a phone: about 13 times the work, measured on 28 December. `js/mapsound.js` shows how.
+- **An iPhone won't let a new page make a sound until it's been tapped.** Nothing in the page's own code can change that. Only keeping one page open and changing what's in it would.
