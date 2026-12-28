@@ -187,7 +187,7 @@ Scenes.orchard = function (cv) {
   }
   /* everything that keeps still, for where we're standing */
   /* the moon comes up on the left as the page begins, is at its highest half way down it, and is going down on the right by the end. Yellower when it's low */
-  const moon = (w) => { const p = clamp(w || 0, 0, 1), up = Math.sin(Math.PI * p), wide = W > H; return { x: W * (0.09 + 0.82 * p), y: mix(H * (wide ? 0.4 : 0.33), H * (wide ? 0.13 : 0.05), up), low: Math.pow(1 - up, 1.5) }; };
+  const moon = (w) => { const p = clamp(w || 0, 0, 1), up = Math.sin(Math.PI * p), wide = W > H; return { x: W * (0.09 + 0.82 * p), y: mix(H * (wide ? 0.19 : 0.33) /* on a computer it starts above the title, not on it */, H * (wide ? 0.11 : 0.05), up), low: Math.pow(1 - up, 1.5) }; };
   /* the sky with the moon in it, and the ground in front. Kept, and only done again when the moon has moved by a pixel, so that a page being scrolled doesn't draw them every time */
   let night = null, nk, moonAt = null, haze = null, hy = 0;
   function over(w) { const m0 = moon(w), at = Math.round(m0.x) + ":" + Math.round(m0.y); if (at === moonAt) return; moonAt = at; nk.globalAlpha = 1; nk.globalCompositeOperation = "source-over"; nk.drawImage(sky, 0, 0); { const m = moon(w); nk.globalCompositeOperation = "lighter"; glow(nk, m.x, m.y, H * 0.34, "150,178,190", 0.3); nk.globalCompositeOperation = "source-over"; nk.fillStyle = "rgb(" + [[211, 222], [216, 196], [208, 150]].map(([a, b]) => mix(a, b, m.low) | 0).join() + ")"; nk.beginPath(); nk.arc(m.x, m.y, H * (0.021 + 0.004 * m.low), 0, TAU); nk.fill(); nk.drawImage(sky, 0, hz, W, H - hz, 0, hz, W, H - hz); } }

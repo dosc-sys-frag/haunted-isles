@@ -24,10 +24,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link href="css/base.css?v=939c94b2" rel="stylesheet">
-<link href="css/veil.css?v=2c0b9156" rel="stylesheet">
+<link href="css/base.css?v=d647ba39" rel="stylesheet">
+<link href="css/veil.css?v=301122fc" rel="stylesheet">
 </head>
-<body class="veil">
+<body class="veil" data-page="veil">
 <div id="land" aria-hidden="true"></div>
 <video id="cam" playsinline muted autoplay aria-hidden="true"></video>
 <div id="tint" aria-hidden="true"></div>
@@ -40,6 +40,7 @@
   <h1>Beyond the veil</h1>
   <p id="to" hidden></p>
   <p id="intro">Hold your phone up and look through it. The ley lines and the old roads run off across the ground in front of you, and whatever haunts the place is standing where people saw it.</p>
+  <p id="scans">Press Scan, and it looks for secret geometry in whatever is in front of you: a circle, a star, or a straight line running through the hills and the rooftops. When it finds one it draws it for you, and tells you what people used to believe about that shape.</p>
   <p id="desk" hidden>This is made for a phone, because you have to hold it up and turn round. Open <b>thehauntedisles.co.uk/veil.html</b> on yours. Here you can look round as if you were standing somewhere else.</p>
   <div class="v-go2"><button type="button" id="go" disabled>Loading the map&hellip;</button><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
   <p class="v-sm" id="asks">Your phone will ask about motion, the camera and your location. It needs all three. Stand still somewhere safe while you look.</p>
@@ -52,6 +53,8 @@
   <p>We can't see through your camera. The picture stays on your phone, and nobody records it or keeps it. If you save a picture, it goes to you and nobody else.</p>
   <p>We aren't told where you are, either. To draw the hills around you, your phone fetches a map from Amazon, so Amazon can tell roughly which area you're in. If you turn on Ancient sites, Historic England can too.</p>
   <p><a href="privacy.html">Our whole privacy policy</a></p></details>
+  <details id="every" hidden><summary>If it asks you every time</summary>
+  <p>That's the iPhone being careful, and only you can tell it to stop. Press Start and say yes once. Then tap the button at the left of Safari's address bar, find Website Settings, and set Camera and Location to Allow. It may be behind the three dots.</p></details>
   <details><summary>Staying safe</summary>
   <p>Go in daylight, and keep away from roads, railways, water and steep edges. If it leads you somewhere, it points straight there and doesn't know what's in between, so keep to the paths and look up while you walk.</p></details>
   <details><summary>Where it comes from</summary><p class="v-sm">The horse, its rider and the black dog move as Eadweard Muybridge photographed them in 1887. <a href="https://wellcomecollection.org/works?query=muybridge%20galloping" rel="noopener">Wellcome Collection</a>, out of copyright.</p>
@@ -64,8 +67,9 @@
 <div id="aim" hidden><div><b></b><small></small></div><button type="button">Stop</button></div>
 <button type="button" id="as" hidden>Show me Coldrum's lines for now</button>
 <button type="button" id="put" hidden>Put a ghost there</button>
+<button type="button" id="rose" hidden aria-label="Which way you're facing"><canvas width="240" height="240"></canvas><i hidden></i><u></u></button>
 <button type="button" id="zm" hidden aria-label="Back to normal size"></button>
-<section id="try" hidden aria-label="Try them out"><label>How near<input id="near" type="range" min="0" max="100" value="86"></label><div></div></section>
+<section id="try" hidden aria-label="Try them out"><label>How near<input id="near" type="range" min="0" max="100" value="80"></label><div></div></section>
 <section id="card" hidden aria-live="polite"></section>
 
 <section id="foot" hidden>
@@ -76,16 +80,19 @@
     <label><span>Angle <b id="upn"></b></span><input id="up" type="range" min="0" max="100" value="54"></label>
     <label><span>Ground <b id="grn"></b></span><input id="gr" type="range" min="0" max="100" value="22"></label>
   </div>
-  <div class="v-bar"><button type="button" id="stop">&larr; Go back</button><button type="button" id="scan">Scan</button><span><button type="button" id="zero" hidden>Follow my phone again</button><button type="button" id="snd"></button></span></div>
+  <div class="v-bar"><button type="button" id="stop">&larr; Go back</button><div class="v-two"><button type="button" id="find" aria-label="Find the nearest ghost" hidden>Nearest ghost</button><button type="button" id="scan">Scan</button></div><span><button type="button" id="zero" hidden aria-label="Follow my phone again">Follow phone</button><button type="button" id="camb"></button><button type="button" id="snd"></button></span></div>
 </section>
 <script src="js/sounds.js?v=943ca428"></script>
-<script src="js/veil-sound.js?v=fef7302c"></script>
+<script src="js/veil-sound.js?v=039e4549"></script>
 <script src="js/veil-layers.js?v=db175596"></script>
-<script src="js/veil-ground.js?v=22e3d3ff"></script>
+<script src="js/veil-walk.js?v=8919b029"></script>
+<script src="js/veil-ground.js?v=503c4ad7"></script>
 <script src="js/veil-eye.js?v=26d22a68"></script>
-<script src="js/veil-ghosts.js?v=b32d8cf5"></script>
-<script src="js/veil-scan.js?v=49f4656a"></script>
-<script src="js/veil-near.js?v=909082e4"></script>
-<script src="js/veil.js?v=88baf2f6"></script>
+<script src="js/veil-ghosts.js?v=49a228df"></script>
+<script src="js/veil-scan.js?v=64dc22b8"></script>
+<script src="js/veil-near.js?v=ac15542a"></script>
+<script src="js/veil-sky.js?v=5c39d99a"></script>
+<script src="js/nav.js?v=c37a6205"></script>
+<script src="js/veil.js?v=a5e43e62"></script>
 </body>
 </html>

@@ -63,70 +63,70 @@ window.Scan = (function () {
   const look = (n) => "Look at the " + num(n) + " lights. Each one is on the edge or the corner of something in front of you, and ";
   const LORE = {
     line: { see: (n) => look(n) + "they all fall on one line.", old: [
-      ["The old straight track", "Alfred Watkins saw the hills of Herefordshire strung together like this one afternoon in 1921, and he spent the rest of his life believing that somebody had walked there first."],
+      ["The old straight track", "Alfred Watkins saw the hills of Herefordshire lined up like this one afternoon in 1921. He spent the rest of his life trying to prove that people had put things in lines on purpose, thousands of years ago, to find their way."],
       ["The dodman's line", "Alfred Watkins thought that lines like this were laid out by men who went about with a staff in each hand. He believed that the Long Man of Wilmington, on his hill in Sussex, is a picture of one of them."],
       ["The fairies' road", "In Ireland there were ways that belonged to the fairies, from one of their hills to the next. People took care never to build a house on one, because whoever lived there would have no peace."]] },
-    circle: { see: (n) => look(n) + "they stand in a ring, all as far as each other from an empty place in the middle.", old: [
-      ["A ring with nothing in it", "John Michell once found a ring like this that was more than a hundred miles across. An old oak was growing in the middle of it."],
+    circle: { see: (n) => look(n) + "they make a ring. The place in the middle is empty, and every one of them is the same distance from it.", old: [
+      ["A ring with nothing in it", "A writer called John Michell once drew a ring like this on a map of England and Wales, more than a hundred miles across. There was an old oak growing in the middle of it."],
       ["The tenth time round", "There was a fairy ring near Alnwick that the children used to run round nine times. Nothing would make them do it a tenth."],
       ["The magician's circle", "A magician drew a circle on the floor and stood inside it before he called anything up. Whatever came couldn't get in, so long as he didn't step out."],
       ["What they heard at Brington", "In Northamptonshire they said that if you ran nine times round the fairies' ring at Brington, on the first night of the full moon, you'd hear them under the ground, laughing."]] },
-    triangle: { see: () => look(3) + "they're all exactly as far from each other.", old: [
-      ["The first figure", "It's the first thing that Euclid teaches anybody to draw. Everything else in his book has to wait until it's done."],
+    triangle: { see: () => look(3) + "they're all the same distance apart.", old: [
+      ["The first figure", "Euclid was a Greek who wrote the most famous book there is about shapes, more than two thousand years ago. This is the first thing in it."],
       ["Where it had to stand", "The old books of magic have a triangle drawn on the floor, a little way outside the circle. It was for whatever was being called. It had to come and stand in there, where it could be seen."],
-      ["The word that wastes away", "Abracadabra was written out in this shape, with a letter less on every line until there was only one. People wore it round their necks, and the fever was supposed to dwindle as the word did."]] },
+      ["The word that wastes away", "Abracadabra was written out in this shape, with one letter fewer on every line until there was only one left. People with a fever wore it round their necks. As the word got smaller, the fever was supposed to go."]] },
     almond: { see: () => "Look at the four lights. Each one is on the edge or the corner of something in front of you. Two of them are the middles of these circles, and the other two are the places where the circles cross.", old: [
-      ["The vesica", "The almond between them is called the vesica piscis. Painters used to put Christ inside it, as if he were coming through from the other side."],
+      ["The almond", "The almond shape between them is called the vesica piscis, which is Latin for a fish's bladder. Painters used to put Christ inside it, as if he were coming through from the other side."],
       ["The lid of the Chalice Well", "This is on the lid of the Chalice Well at Glastonbury. Frederick Bligh Bond drew it, and he was the man who said that dead monks had told him where to dig in the abbey."],
-      ["Two worlds and a door", "Some people take one circle for this world and the other for the next. The almond is where they both are at once."]] },
+      ["Two worlds and a door", "Some people say that one circle is this world and the other is the next one. The almond is the part that's in both."]] },
     star: { see: (n) => look(n) + (n === 5 ? "together they make every point of a star." : "together they make four points of a star. There's nothing at the fifth."), old: [
-      ["The star with five points", "People scratched it on doors and cradles, to keep out whatever comes at night.", " On this one nothing's been left open.", " One of the points on this one is open, and in Faust that's how the Devil got in."],
+      ["The star with five points", "People scratched it on doors and cradles, to keep out whatever comes at night.", " On this one nothing's been left open.", " One of the points on this one is open. In the story of Faust that's how the Devil got in."],
       ["The endless knot", "Sir Gawain had it on his shield when he went to find the Green Knight. The English called it the endless knot, because the line goes round for ever and never comes to a stop.", "", " This one has a gap in it."]] }
   };
   /* the ones that js/veil-eye.js finds, and two more that come from spots. Milan: the masons met on 1 May 1392 to settle whether the cathedral should go up by the triangle or the square. Thom: Megalithic Sites in Britain, 1967. Thornborough: Jan Harding's work on the henges and Orion's Belt. Pacioli: De divina proportione, 1509, drawn by Leonardo. The Temple: 1 Kings 6 */
   Object.assign(LORE, {
-    roof60: { see: () => "Look at the three lights. Two slopes meet at the top one, and if you carry them both down as far as each other they make a triangle with three equal sides.", old: [
-      ["By the triangle", "In 1392 the masons at Milan met to settle whether their cathedral ought to go up by the triangle or by the square. This is the triangle."],
-      ["The first figure", "It's the first thing that Euclid teaches anybody to draw. Everything else in his book has to wait until it's done."]] },
+    roof60: { see: () => "Look at the three lights. Two slopes meet at the top one, and if you carried them on down to the ground they'd make a triangle with three equal sides.", old: [
+      ["By the triangle", "In 1392 the builders of Milan cathedral held a meeting about how high it should be. Some of them wanted to work it out with triangles, and some with squares. This is the triangle."],
+      ["The first figure", "Euclid was a Greek who wrote the most famous book there is about shapes, more than two thousand years ago. This is the first thing in it."]] },
     roof90: { see: () => "Look at the light at the top, where two slopes meet. It's the corner of a square that's standing on its point, and the rest of the square is hidden in whatever is underneath.", old: [
-      ["By the square", "In 1392 the masons at Milan met to settle whether their cathedral ought to go up by the triangle or by the square. This is the square, and they used to turn one inside another to get the size of everything else."]] },
-    roof108: { see: () => "Look at the light at the top, where two slopes meet. They lean at exactly the slant that two sides of a pentagon do, and there's a star shut up inside it.", old: [
+      ["By the square", "In 1392 the builders of Milan cathedral held a meeting about how high it should be. Some of them wanted to work it out with triangles, and some with squares. This is the square."]] },
+    roof108: { see: () => "Look at the light at the top, where two slopes meet. They lean the same way as the top of a shape with five equal sides, and if you join up the corners of that you get a star.", old: [
       ["The star in the roof", "People scratched this star on doors and cradles, to keep out whatever comes at night. This one is already in the shape of the roof."],
       ["The endless knot", "Sir Gawain had it on his shield when he went to find the Green Knight. The English called it the endless knot, because the line goes round for ever and never comes to a stop."]] },
-    roof120: { see: () => "Look at the light at the top, where two slopes meet. Six of these fit together round a circle, and if you draw them all the way round you get a flower.", old: [
+    roof120: { see: () => "Look at the light at the top, where two slopes meet. Six corners like this one fit round a circle, and inside it you can draw a flower with six petals.", old: [
       ["The daisy wheel", "People scratched this flower beside doors and hearths and on the walls of barns, with a pair of compasses or the points of the sheep shears. It's thought that they did it to keep witches out."],
-      ["The bees' shape", "It's the shape that bees make in the dark, when nobody has shown them how."]] },
-    roof135: { see: () => "Look at the light at the top, where two slopes meet. It's one corner of a figure with eight sides, and the rest of it is hidden.", old: [
+      ["The bees' shape", "Bees make their honeycomb with corners like this one. They do it in the dark, and nobody has shown them how."]] },
+    roof135: { see: () => "Look at the light at the top, where two slopes meet. It's one corner of a shape with eight sides, and the rest of it is hidden.", old: [
       ["Eight sides", "Most of the old fonts in English churches have eight sides. God made the world in seven days, and the eighth was supposed to be the day when everything begins again."]] },
-    roof36: { see: () => "Look at the light at the top, where two slopes come to a point. It's as sharp as one point of a five-pointed star, neither more nor less.", old: [
-      ["One point of the star", "If you cut the point off a five-pointed star, this is the shape that you'd have in your hand. The other four would be somewhere round about."]] },
+    roof36: { see: () => "Look at the light at the top, where two slopes come to a point. It's exactly as sharp as one point of a five-pointed star.", old: [
+      ["One point of the star", "If somebody cut one point off a five-pointed star, this is what they'd have in their hand. It doesn't say what they did with the other four."]] },
     arch: { see: () => "Look at the light at the top of the arch. The two sides of it are parts of two circles, and each circle goes through the middle of the other.", old: [
-      ["The masons' arch", "A mason drew it on the floor with a cord and a nail, and he never had to measure anything. The almond that the two circles make is the one that painters used to put Christ in."],
-      ["Two worlds and a door", "Some people take one circle for this world and the other for the next. The doorway is what's left where they cross."]] },
-    round: { see: () => "Look at the light in the middle. The curve in front of you is part of a true circle, and that's where whoever drew it would have had to put the nail.", old: [
-      ["The nail and the cord", "The nail has been gone since the day it was made. The place where it went in is still there, and nearly everybody walks past without knowing that there's a middle."],
+      ["The masons' arch", "A mason drew it on the floor with a cord and a nail, and he never had to measure anything. Where the two circles cross they make the shape of an almond, and painters used to put Christ inside it."],
+      ["Two worlds and a door", "Some people say that one circle is this world and the other is the next one. The doorway is the part that's in both."]] },
+    round: { see: () => "Look at the light in the middle. The curve in front of you is part of a perfect circle, and that light is the middle of it.", old: [
+      ["The nail and the cord", "To draw a big circle, a builder knocked in a nail and went round it with a piece of cord. This is where the nail would have been. Nearly everybody walks past without knowing that it's there."],
       ["The magician's circle", "A magician drew a circle on the floor and stood inside it before he called anything up. Whatever came couldn't get in, so long as he didn't step out."]] },
     eye: { see: (n, r) => "Look at the light. " + num(r.n)[0].toUpperCase() + num(r.n).slice(1) + " of the long edges in front of you are pointing straight at it, and they come at it from different sides.", old: [
-      ["The place they all point to", "It moves when you do. If you take three steps to one side, everything here will turn and point to somewhere else."],
+      ["The place they all point to", "It moves when you do. Take three steps to one side, and everything here will point to a different place."],
       ["The eye", "Painters used to put a pin in the picture at this spot and stretch threads from it, so that every wall and floor would run to the same place. In a painting of the Last Supper it's usually Christ's head."]] },
-    square: { see: () => "Look at the four lights. They're the corners of a true square, as high as it is wide.", old: [
+    square: { see: () => "Look at the four lights. They're the corners of a perfect square.", old: [
       ["Four corners", "In the Bible the holiest room in the Temple was as long as it was wide, and as high as it was long. Nobody went in except the high priest, on one day in the year."]] },
-    root: { see: () => "Look at the four lights. It's a square that has been let down, as if you'd laid a cord from corner to corner and then swung it round to make the longer side.", old: [
-      ["The swung cord", "A mason could make this shape in the dark, out of any square, with a cord and nothing else. No number will ever measure it exactly. The Greeks found that out, and there's an old story that the man who told people was drowned for it."]] },
-    gold: { see: () => "Look at the four lights. If you cut a square off this, the piece that's left over is the same shape as the whole of it, only smaller, and so is the piece left over from that.", old: [
-      ["The divine proportion", "That's what a friar called Luca Pacioli called it in 1509, in a book about nothing else. He got Leonardo da Vinci to do the drawings."]] },
-    double: { see: () => "Look at the four lights. It's two squares, one standing on the other.", old: [
-      ["The outer room", "In the Bible this is the shape of the room that came before the holiest one in the Temple. It was two squares long, and the priests went in every day to see to the lamps."]] },
+    root: { see: () => "Look at the four lights. They make a shape that's a bit longer than a square. The long side is as long as a line drawn across the square from one corner to the other.", old: [
+      ["The number that has no end", "If you try to work out how long the long side is, the number never comes to an end. The Greeks found that out, and they didn't like it. There's an old story that the man who told people was drowned."]] },
+    gold: { see: () => "Look at the four lights. If you cut a square off this shape, the piece that's left is the same shape again, only smaller. You could go on doing it for ever.", old: [
+      ["The divine proportion", "A friar called Luca Pacioli gave it that name, because it made him think of God. In 1509 he wrote a whole book about it, and Leonardo da Vinci did the drawings."]] },
+    double: { see: () => "Look at the four lights. They make two squares side by side.", old: [
+      ["The outer room", "In the Bible there's a room in the Temple that was this shape. It was the one before the holiest room of all, and the priests went in every day to see to the lamps."]] },
     belt: { see: () => "Look at the three lights. Each one is on something that stands out in front of you, and the middle one is exactly halfway between the other two.", old: [
       ["The three in the belt", "Three great rings of earth lie in a row like this at Thornborough in Yorkshire, and some people think that they were put there for the three stars in Orion's Belt."],
-      ["The one in the middle", "Alfred Watkins used to look for a third thing between two others. If there was a stone or a pond or an old tree there, he'd say that he was on a track."]] },
-    thom: { see: () => "Look at the three lights. The sides between them are three, four and five, and that always makes a true corner.", old: [
-      ["Three, four, five", "Alexander Thom measured hundreds of stone circles, and he came to believe that the people who made them had this triangle, four thousand years ago, and pegged it out on the grass before they put up a stone."]] }
+      ["The one in the middle", "Alfred Watkins used to look for a third thing between two others. If there was a stone or a pond or an old tree in the middle, he took it as a sign that an old track had gone that way."]] },
+    thom: { see: () => "Look at the three lights. If you join them up you get a triangle. If one side was three steps long, the next would be four and the last would be five, and a triangle like that always has one perfectly square corner.", old: [
+      ["Three, four, five", "Alexander Thom measured hundreds of stone circles, and he came to believe that the people who made them knew about this triangle, four thousand years ago. He thought that they marked it out on the grass with pegs before they put up a single stone."]] }
   });
-  const NONE = [["It's keeping to itself", "Every one of the old shapes has been tried against what's in front of you, and none of them would hold. Sometimes it's only a few steps to one side."], ["Not from here", "There's nothing drawn in this. The old shapes were all tried on it, and each of them slipped off. Turn a little way round, and try again."], ["Nothing answers", "The lines were drawn and the circles were turned, and nothing in front of you would stand on them. Another day it might. So might the next field."]];
+  const NONE = [["It's keeping to itself", "None of the old shapes fits what's in front of you. Take a few steps to one side and try again."], ["Not from here", "There's nothing hidden here that we can find. Turn round a little way and try again."], ["Nothing answers", "No lines, no circles and no stars. Try it again with something in front of you that somebody built, such as a church or a gate."]];
   const was = {}, pick = (k, A) => { let i; do i = Math.floor(Math.random() * A.length); while (A.length > 1 && i === was[k]); was[k] = i; return A[i]; };
   const say_ = (r) => { const L = LORE[r.kind], n = r.on.length, o = pick(r.kind, L.old); return [o[0], L.see(n, r), o[1] + (o.length > 2 ? o[n === 5 ? 2 : 3] : "")]; }, none = () => pick("none", NONE);
-  const odds = (r) => { const k = Math.round(r.odds * TIMES); return (r.faint ? "It's a faint one. " : "") + "Chance was given forty tries at making one as true as this. It " + (k ? "managed it " + (k === 1 ? "once" : k === 2 ? "twice" : num(k) + " times") + "." : "never did."); };
+  const odds = (r) => { const k = Math.round(r.odds * TIMES); return (r.faint ? "This is a faint one. " : "") + "We tried moving the lights about at random forty times, to see if a shape as good as this would turn up by accident. " + (k ? "It did " + (k === 1 ? "once" : k === 2 ? "twice" : num(k) + " times") + "." : "It never did."); };
   /* a made-up one of each kind, for trying the page out. Its points are found by the same search as a real one */
   function sample(kind, area) {
     const [x0, y0, x1, y1] = area, m = Math.min(x1 - x0, y1 - y0), x = (x0 + x1) / 2, y = (y0 + y1) / 2, R = Math.random, r = m * 0.4, t = R() * TAU, at = (n, k, q = r, X = x, Y = y) => Array.from({ length: n }, (_, i) => ({ x: X + q * Math.cos(t + (k ? k[i] : i / n) * TAU), y: Y + q * Math.sin(t + (k ? k[i] : i / n) * TAU) }));
