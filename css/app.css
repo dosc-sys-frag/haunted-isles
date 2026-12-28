@@ -218,3 +218,6 @@ figure.filecard img{height:auto;max-height:260px}
 .has-feat .cv-tease{margin-top:.35rem}
 .cv-more{font-size:.95rem}
 .toast a{color:var(--wisp);text-underline-offset:4px;margin-left:.2em}
+
+/* a place on a shape that has no picture: its words take the whole card (James, 28 December) */
+.row:not(:has(.ph)){grid-template-columns:1fr;padding:12px 14px}
