@@ -46,5 +46,27 @@
   },
   "cap": "Two men digging a grave at dusk, in an old engraving"
  },
- "ex": null
+ "ex": null,
+ "held": {
+  "why": "Held back 28 December 2026: too many for Staffordshire (James, 09:41)",
+  "calendar": [
+   {
+    "month": 3,
+    "day": 0,
+    "label": "March 1909",
+    "kind": "was",
+    "where": "Church Leigh",
+    "link": "charlesblood",
+    "text": "The gravedigger at Church Leigh heard somebody knocking inside the coffin."
+   }
+  ],
+  "search": {
+   "title": "Church Leigh, Staffordshire: the knocking coffin",
+   "desc": "Edward Alcock was filling in a grave at Church Leigh in the snow of March 1909 when he heard knocking under the earth. He counted twenty knocks."
+  },
+  "slug": "knocking-in-charles-bloods-coffin",
+  "themes": [
+   "Heard, not seen"
+  ]
+ }
 }

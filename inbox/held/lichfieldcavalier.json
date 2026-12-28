@@ -74,5 +74,15 @@
   "darwin",
   "foxlichfield",
   "lichfieldguildhall"
- ]
+ ],
+ "held": {
+  "why": "Held back 28 December 2026: too many for Staffordshire (James, 09:41)",
+  "calendar": [],
+  "search": {
+   "title": "Lichfield Cathedral Close: the Cavalier in the bedroom",
+   "desc": "A housemaid in Lichfield turned down her bed in the afternoon, because she didn't dare go in there after dark. She'd seen a man with feathers in his hat."
+  },
+  "slug": "housemaids-visitor-lichfield-cathedral-close",
+  "themes": []
+ }
 }

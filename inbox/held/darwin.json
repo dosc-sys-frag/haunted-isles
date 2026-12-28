@@ -69,5 +69,15 @@
   "lichfieldcavalier",
   "foxlichfield",
   "lichfieldguildhall"
- ]
+ ],
+ "held": {
+  "why": "Held back 28 December 2026: too many for Staffordshire (James, 09:41)",
+  "calendar": [],
+  "search": {
+   "title": "Erasmus Darwin House, Lichfield: the man on the stairs",
+   "desc": "The woman on the front desk had lived in this Lichfield house before it was a museum. One day she looked up and saw a man in black on the stairs."
+  },
+  "slug": "man-on-erasmus-darwins-stairs",
+  "themes": []
+ }
 }
