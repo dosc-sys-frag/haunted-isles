@@ -629,3 +629,4 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 - It plays once somebody has opened the title screen or pressed a sound button on this visit, never to somebody who has just come in from a search.
 - **Still to do in `js/nav.js`: take the wind from its file.** The map and the camera page do (`audio/bed_0dd85226.mp3`), because making it live is most of what the sound costs a phone: about 13 times the work, measured on 28 December. `js/mapsound.js` shows how.
 - **An iPhone won't let a new page make a sound until it's been tapped.** Nothing in the page's own code can change that. Only keeping one page open and changing what's in it would.
+- **Nothing is added under James's mix.** A steady wind was tried on 28 December, because the mix goes nearly silent between gusts, and he had it taken off (16:56): "The original sound was far better."
