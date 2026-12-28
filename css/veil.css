@@ -117,6 +117,4 @@ body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-menu,b
 
 /* with the camera off the real hills are drawn (js/veil-ground.js), so the sky goes on down behind them and there's no flat line */
 .hills #land{background:linear-gradient(#0a1420 0,#16293a 47%,#1a3042 52%,#152636 64%,#05090b 80%)}.hills #ground{opacity:1}.hills.walking #ground{opacity:.8}
-/* wipes off what the last scan found. On the other side from the compass */
-#wipe{position:fixed;left:14px;top:calc(158px + env(safe-area-inset-top,0px));min-height:44px;padding:0 15px;border-radius:22px;border:1px solid rgba(217,160,90,.55);background:rgba(13,16,15,.66);color:#ffcf87;font-size:.95rem;touch-action:manipulation}.scanning #wipe{display:none}
-@media (max-height:480px){#wipe{top:auto;bottom:76px}}
+.trying:has(#card.v-scan:not([hidden])) #try{display:none}
