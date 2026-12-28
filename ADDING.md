@@ -608,6 +608,8 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 **Where they are, and walking up to a ghost.** Steps lead and the GPS only nudges: `jolt()` counts the phone's gentle bobbing as steps, `here()` pulls the guess a little towards each position it's given (hardly at all while they stand still), and `slide()` moves everything past them by that much. Never lay the land out again for a small move: that was a fifth of a second each time, and it's what made Nearest ghost judder. It happens only after 160 yards. A ghost is as big as somebody that far off would be. `?figures=1` on the test site shows how many steps it has counted.
 
+**The white hare** pops about when somebody is with one (`bound()`), and dashes across in front of anybody, unasked, once every three to five minutes (`dash()`).
+
 **The compass, the way there, and the camera off** (James, 28 December). The compass (`rose()`) is painted once and turned; its amber mark is whatever is tapped or being gone to. The way there is one ribbon on the ground, the same width all along, so that distance narrows it to a point. "Camera off" stops the camera and is remembered. No spot on the screen can add up to more than about one good line (`room_()`), or the skyline goes white from far off.
 
 **Things seen in the sky** are in `js/veil-sky.js`. `OF` says which place has which. The shape and the way it goes are what the people in that entry said, and nothing else, but the flying ones all move about well up in the sky (James: "not static"). A new UFO, or any strange thing in the sky, needs its line in `OF`, and one of its own if none of the sixteen fits.
