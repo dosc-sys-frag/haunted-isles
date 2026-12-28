@@ -327,6 +327,8 @@
     /* Heat map view: the markers step aside until you are close enough to want them. */
     for (const id of ["places", "pins"]) map.setLayerZoomRange(id, st.heat ? 8.4 : 0, 24);
     for (const id of ["places-l", "pins-l"]) map.setLayerZoomRange(id, st.heat ? 9.4 : id === "pins-l" ? 9.6 : 6.2, 24);
+    /* the icons for tonight are drawn by js/night.js, over the map. Each one shows only while its own kind of place does */
+    window.HI_SHOWN = (id) => !byId[id] || want(byId[id].k);
     layerVis();
   }
   function layerVis() {
@@ -403,7 +405,7 @@
     for (const id of ["leys", "leys-built", "ley-hot"]) map.setPaintProperty(id, "line-opacity", 0);
     map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
     const up = () => !st.heat || map.getZoom() > 8.4;
-    lights = Light(map, { covered: () => !wide() && snap === "full", shapes: (c, P, v) => shapes && shapes.draw(c, P, Object.assign(v, { view: st.view, on: !st.heat && want("geo"), only: only("geo") || (st.on.has("geo") && lined()), ley: want("ley") })), see: () => st.view === "shape" ? { place: true, haunt: true, folk: true, stones: true, strange: true, quiet: 0.3, ley: want("ley"), road: want("road"), tint: false, glow: st.look.mist, snow: false } : ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), tint: st.on.size > 0, leyOnly: st.on.size > 0 && lined(), glow: !st.heat && st.look.mist, snow: st.look.snow, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
+    lights = Light(map, { covered: () => !wide() && snap === "full", shapes: (c, P, v) => shapes && shapes.draw(c, P, Object.assign(v, { view: st.view, on: !st.heat && want("geo"), picked: st.on.has("geo"), only: only("geo") || (st.on.has("geo") && lined()), ley: want("ley") })), see: () => st.view === "shape" ? { place: true, haunt: true, folk: true, stones: true, strange: true, quiet: 0.3, ley: want("ley"), road: want("road"), tint: false, glow: st.look.mist, snow: false } : ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), tint: st.on.size > 0, leyOnly: st.on.size > 0 && lined(), glow: !st.heat && st.look.mist, snow: st.look.snow, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     if (location.hash.length > 3) lights.ready();
     lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
