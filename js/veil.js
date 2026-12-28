@@ -373,7 +373,7 @@
     const D0 = window.DeviceOrientationEvent, ask = !fake && D0 && D0.requestPermission ? D0.requestPermission().catch(() => "denied") : null;
     VeilSound.start(); land.me = null; walking = 0; aimed_ = false; const to_ = TO.length && DATA.g.places.find((p) => p.id === TO[0]); stop = 0;
     began = performance.now(); S.on = true; S.fake = !!fake; document.body.classList.toggle("trying", !!test); $("#try").hidden = !test; S.hand = 0; S.held = false; Object.assign(M, { q: null, last: 0, off: null, raw: null, acc: null, bad: false, abs: false, gap: null }); LOG.length = 0; for (const k in TELL) delete TELL[k];
-    $("#start").hidden = true; $("#foot").hidden = false; $("#stop").textContent = fake ? "Go back" : "Turn the camera off"; $("#zero").hidden = true; $("#as").hidden = true; $("#card").hidden = true; sel = scan = null; size();
+    $("#start").hidden = true; $("#foot").hidden = false; $("#ground").hidden = $("#see").hidden = false; $("#zero").hidden = true; $("#as").hidden = true; $("#card").hidden = true; sel = scan = null; size();
     if (fake) { S.me = { lat: fake.lat, lon: fake.lon }; land.here(S.me); S.look = { az: fake.face, el: fake.tilt == null ? -4 : fake.tilt }; lay_all(); if (to_) lead(goal(to_)); requestAnimationFrame(tick); return; }
     S.me = test ? { lat: 51.3217, lon: 0.3728 } : null; S.look = { az: 0, el: -4 }; if (test) trying(test); requestAnimationFrame(tick);
     if (to_) lead(goal(to_));
@@ -392,7 +392,7 @@
   const TO = (Q.get("to") || "").split(",").filter(Boolean), goal = (p) => ({ gid: p.id, lon: p.lon, lat: p.lat, name: p.n, k: p.k, rank: 0, pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/", d: 1e6, az: 0, id: p.k + p.n });   /* veil.html?to=coldrum starts by leading somebody there */
   function end() {
     S.on = false; zoom(1); leave(); VeilSound.stop(); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null; document.body.classList.remove("on-cam"); if (watch) navigator.geolocation.clearWatch(watch); watch = 0; if (lock) lock.release().catch(() => {}); lock = null;
-    removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); say(""); $("#as").hidden = $("#put").hidden = $("#card").hidden = true; sel = scan = null; document.body.classList.remove("scanning", "trying"); $("#try").hidden = true; shapes_ = null; $("#start").hidden = false; $("#foot").hidden = true;
+    removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); $("#ground").hidden = $("#see").hidden = true; document.body.classList.remove("indoors", "walking"); indoors = false; $("#land").style.transform = ""; say(""); $("#as").hidden = $("#put").hidden = $("#card").hidden = true; sel = scan = null; document.body.classList.remove("scanning", "trying"); $("#try").hidden = true; shapes_ = null; $("#start").hidden = false; $("#foot").hidden = true;
   }
   document.addEventListener("visibilitychange", () => { if (!S.on || S.fake || document.hidden) return; M.off = null; if (S.held) { S.held = false; S.hand = 0; $("#zero").hidden = true; } if (stream && stream.getTracks().every((t) => t.readyState === "live")) cam.play().catch(() => {}); else film(); });
   function tick(now) { if (!S.on) return; const V = draw(); if (S.me) figures(V, now); tell(); requestAnimationFrame(tick); }
