@@ -11,7 +11,9 @@ def make(leys, everything):
     for s in S:
         assert s['id'] not in seen, f"two shapes called {s['id']}"; seen.add(s['id']); own = {q['id']: q for q in s.get('pts', []) if 'id' in q}
         for q in own.values():
-            assert q['id'].startswith('x-') and q['id'] not in E, f"{q['id']}: a shape's own point starts with x- and isn't a place"; assert E.get(q['near'], ' ')[0] == 'p', f"{q['id']} leads to {q['near']}, which isn't a full place on the map"
+            assert q['id'].startswith('x-') and q['id'] not in E, f"{q['id']}: a shape's own point starts with x- and isn't a place"
+            # the live site hasn't got every place that the test site has, so a story that isn't there gives way to the nearest one that is
+            if E.get(q['near'], ' ')[0] != 'p': q['near'] = min(full, key=lambda e: _mi(e[3:5], (q['lon'], q['lat'])))[1]
         on = s['on']; ll = s.get('path') or s.get('poly', []) + s.get('poly', [])[:1]
         if True:
             if 'ring' in s: r = s['ring']; far = (lambda e: max(0, _mi(e[3:5], r['o']) - r['mi'])) if r.get('signs') else (lambda e: abs(_mi(e[3:5], r['o']) - r['mi']))

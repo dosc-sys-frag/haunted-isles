@@ -196,7 +196,7 @@ What stands on a line is never written by hand. `tools/lines.py` works it out ea
 
 ## Secret geometry
 
-The shapes that people have seen in the land, as a layer on the map with its own button beside Old roads (James, 28 December 2026). On the test site only until he says so. `content/shapes.json` holds them, `tools/shapes.py` works out what stands on each, `js/shapes.js` draws them and writes the card, and `css/shapes.css` is its look. `js/app.js` and `js/light.js` only hand it the map, the tray and the canvas.
+The shapes that people have seen in the land, as a layer on the map with its own button beside Old roads (James, 28 December 2026). Live since 28 December, 12:36. What comes next, the hidden star included, is in `claude/BRIEF-ferryman-star.md`. `content/shapes.json` holds them, `tools/shapes.py` works out what stands on each, `js/shapes.js` draws them and writes the card, and `css/shapes.css` is its look. `js/app.js` and `js/light.js` only hand it the map, the tray and the canvas.
 
 - **Every shape has an address,** `index.html#g-choirs`, and so has every light on it, `#g-choirs/stonehenge`. The ids are `choirs`, `serpent`, `zodiac`, `hawksmoor`, `heath`, `hearts`, `glasgow` and `dartmoor`. Don't change them once they're live.
 - **A straight line is a ley line and never goes here** (James, 28 December 2026: having the Belinus Line in both "feels weird because it's doubling up"). It goes in `content/site.json`, and only shapes come here: a `ring`, a `poly` (a triangle, with `lines` for anything else drawn) or a `path` (a curve that doesn't close).
