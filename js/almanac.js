@@ -77,6 +77,8 @@
   const link = (p, a) => { a.href = p[7]; a.dataset.p = p[0]; return a; }, small = (p) => p[6] ? "img/" + p[6] + "_t.jpg" : "";
   const card = (p) => { const a = link(p, E("a", "al-row")); if (p[6]) { const i = E("img"); i.src = small(p); i.alt = ""; i.loading = "lazy"; a.append(i); } const s = E("span"); s.append(E("b", "", p[1]), E("small", "", whence(p)), E("em", "", p[3])); a.append(s); return a; };
   const big = (p) => { const a = link(p, E("a", "al-big")); if (p[6]) { const i = E("img"); i.src = "img/" + p[6] + "_m.webp"; i.alt = ""; i.onerror = () => { i.onerror = null; i.src = small(p); }; a.append(i); } const s = E("span"); s.append(E("b", "", p[1]), E("small", "", whence(p)), E("em", "", p[3])); a.append(s); return a; };
+  /* the nights with something of their own in the picture (NIGHT in js/sky.js) */
+  const FX = { samhain: "dead", mark: "porch", midsummer: "fairies", beltane: "beltane", twelfth: "thirteen", wassail: "torches", christmaseve: "star", hogmanay: "coal", stone: "bonfire" };
   /* ---------- putting it on the page ---------- */
   const cv = $("#sky"), S = new HISky(cv), moon = new Image(); moon.src = "img/moon.webp"; moon.onload = () => S.set({ moon });
   const svg = (id) => ($("#m-" + id) || {}).innerHTML || "";
@@ -107,7 +109,7 @@
     /* the old day: tonight's own takes the top of the page, and the next one is a line in the margin. In the small hours it's still the night before */
     const R = round(k.eve), T = R.filter((x) => x[1] === 0), A = R.find((x) => x[1] === -1), B = R.find((x) => x[1] > 0), old = $("#al-old"), near = $("#al-near"); old.textContent = near.textContent = "";
     /* who lit the lantern: fog, thunder and snow, the night of an old day, and about one other night in four for no reason that anybody knows. Never in a high wind. By day, only for fog and thunder */
-    { const h = Math.imul(Math.floor(Date.UTC(k.eve.getFullYear(), k.eve.getMonth(), k.eve.getDate()) / 864e5), 2654435761) >>> 28, lost = W === "fog" || W === "thunder"; S.set({ lamp: W !== "wind" && (k.time === "day" ? lost : lost || W === "snow" || T.length > 0 || h < 4) }); }
+    { const h = Math.imul(Math.floor(Date.UTC(k.eve.getFullYear(), k.eve.getMonth(), k.eve.getDate()) / 864e5), 2654435761) >>> 28, lost = W === "fog" || W === "thunder"; S.set({ fx: T.map((x) => (x[0].id === "midsummer" && land() === "ie" ? "hills" : FX[x[0].id])).find(Boolean) || "", lamp: W !== "wind" && (k.time === "day" ? lost : lost || W === "snow" || T.length > 0 || h < 4) }); }
     for (const [o] of T) { const n = E("section", "al-day"); n.innerHTML = o.svg; n.append(E("h2", "", called(o)), E("p", "", told(o))); if (o.more && !/data-p=/.test(o.more)) { const m = E("p"); m.innerHTML = o.more; n.append(m); } old.append(n); }
     if (!T.length && A && A[0].after) near.append(E("p", "al-last", "Last night was " + called(A[0]) + ". " + A[0].after));
     UP = R.filter((x) => x[1] > 0 && x[1] < 45).slice(0, 4); EVE = k.eve; WHEN = (o, n) => (n > 1 ? cap(nights(n)) : (k.time === "night" || (k.time === "dawn" && k.eve.getDate() !== k.d.getDate()) ? (/Eve$|Night$|moon$/.test(called(o)) ? "When it gets dark again" : "When it gets light") : /Eve$|Night$|moon$/.test(called(o)) ? "Tomorrow night" : "Tomorrow")); once();
