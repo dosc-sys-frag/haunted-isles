@@ -31,6 +31,7 @@ These are things he has really said about earlier pieces, so that you know how h
 - "There's a few of those ones, those short lines that keep turning up. She got about three miles. The message still had to go. But Elizabeth wasn't dead. So overall it's okay, but it's got too much of that going on" (of a piece where three paragraphs out of six opened on a clipped line like those)
 - "You've done the same thing with this sentence structure" (of "The children wouldn't let it go.", a clipped line opening a paragraph)
 - "What a crappy way to finish. Like the premise is nice, but the wording is awful" (of "and when he worked it out there were some minutes that he couldn't account for", as a last line)
+- "There's a few little bits in it that don't really explain what they are and how they got to those points. Sort of listening at the door and what the men were doing" (of "In the morning they listened at it, and there wasn't a sound", when nobody had been told who they were or why they'd locked it)
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
