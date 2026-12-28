@@ -1,0 +1,1386 @@
+[
+ {
+  "type": "place",
+  "id": "elspeth",
+  "n": "The girl under the Lichfield pet shop",
+  "pl": "6a Sandford Street, Lichfield, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1988 to 1994",
+  "tag": "Dogs feared this pet shop's cellar, where a dead girl guarded a tunnel",
+  "text": [
+   "Roger Emsley kept a pet shop in Sandford Street in Lichfield, and his dogs wouldn't go down into the cellar, whatever he put there to tempt them. Sometimes in the shop he'd catch a movement like a shadow out of the corner of his eye, and when he looked again there was nothing there. A tunnel led off the cellar, and things that he'd stored in it were moved about. Roger and his son Mark each thought the other was playing tricks, until they realised that neither of them was.",
+   "People said that the tunnel went all the way to the Cathedral. The story goes that a girl of thirteen called Elspeth was trapped in it and died, and that she has stood guard over the way in ever since, so that nobody else will be lost there as she was.",
+   "On 28 June 1991 a cleaner called Ann was at work in another building near by when a young girl appeared in front of her and asked her what she was doing. The girl said that her name was Elspeth, and then she vanished.",
+   "Ann met her again on the stairs there. The building was an Italian restaurant by then, and beside the stairs there was a room that was always colder than the rest. It turned colder still, and when Ann looked round there was a misty figure behind her, which she could see only from the waist up. It was a girl with a thin, unhappy face, and wisps of gingery hair were coming out from under her bonnet. She spoke to Ann inside Ann's head, and told her that the room used to be hers.",
+   "In the end the tunnel was blocked up. By October 1994 Roger said that the shop had gone quiet, and he was sure that Elspeth was at rest, because nobody was going into the tunnel any more. The shop is a hearing clinic now and the tunnel is still bricked up, which is all that Elspeth is supposed to have wanted."
+  ],
+  "lat": 52.6822,
+  "lon": -1.8311,
+  "visit": "The shop is at 6a Sandford Street and it's a hearing clinic now, so look at it from outside. Nobody is taken down to the cellar.",
+  "grade": {
+   "last": "28 June 1991, and once more after that",
+   "by": "Ann, a cleaner, who met her twice while she was at work",
+   "temper": 2,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Darkives, on the King's Head and Sandford Street",
+    "https://thedarkives.org/location/united-kingdom/lichfield/kings-head-inn-lichfield"
+   ],
+   [
+    "Lichfield Lore, on the tunnels, with what local people remembered",
+    "https://lichfieldlore.co.uk/2011/08/09/monks-walk/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "Roger and Mark Emsley, the dogs, Ann, 28 June 1991, the bonnet, October 1994",
+    "src": "https://thedarkives.org/location/united-kingdom/lichfield/kings-head-inn-lichfield"
+   },
+   {
+    "says": "The dogs that wouldn't go down, and the furniture shop on the corner",
+    "src": "https://lichfieldlore.co.uk/2011/08/09/monks-walk/"
+   }
+  ],
+  "im": {
+   "f": "wood_elspeth",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "Elspeth at the mouth of the tunnel in Sandford Street, and a dog that won't go any closer",
+   "x": [
+    {
+     "f": "map-lichfield-1610",
+     "w": 1100,
+     "h": 854,
+     "c": {
+      "a": "John Speed, 1610. Wikimedia Commons",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/b09ac297-1678-5ead-be9d-e3c99c4219e1.jpeg"
+     },
+     "cap": "Lichfield in 1610, with the Cathedral inside its walls beside the pools",
+     "whole": 1
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 6,
+    "day": 28,
+    "label": "28 June 1991",
+    "kind": "was",
+    "where": "Sandford Street, Lichfield",
+    "link": "elspeth",
+    "text": "A girl in a bonnet asked the cleaner what she was doing there, and told her that her name was Elspeth."
+   }
+  ],
+  "apart": [
+   "kingshead",
+   "lichfieldclose",
+   "lichfieldcavalier",
+   "darwin",
+   "foxlichfield",
+   "lichfieldguildhall"
+  ],
+  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ },
+ {
+  "type": "place",
+  "id": "kingshead",
+  "n": "The Laughing Cavalier of the King's Head, Lichfield",
+  "pl": "The King's Head, Bird Street, Lichfield, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1640s to now",
+  "tag": "Hacked to death outside this pub, a soldier still comes in for a smoke",
+  "text": [
+   "The Cavalier was fighting for his life in Bird Street, right outside the King's Head. It was the Civil War, he was a King's man, and the men who had come at him with swords were Roundheads, Cromwell's soldiers. They hacked him to death in the road. Then his body was dragged down to the pub cellar and left there to rot.",
+   "Nobody seems to have kept his name, or the date it happened. But people say he's still about the place, and he doesn't stay down in the cellar.",
+   "He's been seen in the entrance, where the alleyway runs through to the back of the pub, and out on the pavement where he was killed. He's often seen in Dam Street too, marching along as if he were still in the army, and when he's finished there he comes back to the King's Head.",
+   "If you're having a drink in the front room, the places to watch are the bar and the fireplace. That's where he turns up, smoking. He's dressed for the Civil War, and at first that might be all you'd notice about him. Then you'd see his face. The swords made a terrible mess of it, and the wounds are all still there.",
+   "He's smiling, though. Some people say that out on the pavement he laughs out loud. He was cut to pieces outside this pub and left in its cellar, and he comes back in, stands by the fire for a smoke and looks as if he's having a lovely evening."
+  ],
+  "lat": 52.68295,
+  "lon": -1.83054,
+  "visit": "It's a pub, at 21 Bird Street. The building was put up about a century after the Civil War, on the site of an older inn. Go in and have a drink by the fireplace.",
+  "grade": {
+   "last": "No single date",
+   "by": "People in the front bar, who see him by the fire, and others out on the pavement",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "The Darkives, on the King's Head",
+    "https://thedarkives.org/location/united-kingdom/lichfield/kings-head-inn-lichfield"
+   ],
+   [
+    "Lichfield Lore, on the King's Head",
+    "https://lichfieldlore.co.uk/2011/07/09/long-live-the-kings-head/"
+   ],
+   [
+    "Historic England, on the building",
+    "https://historicengland.org.uk/listing/the-list/list-entry/1209036"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The Roundheads, the cellar, Dam Street, the smoking and the smile",
+    "src": "https://thedarkives.org/location/united-kingdom/lichfield/kings-head-inn-lichfield"
+   },
+   {
+    "says": "A coaching inn of the 1700s",
+    "src": "https://historicengland.org.uk/listing/the-list/list-entry/1209036"
+   }
+  ],
+  "im": {
+   "f": "kings-head-lichfield-alleyway",
+   "w": 1100,
+   "h": 825,
+   "c": {
+    "a": "Derek Voller",
+    "l": "CC BY-SA 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_courtyard_of_the_Kings_Head_inn,_Bird_Street,_Lichfield_-_geograph.org.uk_-_3728235.jpg"
+   },
+   "cap": "The alleyway through to the back of the King's Head, where the Cavalier has been seen",
+   "x": [
+    {
+     "f": "kings-head-lichfield-bird-street",
+     "w": 825,
+     "h": 1100,
+     "c": {
+      "a": "Spudgun67",
+      "l": "CC BY-SA 4.0",
+      "u": "https://commons.wikimedia.org/wiki/File:The_Kings_Head_21_Bird_Street_Lichfield_WS13_6PW.jpg"
+     },
+     "cap": "The King's Head in Bird Street"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "elspeth",
+   "lichfieldclose",
+   "lichfieldcavalier",
+   "darwin",
+   "foxlichfield",
+   "lichfieldguildhall"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "lichfieldclose",
+  "n": "The red shawl at the Chancellor's House",
+  "pl": "The Close, Lichfield, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1800s to 1905",
+  "tag": "A clergyman's family kept seeing a woman in their house who wasn't really there",
+  "text": [
+   "Sophia Lonsdale's father was a canon at Lichfield Cathedral, and the family lived beside it in the Close, at the Chancellor's House. Sophia's mother was the one who saw a woman in the back dining room, with long dark hair and a red shawl, who wasn't really there.",
+   "One night the Lonsdales went out to a ball, and a maid sat up late to let them in. She saw the woman too, and after that she wouldn't be left alone in that part of the house.",
+   "Then in 1905 a young governess called Miss Rosamon went into the drawing room with the family dog. All of a sudden the dog howled as though somebody had kicked it. Miss Rosamon looked up, and a tall woman was gliding across the room. She went as far as the wall, gave a sigh, and disappeared into it.",
+   "Sophia told her father about it all. You might expect a clergyman to say it was nonsense, or to be a little frightened, but Canon Lonsdale was only annoyed. It turned out he knew all about her. Nobody had seen her for such a long time, he said, that he'd \"hoped that tiresome thing had gone\", and if she was going to carry on like this he'd really have to see what he could do about it."
+  ],
+  "lat": 52.6861,
+  "lon": -1.8302,
+  "visit": "You can walk round the Close at any time, and the Cathedral is open every day. The houses are private, so look at them from the path. The pin is only near the Chancellor's House.",
+  "grade": {
+   "last": "1905, when the dog howled",
+   "by": "Mrs Lonsdale, a maid who was waiting up, and Miss Rosamon the governess",
+   "temper": 1,
+   "place": 0
+  },
+  "src": [
+   [
+    "Lichfield Discovered, from The Recollections of Sophia Lonsdale, 1936",
+    "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The shawl, the ball, Miss Rosamon and the dog in 1905, and what the Canon said",
+    "src": "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+   }
+  ],
+  "im": {
+   "f": "lichfield-cathedral-west-front-1893",
+   "w": 766,
+   "h": 1100,
+   "c": {
+    "a": "Lichfield and its Cathedral, 1893",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/lichfielditscath00wardrich/page/n46"
+   },
+   "cap": "The front of Lichfield Cathedral in about 1893, when the Lonsdales had lived beside it",
+   "x": [
+    {
+     "f": "lichfield-cathedral-over-pool-engraving",
+     "w": 1100,
+     "h": 949,
+     "c": {
+      "a": "Old engraving. Wikimedia Commons",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/472a8b55-5a4c-57eb-bb52-d7d2f577fbc9.jpeg"
+     },
+     "cap": "Lichfield Cathedral, seen over the pool"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "elspeth",
+   "kingshead",
+   "lichfieldcavalier",
+   "darwin",
+   "foxlichfield",
+   "lichfieldguildhall"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "lichfieldcavalier",
+  "n": "The housemaid's visitor, Lichfield Cathedral Close",
+  "pl": "The Close, Lichfield, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1640s to now",
+  "tag": "In a housemaid's bedroom stood a man in a feathered hat, who then vanished",
+  "text": [
+   "One afternoon in Victorian times, a housemaid at the Precentor's House was found turning down her bed, hours before anybody would be going to sleep. Her mistress told her to leave it until later, and the girl burst into tears.",
+   "She was frightened of going in there after dark, because not long before she'd seen a man in the room, looking at her. He had long hair, and feathers in his hat. Then he went into the little room that opened off hers, and he was gone.",
+   "The house is in the Close, the walled ground around Lichfield Cathedral where the clergy lived. Sophia Lonsdale, a canon's daughter who lived in the Close too, put the story in her memoirs, and she thought she knew what he was. In the Civil War the Close was fought over three times, and it was the King's men who held it first. She decided that the maid had seen a Cavalier, still defending the place two hundred years after his war was over.",
+   "The men he was fighting against may still be there as well. On quiet evenings people say that you can hear horses galloping through the Close, and that the riders are Roundheads."
+  ],
+  "lat": 52.6858,
+  "lon": -1.8316,
+  "visit": "You can walk round the Close at any time. A quiet evening is best if you want to listen for the horses. The Precentor's House was one of the houses there and they're all private. The pin is only near it.",
+  "grade": {
+   "last": "In Victorian times. People still say they hear the horses",
+   "by": "A housemaid, in her own bedroom, and people who hear the horses on a quiet evening",
+   "temper": 1,
+   "place": 0
+  },
+  "src": [
+   [
+    "Lichfield Discovered, from The Recollections of Sophia Lonsdale, 1936",
+    "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+   ],
+   [
+    "Historic UK, on the horses in the Close",
+    "https://www.historic-uk.com/HistoryMagazine/DestinationsUK/The-City-of-Lichfield/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The housemaid, the long hair and the feathers, and what Sophia thought he was",
+    "src": "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+   },
+   {
+    "says": "The horses galloping through the Close on quiet evenings",
+    "src": "https://www.historic-uk.com/HistoryMagazine/DestinationsUK/The-City-of-Lichfield/"
+   }
+  ],
+  "im": {
+   "f": "vicars-close-lichfield-1893",
+   "w": 1100,
+   "h": 726,
+   "c": {
+    "a": "Lichfield and its Cathedral, 1893",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/lichfielditscath00wardrich/page/n42"
+   },
+   "cap": "The Vicars' Close at Lichfield Cathedral in 1893, a few steps from where the housemaid worked",
+   "x": [
+    {
+     "f": "lichfield-cathedral-from-street",
+     "w": 537,
+     "h": 1026,
+     "c": {
+      "a": "Edmund Hort New. Wikimedia Commons",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/55ad3197-1cd5-531f-8522-5b67e2980614.jpeg"
+     },
+     "cap": "The street that goes up to the front of Lichfield Cathedral"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "elspeth",
+   "kingshead",
+   "lichfieldclose",
+   "darwin",
+   "foxlichfield",
+   "lichfieldguildhall"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "darwin",
+  "n": "The man on Erasmus Darwin's stairs",
+  "pl": "Erasmus Darwin House, Beacon Street, Lichfield, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "2000s to now",
+  "tag": "A man in black stood on the stairs, and the receptionist just carried on working",
+  "text": [
+   "A woman who worked on the front desk of Erasmus Darwin House used to live there. It's a museum now, next to the Cathedral Close, and it's named after the doctor and poet who had the house in the 1700s, Charles Darwin's grandfather. But before it was a museum it was her home, and later on she came back to work in it, at a desk just inside the entrance.",
+   "The people who work there have long thought that the house was haunted, though for years they kept it to themselves. Doors open and close with nobody near them. People are heard moving about in rooms that turn out to be empty, and sometimes there are children laughing. Hardly anybody likes going down to the cellars alone.",
+   "One day she looked up from her desk and there was a man standing on the staircase, dressed in black. Nobody else was around.",
+   "She mentioned it to a colleague, quite calmly, and then she went back to her work. It wasn't the first time she'd seen him."
+  ],
+  "lat": 52.68535,
+  "lon": -1.83313,
+  "visit": "It's a museum with a ticket, and the days that it opens change with the season, so look before you go. Now and then there's a tour of the cellars.",
+  "grade": {
+   "last": "Before 2013, when it was written down",
+   "by": "A woman at the front desk, who used to live in the house",
+   "temper": 1,
+   "place": 2
+  },
+  "src": [
+   [
+    "Lichfield Historically Pressed, 2013",
+    "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+   ],
+   [
+    "Skiddle, on ghost nights at Erasmus Darwin House",
+    "https://www.skiddle.com/whats-on/Walsall/Erasmus-Darwin-House/"
+   ],
+   [
+    "Art Fund, on visiting",
+    "https://www.artfund.org/explore/museums-and-galleries/erasmus-darwin-house"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The man in black, the calm member of staff, the doors and the children laughing; written down on 30 September 2013",
+    "src": "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+   },
+   {
+    "says": "She had lived there before it was a museum",
+    "src": "https://www.skiddle.com/whats-on/Walsall/Erasmus-Darwin-House/"
+   },
+   {
+    "says": "A ticket, and changing hours",
+    "src": "https://www.artfund.org/explore/museums-and-galleries/erasmus-darwin-house"
+   }
+  ],
+  "im": {
+   "f": "erasmus-darwin-portrait",
+   "w": 914,
+   "h": 1100,
+   "c": {
+    "a": "European Magazine. Wikimedia Commons",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/10e24294-f145-5654-a09a-8deb7efdb01a.jpeg"
+   },
+   "cap": "Erasmus Darwin, the doctor whose house it was"
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "elspeth",
+   "kingshead",
+   "lichfieldclose",
+   "lichfieldcavalier",
+   "foxlichfield",
+   "lichfieldguildhall"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "foxlichfield",
+  "n": "The blood in Lichfield market place",
+  "pl": "Market Square, Lichfield, Staffordshire",
+  "nat": "England",
+  "k": "strange",
+  "era": "Winter 1651",
+  "tag": "Barefoot in winter, a preacher shouted at Lichfield and saw blood in its streets",
+  "text": [
+   "George Fox, who founded the Quakers, was out walking with some friends in the winter of 1651 when he looked up and saw three church spires. He asked what place it was, and they told him it was Lichfield, and he knew at once that God wanted him to go there. He had just spent nearly a year in Derby gaol. He didn't say a word about it to his friends. He waited until they'd gone into the house they were visiting, and then he slipped away over the hedges and ditches towards the spires.",
+   "About a mile from the city he came to a big field where shepherds were keeping sheep, and he felt God telling him to take off his shoes. He stood still at first, because it was winter, but then he took them off and left them with the shepherds, who were trembling.",
+   "It was market day in Lichfield. Fox walked barefoot up and down the streets and round the market place, shouting, \"Woe to the bloody city of Lichfield!\" As he shouted, he saw a channel of blood running down the streets, and the market place looked like a pool of it. Nobody laid a hand on him.",
+   "When he'd said what he was sent to say he walked back to the field, gave the shepherds some money and took his shoes. His feet still felt on fire, and it was a while before he washed them and put his shoes back on.",
+   "Then he began to wonder what it had all been for. There had been fighting in Lichfield in the Civil War, but no worse than in plenty of other towns. It was only later that he came across an answer. People used to say that a thousand Christians had been killed at Lichfield in the time of the Roman emperor Diocletian, and that the city was named after them, because Lichfield meant the field of the dead."
+  ],
+  "lat": 52.68366,
+  "lon": -1.82771,
+  "visit": "The Market Square is open all the time, and there's a plaque to George Fox on the old church of St Mary. Nobody knows which field he left his shoes in.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "The Journal of George Fox",
+    "https://www.gutenberg.org/ebooks/43031"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The winter of 1651, the three spires, the shoes, the shepherds, the market day, the blood, and Diocletian's thousand Christians",
+    "src": "https://www.gutenberg.org/ebooks/43031"
+   }
+  ],
+  "im": {
+   "f": "minster-spires-lichfield-1893",
+   "w": 768,
+   "h": 1100,
+   "c": {
+    "a": "Lichfield and its Cathedral, 1893",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/lichfielditscath00wardrich/page/n15"
+   },
+   "cap": "The three spires of Lichfield in about 1893. They were what George Fox saw from the road",
+   "x": [
+    {
+     "f": "george-fox-portrait",
+     "w": 669,
+     "h": 1075,
+     "c": {
+      "a": "Old portrait. Wikimedia Commons",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/d21460e3-6d0f-5107-9eb2-4a5fd94f19d7.jpeg"
+     },
+     "cap": "George Fox, who began the Quakers"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "elspeth",
+   "kingshead",
+   "lichfieldclose",
+   "lichfieldcavalier",
+   "darwin",
+   "lichfieldguildhall"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "lichfieldguildhall",
+  "n": "The sheriff's wife at Lichfield Guildhall",
+  "pl": "The Guildhall, Bore Street, Lichfield, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "No single date",
+  "tag": "Councillors meet in rooms haunted by a sheriff's wife who was murdered nearby",
+  "text": [
+   "An old woman walks about in the meeting rooms at Lichfield Guildhall. She's seen there regularly, and people say she was the wife of one of the old sheriffs. After she's been, things get moved around in the building.",
+   "They say that she was murdered on the stairs at the entrance to the gaol, which is at the back of the Guildhall, quite a way from the meeting rooms. The city kept its prisoners there from the 1500s, and some of them went from the cells to the gallows in the market square. It's a small museum now, and visitors have heard whispering in the cells, and footsteps, and felt a sudden chill.",
+   "The City Council still meets in the Guildhall, and a lot of the councillors were said to dread having to go through to the gaol. But it's the meeting rooms they sit in, and that's where the sheriff's wife walks."
+  ],
+  "lat": 52.68298,
+  "lon": -1.82713,
+  "visit": "The old gaol cells are a small museum at the back of the Guildhall. They open on Saturdays from April to October. The meeting rooms belong to the council.",
+  "grade": {
+   "last": "No single date",
+   "by": "People who use the meeting rooms in the Guildhall",
+   "temper": 3,
+   "place": 2
+  },
+  "src": [
+   [
+    "Lichfield Historically Pressed, 2013",
+    "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+   ],
+   [
+    "Really Haunted, on the old gaol",
+    "http://www.reallyhaunted.co.uk/ghost-hunting-locations/lichfield-old-gaol/"
+   ],
+   [
+    "Lichfield City Council, on the prison cells",
+    "https://www.lichfield.gov.uk/Guildhall_Prison_Cells_800.aspx"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The sheriff's wife, the meeting rooms, the things that get moved, the councillors",
+    "src": "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+   },
+   {
+    "says": "The stairway in the gaol",
+    "src": "http://www.reallyhaunted.co.uk/ghost-hunting-locations/lichfield-old-gaol/"
+   },
+   {
+    "says": "The cells, and when they open",
+    "src": "https://www.lichfield.gov.uk/Guildhall_Prison_Cells_800.aspx"
+   }
+  ],
+  "im": {
+   "f": "lichfield-guildhall-front",
+   "w": 1100,
+   "h": 1005,
+   "c": {
+    "a": "HJ Mitchell",
+    "l": "CC BY 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Lichfield_Guildhall_(1).JPG"
+   },
+   "cap": "The front of the Guildhall in Bore Street"
+  },
+  "ex": null,
+  "calendar": [],
+  "apart": [
+   "elspeth",
+   "kingshead",
+   "lichfieldclose",
+   "lichfieldcavalier",
+   "darwin",
+   "foxlichfield"
+  ]
+ },
+ {
+  "type": "place",
+  "id": "mollyleigh",
+  "n": "Molly Leigh's grave in Burslem",
+  "pl": "St John's churchyard, Burslem, Stoke-on-Trent, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1748",
+  "tag": "Mourners came back from burying a woman and found her at home, knitting",
+  "text": [
+   "Ralph Leigh was a big lad who milked the cows, and on the first of April 1748 he went to his cousin's burying. She was Margaret Leigh of Jackfield, and Ralph called her Peggy, though people now know her as Molly. He watched them lay her quietly in the grave in St John's churchyard, lying east and west like everybody else, and then they all went back to her house.",
+   "The bearers got there first, and when they went in she was sitting in the corner. She was knitting away at a fine rate, just as she always used to.",
+   "Ralph didn't see her himself, but Parson Spencer, who had only just buried her, was sent for, and he was certain it was true. He thought they had better lay the ghost and settle people's minds, and he got some more parsons to come and help him do it at dead of night.",
+   "The other parsons ran away, and Spencer was left to do the job with the clerk and the sexton. By the light of a lantern and a candle they took up the coffin, dug the grave again crossways, and put her back in it.",
+   "For some time after that Ralph was frightened of going into the cowshed, in case she was in there. He never saw a thing.",
+   "When he was old he was asked about it, and he said the parson had been fond of a drop of drink. The parson and all the bearers had been fuddled before they even left the house with the coffin, and Ralph didn't suppose they were quite sober when they came back.",
+   "John Ward put Ralph's story in his history of the Potteries in 1843. By then the writing had gone from her tomb, but everybody knew whose it was. It's near the south door of the church, and it still lies north and south, the way they turned her."
+  ],
+  "lat": 53.04261,
+  "lon": -2.19626,
+  "visit": "The tomb is in the churchyard, near the south door. You'll know it because it lies across all the others.",
+  "grade": {
+   "last": "1 April 1748",
+   "by": "Four bearers who had just carried her coffin to the churchyard, and found her in the corner knitting",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "John Ward, The Borough of Stoke-upon-Trent, 1843",
+    "https://archive.org/details/boroughstokeupo01wardgoog/page/n259"
+   ],
+   [
+    "The Red Haired Stokie, on Molly Leigh",
+    "https://www.theredhairedstokie.co.uk/molly-leigh-the-true-history-of-an-independent-wealthy-land-owning-woman/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "Ralph Leigh, the knitting, Parson Spencer, the lantern, the grave turned crossways",
+    "src": "https://archive.org/details/boroughstokeupo01wardgoog/page/n266"
+   },
+   {
+    "says": "Buried on 1 April 1748",
+    "src": "https://www.theredhairedstokie.co.uk/molly-leigh-the-true-history-of-an-independent-wealthy-land-owning-woman/"
+   }
+  ],
+  "im": {
+   "f": "molly-leighs-grave-burslem",
+   "w": 960,
+   "h": 720,
+   "c": {
+    "a": "Brian Deegan",
+    "l": "CC BY-SA 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Witch_Molly_Leigh_Grave,_Burslem_-_geograph.org.uk_-_6326444.jpg"
+   },
+   "cap": "The churchyard at Burslem, with Molly Leigh's tomb behind an old stone coffin"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 4,
+    "day": 1,
+    "label": "All Fools' Day, 1 April 1748",
+    "kind": "was",
+    "where": "St John's, Burslem",
+    "link": "mollyleigh",
+    "text": "They buried her, and when they got back to the house she was sitting in the corner with her knitting."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "kidsgrove",
+  "n": "The nightingale at Ravenscliffe",
+  "pl": "Harecastle Tunnel, Kidsgrove, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "About 1800",
+  "tag": "Miners were terrified of a nightingale's song, because they thought a ghost was singing",
+  "text": [
+   "When a nightingale was heard singing at night in the dales around Ravenscliffe, the miners went out to listen to it. They came in their hundreds, and every one of them looked frightened, because they didn't believe it was a bird.",
+   "They thought it was the boggart, which is what people up there called a ghost. This was about two hundred years ago, and by then the whole village was afraid of it.",
+   "It had started underground. The Harecastle Tunnel had been cut through the hill for the canal, and one of the Ravenscliffe pits had a passage that came out into it, about a quarter of a mile in from the mouth. That passage was where the boggart first showed itself. After that it was hard to get the men to work at all. If there was an odd noise, or somebody said he'd seen something, they stopped for the day, and sometimes for longer, and the news went round to every cottage.",
+   "Most people said it was the ghost of a boatman's wife. He had quarrelled with her in the tunnel and cut off her head, and then he'd dragged her body into the passage to hide it. She had no head when they saw her, but she could still make a noise that the boatmen and the miners dreaded.",
+   "Then it came up out of the hill and was heard in the dales at night, singing like a nightingale.",
+   "The miners who stood there listening knew what it meant. The boggart only ever came when there was going to be an accident, and when they heard it sing they were sure that somebody was going to be killed in the pit. There were hundreds of them out there in the dark, and the song didn't say which of them it would be."
+  ],
+  "lat": 53.07378,
+  "lon": -2.2354,
+  "visit": "The mouth of the tunnel is by the towpath at Kidsgrove, and the water there is orange with iron. The old tunnel is shut, and boats still go through the newer one beside it. Boathorse Road goes over the top.",
+  "grade": {
+   "last": "About 200 years ago",
+   "by": "Hundreds of miners from Ravenscliffe, who went out at night to listen to it",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "William Clowes, The Journals, 1844",
+    "https://archive.org/details/journalsofwillia00clow"
+   ],
+   [
+    "The Potteries, on Boathorse Road",
+    "https://www.thepotteries.org/location/districts/boathorse3.htm"
+   ],
+   [
+    "The Folk-lore of North Staffordshire, a bibliography",
+    "https://archive.org/details/staffordshire-folklore-v-20"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The boggart, the passage into the tunnel, the nightingale and the accidents in the pit",
+    "src": "https://archive.org/details/staffordshire-folklore-v-20"
+   },
+   {
+    "says": "The boatman's wife",
+    "src": "https://www.thepotteries.org/location/districts/boathorse3.htm"
+   }
+  ],
+  "im": {
+   "f": "harecastle-tunnels-canal-1864",
+   "w": 1100,
+   "h": 851,
+   "c": {
+    "a": "Samuel Smiles, James Brindley and the Early Engineers, 1864",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/jamesbrindleyear00smilrich/page/n287"
+   },
+   "cap": "The two tunnels at Harecastle in 1864. The small one on the right is the one that the boggart came out of"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "whiterabbit",
+  "n": "The white rabbit of Etruria Grove",
+  "pl": "Etruria, Stoke-on-Trent, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1833 and after",
+  "tag": "People heard a dead boy calling for help here, and saw a white rabbit",
+  "text": [
+   "Most people kept out of Etruria Grove if they could. It was a lonely stretch of trees running down to the brook and the canal, and anybody who had to go home that way hurried through it, because of what they might hear.",
+   "It was a boy's voice, crying for help. Then a white rabbit would come out and cross the path in front of them. It was a beautiful thing, white as milk, and it never seemed to be in any hurry. Sometimes the cry came first and the rabbit followed, and sometimes the rabbit had already gone out of sight when the boy began to call.",
+   "One man made up his mind to catch it. They say he waited for it several nights running, and when it came at last he made a grab for it. He put his shoulder out, and he never got hold of the rabbit.",
+   "People said the voice was John Holdcroft's. He was nine years old and worked at a pottery, and on a Saturday evening in August 1833 he finished at six o'clock with his wages, one shilling and sixpence, and left with an older boy from work called Charles Shaw. They were seen together by the canal. John's home was in Burslem, and he never got there. He was found dead the next morning in a field beside the towpath.",
+   "Charles was fifteen. The court heard that the two of them had gambled for their money and quarrelled, and he was found guilty of killing John. He was sentenced to hang, but in the end he was sent to Van Diemen's Land, which is now Tasmania, for life.",
+   "The Grove has gone now, and so has the field, but the canal is still there, and you can walk along the towpath whenever you like. It's the way that John was walking on that Saturday evening, when he had his wages in his pocket and ought to have been going home."
+  ],
+  "lat": 53.0303,
+  "lon": -2.1962,
+  "visit": "The towpath of the Trent and Mersey Canal goes through Etruria, and it's open all the time. The Grove was built over by an ironworks, and then by shops. The pin is near where it was.",
+  "grade": {
+   "last": "",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Henry Wedgwood, The People of the Potteries",
+    "https://archive.org/details/peopleofpotterie0000wedg_d8n2"
+   ],
+   [
+    "The Folk-lore of North Staffordshire, a bibliography",
+    "https://archive.org/details/staffordshire-folklore-v-20"
+   ],
+   [
+    "Spooky Isles, on the white rabbit",
+    "https://www.spookyisles.com/?p=19301"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "The voice, the rabbit, and the man who tried to catch it",
+    "src": "https://archive.org/details/peopleofpotterie0000wedg_d8n2"
+   },
+   {
+    "says": "John Holdcroft, Charles Shaw, August 1833, and the sentence",
+    "src": "https://archive.org/details/staffordshire-folklore-v-20"
+   }
+  ],
+  "im": {
+   "f": "white-rabbits-old-tree-engraving",
+   "w": 1100,
+   "h": 652,
+   "c": {
+    "a": "Old engraving. Rijksmuseum",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/a4dd7358-8202-5692-8a6d-e0264269a577.jpeg"
+   },
+   "cap": "White rabbits under an old tree, in an old Dutch engraving",
+   "x": [
+    {
+     "f": "etruria-furnaces-staffordshire",
+     "w": 1100,
+     "h": 814,
+     "c": {
+      "a": "Old engraving. Wikimedia Commons",
+      "l": "Out of copyright",
+      "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/286d5226-34b0-52b2-9b3c-3f6dcaab44e1.jpeg"
+     },
+     "cap": "The ironworks at Etruria, which were built where the Grove had been"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 8,
+    "day": 0,
+    "label": "August 1833",
+    "kind": "was",
+    "where": "Etruria Grove, Stoke-on-Trent",
+    "link": "whiterabbit",
+    "text": "John Holdcroft set out for home along the canal with his wages in his pocket."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "keelebank",
+  "n": "The spaceman on Keele Bank",
+  "pl": "Keele Road, Newcastle-under-Lyme, Staffordshire",
+  "nat": "England",
+  "k": "strange",
+  "era": "1950s to 2000",
+  "tag": "One dark evening a poacher saw a spaceman roar past on a motorbike",
+  "text": [
+   "Mike was riding his motorbike up Keele Bank one evening in about 2000 when he came to the place where his father had seen the spaceman. He knew the story well, because his father had told it to anybody in the family who would listen.",
+   "It had happened in the 1950s or 60s, on a dark evening, about halfway up the steep part of the hill where there were no lights. His father was out poaching, on foot and trying not to be noticed, when he heard a roaring noise coming up the road from Newcastle. Then he saw the lights. There were too many of them, they were far too bright, and they were coming up the hill much too fast.",
+   "He was terrified, but he couldn't stop staring. He wasn't even sure it was a motorbike until it was going past him. The rider was in a one-piece suit, with a huge smooth helmet like a spaceman's and a mirror where the face should have been. The spaceman glanced across at him and roared on up the bank, and Mike's father gave up on the poaching and went home.",
+   "He was long dead by the time Mike rode up there. Even so, as Mike passed the spot he couldn't help looking over at the side of the road, half expecting to see him. There was nobody there.",
+   "Then he realised that it was about the same time of the evening. He was on a big, loud, modern bike with very bright lights. He looked down and saw that he was wearing one-piece leathers, and he remembered that the visor on his helmet was mirrored.",
+   "A thought came to him then that he couldn't shake off, and he still believes it might be true. The spaceman his father saw that night, all those years ago, could have been Mike."
+  ],
+  "lat": 53.0068,
+  "lon": -2.262,
+  "visit": "It's a busy road up a steep hill between Newcastle and Keele, so go by and don't stop. Nobody has said exactly where on the hill it was. The pin is a guess.",
+  "grade": {
+   "last": "In the 1950s or 60s",
+   "by": "A poacher at the side of the road, hiding in the dark",
+   "temper": 1,
+   "place": 5
+  },
+  "src": [
+   [
+    "Robert Gandy, Brides, Bridges and Spacemen, Liverpool John Moores University",
+    "https://researchonline.ljmu.ac.uk/id/eprint/12264/3/Brides%2C%20Bridges%20and%20Spacemen%20.pdf"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "Mike, his father, the lights, the suit, the mirrored helmet, and what Mike thought in about 2000",
+    "src": "https://researchonline.ljmu.ac.uk/id/eprint/12264/3/Brides%2C%20Bridges%20and%20Spacemen%20.pdf"
+   }
+  ],
+  "im": {
+   "f": "wood_keelebank",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The spaceman coming up Keele Bank on his motorbike, and the poacher watching from the side of the road"
+  },
+  "ex": null,
+  "calendar": [],
+  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ },
+ {
+  "type": "place",
+  "id": "clamps",
+  "n": "The lights at Clamps-in-the-Wood",
+  "pl": "The Hamps valley, near Ilam, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1800s to 1862",
+  "tag": "The lights that came out of this cottage wall had three little men in them",
+  "text": [
+   "In 1859 an old woman was living with her daughter, her son-in-law and their children in a half-ruined cottage above the river Hamps, near Ilam. On dark winter evenings a light would come out of the wall. It moved to the middle of the floor and flickered there, sometimes lighting up the whole room, and then it sank into the solid rock under the house.",
+   "An old labourer called Clamps had lived there for fifty years before them, and he used to hurry home at night to see what he called his glorious lights. The old woman could see what was inside them. There were usually three short men, as black and shiny as a polished boot, and their hands never stopped moving, which she said was what made the light flicker. They seemed to like coming up to the warm fire. She thought they were harmless and let them come and go.",
+   "Her daughter and son-in-law had laughed at her at first, because they couldn't see anything. She prayed that they would, and soon they were seeing the lights regularly too, but they never saw the men.",
+   "Around Christmas a Captain D. knocked at the door at ten o'clock and asked to sit up and watch. The old woman kept him company until midnight and then went to bed. Some time after two, a round light the size of a lamp globe came out of the wall. It stopped half a yard into the room for a couple of minutes, as if it had noticed him, and went back in. That was the only light he saw. When the old woman got up at five he told her about it, and she said that the light must have been scared of him, because he was a stranger.",
+   "By 1862 the family had gone and the cottage was empty. If the three men still came out of the wall after that, there was no fire for them to come to."
+  ],
+  "lat": 53.069,
+  "lon": -1.86,
+  "visit": "The Manifold Track goes along the bottom of the Hamps valley, and it's flat and easy for walking or a bike. The cottage was empty by 1862 and it isn't on the map now. The pin is only somewhere near it.",
+  "grade": {
+   "last": "About Christmas 1859",
+   "by": "An old woman by her own fire, and a Captain who sat up all night there",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "William Howitt, Berg-Geister, in The Spiritual Magazine, 1862",
+    "https://archive.org/details/spiritualmagazin3186unse/page/n457"
+   ],
+   [
+    "Chambers's Journal, 8 July 1865",
+    "https://archive.org/details/sim_chambers-journal-of-popular-literature-science-and-arts_1865-07-08_2_80/page/n2"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "Clamps, the old woman in 1859, the three men, the empty cottage by 1862, the Captain and the empty cottage",
+    "src": "https://archive.org/details/spiritualmagazin3186unse/page/n457"
+   }
+  ],
+  "im": {
+   "f": "wood_clamps",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The old woman at Clamps-in-the-Wood by her fire, and a light coming out of the wall with three little men inside it"
+  },
+  "ex": null,
+  "calendar": [],
+  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ },
+ {
+  "type": "place",
+  "id": "manmonkey",
+  "n": "The thing on the bridge near Woodseaves",
+  "pl": "High Bridge, near Woodseaves, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1879",
+  "tag": "A carter's whip went straight through the black creature that jumped on his horse",
+  "text": [
+   "On 21 January 1879 a man was sent with a horse and cart from Ranton to a house on the far side of Newport with some visitors' luggage. He was late coming back, and the horse was so tired that it could only crawl along. It was ten at night when they came up to the bridge over the canal, or the Cut, as people there called it, with a mile still to go to Woodseaves.",
+   "Just before the bridge, something black with great white eyes sprang out of the trees at the side of the road and landed on the horse's back. The carter tried to push it off with his whip, and the whip went straight through it. He was so frightened that he dropped it. The horse, which had hardly been able to walk, broke into a canter and then went as fast as it could go, with the thing still clinging to its back.",
+   "He could never really say how it left them. He told people about it in Woodseaves, and one man who had to cross the bridge to get home stayed the night with his friends instead. The carter did get home, and then he was in bed for days with the fright. His master said he'd been perfectly sober. When they went to look for the whip the next day, it was lying just where he said he'd dropped it.",
+   "The story got about, and it changed as it went. Some days later a policeman called on the master, wanting the details of how he'd been stopped and robbed on the Big Bridge on the night of the 21st. The master was very amused. He said that nobody had robbed him, and told the policeman what had really happened.",
+   "The policeman was disappointed. \"Oh, was that all, sir?\" he said. \"Oh, I know what that was. That was the Man-Monkey, sir, as does come again at that bridge ever since the man was drowned in the Cut!\""
+  ],
+  "lat": 52.8151,
+  "lon": -2.3134,
+  "visit": "It's bridge 39 on the Shropshire Union Canal, and the towpath goes under it through a deep, dark cutting. Look at it from down there. The road on top is the A519, and it's busy.",
+  "grade": {
+   "last": "21 January 1879, at ten at night",
+   "by": "A carter, on his way home with a tired horse",
+   "temper": 4,
+   "place": 1
+  },
+  "src": [
+   [
+    "Charlotte Burne, Shropshire Folk-Lore, 1883",
+    "https://archive.org/details/shropshirefolkl00burngoog/page/n131"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "21 January 1879, Ranton, the tired horse, the whip, the master, and what the policeman said",
+    "src": "https://archive.org/details/shropshirefolkl00burngoog/page/n131"
+   }
+  ],
+  "im": {
+   "f": "wood_manmonkey",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The black thing on the horse's back at the bridge near Woodseaves, and the carter's whip going through it"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 1,
+    "day": 21,
+    "label": "21 January 1879",
+    "kind": "was",
+    "where": "High Bridge, near Woodseaves",
+    "link": "manmonkey",
+    "text": "Something black with great white eyes jumped out of the trees onto a carter's horse, and his whip went through it."
+   }
+  ],
+  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ },
+ {
+  "type": "place",
+  "id": "prestonmoore",
+  "n": "The neighbour on the road at Weston",
+  "pl": "Weston, near Stafford, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1860",
+  "tag": "Mother and daughter met a neighbour out walking, though he was supposedly dying",
+  "text": [
+   "Mrs Bennett and her daughter Annie had been out to tea with two sisters, Mrs Smith and Miss Moore, and they had talked about the sisters' brother, Preston Moore, who was very ill and wasn't expected to recover. It was the evening of 13 April 1860, and still light when they set off home, meaning to call on Mrs Newbold.",
+   "They had come through the little gate out of the vicarage field and were nearly at Mrs Newbold's when they saw Preston Moore walking towards them.",
+   "Nobody else in the neighbourhood looked anything like him. He had on his slouched hat and his shabby old coat, hanging open at the front, with knee-breeches and gaiters, and he was carrying his long stick. People thought him odd, and he could look rather forbidding, but he had once brought Mrs Bennett some pansies, stolen from a gentleman's garden nearby.",
+   "He came so close that they shrank back off the road to let him by. He usually touched his hat and said good day, and this time he didn't, though neither of them thought much of it. What did surprise them was that a man as ill as that should be out at all.",
+   "It was only a few steps to the door, and Mrs Newbold met them with the news. \"So Preston Moore is dead!\" she said.",
+   "\"Oh, no,\" they both said at once, \"we have just seen him!\"",
+   "But it was true. He had died about half an hour before he passed them on the road.",
+   "More than twenty years later mother and daughter were still telling it the same way, and the vicar of Weston, who had heard it from Mrs Bennett several times, said he believed her. She often wondered why she hadn't turned her head to look after him. He had passed close enough to make her step aside, and she'd walked on without looking back."
+  ],
+  "lat": 52.8411,
+  "lon": -2.0416,
+  "visit": "It's an ordinary village road, and you can walk along it at any time. The church is at one end and the Saracen's Head is at the other. The pin is between them.",
+  "grade": {
+   "last": "13 April 1860, half an hour after he died",
+   "by": "Mrs Bennett and her daughter Annie, walking home from tea",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "Gurney, Myers and Podmore, Phantasms of the Living, 1886",
+    "https://archive.org/details/phantasmsoflivin02gurn/page/n280"
+   ],
+   [
+    "Lichfield Lore, on the walking dead of Weston",
+    "https://lichfieldlore.co.uk/2025/02/09/the-walking-dead-of-weston/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "13 April 1860, Mrs Bennett, Annie, the hat, the coat, the stick, the pansies, and what Mrs Newbold said",
+    "src": "https://archive.org/details/phantasmsoflivin02gurn/page/n280"
+   },
+   {
+    "says": "That the village was Weston",
+    "src": "https://lichfieldlore.co.uk/2025/02/09/the-walking-dead-of-weston/"
+   }
+  ],
+  "im": {
+   "f": "wood_prestonmoore",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "Preston Moore coming along the road at Weston, and Mrs Bennett and Annie standing back to let him by"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 4,
+    "day": 13,
+    "label": "13 April 1860",
+    "kind": "was",
+    "where": "Weston, near Stafford",
+    "link": "prestonmoore",
+    "text": "Mrs Bennett and Annie stood back to let Preston Moore go by. He had been dead for half an hour."
+   }
+  ],
+  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ },
+ {
+  "type": "place",
+  "id": "sevensprings",
+  "n": "The lady of Seven Springs",
+  "pl": "Seven Springs, Cannock Chase, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1949",
+  "tag": "Wednesday is the night a murdered wife walks this road in her long gown",
+  "text": [
+   "One night in 1949 a reporter from the Staffordshire Advertiser sat out at Seven Springs, on the edge of Cannock Chase, waiting for a woman in a long gown.",
+   "People in the village said she was beautiful, with long hair and clear, unhappy eyes. She had been a wife, they said, who went out at midnight to meet her lover, and her husband killed her for it. She walked on Wednesdays, on the road by Weetman's Bridge, and nobody had ever seen her go over the bridge. They couldn't tell the reporter whether she came back to find her lover or to have her revenge on her husband.",
+   "It wasn't only talk, because there were people who had met her. Alderman George Owen was being driven past Seven Springs when a woman in a veil and a long gown looked into his car, and then vanished. Frederick Wiggin was cycling back from Rugeley when he saw a tall figure all in black, with a face that seemed to be lit up, and she disappeared as well. Two men from Stafford had each seen her too, on different occasions.",
+   "Robert Jullion, who was 75, didn't believe a word of it. He was at the Wolseley Arms, and he wouldn't come out and join the watch.",
+   "So the reporter watched the road without him. The watch went on for three hours in the moonlight, and the lady didn't come. The paper printed the story on Christmas Eve, under the headline \"Elusive Ghost Of Seven Springs\", and all the reporter had seen was a dead rabbit."
+  ],
+  "lat": 52.7824,
+  "lon": -1.99446,
+  "visit": "There's a car park at Seven Springs, off the A513, with paths up onto Cannock Chase. Weetman's Bridge is along the road, over the Trent.",
+  "grade": {
+   "last": "In the 1940s",
+   "by": "An alderman in his car, and a man cycling home from Rugeley",
+   "temper": 2,
+   "place": 1
+  },
+  "src": [
+   [
+    "Black Country Bugle, 8 September 2021, from the Staffordshire Advertiser of 24 December 1949",
+    "https://www.pressreader.com/uk/black-country-bugle/20210908/281513639267513"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "Printed on 24 December 1949: the watch, Alderman Owen, Frederick Wiggin, Robert Jullion and the dead rabbit",
+    "src": "https://www.pressreader.com/uk/black-country-bugle/20210908/281513639267513"
+   }
+  ],
+  "im": {
+   "f": "weetmans-bridge-river-trent",
+   "w": 1100,
+   "h": 730,
+   "c": {
+    "a": "Philip Halling",
+    "l": "CC BY-SA 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Weetmans_Bridge_(geograph_5943168).jpg"
+   },
+   "cap": "Weetman's Bridge over the Trent, which nobody has ever seen the lady cross"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "bellamour",
+  "n": "The woman in black at Bellamour Old Hall",
+  "pl": "Colton, near Rugeley, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "1905 and 1906",
+  "tag": "Two years running, on the same night, a ghost beckoned to the gardener's daughter",
+  "text": [
+   "On the night of 15 September 1905 Charlotte Morrall woke up and saw a woman in long black robes. She had a beautiful face, and she was beckoning to Charlotte.",
+   "Charlotte was 23, and she had been born in that house. Bellamour Old Hall, at Colton near Rugeley, was already more than two and a half centuries old, and the Morralls had come to live there because her father George was the head gardener. She had a twin brother, Harry, who would take over the gardens after him.",
+   "In the months that followed she sometimes heard footsteps on the floorboards. Then 15 September came round again, and so did the woman, in the same black robes, beckoning just as she had the year before.",
+   "Harry never saw her, but he did hear the footsteps, pacing the corridors of the old house. Once he was in his room when he saw the latch on the door lift, as if somebody was about to come in. He shouted out, and the latch stopped moving, and nobody came in.",
+   "It was one of the Bagots, a local family, who told the twins a story about the house. A man was supposed to have been murdered there in 1698, more than two hundred years before Charlotte saw anything. He had left a widow, and after his death she had become a nun."
+  ],
+  "lat": 52.7821,
+  "lon": -1.9375,
+  "visit": "It's a ruin on private land, and what is left of it is dangerous. Please don't go in. Bellamour Lane goes by not far away.",
+  "grade": {
+   "last": "15 September 1906",
+   "by": "Charlotte Morrall, in bed at night, and her brother Harry, who only heard the footsteps",
+   "temper": 2,
+   "place": 0
+  },
+  "src": [
+   [
+    "Lichfield Lore, on the ruins of Bellamour, 2026",
+    "https://lichfieldlore.co.uk/tag/bellamour/"
+   ],
+   [
+    "The official listing of the ruin",
+    "https://britishlistedbuildings.co.uk/101374298-remains-of-bellamour-old-hall-colton"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "Charlotte and Harry, 15 September 1905 and 15 September 1906, the latch, the Bagots and 1698",
+    "src": "https://lichfieldlore.co.uk/tag/bellamour/"
+   },
+   {
+    "says": "A house of the early 1600s, in ruins",
+    "src": "https://britishlistedbuildings.co.uk/101374298-remains-of-bellamour-old-hall-colton"
+   }
+  ],
+  "im": {
+   "f": "wood_bellamour",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The woman in black robes at Bellamour, beckoning to Charlotte Morrall"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 9,
+    "day": 15,
+    "label": "15 September 1905",
+    "kind": "was",
+    "where": "Bellamour Old Hall, near Rugeley",
+    "link": "bellamour",
+    "text": "Charlotte Morrall woke up, and a woman in black robes was beckoning to her. A year later to the night, she came again."
+   }
+  ],
+  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ },
+ {
+  "type": "place",
+  "id": "charlesblood",
+  "n": "The knocking in Charles Blood's coffin",
+  "pl": "All Saints, Church Leigh, Staffordshire",
+  "nat": "England",
+  "k": "strange",
+  "era": "1909",
+  "tag": "Knocking came from inside a coffin while the gravedigger was covering it with earth",
+  "text": [
+   "In March 1909 a snowstorm had cut Church Leigh off, but there was still a funeral to get through, and when it was over the mourners went away and left Edward Alcock to fill in the grave. He was the sexton, and he'd buried hundreds of people. He was shovelling the earth in on top of Charles Blood when he heard knocking, and it seemed to be coming from inside the coffin. It sounded like somebody rapping on an empty box. He counted twenty knocks, loud to begin with and then fainter and fainter.",
+   "He thought they might have buried the man alive, so he shouted to his brother Harry to fetch Samuel Hollins, the undertaker. They sent to the rector as well, who had gone to bed, and he told them to get the coffin up and take it into the church. Charles Blood had been a very heavy man and it was a struggle, but they got him as far as the chancel, and Hollins unscrewed the lid.",
+   "Charles Blood was dead. But his hands had been laid on his stomach, and now they were down by his sides.",
+   "A doctor's assistant from Tean happened to be passing the churchyard, so they called him in to look. He told them that Charles Blood was certainly dead, and that he'd been dead when he was put in the coffin. So they carried him back out and lowered him into the grave again, and the tapping started again.",
+   "This time they left him where he was. Hollins said it must be compressed air in the coffin, because the taps were too regular to be earth dropping on the lid. Some of the village thought it meant a disaster was coming. Edward Alcock couldn't explain it at all, but from then on, if he was out at night, he'd walk a mile out of his way so that he didn't have to go past the churchyard."
+  ],
+  "lat": 52.91994,
+  "lon": -1.96584,
+  "visit": "The church is in the middle of the village and you can walk into the churchyard. Nobody seems to know which grave it is.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "Lichfield Lore, on Charles Blood, 2025",
+    "https://lichfieldlore.co.uk/tag/paranormal/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "March 1909, Edward Alcock, the twenty knocks, Samuel Hollins, the hands, the second burial and the tapping",
+    "src": "https://lichfieldlore.co.uk/tag/paranormal/"
+   }
+  ],
+  "im": {
+   "f": "men-digging-grave-engraving",
+   "w": 744,
+   "h": 1100,
+   "c": {
+    "a": "Old engraving. Wikimedia Commons",
+    "l": "Out of copyright",
+    "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/222485d4-4f7d-55f4-86f4-6667a4bb2fe9.jpeg"
+   },
+   "cap": "Two men digging a grave at dusk, in an old engraving"
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 3,
+    "day": 0,
+    "label": "March 1909",
+    "kind": "was",
+    "where": "Church Leigh",
+    "link": "charlesblood",
+    "text": "The gravedigger at Church Leigh heard somebody knocking inside the coffin."
+   }
+  ]
+ },
+ {
+  "type": "place",
+  "id": "coombes",
+  "n": "The ghost at Spirit Hole",
+  "pl": "Coombes Valley, near Leek, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "Told in 1940",
+  "tag": "Six priests ran away from a murdered man's ghost, and a seventh trapped it",
+  "text": [
+   "In May 1940 a farmer was planting potatoes in the Coombes Valley when a priest from Leek came walking by and stopped to talk. The priest was called W. P. Witcutt, and he later put what the farmer told him into a book.",
+   "There was a ridge in the valley, the farmer said, where the ghost of a murdered man used to ride up and down. Seven priests came out to lay him, which means to make him rest, and when it came to it six of them ran away.",
+   "The one who stayed held up a stone from the brook. The ghost begged him, \"Do not lay me in the Red Sea,\" because that was where a lot of ghosts were sent. So the priest laid him in the brook instead, underneath the stone.",
+   "Witcutt waded over the brook to look for the stone, and it was still there.",
+   "But the ghost was no longer under it. Being kept in the brook hadn't suited him, the farmer said, and he had got out and started walking again. So they had to lay him a second time, and this time they put him under a hawthorn tree, at a place called Spirit Hole, where the larches grow.",
+   "He didn't stay a ghost there either. He's a bird now, the farmer said, and if you're at Spirit Hole when it's getting dark you can hear him singing."
+  ],
+  "lat": 53.06299,
+  "lon": -1.97661,
+  "visit": "The valley is a nature reserve, run by the RSPB. It opens from nine in the morning until nine at night, or dusk if that's earlier. You pay to park, and dogs aren't allowed. Nobody has said where Spirit Hole is.",
+  "grade": {
+   "last": "Some time before May 1940, when a farmer told a priest about it",
+   "by": "People in the valley, who saw him riding on the ridge",
+   "temper": 1,
+   "place": 1
+  },
+  "src": [
+   [
+    "Lichfield Lore, on W. P. Witcutt and the Coombes Valley",
+    "https://lichfieldlore.co.uk/tag/leek/"
+   ],
+   [
+    "The Folk-lore of North Staffordshire, a bibliography",
+    "https://archive.org/details/staffordshire-folklore-v-20"
+   ],
+   [
+    "RSPB, on visiting Coombes Valley",
+    "https://www.rspb.org.uk/coombesvalley/"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "May 1940, the seven priests, the stone, the Red Sea, the thorn and the bird",
+    "src": "https://lichfieldlore.co.uk/tag/leek/"
+   },
+   {
+    "says": "When it opens, and no dogs",
+    "src": "https://www.rspb.org.uk/coombesvalley/"
+   }
+  ],
+  "im": {
+   "f": "wood_coombes",
+   "w": 960,
+   "h": 720,
+   "own": 1,
+   "cap": "The bird at Spirit Hole, singing in the thorn, and the stone in the brook where the ghost was put first"
+  },
+  "ex": null,
+  "calendar": [],
+  "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+ },
+ {
+  "type": "place",
+  "id": "headlessrider",
+  "n": "The Headless Rider of the Leek moors",
+  "pl": "Morridge, near Leek, Staffordshire",
+  "nat": "England",
+  "k": "haunt",
+  "era": "Before 1862",
+  "tag": "Some nights a headless horseman kept a young man company to his sweetheart's house",
+  "text": [
+   "A man was on his way home from Leek, perhaps with a few drinks inside him, when he saw a neighbour on horseback a little way beyond Leek Edge. He called out and asked for a lift, and he was already up behind the rider when he found that it wasn't his neighbour at all. It was the Headless Rider, who haunted the moors between Leek and Warslow, and by then it was too late to get down. The horse went over fields, hedges and trees in single bounds, so that one moment the man could feel his feet brushing through the topmost twigs, and the next he was flying across the heath. He was found at his own door, groaning and unable to help himself, and so badly battered that he died a few days later.",
+   "So people had good reason to be afraid of the rider. But there was a young man from near Waterhouses whose sweetheart lived three or four miles away, and when he went to see her the rider often came along too. It happened so many times that he got used to it. \"They used to walk agen one another,\" was how it was told on the moors, which means that the two of them went along side by side.",
+   "He mentioned this to a friend, and the friend talked him into letting him come along one night. They set out together, and by and by the young man said, \"He's there!\"",
+   "\"Where?\" whispered the friend, who couldn't see anybody.",
+   "\"Gi's thy hond,\" said the young man, and his friend gave him his hand. As soon as their palms touched he saw the rider, who was right there beside him, and he shrank back in terror from what the other man had been walking with all those nights."
+  ],
+  "lat": 53.112,
+  "lon": -1.956,
+  "visit": "The road along the top of Morridge is open moor on both sides, with nothing on it at night. People who met him were somewhere between Leek and Warslow, and the pin is about halfway.",
+  "grade": {
+   "last": "Some time before 1862, when it was written down",
+   "by": "A young man from near Waterhouses, on his way to see his sweetheart",
+   "temper": 5,
+   "place": 1
+  },
+  "src": [
+   [
+    "John Sleigh, A History of the Ancient Parish of Leek, 1862",
+    "https://archive.org/details/a-history-of-the-ancient-parish-of-leek/page/n190"
+   ],
+   [
+    "Moorlands Old Times, on the headless horseman",
+    "https://moorlandsoldtimes.blogspot.com/2011/06/headless-horseman-stalk-moors.html"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "Printed in 1862: the lift from the wrong neighbour, the young man and his friend, and the hand",
+    "src": "https://archive.org/details/a-history-of-the-ancient-parish-of-leek/page/n190"
+   }
+  ],
+  "im": {
+   "f": "rock-face-roaches-1909",
+   "w": 1100,
+   "h": 812,
+   "c": {
+    "a": "Memorials of Old Staffordshire, edited by W. Beresford, 1909",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/memorialsofoldst00bereuoft/page/n334"
+   },
+   "cap": "The rocks at the Roaches in about 1909, with the moors that the Headless Rider went over behind them"
+  },
+  "ex": null,
+  "calendar": []
+ },
+ {
+  "type": "place",
+  "id": "dieulacres",
+  "n": "The dogs of Dieulacres Abbey",
+  "pl": "Abbey Green, Leek, Staffordshire",
+  "nat": "England",
+  "k": "folk",
+  "era": "1232",
+  "tag": "Hell had to let an earl go, because his abbey's dogs wouldn't stop howling",
+  "text": [
+   "On 26 October 1232 a hermit was in his cell near Wallingford, in Berkshire, when a great crowd came hurrying past. They looked like men, except that the one in front had a club foot, a tail and horns. The hermit asked him where they were all going so fast.",
+   "\"We are demons,\" he said, and he told him that Earl Ranulf was dying, and they were on their way to accuse him of his sins.",
+   "Ranulf was one of the great lords of England, and a long way north of there, just outside Leek, he had founded an abbey called Dieulacres. The hermit wanted to know how it would turn out for him. He ordered the demon, in God's name, to come back the same way within thirty days and tell him what had happened.",
+   "The demon did come back. He said that the earl had been found guilty and condemned to the torments of Hell, and that they'd had to let him go again.",
+   "It was the dogs, he said. The monks at Dieulacres had great white mastiffs, and when the sentence was carried out they began to howl. A great many other dogs joined in with them, and the noise went down into the very depths of Hell and upset the whole place. It went on until the Devil himself couldn't stand any more of it, and he had to turn the earl loose.",
+   "The monks wrote the story down in the abbey's own chronicle. The abbey stood at Abbey Green, on the north side of Leek. Ranulf's body was buried somewhere else, but his heart was brought to Dieulacres, where the dogs were."
+  ],
+  "lat": 53.115,
+  "lon": -2.034,
+  "visit": "There's very little left of the abbey, and it's on a private farm. You can walk along Abbey Green Road, and some of its carved stones were built into the farm buildings.",
+  "grade": {
+   "last": "Never",
+   "by": "",
+   "temper": 0,
+   "place": 0
+  },
+  "src": [
+   [
+    "John Sleigh, A History of the Ancient Parish of Leek, 1862",
+    "https://archive.org/details/a-history-of-the-ancient-parish-of-leek/page/n69"
+   ],
+   [
+    "Notes and Queries, 23 January 1869",
+    "https://archive.org/details/sim_notes-and-queries_1869-01-23_3_56"
+   ]
+  ],
+  "checked": "2026-12-28",
+  "claims": [
+   {
+    "says": "26 October 1232, the hermit at Wallingford, the demons, the mastiffs, and the abbey's chronicle",
+    "src": "https://archive.org/details/a-history-of-the-ancient-parish-of-leek/page/n69"
+   }
+  ],
+  "im": {
+   "f": "abbey-green-leek-1909",
+   "w": 1100,
+   "h": 794,
+   "c": {
+    "a": "Memorials of Old Staffordshire, edited by W. Beresford, 1909",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/memorialsofoldst00bereuoft/page/n346"
+   },
+   "cap": "The wooded hill at Abbey Green in about 1909, above where the abbey was",
+   "x": [
+    {
+     "f": "quarry-cell-abbey-green-leek-1909",
+     "w": 1100,
+     "h": 751,
+     "c": {
+      "a": "Memorials of Old Staffordshire, edited by W. Beresford, 1909",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/memorialsofoldst00bereuoft/page/n352"
+     },
+     "cap": "A cell cut into the rock at Abbey Green, in about 1909"
+    }
+   ]
+  },
+  "ex": null,
+  "calendar": [
+   {
+    "month": 10,
+    "day": 26,
+    "label": "26 October 1232",
+    "kind": "was",
+    "where": "Dieulacres Abbey, Leek",
+    "link": "dieulacres",
+    "text": "Earl Ranulf died today, and the demons came for him. They had forgotten about his dogs."
+   }
+  ]
+ }
+]

@@ -18,7 +18,7 @@ AMERICAN = r"\b(color|gray|center|neighbor\w*|favorite|traveler\w*|realiz\w*|rec
 sents = lambda t: [s for s in re.split(r'(?<=[.!?])["”\']?\s+(?=["“\'A-Z0-9])', t) if s.strip()]
 def language(c):
     E, W = [], []; paras = c['text']; t = ' '.join(paras); S = sents(t); L = [len(s.split()) for s in S]; words = sum(L)
-    m = re.search(META, t + ' ' + c['tag'] + ' ' + c['visit'], re.I)
+    m = re.search(META, re.sub(r'"[^"]*"', '', t) + ' ' + c['tag'] + ' ' + c['visit'], re.I)   # what somebody says out loud in the story isn't the site talking
     if m: E.append(f'talks about itself or judges the story: "{m[0]}"')
     m = re.search(STOCK, t, re.I)
     if m: W.append(f'stock phrase: "{m[0]}"')

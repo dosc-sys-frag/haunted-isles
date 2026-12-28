@@ -1,0 +1,78 @@
+{
+ "id": "lichfieldcavalier",
+ "n": "The housemaid's visitor, Lichfield Cathedral Close",
+ "pl": "The Close, Lichfield, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1640s to now",
+ "tag": "In a housemaid's bedroom stood a man in a feathered hat, who then vanished",
+ "text": [
+  "One afternoon in Victorian times, a housemaid at the Precentor's House was found turning down her bed, hours before anybody would be going to sleep. Her mistress told her to leave it until later, and the girl burst into tears.",
+  "She was frightened of going in there after dark, because not long before she'd seen a man in the room, looking at her. He had long hair, and feathers in his hat. Then he went into the little room that opened off hers, and he was gone.",
+  "The house is in the Close, the walled ground around Lichfield Cathedral where the clergy lived. Sophia Lonsdale, a canon's daughter who lived in the Close too, put the story in her memoirs, and she thought she knew what he was. In the Civil War the Close was fought over three times, and it was the King's men who held it first. She decided that the maid had seen a Cavalier, still defending the place two hundred years after his war was over.",
+  "The men he was fighting against may still be there as well. On quiet evenings people say that you can hear horses galloping through the Close, and that the riders are Roundheads."
+ ],
+ "lat": 52.6858,
+ "lon": -1.8316,
+ "visit": "You can walk round the Close at any time. A quiet evening is best if you want to listen for the horses. The Precentor's House was one of the houses there and they're all private. The pin is only near it.",
+ "grade": {
+  "last": "In Victorian times. People still say they hear the horses",
+  "by": "A housemaid, in her own bedroom, and people who hear the horses on a quiet evening",
+  "temper": 1,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lichfield Discovered, from The Recollections of Sophia Lonsdale, 1936",
+   "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+  ],
+  [
+   "Historic UK, on the horses in the Close",
+   "https://www.historic-uk.com/HistoryMagazine/DestinationsUK/The-City-of-Lichfield/"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The housemaid, the long hair and the feathers, and what Sophia thought he was",
+   "src": "https://lichfielddiscovered.org/2025/09/14/the-ghosts-of-the-close/"
+  },
+  {
+   "says": "The horses galloping through the Close on quiet evenings",
+   "src": "https://www.historic-uk.com/HistoryMagazine/DestinationsUK/The-City-of-Lichfield/"
+  }
+ ],
+ "im": {
+  "f": "vicars-close-lichfield-1893",
+  "w": 1100,
+  "h": 726,
+  "c": {
+   "a": "Lichfield and its Cathedral, 1893",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/lichfielditscath00wardrich/page/n42"
+  },
+  "cap": "The Vicars' Close at Lichfield Cathedral in 1893, a few steps from where the housemaid worked",
+  "x": [
+   {
+    "f": "lichfield-cathedral-from-street",
+    "w": 537,
+    "h": 1026,
+    "c": {
+     "a": "Edmund Hort New. Wikimedia Commons",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/55ad3197-1cd5-531f-8522-5b67e2980614.jpeg"
+    },
+    "cap": "The street that goes up to the front of Lichfield Cathedral"
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "elspeth",
+  "kingshead",
+  "lichfieldclose",
+  "darwin",
+  "foxlichfield",
+  "lichfieldguildhall"
+ ]
+}

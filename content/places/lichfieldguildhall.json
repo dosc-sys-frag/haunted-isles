@@ -1,0 +1,72 @@
+{
+ "id": "lichfieldguildhall",
+ "n": "The sheriff's wife at Lichfield Guildhall",
+ "pl": "The Guildhall, Bore Street, Lichfield, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "No single date",
+ "tag": "Councillors meet in rooms haunted by a sheriff's wife who was murdered nearby",
+ "text": [
+  "An old woman walks about in the meeting rooms at Lichfield Guildhall. She's seen there regularly, and people say she was the wife of one of the old sheriffs. After she's been, things get moved around in the building.",
+  "They say that she was murdered on the stairs at the entrance to the gaol, which is at the back of the Guildhall, quite a way from the meeting rooms. The city kept its prisoners there from the 1500s, and some of them went from the cells to the gallows in the market square. It's a small museum now, and visitors have heard whispering in the cells, and footsteps, and felt a sudden chill.",
+  "The City Council still meets in the Guildhall, and a lot of the councillors were said to dread having to go through to the gaol. But it's the meeting rooms they sit in, and that's where the sheriff's wife walks."
+ ],
+ "lat": 52.68298,
+ "lon": -1.82713,
+ "visit": "The old gaol cells are a small museum at the back of the Guildhall. They open on Saturdays from April to October. The meeting rooms belong to the council.",
+ "grade": {
+  "last": "No single date",
+  "by": "People who use the meeting rooms in the Guildhall",
+  "temper": 3,
+  "place": 2
+ },
+ "src": [
+  [
+   "Lichfield Historically Pressed, 2013",
+   "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+  ],
+  [
+   "Really Haunted, on the old gaol",
+   "http://www.reallyhaunted.co.uk/ghost-hunting-locations/lichfield-old-gaol/"
+  ],
+  [
+   "Lichfield City Council, on the prison cells",
+   "https://www.lichfield.gov.uk/Guildhall_Prison_Cells_800.aspx"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The sheriff's wife, the meeting rooms, the things that get moved, the councillors",
+   "src": "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+  },
+  {
+   "says": "The stairway in the gaol",
+   "src": "http://www.reallyhaunted.co.uk/ghost-hunting-locations/lichfield-old-gaol/"
+  },
+  {
+   "says": "The cells, and when they open",
+   "src": "https://www.lichfield.gov.uk/Guildhall_Prison_Cells_800.aspx"
+  }
+ ],
+ "im": {
+  "f": "lichfield-guildhall-front",
+  "w": 1100,
+  "h": 1005,
+  "c": {
+   "a": "HJ Mitchell",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Lichfield_Guildhall_(1).JPG"
+  },
+  "cap": "The front of the Guildhall in Bore Street"
+ },
+ "ex": null,
+ "apart": [
+  "elspeth",
+  "kingshead",
+  "lichfieldclose",
+  "lichfieldcavalier",
+  "darwin",
+  "foxlichfield"
+ ]
+}

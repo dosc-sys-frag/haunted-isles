@@ -28,7 +28,7 @@ def cut(S,name,seed,V=0,moon=None):
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
     if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84),24:(420,215,86),25:(800,215,84),26:(-900,-900,10),27:(330,235,86),28:(800,215,80),29:(-900,-900,10),30:(-900,-900,10),31:(-900,-900,10)}[S] if moon is None else moon
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84),24:(420,215,86),25:(800,215,84),26:(-900,-900,10),27:(330,235,86),28:(800,215,80),29:(-900,-900,10),30:(-900,-900,10),31:(-900,-900,10),32:(-900,-900,10),33:(-900,-900,10),34:(-900,-900,10),35:(-900,-900,10),36:(-900,-900,10),37:(-900,-900,10),38:(-900,-900,10)}[S] if moon is None else moon
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -61,7 +61,7 @@ def cut(S,name,seed,V=0,moon=None):
     if S!=2: ink|=(dark>.9)&~sky; ink&=~((dark<.17)&~sky)
     if S>=3: ink|=(M==3)|(M==7);ink&=~(M==5)
     if S in(5,6,7): ink=np.where(M==4,(tri(yy+.12*xx+w*.6,15)<.42+.5*dark)|(tri(xx+np.floor((yy+.12*xx+w*.6)/15)*11+3*j2,24)<.13),ink)
-    if S in(9,17,23,24): ink=np.where(M==6,(tri(yy+5*j2+3*np.sin(xx/60),13+(yy-600)/70)<np.clip(.16+.75*dark+.35*(noise(R,120,2)-.5),0,.95))&(noise(R,60,2)>.33),ink)
+    if S in(9,17,23,24,37): ink=np.where(M==6,(tri(yy+5*j2+3*np.sin(xx/60),13+(yy-600)/70)<np.clip(.16+.75*dark+.35*(noise(R,120,2)-.5),0,.95))&(noise(R,60,2)>.33),ink)
     s_l=tri(skyl,15);near=dm<mr*3.3
     ink=np.where(sky,(s_l<sd+.05*j3)&(sd>.1),ink)
     halo=sky&near&(dm>mr+16);ink=np.where(halo,(tri(ring,17)<.32*np.clip((dm-mr)/(mr*2.2),.15,1)+.18+.08*j3),ink)
@@ -211,7 +211,7 @@ def cut(S,name,seed,V=0,moon=None):
             if M[yi,xi]!=2: continue
             q=rr.uniform(5,9);d.polygon([(x+q*math.cos(k*1.2566+rr.uniform(-.2,.2)),y+q*math.sin(k*1.2566)) for k in range(5)],fill=255)
     G1=np.where(M==1)
-    for _ in range(0 if not len(G1[0]) else 60 if S==2 else 0 if S in(29,31) else 130):
+    for _ in range(0 if not len(G1[0]) else 60 if S==2 else 0 if S in(29,31,34,35,36) else 130):
         k=rr.randrange(len(G1[0]));y,x=G1[0][k],G1[1][k]
         if Z[y,x]>17: continue
         s=min(1.5,10/max(3,Z[y,x]))
@@ -389,6 +389,159 @@ def cut(S,name,seed,V=0,moon=None):
             T2=Image.new('L',(W,H));d2=ImageDraw.Draw(T2)
             for b in TT: d2.rounded_rectangle(b,3,fill=255)
             ink&=~(np.asarray(T2)>0)
+    if S in(32,33,34,35,36,37,38):
+        F=Image.new('L',(W,H));df=ImageDraw.Draw(F);Wh=Image.new('L',(W,H));dh=ImageDraw.Draw(Wh)
+        bl=lambda P,k=5: df.line(P,fill=255,width=k,joint='curve');wh=lambda P,k=5: dh.line(P,fill=255,width=k,joint='curve')
+        dot=lambda d0,x,y,a,b=None: d0.ellipse([x-a,y-(b or a),x+a,y+(b or a)],fill=255)
+        edge=lambda: binary_dilation(M==8,iterations=5)&(M!=8)
+        if S==32:
+            # no moon that night. Bare trees at the side of the road, where it came from
+            ink=np.where(sky,tri(yy+10*j1+20*(cl-.5),13)<np.clip(.30+.45*top+.25*(cl-.5),.1,.8),ink)
+            ink=np.where(M==2,tri(rock,14)<np.clip(np.where(Z>9.2,.30,(dark-.45)*1.2),0,.6),ink);ink|=binary_dilation(M==2,iterations=4)&(M!=2)&(Z>8.7)|(binary_dilation((M==2)&(Z<9.2),iterations=5)&~((M==2)&(Z<9.2))&(M!=7)&(M!=8))
+            ink=np.where(M==8,tri(rock,14)<np.clip((dark-.6)*.9,0,.35),ink);ink|=edge();ink|=(M==7)
+            for x,y,a,l,w0 in((1500,760,1.75,300,40),(1290,720,1.62,190,20),(330,560,1.45,210,24),(60,640,1.35,240,34)): branch(df,x,y,a,l,w0,rr,None,.0);df.polygon([(x-w0,y+w0*2.4),(x-w0*.5,y-w0*2),(x+w0*.5,y-w0*2),(x+w0,y+w0*2.4)],fill=255)
+            for (x,y),r0 in(((497,428),17),((545,430),16)): dot(dh,x,y,r0,r0*.92)
+            wh([(904,386),(800,372),(700,430),(610,520),(520,610),(455,700),(420,790)],13)
+            for i in range(26):
+                a=-2.6+i*.17;x,y=608+88*math.cos(a),545+120*math.sin(a);wh([(x,y),(x+15*math.cos(a+.7),y+15*math.sin(a+.7))],4)
+            for x0 in(0,1): wh([(1000+x0*46,470),(1010+x0*44,560)],4)
+            late32=[(904,386),(800,372),(700,430),(610,520),(520,610),(455,700),(420,790)]
+            ink|=(np.asarray(F)>0)&sky;ink&=~(np.asarray(Wh)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F);bl(late32,5)
+            for x,y in((499,431),(546,433)): dot(df,x,y,4)
+        if S==33:
+            gx,gy=1000,640;gd=np.hypot(xx-gx,(yy-gy)*1.05)+8*j2;ray=tri(np.arctan2(yy-gy,xx-gx)*165+2.5*j2,9.5);far=np.clip((gd-120)/640,0,1)
+            ink=np.where(sky,ray<np.clip(.10+1.0*far,.05,.90),ink);ink=np.where(M==1,ray<np.clip(.04+1.0*np.clip((gd-150)/560,0,1)+.25*(dark-.3),.02,.92),ink);ink=np.where(M==4,(noise(R,15,2)<np.clip(.25+.5*dark+.3*far,0,.94)),ink)
+            ink=np.where(M==8,tri(rock,14)<np.clip((dark-.45)*.9,0,.5),ink);ink|=edge();ink|=(M==7);ink&=~(M==5)
+            ys,xs=np.where((M==8)&(yy<480));x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max();hx,hy=np.median(xs[ys<y0+90]),y0+78
+            # the mirror: black and smooth, with one bend of light across it
+            df.rounded_rectangle([hx-64,hy-34,hx+64,hy+42],32,fill=255)
+            dh.polygon([(hx-50,hy-4),(hx-40,hy-20),(hx-8,hy-27),(hx+18,hy-27),(hx-14,hy-12),(hx-34,hy+8)],fill=255);wh([(hx-26,hy+30),(hx+18,hy+30),(hx+44,hy+16)],5)
+            ink|=np.asarray(F)>0;ink&=~(np.asarray(Wh)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            rim=(M==7)&(xx<720)&~(np.roll(M==7,-9,1)&np.roll(M==7,9,0));ink&=~rim;ink&=~(binary_dilation((M==7)&(xx<720),iterations=5)&(M!=7)&(np.roll(M==7,-0,1)|True)&(xx>250)&(np.roll(M==7,8,1)))
+            bl([(hx,hy+92),(hx-2,hy+190)],4)
+            for lx,ly,r0 in((1000,652,58),(905,690,40),(1092,690,40)): df.ellipse([lx-r0-6,ly-r0-6,lx+r0+6,ly+r0+6],fill=255)
+            G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2)
+            for lx,ly,r0 in((1000,652,58),(905,690,40),(1092,690,40)):
+                dg.ellipse([lx-r0,ly-r0,lx+r0,ly+r0],fill=255)
+                for i in range(20):
+                    a=i*math.pi/10;dg.line([lx+math.cos(a)*(r0+14),ly+math.sin(a)*(r0+14),lx+math.cos(a)*(r0+40+14*(i%2)),ly+math.sin(a)*(r0+40+14*(i%2))],fill=255,width=6)
+            ink|=np.asarray(F)>0;ink&=~(np.asarray(G2)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+        if S==34:
+            gx,gy=888,600;gd=np.hypot(xx-gx,(yy-gy)*.86)+8*j2;far=np.clip((gd-230)/620,0,1)
+            ink=np.where(M==2,(tri(rock,sp)<np.clip(.10+.72*far+.42*(dark-.45),.06,.92)),ink);ink=np.where(M==1,tri(yy+w*.6,14)<np.clip(.10+.72*far+.4*(dark-.3),.05,.90),ink);ink|=(M==3)|(M==7)
+            X,Y,K2=888,520,1.32;P=lambda L:[(X+a*K2,Y+b*K2) for a,b in L]
+            # from the waist up, thinning out to mist, and nothing under it
+            dh.polygon(P([(-16,48),(16,48),(24,64),(56,78),(74,112),(80,168),(70,190),(56,150),(50,196),(-50,196),(-56,150),(-70,190),(-80,168),(-74,112),(-56,78),(-24,64)]),fill=255)
+            Fg=np.asarray(Wh)>0;ms=np.clip((yy-(Y+92*K2))/(105*K2),0,1);Fg&=~((tri(yy+9*np.sin(xx/38.)+4*j2,15)<ms*1.02))
+            hd=Image.new('L',(W,H));dq=ImageDraw.Draw(hd);dq.polygon(P([(-44,30),(-56,-6),(-54,-44),(-34,-74),(0,-86),(34,-74),(54,-44),(56,-6),(44,30),(20,54),(-20,54)]),fill=255)
+            ink&=~(Fg|(np.asarray(hd)>0))
+            # the bonnet, her hair coming out from under it, and a thin face
+            df.polygon(P([(-31,8),(-36,-20),(-28,-46),(0,-57),(28,-46),(36,-20),(31,8),(20,34),(0,47),(-20,34)]),fill=255)
+            G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2);dg.polygon(P([(-24,4),(-27,-20),(-18,-37),(0,-42),(18,-37),(27,-20),(24,4),(13,30),(0,40),(-13,30)]),fill=255)
+            for q0 in([(-18,-44),(-31,-22),(-33,6),(-40,30)],[(19,-43),(31,-20),(32,8),(41,34)],[(-8,-50),(-24,-38)],[(8,-50),(23,-38)]): dg.line(P(q0),fill=255,width=4,joint='curve')
+            ink|=np.asarray(F)>0;ink&=~(np.asarray(G2)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            for a in(-36,-18,0,18,36): bl(P([(a*.9,-60+abs(a)*.25),(a*1.15,-80+abs(a)*.42)]),4)
+            for a in(-11,11):
+                df.polygon(P([(a-7,-9),(a-2,-13),(a+3,-13),(a+7,-9),(a+2,-6),(a-3,-6)]),fill=255);bl(P([(a-8,-19+(3 if a<0 else -2)),(a+8,-19+(-2 if a<0 else 3))]),4)
+            bl(P([(1,-7),(-2,7),(3,9)]),3);bl(P([(-7,21),(0,19),(7,21)]),4);bl(P([(-15,12),(-10,26)]),3)
+            bl(P([(-6,50),(-20,70),(-8,72),(0,52),(9,72),(20,69),(6,50)]),4);bl(P([(0,72),(0,120)]),4)
+            for a in(-46,46): bl(P([(a,96),(a*1.12,130),(a*1.2,165)]),4)
+            for a in(-24,24): bl(P([(a,86),(a*.8,130)]),3)
+            ys,xs=np.where(M==7);ink=np.where(binary_dilation(M==7,iterations=7)&(M!=7)&(yy<ys.max()-6),False,ink)
+            ex=xs[ys<ys.min()+70];G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2);dg.ellipse([ex.mean()+12,ys.min()+34,ex.mean()+27,ys.min()+48],fill=255);ink&=~(np.asarray(G2)>0)
+        if S==35:
+            gx,gy=1130,430;gd=np.hypot(xx-gx,(yy-gy))+7*j2;ray=tri(np.arctan2(yy-gy,xx-gx)*165+2*j2,9.5);far=np.clip((gd-150)/700,0,1)
+            fd=np.hypot(xx-560,yy-850);far=np.minimum(far,np.clip((fd-60)/420,0,1))
+            ink=np.where(M==2,(tri(rock,sp)<np.clip(.10+.80*far+.40*(dark-.5),.06,.93)),ink);ink=np.where((M==2)&(gd<330),ray<np.clip(.10+.6*far+.15,.05,.6),ink);ink=np.where(M==1,tri(yy+w*.6,14)<np.clip(.10+.7*far+.4*(dark-.3),.05,.9),ink)
+            ink=np.where(M==8,tri(rock2,14)<np.clip((dark-.5)*.8,0,.4),ink);ink|=edge();ink|=(M==3)|(M==7);ink&=~(M==5)
+            r0=165;df.ellipse([gx-r0-7,gy-r0-7,gx+r0+7,gy+r0+7],fill=255);dh.ellipse([gx-r0,gy-r0,gx+r0,gy+r0],fill=255);ink|=np.asarray(F)>0;ink&=~(np.asarray(Wh)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            for x,y,k,t0 in((gx-88,gy+72,.86,.3),(gx+2,gy+96,1.0,-.2),(gx+92,gy+72,.86,.5)):
+                q=lambda L:[(x+a*k,y+b*k) for a,b in L]
+                df.polygon(q([(-26,0),(-22,-62),(-34,-88),(-22,-112),(22,-112),(34,-88),(22,-62),(26,0)]),fill=255);dot(df,x,y-134*k,25*k,27*k)
+                for s0 in(-1,1):
+                    e=(s0*(50),-92-14*s0*t0);bl(q([(s0*24,-100),e,(s0*(62),-134-24*s0*t0)]),int(12*k));dot(df,x+s0*62*k,y+(-138-24*s0*t0)*k,8*k);bl(q([(s0*13,-8),(s0*15,30)]),int(17*k));bl(q([(s0*13,30),(s0*26,32)]),int(10*k))
+            ink|=np.asarray(F)>0;G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2)
+            for x,y,k in((gx-88,gy+72,.86),(gx+2,gy+96,1.0),(gx+92,gy+72,.86)):
+                for a in(-9,9): dg.ellipse([x+a*k-3.4,y-137*k-3.4,x+a*k+3.4,y-137*k+3.4],fill=255)
+                dg.line([(x-15*k,y-104*k),(x-17*k,y-40*k)],fill=255,width=4)
+            ink&=~(np.asarray(G2)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            # her cap and her face, turned to the wall
+            ys,xs=np.where(M==8);t0=ys.min();xh=np.median(xs[ys<t0+70]);q=lambda L:[(xh+a,t0+b) for a,b in L]
+            bl(q([(-46,86),(-54,40),(-30,2),(16,-4),(40,22),(30,40),(10,34),(-2,70),(-20,92)]),5);bl(q([(38,48),(48,62),(40,68)]),3);dot(df,xh+26,t0+48,3.6);bl(q([(24,84),(38,82)]),3)
+            bl(q([(-30,130),(-44,250),(-60,400)]),4);bl(q([(20,140),(8,260),(60,300)]),4)
+        if S==36:
+            # what light there is comes in at the window, and she takes it all
+            gx,gy=430,420;gd=np.hypot(xx-gx,(yy-gy))+8*j2;far=np.clip((gd-150)/900,0,1)
+            ink=np.where(M==2,(tri(yy+w*.5+.25*xx,12.5)<np.clip(.16+.74*far+.35*(dark-.5),.08,.92)),ink);ink=np.where(M==8,tri(rock2,14)<np.clip((dark-.5)*.8,0,.36),ink);ink|=edge();ink|=(M==7);ink&=~(M==5)
+            K3=(M==7)&(xx>380)&(xx<965)&(yy>250)&(Z<7.3)&~((xx>800)&(yy>620));rz=(xx>400)&(xx<940)&(yy<1000)
+            ink&=~(binary_dilation(K3,iterations=6)&~K3&(M!=7))
+            top=int(np.where(K3.any(1))[0].min());hx=int(np.median(np.where(K3[top+40:top+90].any(0))[0]));hy=top+98
+            q=lambda L:[(hx+a,hy+b) for a,b in L]
+            # the edge of her hood and the folds, left as thin lines of paper
+            for L in([(-60,120),(-86,260),(-112,470)],[(-20,130),(-30,300),(-44,500)],[(34,130),(48,300),(70,500)],[(66,110),(96,280),(130,470)],[(76,90),(130,150),(150,160)],[(-52,64),(-60,10),(-40,-48),(0,-70),(42,-50),(60,8),(52,66)]): wh(q(L),4)
+            dh.polygon(q([(-34,-6),(-32,-34),(-16,-52),(4,-55),(24,-46),(36,-24),(34,4),(24,32),(6,48),(-10,44),(-26,24)]),fill=255)
+            ink&=~(np.asarray(Wh)>0)
+            for a in(-13,17):
+                df.polygon(q([(a-10,-8),(a-3,-13),(a+4,-13),(a+10,-8),(a+3,-4),(a-4,-4)]),fill=255);bl(q([(a-11,-20),(a,-25),(a+11,-20)]),4)
+            bl(q([(4,-6),(1,12),(7,15)]),3);bl(q([(-7,28),(3,31),(14,27)]),4);bl(q([(-3,25),(3,27),(9,25)]),3)
+            # the hand
+            hxs=np.where(K3&(xx>hx+120)&(yy<560));k9=np.argmax(hxs[1]-hxs[0]);tx,ty=int(hxs[1][k9]),int(hxs[0][k9]);G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2);r2=lambda L:[(tx+a-6,ty+b+6) for a,b in L]
+            for L in([(-10,0),(14,-30),(4,-72)],[(18,-16),(34,-36),(28,-50)],[(24,-6),(42,-18),(40,-32)],[(0,0),(-14,-36)],[(0,0),(14,4)]): df.line(r2(L),fill=255,width=30,joint='curve')
+            ink|=np.asarray(F)>0
+            dg.polygon(r2([(-16,14),(-14,-14),(4,-26),(24,-20),(30,0),(18,18),(-2,24)]),fill=255)
+            for L in([(8,-20),(14,-52),(4,-72)],[(18,-16),(34,-36),(28,-50)],[(24,-6),(42,-18),(40,-32)],[(-8,-16),(-14,-36)]): dg.line(r2(L),fill=255,width=10,joint='curve')
+            ink&=~(np.asarray(G2)>0)
+            # and Charlotte, with her hair down
+            ys,xs=np.where((M==8)&(yy<640));t0=ys.min();xh=int(np.median(xs[ys<t0+60]));q=lambda L:[(xh+a,t0+b) for a,b in L]
+            df.polygon(q([(-18,-4),(10,-10),(38,6),(48,50),(56,120),(66,190),(30,176),(22,110),(16,56),(2,26),(-16,14)]),fill=255)
+            for L in([(20,10),(34,60),(46,150)],[(6,4),(26,50),(34,120)]): None
+            dot(df,xh-20,t0+46,4);bl(q([(-30,32),(-14,30)]),3);df.ellipse([xh-30,t0+72,xh-18,t0+86],fill=255);bl(q([(-34,48),(-46,62),(-36,68)]),3)
+        if S==37:
+            # dusk: a little light left in the sky low down, and the valley going dark
+            ink=np.where(sky,tri(yy+12*j1+22*(cl-.5),14)<np.clip(.10+.80*top-.05+.22*(cl-.5),.03,.85),ink)
+            ink=np.where(M==1,tri(ground,sp+1)<np.clip(.34+.55*dark-.10*np.clip((Z-8)/14,0,1),.2,.93),ink);ink|=(M==1)&(cr<(dark-.5)*1.5)
+            ink=np.where(M==6,tri(yy+6*j2+4*np.sin(xx/70),17)<np.clip(.16+.5*dark,0,.8),ink)
+            ink=np.where(M==2,tri(rock,14)<np.clip((dark-.30)*1.1,0,.8),ink)
+            ink|=binary_dilation(e,iterations=3)
+            # the thorn, with a bird at the end of a branch, singing
+            tips=[]
+            for a,l,w0 in((1.15,250,46),(1.85,190,36),(.62,200,28)): branch(df,560,760,a,l,w0,rr,tips,-.012)
+            df.polygon([(490,930),(520,850),(532,740),(590,730),(606,850),(660,940)],fill=255)
+            rng=random.Random(5)
+            for x,y in tips:
+                if rng.random()<.8:
+                    for _ in range(3): q1=rng.uniform(4,8);x2,y2=x+rng.uniform(-14,14),y+rng.uniform(-12,12);dot(df,x2,y2,q1,q1*.8)
+            bl([(690,560),(800,500),(930,470),(1040,476)],15);bl([(930,470),(985,440),(1020,430)],7)
+            ink|=np.asarray(F)>0;F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            B=lambda L:[(985+a,425+b) for a,b in L]
+            for d1,g2 in((dh,8),(df,0)):
+                e2=g2;d1.ellipse([955-e2,360-e2,1050+e2,440+e2],fill=255);d1.ellipse([1012-e2,316-e2,1068+e2,374+e2],fill=255);d1.polygon(B([(-20-e2,-20),(-110-e2,34-e2),(-98,48+e2),(0,14+e2)]),fill=255);d1.polygon(B([(72,-92-e2),(118+e2,-112-e2),(76,-80)]),fill=255);d1.polygon(B([(74,-78),(112+e2,-74+e2),(70,-66+e2)]),fill=255)
+            ink&=~(np.asarray(Wh)>0);G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2);dg.ellipse([1040,332,1050,342],fill=255);dg.line([(965,395),(1000,415),(1030,408)],fill=255,width=4);dg.line([(952,410),(985,430)],fill=255,width=4)
+            bl([(995,435),(998,470)],5);bl([(1015,435),(1014,470)],5);ink|=np.asarray(F)>0;ink&=~(np.asarray(G2)>0);F=Image.new('L',(W,H));df=ImageDraw.Draw(F)
+            ink&=~(binary_dilation((M==2)&(xx>850)&(yy>780),iterations=6)&(M==6));
+        if S==38:
+            # early evening in April: the light is behind him, low down
+            gx,gy=560,520;gd=np.hypot(xx-gx,(yy-gy)*1.1)+8*j2;far=np.clip((gd-240)/900,0,1)
+            ink=np.where(sky,tri(yy+10*j1+20*(cl-.5),14)<np.clip(.08+.95*far-.2*(cl>.6),.0,.75),ink);ink=np.where(M==1,tri(ground,sp+1)<np.clip(.10+.42*far+.45*(dark-.3),.05,.8),ink);ink=np.where((M==2),tri(rock,13)<np.clip(.40+.4*(dark-.4),.2,.75),ink)
+            ink=np.where(M==8,tri(rock,14)<np.clip((dark-.35)*.95,.0,.55),ink);ink|=edge();ink|=(M==7)
+            ys,xs=np.where((M==8)&(yy<560));t0=ys.min();xh=int(np.median(xs[ys<t0+50]));q=lambda L:[(xh+a,t0+b) for a,b in L]
+            # his face under the brim, his coat open at the front, and his gaiters
+            for a in(-13,13): dot(df,xh+a,t0+16,4);bl(q([(a-9,5),(a+9,5)]),3)
+            bl(q([(0,18),(-4,34),(4,36)]),3);bl(q([(-13,50),(0,46),(13,50)]),4);bl(q([(-24,30),(-26,52),(-10,72),(10,72),(26,52),(24,30)]),4)
+            bl(q([(-14,86),(-30,200),(-46,380)]),6);bl(q([(12,86),(20,200),(40,380)]),6)
+            for i in range(7): bl(q([(-12-i*4,120+i*34),(12+i*3,124+i*34)]),4)
+            bl(q([(-58,240),(-80,300)]),4);bl(q([(52,240),(76,300)]),4)
+            K3=(M==7)&(xx>940);ink&=~(binary_dilation(K3,iterations=6)&~K3)
+            # the two of them: their faces turned to him, and a line of light on their shawls
+            for x0 in(0,1):
+                X3=(K3&(xx>(1000 if x0==0 else 1300))&(xx<(1290 if x0==0 else 1560))&(yy<620));
+                if not X3.any(): continue
+                yt=int(np.where(X3.any(1))[0].min());xm=int(np.median(np.where(X3[yt+20:yt+70].any(0))[0]))
+                G2=Image.new('L',(W,H));dg=ImageDraw.Draw(G2);r2=lambda L:[(xm+a,yt+b) for a,b in L]
+                dg.polygon(r2([(-34,30),(-14,22),(2,36),(6,66),(-6,92),(-24,96),(-36,82),(-46,68),(-38,58)]),fill=255);dg.line(r2([(-10,112),(-44,170),(-30,230)]),fill=255,width=5);dg.line(r2([(30,120),(44,190),(30,260)]),fill=255,width=5)
+                for a in(-50,-12,30): dg.line(r2([(a*.6,300),(a*1.4,460)]),fill=255,width=4)
+                ink&=~(np.asarray(G2)>0);dot(df,xm-24,yt+54,4);bl([(xm-34,yt+42),(xm-18,yt+42)],3);dot(df,xm-30,yt+80,4,5)
+        ink|=np.asarray(F)>0
     # cut by hand: soften, warp, and sharpen again
     I=G(ink.astype(float),1.7);I=mc(I,[yy+2.4*j2+1.2*j3,xx+2.4*np.roll(j2,300,1)+1.2*np.roll(j3,90,0)],order=1,mode='nearest')
     I=np.clip((I-.44+.05*j3)/.12,0,1)
@@ -405,7 +558,7 @@ def cut(S,name,seed,V=0,moon=None):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-K=dict(zip(range(32),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote kilchreest benmore renvyle navanroad westland organ tlachtga ross'.split()))
+K=dict(zip(range(39),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote kilchreest benmore renvyle navanroad westland organ tlachtga ross manmonkey keelebank elspeth clamps bellamour coombes prestonmoore'.split()))
 MOON={(0,1):(1180,250,82),(0,2):(1240,330,90),(0,3):(480,300,96),(1,1):(1270,215,80),(1,2):(1330,250,70),(1,3):(1210,280,96),(2,1):(360,230,82),(2,2):(800,190,74),(2,3):(1300,180,70),(3,1):(330,250,82),(3,2):(1290,260,86),(3,3):(400,330,88),(4,1):(340,300,92),(4,2):(1330,230,78),(4,3):(800,230,84),(5,1):(1370,240,76),(5,2):(760,190,68),(5,3):(330,190,64),(6,1):(360,300,98),(6,2):(330,250,80),(6,3):(1390,280,80),(7,1):(420,260,90),(7,2):(1080,260,88),(7,3):(780,280,92),(8,1):(560,290,88),(8,2):(800,250,100),(8,3):(1080,330,84),(8,4):(640,250,92),(9,1):(420,220,86),(9,2):(1180,260,100),(9,3):(820,215,80)}
 # x, foot, lean, length, width, bend: the bent trees that belong in each one
 TREES={0:{2:[(1330,905,1.8,210,26,.03)],3:[(300,900,1.3,170,22,-.04)]},1:{2:[(1440,900,1.9,200,26,.03)],3:[(180,950,1.2,200,28,-.03)]},2:{1:[(1380,1060,1.9,170,24,.04)],2:[(210,1010,1.3,150,22,-.04),(1400,1080,1.8,170,24,.04)],3:[(260,1080,1.2,190,26,-.04)]},3:{1:[(1330,640,2.0,190,24,.04)],2:[(230,820,1.2,230,30,-.03)],3:[(1370,860,1.9,240,32,.03)]},4:{1:[(1420,960,1.9,190,26,.04)],3:[(180,980,1.2,190,26,-.04)]},5:{1:[(150,950,1.3,220,30,-.02)],2:[(1440,960,1.8,260,34,.03)],3:[(190,960,1.25,230,30,-.03)]},6:{1:[(1370,960,1.85,260,34,.03)],2:[(190,900,1.25,240,32,-.03)],3:[(230,930,1.3,250,32,-.03)]},7:{1:[(210,900,1.3,240,32,-.03)],2:[(250,840,1.2,220,30,-.03)],3:[(1400,900,1.85,250,34,.03)]},9:{1:[(1400,700,2.0,170,22,.04)],2:[(1330,640,1.9,170,22,.04)],3:[(230,720,1.2,190,24,-.04)]}}

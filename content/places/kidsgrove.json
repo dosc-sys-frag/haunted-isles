@@ -1,0 +1,63 @@
+{
+ "id": "kidsgrove",
+ "n": "The nightingale at Ravenscliffe",
+ "pl": "Harecastle Tunnel, Kidsgrove, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "About 1800",
+ "tag": "Miners were terrified of a nightingale's song, because they thought a ghost was singing",
+ "text": [
+  "When a nightingale was heard singing at night in the dales around Ravenscliffe, the miners went out to listen to it. They came in their hundreds, and every one of them looked frightened, because they didn't believe it was a bird.",
+  "They thought it was the boggart, which is what people up there called a ghost. This was about two hundred years ago, and by then the whole village was afraid of it.",
+  "It had started underground. The Harecastle Tunnel had been cut through the hill for the canal, and one of the Ravenscliffe pits had a passage that came out into it, about a quarter of a mile in from the mouth. That passage was where the boggart first showed itself. After that it was hard to get the men to work at all. If there was an odd noise, or somebody said he'd seen something, they stopped for the day, and sometimes for longer, and the news went round to every cottage.",
+  "Most people said it was the ghost of a boatman's wife. He had quarrelled with her in the tunnel and cut off her head, and then he'd dragged her body into the passage to hide it. She had no head when they saw her, but she could still make a noise that the boatmen and the miners dreaded.",
+  "Then it came up out of the hill and was heard in the dales at night, singing like a nightingale.",
+  "The miners who stood there listening knew what it meant. The boggart only ever came when there was going to be an accident, and when they heard it sing they were sure that somebody was going to be killed in the pit. There were hundreds of them out there in the dark, and the song didn't say which of them it would be."
+ ],
+ "lat": 53.07378,
+ "lon": -2.2354,
+ "visit": "The mouth of the tunnel is by the towpath at Kidsgrove, and the water there is orange with iron. The old tunnel is shut, and boats still go through the newer one beside it. Boathorse Road goes over the top.",
+ "grade": {
+  "last": "About 200 years ago",
+  "by": "Hundreds of miners from Ravenscliffe, who went out at night to listen to it",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "William Clowes, The Journals, 1844",
+   "https://archive.org/details/journalsofwillia00clow"
+  ],
+  [
+   "The Potteries, on Boathorse Road",
+   "https://www.thepotteries.org/location/districts/boathorse3.htm"
+  ],
+  [
+   "The Folk-lore of North Staffordshire, a bibliography",
+   "https://archive.org/details/staffordshire-folklore-v-20"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The boggart, the passage into the tunnel, the nightingale and the accidents in the pit",
+   "src": "https://archive.org/details/staffordshire-folklore-v-20"
+  },
+  {
+   "says": "The boatman's wife",
+   "src": "https://www.thepotteries.org/location/districts/boathorse3.htm"
+  }
+ ],
+ "im": {
+  "f": "harecastle-tunnels-canal-1864",
+  "w": 1100,
+  "h": 851,
+  "c": {
+   "a": "Samuel Smiles, James Brindley and the Early Engineers, 1864",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/jamesbrindleyear00smilrich/page/n287"
+  },
+  "cap": "The two tunnels at Harecastle in 1864. The small one on the right is the one that the boggart came out of"
+ },
+ "ex": null
+}

@@ -1,0 +1,55 @@
+{
+ "id": "bellamour",
+ "n": "The woman in black at Bellamour Old Hall",
+ "pl": "Colton, near Rugeley, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1905 and 1906",
+ "tag": "Two years running, on the same night, a ghost beckoned to the gardener's daughter",
+ "text": [
+  "On the night of 15 September 1905 Charlotte Morrall woke up and saw a woman in long black robes. She had a beautiful face, and she was beckoning to Charlotte.",
+  "Charlotte was 23, and she had been born in that house. Bellamour Old Hall, at Colton near Rugeley, was already more than two and a half centuries old, and the Morralls had come to live there because her father George was the head gardener. She had a twin brother, Harry, who would take over the gardens after him.",
+  "In the months that followed she sometimes heard footsteps on the floorboards. Then 15 September came round again, and so did the woman, in the same black robes, beckoning just as she had the year before.",
+  "Harry never saw her, but he did hear the footsteps, pacing the corridors of the old house. Once he was in his room when he saw the latch on the door lift, as if somebody was about to come in. He shouted out, and the latch stopped moving, and nobody came in.",
+  "It was one of the Bagots, a local family, who told the twins a story about the house. A man was supposed to have been murdered there in 1698, more than two hundred years before Charlotte saw anything. He had left a widow, and after his death she had become a nun."
+ ],
+ "lat": 52.7821,
+ "lon": -1.9375,
+ "visit": "It's a ruin on private land, and what is left of it is dangerous. Please don't go in. Bellamour Lane goes by not far away.",
+ "grade": {
+  "last": "15 September 1906",
+  "by": "Charlotte Morrall, in bed at night, and her brother Harry, who only heard the footsteps",
+  "temper": 2,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lichfield Lore, on the ruins of Bellamour, 2026",
+   "https://lichfieldlore.co.uk/tag/bellamour/"
+  ],
+  [
+   "The official listing of the ruin",
+   "https://britishlistedbuildings.co.uk/101374298-remains-of-bellamour-old-hall-colton"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "Charlotte and Harry, 15 September 1905 and 15 September 1906, the latch, the Bagots and 1698",
+   "src": "https://lichfieldlore.co.uk/tag/bellamour/"
+  },
+  {
+   "says": "A house of the early 1600s, in ruins",
+   "src": "https://britishlistedbuildings.co.uk/101374298-remains-of-bellamour-old-hall-colton"
+  }
+ ],
+ "im": {
+  "f": "wood_bellamour",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "The woman in black robes at Bellamour, beckoning to Charlotte Morrall"
+ },
+ "ex": null,
+ "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+}

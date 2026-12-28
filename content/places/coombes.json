@@ -1,0 +1,60 @@
+{
+ "id": "coombes",
+ "n": "The ghost at Spirit Hole",
+ "pl": "Coombes Valley, near Leek, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "Told in 1940",
+ "tag": "Six priests ran away from a murdered man's ghost, and a seventh trapped it",
+ "text": [
+  "In May 1940 a farmer was planting potatoes in the Coombes Valley when a priest from Leek came walking by and stopped to talk. The priest was called W. P. Witcutt, and he later put what the farmer told him into a book.",
+  "There was a ridge in the valley, the farmer said, where the ghost of a murdered man used to ride up and down. Seven priests came out to lay him, which means to make him rest, and when it came to it six of them ran away.",
+  "The one who stayed held up a stone from the brook. The ghost begged him, \"Do not lay me in the Red Sea,\" because that was where a lot of ghosts were sent. So the priest laid him in the brook instead, underneath the stone.",
+  "Witcutt waded over the brook to look for the stone, and it was still there.",
+  "But the ghost was no longer under it. Being kept in the brook hadn't suited him, the farmer said, and he had got out and started walking again. So they had to lay him a second time, and this time they put him under a hawthorn tree, at a place called Spirit Hole, where the larches grow.",
+  "He didn't stay a ghost there either. He's a bird now, the farmer said, and if you're at Spirit Hole when it's getting dark you can hear him singing."
+ ],
+ "lat": 53.06299,
+ "lon": -1.97661,
+ "visit": "The valley is a nature reserve, run by the RSPB. It opens from nine in the morning until nine at night, or dusk if that's earlier. You pay to park, and dogs aren't allowed. Nobody has said where Spirit Hole is.",
+ "grade": {
+  "last": "Some time before May 1940, when a farmer told a priest about it",
+  "by": "People in the valley, who saw him riding on the ridge",
+  "temper": 1,
+  "place": 1
+ },
+ "src": [
+  [
+   "Lichfield Lore, on W. P. Witcutt and the Coombes Valley",
+   "https://lichfieldlore.co.uk/tag/leek/"
+  ],
+  [
+   "The Folk-lore of North Staffordshire, a bibliography",
+   "https://archive.org/details/staffordshire-folklore-v-20"
+  ],
+  [
+   "RSPB, on visiting Coombes Valley",
+   "https://www.rspb.org.uk/coombesvalley/"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "May 1940, the seven priests, the stone, the Red Sea, the thorn and the bird",
+   "src": "https://lichfieldlore.co.uk/tag/leek/"
+  },
+  {
+   "says": "When it opens, and no dogs",
+   "src": "https://www.rspb.org.uk/coombesvalley/"
+  }
+ ],
+ "im": {
+  "f": "wood_coombes",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "The bird at Spirit Hole, singing in the thorn, and the stone in the brook where the ghost was put first"
+ },
+ "ex": null,
+ "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+}

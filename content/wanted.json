@@ -230,5 +230,129 @@
   "place": "organ",
   "kind": "place",
   "try": []
+ },
+ {
+  "place": "elspeth",
+  "kind": "place",
+  "try": [],
+  "note": "Sandford Street, Lichfield, in an old photograph"
+ },
+ {
+  "place": "keelebank",
+  "kind": "place",
+  "try": [],
+  "note": "Keele Bank in the dark, or the old road"
+ },
+ {
+  "place": "clamps",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Bed of River Hamps by Manifold Way - geograph.org.uk - 7633057.jpg"
+   ]
+  ],
+  "note": "the dry Hamps, or a ruined cottage above it"
+ },
+ {
+  "place": "manmonkey",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "High Bridge near Norbury, Staffordshire - geograph.org.uk - 1390126.jpg"
+   ],
+   [
+    "commons",
+    "Grub Street cutting - geograph.org.uk - 3894313.jpg"
+   ]
+  ],
+  "note": "the double arch of High Bridge with the telegraph pole in it"
+ },
+ {
+  "place": "prestonmoore",
+  "kind": "place",
+  "try": [],
+  "note": "St Andrew's, Weston; Commons has a category for Weston, Staffordshire"
+ },
+ {
+  "place": "bellamour",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Bellamour Lane - geograph.org.uk - 4372694.jpg"
+   ]
+  ],
+  "note": "the ruin itself, if anybody lets one go"
+ },
+ {
+  "place": "coombes",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Combes Brook - geograph.org.uk - 402651.jpg"
+   ],
+   [
+    "commons",
+    "Combes Valley - geograph.org.uk - 402646.jpg"
+   ]
+  ]
+ },
+ {
+  "place": "kidsgrove",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Looking for light - geograph.org.uk - 5305783.jpg"
+   ]
+  ],
+  "note": "inside the tunnel"
+ },
+ {
+  "place": "darwin",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Erasmus Darwin house entrance-14June2009.jpg"
+   ]
+  ],
+  "note": "the front of the house"
+ },
+ {
+  "place": "dieulacres",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "Dieulacres - Ruines 1818.jpg"
+   ]
+  ],
+  "note": "the ruins in 1818"
+ },
+ {
+  "place": "charlesblood",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "All Saints church and Church Leigh village.jpg"
+   ]
+  ],
+  "note": "the church"
+ },
+ {
+  "place": "meaykin",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "St. Lawrence, Rushton Spencer - geograph.org.uk - 1028095.jpg"
+   ]
+  ],
+  "note": "the church in the wilderness"
  }
 ]

@@ -1,0 +1,73 @@
+{
+ "id": "darwin",
+ "n": "The man on Erasmus Darwin's stairs",
+ "pl": "Erasmus Darwin House, Beacon Street, Lichfield, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "2000s to now",
+ "tag": "A man in black stood on the stairs, and the receptionist just carried on working",
+ "text": [
+  "A woman who worked on the front desk of Erasmus Darwin House used to live there. It's a museum now, next to the Cathedral Close, and it's named after the doctor and poet who had the house in the 1700s, Charles Darwin's grandfather. But before it was a museum it was her home, and later on she came back to work in it, at a desk just inside the entrance.",
+  "The people who work there have long thought that the house was haunted, though for years they kept it to themselves. Doors open and close with nobody near them. People are heard moving about in rooms that turn out to be empty, and sometimes there are children laughing. Hardly anybody likes going down to the cellars alone.",
+  "One day she looked up from her desk and there was a man standing on the staircase, dressed in black. Nobody else was around.",
+  "She mentioned it to a colleague, quite calmly, and then she went back to her work. It wasn't the first time she'd seen him."
+ ],
+ "lat": 52.68535,
+ "lon": -1.83313,
+ "visit": "It's a museum with a ticket, and the days that it opens change with the season, so look before you go. Now and then there's a tour of the cellars.",
+ "grade": {
+  "last": "Before 2013, when it was written down",
+  "by": "A woman at the front desk, who used to live in the house",
+  "temper": 1,
+  "place": 2
+ },
+ "src": [
+  [
+   "Lichfield Historically Pressed, 2013",
+   "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+  ],
+  [
+   "Skiddle, on ghost nights at Erasmus Darwin House",
+   "https://www.skiddle.com/whats-on/Walsall/Erasmus-Darwin-House/"
+  ],
+  [
+   "Art Fund, on visiting",
+   "https://www.artfund.org/explore/museums-and-galleries/erasmus-darwin-house"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The man in black, the calm member of staff, the doors and the children laughing; written down on 30 September 2013",
+   "src": "https://lichfieldpress.wordpress.com/2013/09/30/haunted-history/"
+  },
+  {
+   "says": "She had lived there before it was a museum",
+   "src": "https://www.skiddle.com/whats-on/Walsall/Erasmus-Darwin-House/"
+  },
+  {
+   "says": "A ticket, and changing hours",
+   "src": "https://www.artfund.org/explore/museums-and-galleries/erasmus-darwin-house"
+  }
+ ],
+ "im": {
+  "f": "erasmus-darwin-portrait",
+  "w": 914,
+  "h": 1100,
+  "c": {
+   "a": "European Magazine. Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/10e24294-f145-5654-a09a-8deb7efdb01a.jpeg"
+  },
+  "cap": "Erasmus Darwin, the doctor whose house it was"
+ },
+ "ex": null,
+ "apart": [
+  "elspeth",
+  "kingshead",
+  "lichfieldclose",
+  "lichfieldcavalier",
+  "foxlichfield",
+  "lichfieldguildhall"
+ ]
+}

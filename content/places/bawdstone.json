@@ -1,18 +1,17 @@
 {
  "id": "bawdstone",
  "nat": "England",
- "n": "The Bawdstone",
+ "n": "The Bawd Stone",
  "pl": "Between Hen Cloud and the Roaches, near Leek, Staffordshire",
  "k": "stones",
  "era": "Until the 1940s",
  "lat": 53.15485,
  "lon": -1.98953,
- "tag": "You crawled underneath it on May morning, and the Devil had to let go of your back",
+ "tag": "Sick people crawled under this boulder to knock the Devil off their backs",
  "text": [
-  "Early on the morning of 1 May people used to set off from Leek in the dark and walk four miles up to the Roaches. Some of them were ill, and had to be helped along. There's a big boulder up there, held off the ground by three smaller ones, so that there's a gap. Somebody had painted it white for the day, and nobody is quite sure why. When people got there they went down on their hands and knees, one at a time, and crawled through.",
-  "If you were ill, or unlucky, or couldn't have a child, it was because the Devil was riding about on your back. The gap was too small for both of you, and it knocked him off. Small children were passed through it as well.",
-  "The crowds had stopped by about 1900, but the farmer whose land it was went on painting it until the 1920s, and there were still people going up there from Leek on May morning in the 1940s. Long after that there was a man of more than eighty who had been ill. He went up to the stone by himself, without telling anybody, and got down on his hands and knees.",
-  "In 2015 some men were mending the path, and a few yards from the stone they found a grave. It was three or four thousand years old."
+  "People in Leek and the villages round about used to believe that the Devil could get on your back and ride there, and that when you were ill it might be him you were carrying. They also knew of a way to get him off.",
+  "Every year, until about 1900, they walked out to the moor below the Roaches on the morning of the first of May. Some of them came for miles, and some of them were helping relations who were ill. They were going to the Bawd Stone, a great boulder balanced on three smaller ones, with a gap underneath that a person could crawl through.",
+  "They got down on the ground and went under it, one after another. The Devil was up on their backs and the gap was low, so the stone would knock him off, and they could walk home without him."
  ],
  "visit": "It's a short walk from the gate at the Roaches, on the path towards Hen Cloud. Go through the gate in the wall and the next one, and it's on your left. The ground underneath it is often full of water.",
  "grade": {
@@ -35,7 +34,7 @@
    "https://archive.org/details/staffordshire-folklore-v-20"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "claims": [
   {
    "says": "Balanced on three stones; crawling under to knock the Devil off your back; white in 1915; walks into the 1940s",

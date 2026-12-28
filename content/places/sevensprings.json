@@ -1,0 +1,50 @@
+{
+ "id": "sevensprings",
+ "n": "The lady of Seven Springs",
+ "pl": "Seven Springs, Cannock Chase, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1949",
+ "tag": "Wednesday is the night a murdered wife walks this road in her long gown",
+ "text": [
+  "One night in 1949 a reporter from the Staffordshire Advertiser sat out at Seven Springs, on the edge of Cannock Chase, waiting for a woman in a long gown.",
+  "People in the village said she was beautiful, with long hair and clear, unhappy eyes. She had been a wife, they said, who went out at midnight to meet her lover, and her husband killed her for it. She walked on Wednesdays, on the road by Weetman's Bridge, and nobody had ever seen her go over the bridge. They couldn't tell the reporter whether she came back to find her lover or to have her revenge on her husband.",
+  "It wasn't only talk, because there were people who had met her. Alderman George Owen was being driven past Seven Springs when a woman in a veil and a long gown looked into his car, and then vanished. Frederick Wiggin was cycling back from Rugeley when he saw a tall figure all in black, with a face that seemed to be lit up, and she disappeared as well. Two men from Stafford had each seen her too, on different occasions.",
+  "Robert Jullion, who was 75, didn't believe a word of it. He was at the Wolseley Arms, and he wouldn't come out and join the watch.",
+  "So the reporter watched the road without him. The watch went on for three hours in the moonlight, and the lady didn't come. The paper printed the story on Christmas Eve, under the headline \"Elusive Ghost Of Seven Springs\", and all the reporter had seen was a dead rabbit."
+ ],
+ "lat": 52.7824,
+ "lon": -1.99446,
+ "visit": "There's a car park at Seven Springs, off the A513, with paths up onto Cannock Chase. Weetman's Bridge is along the road, over the Trent.",
+ "grade": {
+  "last": "In the 1940s",
+  "by": "An alderman in his car, and a man cycling home from Rugeley",
+  "temper": 2,
+  "place": 1
+ },
+ "src": [
+  [
+   "Black Country Bugle, 8 September 2021, from the Staffordshire Advertiser of 24 December 1949",
+   "https://www.pressreader.com/uk/black-country-bugle/20210908/281513639267513"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "Printed on 24 December 1949: the watch, Alderman Owen, Frederick Wiggin, Robert Jullion and the dead rabbit",
+   "src": "https://www.pressreader.com/uk/black-country-bugle/20210908/281513639267513"
+  }
+ ],
+ "im": {
+  "f": "weetmans-bridge-river-trent",
+  "w": 1100,
+  "h": 730,
+  "c": {
+   "a": "Philip Halling",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Weetmans_Bridge_(geograph_5943168).jpg"
+  },
+  "cap": "Weetman's Bridge over the Trent, which nobody has ever seen the lady cross"
+ },
+ "ex": null
+}

@@ -4,8 +4,8 @@
 "2026-12-26"
 ],
 "calendar.html": [
-"c8cc2d875e",
-"2026-12-27"
+"b605ed9d04",
+"2026-12-28"
 ],
 "counties/aberdeenshire/index.html": [
 "0c02d78ce4",
@@ -190,6 +190,10 @@
 "counties/somerset/index.html": [
 "84548707c6",
 "2026-12-27"
+],
+"counties/staffordshire/index.html": [
+"4d7af3009e",
+"2026-12-28"
 ],
 "counties/stirling/index.html": [
 "d9cd7f4447",
@@ -440,8 +444,8 @@
 "2026-12-27"
 ],
 "place:bawdstone": [
-"9abfcc977c",
-"2026-12-27"
+"7b87e90870",
+"2026-12-28"
 ],
 "place:beaghmore": [
 "fa47625d4b",
@@ -482,6 +486,10 @@
 "place:bella": [
 "52b5b388aa",
 "2026-12-26"
+],
+"place:bellamour": [
+"85c659aec8",
+"2026-12-28"
 ],
 "place:benmore": [
 "ff421551f4",
@@ -867,6 +875,10 @@
 "04a7954700",
 "2026-12-26"
 ],
+"place:charlesblood": [
+"d25ea7b259",
+"2026-12-28"
+],
 "place:charlesfort": [
 "e05704bcf9",
 "2026-12-26"
@@ -880,8 +892,8 @@
 "2026-12-27"
 ],
 "place:chartley": [
-"2977fe9a73",
-"2026-12-27"
+"0e3c60c9f4",
+"2026-12-28"
 ],
 "place:chathamlady": [
 "027322b5b8",
@@ -906,6 +918,10 @@
 "place:chunquoit": [
 "af97af8819",
 "2026-12-26"
+],
+"place:clamps": [
+"3cd5f6b731",
+"2026-12-28"
 ],
 "place:claregreene": [
 "14f27dbf46",
@@ -994,6 +1010,10 @@
 "place:congerhill": [
 "f47c83470b",
 "2026-12-27"
+],
+"place:coombes": [
+"657f5b9c27",
+"2026-12-28"
 ],
 "place:cooneen": [
 "45c7dcdcaa",
@@ -1107,6 +1127,10 @@
 "e363807e81",
 "2026-12-26"
 ],
+"place:darwin": [
+"ac4ed67151",
+"2026-12-28"
+],
 "place:dassettlight": [
 "910bdd69d1",
 "2026-12-27"
@@ -1138,6 +1162,10 @@
 "place:devilsknell": [
 "b3a93897fc",
 "2026-12-27"
+],
+"place:dieulacres": [
+"3759720cde",
+"2026-12-28"
 ],
 "place:dinasemrys": [
 "76bca6830f",
@@ -1319,6 +1347,10 @@
 "cc8d0ab5c6",
 "2026-12-26"
 ],
+"place:elspeth": [
+"62cfd87318",
+"2026-12-28"
+],
 "place:emersonhurworth": [
 "40348d6019",
 "2026-12-27"
@@ -1438,6 +1470,10 @@
 "place:fourstones": [
 "a02fe3ccee",
 "2026-12-27"
+],
+"place:foxlichfield": [
+"5e3f3cb484",
+"2026-12-28"
 ],
 "place:frensham": [
 "85b1878298",
@@ -1635,6 +1671,10 @@
 "3d42aca6ee",
 "2026-12-27"
 ],
+"place:headlessrider": [
+"4f7f5a2a95",
+"2026-12-28"
+],
 "place:hellfire": [
 "17e6d449ec",
 "2026-12-26"
@@ -1799,6 +1839,10 @@
 "7bf0165ec7",
 "2026-12-27"
 ],
+"place:keelebank": [
+"4965ef89b8",
+"2026-12-28"
+],
 "place:keeranwell": [
 "3d87630469",
 "2026-12-27"
@@ -1806,6 +1850,10 @@
 "place:kennetspells": [
 "153c08645c",
 "2026-12-27"
+],
+"place:kidsgrove": [
+"52ff1bfd76",
+"2026-12-28"
 ],
 "place:kilchreest": [
 "cbd345fc82",
@@ -1838,6 +1886,10 @@
 "place:kindermermaid": [
 "15ffa8d0c9",
 "2026-12-27"
+],
+"place:kingshead": [
+"1f67a8ec37",
+"2026-12-28"
 ],
 "place:kinneil": [
 "7ba38ccf39",
@@ -1938,6 +1990,18 @@
 "place:lewisdouble": [
 "f8e445a112",
 "2026-12-27"
+],
+"place:lichfieldcavalier": [
+"df0ea23168",
+"2026-12-28"
+],
+"place:lichfieldclose": [
+"c7329f9702",
+"2026-12-28"
+],
+"place:lichfieldguildhall": [
+"a68f2e1d7b",
+"2026-12-28"
 ],
 "place:lilley": [
 "9033facaba",
@@ -2087,6 +2151,10 @@
 "5717c2cfd9",
 "2026-12-27"
 ],
+"place:manmonkey": [
+"3e16a42a6d",
+"2026-12-28"
+],
 "place:marden": [
 "39a12e9a90",
 "2026-12-27"
@@ -2112,8 +2180,8 @@
 "2026-12-27"
 ],
 "place:meaykin": [
-"61431c3d72",
-"2026-12-27"
+"499468f793",
+"2026-12-28"
 ],
 "place:meggernie": [
 "69f80e5cb5",
@@ -2170,6 +2238,10 @@
 "place:mollanthony": [
 "8eba955ab3",
 "2026-12-27"
+],
+"place:mollyleigh": [
+"917c4d6457",
+"2026-12-28"
 ],
 "place:monaincha": [
 "de779addf1",
@@ -2475,6 +2547,10 @@
 "f8108974d0",
 "2026-12-26"
 ],
+"place:prestonmoore": [
+"395da2726a",
+"2026-12-28"
+],
 "place:purbeckarmy": [
 "0748a8064f",
 "2026-12-27"
@@ -2652,8 +2728,8 @@
 "2026-12-27"
 ],
 "place:scythebee": [
-"85b2e8b9f1",
-"2026-12-27"
+"6776c026e3",
+"2026-12-28"
 ],
 "place:selborne": [
 "f36046c737",
@@ -2662,6 +2738,10 @@
 "place:semerwater": [
 "5b82ab536f",
 "2026-12-26"
+],
+"place:sevensprings": [
+"fd7e50e66d",
+"2026-12-28"
 ],
 "place:sewerpigs": [
 "f5d5d8c7a6",
@@ -3079,6 +3159,10 @@
 "553db7bea1",
 "2026-12-27"
 ],
+"place:whiterabbit": [
+"c28790c264",
+"2026-12-28"
+],
 "place:whitetrout": [
 "b1c0f6ea9b",
 "2026-12-27"
@@ -3216,20 +3300,20 @@
 "2026-12-26"
 ],
 "places.html": [
-"c2352b39b9",
-"2026-12-27"
+"97dff3420c",
+"2026-12-28"
 ],
 "plan.html": [
-"9356841d5f",
-"2026-12-27"
+"63aef5427f",
+"2026-12-28"
 ],
 "privacy.html": [
 "4543555e4a",
 "2026-12-27"
 ],
 "scariest.html": [
-"7f47c486d3",
-"2026-12-27"
+"17922fcf5b",
+"2026-12-28"
 ],
 "sightings.html": [
 "7d6a6f9d77",
@@ -3272,8 +3356,8 @@
 "2026-12-26"
 ],
 "themes.html": [
-"8f693a41f7",
-"2026-12-27"
+"b73ad2a3ce",
+"2026-12-28"
 ],
 "themes/antrim/index.html": [
 "dc7de8eb10",
@@ -3336,12 +3420,12 @@
 "2026-12-27"
 ],
 "themes/haunted-roads/index.html": [
-"7e756a7361",
-"2026-12-27"
+"95721cb905",
+"2026-12-28"
 ],
 "themes/heard-not-seen/index.html": [
-"f6371d561f",
-"2026-12-27"
+"89ed414047",
+"2026-12-28"
 ],
 "themes/holy-wells/index.html": [
 "cf66639834",
@@ -3400,8 +3484,8 @@
 "2026-12-27"
 ],
 "themes/the-devil/index.html": [
-"84f93460dc",
-"2026-12-27"
+"4aeea50b7d",
+"2026-12-28"
 ],
 "themes/water/index.html": [
 "d4667385b4",

@@ -1,0 +1,77 @@
+{
+ "id": "elspeth",
+ "n": "The girl under the Lichfield pet shop",
+ "pl": "6a Sandford Street, Lichfield, Staffordshire",
+ "nat": "England",
+ "k": "haunt",
+ "era": "1988 to 1994",
+ "tag": "Dogs feared this pet shop's cellar, where a dead girl guarded a tunnel",
+ "text": [
+  "Roger Emsley kept a pet shop in Sandford Street in Lichfield, and his dogs wouldn't go down into the cellar, whatever he put there to tempt them. Sometimes in the shop he'd catch a movement like a shadow out of the corner of his eye, and when he looked again there was nothing there. A tunnel led off the cellar, and things that he'd stored in it were moved about. Roger and his son Mark each thought the other was playing tricks, until they realised that neither of them was.",
+  "People said that the tunnel went all the way to the Cathedral. The story goes that a girl of thirteen called Elspeth was trapped in it and died, and that she has stood guard over the way in ever since, so that nobody else will be lost there as she was.",
+  "On 28 June 1991 a cleaner called Ann was at work in another building near by when a young girl appeared in front of her and asked her what she was doing. The girl said that her name was Elspeth, and then she vanished.",
+  "Ann met her again on the stairs there. The building was an Italian restaurant by then, and beside the stairs there was a room that was always colder than the rest. It turned colder still, and when Ann looked round there was a misty figure behind her, which she could see only from the waist up. It was a girl with a thin, unhappy face, and wisps of gingery hair were coming out from under her bonnet. She spoke to Ann inside Ann's head, and told her that the room used to be hers.",
+  "In the end the tunnel was blocked up. By October 1994 Roger said that the shop had gone quiet, and he was sure that Elspeth was at rest, because nobody was going into the tunnel any more. The shop is a hearing clinic now and the tunnel is still bricked up, which is all that Elspeth is supposed to have wanted."
+ ],
+ "lat": 52.6822,
+ "lon": -1.8311,
+ "visit": "The shop is at 6a Sandford Street and it's a hearing clinic now, so look at it from outside. Nobody is taken down to the cellar.",
+ "grade": {
+  "last": "28 June 1991, and once more after that",
+  "by": "Ann, a cleaner, who met her twice while she was at work",
+  "temper": 2,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Darkives, on the King's Head and Sandford Street",
+   "https://thedarkives.org/location/united-kingdom/lichfield/kings-head-inn-lichfield"
+  ],
+  [
+   "Lichfield Lore, on the tunnels, with what local people remembered",
+   "https://lichfieldlore.co.uk/2011/08/09/monks-walk/"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "Roger and Mark Emsley, the dogs, Ann, 28 June 1991, the bonnet, October 1994",
+   "src": "https://thedarkives.org/location/united-kingdom/lichfield/kings-head-inn-lichfield"
+  },
+  {
+   "says": "The dogs that wouldn't go down, and the furniture shop on the corner",
+   "src": "https://lichfieldlore.co.uk/2011/08/09/monks-walk/"
+  }
+ ],
+ "im": {
+  "f": "wood_elspeth",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "Elspeth at the mouth of the tunnel in Sandford Street, and a dog that won't go any closer",
+  "x": [
+   {
+    "f": "map-lichfield-1610",
+    "w": 1100,
+    "h": 854,
+    "c": {
+     "a": "John Speed, 1610. Wikimedia Commons",
+     "l": "Out of copyright",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/b09ac297-1678-5ead-be9d-e3c99c4219e1.jpeg"
+    },
+    "cap": "Lichfield in 1610, with the Cathedral inside its walls beside the pools",
+    "whole": 1
+   }
+  ]
+ },
+ "ex": null,
+ "apart": [
+  "kingshead",
+  "lichfieldclose",
+  "lichfieldcavalier",
+  "darwin",
+  "foxlichfield",
+  "lichfieldguildhall"
+ ],
+ "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+}

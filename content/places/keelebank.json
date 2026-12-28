@@ -1,0 +1,48 @@
+{
+ "id": "keelebank",
+ "n": "The spaceman on Keele Bank",
+ "pl": "Keele Road, Newcastle-under-Lyme, Staffordshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1950s to 2000",
+ "tag": "One dark evening a poacher saw a spaceman roar past on a motorbike",
+ "text": [
+  "Mike was riding his motorbike up Keele Bank one evening in about 2000 when he came to the place where his father had seen the spaceman. He knew the story well, because his father had told it to anybody in the family who would listen.",
+  "It had happened in the 1950s or 60s, on a dark evening, about halfway up the steep part of the hill where there were no lights. His father was out poaching, on foot and trying not to be noticed, when he heard a roaring noise coming up the road from Newcastle. Then he saw the lights. There were too many of them, they were far too bright, and they were coming up the hill much too fast.",
+  "He was terrified, but he couldn't stop staring. He wasn't even sure it was a motorbike until it was going past him. The rider was in a one-piece suit, with a huge smooth helmet like a spaceman's and a mirror where the face should have been. The spaceman glanced across at him and roared on up the bank, and Mike's father gave up on the poaching and went home.",
+  "He was long dead by the time Mike rode up there. Even so, as Mike passed the spot he couldn't help looking over at the side of the road, half expecting to see him. There was nobody there.",
+  "Then he realised that it was about the same time of the evening. He was on a big, loud, modern bike with very bright lights. He looked down and saw that he was wearing one-piece leathers, and he remembered that the visor on his helmet was mirrored.",
+  "A thought came to him then that he couldn't shake off, and he still believes it might be true. The spaceman his father saw that night, all those years ago, could have been Mike."
+ ],
+ "lat": 53.0068,
+ "lon": -2.262,
+ "visit": "It's a busy road up a steep hill between Newcastle and Keele, so go by and don't stop. Nobody has said exactly where on the hill it was. The pin is a guess.",
+ "grade": {
+  "last": "In the 1950s or 60s",
+  "by": "A poacher at the side of the road, hiding in the dark",
+  "temper": 1,
+  "place": 5
+ },
+ "src": [
+  [
+   "Robert Gandy, Brides, Bridges and Spacemen, Liverpool John Moores University",
+   "https://researchonline.ljmu.ac.uk/id/eprint/12264/3/Brides%2C%20Bridges%20and%20Spacemen%20.pdf"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "Mike, his father, the lights, the suit, the mirrored helmet, and what Mike thought in about 2000",
+   "src": "https://researchonline.ljmu.ac.uk/id/eprint/12264/3/Brides%2C%20Bridges%20and%20Spacemen%20.pdf"
+  }
+ ],
+ "im": {
+  "f": "wood_keelebank",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "The spaceman coming up Keele Bank on his motorbike, and the poacher watching from the side of the road"
+ },
+ "ex": null,
+ "looked": "28 December 2026: the open pictures on Hugging Face, the old county books on archive.org, and Wikimedia Commons, which was refusing. Drawn for the site until a good photograph turns up."
+}

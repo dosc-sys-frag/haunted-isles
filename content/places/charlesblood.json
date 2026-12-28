@@ -1,0 +1,50 @@
+{
+ "id": "charlesblood",
+ "n": "The knocking in Charles Blood's coffin",
+ "pl": "All Saints, Church Leigh, Staffordshire",
+ "nat": "England",
+ "k": "strange",
+ "era": "1909",
+ "tag": "Knocking came from inside a coffin while the gravedigger was covering it with earth",
+ "text": [
+  "In March 1909 a snowstorm had cut Church Leigh off, but there was still a funeral to get through, and when it was over the mourners went away and left Edward Alcock to fill in the grave. He was the sexton, and he'd buried hundreds of people. He was shovelling the earth in on top of Charles Blood when he heard knocking, and it seemed to be coming from inside the coffin. It sounded like somebody rapping on an empty box. He counted twenty knocks, loud to begin with and then fainter and fainter.",
+  "He thought they might have buried the man alive, so he shouted to his brother Harry to fetch Samuel Hollins, the undertaker. They sent to the rector as well, who had gone to bed, and he told them to get the coffin up and take it into the church. Charles Blood had been a very heavy man and it was a struggle, but they got him as far as the chancel, and Hollins unscrewed the lid.",
+  "Charles Blood was dead. But his hands had been laid on his stomach, and now they were down by his sides.",
+  "A doctor's assistant from Tean happened to be passing the churchyard, so they called him in to look. He told them that Charles Blood was certainly dead, and that he'd been dead when he was put in the coffin. So they carried him back out and lowered him into the grave again, and the tapping started again.",
+  "This time they left him where he was. Hollins said it must be compressed air in the coffin, because the taps were too regular to be earth dropping on the lid. Some of the village thought it meant a disaster was coming. Edward Alcock couldn't explain it at all, but from then on, if he was out at night, he'd walk a mile out of his way so that he didn't have to go past the churchyard."
+ ],
+ "lat": 52.91994,
+ "lon": -1.96584,
+ "visit": "The church is in the middle of the village and you can walk into the churchyard. Nobody seems to know which grave it is.",
+ "grade": {
+  "last": "Never",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Lichfield Lore, on Charles Blood, 2025",
+   "https://lichfieldlore.co.uk/tag/paranormal/"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "March 1909, Edward Alcock, the twenty knocks, Samuel Hollins, the hands, the second burial and the tapping",
+   "src": "https://lichfieldlore.co.uk/tag/paranormal/"
+  }
+ ],
+ "im": {
+  "f": "men-digging-grave-engraving",
+  "w": 744,
+  "h": 1100,
+  "c": {
+   "a": "Old engraving. Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/222485d4-4f7d-55f4-86f4-6667a4bb2fe9.jpeg"
+  },
+  "cap": "Two men digging a grave at dusk, in an old engraving"
+ },
+ "ex": null
+}
