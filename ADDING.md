@@ -604,4 +604,6 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 **What gathers near a ghost** is `js/veil-near.js`: the edges going dark, dark smoke, specks of light, wisps that go towards it, and now and then a pair of eyes. It grows from about two miles off to beside it. Eyes are rare, small, seldom more than two pairs, and never in the sky.
 
+**Keeping it light.** James, 28 December: "it's killing the processor". So: one filter on the camera and no blend modes over it; the glowing sheet (`#see`) is drawn at about a phone's own size and never at three times it, with only the names sharp, on `#words`; thirty drawings a second; smoke at a quarter size; no layout read in the drawing loop; and `pace()` goes down a step on a phone that can't keep up. Before adding anything to it, count what it draws and how much of the screen it covers.
+
 **Nothing in a scan is a ruled line.** `soft()` in `js/veil.js` lays soft lights along it, as the ley lines have.
