@@ -224,7 +224,7 @@ A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman s
 
 ## The camera test
 
-`veil.html` draws the leys, old roads, shapes and places over what a phone's camera sees (James, 28 December 2026: "It worked really well"). It's a test on `draft` only, isn't in the menu, and its words haven't been through the readers. It reads the same `data/` files as the map, so nothing is added to it by hand.
+`veil.html` draws the leys, old roads, shapes and places over what a phone's camera sees (James, 28 December 2026: "It worked really well"). Live since 28 December 2026, and in the middle of a phone's bar. What it says hasn't been through the readers. It reads the same `data/` files as the map, so nothing is added to it by hand.
 
 - **`js/veil.js`:** which way the camera points, the drawing, the card for a tap, being led to a place, and the wisps. `veil.html?to=coldrum` starts by leading somebody to a place, so a page or a trip can link to it. `?at=51.3217,0.3728&face=82` stands somewhere else, and `&figures=1` shows the numbers.
 - **`js/veil-ground.js`:** the ground as motes of light, from Terrain Tiles on AWS (free, credited on the first screen). In much of England that's the laser survey, so banks glow gold and ditches violet. Scotland, Ireland and parts of England only have the shape of the hills.
@@ -428,7 +428,7 @@ James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible
 
 ## A phone's bar, the lantern and the map
 
-Built on `draft` on 28 December 2026, after two rounds of mock-ups (https://claude.ai/artifact/Y1h5QPRG5bd9qUYfcesGpg). James's screen had sixteen things to tap and no first one, and the new button for the camera page had "broken it". A computer is as it was.
+Live since 28 December 2026, 20:35. Built that day, after two rounds of mock-ups (https://claude.ai/artifact/Y1h5QPRG5bd9qUYfcesGpg). James's screen had sixteen things to tap and no first one, and the new button for the camera page had "broken it". A computer is as it was.
 
 - **The bar is five places to go:** Almanac, Map, Veil, Tales, Trips (`MAIN` in `js/nav.js`). Veil is Beyond the veil: amber, in the middle, the same size as the rest ("I think we should do the level one"). A thin line sits over the page they're on, because Veil is amber whether they're on it or not. Trips stays in the bar ("trips is pretty important").
 - **Everything else is behind the lantern,** top right on every page: Your Haunted Isles first, then Places, Scariest, Patterns, Pictures, About (`MORE`). James: "I'm fine on them getting a little less notice". It's the same button as More on a computer, and it's inside the bar so that whatever hides the bar hides it. It goes away as somebody scrolls down a page and comes back when they scroll up, except on a tale, where the way back and the sound stay put beside it and so does it.
