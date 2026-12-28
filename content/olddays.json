@@ -3,7 +3,7 @@
   "id": "twelfth",
   "when": "1-5",
   "name": "Twelfth Night",
-  "text": "In Herefordshire they've lit thirteen fires in the wheat tonight, twelve small ones and one big one. They stand round the big one with their cider and shout as loud as they can, and somebody shouts back from the next farm, and the next. You can see fifty or sixty fires burning all at once.",
+  "text": "Farmers in Herefordshire light thirteen fires in the wheat tonight, so that it'll grow well and nothing will get at it. There are twelve small ones and one big one. Everybody stands round the big one with their cider and shouts as loud as they can, and somebody shouts back from the next farm, and the next. You can see fifty or sixty fires burning all at once.",
   "before": "On the farms in Herefordshire they light thirteen fires in the young wheat, to look after it for the year. They've started carrying the straw up to the field.",
   "mark": "fire",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Herefordshire)"
@@ -12,7 +12,7 @@
   "id": "candles",
   "when": "1-6",
   "name": "Twelve Candle Night",
-  "text": "In Ireland there's a rushlight burning tonight for everybody in the house, all in a row in one cake of ashes, and you know which of them is yours. Whoever's light goes out first will be the first to die. Keep away from the well at midnight as well, because that's when the water turns to wine.",
+  "text": "Christmas ends tonight in Ireland, and there's a small candle burning for everybody in the house. You know which one is yours. Whoever's goes out first will be the first to die. Keep away from the well at midnight as well, because the water turns to wine, and it's bad luck to be caught looking.",
   "before": "In Ireland every person in the house has a rushlight of their own on this night, and they watch to see whose goes out first. Somebody's counting heads, and dipping the rushes in fat.",
   "mark": "candle",
   "src": "Irish Farmers Journal, on Nollaig na mBan: https://farmersjournal.ie/folklore-the-magic-of-nollaig-na-mban-a-day-of-profound-superstition-897937"
@@ -21,7 +21,7 @@
   "id": "distaff",
   "when": "1-7",
   "name": "St Distaff's Day",
-  "text": "Christmas is over and the women go back to their spinning this morning. The men have been waiting for it. They creep in and set light to the flax, and the women empty the water buckets over their heads.",
+  "text": "Women weren't supposed to spin over Christmas, and this is the morning they go back to it. The men have been waiting. They creep in and set light to the flax that's going to be spun, for a joke, and the women empty the water buckets over their heads.",
   "before": "Nobody's allowed to spin during the twelve days of Christmas, so the wheels have been put away. The women go back to work on the seventh, and the men are planning something for when they do.",
   "mark": "wheel",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809, from Robert Herrick's Hesperides, 1648"
@@ -30,7 +30,7 @@
   "id": "plough",
   "when": "mon>1-6",
   "name": "Plough Monday",
-  "text": "There are men at the door with their faces blacked, dragging a plough. They'd like some money. If you don't give them any, they'll plough up your doorstep and go on to the next house.",
+  "text": "This is the day the farm boys were meant to go back to work after Christmas. They black their faces so that nobody knows them, and drag a plough from door to door, asking for money. If you don't give them any, they'll plough up your doorstep and go on to the next house.",
   "before": "On the first Monday after Christmas the farm boys drag a plough from door to door and ask for money. It's a bad idea to say no. They've got a plough.",
   "mark": "plough",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Derbyshire and Northamptonshire)"
@@ -51,7 +51,7 @@
   "id": "wassail",
   "when": "1-17",
   "name": "Old Twelfth Night",
-  "text": "They go out into the orchards tonight with torches, and find the oldest tree. They hang toast in the branches, pour cider over the roots, and then they fire guns up through the boughs at whatever's been sitting there all winter.",
+  "text": "In the cider counties, this is the night you look after the apple trees, so that there's a good crop. Everybody goes out to the orchard with torches and finds the oldest tree. They hang toast in the branches, pour cider over the roots, and then fire guns up through the boughs, to frighten off whatever's been living there all winter.",
   "before": "In the cider counties they go out at night to wake the apple trees up, and to frighten off whatever's been living in them. The oldest tree gets a drink.",
   "mark": "tree",
   "src": "The site's own page on wassail",
@@ -65,17 +65,17 @@
   "id": "agnes",
   "when": "1-20",
   "name": "St Agnes' Eve",
-  "text": "Go to bed without any supper. Take the pins out of the cushion one at a time and put them in your sleeve, and say the Lord's Prayer over every one. Don't look behind you on the stairs. You'll dream of the person you're going to marry.",
+  "text": "If you want to know who you're going to marry, tonight's the night to find out. Go to bed without any supper. Take a row of pins out of the cushion one at a time and put them in your sleeve, and say the Lord's Prayer over every one. Don't look behind you on the stairs. You'll see them in a dream.",
   "before": "A girl who does everything right on St Agnes' Eve will dream about the man she's going to marry. It takes a whole row of pins, so somebody's been saving them up.",
   "mark": "pins",
   "src": "Historic UK: https://www.historic-uk.com/CultureUK/Eve-of-St-Agnes/. The supper and the stairs are from Keats, The Eve of St Agnes, 1820",
-  "after": "If you dreamed of nobody, it's a year until you can ask again."
+  "after": "If you didn't dream of anybody, it's a year until you can ask again."
  },
  {
   "id": "brigid",
   "when": "1-31",
   "name": "St Brigid's Eve",
-  "text": "Leave a piece of cloth outside on a bush tonight, and leave the door on the latch. Brigid is out walking the roads, and she touches whatever's been left for her. In the morning the cloth will cure a headache, and it'll go on doing it all year.",
+  "text": "St Brigid walks the roads of Ireland tonight, and she blesses whatever's been left out for her. Put a piece of cloth on a bush, and leave the door on the latch. In the morning the cloth will be able to cure a headache, and it'll go on doing it all year.",
   "before": "People in Ireland make a cross out of rushes for St Brigid and hang it over the door, to keep fire out of the house. The rushes have to be pulled up by hand. You mustn't cut them.",
   "mark": "cross",
   "src": "RTÉ Brainstorm: https://www.rte.ie/brainstorm/2022/0131/1276827-ireland-st-brigids-day-traditions-biddy-boys-brat-bhride-",
@@ -83,17 +83,17 @@
    "ie": "Imbolc (St Brigid's Eve)"
   },
   "place": "brigidwell",
-  "after": "Bring the cloth in before the dew's off it."
+  "after": "If you left a cloth out for her, bring it in before the dew's gone."
  },
  {
   "id": "candlemas",
   "when": "2-1",
   "name": "Candlemas Eve",
-  "text": "The holly and the ivy have to come down tonight, every last bit of it. For each leaf that gets left behind there'll be a goblin in the house.",
+  "text": "This is the last night for the Christmas holly and ivy. All of it has to come down, every bit. For each leaf that gets left behind there'll be a goblin in the house.",
   "before": "Some people leave a bit of green up after Christmas. It can stay until Candlemas Eve, and after that every leaf is a goblin. Have a look behind the clock.",
   "mark": "leaf",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809, from Robert Herrick's Hesperides, 1648",
-  "after": "Look behind the clock."
+  "after": "If there's any holly still up, there'll be a goblin for every leaf."
  },
  {
   "id": "valentine",
@@ -108,7 +108,7 @@
   "id": "nickanan",
   "when": "easter-48",
   "name": "Nickanan Night",
-  "text": "In Cornwall the boys are out with clubs tonight, banging on the doors and running away. Anything that isn't tied down goes with them. You'll find it in the morning in the middle of the village, where everybody can see that it's yours.",
+  "text": "It's the Monday before Lent, and in Cornwall the boys are allowed to do what they like tonight. They go round with clubs, banging on the doors and running away. Anything that isn't tied down goes with them. You'll find it in the morning in the middle of the village, where everybody can see that it's yours.",
   "before": "In Cornwall, the Monday before Lent belongs to the boys. They go round after dark and take whatever hasn't been tied down, so it's a good idea to bring the gate in.",
   "mark": "knock",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Cornwall)"
@@ -154,18 +154,18 @@
   "id": "mark",
   "when": "4-24",
   "name": "St Mark's Eve",
-  "text": "Sit in the church porch from eleven until one, and don't fall asleep. Everybody in the parish who's going to die this year will come up the path and go in past you. You'll know them all. One of them might be you.",
+  "text": "You can find out tonight who's going to die this year. Sit in the church porch from eleven until one, and don't fall asleep. Everybody in the parish who hasn't got long left will come up the path and go in past you. You'll know them all. One of them might be you.",
   "before": "Anybody who sits in the church porch on St Mark's Eve will see who's going to die in the parish this year. The people who do it get treated very politely around now.",
   "mark": "door",
   "src": "Chambers's Book of Days; and T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809",
   "place": "burtonlincoln",
-  "after": "Whoever was in the porch last night isn't saying anything."
+  "after": "Somebody sat in the church porch and saw who's going to die this year. They're not saying."
  },
  {
   "id": "beltane",
   "when": "4-30",
   "name": "Beltane Eve",
-  "text": "Every fire in the house goes out tonight. There are two new ones burning on the hill, and in the morning the cattle will be driven between them, close enough to feel the heat. After that it's safe to let them out on to the summer grass. You carry home a flame from the hill to light your own fire again.",
+  "text": "Summer starts tomorrow, and the cattle are going up to the hills. Tonight every fire in the house has to go out, and there are two new ones burning outside. In the morning the cattle will be driven between them, close enough to feel the heat, so that nothing can harm them all summer. You carry home a flame from the hill to light your own fire again.",
   "before": "All over Ireland and the Highlands the cattle spend the winter shut in. Before they go up to the summer grass they have to walk between two fires, and there's a lot of wood to carry up the hill first.",
   "mark": "fire",
   "src": "https://en.wikipedia.org/wiki/Beltane, from Cormac's Glossary, Hutton and Danaher; and RTÉ Brainstorm on Bealtaine",
@@ -175,16 +175,16 @@
    "wa": "Nos Galan Mai"
   },
   "alt": {
-   "ie": "Every fire in the house goes out tonight, and there's a new one burning on the hill. Hang primroses and gorse over the door, because it's the yellow flowers that they can't get past. Don't give anybody a light, or let them have milk. If somebody asks for either one, look hard at who's asking.",
-   "im": "Make a cross from two sticks of rowan and tie it with sheep's wool. You can't use a knife. Put it up over the door tonight, and tie another one to the cow's tail, because this is the night when they come for the milk."
+   "ie": "Summer starts tomorrow, and tonight the fairies are out. Every fire in the house goes out, and there's a new one burning on the hill. Hang primroses and gorse over the door, because they can't get past yellow flowers. Don't give anybody a light, or let them have milk, or your luck goes with it. If somebody asks for either one, look hard at who's asking.",
+   "im": "The fairies and the witches are out tonight, and they'll try to take the milk. Make a cross from two sticks of rowan and tie it with sheep's wool, to keep them off. You can't use a knife. Put it up over the door, and tie another one to the cow's tail."
   },
-  "after": "Look for ash on the cattle."
+  "after": "The cattle have been through the fires, and they've gone up to the hills."
  },
  {
   "id": "maymorning",
   "when": "5-1",
   "name": "May morning",
-  "text": "Go out before the sun's up and wash your face in the dew. Samuel Pepys sent his wife all the way to Woolwich to do it, because she'd been told that it was the only thing in the world worth washing in.",
+  "text": "The dew on May morning is supposed to make you beautiful. You have to go out before the sun's up and wash your face in it. Samuel Pepys sent his wife all the way to Woolwich to do it, because she'd been told that it was the only thing in the world worth washing in.",
   "before": "If you wash your face in the dew on May morning you'll be beautiful until next year. You have to be out before the sun is, and somebody will be in the field before you.",
   "mark": "dew",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809, with Pepys's Diary, May 1667",
@@ -209,7 +209,7 @@
   "id": "bounds",
   "when": "easter+39",
   "name": "Ascension Day",
-  "text": "The whole parish is walking round its own edge today, so that nobody forgets where it is. At every stone they pick up a boy and bump him on it. He'll be able to show you the place when he's eighty.",
+  "text": "When hardly anybody had a map, this was how a village remembered where its land stopped. Everybody walks round the edge of it today. At every boundary stone they pick up a boy and bump him on it, so that he won't forget, and he'll be able to show you the place when he's eighty.",
   "before": "When hardly anybody had a map, a parish kept its edges by walking round them once a year and bumping a small boy on every stone. The boys have just found out who it's going to be.",
   "mark": "stone",
   "src": "https://en.wikipedia.org/wiki/Beating_the_bounds"
@@ -218,7 +218,7 @@
   "id": "oak",
   "when": "5-29",
   "name": "Oak Apple Day",
-  "text": "Wear a sprig of oak today. It's for King Charles, who hid up the tree. In Nottinghamshire the children go about with bunches of nettles, and anybody who hasn't got any oak gets them round the legs. Maple won't do. They check.",
+  "text": "King Charles II hid from the soldiers up an oak tree, and today's the day for remembering it. Everybody wears a sprig of oak. In Nottinghamshire the children go about with bunches of nettles, and anybody who hasn't got any oak gets them round the legs. Maple won't do. They check.",
   "before": "Charles II hid from the soldiers up an oak tree, and on 29 May everybody's supposed to wear a bit of one. In Nottinghamshire the children go round checking, with nettles. They're out picking them.",
   "mark": "leaf",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Nottinghamshire)"
@@ -227,7 +227,7 @@
   "id": "midsummer",
   "when": "6-23",
   "name": "Midsummer Eve",
-  "text": "Go into the woods at midnight and don't take anybody with you. The fern has its seed for a moment tonight, and if you can catch it before it touches the ground, you'll be able to walk about without being seen. Somebody else will be there who wants it as well.",
+  "text": "People used to believe that the seed of a fern could make you invisible. It only falls tonight, at midnight, and you have to catch it before it touches the ground. Go into the woods, and don't take anybody with you. Somebody else will be there who wants it as well.",
   "before": "Nobody's ever seen the seed of a fern, so people decided that it must be invisible. If you could get hold of some, you would be as well. It only falls for a moment, at midnight on Midsummer Eve.",
   "mark": "fern",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (from Soane's Book of the Months); Richard Bovet, Pandaemonium, 1684",
@@ -236,7 +236,7 @@
   },
   "alt": {
    "ie": "There's a fire on every hill tonight. Farmers jump through it for the crops, and if two of you jump together you'll be married. When it's burnt down they'll drive the last of the cattle through the smoke, and carry the embers home. Take one, and keep it in the house.",
-   "im": "The rent's due tonight. It goes to Manannan, who was king of the island before anybody else came, and hides it under his cloak when he sees a ship. He takes it in green rushes. Carry a bundle up the hill and leave it there for him."
+   "im": "The rent for the whole island is due tonight, and it's paid in rushes. It goes to Manannan, who was king here before anybody else came, and hides the island under his cloak when he sees a ship. Carry a green bundle up the hill and leave it there for him."
   },
   "place": "chanctonbury"
  },
@@ -244,7 +244,7 @@
   "id": "dogdays",
   "when": "7-3",
   "name": "The Dog Days",
-  "text": "The old almanacs put a mark against today. The Dog Star is coming up with the sun, and it'll do it for the next forty days. While it does, dogs go mad, wine turns sour in the barrel and people get fevers, and nobody with any sense lets a doctor open a vein.",
+  "text": "The hottest and unluckiest days of the year start now. The Dog Star is coming up with the sun, and it'll do it for the next forty days. While it does, dogs go mad, wine turns sour in the barrel and people get fevers, and nobody with any sense lets a doctor near them.",
   "before": "Soon the Dog Star will be coming up at the same time as the sun. The old almanacs marked the day, because from then until August dogs go mad, and people aren't much better.",
   "mark": "star",
   "src": "John Brady, Clavis Calendaria, 1813; Historical notes at https://en.wikipedia.org/wiki/Dog_days"
@@ -253,7 +253,7 @@
   "id": "swithin",
   "when": "7-15",
   "name": "St Swithin's Day",
-  "text": "St Swithin asked to be buried outside, where the rain would fall on him. When the monks at Winchester dug him up to put him somewhere grander, it started to rain and went on for forty days. If it rains on you today, you've got the same to come.",
+  "text": "If it rains today, it'll rain for forty days. St Swithin was the bishop of Winchester, and he asked to be buried outside, where the rain would fall on him. When the monks dug him up to put him somewhere grander, it poured, and it didn't stop for forty days.",
   "before": "If it rains on St Swithin's Day it'll rain for forty days after it. It's because the monks at Winchester dug him up. He'd asked them not to.",
   "mark": "rain",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809; the story of the monks is told at Winchester"
@@ -262,7 +262,7 @@
   "id": "james",
   "when": "7-25",
   "name": "St James's Day",
-  "text": "The first oysters of the year come in today. Children build little caves out of the shells and put a candle inside, and they'll hold out a hand to you as you go by. \"Remember the grotto,\" they say.",
+  "text": "The first oysters of the year come in today. In London the children build little caves out of the shells, put a candle inside, and sit beside them on the pavement. They'll hold out a hand to you as you go by. \"Remember the grotto,\" they say. They mean a penny.",
   "before": "Oysters come back into season on St James's Day, and in London the children build little caves out of the shells, with a candle in each, and ask you for a penny. They've been going round the back of the fish shops.",
   "mark": "shell",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (London)"
@@ -271,7 +271,7 @@
   "id": "lammas",
   "when": "8-1",
   "name": "Lammas",
-  "text": "The first loaf from the new wheat gets blessed this morning. Break it into four and crumble a piece in each corner of the barn, and then nothing can get at the corn. The charm is about a thousand years old, and it's in a book with the ones for lost cattle and for elves.",
+  "text": "The first loaf from the new wheat gets blessed in church this morning, and it can protect the rest of the harvest. Break it into four and crumble a piece in each corner of the barn, and then nothing can get at the corn. The charm is about a thousand years old, and it's in a book with the ones for lost cattle and for elves.",
   "before": "The first loaf from the new wheat was blessed on Lammas morning and broken into four, one piece for each corner of the barn. Before that, somebody has to cut the first field.",
   "mark": "loaf",
   "src": "An Old English charm, British Library, Cotton MS Vitellius E xviii",
@@ -282,7 +282,7 @@
    "wa": "Gŵyl Awst"
   },
   "alt": {
-   "ie": "Everybody climbs the hill today and nobody comes down until it's dark. You pick bilberries, and dance, and look at who's dancing with who. Eat all the berries that you want, because after Sunday they're not for you any more."
+   "ie": "Harvest starts today, and everybody climbs the hill. Nobody comes down until it's dark. You pick bilberries, and dance, and look at who's dancing with who. Eat all the berries that you want, because once the day's over they're not for you any more."
   },
   "place": "brigidwell"
  },
@@ -299,7 +299,7 @@
   "id": "harvest",
   "when": "harvestmoon",
   "name": "The harvest moon",
-  "text": "The moon comes up tonight almost as soon as the sun's gone, and they'll go on cutting by the light of it. When there's one handful of corn left standing, a man holds it up over his head and shouts. \"I have 'un!\" The others shout back. \"What have 'ee?\" \"A neck!\" Something was hiding in the field, and that's what they've caught.",
+  "text": "They're cutting the last of the corn by moonlight. People used to think that something lived in the field, and that it moved back into whatever was still standing. So nobody wants to be the one who cuts the last handful. When it's done, a man holds it up over his head and shouts, and all the others shout back. Then it's tied up with ribbon and kept in the farmhouse until next year.",
   "before": "In Devon and Cornwall nobody wanted to be the one who cut the last of the corn, because of what might be in it. There are a few fields left, and it's getting smaller in there.",
   "mark": "sheaf",
   "src": "https://en.wikipedia.org/wiki/Crying_the_Neck. That a spirit was in the last sheaf is J. G. Frazer's idea"
@@ -308,7 +308,7 @@
   "id": "michaelmas",
   "when": "9-29",
   "name": "Michaelmas",
-  "text": "Eat a goose today and you won't be short of money for a year. The rent's due, so the goose might be all you've got left to eat.",
+  "text": "Eat a goose today and you won't be short of money for a year. That's what people said, anyway. It was also the day the rent was due, so the goose might be all you've got left to eat.",
   "before": "A goose at Michaelmas means you won't be short of money all year. It was also the day that the rent was due, so farmers took a goose to the landlord to put him in a good mood.",
   "mark": "goose",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809",
@@ -316,7 +316,7 @@
    "sc": "Michaelmas (Là Fhèill Mìcheil)"
   },
   "alt": {
-   "sc": "In the islands last night you were allowed to take anybody's horse. Lock the stable if you like, but it's no use complaining, as long as he's brought back. Today everybody rides him round the graveyard, following the sun."
+   "sc": "In the islands this is a day for horses. Last night you were allowed to take anybody's, and it was no use him complaining, as long as you brought it back. Today everybody rides round the graveyard, following the sun."
   }
  },
  {
@@ -327,13 +327,13 @@
   "before": "When the Devil was thrown out of heaven he landed in a bramble, and he comes back every year to spit on it. If you want blackberries, you've got until 10 October.",
   "mark": "berry",
   "src": "Folklore Thursday: https://folklorethursday.com/folklife/michaelmas-the-devils-blackberry-day/",
-  "after": "He's been. Look at the state of them."
+  "after": "The Devil's been round and spat on the blackberries, so leave the rest."
  },
  {
   "id": "luke",
   "when": "10-18",
   "name": "St Luke's Day",
-  "text": "They held the Horn Fair at Charlton today, by the river below Greenwich. There were horns over every stall, and horns on the gingerbread, and the men went to it in their wives' clothes. Nobody could remember why. A clergyman was paid a pound a year to preach against it.",
+  "text": "There was a fair at Charlton today, by the river below Greenwich, and everything at it was to do with horns. They were over every stall and on the gingerbread, and the men went to it in their wives' clothes. Nobody could remember why. A clergyman was paid a pound a year to preach against it.",
   "before": "Charlton, below Greenwich, had a fair every October where everything was made of horn, or shaped like it, and the men came dressed as women. They're putting the gold on the gingerbread.",
   "mark": "horns",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Kent)"
@@ -351,7 +351,7 @@
   "id": "samhain",
   "when": "10-31",
   "name": "Halloween",
-  "text": "Put two nuts in the fire tonight and give each of them a name. If they burn quietly side by side, you'll be happy together, and if one of them jumps away, you won't. Peel an apple in front of the mirror by a candle, and look over your own shoulder.",
+  "text": "Tonight you can find out whether it's going to last. Put two nuts in the fire, one for each of you, and give them your names. If they burn quietly side by side, you'll be happy together, and if one of them jumps away, you won't. If you haven't got anybody yet, peel an apple in front of the mirror by a candle. You'll see their face over your shoulder.",
   "before": "The cattle are down off the hills and the harvest is in. Whatever's still out there after that belongs to somebody else, and there's one night when it comes to the door.",
   "mark": "fire",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809, from Robert Burns's notes to Halloween, 1786",
@@ -362,19 +362,19 @@
    "im": "Hop-tu-Naa"
   },
   "alt": {
-   "ie": "Your dead are coming home tonight. Make up the fire, put out something for them to eat, and let them have the chairs. Don't eat what you've put out for them. Everything else is abroad as well, so if you have to go out, cover your face.",
-   "sc": "Go to the kiln by yourself in the dark, and throw in a ball of blue wool. Keep hold of the end and wind it back in. After a while something will take hold of it. Ask who's there, and you'll get an answer.",
-   "wa": "Write your name on a white stone and throw it in the fire. When the fire dies down, run, because the black sow with no tail takes whoever's last. Look for your stone in the morning. If it isn't there, you'll be dead before the year's out.",
-   "im": "Rake the ashes smooth before you go to bed. In the morning, look for a footprint. If it points into the room, there'll be a baby. If it points to the door, one of you is going out of it in a coffin."
+   "ie": "Winter starts tonight, and your dead are coming home. Make up the fire, put out something for them to eat, and let them have the chairs. Don't eat what you've put out for them. Everything else is out there as well, so if you have to go anywhere, cover your face.",
+   "sc": "You can find out tonight who you're going to marry, if you're brave enough. Go by yourself in the dark to the kiln where they dry the corn, and throw in a ball of blue wool. Keep hold of the end and wind it back in. After a while something will take hold of it. Ask who's there, and you'll get a name.",
+   "wa": "Tonight you can find out whether you'll live through the year. Write your name on a white stone and throw it in the fire. When the fire dies down, run, because the black sow with no tail takes whoever's last. Look for your stone in the morning. If it isn't there, you'll be dead before the year's out.",
+   "im": "Something will walk through the house tonight and leave you a message. Rake the ashes smooth before you go to bed, and look for a footprint in the morning. If it points into the room, there'll be a baby. If it points to the door, one of you is going out of it in a coffin."
   },
   "place": "oweynagat",
-  "after": "Go and look at the ashes before anybody else is up."
+  "after": "Look at the ashes in the grate before anybody else is up. There may be a footprint."
  },
  {
   "id": "souls",
   "when": "11-1",
   "name": "All Souls' Eve",
-  "text": "There's singing at the door. In Cheshire and Shropshire they're out for soul cakes tonight, and you give them one for each of your dead. If you haven't baked any, an apple will do.",
+  "text": "This is the night for remembering the dead. In Cheshire and Shropshire people come to the door and sing, and you give them a small cake for each person you've lost. They'll say a prayer for every one. If you haven't baked any, an apple will do.",
   "before": "On the night before All Souls', people went round the houses in Cheshire and Shropshire singing for cakes, and you gave them one for each of your dead. You'll want to work out how many that is.",
   "mark": "cake",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Cheshire and Shropshire)",
@@ -394,7 +394,7 @@
   "id": "martin",
   "when": "11-10",
   "name": "St Martin's Eve",
-  "text": "In Ireland somebody has killed a black cock tonight and put a little of the blood in each corner of the house, and on the doorposts. Tomorrow nothing may turn. No spinning, no milling, and no cart on the road, and nobody who minds about St Martin will get on a bicycle.",
+  "text": "In Ireland, blood keeps bad luck out of the house, and tonight's the night to put it there. Somebody has killed a black cock for St Martin, and put a little of the blood in each corner and on the doorposts. Tomorrow nothing may turn. No spinning, no milling, and no cart on the road, and nobody who minds about St Martin will get on a bicycle.",
   "before": "In parts of Ireland a cock had to be killed for St Martin before his day came, and the blood was put on the doorposts to keep out anything bad. There's one in the yard that's been doing well up to now.",
   "mark": "wheel",
   "src": "RTÉ Brainstorm: https://rte.ie/brainstorm/2019/1108/1089533-martinmas-blood-sacrifice-rites-ireland-november-11th"
@@ -403,7 +403,7 @@
   "id": "clem",
   "when": "11-23",
   "name": "Old Clem's Night",
-  "text": "If you live near a forge, there'll be a bang tonight. The blacksmiths pack gunpowder into a hole in the anvil and set it off, to see whether it'll stand another year. After that they carry Old Clem round the village in a wig and a beard, and he expects a drink.",
+  "text": "St Clement looks after blacksmiths, so this is their night off. They pack gunpowder into a hole in the anvil and set it off, to see whether it'll stand another year. If you live near a forge, you'll hear it. After that they dress somebody up as Old Clem, in a wig and a beard, and carry him round the village, and he expects a drink.",
   "before": "St Clement looks after blacksmiths. On his night they pack a hole in the anvil with gunpowder and set light to it, and the anvil that comes through it is good for another year. The smith's been buying the powder.",
   "mark": "anvil",
   "src": "https://en.wikipedia.org/wiki/Saint_Clement%27s_Day; and T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Kent)"
@@ -412,7 +412,7 @@
   "id": "thomas",
   "when": "12-20",
   "name": "St Thomas's Eve",
-  "text": "Peel an onion and stick nine pins in it, one in the middle and eight round the outside. Put it under your pillow, and ask St Thomas nicely. It's a long night to spend with an onion, but you'll see who you're going to marry.",
+  "text": "Here's another way to find out who you're going to marry. Peel an onion and stick nine pins in it, one in the middle and eight round the outside. Put it under your pillow, and ask St Thomas nicely. It's a long night to spend with an onion, but you'll dream about them.",
   "before": "There's another night for finding out who you'll marry, if St Agnes didn't tell you. St Thomas needs an onion and nine pins. Keep a red one back from the pot.",
   "mark": "pins",
   "src": "https://www.fhithich.uk/2017/12/20/st-thomass-day/"
@@ -426,7 +426,7 @@
   "mark": "sun",
   "src": "The site's own entry for Newgrange",
   "place": "newgrange",
-  "after": "That's the worst of it over."
+  "after": "It gets a bit lighter every day from now."
  },
  {
   "id": "christmaseve",
@@ -442,7 +442,7 @@
   "id": "wren",
   "when": "12-26",
   "name": "St Stephen's Day",
-  "text": "They're out hunting the wren. On the Isle of Man people say that there was a woman once who sang so beautifully that men followed her into the sea. When they came after her, she turned into a wren and got away. She has to come back as one, on one day every year. It's today.",
+  "text": "The boys are out hunting a wren today, the only day of the year it's allowed. On the Isle of Man they say it's because of a woman who sang so beautifully that men followed her into the sea. When people came after her, she turned into a wren and got away. She has to come back as one, on one day every year.",
   "before": "The wren is king of the birds, and nobody would hurt one for the whole of the year, apart from the day after Christmas. The boys have been watching the hedges to see where it sleeps.",
   "mark": "bird",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Isle of Man, from Waldron)",
@@ -458,17 +458,17 @@
   "id": "childermas",
   "when": "12-28",
   "name": "Childermas",
-  "text": "This is the unluckiest day of the year. Don't begin anything today, because it won't ever be finished. Whatever day of the week it falls on is unlucky as well, and it stays like that until next Christmas.",
+  "text": "King Herod had the children of Bethlehem killed, and this is the day for remembering them. It's the unluckiest day of the year. Don't begin anything today, because it won't ever be finished. Whatever day of the week it falls on is unlucky as well, and it stays like that until next Christmas.",
   "before": "It's the day that Herod killed the children, and nothing that you begin on it will ever get finished. If you've got anything to start, start it now.",
   "mark": "pent",
   "src": "Henry Bourne, Antiquitates Vulgares, 1725, in M. E. S. Wright, A Medley of Weather Lore",
-  "after": "You can begin things again now."
+  "after": "It's safe to start things again."
  },
  {
   "id": "hogmanay",
   "when": "12-31",
   "name": "New Year's Eve",
-  "text": "Open the back door just before midnight to let the old year out, and the front door to let the new one in. Then wait. The first person over the step brings the luck for the whole year, and you want him tall and dark, with a piece of coal in his hand. Don't let anybody out until he's been in.",
+  "text": "The first person to come into your house after midnight brings your luck for the whole year. You want him tall and dark, with a piece of coal in his hand. Open the back door just before twelve to let the old year out, and the front door to let the new one in. Then wait. Don't let anybody out until he's been in.",
   "before": "The first person who comes into the house after midnight on New Year's Eve brings your luck for the year. He ought to be tall and dark, and he should have a piece of coal with him. Somebody had better find one.",
   "mark": "foot",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (the North of England, and Scotland)",
@@ -478,10 +478,10 @@
    "im": "New Year's Eve"
   },
   "alt": {
-   "sc": "Somebody's gone to the river, to the ford where the living and the dead both cross, and he mustn't speak on the way home or let the pitcher touch the ground. In the morning everybody will drink from it. Then they'll stop up the windows and burn juniper until the whole house is choking, and you can let the new year in.",
-   "im": "Whoever comes in first tomorrow is the qualtagh, and he'd better be dark. A fair one's bad luck. Tonight the ashes get raked smooth again, and you look for the footprint in the morning."
+   "sc": "The house has to be made safe before the new year comes in. Somebody's gone to fetch water from the ford where the living and the dead both cross, and he mustn't speak on the way home or let the pitcher touch the ground. In the morning everybody will drink from it. Then they'll stop up the windows and burn juniper until the whole house is choking, and nothing bad can stay in there.",
+   "im": "The first person to come in tomorrow brings your luck for the year. He's called the qualtagh, and he'd better be dark, because a fair one's bad luck. Tonight the ashes get raked smooth, and you look for a footprint in the morning. If it points to the door, somebody's going to die."
   },
   "place": "knighton",
-  "after": "Who was the first one in?"
+  "after": "Whoever came in first has settled your luck for the year."
  }
 ]
