@@ -133,7 +133,8 @@
   async function take(t) { town = { n: t[0], lon: t[1], lat: t[2], c: t[3] || 0 }; store("hi-town", town); inp.value = ""; list.textContent = ""; await go(); }
   $("#al-town").addEventListener("submit", async (e) => { e.preventDefault(); const q = plain(inp.value), T = await towns(), t = q && (T.find((x) => !x[3] && plain(x[0]) === q) || T.find((x) => x[3] && bare(x[0]) === bare(q)) || T.filter((x) => begins(x, q)).sort((a, b) => a[0].length - b[0].length)[0]); if (t) take(t); else $("#al-err").textContent = "That isn't on the list. Try the nearest town, or the county."; });
   $("#al-at button").addEventListener("click", () => { town = null; wx = null; store("hi-town", null); store("hi-wx", null); draw(); inp.focus(); });
-  $("#al-snd").addEventListener("click", (e) => { const b = e.currentTarget, on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); S.sound(on); });
+  /* the night is the whole site's (js/nav.js). This adds only the rain, the wind and the thunder that can be seen */
+  addEventListener("hi-sound", (e) => S.sound(e.detail)); if (window.SiteSound && SiteSound.on()) S.sound(true);
   async function go() { draw(); const w = await weather(); if (w || wx) { wx = w; draw(); } }
   /* ---------- the night somebody was born ----------
      Nothing here leaves the page. What's said: the Cornish rhyme of the days (Robert Hunt, Popular Romances of the West of England, 1865), Sunday in Sussex and the chime hours (Thiselton-Dyer, Domestic Folk-Lore, 1881), the hour after midnight in Yorkshire (his Ghost World, 1893), Christmas Day and Good Friday (Scott's notes to Marmion), Halloween (Scott, The Monastery), no moon (Hardy, The Return of the Native), and the part of the body each sign has, from the old almanacs. The moon does come back to the same place on a birthday every nineteen years */

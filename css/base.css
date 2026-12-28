@@ -268,3 +268,5 @@ html.ly-on{overflow:hidden}
 
 /* anything that leads to the camera page is only for a phone or a tablet */
 @media (hover:hover) and (pointer:fine){.byv{display:none!important}}
+/* the one switch for the sound (js/nav.js) */#site-snd{position:absolute;z-index:30;right:12px;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(233,226,208,.28);background:rgba(10,14,18,.5);color:var(--bone);display:grid;place-items:center;padding:0;cursor:pointer}#site-snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#site-snd[aria-pressed="false"] .wv,#site-snd[aria-pressed="true"] .mu{opacity:0}#site-snd[aria-pressed="true"]{color:var(--wisp)}.sn-links #site-snd{position:static;border:0;background:none;flex:none}
+.sn-snd{min-height:48px;padding:0 14px;border:0;border-top:1px solid var(--moss);background:none;color:var(--ash);text-align:left;font-family:var(--caps);letter-spacing:.06em;font-size:1rem;cursor:pointer}
