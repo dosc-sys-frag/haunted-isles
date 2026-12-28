@@ -99,7 +99,7 @@ window.Ghosts = (function () {
         for (let i = 0; i < 22; i++) { const u = (t * (0.32 + 0.05 * (i % 5)) + i * 0.618) % 1, l = i % 3; spot(rgb, X0 + (0.25 * Math.sin(i * 5) - (kind === "coach" ? 1 : 0.35) - u * 1.3) * h, y - (l ? 0.45 + 0.3 * Math.sin(i * 3.3) + 0.06 * Math.sin(t + i) : 0.03 + 0.08 * u) * h, h * (0.1 + 0.24 * u), (l ? 0.1 : 0.14) * Math.sin(Math.min(1, u * 1.4) * Math.PI) * fade * a, 0.55); } }
       c.globalAlpha = 1; return G;
     }
-    const P = set(kind), G = calm ? 1 : sure(t, s), few = h < 70 ? 3 : h < 140 ? 2 : 1, big = few === 1 ? 1 : few === 2 ? 1.25 : 1.6, up = few === 1 ? 1 : few === 2 ? 1.6 : 2.2, sway = calm ? 0 : Math.sin(t * 0.43 + s) * 0.035 + Math.sin(t * 0.19 + s * 2) * 0.05;
+    const P = set(kind), G = calm ? 1 : sure(t, s), few = h < 70 ? 3 : h < 140 ? 2 : 1, big = few === 1 ? 1 : few === 2 ? 1.25 : 1.6, up = few === 1 ? 1 : few === 2 ? 1.6 : 2.2, sway = (o.lean || 0) + (calm ? 0 : Math.sin(t * 0.43 + s) * 0.035 + Math.sin(t * 0.19 + s * 2) * 0.05);
     const gait = 1.5, thin = o.float && /lady|man|monk|child|soldier|headless/.test(kind) /* in a room there are chairs and tables in the way, and the camera can't tell what is in front. So they thin out to nothing below the waist, and never seem to stand on top of the furniture */, spots = [], loose = P.loose || 0;
     for (let i = 0; i < P.length; i += few) { const p = P[i];
       /* some of it lets go before the rest, and the feet before the head */
@@ -114,7 +114,7 @@ window.Ghosts = (function () {
     if (P.eyes) { const b = smooth(G * 1.6 - 0.35) * (Math.sin(t * 0.9 + s) + Math.sin(t * 2.3) > -1.5 ? 1 : 0); for (const [X, Y] of P.eyes) { const U = x + (X + sway * Y) * h, V = y - Y * h; spot(P.eye, U, V, h * 0.075, 0.5 * b * a); spot(P.eye, U, V, h * 0.026, b * a); spot("255,240,210", U, V, h * 0.011, 0.9 * b * a); } }
     if (P.lamps) for (const [X, Y] of P.lamps) { spot("255,176,90", x + X * h, y - Y * h, h * 0.16, 0.4 * a); spot("255,226,170", x + X * h, y - Y * h, h * 0.035, 0.9 * a); }
     /* two dark places where the eyes would be, and only when it's nearly all there */
-    if (/lady|man|child|soldier|half/.test(kind) && few === 1) { const v = smooth(G * 2.4 - 1.35) * 0.3 * a, k = kind === "child" ? 1.5 : 1, Y = kind === "child" ? 0.86 : 0.925; c.globalCompositeOperation = "source-over"; for (const X of [-0.021, 0.021]) spot("6,12,18", x + (X * k + sway * Y) * h, y - Y * h, h * 0.024 * k, v, 1.3); }
+    if (/lady|man|child|soldier|half/.test(kind) && few === 1 && !o.back) { const v = smooth(G * 2.4 - 1.35) * 0.3 * a, k = kind === "child" ? 1.5 : 1, Y = kind === "child" ? 0.86 : 0.925; c.globalCompositeOperation = "source-over"; for (const X of [-0.021, 0.021]) spot("6,12,18", x + (X * k + sway * Y) * h, y - Y * h, h * 0.024 * k, v, 1.3); }
     if (kind === "monk" && few === 1) { c.globalCompositeOperation = "source-over"; spot("4,8,12", x + sway * 0.9 * h, y - 0.905 * h, h * 0.062, 0.8 * smooth(G * 2 - 0.9) * a, 1.25); }
     c.globalAlpha = 1; c.globalCompositeOperation = was; return G;
   }

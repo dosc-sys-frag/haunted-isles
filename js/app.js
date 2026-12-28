@@ -175,7 +175,9 @@
   /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
   /* the page that sent them here, if one did just now: its name, and its address with everything that was chosen on it. Forgotten as soon as the map's own list is opened */
   let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
-  const goBack = () => { const from = document.referrer && new URL(document.referrer).pathname === new URL(sentBy[1], location.href).pathname; if (from && history.length > 1) history.back(); else location.href = sentBy[1]; };
+  /* opened from the camera page, on top of it: the way back shuts this, and the camera is still going underneath */
+  if (!sentBy && window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && location.hash.length > 3) sentBy = ["The camera", "veil.html", 0];
+  const goBack = () => { if (window.opener && sentBy[1] === "veil.html") { window.close(); setTimeout(() => (location.href = sentBy[1]), 400); return; } const from = document.referrer && new URL(document.referrer).pathname === new URL(sentBy[1], location.href).pathname; if (from && history.length > 1) history.back(); else location.href = sentBy[1]; };
   let viaLine = null; const BACKTO = { road: "The road", path: "The path" };
   /* or it was opened from a shape of Secret geometry, and "from" is that shape's address. The phone's own Back goes to the same place */
   const fromName = (f) => (f[0] === "#" ? shapes.name(f) : BACKTO[leyById[f].k] || "The line"), fromGo = (f) => (f[0] === "#" ? history.back() : openLey(f));

@@ -27,7 +27,9 @@ window.Ground = function (cv) {
   function mix(a, x, y) { const i = x | 0, j = y | 0, u = x - i, v = y - j, q = j * 768 + i; return (a[q] * (1 - u) + a[q + 1] * u) * (1 - v) + (a[q + 768] * (1 - u) + a[q + 769] * u) * v; }
   const fall = (d) => d * d * 0.87 / 12742000;   /* the curve of the earth */
   /* the height of the ground there, against the ground at their feet */
-  function at(e, no) { const d = Math.hypot(e, no), k = me && lv.length ? pick(e, no) : null; return (k ? mix(k[0].a, k[1], k[2]) - base : 0) - fall(d); }
+  let OX = 0, OY = 0;   /* how far they have come since the ground was laid out. It slides under them, and isn't made again until they have gone a good way */
+  const shift = (e, n) => { OX = e; OY = n; };
+  function at(e, no) { e += OX; no += OY; const d = Math.hypot(e, no), k = me && lv.length ? pick(e, no) : null; return (k ? mix(k[0].a, k[1], k[2]) - base : 0) - fall(d); }
   function spread() {
     const k = pick(0, 0); base = k ? mix(k[0].a, k[1], k[2]) : 0;
     for (let i = 0; i < AZ; i++) for (let j = 0; j < RG; j++) {
@@ -36,7 +38,7 @@ window.Ground = function (cv) {
     }
     dirty = true; eyeAt = null;
   }
-  function here(p) { me = p; if (from && lv.length > 2 && Math.hypot((p.lat - from.lat) * M, (p.lon - from.lon) * M * Math.cos(p.lat * RAD)) < 450) { spread(); return; }   /* the heights they have still cover it: walking on a bit mustn't fetch and work out everything again */ from = p; lv = []; const id = ++turnN; spread(); (async () => { for (const z of [10, 13, 15, 14]) { if (id !== turnN) return; await level(z, id).catch(() => { api.failed = true; }); } })(); }
+  function here(p) { me = p; OX = OY = 0; if (from && lv.length > 2 && Math.hypot((p.lat - from.lat) * M, (p.lon - from.lon) * M * Math.cos(p.lat * RAD)) < 450) { spread(); return; }   /* the heights they have still cover it: walking on a bit mustn't fetch and work out everything again */ from = p; lv = []; const id = ++turnN; spread(); (async () => { for (const z of [10, 13, 15, 14]) { if (id !== turnN) return; await level(z, id).catch(() => { api.failed = true; }); } })(); }
   /* the steepest ground between them and each ring, so that it's known what is behind a hill */
   function eye(z) { if (eyeAt === z) return; eyeAt = z; for (let i = 0; i < AZ; i++) for (let j = 0, m = -1e9; j < RG; j++) { const q = i * RG + j, k = (H[q] - z) / DD[q]; if (k > m) m = k; slope[q] = m; } }
   function hidden(e, no, h) { const d = Math.hypot(e, no); if (!lv.length || d < 40) return false; const i = Math.round(((Math.atan2(e, no) / TAU + 1) % 1) * AZ) % AZ, j = Math.min(RG - 1, Math.floor(Math.log(d / R0) / STEP) - 2); return j > 0 && (h - eyeAt) / d + 0.0015 < slope[i * RG + j]; }
@@ -45,17 +47,17 @@ window.Ground = function (cv) {
   /* the finest heights that have come, and how to get from a dot on them to a place */
   const fine = () => { const l = lv.find((x) => x.z === 15); return l && { a: l.a, m: 40075016 * Math.cos(me.lat * RAD) / 2 ** 15 / 256, ll: (x, y) => [(l.x0 + x + 0.5) / 256 / 2 ** 15 * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * (l.y0 + y + 0.5) / 256 / 2 ** 15))) / RAD] }; };
   /* the sharpest banks and tops that can be seen, for the scan */
-  function marks(see) { const out = []; for (let q = 0; q < n; q += 1) { const r = Math.abs(P[q * 5 + 3]), j = q % RG; if (j < 32) continue; const top = q >= RG && q < n - RG && j < RG - 3 && slope[q] === (H[q] - eyeAt) / Math.hypot(P[q * 5], P[q * 5 + 1]) && slope[q] > slope[q - RG + RG - 1 - j] && slope[q] > slope[q + RG + RG - 1 - j] && slope[q] === slope[q + RG - 1 - j]; if (r < 0.7 && !top) continue; if (hidden(P[q * 5], P[q * 5 + 1], H[q])) continue; const s = see(P[q * 5], P[q * 5 + 1], H[q]); if (s) out.push({ x: s[0], y: s[1], w: top ? 3 : r, top }); } return out.sort((a, b) => b.w - a.w); }
+  function marks(see) { const out = []; for (let q = 0; q < n; q += 1) { const r = Math.abs(P[q * 5 + 3]), j = q % RG; if (j < 32) continue; const top = q >= RG && q < n - RG && j < RG - 3 && slope[q] === (H[q] - eyeAt) / Math.hypot(P[q * 5], P[q * 5 + 1]) && slope[q] > slope[q - RG + RG - 1 - j] && slope[q] > slope[q + RG + RG - 1 - j] && slope[q] === slope[q + RG - 1 - j]; if (r < 0.7 && !top) continue; if (hidden(P[q * 5], P[q * 5 + 1], H[q])) continue; const s = see(P[q * 5] - OX, P[q * 5 + 1] - OY, H[q]); if (s) out.push({ x: s[0], y: s[1], w: top ? 3 : r, top }); } return out.sort((a, b) => b.w - a.w); }
 
   /* ---------- drawing ---------- */
   const rim = (az) => { const i = Math.round(((az / 360 + 1) % 1) * AZ) % AZ; return lv.length && eyeAt !== null ? slope[i * RG + RG - 1] : 0; };   /* the top of the land that way as it is being drawn */
-  const api = { lite: 0, rim, skyline, fine, here, at, eye, hidden, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false }; if (!gl) return api;
-  const HEAD = "#version 300 es\nprecision highp float;", CAM = "uniform vec3 R,U,F;uniform vec2 K;uniform float E;vec4 cam(vec3 p){p.z-=E;float w=dot(F,p);return vec4(dot(R,p)*K.x,dot(U,p)*K.y,w*1.00004-3.0,w);}";
+  const api = { shift, lite: 0, rim, skyline, fine, here, at, eye, hidden, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false }; if (!gl) return api;
+  const HEAD = "#version 300 es\nprecision highp float;", CAM = "uniform vec3 R,U,F;uniform vec2 K,O;uniform float E;vec4 cam(vec3 p){p.z-=E;float w=dot(F,p);return vec4(dot(R,p)*K.x,dot(U,p)*K.y,w*1.00004-3.0,w);}";
   const make = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, HEAD + s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); } gl.bindAttribLocation(p, 0, "a"); gl.bindAttribLocation(p, 1, "b"); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const m = gl.getActiveUniform(p, i).name; u[m] = gl.getUniformLocation(p, m); } return { p, u }; };
-  const land = make(CAM + "layout(location=0) in vec3 a;void main(){gl_Position=cam(a);}", "out vec4 o;void main(){o=vec4(0.);}");
+  const land = make(CAM + "layout(location=0) in vec3 a;void main(){gl_Position=cam(vec3(a.xy-O,a.z));}", "out vec4 o;void main(){o=vec4(0.);}");
   /* each mote breathes at its own pace. A slow ring of light goes out from their feet over the ground, and what it passes over wakes up */
-  const motes = make(CAM + `layout(location=0) in vec3 a;layout(location=1) in vec2 b;uniform float T,S,D,L;out vec4 c;
-    void main(){float d=length(a.xy),l=log(d/2.5),s=b.y*6.283;vec3 p=a;p.xy+=d*.004*vec2(sin(T*.5+s*7.),cos(T*.43+s*5.));p.z+=.25+d*.0025*(1.+sin(T*.7+s*3.));
+  const motes = make(CAM + `layout(location=0) in vec3 a0;layout(location=1) in vec2 b;uniform float T,S,D,L;out vec4 c;
+    void main(){vec3 a=vec3(a0.xy-O,a0.z);float d=length(a.xy),l=log(d/2.5),s=b.y*6.283;vec3 p=a;p.xy+=d*.004*vec2(sin(T*.5+s*7.),cos(T*.43+s*5.));p.z+=.25+d*.0025*(1.+sin(T*.7+s*3.));
     float w=l-mod(T*1.1,15.),ring=exp(-w*w*(w>0.?26.:1.6)),v=l-S*3.4,sc=exp(-v*v*(v>0.?40.:.9))*step(0.,S);p.z+=d*.012*(ring*.5+sc)*b.y;
     float bank=clamp(b.x*1.5-.12,0.,1.6),dip=clamp(-b.x*1.5-.12,0.,1.6),br=.5+.5*sin(T*(.5+b.y*1.6)+s*9.);br*=br;
     float drift=.5+.5*sin(a.x*.013*18./(18.+d*.05)+T*.21)*sin(a.y*.011*18./(18.+d*.05)-T*.17);
@@ -73,7 +75,7 @@ window.Ground = function (cv) {
     if (lost) return; const D = Math.min(api.lite ? 0.8 : 1.2, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(Hh * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
     gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P); dirty = false; }
     gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
-    const put = (x) => { gl.useProgram(x.p); gl.uniform3fv(x.u.R, V.r); gl.uniform3fv(x.u.U, V.u); gl.uniform3fv(x.u.F, V.f); gl.uniform2f(x.u.K, 2 * f / W, 2 * f / Hh); gl.uniform1f(x.u.E, z); };
+    const put = (x) => { gl.useProgram(x.p); gl.uniform3fv(x.u.R, V.r); gl.uniform3fv(x.u.U, V.u); gl.uniform3fv(x.u.F, V.f); gl.uniform2f(x.u.K, 2 * f / W, 2 * f / Hh); gl.uniform1f(x.u.E, z); gl.uniform2f(x.u.O, OX, OY); };
     put(land); gl.disable(gl.BLEND); gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
     put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
   };
