@@ -218,12 +218,17 @@
       if (n === "hearth" || n === "whale" || n === "geiger" || n === "hiss" || n === "tape" || HOUSE[n] || ROAD[n] || BATTLE[n]) return (live[n] = special(n));
       const L = bus.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); return (live[n] = { set: (v) => L.set("vol", v), stop: () => L.remove(), poke: () => L.gen.poke && L.gen.poke() });
     }
+    /* the echo was nearly five seconds long, and worked out twice, for the bed and for everything else. The end of it can't be heard over the wind, so it's let go at two and a half */
+    function shorter(b) { const o = b.send.buffer, n = Math.min(o.length, o.sampleRate * 2.5 | 0), f = o.sampleRate * 0.8 | 0, q = ac.createBuffer(o.numberOfChannels, n, o.sampleRate); for (let c = 0; c < o.numberOfChannels; c++) { const d = o.getChannelData(c).slice(0, n); for (let i = 0; i < f; i++) d[n - 1 - i] *= i / f; q.copyToChannel(d, c); } b.send.buffer = q; }
     /* the ground under everything: James's own Far Shore mix, at his levels, played whole */
-    function makeBed() { const mm = SACore.decode(D.bed); bedRows = mm.rows; bedG = ac.createGain(); bedG.gain.value = 0; bedG.connect(out); bed = SACore.Bus(ac, bedG); bed.setVolume(mm.vol); bed.setEcho(mm.echo); bed.setPhone(false); if (mm.feel) bed.setFeel(mm.feel, mm.key | 0);; }
+    function makeBed() { const mm = SACore.decode(D.bed); bedRows = D.blow ? mm.rows.filter((r) => r.type !== "wind") : mm.rows; bedG = ac.createGain(); bedG.gain.value = 0; bedG.connect(out); bed = SACore.Bus(ac, bedG); if (D.custom) [bus, bed].forEach(shorter); bed.setVolume(mm.vol); bed.setEcho(mm.echo); bed.setPhone(false); if (mm.feel) bed.setFeel(mm.feel, mm.key | 0);; }
     /* the room the sound plays in is slow to build, so it is built while the title is up; then the sounds go in one at a time and never hold the screen up */
     let bedRows = null;
     function prep() { if (bus) return; out = ac.createGain(); out.gain.value = 0; if (D.custom) { const lim = ac.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.18; out.connect(lim); lim.connect(ac.destination); } else out.connect(ac.destination); bus = SACore.Bus(ac, out); bus.setVolume(0.8); bus.setEcho(0.45); makeBed(); }
-    function fill() { const q = bedRows; bedRows = null; if (!q) return; const one = () => { const r = q.shift(); if (!r) return; const L = bed.add(r.type, r.p); L.start(); if (r.type === "wolf") live.bedwolf = L; setTimeout(one, 60); }; one(); }
+    /* the wind, out of a file that was made with the same desk (tools/bed.py). Making it live took a phone more work than all of the drawing. Kept at 22,050 a second, because there's nothing in it above 1,000. If it can't be had it's made live after all */
+    let blew = null; const blow = () => blew || (blew = !D.blow ? null : fetch(D.blow).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => { const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; let c; try { c = new O(2, 1, 22050); } catch (e) { c = ac; } return new Promise((ok, no) => c.decodeAudioData(b, ok, no)); }));
+    function windy() { if (!D.blow) return; blow().then((b) => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; s.loopStart = 0.25; s.loopEnd = 40.25; g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(1, ac.currentTime + 2.5); s.connect(g); g.connect(bedG); s.start(0, 0.25 + rand() * 30); }).catch(() => SACore.decode(D.bed).rows.filter((r) => r.type === "wind").forEach((r) => bed.add(r.type, r.p).start())); }
+    function fill() { const q = bedRows; bedRows = null; if (!q) return; windy(); const one = () => { const r = q.shift(); if (!r) return; const L = bed.add(r.type, r.p); L.start(); if (r.type === "wolf") live.bedwolf = L; setTimeout(one, 60); }; one(); }
     function step() {
       if (!on) return;
       const bv = bedWant * duck * (1 - hold * 0.8); if (Math.abs(bv - bedNow) > 0.004) { bedNow = bv; bedG.gain.setTargetAtTime(bv, ac.currentTime, 0.9); }
@@ -238,9 +243,9 @@
     function warm() {
       const c = SACore.ctx(); if (!c) return; ac = c; const wait = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 30);
       if (D.layers.whale) whale = fetch("audio/humpback.mp3").then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
-      if (D.layers.pans) { wait(pans); wait(odds); }
+      if (D.layers.pans) { wait(pans); wait(odds); } if (D.blow) { const go = () => blow().catch(() => {}), i = document.querySelector(".beat img"); if (!i || i.complete) go(); else ["load", "error"].forEach((n) => i.addEventListener(n, go, { once: true })); }
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return; let o, b; const jobs = [prep, () => { o = new Off(2, 128, c.sampleRate); b = SACore.Bus(o, o.destination); }];
-      SACore.decode(D.bed).rows.forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
+      SACore.decode(D.bed).rows.filter((r) => !D.blow || r.type !== "wind").forEach((r) => jobs.push(() => { const L = b.add(r.type, r.p); L.start(); setTimeout(() => L.remove(), 0); }));
       Object.keys(D.layers).forEach((n) => { if (!["hearth", "whale", "geiger", "hiss", "tape"].includes(n) && !HOUSE[n] && !ROAD[n] && !BATTLE[n]) jobs.push(() => { const L = b.add(n, Object.assign({}, D.layers[n], { vol: 0 })); L.start(); setTimeout(() => L.remove(), 0); }); });
       const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
     }
@@ -291,8 +296,10 @@
   let raf = 0, last = 0, t0 = performance.now(), dirty = true;
   function size() { dpr = Math.min(D.custom ? 1.25 : 1.5, devicePixelRatio || 1); const w = innerWidth, h = Math.max(innerHeight, cv.clientHeight || 0); if (w === W && Math.abs(h - H) < 120) return; W = w; H = h; cv.width = W * dpr; cv.height = H * dpr; scene.size(cv.width, cv.height); dirty = true; }
   KEYS.forEach((k) => (st[k] = val(beats[0], k)));
+  /* on an old custom's page: thirty frames a second while the page is moving or something has been let off, and twenty otherwise. That's enough for branches and eyes, and the flames have fewer pictures than that */
+  let moved = 0; if (!tap) addEventListener("scroll", () => { moved = performance.now(); }, { passive: true }); let drag = 0; const hurry = (n) => !D.custom || (drag < 0.5 && (n - moved < 400 || (st.guns || 0) > 0.05));
   function frame(n) {
-    raf = 0; if (document.hidden) return; if (!calm) raf = requestAnimationFrame(frame); if (n - last < 31 && !dirty) return; const dt = Math.min(0.1, (n - last) / 1000); last = n; dirty = false;
+    raf = 0; if (document.hidden) return; if (!calm) raf = requestAnimationFrame(frame); if (n - last < (hurry(n) ? 31 : 47) && !dirty) return; if (n - last < 400 && hurry(n)) drag += ((n - last > 52 ? 1 : 0) - drag) * 0.04; /* a phone that can't keep up is let off with twenty */ const dt = Math.min(0.1, (n - last) / 1000); last = n; dirty = false;
     held += ((holding ? 1 : 0) - held) * Math.min(1, dt * 3); pop = Math.max(0, pop - dt * 0.7);
     KEYS.forEach((k) => { st[k] += ((aim[k] == null ? st[k] : aim[k]) - st[k]) * (calm ? 1 : Math.min(1, dt * (tap ? 1.3 : 5))); });
     way += (wayTo - way) * (calm ? 1 : Math.min(1, dt * 3)); const s = Object.assign({}, st, { pop, way }); if (held > 0.01) { s.depth = mix(s.depth || 0, 0.75, held); s.whale = Math.max(s.whale || 0, held * 0.9); } if (D.scene === "moor") s.fire = clamp(st.fire + pop * 0.5, 0, 1.15);
@@ -333,8 +340,9 @@
   if (tap) [$("#bnext"), $("#bprev")].forEach((b) => b.addEventListener("click", () => { Snd.duck(1); $$("iframe").forEach((f) => { const v = f.closest(".vid"); f.replaceWith(Object.assign(document.createElement("a"), { href: "https://www.youtube.com/watch?v=" + v.dataset.yt, textContent: "Watch it on YouTube" })); }); }));
   /* the list of stories is a tap away the whole time, so it is fetched first: going back to it then waits for nothing */
   if (!D.custom) setTimeout(() => Ahead(["stories.html", "img/hub_moor.jpg", "img/st_" + D.id + ".jpg"].concat($$(".door img").map((i) => i.getAttribute("src")))), 300);
-  /* the map is the next stop: fetch it while the story is being read */
-  setTimeout(() => Ahead(MAPPARTS), 4000);
+  /* the map is the next stop: fetch it while the story is being read. On an old custom's page nothing else is fetched until the last of the story is up, because the Devon picture was waiting behind the whole site (James, 28 December 2026). js/nav.js leaves it to this as well */
+  if (D.custom) { window.LATER = true; const rest = () => { window.LATER = false; if (window.Menu) Menu(); Ahead(MAPPARTS); }; if ("IntersectionObserver" in window) { const o = new IntersectionObserver((L) => { if (L.some((x) => x.isIntersecting)) { o.disconnect(); setTimeout(rest, 1500); } }); o.observe($("#after") || els[els.length - 1]); } }
+  else setTimeout(() => Ahead(MAPPARTS), 4000);
   /* Back: stop the scene and the sound first, so that the phone has nothing else to do, and go back to the list as it was left */
   let late = 0; const quiet = () => { gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } Snd.cut(); };
   const back = $(".st-top a"); ["pointerdown", "touchstart"].forEach((n) => back.addEventListener(n, () => back.classList.add("down"), { passive: true }));

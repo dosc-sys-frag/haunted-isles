@@ -14,7 +14,7 @@ def part(x):
     if x['t'] == 'verse': return '<p class="verse">' + '<br>'.join(e(l) for l in x['x']) + '</p>'
     if x['t'] == 'beat': return f'<button type="button" class="beatit"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="34" r="19"/><circle cx="26" cy="34" r="14"/><path d="M40 21L58 5"/></svg><span>{e(x["x"])}</span></button>'
     if x['t'] == 'p': return '<p>' + re.sub(r'\[\[(\w+)\|(.*?)\]\]', r'<span data-cue="\1">\2</span>', x['x']) + '</p>'   # [[horn|some words]]: what waits for them (js/story.js)
-    return block(x)
+    h = block(x); return h.replace(f'src="img/{x["f"]}.jpg"', f'src="img/{x["f"]}.webp"').replace('loading="lazy"', 'fetchpriority="low" decoding="async"') if x['t'] == 'img' else h   # the smaller file, and it comes with the page: waiting for the reader to get there was too slow
 def data(c):
     v = c['event']; url = head.SITE + f'customs/{c["id"]}/'; G = J('data/guide.json'); p = next(p for p in G['places'] if p['id'] == v['place'])
     art = {'@type': 'Article', '@id': url, 'url': url, 'headline': c['seo']['title'], 'description': c['seo']['desc'], 'image': head.SITE + f'img/share_{c["id"]}.jpg', 'inLanguage': 'en-GB', 'author': head.JAMES, 'isPartOf': head.HOME, 'citation': [x['url'] for x in c['credits']]}
@@ -26,7 +26,7 @@ def write():
     G = {p['id']: p for p in J('data/guide.json')['places']}
     for c in all_():
         v = c['event']; url = f'customs/{c["id"]}/'; beats = ''.join(f'<section class="beat{" wide" if b.get("wide") else ""}{" linger" if b.get("linger") else ""}{" long" if b.get("linger") == 2 else ""}" id="{b["id"]}"><div class="say">{"".join(part(x) for x in b["b"])}</div></section>\n' for b in c['beats'])
-        run = {k: c[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['custom'] = 1; run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in c['beats']]
+        run = {k: c[k] for k in ('id', 'scene', 'way', 'layers', 'bed')}; run['custom'] = 1; run['blow'] = c.get('blow', ''); run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in c['beats']]
         links = ''.join(f'<li><a href="places/{G[i]["u"]}/" data-p="{i}"><img loading="lazy" src="img/{G[i]["im"]["f"]}_t.jpg" alt=""' + (f' style="object-position:{G[i]["im"]["p"]}"' if G[i]['im'].get('p') else '') + f'><span><b>{e(G[i]["n"])}</b><small>{e(G[i]["pl"])}</small></span></a></li>' for i in c['places'] if i in G)
         im = v['im']
         after = f'''<section class="after ev" id="after"><div>{FIN}

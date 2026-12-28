@@ -63,7 +63,8 @@
     a.href = "mail" + "to:" + to + (b.dataset.about ? "?subject=" + encodeURIComponent(b.dataset.about) : ""); a.textContent = to; a.className = "fm-to"; if (!b.classList.contains("btn")) b.before("write to "); b.replaceWith(a); a.focus({ preventScroll: true }); location.href = a.href;
   });
   /* every page on the menu, fetched quietly once this one is up, so that the first visit to it doesn't wait on the line */
-  addEventListener("load", () => setTimeout(() => { if (window.Ahead) Ahead(MAIN.concat(MORE).filter((p) => p[0] !== here).map((p) => p[2]).concat(["trip.html"])); }, 3000));
+  window.Menu = () => { if (window.Ahead) Ahead(MAIN.concat(MORE).filter((p) => p[0] !== here).map((p) => p[2]).concat(["trip.html"])); };
+  addEventListener("load", () => setTimeout(() => { if (!window.LATER) Menu(); }, 3000));
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
   const NAMED = { calendar: "Calendar", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
