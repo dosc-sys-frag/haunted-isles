@@ -38,11 +38,24 @@
   }
  ],
  "im": {
-  "f": "wood_navanroad",
-  "w": 960,
-  "h": 720,
-  "own": 1,
-  "cap": "The woman with the white teeth, up behind the young farmer on the road home from Navan"
+  "f": "lenore-and-death-riding-1796",
+  "w": 1200,
+  "h": 909,
+  "c": {
+   "a": "Stipple engraving by Harding after Lady Diana Beauclerk, 1796, Wellcome Collection",
+   "l": "Out of copyright",
+   "u": "https://wellcomecollection.org/works/cgkkgc5u"
+  },
+  "cap": "Death carrying a girl called Lenore away on his horse. It was drawn in 1796, for an old German ballad",
+  "x": [
+   {
+    "f": "wood_navanroad",
+    "w": 960,
+    "h": 720,
+    "own": 1,
+    "cap": "The woman with the white teeth, up behind the young farmer on the road home from Navan"
+   }
+  ]
  },
  "looked": "For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
  "ex": null
