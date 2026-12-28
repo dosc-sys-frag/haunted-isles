@@ -26,7 +26,7 @@
     now = e || { k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: "", p: [] }; now.p = now.p || [];
     const o = parts(now.t || ""); F.forEach((f) => { $(f[1]).value = o[f[0]] || ""; }); $("#n-date").textContent = day(made(now)); $("#n-more").open = ["When", "Who else was there", F[4][0], F[5][0]].some((n) => o[n]); say(""); pics();
     form.hidden = false; $(".dy-head").hidden = $("#dylist").hidden = true; form.querySelectorAll("textarea").forEach(grow);
-    $("#n-send").hidden = true; $("#n-tell").textContent = sentTo()[now.id] ? "Send it to him again" : "Send it to the ferryman"; mode(false);
+    $("#n-send").hidden = true; $("#n-sent").hidden = true; $("#n-tell").textContent = sentTo()[now.id] ? "Send it to him again" : "Send it to the ferryman"; mode(false);
     scrollTo(0, 0); $("#n-what").focus({ preventScroll: true });
   }
   async function done() { const e = now; if (!(await save())) return; now = null; form.hidden = true; $(".dy-head").hidden = $("#dylist").hidden = false; if (location.hash) history.replaceState(null, "", location.pathname); if (some(e)) months.add(month(made(e))); await draw(); const a = some(e) && box.querySelector('[data-id="s' + e.id + '"]'); (a || $("#diary")).scrollIntoView({ block: a ? "center" : "start" }); }
@@ -93,7 +93,7 @@
   $("#t-go").addEventListener("click", async () => {
     const b = $("#t-go"), m = $("#t-msg"), name = $("#t-name").value.trim(); b.disabled = true; m.textContent = "Sending"; if (!(await save())) { b.disabled = false; m.textContent = ""; return; } try { localStorage.setItem("hi-name", name); } catch (e) {}
     const r = await Account.tell({ entry: now.id, words: text(), name, show: $("#t-show").checked, pictures: now.p.length }); b.disabled = false;
-    if (r.ok) { const t = sentTo(); t[now.id] = Date.now(); try { localStorage.setItem("hi-sent", JSON.stringify(t)); } catch (e) {} sheet(false); $("#n-tell").textContent = "Send it to him again"; say("The ferryman has it.", true); }
+    if (r.ok) { const t = sentTo(); t[now.id] = Date.now(); try { localStorage.setItem("hi-sent", JSON.stringify(t)); } catch (e) {} sheet(false); $("#n-tell").textContent = "Send it to him again"; mode(false); say(""); $("#n-sent").hidden = false; $("#n-sent").scrollIntoView({ block: "center", behavior: "smooth" }); }   /* said large, with his coin: a line of small print was missed (James, 28 December) */
     else m.textContent = { wait: "That's enough for one day. He'll take more tomorrow.", "sign-in": "Sign in again, then send it." }[r.error] || "That didn't go. Try again in a minute.";
   });
   $("#dynew").insertAdjacentHTML("afterbegin", Diary.ICON); 

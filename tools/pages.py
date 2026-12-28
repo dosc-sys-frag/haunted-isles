@@ -84,6 +84,7 @@ diary='''<section id="diary"><p class="dy-back"><a href="account.html">&larr; Yo
 <label for="n-who">Who else was there, and what did they notice?</label><textarea id="n-who" rows="2"></textarea>
 <label for="n-like">What did you see, hear, smell or feel?</label><textarea id="n-like" rows="2"></textarea>
 <label for="n-story">Had you heard any stories about the place?</label><textarea id="n-story" rows="2"></textarea></details>
+<div class="dy-sent" id="n-sent" hidden role="status"><img class="coin" src="img/coin.svg" width="120" height="120" alt=""><div><h4>The ferryman has it.</h4><p>It's in your ghost diary as well.</p></div></div>
 <p class="dy-done"><button type="submit" class="ok">Done</button><button type="button" id="n-tell">Send it to the ferryman</button><button type="button" id="n-share">Send it to someone</button><span id="n-msg" role="status"></span></p>
 <div class="dy-tell" id="n-send" hidden><h4>Send it to the ferryman</h4><label for="t-name">Your name, if you'd like it used</label><input id="t-name" type="text" maxlength="80" autocomplete="given-name"><label class="dy-tick"><input type="checkbox" id="t-show"><span>If it's chosen, this can go on the site</span></label><p class="dy-done"><button type="button" class="ok" id="t-go">Send it</button><button type="button" id="t-no">Not now</button><span id="t-msg" role="status"></span></p></div>
 </form>
