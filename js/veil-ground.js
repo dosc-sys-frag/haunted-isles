@@ -5,7 +5,7 @@ window.Ground = function (cv) {
   "use strict";
   const RAD = Math.PI / 180, TAU = Math.PI * 2, M = 111195, AZ = 720, RG = 192, R0 = 2.5, R1 = 42000, STEP = Math.log(R1 / R0) / (RG - 1), URL_ = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/";
   const gl = cv.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: "high-performance" });
-  let lv = [], me = null, turnN = 0, base = 0, dirty = false, n = AZ * RG, H = new Float32Array(n), slope = new Float32Array(n), DD = new Float32Array(n), eyeAt = null, from = null; const P = new Float32Array(n * 5), rnd = new Float32Array(n * 3);
+  let lv = [], me = null, turnN = 0, base = 0, dirty = false, n = AZ * RG, H = new Float32Array(n), slope = new Float32Array(n), DD = new Float32Array(n), LIT = new Float32Array(n), eyeAt = null, from = null; const P = new Float32Array(n * 5), rnd = new Float32Array(n * 3);
   for (let i = 0, s = 7; i < rnd.length; i++) { s = (s * 16807) % 2147483647; rnd[i] = s / 2147483647; }
 
   /* ---------- heights ---------- */
@@ -36,6 +36,8 @@ window.Ground = function (cv) {
       const q = i * RG + j, d = R0 * Math.exp((j + (rnd[q * 3 + 1] - 0.5) * 0.9) * STEP), t = (i + (rnd[q * 3] - 0.5) * 0.9) / AZ * TAU, e = d * Math.sin(t), no = d * Math.cos(t), p = lv.length ? pick(e, no) : null, h = (p ? mix(p[0].a, p[1], p[2]) - base : 0) - fall(d);
       H[q] = h; DD[q] = d; P[q * 5] = e; P[q * 5 + 1] = no; P[q * 5 + 2] = h; P[q * 5 + 3] = p && p[0].rel ? mix(p[0].rel, p[1], p[2]) : 0; P[q * 5 + 4] = rnd[q * 3 + 2];
     }
+    /* how much moonlight each piece of ground gets, for the hills that are drawn when the camera's off. The light's low, in the south-west, so that a slope and the one behind it are never the same */
+    for (let i = 0; i < AZ; i += 2) for (let j = 0; j < RG; j += 2) { const q = i * RG + j, a = (i * RG + Math.min(RG - 2, j + 2)) * 5, a0 = (i * RG + Math.max(0, j - 2)) * 5, b = (((i + 2) % AZ) * RG + j) * 5, b0 = (((i + AZ - 2) % AZ) * RG + j) * 5, x1 = P[a] - P[a0], y1 = P[a + 1] - P[a0 + 1], z1 = P[a + 2] - P[a0 + 2], x2 = P[b] - P[b0], y2 = P[b + 1] - P[b0 + 1], z2 = P[b + 2] - P[b0 + 2]; let X_ = y1 * z2 - z1 * y2, Y_ = z1 * x2 - x1 * z2, Z_ = x1 * y2 - y1 * x2; const L = Math.hypot(X_, Y_, Z_) * (Z_ < 0 ? -1 : 1) || 1; X_ /= L; Y_ /= L; LIT[q] = Math.max(-1, Math.min(1, (-0.75 * X_ - 0.66 * Y_) * 3.2)); }
     dirty = true; eyeAt = null;
   }
   function here(p) { me = p; OX = OY = 0; if (from && lv.length > 2 && Math.hypot((p.lat - from.lat) * M, (p.lon - from.lon) * M * Math.cos(p.lat * RAD)) < 450) { spread(); return; }   /* the heights they have still cover it: walking on a bit mustn't fetch and work out everything again */ from = p; lv = []; const id = ++turnN; spread(); (async () => { for (const z of [10, 13, 15, 14]) { if (id !== turnN) return; await level(z, id).catch(() => { api.failed = true; }); } })(); }
@@ -55,29 +57,31 @@ window.Ground = function (cv) {
   const HEAD = "#version 300 es\nprecision highp float;", CAM = "uniform vec3 R,U,F;uniform vec2 K,O;uniform float E;vec4 cam(vec3 p){p.z-=E;float w=dot(F,p);return vec4(dot(R,p)*K.x,dot(U,p)*K.y,w*1.00004-3.0,w);}";
   const make = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, HEAD + s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); } gl.bindAttribLocation(p, 0, "a"); gl.bindAttribLocation(p, 1, "b"); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const m = gl.getActiveUniform(p, i).name; u[m] = gl.getUniformLocation(p, m); } return { p, u }; };
   const land = make(CAM + "layout(location=0) in vec3 a;void main(){gl_Position=cam(vec3(a.xy-O,a.z));}", "out vec4 o;void main(){o=vec4(0.);}");
+  /* the hills themselves, when there's no camera to show them: dark close to, and paler and bluer with every ridge, until the last one is nearly the sky (James, 28 December, 19:23: "are we supposed to show hills with this rather than a flat horizon") */
+  const hills = make(CAM + "layout(location=0) in vec3 a;layout(location=2) in float l;out vec3 c;void main(){vec3 p=vec3(a.xy-O,a.z);float d=length(p.xy),f=clamp(log(d/60.)/5.8,0.,1.);f=f*f*(3.-2.*f);vec3 k=mix(vec3(.028,.05,.058),vec3(.072,.134,.186),f);c=k*(1.+.62*l*smoothstep(8.,120.,d));gl_Position=cam(p);}", "in vec3 c;out vec4 o;void main(){o=vec4(c,1.);}");
   /* each mote breathes at its own pace. A slow ring of light goes out from their feet over the ground, and what it passes over wakes up */
-  const motes = make(CAM + `layout(location=0) in vec3 a0;layout(location=1) in vec2 b;uniform float T,S,D,L;out vec4 c;
+  const motes = make(CAM + `layout(location=0) in vec3 a0;layout(location=1) in vec2 b;uniform float T,S,D,L,G;out vec4 c;
     void main(){vec3 a=vec3(a0.xy-O,a0.z);float d=length(a.xy),l=log(d/2.5),s=b.y*6.283;vec3 p=a;p.xy+=d*.004*vec2(sin(T*.5+s*7.),cos(T*.43+s*5.));p.z+=.25+d*.0025*(1.+sin(T*.7+s*3.));
     float w=l-mod(T*1.1,15.),ring=exp(-w*w*(w>0.?26.:1.6)),v=l-S*3.4,sc=exp(-v*v*(v>0.?40.:.9))*step(0.,S);p.z+=d*.012*(ring*.5+sc)*b.y;
     float bank=clamp(b.x*1.5-.12,0.,1.6),dip=clamp(-b.x*1.5-.12,0.,1.6),br=.5+.5*sin(T*(.5+b.y*1.6)+s*9.);br*=br;
     float drift=.5+.5*sin(a.x*.013*18./(18.+d*.05)+T*.21)*sin(a.y*.011*18./(18.+d*.05)-T*.17);
     vec3 col=mix(vec3(.16,.42,.62),vec3(.45,.85,.86),br*drift);col=mix(col,vec3(1.,.78,.36),clamp(bank,0.,1.));col=mix(col,vec3(.62,.42,1.),clamp(dip,0.,1.));
     float g=(.17+.5*br*drift+.8*min(bank,1.1)+.8*min(dip,1.1))*(1.+ring*1.6)+ring*.42+sc*.9;g*=smoothstep(5.,26.,d)*(1.-smoothstep(D*.75,D*1.25+300.,d));
-    c=vec4(col+sc*.35,clamp(g,0.,1.));gl_Position=cam(p);gl_PointSize=L*clamp(2.3+60./(d+16.)+ring*1.1+sc*1.8+min(bank+dip,1.)*1.2,2.,7.);}`,
+    c=vec4(col+sc*.35,clamp(g,0.,1.)*G);gl_Position=cam(p);gl_PointSize=L*clamp(2.3+60./(d+16.)+ring*1.1+sc*1.8+min(bank+dip,1.)*1.2,2.,7.);}`,
     "in vec4 c;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=c.a*(1.-smoothstep(.15,1.,r));o=vec4(c.rgb*a,a*.25);}");
   const va = gl.createVertexArray(), vb = gl.createBuffer(), ib = gl.createBuffer(), ix = new Uint32Array(AZ / 2 * (RG / 2 - 1) * 6); { let k = 0; for (let i = 0; i < AZ; i += 2) for (let j = 0; j < RG - 2; j += 2) { const p = i * RG + j, q = ((i + 2) % AZ) * RG + j; ix[k++] = p; ix[k++] = p + 2; ix[k++] = q; ix[k++] = q; ix[k++] = p + 2; ix[k++] = q + 2; } }
-  gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, P.byteLength, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
+  gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, P.byteLength, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); const lb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferData(gl.ARRAY_BUFFER, LIT.byteLength, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 4, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
   /* every other dot, for a phone that is finding it hard */
   const vl = gl.createVertexArray(); gl.bindVertexArray(vl); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 40, 12);
   let lost = false; cv.addEventListener("webglcontextlost", () => { lost = true; });
   /* V: right, up and forward. f: dots to a unit of slope. t: seconds. scan: seconds since the scan began, or below nought */
-  api.draw = function (V, f, W, Hh, z, t, far, scan) {
+  api.draw = function (V, f, W, Hh, z, t, far, scan, solid) {   /* solid: how strong the dots are when the hills are drawn too, or nothing when the camera shows them */
     if (lost) return; const D = Math.min(api.lite ? 0.8 : 1.2, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(Hh * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
-    gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P); dirty = false; }
+    gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P); gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, LIT); dirty = false; }
     gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
     const put = (x) => { gl.useProgram(x.p); gl.uniform3fv(x.u.R, V.r); gl.uniform3fv(x.u.U, V.u); gl.uniform3fv(x.u.F, V.f); gl.uniform2f(x.u.K, 2 * f / W, 2 * f / Hh); gl.uniform1f(x.u.E, z); gl.uniform2f(x.u.O, OX, OY); };
-    put(land); gl.disable(gl.BLEND); gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
-    put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
+    put(solid ? hills : land); gl.disable(gl.BLEND); if (!solid) gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
+    put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.uniform1f(motes.u.G, solid || 1); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
   };
   return api;
 };
