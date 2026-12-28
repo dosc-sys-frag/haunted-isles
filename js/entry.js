@@ -6,6 +6,7 @@ window.Entry = (function () {
   const KIND = { haunt: "Haunting", stones: "Stones", strange: "Strange place", folk: "Folklore" };
   const GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>';
   const go = (x) => '<p class="golink"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.lat + "," + x.lon + '" target="_blank" rel="noopener">' + GO + "Directions</a></p>";
+  const veil = (p) => (p.led ? '<p class="golink byv"><a href="veil.html?to=' + p.id + '">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c5.200 5.400 5.200 13.600 0 19-5.200-5.400-5.200-13.600 0-19z"/><circle cx="12" cy="12" r="1.500"/></svg>' + "Look beyond the veil</a></p>" : "");
   /* what goes in the middle: the words, with a picture or a recording straight after the ones it belongs to. In the place's file, "by" on "ex" or "hear" holds a few of those words; a picture without it goes at the foot */
   function story(p) {
     let h = ""; const more = (x) => x.to ? '<a class="fo" href="' + esc(x.to[1]) + '" rel="noopener">' + esc(x.to[0]) + "</a>" : "";
@@ -42,7 +43,7 @@ window.Entry = (function () {
   /* the whole of it over another page. o.button: what the button at the foot says, or nothing; o.press: what it does */
   function open(p, o) {
     o = o || {}; const brief = p.anc || p.short;
-    const l = Layer('<div class="detail">' + (photo(p) || (brief ? old(p) : "")) + '<div class="eyebrow">' + (p.kind || KIND[p.k] || "") + (p.era ? " &middot; " + esc(p.era) : "") + "</div><h2>" + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + "</p>" + (brief ? "" : '<p class="tag">' + esc(p.tag) + "</p>") + (p.g && window.Grades ? Grades.strip(p.g, esc) : "") + story(p) + rest(p) + (brief && !p.im ? "" : old(p)) + (p.g && window.Grades ? Grades.facts(p.g, esc) : "") + visit(p) + '<div class="gos">' + go(p) + '<p class="golink"><a href="' + Trips.onMap(p) + '">See it on the map</a></p></div>' + ask(p) + src(p) + "</div>" + (o.button ? '<div class="ly-foot"><button type="button" class="btn go">' + esc(o.button) + "</button></div>" : ""), { cls: "entry", label: p.n });
+    const l = Layer('<div class="detail">' + (photo(p) || (brief ? old(p) : "")) + '<div class="eyebrow">' + (p.kind || KIND[p.k] || "") + (p.era ? " &middot; " + esc(p.era) : "") + "</div><h2>" + esc(p.n) + '</h2><p class="pl">' + esc(p.pl) + "</p>" + (brief ? "" : '<p class="tag">' + esc(p.tag) + "</p>") + (p.g && window.Grades ? Grades.strip(p.g, esc) : "") + story(p) + rest(p) + (brief && !p.im ? "" : old(p)) + (p.g && window.Grades ? Grades.facts(p.g, esc) : "") + visit(p) + '<div class="gos">' + go(p) + veil(p) + '<p class="golink"><a href="' + Trips.onMap(p) + '">See it on the map</a></p></div>' + ask(p) + src(p) + "</div>" + (o.button ? '<div class="ly-foot"><button type="button" class="btn go">' + esc(o.button) + "</button></div>" : ""), { cls: "entry", label: p.n });
     const i = l.body.querySelector(".d-img img"); if (i) { const ok = () => i.classList.remove("in"); if (i.complete && i.naturalWidth) ok(); else i.addEventListener("load", ok); }
     const b = l.body.querySelector(".ly-foot .btn"); if (b) b.addEventListener("click", () => { l.close(); o.press(); });
     return l;

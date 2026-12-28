@@ -22,3 +22,5 @@
 .al-src{color:var(--ash);font-size:.88rem;margin:12px 0 0}.al-src a{color:inherit}
 .al-seal{text-align:center;margin:20px 0 12px}.al-seal svg{width:210px;height:210px;fill:none;stroke:#d9c08a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:url(#etch)}.al .al-seal .hand{font-size:2.1rem;margin:2px 0 0}#al-bo h3{font-size:1.3rem;margin:26px 0 4px}#al-bo p{margin:0 0 12px}
 .al-note[hidden],.al-row[hidden]{display:none}
+
+.al-veil{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;text-underline-offset:4px}

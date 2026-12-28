@@ -67,11 +67,11 @@ window.Ghosts = (function () {
       for (let i = 0; i < 16; i++) { const [X, Y] = at(t - 0.12 * i); spot("104,160,255", x + X + Math.sin(i * 2.2 + t) * i * h * 0.004, y - Y + i * h * 0.004, h * 0.05 * (1 - i / 18), 0.26 * a * (1 - i / 16)); }
       flame(t - 2.3, 0.55, 0.5 + 0.4 * Math.sin(t * 0.7)); flame(t - 4.4, 0.4, 0.4 + 0.4 * Math.sin(t * 0.53 + 2)); flame(t, 1, 1); c.globalAlpha = 1; return 1;
     }
-    if (kind === "unseen") {   /* bare feet coming towards you, one and then the other, and nobody in them. Then somebody breathes out */
-      const q = (t + s * 3) % 16, n = 9, F = o.floor; for (let i = 0; i < n; i++) { const g = q - i * 0.95; if (g < 0) continue; const side = i % 2 ? 1 : -1, v = a * Math.min(1, g * 5) * (1 - smooth((q - 11) / 3.5)) * (0.62 + 0.38 * Math.exp(-g * 1.4)); let X, Y, U, V;
+    if (kind === "unseen") {   /* bare feet coming towards you, one and then the other, big toes to the middle and the feet turned out a little, and nobody in them. Then somebody breathes out */
+      const q = (t + s * 3) % 16, n = 9, F = o.floor; for (let i = 0; i < n; i++) { const g = q - i * 0.95; if (g < 0) continue; const side = i % 2 ? 1 : -1, v = a * Math.min(1, g * 5) * (1 - smooth((q - 11) / 3.5)) * (0.27 + 0.2 * Math.exp(-g * 1.4)); let X, Y, U, V;
         if (F) { const e = side * 0.17 + 0.07 * Math.sin(i * 1.7), d = 3.2 - i * 0.7, p = F(e, d), r = F(e + 0.17, d), f = F(e, d - 0.52); if (!p || !r || !f) continue; X = p[0]; Y = p[1]; U = [r[0] - p[0], r[1] - p[1]]; V = [f[0] - p[0], f[1] - p[1]]; }
         else { const k = (i + 1) / n, w = h * (0.03 + 0.05 * k); X = x + side * w * 1.3; Y = y - h * 0.3 + h * 0.42 * k * k; U = [w, 0]; V = [0, w * 1.2]; }
-        c.save(); c.globalAlpha = Math.min(1, v); c.transform(U[0] * (side < 0 ? 1 : -1) / 100, U[1] * (side < 0 ? 1 : -1) / 100, V[0] / 250, V[1] / 250, X, Y); c.rotate(0.06); c.drawImage(FOOT, -60, 0); c.restore(); spot("190,226,236", X + V[0] / 2, Y + V[1] / 2, Math.hypot(...U) * 2.2, 0.16 * v * Math.exp(-g * 0.7) + 0.05 * v, 0.5); }
+        c.save(); c.globalAlpha = Math.min(1, v); c.transform(U[0] * (side < 0 ? -1 : 1) / 100, U[1] * (side < 0 ? -1 : 1) / 100, V[0] / 250, V[1] / 250, X, Y); c.rotate(-0.06); c.drawImage(FOOT, -60, 0); c.restore(); spot("190,226,236", X + V[0] / 2, Y + V[1] / 2, Math.hypot(...U) * 2.2, 0.16 * v * Math.exp(-g * 0.7) + 0.05 * v, 0.5); }
       const e = q - n * 0.95; if (e > 0 && e < 5) for (let i = 0; i < 12; i++) { const g = e - 0.3 - i * 0.12; if (g < 0) continue; const k = g / 3.8; spot("206,230,238", x + h * 0.05 * Math.sin(i * 2 + t * 0.5) + h * (i % 3 - 1) * 0.13 * k, y - h * (0.86 - 0.05 * k + 0.02 * (i % 4)), h * (0.05 + 0.24 * k), 0.26 * a * Math.max(0, Math.sin(Math.min(1, k) * Math.PI)), 0.8); }
       c.globalAlpha = 1; return q < n * 0.95 ? Math.floor(q / 0.95) + 1 : 0;
     }

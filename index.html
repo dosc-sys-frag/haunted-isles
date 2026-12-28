@@ -28,11 +28,11 @@
 <link rel="preload" as="fetch" href="data/guide.json" crossorigin>
 <link rel="preload" as="fetch" href="https://tiles.openfreemap.org/styles/dark" crossorigin>
 <link rel="preload" as="script" href="js/maplibre-4.7.1.js">
-<link rel="preload" as="script" href="js/app.js?v=1932ff5e">
+<link rel="preload" as="script" href="js/app.js?v=93eef67b">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/maplibre-4.7.1.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="css/base.css?v=512c0e56" rel="stylesheet">
-<link href="css/app.css?v=2e4f15ef" rel="stylesheet">
+<link href="css/base.css?v=d4712107" rel="stylesheet">
+<link href="css/app.css?v=425d8c65" rel="stylesheet">
 <link rel="stylesheet" href="css/shapes.css?v=fcf5c9ef">
 <link rel="stylesheet" href="css/coins.css?v=2e416369">
 </head>
@@ -67,6 +67,7 @@
 </script>
 <script src="js/coins.js?v=09f96cc1"></script>
 
+<script>try{if(localStorage.getItem("hi-veil-used"))document.documentElement.classList.add("veil-used")}catch(e){}</script>
 <header class="top">
   <div class="bar">
     <div class="search"><label class="vh" for="q">Search places and ley lines</label><input id="q" type="search" placeholder="Search a place, a ghost, a county" autocomplete="off"></div>
@@ -88,6 +89,7 @@
 <div class="fabs">
   <button type="button" class="fab" id="b-layers" aria-label="Map view" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button type="button" class="fab" id="b-sound" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.500v-11L7 10z"/><path class="wv" d="M14.500 9.500a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg></button>
+  <a class="fab byv" id="b-veil" href="veil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c5.200 5.400 5.200 13.600 0 19-5.200-5.400-5.200-13.600 0-19z"/><circle cx="12" cy="12" r="1.500"/></svg><span>Beyond the veil</span></a>
 </div>
 
 <div class="panel" id="layers" hidden>
@@ -113,10 +115,10 @@
 <noscript><p style="padding:20px">This map needs JavaScript. The list of places is at <a href="places.html">places.html</a>.</p><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="themes.html">Suggested trips</a> <a href="sightings.html">Seen a ghost?</a> <a href="almanac.html">Almanac</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
 <script id="maplib" async src="js/maplibre-4.7.1.js"></script>
 <script src="js/pics.js?v=2d65c7d0"></script>
-<script src="js/nav.js?v=3e477de8"></script>
+<script src="js/nav.js?v=7ce01cfc"></script>
 <script src="js/grades.js?v=1a5fd9a0"></script>
 <script src="js/ui.js?v=a0f74718"></script>
-<script src="js/entry.js?v=9a6a42c8"></script>
+<script src="js/entry.js?v=1e506b0d"></script>
 <script src="js/mist.js?v=1eabb9de"></script>
 <script src="js/light.js?v=43286a67"></script>
 <script src="js/sounds.js?v=943ca428" defer></script>
@@ -126,6 +128,6 @@
 <script src="js/drawn.js?v=6516f86c"></script>
 <script src="js/night.js?v=c76f501e"></script>
 <script src="js/shapes.js?v=ff867ae7"></script>
-<script src="js/app.js?v=1932ff5e"></script>
+<script src="js/app.js?v=93eef67b"></script>
 </body>
 </html>
