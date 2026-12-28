@@ -25,14 +25,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css?v=f616a04e" rel="stylesheet">
-<link href="css/read.css?v=0193802d" rel="stylesheet">
+<link href="css/read.css?v=eea8956f" rel="stylesheet">
 <meta name="robots" content="noindex">
 </head>
 <body class="page" data-page="diary">
 <main>
-<section class="view"><div class="wrap"><h1>Ghost diary</h1><section id="diary"><p class="dy-back"><a href="account.html">&larr; Your Haunted Isles</a></p><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>There's nothing in it yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write in the diary</button><a href="sightings.html">What to do if you see a ghost</a></p></div></div>
+<section class="view"><div class="wrap"><h1>Ghost diary</h1><section id="diary"><p class="dy-back"><a href="account.html">&larr; Your Haunted Isles</a></p><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>There's nothing in it yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">Write in the diary</button><a href="ghost-guide.html">What to do if you see a ghost</a></p></div></div>
 <form class="dy-page dy-write" id="notes" autocomplete="off" hidden>
 <h3 id="n-date"></h3>
+<p class="dy-line" id="n-line" hidden>It's kept in your ghost diary as you write. When it's all down, send it to the ferryman.</p>
 <label for="n-what">What happened?</label><textarea id="n-what" rows="7"></textarea>
 <label for="n-where">Where were you?</label><input id="n-where" type="text">
 <div class="ph" id="n-pics"></div>
@@ -42,7 +43,9 @@
 <label for="n-who">Who else was there, and what did they notice?</label><textarea id="n-who" rows="2"></textarea>
 <label for="n-like">What did you see, hear, smell or feel?</label><textarea id="n-like" rows="2"></textarea>
 <label for="n-story">Had you heard any stories about the place?</label><textarea id="n-story" rows="2"></textarea></details>
-<p class="dy-done"><button type="submit" class="ok">Done</button><button type="button" id="n-share">Send it to someone</button><span id="n-msg" role="status"></span></p>
+<div class="dy-sent" id="n-sent" hidden role="status"><img class="coin" src="img/coin.svg" width="120" height="120" alt=""><div><h4>The ferryman has it.</h4><p>It's in your ghost diary as well.</p></div></div>
+<p class="dy-done"><button type="submit" class="ok">Done</button><button type="button" id="n-tell">Send it to the ferryman</button><button type="button" id="n-share">Send it to someone</button><span id="n-msg" role="status"></span></p>
+<div class="dy-tell" id="n-send" hidden><h4>Send it to the ferryman</h4><label for="t-name">Your name, if you'd like it used</label><input id="t-name" type="text" maxlength="80" autocomplete="given-name"><label class="dy-tick"><input type="checkbox" id="t-show"><span>If it's chosen, this can go on the site</span></label><p class="dy-done"><button type="button" class="ok" id="t-go">Send it</button><button type="button" id="t-no">Not now</button><span id="t-msg" role="status"></span></p></div>
 </form>
 <div id="dylist"></div></section></div></section>
 </main>
@@ -50,9 +53,9 @@
 <script src="js/pics.js?v=91af2366"></script>
 <script src="js/ui.js?v=a0f74718"></script>
 <script src="js/nav.js?v=689ecf88"></script>
-<script src="js/trips.js?v=6c6b26b7"></script>
+<script src="js/trips.js?v=3cdfed4e"></script>
 <script src="js/diary.js?v=7b73f75c"></script>
-<script src="js/account.js?v=6482b7bf"></script>
-<script src="js/seen.js?v=2ee653da"></script>
+<script src="js/account.js?v=163f47ae"></script>
+<script src="js/seen.js?v=ce929703"></script>
 </body>
 </html>

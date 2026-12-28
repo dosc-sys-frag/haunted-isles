@@ -1,4 +1,4 @@
-/* The Haunted Isles: the ferryman's page. The lantern breathes, sparks go up from it, and people sign in beside it. */
+/* The Haunted Isles: the ferryman's page. The lantern breathes, sparks go up from it, and people join and sign in beside it. */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s), box = $("#fyin"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -27,6 +27,8 @@
   const WHY = { email: "That email address doesn't look right.", wait: "One was just sent. Give it a minute, then try again.", off: "The ferryman isn't here yet. Try again later.", offline: "There's no signal. Try again in a minute." }, why = (e) => WHY[e] || "That didn't work. Try again in a minute.";
   const say = (m) => { const p = $("#fym"); if (p) p.textContent = m; };
 
+  if (!box) return;   /* the ferryman's own page has his lantern and nothing to sign in to */
+
   /* ---- no more invitations ---- */
   if (box.dataset.stop) {
     box.innerHTML = '<h1>No more invitations?</h1><p>The ferryman won\'t bring you another one from anybody.</p><form><button class="btn" type="submit">No more, thank you</button></form><p class="fy-m" id="fym" role="status"></p>';
@@ -34,28 +36,62 @@
     return;
   }
 
-  /* ---- signing in ---- */
+  /* ---- joining and signing in ---- */
   let email = "";
   /* people leave for their email to fetch the code, and a phone may load this page afresh when they come back */
   const sent = (v) => { try { if (v === undefined) { const c = JSON.parse(localStorage.getItem("hi-code")); return c && Date.now() - c.at < 36e5 ? c.email : ""; } if (v) localStorage.setItem("hi-code", JSON.stringify({ email: v, at: Date.now() })); else localStorage.removeItem("hi-code"); } catch (e) {} return ""; };
+  const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ""; };
+  const COIN = '<img class="coin" src="img/coin.svg" width="120" height="120" alt="">', DEV = matchMedia("(min-width:760px)").matches ? "computer" : "phone";
+  const NEWS = "Email me every month or so with new ghost stories and events", NEAR = "Your county, if you'd like to hear what's near you";
+  /* something to choose a county from: the last part of "near Ashford, Kent" on every place */
+  let shires = null; const counties = async () => { if (shires) return shires; try { const G = await Get("data/guide.json"); shires = [...new Set(G.places.map((p) => (p.pl || "").split(", ").pop().trim()).filter((x) => x.length > 2 && x.length < 40 && /^[A-Z]/.test(x) && !/\d/.test(x)))].sort(); } catch (e) { shires = []; } return shires; };
+  const fill = (id) => counties().then((c) => { const d = $(id); if (d && !d.firstChild) d.innerHTML = c.map((x) => '<option value="' + esc(x) + '">').join(""); });
+  /* The one place where the site asks for an email address (James, 27 December 2026). It leads with what an account gives, and the fare comes last. Somebody who has signed in on this device before is only asked to sign in. */
+  function panel(said) {
+    const back = !!mem("hi-owner");
+    return '<div class="fj">' + (said ? '<p class="fj-why" role="status">' + said + "</p>" : "") +
+      (back ? "<h2>Sign in to Your Haunted Isles</h2>" : '<h2>Save your ghosts, your trips and your diary</h2><p class="fj-l">With a free account you can:</p><ul><li>Keep your favourites, road trips and ghost diary safe</li><li>Open them on any phone or computer</li><li>Send a road trip to a friend</li><li>Tell the ferryman what you\'ve seen</li></ul><div class="fj-fare">' + COIN + "<p>The fare is your email address.</p></div>") +
+      '<form id="fjf"><label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" inputmode="email" required value="' + esc(email) + '">' +
+      (back ? "" : '<label class="fj-t"><input type="checkbox" id="fjn"><span>' + NEWS + '</span></label><div class="fj-c" id="fjc" hidden><label for="fjs">' + NEAR + '</label><input id="fjs" type="text" list="fjl" maxlength="60" autocomplete="off"><datalist id="fjl"></datalist></div>') +
+      '<button class="btn" type="submit">' + (back ? "Send me a code" : "Get a free account") + '</button></form><p class="fy-m" id="fym" role="status"></p><p class="fj-s">The ferryman will email you a code to sign in with. There\'s no password.</p>' +
+      (back ? "" : '<p class="fj-s">Already have an account? Put the same email in and you\'ll be signed in.</p>') + "</div>";
+  }
+  function wire() {
+    const f = $("#fjf"), n = $("#fjn"); if (!f) return;
+    if (n) n.addEventListener("change", () => { $("#fjc").hidden = !n.checked; if (n.checked) fill("#fjl"); });
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault(); email = $("#fe").value.trim(); const b = f.querySelector(".btn"); b.disabled = true; say("Sending");
+      /* only a tick is remembered: an empty box must never turn off the news of somebody who already gets it */
+      mem("hi-news", n && n.checked ? JSON.stringify({ county: $("#fjs").value.trim().slice(0, 60), wording: NEWS, at: Date.now() }) : null);
+      const r = await Account.ask(email); if (r.ok) return code(); b.disabled = false; say(why(r.error)); if (r.error === "wait") later();
+    });
+  }
   function start() {
-    $("#ferry").classList.remove("home");
-    box.innerHTML = '<h1>The ferryman\'s waiting</h1><p>Sign in to have favourites, trips and the ghost diary on any device.</p><form><label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" inputmode="email" required value="' + esc(email) + '"><button class="btn" type="submit">Send me a code</button></form><p class="fy-m" id="fym" role="status"></p><div class="fy-q"><button type="button" id="notnow">Not now</button></div>'; $("#notnow").addEventListener("click", () => { try { sessionStorage.removeItem("hi-back"); } catch (e) {} history.replaceState(null, "", location.pathname); done(false); });
-    box.querySelector("form").addEventListener("submit", async (e) => { e.preventDefault(); email = $("#fe").value.trim(); const b = box.querySelector(".btn"); b.disabled = true; say("Sending"); const r = await Account.ask(email); if (r.ok) return code(); b.disabled = false; say(why(r.error)); if (r.error === "wait") later(); });
+    $("#ferry").classList.remove("home"); let w = ""; try { w = sessionStorage.getItem("hi-why") || ""; } catch (e) {}
+    box.innerHTML = "<h1>Your Haunted Isles</h1>" + panel(esc(w)) + '<div class="fy-q"><button type="button" id="notnow">Not now</button></div>';
+    $("#notnow").addEventListener("click", () => { try { sessionStorage.removeItem("hi-back"); sessionStorage.removeItem("hi-why"); } catch (e) {} history.replaceState(null, "", location.pathname); done(false); });
+    wire();
   }
   const say2 = (n) => ["", "", "", "", "", "", "", "seven", "eight", "nine", "ten"][n] || n; /* "All seven trips": the link only shows above six */
-  const later = () => { const p = document.createElement("div"); p.className = "fy-q"; p.innerHTML = '<button type="button">I have a code</button>'; p.firstChild.addEventListener("click", code); box.appendChild(p); };
+  const later = () => { if ($("#fhave")) return; const p = document.createElement("div"); p.className = "fy-q"; p.innerHTML = '<button type="button" id="fhave">I have a code</button>'; p.firstChild.addEventListener("click", code); box.appendChild(p); };
   function code() {
-    sent(email);
+    sent(email); $("#ferry").classList.remove("home");
     box.innerHTML = '<h1>Check your email</h1><p>The ferryman has sent you a code. Look in your junk folder if it hasn\'t come.</p><form><label for="fc">Your code</label><input id="fc" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required><button class="btn" type="submit">Sign in</button></form><p class="fy-m" id="fym" role="status"></p><div class="fy-q"><button type="button" id="again">Send it again</button><button type="button" id="other">Use another address</button></div>';
     const f = box.querySelector("form"); let going = false; $("#fc").focus();
     const go = async () => { const c = $("#fc").value.replace(/\D/g, ""); if (going || c.length < 6) return; going = true; box.querySelector(".btn").disabled = true; say("One moment"); let ok = false; try { ok = await Account.enter(email, c); } catch (e) { say(WHY.offline); } if (ok) return done(true); going = false; box.querySelector(".btn").disabled = false; if (!/signal/.test($("#fym").textContent)) say("That isn't the code. Check the latest email."); };
     f.addEventListener("submit", (e) => { e.preventDefault(); go(); });
     $("#again").addEventListener("click", async () => { say("Sending"); const r = await Account.ask(email); say(r.ok ? "Sent again." : why(r.error)); }); $("#other").addEventListener("click", () => { sent(""); start(); });
   }
-  async function done(fresh) {
+  /* news by email, for somebody who is signed in: one box, which saves as soon as it changes */
+  async function news() {
+    const s = $("#fhn"); if (!s) return; let v = null; try { v = await Account.news(); } catch (e) { /* no signal: leave it out, not wrong */ } if (!v || !$("#fhn")) return;
+    s.innerHTML = '<div class="fh-h"><h2>News by email</h2></div><label class="fj-t"><input type="checkbox" id="fnn"' + (v.wants ? " checked" : "") + "><span>" + NEWS + '</span></label><div class="fj-c" id="fnc"' + (v.wants ? "" : " hidden") + '><label for="fns">' + NEAR + '</label><input id="fns" type="text" list="fnl" maxlength="60" autocomplete="off" value="' + esc(v.county || "") + '"><datalist id="fnl"></datalist></div><p class="fy-m" id="fnm" role="status"></p>';
+    const put = async () => { const on = $("#fnn").checked, m = $("#fnm"); $("#fnc").hidden = !on; if (on) fill("#fnl"); m.textContent = "One moment"; let ok = false; try { ok = await Account.setNews(on, $("#fns").value.trim().slice(0, 60), NEWS); } catch (e) {} if (!ok) $("#fnn").checked = !on, $("#fnc").hidden = on; m.textContent = ok ? (on ? "You're on the list." : "The emails are off.") : WHY.offline; };
+    $("#fnn").addEventListener("change", put); $("#fns").addEventListener("change", put); if (v.wants) fill("#fnl");
+  }
+  async function done(fresh, said) {
     sent("");
-    let back = ""; try { back = sessionStorage.getItem("hi-back") || ""; sessionStorage.removeItem("hi-back"); } catch (e) {}
+    let back = ""; try { back = sessionStorage.getItem("hi-back") || ""; sessionStorage.removeItem("hi-back"); sessionStorage.removeItem("hi-why"); } catch (e) {}
     if (fresh && back.startsWith(location.origin + "/")) { location.href = back; return; }
     const inn = Account.has(), u = inn ? await Account.who().catch(() => null) : null; /* the page is everybody's: what is kept on this phone shows without signing in (James, 25 December) */
     const place = $("#ferry"); place.classList.add("home"); document.title = "Your Haunted Isles | The Haunted Isles";
@@ -63,18 +99,23 @@
     let by = {}; try { const G = await Get("data/guide.json"); (await Trips.world(G)).concat(Trips.extras(G)).forEach((p) => { by[p.id] = p; }); } catch (e) { /* the pictures are extra */ }
     const L = Trips.list(), F = Trips.favIds().map((x) => by[x]).filter(Boolean), W = (await Diary.every().catch(() => [])).filter((e) => (e.t || "").trim() || (e.p || []).length).sort((a, b) => b.at - a.at);
     const pic = (p, big) => (p && (p.im || p.et || p.pic) ? "img/" + (p.im ? p.im.f + (big ? ".webp" : "_t.jpg") : (p.et ? p.et.f : p.pic) + ".jpg") : "");
-    const last = W[0], lt = last && L.find((t) => t.k === last.k), where = last && (last.k === "sighting" ? (last.t.match(/^Where:\n([^\n]+)/) || [])[1] || "Something you saw" : by[last.id] ? by[last.id].n : "Your road trip"), said = last ? (last.k === "sighting" ? (last.t.match(/What happened:\n([\s\S]*?)(?:\n\n|$)/) || [])[1] || last.t : last.t).trim() : "";
-    box.innerHTML = "<h1>Your Haunted Isles</h1>" + (inn ? "" : '<p class="fh-top">kept on this phone or computer. <a href="account.html#in" id="fi2">Sign in</a> to have it on any device.</p>') +
-      '<section id="fhf"><div class="fh-h"><h2>Favourites</h2>' + (F.length > 8 ? '<a href="places.html#fav">All ' + F.length + "</a>" : "") + "</div>" + (F.length ? '<ul class="fh-favs">' + F.slice(0, 8).map((p) => '<li><button type="button" class="fh-x" data-off="' + esc(p.id) + '" aria-label="Take ' + esc(p.n) + ' out of your favourites">&times;</button><a href="' + (p.href || Trips.onMap(p)) + '">' + (pic(p) ? '<img loading="lazy" src="' + pic(p, true) + '"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>') + "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small></span></a></li>").join("") + "</ul>" : '<p>None yet. Open anything on the map and tap the star at the top to keep it.</p><p><a class="btn" href="index.html">Open the map</a></p>') + "</section>" +
-      '<section><div class="fh-h"><h2>Road trips</h2>' + (L.length ? '<a href="plan.html#new">Plan another</a>' : "") + "</div>" + (L.length ? '<ul class="fh-trips">' + L.slice(0, 6).map((t) => "<li>" + Trips.card(t, (x) => by[x]) + "</li>").join("") + "</ul>" + (L.length > 6 ? '<p class="fy-q"><a href="plan.html">All ' + say2(L.length) + " trips</a></p>" : "") : '<p>You haven\'t planned one yet.</p><p><a class="btn" href="plan.html">Plan a road trip</a></p>') + "</section>" +
-      '<section><div class="fh-h"><h2>Ghost diary</h2>' + (last ? '<a href="diary.html">Open the diary</a>' : "") + "</div>" + (last ? '<a class="fh-last" href="' + (lt ? esc(Trips.link(lt)) + "&amp;at=diary" : "diary.html") + '">' + ((last.p || [])[0] ? '<img src="' + last.p[0] + '" alt="">' : "") + "<span><small>" + new Date(last.at).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + "</small><b>" + esc(where) + "</b>" + (said ? "<q>" + esc(said.replace(/\s+/g, " ").slice(0, 220)) + (said.length > 220 ? "..." : "") + "</q>" : "") + "</span></a>" : '<p>You haven\'t written anything yet.</p><p><a class="btn" href="diary.html">Open the diary</a></p>') + "</section>" +
-      (inn ? '<footer class="fh-end"><p>' + (u ? "Signed in as " + esc(u.email) + "." : "You're signed in.") + '</p><button type="button" id="fo">Sign out</button><button type="button" id="fd">Delete my account</button><p class="fy-m" id="fym" role="status"></p></footer>'
-      : '<footer class="fh-end fh-in"><p>Sign in to have all of this on any device.</p><a class="btn go" href="account.html#in" id="fi">Sign in</a></footer>');
+    const last = W[0], lt = last && L.find((t) => t.k === last.k), where = last && (last.k === "sighting" ? (last.t.match(/^Where:\n([^\n]+)/) || [])[1] || "Something you saw" : by[last.id] ? by[last.id].n : "Your road trip"), said2 = last ? (last.k === "sighting" ? (last.t.match(/What happened:\n([\s\S]*?)(?:\n\n|$)/) || [])[1] || last.t : last.t).trim() : "";
+    const secT = '<section><div class="fh-h"><h2>Road trips</h2>' + (L.length ? '<a href="plan.html#new">Plan another</a>' : "") + "</div>" + (L.length ? '<ul class="fh-trips">' + L.slice(0, 6).map((t) => "<li>" + Trips.card(t, (x) => by[x]) + "</li>").join("") + "</ul>" + (L.length > 6 ? '<p class="fy-q"><a href="plan.html">All ' + say2(L.length) + " trips</a></p>" : "") : '<p>You haven\'t planned one yet.</p><p><a class="btn" href="plan.html">Plan a road trip</a></p>') + "</section>";
+    const secF = '<section id="fhf"><div class="fh-h"><h2>Favourites</h2>' + (F.length > 8 ? '<a href="places.html#fav">All ' + F.length + "</a>" : "") + "</div>" + (F.length ? '<ul class="fh-favs">' + F.slice(0, 8).map((p) => '<li><button type="button" class="fh-x" data-off="' + esc(p.id) + '" aria-label="Take ' + esc(p.n) + ' out of your favourites">&times;</button><a href="' + (p.href || Trips.onMap(p)) + '">' + (pic(p) ? '<img loading="lazy" src="' + pic(p, true) + '"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>') + "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small></span></a></li>").join("") + "</ul>" : '<p>None yet. Open anything on the map and tap the star at the top to keep it.</p><p><a class="btn" href="index.html">Open the map</a></p>') + "</section>";
+    const secD = '<section><div class="fh-h"><h2>Ghost diary</h2>' + (last ? '<a href="diary.html">Open the diary</a>' : "") + "</div>" + (last ? '<a class="fh-last" href="' + (lt ? esc(Trips.link(lt)) + "&amp;at=diary" : "diary.html") + '">' + ((last.p || [])[0] ? '<img src="' + last.p[0] + '" alt="">' : "") + "<span><small>" + new Date(last.at).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + "</small><b>" + esc(where) + "</b>" + (said2 ? "<q>" + esc(said2.replace(/\s+/g, " ").slice(0, 220)) + (said2.length > 220 ? "..." : "") + "</q>" : "") + "</span></a>" : '<p>You haven\'t written anything yet.</p><p><a class="btn" href="diary.html">Open the diary</a></p>') + "</section>";
+    const some = L.length || F.length || last;
+    /* Signed in: their own things, the trips first. Not signed in: what an account gives and the fare, then whatever is on this device already. Somebody with nothing kept sees no empty sections. */
+    box.innerHTML = "<h1>Your Haunted Isles</h1>" + (inn
+      ? secT + secF + secD + '<section><div class="fh-h"><h2>The ferryman</h2></div><p>If you\'ve seen a ghost, he wants to hear where.</p><p><a class="btn" href="sightings.html">Tell the ferryman what you saw</a></p><p class="fj-s" id="fhs"></p></section><section id="fhn"></section>' +
+        '<footer class="fh-end"><p class="fj-paid">' + COIN + "Your fare is paid.</p><p>" + (u ? "Signed in as " + esc(u.email) + "." : "You're signed in.") + '</p><button type="button" id="fo">Sign out</button><button type="button" id="fd">Delete my account</button><p class="fy-m" id="fym" role="status"></p></footer>'
+      : panel(said ? esc(said) : "") + (some ? '<div class="fj-here"><h2>Only on this ' + DEV + "</h2><p>What you've saved so far is only on this " + DEV + ", and your browser can delete it if you don't come back for a week or so. A free account keeps it safe.</p></div>" + (L.length ? secT : "") + (F.length ? secF : "") + (last ? secD : "")
+        : '<div class="fy-q fj-on"><a href="index.html">Open the map</a><a href="plan.html">Plan a road trip</a><a href="sightings.html">Seen a ghost?</a></div>'));
     box.querySelectorAll("[data-off]").forEach((x) => x.addEventListener("click", async () => { const id = x.dataset.off, n = by[id] ? by[id].n : "It"; Trips.setFav(id, false); await done(false); const h = $("#fhf .fh-h"); if (!h) return; const p = document.createElement("p"); p.className = "fh-undo"; p.setAttribute("role", "status"); p.innerHTML = esc(n) + ' has been taken out. <button type="button">Put it back</button>'; h.after(p); p.querySelector("button").addEventListener("click", () => { Trips.setFav(id, true); done(false); }); }));
-    if (!inn) { [$("#fi"), $("#fi2")].forEach((x) => x.addEventListener("click", (e) => { e.preventDefault(); start(); scrollTo(0, 0); })); return; }
-    const told = async (m, only) => { await done(false); const t = $(".fh-top"); if (t) { if (only) t.textContent = m; else t.insertAdjacentText("afterbegin", m + " "); } scrollTo(0, 0); }; /* signing out comes back to the page, and says so */
-    $("#fo").addEventListener("click", async () => { say("One moment"); try { await Account.out(); await told("You're signed out. Everything is still"); } catch (e) { say(WHY.offline); } });
-    $("#fd").addEventListener("click", async () => { if (!confirm("Delete your account, your favourites, your trips and your ghost diary? They can't be brought back.")) return; say("One moment"); let ok = false; try { ok = await Account.gone(); } catch (e) {} if (ok) { email = ""; await told("It's all gone.", true); } else say(why()); });
+    if (!inn) { wire(); return; }
+    news(); Account.told().then((r) => { const p = $("#fhs"); if (p && r.length) p.textContent = r.length === 1 ? "You've sent him one account." : "You've sent him " + r.length + " accounts."; }).catch(() => {});
+    const told = async (m) => { await done(false, m); scrollTo(0, 0); }; /* signing out comes back to the page, and says so */
+    $("#fo").addEventListener("click", async () => { say("One moment"); try { await Account.out(); await told("You're signed out. Everything is still on this " + DEV + "."); } catch (e) { say(WHY.offline); } });
+    $("#fd").addEventListener("click", async () => { if (!confirm("Delete your account, your favourites, your trips, your ghost diary and anything you've sent the ferryman? They can't be brought back.")) return; say("One moment"); let ok = false; try { ok = await Account.gone(); } catch (e) {} if (ok) { email = ""; await told("It's all gone."); } else say(why()); });
   }
   let asked = location.hash === "#in"; try { asked = asked || !!sessionStorage.getItem("hi-back"); } catch (e) {}
   if (Account.has()) done(false); else if ((email = sent())) code(); else if (asked) start(); else done(false);
