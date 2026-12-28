@@ -1,0 +1,121 @@
+{
+ "_": "Dover Castle beyond the veil. James, 28 December 2026, 21:56: \"Like a building that's so impregnated with history it makes it through the veil\". tools/walls.py reads this, fetches the outlines from OpenStreetMap, and writes dover.json beside it. id: the way's number there. h: metres high. w: how strongly it comes through, 0 to 1, by how much has happened there. c: 1 if it has battlements. The keep is 25.3 m (English Heritage) and the rest are near enough.",
+ "box": [
+  1.3165,
+  51.125,
+  1.3265,
+  51.1325
+ ],
+ "parts": [
+  {
+   "id": 64003114,
+   "n": "The keep",
+   "h": 25.3,
+   "w": 1,
+   "c": 1,
+   "flat": 1,
+   "turrets": {
+    "at": [
+     [
+      1.3213243,
+      51.129747
+     ],
+     [
+      1.321081,
+      51.1295933
+     ],
+     [
+      1.3212814,
+      51.1294667
+     ],
+     [
+      1.3216249,
+      51.1295843
+     ]
+    ],
+    "wide": 9,
+    "turn": 45,
+    "up": 4.5
+   }
+  },
+  {
+   "id": 64003112,
+   "n": "The inner wall and its towers",
+   "h": 11,
+   "w": 0.72,
+   "c": 1
+  },
+  {
+   "id": 64003110,
+   "n": "The inner wall, east",
+   "h": 11,
+   "w": 0.72,
+   "c": 1
+  },
+  {
+   "id": 39218993,
+   "n": "Constable's Gate",
+   "h": 16,
+   "w": 0.6,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 410806762,
+   "n": "Peverell's Tower",
+   "h": 12,
+   "w": 0.55,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 410806763,
+   "n": "A tower on the west wall",
+   "h": 11,
+   "w": 0.5,
+   "c": 1,
+   "flat": 1
+  },
+  {
+   "id": 93055982,
+   "n": "The outer wall, west, where the drummer goes. It fades away at both ends",
+   "h": 8,
+   "w": 0.5,
+   "c": 1,
+   "from": 0,
+   "to": 14,
+   "ends": 28
+  }
+ ],
+ "spots": [
+  {
+   "id": "drummer",
+   "gk": "drummer",
+   "who": "The drummer boy",
+   "near": "the drummer boy",
+   "tag": "A headless boy, still drumming",
+   "way": 93055982,
+   "from": 8,
+   "to": 12,
+   "up": 7.4,
+   "text": "One night he was sent through the castle by himself, carrying some money, or else it was a message. In the morning he was found lying there with his head cut off. He still walks the battlements, and more often it's only the drum that you hear, going along the wall ahead of you in the dark."
+  },
+  {
+   "id": "tunnels",
+   "gk": "operator",
+   "who": "The man in the tunnels",
+   "near": "the man in the tunnels",
+   "tag": "In wartime uniform, and still at work",
+   "ll": [
+    1.322521,
+    51.126513
+   ],
+   "radio": 1,
+   "text": "Deep down in the tunnels under the cliff, people have met a man in wartime uniform who was busy checking the equipment and took no notice of them. Some thought that he was one of the guides.",
+   "after": "This is the way in. You go down on a timed tour.",
+   "arch": 1
+  }
+ ],
+ "left": "The rest of the outer wall, its gates, the Roman lighthouse and the church were in at first. James, 28 December, 22:25: \"random stuff in the landscape around it where the castle has bits growing out the ground\". From inside the castle the ground hides all but the tops of them. Don't put them back.",
+ "safe": "The marker for the tunnels in OpenStreetMap is on the very edge of the cliff. The man stands well back from it, on the footpath that people use to go in."
+}

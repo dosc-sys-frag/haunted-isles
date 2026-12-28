@@ -86,6 +86,11 @@ def build():
     # what the ghost at each haunted place looks like when a phone finds it (js/veil-ghosts.js): content/ghosts.json. A place that isn't in it has nobody to see, only the feet
     GH = J('content/ghosts.json'); lost = set(GH) - {p['id'] for p in P} - {h['id'] for h in HS}; assert not lost, f'content/ghosts.json has places that are not on the map: {lost}'
     json.dump(GH, open('data/ghosts.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    # the few buildings that come through the veil (js/veil-walls.js): content/walls/ID.json, made by tools/walls.py
+    os.makedirs('data/walls', exist_ok=True)
+    for f in sorted(glob.glob('content/walls/*.json')):
+        if f.endswith('.src.json'): continue
+        i = os.path.basename(f)[:-5]; q = [p for p in P if p['id'] == i]; assert q, f'{f} is for a place that is not on the map'; q[0]['wl'] = 1; q[0]['sp'] = [dict(id=s['id'], n=s['who'], lon=c[0], lat=c[1], tag=s['tag'], t=s['text'], a=s.get('after', '')) for s in J(f)['spots'] for c in [s['go'][len(s['go']) // 2] if 'go' in s else s['ll']]]; json.dump(J(f), open('data/walls/' + i + '.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     ids = [p['id'] for p in P] + [a['id'] for a in ANCIENT] + [h['id'] for h in HS]; assert len(set(ids)) == len(ids), 'two places have the same id'
     glow = [[h[0], h[1]] for h in H] + [[p['lon'], p['lat']] for p in P if p['k'] != 'stones']
     S = J('content/site.json')
