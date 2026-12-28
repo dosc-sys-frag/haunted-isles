@@ -197,3 +197,6 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .beat.linger{padding-bottom:82vh;padding-bottom:82svh}
 /* the picture stays a little longer before it moves on. js/story.js holds it there for the same length */
 .beat.linger.long{padding-bottom:96vh;padding-bottom:96svh}
+
+/* on a phone the lantern is at the top right of every page (css/base.css), so the sound's button moves along and is only its sign */
+@media(max-width:899.98px){.st-top{padding-right:66px}.st-top #snd{width:46px;height:46px;min-height:0;padding:0;justify-content:center;border-radius:12px;border-color:var(--moss)}.st-top #snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

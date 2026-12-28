@@ -68,3 +68,6 @@ body.at-home .th-bar{display:none!important}body.at-home.has-bar.page{padding-bo
 @media(max-width:899px){body.mapping .ch-onto{display:none}}
 @media(prefers-reduced-motion:reduce){.pk-card.up,.ly.up .ly-in,.th-bar.beat,.pl-add li.lit{animation:none!important}}
 @media print{.th-bar{display:none}}
+
+/* on a phone the lantern and the sound are at the top right (css/base.css), and with the map up the search box is right under them */
+@media(max-width:899px){body.fmapping #ff{padding-right:108px}}

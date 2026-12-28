@@ -109,3 +109,8 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #foot{pointer-events:none}#foot button,#foot input,#foot label,#foot .v-ch{pointer-events:auto}
 #try{z-index:2}.trying .v-bar span{display:flex;gap:18px;justify-content:flex-end}
 #say{z-index:3}
+
+/* the first page has the site's bar, because the bar is how people get here (James, 28 December 2026). Once the camera's on there's nothing but the camera */
+body.veil #start{padding-bottom:calc(var(--navh) + 24px + env(safe-area-inset-bottom,0px))}
+body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-menu,body.veil:has(#start[hidden]) .sn-shade{display:none!important}
+@media(min-width:900px){body.veil #start{padding-top:calc(var(--navh) + 24px);padding-bottom:24px}}
