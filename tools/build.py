@@ -89,6 +89,8 @@ def build():
     import lines; ON = lines.join(S['leys'], [['p', p['id'], p['n'], p['lon'], p['lat']] for p in P] + [['a', a['id'], a['n'], a['lon'], a['lat']] for a in ANCIENT] + [['h', h['id'], h['n'], h['lon'], h['lat']] for h in HS])
     for p in P:
         if p['id'] in ON: p['on'] = ON[p['id']]
+    # the shapes of Secret geometry, and which places stand on each: content/shapes.json
+    import shapes; shapes.make(S['leys'], [['p', p['id'], p['n'], p['lon'], p['lat'], p['k']] for p in P] + [['a', a['id'], a['n'], a['lon'], a['lat'], 'stones'] for a in ANCIENT] + [['h', h['id'], h['n'], h['lon'], h['lat'], 'haunt'] for h in HS])
     out = dict(places=P, haunts=H, glow=glow, witches=S['witches'], leys=S['leys'], wdec=S['wdec'], types=S['types'], gal=S['gal'], prints=[dict(f=x['f'], w=x['w'], h=x['h'], t=x['t'], y=x['when'], cap=x['say'], c=dict(a='Unknown' if x['by'] == 'maker not known' else x['by'], l=x['book'], u=x['u'])) for x in J('content/oldprints.json')], hero=S['hero'], crop=S['crop'], stories=[dict(id=s['id'], n=s['title'], tag=s['tag'], pl=s['where'], img=s.get('still', 'st_' + s['id'])) for s in sorted((J(f) for f in glob.glob('content/stories/*.json')), key=lambda s: s['order'])])
     json.dump(out, open('data/guide.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     KIND = ['circle', 'stone', 'tomb', 'well', 'fort', 'mound']

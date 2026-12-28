@@ -1,0 +1,66 @@
+{
+ "id": "ellesmere",
+ "n": "The Mere at Ellesmere",
+ "pl": "Ellesmere, Shropshire",
+ "nat": "England",
+ "k": "folk",
+ "era": "Told in 1874",
+ "lat": 52.9085,
+ "lon": -2.8835,
+ "tag": "A farmer wouldn't let anybody else use his well, and then one morning his wife couldn't find it",
+ "text": [
+  "Before there was a lake at Ellesmere there were meadows, and in the middle of one big field there was a well. The water was beautiful, and everybody in the neighbourhood went across the grass with their cans and buckets and took as much as they pleased. They'd done it for years and years. Then a new tenant took over the farm, a churlish man, and he said that all this coming and going was trampling his grass. He put a stop to it, and after that nobody was allowed to draw water there except his own family.",
+  "One morning very soon afterwards, the farmer's wife went out to fetch some and couldn't find the well. The whole field had gone under in the night, and there was one great pool where the grass had been. It never went down again. The farmer had to go on paying the rent for it just as if it was still a field, and so did everybody who had the farm after him, and people said that it was his punishment. The poor people he'd turned away had more water than they could ever carry home, and it was free.",
+  "That's how they tell it in the town, but there's something else down there that the story doesn't explain. A paved road starts at the edge of the Mere and runs out along the bottom. It used to be called the Ladies' Walk, and nobody knows who made it. In the 1830s the swimmers in the town knew it well. They could feel the paving under their feet, and they'd follow it out into the lake until the water came over their heads. The road carried on out there without them, and nobody knew how far it went.",
+  "After that it was nearly forgotten. Then in 1879 a man drowned in the Mere, and divers were sent down to look for his body. They went to the bottom, where the swimmers had never been able to go, and there was the road."
+ ],
+ "visit": "The Mere is beside the town, and there's a path along the edge through Cremorne Gardens. It's open all the time.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "Charlotte Burne and Georgina Jackson, Shropshire Folk-Lore, 1883",
+   "https://archive.org/details/shropshirefolkl00burngoog"
+  ],
+  [
+   "Mrs Ellis of Ellesmere, with the older tellings, at Mythstories",
+   "https://mythstories.com/stories/mrs-ellis-of-ellesmere/"
+  ]
+ ],
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "says": "The well, the churlish tenant, the rent, the Ladies' Walk, the swimmers, and the divers in 1879",
+   "src": "https://archive.org/details/shropshirefolkl00burngoog"
+  }
+ ],
+ "im": {
+  "f": "moonlight-on-water-daubigny",
+  "w": 900,
+  "h": 710,
+  "cap": "The moon on dark water, in an old French etching",
+  "c": {
+   "a": "Charles-François Daubigny",
+   "l": "Out of copyright",
+   "u": "https://huggingface.co/datasets/Spawning/PD12M"
+  },
+  "x": [
+   {
+    "f": "mere-at-ellesmere-dead-branches",
+    "w": 900,
+    "h": 675,
+    "cap": "The Mere at Ellesmere, from the gardens on the edge of it",
+    "c": {
+     "a": "Jonathan Hutchins",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Ellesmere,_The_Mere_from_Cremorne_Gardens_-_geograph.org.uk_-_4584785.jpg"
+    }
+   }
+  ]
+ },
+ "ex": null
+}

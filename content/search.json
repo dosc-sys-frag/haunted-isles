@@ -1494,5 +1494,25 @@
  "whiterabbit": {
   "title": "Etruria, Stoke-on-Trent: the white rabbit in the Grove",
   "desc": "People hurried through Etruria Grove, because a boy's voice called for help there and a white rabbit crossed the path. One man lay in wait to catch it."
+ },
+ "edmundhead": {
+  "title": "King Edmund's head and the wolf: Bury St Edmunds",
+  "desc": "The Danes hid King Edmund's head in a wood. When his people went to look for it, it called out to them, and a hungry wolf was guarding it."
+ },
+ "threewomen": {
+  "title": "The three women by the river: Winchester, 971",
+  "desc": "A man was walking home by the river when three women came after him. One of them only shook her sleeve, and he lost the use of one side."
+ },
+ "tinto": {
+  "title": "The cup on Tinto: the rhyme and the tailor who drank",
+  "desc": "An old Lanarkshire rhyme says that there's a chest in the mist on top of Tinto, with a cup in it. Johnie Bell went up in the dark to drink it."
+ },
+ "ellesmere": {
+  "title": "The Mere at Ellesmere: the well and the drowned road",
+  "desc": "A farmer stopped his neighbours using a well, and one morning his field was a lake. There's a paved road at the bottom that nobody can explain."
+ },
+ "wearyallthorn": {
+  "title": "The holy thorn on Wearyall Hill, Glastonbury",
+  "desc": "A thorn that flowered at Christmas stood on this hill, and men kept coming to cut it down. It put out the eye of one and killed another."
  }
 }
