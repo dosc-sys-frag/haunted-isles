@@ -200,6 +200,7 @@ The shapes that people have seen in the land, as a layer on the map with its own
 
 - **Every shape has an address,** `index.html#g-choirs`, and so has every light on it, `#g-choirs/stonehenge`. The ids are `choirs`, `serpent`, `zodiac`, `hawksmoor`, `heath`, `hearts`, `glasgow` and `dartmoor`. Don't change them once they're live.
 - **A straight line is a ley line and never goes here** (James, 28 December 2026: having the Belinus Line in both "feels weird because it's doubling up"). It goes in `content/site.json`, and only shapes come here: a `ring`, a `poly` (a triangle, with `lines` for anything else drawn) or a `path` (a curve that doesn't close).
+- **The lines are light and never drawn** (James, 28 December: "a bit too vector", "a little bit more softer in places"). `line()` in `js/shapes.js` lays mist along each one and a thread that comes and goes, and nothing on the layer has a hard edge.
 - **No names are written on the map.** The card says what everything is (James, same day). From far out a shape that's too small to see is a little ring of light, and it can be tapped.
 - **What's on it:** `on` names the places that the shape is made of. Every full place within `near` miles is added by itself under "Close to it", so a new place joins in without being told.
 - **A point with no entry of its own** has an id that starts with `x-`, a few words in `x` that make sense read alone, and the id of the nearest story in `near`. When it gets an entry, take the `x-` id off the point and put the place's id in `on`.
