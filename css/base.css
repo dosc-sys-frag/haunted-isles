@@ -257,7 +257,7 @@ html.ly-on{overflow:hidden}
 /* an old custom's card on Trips and Places, until the night has been (tools/customs.py) */
 .soon{margin:36px 0 0}.soon h2{margin:0 0 12px;font-size:1.8rem}.soon .tale{margin:0;aspect-ratio:auto;min-height:270px}#themes .soon h2{font-size:1.5rem}@media(min-width:700px){.soon .tale{min-height:340px}}
 /* on the Calendar it is under the wheel, except when its own month is showing, which has the card at the top */
-main:has(.month:not([hidden]) .tale) .soon{display:none}
+
 
 /* the ways on from a place, side by side with room between them (James, 28 December: stacked, they "look squashed up") */
 .gos{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0 4px}.detail .gos .golink,.ly.entry .gos .golink{margin:0!important}
