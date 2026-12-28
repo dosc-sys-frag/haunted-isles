@@ -147,6 +147,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .sh-head small{line-height:1.35}
 @media(min-width:900px){.dock #b-list{display:none}}
 .d-top .ic{width:44px;padding:0;display:inline-grid;place-items:center;vertical-align:top}.d-top svg,.golink svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* the arrows to the place before and after: as big as the signs beside them (James, 28 December 2026: "too small site wide") */
+.d-top .step{width:36px}.d-top .step svg{width:24px;height:24px;stroke-width:2}
 .d-top>span{display:flex;gap:6px}
 .detail .golink{margin:0}.golink a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--wisp);text-underline-offset:4px}
 .acts{display:flex;gap:18px}.acts a,.acts button{border:0;padding:0;min-height:44px;font-family:inherit;letter-spacing:0;font-size:1rem;text-decoration:underline;text-underline-offset:4px}
