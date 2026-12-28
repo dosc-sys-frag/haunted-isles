@@ -63,6 +63,14 @@
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
   const NAMED = { calendar: "Calendar", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), n = document.body.dataset.back || NAMED[document.body.dataset.page]; if (!a || !n) return; try { sessionStorage.setItem("hi-back", JSON.stringify([n, location.pathname + location.search + (document.body.dataset.page === "places" && !document.body.dataset.back ? location.hash : ""), Date.now()])); } catch (x) { /* no storage */ } }, true);
+  /* the arrow at the top of a suggested trip or a theme goes back to the page that sent them there, by its name: "← County Meath" (James, 28 December 2026). From the list of suggestions, or from outside, it says "← Suggestions" */
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href*="themes/"]'); if (!a || document.body.dataset.page === "theme") return; const n = document.body.dataset.page === "trips" ? "Trips" : document.body.dataset.page === "themes" ? "" : document.body.dataset.back || NAMED[document.body.dataset.page]; try { if (n) sessionStorage.setItem("hi-from", JSON.stringify([new URL(a.href, location.href).pathname, n, location.pathname + location.search])); else sessionStorage.removeItem("hi-from"); } catch (x) { /* no storage */ } }, true);
+  (() => {
+    const a = document.body.dataset.page === "theme" && document.querySelector(".th-back a"); if (!a) return; let f = null; try { f = JSON.parse(sessionStorage.getItem("hi-from")); } catch (x) { /* no storage */ }
+    if (!f || f[0] !== location.pathname) return; a.textContent = "\u2190 " + f[1]; a.href = f[2];
+    /* straight back, so that the page is where they left it, if it's the one before this */
+    a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || !document.referrer) return; const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname + r.search === f[2] && history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
 })();
