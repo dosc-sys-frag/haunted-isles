@@ -47,6 +47,14 @@
   "title": "Black Annis, Leicester: the hag of the Dane Hills",
   "desc": "A blue-faced hag with iron claws lived in a cave outside Leicester and reached in at the windows for children. When she ground her teeth, you bolted the door."
  },
+ "arancock": {
+  "title": "Aran Islands: the fairy boats off Inis Meáin",
+  "desc": "Boats fished beside the men of Inis Meáin at night, and the crews were fairies. One man took a cockerel out to sea with him and caught them."
+ },
+ "aranslip": {
+  "title": "Inis Meáin, Aran Islands: the drowned son on the horse",
+  "desc": "Horses were being taken off Inis Meáin in about 1900, and an old woman saw her drowned son riding one of them. She told nobody what she had seen."
+ },
  "arthurstone": {
   "title": "Arthur's Stone, Gower: the stone that goes to the sea to drink",
   "desc": "A pebble out of King Arthur's shoe, they say, grown to twenty-five tons. On New Year's Eve it gets up and goes down from Cefn Bryn to the sea."
@@ -87,6 +95,10 @@
   "title": "Bedlay Castle, Lanarkshire: the ghost of the Bishop",
   "desc": "A bishop was found face down in the loch at Bedlay more than six hundred years ago, and came back. The family tomb was haunted too, so they moved it."
  },
+ "beetlebattle": {
+  "title": "Ross Errilly, County Galway: the fairies at war, 1688",
+  "desc": "In the summer of 1688 the sky went dark over Headford at sunset, and it began to hum. People had already been told what was coming to the old friary."
+ },
  "belgrave": {
   "title": "Belgrave Hall, Leicester: the ghost on the security camera",
   "desc": "One night in December 1998 the camera behind Belgrave Hall recorded a tall white figure for five seconds. A team came over from America to see what it was."
@@ -94,6 +106,10 @@
  "bella": {
   "title": "Hagley Wood, Worcestershire: Bella in the wych elm",
   "desc": "In April 1943 four boys found a skull inside a hollow tree in Hagley Wood. Nobody had reported her missing. Then somebody began to write on the walls."
+ },
+ "benmore": {
+  "title": "Gort, County Galway: the headless coach",
+  "desc": "A woman near Gort heard the headless coach go by at night and wouldn't look out. A man who did look was struck blind, and it had once come to her father's door."
  },
  "berkeley": {
   "title": "50 Berkeley Square, London: the haunted room upstairs",
@@ -407,6 +423,10 @@
   "title": "Culzean Castle, Ayrshire: the ghostly piper in the caves",
   "desc": "A piper was sent into the caves under Culzean with his dog, and the people above followed the sound of his pipes. Then there was nothing."
  },
+ "cursingsaints": {
+  "title": "Kilconnell, County Galway: the saints who cursed",
+  "desc": "Kilconnell fair always ended in a fight, and people said it was the fault of two saints who went out into a field and cursed each other at the rocks."
+ },
  "dalby": {
   "title": "Gef the talking mongoose, Isle of Man: the house at Dalby",
   "desc": "Something behind the panels of a lonely Manx farmhouse began to talk in 1931. It said that it was a mongoose called Gef, and extra, extra clever."
@@ -414,6 +434,10 @@
  "darkentry": {
   "title": "The Dark Entry, Canterbury: the cook's ghost on Fridays",
   "desc": "A canon's cook hid the poker in his niece's bed, to see if it was slept in, and then baked them a pie. Her ghost walks this passage behind the cathedral."
+ },
+ "deadhand": {
+  "title": "The Dead Hand at Oldcastle, County Meath, 1831",
+  "desc": "In January 1831 robbers broke into a house in Oldcastle, carrying a candle in a dead man's hand. It was supposed to keep everybody inside asleep."
  },
  "deadmanswalk": {
   "title": "Dead Man's Walk, Oxford: the ghost of Colonel Windebank",
@@ -615,6 +639,10 @@
   "title": "Goodwin Sands, Kent: the ghost ship Lady Lovibond",
   "desc": "The mate ran the Lady Lovibond on to the sands off Deal in 1748, with a wedding party singing below. She's said to come back every fifty years."
  },
+ "gormanstonfoxes": {
+  "title": "Gormanston Castle, County Meath: the foxes",
+  "desc": "Whenever a Lord Gormanston was dying, foxes came out of the woods and gathered round his castle. In 1907 they came to the chapel, two nights after he died."
+ },
  "grannykempockstone": {
   "title": "Granny Kempock Stone, Gourock: the Devil and Marie Lamont",
   "desc": "A stooped grey stone above the shops in Gourock, where fishermen walked round for a fair wind. In 1662 a girl said that she'd danced here with the Devil."
@@ -719,6 +747,10 @@
   "title": "Hurley Priory, Berkshire: the ghosts of the black monks",
   "desc": "Colonel Rivers-Moore spent twenty years digging at Hurley, looking for Queen Edith's grave. As the digging went on, more and more people began to see monks."
  },
+ "hybrasil": {
+  "title": "Hy Brasil, off Galway: the island that isn't there",
+  "desc": "Murrough O'Ley went for a walk near Carna in Connemara in April 1668, and strangers took him by boat to an island that hardly anybody has ever found."
+ },
  "hylton": {
   "title": "Hylton Castle, Sunderland: the ghost of the Cauld Lad",
   "desc": "A baron killed his stable boy and put him down a well. After that the kitchen was wrecked if the servants left it tidy, and tidied if they didn't."
@@ -739,9 +771,17 @@
   "title": "Julliberrie's Grave, Chilham: the giant or the witch",
   "desc": "A long green mound above the river at Chilham in Kent. A giant is in it, or a witch, or a hundred horsemen, and people have been digging since 1702."
  },
+ "keeranwell": {
+  "title": "Castlekeeran, County Meath: the stone in the ford",
+  "desc": "St Columba stole St Kieran's crosses from Castlekeeran, one at a time, until Kieran woke up. A piece of the last one is still in the river near Kells."
+ },
  "kennetspells": {
   "title": "The Kennet Valley, Berkshire: Cowdrey, who could lay spells",
   "desc": "A man was stealing turnips in the dark in the Kennet Valley, and when he turned to go home there was water all round the field. It was Cowdrey's field."
+ },
+ "kilchreest": {
+  "title": "Kilchreest, County Galway: the ghost under the bridge",
+  "desc": "A man felt his dead wife beside him on the bridge near Loughrea and hurried on. Then she went to find her daughter, and somebody spoke to her."
  },
  "kilmainham": {
   "title": "Kilmainham Gaol, Dublin: the ghosts in the chapel",
@@ -794,6 +834,10 @@
  "leap": {
   "title": "Leap Castle, County Offaly: the ghost called the Elemental",
   "desc": "A priest was cut down at his own altar in this castle near Roscrea, and there was a shaft full of bones in the wall. Then Mildred Darby met the Elemental."
+ },
+ "ledwidge": {
+  "title": "Francis Ledwidge's ghost at the old printworks, Navan",
+  "desc": "Matty McGoona heard his friend's motorbike outside the printworks in Navan on 31 July 1917. That was the day the poet Francis Ledwidge was killed."
  },
  "leeds": {
   "title": "Leeds Castle, Kent: the ghost of the black dog",
@@ -851,6 +895,10 @@
   "title": "Lumley Castle, County Durham: the ghosts and the cricketers",
   "desc": "Three West Indies players moved out of this hotel at Chester-le-Street in 2000, too frightened to stay. Five years later it was the Australians' turn."
  },
+ "macdara": {
+  "title": "St Mac Dara's Island, Galway: the boats that bow, 16 July",
+  "desc": "Fishermen off Carna in Connemara lower the sail three times when they pass this island. A captain and a man called Gill both thought they needn't."
+ },
  "macdui": {
   "title": "Ben Macdui, Cairngorms: the Big Grey Man",
   "desc": "A professor coming down Ben Macdui alone in the mist in 1891 heard footsteps behind him, with strides three or four times as long as his. He ran."
@@ -870,6 +918,10 @@
  "mawnan": {
   "title": "Mawnan Old Church, Cornwall: the Owlman",
   "desc": "Two sisters saw a big man covered in feathers hanging over the church tower near Falmouth in 1976. That summer two campers met him among the pines."
+ },
+ "mcdonagh": {
+  "title": "McDonagh's store, Galway: the drowned man's debt",
+  "desc": "A Connemara man was drowned on a calm day with a bill unpaid at a shop in Galway. Then a friend from home met him in a crowd in Boston."
  },
  "meggernie": {
   "title": "Meggernie Castle, Perthshire: the ghost cut in two",
@@ -927,6 +979,10 @@
   "title": "Navan Fort, Armagh: Macha's race against the horses",
   "desc": "Macha's husband boasted that she could beat the king's horses. She was about to have a baby, and she asked the crowd to wait, and nobody would."
  },
+ "navanroad": {
+  "title": "The Navan road, Meath: the ghost with white teeth",
+  "desc": "A woman in a shroud asked travellers on the road to Navan to look at her white teeth, and it killed them. Then she jumped up behind a young farmer."
+ },
  "neidpath": {
   "title": "Neidpath Castle, Peebles: the ghost of the Maid of Neidpath",
   "desc": "Jean Douglas had pined for a young man until her father let him come home. He rode past and didn't know her, and she's been at the window ever since."
@@ -978,6 +1034,10 @@
  "ordsall": {
   "title": "Ordsall Hall, Salford: the ghost of Margaret Radclyffe",
   "desc": "Margaret Radclyffe died of grief for her twin brother in 1599 and is still looking for him here. There's a smell of roses, and a room where men are shoved."
+ },
+ "organ": {
+  "title": "The organ at Navan, County Meath: a ghost on the stairs",
+  "desc": "In the 1930s two sisters in a big house at Navan played the organ at midnight, so that they wouldn't hear their dead brother falling down the stairs."
  },
  "ostrich": {
   "title": "The Ostrich, Colnbrook, Berkshire: the haunted Blue Room",
@@ -1063,6 +1123,10 @@
   "title": "Rendlesham Forest, Suffolk: where the lights came down",
   "desc": "Airmen from the base at Woodbridge followed lights into these pines in December 1980, on more than one night. What they found, and where to walk now."
  },
+ "renvyle": {
+  "title": "Renvyle House, Connemara: the ghost Yeats talked to",
+  "desc": "Oliver St John Gogarty's house by the sea in County Galway had a ghost that didn't like strangers. W. B. Yeats and his wife asked it why."
+ },
  "rhossili": {
   "title": "Rhossili, Gower: the haunted rectory on the beach",
   "desc": "Something black comes up out of the sea on winter nights and goes in at the door of the only house on the beach. There's a voice in the hall as well."
@@ -1082,6 +1146,10 @@
  "rollright": {
   "title": "Rollright Stones, Oxfordshire: the king and the witch",
   "desc": "A witch told a king to take seven strides and he'd be King of England. He and his army are still on the ridge, and nobody can count them twice."
+ },
+ "ross": {
+  "title": "Ross Castle, County Meath: the tower room and the fire",
+  "desc": "A couple slept in the lower tower room at Ross Castle on Lough Sheelin. Small fingers touched one of them in the dark, and then there was the nightmare."
  },
  "royalcastle": {
   "title": "Royal Castle Hotel, Dartmouth: the ghostly coach at 2am",
@@ -1235,6 +1303,10 @@
   "title": "Tarr Steps, Somerset: the Devil's bridge on Exmoor",
   "desc": "The Devil built this stone bridge over the Barle to sunbathe on, and killed whatever crossed it. The village sent a cat over, and then the parson."
  },
+ "teltown": {
+  "title": "Teltown, County Meath: the marriage door",
+  "desc": "At Teltown fair a girl put her finger through a hole in a door, and a man she couldn't see took hold of it. They were married for a year and a day."
+ },
  "templarchurch": {
   "title": "Knights Templar Church, Dover: the King John story",
   "desc": "The round foundations on the Western Heights are where King John is said to have given up his crown to the Pope in 1213. It may not have been here at all."
@@ -1242,6 +1314,10 @@
  "tinkinswood": {
   "title": "Tinkinswood, Glamorgan: the tomb where you mustn't sleep",
   "desc": "Sleep by this great stone near St Nicholas on one of three nights and you'll die, go mad or turn into a poet. Dead druids beat a drunk who tried it."
+ },
+ "tlachtga": {
+  "title": "Tlachtga, the Hill of Ward: the fire at Samhain",
+  "desc": "On the eve of Samhain the druids lit a fire on this hill near Athboy, and every other fire in Ireland was lit from it. A druid's daughter is buried here."
  },
  "todmorden": {
   "title": "Todmorden, West Yorkshire: Adamski and Alan Godfrey, 1980",
@@ -1299,6 +1375,10 @@
   "title": "West Kennet Long Barrow, Wiltshire: the priest and the hound",
   "desc": "At sunrise on the longest day a figure in white walks into this tomb near Avebury with a red-eared dog, and nobody sees them come out."
  },
+ "westland": {
+  "title": "Westland House, County Meath: the gates that opened",
+  "desc": "The gates of Westland House near Moynalty were shut every evening and found open every morning. One night a man put the bar across them himself."
+ },
  "whirlypit": {
   "title": "The Whirly Pit, Olney: the Devil's coach",
   "desc": "The pond at the north end of Olney, Buckinghamshire, was supposed to have no bottom. One night the Devil drove his coach and four headless horses into it."
@@ -1306,6 +1386,10 @@
  "whitby": {
   "title": "Whitby Abbey, North Yorkshire: Dracula and the barguest",
   "desc": "Bram Stoker found the name Dracula in Whitby and brought the Count ashore here as a black dog. The town had a black dog of its own already."
+ },
+ "whitetrout": {
+  "title": "The white trout of Cong and the Pigeon Hole, Galway",
+  "desc": "Nobody in Cong would hurt the white trout in the river under the ground. Then a soldier caught it and put it in his frying pan, and it screamed."
  },
  "wicklowgaol": {
   "title": "Wicklow Gaol: the ghost of a girl called Grace",
@@ -1338,49 +1422,5 @@
  "zennor": {
   "title": "Zennor, Cornwall: the mermaid and Mathey Trewella",
   "desc": "A beautiful stranger with a wet hem came to church at Zennor to hear one man sing. Years later a mermaid asked a captain to move his anchor."
- },
- "benmore": {
-  "title": "Gort, County Galway: the headless coach",
-  "desc": "A woman near Gort heard the headless coach go by at night and wouldn't look out. A man who did look was struck blind, and it had once come to her father's door."
- },
- "kilchreest": {
-  "title": "Kilchreest, County Galway: the ghost under the bridge",
-  "desc": "A man felt his dead wife beside him on the bridge near Loughrea and hurried on. Then she went to find her daughter, and somebody spoke to her."
- },
- "aranslip": {
-  "title": "Inis Meáin, Aran Islands: the drowned son on the horse",
-  "desc": "Horses were being taken off Inis Meáin in about 1900, and an old woman saw her drowned son riding one of them. She told nobody what she had seen."
- },
- "mcdonagh": {
-  "title": "McDonagh's store, Galway: the drowned man's debt",
-  "desc": "A Connemara man was drowned on a calm day with a bill unpaid at a shop in Galway. Then a friend from home met him in a crowd in Boston."
- },
- "renvyle": {
-  "title": "Renvyle House, Connemara: the ghost Yeats talked to",
-  "desc": "Oliver St John Gogarty's house by the sea in County Galway had a ghost that didn't like strangers. W. B. Yeats and his wife asked it why."
- },
- "macdara": {
-  "title": "St Mac Dara's Island, Galway: the boats that bow, 16 July",
-  "desc": "Fishermen off Carna in Connemara lower the sail three times when they pass this island. A captain and a man called Gill both thought they needn't."
- },
- "arancock": {
-  "title": "Aran Islands: the fairy boats off Inis Meáin",
-  "desc": "Boats fished beside the men of Inis Meáin at night, and the crews were fairies. One man took a cockerel out to sea with him and caught them."
- },
- "beetlebattle": {
-  "title": "Ross Errilly, County Galway: the fairies at war, 1688",
-  "desc": "In the summer of 1688 the sky went dark over Headford at sunset, and it began to hum. People had already been told what was coming to the old friary."
- },
- "cursingsaints": {
-  "title": "Kilconnell, County Galway: the saints who cursed",
-  "desc": "Kilconnell fair always ended in a fight, and people said it was the fault of two saints who went out into a field and cursed each other at the rocks."
- },
- "hybrasil": {
-  "title": "Hy Brasil, off Galway: the island that isn't there",
-  "desc": "Murrough O'Ley went for a walk near Carna in Connemara in April 1668, and strangers took him by boat to an island that hardly anybody has ever found."
- },
- "whitetrout": {
-  "title": "The white trout of Cong and the Pigeon Hole, Galway",
-  "desc": "Nobody in Cong would hurt the white trout in the river under the ground. Then a soldier caught it and put it in his frying pan, and it screamed."
  }
 }

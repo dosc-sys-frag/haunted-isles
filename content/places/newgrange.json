@@ -29,14 +29,39 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "newgrange",
-  "w": 900,
-  "h": 675,
+  "f": "way-into-newgrange-1840s-before-tidied",
+  "w": 1100,
+  "h": 887,
   "c": {
-   "a": "Tjp finn",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Irelands_history.jpg"
-  }
+   "a": "Engraved by Hanlon for William Wilde, The Beauties of the Boyne and Blackwater, 1850",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/beautiesofboynei00wild/page/n227"
+  },
+  "cap": "The way into Newgrange in the 1840s, before it was tidied",
+  "x": [
+   {
+    "f": "inside-newgrange-1840s",
+    "w": 884,
+    "h": 1100,
+    "c": {
+     "a": "Drawn by A. Nicholl for Mr and Mrs S. C. Hall, Ireland, about 1842",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/ireland02halluoft/page/n439"
+    },
+    "cap": "Inside Newgrange, in the 1840s"
+   },
+   {
+    "f": "newgrange",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Tjp finn",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Irelands_history.jpg"
+    },
+    "cap": "Newgrange today, with its front built up again"
+   }
+  ]
  },
  "ex": null
 }

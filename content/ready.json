@@ -1063,8 +1063,8 @@
 "words": "bdab4346ad"
 },
 "dowth": {
-"pictures": "9742f3be09",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
+"pictures": "be9374ed99",
+"said": "Read through both readers and once more at the end; mended",
 "words": "3a51dc7aff"
 },
 "dozmary": {
@@ -2321,8 +2321,8 @@
 "words": "550818c06a"
 },
 "loughcrew": {
-"pictures": "37f95efdde",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
+"pictures": "117b9fe488",
+"said": "Read through both readers and once more at the end; mended",
 "words": "c1c67deaa1"
 },
 "loughgur": {
@@ -2446,8 +2446,8 @@
 "words": "f843e32889"
 },
 "newgrange": {
-"pictures": "42cc12564b",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
+"pictures": "c6a674a15d",
+"said": "Read through both readers and once more at the end; mended",
 "words": "c390d0e916"
 },
 "newinn": {
@@ -3563,8 +3563,8 @@
 "words": "3b79554c45"
 },
 "tara": {
-"pictures": "c7d97d6111",
-"said": "read by the two readers, 26 December 2026, mended, and the mended lines read again",
+"pictures": "4a255b2868",
+"said": "Read through both readers and once more at the end; mended",
 "words": "9367386c21"
 },
 "tarr": {
@@ -4474,5 +4474,59 @@
 "words": "933942eaf2",
 "said": "Both readers, and the sentences again after the last change. Nothing given away too early",
 "pictures": "56955f3d3a"
+},
+"county:meath": {
+"words": "7e8cf2eedf",
+"said": "James chose the first line, 28 December 2026"
+},
+"deadhand": {
+"pictures": "40266c7d89",
+"words": "1ab3157adb",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"gormanstonfoxes": {
+"pictures": "2fea2cae77",
+"words": "0de08ee032",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"keeranwell": {
+"pictures": "b78a2b78a3",
+"words": "46144cb47d",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"ledwidge": {
+"pictures": "bba41a3615",
+"words": "5f8f486916",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"navanroad": {
+"pictures": "22c2558142",
+"words": "2b38f53419",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"organ": {
+"pictures": "9773ac3e7a",
+"words": "6db5a7f471",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"ross": {
+"pictures": "eadd7ace94",
+"words": "faa5f077d4",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"teltown": {
+"pictures": "1d01b6175e",
+"words": "13ff4ae10d",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"tlachtga": {
+"pictures": "40b05f9935",
+"words": "452834742f",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
+},
+"westland": {
+"pictures": "e771edc9ce",
+"words": "f82d260daa",
+"said": "Two new readers told it back and one reacted, 27 December 2026. James passed it that night"
 }
 }

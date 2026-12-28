@@ -36,7 +36,32 @@
    "a": "Haydn Hammerton",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Loughcrew_Cairn_in_snow.jpg"
-  }
+  },
+  "cap": "One of the cairns at Loughcrew in the snow",
+  "x": [
+   {
+    "f": "hags-chair",
+    "w": 1100,
+    "h": 739,
+    "c": {
+     "a": "W. G. Wood-Martin, Pagan Ireland, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/paganirelandarch00wood_0/page/n394"
+    },
+    "cap": "The Hag's Chair"
+   },
+   {
+    "f": "passage-into-one-tombs-loughcrew-roof",
+    "w": 1100,
+    "h": 729,
+    "c": {
+     "a": "W. G. Wood-Martin, Pagan Ireland, 1895",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/paganirelandarch00wood_0/page/n362"
+    },
+    "cap": "The passage into one of the tombs at Loughcrew, with the roof gone"
+   }
+  ]
  },
  "ex": null
 }

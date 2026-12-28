@@ -1,0 +1,64 @@
+{
+ "id": "gormanstonfoxes",
+ "nat": "Ireland",
+ "n": "The foxes at Gormanston",
+ "pl": "Gormanston Castle, County Meath",
+ "k": "folk",
+ "era": "28 October 1907",
+ "lat": 53.634,
+ "lon": -6.2371,
+ "tag": "Whenever a Lord Gormanston was dying, foxes came out of the woods and gathered round his castle",
+ "text": [
+  "In 1860, when old Lord Gormanston was dying, the foxes came in from the woods in pairs and sat under his bedroom window. They barked and howled there all night, and in the morning they were still crouching in the grass around the castle. They walked straight through the poultry and didn't touch a single bird. After the funeral they disappeared.",
+  "The family name is Preston, and there's a running fox on their crest. The story is that whenever the head of the family is dying, the foxes leave the woods and gather at the castle.",
+  "On 28 October 1907 another Lord Gormanston was dying, and this time he wasn't at home. He was in Dublin, more than 20 miles away. At about eight o'clock on the night that he died, the coachman and the gardener at Gormanston saw seven or eight foxes round the castle and the chapel beside it, and heard more of them crying among the yew trees.",
+  "He was brought home, and two nights later his son Richard was sitting up with the coffin in the chapel. At about three in the morning Richard heard what sounded like a lot of people walking very quietly round the outside on the gravel. He went to the side door and listened. Something was sniffing on the other side of it, and whimpering, and scratching at the wood.",
+  "He opened the door, and a full-grown fox was sitting on the path, not four feet away from him. There was another just in the shadow, and he could hear several more moving about in the dark. Then he tried the other door, at the far end of the chapel. Two more foxes were waiting outside that one, and the nearest was so close that he could have touched it with his foot.",
+  "He shut them out and went back to his father. The noise went on all round the chapel until five in the morning, and then it stopped all at once."
+ ],
+ "visit": "The castle was a school for a long time, and it isn't open to visitors.",
+ "grade": {
+  "last": "28 October 1907, and again two nights later",
+  "by": "Richard Preston, sitting up with his father, and the coachman and the gardener",
+  "temper": 2,
+  "place": 0
+ },
+ "src": [
+  [
+   "St John D. Seymour and Harry Neligan, True Irish Ghost Stories, 1914",
+   "https://www.gutenberg.org/ebooks/14099"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "1860, 1876 and October 1907, all from the family and the people who worked there",
+   "src": "https://www.gutenberg.org/ebooks/14099"
+  }
+ ],
+ "im": {
+  "f": "fox-woods-one-minute-past-nine",
+  "w": 1100,
+  "h": 575,
+  "c": {
+   "a": "Trail camera photograph, 31 March 2020, from iNaturalist",
+   "l": "CC0",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/373e976d-78c3-5ae5-a871-673f15462e11.jpeg"
+  },
+  "cap": "A fox in the woods at one minute past nine at night, caught by an automatic camera. It isn't one of Gormanston's",
+  "x": [
+   {
+    "f": "another-fox-going-dark-isnt-gormanston",
+    "w": 1100,
+    "h": 733,
+    "c": {
+     "a": "Trail camera photograph, from iNaturalist",
+     "l": "CC0",
+     "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/1ee22c90-d61e-5117-bf5b-1647611ad0b6.jpeg"
+    },
+    "cap": "Another fox, going by in the dark. It isn't at Gormanston either"
+   }
+  ]
+ },
+ "ex": null
+}

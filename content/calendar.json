@@ -56,15 +56,6 @@
  },
  {
   "month": 2,
-  "day": 0,
-  "label": "Early February",
-  "kind": "sun",
-  "where": "Hill of Tara",
-  "link": "tara",
-  "text": "The rising sun shines into the Mound of the Hostages, as it does at Samhain."
- },
- {
-  "month": 2,
   "day": 4,
   "label": "4 February 1977",
   "kind": "was",
@@ -98,15 +89,6 @@
   "where": "Treasurer's House",
   "link": "treasurer",
   "text": "Harry Martindale was up a ladder in the cellar when the Romans came through the wall."
- },
- {
-  "month": 3,
-  "day": 20,
-  "label": "Spring equinox, about 20 March",
-  "kind": "sun",
-  "where": "Loughcrew",
-  "link": "loughcrew",
-  "text": "At sunrise on the equinox the light moves across the carved suns at the back of Cairn T."
  },
  {
   "month": 3,
@@ -362,15 +344,6 @@
  },
  {
   "month": 9,
-  "day": 22,
-  "label": "Autumn equinox, about 22 September",
-  "kind": "sun",
-  "where": "Loughcrew",
-  "link": "loughcrew",
-  "text": "The equinox sun comes back into Cairn T."
- },
- {
-  "month": 9,
   "day": 0,
   "label": "September 1987",
   "kind": "was",
@@ -386,15 +359,6 @@
   "where": "Oweynagat",
   "link": "oweynagat",
   "text": "At Samhain the cave opens, and red birds, pigs and three wild cats come out of it."
- },
- {
-  "month": 10,
-  "day": 31,
-  "label": "Samhain (Halloween), 31 October",
-  "kind": "back",
-  "where": "Hill of Tara",
-  "link": "tara",
-  "text": "A fire-breathing creature used to come out of the ground each Samhain and burn the hall down, until Fionn stayed awake for it."
  },
  {
   "month": 10,
@@ -471,15 +435,6 @@
  {
   "month": 11,
   "day": 0,
-  "label": "Samhain, early November",
-  "kind": "sun",
-  "where": "Hill of Tara",
-  "link": "tara",
-  "text": "At Samhain the rising sun shines down the passage of the Mound of the Hostages."
- },
- {
-  "month": 11,
-  "day": 0,
   "label": "November 1992",
   "kind": "was",
   "where": "Blue Bell Hill",
@@ -494,15 +449,6 @@
   "where": "Todmorden",
   "link": "todmorden",
   "text": "A policeman was out looking for lost cows when he found something very strange across the Burnley Road."
- },
- {
-  "month": 12,
-  "day": 21,
-  "label": "Winter solstice, about 21 December",
-  "kind": "sun",
-  "where": "Newgrange",
-  "link": "newgrange",
-  "text": "The rising sun comes in over the door and lights the chamber for seventeen minutes."
  },
  {
   "month": 12,
@@ -854,5 +800,105 @@
   "where": "St Mac Dara's Island",
   "link": "macdara",
   "text": "Nobody fishes. The boats go out to the island for Mass and are blessed."
+ },
+ {
+  "month": 2,
+  "day": 0,
+  "label": "Early February",
+  "kind": "sun",
+  "where": "Hill of Tara",
+  "link": "tara",
+  "text": "The rising sun shines into the Mound of the Hostages, as it does at Samhain."
+ },
+ {
+  "month": 3,
+  "day": 20,
+  "label": "Spring equinox, about 20 March",
+  "kind": "sun",
+  "where": "Loughcrew",
+  "link": "loughcrew",
+  "text": "At sunrise on the equinox the light moves across the carved suns at the back of Cairn T."
+ },
+ {
+  "month": 9,
+  "day": 22,
+  "label": "Autumn equinox, about 22 September",
+  "kind": "sun",
+  "where": "Loughcrew",
+  "link": "loughcrew",
+  "text": "The equinox sun comes back into Cairn T."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "Samhain (Halloween), 31 October",
+  "kind": "back",
+  "where": "Hill of Tara",
+  "link": "tara",
+  "text": "A fire-breathing creature used to come out of the ground each Samhain and burn the hall down, until Fionn stayed awake for it."
+ },
+ {
+  "month": 11,
+  "day": 0,
+  "label": "Samhain, early November",
+  "kind": "sun",
+  "where": "Hill of Tara",
+  "link": "tara",
+  "text": "At Samhain the rising sun shines down the passage of the Mound of the Hostages."
+ },
+ {
+  "month": 12,
+  "day": 21,
+  "label": "Winter solstice, about 21 December",
+  "kind": "sun",
+  "where": "Newgrange",
+  "link": "newgrange",
+  "text": "The rising sun comes in over the door and lights the chamber for seventeen minutes."
+ },
+ {
+  "month": 8,
+  "day": 1,
+  "label": "Lughnasa, 1 August",
+  "kind": "sun",
+  "where": "Teltown, County Meath",
+  "link": "teltown",
+  "text": "The day of the great fair, when you could marry somebody through a hole in a door."
+ },
+ {
+  "month": 10,
+  "day": 28,
+  "label": "28 October 1907",
+  "kind": "was",
+  "where": "Gormanston, County Meath",
+  "link": "gormanstonfoxes",
+  "text": "Lord Gormanston died in Dublin, and the foxes came to his house."
+ },
+ {
+  "plain": 1,
+  "month": 7,
+  "day": 31,
+  "label": "31 July 1917",
+  "kind": "was",
+  "where": "The old printworks, Navan",
+  "link": "ledwidge",
+  "text": "Matty McGoona heard Francis Ledwidge's motorbike and ran out to meet him. Ledwidge was killed in Belgium that day."
+ },
+ {
+  "month": 1,
+  "day": 0,
+  "label": "January 1831",
+  "kind": "was",
+  "where": "Oldcastle, County Meath",
+  "link": "deadhand",
+  "text": "Robbers came to Mrs Leonard's house with a candle in a dead man's hand."
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "label": "Samhain (Halloween), 31 October",
+  "kind": "sun",
+  "where": "The Hill of Ward, County Meath",
+  "link": "tlachtga",
+  "text": "The druids lit a fire here that every other fire in Ireland was lit from. People still walk with torches in Athboy."
  }
 ]

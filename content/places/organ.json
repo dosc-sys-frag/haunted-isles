@@ -1,0 +1,46 @@
+{
+ "id": "organ",
+ "n": "The organ at Navan",
+ "pl": "Navan, County Meath",
+ "nat": "Ireland",
+ "k": "haunt",
+ "era": "1930s",
+ "tag": "Two sisters played the organ every midnight, so that they wouldn't hear their dead brother falling down the stairs",
+ "text": [
+  "In the 1930s two sisters were living in a big three-storey house on the edge of Navan, and every night at twenty to twelve they started playing the organ. They played it very loudly, and they kept it up until half past twelve.",
+  "The house had belonged to their brother, a man named Watson. One winter night he'd gone upstairs, and he was just about to come down again when he slipped and went headlong down the stairs. The fall killed him.",
+  "He's been heard falling down them every night since, always at twelve o'clock. His sisters stayed on in the house, and they couldn't stop it happening, but they could make sure that they didn't have to listen to it. So they began twenty minutes early, in plenty of time, and at midnight, when their brother came down the stairs, the organ was so loud that they couldn't hear him.",
+  "They gave it another half an hour after that, to be on the safe side. Then they stopped playing and got on with the housework."
+ ],
+ "lat": 53.6463,
+ "lon": -6.6985,
+ "visit": "Nobody wrote down which house it was, or what street it was in, so the pin is only on the edge of the town. If it's still standing, it's somebody's home.",
+ "grade": {
+  "last": "In the 1930s",
+  "by": "His two sisters, who played the organ every night so that they couldn't hear him",
+  "temper": 1,
+  "place": 0
+ },
+ "src": [
+  [
+   "The Schools' Collection, National Folklore Collection, UCD: a story written down by a schoolgirl at Navan in the 1930s",
+   "https://www.duchas.ie/en/cbes/5008959/4970975/5108847"
+  ]
+ ],
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "says": "The house, Mr Watson, the stairs and the organ",
+   "src": "https://www.duchas.ie/en/cbes/5008959/4970975/5108847"
+  }
+ ],
+ "im": {
+  "f": "wood_organ",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "The two sisters at the organ in Navan at midnight, and their dead brother falling down the stairs behind them"
+ },
+ "looked": "One telling, and it's the only one that could be found. For a picture: archive.org, Hugging Face, and Wikimedia Commons, which refused all evening, 27 December 2026",
+ "ex": null
+}
