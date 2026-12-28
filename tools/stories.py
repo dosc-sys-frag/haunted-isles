@@ -41,6 +41,35 @@ def block(b):
     if t == 'audio': return f"<div class=\"media\"><b>{b['label']}</b><audio controls preload=\"none\"><source src=\"{e(b['src'])}\" type=\"audio/mpeg\"><source src=\"{e(b['alt'])}\" type=\"audio/ogg\"></audio><p class=\"gone\" hidden><a href=\"{e(b['page'])}\" rel=\"noopener\">Listen on Wikimedia Commons</a></p><small>{b['by']}. <a href=\"{e(b['page'])}\" target=\"_blank\" rel=\"noopener\">Listen there</a> if it won't play here.</small></div>"
     if t == 'video': return f"<div class=\"media vid\" data-yt=\"{b['yt']}\" data-label=\"{e(b['label'])}\"><b>{b['label']}</b><div class=\"vf\"><button type=\"button\" class=\"go\">Play the film</button></div><small>{b['by']}. <a href=\"https://www.youtube.com/watch?v={b['yt']}\" target=\"_blank\" rel=\"noopener\">Watch it there</a> if it won't play here.</small></div>"
     raise ValueError(t)
+CUE = lambda x: re.sub(r'\[\[(\w+)\|(.*?)\]\]', r'<span data-cue="\1">\2</span>', x)   # [[room|some words]]: what waits for them (js/story.js)
+def hidden():
+    """A tale that nobody is told about: content/hidden/. It has a page, and nothing on the site leads to it except what it belongs to (the ferryman's star). It isn't on the Tales page, in search, in the sitemap or in any count, it has no share picture, and search engines are asked to leave it alone."""
+    for f in sorted(glob.glob('content/hidden/*.json')):
+        s = json.load(open(f, encoding='utf8')); w = f"story-{s['id']}.html"
+        beats = ''.join(f"<section class=\"beat\" id=\"{b['id']}\"><div class=\"say\">{''.join(block(dict(x, x=CUE(x['x'])) if x['t'] == 'p' else x) for x in b['b'])}</div></section>\n" for b in s['beats'])
+        run = {k: s[k] for k in ('id', 'scene', 'way', 'layers', 'bed', 'secret')}; run['steady'] = bed.run(s['bed']); run['beats'] = [{k: b[k] for k in ('id', 's', 'm', 'bed', 'room', 'poke') if k in b} for b in s['beats']]
+        cred = ''.join(f'<li><b>{e(c["what"])}</b><a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["who"])}</a>{"<small>" + c["lic"] + "</small>" if c["lic"] else ""}</li>' for c in s['credits'])
+        open(w, 'w', encoding='utf8').write((HEAD % (e(s['title']), e(s['title']), '<meta name="robots" content="noindex,nofollow">\n' + head.ICON)) + f'''<body class="st scroll secret" data-page="stories">
+<canvas id="scene" class="fade" aria-hidden="true"></canvas><div class="st-shade"></div>
+<header class="st-top"><a href="index.html#g-ferryman">&larr; The ferryman's star</a>{SND}</header>
+<main>
+<section class="cover"><div class="eyebrow">{e(s['where'])} &middot; {e(s['when'])}</div><h1>{e(s['title'])}</h1><p class="tag">{e(s['tag'])}</p><button type="button" class="go" id="go">{e(s['begin'])}</button></section>
+{beats}<section class="after" id="after"><div>{FIN}<h2>Where it happened</h2><p>{s['go']}</p><a class="go" href="index.html#p-{s['place']}">See it on the map</a>
+<div class="cred"><h2>Sources and credits</h2><ul class="cr">{cred}</ul></div></div></section>
+</main>
+{head.NOSCRIPT}
+<script type="application/json" id="story">{json.dumps(run, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>
+<script src="js/pics.js"></script>
+<script src="js/account.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/scene-{s['id']}.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/story.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
+''')
 def door(s): return f'<li><a class="door {s["id"]}" href="story-{s["id"]}.html"><picture><source media="(min-width:900px)" srcset="img/st_{s["id"]}_w.jpg"><img src="img/st_{s["id"]}.jpg" alt=""></picture><i class="fx"></i><span><small class="eyebrow">{e(s["where"])}</small><b>{e(s["title"])}</b><span class="tg">{e(s["tag"])}</span><span class="ins">{" &middot; ".join(e(x) for x in s["inside"])}</span></span></a></li>'
 SND = '<button type="button" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path class="wv" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg><span>Sound on</span></button>'
 # the mark that closes a story: a line, a skull, a line
@@ -94,4 +123,5 @@ def write():
 </body>
 </html>
 ''')
+    hidden()
     return len(S)
