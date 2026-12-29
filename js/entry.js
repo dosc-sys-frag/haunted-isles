@@ -5,7 +5,7 @@ window.Entry = (function () {
   const credit = (c) => { if (!c) return "Wikimedia Commons"; const w = esc(!c.a || c.a === "Unknown" || c.a === "See file page" ? "maker not known" : c.a); return (c.u ? '<a href="' + esc(c.u) + '" rel="noopener">' + w + "</a>" : w) + (c.l ? ", " + esc(c.l) : ""); };
   const KIND = { haunt: "Haunting", stones: "Stones", strange: "Strange place", folk: "Folklore" };
   const GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>';
-  const go = (x) => '<p class="golink"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.lat + "," + x.lon + '" target="_blank" rel="noopener">' + GO + "Directions</a></p>";
+  const go = (x) => '<p class="golink"><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=' + x.lat + "," + x.lon + '" target="_blank" rel="noopener">' + GO + "Directions</a></p>";
   /* what goes in the middle: the words, with a picture or a recording straight after the ones it belongs to. In the place's file, "by" on "ex" or "hear" holds a few of those words; a picture without it goes at the foot */
   function story(p) {
     let h = ""; const more = (x) => x.to ? '<a class="fo" href="' + esc(x.to[1]) + '" rel="noopener">' + esc(x.to[0]) + "</a>" : "";

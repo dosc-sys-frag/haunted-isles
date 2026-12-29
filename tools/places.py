@@ -78,7 +78,7 @@ def page(p):
 <header><div class="eyebrow">{KIND[p['k']]}{' &middot; ' + e(p['era']) if p['era'] else ''}</div><h1>{e(p['n'])}</h1><p class="pl">{e(p['pl'])}</p><p class="tag">{e(p['tag'])}</p></header>
 {S['strip']}
 {S['story']}{S['old']}
-<p class="pp-go"><a class="btn" href="index.html#p-{p['id']}">See it on the map</a><a class="pp-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" target="_blank" rel="noopener">Directions</a></p>
+<p class="pp-go"><a class="btn" href="index.html#p-{p['id']}">See it on the map</a><a class="pp-dir" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination={p['lat']},{p['lon']}" target="_blank" rel="noopener">Directions</a></p>
 </div>
 <aside class="pp-side">
 {S['facts']}
