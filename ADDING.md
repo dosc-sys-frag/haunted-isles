@@ -243,6 +243,19 @@ A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman s
 
 James, 28 December 2026: it "loads really slowly when you first go there". It fetched all of the map's data to fill the list of who took the pictures, which is folded away, and pictures several times bigger than they're drawn. The list is fetched when somebody opens it now (`js/read.js`). The top picture is `img/ab_wood_s.webp`, and each card in "From the files" has a small copy, `img/NAME_f.jpg`, which `tools/pages.py` makes by itself the first time. If a picture on a card is changed, delete its `_f.jpg` and build again.
 
+## How the veil loads
+
+James, 29 December 2026: the loading of the veil is "one of my biggest issues", "the skyline and ground should be sooner rather than later as it starts to feel like you're in a place", and "allow for a bad connection due to lack of data or being indoors".
+
+- **The order after Start:** motion, then where they are, then the camera. The dots and mist are there at once, then the skyline, the ground at their feet, and what's between. The land comes up from their feet outwards and nothing snaps in.
+- **Two positions.** A quick rough one (`roughly()` in `js/veil.js`) brings the skyline and the lights far off. Anything within 300 yards or so, and being led anywhere, waits for the accurate one. `S.rough` is true until it comes.
+- **The skyline is ours:** 925 small squares in `img/hills/`, made once by `tools/hills.py` from the same heights as the ground. Nine of them are about 40 to 90 KB, where the far hills used to be nearly 1 MB.
+- **`data/veil.json` is all it needs to know about the places,** made by `tools/build.py`. A new short field on a place goes in by itself. **If the veil needs one of the long ones (`HEAVY` in `veil()`), take it out of that list.** Never make the veil fetch `data/guide.json`.
+- **What's been fetched stays on the phone:** the page in the browser's store (`sw.js`, which this page now sets up for itself), and the ground in one of its own (`hi-ground-1`, about 420 pieces, oldest out first).
+- **Nothing waits for something that doesn't answer.** It's tried again by itself, and when the signal comes back.
+- **Checks:** `python3 tools/test/veil-signal.py`, as well as `tools/test/veil.py`.
+- **Going back:** from this page the bar goes back to the page they came from as it was (`js/nav.js`), the same as the arrow.
+
 ## The camera test
 
 `veil.html` draws the leys, old roads, shapes and places over what a phone's camera sees (James, 28 December 2026: "It worked really well"). Live since 28 December 2026, and in the middle of a phone's bar. What it says hasn't been through the readers. It reads the same `data/` files as the map, so nothing is added to it by hand.

@@ -32,6 +32,18 @@ def slugs():
         if s in S.values(): s = b + '-' + c['id']
         S[c['id']] = s
     json.dump(S, open(f, 'w', encoding='utf8'), ensure_ascii=False, indent=0, sort_keys=True); return S
+def veil(g):
+    """data/veil.json: what the camera page needs and nothing more, in one file. Each place's words are cut to the few sentences that a card shows (few() in js/veil.js, which gives the same again). A new field on a place goes in by itself: only the long ones in HEAVY are left out."""
+    HEAVY = {'src', 'visit', 'near', 'rec', 'ex', 'hear', 'site', 'file', 'tale', 'custom', 'on', 'era', 'nat'}
+    def few(t):
+        o = ''; t = (t or '').split('\n\n')[0]
+        for z in re.findall(r'[^.!?]+[.!?]+["\u201d\u2019\']?\s*', t) or [t]:
+            if o and len(o + z) > 210: break
+            o += z
+        return o.strip()
+    def place(p): q = {k: v for k, v in p.items() if k not in HEAVY and v is not None}; q['story'] = few(p['story'] or p['rec']); q.update({k: {x: p[k][x] for x in ('f', 'p') if p[k].get(x)} for k in ('im', 'et') if p.get(k)}); return q
+    def line(l): q = {k: l[k] for k in ('id', 'n', 'k', 'll', 'm', 'who') if l.get(k)}; q['note'] = few(l.get('note')); q.update({'story': [few(l['story'][0])]} if l.get('story') else {}); return q
+    json.dump(dict(g=dict(places=[place(p) for p in g['places']], haunts=g['haunts'], leys=[line(l) for l in g['leys']]), a=J('data/ancient.json'), s=J('data/shapes.json'), w=J('data/ghosts.json')), open('data/veil.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 def build():
     order = {i: n for n, i in enumerate(J('content/order.json'))}
     P = []; SLUG = slugs()
@@ -118,6 +130,7 @@ def build():
     for e in J('content/calendar.json'):
         if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text'], e['kind'], AT[e['link']]['lat'], AT[e['link']]['lon']])
     json.dump(nights, open('data/nights.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    veil(out)
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
     import customs; customs.write()

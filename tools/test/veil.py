@@ -34,7 +34,7 @@ with sync_playwright() as p:
     x = b.new_context(viewport=dict(width=390, height=844), device_scale_factor=2, is_mobile=True, has_touch=True, geolocation=dict(latitude=51.3217, longitude=0.3728, accuracy=8), permissions=['geolocation', 'camera']); x.route('**/elevation-tiles-prod/**', heights); x.route('https://tiles.openfreemap.org/planet**', heights); g = x.new_page(); E = []; g.on('pageerror', lambda e: E.append(str(e))); g.on('console', lambda m: m.type == 'error' and E.append(m.text))
     def start(): g.goto(U); g.wait_for_selector('#go:not([disabled])'); g.click('#go'); g.wait_for_function('Veil.S.me')
     g.goto(U); g.wait_for_selector('#go:not([disabled])'); g.wait_for_timeout(500); g.screenshot(path=f'{OUT}/start.png')
-    start(); ok('camera, position and lines all start from one tap', g.evaluate("document.body.classList.contains('on-cam') && Veil.lines().length > 0"))
+    start(); g.wait_for_function("document.body.classList.contains('on-cam')", timeout=8000); ok('camera, position and lines all start from one tap', g.evaluate("document.body.classList.contains('on-cam') && Veil.lines().length > 0"))
     k = g.evaluate("(() => { const p = Veil.lights().find(x => /Kit/.test(x.name)); return [p.az, p.d / 1609.344]; })()"); ok("Kit's Coty from Coldrum is 91.1 degrees, 5.6 miles", abs(k[0] - 91.1) < .2 and abs(k[1] - 5.61) < .05, k)
     for os_ in ('ios', 'android'):
         for az, el, roll, drift, noise in ((91, -4, 0, 123, 0), (0, 0.5, 3, 300, 0), (261, -30, -10, 47, 0), (359.5, 12, 5, 200, 0), (54, -85, 0, 10, 0), (91, -4, 0, 123, 6)):
