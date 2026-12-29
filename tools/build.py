@@ -59,11 +59,21 @@ def split(g):
         if os.path.basename(f)[:-5] not in ids: os.remove(f)
     for p in g['places']: W(f'data/more/{p["id"]}.json', {k: p[k] for k in LONG + ('im', 'et') if p.get(k) is not None})
 def veil(g):
-    """data/veil.json: what the camera page needs and nothing more, in one file. Each place's words are cut to the few sentences that a card shows (few() in js/veil.js, which gives the same again). A new field on a place goes in by itself: only the long ones in HEAVY are left out."""
+    """data/veil.json: what the camera page needs and nothing more, in two files: see below. Each place's words are cut to the few sentences that a card shows (few() in js/veil.js, which gives the same again). A new field on a place goes in by itself: only the long ones in HEAVY are left out."""
     HEAVY = {'src', 'visit', 'near', 'rec', 'ex', 'hear', 'site', 'file', 'tale', 'custom', 'on', 'era', 'nat'}
     def place(p): q = {k: v for k, v in p.items() if k not in HEAVY and v is not None}; q['story'] = few(p['story'] or p['rec']); q.update({k: {x: p[k][x] for x in ('f', 'p') if p[k].get(x)} for k in ('im', 'et') if p.get(k)}); return q
     def line(l): q = {k: l[k] for k in ('id', 'n', 'k', 'll', 'm', 'who') if l.get(k)}; q['note'] = few(l.get('note')); q.update({'story': [few(l['story'][0])]} if l.get('story') else {}); return q
-    json.dump(dict(g=dict(places=[place(p) for p in g['places']], haunts=g['haunts'], leys=[line(l) for l in g['leys']]), a=J('data/ancient.json'), s=J('data/shapes.json'), w=J('data/ghosts.json')), open('data/veil.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    d = dict(g=dict(places=[place(p) for p in g['places']], haunts=[list(h) for h in g['haunts']], leys=[line(l) for l in g['leys']]), a=[list(x) for x in J('data/ancient.json')], s=J('data/shapes.json'), w=J('data/ghosts.json'))
+    # Two waves (James, 29 December 2026: "loads the names etc. in the first wave and then after that it starts loading stories"). data/veil.json has what's needed to press Start and see what's there. data/veil-words.json has what a card says, its picture and the gradings, and js/veil.js puts them back into the same places when they land
+    NOT = re.compile(r"private|cliff|railway|can't go in", re.I)   # the same as NOT in js/veil.js: nobody is led to these
+    take = lambda x, K: {k: x.pop(k) for k in K if k in x}; bare = lambda x, K: {i: x[i] for i in K if i < len(x) and x[i]}
+    W = dict(p={p['id']: take(p, ('tag', 'story', 'im', 'et', 'g')) for p in d['g']['places']}, l={l['id']: take(l, ('note', 'story')) for l in d['g']['leys']}, s={x['id']: take(x, ('story', 'src')) for x in d['s']}, h={h[6]: bare(h, (3, 8, 9)) for h in d['g']['haunts']}, a={x[6]: bare(x, (4, 8, 9)) for x in d['a']})
+    for p in d['g']['places']:
+        g3 = W['p'][p['id']].get('g'); p.update({'g': ['', 0, g3[2]]} if g3 else {})   # how it behaves is part of what a scan says
+    d['no'] = [h[6] for h in d['g']['haunts'] if NOT.search(h[3] or '')] + [x[6] for x in d['a'] if NOT.search(x[4] or '')]
+    for h in d['g']['haunts']: h[3:] = ['', '', h[5], h[6], h[7]]
+    for x in d['a']: x[4:] = ['', '', x[6], x[7]]
+    for f, x in (('data/veil.json', d), ('data/veil-words.json', W)): json.dump(x, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 def build():
     order = {i: n for n, i in enumerate(J('content/order.json'))}
     P = []; SLUG = slugs()
