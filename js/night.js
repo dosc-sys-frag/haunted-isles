@@ -49,5 +49,5 @@ window.Night = (function () {
   const want = new URLSearchParams(location.search).get("night"), AT = {};
   if (document.getElementById("map")) days().then((all) => { const ids = Object.keys(all).filter((k) => (want === "test" ? all[k].some((x) => x[1]) : want ? k === want : all[k].some((x) => x[0] === today.m && x[1] === today.d))); ids.forEach((k) => { AT[k] = [all[k][0][6], all[k][0][5]]; }); if (!ids.length) return;
     const wait = () => (window.__map && window.__map.loaded() ? drawings().then(() => { const I = ids.filter((k) => Drawn.D[k]); if (I.length) start(window.__map, I); }).catch(() => setTimeout(wait, 8000)) : setTimeout(wait, 200)); wait(); });
-  return { one, tile: picture, today, page, away };
+  return { one, drawings, tile: picture, today, page, away };
 })();
