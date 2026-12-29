@@ -286,7 +286,7 @@ James, 29 December 2026, 10:50: "Yes it should". `js/keep.js` puts one line on a
 
 The four sets of lettering are our own files, in `fonts/`, since 29 December 2026. They used to come from Google, so a page waited on two other companies' computers before its words looked right. They're named at the top of `css/base.css` (La Belle Aurore, which is only on the Almanac, at the top of `css/almanac.css`). Never link to Google Fonts: `check.py` stops if a page does.
 
-- Spectral and IM Fell English are on every page, so `tools/head.py` asks for them at once. `veil.html`, `index.html` and `pictures.html` have the same two lines by hand. The rest are fetched when a page has words in them.
+- Spectral and IM Fell English are on every page, so `tools/head.py` asks for them at once. `index.html` and `pictures.html` have the same two lines by hand. `veil.html` doesn't have them, on purpose: they made its Start button half a second later on a slow phone. The rest are fetched when a page has words in them.
 - A file with "more" in its name holds rare letters, and is only fetched by a page that has one.
 - The version is in the file's name. If a file changes, give it a new name, because phones keep them (`sw.js`).
 - A new weight or a new face is another 20 to 50 KB on every page that uses it. Try to do without.
