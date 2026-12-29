@@ -44,6 +44,7 @@ body.page[data-page=account],body.page[data-page=""]{background:#05070d}
 /* joining (27 December 2026): what an account gives, then the fare, then the email. The same panel wherever the site asks for an address. */
 .fj{margin-top:18px;padding:20px 18px 14px;border:1px solid #33301f;border-radius:18px;background:rgba(12,15,20,.9)}
 .fj h2,.fj-here h2{font:400 1.75rem/1.15 var(--display);margin:0 0 10px}.fy-in p.fj-l{margin:0 0 8px;color:var(--ash)}
+.fy-in p.fj-in{margin:0 0 12px;color:var(--bone)}.fy-in .fj-s+.fj-in{margin:6px 0 0}.fj-in button{min-height:44px;padding:0 2px;border:0;background:none;color:var(--wisp);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .fj ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;color:#d6cfbd}.fj li{position:relative;padding-left:26px;line-height:1.4}.fj li::before{content:"\2713";position:absolute;left:2px;color:#e9a24a}
 .fj-fare{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding-top:16px;border-top:1px solid #2a2820}.fy-in .fj-fare p{margin:0;font:400 1.3rem/1.25 var(--display);color:var(--bone)}
 .coin{flex:none;width:76px;height:76px;filter:drop-shadow(0 0 12px rgba(233,162,74,.3))}

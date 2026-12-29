@@ -6,7 +6,7 @@
   const cv = document.getElementById("hl-c"), g = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (x) => { x = cl(x, 0, 1); return x * x * (3 - 2 * x); };
   /* the picture, the part of it that stays in view across and down, how it moves, and how far down a phone's screen that part is held, so that the words don't cover it. The ground in front runs on into the dark */
-  const PLACE = { top: ["dawn", 0.76, 0.62, "land", 0.27], sky: ["sky", 0.42, 0.45, "land"], land: ["land", 0.6, 0.66, "land", 0.37], hill: ["hill", 0.7, 0.62, "in"], sea: ["sea", 0.4, 0.5, "down"] };
+  const PLACE = { top: ["dawn", 0.76, 0.675, "land", 0.27], sky: ["sky", 0.42, 0.45, "land"], land: ["land", 0.6, 0.66, "land", 0.37], hill: ["hill", 0.7, 0.62, "in"], sea: ["sea", 0.4, 0.5, "down"] };
   const P = {}; let W = 0, H = 0, S = [], y = scrollY, want = scrollY, raf = 0, last = 0, mist;
   function get(n, then) { if (P[n]) return; const i = (P[n] = new Image()); i.decoding = "async"; i.onload = () => { i.ok = performance.now(); wake(); then && then(); }; i.onerror = () => then && then(); i.src = "img/" + (n === "light" ? "ab_light" : "hl_" + n) + ".webp"; }
   /* the first picture, then the rest one after another, so that none of them holds up the page */
@@ -50,6 +50,7 @@
   /* where each level begins, where its picture has the screen to itself, and where the next one has taken over */
   function measure() {
     const z = Math.min(1.6, devicePixelRatio || 1); W = innerWidth; H = cv.getBoundingClientRect().height || innerHeight; if (cv.width !== Math.round(W * z) || cv.height !== Math.round(H * z)) { cv.width = Math.round(W * z); cv.height = Math.round(H * z); } g.setTransform(z, 0, 0, z, 0, 0);
+    { /* the stones stand just above the title, wherever it comes on this phone */ const q = document.querySelector(".hl h1").getBoundingClientRect().top + scrollY; PLACE.top[4] = cl((q - 6) / H, 0.16, 0.6); }
     S = [{ id: "top", p: PLACE.top, from: -H, mid: 0 }]; document.querySelectorAll(".hl-lv").forEach((e) => { if (!PLACE[e.id]) return; const q = e.getBoundingClientRect().top + scrollY; S[S.length - 1].to = q; S.push({ id: e.id, p: PLACE[e.id], from: q - H * 0.5, mid: q + H * 0.18, extra: EXTRA[e.id] }); }); S[S.length - 1].to = Math.max(S[S.length - 1].mid + 1, document.documentElement.scrollHeight - innerHeight);
   }
   function frame(now) { raf = 0; const go = Math.abs(want - y) > 0.4; y = calm ? want : y + (want - y) * 0.24; if (go || now - last > 45) { last = now; draw(calm ? 3 : now / 1000); } if (!document.hidden && (!calm || go)) raf = requestAnimationFrame(frame); }
