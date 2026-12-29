@@ -39,6 +39,20 @@ def few(t):
         if o and len(o + z) > 210: break
         o += z
     return o.strip()
+def galleries(g):
+    """The two galleries on Pictures, written into the page itself, so that nothing has to be fetched before they're there and nothing on the page moves when they arrive (James's speed plan, 29 December 2026). A phone and a computer get the same full-size picture, as webp."""
+    import html
+    from PIL import Image
+    e = lambda t: html.escape(str(t), quote=True); s = open('pictures.html', encoding='utf8').read(); n = 0
+    def credit(c): w = e('maker not known' if not c.get('a') or c['a'] in ('Unknown', 'See file page') else c['a']); return (f'<a href="{e(c["u"])}" rel="noopener">{w}</a>' if c.get('u') else w) + (', ' + e(c['l']) if c.get('l') else '')
+    for ul, L in (('gal', g['gal']), ('gal2', g['prints'])):
+        o = ''
+        for x in L:
+            f = f'img/{x["f"]}'
+            if not os.path.exists(f + '.webp'): Image.open(f + '.jpg').convert('RGB').save(f + '.webp', quality=82, method=6)
+            o += f'\n<li><figure><div class="im"><img {"loading=" + chr(34) + "lazy" + chr(34) if n else "fetchpriority=" + chr(34) + "high" + chr(34)} src="{f}.webp" width="{x["w"]}" height="{x["h"]}" alt="{e(x["t"])}"></div><figcaption><b>{e(x["t"])}</b><span class="yr">{e(x["y"])}</span><p>{e(x["cap"])}</p><div class="cred" style="margin-top:8px">{credit(x["c"])}</div></figcaption></figure></li>'; n += 1
+        s, k = re.subn(rf'(<ul class="gal" id="{ul}">).*?(</ul>)', lambda m: m[1] + o + '\n' + m[2], s, flags=re.S); assert k == 1, f'pictures.html has no list called {ul}'
+    open('pictures.html', 'w', encoding='utf8').write(s)
 def split(g):
     """What the pages read in place of data/guide.json, which holds everything and is only for these tools and for the credits on About. js/pics.js puts them back together.
     data/list.json: every place, with what a list, a card or the map shows. data/more/<id>.json: the rest of one place, fetched when it's opened. data/words.json: every place's story and visiting note. data/rest.json: every place's sources, credits and what's nearby. Those two are the second wave: they come in the background once the first is up, so that any place opens at once (James, 29 December 2026, 13:36: "loads the names etc. in the first wave and then after that it starts loading stories").
@@ -51,7 +65,7 @@ def split(g):
         if p.get('et'): q['et'] = {k: p['et'][k] for k in ('f', 'w', 'h')}
         if p['id'] in on: q['say'] = few(p['story'])
         return q
-    W('data/list.json', dict({k: v for k, v in g.items() if k != 'witches'}, places=[light(p) for p in g['places']]))
+    W('data/list.json', dict({k: v for k, v in g.items() if k not in ('witches', 'gal', 'prints')}, places=[light(p) for p in g['places']]))
     W('data/words.json', {p['id']: [p['story'], p['rec'], p['visit']] for p in g['places']})
     W('data/rest.json', {p['id']: {k: p[k] for k in LONG + ('im', 'et') if k not in ('story', 'rec', 'visit') and p.get(k) is not None} for p in g['places']})
     os.makedirs('data/more', exist_ok=True); ids = {p['id'] for p in g['places']}
@@ -162,7 +176,7 @@ def build():
     for e in J('content/calendar.json'):
         if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text'], e['kind'], AT[e['link']]['lat'], AT[e['link']]['lon']])
     json.dump(nights, open('data/nights.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    veil(out); split(out)
+    veil(out); split(out); galleries(out)
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
     import customs; customs.write()
