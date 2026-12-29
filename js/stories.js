@@ -3,7 +3,7 @@
   "use strict";
   /* Fetch every story, and later the map, so that opening one doesn't wait for anything. Not in the first few seconds: that's when the fire is lit and the sound comes up, and a phone hasn't the room for all of it at once (James, 28 December 2026: it was making things "lag and clash") */
   setTimeout(() => Ahead([...document.querySelectorAll(".door")].map((a) => a.getAttribute("href"))), 5000);
-  setTimeout(() => Ahead(["index.html", "data/guide.json", "js/maplibre-4.7.1.js", "audio/humpback.mp3"]), 11000);
+  setTimeout(() => Ahead(["index.html", "js/maplibre-4.7.1.js", "audio/humpback.mp3"]), 11000);
   addEventListener("hi-leaving", () => { stop(true); });
   const cv = document.getElementById("scene"), sc = Scenes.moor(cv, innerWidth < 900 && innerHeight > innerWidth ? 0.05 : 0), calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let W = 0, H = 0, last = 0, on = true;
   const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); if (innerWidth === W && Math.abs(innerHeight - H) < 120) return; W = innerWidth; H = Math.max(innerHeight, cv.clientHeight); cv.width = W * d; cv.height = H * d; sc.size(cv.width, cv.height); };

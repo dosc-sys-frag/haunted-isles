@@ -32,15 +32,34 @@ def slugs():
         if s in S.values(): s = b + '-' + c['id']
         S[c['id']] = s
     json.dump(S, open(f, 'w', encoding='utf8'), ensure_ascii=False, indent=0, sort_keys=True); return S
+def few(t):
+    """The first few sentences, as many as a card shows."""
+    o = ''; t = (t or '').split('\n\n')[0]
+    for z in re.findall(r'[^.!?]+[.!?]+["\u201d\u2019\']?\s*', t) or [t]:
+        if o and len(o + z) > 210: break
+        o += z
+    return o.strip()
+def split(g):
+    """What the pages read in place of data/guide.json, which holds everything and is only for these tools and for the credits on About. js/pics.js puts them back together.
+    data/list.json: every place, with what a list, a card or the map shows. data/more/<id>.json: the rest of one place, fetched when it's opened. data/words.json: every place's story and visiting note, for a search, and for reading with no signal.
+    A new field on a place goes in the list by itself. One that's long and only shows when the place is open goes in LONG."""
+    LONG = ('story', 'rec', 'src', 'visit', 'near', 'ex', 'hear', 'site', 'file', 'tale', 'custom')
+    on = {o[1] for s in J('data/shapes.json') for o in s.get('on', []) if o[0] == 'p'}; W = lambda f, o: open(f, 'w', encoding='utf8').write(json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+    def light(p):
+        q = {k: v for k, v in p.items() if k not in LONG and k not in ('im', 'et') and v is not None}
+        if p.get('im'): q['im'] = {k: p['im'][k] for k in ('f', 'p') if p['im'].get(k)}
+        if p.get('et'): q['et'] = {k: p['et'][k] for k in ('f', 'w', 'h')}
+        if p['id'] in on: q['say'] = few(p['story'])
+        return q
+    W('data/list.json', dict({k: v for k, v in g.items() if k != 'witches'}, places=[light(p) for p in g['places']]))
+    W('data/words.json', {p['id']: [p['story'], p['rec'], p['visit']] for p in g['places']})
+    os.makedirs('data/more', exist_ok=True); ids = {p['id'] for p in g['places']}
+    for f in glob.glob('data/more/*.json'):
+        if os.path.basename(f)[:-5] not in ids: os.remove(f)
+    for p in g['places']: W(f'data/more/{p["id"]}.json', {k: p[k] for k in LONG + ('im', 'et') if p.get(k) is not None})
 def veil(g):
     """data/veil.json: what the camera page needs and nothing more, in one file. Each place's words are cut to the few sentences that a card shows (few() in js/veil.js, which gives the same again). A new field on a place goes in by itself: only the long ones in HEAVY are left out."""
     HEAVY = {'src', 'visit', 'near', 'rec', 'ex', 'hear', 'site', 'file', 'tale', 'custom', 'on', 'era', 'nat'}
-    def few(t):
-        o = ''; t = (t or '').split('\n\n')[0]
-        for z in re.findall(r'[^.!?]+[.!?]+["\u201d\u2019\']?\s*', t) or [t]:
-            if o and len(o + z) > 210: break
-            o += z
-        return o.strip()
     def place(p): q = {k: v for k, v in p.items() if k not in HEAVY and v is not None}; q['story'] = few(p['story'] or p['rec']); q.update({k: {x: p[k][x] for x in ('f', 'p') if p[k].get(x)} for k in ('im', 'et') if p.get(k)}); return q
     def line(l): q = {k: l[k] for k in ('id', 'n', 'k', 'll', 'm', 'who') if l.get(k)}; q['note'] = few(l.get('note')); q.update({'story': [few(l['story'][0])]} if l.get('story') else {}); return q
     json.dump(dict(g=dict(places=[place(p) for p in g['places']], haunts=g['haunts'], leys=[line(l) for l in g['leys']]), a=J('data/ancient.json'), s=J('data/shapes.json'), w=J('data/ghosts.json')), open('data/veil.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
@@ -130,7 +149,7 @@ def build():
     for e in J('content/calendar.json'):
         if not e['link'].startswith('h:'): nights.setdefault(e['link'], []).append([e['month'], e['day'], e['label'], e['text'], e['kind'], AT[e['link']]['lat'], AT[e['link']]['lon']])
     json.dump(nights, open('data/nights.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    veil(out)
+    veil(out); split(out)
     subprocess.run([sys.executable, 'tools/pages.py'], check=True, stdout=subprocess.DEVNULL)
     import stories; stories.write()
     import customs; customs.write()

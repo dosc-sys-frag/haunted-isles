@@ -125,7 +125,7 @@ def place(c, P, new=False):
 # ---------- everything joined to the places ----------
 slug = lambda n: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', n.lower())).strip('-')
 def connected():
-    E, W = [], []; G = J('data/guide.json'); P = G['places']; I = {p['id'] for p in P}; C = {os.path.basename(f)[:-5] for f in glob.glob('content/places/*.json')}
+    E, W = [], []; G = J('data/guide.json'); E += [f'{f} fetches data/guide.json, which is over 400 KB: use Guide(), More(p) or Words(G) in js/pics.js' for f in glob.glob('js/*.js') if f != 'js/read.js' and re.search(r'(Get|fetch|J)\("data/guide', open(f, encoding='utf8').read())]; LI = {p['id'] for p in J('data/list.json')['places']}; E += [] if LI == {p['id'] for p in G['places']} == set(J('data/words.json')) == {os.path.basename(f)[:-5] for f in glob.glob('data/more/*.json')} else ['the light list, the search file and data/more/ don\'t have the same places as data/guide.json: run tools/build.py']; P = G['places']; I = {p['id'] for p in P}; C = {os.path.basename(f)[:-5] for f in glob.glob('content/places/*.json')}
     for i in ('knucker', 'brigidwell', 'scarborough', 'shovell', 'carabrownie'):   # the ferryman's star: js/coins.js
         if i not in I: E.append(f"{i} has gone, and it's one of the five points of the ferryman's star (ADDING.md)")
     # Beyond the veil shows whatever is on the map by itself, but somebody has to say what each ghost looks like (James, 28 December 2026: "when we update something on the site, whatever it is, it also gets updated on the veil")

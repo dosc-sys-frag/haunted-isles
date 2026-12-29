@@ -12,7 +12,7 @@
   const fold = $("#credits") && $("#credits").closest("details");
   if (fold && !fold.open) { await new Promise((ok) => fold.addEventListener("toggle", ok, { once: true })); $("#credits").innerHTML = "<li>Fetching the list</li>"; }
 
-  const G = await Get("data/guide.json"), S = G.places;
+  const G = $("#credits") ? await Get("data/guide.json") : await Guide(), S = G.places;
   if (G.hero && G.hero.c && $("#hero-cred")) $("#hero-cred").innerHTML = "Wistman's Wood. Photo: " + credit(G.hero.c);
 
   [["#gal", G.gal], ["#gal2", G.prints || []]].forEach(([ul, list]) => { if ($(ul)) list.forEach((g) => { const li = el("li");
