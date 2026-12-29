@@ -17,7 +17,7 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #start .v-sm{font-size:.95rem;color:var(--ash)}
 #go,.v-from button,#foot button,#card button,#as,#put,.v-end a{min-height:44px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(169,216,210,.08);color:var(--wisp);padding:0 14px;cursor:pointer;touch-action:manipulation}
 #go{min-height:52px;padding:0 22px;border-color:#d9a05a;background:rgba(217,144,63,.14);color:#ffcf87;font-size:1.1rem}
-#ex{min-height:48px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(169,216,210,.08);color:var(--wisp);padding:0 18px}
+#lend,#ex{min-height:48px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(169,216,210,.08);color:var(--wisp);padding:0 18px}
 #go:disabled{opacity:.6}
 .v-from{display:flex;flex-wrap:wrap;gap:8px}
 #say{position:fixed;left:16px;right:16px;top:calc(26px + env(safe-area-inset-top,0px));margin:auto;max-width:520px;background:rgba(13,16,15,.9);border:1px solid var(--moss);border-radius:12px;padding:10px 14px;font-size:.98rem;line-height:1.4;white-space:pre-line;pointer-events:none}
@@ -25,12 +25,7 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #as,#put{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(13,16,15,.88)}
 #foot{position:fixed;left:0;right:0;bottom:0;padding:26px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(4,7,10,.8) 34%);font-size:.88rem;line-height:1.35}
 #foot>*{max-width:640px;margin-left:auto;margin-right:auto}
-.v-sl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.v-sl b{white-space:nowrap}
 #ground{opacity:var(--gr,.22)}
-.v-sl span{color:var(--ash)}
-.v-sl b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
-.v-sl input{display:block;width:100%;height:36px;margin:0;accent-color:var(--wisp)}
 .v-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:4px}
 #foot .v-bar button{border:0;background:none;padding:0;font-size:.88rem;line-height:1.25}
 #stop{justify-self:start;text-align:left}
@@ -43,7 +38,6 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #aim button{pointer-events:auto;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(169,216,210,.4);background:rgba(13,16,15,.6);color:var(--wisp)}
 .aimed #say{top:calc(140px + env(safe-area-inset-top,0px))}
 #to{font:400 1.25rem/1.3 var(--display)}
-#foot #scan{width:76px;height:76px;border-radius:50%;border:1.5px solid #d9a05a;background:rgba(217,144,63,.16);color:#ffcf87;font-size:1.05rem;box-shadow:0 0 0 5px rgba(217,160,90,.1),0 0 26px rgba(255,190,110,.2)}
 .scanning #foot{opacity:0;pointer-events:none;transition:opacity .3s}
 #card{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;max-height:52vh;overflow:auto;margin:auto;background:rgba(10,14,16,.93);border:1px solid var(--moss);border-radius:16px;padding:16px;font-size:1rem;line-height:1.45}
 #card p{margin:10px 0 0}
@@ -62,7 +56,7 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #nums dt{color:var(--ash)}
 #nums dd{margin:0}
 [hidden]{display:none!important}
-@media (max-height:480px){#start{justify-content:flex-start}#card{max-height:80vh}#foot #scan{width:56px;height:56px}.v-bar{margin-top:0}}
+@media (max-height:480px){#start{justify-content:flex-start}#card{max-height:80vh}.v-bar{margin-top:0}}
 #see,#words{transition:opacity 2.5s}
 .walking #see,.walking #words{opacity:.5}
 .walking #ground{opacity:calc(var(--gr,.22) * .5);transition:opacity 2.5s}
@@ -72,16 +66,16 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #foot .v-ch button[aria-pressed=true]{color:var(--wisp);border-color:var(--wisp);background:rgba(169,216,210,.16)}
 .v-ch:after{content:"";flex:0 0 30px}
 /* trying them out, one by one */
-#try{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:0 16px;font-size:.9rem;color:var(--ash)}
+#try{position:fixed;left:0;right:0;bottom:calc(122px + env(safe-area-inset-bottom,0px));padding:0 16px;font-size:.9rem;color:var(--ash)}
 #try label{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto 6px}
 #try input{flex:1;height:36px;accent-color:var(--wisp)}
 #try div{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;max-width:640px;margin:auto}
 #try div::-webkit-scrollbar{display:none}
 #try button{flex:none;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid rgba(168,164,148,.35);background:rgba(8,12,14,.6);color:var(--ash)}
 #try button[aria-pressed=true]{color:#ffcf87;border-color:#d9a05a;background:rgba(217,144,63,.16)}
-.trying .v-sl,.trying .v-ch,.trying #scan,.trying #nums,.trying #put{display:none!important}
+.trying #nums,.trying #put{display:none!important}
 .trying #foot{background:linear-gradient(transparent,rgba(4,7,10,.8))}
-.trying #card{bottom:calc(176px + env(safe-area-inset-bottom,0px));max-height:42vh}
+.trying #card{bottom:calc(20px + env(safe-area-inset-bottom,0px));max-height:42vh}
 .scanning #try{opacity:.35}
 /* after a scan the card keeps low, so that what it's talking about can be seen */
 #card.v-scan,.trying #card.v-scan{bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:36vh;font-size:.97rem;background:rgba(10,14,16,.86)}
@@ -93,21 +87,18 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #start details{color:var(--ash)}#start summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#start details p{margin:0 0 10px!important}
 .v-go2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.v-get{display:inline-flex;align-items:center;min-height:44px}
 .v-more summary{justify-content:space-between}.v-more summary:after{content:"+";font-size:1.4rem;line-height:1;color:var(--wisp)}.v-more details[open] summary:after{content:"\2212"}
-.v-two{display:flex;gap:14px;align-items:center}#foot #find{width:76px;height:76px;padding:0 8px;border-radius:50%;border:1.5px solid rgba(169,216,210,.6);background:rgba(169,216,210,.1);font-size:.95rem;line-height:1.15}
-.trying #find{display:none}
-@media (max-height:480px){#foot #find{width:56px;height:56px;font-size:.78rem}}
 /* the compass: the card turns, the notch at the top stays, and the amber mark is what they're going to */
-#rose{position:fixed;right:12px;top:calc(154px + env(safe-area-inset-top,0px));width:104px;height:104px;padding:0;border:0;border-radius:50%;background:none;touch-action:manipulation}
-#rose canvas{display:block;width:104px;height:104px;will-change:transform}
+#rose{position:fixed;right:12px;top:calc(150px + env(safe-area-inset-top,0px));width:78px;height:78px;padding:0;border:0;border-radius:50%;background:none;touch-action:manipulation}
+#rose canvas{display:block;width:78px;height:78px;will-change:transform}
 #rose i{position:absolute;inset:0;will-change:transform}#rose i:before{content:"";position:absolute;left:50%;top:2px;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(rgba(255,232,190,.95) 0,rgba(255,176,96,.75) 34%,rgba(255,150,70,0) 72%)}
 #rose u{position:absolute;left:50%;top:-9px;margin-left:-5px;width:10px;height:15px;background:radial-gradient(closest-side,rgba(246,226,178,.85),rgba(214,160,88,.3) 45%,transparent)}
 #rose canvas{opacity:.92}
 .scanning #rose{opacity:.25}
 @media (max-height:480px){#rose{top:auto;bottom:70px;right:14px}}
-.v-bar span{gap:0}#foot .v-bar span button{min-height:40px}#camb{text-align:right}.trying .v-bar{grid-template-columns:1fr 1fr}.trying .v-two{display:none}
+.v-bar span{gap:0}#foot .v-bar span button{min-height:40px}#camb{text-align:right}
 /* the bar at the foot never swallows a tap that was meant for what's behind it. It did, when it got taller (James, 28 December, 16:44) */
 #foot{pointer-events:none}#foot button,#foot input,#foot label,#foot .v-ch{pointer-events:auto}
-#try{z-index:2}.trying .v-bar{grid-template-columns:auto 1fr}.trying .v-bar span{display:flex;gap:16px;justify-content:flex-end}.trying .v-bar button{white-space:nowrap}
+#try{z-index:2}
 #say{z-index:3}
 
 /* the first page has the site's bar, because the bar is how people get here (James, 28 December 2026). Once the camera's on there's nothing but the camera */
@@ -120,3 +111,52 @@ body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-menu,b
 .trying:has(#card.v-scan:not([hidden])) #try{display:none}
 /* a building has come through (js/veil-walls.js). It's on the same sheet as the ground, which is made faint by its own dots and not by the sheet */
 .walled #ground{opacity:1}.walled.walking #ground{opacity:.7}
+
+/* ---------- one round button, and the rest put away ---------- James, 29 December 2026: "it's getting really busy" */
+#foot{padding-top:40px;background:linear-gradient(transparent,rgba(4,7,10,.72) 60%)}
+#foot #find{width:92px;height:92px;padding:0 8px;border-radius:50%;border:1.5px solid rgba(169,216,210,.65);background:rgba(10,18,22,.62);color:var(--wisp);font-size:1.05rem;line-height:1.15;box-shadow:0 0 0 5px rgba(169,216,210,.08);transition:border-color .6s,color .6s,box-shadow .6s,background .6s}
+#foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.72);color:#ffcf87;box-shadow:0 0 0 6px rgba(217,160,90,.13),0 0 30px rgba(255,190,110,.3);animation:v-hot 2.6s ease-in-out infinite}
+#foot #find.busy{animation:none;opacity:.75;font-size:.98rem}
+@keyframes v-hot{50%{box-shadow:0 0 0 10px rgba(217,160,90,.07),0 0 40px rgba(255,190,110,.42)}}
+@media (prefers-reduced-motion:reduce){#foot #find.hot{animation:none}}
+#foot #zero{display:block;min-height:40px;margin:0 auto 12px;padding:0 16px;border-radius:20px;background:rgba(8,12,14,.6);font-size:.92rem}
+/* ---------- what's on the screen goes by what they're doing ---------- James, 29 December 2026: "It's not contextual... Prioritize stories". The body has m-look, m-way, m-with, m-done or m-try (doing() in js/veil.js) */
+#lay{position:fixed;left:0;right:0;top:calc(12px + env(safe-area-inset-top,0px));padding:0 14px 2px;margin:0!important}
+#lay button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(168,164,148,.4);background:rgba(8,12,14,.55);color:var(--ash);font-size:.92rem;touch-action:manipulation}
+#lay button[aria-pressed=true]{color:var(--wisp);border-color:var(--wisp);background:rgba(40,70,72,.6)}
+body:not(.m-look) #lay,body:not(.m-look) #tales,body:not(.m-look) #dials,body:not(.m-look) #dial,body:has(#foot[hidden]) #lay{display:none}
+.scanning #lay{opacity:0;pointer-events:none}
+.m-look #say{top:calc(64px + env(safe-area-inset-top,0px))}.m-look #zm,body:not(.m-try) #aim button{display:none}
+#tales{display:flex;gap:10px;margin:0 -16px 10px;padding:0 16px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;pointer-events:auto}
+#tales::-webkit-scrollbar{display:none}
+#tales>div{flex:none;width:min(300px,78vw);scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid rgba(169,216,210,.32);border-radius:14px;background:rgba(9,13,16,.84);padding:10px 14px 4px;cursor:pointer}
+#tales>div:first-child{border-color:rgba(217,160,90,.55);background:rgba(24,17,10,.86)}
+#tales small{color:#c9a56c;font-size:.88rem}#tales b{font:400 1.28rem/1.2 var(--display);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tales p{margin:2px 0 0;font-size:.95rem;line-height:1.32;color:#d9d3c2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tales span{display:flex;gap:22px;margin-top:auto}#foot #tales button{border:0;background:none;padding:0;min-height:44px;font-size:.98rem}#foot #tales button:first-child{color:#ffcf87}
+#dials{display:grid;grid-template-columns:repeat(4,1fr)}
+#foot #dials button{min-height:48px;border:0;border-radius:0;background:none;padding:2px 0;line-height:1.25;font-size:.85rem;color:var(--ash);text-align:center}
+#dials b{display:block;font-weight:500;font-size:1rem;color:var(--bone);font-variant-numeric:tabular-nums;white-space:nowrap}
+#foot #dials button[aria-pressed=true]{color:var(--wisp);box-shadow:inset 0 -2px 0 -0px rgba(169,216,210,.75)}#dials button[aria-pressed=true] b{color:#fff}
+#dial{display:block;width:100%;height:44px;margin-top:2px;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none;background:repeating-linear-gradient(90deg,rgba(220,238,234,.8) 0 1.5px,transparent 1.5px 10%) 50% 50%/calc(100% - 26px) 18px no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.45) 0 1px,transparent 1px 2%) 50% 50%/calc(100% - 26px) 9px no-repeat}
+#dial::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:40px;border:0;background:radial-gradient(closest-side,rgba(255,190,110,.35),transparent),linear-gradient(#ffcf87,#ffcf87) 50% 50%/3px 32px no-repeat}
+#dial::-moz-range-thumb{width:28px;height:40px;border:0;border-radius:0;background:linear-gradient(#ffcf87,#ffcf87) 50% 50%/3px 32px no-repeat}
+#foot .v-bar{margin-top:8px}#foot .v-bar #stop,#foot .v-bar #tale{min-height:48px;font-size:1rem;text-shadow:0 0 8px #04070a,0 0 3px #04070a}
+.m-look #foot #find{width:84px;height:84px;font-size:1rem}
+#side{justify-self:end;display:flex;gap:4px}#foot .v-bar #side button{min-width:44px;min-height:48px}#side svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+#side svg{position:relative}#side button[aria-pressed=false]{opacity:.62;position:relative}#side button[aria-pressed=false]:after{content:"";position:absolute;left:50%;top:50%;width:32px;height:1.6px;margin:-.8px 0 0 -16px;background:currentColor;transform:rotate(-45deg)}
+body:not(.m-look):not(.m-try) #camb,body:not(.m-look):not(.m-try) #snd{display:none}
+/* with a story there are two plain ways out of it, one each side: away, and into the words */
+:is(.m-way,.m-with,.m-done) #foot .v-bar :is(#stop,#tale){padding:0 18px;border:1px solid rgba(169,216,210,.45);border-radius:24px;background:rgba(10,18,20,.7)}
+.m-with #foot #find{width:104px;height:104px;font-size:1.12rem}
+#card.v-told{max-height:44vh}body:has(#card:not([hidden])) #zm{display:none}
+/* the tag that a scan leaves on a ghost */
+#tag{position:fixed;left:0;top:0;max-width:min(218px,58vw);min-height:44px;padding:9px 13px 10px;border-radius:4px 14px 14px 14px;border:1px solid rgba(169,216,210,.5);background:rgba(8,16,20,.8);color:#dcefe9;text-align:left;box-shadow:0 0 22px rgba(120,210,196,.16);touch-action:manipulation;z-index:1}
+#tag b{display:block;font:400 1.18rem/1.2 var(--display);color:#fff}
+#tag span{display:block;font-size:.92rem;line-height:1.35}
+#tag:disabled{opacity:.9}
+.v-read{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0 0;padding:10px 12px;border:1px solid rgba(169,216,210,.28);border-radius:10px;background:rgba(169,216,210,.05);font-size:.96rem}
+.v-read dt{color:var(--ash)}.v-read dd{margin:0;color:#dcefe9}
+@media (max-height:480px){#tales{display:none}#foot #find,.m-look #foot #find,.m-with #foot #find{width:64px;height:64px;font-size:.84rem}#foot{padding-top:14px}#rose{top:auto;bottom:90px}}
+
+#lend{display:block;margin:0 0 10px;color:#ffcf87;border-color:rgba(217,160,90,.6)}#lend[hidden],#hollows[hidden]{display:none}

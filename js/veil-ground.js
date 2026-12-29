@@ -54,7 +54,7 @@ window.Ground = function (cv) {
 
   /* ---------- drawing ---------- */
   const rim = (az) => { const i = Math.round(((az / 360 + 1) % 1) * AZ) % AZ; return lv.length && eyeAt !== null ? slope[i * RG + RG - 1] : 0; };   /* the top of the land that way as it is being drawn */
-  const api = { shift, lite: 0, rim, skyline, fine, here, at, eye, hidden, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false }; if (!gl) return api;
+  const api = { shift, lite: 0, sharp: false, shown: 1, grown: 1, /* how much of a building there is to see, and how far up it has come */ rim, skyline, fine, here, at, eye, hidden, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false }; if (!gl) return api;
   const HEAD = "#version 300 es\nprecision highp float;", CAM = "uniform vec3 R,U,F;uniform vec2 K,O;uniform float E;vec4 cam(vec3 p){p.z-=E;float w=dot(F,p);return vec4(dot(R,p)*K.x,dot(U,p)*K.y,w*1.00004-3.0,w);}";
   const make = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, HEAD + s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); } gl.bindAttribLocation(p, 0, "a"); gl.bindAttribLocation(p, 1, "b"); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const m = gl.getActiveUniform(p, i).name; u[m] = gl.getUniformLocation(p, m); } return { p, u }; };
   const land = make(CAM + "layout(location=0) in vec3 a;void main(){gl_Position=cam(vec3(a.xy-O,a.z));}", "out vec4 o;void main(){o=vec4(0.);}");
@@ -78,13 +78,13 @@ window.Ground = function (cv) {
   /* V: right, up and forward. f: dots to a unit of slope. t: seconds. scan: seconds since the scan began, or below nought */
   api.walls = (d) => { if (!WALL) { if (!d) return; WALL = Walls(gl, CAM, make, M); } WALL.set(d); if (me) raise(); }; api.walled = () => !!WALL && WALL.on(); api.behind = (e, no, z) => !!WALL && WALL.behind(e, no, z, eyeAt === null ? 1.6 : eyeAt, OX, OY); api.wall = () => WALL && WALL.size();
   api.draw = function (V, f, W, Hh, z, t, far, scan, solid, soft = 1) {   /* soft: how strong the dots are over the camera, when there are walls to draw as well */   /* solid: how strong the dots are when the hills are drawn too, or nothing when the camera shows them */
-    if (lost) return; const D = Math.min(api.lite ? 0.8 : 1.2, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(Hh * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
+    if (lost) return; const D = Math.min(api.sharp ? 1.5 : api.lite ? 0.8 : 1.2, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(Hh * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
     gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P); gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, LIT); dirty = false; }
     gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
     const put = (x) => { gl.useProgram(x.p); gl.uniform3fv(x.u.R, V.r); gl.uniform3fv(x.u.U, V.u); gl.uniform3fv(x.u.F, V.f); gl.uniform2f(x.u.K, 2 * f / W, 2 * f / Hh); gl.uniform1f(x.u.E, z); gl.uniform2f(x.u.O, OX, OY); };
     put(solid ? hills : land); gl.disable(gl.BLEND); if (!solid) gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
     put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.uniform1f(motes.u.G, solid || soft); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
-    if (WALL && WALL.on()) { WALL.look(hidden, performance.now()); WALL.draw(put, t, D, solid ? 1 : 0.95); }
+    if (WALL && WALL.on()) { WALL.look(hidden, performance.now()); WALL.draw(put, t, D, (solid ? 1 : 0.95) * api.shown, api.grown); }
   };
   return api;
 };

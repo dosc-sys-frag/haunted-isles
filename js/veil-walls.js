@@ -6,17 +6,18 @@ window.Walls = function (gl, CAM, make, M) {
   "use strict";
   const RAD = Math.PI / 180, BIG = 12; let data = null, n = 0, m = 0, SEG = [], VIS = null, DUST = [], next = 0;
   const face = make(CAM + "layout(location=0) in vec3 a;layout(location=1) in vec4 b;layout(location=3) in float s;out vec4 q;out float d,e;void main(){e=s;vec3 p=vec3(a.xy-O,a.z);q=b;d=length(p.xy);gl_Position=cam(p);}",
-    `in vec4 q;in float d,e;uniform float T,A;out vec4 o;
+    `in vec4 q;in float d,e;uniform float T,A,G;out vec4 o;
     float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
     float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     void main(){float u=q.x,y=q.y,top=q.z,w=abs(q.w),px=max(fwidth(y),.02);
     float notch=q.w<0.?smoothstep(.33,.33+min(.14,fwidth(u)/3.6+.03),abs(fract(u/3.6)-.5)):0.,edge=top-notch*1.15*smoothstep(1100.,420.,d)-1.7*pow(no(vec2(u*.09+3.,T*.02)),3.),up=smoothstep(edge+px*.5,edge-px-.35,y);if(up<.01)discard;
+    float gw=y-(G*1.35-.12)*(top+3.)-2.2*(no(vec2(u*.16,3.))-.5)-1.6*(no(vec2(u*.7,9.))-.5);if(G<1.&&gw>0.)discard;float lit=G<1.?exp(gw*1.5):0.;   /* it comes up out of the ground, and the edge it has got to is bright */
     float a=no(vec2(u*.11,y*.13)+vec2(T*.03,-T*.05)),b=no(vec2(u*.55,y*.8)+7.),k=no(vec2(u*.035-T*.02,3.)),stone=.7+.3*no(vec2(u*2.1,y*3.2));
     float mist=smoothstep(-.5,top*.55,y),rim=exp(-max(0.,edge-y)*.8);
     float g=(.05+.85*a*a*a+.34*b*a)*mix(1.,stone,smoothstep(120.,20.,d))*(.18+1.35*k*k)*(.04+.96*mist)+rim*(.07+.36*a*k);
-    if(e<.01)discard;g*=e*w*A*up*mix(.62,1.,smoothstep(700.,60.,d))*smoothstep(3.,14.,d);
+    if(e<.01)discard;g=g*(G<1.?.75:1.)+lit*.8;g*=e*w*A*up*mix(.62,1.,smoothstep(700.,60.,d))*smoothstep(3.,14.,d);
     vec3 c=mix(vec3(.36,.56,.68),vec3(.78,.93,.97),clamp(g*1.5,0.,1.));o=vec4(c*g,g*.5);}`);
-  const dust = make(CAM + `layout(location=0) in vec3 a;layout(location=1) in vec4 b;layout(location=3) in float s0;uniform float T,L,A;out float g;void main(){vec3 p=vec3(a.xy-O,a.z);float s=b.x*6.283,r=fract(T*(.02+.03*b.y)+b.x);p.z+=r*r*(2.+5.*b.y);p.xy+=.5*vec2(sin(T*.3+s*5.),cos(T*.27+s*3.));float d=length(p.xy);g=s0*abs(b.w)*A*sin(r*3.1416)*(.35+.4*sin(T*(.4+b.y)+s*9.))*smoothstep(4.,16.,d);gl_Position=cam(p);gl_PointSize=L*clamp(1.6+70./(d+14.),1.8,6.);}`,
+  const dust = make(CAM + `layout(location=0) in vec3 a;layout(location=1) in vec4 b;layout(location=3) in float s0;uniform float T,L,A,G;out float g;void main(){vec3 p=vec3(a.xy-O,a.z);float s=b.x*6.283,r=fract(T*(.02+.03*b.y)+b.x);p.z+=r*r*(2.+5.*b.y);p.xy+=.5*vec2(sin(T*.3+s*5.),cos(T*.27+s*3.));float d=length(p.xy);g=s0*G*abs(b.w)*A*sin(r*3.1416)*(.35+.4*sin(T*(.4+b.y)+s*9.))*smoothstep(4.,16.,d);gl_Position=cam(p);gl_PointSize=L*clamp(1.6+70./(d+14.),1.8,6.);}`,
     "in float g;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.,a=max(0.,g)*(1.-smoothstep(.1,1.,r));o=vec4(vec3(.72,.9,.95)*a,a*.2);}");
   const box = (x) => { const va = gl.createVertexArray(), vb = gl.createBuffer(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12); const eb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, eb); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 0, 0); return { va, vb, eb }; }, F = box(), P = box();
   /* the walls stood up on the real ground, whenever the ground is laid out again. me: where they are. at: the height of the ground there */
@@ -44,8 +45,8 @@ window.Walls = function (gl, CAM, make, M) {
     return false;
   }
   /* put: fills in where the camera is. A hill in front of a wall fades it and never cuts it off, so it's all drawn once, faintly, whatever is in the way, and then again where nothing is */
-  function draw(put, t, D, a) {
-    if (!n || !VIS) return; const go = (x, B, c, k) => { put(x); gl.uniform1f(x.u.T, t); gl.uniform1f(x.u.A, k * a); if (x.u.L) gl.uniform1f(x.u.L, D); gl.bindVertexArray(B.va); gl.drawArrays(x === dust ? gl.POINTS : gl.TRIANGLES, 0, c); };
+  function draw(put, t, D, a, grown = 1) {
+    if (!n || !VIS || a < 0.01 || grown <= 0) return; const go = (x, B, c, k) => { put(x); gl.uniform1f(x.u.T, t); gl.uniform1f(x.u.A, k * a); gl.uniform1f(x.u.G, grown); if (x.u.L) gl.uniform1f(x.u.L, D); gl.bindVertexArray(B.va); gl.drawArrays(x === dust ? gl.POINTS : gl.TRIANGLES, 0, c); };
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); go(face, F, n, 0.06); gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true); gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); go(face, F, n, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true); gl.depthMask(false);
     go(face, F, n, 1); go(dust, P, m, 0.9);

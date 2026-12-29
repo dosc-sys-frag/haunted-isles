@@ -128,8 +128,20 @@ def connected():
     E, W = [], []; G = J('data/guide.json'); P = G['places']; I = {p['id'] for p in P}; C = {os.path.basename(f)[:-5] for f in glob.glob('content/places/*.json')}
     for i in ('knucker', 'brigidwell', 'scarborough', 'shovell', 'carabrownie'):   # the ferryman's star: js/coins.js
         if i not in I: E.append(f"{i} has gone, and it's one of the five points of the ferryman's star (ADDING.md)")
+    # Beyond the veil shows whatever is on the map by itself, but somebody has to say what each ghost looks like (James, 28 December 2026: "when we update something on the site, whatever it is, it also gets updated on the veil")
+    look = J('content/ghosts.json'); seen = set(re.findall(r'(\w+): "', re.search(r'const NAMES = \{(.*?)\}', open('js/veil-ghosts.js', encoding='utf8').read())[1])); kinds = set(re.findall(r'(\w+): \["', re.search(r'const CLASS = \{(.*?)\n  \}', open('js/veil-reading.js', encoding='utf8').read(), re.S)[1])); hs = [p['id'] for p in P if p['k'] == 'haunt'] + [h['id'] for h in J('content/haunts.json')]
+    for i in hs:
+        if i not in look: E.append(f"{i} is a haunting, and content/ghosts.json doesn't say what a phone shows there (ADDING.md, \"What the ghost at each place looks like\")")
+    for i, v in look.items():
+        if len(v) < 3 or v[2] not in kinds: E.append(f"content/ghosts.json doesn't say what class of ghost {i} has. It's the third word: {', '.join(sorted(kinds))}")
+        if len(i) > 20 or not re.fullmatch('[a-z0-9]+', i): E.append(f"{i} is too long to be kept when somebody scans it: 20 small letters and numbers at most")
+        if v[0] not in seen: E.append(f"content/ghosts.json gives {i} a \"{v[0]}\", which js/veil-ghosts.js can't draw")
     for f in ['sitemap.xml'] + glob.glob('data/*.json'):
         if "ferryman's star" in open(f, encoding='utf8').read().lower(): E.append(f"{f} gives away the ferryman's star, which is a secret until somebody finds it")
+    for w in J('content/holloways.json'):
+        for k in ('id', 'n', 'pl', 'tag', 'text', 'visit', 'src', 'who'):
+            if not w.get(k): E.append(f"the hollow way {w.get('id')} has no {k} (ADDING.md, \"Hollow ways\")")
+        if len(w['ll']) < 3 or any(not (-11 < q[0] < 2 and 49.8 < q[1] < 61) for q in w['ll']): E.append(f"the route of the hollow way {w['id']} isn't right")
     H = J('content/haunts.json')
     if I != C: E.append(f'the built file and content/ differ: {sorted(I ^ C)}. Run build.py')
     want = len(H) + sum(p['k'] != 'stones' for p in P)

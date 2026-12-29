@@ -9,7 +9,7 @@ window.Trips = (function () {
   const favs = () => read("hi-favs", {});
   const isFav = (id) => { const f = favs()[id]; return !!(f && f[1]); };
   const setFav = (id, on) => { const f = favs(); f[id] = [now(), on ? 1 : 0]; write("hi-favs", f); tell(); return on; };
-  const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1] && !/^coin(star|knucker|brigidwell|scarborough|shovell|carabrownie)$/.test(id))   /* what js/coins.js keeps beside them */.sort((a, b) => f[b][0] - f[a][0]); };
+  const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1] && !/^(coin(star|knucker|brigidwell|scarborough|shovell|carabrownie)$|scan)/.test(id))   /* what js/coins.js and js/veil-reading.js keep beside them */.sort((a, b) => f[b][0] - f[a][0]); };
 
   /* trips: [{ k, n, d, w, s: [ids], t, gone }] */
   const all = () => { const v = read("hi-trips", []); return Array.isArray(v) ? v : []; };
