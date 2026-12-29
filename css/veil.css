@@ -124,7 +124,7 @@ body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-menu,b
 #lay{position:fixed;left:0;right:0;top:calc(12px + env(safe-area-inset-top,0px));padding:0 14px 2px;margin:0!important}
 #lay button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(168,164,148,.4);background:rgba(8,12,14,.55);color:var(--ash);font-size:.92rem;touch-action:manipulation}
 #lay button[aria-pressed=true]{color:var(--wisp);border-color:var(--wisp);background:rgba(40,70,72,.6)}
-body:not(.m-look) #lay,body:not(.m-look) #closest,body:not(.m-look) #dials,body:not(.m-look) #dial,body:has(#foot[hidden]) #lay{display:none}
+body:not(.m-look) #lay,.m-try #closest,.m-try #dials,.m-try #dial,body:has(#foot[hidden]) #lay{display:none}
 .scanning #lay{opacity:0;pointer-events:none}
 .m-look #say{top:calc(64px + env(safe-area-inset-top,0px))}#zm,body:not(.m-try) #aim button{display:none}
 #dials{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -134,15 +134,13 @@ body:not(.m-look) #lay,body:not(.m-look) #closest,body:not(.m-look) #dials,body:
 #dial{display:block;width:100%;height:44px;margin-top:2px;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none;background:repeating-linear-gradient(90deg,rgba(220,238,234,.8) 0 1.5px,transparent 1.5px 10%) 50% 50%/calc(100% - 26px) 18px no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.45) 0 1px,transparent 1px 2%) 50% 50%/calc(100% - 26px) 9px no-repeat}
 #dial::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:40px;border:0;background:radial-gradient(closest-side,rgba(255,190,110,.35),transparent),linear-gradient(#ffcf87,#ffcf87) 50% 50%/3px 32px no-repeat}
 #dial::-moz-range-thumb{width:28px;height:40px;border:0;border-radius:0;background:linear-gradient(#ffcf87,#ffcf87) 50% 50%/3px 32px no-repeat}
-#foot .v-bar{margin-top:8px}.m-look #foot .v-bar{gap:6px}#foot .v-bar #stop,#foot .v-bar #tale{min-height:48px;font-size:1rem;text-shadow:0 0 8px #04070a,0 0 3px #04070a}
+#foot .v-bar{margin-top:8px}body:not(.m-try) #foot .v-bar{gap:6px}#foot .v-bar #stop{min-height:48px;font-size:1rem;text-shadow:0 0 8px #04070a,0 0 3px #04070a}
 #mid{display:flex;gap:14px;justify-content:center}
-.m-look #foot #find,#foot #closest{width:82px;height:82px;padding:0 6px;border-radius:50%;border:1.5px solid rgba(169,216,210,.65);background:rgba(10,18,22,.62);color:var(--wisp);font-size:.98rem;line-height:1.15;box-shadow:0 0 0 5px rgba(169,216,210,.08)}
+body:not(.m-try) #foot #find,#foot #closest{width:82px;height:82px;padding:0 6px;border-radius:50%;border:1.5px solid rgba(169,216,210,.65);background:rgba(10,18,22,.62);color:var(--wisp);font-size:.98rem;line-height:1.15;box-shadow:0 0 0 5px rgba(169,216,210,.08)}
 #side{justify-self:end;display:flex;gap:4px}#foot .v-bar #side button{min-width:44px;min-height:48px}#side svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
 #side svg{position:relative}#side button[aria-pressed=false]{opacity:.62;position:relative}#side button[aria-pressed=false]:after{content:"";position:absolute;left:50%;top:50%;width:32px;height:1.6px;margin:-.8px 0 0 -16px;background:currentColor;transform:rotate(-45deg)}
-body:not(.m-look):not(.m-try) #camb,body:not(.m-look):not(.m-try) #snd{display:none}
-/* with a story there are two plain ways out of it, one each side: away, and into the words */
-:is(.m-way,.m-with,.m-done) #foot .v-bar :is(#stop,#tale){padding:0 18px;border:1px solid rgba(169,216,210,.45);border-radius:24px;background:rgba(10,18,20,.7)}
-.m-with #foot #find{width:104px;height:104px;font-size:1.12rem}
+/* the ghost is here: the button that scans it lights up where it stands */
+body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.72);color:#ffcf87;box-shadow:0 0 0 6px rgba(217,160,90,.13),0 0 30px rgba(255,190,110,.3)}
 #card.v-told{max-height:44vh}body:has(#card:not([hidden])) #zm{display:none}
 /* the tag that a scan leaves on a ghost */
 #tag{position:fixed;left:0;top:0;max-width:min(218px,58vw);min-height:44px;padding:9px 13px 10px;border-radius:4px 14px 14px 14px;border:1px solid rgba(169,216,210,.5);background:rgba(8,16,20,.8);color:#dcefe9;text-align:left;box-shadow:0 0 22px rgba(120,210,196,.16);touch-action:manipulation;z-index:1}
@@ -151,7 +149,7 @@ body:not(.m-look):not(.m-try) #camb,body:not(.m-look):not(.m-try) #snd{display:n
 #tag:disabled{opacity:.9}
 .v-read{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0 0;padding:10px 12px;border:1px solid rgba(169,216,210,.28);border-radius:10px;background:rgba(169,216,210,.05);font-size:.96rem}
 .v-read dt{color:var(--ash)}.v-read dd{margin:0;color:#dcefe9}
-@media (max-height:480px){#foot #find,.m-look #foot #find,#foot #closest,.m-with #foot #find{width:64px;height:64px;font-size:.84rem}#foot{padding-top:14px}#rose{top:auto;bottom:90px}}
+@media (max-height:480px){#foot #find,body:not(.m-try) #foot #find,#foot #closest{width:64px;height:64px;font-size:.84rem}#foot{padding-top:14px}#rose{top:auto;bottom:90px}}
 
 #lend{display:block;margin:0 0 10px;color:#ffcf87;border-color:rgba(217,160,90,.6)}#lend[hidden],#hollows[hidden]{display:none}
-@media (max-width:350px){.m-look #foot #find,#foot #closest{width:70px;height:70px;font-size:.88rem}#mid{gap:12px}}
+@media (max-width:350px){body:not(.m-try) #foot #find,#foot #closest{width:70px;height:70px;font-size:.88rem}#mid{gap:12px}}
