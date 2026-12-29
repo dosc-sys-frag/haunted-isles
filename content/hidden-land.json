@@ -1,0 +1,166 @@
+{
+ "open": [
+  "The stones of Stonehenge were carried out of Africa by giants, according to a book that was written in about 1136. Since then people have stood in front of the same stones and seen a temple of the Druids, or the end of an old straight road, or a signal to something in the sky. They've gone looking inside the hills as well, and on the floor of the sea.",
+  "They found a good deal more than they could explain, and some of them are still out there looking."
+ ],
+ "levels": [
+  {
+   "id": "sky",
+   "h": "In the sky",
+   "text": [
+    "Early on Christmas morning in 1964 something was heard dragging itself over the roofs of Warminster, and for the next ten years there were people up on Cley Hill every weekend, with blankets and flasks, watching the sky for it.",
+    "Two hundred years before that, twenty-six people stood and watched an army march along the top of Souther Fell on a Midsummer's evening, with horsemen beside it. They climbed up in the morning to look for the tracks, and there wasn't one hoofmark in the grass."
+   ],
+   "on": [
+    {
+     "n": "Lights in the sky",
+     "t": "Fourteen children at Broad Haven drew what they'd seen in the field, and the pictures matched",
+     "f": "cleyhill",
+     "to": "themes/lights-in-the-sky/"
+    },
+    {
+     "n": "Armies in the clouds",
+     "t": "The King's officers went to Edge Hill to watch the battle, and knew some of the dead men by sight",
+     "f": "edgehill",
+     "to": "story-edgehill.html"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "h": "On the land",
+   "text": [
+    "In June 1921 Alfred Watkins stopped his car at Blackwardine, in Herefordshire, and got out his map. He looked from the map to the hills and back again, and it seemed to him that the old mounds and churches and standing stones were lying in straight lines, one behind another, for miles.",
+    "Other people have seen bigger things than lines. There's a triangle over Glasgow, and a snake at Avebury, and in the fields round Glastonbury a woman called Katharine Maltwood found the whole of the zodiac, with a haystack for the Goat's eye."
+   ],
+   "on": [
+    {
+     "n": "Ley lines",
+     "t": "One of them runs from the end of Cornwall to the coast of Norfolk, by way of Glastonbury Tor",
+     "f": "stonehenge-just-getting-light",
+     "to": "index.html#l-stmichael"
+    },
+    {
+     "n": "Secret geometry",
+     "t": "A circle with ten holy places round it, and an old oak in the middle",
+     "f": "glastonbury",
+     "to": "index.html#g-choirs"
+    },
+    {
+     "n": "Old roads",
+     "t": "A man out walking on the Lych Way heard a lot of men singing, and decided afterwards that they'd been carrying a coffin",
+     "f": "selborne-hollow-lane",
+     "to": "index.html#l-path-lych"
+    },
+    {
+     "n": "Stone circles",
+     "t": "Long Meg and her daughters were turned to stone for dancing, and nobody can count them twice and get the same number",
+     "f": "avebury",
+     "to": "themes/stone-circles/"
+    },
+    {
+     "n": "Crop circles",
+     "t": "The dogs barked in the night at Alton Barnes, and by the morning it was lying in the wheat",
+     "f": "altonbarnes",
+     "to": "index.html#p-altonbarnes"
+    }
+   ]
+  },
+  {
+   "id": "hill",
+   "h": "Under the hill",
+   "text": [
+    "At Symondsbury in Dorset there's a lane that goes down until the fields are thirty feet above your head. People and animals and carts wore it away, over hundreds of years, and the trees have met across the top of it.",
+    "There are said to be people living further in than that. A man was riding home past Willy Howe one night when he heard singing, and saw a door standing open in the side of the mound. There was a great hall inside it, full of light, and one of them came out to him with a cup."
+   ],
+   "on": [
+    {
+     "n": "Hollow ways",
+     "t": "The road at Hell Lane has sunk so far into the rock that there are faces looking out at you from both sides",
+     "f": "hell-lane-face",
+     "to": "index.html#w-helllane"
+    },
+    {
+     "n": "Fairies",
+     "t": "The minister at Aberfoyle wrote down everything he knew about them, and one evening he was found dead on their hill",
+     "f": "fairies-dancing-moonlight-two-people-watching",
+     "to": "themes/fairies/"
+    },
+    {
+     "n": "Sleeping kings",
+     "t": "An old man in grey touched the rock at Alderley Edge, and behind it was a cave full of men in armour, asleep",
+     "f": "knights-armour-fast-asleep-old-fairy",
+     "to": "themes/sleeping-kings/"
+    },
+    {
+     "n": "Old tombs",
+     "t": "If you sleep at Tinkinswood on the wrong night you'll die, or go raving mad, or turn into a poet",
+     "f": "newgrange",
+     "to": "themes/old-tombs/"
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "h": "Below the sea",
+   "text": [
+    "One night in September 1931 a trawler called the Colinda brought up a lump of peat from the bottom of the North Sea. When the skipper broke it open with his shovel there was a harpoon inside, carved out of antler. Somebody had lost it down there when it was dry land.",
+    "Graham Hancock believes that a whole civilisation was destroyed at the end of the last Ice Age, by fire and then by water, and that a few of its people got away. They went from one country to another, he says, teaching everybody else what they knew."
+   ],
+   "on": [
+    {
+     "n": "Lost lands",
+     "t": "There were sixteen towns in Cardigan Bay, and one night nobody had shut the gates",
+     "f": "borth",
+     "to": "index.html#p-borth"
+    },
+    {
+     "n": "Mermaids and seal people",
+     "t": "A mermaid asked the captain very politely if he'd move his anchor, because it was lying across her door",
+     "f": "mermaid-singing-rock-seal-people-listening",
+     "to": "themes/sea-people/"
+    }
+   ]
+  }
+ ],
+ "src": [
+  [
+   "Geoffrey of Monmouth, about 1136, on the Giants' Dance",
+   "https://en.wikisource.org/wiki/Six_Old_English_Chronicles/Geoffrey%27s_British_History"
+  ],
+  [
+   "Alfred Watkins, Early British Trackways, 1922",
+   "https://www.gutenberg.org/ebooks/69934"
+  ],
+  [
+   "The Colinda and the harpoon, Archaeology magazine",
+   "https://archaeology.org/issues/march-april-2022/letters-from/doggerland-mesolithic-submerged-landscape/"
+  ],
+  [
+   "Graham Hancock, Magicians of the Gods, 2015",
+   ""
+  ]
+ ],
+ "pics": [
+  [
+   "Stonehenge at first light, Frank Short after J. M. W. Turner, 1897",
+   ""
+  ],
+  [
+   "The Manor Valley, Copley Fielding, about 1830",
+   "https://archive.org/details/findenslandscape00findrich/page/n50"
+  ],
+  [
+   "Stonehenge in a storm, Robert Wallis after J. M. W. Turner, 1829",
+   ""
+  ],
+  [
+   "Chislehurst Caves, The Graphic, 1903",
+   "https://archive.org/details/journalofbritishns09brit"
+  ],
+  [
+   "Dryburgh Abbey, Robert Billings, about 1850",
+   "https://archive.org/details/baronialecclesia02billiala/page/n38"
+  ]
+ ]
+}

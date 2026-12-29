@@ -101,6 +101,15 @@ def _patmap():
     return json.dumps(dict(all=[f(x['lon'],x['lat']) for x in list(P.values())+json.load(open('content/ancient.json',encoding='utf8'))],green=[f(P[i]['lon'],P[i]['lat'])+[P[i]['n'],i] for i in green],crops=[f(x[0],x[1])+[len(x[5])] for x in _c['c']],av=f(-1.854,51.4286)),separators=(',',':')).replace('<','\\u003c')
 page('patterns.html','patterns','Patterns','The ghosts of England, Scotland, Wales and Ireland, and what they have in common: some are waiting for somebody, some are still at work, and some of them know that you are there. Then strange lights, green ladies and crop circles.',open('content/patterns.html',encoding='utf8').read().replace('@MAPD@',_patmap())+more(('index.html','Open the map'),('plan.html','Plan a road trip')),('js/coach.js','js/patterns.js',),extra='<link href="css/patterns.css" rel="stylesheet">\n')
 
+# The hidden land: the way in to every subject that isn't one place (James, 29 December 2026). Everything on it is in content/hidden-land.json, so a new subject is one more entry under "on" (ADDING.md, "The hidden land")
+def hidden():
+    d=json.load(open('content/hidden-land.json',encoding='utf8')); e=lambda t: html.escape(t,quote=True); P=lambda L: ''.join(f'<p>{e(x)}</p>' for x in L)
+    card=lambda o: f'<li><a href="{o["to"]}"><img loading="lazy" src="img/{o["f"]}_t.jpg" width="84" height="84" alt=""><span><b>{e(o["n"])}</b><span>{e(o["t"])}</span></span></a></li>'
+    lev=''.join(f'<section class="hl-lv" id="{l["id"]}"><div class="hl-in"><h2>{e(l["h"])}</h2>{P(l["text"])}<ul class="hl-on">{"".join(map(card,l["on"]))}</ul></div></section>' for l in d['levels'])
+    src=''.join('<li>'+(f'<a href="{u}" rel="noopener">{e(n)}</a>' if u else e(n))+'</li>' for n,u in d['src']+[['The pictures: '+n if not i else n,u] for i,(n,u) in enumerate(d['pics'])])
+    return f'<canvas id="hl-c" aria-hidden="true"></canvas><div class="hl"><header class="hl-top"><h1>The hidden land</h1>{P(d["open"])}</header>{lev}<footer class="hl-end"><p><a class="btn go" href="index.html">Open the map</a></p><details><summary>Sources and pictures</summary><ul>{src}</ul></details></footer></div>'
+page('hidden-land.html','hidden','The hidden land','Ley lines, old roads, secret geometry, fairies, lost lands and lights in the sky: what people have found in England, Scotland, Wales and Ireland, and where.',hidden(),('js/hidden.js',),extra='<link href="css/hidden.css" rel="stylesheet">\n')
+
 def _cta(x): h=x.get("href") or ''; return 'Fireside tale' if x.get('story') or h.startswith('story-') else 'See more old pictures' if h=='pictures.html' else 'See it on the map'
 # the cards draw these pictures 236 by 170 from the top, so they get a small copy of their own (_f), made here the first time
 def _small(f):
