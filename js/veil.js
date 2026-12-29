@@ -11,7 +11,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s), RAD = Math.PI / 180, MI = 1609.344, TAU = Math.PI * 2;
   const wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180, turn = (a) => ((a % 360) + 360) % 360;
-  const cv = $("#see"), c = cv.getContext("2d"), wd = $("#words").getContext("2d"), cam = $("#cam"), Q = new URLSearchParams(location.search);
+  const cv = $("#see"), c = cv.getContext("2d"), wd = $("#words").getContext("2d"), Q = new URLSearchParams(location.search); let cam = $("#cam");
   const COL = { haunt: "150,226,214", folk: "104,158,235", strange: "255,142,82", stones: "236,200,104", ley: "255,214,120", road: "206,170,252", shape: "214,228,248", trail: "178,232,206", old: "232,214,178", crop: "240,208,110", sun: "255,196,96" };
   /* what is switched on. It is remembered on the phone */
   const LAY = { own: 0, places: 1, ley: 1, road: 1, trail: 1, old: 0, crop: 0, sky: 1 }; try { Object.assign(LAY, JSON.parse(localStorage.getItem("hi-veil-layers"))); } catch (e) { /* private window */ }
@@ -78,6 +78,8 @@
 
   /* ---------- what there is to draw ---------- */
   const got = Promise.all(["guide", "ancient", "shapes", "ghosts"].map((f) => fetch("data/" + f + ".json").then((r) => { if (!r.ok) throw Error(f); return r.json(); }))).then(([g, a, s, w]) => { DATA = { g, a, s, w }; ready(); });
+  /* while it loads, the button says what it might be doing to let them see the other side (James, 29 December, 10:43), and says something else if it takes a while. If it fails it says so plainly */
+  setTimeout(() => { if (!DATA && $("#go").disabled && /Parting/.test($("#go").textContent)) $("#go").textContent = "Letting your eyes adjust\u2026"; }, 3500);
   got.catch(() => { $("#go").textContent = "The map didn't load"; say("The map didn't load. Check your signal, then open this page again."); });
   /* the short hauntings and old stones have no visiting note, so their own words say whether it's safe to lead anybody there. Places are marked by tools/build.py */
   const NOT = /private|cliff|railway|can't go in/i;
@@ -649,12 +651,17 @@
   /* James, 28 December, 16:03: "we need a thing that turns off the camera so the background stops interfering with it... so that you can just see it against a dark background". It stops the camera altogether, which saves the phone a good deal of work too, and if it's off when somebody presses Start their phone never asks about it */
   let dark = false; try { dark = localStorage.getItem("hi-veil-cam") === "off"; } catch (e) { /* private window */ }
   function lens_cap() { dark = !dark; try { localStorage.setItem("hi-veil-cam", dark ? "off" : "on"); } catch (e) { /* private window */ } if (dark) { if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null; document.body.classList.remove("on-cam"); delete TELL.cam; } else if (S.on && !S.fake) film(); }
+  /* every picture from the camera gets a new <video> of its own. James, 29 December 2026, 10:39: coming back from the phone's home screen drew it small, in the middle. That's a fault in Safari on iOS 27 (bugs.webkit.org/show_bug.cgi?id=330932): a second stream in a <video> that has had one is painted at 56% of its size, and nothing on the page can tell. A <video> that has never had one is painted properly */
+  let films = 0; function fresh(s) {
+    if (cam.dataset.used) { const n = cam.cloneNode(false); cam.srcObject = null; cam.replaceWith(n); cam = n; cam.muted = true; cam.style.opacity = 0; const up = () => { n.style.opacity = ""; }; n.addEventListener("playing", up, { once: true }); setTimeout(up, 1500); }   /* it comes up softly, as it does the first time */
+    cam.dataset.used = 1; cam.srcObject = s; Walk.blank(); return cam.play().catch(() => {});
+  }
   async function film() {
-    Walk.blank();
+    Walk.blank(); const me = ++films;
     if (dark) return;
     try {
       if (!navigator.mediaDevices) throw Error("none"); const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } } });
-      if (!S.on || dark) return s.getTracks().forEach((t) => t.stop()); stream = s; cam.srcObject = s; await cam.play().catch(() => {}); document.body.classList.add("on-cam"); delete TELL.cam;
+      if (!S.on || dark || me !== films) return s.getTracks().forEach((t) => t.stop()); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = s; await fresh(s); if (stream !== s) return; document.body.classList.add("on-cam"); delete TELL.cam;
     } catch (e) { TELL.cam = e.name === "NotAllowedError" ? (IOS ? "The camera is switched off for this site. Tap the button beside the address, open the website settings, and set Camera to Allow. The lines still work without it." : "The camera is switched off for this site. Allow it in your browser's settings. The lines still work without it.") : "No camera could be opened. The lines still work without it."; setTimeout(() => delete TELL.cam, 12000); }
   }
   const TO = (Q.get("to") || "").split(",").filter(Boolean), goal = (p) => ({ gid: p.id, lon: p.lon, lat: p.lat, name: p.n, k: p.k, rank: 0, pl: p.pl, tag: p.tag, text: () => few(p.story || p.rec), im: () => pic(p.im, p.et), href: "places/" + p.u + "/", d: 1e6, az: 0, id: p.k + p.n });   /* veil.html?to=coldrum starts by leading somebody there */
@@ -662,7 +669,7 @@
     S.on = false; zoom(1); leave(); VeilSound.stop(); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null; document.body.classList.remove("on-cam"); if (watch) navigator.geolocation.clearWatch(watch); watch = 0; if (lock) lock.release().catch(() => {}); lock = null;
     removeEventListener("devicemotion", jolt); removeEventListener("deviceorientation", steady); removeEventListener("deviceorientationabsolute", absolute); c.clearRect(0, 0, cv.width, cv.height); wd.clearRect(0, 0, W, H); aimY = 0; $("#ground").hidden = $("#see").hidden = true; document.body.classList.remove("walking"); $("#land").style.transform = ""; say(""); $("#rose").hidden = true; ROSE.on = 0; ROSE.a = null; $("#as").hidden = $("#put").hidden = $("#card").hidden = true; sel = scan = left = null; document.body.classList.remove("scanning", "trying"); $("#try").hidden = true; shapes_ = null; $("#start").hidden = false; $("#foot").hidden = true; drop_tag(); if (mode) document.body.classList.remove("m-" + mode); mode = "";
   }
-  document.addEventListener("visibilitychange", () => { if (!S.on || S.fake || document.hidden) return; M.off = null; if (S.held) { S.held = false; S.hand = 0; $("#zero").hidden = true; } if (stream && stream.getTracks().every((t) => t.readyState === "live")) cam.play().catch(() => {}); else film(); });
+  document.addEventListener("visibilitychange", () => { if (!S.on || S.fake || document.hidden) return; M.off = null; if (S.held) { S.held = false; S.hand = 0; $("#zero").hidden = true; } if (stream && stream.getTracks().every((t) => t.readyState === "live")) fresh(stream); else film(); });
   function tick(now) { if (!S.on) return; if (now - drew < 27) return requestAnimationFrame(tick); pace(now); const V = draw(); if (S.me) figures(V, now); tell(); requestAnimationFrame(tick); }
   $("#as").onclick = () => { S.me = { lat: 51.3217, lon: 0.3728 }; delete TELL.pos; land.here(S.me); lay_all(); };   /* the real camera and compass, with Coldrum's lines */
 
