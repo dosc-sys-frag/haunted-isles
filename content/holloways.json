@@ -1527,5 +1527,83 @@
     "https://www.dorsetcouncil.gov.uk/documents/d/guest/preliminary-ecological-assessment_nov2022"
    ]
   ]
+ },
+ {
+  "id": "fforddbwgan",
+  "n": "Ffordd Bwgan",
+  "pl": "near Penrhyn-side, Llandudno, Conwy",
+  "ll": [
+   [
+    -3.78012,
+    53.29711
+   ],
+   [
+    -3.77972,
+    53.2969
+   ],
+   [
+    -3.77934,
+    53.29668
+   ]
+  ],
+  "who": "nobody",
+  "tag": "The name means the Ghost Road, and a man had to spend a whole night up a tree in the woods near here",
+  "text": [
+   "Thomas Davies went into Gloddaeth Wood one evening to kill a fox, because the parish would pay him half a crown for it. He climbed into an oak tree opposite the den and waited. After dark he heard somebody cry out, 'Oh, oh', a long way off towards the sea. He thought it was a man in trouble, and he made up his mind that it was none of his business. Then it came again, nearer, and it went on coming nearer until it was only a few yards from his tree, and it stopped.",
+   "There was something naked standing there with eyes that burned like fire, and it was looking at him. Sometimes it crouched down and sometimes it stood up, but it never looked away. Davies had a gun and he didn't dare to fire it. He kept shutting his eyes, and every time he opened them it was still there. At about four in the morning a cock crowed at a farm while his eyes were shut, and when he looked again it had gone.",
+   "He told a clergyman about it, and it was printed in a book of Welsh stories in 1887. The wood is about a mile from this track. Ffordd is the Welsh for a road and a bwgan is a ghost, but we haven't been able to find out whether the track was named after the thing that Davies saw, or after something else."
+  ],
+  "visit": "It's marked on the map as a track, and we haven't been to see it, so check that you're allowed to walk there.",
+  "src": [
+   [
+    "Elias Owen, Welsh Folk-lore, 1887, at Mysterious Britain",
+    "https://www.mysteriousbritain.co.uk/hauntings/the-gloddaeth-ghost/"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "highlandmanloan",
+  "n": "Highlandman Loan",
+  "pl": "Gilmerton, near Crieff, Perth and Kinross",
+  "ll": [
+   [
+    -3.81129,
+    56.38472
+   ],
+   [
+    -3.81141,
+    56.38446
+   ],
+   [
+    -3.81148,
+    56.3841
+   ]
+  ],
+  "who": "drovers",
+  "tag": "The men who came down this road every October used to walk into people's houses and get into their beds",
+  "text": [
+   "They were drovers from the Highlands, bringing their cattle to be sold at Crieff, and this was the road that they took from the end of the hills down to the river. A traveller in 1723 said that thirty thousand cattle were sold there at one market. The schoolmaster in the next parish asked people who were old enough to remember the drovers, and they said that the men went barefoot, often with nothing on their heads, and that many of them were old. They came in without asking, sat down at the fire and slept in the beds, and when they went they took the potatoes and the blankets with them.",
+   "On the other side of Crieff there was a gallows, where Highlanders were hanged for stealing cattle. The drovers had to go past it. The ones who had a bonnet used to touch it as they went by, and ask God to bless them and the Devil to take the gallows.",
+   "The big market moved to Falkirk in about 1770, and after that it was mostly sheep that came this way. A loan is a lane for driving animals along, and all those feet have worn part of this one down until the fields are higher than your head."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "Crieff and Strathearn Museum",
+    "https://crieffandstrathearnmuseum.org.uk/cattle-droving/"
+   ],
+   [
+    "The gallows, in an old guide to the Highlands",
+    "https://www.electricscotland.com/travel/guide/part12.htm"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
  }
 ]
