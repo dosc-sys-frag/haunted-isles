@@ -5472,42 +5472,6 @@
   ]
  },
  {
-  "id": "m-highlandmanloangilmerton",
-  "n": "Highlandman Loan",
-  "pl": "Gilmerton, Perth and Kinross",
-  "ll": [
-   [
-    -3.81129,
-    56.38472
-   ],
-   [
-    -3.81141,
-    56.38446
-   ],
-   [
-    -3.81148,
-    56.3841
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
-  "text": [
-   "For about 80 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again. We haven't been able to find out which Highlandman this one was named after."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/52978332"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
-   ]
-  ]
- },
- {
   "id": "m-routeofromanroadgreenfield",
   "n": "Route of Roman Road",
   "pl": "Greenfield, Flintshire",
@@ -5536,42 +5500,6 @@
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/398060538"
-   ],
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
-   ]
-  ]
- },
- {
-  "id": "m-fforddbwganpenrhynside",
-  "n": "Ffordd Bwgan",
-  "pl": "Penrhyn-Side, Conwy",
-  "ll": [
-   [
-    -3.78012,
-    53.29711
-   ],
-   [
-    -3.77972,
-    53.2969
-   ],
-   [
-    -3.77934,
-    53.29668
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "This track has sunk about a metre into the ground",
-  "text": [
-   "For about 80 metres, this track is around a metre lower than the ground on both sides of it. Ffordd is a road in Welsh, and a bwgan is a ghost or a bogey, so this is the Ghost Road. We haven't been able to find out who saw one here."
-  ],
-  "visit": "It's marked on the map as a track. We haven't been to see it, so check that you're allowed to walk there.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/131608689"
    ],
    [
     "Welsh Government laser survey",
