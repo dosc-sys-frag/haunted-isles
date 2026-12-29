@@ -142,6 +142,18 @@ def connected():
     for w in J('content/holloways.json') + J('content/hollow-lanes.json'):
         for k in ('id', 'n', 'pl', 'tag', 'text', 'visit', 'src', 'who'):
             if not w.get(k): E.append(f"the hollow way {w.get('id')} has no {k} (ADDING.md, \"Hollow ways\")")
+        if w.get('im'):   # a hollow way's picture: always with who took it, except riverhollow, which is left as it is
+            m = w['im']; c = m.get('c') or {}
+            if w['id'] == 'riverhollow':
+                if m.get('c') or m.get('cap'): E.append("riverhollow has a credit or a caption on its picture: take it off")
+            elif not (c.get('a') and c.get('l') and str(c.get('u', '')).startswith('http')): E.append(f"the picture of the hollow way {w['id']} doesn't say who took it, the licence and where it's from")
+            if not m.get('alt'): E.append(f"the picture of the hollow way {w['id']} has no alt: say what's in it")
+            for x in m.get('x') or []:
+                if not x.get('cap') or not (x.get('c') or {}).get('a') or w['id'] == 'riverhollow': E.append(f"img/{x['f']}, on the hollow way {w['id']}, needs a caption and who took it")
+            for x in [m] + (m.get('x') or []):
+                if not x.get('whole') and x['f'] not in J('content/focus.json') and w['id'] != 'riverhollow': E.append(f"nobody has said where img/{x['f']} is cropped: python3 tools/focus.py {x['f']}")
+                for e in ('.webp', '.jpg', '_t.jpg'):
+                    if not os.path.exists('img/' + x['f'] + e): E.append(f"img/{x['f']}{e} is missing")
         if len(w['ll']) < 3 or any(not (-11 < q[0] < 2 and 49.8 < q[1] < 61) for q in w['ll']): E.append(f"the route of the hollow way {w['id']} isn't right")
     H = J('content/haunts.json')
     if I != C: E.append(f'the built file and content/ differ: {sorted(I ^ C)}. Run build.py')
