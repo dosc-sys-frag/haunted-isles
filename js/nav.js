@@ -70,9 +70,8 @@
     const to = ["ferryman", ["thehauntedisles", "co", "uk"].join(".")].join(String.fromCharCode(64)), a = document.createElement("a");
     a.href = "mail" + "to:" + to + (b.dataset.about ? "?subject=" + encodeURIComponent(b.dataset.about) : ""); a.textContent = to; a.className = "fm-to"; if (!b.classList.contains("btn")) b.before("write to "); b.replaceWith(a); a.focus({ preventScroll: true }); location.href = a.href;
   });
-  /* every page on the menu, fetched quietly once this one is up, so that the first visit to it doesn't wait on the line */
-  window.Menu = () => { if (window.Ahead) Ahead(MAIN.concat(MORE).filter((p) => p[0] !== here).map((p) => p[2]).concat(["trip.html"])); };
-  addEventListener("load", () => setTimeout(() => { if (!window.LATER) Menu(); }, 3000));
+  /* once this page is up and quiet, the one that people are most likely to go to from it, which is the map. Every page on the menu used to be fetched, likely or not. The rest come when a finger or a mouse is on them (js/pics.js). The map and Places say what's next for themselves, and so do the tales */
+  addEventListener("load", () => setTimeout(() => { if (!window.LATER && window.Ahead && !/^(map|places|stories|veil)$/.test(here)) Ahead(MAPPARTS); }, 6000));
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
   const NAMED = { almanac: "Almanac", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };

@@ -25,7 +25,7 @@
   /* Later(): the second wave. Every story, then everything else about every place, behind whatever the page is still doing. Not when the phone is saving data, or on a very slow line: there each one comes as it's opened. Whole(p): true if the rest of p is here, and puts it on */
   window.Later = () => wave || (wave = (async () => { const n = navigator.connection || {}; if (n.saveData || /2g/.test(n.effectiveType || "")) return; await some(); R = await quick("data/rest.json", 60000); })().catch(() => { wave = null; }));
   function Whole(p) { if (!p.lite) return true; if (!W || !R || !W[p.id] || !R[p.id]) return false; [p.story, p.rec, p.visit] = W[p.id]; Object.assign(p, R[p.id]); p.near = p.near || []; p.src = p.src || []; delete p.lite; return true; }
-  window.Whole = Whole; window.More = More;
+  window.Wave = () => wave; window.Whole = Whole; window.More = More;
   window.Words = (G) => some().then((w) => { G.places.forEach((p) => { if (p.lite && w[p.id] && p.story == null) [p.story, p.rec, p.visit] = w[p.id]; }); });
   function fail() { const m = document.querySelector("main"); if (!m || document.querySelector(".lost")) return; const p = document.createElement("p"); p.className = "lost"; p.innerHTML = 'The connection dropped. <button type="button" class="btn">Try again</button>'; p.style.cssText = "position:relative;z-index:9;padding:16px;margin:0"; p.querySelector("button").onclick = () => location.reload(); m.prepend(p); }
   addEventListener("error", (e) => {
@@ -40,13 +40,25 @@
    A page brings its own scripts and style sheets with it, under the marks it asks for them by, so only pages, pictures and data are named. */
 (function () {
   "use strict";
-  const off = new AbortController(), had = new Set(), net = navigator.connection || {}; let line = Promise.resolve();
+  const off = new AbortController(), had = new Set(), net = navigator.connection || {}; const line = []; let busy = 0;
   addEventListener("hi-leaving", () => off.abort());
   /* where the old trails and the old rows on Places went, when they became themes (27 December 2026) */
   const W = { kent: "medway", kentcoast: "kent-coast", wiltshire: "avebury", edinburgh: "edinburgh", london: "london", west: "dartmoor", boyne: "boyne", antrim: "antrim", road: "haunted-roads", stay: "stay-the-night", dusk: "good-at-dusk", seen: "famous", beasts: "beasts", sky: "lights-in-the-sky", witch: "witches", little: "fairies", heard: "heard-not-seen", devil: "the-devil", water: "water", sea: "sea-people", wells: "holy-wells", sleep: "sleeping-kings" };
   window.WENT = Object.fromEntries(Object.keys(W).map((k) => ["t-" + k, "themes/" + W[k] + "/"]));
   window.MAPPARTS = ["index.html", "js/maplibre-4.7.1.js", "css/maplibre-4.7.1.css", "https://tiles.openfreemap.org/styles/dark", "data/ancient.json"];
-  window.Ahead = (list) => { if (net.saveData || /2g/.test(net.effectiveType || "")) return; for (const u of list) if (u && !had.has(u)) { had.add(u); line = line.then(() => off.signal.aborted ? 0 : fetch(u, { priority: "low", signal: off.signal }).then((r) => (/(\.html|\/)$/.test(u) ? r.text().then((t) => Ahead(t.match(/(?:js|css|data)\/[\w.-]+\?v=\w+/g) || [])) : r.arrayBuffer())).catch(() => {})); } };
+  const thrift = () => net.saveData || /2g/.test(net.effectiveType || ""), loud = () => { try { return localStorage.getItem("hi-sound") !== "off"; } catch (e) { return false; } };
+  /* what a page brings with it: its scripts, styles and list of places. whole: its first picture as well, and its sound, if theirs is on. A tale has both named in the page (tools/stories.py, tools/customs.py) */
+  const with_ = (t, whole) => { const L = t.match(/(?:js|css|data)\/[\w.-]+\?v=\w+/g) || []; if (whole) { const i = /fetchpriority="low"[^>]*? src="(img\/[^"]+)"/.exec(t), s = loud() && /audio\/bed_\w+\.mp3/.exec(t); if (i) L.push(i[1]); if (s) L.push(s[0]); } return L; }, page = (u) => /(\.html|\/)$/.test(u);
+  /* one at a time, and a card that's on the screen (whole) goes in front of the rest, with everything it brings */
+  const step = () => { if (busy || off.signal.aborted || !line.length) return; const [u, whole] = line.shift(); busy = 1; fetch(u, { priority: "low", signal: off.signal }).then((r) => (page(u) ? r.text().then((t) => add(with_(t, whole), 0, 1)) : r.arrayBuffer())).catch(() => {}).then(() => { busy = 0; step(); }); };
+  const add = (list, whole, front) => { const L = []; for (const u of list) { const k = u + (whole ? "+" : ""); if (u && !had.has(k)) { had.add(k); L.push([u, whole]); } } line[front ? "unshift" : "push"](...L); step(); };
+  window.Ahead = (list, whole) => { if (!thrift()) add(list, whole, whole); };
+  /* whatever a finger or a mouse is on goes ahead of everything, so that it's on its way before the tap is over (James, 29 December 2026: "could that section start loading in the background?"). A card that opens on the map gets the map's page and its own story */
+  const now = new Set(), first = (u, whole) => { if (now.has(u)) return; now.add(u); fetch(u, { priority: "high" }).then((r) => (page(u) ? r.text().then((t) => with_(t, whole).forEach((x) => first(x))) : r.arrayBuffer())).catch(() => now.delete(u)); };
+  const near = (a) => { if (thrift() || a.target || a.hasAttribute("download")) return; const u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname + u.search === location.pathname + location.search) return; if (a.dataset.p) { More.early(a.dataset.p).catch(() => {}); return first("index.html"); } first(u.pathname.slice(1) || "index.html", 1); };
+  const on = (e) => e.target.closest && e.target.closest("a[href]"); let dwell = 0;
+  addEventListener("touchstart", (e) => { clearTimeout(dwell); const a = on(e); if (a) dwell = setTimeout(() => near(a), 40); }, { passive: true }); addEventListener("touchmove", () => clearTimeout(dwell), { passive: true });   /* not for a finger that's only scrolling past */
+  addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse") return; clearTimeout(dwell); const a = on(e); if (a) dwell = setTimeout(() => near(a), 70); }, { passive: true });
 })();
 /* The moment somebody taps a link to another page, everything that is being drawn here stops, so that the phone has nothing else to do but open it. */
 (function () {
@@ -69,8 +81,9 @@
    Tales(root) does the same for cards that have just been written in, such as the ones in a place's panel. */
 (function () {
   "use strict";
-  const eye = "IntersectionObserver" in window ? new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { eye.unobserve(x.target); Ahead([x.target.getAttribute("href")]); } }), { rootMargin: "500px 0px" }) : null;
+  const eye = "IntersectionObserver" in window ? new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { eye.unobserve(x.target); Ahead([x.target.getAttribute("href")], 1); } }), { rootMargin: "300px 0px" }) : null;
   window.Tales = (root) => { if (eye) root.querySelectorAll("a.tale").forEach((a) => eye.observe(a)); };
-  const go = () => setTimeout(() => Tales(document), 600);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  /* this page first, with its stories if they're on their way. But a card that's on the screen doesn't wait more than a couple of seconds for them */
+  const go = () => setTimeout(() => Promise.race([Promise.resolve(window.Wave && Wave()), new Promise((ok) => setTimeout(ok, 2500))]).then(() => Tales(document)), 500);
+  if (document.readyState === "complete") go(); else addEventListener("load", go);
 })();

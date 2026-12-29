@@ -1,7 +1,9 @@
 /* The Haunted Isles: the orchard on the wassail page (customs/wassail/). It's walked through from left to right: an old apple tree, the one the boys of
    Fordwich go round, the oldest tree with the Apple Tree Man in it, Gibbet Oak, and the tree at the farm with a ring of bonfires round it.
    It has to be light enough for a phone (James's lagged and crashed on the first one). So whatever keeps still is put together once and laid down whole, every
-   glow is a small picture used again and again, and the fire is a strip of drawings made once. Nothing here should make a gradient on every frame. */
+   glow is a small picture used again and again, and the fire is a strip of drawings made once. Nothing here should make a gradient on every frame.
+   Making the trees took a phone three seconds with nothing else able to happen (29 December 2026). So they're made in pieces, in two waves: what's in the first
+   picture, and then the rest while people read. ready(f) calls f when the first picture is there. Whatever is come to before its turn is finished there and then. */
 Scenes.orchard = function (cv) {
   "use strict";
   const g = cv.getContext("2d", { alpha: false }), TAU = Math.PI * 2, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -16,19 +18,30 @@ Scenes.orchard = function (cv) {
   const LIGHT = {}; const soft = (col) => LIGHT[col] || (LIGHT[col] = (() => { const [c, k] = off(64, 64), q = k.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, "rgba(" + col + ",1)"); q.addColorStop(0.35, "rgba(" + col + ",.35)"); q.addColorStop(1, "rgba(" + col + ",0)"); k.fillStyle = q; k.fillRect(0, 0, 64, 64); return c; })());
   const glow = (k, x, y, r, col, a, ry) => { if (a < 0.006) return; k.globalAlpha = Math.min(1, a); k.drawImage(soft(col), x - r, y - (ry || r), r * 2, (ry || r) * 2); k.globalAlpha = 1; };
 
+  /* ---------- made in pieces. later(f): f is a function* that stops for breath at each yield. Asking for what it makes finishes it at once ---------- */
+  let line = [], first = 0, call = [], timer = 0, stop = 0;
+  const later = (f) => { let it = null, v, done = false; const o = { step() { if (!done) { it = it || f(); const q = it.next(); if (q.done) { done = true; v = q.value; it = null; } } return done; }, get now() { while (!done) o.step(); return v; }, get done() { return done; } }; line.push(o); return o; };
+  function work() {
+    timer = 0; const t = performance.now(), n = first; if (t < stop) { timer = setTimeout(work, 400); return; }
+    while (line.length && performance.now() - t < (first > 0 ? 24 : 8)) if (line[0].step()) { line.shift(); first--; }
+    if (first <= 0 && n > 0) call.splice(0).forEach((f) => f()); if (line.length) timer = setTimeout(work, first > 0 ? 0 : 40);
+  }
+  addEventListener("hi-leaving", () => { stop = performance.now() + 4000; });   /* somebody has tapped a link: the phone has something better to do */
+  const ready = (f) => { if (first > 0) call.push(f); else f(); };
+
   /* ---------- trees ---------- */
   /* a short leaning trunk, then limbs that go out low and turn up at the ends. fat and tall are for the trunk */
-  function apple(R, k, x, foot, h, col, tips, spread, fat, tall, buds) {
+  function* apple(R, k, x, foot, h, col, tips, spread, fat, tall, buds) {
     k.strokeStyle = col; k.lineCap = "round"; k.lineJoin = "round";
     const limb = (x0, y0, a, len, w, d) => {
       let px = x0, py = y0, b = a; const n = 5, turn = (R() - 0.5) * 0.7; for (let i = 0; i < n; i++) { b += turn / n + (R() - 0.5) * 0.42 + (d < 3 ? Math.sign(-Math.PI / 2 - b) * 0.05 : 0); const qx = px + Math.cos(b) * len / n, qy = py + Math.sin(b) * len / n; k.lineWidth = Math.max(0.7, w * (1 - 0.42 * i / n)); k.beginPath(); k.moveTo(px, py); k.lineTo(qx, qy); k.stroke(); if (buds) buds.push([qx, qy, d]); if (d < 6 && d > 1 && R() < 0.5) limb(qx, qy, b + (R() < 0.5 ? -1 : 1) * (0.7 + R() * 0.7), len * (0.3 + R() * 0.25), w * 0.36, d - 2); px = qx; py = qy; }
       if (tips && d > 1 && d < 5) tips.push([px, py, w]); if (d <= 0 || len < 3) return; const m = d > 4 ? 3 : 2; for (let i = 0; i < m; i++) limb(px, py, b + (i - (m - 1) / 2) * (0.75 + R() * 0.35) + (R() - 0.5) * 0.3, len * (0.6 + R() * 0.2), w * 0.58, d - 1);
     };
     const lean = tall ? 0 : (R() - 0.5) * 0.24, lw = h * 0.085, tw = lw * (fat || 1), th = h * 0.26 * (tall || 1); k.fillStyle = col; k.beginPath(); k.moveTo(x - tw * 1.25, foot + 3); k.quadraticCurveTo(x - tw * 0.55, foot - th * 0.3, x - tw * 0.56 + lean * th, foot - th); k.lineTo(x + tw * 0.56 + lean * th, foot - th); k.quadraticCurveTo(x + tw * 0.6, foot - th * 0.3, x + tw * 1.35, foot + 3); k.fill();
-    for (const [a, l] of [[-2.62, 0.27], [-2.05, 0.28], [-1.45, 0.27], [-0.98, 0.27], [-0.5, 0.28]]) limb(x + lean * th + Math.cos(a) * tw * 0.42, foot - th * 0.96, a + (R() - 0.5) * 0.2, h * l * spread, lw * 0.62 * Math.sqrt(fat || 1), 6);
+    for (const [a, l] of [[-2.62, 0.27], [-2.05, 0.28], [-1.45, 0.27], [-0.98, 0.27], [-0.5, 0.28]]) { limb(x + lean * th + Math.cos(a) * tw * 0.42, foot - th * 0.96, a + (R() - 0.5) * 0.2, h * l * spread, lw * 0.62 * Math.sqrt(fat || 1), 6); yield; }
   }
   /* a strip of trees that repeats. Only as tall as it needs to be */
-  function row(seed, n, lo, hi, col, foot) { const top = Math.max(0, foot - hi * H * 1.25), bh = Math.min(H, foot + 4) - top, [c, k] = off(TW, bh), R = rng(seed); for (let i = 0; i < n; i++) { const x = (i + 0.3 + R() * 0.4) / n * TW, h = (lo + R() * (hi - lo)) * H, s = 1 + (R() * 9999 | 0); for (const o of [0, -TW, TW]) if (x + o > -h && x + o < TW + h) apple(rng(s), k, x + o, foot - top, h, col, null, 0.86); } return { c, top }; }
+  function* row(seed, n, lo, hi, col, foot) { const top = Math.max(0, foot - hi * H * 1.25), bh = Math.min(H, foot + 4) - top, [c, k] = off(TW, bh), R = rng(seed); for (let i = 0; i < n; i++) { const x = (i + 0.3 + R() * 0.4) / n * TW, h = (lo + R() * (hi - lo)) * H, s = 1 + (R() * 9999 | 0); for (const o of [0, -TW, TW]) if (x + o > -h && x + o < TW + h) yield* apple(rng(s), k, x + o, foot - top, h, col, null, 0.86); } return { c, top }; }
 
   /* something hunched in the branches, without its eyes. r is its size */
   function hunch(k, r, fill) {
@@ -71,10 +84,10 @@ Scenes.orchard = function (cv) {
   }
 
   /* one of the trees that are come up to. a: in the dark. low and high: with firelight on it, as far up as torches reach, and as far as bonfires do */
-  function grown(seed, h, o) {
-    const S = Math.ceil(h * 1.9), foot = h * (o.tall ? 1.34 : 1.14), th = foot + h * 0.04, [a, ka] = off(S, th), tips = []; const buds = o.green ? [] : null; apple(rng(seed), ka, S / 2, foot, h, "#05080a", tips, o.spread || 1, o.fat, o.tall, buds); const t = { a, S, h, foot, P: [] }; if (buds) sprout(t, buds, seed);
+  function* grown(seed, h, o) {
+    const S = Math.ceil(h * 1.9), foot = h * (o.tall ? 1.34 : 1.14), th = foot + h * 0.04, [a, ka] = off(S, th), tips = []; const buds = o.green ? [] : null; yield* apple(rng(seed), ka, S / 2, foot, h, "#05080a", tips, o.spread || 1, o.fat, o.tall, buds); const t = { a, S, h, foot, P: [] }; if (buds) { sprout(t, buds, seed); yield; }
     if (o.lit) {
-      const [b, kb] = off(S, th); apple(rng(seed), kb, S / 2, foot, h, "#b27a48", null, o.spread || 1, o.fat, o.tall); kb.globalCompositeOperation = "source-atop"; { const Q = rng(seed + 9), tw = h * 0.1; kb.lineCap = "round"; for (let i = 0; i < 90; i++) { const x = S / 2 + (Q() * 2 - 1) * tw, y = foot - h * 0.3 * Q(), f = 1 + (x - S / 2) / tw * 0.12; kb.strokeStyle = i % 3 ? "rgba(40,16,6," + (0.25 + Q() * 0.35) + ")" : "rgba(255,196,130," + (0.12 + Q() * 0.2) + ")"; kb.lineWidth = h * (0.0016 + Q() * 0.0035); kb.beginPath(); kb.moveTo(x, y); kb.quadraticCurveTo(x + (Q() - 0.5) * h * 0.02, y + h * 0.05, x + (x - S / 2) * 0.35 * f, y + h * (0.07 + Q() * 0.07)); kb.stroke(); } const sh = kb.createLinearGradient(S / 2 - tw, 0, S / 2 + tw, 0); sh.addColorStop(0, "rgba(16,7,3,.5)"); sh.addColorStop(0.3, "rgba(16,7,3,0)"); sh.addColorStop(0.68, "rgba(16,7,3,0)"); sh.addColorStop(1, "rgba(16,7,3,.55)"); kb.fillStyle = sh; for (let i = 0; i < 16; i++) { kb.globalAlpha = Math.min(1, i / 10); kb.fillRect(S / 2 - tw * 1.5, foot - h * (0.26 - i * 0.018), tw * 3, h * 0.0182); } kb.globalAlpha = 1; } kb.fillStyle = lg(kb, foot, 0, [[0, "rgba(60,22,8,.1)"], [0.45, "rgba(34,16,8,.42)"], [1, "rgba(20,11,8,.72)"]]); kb.fillRect(0, 0, S, th);
+      const [b, kb] = off(S, th); yield* apple(rng(seed), kb, S / 2, foot, h, "#b27a48", null, o.spread || 1, o.fat, o.tall); kb.globalCompositeOperation = "source-atop"; { const Q = rng(seed + 9), tw = h * 0.1; kb.lineCap = "round"; for (let i = 0; i < 90; i++) { const x = S / 2 + (Q() * 2 - 1) * tw, y = foot - h * 0.3 * Q(), f = 1 + (x - S / 2) / tw * 0.12; kb.strokeStyle = i % 3 ? "rgba(40,16,6," + (0.25 + Q() * 0.35) + ")" : "rgba(255,196,130," + (0.12 + Q() * 0.2) + ")"; kb.lineWidth = h * (0.0016 + Q() * 0.0035); kb.beginPath(); kb.moveTo(x, y); kb.quadraticCurveTo(x + (Q() - 0.5) * h * 0.02, y + h * 0.05, x + (x - S / 2) * 0.35 * f, y + h * (0.07 + Q() * 0.07)); kb.stroke(); } const sh = kb.createLinearGradient(S / 2 - tw, 0, S / 2 + tw, 0); sh.addColorStop(0, "rgba(16,7,3,.5)"); sh.addColorStop(0.3, "rgba(16,7,3,0)"); sh.addColorStop(0.68, "rgba(16,7,3,0)"); sh.addColorStop(1, "rgba(16,7,3,.55)"); kb.fillStyle = sh; for (let i = 0; i < 16; i++) { kb.globalAlpha = Math.min(1, i / 10); kb.fillRect(S / 2 - tw * 1.5, foot - h * (0.26 - i * 0.018), tw * 3, h * 0.0182); } kb.globalAlpha = 1; } kb.fillStyle = lg(kb, foot, 0, [[0, "rgba(60,22,8,.1)"], [0.45, "rgba(34,16,8,.42)"], [1, "rgba(20,11,8,.72)"]]); kb.fillRect(0, 0, S, th);
       const mask = (st) => { const [c, k] = off(S, th); k.drawImage(b, 0, 0); k.globalCompositeOperation = "destination-in"; k.fillStyle = lg(k, foot, 0, st); k.fillRect(0, 0, S, th); return c; }; t.low = mask([[0, "rgba(0,0,0,0)"], [0.045, "rgba(0,0,0,.9)"], [0.22, "rgba(0,0,0,.8)"], [0.5, "rgba(0,0,0,.16)"], [0.66, "rgba(0,0,0,0)"]]); if (o.lit > 1) t.high = mask([[0, "rgba(0,0,0,0)"], [0.045, "rgba(0,0,0,1)"], [0.4, "rgba(0,0,0,.92)"], [1, "rgba(0,0,0,.5)"]]);
     }
     if (o.things) {
@@ -82,7 +95,7 @@ Scenes.orchard = function (cv) {
       /* each is drawn once in the dark and once by the fire, with the twigs that are in front of it laid back over it, so that it sits in the tree */
       t.tips = tips.filter(([x, y, w]) => y < h * 0.74 && y > h * 0.1 && Math.abs(x - S / 2) < h * 0.62 && w > 1); t.cut = (x, y, r, z, d) => { const make = (fill, over) => { const [c, k] = off(z, z); k.save(); k.translate(z / 2, z / 2); k.scale(d, 1); hunch(k, r, fill(k)); k.restore(); k.globalCompositeOperation = "source-atop"; k.drawImage(over, x - z / 2, y - z / 2, z, z, 0, 0, z, z); return c; };
         return { x: x - S / 2, y: y - foot, r, z, d, up: clamp((foot - y) / h, 0, 1), dark: make(() => "#04070a", a), lit: t.high ? make((k) => lg(k, r * 1.4, -r, [[0, "#b06d38"], [0.4, "#5d371d"], [1, "#1d110b"]]), t.high) : null }; };
-      t.P = keep.map(([x, y]) => { const r = h * 0.033 * (0.8 + R() * 0.5), d = R() < 0.5 ? -1 : 1; return Object.assign(t.cut(x, y, r, Math.ceil(r * 4), d), { k: R() * TAU }); });
+      yield; t.P = keep.map(([x, y]) => { const r = h * 0.033 * (0.8 + R() * 0.5), d = R() < 0.5 ? -1 : 1; return Object.assign(t.cut(x, y, r, Math.ceil(r * 4), d), { k: R() * TAU }); });
     } else t.tips = tips.filter(([x, y, w]) => y < h * 0.74 && w > 1);
     return t;
   }
@@ -110,10 +123,10 @@ Scenes.orchard = function (cv) {
     k.globalCompositeOperation = "destination-in"; k.drawImage(tree.a, tree.S / 2 - OX, tree.foot - tree.h * 0.215 - OY, w, hh, 0, 0, w, hh); return { c, z, OX, OY };
   }
   function appleman(t, x, y, a, n) {
-    const h = t.h, fy = y - h * 0.215, z = face.z, o = look, arm = a * a * (3 - 2 * a);
+    const h = t.h, fy = y - h * 0.215, f = face.now, z = f.z, o = look, arm = a * a * (3 - 2 * a);
     /* the two lowest limbs are his arms, let down as he wakes */
     g.strokeStyle = "#04070a"; g.lineCap = "round"; g.globalAlpha = clamp(a * 3, 0, 1); for (const d of [-1, 1]) { const sw = nz(n * 0.35, d) * h * 0.008, sx = x + d * h * 0.09, sy = y - h * 0.34, ex = x + d * h * (0.31 - 0.03 * arm), ey = y - h * (0.42 - 0.17 * arm), wx = x + d * h * (0.3 - 0.06 * arm) + sw, wy = y - h * (0.4 - 0.31 * arm); g.lineWidth = h * 0.03; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(x + d * h * 0.24, y - h * 0.41, ex, ey); g.stroke(); g.lineWidth = h * 0.019; g.beginPath(); g.moveTo(ex, ey); g.quadraticCurveTo(ex + d * h * 0.02, (ey + wy) / 2, wx, wy); g.stroke(); g.lineWidth = h * 0.007; for (let i = 0; i < 5; i++) { const b = 1.57 + (i - 2) * 0.32 - d * 0.14 + nz(n * 0.5, i + d * 3) * 0.05, l = h * (0.055 + (i % 2) * 0.014), mx = wx + Math.cos(b) * l * 0.55, my = wy + Math.sin(b) * l * 0.55; g.beginPath(); g.moveTo(wx, wy); g.lineTo(mx, my); g.lineTo(mx + Math.cos(b - d * 0.3) * l * 0.6, my + Math.sin(b - d * 0.3) * l * 0.6); g.stroke(); } }
-    g.globalAlpha = 0.38 * Math.pow(clamp(a / 0.8, 0, 1), 1.4); g.drawImage(face.c, x - face.OX, fy - face.OY); g.globalAlpha = 1;
+    g.globalAlpha = 0.38 * Math.pow(clamp(a / 0.8, 0, 1), 1.4); g.drawImage(f.c, x - f.OX, fy - f.OY); g.globalAlpha = 1;
     if (o > 0.01) { const s = z / 100, w = (n * 0.11) % 1, lid = o * (w < 0.025 ? 0.1 : 1), lx = nz(n * 0.22, 3) * 1.6 * s; for (const d of [-1, 1]) { const ex = x + d * 20 * s + lx, ey = fy - 1.5 * s; g.globalCompositeOperation = "lighter"; glow(g, ex, ey, 15 * s, "214,132,48", 0.24 * lid); g.globalCompositeOperation = "source-over"; g.fillStyle = "rgba(206,148,72," + 0.85 * lid + ")"; g.beginPath(); g.ellipse(ex, ey, 5 * s, 2.9 * s * lid, d * 0.12, 0, TAU); g.fill(); g.fillStyle = "#120a04"; g.beginPath(); g.ellipse(ex, ey, 1.4 * s, 2.7 * s * lid, 0, 0, TAU); g.fill(); } }
   }
 
@@ -178,12 +191,18 @@ Scenes.orchard = function (cv) {
   }
 
   function size(w, h) {
+    line = []; const again = !!base;
     W = w; H = h; const wide = W > H; TW = Math.ceil(Math.max(W * 1.5, H * 0.9)); cx = W * (wide ? 0.69 : 0.5); hz = H * (wide ? 0.69 : 0.585); gy = hz + H * 0.105; U = W * 0.95; mh = H * 0.088; ux = Math.min(W, H * 0.62); const u = Math.min(H * 0.62, W * (wide ? 0.5 : 1.02));
     let k; [sky, k] = off(W, H); k.fillStyle = lg(k, 0, hz, [[0, "#04070c"], [0.5, "#0b151d"], [1, "#27373d"]]); k.fillRect(0, 0, W, H); { const R = rng(23); for (let i = 0; i < 210; i++) { k.fillStyle = "rgba(226,232,240," + (0.1 + R() * 0.5) + ")"; const z = R() < 0.08 ? 2 : 1.1; k.fillRect(R() * W, Math.pow(R(), 1.3) * H * 0.55, z, z); } }
     k.fillStyle = lg(k, hz, H, [[0, "#182327"], [0.35, "#0d1416"], [1, "#040607"]]); k.fillRect(0, hz, W, H - hz);
-    far = row(5, 11, 0.12, 0.17, "#18242a", hz + H * 0.008); mid = row(17, 6, 0.24, 0.32, "#0c1418", hz + H * 0.045); near = row(41, 1, 0.7, 0.8, "#020405", H * 1.04); [base, bk] = off(W, H); seen = null; [night, nk] = off(W, H); moonAt = null; { let q; hy = Math.floor(hz - H * 0.092); [haze, q] = off(W, H * 0.204); q.globalCompositeOperation = "lighter"; for (const [x, a] of [[0.1, 0.2], [0.62, 0.24], [1.05, 0.18]]) glow(q, W * x, hz + H * 0.01 - hy, W * 0.75, "110,132,138", a, H * 0.1); }
-    T.length = 0; T.push({ w: 0, t: grown(71, u, { things: 1 }) }, { w: 1, t: grown(29, u * 0.94, { things: 1 }) }, { w: 1.6, man: 1, t: grown(113, u, { things: 1, fat: 2.5, tall: 1.42 }) }, { w: 2.5, oak: 1, t: grown(53, u * 1.1, { spread: 1.06, tall: 1.25, fat: 1.15 }) }, { w: 4.2, ring: 1, t: grown(97, u, { things: 1, lit: 2, green: 1 }) });
-    master = robe(H * 0.178); face = carve(Math.round(u * 0.235), T[2].t); const z = u * 1.1; cages = [[-0.39, -0.63, 0.25, 0], [0.4, -0.6, 0.27, 1], [-0.2, -0.47, 0.29, 2], [0.215, -0.5, 0.35, 3]].map(([x, y, s, p], i) => ({ x: x * z, y: y * z, k: i * 1.9, a: cage(z * s, p), b: i === 3 ? cage(z * s, p, 1) : null }));
+    far = later(() => row(5, 11, 0.12, 0.17, "#18242a", hz + H * 0.008)); mid = later(() => row(17, 6, 0.24, 0.32, "#0c1418", hz + H * 0.045)); [base, bk] = off(W, H); seen = null; [night, nk] = off(W, H); moonAt = null; { let q; hy = Math.floor(hz - H * 0.092); [haze, q] = off(W, H * 0.204); q.globalCompositeOperation = "lighter"; for (const [x, a] of [[0.1, 0.2], [0.62, 0.24], [1.05, 0.18]]) glow(q, W * x, hz + H * 0.01 - hy, W * 0.75, "110,132,138", a, H * 0.1); }
+    /* what's near enough to be in the first picture comes first */
+    T.length = 0; const tree = (w, seed, h, o, as) => T.push(Object.assign({ w, S: Math.ceil(h * 1.9), it: later(() => grown(seed, h, o)), get t() { return this.it.now; } }, as));
+    tree(0, 71, u, { things: 1 }); tree(1, 29, u * 0.94, { things: 1 }); first = again ? 0 : line.length;
+    tree(1.6, 113, u, { things: 1, fat: 2.5, tall: 1.42 }, { man: 1 }); face = later(function* () { return carve(Math.round(u * 0.235), T[2].t); }); near = later(() => row(41, 1, 0.7, 0.8, "#020405", H * 1.04));
+    tree(2.5, 53, u * 1.1, { spread: 1.06, tall: 1.25, fat: 1.15 }, { oak: 1 }); const z = u * 1.1; cages = [[-0.39, -0.63, 0.25, 0], [0.4, -0.6, 0.27, 1], [-0.2, -0.47, 0.29, 2], [0.215, -0.5, 0.35, 3]].map(([x, y, s, p], i) => ({ x: x * z, y: y * z, k: i * 1.9, a: later(function* () { return cage(z * s, p); }), b: i === 3 ? later(function* () { return cage(z * s, p, 1); }) : null }));
+    tree(4.2, 97, u, { things: 1, lit: 2, green: 1 }, { ring: 1 }); master = later(function* () { return robe(H * 0.178); });
+    clearTimeout(timer); timer = setTimeout(work, 0);
   }
   /* everything that keeps still, for where we're standing */
   /* the moon comes up on the left as the page begins, is at its highest half way down it, and is going down on the right by the end. Yellower when it's low */
@@ -193,11 +212,12 @@ Scenes.orchard = function (cv) {
   function over(w) { const m0 = moon(w), at = Math.round(m0.x) + ":" + Math.round(m0.y); if (at === moonAt) return; moonAt = at; nk.globalAlpha = 1; nk.globalCompositeOperation = "source-over"; nk.drawImage(sky, 0, 0); { const m = moon(w); nk.globalCompositeOperation = "lighter"; glow(nk, m.x, m.y, H * 0.34, "150,178,190", 0.3); nk.globalCompositeOperation = "source-over"; nk.fillStyle = "rgb(" + [[211, 222], [216, 196], [208, 150]].map(([a, b]) => mix(a, b, m.low) | 0).join() + ")"; nk.beginPath(); nk.arc(m.x, m.y, H * (0.021 + 0.004 * m.low), 0, TAU); nk.fill(); nk.drawImage(sky, 0, hz, W, H - hz, 0, hz, W, H - hz); } }
   function still(D, s) {
     bk.globalAlpha = 1; bk.globalCompositeOperation = "source-over"; over(s.way); bk.drawImage(night, 0, 0); const tile = (r, sp, o) => { const x = ((-D * sp + (o || 0)) % TW + TW) % TW; for (let q = x - TW; q < W; q += TW) bk.drawImage(r.c, q, r.top); };
-    tile(far, 0.2); bk.globalCompositeOperation = "lighter"; bk.drawImage(haze, 0, hy); bk.globalCompositeOperation = "source-over"; tile(mid, 0.48); bk.fillStyle = lg(bk, hz + H * 0.02, hz + H * 0.075, [[0, "rgba(17,26,29,0)"], [0.5, "rgba(17,26,29,.85)"], [1, "rgba(17,26,29,0)"]]); bk.fillRect(0, hz + H * 0.02, W, H * 0.055);
-    for (const o of T) { const x = cx + o.w * U - D, t = o.t; if (x < -t.S * 0.6 || x > W + t.S * 0.6) continue; bk.globalCompositeOperation = "lighter"; glow(bk, x, gy - t.h * 0.5, t.h * 0.85, "112,140,148", o.oak ? 0.3 : 0.18); bk.globalCompositeOperation = "source-over"; bk.drawImage(t.a, x - t.S / 2, gy - t.foot); const fw = t.h * (o.man ? 0.4 : 0.26); glow(bk, x, gy + H * 0.006, fw, "7,11,12", 1, H * 0.022); glow(bk, x, gy + H * 0.004, fw * 0.75, "5,8,9", 1, H * 0.014); bk.strokeStyle = "#080d0e"; bk.lineCap = "round"; const G = rng(7 + (o.w * 10 | 0)); for (let i = 0; i < 70; i++) { const q = x + (G() + G() - 1) * fw * 0.95, l = H * (0.004 + G() * 0.011); bk.lineWidth = 0.8 + G(); bk.beginPath(); bk.moveTo(q, gy + H * 0.006); bk.quadraticCurveTo(q, gy - l * 0.4, q + (G() - 0.5) * l, gy - l + H * 0.004); bk.stroke(); } }
-    if (s.near > 0.01) { bk.globalAlpha = 0.9 * clamp(s.near, 0, 1); tile(near, 1.3, W * 0.55); bk.globalAlpha = 1; } bk.fillStyle = lg(bk, H * 0.88, H, [[0, "rgba(2,4,5,0)"], [1, "rgba(2,4,5,.92)"]]); bk.fillRect(0, H * 0.88, W, H * 0.12);
+    tile(far.now, 0.2); bk.globalCompositeOperation = "lighter"; bk.drawImage(haze, 0, hy); bk.globalCompositeOperation = "source-over"; tile(mid.now, 0.48); bk.fillStyle = lg(bk, hz + H * 0.02, hz + H * 0.075, [[0, "rgba(17,26,29,0)"], [0.5, "rgba(17,26,29,.85)"], [1, "rgba(17,26,29,0)"]]); bk.fillRect(0, hz + H * 0.02, W, H * 0.055);
+    for (const o of T) { const x = cx + o.w * U - D; if (x < -o.S * 0.6 || x > W + o.S * 0.6) continue; const t = o.t; bk.globalCompositeOperation = "lighter"; glow(bk, x, gy - t.h * 0.5, t.h * 0.85, "112,140,148", o.oak ? 0.3 : 0.18); bk.globalCompositeOperation = "source-over"; bk.drawImage(t.a, x - t.S / 2, gy - t.foot); const fw = t.h * (o.man ? 0.4 : 0.26); glow(bk, x, gy + H * 0.006, fw, "7,11,12", 1, H * 0.022); glow(bk, x, gy + H * 0.004, fw * 0.75, "5,8,9", 1, H * 0.014); bk.strokeStyle = "#080d0e"; bk.lineCap = "round"; const G = rng(7 + (o.w * 10 | 0)); for (let i = 0; i < 70; i++) { const q = x + (G() + G() - 1) * fw * 0.95, l = H * (0.004 + G() * 0.011); bk.lineWidth = 0.8 + G(); bk.beginPath(); bk.moveTo(q, gy + H * 0.006); bk.quadraticCurveTo(q, gy - l * 0.4, q + (G() - 0.5) * l, gy - l + H * 0.004); bk.stroke(); } }
+    if (s.near > 0.01) { bk.globalAlpha = 0.9 * clamp(s.near, 0, 1); tile(near.now, 1.3, W * 0.55); bk.globalAlpha = 1; } bk.fillStyle = lg(bk, H * 0.88, H, [[0, "rgba(2,4,5,0)"], [1, "rgba(2,4,5,.92)"]]); bk.fillRect(0, H * 0.88, W, H * 0.12);
   }
   function draw(s, t) {
+    if (first > 0) return;   /* the first picture isn't made yet */
     const raw = t - lt, dt = clamp(raw, 0, 0.1); lt = t; if (raw < 1) { slow += ((raw > 0.062 ? 1 : 0) - slow) * 0.03; if (slow > 0.7) low = true; } if (made < FN) kindle(s.walk > 2 ? 6 : 2);
     const walk = s.walk || 0, D = walk * U, fire = s.fire || 0, since = t - hit, at = (w) => cx + w * U - D, now = Math.round(D * 2) + ":" + Math.round((s.near || 0) * 40) + ":" + Math.round(moon(s.way).x * 0.7);
     /* the procession walks at its own pace, and hurries if the page has gone on ahead of it */
@@ -209,14 +229,14 @@ Scenes.orchard = function (cv) {
     if (fire > 0.2) { if (!fled) { fled = 1; flee(T[4], walk, gone ? 0 : 1); } green = Math.min(1.1, green + dt / 4.5); if (green > 0.7) watch = Math.min(1, watch + dt / 5); } else if (fire < 0.08) { fled = 0; green = Math.max(0, green - dt); watch = Math.max(0, watch - dt); if (green < 0.02) green = 0; }
     const fk = 0.86 + 0.16 * nz(t * 2.6, 2) + 0.06 * nz(t * 6, 5), jolt = Math.max(0, 1 - since * 1.4) * 0.12;
     for (const o of T) {
-      const x = at(o.w), q = o.t; if (x < -q.S * 0.6 || x > W + q.S * 0.6) continue; const X = x - q.S / 2, Y = gy - q.foot, lo = clamp(tor * 0.62 * fk + jolt, 0, 1) * (o.ring ? 1 : 0), hi = clamp(fire * 0.95 * fk, 0, 1);
+      const x = at(o.w); if (x < -o.S * 0.6 || x > W + o.S * 0.6) continue; const q = o.t, X = x - q.S / 2, Y = gy - q.foot, lo = clamp(tor * 0.62 * fk + jolt, 0, 1) * (o.ring ? 1 : 0), hi = clamp(fire * 0.95 * fk, 0, 1);
       if (o.ring && (lo > 0.01 || hi > 0.01)) { g.globalCompositeOperation = "lighter"; glow(g, x, gy, ux * 1.15, "214,92,34", (0.34 * tor + 0.3 * fire) * fk, H * 0.075); glow(g, x, gy - H * 0.06, ux * 0.8, "190,74,28", (0.1 * tor + 0.2 * fire) * fk); g.globalCompositeOperation = "source-over"; if (fire < 0.9 && lo > 0.01) { g.globalAlpha = lo; g.drawImage(q.low, X, Y); } if (hi > 0.01 && !(q.leaf && q.leaf.all)) { g.globalAlpha = hi; g.drawImage(q.high, X, Y); } g.globalAlpha = 1; } if (q.leaf) { leaves(q, green); if (q.leaf.n) { g.globalAlpha = clamp(0.9 * fk, 0, 0.95) * clamp(fire * 1.6, 0, 1); g.drawImage(q.leaf.c, X, Y); g.globalAlpha = 1; } }
       const e = (s.eyes || 0) * (o.man ? 1 : 1); if (e > 0.02 && !(o.ring && since < 0.05)) q.P.forEach((p, i) => { const show = clamp(e * q.P.length - i, 0, 1) * (o.ring && (fled || (gone && i)) ? 0 : 1); if (show < 0.02) return; if (p.mv) { cross(p, x, t, show, o.ring); return; } const px = x + p.x, py = gy + p.y, br = 1 + 0.025 * Math.sin(t * 0.8 + p.k), warm = clamp(lo * (1.25 - p.up * 1.7), 0, 1) + hi * (1.05 - 0.45 * p.up);
         g.globalAlpha = show; g.drawImage(p.dark, px - p.z / 2, py - p.z * br / 2, p.z, p.z * br); if (warm > 0.02 && p.lit) { g.globalAlpha = show * clamp(warm, 0, 1); g.drawImage(p.lit, px - p.z / 2, py - p.z * br / 2, p.z, p.z * br); } g.globalAlpha = 1;
         const w = (t * 0.17 + p.k) % 1, lid = (w < 0.03 ? 0.1 : 1) * show * (o.man ? 1 - clamp(tamS * 1.6, 0, 1) : 1); if (lid > 0.02) { const wm = clamp(warm, 0, 1); if (o.ring) { eyes(px, py, p, lid); return; } g.fillStyle = "rgba(" + (216 + 34 * wm | 0) + "," + (196 - 46 * wm | 0) + "," + (146 - 82 * wm | 0) + "," + (0.62 + 0.25 * wm) * lid + ")"; for (const v of [0.27, 0.52]) { g.beginPath(); g.arc(px + p.d * p.r * v, py - p.r * 0.66, p.r * 0.066, 0, TAU); g.fill(); } } });
       if (o.man && tamS > 0.01) appleman(q, x, gy, tamS, t);
       if (o.oak && s.gib > 0.01) { const a = clamp(s.gib, 0, 1); gibT = a > 0.85 ? gibT + dt : 0; const up = clamp((gibT - 4) / 2.6, 0, 1), rise = up * up * (3 - 2 * up);
-        cages.forEach((c, i) => { const v = clamp(a * 2.2 - i * 0.35, 0, 1); if (v < 0.01) return; const X = x + c.x, Y = gy + c.y, z = c.a.z; g.globalCompositeOperation = "lighter"; glow(g, X, Y + z * 0.55, z * 0.95, "104,130,138", 0.4 * v); g.globalCompositeOperation = "source-over"; g.save(); g.translate(X, Y); g.rotate(nz(t * 0.42, c.k) * 0.055); g.globalAlpha = v; g.strokeStyle = "#030506"; g.lineWidth = Math.max(1, z * 0.016); g.setLineDash([z * 0.03, z * 0.014]); g.beginPath(); g.moveTo(0, -z * 0.34); g.lineTo(0, 3); g.stroke(); g.setLineDash([]); const turn = 0.93 + 0.07 * Math.cos(t * 0.31 + c.k); g.scale(turn, 1); const put = (m, al) => { if (al < 0.01) return; g.globalAlpha = v * al; g.drawImage(m.c, -m.c.width / 2, 0); }; if (c.b) { put(c.a, 1 - rise); put(c.b, rise); } else put(c.a, 1); g.restore(); }); }
+        cages.forEach((c, i) => { const v = clamp(a * 2.2 - i * 0.35, 0, 1); if (v < 0.01) return; const X = x + c.x, Y = gy + c.y, A = c.a.now, z = A.z; g.globalCompositeOperation = "lighter"; glow(g, X, Y + z * 0.55, z * 0.95, "104,130,138", 0.4 * v); g.globalCompositeOperation = "source-over"; g.save(); g.translate(X, Y); g.rotate(nz(t * 0.42, c.k) * 0.055); g.globalAlpha = v; g.strokeStyle = "#030506"; g.lineWidth = Math.max(1, z * 0.016); g.setLineDash([z * 0.03, z * 0.014]); g.beginPath(); g.moveTo(0, -z * 0.34); g.lineTo(0, 3); g.stroke(); g.setLineDash([]); const turn = 0.93 + 0.07 * Math.cos(t * 0.31 + c.k); g.scale(turn, 1); const put = (m, al) => { if (al < 0.01) return; g.globalAlpha = v * al; g.drawImage(m.c, -m.c.width / 2, 0); }; if (c.b) { put(A, 1 - rise); put(c.b.now, rise); } else put(A, 1); g.restore(); }); }
     }
     if (!still0) { stir(t, dt, D, s, fire); flock(t, dt, D, s, clamp(tor * 0.1 + fire, 0, 1)); }
     /* what goes up out of the tree */
@@ -230,7 +250,7 @@ Scenes.orchard = function (cv) {
       if (a > 0.01) { g.globalAlpha = a; man(x, y, h, dir, 1 - ring, what, t, k, clamp(0.62 * a + fire * 0.38, 0, 1), blown, q < 1 ? 0 : 1); g.globalAlpha = 1; }
       if (what === "torch" && q > 0 && q < 1) { const e = q * q * (3 - 2 * q), z = 0.2 + 0.8 * Math.pow(e, 1.4), sx = cx + W * (-0.34 + ((i * 0.37) % 1) * 0.62), sy = hz + H * 0.004, near = Math.pow(e, 1.25), u = h / 22; torch(mix(sx, x + 6.6 * u * dir, e) + Math.sin(t * 0.8 + k) * W * 0.02 * (1 - e), mix(sy, y - 24.2 * u, near) - Math.abs(Math.sin(t * 2.6 + k)) * H * 0.009 * z * (1 - e), h * 0.42 * z, t, k, blown * e, clamp(q * 7, 0, 1) * (0.75 + 0.25 * e)); } } g.globalAlpha = 1; }
     if (s.pyres > 0.01) [[-0.17, 0.05, 0.155], [0.23, 0.056, 0.165]].forEach(([dx, dy, z], i) => { g.globalAlpha = clamp(s.pyres, 0, 1); pyre(at(4.2) + dx * ux * 1.12, gy + dy * H, H * z * 0.62, clamp(fire * 1.5 - i * 0.14, 0, 1), t, 0.52 + i * 1.63); }); g.globalAlpha = 1;
-    if (s.master > 0.01) { const a = clamp(s.master * 1.4, 0, 1), z = master.z, X = at(4.2) + ux * 0.07 + (1 - a) * ux * 0.1, Y = gy + H * 0.118; g.globalAlpha = a; g.drawImage(master.c, X - z * 0.68, Y - z * 1.51); g.globalAlpha = 1; torch(X - z * 0.455, Y - z * 1.06, z * 0.3, t, 0.77, 0.1, a); }
+    if (s.master > 0.01) { const a = clamp(s.master * 1.4, 0, 1), M = master.now, z = M.z, X = at(4.2) + ux * 0.07 + (1 - a) * ux * 0.1, Y = gy + H * 0.118; g.globalAlpha = a; g.drawImage(M.c, X - z * 0.68, Y - z * 1.51); g.globalAlpha = 1; torch(X - z * 0.455, Y - z * 1.06, z * 0.3, t, 0.77, 0.1, a); }
     /* pairs of eyes, one after another, wherever the light doesn't reach */
     if (watch > 0) EYES.forEach(([ex, ey, z], i) => { const a = clamp(watch * (EYES.length + 1) - i, 0, 1) * ((t * 0.13 + i * 0.37) % 1 < 0.03 ? 0.05 : 1) * clamp(fire * 2, 0, 1); if (a < 0.03) return; const x = W * ex, y = hz + H * ey, d = H * 0.0062 * z; g.globalCompositeOperation = "lighter"; glow(g, x, y, d * 4.5, "190,150,70", 0.2 * a); g.globalCompositeOperation = "source-over"; g.fillStyle = "rgba(228,196,120," + 0.85 * a + ")"; for (const q of [-1, 1]) { g.beginPath(); g.ellipse(x + q * d + nz(t * 0.3, i) * d * 0.15, y, d * 0.3, d * 0.22, q * 0.3, 0, TAU); g.fill(); } });
     if (sparks.length) { g.globalCompositeOperation = "lighter"; sparks = sparks.filter((e) => (e[4] += dt) < e[5]); for (const e of sparks) { e[0] += (e[2] + Math.sin(t * 3 + e[6]) * H * 0.012) * dt; e[1] += e[3] * dt; e[3] *= 1 - 0.35 * dt; const a = 1 - e[4] / e[5]; glow(g, e[0], e[1], 5, "255,120,40", 0.5 * a); g.fillStyle = "rgba(255," + (120 + 90 * a | 0) + ",70," + a + ")"; g.fillRect(e[0] - 0.8, e[1] - 0.8, 1.6, 1.6); } g.globalCompositeOperation = "source-over"; }
@@ -241,7 +261,7 @@ Scenes.orchard = function (cv) {
   function eyes(x, y, p, a) { const ey = y - p.r * 0.66, r = p.r * 0.1; g.globalCompositeOperation = "lighter"; glow(g, x + p.d * p.r * 0.4, ey, p.r * 1.05, "255,176,72", 0.5 * a); g.globalCompositeOperation = "source-over"; g.fillStyle = "rgba(255,226,150," + 0.96 * a + ")"; for (const v of [0.25, 0.56]) { g.beginPath(); g.arc(x + p.d * p.r * v, ey, r, 0, TAU); g.fill(); } }
   /* now and then one of them leaves its branch and goes to another: a smear of dark, with its eyes in front */
   function stir(t, dt, D, s, fire) {
-    if ((hopT -= dt) > 0) return; hopT = 2.2 + Math.random() * 3.2; if ((s.eyes || 0) < 0.6) return; const o = T.filter((o) => { const x = cx + o.w * U - D; return o.t.cut && x > -W * 0.2 && x < W * 1.2 && !(o.ring && (fled || gone || fire > 0.05)); })[0]; if (!o) return;
+    if ((hopT -= dt) > 0) return; hopT = 2.2 + Math.random() * 3.2; if ((s.eyes || 0) < 0.6) return; const o = T.filter((o) => { const x = cx + o.w * U - D; return x > -W * 0.2 && x < W * 1.2 && !(o.ring && (fled || gone || fire > 0.05)) && o.t.cut; })[0]; if (!o) return;
     const q = o.t, p = q.P[Math.random() * q.P.length | 0], x = cx + o.w * U - D, to = q.tips.filter(([a, b]) => { const u = a - q.S / 2, v = b - q.foot, d = Math.hypot(u - p.x, v - p.y); return d > q.h * 0.14 && d < q.h * 0.5 && x + u > W * 0.05 && x + u < W * 0.95 && gy + v > H * 0.07 && q.P.every((e) => e === p || Math.hypot(e.x - u, e.y - v) > q.h * 0.1); }); if (!to.length || p.mv) return;
     const [a, b] = to[Math.random() * to.length | 0], n = q.cut(a, b, p.r, p.z, a - q.S / 2 > p.x ? 1 : -1); p.mv = { t0: t, d: 0.75 + Math.hypot(n.x - p.x, n.y - p.y) / q.h * 1.5, n };
   }
@@ -282,8 +302,8 @@ Scenes.orchard = function (cv) {
   function flee(o, walk, all) { const q = o.t, x = cx + (o.w - walk) * U; q.P.forEach((p, i) => { if (all || !i) fly.push({ x: x + p.x, y: gy + p.y, r: p.r, d: p.d, k: p.k, t0: lt, wait: Math.random() * 0.9, vx: (p.x / q.h) * W * 0.6 + (Math.random() - 0.5) * W * 0.2, vy: -H * (0.1 + Math.random() * 0.14) }); }); }
   /* a noise: everything in the nearest tree goes up at once, all but one */
   function strike(walk) {
-    hit = lt; T.forEach((o) => (o.t.P || []).forEach((p) => (p.mv = null))); scare(lt, walk * U, 0); const o = T.reduce((a, b) => Math.abs(b.w - walk) < Math.abs(a.w - walk) ? b : a), q = o.t, x = cx + (o.w - walk) * U; if (fled || (gone && lt - gone < 5)) return; gone = lt || 0.01;
+    hit = lt; T.forEach((o) => (o.it.done && o.t.P || []).forEach((p) => (p.mv = null))); scare(lt, walk * U, 0); const o = T.reduce((a, b) => Math.abs(b.w - walk) < Math.abs(a.w - walk) ? b : a), q = o.t, x = cx + (o.w - walk) * U; if (fled || (gone && lt - gone < 5)) return; gone = lt || 0.01;
     q.P.forEach((p, i) => { if (i) fly.push({ x: x + p.x, y: gy + p.y, r: p.r, d: p.d, k: p.k, t0: lt, wait: Math.random() * 0.3, vx: (p.x / q.h) * W * 0.55 + (Math.random() - 0.5) * W * 0.2, vy: -H * (0.12 + Math.random() * 0.16) }); });
   }
-  return { size, draw, strike };
+  return { size, draw, strike, ready };
 };
