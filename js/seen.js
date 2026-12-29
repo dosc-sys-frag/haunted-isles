@@ -22,7 +22,7 @@
   const spare = (v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem("hi-page") || "null"); if (v) localStorage.setItem("hi-page", JSON.stringify(v)); else localStorage.removeItem("hi-page"); } catch (e) {} return null; };
   async function save() {
     clearTimeout(wait); wait = 0; const e = now; if (!e) return true; const t = text(); if (!t && !e.p.length && !e.at) return true; e.t = t;
-    try { await Diary.put(e); if (!wait) spare(null); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); say(some(e) ? (Account.has() ? "Saved in the ghost diary" : "Saved on this " + Trips.DEV) : ""); return true; } catch (x) { say("That couldn't be saved. Your device may be out of space.", true); return false; }
+    try { await Diary.put(e); if (!wait) spare(null); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); say(some(e) ? "Saved in your ghost diary" : ""); return true; } catch (x) { say("That couldn't be saved. There may be no room left on your " + Trips.DEV + ".", true); return false; }
   }
   function write(e) {
     now = e || { k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: "", p: [] }; now.p = now.p || [];
@@ -67,7 +67,7 @@
     $("#dynone").hidden = !!A.length; $(".dy-head").classList.toggle("full", !!A.length);
     /* a month that is shut has nothing in it until it is opened, so that years of pictures don't slow the page */
     box.innerHTML = (A.length ? '<div class="dy-page">' + groups.map((g, i) => '<details class="mo" data-g="' + i + '"' + (months.has(g.m) ? " open" : "") + "><summary><h3>" + g.m + "</h3></summary><div>" + (months.has(g.m) ? g.a.map(entry).join("") : "") + "</div></details>").join("") + "</div>" : "") +
-      '<p class="dy-where">' + (Account.has() ? (A.some((x) => x.p.length) ? "Your pictures are saved on the device you added them on. Your words are on every device you sign in on." : "") : 'Your diary is only on this ' + Trips.DEV + ". " + Trips.JOIN.replace("<a ", '<a id="dyin" ') + " to keep it safe.") + "</p>";
+      '<p class="dy-where">' + (Account.has() ? (A.some((x) => x.p.length) ? "Your words will be here on any phone or computer you sign in on. Your pictures stay on the one you added them on." : "") : Trips.lose("your diary").replace("<a ", '<a id="dyin" ')) + "</p>";
   }
   box.addEventListener("toggle", (e) => { const d = e.target; if (!d.classList.contains("mo")) return; const g = groups[d.dataset.g]; if (!g) return; if (!d.open) { months.delete(g.m); return; } months.add(g.m); const b = d.lastElementChild; if (!b.firstChild) b.innerHTML = g.a.map(entry).join(""); }, true);
   $("#dynew").addEventListener("click", () => write());

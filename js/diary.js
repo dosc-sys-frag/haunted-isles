@@ -12,12 +12,14 @@ window.Diary = (function () {
   /* one entry: { key: "trip/place", k: trip, id: place, t: words, p: [pictures], at } */
   const range = (k) => IDBKeyRange.bound(k + "/", k + "/\uffff");
   const all = (k) => run("readonly", (s) => s.getAll(range(k))).catch(() => []);
-  const put = (e) => { e.key = e.k + "/" + e.id; e.at = Date.now(); if (window.Account) Account.nudge(); return e.t || e.p.length || (window.Account && Account.has()) ? run("readwrite", (s) => s.put(e)) : run("readwrite", (s) => s.delete(e.key)); };
+  /* how many notes there are, for the count in the menu (js/nav.js), which can't open the diary itself */
+  const tally = (x) => run("readonly", (s) => s.getAll()).then((a) => { localStorage.setItem("hi-notes", a.filter((e) => (e.t || "").trim() || (e.p || []).length).length); dispatchEvent(new Event("hi-kept")); }).catch(() => {}).then(() => x);
+  const put = (e) => { e.key = e.k + "/" + e.id; e.at = Date.now(); if (window.Account) Account.nudge(); return e.t || e.p.length || (window.Account && Account.has()) ? run("readwrite", (s) => s.put(e)).then(tally) : run("readwrite", (s) => s.delete(e.key)).then(tally); };
   const every = () => run("readonly", (s) => s.getAll()).catch(() => []);
   /* words that came from another device. The pictures added on this one stay. */
-  const set = (k, id, t, at) => run("readonly", (s) => s.get(k + "/" + id)).then((m) => run("readwrite", (s) => s.put({ key: k + "/" + id, k, id, t, p: (m && m.p) || [], at })));
-  const clear = () => run("readwrite", (s) => s.clear()).catch(() => {});
-  const forget = (k) => run("readwrite", (s) => s.delete(range(k))).catch(() => {});
+  const set = (k, id, t, at) => run("readonly", (s) => s.get(k + "/" + id)).then((m) => run("readwrite", (s) => s.put({ key: k + "/" + id, k, id, t, p: (m && m.p) || [], at }))).then(tally);
+  const clear = () => run("readwrite", (s) => s.clear()).then(tally).catch(() => {});
+  const forget = (k) => run("readwrite", (s) => s.delete(range(k))).then(tally).catch(() => {});
   /* a picture is made smaller before it is kept, which also drops where it was taken */
   function shrink(file) {
     return new Promise((ok, no) => {
@@ -39,7 +41,7 @@ window.Diary = (function () {
     /* the line a stop is closed up to: how many pictures, and how the words begin */
     const line = (li, e) => { const n = e.p.length, t = e.t.trim().replace(/\s+/g, " "); li.querySelector("small").textContent = [n ? n + (n === 1 ? " picture" : " pictures") : "", t.slice(0, 120)].filter(Boolean).join(" \u00b7 ") || "Add your notes"; li.classList.toggle("has", !!(n || t)); const i = li.querySelector(".di-e"); i.hidden = !n; if (n) i.src = e.p[0]; };
     const grow = (t) => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
-    const keep = async (li, e) => { const m = li.querySelector(".di-m"); try { e.k = trip(); await put(e); m.textContent = window.Account && Account.has() ? "Saved in your ghost diary" : "Saved on this " + Trips.DEV; clearTimeout(li.tm); li.tm = setTimeout(() => { m.textContent = ""; }, 3500); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return true; } catch (x) { m.textContent = "That couldn't be saved. Your device may be out of space."; return false; } };
+    const keep = async (li, e) => { const m = li.querySelector(".di-m"); try { e.k = trip(); await put(e); m.textContent = "Saved in your ghost diary"; clearTimeout(li.tm); li.tm = setTimeout(() => { m.textContent = ""; }, 3500); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return true; } catch (x) { m.textContent = "That couldn't be saved. There may be no room left on your " + Trips.DEV + "."; return false; } };
     box.querySelectorAll(".di").forEach((li) => {
       const e = get(li.dataset.id), t = li.querySelector("textarea"), pr = li.querySelector(".di-print"); let wait = 0;
       t.value = pr.textContent = e.t; pics(li, e); line(li, e);
@@ -65,5 +67,6 @@ window.Diary = (function () {
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10.500a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.500 3.500v17M14 3.500v6.500l-1.500-1.300L11 10V3.500"/></svg>';
   /* the diary itself: the tan leather notebook from Strange Advantages, with a seven-pointed star in a ring of runes pressed into it (tools/seal.py) */
   const book = () => '<span class="bk"><img src="img/diary_cover3.webp" width="480" height="703" alt=""></span>';
+  if (localStorage.getItem("hi-notes") === null) tally(); /* a diary begun before there was a count */
   return { ICON, book, shrink, MAX, open, all, put, every, set, clear, forget, name: (id) => id };
 })();

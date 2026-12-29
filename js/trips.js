@@ -155,9 +155,11 @@ window.Trips = (function () {
   /* the star in the page itself, on a told story */
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-star]").forEach((b) => { const id = b.dataset.star, show = () => { const on = isFav(id); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "In your favourites" : "Add to favourites"; }; b.insertAdjacentHTML("afterbegin", MARK); show(); b.addEventListener("click", () => { setFav(id, !isFav(id)); show(); }); }));
   const onMap = (p) => "index.html#" + (p.anc ? "a-" : p.short ? "s-" : "p-") + p.id;
-  /* Kept on this device and nowhere else. The first thing kept on a visit says so in full, and after that it is left alone (James, 27 December 2026: "we can let them do it, but it needs something there to say to save this properly"). */
+  /* Kept in this browser and nowhere else until they have an account. The first thing kept on a visit says so in full, and after that it is left alone (James, 27 December 2026: "we can let them do it, but it needs something there to say to save this properly"). */
   const DEV = matchMedia("(min-width:760px)").matches ? "computer" : "phone", JOIN = '<a href="account.html">Get a free account</a>';
+  /* the one way of saying it, everywhere: what could happen, and what to do about it. Never where it is stored (James, 29 December 2026) */
+  const lose = (what, it) => "You haven't got an account yet, so " + what + ' could disappear. <a href="account.html">Get a free one</a> to keep ' + (it || "it") + ".";
   const lone = () => { if (window.Account && Account.has()) return false; try { if (sessionStorage.getItem("hi-said")) return false; sessionStorage.setItem("hi-said", "1"); } catch (e) {} return true; };
-  const kept = () => (lone() ? ["Only on this " + DEV + " for now.", " " + JOIN + " to keep it safe", 5000] : (window.Account && Account.has() ? ["Kept in", ' <a href="account.html">Your Haunted Isles</a>', 5000] : ["Kept on this " + DEV + ", in", ' <a href="account.html">Your Haunted Isles</a>', 5000]));
-  return { world, extras, DEV, JOIN, kept, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  const kept = () => (lone() ? ["Saved, but it could disappear.", " " + JOIN + " to keep it", 5000] : ["Saved in", ' <a href="account.html">Your Haunted Isles</a>', 5000]);
+  return { world, extras, DEV, JOIN, lose, kept, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();
