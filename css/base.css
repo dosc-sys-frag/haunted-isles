@@ -278,7 +278,10 @@ html.ly-on{overflow:hidden}
   /* no blur on the bar here: with it, the lantern inside the bar couldn't be fixed to the top of the screen */
   .site-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,16,15,.98)}
   .sn-links>a{position:relative}
-  .sn-links>a.sn-veil{display:flex!important;color:#f3c9a0}.sn-links>a.sn-veil svg{stroke:#e9a24a}
+  .sn-links>a.sn-veil{display:flex!important;color:#f3c9a0}
+  /* Veil stands a little above the bar with a ring round it (James, 29 December 2026: "with a circle around it and raised slightly") */
+  .sn-links>a.sn-veil svg{stroke:#e9a24a;box-sizing:border-box;width:54px;height:54px;padding:13px;margin:-30px 0 0;border-radius:50%;border:1.5px solid rgba(233,162,74,.75);background:#17130d;box-shadow:0 0 0 5px rgba(13,16,15,.98),0 0 20px rgba(233,162,74,.22)}
+  .sn-links>a.sn-veil[aria-current="page"] svg{background:#2a1e10;border-color:#e9a24a}.sn-links>a.sn-veil[aria-current="page"]::before{display:none}
   .sn-links>a[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:50%;width:34px;margin-left:-17px;height:2px;border-radius:2px;background:currentColor}
   .sn-more{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top,0px));width:46px;height:46px;border:1px solid var(--moss);border-radius:12px;background:rgba(13,16,15,.92);transition:transform .25s ease,opacity .25s ease}
   .sn-more svg{width:26px;height:26px;stroke:#e9a24a;stroke-width:1.4}

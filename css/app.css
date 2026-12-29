@@ -257,3 +257,6 @@ figure.filecard img{height:auto;max-height:260px}
 .cd-read{min-height:44px;padding:0 17px;border-radius:99px;border:1px solid var(--wisp);background:rgba(169,216,210,.16);color:#eaf6f3;font-size:1rem;cursor:pointer}
 /* on a computer every kind shows at once. In one row the last of them ran off the end, and a mouse can't push a row along (28 December 2026) */
 @media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:6px}.chip{min-height:36px;padding:0 12px;font-size:.88rem}}
+
+/* room under a card's button for the raised Veil in the phone's bar */
+@media(max-width:899.98px){#shbody>.card{padding-bottom:26px}}

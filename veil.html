@@ -24,8 +24,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link href="css/base.css?v=d647ba39" rel="stylesheet">
-<link href="css/veil.css?v=63ccd8b4" rel="stylesheet">
+<link href="css/base.css?v=42de9ceb" rel="stylesheet">
+<link href="css/veil.css?v=cd355573" rel="stylesheet">
 </head>
 <body class="veil" data-page="veil">
 <div id="land" aria-hidden="true"></div>
@@ -40,7 +40,7 @@
   <h1>Beyond the veil</h1>
   <p id="to">See the ghosts around you</p>
   <p id="intro">Hold up your phone and the camera will show you the haunted places, ley lines and old roads nearby. Tap a place and a ghost path will lead you there. Get close to a haunting and you'll see what people have seen there.</p>
-  <p id="scans">Press Scan to look for secret geometry. It searches whatever is in front of you for the shapes of sacred geometry, such as the circle, the star and the almond, which people once believed had power in them. When it finds one, it draws it for you.</p>
+  <p id="scans">When you reach a ghost, press Scan. It tells you what type of ghost it is and what it does there, and adds it to the ghosts you've found.</p>
   <p id="desk" hidden>This is made for a phone, because you have to hold it up and turn round. Open <b>thehauntedisles.co.uk/veil.html</b> on yours. Here you can look round as if you were standing somewhere else.</p>
   <div class="v-go2"><button type="button" id="go" disabled>Loading the map&hellip;</button><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
   <p class="v-sm" id="asks">Your phone will ask about motion, the camera and your location. It needs all three. Stand still somewhere safe while you look.</p>
@@ -70,22 +70,32 @@
 <button type="button" id="rose" hidden aria-label="Which way you're facing"><canvas width="240" height="240"></canvas><i hidden></i><u></u></button>
 <button type="button" id="zm" hidden aria-label="Back to normal size"></button>
 <section id="try" hidden aria-label="Try them out"><label>How near<input id="near" type="range" min="0" max="100" value="80"></label><div></div></section>
+<button type="button" id="tag" hidden></button>
 <section id="card" hidden aria-live="polite"></section>
-
-<section id="foot" hidden>
-  <dl id="nums"></dl>
+<section id="opts" hidden aria-label="What to show">
+  <button type="button" class="v-x" aria-label="Close">&times;</button>
+  <h2>What to show</h2>
   <div class="v-ch" id="lay" role="group" aria-label="What to show"></div>
   <div class="v-sl">
     <label><span>How far <b id="farn"></b></span><input id="far" type="range" min="0" max="100" value="46"></label>
-    <label><span>Angle <b id="upn"></b></span><input id="up" type="range" min="0" max="100" value="54"></label>
+    <label><span>Height <b id="upn"></b></span><input id="up" type="range" min="0" max="100" value="54"></label>
     <label><span>Ground <b id="grn"></b></span><input id="gr" type="range" min="0" max="100" value="22"></label>
   </div>
-  <div class="v-bar"><button type="button" id="stop">&larr; Go back</button><div class="v-two"><button type="button" id="find" aria-label="Find the nearest ghost" hidden>Nearest ghost</button><button type="button" id="scan">Scan</button></div><span><button type="button" id="zero" hidden aria-label="Follow my phone again">Follow phone</button><button type="button" id="camb"></button><button type="button" id="snd"></button></span></div>
+  <div class="v-sw"><button type="button" id="camb"></button><button type="button" id="snd"></button></div>
+  <button type="button" id="scan">Look for secret geometry</button>
+  <p class="v-sm">It searches whatever is in front of you for a circle, a star or another of the old shapes, and draws the one it finds.</p>
+</section>
+
+<section id="foot" hidden>
+  <dl id="nums"></dl>
+  <button type="button" id="zero" hidden aria-label="Follow my phone again">Follow phone</button>
+  <div class="v-bar"><button type="button" id="stop">&larr; Go back</button><button type="button" id="find" hidden>Nearest ghost</button><button type="button" id="more">What to show</button></div>
 </section>
 <script src="js/sounds.js?v=943ca428"></script>
 <script src="js/veil-sound.js?v=a40f7790"></script>
 <script src="js/veil-layers.js?v=db175596"></script>
 <script src="js/veil-lanes.js?v=fde8e8c7"></script>
+<script src="js/veil-reading.js?v=2f9cf510"></script>
 <script src="js/veil-walk.js?v=8919b029"></script>
 <script src="js/veil-walls.js?v=d5bab7bc"></script>
 <script src="js/veil-ground.js?v=f0808e88"></script>
@@ -95,6 +105,6 @@
 <script src="js/veil-near.js?v=ac15542a"></script>
 <script src="js/veil-sky.js?v=5c39d99a"></script>
 <script src="js/nav.js?v=c37a6205"></script>
-<script src="js/veil.js?v=cffbe536"></script>
+<script src="js/veil.js?v=eded8c51"></script>
 </body>
 </html>

@@ -60,3 +60,6 @@ body.page[data-page=account],body.page[data-page=""]{background:#05070d}
 body:has(.ferry.tell){background:#05070d}.ferry.tell .fy-pic{height:min(52svh,520px)}.ferry.tell .fy-in{max-width:620px;margin-top:-70px}.ferry.tell .eyebrow{margin-bottom:4px;text-shadow:0 1px 8px #05070d}
 .fy-lede p{font-size:1.08rem;line-height:1.6;color:#ded7c5}.fy-in p.fy-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin:22px 0 4px}.fy-go .coin{width:60px;height:60px}.ferry.tell .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;text-decoration:none}
 .fy-else{margin:16px 0 0}
+
+/* the ghosts they've scanned (js/veil-reading.js) */
+.fh-ghosts{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fh-ghosts a{display:block;padding:12px 14px;border:1px solid rgba(169,216,210,.28);border-radius:12px;background:rgba(10,14,16,.55);color:var(--bone);text-decoration:none}.fh-ghosts b{display:block;font:400 1.2rem/1.25 var(--display)}.fh-ghosts small{display:block;color:var(--ash);margin-bottom:6px}.fh-ghosts i{display:block;font-style:normal;font-size:.95rem;line-height:1.4;color:var(--wisp)}@media(min-width:760px){.fh-ghosts{grid-template-columns:1fr 1fr}}

@@ -98,7 +98,8 @@
    "from": 8,
    "to": 12,
    "up": 7.4,
-   "text": "One night he was sent through the castle by himself, carrying some money, or else it was a message. In the morning he was found lying there with his head cut off. He still walks the battlements, and more often it's only the drum that you hear, going along the wall ahead of you in the dark."
+   "text": "One night he was sent through the castle by himself, carrying some money, or else it was a message. In the morning he was found lying there with his head cut off. He still walks the battlements, and more often it's only the drum that you hear, going along the wall ahead of you in the dark.",
+   "cl": "walker"
   },
   {
    "id": "tunnels",
@@ -113,7 +114,8 @@
    "radio": 1,
    "text": "Deep down in the tunnels under the cliff, people have met a man in wartime uniform who was busy checking the equipment and took no notice of them. Some thought that he was one of the guides.",
    "after": "This is the way in. You go down on a timed tour.",
-   "arch": 1
+   "arch": 1,
+   "cl": "worker"
   }
  ],
  "left": "The rest of the outer wall, its gates, the Roman lighthouse and the church were in at first. James, 28 December, 22:25: \"random stuff in the landscape around it where the castle has bits growing out the ground\". From inside the castle the ground hides all but the tops of them. Don't put them back.",

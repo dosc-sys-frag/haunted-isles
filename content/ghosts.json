@@ -1,1031 +1,1667 @@
 {
 "newark": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "lumley": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "eastrylight": [
-"light"
+"light",
+"",
+"hunter"
 ],
 "bradley": [
 "lady",
-"black"
+"black",
+"seeker"
 ],
 "beaulieu": [
 "monk",
-"grey"
+"grey",
+"walker"
 ],
 "brocketarms": [
-"monk"
+"monk",
+"",
+"lingerer"
 ],
 "marykings": [
-"unseen"
+"unseen",
+"",
+"watcher"
 ],
 "lambinn": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "airth": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "beaminsterboy": [
-"child"
+"child",
+"",
+"watcher"
 ],
 "shrieking": [
 "lady",
-"white"
+"white",
+"seeker"
 ],
 "tulloch": [
-"unseen"
+"unseen",
+"",
+"watcher"
 ],
 "hinton": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "wicklowgaol": [
-"child"
+"child",
+"",
+"knocker"
 ],
 "southcote": [
-"man"
+"man",
+"",
+"caller"
 ],
 "treasurer": [
-"army"
+"army",
+"",
+"walker"
 ],
 "farthingloe": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "boleskine": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "raynham": [
 "lady",
-"brown"
+"brown",
+"walker"
 ],
 "fingest": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "berry": [
 "lady",
-"blue"
+"blue",
+"walker"
 ],
 "dover": [
-"drummer"
+"drummer",
+"",
+"walker"
 ],
 "oxney": [
 "man",
-"grey"
+"grey",
+"walker"
 ],
 "burtonlincoln": [
-"unseen"
+"unseen",
+"",
+"herald"
 ],
 "chislehurst": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "whitekitty": [
-"lady"
+"lady",
+"",
+"watcher"
 ],
 "richmond": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "elspeth": [
-"lady"
+"lady",
+"",
+"watcher"
 ],
 "ram": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "dunstaffnage": [
 "lady",
-"green"
+"green",
+"walker"
 ],
 "bluebell": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "schooner": [
-"unseen"
+"unseen",
+"",
+"watcher"
 ],
 "lewisdouble": [
-"unseen"
+"unseen",
+"",
+"caller"
 ],
 "manmonkey": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "elsham": [
-"airman"
+"airman",
+"",
+"walker"
 ],
 "woodstockdevil": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "chambercombe": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "kidsgrove": [
-"unseen"
+"unseen",
+"",
+"herald"
 ],
 "holytrinityyork": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "coininghouse": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "ferryboat": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "guildhall": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "kingshead": [
-"soldier"
+"soldier",
+"",
+"walker"
 ],
 "bodmin": [
-"lady"
+"lady",
+"",
+"watcher"
 ],
 "oldmansgrave": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "linlithgow": [
-"half"
+"half",
+"",
+"walker"
 ],
 "jinglinggeordie": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "rochester": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "prestonmanor": [
 "lady",
-"white"
+"white",
+"watcher"
 ],
 "tidworthdrummer": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "oldhellcat": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "whirlypit": [
-"coach"
+"coach",
+"",
+"walker"
 ],
 "nobleedden": [
-"man"
+"man",
+"",
+"walker"
 ],
 "talbot": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "alloway": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "muncaster": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "oldpam": [
-"lady"
+"lady",
+"",
+"worker"
 ],
 "ditcheatbear": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "nickynack": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "ewenlittlehead": [
-"unseen"
+"unseen",
+"",
+"herald"
 ],
 "spreyton": [
-"man"
+"man",
+"",
+"caller"
 ],
 "craighouse": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "mrsveal": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "queensberry": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "pittplace": [
-"man"
+"man",
+"",
+"herald"
 ],
 "calverton": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "gunby": [
-"man"
+"man",
+"",
+"walker"
 ],
 "windsorcastle": [
-"man"
+"man",
+"",
+"herald"
 ],
 "babbybrown": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "mauseghost": [
-"hound"
+"hound",
+"",
+"herald"
 ],
 "hylton": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "littleport": [
-"hound"
+"hound",
+"",
+"hunter"
 ],
 "wemyss": [
 "lady",
-"green"
+"green",
+"walker"
 ],
 "shorthoggers": [
-"child"
+"child",
+"",
+"caller"
 ],
 "shipwrights": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "scarborough": [
-"legs"
+"legs",
+"",
+"walker"
 ],
 "redlion": [
-"headless"
+"headless",
+"",
+"walker"
 ],
 "hurley": [
-"monk"
+"monk",
+"",
+"walker"
 ],
 "queens": [
-"monk"
+"monk",
+"",
+"walker"
 ],
 "formby": [
-"hound"
+"hound",
+"",
+"herald"
 ],
 "renvyle": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "passenham": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "tower": [
-"light"
+"light",
+"",
+"hunter"
 ],
 "adamsgrave": [
-"army"
+"army",
+"",
+"repeater"
 ],
 "furness": [
-"monk"
+"monk",
+"",
+"walker"
 ],
 "burfordpriory": [
-"unseen"
+"unseen",
+"",
+"walker"
 ],
 "goldenfleece": [
-"man"
+"man",
+"",
+"watcher"
 ],
 "berkeley": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "lichfieldclose": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "deadmanswalk": [
-"half"
+"half",
+"",
+"walker"
 ],
 "gapdog": [
-"hound"
+"hound",
+"",
+"hunter"
 ],
 "wellhouse": [
-"rider"
+"rider",
+"",
+"walker"
 ],
 "holyrood": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "hexham": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "borthwick": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "pointofayr": [
-"man"
+"man",
+"",
+"watcher"
 ],
 "lud": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "belgrave": [
 "lady",
-"black"
+"black",
+"walker"
 ],
 "epworth": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "brucecastle": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "claregreene": [
-"man"
+"man",
+"",
+"worker"
 ],
 "kinneil": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "skirrid": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "abergeldie": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "jaysgrave": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "dassettlight": [
-"light"
+"light",
+"",
+"walker"
 ],
 "langwell": [
-"man"
+"man",
+"",
+"caller"
 ],
 "castlegrant": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "plasteg": [
 "lady",
-"white"
+"white",
+"walker"
 ],
 "burtonagnes": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "prestbury": [
-"rider"
+"rider",
+"",
+"repeater"
 ],
 "bylandghosts": [
-"unseen"
+"unseen",
+"",
+"caller"
 ],
 "happisburgh": [
-"half"
+"half",
+"",
+"repeater"
 ],
 "trigg": [
-"man"
+"man",
+"",
+"walker"
 ],
 "comlongon": [
 "lady",
-"green"
+"green",
+"walker"
 ],
 "odell": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "ethie": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "mey": [
 "lady",
-"green"
+"green",
+"watcher"
 ],
 "ackergill": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "dornochtailor": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "westland": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "organ": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "hellfire": [
-"man"
+"man",
+"",
+"walker"
 ],
 "whiterabbit": [
-"hare"
+"hare",
+"",
+"caller"
 ],
 "hever": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "bettiscombe": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "glamis": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "culzean": [
-"unseen"
+"unseen",
+"",
+"walker"
 ],
 "newtonhouse": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "shelbourne": [
-"child"
+"child",
+"",
+"lingerer"
 ],
 "chillingham": [
-"child"
+"child",
+"",
+"repeater"
 ],
 "ordsall": [
 "lady",
-"white"
+"white",
+"seeker"
 ],
 "kilmainham": [
-"light"
+"light",
+"",
+"lingerer"
 ],
 "pegsneddle": [
-"lady"
+"lady",
+"",
+"worker"
 ],
 "creslow": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "galdenoch": [
-"unseen"
+"unseen",
+"",
+"caller"
 ],
 "ostrich": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "llandeglafly": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "chenies": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "skipsea": [
 "man",
-"white"
+"white",
+"walker"
 ],
 "ross": [
-"unseen"
+"unseen",
+"",
+"walker"
 ],
 "abbeyhouse": [
-"unseen"
+"unseen",
+"",
+"caller"
 ],
 "cooneen": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "clamps": [
-"light"
+"light",
+"",
+"hunter"
 ],
 "suttonhoo": [
-"army"
+"army",
+"",
+"walker"
 ],
 "coeffin": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "cocklane": [
-"unseen"
+"unseen",
+"",
+"caller"
 ],
 "hobkirk": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "knighton": [
-"coach"
+"coach",
+"",
+"repeater"
 ],
 "montrose": [
-"airman"
+"airman",
+"",
+"walker"
 ],
 "stkevins": [
-"light"
+"light",
+"",
+"walker"
 ],
 "netley": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "bellamour": [
 "lady",
-"black"
+"black",
+"walker"
 ],
 "richborough": [
-"army"
+"army",
+"",
+"walker"
 ],
 "hmsasp": [
-"lady"
+"lady",
+"",
+"herald"
 ],
 "navanroad": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "nannauoak": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "ogmoregold": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "calverley": [
-"man"
+"man",
+"",
+"caller"
 ],
 "magusmuir": [
-"coach"
+"coach",
+"",
+"hunter"
 ],
 "howard": [
-"lady"
+"lady",
+"",
+"worker"
 ],
 "stocksbridge": [
-"monk"
+"monk",
+"",
+"walker"
 ],
 "enniscorthy": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "greyfriars": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "highgate": [
-"man"
+"man",
+"",
+"watcher"
 ],
 "soutra": [
-"army"
+"army",
+"",
+"watcher"
 ],
 "rathvilly": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "hampton": [
-"lady"
+"lady",
+"",
+"repeater"
 ],
 "goodrich": [
-"lady"
+"lady",
+"",
+"repeater"
 ],
 "rhossili": [
-"rider"
+"rider",
+"",
+"walker"
 ],
 "stirling": [
 "lady",
-"green"
+"green",
+"herald"
 ],
 "leeds": [
-"hound"
+"hound",
+"",
+"walker"
 ],
 "broadwater": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "chancton": [
-"man"
+"man",
+"",
+"seeker"
 ],
 "fyvie": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "bolingbrokehare": [
-"hare"
+"hare",
+"",
+"hunter"
 ],
 "ghosthill": [
-"rider"
+"rider",
+"",
+"lingerer"
 ],
 "playhouse": [
 "man",
-"grey"
+"grey",
+"walker"
 ],
 "dodge": [
-"coach"
+"coach",
+"",
+"worker"
 ],
 "mcdonagh": [
-"man"
+"man",
+"",
+"caller"
 ],
 "cortachy": [
-"unseen"
+"unseen",
+"",
+"herald"
 ],
 "borley": [
-"monk"
+"monk",
+"",
+"walker"
 ],
 "barnbougle": [
-"hound"
+"hound",
+"",
+"seeker"
 ],
 "esthwaite": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "royalcastle": [
-"coach"
+"coach",
+"",
+"repeater"
 ],
 "blythburgh": [
-"hound"
+"hound",
+"",
+"hunter"
 ],
 "grislehurst": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "bilsington": [
-"monk"
+"monk",
+"",
+"walker"
 ],
 "dolphin": [
-"half"
+"half",
+"",
+"walker"
 ],
 "herstmonceux": [
-"soldier"
+"soldier",
+"",
+"walker"
 ],
 "porthcurno": [
-"thing"
+"thing",
+"",
+"herald"
 ],
 "prestonmoore": [
-"man"
+"man",
+"",
+"caller"
 ],
 "hellfirecaves": [
-"man"
+"man",
+"",
+"walker"
 ],
 "burford": [
-"coach"
+"coach",
+"",
+"walker"
 ],
 "blickling": [
-"headless"
+"headless",
+"",
+"walker"
 ],
 "georgecrawley": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "hillhouse": [
-"thing"
+"thing",
+"",
+"walker"
 ],
 "derwentwaterslights": [
-"light"
+"light",
+"",
+"walker"
 ],
 "edgehill": [
-"army"
+"army",
+"",
+"repeater"
 ],
 "drakelow": [
-"man"
+"man",
+"",
+"walker"
 ],
 "alderfen": [
-"light"
+"light",
+"",
+"hunter"
 ],
 "wymering": [
-"rider"
+"rider",
+"",
+"herald"
 ],
 "blackhunt": [
-"army"
+"army",
+"",
+"herald"
 ],
 "claydon": [
-"man"
+"man",
+"",
+"seeker"
 ],
 "huntingtower": [
-"lady"
+"lady",
+"",
+"herald"
 ],
 "rerrick": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "newstead": [
-"monk"
+"monk",
+"",
+"herald"
 ],
 "durdhamdown": [
-"man"
+"man",
+"",
+"walker"
 ],
 "leap": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "edinburghcastle": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "bronsil": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "tantallon": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "leakey": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "vaults": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "ballechin": [
-"hound"
+"hound",
+"",
+"lingerer"
 ],
 "dunluce": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "hoebenham": [
-"hound"
+"hound",
+"",
+"watcher"
 ],
 "charleville": [
-"child"
+"child",
+"",
+"walker"
 ],
 "minsden": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "roundway": [
-"headless"
+"headless",
+"",
+"walker"
 ],
 "moldghost": [
-"thing"
+"thing",
+"",
+"walker"
 ],
 "meggernie": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "ballygally": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "darkentry": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "goodwin": [
-"unseen"
+"unseen",
+"",
+"watcher"
 ],
 "neidpath": [
-"lady"
+"lady",
+"",
+"watcher"
 ],
 "moyneskull": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "bearhotel": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "rabbit": [
-"hare"
+"hare",
+"",
+"watcher"
 ],
 "leithhall": [
-"soldier"
+"soldier",
+"",
+"walker"
 ],
 "grassingtonbarguest": [
-"hound"
+"hound",
+"",
+"hunter"
 ],
 "a75": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "cynon": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "warbleton": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "annewalker": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "bagbury": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "bedlay": [
-"unseen"
+"unseen",
+"",
+"walker"
 ],
 "duckettsgrove": [
-"unseen"
+"unseen",
+"",
+"herald"
 ],
 "carleton": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "macdui": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "sydenham": [
-"soldier"
+"soldier",
+"",
+"caller"
 ],
 "bisham": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "goldbrook": [
-"light"
+"light",
+"",
+"lingerer"
 ],
 "rufford": [
 "lady",
-"grey"
+"grey",
+"lingerer"
 ],
 "eastkirkby": [
-"airman"
+"airman",
+"",
+"walker"
 ],
 "loftus": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "balgonie": [
-"unseen"
+"unseen",
+"",
+"walker"
 ],
 "llancaiach": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "botathen": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "ledwidge": [
-"man"
+"man",
+"",
+"herald"
 ],
 "benmore": [
-"coach"
+"coach",
+"",
+"walker"
 ],
 "aldingtonknoll": [
-"unseen"
+"unseen",
+"",
+"hunter"
 ],
 "grenadier": [
-"soldier"
+"soldier",
+"",
+"lingerer"
 ],
 "inveraray": [
-"unseen"
+"unseen",
+"",
+"herald"
 ],
 "eastbridge": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "draytonraven": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "craigdarroch": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "brightling": [
-"unseen"
+"unseen",
+"",
+"herald"
 ],
 "percyreed": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "ferneden": [
-"unseen"
+"unseen",
+"",
+"walker"
 ],
 "bottlebush": [
-"rider"
+"rider",
+"",
+"watcher"
 ],
 "reculver": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "headlessrider": [
-"headless"
+"headless",
+"",
+"caller"
 ],
 "oldbank": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "lumbboggart": [
-"lady"
+"lady",
+"",
+"hunter"
 ],
 "coombes": [
-"man"
+"man",
+"",
+"caller"
 ],
 "mermaidinn": [
 "lady",
-"grey"
+"grey",
+"walker"
 ],
 "crackhill": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "swallowfield": [
-"man"
+"man",
+"",
+"walker"
 ],
 "purbeckarmy": [
-"army"
+"army",
+"",
+"watcher"
 ],
 "hawesbridge": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "clipsham": [
-"lady"
+"lady",
+"",
+"watcher"
 ],
 "aranslip": [
-"rider"
+"rider",
+"",
+"herald"
 ],
 "pluckley": [
 "lady",
-"red"
+"red",
+"walker"
 ],
 "oldcoles": [
-"unseen"
+"unseen",
+"",
+"walker"
 ],
 "cobdens": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "minster": [
-"man"
+"man",
+"",
+"worker"
 ],
 "creechhill": [
-"thing"
+"thing",
+"",
+"hunter"
 ],
 "drury": [
 "man",
-"grey"
+"grey",
+"walker"
 ],
 "charlesfort": [
-"lady"
+"lady",
+"",
+"watcher"
 ],
 "gorefield": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "bramshill": [
 "lady",
-"white"
+"white",
+"walker"
 ],
 "mollyleigh": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "enfield": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "springhill": [
-"lady"
+"lady",
+"",
+"walker"
 ],
 "kilchreest": [
-"lady"
+"lady",
+"",
+"caller"
 ],
 "hinckley": [
-"unseen"
+"unseen",
+"",
+"repeater"
 ],
 "haddocksghost": [
-"man"
+"man",
+"",
+"caller"
 ],
 "hadleighcastle": [
 "lady",
-"white"
+"white",
+"caller"
 ],
 "ghostbottle": [
-"man"
+"man",
+"",
+"caller"
 ],
 "newinn": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "duntrune": [
-"man"
+"man",
+"",
+"worker"
 ],
 "willington": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "cloisters": [
-"unseen"
+"unseen",
+"",
+"lingerer"
 ],
 "flaskhighgate": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "shardendlake": [
-"man"
+"man",
+"",
+"walker"
 ],
 "ringlestoneinn": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "royallyceumtheatre": [
 "lady",
-"blue"
+"blue",
+"lingerer"
 ],
 "newcollegelane": [
-"soldier"
+"soldier",
+"",
+"walker"
 ],
 "oldfarmhousesouthamp": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "meldrumhouse": [
 "lady",
-"white"
+"white",
+"walker"
 ],
 "punchbowllancashire": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "menacuddle": [
-"hound"
+"hound",
+"",
+"hunter"
 ],
 "lowerbell": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "lochlevencastle": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "lochnellcastle": [
-"unseen"
+"unseen",
+"",
+"worker"
 ],
 "knockcastle": [
 "lady",
-"green"
+"green",
+"herald"
 ],
 "macduffscastle": [
 "lady",
-"grey"
+"grey",
+"lingerer"
 ],
 "lennoxtower": [
 "lady",
-"white"
+"white",
+"lingerer"
 ],
 "northambridge": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "garletoncastle": [
-"man"
+"man",
+"",
+"walker"
 ],
 "owainglyndwrhotel": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "ardblaircastle": [
-"lady"
+"lady",
+"",
+"seeker"
 ],
 "brimscastle": [
 "lady",
-"white"
+"white",
+"lingerer"
 ],
 "duckerson": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "glasshayes": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "gulliverstavern": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "craigcrookcastle": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "dornochcastle": [
-"man"
+"man",
+"",
+"lingerer"
 ],
 "eastgatehotel": [
-"soldier"
+"soldier",
+"",
+"walker"
 ],
 "chirtonhall": [
-"unseen"
+"unseen",
+"",
+"knocker"
 ],
 "clonbeithcastle": [
-"rider"
+"rider",
+"",
+"walker"
 ],
 "elthampalace": [
-"man"
+"man",
+"",
+"walker"
 ],
 "carbisdalecastle": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "bursledon": [
-"lady"
+"lady",
+"",
+"lingerer"
 ],
 "abingdonbridge": [
-"half"
+"half",
+"",
+"watcher"
 ],
 "ardrossancastle": [
-"man"
+"man",
+"",
+"repeater"
 ],
 "portlickcastle": [
-"light"
+"light",
+"",
+"walker"
 ],
 "kilgobbincastle": [
-"soldier"
+"soldier",
+"",
+"walker"
 ],
 "ratcliffvicar": [
-"man"
+"man",
+"",
+"caller"
 ],
 "deilskirkyard": [
-"army"
+"army",
+"",
+"walker"
 ],
 "whitehorsebearsted": [
-"clown"
+"clown",
+"",
+"seeker"
 ],
 "theatreshoreditch": [
-"devil"
+"devil",
+"",
+"hunter"
 ]
 }
