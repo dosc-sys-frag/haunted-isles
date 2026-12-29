@@ -50,13 +50,13 @@ COIN = ('\n<link href="css/coins.css" rel="stylesheet">', '\n<script src="js/coi
 def line_head(K):
     # says what is really there, as lineHead in js/app.js does
     s = 's' if len(K) > 1 else ''; K = set(K)
-    return f'The old road{s} through here' if K <= {'road', 'path'} else f'The ley line{s} through here' if K <= {'ley', 'long'} else f'The line{s} through here' if K <= {'ley', 'long', 'built', 'sky'} else 'Lines and old roads through here'
+    return f'The old road{s} through here' if K <= {'road', 'path'} else f'The ley line{s} through here' if K <= {'ley', 'long'} else f'The line{s} through here' if K <= {'ley', 'long', 'built', 'sky'} else ('Lines' if K & {'built', 'sky'} else 'Ley lines') + ' and old roads through here'
 def page(p):
     im = p['im']; pic = im['f']; url = f'places/{p["u"]}/'
     h = head.head(url, f'{p["n"]}, {p["pl"]}', p['tag'], pic, im.get('a') or p['n'], 'article').replace('content="1200"', f'content="{im["w"]}"').replace('content="630"', f'content="{im["h"]}"')
     S = {k: v.replace('<h3>', '<h2>').replace('</h3>', '</h2>') for k, v in SAY[p['id']].items()}
     near = ''.join(f'<a href="places/{BY[i]["u"]}/"><span>{e(BY[i]["n"])}</span><small>{miles(k)}</small></a>' for i, k in p['near'])
-    LK = dict(ley='Ley', long='Long line', built='Built alignment', sky='Sun line', path='Corpse road', road='Old road')
+    LK = dict(ley='Ley line', long='Ley line', built='Built alignment', sky='Sun line', path='Corpse road', road='Old road')
     on = '<h2>' + line_head([k for _, _, k in p['on']]) + '</h2><div class="near">' + ''.join(f'<a href="index.html#l-{i}"><span>{e(n)}</span><small>{LK[k]}</small></a>' for i, n, k in p['on']) + '</div>' if p.get('on') else ''
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
