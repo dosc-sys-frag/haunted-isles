@@ -61,7 +61,7 @@
     name = Trips.title(T, S); document.title = name + " | The Haunted Isles"; box.querySelector("h1").textContent = name;
     $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "") + (mine ? SAVED : ""); $("#tjoin").hidden = !mine || Account.has();
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
-    const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") + (S.some((p) => p.led) ? '<a class="btn byv" href="veil.html?to=' + S.filter((p) => p.led).map((p) => p.id).join(",") + '">Look beyond the veil</a>' : "");
+    const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") + (S.some((p) => p.led) ? '<a class="btn byv" href="veil.html?to=' + S.filter((p) => p.led).map((p) => p.id).join(",") + '">Use your second sight</a>' : "");
     $("#tshort").hidden = S.length < 3;
   }
 
