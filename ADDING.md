@@ -233,7 +233,7 @@ The shapes that people have seen in the land, as a layer on the map with its own
 
 ## The hidden land
 
-`hidden-land.html` is the way in to every subject that isn't one place: ley lines, fairies, lost lands, lights in the sky and whatever comes next (James, 29 December 2026: "I want to be able to add content types like ufos and other things. Fairies. Myths. Etc etc"). **Test site only so far, and nothing links to it yet.**
+`hidden-land.html` is the way in to every subject that isn't one place: ley lines, fairies, lost lands, lights in the sky and whatever comes next (James, 29 December 2026: "I want to be able to add content types like ufos and other things. Fairies. Myths. Etc etc"). **Test site only so far.** It's in the menu, straight after Your Haunted Isles (James, 29 December: "Yes to the hidden land menu"). **`js/nav.js` and `tools/head.py` mustn't go live before the page does,** or every page on the live site has a link to nothing: until then take `hidden-land.html` out of both when they're put live.
 
 - **A new subject is one more entry under `on`** in `content/hidden-land.json`: its name, one line that makes sense read alone, a picture (the name of one in `img/` that has a small copy, `_t.jpg`) and where it goes. Then `python3 tools/build.py`. Until it has a guide of its own it goes to a theme, a tale or something on the map.
 - **There are four levels,** by where a thing is found: in the sky, on the land, under the hill, below the sea. A new level needs a picture in `PLACE`, in `js/hidden.js`.
