@@ -590,7 +590,6 @@
   /* the map's credit starts folded into its "i", so that it doesn't lie across the south coast (James's screen, 28 December) */
   { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 
-  /* what people open next from here, fetched once the map has settled: the featured ghost and Places while the title is up, then the first of its pictures */
-  map.once("idle", () => { Later(); const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 4).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : [];
-    Ahead((F ? [F.story] : []).concat(["places.html"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "img/hub_moor.jpg"])); });
+  /* once the map has settled: every story, and then what people open next from here, which is the Almanac (the first button on the title screen) and Places */
+  map.once("idle", () => { Later().then(() => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 2).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : []; Ahead(["almanac.html", "places.html"].concat(row.map((f) => "img/" + f + "_m.webp"))); }); });
 })();

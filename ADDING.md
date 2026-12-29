@@ -258,6 +258,17 @@ James, 28 December 2026: it "loads really slowly when you first go there". It fe
 - **A new field on a place** goes in the list by itself. If it's long and only shows when the place is open, put it in `LONG` in `split()`.
 - `check.py` stops if a script fetches the big file.
 
+## What's fetched ahead
+
+James, 29 December 2026, 13:49: "if someone is on the same page as a likely link out to another section then could that section start loading in the background?" It's all in `js/pics.js`, and it goes in this order:
+
+1. **The page that's open,** with its second wave (`Later()`).
+2. **The big card on the screen:** any `a.tale`, for a Fireside tale or an old custom. Its page, its scripts, its first picture and, if sound is on, its sound. **A new card that leads to a section of the site should be an `a.tale`,** and gets this by itself. Don't put more than one or two on a page.
+3. **The one page that's most likely next,** six seconds after everything has gone quiet. It's the map, unless the page says otherwise (`js/nav.js`).
+4. **Whatever a finger or a mouse is on goes ahead of all of it,** for any link inside the site. A card that opens on the map brings that place's story.
+
+Nothing is fetched ahead when the phone is saving data, or on a very slow line. Don't add lists of pages to fetch just in case: people pay for them, and what they want ends up waiting behind them.
+
 ## How the veil loads
 
 James, 29 December 2026: the loading of the veil is "one of my biggest issues", "the skyline and ground should be sooner rather than later as it starts to feel like you're in a place", and "allow for a bad connection due to lack of data or being indoors".
