@@ -48,54 +48,6 @@
   ]
  },
  {
-  "id": "m-dinahsholloweastmelbury",
-  "n": "Dinah's Hollow",
-  "pl": "East Melbury, Dorset",
-  "ll": [
-   [
-    -2.16921,
-    50.98239
-   ],
-   [
-    -2.16909,
-    50.9826
-   ],
-   [
-    -2.1689,
-    50.98307
-   ],
-   [
-    -2.16857,
-    50.98362
-   ],
-   [
-    -2.16806,
-    50.98493
-   ],
-   [
-    -2.1681,
-    50.9859
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as seven metres higher than the road",
-  "text": [
-   "For about 400 metres, this road is around four metres lower than the ground on both sides of it, and seven metres lower in the deepest part. The name probably comes from how far it has sunk."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/280124572"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
   "id": "m-bradfordhollowsaxonmaybank",
   "n": "Bradford Hollow",
   "pl": "Saxon Maybank, Dorset",
@@ -3369,7 +3321,7 @@
   "s": 1,
   "tag": "This road has sunk about two metres into the ground",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. On the Isle of Wight, a steep road up a hill is called a shute."
+   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. On the Isle of Wight, a steep road up a hill is called a shute. This one was called Markesley Shute in 1649, which makes it one of the first that anybody wrote down."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3380,6 +3332,10 @@
    [
     "Environment Agency laser survey",
     "https://environment.data.gov.uk/survey"
+   ],
+   [
+    "Isle of Wight place names, Wight Studies",
+    "https://iwnhas.org/wp-content/uploads/2026/01/Margham-Place-Names-Isle-of-Wight-Wight-Studies-Vol-25.pdf"
    ]
   ]
  },
@@ -3456,50 +3412,6 @@
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/190511047"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-hollowaybeechencliff",
-  "n": "Holloway",
-  "pl": "Beechen Cliff, Bath and North East Somerset",
-  "ll": [
-   [
-    -2.36627,
-    51.37478
-   ],
-   [
-    -2.3661,
-    51.37514
-   ],
-   [
-    -2.36589,
-    51.37538
-   ],
-   [
-    -2.36575,
-    51.37552
-   ],
-   [
-    -2.36535,
-    51.37571
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/3027119"
    ],
    [
     "Environment Agency laser survey",
@@ -4256,42 +4168,6 @@
   ]
  },
  {
-  "id": "m-gibbetlanekinver",
-  "n": "Gibbet Lane",
-  "pl": "Kinver, Staffordshire",
-  "ll": [
-   [
-    -2.17596,
-    52.45382
-   ],
-   [
-    -2.17673,
-    52.4537
-   ],
-   [
-    -2.17742,
-    52.4536
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
-  "text": [
-   "For about 110 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. We haven't been able to find out who was hanged near here, or whether anybody was."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/287428615"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
   "id": "m-princelettshuteprincelett",
   "n": "Princelett Shute",
   "pl": "Princelett, Isle of Wight",
@@ -4693,7 +4569,7 @@
   "s": 1,
   "tag": "This bridleway has sunk about two metres into the ground",
   "text": [
-   "For about 90 metres, this bridleway is around two metres lower than the ground on both sides of it. We haven't been able to find out how it got its name, or whether anybody's throat was ever cut here."
+   "For about 90 metres, this bridleway is around two metres lower than the ground on both sides of it. There's a Cut-throat Lane near here in a novel about the Civil War, Hanley Castle by W. S. Symonds, which came out in 1883. He calls it 'the dreary name of an ancient trackway', and it may well be this one. We haven't been able to find out how it got the name, or whether anybody's throat was ever cut here."
   ],
   "visit": "It's marked on the map as a bridleway. We haven't been to see it, so check that you're allowed to walk there.",
   "src": [
@@ -4704,6 +4580,10 @@
    [
     "Environment Agency laser survey",
     "https://environment.data.gov.uk/survey"
+   ],
+   [
+    "W. S. Symonds, Hanley Castle",
+    "http://www.public-library.uk/ebooks/43/32.pdf"
    ]
   ]
  },
@@ -5152,6 +5032,622 @@
    [
     "Environment Agency laser survey",
     "https://environment.data.gov.uk/survey"
+   ]
+  ]
+ },
+ {
+  "id": "m-romanroadcarmarthen",
+  "n": "Roman Road",
+  "pl": "Carmarthen, Carmarthenshire",
+  "ll": [
+   [
+    -4.30505,
+    51.84876
+   ],
+   [
+    -4.30483,
+    51.84853
+   ],
+   [
+    -4.30439,
+    51.84837
+   ],
+   [
+    -4.304,
+    51.84825
+   ],
+   [
+    -4.30289,
+    51.84805
+   ],
+   [
+    -4.30264,
+    51.84796
+   ]
+  ],
+  "who": "people",
+  "s": 1,
+  "tag": "The ground beside it is as much as five metres higher than the road",
+  "text": [
+   "For about 200 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. It's called Roman Road, and we haven't been able to check how old it really is."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/54689889"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-glasshouseloansauchie",
+  "n": "Glasshouse Loan",
+  "pl": "Sauchie, Clackmannanshire",
+  "ll": [
+   [
+    -3.79896,
+    56.11536
+   ],
+   [
+    -3.79918,
+    56.11466
+   ],
+   [
+    -3.79939,
+    56.11399
+   ]
+  ],
+  "who": "drovers",
+  "s": 1,
+  "tag": "The ground beside it is as much as five metres higher than the road",
+  "text": [
+   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/87762058"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
+ },
+ {
+  "id": "m-sandyloanlauriston",
+  "n": "Sandy Loan",
+  "pl": "Lauriston, Falkirk",
+  "ll": [
+   [
+    -3.73682,
+    55.99474
+   ],
+   [
+    -3.73669,
+    55.99536
+   ],
+   [
+    -3.73656,
+    55.99599
+   ]
+  ],
+  "who": "lantern",
+  "s": 1,
+  "tag": "The ground beside it is as much as five metres higher than the road",
+  "text": [
+   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/74542201"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
+ },
+ {
+  "id": "m-pilgrimswayredroses",
+  "n": "Pilgrims Way",
+  "pl": "Red Roses, Carmarthenshire",
+  "ll": [
+   [
+    -4.59977,
+    51.74846
+   ],
+   [
+    -4.60039,
+    51.74791
+   ],
+   [
+    -4.60074,
+    51.74747
+   ],
+   [
+    -4.60077,
+    51.74729
+   ],
+   [
+    -4.60073,
+    51.74711
+   ],
+   [
+    -4.60067,
+    51.74698
+   ],
+   [
+    -4.60056,
+    51.74686
+   ]
+  ],
+  "who": "nobody",
+  "s": 1,
+  "tag": "This track has sunk about two metres into the ground",
+  "text": [
+   "For about 200 metres, this track is around two metres lower than the ground on both sides of it. We haven't been able to find out which pilgrims it was named after."
+  ],
+  "visit": "It's marked on the map as a track. We haven't been to see it, so check that you're allowed to walk there.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/767253260"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-oldmilitaryroadfettercairn",
+  "n": "Old Military Road",
+  "pl": "near Fettercairn, Aberdeenshire",
+  "ll": [
+   [
+    -2.56794,
+    56.86927
+   ],
+   [
+    -2.56789,
+    56.86936
+   ],
+   [
+    -2.56758,
+    56.86962
+   ],
+   [
+    -2.56702,
+    56.86995
+   ],
+   [
+    -2.56684,
+    56.8701
+   ]
+  ],
+  "who": "people",
+  "s": 1,
+  "tag": "The ground beside it is as much as four metres higher than the lane",
+  "text": [
+   "For about 120 metres, this lane is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. Roads like this one were made for soldiers in the 1700s, so that an army could get about in Scotland."
+  ],
+  "visit": "It's marked on the map as a lane. We haven't been to see it, so check that you're allowed to walk there.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/209667802"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
+ },
+ {
+  "id": "m-oldromanroadllanwern",
+  "n": "Old Roman Road",
+  "pl": "Llanwern, Newport",
+  "ll": [
+   [
+    -2.90582,
+    51.6119
+   ],
+   [
+    -2.90683,
+    51.61189
+   ],
+   [
+    -2.90734,
+    51.61185
+   ],
+   [
+    -2.90762,
+    51.61188
+   ]
+  ],
+  "who": "drovers",
+  "s": 1,
+  "tag": "The ground beside it is as much as two metres higher than the road",
+  "text": [
+   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. It's called Old Roman Road, and we haven't been able to check how old it really is."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/226886519"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-stentonloanstenton",
+  "n": "Stenton Loan",
+  "pl": "Stenton, East Lothian",
+  "ll": [
+   [
+    -2.60959,
+    55.95587
+   ],
+   [
+    -2.6096,
+    55.95483
+   ],
+   [
+    -2.60964,
+    55.95438
+   ]
+  ],
+  "who": "lantern",
+  "s": 1,
+  "tag": "This road has sunk about a metre into the ground",
+  "text": [
+   "For about 150 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/60826748"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
+ },
+ {
+  "id": "m-darklanerossett",
+  "n": "Dark Lane",
+  "pl": "Rossett, Wrexham",
+  "ll": [
+   [
+    -2.99136,
+    53.10679
+   ],
+   [
+    -2.99211,
+    53.107
+   ],
+   [
+    -2.99278,
+    53.10719
+   ]
+  ],
+  "who": "nobody",
+  "s": 1,
+  "tag": "This road has sunk about two metres into the ground",
+  "text": [
+   "For about 110 metres, this road is around two metres lower than the ground on both sides of it. The name may well come from how little light gets down between the banks."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/24595914"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-hollowayhillpenally",
+  "n": "Holloway Hill",
+  "pl": "Penally, Pembrokeshire",
+  "ll": [
+   [
+    -4.72761,
+    51.66562
+   ],
+   [
+    -4.72788,
+    51.66547
+   ],
+   [
+    -4.72883,
+    51.66473
+   ]
+  ],
+  "who": "people",
+  "s": 1,
+  "tag": "This road has sunk about two metres into the ground",
+  "text": [
+   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/23567945"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-tudhopeloaningcastlewoodfarm",
+  "n": "Tudhope Loaning",
+  "pl": "Castlewood Farm, Scottish Borders",
+  "ll": [
+   [
+    -2.56252,
+    55.47876
+   ],
+   [
+    -2.56337,
+    55.47887
+   ],
+   [
+    -2.56391,
+    55.47882
+   ]
+  ],
+  "who": "drovers",
+  "s": 1,
+  "tag": "This road has sunk about two metres into the ground",
+  "text": [
+   "For about 100 metres, this road is around two metres lower than the ground on both sides of it. A loaning was a lane for taking animals out to graze and home again."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/103402016"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
+ },
+ {
+  "id": "m-ffosymynachstdavids",
+  "n": "Ffos Y Mynach",
+  "pl": "near St Davids, Pembrokeshire",
+  "ll": [
+   [
+    -5.23068,
+    51.88474
+   ],
+   [
+    -5.22995,
+    51.88453
+   ],
+   [
+    -5.22923,
+    51.88433
+   ]
+  ],
+  "who": "lantern",
+  "s": 1,
+  "tag": "This road has sunk about a metre into the ground",
+  "text": [
+   "For about 120 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name means the Monk's Ditch."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/307508323"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-highlandmanloangilmerton",
+  "n": "Highlandman Loan",
+  "pl": "Gilmerton, Perth and Kinross",
+  "ll": [
+   [
+    -3.81129,
+    56.38472
+   ],
+   [
+    -3.81141,
+    56.38446
+   ],
+   [
+    -3.81148,
+    56.3841
+   ]
+  ],
+  "who": "nobody",
+  "s": 1,
+  "tag": "The ground beside it is as much as three metres higher than the road",
+  "text": [
+   "For about 80 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again. We haven't been able to find out which Highlandman this one was named after."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/52978332"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
+ },
+ {
+  "id": "m-routeofromanroadgreenfield",
+  "n": "Route of Roman Road",
+  "pl": "Greenfield, Flintshire",
+  "ll": [
+   [
+    -3.224,
+    53.28463
+   ],
+   [
+    -3.22475,
+    53.28461
+   ],
+   [
+    -3.22542,
+    53.28459
+   ]
+  ],
+  "who": "people",
+  "s": 1,
+  "tag": "This track has sunk about a metre into the ground",
+  "text": [
+   "For about 100 metres, this track is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. It's marked on the map as the line of a Roman road."
+  ],
+  "visit": "It's marked on the map as a track. We haven't been to see it, so check that you're allowed to walk there.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/398060538"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-fforddbwganpenrhynside",
+  "n": "Ffordd Bwgan",
+  "pl": "Penrhyn-Side, Conwy",
+  "ll": [
+   [
+    -3.78012,
+    53.29711
+   ],
+   [
+    -3.77972,
+    53.2969
+   ],
+   [
+    -3.77934,
+    53.29668
+   ]
+  ],
+  "who": "drovers",
+  "s": 1,
+  "tag": "This track has sunk about a metre into the ground",
+  "text": [
+   "For about 80 metres, this track is around a metre lower than the ground on both sides of it. Ffordd is a road in Welsh, and a bwgan is a ghost or a bogey, so this is the Ghost Road. We haven't been able to find out who saw one here."
+  ],
+  "visit": "It's marked on the map as a track. We haven't been to see it, so check that you're allowed to walk there.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/131608689"
+   ],
+   [
+    "Welsh Government laser survey",
+    "https://datamap.gov.wales/maps/lidar-viewer/"
+   ]
+  ]
+ },
+ {
+  "id": "m-saltersroadfala",
+  "n": "Salters' Road",
+  "pl": "Fala, Midlothian",
+  "ll": [
+   [
+    -2.91418,
+    55.84574
+   ],
+   [
+    -2.91393,
+    55.84551
+   ],
+   [
+    -2.9137,
+    55.84528
+   ]
+  ],
+  "who": "lantern",
+  "s": 1,
+  "tag": "This road has sunk about a metre into the ground",
+  "text": [
+   "For about 60 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. Salters were people who sold salt, and they took it from place to place on horses."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/56318376"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
+   ]
+  ]
+ },
+ {
+  "id": "m-olddroveroadbroughton",
+  "n": "Old Drove Road",
+  "pl": "Broughton, Scottish Borders",
+  "ll": [
+   [
+    -3.41236,
+    55.61585
+   ],
+   [
+    -3.41268,
+    55.61605
+   ],
+   [
+    -3.41302,
+    55.61624
+   ]
+  ],
+  "who": "nobody",
+  "s": 1,
+  "tag": "This road has sunk about a metre into the ground",
+  "text": [
+   "For about 60 metres, this road is around a metre lower than the ground on both sides of it. A drove was a road for moving animals, and a flock or a herd going along it over and over again would have helped to wear it down."
+  ],
+  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
+  "src": [
+   [
+    "OpenStreetMap",
+    "https://www.openstreetmap.org/way/10676323"
+   ],
+   [
+    "Scottish laser survey",
+    "https://remotesensingdata.gov.scot/"
    ]
   ]
  }
