@@ -271,6 +271,12 @@ James, 29 December 2026, 15:03. It was black for nine seconds on a slow phone. N
 
 **Take the picture again when a county goes live, or the colours change:** serve the site and run `python3 tools/still.py http://localhost:8140/ isles`. `main` has fewer places, so it needs one of its own: never copy the one on `draft`.
 
+## How a trip loads
+
+29 December 2026. A trip was blank for four seconds on a slow phone, and its route wasn't drawn for twelve. Now its name and how many stops, which are in the address, are there straight away. Its places, its nights and its stops are asked for together. Then the map's own software, which is bigger than all the rest. The route is drawn as soon as the map has a shape, and the land comes in under it. Names on every map are in our own letters only, and no icon sheet is fetched (`ground()` in `js/tripmap.js`, `Ground()` in `js/light.js`).
+
+**On Trips, what somebody presses before the page is ready is kept, and done when it is** (the small script inside `#own` in `tools/pages.py`, and the last line of `js/plan.js`). Before that, pressing Start in the first five seconds loaded the page again and lost their town. Do the same for any other form that waits for a script.
+
 ## How the almanac loads
 
 29 December 2026. It was black for six seconds on a slow phone, because everything waited for the wheel's drawings. Now:
