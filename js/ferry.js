@@ -46,18 +46,21 @@
   /* something to choose a county from: the last part of "near Ashford, Kent" on every place */
   let shires = null; const counties = async () => { if (shires) return shires; try { const G = await Guide(); shires = [...new Set(G.places.map((p) => (p.pl || "").split(", ").pop().trim()).filter((x) => x.length > 2 && x.length < 40 && /^[A-Z]/.test(x) && !/\d/.test(x)))].sort(); } catch (e) { shires = []; } return shires; };
   const fill = (id) => counties().then((c) => { const d = $(id); if (d && !d.firstChild) d.innerHTML = c.map((x) => '<option value="' + esc(x) + '">').join(""); });
-  /* The one place where the site asks for an email address (James, 27 December 2026). It leads with what an account gives, and the fare comes last. Somebody who has signed in on this device before is only asked to sign in. */
+  /* The one place where the site asks for an email address (James, 27 December 2026). It leads with what an account gives, and the fare comes last. Somebody who has signed in on this device before is only asked to sign in.
+     Anybody else can get to that short form from the line under the heading, or from Sign in in the menu, which comes here with #signin (James, 29 December 2026: "what happens if someone just wants to login?"). Either form works for anybody, because the same email signs them in or starts an account. */
+  let short = location.hash === "#signin" ? true : null, told_ = "";   /* null: nobody has chosen, so it goes by whether they've signed in here before */
+  const swap = (to) => { short = to; const e = $("#fe"), f = $(".fj"); if (e) email = e.value.trim(); if (!f) return; f.outerHTML = panel(told_); wire(); history.replaceState(null, "", location.pathname + location.search + (to ? "#signin" : "")); $("#fe").focus({ preventScroll: true }); };
   function panel(said) {
-    const back = !!mem("hi-owner");
+    const back = short === null ? !!mem("hi-owner") : short; told_ = said || "";
     return '<div class="fj">' + (said ? '<p class="fj-why" role="status">' + said + "</p>" : "") +
-      (back ? "<h2>Sign in to Your Haunted Isles</h2>" : '<h2>Save your ghosts, your trips and your diary</h2><p class="fj-l">With a free account you can:</p><ul><li>Keep your favourites, road trips and ghost diary safe</li><li>Open them on any phone or computer</li><li>Send a road trip to a friend</li><li>Tell the ferryman what you\'ve seen</li></ul><div class="fj-fare">' + COIN + "<p>The fare is your email address and a sliver of your soul.</p></div>") +
+      (back ? "<h2>Sign in to Your Haunted Isles</h2>" : '<h2>Save your ghosts, your trips and your diary</h2><p class="fj-in">Already have an account? <button type="button" id="fjx">Sign in</button></p><p class="fj-l">With a free account you can:</p><ul><li>Keep your favourites, road trips and ghost diary safe</li><li>Open them on any phone or computer</li><li>Send a road trip to a friend</li><li>Tell the ferryman what you\'ve seen</li></ul><div class="fj-fare">' + COIN + "<p>The fare is your email address and a sliver of your soul.</p></div>") +
       '<form id="fjf"><label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" inputmode="email" required value="' + esc(email) + '">' +
       (back ? "" : '<label class="fj-t"><input type="checkbox" id="fjn"><span>' + NEWS + '</span></label><div class="fj-c" id="fjc" hidden><label for="fjs">' + NEAR + '</label><input id="fjs" type="text" list="fjl" maxlength="60" autocomplete="off"><datalist id="fjl"></datalist></div>') +
       '<button class="btn" type="submit">' + (back ? "Send me a code" : "Get a free account") + '</button></form><p class="fy-m" id="fym" role="status"></p><p class="fj-s">The ferryman will email you a code to sign in with. There\'s no password.</p>' +
-      (back ? "" : '<p class="fj-s">Already have an account? Put the same email in and you\'ll be signed in.</p>') + "</div>";
+      (back ? '<p class="fj-in">New here? <button type="button" id="fjx">Get a free account</button></p>' : "") + "</div>";
   }
   function wire() {
-    const f = $("#fjf"), n = $("#fjn"); if (!f) return;
+    const f = $("#fjf"), n = $("#fjn"); if (!f) return; $("#fjx").addEventListener("click", () => swap(!!n));   /* the news box is only on the long form */
     if (n) n.addEventListener("change", () => { $("#fjc").hidden = !n.checked; if (n.checked) fill("#fjl"); });
     f.addEventListener("submit", async (e) => {
       e.preventDefault(); email = $("#fe").value.trim(); const b = f.querySelector(".btn"); b.disabled = true; say("Sending");
@@ -90,7 +93,7 @@
     $("#fnn").addEventListener("change", put); $("#fns").addEventListener("change", put); if (v.wants) fill("#fnl");
   }
   async function done(fresh, said) {
-    sent("");
+    sent(""); if (fresh || said) { short = null; if (location.hash === "#signin") history.replaceState(null, "", location.pathname + location.search); }
     let back = ""; try { back = sessionStorage.getItem("hi-back") || ""; sessionStorage.removeItem("hi-back"); sessionStorage.removeItem("hi-why"); } catch (e) {}
     if (fresh && back.startsWith(location.origin + "/")) { location.href = back; return; }
     const inn = Account.has(), u = inn ? await Account.who().catch(() => null) : null; /* the page is everybody's: what is kept on this phone shows without signing in (James, 25 December) */
@@ -112,6 +115,7 @@
         : '<div class="fy-q fj-on"><a href="index.html">Open the map</a><a href="plan.html">Plan a road trip</a><a href="sightings.html">Seen a ghost?</a></div>'));
     box.querySelectorAll("[data-off]").forEach((x) => x.addEventListener("click", async () => { const id = x.dataset.off, n = by[id] ? by[id].n : "It"; Trips.setFav(id, false); await done(false); const h = $("#fhf .fh-h"); if (!h) return; const p = document.createElement("p"); p.className = "fh-undo"; p.setAttribute("role", "status"); p.innerHTML = esc(n) + ' has been taken out. <button type="button">Put it back</button>'; h.after(p); p.querySelector("button").addEventListener("click", () => { Trips.setFav(id, true); done(false); }); }));
     if (location.hash === "#coins" && $("#coins")) $("#coins").scrollIntoView();
+    dispatchEvent(new Event("hi-kept"));   /* the menu takes Sign in away, or puts it back */
     if (!inn) { wire(); return; }
     news(); Account.told().then((r) => { const p = $("#fhs"); if (p && r.length) p.textContent = r.length === 1 ? "You've sent him one account." : "You've sent him " + r.length + " accounts."; }).catch(() => {});
     const told = async (m) => { await done(false, m); scrollTo(0, 0); }; /* signing out comes back to the page, and says so */
@@ -120,6 +124,6 @@
   }
   let asked = location.hash === "#in"; try { asked = asked || !!sessionStorage.getItem("hi-back"); } catch (e) {}
   if (Account.has()) done(false); else if ((email = sent())) code(); else if (asked) start(); else done(false);
-  addEventListener("hashchange", () => { if (location.hash === "#in" && !Account.has()) { start(); scrollTo(0, 0); } });
+  addEventListener("hashchange", () => { if (location.hash === "#signin" && !Account.has()) { short = true; done(false).then(() => { scrollTo(0, 0); const e = $("#fe"); if (e) e.focus({ preventScroll: true }); }); return; } if (location.hash === "#in" && !Account.has()) { start(); scrollTo(0, 0); } });
   addEventListener("hi-synced", () => { if ($("#fo")) done(false); });
 })();

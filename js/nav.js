@@ -20,6 +20,8 @@
   const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Second sight", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
+  /* somebody who already has an account needs to see the words "Sign in" (James, 29 December 2026). It goes once they're in */
+  const SIGNIN = '<a class="sn-in" href="account.html#signin"' + (signed ? " hidden" : "") + "><span>Sign in</span></a>";
   const MORE = [["account", "Your Haunted Isles", "account.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
@@ -30,14 +32,14 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
-    [MORE[1], MORE[0]].concat(MORE.slice(2)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ')).join("") +
+    [MORE[1], MORE[0]].concat(MORE.slice(2)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
     /* More. On a phone it's the lantern, fixed at the top right, and it's still inside the bar so that whatever hides the bar hides it too */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
   /* The phone menu lives outside the bar, as its own layer, so nothing in the bar can swallow its taps. */
   const shade = document.createElement("div"); shade.className = "sn-shade"; shade.hidden = true;
   const menu = document.createElement("div"); menu.className = "sn-menu"; menu.id = "sn-menu"; menu.hidden = true;
-  menu.innerHTML = MORE.map((p) => link(p, false)).join("");
+  menu.innerHTML = MORE.map((p) => link(p, false) + (p[0] === "account" ? SIGNIN : "")).join("");
   document.body.appendChild(shade); document.body.appendChild(menu);
   const btn = nav.querySelector(".sn-more");
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };
@@ -48,6 +50,7 @@
   /* a trip counts as well as a favourite. Under "Your Haunted Isles" the menu counts what they have, so that anybody can see what the page is, and somebody with nothing yet is told what it is for (James, 29 December 2026: "Only on this phone" was "inhuman AI speak"). The number of diary notes is left by js/diary.js */
   const kept = () => {
     let on = false, lone = false, says = ""; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"), n = [[Object.keys(f).filter((k) => f[k] && f[k][1]).length, "favourite"], [(JSON.parse(localStorage.getItem("hi-trips") || "[]") || []).filter((t) => t && !t.gone && (t.s || []).length).length, "trip"], [+localStorage.getItem("hi-notes") || 0, "diary note"]].filter((x) => x[0]); on = n.length > 0; says = n.map((x) => x[0] + " " + x[1] + (x[0] > 1 ? "s" : "")).join(", "); lone = on && !localStorage.getItem("hi-auth"); } catch (e) {}
+    try { const inn = !!localStorage.getItem("hi-auth"); document.querySelectorAll(".sn-in").forEach((a) => { a.hidden = inn; }); } catch (e) { /* no storage: it stays */ }
     if (on) btn.dataset.yours = "1"; else delete btn.dataset.yours;
     document.querySelectorAll("a[data-you]").forEach((a) => { let s = a.querySelector(".sn-has"); if (!s) { s = document.createElement("small"); s.className = "sn-has"; a.querySelector("span").append(s); } s.textContent = says || "Save favourites and plan trips"; if (lone) a.dataset.lone = "1"; else delete a.dataset.lone; });
   };

@@ -319,3 +319,6 @@ html.ly-on{overflow:hidden}
   main>.view:first-child>.wrap>h1:first-child{padding-right:104px}
 }
 @media(max-width:374px){.sn-links>a.sn-veil span{font-size:.72rem;letter-spacing:.04em}}
+
+/* Sign in, by Your Haunted Isles in the menu, for anybody who isn't */
+.sn-in[hidden]{display:none!important}.sn-menu a.sn-in,.sn-links a.sn-in{color:#f3c9a0}
