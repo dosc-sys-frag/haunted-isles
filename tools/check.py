@@ -134,6 +134,7 @@ def connected():
         if i not in look: E.append(f"{i} is a haunting, and content/ghosts.json doesn't say what a phone shows there (ADDING.md, \"What the ghost at each place looks like\")")
     for i, v in look.items():
         if len(v) < 3 or v[2] not in kinds: E.append(f"content/ghosts.json doesn't say what class of ghost {i} has. It's the third word: {', '.join(sorted(kinds))}")
+        if len(v) != 4 or not isinstance(v[3], str): E.append(f"content/ghosts.json doesn't say what the ghost at {i} is called. It's the fourth thing: its name from the story, or \"\" if nobody knows")
         if len(i) > 20 or not re.fullmatch('[a-z0-9]+', i): E.append(f"{i} is too long to be kept when somebody scans it: 20 small letters and numbers at most")
         if v[0] not in seen: E.append(f"content/ghosts.json gives {i} a \"{v[0]}\", which js/veil-ghosts.js can't draw")
     for f in ['sitemap.xml'] + glob.glob('data/*.json'):

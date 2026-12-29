@@ -133,7 +133,7 @@
 
   /* from the camera page, the bar and the menu go back to the page they came from as it was, still open, instead of building it all again. The arrow at the top does the same. Without this the map took seconds to come back (James, 29 December 2026: "the loading of the veil and then the loading of the site when you go back to it") */
   if (document.body.dataset.page === "veil") document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("nav a[href],.sn a[href],#sn a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target || !document.referrer || history.length < 2 || window.opener) return;
+    const a = e.target.closest && e.target.closest(".site-nav a[href],.sn-menu a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target || !document.referrer || history.length < 2 || window.opener) return;
     const r = new URL(document.referrer), to = new URL(a.href), same = (u) => u.pathname.replace(/index\.html$/, ""); if (r.origin !== to.origin || same(r) !== same(to) || to.hash || to.search) return;
     e.preventDefault(); history.back(); });
   /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */

@@ -97,8 +97,8 @@ def build():
         if not ((p.get('g') or [0, 0, 0, 1])[3:4] or [1])[0] in (0, 5) and not NOT.search(p.get('visit') or ''): p['led'] = 1
     # what the ghost at each haunted place looks like when a phone finds it (js/veil-ghosts.js): content/ghosts.json. A place that isn't in it has nobody to see, only the feet
     GH = J('content/ghosts.json'); lost = set(GH) - {p['id'] for p in P} - {h['id'] for h in HS}; assert not lost, f'content/ghosts.json has places that are not on the map: {lost}'
-    # a fourth thing, 1, where real people were killed by other people. Those have no gradings, and a scan gives them no type and makes no joke of them (js/veil-reading.js)
-    GR = {p['id'] for p in P if p.get('g') and not p['g'][0] and not p['g'][2]}; GH = {k: v + [1] if k in GR else v for k, v in GH.items()}
+    # a fourth thing, 1, where real people were killed by other people. Those have no gradings, and a scan gives them no type and makes no joke of them (js/veil-reading.js). A fifth, its name, or nothing if nobody knows it
+    GR = {p['id'] for p in P if p.get('g') and not p['g'][0] and not p['g'][2]}; GH = {k: v[:3] + [int(k in GR), v[3]] for k, v in GH.items()}
     json.dump(GH, open('data/ghosts.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     # the hollow ways that have a name and something to say (content/holloways.json), for the map and the veil. Never the ones the veil finds for itself
     HW = J('content/holloways.json'); assert len({w['id'] for w in HW}) == len(HW); json.dump(HW, open('data/holloways.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
