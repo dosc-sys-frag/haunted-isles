@@ -307,7 +307,7 @@
     scene.draw(s, (n - t0) / 1000);
   }
   function kick() { if (!gone && !raf) raf = requestAnimationFrame(frame); }
-  size(); place(); kick(); requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add("up"))); setTimeout(() => { if (loud) Snd.warm(); }, 250); addEventListener("resize", () => { size(); place(); dirty = true; kick(); }); 
+  size(); place(); kick(); { const up = () => { dirty = true; kick(); requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add("up"))); }; if (scene.ready) scene.ready(up); else up(); } setTimeout(() => { if (loud) Snd.warm(); }, 250); addEventListener("resize", () => { size(); place(); dirty = true; kick(); }); 
   if (!tap) addEventListener("scroll", () => { place(); if (calm) { dirty = true; kick(); } }, { passive: true });
 
   /* ---------- beginning ---------- */
