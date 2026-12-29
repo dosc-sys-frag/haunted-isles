@@ -220,10 +220,10 @@
   "who": "drovers",
   "tag": "From the lane it looks like nothing more than a gap in the trees",
   "text": [
-   "Step inside and you're at the bottom of a long tunnel of branches, deep in dead leaves, with a patch of daylight at the far end. It goes uphill for about 180 yards and comes up towards the common.",
-   "The old Kentish word for a common is a minnis. The village put its animals out to graze on one, so they went up the hill in the morning and came down it again at night, and that's how a track gets worn into the ground. In 1868 there was a lime kiln close by and a pit where they dug the chalk for it, so there would have been carts going up and down as well."
+   "The light comes down through the branches once you're in there, and you can see the track going on up the hill ahead of you, deep in leaves, with a bank on either side and the trees leaning over the top. It climbs for about 180 yards and comes up towards the common.",
+   "The old Kentish word for a common is a minnis. People in River would have taken their cows and sheep up to it in the morning and fetched them home again at night, year after year, until the track had sunk down between its banks. By 1868 there was a lime kiln close by, with its own chalk pit, so there would have been carts on it as well."
   ],
-  "visit": "It isn't marked on the map as a public path, so look for signs before you go in. It's dark in there, and slippery after rain.",
+  "visit": "It isn't marked on the map as a public path, so look for signs before you go in. It's slippery after rain.",
   "src": [
    [
     "Kent Historic Environment Record, the lime kiln",
@@ -234,7 +234,7 @@
    "f": "river-hollow-way",
    "w": 1200,
    "h": 1600,
-   "alt": "A dark track running uphill under a tunnel of branches, with the ground covered in dead leaves"
+   "alt": "A track running uphill under a tunnel of branches, with the ground covered in dead leaves"
   }
  },
  {
