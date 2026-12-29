@@ -1,11 +1,11 @@
-/* Keeps pictures and sounds that have been seen or heard. Pages, words and code always come from the site first, so changes show straight away; the last copy is used only when the site cannot be reached or takes over a second and a half.
+/* Keeps pictures, lettering and sounds that have been seen or heard. Pages, words and code always come from the site first, so changes show straight away; the last copy is used only when the site cannot be reached or takes over a second and a half.
    If a picture is replaced under the same name, change the number. */
 const KEEP = "hi-pics-10", LAST = "hi-last";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("hi-pics-") && x !== KEEP).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin || e.request.headers.has("range")) return;
-  if (!/\/(img|audio)\//.test(u.pathname)) {
+  if (!/\/(img|audio|fonts)\//.test(u.pathname)) {
     if (!/(\/|\.html|\.js|\.css|\.json)$/.test(u.pathname) || /sw\.js$/.test(u.pathname)) return;
     const k = u.origin + u.pathname;
     /* a script or a style sheet with its mark on it (tools/stamp.py) never changes, so a kept copy is used at once. So is one with its version in its name (js/maplibre-4.7.1.js). A new mark is a new file; the one before it is kept too, for a page that is still open */
