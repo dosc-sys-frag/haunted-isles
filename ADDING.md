@@ -254,7 +254,7 @@ James, 29 December 2026: the loading of the veil is "one of my biggest issues", 
 - **What's been fetched stays on the phone:** the page in the browser's store (`sw.js`, which this page now sets up for itself), and the ground in one of its own (`hi-ground-1`, about 420 pieces, oldest out first).
 - **Nothing waits for something that doesn't answer.** It's tried again by itself, and when the signal comes back.
 - **Checks:** `python3 tools/test/veil-signal.py`, as well as `tools/test/veil.py`.
-- **Going back:** from this page the bar goes back to the page they came from as it was (`js/nav.js`), the same as the arrow.
+- **Going back:** from this page the bar goes back to the page they came from as it was (`js/veil.js`), the same as the arrow.
 
 ## The camera test
 
