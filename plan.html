@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link href="css/base.css?v=aa8f2b1b" rel="stylesheet">
+<link href="css/base.css?v=24cbda3c" rel="stylesheet">
 <link href="css/read.css?v=af6b10bb" rel="stylesheet">
 <link rel="preload" as="fetch" href="data/list.json?v=c72328e2" crossorigin>
 <link href="css/trip.css?v=d113f4f9" rel="stylesheet">
@@ -35,7 +35,7 @@
 <main>
 <section class="view"><div class="wrap" id="home">
 <div class="tr-top"><div><h1>Haunted road trips</h1><p class="lede">Set off late, so that you're driving home in the dark, and take somebody who doesn't frighten easily. Keep to the old roads if you can. And if there's somebody standing at the side of one, think twice before you stop.</p></div>
-<section id="mine" hidden><h2 class="mine-h">Your trips</h2><div class="mine" id="last"></div><div class="oths"><ul id="oth"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup"><span id="signdev">These are only on this device.</span> <a href="account.html">Get a free account</a>&nbsp;to keep them safe.</span></p></div></section>
+<section id="mine" hidden><h2 class="mine-h">Your trips</h2><div class="mine" id="last"></div><div class="oths"><ul id="oth"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup">You haven't got an account yet, so your trips could disappear. <a href="account.html">Get a free one</a> to keep them.</span></p></div></section>
 <section class="own" id="own"><h2 id="ownh">Start your own trip</h2><form class="f" id="ownf" role="search"><label class="vh" for="oq">Where do you want to go?</label><input id="oq" type="search" placeholder="A town, a county or a ghost" autocomplete="off" enterkeyhint="go"><button class="own-go">Start</button></form><p class="pl-quiet"><button type="button" data-s="near">Near me</button><button type="button" data-s="map">Choose on the map</button><button type="button" data-s="fav">Favourites</button></p><script>/* somebody quick: what they press before js/plan.js is ready is kept, and done the moment it is. Before this the page loaded again and lost their town */
 (function(){var o=document.getElementById("own"),g=o.querySelector(".own-go");function h(e){var f=e.type==="submit",b=f?0:e.target.closest("[data-s]");if(f)e.preventDefault();else if(!b)return;window.HI_ASKED=f?["find",document.getElementById("oq").value.trim()]:[b.dataset.s,""];if(f)g.textContent="One moment";else b.style.opacity=.5}o.addEventListener("submit",h);o.addEventListener("click",h);window.HI_THERE=function(){o.removeEventListener("submit",h);o.removeEventListener("click",h);g.textContent="Start";o.querySelectorAll("[data-s]").forEach(function(b){b.style.opacity=""});var a=window.HI_ASKED;window.HI_ASKED=null;return a}})()</script></section></div>
 <div class="th-h"><h2>Suggested trips</h2><div class="fchips"><button type="button" id="thnear">Near me</button></div></div><p class="th-sub">We've put together some suggestions. As far as we know, everybody who went has come back.</p><p class="count" id="thnote" role="status" hidden></p>
@@ -51,10 +51,10 @@
 <noscript><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="almanac.html">Almanac</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="themes.html">Suggested trips</a> <a href="veil.html">Second sight</a> <a href="sightings.html">Seen a ghost?</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
 <script src="js/pics.js?v=5113324d"></script>
 <script src="js/ui.js?v=aad9f97e"></script>
-<script src="js/nav.js?v=361ecb84"></script>
+<script src="js/nav.js?v=b9b43880"></script>
 <script src="js/grades.js?v=1a5fd9a0"></script>
-<script src="js/trips.js?v=ecf7e34f"></script>
-<script src="js/diary.js?v=6c9c340e"></script>
+<script src="js/trips.js?v=ec3d35ca"></script>
+<script src="js/diary.js?v=13b3dad7"></script>
 <script src="js/account.js?v=e28e3b91"></script>
 <script src="js/entry.js?v=b796064b"></script>
 <script src="js/order.js?v=d41e0b04"></script>
@@ -64,6 +64,6 @@
 <script src="js/panel.js?v=d757430a"></script>
 <script src="js/themelist.js?v=0ce5828e"></script>
 <script src="js/pickmap.js?v=9b867c30"></script>
-<script src="js/plan.js?v=87242776"></script>
+<script src="js/plan.js?v=042ac7ef"></script>
 </body>
 </html>
