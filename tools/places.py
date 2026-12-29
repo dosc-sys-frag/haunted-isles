@@ -22,7 +22,6 @@ def pic(im, wide=False):
     wide: the big card at the top of a list."""
     f = im['f']; big = f'img/{f}.webp' if os.path.exists(f'img/{f}.webp') else ''
     return f'<img loading="lazy" src="img/{f}_m.webp"' + (f' srcset="img/{f}_m.webp 640w, {big} 1000w" sizes="(min-width:900px) {"680" if wide else "480"}px, 200px"' if big else '') + f' style="background:{tone(f)}{";object-position:" + im["p"] if im.get("p") else ""}" alt="">'
-def cards(L=None): return ''.join(_a(p, f'<span class="ph"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg"' + (f' style="object-position:{p["im"]["p"]}"' if p['im'].get('p') else '') + f' alt=""></span><span><b>{e(p["n"])}</b><span class="pl">{e(p["pl"])}</span><span class="tg">{e(p["tag"])}</span></span>') for p in (L or sorted(P, key=lambda p: bare(p['n']))))
 def shorter(): return ''.join(f'<li><b><a href="index.html#s-{e(h[6])}">{e(h[2])}</a></b>' + (f'<span class="pl2">{e(h[5][0].upper() + h[5][1:])}</span> ' if h[5] else '') + e(h[3]) + '</li>' for h in sorted((h for h in G['haunts'] if h[3]), key=lambda h: bare(h[2])))
 # ---- the title and description a search result shows: content/search.json, written by hand for each place. check.py stops if one is missing
 SEARCH = json.load(open('content/search.json', encoding='utf8'))
@@ -97,11 +96,44 @@ def page(p):
 </body>
 </html>
 '''
+NATS = ('England', 'Scotland', 'Wales', 'N. Ireland', 'Ireland', 'Isle of Man')
+def every():
+    """places/: a plain page with a link to every place, by county. Places draws its own list from data/list.json, so this is the page that search engines follow to reach them all, and the one for anybody whose scripts don't run. Never take it away without giving every place a link from somewhere else."""
+    import counties; T = {}
+    for p in P: c = counties.of(p); T.setdefault(p['nat'], {}).setdefault((c['n'] if c else p['pl'].split(',')[-1].strip(), c['id'] if c else ''), []).append(p)
+    assert set(T) <= set(NATS), f'a country that places/ has no heading for: {set(T) - set(NATS)}'
+    li = lambda p: f'<li><a href="places/{p["u"]}/"><span>{e(p["n"])}</span> <small>{e(p["pl"].rsplit(",", 1)[0]) if "," in p["pl"] else ""}</small></a></li>'
+    body = ''.join(f'<h2>{dict([("N. Ireland", "Northern Ireland")]).get(t, t)}</h2>' + ''.join(f'<h3>' + (f'<a href="counties/{i}/">{e(n)}</a>' if i else e(n)) + '</h3><ul class="isl-names">' + ''.join(li(p) for p in sorted(L, key=lambda p: bare(p['n']))) + '</ul>' for (n, i), L in sorted(T[t].items(), key=lambda x: bare(re.sub('^County ', '', x[0][0])))) for t in NATS if t in T)
+    d = 'Every haunting, legend, old stone and strange place on The Haunted Isles map, listed by county across England, Scotland, Wales and Ireland.'
+    return f'''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every place on the map, by county | The Haunted Isles</title>
+<meta name="description" content="{d}">
+<meta name="theme-color" content="#0d100f">
+{head.head('places/', 'Every place, by county', d)}{head.ld(head.trail(('Places', 'places.html'), ('Every place, by county', 'places/')))}
+<link href="css/base.css" rel="stylesheet">
+<link href="css/read.css" rel="stylesheet">
+</head>
+<body class="page" data-page="places">
+<main>
+<section class="view"><div class="wrap"><p class="pback"><a href="places.html">&larr; Places</a></p><h1>Every place, by county</h1><div class="ev-all">{body}</div></div></section>
+</main>
+{head.NOSCRIPT}
+<script src="js/pics.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
+'''
 def write():
     os.makedirs('places', exist_ok=True)
     for d in os.listdir('places'):
         if os.path.isdir('places/' + d) and d not in {p['u'] for p in P}: shutil.rmtree('places/' + d)
     for p in P:
         os.makedirs(f'places/{p["u"]}', exist_ok=True); open(f'places/{p["u"]}/index.html', 'w', encoding='utf8').write(page(p))
-    open('places/index.html', 'w').write('<!DOCTYPE html>\n<html lang="en-GB"><meta charset="utf-8"><title>Places | The Haunted Isles</title><meta http-equiv="refresh" content="0; url=/places.html"><link rel="canonical" href="https://thehauntedisles.co.uk/places.html"><a href="/places.html">Places</a></html>\n')
+    open('places/index.html', 'w', encoding='utf8').write(every())
     return len(P)

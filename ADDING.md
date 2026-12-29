@@ -590,9 +590,17 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 ## The Places page
 
-James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible". It had grown to 67 screens, with seventeen rows the same size and four sets of controls on top. It has three faces now, each with an address, so that Back works: the front (search and Filter, the row for the season, the scariest, the counties, the theme tiles, one button), a theme (`places.html#t-road`), and the list of everything (`#every`), which a search or a filter opens as well. `face()` in `js/places.js` decides which one shows. All the words are in the page from the start, for search engines.
+James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible". It had grown to 67 screens, with seventeen rows the same size and four sets of controls on top. It has three faces now, each with an address, so that Back works: the front (search and Filter, the row for the season, the scariest, the counties, the theme tiles, one button), a theme (`places.html#t-road`), and the list of everything (`#every`), which a search or a filter opens as well. `face()` in `js/places.js` decides which one shows. The words of every place are linked from `places/`, for search engines.
 
 **Before adding anything to a page:** say what it's for and what it replaces. One set of controls, next to the thing it controls. Pictures or a map on the first screen, not buttons. A row for the few things that matter most, tiles for the rest. A county's page follows the same idea: nothing lies over the map, the key under it is the filter, and a part of the county is shown from its own heading ("On the map").
+
+**How Places loads** (James, 29 December 2026, 22:35: "Yes to all"). It had grown to 188 KB on the test site, and three-quarters of that was hidden when it opened. It's 34 now.
+
+- The county map and the first county's card are in the page. The other cards have no shape until `data/isles.json` comes (`tools/isles.py` writes it, `fill()` in `js/places.js` draws it).
+- The list isn't in the page. `js/places.js` draws it from `data/list.json`, the first forty at once and the rest behind them.
+- The county map, Filter and the search box work before that list has come. What's asked for early is answered when it lands. Keep it so: nothing on the front of Places may wait for `Guide()`.
+- **`places/` is a plain page with a link to every place, by county** (`every()` in `tools/places.py`). It's what search engines follow, because most places aren't linked from anywhere else but the map. "See all" points to it, and opens the list instead when scripts run.
+- `tools/heavy.py` holds the page to 60 KB. If a new county breaks that, look at what the front of the page sends for it.
 
 ## A phone's bar, the lantern and the map
 
