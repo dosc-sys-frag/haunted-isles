@@ -1,0 +1,23 @@
+/* The Haunted Isles: the hidden land. Old pictures, darkened to one night, fill the screen behind the page (js/hidden.js), and the words go down over them */
+#hl-c{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;background:linear-gradient(#050a12,#101d28)}
+body[data-page=hidden] main{position:relative}
+.hl{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 18px 120px}
+.hl-top{min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding:90px 0 40px}
+.hl-top::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:0;height:112vh;background:linear-gradient(rgba(5,9,14,0) 28%,rgba(5,9,14,.74) 58%,rgba(5,9,14,.74) 84%,rgba(5,9,14,0));pointer-events:none}
+.hl h1{font-size:clamp(2.7rem,12.5vw,4.4rem);margin:0 0 16px}
+.hl p{margin:0 0 14px}
+.hl-top p{font-size:1.1rem;text-shadow:0 1px 12px #05090d,0 0 3px #05090d}
+.hl-lv{padding-top:58vh;scroll-margin-top:-50vh}
+.hl-in{background:rgba(8,12,14,.8);border:1px solid rgba(233,226,208,.09);border-radius:16px;padding:22px 18px 8px}
+.hl h2{font-size:clamp(1.95rem,8.4vw,2.7rem);margin:0 0 12px}
+.hl-on{list-style:none;margin:18px 0 0;padding:0}
+.hl-on li{border-top:1px solid rgba(233,226,208,.12)}
+.hl-on a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0;color:inherit;text-decoration:none}
+.hl-on img{width:84px;height:84px;object-fit:cover;border-radius:10px;filter:brightness(.82) saturate(.7);transition:filter .3s}
+.hl-on b{display:block;font:400 1.34rem/1.15 var(--display);color:var(--wisp);margin-bottom:3px}
+.hl-on span span{display:block;font-size:.95rem;line-height:1.4;color:#cbc6b7}
+.hl-on a:hover img,.hl-on a:focus-visible img{filter:none}.hl-on a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hl-end{padding:52vh 0 20px;text-align:center}
+.hl-end details{margin-top:26px;font-size:.88rem;color:#c3beb0}.hl-end summary{cursor:pointer;min-height:44px;line-height:44px}.hl-end ul{list-style:none;margin:0;padding:12px 14px;background:rgba(8,12,14,.8);border-radius:12px}.hl-end li{margin:0 0 7px}.hl-end li a{color:inherit}
+@media(min-width:900px){.hl{max-width:1080px}.hl-top{max-width:640px}.hl-in{max-width:560px;padding:28px 28px 12px}.hl-lv:nth-of-type(even) .hl-in{margin-left:auto}}
+@media(min-width:900px){.hl-top::before{background:linear-gradient(90deg,rgba(5,9,14,.72),rgba(5,9,14,.5) 45%,rgba(5,9,14,0) 62%);-webkit-mask:linear-gradient(transparent 20%,#000 45%,#000 80%,transparent);mask:linear-gradient(transparent 20%,#000 45%,#000 80%,transparent)}}

@@ -229,6 +229,16 @@ The shapes that people have seen in the land, as a layer on the map with its own
 - **The way back:** a place opened from a shape has the shape's name at the top, and that and the phone's own Back both return to the same light.
 - **The ferryman's star isn't on the layer** until somebody has found it. See the next section.
 
+## The hidden land
+
+`hidden-land.html` is the way in to every subject that isn't one place: ley lines, fairies, lost lands, lights in the sky and whatever comes next (James, 29 December 2026: "I want to be able to add content types like ufos and other things. Fairies. Myths. Etc etc"). **Test site only so far, and nothing links to it yet.**
+
+- **A new subject is one more entry under `on`** in `content/hidden-land.json`: its name, one line that makes sense read alone, a picture (the name of one in `img/` that has a small copy, `_t.jpg`) and where it goes. Then `python3 tools/build.py`. Until it has a guide of its own it goes to a theme, a tale or something on the map.
+- **There are four levels,** by where a thing is found: in the sky, on the land, under the hill, below the sea. A new level needs a picture in `PLACE`, in `js/hidden.js`.
+- **The pictures behind it** are `img/hl_*.webp`: old engravings and photographs darkened to one night, like the drowned tale's. James asked for "the bigger images in the background" and less movement than a tale: no sound, nothing to press or hold.
+- **Modern ideas are told as folklore,** in full, with no line afterwards about archaeologists (James: "it's all brilliant part of the modern day mythos").
+- **The ferryman's star and his tale are never mentioned on it.**
+
 ## The ferryman's star
 
 A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman style and everything around it"). `js/coins.js` and `css/coins.css` have all of it but the drawing, which is `five()` in `js/shapes.js`.
