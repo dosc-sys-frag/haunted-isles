@@ -156,15 +156,17 @@ window.Ghosts = (function () {
     g.shadowColor = "rgb(202,232,238)"; g.shadowOffsetX = 1000; for (const [z, a] of [[14, 0.5], [5, 0.8]]) { g.shadowBlur = z; g.globalAlpha = a; g.drawImage(b, -1000, 0); } return v; })();
   const set = (k) => SETS[k] || (SETS[k] = make(k));
 
-  let called = -99; const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  /* somebody has scanned it or tapped it, so it comes. It gathers itself from however scattered it was, quicker than it would by itself, stays for the length of a scan and then lets go again. It used to be all there in one frame (James, 29 December, 13:02: "It should go through the animation first that gets it there rather than jumping. It's ok to speed it up"). By the clock and not by t, which is different for each ghost */
+  const GATHER = 2.4, STAY = 2.2; let called = -99, had = 0, heed = 0; const clock = () => performance.now() / 1000, call_ = (n) => { const d = Math.max(0, n - called); return d < GATHER ? had + (1 - had) * (0.6 * d / GATHER + 0.4 * smooth(d / GATHER)) : 1 - smooth((d - GATHER - STAY) / 2.6); }, come = (g) => g + (1 - g) * heed;
   /* how much of itself it has remembered, 0 mist to 1 somebody. Two slow swells that never line up, so there's no telling when */
   /* the clown and the devil don't come back where they went. While they're in pieces the whole cloud of them slides off a yard or so and gathers there, and as often as not they're facing the other way (James, 29 December, 10:54, on the woman and Nan: "something ... that seems more natural than the new ones like the clown. I wonder if it's because they move around a little when in the dissipated state") */
   const ROAM = {}; let went = 0; const roam = (key, t, H) => { const q = ROAM[key] || (ROAM[key] = { x: 0, v: 0, to: 0, f: 1, ft: 1, t }), dt = Math.max(0, Math.min(0.1, t - q.t)); q.t = t; if (H < 0.3 && !q.gone) { q.gone = true; const side = Math.abs(q.x) > 0.2 ? -Math.sign(q.x) : Math.random() < 0.5 ? -1 : 1; q.to = side * (0.22 + 0.38 * Math.random()); q.turn = Math.random() < 0.6; } if (q.turn && H < 0.06) { q.turn = false; q.ft = -q.ft; }   /* only when he is all cloud, or he squeezes through a post on the way round */ if (H > 0.7) q.gone = false;
-    const free = 1 - smooth(H * 1.7 - 0.25), want = Math.max(-0.2, Math.min(0.2, (q.to - q.x) * 0.9)) * free; q.v += (want - q.v) * Math.min(1, dt * 1.6); q.x += q.v * dt; q.f += (q.ft - q.f) * Math.min(1, dt * 2); return q; };
-  let low = 0.06, most = 1; const sure = (t, s) => Math.min(most, Math.max(low + (1 - low) * smooth(0.5 + 0.42 * Math.sin(t * 0.37 + s) + 0.3 * Math.sin(t * 0.171 + s * 2.3)), 1 - smooth((t - called - 2.6) / 2.6)));
+    const free = 1 - smooth(H * 1.7 - 0.25), want = Math.max(-0.2, Math.min(0.2, (q.to - q.x) * 0.9)) * free; q.v += (want - q.v) * Math.min(1, dt * 1.6); q.x += q.v * dt; q.f += (q.ft - q.f) * Math.min(1, dt * (2 + 6 * heed)); return q; };
+  let low = 0.06, most = 1; const sure = (t, s) => Math.min(most, come(low + (1 - low) * smooth(0.5 + 0.42 * Math.sin(t * 0.37 + s) + 0.3 * Math.sin(t * 0.171 + s * 2.3))));
 
   function draw(c, kind, x, y, h, t, a, o = {}) {
-    most = o.most == null ? 1 : o.most; low = Math.min(o.base || 0.06, most); if (a <= 0.01) return; const s = o.seed || 0, calm = !!o.calm, rgb = TINT[o.tint] || "188,224,236", was = c.globalCompositeOperation;
+    most = o.most == null ? 1 : o.most; low = Math.min(o.base || 0.06, most); heed = o.deaf ? 0 : call_(clock()); if (a <= 0.01) return; const s = o.seed || 0, calm = !!o.calm, rgb = TINT[o.tint] || "188,224,236", was = c.globalCompositeOperation;
     const spot = (col, X, Y, w, v, k = 1) => { if (v > 0.003) { c.globalAlpha = Math.min(1, v); c.drawImage(dab(col), X - w, Y - w * k, w * 2, w * 2 * k); } };
     h *= TALL[kind] || 1;
     if (kind === "light") {   /* a will-o'-the-wisp: a cold little flame that hasn't got anything under it. It hangs, leans, goes on a bit as if it wanted to be followed, and there are one or two more behind it */
@@ -191,7 +193,7 @@ window.Ghosts = (function () {
       c.globalAlpha = 1; return G;
     }
     if (/^(rider|coach|hound)$/.test(kind)) {   /* these don't stand about. They come out of nothing on one side, go by, and are gone on the other, much slower than they would in life */
-      const dark = kind === "hound", long = kind === "coach" ? 11 : dark ? 10 : 9, q = calm ? 0.5 : ((t + s * 3) % long) / long, wide = kind === "coach" ? 2.3 : dark ? 1.9 : 1.7, X0 = x + (q * 2 - 1) * wide * h, fade = Math.min(1, q * 5, (1 - q) * 5), G = Math.min(most, calm ? 1 : Math.max(smooth(1.25 - 2.1 * Math.abs(q - 0.5)), 1 - smooth((t - called - 2.6) / 2.6))), stride = t / (dark ? 1.5 : 1.35), few = h < 110 ? 2 : 1;
+      const dark = kind === "hound", long = kind === "coach" ? 11 : dark ? 10 : 9, q = calm ? 0.5 : ((t + s * 3) % long) / long, wide = kind === "coach" ? 2.3 : dark ? 1.9 : 1.7, X0 = x + (q * 2 - 1) * wide * h, fade = Math.min(1, q * 5, (1 - q) * 5), G = Math.min(most, calm ? 1 : come(smooth(1.25 - 2.1 * Math.abs(q - 0.5)))), stride = t / (dark ? 1.5 : 1.35), few = h < 110 ? 2 : 1;
       if (!LIFE) return 0;
       /* it's thick in one place and nearly gone in the next, and that wanders about in it */
       const thick = (px, py) => { const n = Math.sin(px * 5.1 - t * 0.55) + Math.sin(py * 6.3 + t * 0.41 + px * 2.2) + Math.sin((px - py) * 9.7 - t * 0.83); return Math.max(0.12, 0.5 + 0.3 * n) * (0.4 + 0.6 * Math.min(1, py * 2.4)); };
@@ -256,5 +258,5 @@ window.Ghosts = (function () {
     if (kind === "monk" && few === 1) { c.globalCompositeOperation = "source-over"; spot("4,8,12", x + sway * 0.9 * h, y - 0.905 * h, h * 0.062, 0.8 * smooth(G * 2 - 0.9) * a, 1.25); }
     c.globalAlpha = 1; c.globalCompositeOperation = was; return G;
   }
-  return { draw, NAMES, TINT, wide: (k) => ({ rider: 2.2, coach: 3, hound: 1.6, army: 1.1 })[k] || 0.3, ready: () => !!LIFE, went: () => went, wake: (t) => (called = t), kinds: Object.keys(NAMES) };
+  return { draw, NAMES, TINT, wide: (k) => ({ rider: 2.2, coach: 3, hound: 1.6, army: 1.1 })[k] || 0.3, ready: () => !!LIFE, went: () => went, wake: () => { const n = clock(); had = call_(n); called = n; }, kinds: Object.keys(NAMES) };
 })();
