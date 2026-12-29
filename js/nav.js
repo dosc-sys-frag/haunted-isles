@@ -16,14 +16,14 @@
   };
   /* the almanac is in the bar (James, 28 December 2026).
      On a phone the bar is Almanac, Map, Veil, Tales, Trips, and everything else is behind the lantern at the top right of every page (James, 28 December, 17:48: "Build on the test site now", after mock-ups).
-     Veil is the camera page, Beyond the veil. It's amber, in the middle, the same size as the rest ("I think we should do the level one"), and a computer's bar leaves it out, because the page is for something that can be held up */
-  const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Veil", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
+     Second sight is the page that's held up to look through (veil.html). It was Veil until 29 December 2026, 17:24, when James chose this: it's an old belief of these islands, and it says what the button does. It's amber, in the middle, the same size as the rest ("I think we should do the level one"), and a computer's bar leaves it out, because the page is for something that can be held up */
+  const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Second sight", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
   const MORE = [["account", "Your Haunted Isles", "account.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
-  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil' + (fresh ? " fresh" : "") + '" aria-label="Beyond the veil"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
+  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil' + (fresh ? " fresh" : "") + '"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
   /* until somebody has opened Beyond the veil once, its button has an amber glow behind it (James, 29 December 2026: "When you first go to the site the veil should have an orange glow behind it to draw the eye") */
   let fresh = false; try { if (here === "veil") localStorage.setItem("hi-veiled", "1"); else fresh = !localStorage.getItem("hi-veiled"); } catch (e) { /* no storage */ }
   const inMore = MORE.some((p) => p[0] === here);
@@ -135,6 +135,6 @@
   /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */
   if (window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && document.body.dataset.page !== "map") {
     let a = document.querySelector(".pp-back a"); if (!a) { const p = document.createElement("p"); p.className = "pp-back cam"; a = document.createElement("a"); p.append(a); (document.querySelector("main") || document.body).prepend(p); }
-    a.href = "veil.html"; a.textContent = "\u2190 The veil"; a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.close(); setTimeout(() => (location.href = "veil.html"), 400); });
+    a.href = "veil.html"; a.textContent = "\u2190 Second sight"; a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.close(); setTimeout(() => (location.href = "veil.html"), 400); });
   }
 })();
