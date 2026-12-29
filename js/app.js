@@ -28,7 +28,7 @@
   G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9], ask: h[11] })), leyById = Object.fromEntries(L.map((l) => [l.id, l]));
   let A = [];
-  const st = { on: new Set(), look: { towns: true, mist: true, snow: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
+  const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
 
   /* ---------- basemap: OpenFreeMap "dark", recoloured to the guide's palette ---------- */
   const FONT = ["Noto Sans Regular"];
@@ -472,7 +472,7 @@
     for (const id of ["leys", "leys-built", "ley-hot"]) map.setPaintProperty(id, "line-opacity", 0);
     map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
     const up = () => !st.heat || map.getZoom() > 8.4;
-    lights = Light(map, { covered: () => !wide() && snap === "full", shapes: (c, P, v) => shapes && shapes.draw(c, P, Object.assign(v, { view: st.view, on: !st.heat && want("geo"), picked: st.on.has("geo"), only: only("geo") || (st.on.has("geo") && lined()), ley: want("ley") })), see: () => st.view === "shape" ? { place: true, haunt: true, folk: true, stones: true, strange: true, quiet: 0.3, ley: want("ley"), road: want("road"), tint: false, glow: st.look.mist, snow: false } : ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), hollow: !st.heat && want("hollow"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), tint: st.on.size > 0, leyOnly: st.on.size > 0 && lined(), glow: !st.heat && st.look.mist, snow: st.look.snow, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
+    lights = Light(map, { covered: () => !wide() && snap === "full", shapes: (c, P, v) => shapes && shapes.draw(c, P, Object.assign(v, { view: st.view, on: !st.heat && want("geo"), picked: st.on.has("geo"), only: only("geo") || (st.on.has("geo") && lined()), ley: want("ley") })), see: () => st.view === "shape" ? { place: true, haunt: true, folk: true, stones: true, strange: true, quiet: 0.3, ley: want("ley"), road: want("road"), tint: false, glow: st.look.mist } : ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), hollow: !st.heat && want("hollow"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), tint: st.on.size > 0, leyOnly: st.on.size > 0 && lined(), glow: !st.heat && st.look.mist, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
     if (location.hash.length > 3) lights.ready();
     lights.add("place", null, P); lights.add("pin", "haunt", H); if (GHOSTS.length) lights.add("ghost", "haunt", GHOSTS); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (HW.length) lights.add("hollow", "hollow", HW); if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
@@ -537,15 +537,12 @@
   const lp = $("#layers"), lb = $("#b-layers");
   const toggleLayers = (open) => { lp.hidden = !open; lb.setAttribute("aria-expanded", open); };
   lb.addEventListener("click", () => toggleLayers(lp.hidden)); $("#layers-x").addEventListener("click", () => toggleLayers(false));
-  /* the switch for the snow is there only while it is snowing (js/featured.js) */
-  if (window.HI_FEATURED && HI_FEATURED.snow) $("#l-snow").hidden = false;
   let TOWNS = [];
   lp.addEventListener("change", (e) => {
     const t = e.target;
     if (t.name === "look") { setHeat(t.value === "heat"); if (st.heat) { if (st.view !== "list" || snap !== "peek") closeSheet(); if (map.getZoom() > 7.5) map.easeTo({ zoom: 6, duration: 700 }); toggleLayers(false); } }
     else if (t.id === "v-towns") { for (const id of TOWNS) if (map.getLayer(id) && !/country|state|continent/.test(id)) map.setLayoutProperty(id, "visibility", t.checked ? "visible" : "none"); }
     else if (t.id === "v-mist") { st.look.mist = t.checked; if (lights) lights.refresh(); }
-    else if (t.id === "v-snow") { st.look.snow = t.checked; if (lights) lights.refresh(); }
     if (st.view === "list") renderList();
   });
   $("#b-list").addEventListener("click", () => {

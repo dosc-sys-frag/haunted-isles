@@ -26,8 +26,8 @@ window.Light = function (map, opt) {
   const HALO = {}, CORE = {}, RING = {}; for (const k of ["cold", "haunt", "folk", "stones", "strange", "crop", "witch", "hollow"]) { HALO[k] = halo(k); CORE[k] = core(k); RING[k] = ring(k); }
   /* the featured ghost (js/featured.js): a paler, wider light than her neighbours, and snow coming down round her */
   const FT = window.HI_FEATURED, SNOWH = FT && halo("snow"), FLAKE = FT && (() => { const [x, g] = page(32); blob(g, 16, 16, 15, "snow", 1); return x; })();
-  /* it snows round every place in her row (Places), and the nearer you go the thicker it falls. One set of flakes serves them all: each place sees it from a different corner. */
-  const SNOWY = new Set(FT && FT.snow ? [FT.id].concat(FT.row ? FT.row.list.map((x) => x[0]) : []) : []);
+  /* James had the snow taken off the map on 29 December 2026 (10:29), so none falls unless js/featured.js says snowMap. It fell round every place in her row (Places), and the nearer you go the thicker it falls. One set of flakes serves them all: each place sees it from a different corner. */
+  const SNOWY = new Set(FT && FT.snowMap ? [FT.id].concat(FT.row ? FT.row.list.map((x) => x[0]) : []) : []);
   const flakes = SNOWY.size ? Array.from({ length: 620 }, (_, i) => ({ li: i % 8 ? i % 3 ? 0 : 1 : 2, x: R() * 2, y: R() * 2, v: 0.75 + R() * 0.5, ph: R() * TAU, sw: 0.5 + R() * 1.1, a: 0.5 + R() * 0.5 })) : []; let gust = 0, gustT = 0, gustN = 5, snowT = 0;
   const DEPTH = [[0.95, 1.9, 13], [1, 2.9, 22], [0.55, 5.4, 38]]; /* strength, size, speed */
   let snowF = 1; /* fades in and out when it is switched on the map */
@@ -130,7 +130,7 @@ window.Light = function (map, opt) {
           for (let q = 1; q <= n; q++) { const u = q / n, v = 0.5 + 0.5 * Math.sin(u * L / 23 + h * 40 + k * 3 - A * 0.5) * Math.sin(u * L / 61 + k * 5 + A * 0.13); c.strokeStyle = rgba("trail", 1); c.globalAlpha = (k ? 0.3 + 0.45 * v : 0.8 + 0.2 * v) * rise; c.lineWidth = k ? 0.8 + 1.5 * v : 2.1 + 2.7 * v; c.beginPath(); c.moveTo(pt[q - 1][0], pt[q - 1][1]); c.lineTo(pt[q][0], pt[q][1]); c.stroke(); } } } }
     if (spot) { const x = X(spot), y = Y(spot), q = (sec % 2.6) / 2.6; put(CORE.bone, x, y, 13, 0.7); put(RING.bone, x, y, 16 + q * 26, (1 - q) * 0.75); }
     if (sel && !calm) { const p = pts.find((o) => o.sort === "place" && o.id === sel); if (p && !p.off) { const q = (sec % 2.8) / 2.8; put(RING[p.k], p.sx, p.sy, 14 + q * 34, (1 - q) * 0.7); } }
-    if (flakes.length) snowAll(sec, near, see.snow !== false, 1 - far * 0.45);
+    if (flakes.length) snowAll(sec, near, true, 1 - far * 0.45);
     if (opt.shapes) opt.shapes(c, (lon, lat) => [mx(lon) * ws + ox, my(lat) * ws + oy], { W, H });   /* Secret geometry, over everything: js/shapes.js */
     if (calm) return;
 
