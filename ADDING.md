@@ -602,7 +602,8 @@ James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible
 **How Places loads** (James, 29 December 2026, 22:35: "Yes to all"). It had grown to 188 KB on the test site, and three-quarters of that was hidden when it opened. It's 34 now.
 
 - The county map and the first county's card are in the page. The other cards have no shape until `data/isles.json` comes (`tools/isles.py` writes it, `fill()` in `js/places.js` draws it).
-- The list isn't in the page. `js/places.js` draws it from `data/list.json`, the first forty at once and the rest behind them.
+- The list isn't in the page. `js/places.js` draws it from `data/list.json`, the first screens at once and the rest behind them.
+- **"See all" is by county** (James, 29 December 2026, 22:57: "The mockup looks good to me, build it"), with a filter too. On a phone the heading of the county they're in stays under the search box, with "Counties" in it to go to another. On a computer the counties are down the side. A search and Favourites aren't by county, and Filter still has A to Z and North to south. `byCounty()` in `js/places.js`; the counties come from `co` in `data/list.json`.
 - The county map, Filter and the search box work before that list has come. What's asked for early is answered when it lands. Keep it so: nothing on the front of Places may wait for `Guide()`.
 - **`places/` is a plain page with a link to every place, by county** (`every()` in `tools/places.py`). A place whose last words aren't a county, such as "near Perth", needs its county in `content/county-of.json`, and the build stops until it has one. It's what search engines follow, because most places aren't linked from anywhere else but the map. "See all" points to it, and opens the list instead when scripts run.
 - `tools/heavy.py` holds the page to 60 KB. If a new county breaks that, look at what the front of the page sends for it.
