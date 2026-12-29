@@ -39,5 +39,25 @@ window.Lanes = (function () {
       return Object.assign({}, w, { why, name: top && top[1] > 0.5 ? top[0] : "", kind: c.foot > 0.5 && c.foot >= c.lane ? "path" : c.lane > 0.5 ? "lane" : "lost", c, climb });
     });
   }
-  return { all: sift, sift: (w) => sift(w).then((o) => o.filter((x) => !x.why)) };
+  /* who goes along one. James, 29 December 2026: "The hollow ways when tapped are a bit boring showing exactly the same type each time, particularly if there are a few around you. How do we make this feel more varied and interesting?" What's said is true of old lanes in general, and never that anybody has seen them on this one */
+  const WHO = {
+    people: "Feet and hooves went along here for so many years that the ground gave way underneath them. The road sank, and the people on it sank with it, until they were walking below the fields.",
+    drovers: "Sheep and cattle were driven to market along lanes like this one, a whole flock at a time with a man in front and another behind. They filled it from side to side, and every one of them took a little of the ground away on its feet.",
+    funeral: "A village without a burial ground had to carry its dead to one that had, along the same lanes as everybody else. Six men took the weight in turns, and the rest came behind.",
+    soldiers: "Soldiers liked a lane like this, because they could go from one end to the other without anybody in the fields knowing that they were there.",
+    lantern: "It gets dark down here long before it does up in the fields. Anybody who had to come this way at night brought a light, and saw only as much of it as the light did.",
+    pilgrims: "People walked for days along lanes like this one to get to a shrine, and asked for whatever they needed, and then they had to walk home again.",
+    nobody: "Sound carries a long way between the banks. You can hear somebody coming down one of these for minutes before you see who it is."
+  };
+  const FITS = { path: ["funeral", "pilgrims", "lantern", "drovers"], lane: ["drovers", "soldiers", "lantern", "people"], lost: ["nobody", "lantern", "funeral"] };
+  /* the few worth showing: the ones with a name and a story first (known, from content/holloways.json), and then the nearest of what the survey found, three altogether at most and never more than one that nothing goes along now. No two near each other have the same people on them. far(q): how far off a place is */
+  function pick(found, known, far) {
+    const mid = (l) => l[l.length >> 1], out = known.map((k) => ({ ll: k.ll, long: k.ll.reduce((s, q, i) => s + (i ? Math.hypot((q[0] - k.ll[i - 1][0]) * Math.cos(q[1] * RAD), q[1] - k.ll[i - 1][1]) * 111195 : 0), 0), name: k.n, kind: "path", who: k.who, known: k })), used = new Set(out.map((x) => x.who)); let lost = 0;
+    const by = (q, l) => l.some((p) => Math.hypot((q[0] - p[0]) * Math.cos(q[1] * RAD), q[1] - p[1]) * 111195 < 90);
+    for (const w of found.slice().sort((a, b) => far(mid(a.ll)) + (a.kind === "lost" ? 500 : 0) - far(mid(b.ll)) - (b.kind === "lost" ? 500 : 0))) {
+      if (out.length > 2) break; if (w.kind === "lost" && lost++) continue; const m = mid(w.ll), name = w.name.replace(/\s*\(.*\)$/, ""); if (known.some((k) => by(m, k.ll)) || (name && out.some((x) => x.name === name))) continue;
+      const F = FITS[w.kind], s = Math.floor(Math.abs(Math.sin(m[0] * 913.7 + m[1] * 471.3)) * 997), at = F.map((_, i) => F[(s + i) % F.length]), who = at.find((x) => !used.has(x)) || at[0]; used.add(who); out.push(Object.assign({}, w, { name, who }));
+    } return out;
+  }
+  return { WHO, pick, all: sift, sift: (w) => sift(w).then((o) => o.filter((x) => !x.why)) };
 })();

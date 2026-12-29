@@ -88,6 +88,8 @@ def build():
     # a fourth thing, 1, where real people were killed by other people. Those have no gradings, and a scan gives them no type and makes no joke of them (js/veil-reading.js)
     GR = {p['id'] for p in P if p.get('g') and not p['g'][0] and not p['g'][2]}; GH = {k: v + [1] if k in GR else v for k, v in GH.items()}
     json.dump(GH, open('data/ghosts.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    # the hollow ways that have a name and something to say (content/holloways.json), for the map and the veil. Never the ones the veil finds for itself
+    HW = J('content/holloways.json'); assert len({w['id'] for w in HW}) == len(HW); json.dump(HW, open('data/holloways.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     # the few buildings that come through the veil (js/veil-walls.js): content/walls/ID.json, made by tools/walls.py
     os.makedirs('data/walls', exist_ok=True)
     for f in sorted(glob.glob('content/walls/*.json')):
