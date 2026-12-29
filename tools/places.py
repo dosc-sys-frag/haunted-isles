@@ -97,12 +97,18 @@ def page(p):
 </html>
 '''
 NATS = ('England', 'Scotland', 'Wales', 'N. Ireland', 'Ireland', 'Isle of Man')
+OF = json.load(open('content/county-of.json', encoding='utf8'))
+def county(p):
+    """The county a place is listed under, and its page if it has one. Some say where they are another way ("near Perth", "Dartmoor"): content/county-of.json has the county for those."""
+    import counties; c = counties.of(p); n = c['n'] if c else p['pl'].split(',')[-1].strip(); n = OF.get(n, n); c = c or next((x for x in counties.all_() if x['n'] == n), None); n = n[0].upper() + n[1:]
+    assert not re.match(r'(?:Near|On|In|Off|Between|North of|South of|East of|West of|\d|\w+ miles)\b', n), f'{p["id"]} says it is at "{p["pl"]}", which has no county at the end: put "{p["pl"].split(",")[-1].strip()}" in content/county-of.json'
+    return n, c['id'] if c else ''
 def every():
     """places/: a plain page with a link to every place, by county. Places draws its own list from data/list.json, so this is the page that search engines follow to reach them all, and the one for anybody whose scripts don't run. Never take it away without giving every place a link from somewhere else."""
-    import counties; T = {}
-    for p in P: c = counties.of(p); T.setdefault(p['nat'], {}).setdefault((c['n'] if c else p['pl'].split(',')[-1].strip(), c['id'] if c else ''), []).append(p)
+    T = {}
+    for p in P: T.setdefault(p['nat'], {}).setdefault(county(p), []).append(p)
     assert set(T) <= set(NATS), f'a country that places/ has no heading for: {set(T) - set(NATS)}'
-    li = lambda p: f'<li><a href="places/{p["u"]}/"><span>{e(p["n"])}</span> <small>{e(p["pl"].rsplit(",", 1)[0]) if "," in p["pl"] else ""}</small></a></li>'
+    li = lambda p: f'<li><a href="places/{p["u"]}/"><span>{e(p["n"])}</span> <small>{e(p["pl"] if p["pl"].split(",")[-1].strip() in OF else p["pl"].rsplit(",", 1)[0]) if "," in p["pl"] or p["pl"] in OF else ""}</small></a></li>'
     body = ''.join(f'<h2>{dict([("N. Ireland", "Northern Ireland")]).get(t, t)}</h2>' + ''.join(f'<h3>' + (f'<a href="counties/{i}/">{e(n)}</a>' if i else e(n)) + '</h3><ul class="isl-names">' + ''.join(li(p) for p in sorted(L, key=lambda p: bare(p['n']))) + '</ul>' for (n, i), L in sorted(T[t].items(), key=lambda x: bare(re.sub('^County ', '', x[0][0])))) for t in NATS if t in T)
     d = 'Every haunting, legend, old stone and strange place on The Haunted Isles map, listed by county across England, Scotland, Wales and Ireland.'
     return f'''<!DOCTYPE html>
