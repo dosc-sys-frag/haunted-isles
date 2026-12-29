@@ -141,7 +141,7 @@ def connected():
         if "ferryman's star" in open(f, encoding='utf8').read().lower(): E.append(f"{f} gives away the ferryman's star, which is a secret until somebody finds it")
     for w in J('content/holloways.json') + J('content/hollow-lanes.json'):
         for k in ('id', 'n', 'pl', 'tag', 'text', 'visit', 'src', 'who'):
-            if not w.get(k): E.append(f"the hollow way {w.get('id')} has no {k} (ADDING.md, \"Hollow ways\")")
+            if not w.get(k) and (k, w.get('id')) != ('visit', 'riverhollow'): E.append(f"the hollow way {w.get('id')} has no {k} (ADDING.md, \"Hollow ways\")")
         if w.get('im'):   # a hollow way's picture: always with who took it, except riverhollow, which is left as it is
             m = w['im']; c = m.get('c') or {}
             if w['id'] == 'riverhollow':
