@@ -27,7 +27,7 @@
   const io = window.IntersectionObserver && new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const r = e.target, im = [...r.querySelectorAll("img")]; io.unobserve(r); const go = () => { const n = Math.ceil((r.scrollLeft + r.clientWidth) / ((r.firstElementChild || r).offsetWidth + 12)) + 3; im.slice(0, n).forEach((i) => { i.loading = "eager"; }); }; go(); r.addEventListener("scroll", go, { passive: true }); }), { rootMargin: "250px 0px" });
   if (io) document.querySelectorAll("#themes .reel").forEach((r) => io.observe(r));
   /* every card here opens on the map, so the map is fetched while the page is being looked at */
-  setTimeout(() => { Ahead(MAPPARTS); }, 1200); addEventListener("load", () => setTimeout(Later, 4000)); if (document.readyState === "complete") setTimeout(Later, 4000);   /* and the stories after that */
+  { const go = () => { Later(); setTimeout(() => Ahead(MAPPARTS), 1200); }; if (document.readyState === "complete") go(); else addEventListener("load", go); }   /* the stories first */
   const st = { k: "all", q: "", nat: "", sort: "az" };
   [...new Set(P.map((p) => p.nat))].sort().forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("#pn").appendChild(o); });
   const sorters = { az: (a, b) => a.n.replace(/^The /, "").localeCompare(b.n.replace(/^The /, "")), north: (a, b) => b.lat - a.lat };
