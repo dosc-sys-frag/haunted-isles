@@ -10,6 +10,8 @@
     const go = (n) => { const s = document.createElement("script"); s.src = "js/" + LIB + ".js"; s.onload = ok; s.onerror = () => (n < 4 ? setTimeout(() => go(n + 1), 800 * 2 ** n) : no()); document.head.appendChild(s); }; go(0);
   })));
   function ground(style) {
+    /* names in our own letters only: the rest came with nine more files of lettering, for countries that nobody goes to on these maps. And no sheet of icons (116 KB) for the one arrow that was used from it, which comes by itself when somebody is close enough to a one-way street (James, 29 December 2026: "make everything load faster") */
+    delete style.sprite; for (const l of style.layers) { if (l.layout && Array.isArray(l.layout["text-field"]) && l.layout["text-field"][0] === "case") l.layout["text-field"][2] = ["get", "name:latin"]; if (l.layout && /circle-11/.test(JSON.stringify(l.layout["icon-image"] || ""))) delete l.layout["icon-image"]; }
     for (const l of style.layers) {
       const p = (l.paint = l.paint || {}), id = l.id;
       if (l.type === "background") p["background-color"] = "#101917";
@@ -26,6 +28,7 @@
     const box = o.box, near = o.near; let S = o.stops(), st; try { [st] = await Promise.all([style(), load()]); } catch (e) { return null; }
     S = o.stops(); if (!S.length) return null;
     const map = new maplibregl.Map({ container: box, style: st, center: [S[0].lon, S[0].lat], zoom: 8, interactive: !!o.open, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+    { let asked = false; map.on("styleimagemissing", (e) => { if (e.id !== "oneway" || asked) return; asked = true; map.loadImage("img/map-oneway.png").then((r) => { if (!map.hasImage("oneway")) map.addImage("oneway", r.data, { pixelRatio: 2 }); }).catch(() => { asked = false; }); }); }
     if (o.open) { map.touchZoomRotate.disableRotation(); hands(false); }
     function hands(on) { HANDS.forEach((h) => map[h][on ? "enable" : "disable"]()); if (on) map.touchZoomRotate.disableRotation(); }
     /* the whole trip, or only the stops that are close together when somebody asks for them */
@@ -41,7 +44,7 @@
     const press = (e) => { const g = hit(e); if (!g) { if (o.miss) o.miss(); return; } if (g.i.length > 1 && !(only && g.i.length === only.length)) return close(g); o.go(g.i[0], ms); };
     if (o.open) map.on("click", (e) => press(e.originalEvent)); else if (o.go) box.addEventListener("click", press);   /* a map that can be dragged knows a drag from a tap */
     if (o.go) box.addEventListener("mousemove", (e) => { const c = hit(e) ? "pointer" : ""; box.style.cursor = c; if (o.open) map.getCanvas().style.cursor = c; });
-    let again = null; map.on("load", () => { again = window.Threads(box, () => o.stops().map((p) => map.project([p.lon, p.lat])), map, (g, fresh) => { marks = g; if (fresh && !map.isMoving()) buttons(); }, o); }); map.on("moveend", () => setTimeout(buttons, 60));
+    let again = null; map.once("style.load", () => {   /* the route is drawn at once, and the land comes in under it */ again = window.Threads(box, () => o.stops().map((p) => map.project([p.lon, p.lat])), map, (g, fresh) => { marks = g; if (fresh && !map.isMoving()) buttons(); }, o); }); map.on("moveend", () => setTimeout(buttons, 60));
     return { map, fit: () => { fit(); if (again) again(); }, view, hands, all: () => { only = null; buttons(); view(ms); }, close: () => !!only };
   };
   Object.assign(window.TripMap, { load, style, HANDS });

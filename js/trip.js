@@ -8,9 +8,13 @@
   if (kept && kept.s.length && Trips.link(kept) !== Trips.link(T)) { Object.assign(T, { n: kept.n || "", d: kept.d || "", w: kept.w || "", s: kept.s.slice() }); history.replaceState(history.state, "", Trips.link(T)); }
   addEventListener("pageshow", (e) => { const t = e.persisted && mine && Trips.get(mine.k); if (t && Trips.link(t) !== Trips.link(T)) location.reload(); });
   if (!T.s.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">There is no trip at this address.</p><p><a class="btn" href="plan.html">Plan one</a></p></div>'; return; }
+  /* its name and how many stops are in the address, so they're there straight away. Everything else is asked for together, and not one after another */
+  if (T.n) box.innerHTML = '<header class="tp-cover"><p class="tp-back"><a href="plan.html">&larr; Trips</a></p><span class="tp-cpic"></span><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(T.n) + "</h1>" + (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") + '<ul class="facts"><li>' + T.s.length + (T.s.length === 1 ? " stop" : " stops") + "</li></ul></div></header>";
+  const GP = Guide(), NP = Get("data/nights.json").catch(() => ({})); Get("data/ancient.json").catch(() => {}); T.s.forEach((id) => { if (/^[\w-]+$/.test(id)) More.early(id).catch(() => {}); });
+  GP.then(() => TripMap.load()).catch(() => {});   /* the map's own software is bigger than everything else here put together, so it waits its turn */
   let G, N = {};
-  try { G = await Guide(); } catch (e) { return; }
-  try { N = await Get("data/nights.json"); } catch (e) { /* the calendar notes are extra */ }
+  try { G = await GP; } catch (e) { return; }
+  try { N = await NP; } catch (e) { /* the calendar notes are extra */ }
   const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean);
   await Promise.all(S.map((p) => More(p).catch(() => { p.visit = p.visit || "Look it up before you go."; p.near = []; p.src = []; })));
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html#new">Plan another</a></p></div>'; return; }
@@ -138,7 +142,6 @@
   addEventListener("hi-synced", () => { if (!mine && (mine = find())) ending(); if (!$("#diary").contains(document.activeElement)) openDiary(); });
 
   /* the route, on the same dark map as the rest of the site (js/tripmap.js). A number on it goes down the page to that stop */
-  if (!window.maplibregl) return;
   const M = await TripMap({ box: $("#tmap"), near: $("#tnear"), stops: () => S, go: (i, ms) => { const li = $("#tlist").querySelectorAll(".tp-stop")[i], h = li.querySelector("h3"); li.scrollIntoView({ block: "start", behavior: ms ? "smooth" : "auto" }); h.tabIndex = -1; h.focus({ preventScroll: true }); } });
   if (M) fit = M.fit;
 })();

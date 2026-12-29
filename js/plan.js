@@ -89,4 +89,5 @@
   });
   if (/^#choose/.test(location.hash)) turned(); else { face(); if (location.hash === "#mine" && !$("#mine").hidden) $("#mine").scrollIntoView(); }
   if (name) panel.open(true);
+  { const a = window.HI_THERE && HI_THERE(); if (a && !choosing) start(a[0], a[1]); }   /* what somebody quick pressed before this was here (tools/pages.py) */
 })();
