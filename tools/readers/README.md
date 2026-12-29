@@ -11,6 +11,10 @@
 7. **The facts are checked last,** against the account, and only to put right what's wrong.
 8. **A batch is read side by side,** to see if they've begun to sound the same.
 
+**A hollow way with a story is a place's story too,** however short it is, and goes through all of this. On 29 December 2026 James found that nearly all of them were two or three facts stuck together. They'd been written without the readers. The two lines still have to be filled in: if a lane has no one strange thing, it stays a measured lane with no story.
+
+**Headings, buttons, messages, the line at the top of a page and the text for sharing** go to one new reader with `labels.md`, each with where it is and what comes after it. A heading that's used on many pages is tried with what comes after it on three different ones. James, 29 December 2026, on "Where it's done": "horrible language".
+
 **If you catch yourself patching, stop.** Changing a sentence to answer a complaint is patching, whoever made the complaint, James included. Each patch makes the sentence shorter and simpler, until the piece is squeezed flat or sounds as if it's for a child. One slip in a piece that works can be put right by writing its paragraph again. The second time you go back to the same piece, put it away, go back to the account and write it again from the top, for an adult. The fairy boats was mended four times and James said that it had become "almost baby-like language" (27 December, 21:00). Written again from nothing, it passed.
 
 A piece can make perfect sense and still be babyish, because the simplest sentences are the easiest to tell back. So both kinds of reader are needed.

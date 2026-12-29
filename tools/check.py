@@ -155,6 +155,10 @@ def connected():
                 for e in ('.webp', '.jpg', '_t.jpg'):
                     if not os.path.exists('img/' + x['f'] + e): E.append(f"img/{x['f']}{e} is missing")
         if len(w['ll']) < 3 or any(not (-11 < q[0] < 2 and 49.8 < q[1] < 61) for q in w['ll']): E.append(f"the route of the hollow way {w['id']} isn't right")
+    for f in glob.glob('js/*.js') + ['tools/pages.py', 'tools/places.py', 'tools/customs.py', 'index.html', 'veil.html']:   # small words that James has thrown out (ADDING.md, "Headings, buttons and small messages")
+        t = re.sub(r'/\*.*?\*/', '', open(f, encoding='utf8').read(), flags=re.S).lower()
+        for x in ('only on this phone', 'only on this device', 'only on this " +', "only on this ' +", 'nothing matches', "couldn't be fetched", 'at this address', "where it's done", 'who saw what'):
+            if x in t and not (x == 'at this address' and f == 'tools/pages.py'): E.append(f'{f} says "{x}". A heading names the thing, and a message says what happened as a person would')
     H = J('content/haunts.json')
     if I != C: E.append(f'the built file and content/ differ: {sorted(I ^ C)}. Run build.py')
     want = len(H) + sum(p['k'] != 'stones' for p in P)
