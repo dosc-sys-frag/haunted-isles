@@ -5,9 +5,11 @@
 window.Night = (function () {
   "use strict";
   const GLOW = "255,140,46";
+  /* the drawings are a big file. On the map they're only fetched once it's up, and only on a night that has one (index.html names the file in #drawnlib) */
+  let lib = null; const drawings = () => window.Drawn ? Promise.resolve() : lib || (lib = new Promise((ok, no) => { const f = document.getElementById("drawnlib"), s = document.createElement("script"); if (!f) return no(); s.src = f.href; s.onload = ok; s.onerror = () => { lib = null; s.remove(); no(); }; document.head.appendChild(s); }));
   const one = (g, id, x, y, s, px) => Drawn.icon(g, id, x, y, s, px || 1);
   /* the same icon as a picture for a page */
-  function picture(id, s) { if (!Drawn.D[id]) return null; const c = document.createElement("canvas"), D = Math.min(3, devicePixelRatio || 1); c.width = c.height = s * D; c.style.width = c.style.height = s + "px"; c.setAttribute("aria-hidden", "true"); one(c.getContext("2d"), id, s * D / 2, s * D / 2, s * D); return c; }
+  function picture(id, s) { if (!window.Drawn || !Drawn.D[id]) return null; const c = document.createElement("canvas"), D = Math.min(3, devicePixelRatio || 1); c.width = c.height = s * D; c.style.width = c.style.height = s + "px"; c.setAttribute("aria-hidden", "true"); one(c.getContext("2d"), id, s * D / 2, s * D / 2, s * D); return c; }
 
   /* ---------- what night it is ---------- */
   let on = new URLSearchParams(location.search).get("on"); try { if (on === "off") { sessionStorage.removeItem("hi-on"); on = null; } else if (/^\d+-\d+$/.test(on || "")) sessionStorage.setItem("hi-on", on); else on = sessionStorage.getItem("hi-on"); } catch (e) { /* no storage */ }
@@ -23,7 +25,7 @@ window.Night = (function () {
   function sparks(el) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; for (let i = 0; i < 16; i++) { const s = document.createElement("i"); s.className = "nt-spark"; s.style.cssText = "left:" + (4 + Math.random() * 92) + "%;--x:" + ((Math.random() - 0.5) * 46).toFixed(0) + "px;--y:" + (-34 - Math.random() * 62).toFixed(0) + "px;--s:" + (1.5 + Math.random() * 2.5).toFixed(1) + "px;animation-delay:" + (Math.random() * 1.5).toFixed(2) + "s;animation-duration:" + (1.5 + Math.random() * 1.6).toFixed(2) + "s"; s.addEventListener("animationend", () => s.remove()); el.appendChild(s); } }
   /* root: the words of one place, just put on the screen */
   async function page(root, id) {
-    const L = ((await days())[id] || []).filter((x) => x[1] && x[0] === today.m && x[1] === today.d); if (!L.length || !root.isConnected) return; const lit = L[0];
+    const L = ((await days())[id] || []).filter((x) => x[1] && x[0] === today.m && x[1] === today.d); if (!L.length || !root.isConnected) return; await drawings().catch(() => {}); if (!root.isConnected) return; const lit = L[0];
     for (const x of L) {
       const key = x[0] + "-" + x[1], re = new RegExp("\\b" + x[1] + "(?:st|nd|rd|th)?(?: of)? " + MON[x[0] - 1] + "|\\b" + (ORD[x[1]] || "#") + " of " + MON[x[0] - 1] + (ALSO[key] ? "|" + ALSO[key] : ""), "gi"), back = x[4] === "back";
       const P = [...root.querySelectorAll("p")].filter((p) => !p.className && !p.closest("figure,.near,.gr-facts,.ask,.links"));
@@ -45,7 +47,7 @@ window.Night = (function () {
     map.on("render", () => { if (map.isMoving() || calm) draw(performance.now()); }); if (calm) { draw(0); return; } const f = (n) => { requestAnimationFrame(f); if (document.hidden || n - last < 40) return; last = n; draw(n); }; requestAnimationFrame(f);
   }
   const want = new URLSearchParams(location.search).get("night"), AT = {};
-  if (document.getElementById("map")) days().then((all) => { const ids = Object.keys(all).filter((k) => Drawn.D[k] && (want === "test" ? all[k].some((x) => x[1]) : want ? k === want : all[k].some((x) => x[0] === today.m && x[1] === today.d))); ids.forEach((k) => { AT[k] = [all[k][0][6], all[k][0][5]]; }); if (!ids.length) return;
-    const wait = () => (window.__map && window.__map.loaded() ? start(window.__map, ids) : setTimeout(wait, 200)); wait(); });
+  if (document.getElementById("map")) days().then((all) => { const ids = Object.keys(all).filter((k) => (want === "test" ? all[k].some((x) => x[1]) : want ? k === want : all[k].some((x) => x[0] === today.m && x[1] === today.d))); ids.forEach((k) => { AT[k] = [all[k][0][6], all[k][0][5]]; }); if (!ids.length) return;
+    const wait = () => (window.__map && window.__map.loaded() ? drawings().then(() => { const I = ids.filter((k) => Drawn.D[k]); if (I.length) start(window.__map, I); }).catch(() => setTimeout(wait, 8000)) : setTimeout(wait, 200)); wait(); });
   return { one, tile: picture, today, page, away };
 })();

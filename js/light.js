@@ -182,7 +182,16 @@ window.Ground = function (style) {
     if (l.type === "line" && !/waterway|boundary/.test(id)) p["line-opacity"] = ["interpolate", ["linear"], ["zoom"], 6.2, 0, 8, 1];
     if (l.type === "symbol") { if (/country|state|continent/.test(id)) (l.layout = l.layout || {}).visibility = "none"; else p["text-opacity"] = ["interpolate", ["linear"], ["zoom"], 5.4, 0, 6.4, 0.85]; }
   }
+  /* Nothing is fetched before it can be seen (James, 29 December 2026: "make everything load faster"). No name from the map shows further out than 5.4, so none is asked for there, which was ten files of lettering. The towns ask for a dot that the map's
+     own sheet of icons hasn't got, and all that was ever used from that sheet, 116 KB of it, is the arrow on a one-way street: Arrow(map) brings that by itself */
+  for (const l of style.layers) if (l.type === "symbol") { l.minzoom = Math.max(l.minzoom || 0, 5.4); if (l.layout && /circle-11/.test(JSON.stringify(l.layout["icon-image"] || ""))) delete l.layout["icon-image"]; }
+  delete style.sprite;
   /* moonlight on the coast */
   { const wi = style.layers.findIndex((l) => l.type === "fill" && l["source-layer"] === "water"); if (wi >= 0) { const w = style.layers[wi], base = { type: "line", source: w.source, "source-layer": "water", filter: ["match", ["get", "class"], ["ocean", "sea"], true, false] };
     style.layers.splice(wi + 1, 0, Object.assign({}, base, { id: "coast-glow", paint: { "line-color": "#3f7f80", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 16], "line-blur": ["interpolate", ["linear"], ["zoom"], 4, 5, 10, 14], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 8, 0.2, 11, 0.1] } }), Object.assign({}, base, { id: "coast", paint: { "line-color": "#7fb3ae", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.2], "line-blur": 0.8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 9, 0.25] } })); } }
   };
+
+/* the arrow for one-way streets, when somebody has come close enough to see one */
+window.Arrow = function (map) {
+  let asked = false; map.on("styleimagemissing", (e) => { if (e.id !== "oneway" || asked) return; asked = true; map.loadImage("img/map-oneway.png").then((r) => { if (!map.hasImage("oneway")) map.addImage("oneway", r.data, { pixelRatio: 2 }); }).catch(() => { asked = false; }); });
+};

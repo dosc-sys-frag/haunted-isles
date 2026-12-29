@@ -256,6 +256,17 @@ James, 28 December 2026: it "loads really slowly when you first go there". It fe
 - **A new field on a place** goes in the list by itself. If it's long and only shows when the place is open, put it in `LONG` in `split()`.
 - `check.py` stops if a script fetches the big file.
 
+## How the map loads
+
+James, 29 December 2026, 15:03. It was black for nine seconds on a slow phone. Now:
+
+1. **A picture of the lit isles first** (`img/isles.webp`, and `img/isles_w.webp` for a computer, about 30 and 40 KB). It's laid exactly where the live map will be, on any size of screen, by the sum in `index.html`, and goes when the map is all there or somebody touches it. If where the map opens is changed (`fitBounds()` in `js/app.js`), change that sum as well.
+2. **Then the lights and the map,** and then the stones, crop circles and shapes.
+3. **Tonight's drawings last** (`js/drawn.js`), and only on a night that has one. The page names the file in `#drawnlib` and `js/night.js` fetches it.
+4. **Names are only fetched when they can be seen,** and the list's pictures when the list is opened.
+
+**Take the picture again when a county goes live, or the colours change:** serve the site and run `python3 tools/still.py http://localhost:8140/ isles`. `main` has fewer places, so it needs one of its own: never copy the one on `draft`.
+
 ## What's fetched ahead
 
 James, 29 December 2026, 13:49: "if someone is on the same page as a likely link out to another section then could that section start loading in the background?" It's all in `js/pics.js`, and it goes in this order:

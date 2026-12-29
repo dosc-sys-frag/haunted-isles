@@ -23,21 +23,42 @@
 <meta property="og:image:alt" content="Britain and Ireland at night, drawn in points of light">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thehauntedisles.co.uk/#site","name":"The Haunted Isles","url":"https://thehauntedisles.co.uk/","image":"https://thehauntedisles.co.uk/img/share.jpg","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://thehauntedisles.co.uk/#james","name":"James Easley","url":"https://thehauntedisles.co.uk/about.html","sameAs":["https://strangeadvantages.com","https://www.linkedin.com/in/jameseasley001"]}}]}</script>
+<script>
+/* the isles with their lights on, as a picture (tools/still.py isles), asked for before anything else so that there's no black map to look at. Not when the link is to one particular place */
+if (location.hash.length < 2 || location.hash === "#map") { HI_STILL = new Image(); HI_STILL.fetchPriority = "high"; HI_STILL.src = matchMedia("(min-width:900px)").matches ? "img/isles_w.webp" : "img/isles.webp"; }
+/* and no flash of the title screen for somebody who has seen it */
+try { if (location.hash.length > 1 || sessionStorage.getItem("hi-cover") === "1") document.documentElement.classList.add("seen"); } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link rel="preload" as="fetch" href="data/list.json?v=0c575667" crossorigin>
+<link rel="preload" as="fetch" fetchpriority="low" href="data/list.json?v=0c575667" crossorigin>
 <link rel="preload" as="fetch" href="https://tiles.openfreemap.org/styles/dark" crossorigin>
-<link rel="preload" as="script" href="js/maplibre-4.7.1.js">
-<link rel="preload" as="script" href="js/app.js?v=e9979d55">
+<link rel="preload" as="script" fetchpriority="low" href="js/maplibre-4.7.1.js">
+<link rel="preload" as="script" href="js/app.js?v=63083843">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/maplibre-4.7.1.css" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="css/base.css?v=988cd8c4" rel="stylesheet">
-<link href="css/app.css?v=205b90be" rel="stylesheet">
+<link href="css/app.css?v=74484c4c" rel="stylesheet">
 <link rel="stylesheet" href="css/shapes.css?v=fcf5c9ef">
 <link rel="stylesheet" href="css/coins.css?v=2e416369">
 </head>
 <body data-page="map">
 <div id="map" role="application" aria-label="Map of haunted places, stone circles and ley lines"></div>
+<script>
+/* where the picture of the isles goes: exactly over where the live map is going to be, which comes in underneath, and js/app.js lets go of it. The sum is the same one as fitBounds() there */
+(function () {
+  var i = window.HI_STILL, H = document.documentElement, R = Math.PI / 180; if (!i) return;
+  function X(l) { return (l + 180) / 360; } function Y(l) { return (1 - Math.log(Math.tan(Math.PI / 4 + l * R / 2)) / Math.PI) / 2; }
+  function put() {
+    var w = innerWidth, h = innerHeight, p = matchMedia("(min-width:900px)").matches ? [170, 70, 60, 440] : [120, 10, 76, 10], x0 = X(-10.6), x1 = X(1.9), y0 = Y(59.2), y1 = Y(49.9), s = Math.max(512 * 16, Math.min((w - p[1] - p[3]) / (x1 - x0), (h - p[0] - p[2]) / (y1 - y0)));
+    var ox = p[3] + (w - p[1] - p[3]) / 2 - s * (x0 + x1) / 2, oy = p[0] + (h - p[0] - p[2]) / 2 - s * (y0 + y1) / 2;
+    i.style.cssText = "left:" + (ox + s * X(-16)) + "px;top:" + (oy + s * Y(63)) + "px;width:" + s * (X(7) - X(-16)) + "px;height:" + s * (Y(46.5) - Y(63)) + "px";
+  }
+  i.id = "still"; i.alt = ""; i.onerror = function () { i.remove(); H.classList.remove("still"); }; H.classList.add("still"); put(); addEventListener("resize", put); document.getElementById("map").after(i);
+  /* it comes up out of the dark once all of it is here (James, 29 December 2026: "fade in... rather than just ping on") */
+  i.decode().then(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { i.classList.add("in"); }); }); }).catch(function () {});
+})();
+</script>
 
 <div id="cover" role="dialog" aria-label="The Haunted Isles">
   <div class="cv-frame">
@@ -126,14 +147,14 @@
 <script src="js/ui.js?v=aad9f97e"></script>
 <script src="js/entry.js?v=b796064b"></script>
 <script src="js/mist.js?v=1eabb9de"></script>
-<script src="js/light.js?v=c163dca3"></script>
+<script src="js/light.js?v=97e03fc6"></script>
 <script src="js/sounds.js?v=943ca428" defer></script>
 <script src="js/mapsound.js?v=401e0f3c" defer></script>
 <script src="js/trips.js?v=ecf7e34f"></script>
 <script src="js/account.js?v=e28e3b91"></script>
-<script src="js/drawn.js?v=9f076baa"></script>
-<script src="js/night.js?v=8dd9ee29"></script>
+<link rel="later" id="drawnlib" href="js/drawn.js?v=9f076baa">
+<script src="js/night.js?v=7466a21d"></script>
 <script src="js/shapes.js?v=37fbac81"></script>
-<script src="js/app.js?v=e9979d55"></script>
+<script src="js/app.js?v=63083843"></script>
 </body>
 </html>

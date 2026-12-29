@@ -49,7 +49,7 @@
   const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight,
     /* card: only as tall as the card that comes up when a light is touched */ card: () => Math.min(Math.round(innerHeight * 0.52), 26 + head.offsetHeight + (body.firstElementChild ? body.firstElementChild.offsetHeight + 16 : 0)) };
   const sheetPx = () => (wide() ? 0 : visible[snap]());
-  function setSnap(s) { snap = s; sheet.dataset.snap = s; if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.classList.toggle("shut", shut); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
+  function setSnap(s) { snap = s; sheet.dataset.snap = s; sheet.classList.toggle("shut", s === "peek" && !wide()); if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. */
   function closeSheet() { history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" ? 64 : 30 });
@@ -480,7 +480,9 @@
     map.setPaintProperty("crop", "line-opacity", 0.25); map.setPaintProperty("crop", "line-blur", 1.5);
     const up = () => !st.heat || map.getZoom() > 8.4;
     lights = Light(map, { covered: () => !wide() && snap === "full", shapes: (c, P, v) => shapes && shapes.draw(c, P, Object.assign(v, { view: st.view, on: !st.heat && want("geo"), picked: st.on.has("geo"), only: only("geo") || (st.on.has("geo") && lined()), ley: want("ley") })), see: () => st.view === "shape" ? { place: true, haunt: true, folk: true, stones: true, strange: true, quiet: 0.3, ley: want("ley"), road: want("road"), tint: false, glow: st.look.mist } : ({ place: up(), haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: up() && want("haunt"), anc: !st.heat && want("stones"), crop: !st.heat && want("crop"), cropf: !st.heat && want("crop"), hollow: !st.heat && want("hollow"), witch: !st.heat && want("witch"), ley: !st.heat && want("ley"), road: !st.heat && want("road"), tint: st.on.size > 0, leyOnly: st.on.size > 0 && lined(), glow: !st.heat && st.look.mist, cropOnly: st.on.has("crop"), witchOnly: st.on.has("witch") }) });
-    if (location.hash.length > 3) lights.ready();
+    if (location.hash.length > 3 || $("#still")) lights.ready();
+    /* the picture of the isles goes when the map is all there, or as soon as somebody does anything with it */
+    { const s = $("#still"); if (s) { let gone = false; const off = () => { if (gone) return; gone = true; clearTimeout(cap); s.classList.add("off"); document.documentElement.classList.remove("still"); setTimeout(() => s.remove(), 1000); }, cap = setTimeout(off, 12000); map.once("idle", off); map.on("movestart", (e) => { if (e.originalEvent) off(); }); for (const e of ["wheel", "click", "input", "hashchange"]) addEventListener(e, off, { capture: true, passive: true, once: true }); } }
     lights.add("place", null, P); lights.add("pin", "haunt", H); if (GHOSTS.length) lights.add("ghost", "haunt", GHOSTS); lights.add("witch", "witch", G.witches.map((w) => ({ lon: w[0], lat: w[1], w: w[2] }))); lights.lines(L);
     if (HW.length) lights.add("hollow", "hollow", HW); if (A.length) lights.add("anc", "stones", A); if (CC.length) { lights.add("crop", "crop", CC.map((x) => ({ lon: x.lon, lat: x.lat, w: x.d.length }))); lights.add("cropf", "crop", CF); }
     map.on("click", (e) => {
@@ -586,7 +588,7 @@
   const [style] = await Promise.all([styleOn, libOn]);
   if (early) await new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 200); });   /* the place is on the screen before the phone is given the map to draw */
   Ground(style); TOWNS = style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id);
-  map = makeMap(style); map.touchZoomRotate.disableRotation(); window.__map = map;
+  map = makeMap(style); Arrow(map); map.touchZoomRotate.disableRotation(); window.__map = map;
   /* the map's credit starts folded into its "i", so that it doesn't lie across the south coast (James's screen, 28 December) */
   { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 

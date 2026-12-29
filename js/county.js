@@ -18,7 +18,7 @@
   const want = (k) => !on.size || on.has(k), shown = (x) => want(x.k), line = (l) => want(l.k === "road" || l.k === "path" ? "road" : "ley"), run = (l) => l.ll;
 
   await rest(); Ground(style); window.__cmap = map = new maplibregl.Map({ container: "map", style, bounds: [[D.box[0], D.box[1]], [D.box[2], D.box[3]]], fitBoundsOptions: { padding: pad() }, fadeDuration: 150, minZoom: 6, maxZoom: 17, maxBounds: [[D.box[0] - 1.6, D.box[1] - 1.7], [D.box[2] + 1.6, D.box[3] + 1.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, locale: { "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map", "CooperativeGesturesHandler.WindowsHelpText": "Hold Ctrl and scroll to go closer", "CooperativeGesturesHandler.MacHelpText": "Hold \u2318 and scroll to go closer" } });
-  map.touchZoomRotate.disableRotation();
+  Arrow(map); map.touchZoomRotate.disableRotation();
   function pad() { const s = innerWidth < 700 && part < 0 ? 22 : 46; return { top: part < 0 ? 26 : 74, bottom: 48, left: s, right: s }; }
   const names = (id, src, min, col, size, off) => map.addLayer({ id, type: "symbol", source: src, minzoom: min, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": size, "text-offset": [0, off], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": col, "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
   map.once("style.load", async () => {
