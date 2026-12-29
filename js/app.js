@@ -177,8 +177,8 @@
 
   /* ---------- detail views ---------- */
   const ICON = { share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>', go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>', veil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c5.200 5.400 5.200 13.600 0 19-5.200-5.400-5.200-13.600 0-19z"/><circle cx="12" cy="12" r="1.500"/></svg>', trip: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>' };
-  /* the camera page, Beyond the veil. Only on something that can be held up (.byv in css/base.css), and only to where it's right to lead somebody (tools/build.py) */
-  const veilLink = (to) => '<p class="golink byv"><a href="veil.html' + (to ? "?to=" + to : "") + '">' + ICON.veil + "Look beyond the veil</a></p>";
+  /* the camera page, Beyond the veil. Only on something that can be held up (.byv in css/base.css), and only under Near me. No place, ley or road has a link of its own (James, 28 December, 22:36: "you may be miles from the location") */
+  const veilLink = () => '<p class="golink byv"><a href="veil.html">' + ICON.veil + "Look beyond the veil</a></p>";
   /* what can be done with a place, side by side (James, 28 December) */
   const gos = (h) => '<div class="gos">' + h + "</div>";
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;destination=" + x.lat + "," + x.lon);
@@ -223,7 +223,7 @@
     const kind = o.t === "p" ? KIND[x.k][0] : o.t === "h" ? "Haunting" : ANC[x.g], pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : "", tag = o.t === "p" ? x.tag : o.t === "h" ? x.t : x.s;
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + esc(x.pl || "") + '</small></span><span class="cd-step"><button type="button" data-by="-1" aria-label="The place before"' + (i ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" data-by="1" aria-label="The next nearest place"' + (i < cardList.length - 1 ? "" : " disabled") + ">" + ARROW[1] + "</button></span>";
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openCard(q); }));
-    const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + pc + '.jpg"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + (o.t === "p" && x.led ? veilLink(x.id) : "") + "</div>");
+    const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + pc + '.jpg"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + "</div>");
     c.querySelectorAll('[data-a="read"]').forEach((b) => b.addEventListener("click", readCard));
     body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap("card");
     if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
@@ -234,7 +234,7 @@
     cardList = GHOSTS.filter((x) => x.p === g.p).map((x) => ({ t: "k", x })); cardAt = cardList.findIndex((q) => q.x === g); cardBack = false; viaLine = null; onShape = false; st.view = "card"; st.cur = g.key; history.replaceState(null, "", "#k-" + g.key);
     head.innerHTML = "<span><b>" + esc(g.n) + "</b><small>" + esc(g.pl) + '</small></span><span class="cd-step"><button type="button" data-by="-1" aria-label="The ghost before"' + (cardAt ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" data-by="1" aria-label="The next ghost here"' + (cardAt < cardList.length - 1 ? "" : " disabled") + ">" + ARROW[1] + "</button></span>";
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openGhost(q.x); }));
-    const c = el("div", "card", '<p class="cd-tag" style="margin-top:0">' + esc(g.tag) + "</p><p>" + esc(g.t) + "</p>" + (g.a ? "<p>" + esc(g.a) + "</p>" : "") + '<div class="cd-go"><button type="button" class="cd-read" data-a="whole">Read about ' + esc(g.p.n) + "</button>" + (g.p.led ? veilLink(g.p.id) : "") + "</div>");
+    const c = el("div", "card", '<p class="cd-tag" style="margin-top:0">' + esc(g.tag) + "</p><p>" + esc(g.t) + "</p>" + (g.a ? "<p>" + esc(g.a) + "</p>" : "") + '<div class="cd-go"><button type="button" class="cd-read" data-a="whole">Read about ' + esc(g.p.n) + "</button>" + "</div>");
     c.querySelector('[data-a="whole"]').addEventListener("click", () => { spot(null); if (wide()) openPlace(g.p.id); else { openPlace(g.p.id); setSnap("half"); } });
     body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap(wide() ? "half" : "card"); highlight(null, null); spot(g); map.easeTo({ center: [g.lon, g.lat], zoom: Math.max(map.getZoom(), 15), offset: offs(), duration: 600 });
   }
@@ -257,7 +257,7 @@
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += Entry.story(p);
     if (window.Grades) h += Grades.facts(p.g, esc);
-    h += Entry.visit(p) + gos((window.Trips ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + goTo(p) + (p.led ? veilLink(p.id) : ""));
+    h += Entry.visit(p) + gos((window.Trips ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + goTo(p));
     h += onLines(p.id);
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>" + Entry.src(p);
     const c = el("div", null, h); w.appendChild(c);
@@ -331,7 +331,7 @@
     /* what stands on it that is not already named as one of its places: worked out by tools/lines.py every time the site is built */
     const named = new Set(stops.filter(Boolean).map((f) => f.id)), also = (l.on || []).filter((o) => !named.has(o[1])), goOn = (o) => o[0] === "p" ? openPlace(o[1]) : o[0] === "a" ? (A.find((x) => x.id === o[1]) || {}).i != null && openAncient(A.find((x) => x.id === o[1]).i) : openHaunt(H.find((x) => x.id === o[1]).i);
     let h = (l.im ? Entry.photo({ im: l.im, n: l.n }) : "") + '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>" + (l.story || []).map((t) => "<p>" + esc(t) + "</p>").join("");
-    h += '<div class="acts"><button type="button" class="warm" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>' + veilLink();
+    h += '<div class="acts"><button type="button" class="warm" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
     h += "<h3>" + (l.k === "sky" || l.k === "path" || l.k === "road" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m, i) => "<li>" + (stops[i] ? '<button type="button" class="lk" data-stop="' + i + '">' + esc(m) + "</button>" : esc(m)) + "</li>").join("") + "</ol>";
     /* each with its picture and its line, as in the list, so that a road or a ley can be followed from one thing to the next */
     const thing = (o) => o[0] === "p" ? byId[o[1]] : o[0] === "a" ? A.find((x) => x.id === o[1]) : H.find((x) => x.id === o[1]);

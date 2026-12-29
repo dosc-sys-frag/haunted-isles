@@ -3,7 +3,6 @@ import glob, html, json, os, re, shutil, subprocess, unicodedata
 import head
 e = lambda s: html.escape(str(s), quote=True)
 G = json.load(open('data/guide.json', encoding='utf8')); P = G['places']; BY = {p['id']: p for p in P}
-VEIL = lambda p: f'<a class="pp-dir byv" href="veil.html?to={p["id"]}">Look beyond the veil</a>' if p.get('led') else ''
 SAY = json.loads(subprocess.run(['node', 'tools/entry.js'], check=True, capture_output=True, text=True).stdout)   # what the panel on the map says, from js/entry.js itself
 KIND = dict(haunt='Haunting', stones='Stones', strange='Strange place', folk='Folklore')
 bare = lambda n: re.sub(r'[^a-z0-9 ]', '', unicodedata.normalize('NFKD', re.sub('^The ', '', n)).encode('ascii', 'ignore').decode().lower())
@@ -68,7 +67,7 @@ def page(p):
 <header><div class="eyebrow">{KIND[p['k']]}{' &middot; ' + e(p['era']) if p['era'] else ''}</div><h1>{e(p['n'])}</h1><p class="pl">{e(p['pl'])}</p><p class="tag">{e(p['tag'])}</p></header>
 {S['strip']}
 {S['story']}{S['old']}
-<p class="pp-go"><a class="btn" href="index.html#p-{p['id']}">See it on the map</a><a class="pp-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" target="_blank" rel="noopener">Directions</a>{VEIL(p)}</p>
+<p class="pp-go"><a class="btn" href="index.html#p-{p['id']}">See it on the map</a><a class="pp-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" target="_blank" rel="noopener">Directions</a></p>
 </div>
 <aside class="pp-side">
 {S['facts']}
