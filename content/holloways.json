@@ -220,7 +220,7 @@
   "who": "drovers",
   "tag": "From the lane it looks like nothing more than a gap in the trees",
   "text": [
-   "There's an opening in the trees on the side of the hill, and when you go in the ground comes up on both sides of you. Roots stick out of the banks, and the branches have met overhead and shut out most of the light. It climbs like that for about 180 yards, going up towards the common.",
+   "Step inside and you're at the bottom of a long tunnel of branches, deep in dead leaves, with a patch of daylight at the far end. It goes uphill for about 180 yards and comes up towards the common.",
    "The old Kentish word for a common is a minnis. The village put its animals out to graze on one, so they went up the hill in the morning and came down it again at night, and that's how a track gets worn into the ground. In 1868 there was a lime kiln close by and a pit where they dug the chalk for it, so there would have been carts going up and down as well."
   ],
   "visit": "It isn't marked on the map as a public path, so look for signs before you go in. It's dark in there, and slippery after rain.",
@@ -228,6 +228,224 @@
    [
     "Kent Historic Environment Record, the lime kiln",
     "https://heritage.kent.gov.uk/Monument/MKE16822"
+   ]
+  ],
+  "im": {
+   "f": "river-hollow-way",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A dark track running uphill under a tunnel of branches, with the ground covered in dead leaves"
+  }
+ },
+ {
+  "id": "halnaker",
+  "n": "The tree tunnel at Halnaker",
+  "pl": "Halnaker, West Sussex",
+  "ll": [
+   [
+    -0.69869,
+    50.87115
+   ],
+   [
+    -0.69796,
+    50.87147
+   ],
+   [
+    -0.69523,
+    50.87274
+   ],
+   [
+    -0.69444,
+    50.87317
+   ],
+   [
+    -0.69318,
+    50.87378
+   ]
+  ],
+  "who": "people",
+  "tag": "The Romans marched along it to Chichester, and the trees have closed over it since",
+  "text": [
+   "From the bottom of the hill it looks like a long green pipe with a light at the end. Most old lanes wander about, and this one goes dead straight, because it's Stane Street, the road the Romans built between London and Chichester. It was in use by about the year 70.",
+   "Halfway up, a path turns off to a windmill on top of the hill. Hilaire Belloc wrote a poem about that mill when it was a ruin and the girl who'd lived there had gone, and by the end of it he makes it sound as if the whole of England has gone with her."
+  ],
+  "visit": "Free, and a public footpath. Start from Mill Lane, at the north end of the village. No cars are allowed in the tunnel.",
+  "src": [
+   [
+    "West Sussex County Council",
+    "https://www.westsussex.gov.uk/leisure/places_to_visit_and_explore/halnaker_windmill.aspx"
+   ],
+   [
+    "Halnaker Windmill, Wikipedia",
+    "https://en.wikipedia.org/wiki/Halnaker_Windmill"
+   ]
+  ]
+ },
+ {
+  "id": "spookylane",
+  "n": "Spooky Lane",
+  "pl": "between Nettleden and Frithsden, Hertfordshire",
+  "ll": [
+   [
+    -0.52598,
+    51.78134
+   ],
+   [
+    -0.52547,
+    51.78194
+   ],
+   [
+    -0.52438,
+    51.78314
+   ],
+   [
+    -0.52393,
+    51.78352
+   ],
+   [
+    -0.52356,
+    51.78381
+   ],
+   [
+    -0.52332,
+    51.7841
+   ]
+  ],
+  "who": "pilgrims",
+  "tag": "A monk walks along it towards Ashridge, where the monastery has been gone for hundreds of years",
+  "text": [
+   "Spooky Lane cuts deep into the hill between walls of brick and flint, and the roots of the old trees along the top have come over the edge and are feeling their way down. Near the top of the hill it goes under a bridge that's far too grand for a farm track, and that's the Devil's Bridge. On the map the lane is only called Roman Road.",
+   "The monk never makes a sound. People have also met a Roman soldier, standing as if he'd been told to guard the place, and drivers say that their cars have died beside the bridge and started again a minute later. Until not long ago somebody kept chalking pentagrams on the walls."
+  ],
+  "visit": "Free, and open to walkers, riders and bicycles. It's steep, dark and narrow, and the roads at both ends have cars on them.",
+  "src": [
+   [
+    "Stephen Liddell, The Devil's Bridge",
+    "https://stephenliddell.co.uk/2022/10/31/the-devils-bridge-in-spooky-lane-hertfordshire/"
+   ],
+   [
+    "Chilterns photograph archive",
+    "https://chilternphoto.org.uk/picture/2623/tags/153-nettleden"
+   ],
+   [
+    "Atlas Obscura",
+    "https://atlasobscura.com/places/devils-bridge-on-spooky-lane"
+   ]
+  ]
+ },
+ {
+  "id": "newtonhollows",
+  "n": "Newton Hollows",
+  "pl": "Hoole, Chester",
+  "ll": [
+   [
+    -2.87496,
+    53.20234
+   ],
+   [
+    -2.87457,
+    53.20244
+   ],
+   [
+    -2.8742,
+    53.20255
+   ],
+   [
+    -2.8737,
+    53.20273
+   ],
+   [
+    -2.87177,
+    53.20341
+   ],
+   [
+    -2.87057,
+    53.20403
+   ],
+   [
+    -2.86898,
+    53.20495
+   ]
+  ],
+  "who": "nobody",
+  "tag": "An old road out of Chester that has sunk down out of sight between the houses",
+  "text": [
+   "It may have been a Roman road to begin with. After that it had hundreds of years of people and carts and cattle going in and out of the city, and they wore it down until the banks stood up steeply on either side. Then the railway was built across the top end, in about 1874, and the old road was left with nowhere to go.",
+   "In the Middle Ages it was said to be the lair of a hound from hell. The city has grown up all round it since then, and people walk their own dogs down there in the mornings, but if you grew up in Hoole you were always a little bit wary of the Hollows."
+  ],
+  "visit": "Free, and a public footpath, about a third of a mile long. You can get in from Newton Lane.",
+  "src": [
+   [
+    "Hoole History and Heritage Society",
+    "https://hoolehistoryheritagesociety.miraheze.org/wiki/Newton_Hollows"
+   ],
+   [
+    "Roman Roads Research Association",
+    "https://www.romanroads.org/gazetteer/cheshire/M701.htm"
+   ]
+  ]
+ },
+ {
+  "id": "soutrahollows",
+  "n": "The King's Road over Soutra",
+  "pl": "near Soutra Aisle, Scottish Borders",
+  "ll": [
+   [
+    -2.85559,
+    55.79988
+   ],
+   [
+    -2.85456,
+    55.79881
+   ],
+   [
+    -2.8522,
+    55.79622
+   ],
+   [
+    -2.8498,
+    55.79408
+   ],
+   [
+    -2.84866,
+    55.79231
+   ],
+   [
+    -2.84719,
+    55.79059
+   ],
+   [
+    -2.84556,
+    55.7892
+   ],
+   [
+    -2.84359,
+    55.78787
+   ],
+   [
+    -2.84216,
+    55.78628
+   ]
+  ],
+  "who": "soldiers",
+  "tag": "Three hundred men rode south over this hill after a year of feasting, and almost none of them came home",
+  "text": [
+   "The Romans built a road over the moor here, and people went on using it for more than a thousand years after they'd gone. When the stones broke up they walked beside them, and when that turned to mud they walked beside that. So there isn't one hollow way on the hill but a whole lot of them, coming together and parting again through the grass. Bonnie Prince Charlie's army came along here in 1745.",
+   "In about the year 600, a chief in Edinburgh gathered three hundred warriors and kept them in his hall for a year, feasting and drinking mead, and at the end of it he sent them down this road to fight at Catterick, in Yorkshire. The poet who wrote about them knew their names, and says what each of them was like, because he was one of the very few who came back."
+  ],
+  "visit": "Free, and open all year. Park in the lay-by at Kirktonhill Farm and follow the farm track. It's high and open, so take a coat and strong boots.",
+  "src": [
+   [
+    "Historic Environment Scotland, the monument",
+    "https://portal.historicenvironment.scot/designation/SM2962"
+   ],
+   [
+    "Historic Environment Scotland, visiting",
+    "https://www.historicenvironment.scot/visit/all/dere-street-roman-road/plan-your-visit/"
+   ],
+   [
+    "Y Gododdin, the poem",
+    "https://en.wikipedia.org/wiki/Y_Gododdin"
    ]
   ]
  }
