@@ -140,7 +140,7 @@ window.Ghosts = (function () {
   }
   /* James, 28 December, 12:49, on the first horse, coach and dog: "they're not the right shapes, and they look again too much like animated sticks". So these come from life. The horse and its rider are Eadweard Muybridge's galloping mare, fifteen photographs of one stride,
      and the dog is his mastiff running, both from Animal Locomotion, 1887 (Wellcome Collection, out of copyright). tools/ghosts/ cut out each outline and filled it with spots, so that every spot knows where to be at each moment of the stride */
-  let LIFE = null; fetch("data/ghostshapes.json").then((r) => r.json()).then((j) => (LIFE = j)).catch(() => {});
+  let LIFE = null; { const get = () => fetch("data/ghostshapes.json").then((r) => r.json()).then((j) => (LIFE = j)).catch(() => {}); if (document.getElementById("wordsfile")) addEventListener("veil-ready", get, { once: true }); else get(); }   /* on the veil it comes once Start can be pressed (js/veil.js) */
   const ORDER = {};
   /* where the spots of one of them are at a moment: u counts strides */
   function life(k, u, out) {
