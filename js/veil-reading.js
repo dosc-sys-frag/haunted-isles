@@ -1,19 +1,31 @@
 /* The Haunted Isles: what a scan says about a ghost (veil.html), and the ghosts somebody has scanned (account.html).
    James, 29 December 2026: "scan ghost... attaches an identifying tag to the ghost", "a cheeky nod to ghostbusters, it classifies the type of ghost as well", and then "they use like a type 2 or an ecto kind of terminology... I want the same thing for this as well", with our own names beside it. The numbers and what they mean are ours.
-   Type is what there is to see of it, and comes from how it's drawn. Class is what it does, and comes from its own story: the third word in content/ghosts.json. */
+   The number is what there is to see of it, and comes from how it's drawn. What kind it is (a walker, a seeker) is what it does, and comes from its own story: the third word in content/ghosts.json. */
 window.Reading = (function () {
   "use strict";
   const TYPE = { unseen: 1, light: 2, half: 3, legs: 3, headless: 3, drummer: 3, rider: 5, coach: 5, army: 5, hound: 6, hare: 6, thing: 7, devil: 7 };
-  const FORM = [, "Formless", "Vapour", "Partial form", "Full form", "Mass form", "Beast", "Elemental"], ECTO = [, "a trace", "vapour", "thin", "steady", "heavy", "dense", "off the scale"];
-  /* name, how it moves, and what that means */
+  const FORM = [, "Formless", "Vapour", "Partial form", "Full form", "Mass form", "Beast", "Elemental"];
+  /* what it's like, by its temper. How dried out it was went as well for a quarter of an hour, and James said "I don't like aged ecto suggestions. They sound odd" (29 December, 11:04). And at 11:05: "I like the ghostbusters mythology of classes and modifiers", so the number is its class, and how it moves and how it behaves are the modifiers */
+  const AS = [, "formless", "vaporous", "partial-form", "full-form", "mass-form", "bestial", "elemental"], MOOD = ["", "solitary", "sociable", "disruptive", "pursuing", "hostile"], ECTO = ["faint", "cold", "clinging", "spitting", "creeping", "boiling"];
+  /* name, how it moves, what the scan says about it, and the same said plainly, for where real people were killed. "What the scan says is a bit crap" was James on the plain ones (29 December, 10:58) */
   const CLASS = {
-    walker: ["Walker", "free-roaming", "It goes about the place."], watcher: ["Watcher", "anchored", "It stands and looks."], worker: ["Worker", "anchored", "It\u2019s still doing its job."],
-    lingerer: ["Lingerer", "anchored", "It stays where it is."], seeker: ["Seeker", "free-roaming", "It\u2019s looking for somebody, or for something."], herald: ["Herald", "comes and goes", "It comes when something is going to happen."],
-    repeater: ["Repeater", "repeating", "It does the same thing over and over again."], caller: ["Caller", "free-roaming", "It wants something from somebody."], hunter: ["Hunter", "free-roaming", "It goes for people."], knocker: ["Knocker", "anchored", "There\u2019s nobody to see, but you hear it, or things move."]
+    walker: ["Walker", "free-roaming", "It still goes where it always went, and a locked door won\u2019t stop it.", "It goes about the place."],
+    watcher: ["Watcher", "anchored", "It was looking at you before you looked at it.", "It stands and looks."],
+    worker: ["Worker", "anchored", "Nobody has told it that it can stop.", "It\u2019s still doing its job."],
+    lingerer: ["Lingerer", "anchored", "It\u2019s had plenty of time to leave, and it\u2019s still here.", "It stays where it is."],
+    seeker: ["Seeker", "free-roaming", "It\u2019s lost somebody, or something, and it hasn\u2019t given up.", "It\u2019s looking for somebody, or for something."],
+    herald: ["Herald", "comes and goes", "Nobody sees it unless something is about to happen.", "It comes when something is going to happen."],
+    repeater: ["Echo", "repeating", "It doesn\u2019t know you\u2019re there. It\u2019s doing what it did last time.", "It does the same thing over and over again."],
+    caller: ["Caller", "free-roaming", "It wants something from somebody, and you\u2019re the one who came.", "It wants something from somebody."],
+    hunter: ["Hunter", "free-roaming", "It goes for people, and now it knows where you are.", "It goes for people."],
+    knocker: ["Knocker", "anchored", "You won\u2019t see it. You\u2019ll hear it, or something will move.", "There\u2019s nobody to see, but you hear it, or things move."]
   };
   const GUESS = { unseen: "knocker", light: "lingerer", hound: "hunter", thing: "hunter", operator: "worker", coach: "repeater", army: "repeater", hare: "watcher", child: "lingerer" };   /* for the ones to try out, which have no story */
-  /* w: [how it's drawn, its colour, its class, 1 if real people were killed there by other people and it's not to be made light of] */
-  function of(w) { if (!w) return null; const t = TYPE[w[0]] || 4, c = CLASS[w[2]] || CLASS[GUESS[w[0]] || "walker"], grave = !!w[3]; return { type: grave ? 0 : t, form: FORM[t], ecto: grave ? "" : ECTO[t], cls: c[0], moves: c[1], means: c[2], top: grave ? FORM[t] : "Type " + t + ", " + FORM[t].toLowerCase(), low: c[0] + ", " + c[1] }; }
+  /* w: [how it's drawn, its colour, its kind, 1 if real people were killed there by other people and it's not to be made light of, its name or nothing if nobody knows it]. g: its gradings (its temper is the third), if it has any */
+  function of(w, g) {
+    if (!w) return null; const m = (g && g[2]) || 0, t = TYPE[w[0]] || 4, c = CLASS[w[2]] || CLASS[GUESS[w[0]] || "walker"], grave = !!w[3], mods = [c[1], grave ? "" : MOOD[m]].filter(Boolean).join(", ");
+    return { type: grave ? 0 : t, form: FORM[t], ecto: grave ? "" : ECTO[m], name: w[4] || (w.length > 4 && !grave ? "Nobody knows" : ""), cls: c[0], means: grave ? c[3] : c[2], top: grave ? FORM[t] : "Class " + t + " " + AS[t] + " " + c[0].toLowerCase(), low: mods[0].toUpperCase() + mods.slice(1) };
+  }
   /* the ones that have been scanned. Kept beside the favourites, as the coins are (js/coins.js), so that they follow somebody's account. The database only takes small letters and numbers there, and no more than 24 of them, and one that it won't take stops all the others: so "scan" and the id, and nothing between */
   const read = () => { try { return JSON.parse(localStorage.getItem("hi-favs")) || {}; } catch (e) { return {}; } }, has = (id) => { const f = read()["scan" + id]; return !!(f && f[1]); };
   function keep(id) { if (has(id)) return false; const f = read(); f["scan" + id] = [Date.now(), 1]; try { localStorage.setItem("hi-favs", JSON.stringify(f)); } catch (e) { return false; } if (window.Account && Account.nudge) Account.nudge(); return true; }
@@ -21,7 +33,7 @@ window.Reading = (function () {
   /* for Your Haunted Isles. G: data/guide.json. w: data/ghosts.json */
   function mine(G, w) {
     const L = all(), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return ""; const by = {}; let n = 0;
-    G.places.forEach((p) => { if (!w[p.id]) return; const S = p.sp && p.sp.length ? p.sp : null; if (p.led) n += S ? S.length : 1; if (S) S.forEach((s) => { by[p.id + s.id] = { n: s.n, pl: p.n, r: of([s.gk, "", s.cl]), u: "index.html#k-" + p.id + "-" + s.id }; }); by[p.id] = by[p.id] || { n: p.n, pl: p.pl, r: of(w[p.id]), u: "places/" + p.u + "/" }; });
+    G.places.forEach((p) => { if (!w[p.id]) return; const S = p.sp && p.sp.length ? p.sp : null; if (p.led) n += S ? S.length : 1; if (S) S.forEach((s) => { by[p.id + s.id] = { n: s.n, pl: p.n, r: of([s.gk, "", s.cl]), u: "index.html#k-" + p.id + "-" + s.id }; }); by[p.id] = by[p.id] || { n: p.n, pl: p.pl, r: of(w[p.id], p.g), u: "places/" + p.u + "/" }; });
     G.haunts.forEach((h) => { if (w[h[6]]) by[h[6]] = { n: h[2], pl: h[7], r: of(w[h[6]]), u: "index.html#s-" + h[6] }; }); const R = L.map((x) => by[x.id] && Object.assign({ at: x.at }, by[x.id])).filter(Boolean); if (!R.length) return "";
     return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for all of them.</p><ul class=\"fh-ghosts\">" + R.map((x) => '<li><a href="' + esc(x.u) + '"><b>' + esc(x.n) + "</b><small>" + esc(x.pl) + "</small><i>" + esc(x.r.top) + "</i><i>" + esc(x.r.low) + "</i></a></li>").join("") + "</ul></section>";
   }
