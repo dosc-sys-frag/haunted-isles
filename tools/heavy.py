@@ -7,15 +7,15 @@ import glob, gzip, json, os, re, sys
 LATER = ('js/drawn.js',)
 #        page, code
 LIMIT = {
-    'index.html': (8, 180), 'almanac.html': (50, 135), 'veil.html': (8, 225), 'places.html': (None, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
+    'index.html': (8, 180), 'almanac.html': (50, 135), 'veil.html': (8, 225), 'places.html': (60, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
     'story': (12, 150), 'stories.html': (8, 105), 'patterns.html': (20, 65), 'account.html': (8, 95),
-    'places/': (10, 50), 'counties/': (35, 115), 'customs/': (12, 155), 'themes/': (10, 130)}
+    'places/index.html': (None, 60), 'places/': (10, 50), 'counties/': (35, 115), 'customs/': (12, 155), 'themes/': (10, 130)}
 OTHER = (12, 85)     # any other page
-EACH = .3            # Places lists every place, and the lists of places grow with them: this much for each one
+EACH = .3            # places/ links to every place, and the lists of places grow with them: this much for each one
 PICTURE = 800        # one picture, at its largest
 CARD = 65            # the small copy of a picture, for a card (NAME_t.jpg)
-def kind(p): return p.split('/')[0] + '/' if '/' in p else 'story' if p.startswith('story-') else p
-def pages(): return [p for p in glob.glob('*.html') + glob.glob('places/*/index.html') + glob.glob('counties/*/index.html') + glob.glob('customs/*/index.html') + glob.glob('themes/*/index.html')]
+def kind(p): return p if p == 'places/index.html' else p.split('/')[0] + '/' if '/' in p else 'story' if p.startswith('story-') else p
+def pages(): return [p for p in glob.glob('*.html') + glob.glob('places/*/index.html') + ['places/index.html'] + glob.glob('counties/*/index.html') + glob.glob('customs/*/index.html') + glob.glob('themes/*/index.html')]
 def sizes():
     kb = {}
     def z(f):
@@ -28,7 +28,7 @@ def sizes():
 def check():
     E = []; n = len(json.load(open('data/guide.json', encoding='utf8'))['places']); worst = {}
     for p, page, code, s in sizes():
-        a, b = LIMIT.get(kind(p), OTHER); a = a or 30 + EACH * n; w = worst.setdefault(kind(p), [0, 0, a, b]); w[0] = max(w[0], page); w[1] = max(w[1], code)
+        a, b = LIMIT.get(kind(p), OTHER); a = a or 15 + .1 * n; w = worst.setdefault(kind(p), [0, 0, a, b]); w[0] = max(w[0], page); w[1] = max(w[1], code)
         if page > a: E.append(f'{p} is {page:.0f} KB, and {a:.0f} is the most for its kind: see the top of tools/heavy.py')
         if code > b: E.append(f'{p} fetches {code:.0f} KB of scripts and style sheets, and {b} is the most for its kind: see the top of tools/heavy.py')
         if re.search(r'fonts\.(googleapis|gstatic)\.com', s): E.append(f'{p} fetches lettering from Google. It comes from fonts/ now: run tools/build.py, or see "The lettering" in ADDING.md')
