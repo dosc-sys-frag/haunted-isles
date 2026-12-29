@@ -30,12 +30,18 @@ window.Reading = (function () {
   const read = () => { try { return JSON.parse(localStorage.getItem("hi-favs")) || {}; } catch (e) { return {}; } }, has = (id) => { const f = read()["scan" + id]; return !!(f && f[1]); };
   function keep(id) { if (has(id)) return false; const f = read(); f["scan" + id] = [Date.now(), 1]; try { localStorage.setItem("hi-favs", JSON.stringify(f)); } catch (e) { return false; } if (window.Account && Account.nudge) Account.nudge(); return true; }
   const all = () => { const f = read(); return Object.keys(f).filter((k) => /^scan/.test(k) && f[k][1]).sort((a, b) => f[b][0] - f[a][0]).map((k) => ({ id: k.slice(4), at: f[k][0] })); };
-  /* for Your Haunted Isles. G: data/guide.json. w: data/ghosts.json */
+  /* every ghost by what it's kept as: its name, where it is, what a scan says and its page. For Your Haunted Isles and the diary. G: data/guide.json. w: data/ghosts.json */
+  function book(G, w) {
+    const by = {}; G.places.forEach((p) => { if (!w[p.id]) return; (p.sp || []).forEach((s) => { by[p.id + s.id] = { n: s.n, pl: p.n, r: of([s.gk, "", s.cl, 0, ""]), u: "index.html#k-" + p.id + "-" + s.id }; }); by[p.id] = by[p.id] || { n: p.n, pl: p.pl, r: of(w[p.id], p.g), u: "places/" + p.u + "/" }; });
+    G.haunts.forEach((h) => { if (w[h[6]]) by[h[6]] = { n: h[2], pl: h[7], r: of(w[h[6]]), u: "index.html#s-" + h[6] }; }); return by;
+  }
+  /* what the scan said, a line to each, for a page of the diary */
+  const lines = (r) => [r.name && "Name: " + (r.name === "Nobody knows" ? "nobody knows" : r.name), r.top, r.low, r.ecto && "Ecto: " + r.ecto, r.means].filter(Boolean);
   function mine(G, w) {
-    const L = all(), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return ""; const by = {}; let n = 0;
-    G.places.forEach((p) => { if (!w[p.id]) return; const S = p.sp && p.sp.length ? p.sp : null; if (p.led) n += S ? S.length : 1; if (S) S.forEach((s) => { by[p.id + s.id] = { n: s.n, pl: p.n, r: of([s.gk, "", s.cl]), u: "index.html#k-" + p.id + "-" + s.id }; }); by[p.id] = by[p.id] || { n: p.n, pl: p.pl, r: of(w[p.id], p.g), u: "places/" + p.u + "/" }; });
-    G.haunts.forEach((h) => { if (w[h[6]]) by[h[6]] = { n: h[2], pl: h[7], r: of(w[h[6]]), u: "index.html#s-" + h[6] }; }); const R = L.map((x) => by[x.id] && Object.assign({ at: x.at }, by[x.id])).filter(Boolean); if (!R.length) return "";
+    const L = all(), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return ""; const by = book(G, w); let n = 0;
+    G.places.forEach((p) => { if (!w[p.id]) return; if (p.led) n += (p.sp && p.sp.length) || 1; });
+    const R = L.map((x) => by[x.id] && Object.assign({ at: x.at }, by[x.id])).filter(Boolean); if (!R.length) return "";
     return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for all of them.</p><ul class=\"fh-ghosts\">" + R.map((x) => '<li><a href="' + esc(x.u) + '"><b>' + esc(x.n) + "</b><small>" + esc(x.pl) + "</small><i>" + esc(x.r.top) + "</i><i>" + esc(x.r.low) + "</i></a></li>").join("") + "</ul></section>";
   }
-  return { of, has, keep, all, mine, CLASS };
+  return { of, book, lines, has, keep, all, mine, CLASS };
 })();

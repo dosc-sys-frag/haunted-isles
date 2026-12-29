@@ -453,3 +453,5 @@ body[data-page="places"] .toast a{color:var(--wisp);text-underline-offset:4px}
 
 /* on a phone the lantern and the sound are at the top right (css/base.css), so the credit sits under them */
 @media(max-width:899.98px){.ab-pic .cred{top:62px}}
+/* what the veil's scan said, on a page of the diary */
+.dy-scan{margin:14px 0 2px;padding:10px 14px 4px;border:1px solid rgba(70,48,20,.45);border-radius:3px 12px 12px 12px;background:rgba(255,250,235,.26)}.dy-scan small{margin:0}.dy-scan h4{margin:0 0 2px}.dy-scan span{display:block;line-height:1.45}.dy-page .dy-scan a{display:inline-flex;align-items:center;min-height:44px;color:#6d2320;text-underline-offset:4px}
