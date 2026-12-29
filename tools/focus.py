@@ -11,6 +11,8 @@ def names():
         im = json.load(open(f)).get('im')
         if im: yield im['f']; yield from (x['f'] for x in im.get('x') or [])
     for x in json.load(open('content/photos.json')): yield x['f']
+    for w in json.load(open('content/holloways.json')) + json.load(open('content/hollow-lanes.json')):
+        if w.get('im') and w['id'] != 'riverhollow': yield w['im']['f']; yield from (x['f'] for x in w['im'].get('x') or [])
 def guess(f):
     s = Image.open(f'img/{f}.jpg').convert('RGB'); w, h = s.size; s.thumbnail((200, 200)); a = np.asarray(s).astype(float) / 255; g = a.mean(-1); H, W = g.shape
     e = G(np.hypot(*np.gradient(G(g, 1))), 3); e = e * ~((g > .62) & (e < .012)) * np.where((a[..., 1] > a[..., 0] * 1.08) & (a[..., 1] > a[..., 2] * 1.15), .55, 1) + .0005

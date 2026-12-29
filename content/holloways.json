@@ -53,7 +53,42 @@
     "Countryfile",
     "https://countryfile.com/go-outdoors/days-out/shutes-lane-and-hell-lane-dorset"
    ]
-  ]
+  ],
+  "im": {
+   "f": "shutes-lane",
+   "w": 960,
+   "h": 1440,
+   "alt": "A track running into the dark between high banks, with trees closed over it",
+   "c": {
+    "a": "Derek Harper",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/4728985"
+   },
+   "x": [
+    {
+     "f": "shutes-lane-gorge",
+     "w": 1200,
+     "h": 800,
+     "cap": "Walkers at the bottom of the lane, near Quarry Cross",
+     "c": {
+      "a": "Ian Andrews",
+      "l": "CC BY-SA 2.0",
+      "u": "https://www.geograph.org.uk/photo/4883537"
+     }
+    },
+    {
+     "f": "shutes-lane-ferns",
+     "w": 960,
+     "h": 720,
+     "cap": "Ferns growing out of the walls",
+     "c": {
+      "a": "Mike Faherty",
+      "l": "CC BY-SA 2.0",
+      "u": "https://www.geograph.org.uk/photo/5328324"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "helllane",
@@ -109,7 +144,42 @@
     "Faeries and all that stuff",
     "https://faeriesandallthatstuff.blogspot.com/2021/04/shutes-lane-and-hell-lane.html?m=0"
    ]
-  ]
+  ],
+  "im": {
+   "f": "hell-lane",
+   "w": 960,
+   "h": 720,
+   "alt": "A track between walls of green sandstone, with tree roots hanging over the edge",
+   "c": {
+    "a": "Mike Faherty",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/5328355"
+   },
+   "x": [
+    {
+     "f": "hell-lane-face",
+     "w": 960,
+     "h": 720,
+     "cap": "A face cut in the rock, a short way before Quarry Cross",
+     "c": {
+      "a": "Anthony Vosper",
+      "l": "CC BY-SA 2.0",
+      "u": "https://www.geograph.org.uk/photo/4850627"
+     }
+    },
+    {
+     "f": "hell-lane-wet",
+     "w": 960,
+     "h": 720,
+     "cap": "Water coming down the lane at the North Chideock end",
+     "c": {
+      "a": "Mike Faherty",
+      "l": "CC BY-SA 2.0",
+      "u": "https://www.geograph.org.uk/photo/5328399"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "selbornelane",
@@ -157,7 +227,34 @@
     "The Natural History of Selborne, letter 5",
     "https://www.gutenberg.org/ebooks/1408"
    ]
-  ]
+  ],
+  "im": {
+   "f": "selborne-hollow-lane",
+   "w": 1030,
+   "h": 1410,
+   "cap": "The lane in about 1900",
+   "alt": "An old drawing of a rutted lane going down between steep banks, with trees meeting over it",
+   "c": {
+    "a": "Drawn by Edmund H. New",
+    "l": "Out of copyright",
+    "u": "https://archive.org/details/naturalhistoryse00whitiala/page/n450"
+   },
+   "x": [
+    {
+     "f": "selborne-hollow-lane-bridge",
+     "w": 1020,
+     "h": 1250,
+     "cap": "The footbridge that used to go across the top of it",
+     "c": {
+      "a": "Drawn by Edmund H. New",
+      "l": "Out of copyright",
+      "u": "https://archive.org/details/naturalhistoryse00whitiala/page/n66"
+     },
+     "whole": 1
+    }
+   ],
+   "whole": 1
+  }
  },
  {
   "id": "riverhollow",
@@ -279,7 +376,31 @@
     "Halnaker Windmill, Wikipedia",
     "https://en.wikipedia.org/wiki/Halnaker_Windmill"
    ]
-  ]
+  ],
+  "im": {
+   "f": "halnaker-stane-street",
+   "w": 1200,
+   "h": 900,
+   "alt": "Early sun coming through mist onto the old Roman road, with dark trees beyond",
+   "c": {
+    "a": "Colin Smith",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/2104862"
+   },
+   "x": [
+    {
+     "f": "halnaker-windmill",
+     "w": 1200,
+     "h": 900,
+     "cap": "The windmill at the top of the hill",
+     "c": {
+      "a": "Colin Smith",
+      "l": "CC BY-SA 2.0",
+      "u": "https://www.geograph.org.uk/photo/2105226"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "spookylane",
@@ -331,7 +452,31 @@
     "Atlas Obscura",
     "https://atlasobscura.com/places/devils-bridge-on-spooky-lane"
    ]
-  ]
+  ],
+  "im": {
+   "f": "spooky-lane",
+   "w": 1200,
+   "h": 1312,
+   "alt": "A path covered in dead leaves going down between ivy-covered walls to a low, dark bridge",
+   "c": {
+    "a": "Tom Presland",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/1927750"
+   },
+   "x": [
+    {
+     "f": "spooky-lane-bridge",
+     "w": 1200,
+     "h": 900,
+     "cap": "The Devil's Bridge in winter",
+     "c": {
+      "a": "Colin Smith",
+      "l": "CC BY-SA 2.0",
+      "u": "https://www.geograph.org.uk/photo/5264712"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "newtonhollows",
@@ -383,7 +528,18 @@
     "Roman Roads Research Association",
     "https://www.romanroads.org/gazetteer/cheshire/M701.htm"
    ]
-  ]
+  ],
+  "im": {
+   "f": "newton-hollows",
+   "w": 1200,
+   "h": 860,
+   "alt": "A narrow path between banks and bare trees in winter",
+   "c": {
+    "a": "Jeff Buck",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/2770771"
+   }
+  }
  },
  {
   "id": "soutrahollows",
@@ -447,7 +603,32 @@
     "Y Gododdin, the poem",
     "https://en.wikipedia.org/wiki/Y_Gododdin"
    ]
-  ]
+  ],
+  "im": {
+   "f": "soutra-aisle",
+   "w": 500,
+   "h": 375,
+   "cap": "Soutra Aisle, beside the road at the top of the hill",
+   "alt": "A small stone building with no windows, on open moorland with snow on the ground",
+   "c": {
+    "a": "Jimmydenham",
+    "l": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Aisle_at_Soutra.jpg"
+   },
+   "x": [
+    {
+     "f": "soutra-dere-street",
+     "w": 1200,
+     "h": 800,
+     "cap": "What's left of the road near Soutra Aisle",
+     "c": {
+      "a": "Mainlymazza",
+      "l": "CC BY-SA 4.0",
+      "u": "https://commons.wikimedia.org/wiki/File:Dere_Street,_remains_of_Roman_Road_near_Soutra_Aisle_04.jpg"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "oldcharltonroad",
@@ -675,7 +856,19 @@
     "The laser survey of the ground, Environment Agency",
     "https://environment.data.gov.uk/survey"
    ]
-  ]
+  ],
+  "im": {
+   "f": "radegund-abbey",
+   "w": 500,
+   "h": 375,
+   "cap": "The ruins of the abbey, at the top of the way up",
+   "alt": "A broken tower and bare trees against a grey sky, beyond a field of yellow flowers",
+   "c": {
+    "a": "Carol Rose",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/400377"
+   }
+  }
  },
  {
   "id": "whitehorseway",
@@ -736,7 +929,32 @@
     "Kent Historic Environment Record, the Saxon grave",
     "https://heritage.kent.gov.uk/Monument/MKE44493"
    ]
-  ]
+  ],
+  "im": {
+   "f": "white-horse-stone",
+   "w": 500,
+   "h": 339,
+   "cap": "The White Horse Stone",
+   "alt": "A great pitted boulder under a tree, with hills behind it in the haze",
+   "c": {
+    "a": "Roger Smith",
+    "l": "CC BY-SA 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Upper_White_Horse_Stone.jpg"
+   },
+   "x": [
+    {
+     "f": "white-horse-stone-steps",
+     "w": 1200,
+     "h": 901,
+     "cap": "The stone from the track below it",
+     "c": {
+      "a": "Ethan Doyle White",
+      "l": "CC BY-SA 4.0",
+      "u": "https://commons.wikimedia.org/wiki/File:View_of_the_White_Horse_Stone_from_the_Trackway.jpg"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "hollingbournehill",
@@ -828,7 +1046,18 @@
     "Saturday Walkers' Club, Hollingbourne",
     "https://www.walkingclub.org.uk/walk/hollingbourne-circular/index.html"
    ]
-  ]
+  ],
+  "im": {
+   "f": "hollingbourne-hill",
+   "w": 1200,
+   "h": 900,
+   "alt": "A road between steep banks with trees meeting over it",
+   "c": {
+    "a": "Chris Whippet",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/5026692"
+   }
+  }
  },
  {
   "id": "oldloosehill",
@@ -900,7 +1129,18 @@
     "The laser survey of the ground, Environment Agency",
     "https://environment.data.gov.uk/survey"
    ]
-  ]
+  ],
+  "im": {
+   "f": "old-loose-hill",
+   "w": 1200,
+   "h": 900,
+   "alt": "A road going down between steep banks and bare trees to a white cottage",
+   "c": {
+    "a": "Chris Whippet",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/1725633"
+   }
+  }
  },
  {
   "id": "brockhillway",
@@ -1128,7 +1368,31 @@
     "Stanton Woods, Wikipedia",
     "https://en.wikipedia.org/wiki/Stanton_Woods"
    ]
-  ]
+  ],
+  "im": {
+   "f": "grundle",
+   "w": 500,
+   "h": 667,
+   "alt": "A path along the bottom of a deep trench in the woods, with ivy on both sides",
+   "c": {
+    "a": "Dave Thompson",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/6924144"
+   },
+   "x": [
+    {
+     "f": "grundle-bridge",
+     "w": 1200,
+     "h": 801,
+     "cap": "The footbridge over the stream",
+     "c": {
+      "a": "Des Blenkinsopp",
+      "l": "CC BY-SA 2.0",
+      "u": "https://www.geograph.org.uk/photo/5730914"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "lychwayhollows",
@@ -1188,7 +1452,19 @@
     "Legendary Dartmoor, the Lych Way, and the letters under it",
     "https://www.legendarydartmoor.co.uk/2016/03/17/lych_way/"
    ]
-  ]
+  ],
+  "im": {
+   "f": "lych-way-bellever",
+   "w": 500,
+   "h": 334,
+   "cap": "The Lych Way near Bellever, a few miles further east",
+   "alt": "A path running straight between two dark walls of fir trees",
+   "c": {
+    "a": "Guy Wareham",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/992071"
+   }
+  }
  },
  {
   "id": "follywood",
@@ -1384,7 +1660,19 @@
     "Boxley Abbey, Wikipedia",
     "https://en.wikipedia.org/wiki/Boxley_Abbey"
    ]
-  ]
+  ],
+  "im": {
+   "f": "boxley-hill-road",
+   "w": 960,
+   "h": 1312,
+   "cap": "The road down Boxley Hill, close to the old way",
+   "alt": "A road going down into a tunnel of dark trees",
+   "c": {
+    "a": "Chris Whippet",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/2037099"
+   }
+  }
  },
  {
   "id": "gibbetlane",
@@ -1425,7 +1713,19 @@
     "The walk, iFootpath",
     "https://ifootpath.com/display-ifootpath-walk?walkID=3139"
    ]
-  ]
+  ],
+  "im": {
+   "f": "gibbet-wood",
+   "w": 1200,
+   "h": 800,
+   "cap": "Gibbet Wood, at the other end of the lane",
+   "alt": "A path going into a dark wood of tall, straight trees",
+   "c": {
+    "a": "Roger D Kidd",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/6590902"
+   }
+  }
  },
  {
   "id": "bathholloway",
@@ -1509,10 +1809,10 @@
   "who": "people",
   "tag": "Nobody knows who Dinah was, or whether there ever was a Dinah",
   "text": [
-   "The road goes down between banks as high as a house, with trees growing out of them over your head. The coaches from Shaftesbury to Blandford came this way more than two hundred and fifty years ago, and it was already a hollow then. Pieces of the banks still come down, and the council has had to shut the road. In 2024 it agreed to cut down a lot of the trees and hold the sides up with steel nails, and there are people in the village who have been trying to stop it.",
+   "The road goes down between banks as high as a house. The coaches from Shaftesbury to Blandford came this way more than two hundred and fifty years ago, and it was already a hollow then. Pieces of the banks kept coming down, and the road was shut for most of 2026 while the trees were cut back and about fifteen hundred steel nails were driven into the sides to hold them up. Some of the people in the village had tried to stop it. It opened again a week before Christmas.",
    "It has been called Dinah's Hollow, Diney's Hollow and Dinas Hollow, and nobody has found out why. A local historian called Bob Breach was asked about it on the radio in 2021. He said there were two ideas. One was that Dinah was a woman who sold herself to men here. The other was that there had never been a Dinah, and that people had made a name out of dinas, an old Celtic word that he said was used for a road going through a place. He said that he wouldn't like to take a bet on it either way."
   ],
-  "visit": "Lorries and cars use this road and there's nowhere to walk, so it's one to go through slowly. Check that it's open first.",
+  "visit": "Lorries and cars use this road and there's nowhere to walk, so it's one to go through slowly. There are traffic lights, because it's so narrow.",
   "src": [
    [
     "Dorset Life",
@@ -1521,6 +1821,10 @@
    [
     "The Blackmore Vale, 2024",
     "https://www.theblackmorevale.co.uk/what-next-for-dinahs-hollow-2/"
+   ],
+   [
+    "Yahoo News, December 2026",
+    "https://uk.news.yahoo.com/road-finally-reopens-long-engineering-140903606.html"
    ],
    [
     "Dorset Council's survey, 2022",
@@ -1604,6 +1908,18 @@
     "Scottish laser survey",
     "https://remotesensingdata.gov.scot/"
    ]
-  ]
+  ],
+  "im": {
+   "f": "highlandman-loan-snow",
+   "w": 500,
+   "h": 667,
+   "cap": "The path that goes off towards Callum's Hill, in the snow",
+   "alt": "A track under deep snow, with two dogs on it and a bare tree ahead",
+   "c": {
+    "a": "Eleanor Miller",
+    "l": "CC BY-SA 2.0",
+    "u": "https://www.geograph.org.uk/photo/1657109"
+   }
+  }
  }
 ]
