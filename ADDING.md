@@ -247,6 +247,9 @@ James, 28 December 2026: it "loads really slowly when you first go there". It fe
 
 James, 29 December 2026: the loading of the veil is "one of my biggest issues", "the skyline and ground should be sooner rather than later as it starts to feel like you're in a place", and "allow for a bad connection due to lack of data or being indoors".
 
+- **The camera starts off, every time** (James, 29 December, 11:40). With it on, the hills aren't drawn, so what there was to see first was hidden. **All the phone's questions still come at Start, the camera's too** (11:45: "tackle this in one hit"): it's asked for and put straight away (`ask_camera()`). A small note by its button comes up when the land has, for somebody who has never used the camera, and when a ghost is within about 120 yards (`noting()`). Never say that the camera is needed to see a ghost. Scan the land turns it on, because it looks at the picture.
+- **Sound comes after the land,** or at once when a ghost is close (`VeilSound.swell()`). Start only gets the phone's leave for it.
+- **Going fast** (over about 25 miles an hour, `S.fast`), only the skyline and the lights are kept up. The ground is fetched when they slow down.
 - **The order after Start:** motion, then where they are, then the camera. The dots and mist are there at once, then the skyline, the ground at their feet, and what's between. The land comes up from their feet outwards and nothing snaps in.
 - **Two positions.** A quick rough one (`roughly()` in `js/veil.js`) brings the skyline and the lights far off. Anything within 300 yards or so, and being led anywhere, waits for the accurate one. `S.rough` is true until it comes.
 - **The skyline is ours:** 925 small squares in `img/hills/`, made once by `tools/hills.py` from the same heights as the ground. Nine of them are about 40 to 90 KB, where the far hills used to be nearly 1 MB.
