@@ -417,4 +417,21 @@
   ],
   "note": "where he is said to have died"
  },
- {"place": "theatreshoreditch", "kind": "place", "try": [["commons", "View of the Cittye of London.jpg"]], "note": "a view of London from the north, about 1599, with a playhouse in it. A second picture, not the first"}]
+ {
+  "place": "theatreshoreditch",
+  "kind": "place",
+  "try": [
+   [
+    "commons",
+    "View of the Cittye of London.jpg"
+   ]
+  ],
+  "note": "a view of London from the north, about 1599, with a playhouse in it. A second picture, not the first"
+ },
+ {
+  "place": "gloddaeth",
+  "kind": "place",
+  "try": [],
+  "note": "The wood above Gloddaeth Hall, bare trees or mist"
+ }
+]
