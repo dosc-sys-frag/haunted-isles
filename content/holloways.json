@@ -433,10 +433,11 @@
    ]
   ],
   "who": "pilgrims",
-  "tag": "A monk walks along it towards Ashridge, where the monastery has been gone for hundreds of years",
+  "tag": "The ghost of a monk walks along it without a word, towards a monastery that isn't there any more",
   "text": [
-   "Spooky Lane cuts deep into the hill between walls of brick and flint, with the roots of the old trees hanging over the top. It's said that the Duke of Bridgewater had it dug out like this when it was the carriage drive to his house at Ashridge, so that the people working in the fields couldn't look at the lady of the house as she went by.",
-   "There had been a monastery at Ashridge long before that, and people say that they've seen a monk in a robe on the lane, walking towards it without a sound. Others have met a Roman soldier, standing as if he'd been told to guard the road. Near the top of the hill the lane goes under the Devil's Bridge. Cars are said to have broken down beside it and started again a few moments later, and horses and dogs have been frightened there when nobody could see anything wrong."
+   "You go down into this lane between high walls of brick and flint, and it's so deep that there's a bridge across the top of it, which people call the Devil's Bridge. Cars are said to have cut out near the bridge and then started again a few moments later.",
+   "You might meet somebody on the way. A Roman soldier has been seen here, and he seems to be guarding the road. There's also a monk in a robe, who walks along without saying a word. He's going towards the monastery at Ashridge, but it isn't there any more, and a big house stands in its place.",
+   "One night some visitors came down here without knowing that the lane was haunted. They began to feel that they weren't alone in it, and then they saw a dark figure at the bridge, and they left as fast as they could. It was only afterwards that they heard about the monk."
   ],
   "visit": "Free, and open to walkers, riders and bicycles. It's steep, dark and narrow, and the roads at both ends have cars on them.",
   "src": [
@@ -451,6 +452,10 @@
    [
     "Atlas Obscura",
     "https://atlasobscura.com/places/devils-bridge-on-spooky-lane"
+   ],
+   [
+    "The visitors who saw something at the bridge",
+    "https://www.geocaching.com/geocache/GCHGMP"
    ]
   ],
   "im": {
@@ -1266,8 +1271,9 @@
   "who": "people",
   "tag": "The coaches from Derby used to come this way, and people say that Dick Turpin did too",
   "text": [
-   "The banks are ten or twelve feet high, with the roots of the trees showing in them, and in the summer the leaves meet overhead so that it's dusk down there at midday. This was once part of the coach road from Derby to Chesterfield, before there was a road along the valley. At the bottom is the Holly Bush Inn, and the old stone outside it says \"Derby Coach Road 1779\".",
-   "People say that Dick Turpin used to ride down here for a drink at the inn. Eleanor Hill, who has written about the lane, doesn't believe a word of it. Then early one winter morning, when she was down there on her own, a horse whinnied somewhere up above the bank where she couldn't see it, and even she looked round in case it was him."
+   "Eleanor Hill has known Dark Lane all her life, and she's walked it at every time of day and in most kinds of weather. It's cut so deep that the banks stand ten or twelve feet above you, with the tree roots hanging out of them, and in summer the branches meet over the top and it's dim at noon. The coaches between Derby and Chesterfield used to come this way.",
+   "At the end of the lane is the Holly Bush Inn, and people will tell you that Dick Turpin, the highwayman, rode his horse down here and stopped at the pub for his supper. They've got a picture of him up. Eleanor doesn't believe a word of it. She's written about the lane, and she says that the story certainly isn't true, that Turpin was a violent man whom you wouldn't have wanted to meet, and that his famous ride from London to York came out of a novel.",
+   "Then early one winter morning she was in the lane, with those high banks on either side, when a horse whinnied, very loudly, from somewhere up above her. She couldn't see it. She spun round to look for Dick Turpin."
   ],
   "visit": "A footpath, starting from the Holly Bush Inn. It's very muddy for most of the winter.",
   "src": [
@@ -1432,16 +1438,21 @@
    ]
   ],
   "who": "funeral",
-  "tag": "A man was walking here by himself when he began to hear a choir, and it was years before he knew who they were",
+  "tag": "A tune came into a man's head while he was walking here, and nearly forty years later he thought that he knew who'd sung it",
   "text": [
-   "The people who farmed in the middle of Dartmoor had to take their dead to Lydford to be buried. It was twelve miles across the moor, and further than that in bad weather, when they had to go round. Below Conies Down the track they used has sunk into the ground, and there are places where you can still make out the ruts.",
-   "Late one afternoon, in about 1982, a composer called Philip Goddard was coming along here at the end of a long walk when he began to hear men singing. He knew that it was in his head, but he didn't think that he was making it up. They were all singing the same tune together, and it was very solemn. He used the tune in a symphony, and it was nearly forty years before he decided who the men had been. He thinks that they were on their way to Lydford with a coffin, and that they used to sing as they carried it."
+   "Late one afternoon in about 1982, a composer called Philip Goddard was near the end of a long walk across Dartmoor. He was below Conies Down, beside the old track called the Lych Way, when a tune came into his head. It came very strongly, and it was for men's voices, all singing the same line. It was very serious, and it had a sway to it and a heavy plod, as if the men were carrying a great weight between them. It didn't seem to him like anything that hikers would sing.",
+   "He remembered it, and in 1995 he used it in his fourth symphony.",
+   "It was 2021 before he thought about where he'd been standing when it came to him. The Lych Way is the track that people on the far side of the moor used when they had somebody to bury. They carried their dead along it to the church at Lydford, and below Conies Down it's worn into hollows. Goddard believes that the tune was a memory those men had left behind them, and that it was the lament they sang to keep in step, and to keep their spirits up, with the body on its way to Lydford."
   ],
   "visit": "Open moorland, a long way from a road. Part of the Lych Way crosses an army firing range, so look up the firing times before you go. Take a map, a compass and good boots, and don't go in fog.",
   "src": [
    [
     "Legendary Dartmoor, the Lych Way, and the letters under it",
     "https://www.legendarydartmoor.co.uk/2016/03/17/lych_way/"
+   ],
+   [
+    "Philip Goddard, on the tune",
+    "https://www.philipgoddard-music.co.uk/musical-influences-philip-goddard.htm"
    ]
   ],
   "im": {
@@ -1746,8 +1757,9 @@
   "who": "pilgrims",
   "tag": "Something in one of the houses here used to pull the Christmas decorations down as soon as they'd been put up",
   "text": [
-   "This was the way into Bath from the south, and it's much older than any of the houses on it. It has worn a deep groove for itself under the cliff.",
-   "In the 1960s and 1970s a family living here had something in the house that they called Charlie. It opened the windows and let the rain in. Keys and coins flew across the rooms, the door handles turned by themselves, and things that had gone missing turned up again somewhere else. When the family put up their Christmas decorations, Charlie tore them down. Once it even moved the cat, which had been lying by the fire, and put it somewhere else."
+   "In the 1960s and 70s there was something in one of the old houses on this steep road into Bath, and it was known as Charlie. Charlie threw things, but only small ones like keys and coins, and never seemed to mean any harm. Door handles turned. Windows opened by themselves and let in the cold and the rain, and then closed again. Things disappeared and turned up somewhere else in the house, sometimes long after everybody had given up looking for them.",
+   "Some of it was terrifying and some of it was only annoying, and Christmas brought out the worst in Charlie. Soon after the decorations had gone up, they were torn down and scattered.",
+   "But Charlie was careful with the cat. It was lying by the fire one day when something that nobody could see picked it up, carried it some way from where it had been lying, and put it gently down again."
   ],
   "visit": "It's a street with houses and a pavement, about ten minutes' walk from the station. The Magdalen Chapel still has services.",
   "src": [
