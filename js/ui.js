@@ -31,7 +31,7 @@
     const c = f.querySelector("figcaption") || f.querySelector("small"); if (!c) return ""; if (f.closest(".gal")) return "<b>" + c.querySelector("b").innerHTML + "</b>" + (c.querySelector("p") ? c.querySelector("p").innerHTML + "<br>" : "") + "<small>" + c.querySelector(".cred").innerHTML + "</small>"; return c.innerHTML;
   };
   /* several pictures of one place in the top of an entry (Entry.photo): a finger swipes the row, and the arrows and dots move it. The next one is fetched as soon as the one before it has come, and no sooner */
-  const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches, slides = (r) => [...r.querySelectorAll(".pics-s img")], bring = (i) => { if (i && i.dataset.src) { i.src = i.dataset.src; delete i.dataset.src; } };
+  const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches, slides = (r) => [...r.querySelectorAll(".pics-s img")], bring = (i) => { if (i && i.dataset.src) { const s = i.closest("[data-bg]"); if (s) { s.style.backgroundImage = "url(" + s.dataset.bg + ")"; delete s.dataset.bg; } i.src = i.dataset.src; delete i.dataset.src; } };
   const at = (t) => Math.round(t.scrollLeft / (t.clientWidth || 1));
   function turned(r, n) {
     const I = slides(r); bring(I[n]); bring(I[n + 1]);

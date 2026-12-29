@@ -5,7 +5,8 @@
   const went = window.WENT && WENT[location.hash.slice(1)]; if (went) { location.replace(went); return; }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
-  const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" style="background:url(img/' + f + '_t.jpg) center/cover' + (at ? ";object-position:" + at : "") + '" alt="">';
+  /* one picture to a card, the same as pic() in tools/places.py: the 640 copy on a phone, and the full one on a sharp screen on a computer */
+  const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" srcset="img/' + f + '_m.webp 640w, img/' + f + '.webp 1000w" sizes="(min-width:900px) 480px, 200px" style="background:#0f1614' + (at ? ";object-position:" + at : "") + '" alt="">';
   /* the row for the time of year, at the top, while there is a featured ghost (js/featured.js) */
   const X = window.HI_FEATURED && window.HI_FEATURED.row;
   const made = $("#themes .seasonal"); if (made && !X) made.remove(); else if (made) made.hidden = false;   /* it is in the page already (tools/places.py), and this only puts it right for ?on= */

@@ -76,7 +76,7 @@
   const inside = (p) => !!town && !!town.c && p[2].endsWith(town.n), whence = (p) => (town && !town.c ? far(miles(p)) : p[2]), closer = (a, b) => inside(b) - inside(a) || miles(a) - miles(b);
   const link = (p, a) => { a.href = p[7]; a.dataset.p = p[0]; return a; }, small = (p) => p[6] ? "img/" + p[6] + "_t.jpg" : "";
   const card = (p) => { const a = link(p, E("a", "al-row")); if (p[6]) { const i = E("img"); i.src = small(p); i.alt = ""; i.loading = "lazy"; a.append(i); } const s = E("span"); s.append(E("b", "", p[1]), E("small", "", whence(p)), E("em", "", p[3])); a.append(s); return a; };
-  const big = (p) => { const a = link(p, E("a", "al-big")); if (p[6]) { const i = E("img"); i.src = "img/" + p[6] + "_m.webp"; i.alt = ""; i.onerror = () => { i.onerror = null; i.src = small(p); }; a.append(i); } const s = E("span"); s.append(E("b", "", p[1]), E("small", "", whence(p)), E("em", "", p[3])); a.append(s); return a; };
+  const big = (p) => { const a = link(p, E("a", "al-big")); if (p[6]) { const i = E("img"); i.sizes = "(min-width:900px) 680px, 200px"; i.srcset = "img/" + p[6] + "_m.webp 640w, img/" + p[6] + ".webp 1000w"; i.src = "img/" + p[6] + "_m.webp"; i.alt = ""; i.onerror = () => { i.onerror = null; i.removeAttribute("srcset"); i.src = small(p); }; a.append(i); } const s = E("span"); s.append(E("b", "", p[1]), E("small", "", whence(p)), E("em", "", p[3])); a.append(s); return a; };
   /* the nights with something of their own in the picture (NIGHT in js/sky.js) */
   const FX = { samhain: "dead", mark: "porch", midsummer: "fairies", beltane: "beltane", twelfth: "thirteen", wassail: "torches", christmaseve: "star", hogmanay: "coal", stone: "bonfire" };
   /* ---------- putting it on the page ---------- */

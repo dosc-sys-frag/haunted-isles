@@ -10,7 +10,18 @@ def miles(km):
     m = km * .6214; return 'under a mile' if m < .95 else '1 mile' if round(m) == 1 else f'{round(m)} miles'
 # ---- the lists on places.html, the same as js/places.js draws
 def _a(p, inner): return f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}">{inner}</a></li>'
-def pic(im): return f'<img loading="lazy" src="img/{im["f"]}_m.webp" style="background:url(img/{im["f"]}_t.jpg) center/cover{";object-position:" + im["p"] if im.get("p") else ""}" alt="">'
+TONE = {}
+def tone(f):
+    """A dark, quiet colour from the picture itself, for the card to have until the picture comes. It costs nothing to fetch."""
+    if f not in TONE:
+        from PIL import Image
+        r = Image.open(f'img/{f}_t.jpg').convert('RGB').resize((1, 1), Image.BOX).getpixel((0, 0)); TONE[f] = '#%02x%02x%02x' % tuple(round(c * .42) for c in r)
+    return TONE[f]
+def pic(im, wide=False):
+    """The picture on a card. One picture, not two: a small copy used to sit behind each one, and the browser fetched all of those before the first real picture (James's speed plan, 29 December 2026). A phone gets the 640 copy. A sharp screen on a computer gets the full one, because a tall card cut from a wide picture needs it. js/places.js draws the same.
+    wide: the big card at the top of a list."""
+    f = im['f']; big = f'img/{f}.webp' if os.path.exists(f'img/{f}.webp') else ''
+    return f'<img loading="lazy" src="img/{f}_m.webp"' + (f' srcset="img/{f}_m.webp 640w, {big} 1000w" sizes="(min-width:900px) {"680" if wide else "480"}px, 200px"' if big else '') + f' style="background:{tone(f)}{";object-position:" + im["p"] if im.get("p") else ""}" alt="">'
 def cards(L=None): return ''.join(_a(p, f'<span class="ph"><img loading="lazy" src="img/{p["im"]["f"]}_t.jpg"' + (f' style="object-position:{p["im"]["p"]}"' if p['im'].get('p') else '') + f' alt=""></span><span><b>{e(p["n"])}</b><span class="pl">{e(p["pl"])}</span><span class="tg">{e(p["tag"])}</span></span>') for p in (L or sorted(P, key=lambda p: bare(p['n']))))
 def shorter(): return ''.join(f'<li><b><a href="index.html#s-{e(h[6])}">{e(h[2])}</a></b>' + (f'<span class="pl2">{e(h[5][0].upper() + h[5][1:])}</span> ' if h[5] else '') + e(h[3]) + '</li>' for h in sorted((h for h in G['haunts'] if h[3]), key=lambda h: bare(h[2])))
 # ---- the title and description a search result shows: content/search.json, written by hand for each place. check.py stops if one is missing
@@ -22,7 +33,7 @@ def seasonal():
     r = json.loads(subprocess.run(['node', '-e', "global.window={};global.document={getElementById:()=>null,body:{dataset:{}}};const s=require('fs').readFileSync('js/featured.js','utf8');eval(s.slice(0,s.indexOf('(function ()')));console.log(JSON.stringify(window.HI_FEATURED||null))"], check=True, capture_output=True, text=True).stdout)
     if not r or not r.get('row'): return ''
     li = ''.join(f'<li><a href="places/{p["u"]}/" data-p="{p["id"]}">' + pic({'f': x[3]} if len(x) > 3 else p['im']) + f'<span class="sh"></span><span class="tx"><i class="when">{e(x[1])}</i><b>{e(p["n"])}</b><small>{e(p["pl"])}</small><small>{e(x[2])}</small></span></a></li>' for x in r['row']['list'] for p in [BY.get(x[0])] if p)
-    return f'''<div class="sect listhead seasonal" hidden><h3>{e(r["row"]["title"])}</h3><ol class="reel">{li}</ol></div><script>(function(){{var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);if(t>="{r["from"]}"&&t<="{r["until"]}")document.querySelector(".seasonal").hidden=false}})()</script>'''
+    return f'''<div class="sect listhead seasonal" hidden><h3>{e(r["row"]["title"])}</h3><ol class="reel">{li}</ol></div><script>(function(){{var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);if(t>="{r["from"]}"&&t<="{r["until"]}"){{var s=document.querySelector(".seasonal");s.hidden=false;for(var i=0,m=s.querySelectorAll("img");i<2&&m[i];i++){{m[i].fetchPriority="high";m[i].loading="eager"}}}}}})()</script>'''
 def data(p):
     url = head.SITE + f'places/{p["u"]}/'; im = p['im']; c = im.get('c') or {}; who = c.get('a') if c.get('a') not in (None, '', 'Unknown', 'See file page') else None
     pic = {'@type': 'ImageObject', 'contentUrl': head.SITE + f'img/{im["f"]}.jpg', 'width': im['w'], 'height': im['h'], 'caption': im.get('a') or p['n']}
