@@ -119,6 +119,7 @@
       fill(P.ferry, 0.5, fy, z, a * l * f); const x = (0.5 * 1254 - v.x) * v.k, y = (0.63 * 1254 - v.y) * v.k; g.globalCompositeOperation = "lighter"; glow(x, y, 1254 * 0.3 * v.k, "255,168,78", 0.24 * a * l * f); g.globalCompositeOperation = "source-over"; glitter(t, x, 1254 * 0.7 * v.k - v.y * v.k, 1254 * 0.5 * v.k, 1254 * 0.2 * v.k, 22, 0.16 * a);
     }
 
+    const s_ferry = (s) => s.ferry || 0;
     /* his room again, from under the water */
     function sunk(s, t) {
       const i = P.bed; g.fillStyle = "#03151b"; g.fillRect(0, 0, W, H); if (!i.ok) return; const fx = W < H ? 0.4 : 0.45, fy = W < H ? 0.45 : 0.52, k = Math.max(W / i.width, H / i.height) * 1.05, w = W / k, h = H / k, x = clamp(fx * i.width - w / 2, 0, i.width - w), y = clamp(fy * i.height - h / 2, 0, i.height - h), n = 46;
@@ -126,6 +127,7 @@
       const T = g.createLinearGradient(0, 0, 0, H); T.addColorStop(0, "rgba(14,84,92,.6)"); T.addColorStop(0.55, "rgba(6,52,62,.66)"); T.addColorStop(1, "rgba(2,22,30,.84)"); g.globalAlpha = 1; g.fillStyle = T; g.fillRect(0, 0, W, H);
       g.globalCompositeOperation = "lighter"; for (let q = 0; q < 4; q++) { const X = W * (0.1 + q * 0.24) + Math.sin(t * 0.13 + q) * W * 0.05, wd = W * 0.06, L = g.createLinearGradient(0, 0, 0, H * 0.7); L.addColorStop(0, "rgba(120,196,190," + 0.12 * (0.6 + 0.4 * Math.sin(t * 0.37 + q * 1.7)) + ")"); L.addColorStop(1, "rgba(120,196,190,0)"); g.fillStyle = L; g.beginPath(); g.moveTo(X, 0); g.lineTo(X + wd, 0); g.lineTo(X + wd * 2.4 - W * 0.1, H * 0.7); g.lineTo(X - W * 0.14, H * 0.7); g.fill(); }
       for (let q = 0; q < 30; q++) { const a1 = (q * 0.618) % 1, b1 = (q * 0.7548 + t * 0.006 * (1 + a1)) % 1, z = (1 + 2.6 * ((q * 0.4142) % 1)) * H / 700; g.globalAlpha = 0.3 * Math.sin(Math.PI * b1); g.drawImage(dot, a1 * W + Math.sin(t * 0.2 + q) * 14, (1 - b1) * H, z * 2, z * 2); } g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; caustic(t, 0.12, 0, H * 0.5, W, H * 0.5, H * 0.34);
+      /* his light going over, up on the top of the water */ if (s_ferry(s) > 0.5) { const q = 0.5 - 0.5 * Math.cos(t * 0.09), x = W * (0.12 + 0.76 * q), y = H * 0.3 + Math.sin(t * 0.6) * H * 0.006, f = 0.85 + 0.15 * Math.sin(t * 3.7) * Math.sin(t * 1.3), r = Math.min(W, H); g.globalCompositeOperation = "lighter"; glow(x, y, r * 0.34, "255,178,92", 0.42 * f); glow(x, y, r * 0.05, "255,232,190", 0.85 * f); g.globalCompositeOperation = "source-over"; }
     }
 
     function draw(s, t) {
