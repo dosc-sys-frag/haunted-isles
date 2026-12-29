@@ -88,7 +88,7 @@
   $("#n-tell").addEventListener("click", async () => {
     if (!$("#n-what").value.trim()) { say("Write what happened first."); $("#n-what").focus(); return; }
     if (!(await save())) return;
-    if (!Account.has()) { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#tell=" + now.id); sessionStorage.setItem("hi-tell", JSON.stringify({ id: now.id, t: text() })); sessionStorage.setItem("hi-why", "To send it, the ferryman needs your email address. What you've written is kept on this " + (matchMedia("(min-width:760px)").matches ? "computer" : "phone") + "."); } catch (e) {} location.href = "account.html#in"; return; }
+    if (!Account.has()) { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#tell=" + now.id); sessionStorage.setItem("hi-tell", JSON.stringify({ id: now.id, t: text() })); sessionStorage.setItem("hi-why", "To send it, the ferryman needs your email address. What you've written will still be here when you come back."); } catch (e) {} location.href = "account.html#in"; return; }
     sheet(true);
   });
   $("#t-no").addEventListener("click", () => sheet(false));
