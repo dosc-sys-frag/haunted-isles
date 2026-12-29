@@ -22,7 +22,7 @@
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
   /* somebody who already has an account needs to see the words "Sign in" (James, 29 December 2026). It goes once they're in */
   const SIGNIN = '<a class="sn-in" href="account.html#signin"' + (signed ? " hidden" : "") + "><span>Sign in</span></a>";
-  const MORE = [["account", "Your Haunted Isles", "account.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  const MORE = [["account", "Your Haunted Isles", "account.html"], ["hidden", "The hidden land", "hidden-land.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil' + (fresh ? " fresh" : "") + '"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
@@ -32,7 +32,7 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
-    [MORE[1], MORE[0]].concat(MORE.slice(2)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
+    [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
     /* More. On a phone it's the lantern, fixed at the top right, and it's still inside the bar so that whatever hides the bar hides it too */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
@@ -79,7 +79,7 @@
   addEventListener("load", () => setTimeout(() => { if (!window.LATER && window.Ahead && !/^(map|places|stories|veil)$/.test(here)) Ahead(MAPPARTS); }, 6000));
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
-  const NAMED = { almanac: "Almanac", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
+  const NAMED = { almanac: "Almanac", hidden: "The hidden land", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), n = document.body.dataset.back || NAMED[document.body.dataset.page]; if (!a || !n) return; try { sessionStorage.setItem("hi-back", JSON.stringify([n, location.pathname + location.search + (document.body.dataset.page === "places" && !document.body.dataset.back ? location.hash : ""), Date.now()])); } catch (x) { /* no storage */ } }, true);
   /* the arrow at the top of a suggested trip or a theme goes back to the page that sent them there, by its name: "← County Meath" (James, 28 December 2026). From the list of suggestions, or from outside, it says "← Suggestions" */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href*="themes/"]'); if (!a || document.body.dataset.page === "theme") return; const n = document.body.dataset.page === "trips" ? "Trips" : document.body.dataset.page === "themes" ? "" : document.body.dataset.back || NAMED[document.body.dataset.page]; try { if (n) sessionStorage.setItem("hi-from", JSON.stringify([new URL(a.href, location.href).pathname, n, location.pathname + location.search])); else sessionStorage.removeItem("hi-from"); } catch (x) { /* no storage */ } }, true);

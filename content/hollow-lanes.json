@@ -31,9 +31,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as ten metres higher than the road",
+  "tag": "In the deepest part, the road is as far down as a house is high",
   "text": [
-   "For about 200 metres, this road is around seven metres lower than the ground on both sides of it, and ten metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -99,9 +99,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the track",
+  "tag": "You could hide a double-decker bus in the deepest part of this track",
   "text": [
-   "For about 350 metres, this track is around four metres lower than the ground on both sides of it, and five metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -139,9 +139,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as eight metres higher than the road",
+  "tag": "In the deepest part, the road is as far down as a house is high",
   "text": [
-   "For about 150 metres, this road is around four metres lower than the ground on both sides of it, and eight metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -175,9 +175,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
+  "tag": "The deepest part of this road would swallow a double-decker bus",
   "text": [
-   "For about 200 metres, this road is around four metres lower than the ground on both sides of it, and five metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -243,59 +243,15 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 450 metres, this road is around three metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/166370343"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-hangmanslanebeccles",
-  "n": "Hangman's Lane",
-  "pl": "Beccles, Suffolk",
-  "ll": [
-   [
-    1.55388,
-    52.44877
-   ],
-   [
-    1.55346,
-    52.44965
-   ],
-   [
-    1.55283,
-    52.45071
-   ],
-   [
-    1.55235,
-    52.45141
-   ],
-   [
-    1.55226,
-    52.45167
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the footpath",
-  "text": [
-   "For about 350 metres, this footpath is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. We haven't been able to find out who was hanged near here, or whether anybody was."
-  ],
-  "visit": "It's a footpath now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/32478943"
    ],
    [
     "Environment Agency laser survey",
@@ -327,9 +283,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 300 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -367,9 +323,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
+  "tag": "You could hide a double-decker bus in the deepest part of this road",
   "text": [
-   "For about 250 metres, this road is around four metres lower than the ground on both sides of it, and five metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -447,9 +403,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "In the deepest part of this road, the ground on both sides is more than twice as high as you are",
   "text": [
-   "For about 350 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -499,9 +455,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 550 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -555,9 +511,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 250 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -591,9 +547,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as six metres higher than the road",
+  "tag": "The deepest part of this road would swallow a double-decker bus",
   "text": [
-   "For about 200 metres, this road is around four metres lower than the ground on both sides of it, and six metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -643,9 +599,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 600 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -699,9 +655,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 500 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -743,9 +699,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 300 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -795,9 +751,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
+  "tag": "You could hide a double-decker bus in the deepest part of this road",
   "text": [
-   "For about 350 metres, this road is around two metres lower than the ground on both sides of it, and five metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -843,9 +799,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "In the deepest part of this road, the ground on both sides is more than twice as high as you are",
   "text": [
-   "For about 200 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. A shute is a steep lane, in some of the old names in the south and west of England."
+   "Shute is an old word for a steep lane, and it turns up in names in the south and west of England."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -887,9 +843,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 250 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -951,9 +907,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 500 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -995,9 +951,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the track",
+  "tag": "The deepest part of this track would swallow a double-decker bus",
   "text": [
-   "For about 150 metres, this track is around two metres lower than the ground on both sides of it, and five metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -1039,9 +995,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 200 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Gate is an old northern word for a road, and it came over with the Vikings. So the name means the hollow road."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1083,9 +1039,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "In the deepest part of this road, the ground on both sides is more than twice as high as you are",
   "text": [
-   "For about 300 metres, this road is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1131,9 +1087,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 300 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1171,9 +1127,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1215,9 +1171,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 300 metres, this road is around two metres lower than the ground on both sides of it. On the Isle of Wight, a steep road up a hill is called a shute."
+   "On the Isle of Wight, a steep road up a hill is called a shute."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1255,9 +1211,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
+  "tag": "You could hide a double-decker bus in the deepest part of this road",
   "text": [
-   "For about 200 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. On the Isle of Wight, a steep road up a hill is called a shute."
+   "Shute is an Isle of Wight word for a steep road up a hill, and it's still in the names of a good many of them."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1307,9 +1263,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 300 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1351,63 +1307,15 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "In the deepest part of this road, the ground on both sides is more than twice as high as you are",
   "text": [
-   "For about 250 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/402757535"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-deeplanesandford",
-  "n": "Deep Lane",
-  "pl": "Sandford, Devon",
-  "ll": [
-   [
-    -3.65752,
-    50.79434
-   ],
-   [
-    -3.65708,
-    50.7937
-   ],
-   [
-    -3.65697,
-    50.79362
-   ],
-   [
-    -3.65676,
-    50.79338
-   ],
-   [
-    -3.65629,
-    50.79293
-   ],
-   [
-    -3.65604,
-    50.79231
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 250 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/29357382"
    ],
    [
     "Environment Agency laser survey",
@@ -1443,9 +1351,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 120 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. On the Isle of Wight, a steep road up a hill is called a shute."
+   "On the Isle of Wight, a steep road up a hill is called a shute."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1479,67 +1387,15 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/309998403"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklanesandfordorcas",
-  "n": "Dark Lane",
-  "pl": "Sandford Orcas, Dorset",
-  "ll": [
-   [
-    -2.54322,
-    50.98498
-   ],
-   [
-    -2.54288,
-    50.98496
-   ],
-   [
-    -2.54238,
-    50.98489
-   ],
-   [
-    -2.54164,
-    50.98475
-   ],
-   [
-    -2.54085,
-    50.98455
-   ],
-   [
-    -2.54017,
-    50.98452
-   ],
-   [
-    -2.54,
-    50.98453
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
-  "text": [
-   "For about 250 metres, this road is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/56012730"
    ],
    [
     "Environment Agency laser survey",
@@ -1575,9 +1431,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1627,9 +1483,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 300 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1683,9 +1539,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "This road drops down between its banks until they're about as high as your head",
   "text": [
-   "For about 550 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1727,9 +1583,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "In the deepest part of this road, the ground on both sides is more than twice as high as you are",
   "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1767,9 +1623,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
+  "tag": "The deepest part of this road would swallow a double-decker bus",
   "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1811,9 +1667,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1867,9 +1723,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1915,9 +1771,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 250 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hole is probably the lane itself. In Old English hol meant hollow, and it has turned into hole in a good many names."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -1963,9 +1819,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2015,9 +1871,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 250 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2055,59 +1911,15 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/26279023"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-packhorsewayshillingford",
-  "n": "Packhorse Way",
-  "pl": "Shillingford, Devon",
-  "ll": [
-   [
-    -3.48051,
-    50.98706
-   ],
-   [
-    -3.48048,
-    50.9869
-   ],
-   [
-    -3.48004,
-    50.98625
-   ],
-   [
-    -3.47995,
-    50.98577
-   ],
-   [
-    -3.4797,
-    50.9852
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the footpath",
-  "text": [
-   "For about 200 metres, this footpath is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. Before there were good roads for carts, most things that were bought and sold went by packhorse, one animal behind another along a way like this."
-  ],
-  "visit": "It's a footpath now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/318725535"
    ],
    [
     "Environment Agency laser survey",
@@ -2135,55 +1947,15 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/28428063"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-drovelaneeasterton",
-  "n": "Drove Lane",
-  "pl": "Easterton, Wiltshire",
-  "ll": [
-   [
-    -1.97587,
-    51.29175
-   ],
-   [
-    -1.97492,
-    51.2915
-   ],
-   [
-    -1.97442,
-    51.2914
-   ],
-   [
-    -1.97392,
-    51.29119
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. A drove was a road for moving animals, and a flock or a herd going along it over and over again would have helped to wear it down."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/163592338"
    ],
    [
     "Environment Agency laser survey",
@@ -2215,9 +1987,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2255,9 +2027,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
+  "tag": "You could hide a double-decker bus in the deepest part of this road",
   "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2291,55 +2063,15 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/100510496"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklaneewyasharold",
-  "n": "Dark Lane",
-  "pl": "Ewyas Harold, Herefordshire",
-  "ll": [
-   [
-    -2.89136,
-    51.95563
-   ],
-   [
-    -2.88989,
-    51.95639
-   ],
-   [
-    -2.88973,
-    51.95652
-   ],
-   [
-    -2.88972,
-    51.95658
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/72156177"
    ],
    [
     "Environment Agency laser survey",
@@ -2367,55 +2099,15 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/64206683"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklanemarston",
-  "n": "Dark Lane",
-  "pl": "Marston, Cheshire West and Chester",
-  "ll": [
-   [
-    -2.49413,
-    53.2902
-   ],
-   [
-    -2.494,
-    53.28988
-   ],
-   [
-    -2.49358,
-    53.28923
-   ],
-   [
-    -2.49353,
-    53.28907
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/22714647"
    ],
    [
     "Environment Agency laser survey",
@@ -2451,9 +2143,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "In the deepest part of this road, the ground on both sides comes up to about the top of your head",
   "text": [
-   "For about 150 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2495,9 +2187,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hole is probably the lane itself. In Old English hol meant hollow, and it has turned into hole in a good many names."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2535,9 +2227,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2571,59 +2263,15 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as six metres higher than the road",
+  "tag": "The deepest part of this road would swallow a double-decker bus",
   "text": [
-   "For about 110 metres, this road is around three metres lower than the ground on both sides of it, and six metres lower in the deepest part. On the Isle of Wight, a steep road up a hill is called a shute."
+   "Shute is an Isle of Wight word for a steep road up a hill, and it's still in the names of a good many of them."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/546664199"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-hangmanslanehanleycastle",
-  "n": "Hangman's Lane",
-  "pl": "Hanley Castle, Worcestershire",
-  "ll": [
-   [
-    -2.24144,
-    52.09332
-   ],
-   [
-    -2.24083,
-    52.09325
-   ],
-   [
-    -2.24048,
-    52.09325
-   ],
-   [
-    -2.23988,
-    52.09333
-   ],
-   [
-    -2.23955,
-    52.0934
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. We haven't been able to find out who was hanged near here, or whether anybody was."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/194348604"
    ],
    [
     "Environment Agency laser survey",
@@ -2659,9 +2307,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "This footpath has sunk about two metres into the ground",
+  "tag": "This footpath runs along between banks that are higher than your head",
   "text": [
-   "For about 150 metres, this footpath is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's a footpath now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -2699,9 +2347,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2747,9 +2395,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2783,9 +2431,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2823,9 +2471,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
+  "tag": "You could hide a double-decker bus in the deepest part of this road",
   "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. On the Isle of Wight, a steep road up a hill is called a shute."
+   "On the Isle of Wight, a steep road up a hill is called a shute."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2863,9 +2511,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -2903,51 +2551,15 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/17919684"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-penningsdrovecoombebissett",
-  "n": "Pennings Drove",
-  "pl": "Coombe Bissett, Wiltshire",
-  "ll": [
-   [
-    -1.84225,
-    51.03036
-   ],
-   [
-    -1.84183,
-    51.03146
-   ],
-   [
-    -1.84159,
-    51.03198
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it. A drove was a road for moving animals, and a flock or a herd going along it over and over again would have helped to wear it down."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/145178321"
    ],
    [
     "Environment Agency laser survey",
@@ -2975,9 +2587,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the bridleway",
+  "tag": "In the deepest part of this bridleway, the ground on both sides is more than twice as high as you are",
   "text": [
-   "For about 80 metres, this bridleway is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. A shute is a steep lane, in some of the old names in the south and west of England."
+   "Shute is an old word for a steep lane, and it turns up in names in the south and west of England."
   ],
   "visit": "It's a bridleway now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -3015,9 +2627,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3051,9 +2663,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3091,9 +2703,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the footpath",
+  "tag": "In the deepest part of this footpath, the ground on both sides is more than twice as high as you are",
   "text": [
-   "For about 150 metres, this footpath is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's a footpath now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -3147,9 +2759,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3203,87 +2815,15 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the bridleway",
+  "tag": "In the deepest part of this bridleway, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 150 metres, this bridleway is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's a bridleway now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/497931360"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-deeplanesheen",
-  "n": "Deep Lane",
-  "pl": "Sheen, Staffordshire",
-  "ll": [
-   [
-    -1.83169,
-    53.15258
-   ],
-   [
-    -1.83118,
-    53.15327
-   ],
-   [
-    -1.83071,
-    53.15391
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/43561103"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-mantondrovepreshute",
-  "n": "Manton Drove",
-  "pl": "Preshute, Wiltshire",
-  "ll": [
-   [
-    -1.75757,
-    51.41314
-   ],
-   [
-    -1.75746,
-    51.4134
-   ],
-   [
-    -1.75739,
-    51.41388
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 90 metres, this road is around two metres lower than the ground on both sides of it. A drove was a road for moving animals, and a flock or a herd going along it over and over again would have helped to wear it down."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/953757077"
    ],
    [
     "Environment Agency laser survey",
@@ -3319,9 +2859,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. On the Isle of Wight, a steep road up a hill is called a shute. This one was called Markesley Shute in 1649, which makes it one of the first that anybody wrote down."
+   "Shute is an Isle of Wight word for a steep road up a hill, and it's still in the names of a good many of them. This one was called Markesley Shute in 1649, which makes it one of the first that anybody wrote down."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3367,9 +2907,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This track has sunk about two metres into the ground",
+  "tag": "This track runs along between banks that are higher than your head",
   "text": [
-   "For about 200 metres, this track is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hole is probably the lane itself. In Old English hol meant hollow, and it has turned into hole in a good many names."
   ],
   "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -3403,9 +2943,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3451,9 +2991,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "This road drops down between its banks until they're about as high as your head",
   "text": [
-   "For about 200 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3487,59 +3027,15 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "In the deepest part of this road, the ground on both sides comes up to about the top of your head",
   "text": [
-   "For about 80 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/27665776"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-gallowshillhadleigh",
-  "n": "Gallows Hill",
-  "pl": "Hadleigh, Suffolk",
-  "ll": [
-   [
-    0.94602,
-    52.05203
-   ],
-   [
-    0.9461,
-    52.05223
-   ],
-   [
-    0.94614,
-    52.05245
-   ],
-   [
-    0.94614,
-    52.05272
-   ],
-   [
-    0.94609,
-    52.05293
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 110 metres, this road is around two metres lower than the ground on both sides of it. We haven't been able to find out who was hanged near here, or whether anybody was."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/50634146"
    ],
    [
     "Environment Agency laser survey",
@@ -3567,9 +3063,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3603,9 +3099,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 80 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3647,55 +3143,15 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Gate is an old northern word for a road, and it came over with the Vikings. So the name means the hollow road."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/56479938"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklaneshere",
-  "n": "Dark Lane",
-  "pl": "Shere, Surrey",
-  "ll": [
-   [
-    -0.46937,
-    51.21627
-   ],
-   [
-    -0.46923,
-    51.21595
-   ],
-   [
-    -0.46913,
-    51.21537
-   ],
-   [
-    -0.46881,
-    51.21453
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "This bridleway has sunk about a metre into the ground",
-  "text": [
-   "For about 200 metres, this bridleway is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's a bridleway now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/26184214"
    ],
    [
     "Environment Agency laser survey",
@@ -3727,9 +3183,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 200 metres, this road is around two metres lower than the ground on both sides of it. On the Isle of Wight, a steep road up a hill is called a shute."
+   "On the Isle of Wight, a steep road up a hill is called a shute."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3763,9 +3219,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3803,63 +3259,15 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This track has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this track is higher than your head",
   "text": [
-   "For about 80 metres, this track is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/29073991"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklanebeauchampcourt",
-  "n": "Dark Lane",
-  "pl": "Beauchamp Court, Worcestershire",
-  "ll": [
-   [
-    -2.24056,
-    52.14122
-   ],
-   [
-    -2.24005,
-    52.14116
-   ],
-   [
-    -2.23952,
-    52.14114
-   ],
-   [
-    -2.23926,
-    52.14117
-   ],
-   [
-    -2.23903,
-    52.14125
-   ],
-   [
-    -2.23862,
-    52.14135
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "This footpath has sunk about two metres into the ground",
-  "text": [
-   "For about 150 metres, this footpath is around two metres lower than the ground on both sides of it. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's a footpath now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/83289681"
    ],
    [
     "Environment Agency laser survey",
@@ -3891,9 +3299,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "This road drops down between its banks until they're about as high as your head",
   "text": [
-   "For about 150 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3927,9 +3335,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3963,9 +3371,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -3999,51 +3407,15 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the road",
+  "tag": "The banks are more than twice your height in the deepest part",
   "text": [
-   "For about 80 metres, this road is around three metres lower than the ground on both sides of it, and four metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/114490920"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklaneblackrod",
-  "n": "Dark Lane",
-  "pl": "Blackrod, Greater Manchester",
-  "ll": [
-   [
-    -2.59422,
-    53.59759
-   ],
-   [
-    -2.59408,
-    53.59823
-   ],
-   [
-    -2.59376,
-    53.5988
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/22735201"
    ],
    [
     "Environment Agency laser survey",
@@ -4071,51 +3443,15 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the track",
+  "tag": "The banks go up higher than you could reach in the deepest part",
   "text": [
-   "For about 80 metres, this track is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/38188292"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-sedgemoorhilldrovesuttonmallet",
-  "n": "Sedgemoor Hill Drove",
-  "pl": "Sutton Mallet, Somerset",
-  "ll": [
-   [
-    -2.89702,
-    51.12372
-   ],
-   [
-    -2.89702,
-    51.12335
-   ],
-   [
-    -2.89702,
-    51.12297
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the track",
-  "text": [
-   "For about 90 metres, this track is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. A drove was a road for moving animals, and a flock or a herd going along it over and over again would have helped to wear it down."
-  ],
-  "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/458485658"
    ],
    [
     "Environment Agency laser survey",
@@ -4151,9 +3487,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4187,9 +3523,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 110 metres, this road is around two metres lower than the ground on both sides of it. On the Isle of Wight, a steep road up a hill is called a shute."
+   "Shute is an Isle of Wight word for a steep road up a hill, and it's still in the names of a good many of them."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4223,9 +3559,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 70 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4259,9 +3595,9 @@
   ],
   "who": "lantern",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "In the deepest part of this road, the ground on both sides comes up to about the top of your head",
   "text": [
-   "For about 150 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4299,9 +3635,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 110 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4339,9 +3675,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This track has sunk about two metres into the ground",
+  "tag": "This track runs along between banks that are higher than your head",
   "text": [
-   "For about 100 metres, this track is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -4379,9 +3715,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "The ground beside it is as much as three metres higher than the road",
+  "tag": "In the deepest part of this road, you could stretch up and still not touch the top of the bank",
   "text": [
-   "For about 80 metres, this road is around two metres lower than the ground on both sides of it, and three metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "People gave this name to a lane that had sunk until the land on both sides was above them. There was already one called that in Essex in the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4415,247 +3751,15 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "Roads were sinking into the ground so long ago that there was a word for it in Old English. It was hola weg, the hollow road, and that turned into holloway."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/19853590"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklanesytchampton",
-  "n": "Dark Lane",
-  "pl": "Sytchampton, Worcestershire",
-  "ll": [
-   [
-    -2.23977,
-    52.2938
-   ],
-   [
-    -2.24047,
-    52.29383
-   ],
-   [
-    -2.24109,
-    52.29385
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/160086860"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-darklanenorthtown",
-  "n": "Dark Lane",
-  "pl": "North Town, Somerset",
-  "ll": [
-   [
-    -2.61832,
-    51.17726
-   ],
-   [
-    -2.6189,
-    51.17749
-   ],
-   [
-    -2.61897,
-    51.17753
-   ],
-   [
-    -2.61908,
-    51.17767
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 80 metres, this road is around two metres lower than the ground on both sides of it. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/106197144"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-monkslaneokewoodhill",
-  "n": "Monks Lane",
-  "pl": "Okewood Hill, Surrey",
-  "ll": [
-   [
-    -0.39144,
-    51.11618
-   ],
-   [
-    -0.39142,
-    51.11608
-   ],
-   [
-    -0.3913,
-    51.11587
-   ],
-   [
-    -0.39095,
-    51.11538
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This lane has sunk about two metres into the ground",
-  "text": [
-   "For about 100 metres, this lane is around two metres lower than the ground on both sides of it. We haven't been able to find out which monks it was named after."
-  ],
-  "visit": "It's a lane now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/184257040"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-cutthroatlanetunnelhill",
-  "n": "Cut Throat Lane",
-  "pl": "Tunnel Hill, Worcestershire",
-  "ll": [
-   [
-    -2.22894,
-    52.06108
-   ],
-   [
-    -2.22929,
-    52.06078
-   ],
-   [
-    -2.22967,
-    52.06048
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "This bridleway has sunk about two metres into the ground",
-  "text": [
-   "For about 90 metres, this bridleway is around two metres lower than the ground on both sides of it. There's a Cut-throat Lane near here in a novel about the Civil War, Hanley Castle by W. S. Symonds, which came out in 1883. He calls it 'the dreary name of an ancient trackway', and it may well be this one. We haven't been able to find out how it got the name, or whether anybody's throat was ever cut here."
-  ],
-  "visit": "It's a bridleway now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/42783903"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ],
-   [
-    "W. S. Symonds, Hanley Castle",
-    "http://www.public-library.uk/ebooks/43/32.pdf"
-   ]
-  ]
- },
- {
-  "id": "m-darklaneknowle",
-  "n": "Dark Lane",
-  "pl": "Knowle, Devon",
-  "ll": [
-   [
-    -3.33531,
-    50.63265
-   ],
-   [
-    -3.33521,
-    50.63313
-   ],
-   [
-    -3.33509,
-    50.63333
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 80 metres, this road is around two metres lower than the ground on both sides of it. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/1561028544"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-broadmoordroveclewer",
-  "n": "Broadmoor Drove",
-  "pl": "Clewer, Somerset",
-  "ll": [
-   [
-    -2.80492,
-    51.25583
-   ],
-   [
-    -2.80485,
-    51.25593
-   ],
-   [
-    -2.8048,
-    51.25625
-   ],
-   [
-    -2.80502,
-    51.2566
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it. A drove was a road for moving animals, and a flock or a herd going along it over and over again would have helped to wear it down."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/28327585"
    ],
    [
     "Environment Agency laser survey",
@@ -4683,9 +3787,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "The ground beside it is as much as two metres higher than the road",
+  "tag": "This road runs along between banks that are higher than your head",
   "text": [
-   "For about 80 metres, this road is around two metres lower than the ground on both sides of it. A shute is a steep lane, in some of the old names in the south and west of England."
+   "Shute is an old word for a steep lane, and it turns up in names in the south and west of England."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4719,9 +3823,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "This road drops down between its banks until they're about as high as your head",
   "text": [
-   "For about 100 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hole is probably the lane itself. In Old English hol meant hollow, and it has turned into hole in a good many names."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4759,91 +3863,15 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "In the deepest part of this road, the ground on both sides comes up to about the top of your head",
   "text": [
-   "For about 100 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "Gate is an old northern word for a road, and it came over with the Vikings. So the name means the hollow road."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
    [
     "OpenStreetMap",
     "https://www.openstreetmap.org/way/309787313"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-gallowslanedutton",
-  "n": "Gallows Lane",
-  "pl": "Dutton, Lancashire",
-  "ll": [
-   [
-    -2.51518,
-    53.83035
-   ],
-   [
-    -2.51481,
-    53.83059
-   ],
-   [
-    -2.51434,
-    53.83085
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
-  "text": [
-   "For about 80 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. We haven't been able to find out who was hanged near here, or whether anybody was."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/26555305"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-dragonslanecrowcroft",
-  "n": "Dragons Lane",
-  "pl": "Crowcroft, Worcestershire",
-  "ll": [
-   [
-    -2.334,
-    52.14911
-   ],
-   [
-    -2.33423,
-    52.14876
-   ],
-   [
-    -2.33434,
-    52.14868
-   ],
-   [
-    -2.33456,
-    52.14859
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "This lane has sunk about two metres into the ground",
-  "text": [
-   "For about 80 metres, this lane is around two metres lower than the ground on both sides of it. We haven't been able to find out whether there's a dragon behind the name."
-  ],
-  "visit": "It's a lane now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/956408148"
    ],
    [
     "Environment Agency laser survey",
@@ -4871,9 +3899,9 @@
   ],
   "who": "drovers",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "This road drops down between its banks until they're about as high as your head",
   "text": [
-   "For about 80 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "A hollow is usually a small valley, but in names like this one it can be the road itself, sunk down between its banks."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4907,9 +3935,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
+  "tag": "In the deepest part of this road, the ground on both sides comes up to about the top of your head",
   "text": [
-   "For about 80 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "It was a common name for a lane that had worn down below the fields, and it's at least as old as the 1400s."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -4943,9 +3971,9 @@
   ],
   "who": "nobody",
   "s": 1,
-  "tag": "This lane has sunk about a metre into the ground",
+  "tag": "This lane drops down between its banks until they're about as high as your head",
   "text": [
-   "For about 80 metres, this lane is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name probably comes from how far it has sunk."
+   "The hollow is most likely the road, which has gone down so far into the ground that it's like a small valley of its own."
   ],
   "visit": "It's a lane now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
   "src": [
@@ -4956,410 +3984,6 @@
    [
     "Environment Agency laser survey",
     "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-puckruplanepuckrup",
-  "n": "Puckrup Lane",
-  "pl": "Puckrup, Gloucestershire",
-  "ll": [
-   [
-    -2.17721,
-    52.02585
-   ],
-   [
-    -2.17712,
-    52.02585
-   ],
-   [
-    -2.17696,
-    52.02589
-   ],
-   [
-    -2.17657,
-    52.02601
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 50 metres, this road is around two metres lower than the ground on both sides of it. Puck was a goblin, and there are places all over England named after him. This lane has its name from Puckrup, the hamlet that it goes to."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/122721208"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-gallowsgreenroadgallowsgreen",
-  "n": "Gallows Green Road",
-  "pl": "Gallows Green, Essex",
-  "ll": [
-   [
-    0.35941,
-    51.9184
-   ],
-   [
-    0.35916,
-    51.91835
-   ],
-   [
-    0.35864,
-    51.91832
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
-  "text": [
-   "For about 60 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. We haven't been able to find out who was hanged near here, or whether anybody was."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/126601711"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ]
- },
- {
-  "id": "m-romanroadcarmarthen",
-  "n": "Roman Road",
-  "pl": "Carmarthen, Carmarthenshire",
-  "ll": [
-   [
-    -4.30505,
-    51.84876
-   ],
-   [
-    -4.30483,
-    51.84853
-   ],
-   [
-    -4.30439,
-    51.84837
-   ],
-   [
-    -4.304,
-    51.84825
-   ],
-   [
-    -4.30289,
-    51.84805
-   ],
-   [
-    -4.30264,
-    51.84796
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
-  "text": [
-   "For about 200 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. It's called Roman Road, and we haven't been able to check how old it really is."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/54689889"
-   ],
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
-   ]
-  ]
- },
- {
-  "id": "m-glasshouseloansauchie",
-  "n": "Glasshouse Loan",
-  "pl": "Sauchie, Clackmannanshire",
-  "ll": [
-   [
-    -3.79896,
-    56.11536
-   ],
-   [
-    -3.79918,
-    56.11466
-   ],
-   [
-    -3.79939,
-    56.11399
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/87762058"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
-   ]
-  ]
- },
- {
-  "id": "m-sandyloanlauriston",
-  "n": "Sandy Loan",
-  "pl": "Lauriston, Falkirk",
-  "ll": [
-   [
-    -3.73682,
-    55.99474
-   ],
-   [
-    -3.73669,
-    55.99536
-   ],
-   [
-    -3.73656,
-    55.99599
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "The ground beside it is as much as five metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around three metres lower than the ground on both sides of it, and five metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/74542201"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
-   ]
-  ]
- },
- {
-  "id": "m-pilgrimswayredroses",
-  "n": "Pilgrims Way",
-  "pl": "Red Roses, Carmarthenshire",
-  "ll": [
-   [
-    -4.59977,
-    51.74846
-   ],
-   [
-    -4.60039,
-    51.74791
-   ],
-   [
-    -4.60074,
-    51.74747
-   ],
-   [
-    -4.60077,
-    51.74729
-   ],
-   [
-    -4.60073,
-    51.74711
-   ],
-   [
-    -4.60067,
-    51.74698
-   ],
-   [
-    -4.60056,
-    51.74686
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "This track has sunk about two metres into the ground",
-  "text": [
-   "For about 200 metres, this track is around two metres lower than the ground on both sides of it. We haven't been able to find out which pilgrims it was named after."
-  ],
-  "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/767253260"
-   ],
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
-   ]
-  ]
- },
- {
-  "id": "m-oldmilitaryroadfettercairn",
-  "n": "Old Military Road",
-  "pl": "near Fettercairn, Aberdeenshire",
-  "ll": [
-   [
-    -2.56794,
-    56.86927
-   ],
-   [
-    -2.56789,
-    56.86936
-   ],
-   [
-    -2.56758,
-    56.86962
-   ],
-   [
-    -2.56702,
-    56.86995
-   ],
-   [
-    -2.56684,
-    56.8701
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "The ground beside it is as much as four metres higher than the lane",
-  "text": [
-   "For about 120 metres, this lane is around two metres lower than the ground on both sides of it, and four metres lower in the deepest part. Roads like this one were made for soldiers in the 1700s, so that an army could get about in Scotland."
-  ],
-  "visit": "It's a lane now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/209667802"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
-   ]
-  ]
- },
- {
-  "id": "m-oldromanroadllanwern",
-  "n": "Old Roman Road",
-  "pl": "Llanwern, Newport",
-  "ll": [
-   [
-    -2.90582,
-    51.6119
-   ],
-   [
-    -2.90683,
-    51.61189
-   ],
-   [
-    -2.90734,
-    51.61185
-   ],
-   [
-    -2.90762,
-    51.61188
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "The ground beside it is as much as two metres higher than the road",
-  "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. It's called Old Roman Road, and we haven't been able to check how old it really is."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/226886519"
-   ],
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
-   ]
-  ]
- },
- {
-  "id": "m-stentonloanstenton",
-  "n": "Stenton Loan",
-  "pl": "Stenton, East Lothian",
-  "ll": [
-   [
-    -2.60959,
-    55.95587
-   ],
-   [
-    -2.6096,
-    55.95483
-   ],
-   [
-    -2.60964,
-    55.95438
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
-  "text": [
-   "For about 150 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. In Scotland a loan was a lane for taking animals out to graze and home again."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/60826748"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
-   ]
-  ]
- },
- {
-  "id": "m-darklanerossett",
-  "n": "Dark Lane",
-  "pl": "Rossett, Wrexham",
-  "ll": [
-   [
-    -2.99136,
-    53.10679
-   ],
-   [
-    -2.99211,
-    53.107
-   ],
-   [
-    -2.99278,
-    53.10719
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 110 metres, this road is around two metres lower than the ground on both sides of it. The name may well come from how little light gets down between the banks."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/24595914"
-   ],
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
    ]
   ]
  },
@@ -5383,9 +4007,9 @@
   ],
   "who": "people",
   "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
+  "tag": "The ground on both sides of this road is higher than your head",
   "text": [
-   "For about 150 metres, this road is around two metres lower than the ground on both sides of it. The name probably comes from how far it has sunk."
+   "The name is Old English. A hola weg was a hollow road, one that had sunk into the ground, and people were already using the word over a thousand years ago."
   ],
   "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
   "src": [
@@ -5396,186 +4020,6 @@
    [
     "Welsh Government laser survey",
     "https://datamap.gov.wales/maps/lidar-viewer/"
-   ]
-  ]
- },
- {
-  "id": "m-tudhopeloaningcastlewoodfarm",
-  "n": "Tudhope Loaning",
-  "pl": "Castlewood Farm, Scottish Borders",
-  "ll": [
-   [
-    -2.56252,
-    55.47876
-   ],
-   [
-    -2.56337,
-    55.47887
-   ],
-   [
-    -2.56391,
-    55.47882
-   ]
-  ],
-  "who": "drovers",
-  "s": 1,
-  "tag": "This road has sunk about two metres into the ground",
-  "text": [
-   "For about 100 metres, this road is around two metres lower than the ground on both sides of it. A loaning was a lane for taking animals out to graze and home again."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/103402016"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
-   ]
-  ]
- },
- {
-  "id": "m-ffosymynachstdavids",
-  "n": "Ffos Y Mynach",
-  "pl": "near St Davids, Pembrokeshire",
-  "ll": [
-   [
-    -5.23068,
-    51.88474
-   ],
-   [
-    -5.22995,
-    51.88453
-   ],
-   [
-    -5.22923,
-    51.88433
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
-  "text": [
-   "For about 120 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. The name means the Monk's Ditch."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/307508323"
-   ],
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
-   ]
-  ]
- },
- {
-  "id": "m-routeofromanroadgreenfield",
-  "n": "Route of Roman Road",
-  "pl": "Greenfield, Flintshire",
-  "ll": [
-   [
-    -3.224,
-    53.28463
-   ],
-   [
-    -3.22475,
-    53.28461
-   ],
-   [
-    -3.22542,
-    53.28459
-   ]
-  ],
-  "who": "people",
-  "s": 1,
-  "tag": "This track has sunk about a metre into the ground",
-  "text": [
-   "For about 100 metres, this track is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. It's marked on the map as the line of a Roman road."
-  ],
-  "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/398060538"
-   ],
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
-   ]
-  ]
- },
- {
-  "id": "m-saltersroadfala",
-  "n": "Salters' Road",
-  "pl": "Fala, Midlothian",
-  "ll": [
-   [
-    -2.91418,
-    55.84574
-   ],
-   [
-    -2.91393,
-    55.84551
-   ],
-   [
-    -2.9137,
-    55.84528
-   ]
-  ],
-  "who": "lantern",
-  "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
-  "text": [
-   "For about 60 metres, this road is around a metre lower than the ground on both sides of it, and two metres lower in the deepest part. Salters were people who sold salt, and they took it from place to place on horses."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/56318376"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
-   ]
-  ]
- },
- {
-  "id": "m-olddroveroadbroughton",
-  "n": "Old Drove Road",
-  "pl": "Broughton, Scottish Borders",
-  "ll": [
-   [
-    -3.41236,
-    55.61585
-   ],
-   [
-    -3.41268,
-    55.61605
-   ],
-   [
-    -3.41302,
-    55.61624
-   ]
-  ],
-  "who": "nobody",
-  "s": 1,
-  "tag": "This road has sunk about a metre into the ground",
-  "text": [
-   "For about 60 metres, this road is around a metre lower than the ground on both sides of it. A drove was a road for moving animals, and a flock or a herd going along it over and over again would have helped to wear it down."
-  ],
-  "visit": "It's an ordinary road with cars on it, and there may be nowhere to step out of the way.",
-  "src": [
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/10676323"
-   ],
-   [
-    "Scottish laser survey",
-    "https://remotesensingdata.gov.scot/"
    ]
   ]
  }

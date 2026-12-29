@@ -68,7 +68,7 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
   body.page{padding-top:var(--navh);padding-bottom:40px}
 }
 /* room for every link in the bar. Narrower than this, the rest are under More, as they are on a phone */
-@media(min-width:1240px){.sn-more{display:none}.sn-wide{display:flex!important}.sn-links>a{padding:0 12px}.sn-menu,.sn-shade{display:none!important}}
+@media(min-width:1420px){.sn-more{display:none}.sn-wide{display:flex!important}.sn-links>a{padding:0 12px}.sn-menu,.sn-shade{display:none!important}}
 .glyph{display:block;width:100%;height:100%;background:radial-gradient(60% 50% at 50% 62%,rgba(169,216,210,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.stones{background:radial-gradient(60% 50% at 50% 62%,rgba(207,186,92,.25),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.strange{background:radial-gradient(60% 50% at 50% 62%,rgba(212,143,102,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
