@@ -21,7 +21,7 @@
     const A = pool(), L = A.filter((p) => st.t === "" || p.g[2] === +st.t).sort(sorters[st.s]);
     $("#gfaces").innerHTML = [1, 2, 3, 4, 5].map((t) => '<button type="button" data-t="' + t + '" aria-pressed="' + (String(t) === st.t) + '">' + G.face(t) + "<b>" + tname(t) + "</b></button>").join("");
     $("#gn").innerHTML = "<span>" + (st.n === "" ? "Can you visit?" : esc(G.PLACE[st.n])) + "</span>"; $("#gn").classList.toggle("on", st.n !== ""); $("#gs").innerHTML = "<span>" + SORT[st.s] + "</span>";
-    $("#gcount").textContent = L.length ? L.length + (L.length === 1 ? " place" : " places") : "Nothing matches.";
+    $("#gcount").textContent = L.length ? L.length + (L.length === 1 ? " place" : " places") : "There are no places like that yet.";
     $("#gall").hidden = !(st.t || st.n || st.q);
     $("#gl").innerHTML = L.map((p) => '<li><a href="places/' + p.u + '/" data-p="' + p.id + '"><span class="gf">' + (p.g[2] ? G.face(p.g[2]) : "") + "</span><span class=\"gt\"><b>" + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="gw">' + tname(p.g[2]) + " &middot; " + esc(G.PLACE[p.g[3]]) + "</span>" + (p.g[0] ? G.when(p.g).map((x) => "<small>" + x[0] + ": " + esc(x[1]) + "</small>").join("") : "<small>Left ungraded</small>") + '</span><span class="gk">' + G.pic(p.g[3]) + "</span></a></li>").join("");
     const o = new URLSearchParams(); if (st.t !== "") o.set("temper", st.t); if (st.n !== "") o.set("place", st.n); if (st.s !== "worst") o.set("sort", st.s); if (st.q) o.set("q", st.q);

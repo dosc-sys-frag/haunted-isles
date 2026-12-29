@@ -40,7 +40,7 @@ def write():
 <img class="ev-im" loading="lazy" src="img/{im["f"]}.webp" width="{im["w"]}" height="{im["h"]}" alt="{e(im["alt"])}">
 <div data-next><p>{e(v["say"])}</p><dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in v["facts"])}</dl></div><p data-over hidden>{e(v["over"])}</p>
 <a class="go" href="{e(v["url"])}" target="_blank" rel="noopener"><span data-next>Get tickets from {e(v["by"])}</span><span data-over hidden>See {e(v["by"])}'s page</span></a><p class="ev-small" data-next>Check the times with them before you travel.</p></div>
-<h2>Where it's done</h2><ul class="ev-pl">{links}</ul>
+<h2>See it for yourself</h2><ul class="ev-pl">{links}</ul>
 <div class="cred"><h2>Sources and credits</h2><ul class="cr">{"".join(f"""<li><b>{e(x["what"])}</b><a href="{e(x['url'])}" target="_blank" rel="noopener">{e(x["who"])}</a></li>""" for x in c["credits"])}</ul></div></div></section>'''
         os.makedirs(url, exist_ok=True)
         open(url + 'index.html', 'w', encoding='utf8').write(f'''<!DOCTYPE html>

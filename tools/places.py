@@ -53,7 +53,7 @@ def page(p):
     S = {k: v.replace('<h3>', '<h2>').replace('</h3>', '</h2>') for k, v in SAY[p['id']].items()}
     near = ''.join(f'<a href="places/{BY[i]["u"]}/"><span>{e(BY[i]["n"])}</span><small>{miles(k)}</small></a>' for i, k in p['near'])
     LK = dict(ley='Ley', long='Long line', built='Built alignment', sky='Sun line', path='Corpse road', road='Old road')
-    on = '<h2>This place is on</h2><div class="near">' + ''.join(f'<a href="index.html#l-{i}"><span>{e(n)}</span><small>{LK[k]}</small></a>' for i, n, k in p['on']) + '</div>' if p.get('on') else ''
+    on = '<h2>Lines and old roads here</h2><div class="near">' + ''.join(f'<a href="index.html#l-{i}"><span>{e(n)}</span><small>{LK[k]}</small></a>' for i, n, k in p['on']) + '</div>' if p.get('on') else ''
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
