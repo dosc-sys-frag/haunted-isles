@@ -253,7 +253,7 @@
   }
   function openPlace(id, fromHash) {
     spot(null);
-    const p = byId[id]; if (!p) return; if (p.lite && !(tried === p)) return bring(p, fromHash); tried = null; st.view = "place"; st.cur = id; const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
+    const p = byId[id]; if (!p) return; if (p.lite && !(tried === p) && !Whole(p)) return bring(p, fromHash); tried = null; st.view = "place"; st.cur = id; const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
     if (!fromHash) history.replaceState(null, "", "#p-" + id);
     const order = st.order.includes(id) ? st.order : P.slice().sort(sorters.az).map((x) => x.id), i = order.indexOf(id);
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
@@ -504,6 +504,7 @@
       if (wf.length) toast(wf[0].properties.n + " accused of witchcraft, " + (wf[0].properties.pl || "this place"));
       else if (wide() ? st.view !== "list" : snap !== "peek") closeSheet();
     });
+    { let on = ""; map.on("mousemove", "places", (e) => { const i = e.features[0].properties.id; if (i !== on && byId[on = i]) More(byId[i]).catch(() => {}); }); }   /* a mouse over a light fetches what it says, ready for the click */
     for (const id of ["places", "ghosts", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", (e) => { if (e.originalEvent && st.where === "me" && gone()) st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
     /* town names arrive with the map's own pieces, sometimes just after it has stopped */
@@ -590,6 +591,6 @@
   { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 
   /* what people open next from here, fetched once the map has settled: the featured ghost and Places while the title is up, then the first of its pictures */
-  map.once("idle", () => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 4).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : [];
-    Ahead((F ? [F.story] : []).concat(["places.html"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "img/hub_moor.jpg", "data/words.json"])); });   /* the stories, so that a place opens with no signal */
+  map.once("idle", () => { Later(); const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 4).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : [];
+    Ahead((F ? [F.story] : []).concat(["places.html"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "img/hub_moor.jpg"])); });
 })();

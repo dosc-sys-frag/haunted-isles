@@ -41,7 +41,7 @@ def few(t):
     return o.strip()
 def split(g):
     """What the pages read in place of data/guide.json, which holds everything and is only for these tools and for the credits on About. js/pics.js puts them back together.
-    data/list.json: every place, with what a list, a card or the map shows. data/more/<id>.json: the rest of one place, fetched when it's opened. data/words.json: every place's story and visiting note, for a search, and for reading with no signal.
+    data/list.json: every place, with what a list, a card or the map shows. data/more/<id>.json: the rest of one place, fetched when it's opened. data/words.json: every place's story and visiting note. data/rest.json: every place's sources, credits and what's nearby. Those two are the second wave: they come in the background once the first is up, so that any place opens at once (James, 29 December 2026, 13:36: "loads the names etc. in the first wave and then after that it starts loading stories").
     A new field on a place goes in the list by itself. One that's long and only shows when the place is open goes in LONG."""
     LONG = ('story', 'rec', 'src', 'visit', 'near', 'ex', 'hear', 'site', 'file', 'tale', 'custom')
     on = {o[1] for s in J('data/shapes.json') for o in s.get('on', []) if o[0] == 'p'}; W = lambda f, o: open(f, 'w', encoding='utf8').write(json.dumps(o, ensure_ascii=False, separators=(',', ':')))
@@ -53,6 +53,7 @@ def split(g):
         return q
     W('data/list.json', dict({k: v for k, v in g.items() if k != 'witches'}, places=[light(p) for p in g['places']]))
     W('data/words.json', {p['id']: [p['story'], p['rec'], p['visit']] for p in g['places']})
+    W('data/rest.json', {p['id']: {k: p[k] for k in LONG + ('im', 'et') if k not in ('story', 'rec', 'visit') and p.get(k) is not None} for p in g['places']})
     os.makedirs('data/more', exist_ok=True); ids = {p['id'] for p in g['places']}
     for f in glob.glob('data/more/*.json'):
         if os.path.basename(f)[:-5] not in ids: os.remove(f)
