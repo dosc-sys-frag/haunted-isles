@@ -12,10 +12,10 @@
   };
   /* the places. data/guide.json, with every story in it, was over 400 KB before anything could be drawn, and grew with every county. Now there's a light list, and the rest of a place comes when it's opened (tools/build.py, split()).
      Guide(): the list, once for each page. More(p): the rest of one place, put on to p itself. Words(G): every story and visiting note, for a search. A page that asks for the list with a mark on it (tools/stamp.py) uses the copy on the phone at once */
-  let list = null, words = null; const coming = {}, quick = async (u, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
+  let list = null, words = null; const coming = {}, quick = async (u, ms, now) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, now ? { signal: c.signal, priority: "high" } : { signal: c.signal }); if (!r.ok) throw Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
   window.Guide = () => list || (list = Get((document.querySelector('link[href*="data/list.json"]') || {}).href || "data/list.json").then((G) => { G.places.forEach((p) => { p.lite = 1; }); G.witches = []; return G; }, (e) => { list = null; throw e; }));
   const some = () => words || (words = quick("data/words.json", 60000).catch((e) => { words = null; throw e; }));
-  More.early = (id) => coming[id] || (coming[id] = quick("data/more/" + id + ".json", 9000).catch(() => quick("data/more/" + id + ".json", 20000)).catch((e) => { delete coming[id]; throw e; }));
+  More.early = (id) => coming[id] || (coming[id] = quick("data/more/" + id + ".json", 9000, 1).catch(() => quick("data/more/" + id + ".json", 20000)).catch((e) => { delete coming[id]; throw e; }));
   async function More(p) {
     if (!p || !p.lite) return p;
     try { const m = await More.early(p.id); if (p.lite) { Object.assign(p, m); p.near = p.near || []; p.src = p.src || []; delete p.lite; } }
