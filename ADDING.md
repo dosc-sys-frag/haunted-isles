@@ -409,6 +409,8 @@ Agreed with James on 25 December 2026, after mock-ups. A screen is for reading t
 
 ## A person's own page
 
+**Signing in is never hidden behind joining** (James, 29 December 2026: "what happens if someone just wants to login?"). The join panel has "Already have an account? Sign in" under its heading, which swaps to a short form, and the short form has "New here? Get a free account". The menu has "Sign in" by Your Haunted Isles until they're in. Both lead to `account.html#signin`. The same email works on either form.
+
 `account.html` is "Your Haunted Isles": favourites, road trips and the ghost diary, and the home for anything else that is personal, now or later (James, 25 December 2026: "you need your own place where you have favs, ghost diary, ghost hunts and adventures and anything else that's personalised now or in the future"). It shows what is kept on this phone without signing in, and offers signing in at the foot. A new personal thing gets a section there, never a page that only its own button leads to. Anything that keeps something for a person says where it went and links to this page, as the message after the heart does. A link that means "sign in" goes to `account.html#in`.
 
 **Joining (James, 27 December 2026; the whole of it is on the project page `claude/BRIEF-ferryman-and-joining.md`).** Live since 28 December 2026.
