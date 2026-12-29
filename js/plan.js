@@ -4,9 +4,12 @@
   const $ = (s) => document.querySelector(s), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   /* a trail from before there were themes */
   { const h = location.hash; if (h.startsWith("#from=")) { location.replace((window.WENT && WENT["t-" + h.slice(6)]) || "themes.html"); return; } }
-  const PG = Get("data/guide.json"), P = await Trips.world(await PG), M = Object.fromEntries(P.map((p) => [p.id, p])), by = (x) => M[x];
+  const PG = Guide(), P = await Trips.world(await PG), M = Object.fromEntries(P.map((p) => [p.id, p])), by = (x) => M[x];
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
+  setTimeout(Later, 2500);   /* the stories, once the page is up */
   let src = "find", q = "", at = null, asked = null, most = 14, note = "", towns = 0, choosing = false, all = false, homeY = 0;
+  /* the stories, to look inside them. What matches by name is there straight away, and the rest when they've come */
+  let told = null; const searching = () => told || (told = PG.then(Words).then(() => { if (q) drawAdd(); }).catch(() => { told = null; }));
   let T = null, pick = null, picking = null, mini = null;
 
   /* ---------- arriving. A link can bring a trip with it (#k=), ask for a new one (#new) or for the ones already kept (#mine) */
@@ -58,7 +61,8 @@
     const no = ++towns; document.querySelectorAll("#src button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === src && !(src === "near" && at && at.id))); if (src === "map") { $("#add").innerHTML = $("#thlist").innerHTML = ""; $("#addnote").hidden = $("#moreb").hidden = true; return; }
     let h = "", t = "", say = "", more = false; const round = (a, L) => { const N = byMiles(a, L.filter((p) => p !== a)); more = N.length > most; return N.slice(0, most).map((x) => card(x[0], x[1])).join(""); };
     if (src === "find") {
-      const W = words(q), L = W.length ? P.filter((p) => W.every((w) => w.test([p.n, p.pl, p.nat, p.tag, p.story].join(" ").toLowerCase()))) : [], a = q ? await Panel.town(q, !L.length) : null; if (no !== towns) return;
+      if (q) searching();
+      const W = words(q), L = W.length ? P.filter((p) => W.every((w) => w.test([p.n, p.pl, p.nat, p.tag, p.story || ""].join(" ").toLowerCase()))) : [], a = q ? await Panel.town(q, !L.length) : null; if (no !== towns) return;
       if (a) { h = round(a, P); say = "Nearest to " + a.n + "."; } else if (!W.length) { const l = panel.last(); if (l) { h = round(l, P); say = "Nearest to " + l.n + "."; } else say = "Type a town, a county or the name of a ghost."; }
       else { L.sort((x, y) => W.filter((w) => w.test(y.n.toLowerCase())).length - W.filter((w) => w.test(x.n.toLowerCase())).length); h = L.slice(0, most + 16).map((p) => card(p)).join(""); more = L.length > most + 16; say = L.length ? L.length + (L.length === 1 ? " place." : " places.") : "Nothing matches. Try another word."; }
     } else if (src === "near") { if (at) { h = round(at, P); say = "Nearest to " + at.n + "."; } else say = note || "Looking for where you are."; }

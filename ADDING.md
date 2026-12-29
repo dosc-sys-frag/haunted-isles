@@ -245,6 +245,17 @@ A hidden hunt (James, 28 December 2026, 13:15: "absolutely loving the Ferryman s
 
 James, 28 December 2026: it "loads really slowly when you first go there". It fetched all of the map's data to fill the list of who took the pictures, which is folded away, and pictures several times bigger than they're drawn. The list is fetched when somebody opens it now (`js/read.js`). The top picture is `img/ab_wood_s.webp`, and each card in "From the files" has a small copy, `img/NAME_f.jpg`, which `tools/pages.py` makes by itself the first time. If a picture on a card is changed, delete its `_f.jpg` and build again.
 
+## The places, and what a page fetches
+
+`data/guide.json` holds everything about every place. **Only the tools read it, and the list of credits on About.** It was over 400 KB before anything could be drawn, and would have doubled with the rest of the counties (29 December 2026). `split()` in `tools/build.py` makes what the pages read, and `js/pics.js` puts it back together:
+
+- **`Guide()`** gives the light list, `data/list.json`: names, positions, kinds, top lines, gradings and the card's picture. Every place in it has `lite` until the rest has come.
+- **`await More(p)`** puts the rest of a place on to it (`data/more/<id>.json`): story, visiting note, sources, nearby, credits. Do this before showing anything from it. `Entry.open` and the map do it by themselves.
+- **`Later()`** is the second wave (James, 29 December, 13:36): every story (`data/words.json`), then the rest of every place (`data/rest.json`), in the background once the map, Places or Trips is up. After that any place opens at once, with or without a signal. One that's opened before then is fetched by itself, ahead of the rest.
+- **`Words(G)`** puts the stories on to the places, for a search.
+- **A new field on a place** goes in the list by itself. If it's long and only shows when the place is open, put it in `LONG` in `split()`.
+- `check.py` stops if a script fetches the big file.
+
 ## How the veil loads
 
 James, 29 December 2026: the loading of the veil is "one of my biggest issues", "the skyline and ground should be sooner rather than later as it starts to feel like you're in a place", and "allow for a bad connection due to lack of data or being indoors".

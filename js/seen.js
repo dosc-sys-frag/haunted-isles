@@ -103,7 +103,7 @@
   /* #write is a new page in the diary. #tell is the same page, opened from the ferryman's. #tell=ID is somebody coming back from paying the fare to send what they wrote. */
   /* #scan=ID is somebody who has just scanned that ghost in the veil, and #at=ID somebody who has only got to the place. The same ghost on the same day is the same page */
   async function page(id, sc) {
-    let W = null; try { const G = await Get("data/guide.json"), b = sc && Reading.book(G, await Get("data/ghosts.json"))[id], p = G.places.find((x) => x.id === id), h = G.haunts.find((x) => x[6] === id); W = b ? { n: b.n, pl: b.pl, sc: [b.n, ...Reading.lines(b.r), "https://thehauntedisles.co.uk/" + b.u].join("\n") } : p ? { n: p.n, pl: p.pl } : h ? { n: h[2], pl: h[7] } : null; } catch (e) { /* no signal: a blank page is better than none */ }
+    let W = null; try { const G = await Guide(), b = sc && Reading.book(G, await Get("data/ghosts.json"))[id], p = G.places.find((x) => x.id === id), h = G.haunts.find((x) => x[6] === id); W = b ? { n: b.n, pl: b.pl, sc: [b.n, ...Reading.lines(b.r), "https://thehauntedisles.co.uk/" + b.u].join("\n") } : p ? { n: p.n, pl: p.pl } : h ? { n: h[2], pl: h[7] } : null; } catch (e) { /* no signal: a blank page is better than none */ }
     if (now) return; if (!W) return write(); const E = (await Diary.every()).filter((x) => x.k === K && some(x)), had = W.sc && E.find((x) => new Date(made(x)).toDateString() === new Date().toDateString() && parts(x.t || "")[SC] === W.sc); if (now) return; if (had) return write(had);
     const d = new Date(); write({ k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), p: [], t: [["Where", [W.n, W.pl].filter(Boolean).join(", ")], ["When", d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })], [SC, W.sc]].filter((x) => x[1]).map((x) => x[0] + ":\n" + x[1]).join("\n\n") });
   }
@@ -115,6 +115,6 @@
     if (!e) { try { const v = JSON.parse(sessionStorage.getItem("hi-tell")); if (v && v.id === id) { e = { k: K, id, t: v.t, p: [] }; await Diary.put(e); } } catch (x) {} }   /* a device that was somebody else's is cleared when a new person signs in */
     if (e) { write(e); mode(true); if (Account.has()) sheet(true); }
   }; asked(); addEventListener("hashchange", asked);
-  try { by = Object.fromEntries((await Trips.world(await Get("data/guide.json"))).map((p) => [p.id, p])); } catch (e) { /* the names of places are extra */ }
+  try { by = Object.fromEntries((await Trips.world(await Guide())).map((p) => [p.id, p])); } catch (e) { /* the names of places are extra */ }
   await draw();
 })();

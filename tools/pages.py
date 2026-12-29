@@ -7,6 +7,7 @@ _c=json.load(open('data/crops.json')); _N=[(x[0],x[1],d[0]) for x in _c['c'] for
 CROPNEAR=sum(math.hypot((x+1.854)*70,(y-51.4286)*111.3)<15 for x,y,_ in _N); CROPY=[int(d[-4:]) for _,_,d in _N]
 import customs
 from head import head as HEAD_, seen, crumbs, NOSCRIPT, SLUG
+LIST='<link rel="preload" as="fetch" href="data/list.json" crossorigin>\n'   # the light list of places, asked for as the page opens. tools/stamp.py marks it, so that a copy on the phone is used at once
 def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
     for a,v in (('@ANC@','{:,}'.format(len(json.load(open('data/ancient.json'))))),('@CROPS@',CROPS),('@CROPNEAR@',CROPNEAR),('@CY0@',min(CROPY)),('@CY1@',max(CROPY))): body=body.replace(a,str(v))
     body=re.sub(r'index\.html#p-([\w-]+)"',lambda m:f'places/{SLUG[m[1]]}/" data-p="{m[1]}"',body)  # the page for a place; js/nav.js opens it on the map when it is tapped
@@ -24,7 +25,7 @@ def page(name,key,title,desc,body,scripts=('js/read.js',),extra=''):
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css" rel="stylesheet">
 <link href="css/read.css" rel="stylesheet">
-'''+extra+'''</head>
+'''+(LIST if name in ('places.html','plan.html','trip.html','themes.html') else '')+extra+'''</head>
 <body class="page" data-page="'''+key+'''">
 <main>
 '''+body+'''

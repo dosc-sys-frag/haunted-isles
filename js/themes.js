@@ -2,7 +2,7 @@
 (async function () {
   "use strict";
   const $ = (s) => document.querySelector(s), wide = matchMedia("(min-width:900px)"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const G = await Get("data/guide.json"), by = Object.fromEntries(G.places.map((p) => [p.id, p])), TH = await Themes(by), { T, esc } = TH;
+  const G = await Guide(), by = Object.fromEntries(G.places.map((p) => [p.id, p])), TH = await Themes(by), { T, esc } = TH;
   const st = { q: "", at: null, on: new Set(), v: "list" }; let shown = [], word = false, note = "", no = 0, sel = null, map = null, making = null, thread = null, cv = null;
   /* what was chosen is remembered for the visit, so that coming back from a theme finds the same list */
   const K = "hi-themes", keep = () => { try { sessionStorage.setItem(K, JSON.stringify({ q: st.q, at: st.at, on: [...st.on], v: st.v })); } catch (e) {} };

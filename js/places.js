@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const went = window.WENT && WENT[location.hash.slice(1)]; if (went) { location.replace(went); return; }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const G = await Get("data/guide.json"), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
+  const G = await Guide(), P = G.places, by = Object.fromEntries(P.map((p) => [p.id, p]));
   /* one picture to a card, the same as pic() in tools/places.py: the 640 copy on a phone, and the full one on a sharp screen on a computer */
   const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" srcset="img/' + f + '_m.webp 640w, img/' + f + '.webp 1000w" sizes="(min-width:900px) 480px, 200px" style="background:#0f1614' + (at ? ";object-position:" + at : "") + '" alt="">';
   /* the row for the time of year, at the top, while there is a featured ghost (js/featured.js) */
@@ -27,7 +27,7 @@
   const io = window.IntersectionObserver && new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const r = e.target, im = [...r.querySelectorAll("img")]; io.unobserve(r); const go = () => { const n = Math.ceil((r.scrollLeft + r.clientWidth) / ((r.firstElementChild || r).offsetWidth + 12)) + 3; im.slice(0, n).forEach((i) => { i.loading = "eager"; }); }; go(); r.addEventListener("scroll", go, { passive: true }); }), { rootMargin: "250px 0px" });
   if (io) document.querySelectorAll("#themes .reel").forEach((r) => io.observe(r));
   /* every card here opens on the map, so the map is fetched while the page is being looked at */
-  setTimeout(() => Ahead(MAPPARTS), 1200);
+  setTimeout(() => { Ahead(MAPPARTS); }, 1200); addEventListener("load", () => setTimeout(Later, 4000)); if (document.readyState === "complete") setTimeout(Later, 4000);   /* and the stories after that */
   const st = { k: "all", q: "", nat: "", sort: "az" };
   [...new Set(P.map((p) => p.nat))].sort().forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("#pn").appendChild(o); });
   const sorters = { az: (a, b) => a.n.replace(/^The /, "").localeCompare(b.n.replace(/^The /, "")), north: (a, b) => b.lat - a.lat };
@@ -47,11 +47,13 @@
     const n = (st.k !== "all") + !!st.nat; $("#pfb span").textContent = n ? "Filter (" + n + ")" : "Filter"; $("#pfb").classList.toggle("on", !!n);
     if (list) draw(); else $("#cohit").hidden = true; return list;
   }
+  /* the stories, to look inside them. What matches by name is there straight away, and the rest when they've come */
+  let told = 0; const searching = () => { if (told) return; told = 1; Words(G).then(() => { told = 2; if (st.q) draw(); }, () => { told = 0; }); }; $("#pq").addEventListener("focus", searching);
   function draw() {
-    const now = JSON.stringify([st, ANC.length, st.k === "fav" && window.Trips ? Trips.favIds() : 0]); if (now === drawn) return; drawn = now;
+    if (st.q) searching(); const now = JSON.stringify([st, ANC.length, told === 2, st.k === "fav" && window.Trips ? Trips.favIds() : 0]); if (now === drawn) return; drawn = now;
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?"))), hit = (t) => words.every((w) => w.test(t.toLowerCase()));
     const fav = st.k === "fav" && window.Trips ? new Set(Trips.favIds()) : null;
-    const list = (fav ? P.concat(ANC) : P).filter((p) => (fav ? fav.has(p.id) : st.k === "all" || p.k === st.k) && (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.tag, p.story].join(" "))).sort(sorters[st.sort]);
+    const list = (fav ? P.concat(ANC) : P).filter((p) => (fav ? fav.has(p.id) : st.k === "all" || p.k === st.k) && (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.tag, p.story || ""].join(" "))).sort(sorters[st.sort]);
     if (words.length) { const near = (p) => (hit(p.n) ? 0 : hit(p.n + " " + p.pl) ? 1 : 2); list.sort((a, b) => near(a) - near(b)); }   /* what it is called, then where it is, then what is said about it */
     const hs = st.k !== "all" && st.k !== "haunt" ? [] : H.filter((h) => (!st.nat || h[10] === st.nat) && hit([h[2], h[3], h[5], h[7], h[10]].join(" ")));
     const old = st.k === "stones" || (st.k === "all" && words.length) ? OLD.filter((p) => (!st.nat || p.nat === st.nat) && hit([p.n, p.pl, p.nat, p.story].join(" "))).sort(sorters[st.sort]) : [], all = list.length + (words.length || st.k === "stones" ? old.length + hs.length : 0);
