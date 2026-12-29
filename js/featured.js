@@ -3,7 +3,7 @@
    the first screen of the story) and the different light on the map all go by themselves. `id` is the place on the map; `story` is the page
    the title screen opens; `snow` is whether any falls on the title screen, Places and the story's opening. James had it taken off everywhere but the almanac on
    29 December 2026 (22:56), so leave it false unless he asks for it; `snowTo` is the part of the story where the snow stops, as the view moves on to the next part. */
-window.HI_FEATURED = { id: "oxney", edition: "Christmas Edition", more: "Then explore the other ‘Places’ around the isles", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: false, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
+window.HI_FEATURED = { id: "oxney", edition: "", more: "Then explore the other ‘Places’ around the isles", name: "The Grey Lady of Oxney Bottom", story: "story-oxney.html", snow: false, snowTo: "stairs", from: "2026-12-24", until: "2027-01-06" };
 
 /* The row at the top of Places while the featured ghost is up: [place, when, a line about it, another picture if the usual one is wrong for the season]. The lines are the calendar's. */
 window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
@@ -42,7 +42,7 @@ window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
   /* Places: the same snow over the top of the page, gone by the time the reader is past the first row */
   if (document.body.dataset.page === "places") { if (F.snow) { document.body.classList.add("snowy"); Snow(document.body, () => { const t = document.getElementById("themes"); return t && t.hidden ? 0 : Math.max(0, Math.min(1, 1.5 - scrollY / (innerHeight * 0.6))); }); } return; }
   if (!cover) return;
-  /* which edition it is, under the title, and the way to the rest of the row on Places */
+  /* which edition it is, under the title (James had "Christmas Edition" taken off on 29 December 2026, 23:22, so it's empty), and the way to the rest of the row on Places */
   if (F.edition) { const p = document.createElement("p"); p.className = "cv-ed"; p.textContent = F.edition; frame.querySelector("h1").after(p); }
   const left = F.row ? F.row.list.length - 1 : 0;
   const m = document.createElement("a"); if (F.more && left > 1) { m.className = "cv-more"; m.href = "places.html"; m.draggable = false; m.textContent = F.more.replace("#", left); frame.insertBefore(m, tease); }
