@@ -29,15 +29,15 @@ if (location.hash.length < 2 || location.hash === "#map") { HI_STILL = new Image
 /* and no flash of the title screen for somebody who has seen it */
 try { if (location.hash.length > 1 || sessionStorage.getItem("hi-cover") === "1") document.documentElement.classList.add("seen"); } catch (e) {}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="font" type="font/woff2" href="fonts/spectral-400-v15.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/fell-v14.woff2" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preload" as="fetch" fetchpriority="low" href="data/list.json?v=ac83a64b" crossorigin>
 <link rel="preload" as="fetch" href="https://tiles.openfreemap.org/styles/dark" crossorigin>
 <link rel="preload" as="script" fetchpriority="low" href="js/maplibre-4.7.1.js">
 <link rel="preload" as="script" href="js/app.js?v=dade515f">
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/maplibre-4.7.1.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="css/base.css?v=24cbda3c" rel="stylesheet">
+<link href="css/base.css?v=4aa49aa1" rel="stylesheet">
 <link href="css/app.css?v=74484c4c" rel="stylesheet">
 <link rel="stylesheet" href="css/shapes.css?v=fcf5c9ef">
 <link rel="stylesheet" href="css/coins.css?v=2e416369">
