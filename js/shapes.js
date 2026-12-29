@@ -39,7 +39,7 @@ window.Shapes = function (o) {
   function onIt(s) {
     const row = (x, i) => { const y = thing(s, i); return '<li><button type="button" class="row" data-s="' + i + '">' + (y.pic ? '<span class="ph"><img loading="lazy" src="img/' + y.pic + '"' + (y.im ? o.crop(y.im) : "") + ' alt=""></span>' : "") + "<span><b>" + esc(y.n) + '</b><span class="pl">' + esc(y.pl) + '</span><span class="tg">' + esc(y.tag || y.short) + "</span></span></button></li>"; };
     const list = (c) => s.on.map((x, i) => (x[6] === c ? row(x, i) : "")).join(""), on = list(0), near = list(1);
-    return (on ? "<h3>What's on it</h3><ul class=\"rows onl\">" + on + "</ul>" : "") + (near ? "<h3>Close to it</h3><ul class=\"rows onl\">" + near + "</ul>" : "");
+    return (on ? "<h3>Places on the shape</h3><ul class=\"rows onl\">" + on + "</ul>" : "") + (near ? "<h3>Places nearby</h3><ul class=\"rows onl\">" + near + "</ul>" : "");
   }
   /* i: which light on it, or -1 for the shape itself. It says what is open in the address, so that it can be sent to somebody or come back to */
   function open(id, i, quick) {

@@ -174,7 +174,7 @@
     if (geo) { if (sch) body.appendChild(el("h3", "more", "Secret geometry")); body.appendChild(geo); }
     if (leys.length) { if (sch || geo) body.appendChild(el("h3", "more", "Lines and old roads")); const ul = el("ul", "rows"); leys.forEach((l) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph ley' + (isRoad(l) ? " road" : "") + '">' + LEYKIND[l.k] + "</span><span><b>" + esc(l.n) + '</b><span class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + " &middot; " + miles(l.km) + ' long</span><span class="tg">' + esc(l.note) + "</span></span>"; b.addEventListener("click", () => openLey(l.id)); li.appendChild(b); ul.appendChild(li); }); body.appendChild(ul); }
     put(items.length ? "A bit further away" : "The nearest", more, 8); put("Crop circles", cc, st.on.has("crop") ? 60 : 8); put("Also mentioned in", said, 40);
-    if (sch && !items.length && !near.length && !said.length && !leys.length && !cc.length && !geo) body.appendChild(el("p", "empty", "Nothing matches. Try another word."));
+    if (sch && !items.length && !near.length && !said.length && !leys.length && !cc.length && !geo) body.appendChild(el("p", "empty", "We couldn't find that. Try a town, a county or a ghost."));
     body.scrollTop = 0; highlight(null, null);
   }
 
@@ -211,7 +211,7 @@
   }
   /* the leys and old roads a place stands on, each one opening. LINESOF is made from what tools/lines.py worked out */
   const LINESOF = {}; L.forEach((l) => (l.on || []).forEach((o) => (LINESOF[o[1]] = LINESOF[o[1]] || []).push(l)));
-  const onLines = (id) => LINESOF[id] ? '<h3>This place is on</h3><div class="near">' + LINESOF[id].map((l) => '<button type="button" data-ley="' + l.id + '"><span>' + esc(l.n) + "</span><small>" + LEYKIND[l.k] + "</small></button>").join("") + "</div>" : "";
+  const onLines = (id) => LINESOF[id] ? '<h3>Lines and old roads here</h3><div class="near">' + LINESOF[id].map((l) => '<button type="button" data-ley="' + l.id + '"><span>' + esc(l.n) + "</span><small>" + LEYKIND[l.k] + "</small></button>").join("") + "</div>" : "";
   const wireLines = (c) => c.querySelectorAll("[data-ley]").forEach((b) => b.addEventListener("click", () => openLey(b.dataset.ley)));
   /* ---------- a light touched on a phone: a card first, and the whole entry only if they ask for it (James, 28 December 2026, after mock-ups).
      The arrows go to the next nearest place and the one after, never by where the visitor is, because most people have their location switched off. A link to a place, and a place picked from a list, still open in full ---------- */
@@ -249,7 +249,7 @@
   /* the rest of a place is fetched when it's opened. It's nearly always there within a blink, and if it isn't, its name, picture and top line are */
   let tried = null; function bring(p, fromHash) {
     st.view = "place"; st.cur = p.id; const slow = setTimeout(() => { if (st.view !== "place" || st.cur !== p.id) return; head.innerHTML = "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small></span>"; body.innerHTML = '<div class="detail">' + (p.im ? '<div class="d-img"><img src="img/' + p.im.f + '_t.jpg" alt="" style="aspect-ratio:4/3;width:100%"></div>' : "") + '<p class="tag">' + esc(p.tag) + "</p></div>"; body.scrollTop = 0; if (snap === "peek") setSnap("half"); }, 220);
-    More(p).catch(() => { p.story = p.story || ""; p.rec = p.rec || "The rest of this couldn't be fetched. Open it again when you have a signal."; p.visit = p.visit || ""; p.near = p.near || []; p.src = p.src || []; }).then(() => { clearTimeout(slow); if (st.view !== "place" || st.cur !== p.id) return; tried = p; openPlace(p.id, fromHash); });
+    More(p).catch(() => { p.story = p.story || ""; p.rec = p.rec || "The rest of the story hasn't loaded. Open it again when you've got a signal."; p.visit = p.visit || ""; p.near = p.near || []; p.src = p.src || []; }).then(() => { clearTimeout(slow); if (st.view !== "place" || st.cur !== p.id) return; tried = p; openPlace(p.id, fromHash); });
   }
   function openPlace(id, fromHash) {
     spot(null);
@@ -349,7 +349,7 @@
     const named = new Set(stops.filter(Boolean).map((f) => f.id)), also = (l.on || []).filter((o) => !named.has(o[1])), goOn = (o) => o[0] === "p" ? openPlace(o[1]) : o[0] === "a" ? (A.find((x) => x.id === o[1]) || {}).i != null && openAncient(A.find((x) => x.id === o[1]).i) : openHaunt(H.find((x) => x.id === o[1]).i);
     let h = (l.im ? Entry.photo({ im: l.im, n: l.n }) : "") + '<div class="eyebrow">' + LEYKIND[l.k] + '</div><h2>' + esc(l.n) + '</h2><p class="pl">' + esc(l.who) + (l.y > 0 ? ", " + l.y : "") + '</p><p class="tag">' + esc(l.note) + "</p>" + (l.story || []).map((t) => "<p>" + esc(t) + "</p>").join("");
     h += '<div class="acts"><button type="button" class="warm" data-a="zoom">Show the whole line</button><button type="button" data-a="share">Share</button></div>';
-    h += "<h3>" + (l.k === "sky" || l.k === "path" || l.k === "road" ? "Where it runs" : "Places on the line") + "</h3><ol>" + l.m.map((m, i) => "<li>" + (stops[i] ? '<button type="button" class="lk" data-stop="' + i + '">' + esc(m) + "</button>" : esc(m)) + "</li>").join("") + "</ol>";
+    h += "<h3>" + (l.k === "road" ? "Where the road goes" : l.k === "path" ? "Where the path goes" : l.k === "sky" ? "Where the line goes" : "Places on the line") + "</h3><ol>" + l.m.map((m, i) => "<li>" + (stops[i] ? '<button type="button" class="lk" data-stop="' + i + '">' + esc(m) + "</button>" : esc(m)) + "</li>").join("") + "</ol>";
     /* each with its picture and its line, as in the list, so that a road or a ley can be followed from one thing to the next */
     const thing = (o) => o[0] === "p" ? byId[o[1]] : o[0] === "a" ? A.find((x) => x.id === o[1]) : H.find((x) => x.id === o[1]);
     const onRow = (o, i) => { const x = thing(o); if (!x) return ""; const pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : "", sub = o[0] === "p" ? x.tag : o[0] === "h" ? x.t : (x.s || "").split(". ")[0] + "."; return '<li><button type="button" class="row" data-on="' + i + '">' + (pc ? '<span class="ph"><img loading="lazy" src="img/' + pc + '.jpg"' + (window.Trips ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + "<span><b>" + esc(x.n) + '</b><span class="pl">' + esc(x.pl || "") + '</span><span class="tg">' + esc(sub) + "</span></span></button></li>"; };

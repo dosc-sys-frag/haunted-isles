@@ -14,7 +14,7 @@
     if (st.q) {
       const W = st.q.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?"))), all = (s) => W.every((w) => w.test(s.toLowerCase())), town = await Panel.town(st.q, false); if (mine !== no) return;
       const N = L.filter((t) => all(t.n)), M = L.filter((t) => !N.includes(t) && (all(t.line) || t.P.some((p) => all(p.n + " " + p.pl))));
-      if (town) at = town; else if (N.length || M.length) { L = N.concat(M); word = true; } else { const t2 = await Panel.town(st.q, true); if (mine !== no) return; if (t2) at = t2; else { L = []; note = "Nothing matches. Try a town, or another word."; } }
+      if (town) at = town; else if (N.length || M.length) { L = N.concat(M); word = true; } else { const t2 = await Panel.town(st.q, true); if (mine !== no) return; if (t2) at = t2; else { L = []; note = "We couldn't find that. Try a town or a county."; } }
     }
     const s = TH.sort(L, at), rows = (A) => (A.length ? '<ul class="th-rows">' + A.map((t) => TH.row(t, at && s.D.get(t), at)).join("") + "</ul>" : ""), head = (h, A) => (A.length ? '<h2 class="gh">' + h + "</h2>" + rows(A) : "");
     const you = at && (at.n === "you" ? "you" : at.n); shown = word ? L : s.near.concat(s.wide, s.far);
