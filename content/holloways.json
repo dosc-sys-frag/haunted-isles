@@ -448,5 +448,741 @@
     "https://en.wikipedia.org/wiki/Y_Gododdin"
    ]
   ]
+ },
+ {
+  "id": "oldcharltonroad",
+  "n": "Old Charlton Road",
+  "pl": "Dover, Kent",
+  "ll": [
+   [
+    1.30738,
+    51.13449
+   ],
+   [
+    1.30736,
+    51.13441
+   ],
+   [
+    1.3073,
+    51.1344
+   ],
+   [
+    1.30727,
+    51.13449
+   ],
+   [
+    1.30746,
+    51.13492
+   ],
+   [
+    1.30775,
+    51.13526
+   ],
+   [
+    1.30841,
+    51.13574
+   ],
+   [
+    1.30919,
+    51.13621
+   ],
+   [
+    1.30934,
+    51.13644
+   ],
+   [
+    1.3096,
+    51.13662
+   ]
+  ],
+  "who": "funeral",
+  "tag": "The Romans are thought to have marched out of Dover this way, and it has sunk well below the park beside it",
+  "text": [
+   "You can walk up the bottom of Old Charlton Road with the grass of Connaught Park above your head. The Romans had a fort at Dover and another one at Richborough, and this is thought to be how they got from one to the other. If you carry on over the top, part of the way is still called the Roman Road.",
+   "Dover has its cemeteries up there now, and people have been following coffins up this hill for more than a hundred and fifty years. They weren't the first. In 1864 a small cemetery was found near the bottom of the hill, and the people in it were Romans."
+  ],
+  "visit": "It's an ordinary road with cars on it. The best place to see how far it has sunk is beside Connaught Park, near the bottom.",
+  "src": [
+   [
+    "The Dover Historian, on the old roads",
+    "https://doverhistorian.com/2014/04/30/turnpikes/"
+   ],
+   [
+    "Kent Historic Environment Record, the Roman cemetery",
+    "https://heritage.kent.gov.uk/Monument/MKE116908"
+   ],
+   [
+    "Kent Historic Environment Record, the Jewish cemetery",
+    "https://heritage.kent.gov.uk/Monument/MKE123512"
+   ]
+  ]
+ },
+ {
+  "id": "thorntonlane",
+  "n": "Thornton Lane",
+  "pl": "near Eastry, Kent",
+  "ll": [
+   [
+    1.29656,
+    51.24272
+   ],
+   [
+    1.29532,
+    51.24161
+   ],
+   [
+    1.29473,
+    51.24102
+   ],
+   [
+    1.29417,
+    51.24062
+   ],
+   [
+    1.29366,
+    51.23985
+   ],
+   [
+    1.29213,
+    51.23836
+   ],
+   [
+    1.29107,
+    51.23743
+   ],
+   [
+    1.29043,
+    51.23693
+   ],
+   [
+    1.28994,
+    51.23664
+   ],
+   [
+    1.28905,
+    51.2362
+   ],
+   [
+    1.28839,
+    51.2358
+   ],
+   [
+    1.2878,
+    51.2354
+   ],
+   [
+    1.28725,
+    51.23491
+   ],
+   [
+    1.28583,
+    51.23387
+   ],
+   [
+    1.28542,
+    51.23345
+   ],
+   [
+    1.28454,
+    51.23264
+   ],
+   [
+    1.2841,
+    51.23211
+   ],
+   [
+    1.28333,
+    51.23146
+   ]
+  ],
+  "who": "drovers",
+  "tag": "This old way from Sandwich leads to a place called Golgotha, where there were skeletons in the ground",
+  "text": [
+   "If you walked south-west along Thornton Lane and kept going, past Elvington and through a wood, you'd come out after a few miles at a place called Golgotha. In the Bible that's the hill where Christ was crucified, and it means the place of the skull. This one is only a few fields in Kent. But in the 1700s a clergyman called Bryan Faussett came and dug there, and he found people who had been buried for more than a thousand years, and the ashes of some Romans as well.",
+   "Most of the lane has sunk into the side of the hill, and there's a bank like a small cliff along one side, thirteen feet high in places, with only just enough room at the bottom for a car. It was part of a track that ran for ten miles, from Sandwich up to the church at Wootton. The records that were kept of the farms along here, more than five hundred years ago, call Thornton Lane the King's road."
+  ],
+  "visit": "A very narrow road, so go slowly if you're driving and listen for cars if you're on foot. South of Thornton it carries on as a grassy track.",
+  "src": [
+   [
+    "M. M. O'Grady, Hedgerows and Tracks, Archaeologia Cantiana",
+    "https://www.kentarchaeology.org.uk/journal/94/hedgerows-and-tracks"
+   ]
+  ]
+ },
+ {
+  "id": "radegundsway",
+  "n": "The way up to St Radegund's Abbey",
+  "pl": "Hougham, near Dover, Kent",
+  "ll": [
+   [
+    1.24434,
+    51.13319
+   ],
+   [
+    1.24461,
+    51.13332
+   ],
+   [
+    1.24501,
+    51.13364
+   ],
+   [
+    1.24536,
+    51.13384
+   ],
+   [
+    1.24636,
+    51.13461
+   ],
+   [
+    1.24655,
+    51.13471
+   ],
+   [
+    1.24677,
+    51.13477
+   ],
+   [
+    1.24732,
+    51.13521
+   ],
+   [
+    1.2476,
+    51.13537
+   ],
+   [
+    1.24819,
+    51.13563
+   ]
+  ],
+  "who": "pilgrims",
+  "tag": "The abbot who lived at the top was taken to court in 1303, for seizing a man on the road and stealing his horse",
+  "text": [
+   "The path comes up out of the Alkham valley to St Radegund's Abbey, and it has worn down about six feet into the chalk on the way. The abbey is in ruins now, on a farm. In 1303 it belonged to Abbot William and his canons, who dressed in white, and that was the year when they were accused of robbery.",
+   "The man they had stopped was called Solomon de Wengham, and he was a canon himself, at Bayham Abbey in Sussex. They'd met him on the road at Ash, near Wingham, and had taken his horse and saddle, his prayer book, and a purse with 48 shillings in it. Abbot William told the court that he'd been sent to do it. Solomon was a rebel, he said, and he had orders from the head of all their abbeys, in France, to bring him to St Radegund's to be punished. As for the purse, there had only been four shillings and ninepence in it. The jury believed Abbot William, and let him go."
+  ],
+  "visit": "The path is marked on the map as ER261, and it leaves Ingleton Wood Road to the west of the abbey. It's steep, and slippery after rain. The ruins are on a working farm, and you can see them from the road.",
+  "src": [
+   [
+    "The Dover Historian, on St Radegund's Abbey",
+    "https://doverhistorian.com/2013/09/14/st-radegunds-abbey/"
+   ],
+   [
+    "The laser survey of the ground, Environment Agency",
+    "https://environment.data.gov.uk/survey"
+   ]
+  ]
+ },
+ {
+  "id": "whitehorseway",
+  "n": "The hollow way by the White Horse Stone",
+  "pl": "Aylesford, near Maidstone, Kent",
+  "ll": [
+   [
+    0.5159,
+    51.31502
+   ],
+   [
+    0.51562,
+    51.31501
+   ],
+   [
+    0.51574,
+    51.3153
+   ],
+   [
+    0.51798,
+    51.31679
+   ],
+   [
+    0.51945,
+    51.31824
+   ],
+   [
+    0.52149,
+    51.31906
+   ],
+   [
+    0.52272,
+    51.31986
+   ]
+  ],
+  "who": "nobody",
+  "tag": "A lean grey dog as big as a calf came after two men near here, and followed them as far as the stone",
+  "text": [
+   "There are two hollow ways here. One was out in the fields below the Downs, and it had been filled in and ploughed over and forgotten, until the railway to the Channel Tunnel was built and somebody found the cobbles at the bottom, with ruts in them from the carts. The other is still there to be walked. It starts close to the White Horse Stone and climbs up through Westfield Wood.",
+   "People who have looked into it think that the White Horse Stone is the one that a vicar was writing about in the 1800s, when he called it the Druid Stone. He was walking home to Burham with a friend, after a visit to Boxley Church, and a dog came after them. It was a thin grey dog with its ears standing up, and it was the size of a calf. It was still behind them when they got to the stone."
+  ],
+  "visit": "The stone is beside the Pilgrims Way, at the foot of Westfield Wood, and a path goes up through the trees from there. It's steep, and slippery after rain.",
+  "src": [
+   [
+    "White Horse Stone, Wikipedia, from Fran and Geoff Doel, Folklore of Kent",
+    "https://en.wikipedia.org/wiki/White_Horse_Stone"
+   ],
+   [
+    "Kent Historic Environment Record, the hollow way in Westfield Wood",
+    "https://heritage.kent.gov.uk/Monument/MKE77414"
+   ],
+   [
+    "Kent Historic Environment Record, the one under the field",
+    "https://heritage.kent.gov.uk/Monument/MKE44495"
+   ],
+   [
+    "Kent Historic Environment Record, the Saxon grave",
+    "https://heritage.kent.gov.uk/Monument/MKE44493"
+   ]
+  ]
+ },
+ {
+  "id": "hollingbournehill",
+  "n": "Hollingbourne Hill",
+  "pl": "Hollingbourne, near Maidstone, Kent",
+  "ll": [
+   [
+    0.64304,
+    51.26765
+   ],
+   [
+    0.64321,
+    51.2679
+   ],
+   [
+    0.64367,
+    51.26822
+   ],
+   [
+    0.64458,
+    51.26896
+   ],
+   [
+    0.64517,
+    51.26927
+   ],
+   [
+    0.6476,
+    51.27004
+   ],
+   [
+    0.64847,
+    51.27039
+   ],
+   [
+    0.64934,
+    51.27078
+   ],
+   [
+    0.64975,
+    51.27104
+   ],
+   [
+    0.65011,
+    51.27139
+   ],
+   [
+    0.65045,
+    51.27166
+   ],
+   [
+    0.65064,
+    51.27174
+   ],
+   [
+    0.65193,
+    51.27185
+   ],
+   [
+    0.65254,
+    51.27198
+   ],
+   [
+    0.653,
+    51.27213
+   ],
+   [
+    0.65395,
+    51.27253
+   ],
+   [
+    0.65418,
+    51.27269
+   ]
+  ],
+  "who": "soldiers",
+  "tag": "The rebel Jack Cade is said to have hidden in a hole in the ground up here, when his rebellion had failed",
+  "text": [
+   "There's an old inn where the Pilgrims Way crosses the road at Hollingbourne, and from there the road goes up onto the Downs through a great trench in the chalk. A path runs along the edge of it, and if you walk up that way you can look down into it at the cars.",
+   "In 1450 Jack Cade led the men of Kent to London, and for three days the city was theirs. Then the Londoners drove them out. The King offered a pardon to anybody who would go home, but Cade wouldn't give up, and he ended up on the run through Kent with only a few men left. There's a pit in a field on top of the hill that's called Jack Cade's Hole, and people in Hollingbourne say that he hid in it. He got as far as Sussex before he was caught, and he died there."
+  ],
+  "visit": "The road is narrow and has cars on it, so walk along the path above it. Jack Cade's Hole is in a farmer's field, so look at it from the public way that goes past.",
+  "src": [
+   [
+    "Hollingbourne walking guide, North Downs Way",
+    "https://nationaltrails.s3.eu-west-2.amazonaws.com/uploads/hollingbourne-north-downs-way-walking-guide.pdf"
+   ],
+   [
+    "Saturday Walkers' Club, Hollingbourne",
+    "https://www.walkingclub.org.uk/walk/hollingbourne-circular/index.html"
+   ]
+  ]
+ },
+ {
+  "id": "oldloosehill",
+  "n": "Old Loose Hill",
+  "pl": "Loose, near Maidstone, Kent",
+  "ll": [
+   [
+    0.51625,
+    51.23758
+   ],
+   [
+    0.51617,
+    51.23803
+   ],
+   [
+    0.51618,
+    51.23819
+   ],
+   [
+    0.51636,
+    51.23876
+   ],
+   [
+    0.51641,
+    51.23907
+   ],
+   [
+    0.51654,
+    51.23943
+   ],
+   [
+    0.51717,
+    51.24019
+   ],
+   [
+    0.51747,
+    51.24045
+   ],
+   [
+    0.51784,
+    51.24068
+   ],
+   [
+    0.51799,
+    51.24065
+   ],
+   [
+    0.51814,
+    51.24065
+   ],
+   [
+    0.51866,
+    51.24072
+   ]
+  ],
+  "who": "lantern",
+  "tag": "People say that you can see a murder through the church window at the bottom of this hill, if you go there at midnight",
+  "text": [
+   "The lane goes down to the village between two high banks, and All Saints' Church is near the bottom of it, with a very old yew tree in the churchyard. If you want to try what people say about it, you have to be there at midnight. You stick a pin in the tree and run round it anticlockwise, and then you go up to a small window in the wall of the church and look through.",
+   "What you'll see is a woman killing a baby. The story doesn't say who she was, or how long ago it happened."
+  ],
+  "visit": "A road with cars on it. You can walk down it to the village and the church in a few minutes. The window is above the Charlton memorial.",
+  "src": [
+   [
+    "Loose, Wikipedia",
+    "https://en.wikipedia.org/wiki/Loose,_Kent"
+   ],
+   [
+    "The laser survey of the ground, Environment Agency",
+    "https://environment.data.gov.uk/survey"
+   ]
+  ]
+ },
+ {
+  "id": "brockhillway",
+  "n": "The bridleway at Brockhill",
+  "pl": "Saltwood, near Hythe, Kent",
+  "ll": [
+   [
+    1.06212,
+    51.07848
+   ],
+   [
+    1.06303,
+    51.07821
+   ],
+   [
+    1.06328,
+    51.07818
+   ],
+   [
+    1.0639,
+    51.07819
+   ],
+   [
+    1.06448,
+    51.07807
+   ],
+   [
+    1.065,
+    51.07784
+   ],
+   [
+    1.06622,
+    51.07749
+   ],
+   [
+    1.06677,
+    51.07748
+   ],
+   [
+    1.06757,
+    51.07739
+   ],
+   [
+    1.06768,
+    51.07743
+   ],
+   [
+    1.06782,
+    51.07742
+   ],
+   [
+    1.0678,
+    51.07746
+   ],
+   [
+    1.06792,
+    51.07749
+   ],
+   [
+    1.06801,
+    51.07755
+   ]
+  ],
+  "who": "lantern",
+  "tag": "Four teenagers met a figure with no head near here in 1963, and some of them said that it was carrying a lantern",
+  "text": [
+   "William Tournay was the last of the family who owned Brockhill, and when he died in 1903 he was buried on an island in his own lake. He's said to have given orders for his horse and his dog to be killed, so that they could be buried with him, and the dog's grave is next to his. This old way runs along the southern edge of what used to be his park.",
+   "One night in November 1963 three boys and a girl were walking to the station, along the road on the other side of the park, when they saw a light come down out of the sky and go behind some trees. Then there was a figure on the road in front of them, about as big as a man, and it didn't seem to have a head. Two of the boys said that it had a red cloak and a lantern. Another one said that it was black all over, with wings like a bat, and that it came stumbling towards them. They ran. When the girl had caught her train the boys went to the Castle Hotel, and the landlord said that they were as white as sheets. Most people in Saltwood thought that they'd met William Tournay."
+  ],
+  "visit": "Free, and open to walkers and riders. Start from Brockhill Country Park, which has a car park, and walk down the valley past the lake.",
+  "src": [
+   [
+    "Kent Historic Environment Record, the hollow way",
+    "https://heritage.kent.gov.uk/Monument/MKE54718"
+   ],
+   [
+    "Brockhill Country Park, Wikipedia",
+    "https://en.wikipedia.org/wiki/Brockhill_Country_Park"
+   ],
+   [
+    "The Skeptic, on the newspaper reports of 1963",
+    "https://www.skeptic.org.uk/2024/06/the-bat-beast-of-kent-mysterious-figure-spooks-four-at-sandling-railway-station/"
+   ]
+  ]
+ },
+ {
+  "id": "darklane",
+  "n": "Dark Lane",
+  "pl": "Makeney, near Belper, Derbyshire",
+  "ll": [
+   [
+    -1.47678,
+    52.99872
+   ],
+   [
+    -1.47654,
+    52.99892
+   ],
+   [
+    -1.47628,
+    52.99908
+   ],
+   [
+    -1.47564,
+    52.99929
+   ],
+   [
+    -1.47456,
+    52.99975
+   ],
+   [
+    -1.47318,
+    53.00005
+   ],
+   [
+    -1.47264,
+    53.0002
+   ],
+   [
+    -1.47248,
+    53.0003
+   ],
+   [
+    -1.47227,
+    53.00051
+   ],
+   [
+    -1.47209,
+    53.00061
+   ]
+  ],
+  "who": "people",
+  "tag": "The coaches from Derby used to come this way, and people say that Dick Turpin did too",
+  "text": [
+   "The banks are ten or twelve feet high, with the roots of the trees showing in them, and in the summer the leaves meet overhead so that it's dusk down there at midday. When there's been a lot of rain a stream runs down the middle. It's hard to believe that this was once part of the coach road from Derby to Chesterfield, before the road in the valley was built.",
+   "At the bottom is the Holly Bush Inn, and outside it there's a stone that says \"Derby Coach Road 1779\". It used to be up in the lane, until a landlord called Octavius Parkin moved it in 1891. They say that Turpin rode down here for a drink. Eleanor Hill has walked the lane all her life, and she's sure that he never did. But one winter morning she heard a horse whinny somewhere above the bank, where she couldn't see it, and she turned round to look for Turpin."
+  ],
+  "visit": "A footpath, starting from the Holly Bush Inn. It's very muddy for most of the winter.",
+  "src": [
+   [
+    "Eleanor Hill, The Holloway of Dark Lane",
+    "https://oldfrith.substack.com/p/the-holloway-of-dark-lane"
+   ]
+  ]
+ },
+ {
+  "id": "grundle",
+  "n": "The Grundle",
+  "pl": "Stanton, Suffolk",
+  "ll": [
+   [
+    0.88493,
+    52.32132
+   ],
+   [
+    0.88504,
+    52.32112
+   ],
+   [
+    0.88518,
+    52.32071
+   ],
+   [
+    0.88577,
+    52.31985
+   ],
+   [
+    0.88606,
+    52.31937
+   ],
+   [
+    0.88625,
+    52.31911
+   ],
+   [
+    0.88682,
+    52.31856
+   ],
+   [
+    0.88755,
+    52.31799
+   ],
+   [
+    0.88745,
+    52.31799
+   ],
+   [
+    0.88738,
+    52.31795
+   ],
+   [
+    0.88754,
+    52.3178
+   ],
+   [
+    0.88805,
+    52.31741
+   ],
+   [
+    0.8883,
+    52.31724
+   ],
+   [
+    0.88862,
+    52.31708
+   ]
+  ],
+  "who": "nobody",
+  "tag": "This deep trench in the woods was called the Grendyl in 1387, and it sounds as if it might have been named after a monster",
+  "text": [
+   "The country round Stanton is nearly flat, until you come to the Grundle, which is a deep trench with trees growing in it, half a mile long. It was probably made at the end of the last Ice Age, by water from the melting ice, and then people dug it deeper in places. After a lot of rain there's a stream along the bottom.",
+   "Its name was written down in 1387 as the Grendyl. Grendel is the monster in Beowulf, the one who lives out in the marshes and comes up to the hall at night to eat the men who are asleep there. Some people think that whoever named the Grundle had him in mind, or something like him. Mark Nemglan used to play in it with his friends when he was a boy, in the 1970s. There's a bridge about halfway along, and they never liked going any further than that, because on the other side of the bridge it was always so dark and still."
+  ],
+  "visit": "A path goes along it from the south end of the village. After heavy rain part of it is under water, so wear boots.",
+  "src": [
+   [
+    "Mark Nemglan, The Grundles",
+    "https://otherwold.substack.com/p/the-grundles-holloways-and-ditches"
+   ],
+   [
+    "Suffolk Institute of Archaeology, on the old names",
+    "https://suffolkinstitute.pdfsrv.co.uk/customers/Suffolk%20Institute/2024/02/02/SIAH%202020%20004%20Minor%20Place%20Names.pdf"
+   ],
+   [
+    "Stanton Woods, Wikipedia",
+    "https://en.wikipedia.org/wiki/Stanton_Woods"
+   ]
+  ]
+ },
+ {
+  "id": "lychwayhollows",
+  "n": "The hollows of the Lych Way",
+  "pl": "below Conies Down, Dartmoor, Devon",
+  "ll": [
+   [
+    -4.00843,
+    50.59333
+   ],
+   [
+    -4.00666,
+    50.59325
+   ],
+   [
+    -4.0046,
+    50.59322
+   ],
+   [
+    -4.00362,
+    50.59294
+   ],
+   [
+    -4.00292,
+    50.59259
+   ],
+   [
+    -4.00237,
+    50.59241
+   ],
+   [
+    -4.00171,
+    50.59249
+   ],
+   [
+    -4.00132,
+    50.59257
+   ],
+   [
+    -4.00072,
+    50.59246
+   ],
+   [
+    -3.99986,
+    50.59195
+   ]
+  ],
+  "who": "funeral",
+  "tag": "A man was walking here by himself when he began to hear a choir, and it was years before he knew who they were",
+  "text": [
+   "The people who farmed in the middle of Dartmoor had to take their dead to Lydford to be buried. It was twelve miles across the moor, and further than that in bad weather, when they had to go round. Below Conies Down the track they used has sunk into the ground, and there are places where you can still make out the ruts.",
+   "Late one afternoon, in about 1982, a composer called Philip Goddard was coming along here at the end of a long walk when he began to hear men singing. It was in his head, but he hadn't made it up, or he didn't think that he had. They were all singing the same tune together, and it was very solemn. He put it into a symphony. Nearly forty years went by before he settled on who they were. He thinks that they were taking somebody to Lydford, and that they used to sing as they carried the coffin."
+  ],
+  "visit": "Open moorland, a long way from a road. Part of the Lych Way crosses an army firing range, so look up the firing times before you go. Take a map, a compass and good boots, and don't go in fog.",
+  "src": [
+   [
+    "Legendary Dartmoor, the Lych Way, and the letters under it",
+    "https://www.legendarydartmoor.co.uk/2016/03/17/lych_way/"
+   ]
+  ]
  }
 ]

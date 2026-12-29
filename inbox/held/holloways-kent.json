@@ -1,0 +1,162 @@
+[
+ {
+  "id": "waggonroad",
+  "n": "The old waggon road over Oldbury Hill",
+  "pl": "Ightham, near Sevenoaks, Kent",
+  "ll": [
+   [
+    0.26105,
+    51.28532
+   ],
+   [
+    0.2613,
+    51.28571
+   ],
+   [
+    0.2615,
+    51.28578
+   ],
+   [
+    0.2617,
+    51.28577
+   ],
+   [
+    0.26191,
+    51.28568
+   ],
+   [
+    0.26206,
+    51.2855
+   ],
+   [
+    0.2623,
+    51.28534
+   ],
+   [
+    0.26423,
+    51.28486
+   ],
+   [
+    0.26522,
+    51.28451
+   ],
+   [
+    0.2655,
+    51.28451
+   ],
+   [
+    0.26674,
+    51.28422
+   ],
+   [
+    0.2673,
+    51.2842
+   ],
+   [
+    0.2676,
+    51.28411
+   ],
+   [
+    0.26791,
+    51.28411
+   ],
+   [
+    0.26891,
+    51.28426
+   ],
+   [
+    0.27004,
+    51.28462
+   ]
+  ],
+  "who": "people",
+  "tag": "The road that goes over this hill used to be the way to Westerham, and there's a much older one beside it",
+  "text": [
+   "There's a fort on top of Oldbury Hill that was built before the Romans came, with banks round more than a hundred acres of trees, and this road goes in through one side of it and out through the other. It was probably the Romans who made the road. People were still using it to get from Maidstone to Westerham in the 1700s, and they called it the waggon road, but it was a terrible climb for the horses, and in the end a new road was built round the bottom of the hill.",
+   "There's another track that comes up from the east and winds about on its way to the top. It's sunk into the ground as well. Sir Edward Harrison studied the hill in the 1930s, and he thought that people might have been walking up that one before there was any fort for them to walk to."
+  ],
+  "visit": "Free, and open from dawn to dusk. It belongs to the National Trust, and there's a car park on Styants Bottom Road.",
+  "src": [
+   [
+    "Sir Edward Harrison, Oldbury Hill, Ightham, Archaeologia Cantiana",
+    "https://www.kentarchaeology.org.uk/journal/45/oldbury-hill-ightham"
+   ],
+   [
+    "National Trust, Oldbury Hill",
+    "https://www.nationaltrust.org.uk/visit/kent/oldbury-hill"
+   ]
+  ]
+ },
+ {
+  "id": "hollowlane",
+  "n": "Hollow Lane",
+  "pl": "Canterbury, Kent",
+  "ll": [
+   [
+    1.06919,
+    51.26739
+   ],
+   [
+    1.06929,
+    51.26705
+   ],
+   [
+    1.06925,
+    51.26686
+   ],
+   [
+    1.06898,
+    51.2662
+   ],
+   [
+    1.0689,
+    51.26587
+   ],
+   [
+    1.06885,
+    51.26524
+   ],
+   [
+    1.06886,
+    51.26447
+   ],
+   [
+    1.0687,
+    51.26367
+   ],
+   [
+    1.06811,
+    51.26261
+   ],
+   [
+    1.06796,
+    51.26226
+   ]
+  ],
+  "who": "funeral",
+  "tag": "There was a Roman buried under one of the allotments beside this lane, and nobody knew until 1981",
+  "text": [
+   "On the hill south of Canterbury the lane has cut its way down through the chalk, until in places it's more than ten feet below the fields. It was there in the Middle Ages, and it may be older than that.",
+   "In 1981 somebody was working on an allotment beside the lane when they came across what was left of a Roman, who had been cremated and buried there. A Saxon was found not far away, with a coloured bead in the grave. And a few streets from the bottom of the lane is the field where forty-one men and women were burned at the stake between 1555 and 1558, when Mary was Queen, because they were Protestants. There's a monument to them on Martyrs Field Road."
+  ],
+  "visit": "A road with cars on it, and no room to get out of their way where it's deepest. The martyrs' monument is in a small park and can be seen at any time.",
+  "src": [
+   [
+    "Kent Maps, on the chalk at Hollow Lane",
+    "https://kent-maps.online/landscape/coopers-pit/"
+   ],
+   [
+    "Kent Historic Environment Record, the Roman",
+    "https://heritage.kent.gov.uk/Monument/MKE5242"
+   ],
+   [
+    "Kent Historic Environment Record, the Saxon",
+    "https://heritage.kent.gov.uk/Monument/MKE5204"
+   ],
+   [
+    "Britain Express, the Martyrs' Memorial",
+    "https://www.britainexpress.com/counties/kent/properties/canterbury-martyrs-memorial.htm"
+   ]
+  ]
+ }
+]
