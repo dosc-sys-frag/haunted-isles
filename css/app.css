@@ -269,3 +269,8 @@ figure.filecard img{height:auto;max-height:260px}
 
 /* hollow ways */
 p.whatis{margin:4px 2px 16px;color:#d9d2c0;line-height:1.5}details.whatis{margin:14px 0;border-top:1px solid var(--moss);border-bottom:1px solid var(--moss)}details.whatis summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--wisp)}.detail p.srcs{font-size:.86rem;color:var(--ash)}
+/* the picture of the isles that shows until the map is up, over it and its lights and under everything else. Its edges fade, so that where it stops can't be seen */
+#still{position:fixed;z-index:1;max-width:none;pointer-events:none;transition:opacity .9s;--fx:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);--fy:linear-gradient(transparent,#000 10%,#000 80%,transparent);-webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask-image:var(--fx),var(--fy);mask-composite:intersect}#still.off{opacity:0}
+#map,#light{transition:opacity .5s}.still #map,.still #light{opacity:0}.still body{background:#04080b}.seen #cover{display:none}
+/* no pictures are fetched for the list while it's shut */
+#sheet.shut .sh-body img{display:none}
