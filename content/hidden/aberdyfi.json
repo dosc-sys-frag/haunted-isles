@@ -214,11 +214,11 @@
    "b": [
     {
      "t": "p",
-     "x": "The poem stops soon after that, and whoever wrote it down didn't know where he went."
+     "x": "The poem ends with the man on his feet in the middle of the night, and it doesn't say where he was going."
     },
     {
      "t": "p",
-     "x": "We do. He followed the crying down to the edge of the sea, and [[ferry|there was a boat there the colour of rust]], with an old man in it who'd been listening to her as well. He had carried the dead for longer than anybody could remember, and she was the one that he'd never been able to bring in. He held out the pole, and [[lit|the younger man took it]]."
+     "x": "He was going down to the sea to find her. [[ferry|There was a boat at the edge of the water]], the colour of rust, and the old man standing in it had been listening to her as well. He'd carried the dead across for longer than anybody could remember, and she was the only one who would never come to him. He held out the pole. [[lit|The man who couldn't sleep took it from him.]]"
     }
    ]
   },
@@ -244,11 +244,11 @@
    "b": [
     {
      "t": "p",
-     "x": "Sixteen towns went under that night without a coin between them. He's been going back for them ever since, and for everybody else who was left on the wrong side. There's one coin that he keeps by him, with a star pressed into it, and that's hers, for when he finds her."
+     "x": "Sixteen towns had drowned in one night, and there wasn't a coin between them. Whenever one of their coins turns up he goes back, and takes somebody across. But Mererid still won't come to the boat. It was she who let the sea in, and she thinks that they're all still down there."
     },
     {
      "t": "p",
-     "x": "On a quiet night, when the tide's a long way out, people still hear a girl crying off Aberdyfi. If you ever do, stay where you are, and don't go in after her, however close she sounds. Before long there'll be a light out there, low down on the water, going slowly from one side of the bay to the other. [[fill|That's only him, still looking.]]"
+     "x": "He keeps one coin for her. On quiet nights he takes the boat out over the place where the towns were, and holds up his lantern, [[fill|and waits for her to stop crying.]]"
     }
    ]
   }
