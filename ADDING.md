@@ -586,7 +586,7 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 **The moon beside Calendar in the menu,** and on More while Calendar is behind it, shows on the days that have something in the calendar (`moon` in `js/nav.js`, from `data/nights.json`). A new date in the calendar is picked up by itself. `?on=12-31` tries another day.
 
-`js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place on the map. **There's no snow on the map and no switch for it** (James, 29 December 2026, 10:29). Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
+`js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place on the map. **No snow falls anywhere but the Almanac** (James, 29 December 2026, 22:56: "Take all the falling Christmas snow off of the site now (apart from the almanac obviously)"): `snow` is false in `js/featured.js`. There's none on the map either, and no switch for it (10:29). Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
 
 ## The Places page
 
