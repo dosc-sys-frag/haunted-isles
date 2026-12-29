@@ -122,6 +122,8 @@ def build():
     json.dump(GH, open('data/ghosts.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     # the hollow ways that have a name and something to say (content/holloways.json), for the map and the veil. Never the ones the veil finds for itself
     HW = J('content/holloways.json'); assert len({w['id'] for w in HW}) == len(HW); json.dump(HW, open('data/holloways.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    # the sunken lanes that were measured in one go (content/hollow-lanes.json): a name, a depth and no story yet. In a file of their own, so that the veil, which measures for itself, doesn't list them
+    HL = J('content/hollow-lanes.json'); assert not {w['id'] for w in HL} & {w['id'] for w in HW} and len({w['id'] for w in HL}) == len(HL); json.dump(HL, open('data/hollow-lanes.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     # the few buildings that come through the veil (js/veil-walls.js): content/walls/ID.json, made by tools/walls.py
     os.makedirs('data/walls', exist_ok=True)
     for f in sorted(glob.glob('content/walls/*.json')):
