@@ -4,8 +4,8 @@
   const $ = (s) => document.querySelector(s), box = $("#dylist"), form = $("#notes"), K = "sighting", LONG = 700;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   /* an entry is kept as its answers, one under another. js/ferry.js reads "Where" and "What happened" out of it */
-  const F = [["Where", "#n-where"], ["When", "#n-when"], ["Who else was there", "#n-who"], ["What happened", "#n-what"], ["What I saw, heard, smelt or felt", "#n-like"], ["Stories I had heard about the place", "#n-story"]];
-  const parts = (t) => { const o = {}; t.replace(/\n\nWritten [^\n]*$/, "").split(/\n\n(?=[A-Z][^\n]*:\n)/).forEach((b) => { const i = b.indexOf(":\n"), n = b.slice(0, i); if (F.some((x) => x[0] === n)) { o[n] = b.slice(i + 2); o.last = n; } else if (o.last) o[o.last] += "\n\n" + b; }); return o; };
+  const F = [["Where", "#n-where"], ["When", "#n-when"], ["Who else was there", "#n-who"], ["What happened", "#n-what"], ["What I saw, heard, smelt or felt", "#n-like"], ["Stories I had heard about the place", "#n-story"]], SC = "The ghost I scanned";   /* SC is what the veil's scan said, a line to each with its page last. It's filled in for them and isn't a box to write in */
+  const parts = (t) => { const o = {}; t.replace(/\n\nWritten [^\n]*$/, "").split(/\n\n(?=[A-Z][^\n]*:\n)/).forEach((b) => { const i = b.indexOf(":\n"), n = b.slice(0, i); if (n === SC || F.some((x) => x[0] === n)) { o[n] = b.slice(i + 2); o.last = n; } else if (o.last) o[o.last] += "\n\n" + b; }); return o; };
   const some = (e) => (e.t || "").trim() || (e.p || []).length, day = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const made = (e) => { const t = parseInt(String(e.id).slice(0, 8), 36); return t > 16e11 && t < 4e12 ? t : e.at || Date.now(); };
   $("#dybook").innerHTML = Diary.book();
@@ -13,7 +13,9 @@
 
   /* ---- writing ---- */
   const say = (m, stay) => { $("#n-msg").textContent = m; clearTimeout(told); if (m && !stay) told = setTimeout(() => { $("#n-msg").textContent = ""; }, 3500); };
-  const text = () => F.map((x) => [x[0], $(x[1]).value.trim()]).filter((x) => x[1]).map((x) => x[0] + ":\n" + x[1]).join("\n\n");
+  const text = () => F.map((x) => [x[0], $(x[1]).value.trim()]).concat([[SC, (now && now.sc) || ""]]).filter((x) => x[1]).map((x) => x[0] + ":\n" + x[1]).join("\n\n");
+  /* what the scan said, laid out. The link only ever goes to a page of this site */
+  const scanned = (v) => { const L = v.split("\n"), u = (L[L.length - 1].match(/^https:\/\/thehauntedisles\.co\.uk\/((?:places\/[a-z0-9-]+\/|index\.html#[ks]-[a-z0-9-]+))$/) || [])[1]; if (u) L.pop(); return '<div class="dy-scan"><small>' + SC + "</small><h4>" + esc(L[0]) + "</h4>" + L.slice(1).map((x) => "<span>" + esc(x) + "</span>").join("") + (u ? '<a href="' + esc(u) + '">Read its story</a>' : "") + "</div>"; };
   const grow = (t) => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
   const pics = () => { $("#n-pics").innerHTML = now.p.map((d, i) => '<figure><img src="' + d + '" alt="Your picture"><button type="button" data-x="' + i + '" aria-label="Delete this picture">&#x2715;</button></figure>').join(""); $("#n-add").hidden = now.p.length >= Diary.MAX; };
   /* the words go down at every key as well, in the one place that is certain to finish if the page is closed half way through a sentence */
@@ -24,7 +26,7 @@
   }
   function write(e) {
     now = e || { k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: "", p: [] }; now.p = now.p || [];
-    const o = parts(now.t || ""); F.forEach((f) => { $(f[1]).value = o[f[0]] || ""; }); $("#n-date").textContent = day(made(now)); $("#n-more").open = ["When", "Who else was there", F[4][0], F[5][0]].some((n) => o[n]); say(""); pics();
+    const o = parts(now.t || ""); F.forEach((f) => { $(f[1]).value = o[f[0]] || ""; }); $("#n-date").textContent = day(made(now)); now.sc = o[SC] || ""; $("#n-scan").innerHTML = now.sc ? scanned(now.sc) : ""; $("#n-more").open = [now.sc ? "" : "When", "Who else was there", F[4][0], F[5][0]].some((n) => o[n]); say(""); pics();
     form.hidden = false; $(".dy-head").hidden = $("#dylist").hidden = true; form.querySelectorAll("textarea").forEach(grow);
     $("#n-send").hidden = true; $("#n-sent").hidden = true; $("#n-tell").textContent = sentTo()[now.id] ? "Send it to him again" : "Send it to the ferryman"; mode(false);
     scrollTo(0, 0); $("#n-what").focus({ preventScroll: true });
@@ -51,14 +53,14 @@
   function entry(x) {
     const d = new Date(x.day), size = x.main.length + x.rest.reduce((n, r) => n + r[1].length, 0), cut = size > LONG && !read.has(x.id);
     return '<article data-id="' + esc(x.id) + '"><span class="d"><b>' + d.getDate() + "</b>" + d.toLocaleDateString("en-GB", { weekday: "short" }) + "</span><div><h4>" + esc(x.n) + "</h4>" + (x.trip ? "<small>" + TRIP + '<span class="vh">Road trip: </span>' + esc(x.trip) + "</small>" : x.when ? "<small>" + esc(x.when) + "</small>" : "") +
-      '<div class="w' + (cut ? " cut" : "") + '">' + (x.main ? "<p>" + esc(x.main) + "</p>" : "") + x.rest.map((r) => "<b>" + esc(r[0]) + "</b><p>" + esc(r[1]) + "</p>").join("") + "</div>" + (cut ? '<button type="button" data-more="' + esc(x.id) + '">Read more</button>' : "") +
+      '<div class="w' + (cut ? " cut" : "") + '">' + (x.main ? "<p>" + esc(x.main) + "</p>" : "") + x.rest.map((r) => "<b>" + esc(r[0]) + "</b><p>" + esc(r[1]) + "</p>").join("") + "</div>" + (x.scan ? scanned(x.scan) : "") + (cut ? '<button type="button" data-more="' + esc(x.id) + '">Read more</button>' : "") +
       (x.p.length ? '<div class="ph n' + Math.min(2, x.p.length) + '">' + x.p.map((s) => '<img src="' + s + '" alt="Your picture">').join("") + "</div>" : "") + '<p class="do">' + x.end + "</p></div></article>";
   }
   let groups = [];
   async function draw() {
     const E = (await Diary.every()).filter(some), title = (t) => Trips.title(t, t.s.map((x) => by[x]).filter(Boolean)); items = E.filter((e) => e.k === K);
-    const A = items.map((e) => { const o = parts(e.t || ""); return { id: "s" + e.id, day: made(e), n: (o.Where || "Something you saw").split("\n")[0], when: o.When || "", main: o["What happened"] || "", rest: [F[2], F[4], F[5]].filter((f) => o[f[0]]).map((f) => [f[0], o[f[0]]]), p: e.p || [], end: (sentTo()[e.id] ? '<span class="told">Sent to the ferryman</span>' : "") + '<button type="button" data-ch="' + esc(e.id) + '">Change</button><button type="button" data-rm="' + esc(e.id) + '">Delete</button>' }; });
-    Trips.list().forEach((t) => t.s.map((id) => E.find((x) => x.k === t.k && x.id === id)).concat(E.filter((x) => x.k === t.k && !t.s.includes(x.id))).filter(Boolean).forEach((x, i) => A.push({ id: "t" + t.k + x.id, day: (t.d ? Date.parse(t.d + "T12:00:00") : x.at || 0) - i, n: by[x.id] ? by[x.id].n : "A stop on your trip", trip: title(t), main: (x.t || "").trim(), rest: [], p: x.p || [], end: '<a href="' + esc(Trips.link(t)) + "&amp;at=diary." + esc(x.id) + '">Change</a>' })));
+    const A = items.map((e) => { const o = parts(e.t || ""); return { id: "s" + e.id, day: made(e), n: (o.Where || "Something you saw").split("\n")[0], when: o.When || "", main: o["What happened"] || "", scan: o[SC] || "", rest: [F[2], F[4], F[5]].filter((f) => o[f[0]]).map((f) => [f[0], o[f[0]]]), p: e.p || [], end: (sentTo()[e.id] ? '<span class="told">Sent to the ferryman</span>' : "") + '<button type="button" data-ch="' + esc(e.id) + '">Change</button><button type="button" data-rm="' + esc(e.id) + '">Delete</button>' }; });
+    Trips.list().forEach((t) => t.s.map((id) => E.find((x) => x.k === t.k && x.id === id)).concat(E.filter((x) => x.k === t.k && !t.s.includes(x.id))).filter(Boolean).forEach((x, i) => A.push({ id: "t" + t.k + x.id, day: (t.d ? Date.parse(t.d + "T12:00:00") : x.at || 0) - i, n: by[x.id] ? by[x.id].n : "A stop on your trip", trip: title(t), scan: "", main: (x.t || "").trim(), rest: [], p: x.p || [], end: '<a href="' + esc(Trips.link(t)) + "&amp;at=diary." + esc(x.id) + '">Change</a>' })));
     A.sort((a, b) => b.day - a.day); groups = [];
     A.forEach((x) => { const m = month(x.day); if (!groups.length || groups[groups.length - 1].m !== m) groups.push({ m, a: [] }); groups[groups.length - 1].a.push(x); });
     if (groups.length && !months.size) months.add(groups[0].m);
@@ -72,7 +74,7 @@
   box.addEventListener("click", async (e) => {
     const b = e.target.closest("#dyin,[data-more],[data-ch],[data-rm]"); if (!b) return;
     if (b.id === "dyin") { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (x) {} return; }
-    if (b.dataset.more) { read.add(b.dataset.more); b.previousElementSibling.classList.remove("cut"); b.remove(); return; }
+    if (b.dataset.more) { read.add(b.dataset.more); b.parentNode.querySelector(".cut").classList.remove("cut"); b.remove(); return; }
     const x = items.find((i) => i.id === (b.dataset.ch || b.dataset.rm)); if (!x) return;
     if (b.dataset.ch) return write(x);
     if (!confirm("Delete this from your ghost diary?")) return; x.t = ""; x.p = []; await Diary.put(x); draw();
@@ -99,9 +101,16 @@
   $("#dynew").insertAdjacentHTML("afterbegin", Diary.ICON); 
   { const v = spare(); if (v && v.id) { const e = (await Diary.every()).find((x) => x.k === K && x.id === v.id) || { k: K, id: v.id, p: [] }; if ((e.t || "") !== v.t) { e.t = v.t; try { await Diary.put(e); spare(null); } catch (x) { /* it is still in the spare */ } } else spare(null); } }
   /* #write is a new page in the diary. #tell is the same page, opened from the ferryman's. #tell=ID is somebody coming back from paying the fare to send what they wrote. */
+  /* #scan=ID is somebody who has just scanned that ghost in the veil, and #at=ID somebody who has only got to the place. The same ghost on the same day is the same page */
+  async function page(id, sc) {
+    let W = null; try { const G = await Get("data/guide.json"), b = sc && Reading.book(G, await Get("data/ghosts.json"))[id], p = G.places.find((x) => x.id === id), h = G.haunts.find((x) => x[6] === id); W = b ? { n: b.n, pl: b.pl, sc: [b.n, ...Reading.lines(b.r), "https://thehauntedisles.co.uk/" + b.u].join("\n") } : p ? { n: p.n, pl: p.pl } : h ? { n: h[2], pl: h[7] } : null; } catch (e) { /* no signal: a blank page is better than none */ }
+    if (now) return; if (!W) return write(); const E = (await Diary.every()).filter((x) => x.k === K && some(x)), had = W.sc && E.find((x) => new Date(made(x)).toDateString() === new Date().toDateString() && parts(x.t || "")[SC] === W.sc); if (now) return; if (had) return write(had);
+    const d = new Date(); write({ k: K, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), p: [], t: [["Where", [W.n, W.pl].filter(Boolean).join(", ")], ["When", d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })], [SC, W.sc]].filter((x) => x[1]).map((x) => x[0] + ":\n" + x[1]).join("\n\n") });
+  }
   const asked = async () => {
     const h = location.hash; if (now) return;
     if (h === "#write" || h === "#tell") { write(); mode(h === "#tell"); return; }
+    if (/^#(scan|at)=[a-z0-9]+$/.test(h)) return page(h.slice(h.indexOf("=") + 1), h[1] === "s");
     if (!h.startsWith("#tell=")) return; const id = h.slice(6); let e = (await Diary.every()).find((x) => x.k === K && x.id === id);
     if (!e) { try { const v = JSON.parse(sessionStorage.getItem("hi-tell")); if (v && v.id === id) { e = { k: K, id, t: v.t, p: [] }; await Diary.put(e); } } catch (x) {} }   /* a device that was somebody else's is cleared when a new person signs in */
     if (e) { write(e); mode(true); if (Account.has()) sheet(true); }
