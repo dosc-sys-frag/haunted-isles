@@ -530,7 +530,7 @@
   "who": "nobody",
   "tag": "An old road out of Chester that has sunk down between its banks",
   "text": [
-   "For about 500 metres, this footpath runs between steep banks. It was probably a Roman road to begin with, and people and carts and cattle went on using it for hundreds of years after that and wore it down."
+   "This footpath runs between steep banks for about a third of a mile. It was probably a Roman road to begin with, and people and carts and cattle went on using it for hundreds of years after that and wore it down."
   ],
   "visit": "Free, and a public footpath, about a third of a mile long. You can get in from Newton Lane.",
   "src": [
@@ -1807,9 +1807,9 @@
    ]
   ],
   "who": "people",
-  "tag": "The ground beside it is as much as seven metres higher than the road",
+  "tag": "In the deepest part, the banks are as high as a house",
   "text": [
-   "For about 400 metres, this road is around four metres lower than the ground on both sides of it, and seven metres lower in the deepest part. The banks kept coming down onto it, and in 2026 about fifteen hundred steel nails were put into them to hold them up."
+   "The road goes down between steep banks with trees on them. The banks kept coming down onto it, and in 2026 about fifteen hundred steel nails were put into the sides to hold them up."
   ],
   "visit": "Lorries and cars use this road and there's nowhere to walk, so it's one to go through slowly. There are traffic lights, because it's so narrow.",
   "src": [
@@ -1820,46 +1820,6 @@
    [
     "Dorset Council's survey, 2022",
     "https://www.dorsetcouncil.gov.uk/documents/d/guest/preliminary-ecological-assessment_nov2022"
-   ],
-   [
-    "Environment Agency laser survey",
-    "https://environment.data.gov.uk/survey"
-   ]
-  ],
-  "s": 1
- },
- {
-  "id": "fforddbwgan",
-  "n": "Ffordd Bwgan",
-  "pl": "near Penrhyn-side, Llandudno, Conwy",
-  "ll": [
-   [
-    -3.78012,
-    53.29711
-   ],
-   [
-    -3.77972,
-    53.2969
-   ],
-   [
-    -3.77934,
-    53.29668
-   ]
-  ],
-  "who": "nobody",
-  "tag": "The name is Welsh for the Ghost Road",
-  "text": [
-   "For about 80 metres, this track is around a metre lower than the ground on both sides of it. Ffordd is the Welsh for a road, and a bwgan is a ghost, so this is the Ghost Road."
-  ],
-  "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
-  "src": [
-   [
-    "Welsh Government laser survey",
-    "https://datamap.gov.wales/maps/lidar-viewer/"
-   ],
-   [
-    "OpenStreetMap",
-    "https://www.openstreetmap.org/way/131608689"
    ]
   ],
   "s": 1
