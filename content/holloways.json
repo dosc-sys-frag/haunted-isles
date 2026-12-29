@@ -596,16 +596,20 @@
    ]
   ],
   "who": "drovers",
-  "tag": "This old way from Sandwich leads to a place called Golgotha, where there were skeletons in the ground",
+  "tag": "If you follow this old way for long enough, you come to a place called Golgotha",
   "text": [
-   "If you walked south-west along Thornton Lane and kept going, past Elvington and through a wood, you'd come out after a few miles at a place called Golgotha. In the Bible that's the hill where Christ was crucified, and it means the place of the skull. This one is only a few fields in Kent. But in the 1700s a clergyman called Bryan Faussett came and dug there, and he found people who had been buried for more than a thousand years, and the ashes of some Romans as well.",
-   "Most of the lane has sunk into the side of the hill, and there's a bank like a small cliff along one side, thirteen feet high in places, with only just enough room at the bottom for a car. It was part of a track that ran for ten miles, from Sandwich up to the church at Wootton. The records that were kept of the farms along here, more than five hundred years ago, call Thornton Lane the King's road."
+   "Thornton Lane has sunk so far into the hill that there's a bank like a small cliff along one side, thirteen feet high in places, and only just enough room at the bottom for a car. It was part of a track that ran for ten miles, from Sandwich up to the church at Wootton. In the records of the farms along here, more than five hundred years ago, it's called the King's road.",
+   "A few miles further on, past Elvington and through a wood, the track comes to some fields called Golgotha. In the Bible that's the hill where Christ was crucified, and the name means the place of the skull. A clergyman called Bryan Faussett dug on the downs beside it in the 1770s, and he found nearly two hundred Saxon graves, and the ashes of people who had been burnt before the Saxons came. We haven't been able to find out whether it was called Golgotha before he came, or only after."
   ],
   "visit": "A very narrow road, so go slowly if you're driving and listen for cars if you're on foot. South of Thornton it carries on as a grassy track.",
   "src": [
    [
     "M. M. O'Grady, Hedgerows and Tracks, Archaeologia Cantiana",
     "https://www.kentarchaeology.org.uk/journal/94/hedgerows-and-tracks"
+   ],
+   [
+    "Kent Historic Environment Record, the graves near Golgotha",
+    "https://heritage.kent.gov.uk/Monument/MKE5696"
    ]
   ]
  },
@@ -708,10 +712,11 @@
    ]
   ],
   "who": "nobody",
-  "tag": "A lean grey dog as big as a calf came after two men near here, and followed them as far as the stone",
+  "tag": "Something followed a vicar and his friend when they were walking home along the foot of these hills",
   "text": [
-   "There are two hollow ways here. One was out in the fields below the Downs, and it had been filled in and ploughed over and forgotten, until the railway to the Channel Tunnel was built and somebody found the cobbles at the bottom, with ruts in them from the carts. The other is still there to be walked. It starts close to the White Horse Stone and climbs up through Westfield Wood.",
-   "People who have looked into it think that the White Horse Stone is the one that a vicar was writing about in the 1800s, when he called it the Druid Stone. He was walking home to Burham with a friend, after a visit to Boxley Church, and a dog came after them. It was a thin grey dog with its ears standing up, and it was the size of a calf. It was still behind them when they got to the stone."
+   "In the 1800s a vicar was walking home to Burham with a friend, after a visit to Boxley Church, when a dog came after them. It was thin and grey, with its ears standing up, and it was as big as a calf. It followed them as far as a stone that he called the Druid Stone. The account that we've read stops there, and it doesn't say where the dog went.",
+   "There are several old stones near here, but Fran and Geoff Doel, who collected the folklore of Kent, thought that he might have meant the White Horse Stone. A hollow way starts close beside it and climbs up through Westfield Wood.",
+   "There was a second hollow way, out in the fields below the Downs, and everybody had forgotten it. It had been filled in and ploughed over, and it was only found when the railway to the Channel Tunnel was being built. The cobbles were still there at the bottom, with ruts in them from the carts."
   ],
   "visit": "The stone is beside the Pilgrims Way, at the foot of Westfield Wood, and a path goes up through the trees from there. It's steep, and slippery after rain.",
   "src": [
@@ -1182,6 +1187,202 @@
    [
     "Legendary Dartmoor, the Lych Way, and the letters under it",
     "https://www.legendarydartmoor.co.uk/2016/03/17/lych_way/"
+   ]
+  ]
+ },
+ {
+  "id": "follywood",
+  "n": "The gully at Folly Wood",
+  "pl": "near Easterton, Wiltshire",
+  "ll": [
+   [
+    -1.97668,
+    51.30995
+   ],
+   [
+    -1.97642,
+    51.30952
+   ],
+   [
+    -1.97626,
+    51.30909
+   ],
+   [
+    -1.9762,
+    51.30872
+   ],
+   [
+    -1.97597,
+    51.30849
+   ],
+   [
+    -1.97593,
+    51.30828
+   ],
+   [
+    -1.97613,
+    51.30812
+   ],
+   [
+    -1.97635,
+    51.3079
+   ],
+   [
+    -1.97645,
+    51.30767
+   ],
+   [
+    -1.97633,
+    51.30743
+   ],
+   [
+    -1.97601,
+    51.30722
+   ],
+   [
+    -1.97551,
+    51.30689
+   ],
+   [
+    -1.9752,
+    51.30665
+   ],
+   [
+    -1.97488,
+    51.3064
+   ]
+  ],
+  "who": "nobody",
+  "tag": "The man who lived at the bottom of this hill was known for driving his horses much too hard",
+  "text": [
+   "Seymour Wroughton had a big house below this wood in the 1780s, with fishponds in the garden, and he'd been High Sheriff of Wiltshire. He was also said to be a heavy drinker. The local story is that he came home drunk one night in 1789, galloped his horses down the drive and turned the coach over, and that he broke his neck. The tablet to him in the church at Urchfont gives the day he died, 31 May, and doesn't say how it happened.",
+   "The house was left empty after that and fell to pieces, and there's hardly a trace of it now. People in the villages became afraid of the place. They said that two servant girls had once gone missing from the house, and that Wroughton had murdered them.",
+   "This sunken way through the wood is thought to have been his drive. It's a deep gully in the sand, with the roots of the trees hanging down its sides. A coach and four horses is said to come down it still, and the man driving it has no head, although it was only his neck that Wroughton was supposed to have broken."
+  ],
+  "visit": "It's a public bridleway, between the bridge over the railway and the byway near Oakfrith Wood. There's a small cave in the side of the gully where bats sleep, so please keep out of it.",
+  "src": [
+   [
+    "Market Lavington Museum",
+    "https://marketlavingtonmuseum.wordpress.com/2011/10/29/the-folly/"
+   ],
+   [
+    "Hidden Wiltshire",
+    "https://www.hiddenwiltshire.com/post/folly-wood-and-the-tale-of-headless-horseman"
+   ]
+  ]
+ },
+ {
+  "id": "oldholdenlane",
+  "n": "Old Holden Lane",
+  "pl": "Baildon, West Yorkshire",
+  "ll": [
+   [
+    -1.75974,
+    53.85235
+   ],
+   [
+    -1.7596,
+    53.85212
+   ],
+   [
+    -1.75948,
+    53.85182
+   ],
+   [
+    -1.75938,
+    53.8515
+   ],
+   [
+    -1.75925,
+    53.85125
+   ],
+   [
+    -1.759,
+    53.85095
+   ],
+   [
+    -1.75885,
+    53.85072
+   ],
+   [
+    -1.75868,
+    53.8503
+   ],
+   [
+    -1.75857,
+    53.84999
+   ]
+  ],
+  "who": "nobody",
+  "tag": "People used to be afraid of meeting a dog on Holden Lane",
+  "text": [
+   "The dog on Holden Lane was big, and its red eyes glowed in the dark. If you met it, something bad was going to happen to you. People called it a boggart, which in Yorkshire could be a ghost or nearly anything else that frightened you at night, and in 1875 most of them were calling the road Boggart Lane, or Boggard Lane, instead of its proper name.",
+   "Nearly forty years later, when a history of Baildon was printed, you'd only have heard that name from the older people. The book says the lane was haunted 'at one time', as if it had stopped. Nobody seems to have written down who saw the dog, or what happened to them afterwards.",
+   "There's a wide road called Holden Lane along the top of the hill now, and the old lane is a footpath. It has sunk into the ground, and it runs down between the back gardens of the houses with a bank on each side."
+  ],
+  "visit": "It's a footpath from Holden Lane down to Station Road, with houses close by on both sides.",
+  "src": [
+   [
+    "The Northern Antiquarian",
+    "https://www.thenorthernantiquarian.org/2019/06/14/holy-well-baildon/"
+   ],
+   [
+    "Simon Young, in Nomina",
+    "https://www.snsbi.org.uk/Nomina_articles/Nomina_37_Young.pdf"
+   ]
+  ]
+ },
+ {
+  "id": "boxleyway",
+  "n": "The old way down Boxley Hill",
+  "pl": "Boxley, near Maidstone, Kent",
+  "ll": [
+   [
+    0.5476,
+    51.3101
+   ],
+   [
+    0.5474,
+    51.3098
+   ],
+   [
+    0.547,
+    51.3096
+   ],
+   [
+    0.5464,
+    51.3094
+   ],
+   [
+    0.5456,
+    51.3092
+   ],
+   [
+    0.5446,
+    51.3092
+   ]
+  ],
+  "who": "pilgrims",
+  "tag": "A horse is said to have found its own way to Boxley Abbey, with something strange tied to its back",
+  "text": [
+   "The old way down Boxley Hill is cut into the chalk, as much as four metres deep, in the trees beside the road that people use now. At the bottom of the hill there was once an abbey, and there's a story about a horse that came there by itself.",
+   "An English carpenter was a prisoner in France, and he made a figure of Christ on the cross to pay for his freedom. It could roll its eyes, move its mouth and frown. When they let him go he put it on the back of a horse and brought it to England, and at Rochester, on the other side of the hill, he stopped for a drink and let the horse walk on without him.",
+   "As soon as it was out of sight, the horse turned off the road. It went south to Boxley as fast as it could go, though nobody says which way it came over the hill, and it kicked at the door of the abbey church until the monks opened it. Then it ran in, stopped beside a pillar and wouldn't move. The carpenter caught up with it and beat it, but it stayed where it was, and when he took the figure down to carry it out himself, that wouldn't move either. The monks told him that God must have meant it for them. In the end he took some money for it and went home.",
+   "People came to the abbey for years to see the figure move, and it was said to be a miracle. Then in 1538 one of the King's men took it down and found the wires that worked it. He showed them to the crowd at Maidstone market, and the figure was burnt in London."
+  ],
+  "visit": "It's in the trees below Lidsing Road, and we don't know whether you're allowed to walk in it. You can see where it goes from the road.",
+  "src": [
+   [
+    "Kent's historic record",
+    "https://heritage.kent.gov.uk/Monument/MKE16479"
+   ],
+   [
+    "William Lambarde's account, in Cave's History of Boxley",
+    "https://archive.org/stream/historyofboxleyp00cave/historyofboxleyp00cave_djvu.txt"
+   ],
+   [
+    "Boxley Abbey, Wikipedia",
+    "https://en.wikipedia.org/wiki/Boxley_Abbey"
    ]
   ]
  }
