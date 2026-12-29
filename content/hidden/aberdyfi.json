@@ -189,12 +189,40 @@
    "b": [
     {
      "t": "p",
-     "x": "The man who's speaking in the poem never gives his name. The land was drowned long before his time, and Mererid must have been dead a long while, but at night he lies in his room and [[weep|he can hear her out there]], crying. He says that it's too much for him, and that he can't rest. Then he says that it's driving him out of his room."
+     "x": "The man who's speaking in the poem never gives his name. Mererid must have drowned with everybody else, but at night he lies in his room and [[weep|he can hear her out there]], crying. He says that it's too much for him, and that he can't rest. Then he says that it's driving him out of his room."
     }
    ]
   },
   {
    "id": "b9",
+   "s": {
+    "down": 1,
+    "sea": 1,
+    "well": 1,
+    "plain": 1,
+    "open": 1,
+    "bed": 1,
+    "near": 1,
+    "ferry": 1
+   },
+   "m": {
+    "weep": 0.78,
+    "sea": 0.3
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "The poem ends with the man on his feet in the middle of the night, and it doesn't say where he was going."
+    },
+    {
+     "t": "p",
+     "x": "He was going down to the sea to find her. His name was Gwyddno, and he'd been the king of all sixteen towns. [[ferry|There was a boat at the edge of the water]], the colour of rust, with an old man standing in it. The old man had carried the dead across for longer than anybody could remember, and he couldn't put the pole down until somebody else took hold of it."
+    }
+   ]
+  },
+  {
+   "id": "b10",
    "s": {
     "down": 1,
     "sea": 1,
@@ -214,16 +242,12 @@
    "b": [
     {
      "t": "p",
-     "x": "The poem ends with the man on his feet in the middle of the night, and it doesn't say where he was going."
-    },
-    {
-     "t": "p",
-     "x": "He was going down to the sea to find her. [[ferry|There was a boat at the edge of the water]], the colour of rust, and the old man standing in it had been listening to her as well. He'd carried the dead across for longer than anybody could remember, and she was the only one who would never come to him. He held out the pole. [[lit|The man who couldn't sleep took it from him.]]"
+     "x": "[[lit|He held it out]], and the king took it. The old man climbed out on to the sand and went away up the beach, and he didn't look back."
     }
    ]
   },
   {
-   "id": "b10",
+   "id": "b11",
    "s": {
     "down": 1,
     "sea": 1,
@@ -234,7 +258,34 @@
     "near": 1,
     "ferry": 1,
     "lit": 1,
-    "fill": 1
+    "row": 1
+   },
+   "m": {
+    "weep": 0.78,
+    "sea": 0.3
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "[[row|The king pushed off]], and went out towards the crying."
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "s": {
+    "down": 1,
+    "sea": 1,
+    "well": 1,
+    "plain": 1,
+    "open": 1,
+    "bed": 1,
+    "near": 1,
+    "ferry": 1,
+    "lit": 1,
+    "fill": 1,
+    "row": 1
    },
    "m": {
     "weep": 0.7,
@@ -244,11 +295,36 @@
    "b": [
     {
      "t": "p",
-     "x": "Sixteen towns had drowned in one night, and there wasn't a coin between them. Whenever one of their coins turns up he goes back, and takes somebody across. But Mererid still won't come to the boat. It was she who let the sea in, and she thinks that they're all still down there."
-    },
+     "x": "Sixteen towns had drowned in one night, and there wasn't a coin between them. Whenever one of their coins turns up he goes back, and takes somebody across. But Mererid still won't come to the boat. It was she who let the sea in, and she thinks that [[fill|they're all still down there]]."
+    }
+   ]
+  },
+  {
+   "id": "b13",
+   "s": {
+    "down": 1,
+    "sea": 1,
+    "well": 1,
+    "plain": 1,
+    "open": 1,
+    "bed": 1,
+    "near": 1,
+    "ferry": 1,
+    "lit": 1,
+    "fill": 1,
+    "row": 1,
+    "over": 1,
+    "dark": 1
+   },
+   "m": {
+    "weep": 0.7,
+    "well": 0.25
+   },
+   "bed": 0.6,
+   "b": [
     {
      "t": "p",
-     "x": "He keeps one coin for her. On quiet nights he takes the boat out over the place where the towns were, and holds up his lantern, [[fill|and waits for her to stop crying.]]"
+     "x": "He keeps one coin for her. On quiet nights he takes the boat out over the place where the towns were, and [[over|holds up his lantern]], and [[dark|waits for her to stop crying.]]"
     }
    ]
   }
