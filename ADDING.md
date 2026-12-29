@@ -271,6 +271,15 @@ James, 29 December 2026, 15:03. It was black for nine seconds on a slow phone. N
 
 **Take the picture again when a county goes live, or the colours change:** serve the site and run `python3 tools/still.py http://localhost:8140/ isles`. `main` has fewer places, so it needs one of its own: never copy the one on `draft`.
 
+## A trip with no signal
+
+James, 29 December 2026, 10:50: "Yes it should". `js/keep.js` puts one line on a saved trip, on a phone: "Keep this trip for when there's no signal (about 3 MB)". Where the phone says it's on wifi it doesn't ask. An iPhone never says.
+
+- **What's kept for each stop:** the skyline and the ground within about 150 metres (0.5 to 1 MB), its page, its story and its pictures. Once for the whole trip: the pages and scripts that the trip and Second sight need.
+- **The ground is in a store of its own,** `hi-trip-1`, which `piece()` in `js/veil-ground.js` looks in. If the sum in `corner()` there changes, change `ground()` in `js/keep.js` as well.
+- **It's looked for each time the trip is opened,** because a phone can throw it away. If a stop is added, only that one is fetched. When a trip is deleted its ground goes, unless another trip needs it.
+- **If Second sight or a trip needs a new file to open,** add it to `common()` in `js/keep.js`, unless the page asks for it with a `?v=` on it, when it's found by itself. Then try it with the phone in flight mode.
+
 ## How a trip loads
 
 29 December 2026. A trip was blank for four seconds on a slow phone, and its route wasn't drawn for twelve. Now its name and how many stops, which are in the address, are there straight away. Its places, its nights and its stops are asked for together. Then the map's own software, which is bigger than all the rest. The route is drawn as soon as the map has a shape, and the land comes in under it. Names on every map are in our own letters only, and no icon sheet is fetched (`ground()` in `js/tripmap.js`, `Ground()` in `js/light.js`).

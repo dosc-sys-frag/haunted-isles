@@ -32,7 +32,7 @@
   if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
-  h += '<div class="tp-ord"><div id="torder"><p class="tp-quiet" id="tools"><button type="button" id="tshort">Put them in the shortest order</button><button type="button" id="tedits" aria-pressed="false">Edit</button></p><ol class="pl-stops calm" id="tstops" aria-label="The stops, in order"></ol><p class="tp-quiet"><button type="button" id="tall" hidden></button></p></div><div class="tp-do"><span class="tp-legs" id="tlegs"></span><p class="tp-quiet" id="tedit"></p></div></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p><div class="tp-undo" id="tundo" role="status"></div>';
+  h += '<div class="tp-ord"><div id="torder"><p class="tp-quiet" id="tools"><button type="button" id="tshort">Put them in the shortest order</button><button type="button" id="tedits" aria-pressed="false">Edit</button></p><ol class="pl-stops calm" id="tstops" aria-label="The stops, in order"></ol><p class="tp-quiet"><button type="button" id="tall" hidden></button></p></div><div class="tp-do"><span class="tp-legs" id="tlegs"></span><p class="tp-quiet tp-kept" id="tkept" role="status" hidden></p><p class="tp-quiet" id="tedit"></p></div></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p><div class="tp-undo" id="tundo" role="status"></div>';
   h += '<div id="tnight"></div><div class="tp-hh"><h2 class="tp-h">The stops</h2></div><ol class="tp-stops" id="tlist"></ol>';
 
   /* the parts that depend on the stops and their order, written again whenever that changes */
@@ -66,7 +66,7 @@
     $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "") + (mine ? SAVED : ""); $("#tjoin").hidden = !mine || Account.has();
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
     const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") + (S.some((p) => p.led) ? '<a class="btn byv" href="veil.html?to=' + S.filter((p) => p.led).map((p) => p.id).join(",") + '">Use your second sight</a>' : "");
-    $("#tshort").hidden = S.length < 3;
+    $("#tshort").hidden = S.length < 3; Keep.line($("#tkept"), { k: mine && mine.k, stops: S });
   }
 
   h += '<section class="tp-diary"><h2>Notes for this trip</h2><div class="tp-book"><a href="diary.html" id="tbook" aria-label="Open your ghost diary"></a><p>Your notes and pictures are saved in your ghost diary.<br><a href="diary.html">Open your ghost diary</a></p></div><ol id="diary"></ol><p class="tp-join" id="dsign" hidden>Your notes are only on this ' + Trips.DEV + '. <a href="account.html">Get a free account</a> to keep them safe.</p></section>';
@@ -102,7 +102,7 @@
      One that was sent by somebody else can be kept, and until then it has no handles */
   const QUIET = '<button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button>';
   const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); const f = $("#tfacts"); if (mine && !f.querySelector(".sv")) f.insertAdjacentHTML("beforeend", SAVED);
-    $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add places</a><a href="plan.html#k=' + mine.k + '&amp;name">Name and date</a>' + QUIET : '<button type="button" data-keep>Keep this trip to change it</button>' + QUIET; list();
+    $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add places</a><a href="plan.html#k=' + mine.k + '&amp;name">Name and date</a>' + QUIET : '<button type="button" data-keep>Keep this trip to change it</button>' + QUIET; list(); Keep.line($("#tkept"), { k: mine && mine.k, stops: S });
     $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#new">Start another trip</a><span class="tp-quiet"><a href="plan.html">All your trips</a><a href="diary.html">Your ghost diary</a><button type="button" id="tdel">Delete this trip</button></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
   ending();
@@ -130,7 +130,7 @@
       if (r.ok) { $("#si").value = ""; $("#sn").value = ""; }
     }); }
   };
-  box.addEventListener("click", (e) => { const i = e.target.id; if (i === "tshare") share(); else if (i === "tprint") print(); else if (i === "tdel" && mine && confirm("Delete this trip, with any notes and pictures you added to it?")) { Trips.remove(mine.k); if (window.Diary && Diary.forget) Diary.forget(mine.k); location.href = "plan.html"; } });
+  box.addEventListener("click", (e) => { const i = e.target.id; if (i === "tshare") share(); else if (i === "tprint") print(); else if (i === "tdel" && mine && confirm("Delete this trip, with any notes and pictures you added to it?")) { Trips.remove(mine.k); if (window.Diary && Diary.forget) Diary.forget(mine.k); Keep.sweep().catch(() => {}).then(() => { location.href = "plan.html"; }); } });
   $("#tend").addEventListener("click", (e) => { if (e.target.id !== "tkeep") return; keepIt();  say(""); const m = document.createElement("p"); m.className = "count"; m.setAttribute("role", "status"); m.textContent = "You'll find it in Your trips."; $("#tend").appendChild(m); });
 
   $("#tbook").innerHTML = Diary.book();

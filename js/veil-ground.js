@@ -17,7 +17,7 @@ window.Ground = function (cv) {
   /* a piece of ground, from the phone if it's been here before */
   const KEEP = "hi-ground-1", MOST = 420; let shelf = null, put_ = 0; const open_ = () => shelf || (shelf = "caches" in window ? caches.open(KEEP).catch(() => null) : Promise.resolve(null));
   async function piece(u) {
-    const c = await open_(), had = c && await c.match(u).catch(() => null); if (had) return had.blob();
+    const c = await open_(), had = (c && await c.match(u).catch(() => null)) || ("caches" in window && await caches.match(u).catch(() => null)); /* or from a trip that was kept for when there's no signal: js/keep.js */ if (had) return had.blob();
     const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
     try { const r = await fetch(u, { signal: stop.signal }); if (!r.ok) throw Error(r.status); const b = await r.blob(); if (c) c.put(u, new Response(b)).then(async () => { if (++put_ % 20) return; const k = await c.keys(); for (const q of k.slice(0, Math.max(0, k.length - MOST))) c.delete(q); }).catch(() => {}); return b; } finally { clearTimeout(t); }
   }
