@@ -459,7 +459,7 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 **The moon beside Calendar in the menu,** and on More while Calendar is behind it, shows on the days that have something in the calendar (`moon` in `js/nav.js`, from `data/nights.json`). A new date in the calendar is picked up by itself. `?on=12-31` tries another day.
 
-`js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place and the snow round every place in its row on the map. Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
+`js/featured.js` holds the featured ghost, one at a time: the line and button on the title screen, the snow there and in the opening of her story, and the paler light on that place on the map. **There's no snow on the map and no switch for it** (James, 29 December 2026, 10:29). Change the few lines at its top for the next ghost. It also holds the row for the time of year at the top of Places, with the snow over it. It all goes by itself after its `until` date.
 
 ## The Places page
 
@@ -486,7 +486,7 @@ Live since 28 December 2026, 20:35. Built that day, after two rounds of mock-ups
 
 ## The two controls on the map
 
-The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, mist, and snow while the featured ghost has any). A new kind of place goes in the row, never in the panel.
+The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, and mist). A new kind of place goes in the row, never in the panel.
 
 Crop circles come from `data/crops.json`. The archives' own pages are what is worth seeing, so every one that can be tapped has a link that works, and the third value on a report says that its page has photographs. The checker refuses one with no page.
 
