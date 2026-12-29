@@ -6,7 +6,13 @@ from stories import block, SND, FIN
 J = lambda f: json.load(open(f, encoding='utf8'))
 e = lambda s: html.escape(str(s), quote=True)
 def all_(): return [J(f) for f in sorted(glob.glob('content/customs/*.json'))]
-def card(c, base=''): return f'<a class="tale" href="customs/{c["id"]}/"><img loading="lazy" src="img/share_{c["id"]}.jpg" alt=""><span><small>{e(c["kind"])}</small><b>{e(c["title"])}</b><em>{e(c["tag"])}</em><i>{e(c["begin"])}</i></span></a>'
+def lighter(f):
+    """The picture on the card: the share picture as .webp, at the same size. If the share picture changes, delete the .webp and build."""
+    if not os.path.exists(f'img/{f}.webp'):
+        from PIL import Image
+        Image.open(f'img/{f}.jpg').convert('RGB').save(f'img/{f}.webp', quality=82, method=6)
+    return f'img/{f}.webp'
+def card(c, base=''): return f'<a class="tale" href="customs/{c["id"]}/"><img loading="lazy" src="{lighter("share_" + c["id"])}" alt=""><span><small>{e(c["kind"])}</small><b>{e(c["title"])}</b><em>{e(c["tag"])}</em><i>{e(c["begin"])}</i></span></a>'
 def soon():
     """The same card, on Trips and on Places, until the night has been. It takes itself away the day after."""
     return ''.join(f'<div class="soon" data-until="{c["event"]["day"]}" hidden><h2>{e(c["event"]["soon"])}</h2>{card(c)}</div>' for c in all_() if c['event'].get('soon')) + ('<script>(function(){var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);document.querySelectorAll(".soon").forEach(function(x){x.hidden=t>x.dataset.until})})()</script>' if any(c['event'].get('soon') for c in all_()) else '')

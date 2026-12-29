@@ -12,7 +12,7 @@ def all_():
     return T
 many = lambda n: f'{n} place{"" if n == 1 else "s"}'
 def facts(t): return many(len(t['P'])) + ' &middot; ' + (e(t['time'][0].lower() + t['time'][1:]) if t.get('time') else 'all over the country')
-def tile(t, big=''): return f'<li{big}><a href="themes/{t["id"]}/">{pic(BY[t["img"]]["im"])}<b>{e(t["n"])}</b>' + (f'<span>{e(t["line"])}</span>' if big else '') + f'<small>{facts(t) if big else many(len(t["P"]))}</small></a></li>'
+def tile(t, big=''): return f'<li{big}><a href="themes/{t["id"]}/">{pic(BY[t["img"]]["im"], wide=bool(big))}<b>{e(t["n"])}</b>' + (f'<span>{e(t["line"])}</span>' if big else '') + f'<small>{facts(t) if big else many(len(t["P"]))}</small></a></li>'
 def front(near):
     """The few on the Trips page: the suggested trips with one of them large, and the themes in a row."""
     F = sorted((t for t in all_() if t.get('front') and bool(t.get('near')) == near), key=lambda t: t['front']); return '<ul class="th-tiles">' + ''.join(tile(t, ' class="w"' if near and not n else '') for n, t in enumerate(F)) + '</ul>'
