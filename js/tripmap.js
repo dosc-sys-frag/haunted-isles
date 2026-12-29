@@ -21,7 +21,9 @@
     }
     return style;
   }
-  const style = async () => ground(JSON.parse(JSON.stringify(await (sty || (sty = Get("https://tiles.openfreemap.org/styles/dark"))))));
+  /* with no signal there's no land to draw, but the way round is still worth seeing */
+  const BARE = { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#101917" } }] };
+  const style = async () => ground(JSON.parse(JSON.stringify(await (sty || (sty = navigator.onLine === false ? Promise.resolve(BARE) : Get("https://tiles.openfreemap.org/styles/dark").catch(() => BARE))))));
   const HANDS = ["scrollZoom", "boxZoom", "dragPan", "keyboard", "doubleClickZoom", "touchZoomRotate"];
 
   window.TripMap = async function (o) {
