@@ -42,6 +42,13 @@ These are things he has really said about earlier pieces, so that you know how h
 - "This is also badly worded" (of a last line, "so he took it for the giant, back on the ground again")
 - "This line sucks" (of "Nobody wrote down what had made the noise, or whether anyone was hurt.", which stopped the story to say what isn't known)
 - "This could be better worded and probably more dramatic" (of a last line, "and here was the Devil calling them his")
+- "It makes no sense to anyone whatsoever. What kind of ending is that? It doesn't tie into it" (of a last line, "But one winter morning she heard a horse whinny somewhere above the bank, where she couldn't see it, and she turned round to look for Turpin", when nobody had said why she'd look for him)
+- "It was a really shit, weird ending" (of "We haven't been able to find out whether it was called Golgotha before he came, or only after", which was our own question and had nothing to do with the story)
+- "It's just stating a weird fact" (of "They weren't the first. In 1864 a small cemetery was found near the bottom of the hill, and the people in it were Romans")
+- "The whole thing's odd in the way that all of these are worded" (of a set of short pieces that were each two or three separate facts, with a last line that pretended to join them)
+- "This just sounds mental. Who is he?" (of "Mark Nemglan used to play in the Grundle with his friends in the 1970s", when nobody had been told who Mark Nemglan was)
+- "This sounds mental! Who would say this?!!" (of "Afterwards everybody asks the same things. What time was it, how tall was it, and did the dog hear it?")
+- "I like the arcane feeling, but it feels inaccessible" (of "The sun's in the sign of the Goat, on the other side of the world. The moon's wasting in the sign of the Virgin")
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
