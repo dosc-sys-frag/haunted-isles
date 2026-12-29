@@ -67,7 +67,7 @@
     $("#dynone").hidden = !!A.length; $(".dy-head").classList.toggle("full", !!A.length);
     /* a month that is shut has nothing in it until it is opened, so that years of pictures don't slow the page */
     box.innerHTML = (A.length ? '<div class="dy-page">' + groups.map((g, i) => '<details class="mo" data-g="' + i + '"' + (months.has(g.m) ? " open" : "") + "><summary><h3>" + g.m + "</h3></summary><div>" + (months.has(g.m) ? g.a.map(entry).join("") : "") + "</div></details>").join("") + "</div>" : "") +
-      '<p class="dy-where">' + (Account.has() ? (A.some((x) => x.p.length) ? "Your words will be here on any phone or computer you sign in on. Your pictures stay on the one you added them on." : "") : Trips.lose("your diary").replace("<a ", '<a id="dyin" ')) + "</p>";
+      '<p class="dy-where">' + (Account.has() ? (A.some((x) => x.p.length) ? "You can read your diary on any phone or computer once you've signed in. The pictures stay on this one, so keep the originals." : "") : Trips.lose("your diary").replace("<a ", '<a id="dyin" ')) + "</p>";
   }
   box.addEventListener("toggle", (e) => { const d = e.target; if (!d.classList.contains("mo")) return; const g = groups[d.dataset.g]; if (!g) return; if (!d.open) { months.delete(g.m); return; } months.add(g.m); const b = d.lastElementChild; if (!b.firstChild) b.innerHTML = g.a.map(entry).join(""); }, true);
   $("#dynew").addEventListener("click", () => write());
@@ -88,7 +88,7 @@
   $("#n-tell").addEventListener("click", async () => {
     if (!$("#n-what").value.trim()) { say("Write what happened first."); $("#n-what").focus(); return; }
     if (!(await save())) return;
-    if (!Account.has()) { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#tell=" + now.id); sessionStorage.setItem("hi-tell", JSON.stringify({ id: now.id, t: text() })); sessionStorage.setItem("hi-why", "To send it, the ferryman needs your email address. What you've written will still be here when you come back."); } catch (e) {} location.href = "account.html#in"; return; }
+    if (!Account.has()) { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "") + "#tell=" + now.id); sessionStorage.setItem("hi-tell", JSON.stringify({ id: now.id, t: text() })); sessionStorage.setItem("hi-why", "You need an account to send us your sighting. It's free, and what you've written will still be there afterwards."); } catch (e) {} location.href = "account.html#in"; return; }
     sheet(true);
   });
   $("#t-no").addEventListener("click", () => sheet(false));
