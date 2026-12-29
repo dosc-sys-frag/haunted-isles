@@ -76,6 +76,7 @@ diary='''<section id="diary"><p class="dy-back"><a href="account.html">&larr; Yo
 <form class="dy-page dy-write" id="notes" autocomplete="off" hidden>
 <h3 id="n-date"></h3>
 <p class="dy-line" id="n-line" hidden>It's kept in your ghost diary as you write. When it's all down, send it to the ferryman.</p>
+<div id="n-scan"></div>
 <label for="n-what">What happened?</label><textarea id="n-what" rows="7"></textarea>
 <label for="n-where">Where were you?</label><input id="n-where" type="text">
 <div class="ph" id="n-pics"></div>
@@ -90,7 +91,7 @@ diary='''<section id="diary"><p class="dy-back"><a href="account.html">&larr; Yo
 <div class="dy-tell" id="n-send" hidden><h4>Send it to the ferryman</h4><label for="t-name">Your name, if you'd like it used</label><input id="t-name" type="text" maxlength="80" autocomplete="given-name"><label class="dy-tick"><input type="checkbox" id="t-show"><span>If it's chosen, this can go on the site</span></label><p class="dy-done"><button type="button" class="ok" id="t-go">Send it</button><button type="button" id="t-no">Not now</button><span id="t-msg" role="status"></span></p></div>
 </form>
 <div id="dylist"></div></section>'''
-page('diary.html','diary','Ghost diary','Your notes and pictures from haunted road trips, and what you have written about anything you have seen.',sec('','Ghost diary','',diary),('js/trips.js','js/diary.js','js/account.js','js/seen.js'),extra='<meta name="robots" content="noindex">\n')
+page('diary.html','diary','Ghost diary','Your notes and pictures from haunted road trips, and what you have written about anything you have seen.',sec('','Ghost diary','',diary),('js/trips.js','js/diary.js','js/account.js','js/veil-reading.js','js/seen.js'),extra='<meta name="robots" content="noindex">\n')
 
 
 # Patterns: the words are in content/patterns.html, the look in css/patterns.css, the diagrams in js/patterns.js. The dots on its two maps are worked out here
