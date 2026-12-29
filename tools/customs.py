@@ -53,8 +53,6 @@ def write():
 <meta name="description" content="{e(c["seo"]["desc"])}">
 <meta name="theme-color" content="#04070a">
 {head.head(url, c["title"], c["tag"], "share_" + c["id"], v["im"]["alt"], "article")}{data(c)}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css" rel="stylesheet">
 <link href="css/story.css" rel="stylesheet">
 </head>

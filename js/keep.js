@@ -19,7 +19,7 @@ window.Keep = (function () {
   const page = async (u) => { const r = await get(u); if (!r) return []; return (await r.text()).match(/(?:js|css|data)\/[\w.-]+\?v=\w+/g) || []; };
   const pics = (p) => [].concat(p.im ? ["img/" + p.im.f + ".webp", "img/" + p.im.f + "_t.jpg"] : [], p.et ? ["img/" + p.et.f + ".jpg"] : []);
   async function common() {
-    const L = new Set(["data/nights.json", "data/ancient.json", "data/holloways.json", "data/ghostshapes.json", "img/moon.webp", "js/maplibre-4.7.1.js", "css/maplibre-4.7.1.css"]); for (const u of ["trip.html", "plan.html", "veil.html"]) (await page(u)).forEach((x) => L.add(x));
+    const L = new Set(["data/nights.json", "data/ancient.json", "data/holloways.json", "data/ghostshapes.json", "img/moon.webp", "fonts/spectral-400-v15.woff2", "fonts/spectral-400i-v15.woff2", "fonts/spectral-500-v15.woff2", "fonts/spectral-600-v15.woff2", "fonts/fell-v14.woff2", "fonts/felli-v14.woff2", "fonts/fell-sc-v16.woff2", "js/maplibre-4.7.1.js", "css/maplibre-4.7.1.css"]); for (const u of ["trip.html", "plan.html", "veil.html"]) (await page(u)).forEach((x) => L.add(x));
     await each([...L], async (u) => { const r = await get(u); if (r) await r.arrayBuffer(); });
   }
   async function stop(p, c) {

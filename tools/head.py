@@ -2,10 +2,12 @@
 import datetime, glob, hashlib, html, json, os, re
 SITE = 'https://thehauntedisles.co.uk/'
 ICON = '<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="manifest" href="site.webmanifest">'
+# our own copies of the lettering (fonts/, described at the top of css/base.css). These two are on every page, so they are asked for at once
+FONTS = '<link rel="preload" as="font" type="font/woff2" href="fonts/spectral-400-v15.woff2" crossorigin>\n<link rel="preload" as="font" type="font/woff2" href="fonts/fell-v14.woff2" crossorigin>'
 ALT = 'Britain and Ireland at night, drawn in points of light'
 def head(name, title, desc, pic='share', alt=ALT, kind='website'):
     e = lambda s: html.escape(html.unescape(str(s)), quote=True); url = SITE + ('' if name == 'index.html' else name)
-    return (ICON + f'\n<link rel="canonical" href="{url}">\n<meta property="og:site_name" content="The Haunted Isles">\n<meta property="og:type" content="{kind}">\n<meta property="og:locale" content="en_GB">\n<meta property="og:url" content="{url}">'
+    return (ICON + '\n' + FONTS + f'\n<link rel="canonical" href="{url}">\n<meta property="og:site_name" content="The Haunted Isles">\n<meta property="og:type" content="{kind}">\n<meta property="og:locale" content="en_GB">\n<meta property="og:url" content="{url}">'
             f'\n<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n<meta property="og:image" content="{SITE}img/{pic}.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{e(alt)}">\n<meta name="twitter:card" content="summary_large_image">')
 def words(p):
     """A mark of what is written on a page, so that a change to how it is built doesn't count as a change to it."""

@@ -282,6 +282,8 @@ def main():
             if v != '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]: ne += 1; print('ERROR  ', p, 'asks for an old copy of', f + ': run tools/build.py')
     import paper; E0 = [f'img/{n}.jpg looks like ink on white: python3 tools/paper.py {n} (or put it in "photo" in content/paper.json if it is a photograph)' for n in paper.left()]; ne += len(E0)
     for e in E0: print('ERROR  ', e)
+    import heavy; H = heavy.check()[0]; ne += len(H)   # no page heavier than its kind is allowed to be, and no lettering from Google
+    for e in H[:12] + ([f'and {len(H) - 12} more: python3 tools/heavy.py'] if len(H) > 12 else []): print('ERROR  ', e)
     E, W = connected(); e, w = stories(); E += e; W += w; e, w = ancient(); E += e; W += w; ne += len(E)
     for e in E: print('ERROR  ', e)
     if not brief:

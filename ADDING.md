@@ -282,6 +282,19 @@ James, 29 December 2026, 10:50: "Yes it should". `js/keep.js` puts one line on a
 - **It's looked for each time the trip is opened,** because a phone can throw it away. If a stop is added, only that one is fetched. When a trip is deleted its ground goes, unless another trip needs it.
 - **If Second sight or a trip needs a new file to open,** add it to `common()` in `js/keep.js`, unless the page asks for it with a `?v=` on it, when it's found by itself. Then try it with the phone in flight mode.
 
+## The lettering
+
+The four sets of lettering are our own files, in `fonts/`, since 29 December 2026. They used to come from Google, so a page waited on two other companies' computers before its words looked right. They're named at the top of `css/base.css` (La Belle Aurore, which is only on the Almanac, at the top of `css/almanac.css`). Never link to Google Fonts: `check.py` stops if a page does.
+
+- Spectral and IM Fell English are on every page, so `tools/head.py` asks for them at once. `index.html` and `pictures.html` have the same two lines by hand. `veil.html` doesn't have them, on purpose: they made its Start button half a second later on a slow phone. The rest are fetched when a page has words in them.
+- A file with "more" in its name holds rare letters, and is only fetched by a page that has one.
+- The version is in the file's name. If a file changes, give it a new name, because phones keep them (`sw.js`).
+- A new weight or a new face is another 20 to 50 KB on every page that uses it. Try to do without.
+
+## How heavy a page can be
+
+`tools/heavy.py` has a limit for each kind of page: how big it is, and how much script and style it fetches. `check.py` stops when one is over, and says which. `python3 tools/heavy.py` shows them all. It also stops a picture of more than 800 KB, or a small copy for a card of more than 65. When something is over, look first for what can wait until the page is on the screen. Raise a limit only when it's worth the wait, and tell James what it costs.
+
 ## How a trip loads
 
 29 December 2026. A trip was blank for four seconds on a slow phone, and its route wasn't drawn for twelve. Now its name and how many stops, which are in the address, are there straight away. Its places, its nights and its stops are asked for together. Then the map's own software, which is bigger than all the rest. The route is drawn as soon as the map has a shape, and the land comes in under it. Names on every map are in our own letters only, and no icon sheet is fetched (`ground()` in `js/tripmap.js`, `Ground()` in `js/light.js`).
