@@ -4,7 +4,7 @@
 window.Reading = (function () {
   "use strict";
   const TYPE = { unseen: 1, light: 2, half: 3, legs: 3, headless: 3, drummer: 3, rider: 5, coach: 5, army: 5, hound: 6, hare: 6, thing: 7, devil: 7 };
-  const FORM = [, "Formless", "Vapour", "Partial form", "Full form", "Mass form", "Beast", "Never human"], ECTO = [, "a trace", "vapour", "thin", "steady", "heavy", "dense", "off the scale"];
+  const FORM = [, "Formless", "Vapour", "Partial form", "Full form", "Mass form", "Beast", "Elemental"], ECTO = [, "a trace", "vapour", "thin", "steady", "heavy", "dense", "off the scale"];
   /* name, how it moves, and what that means */
   const CLASS = {
     walker: ["Walker", "free-roaming", "It goes about the place."], watcher: ["Watcher", "anchored", "It stands and looks."], worker: ["Worker", "anchored", "It\u2019s still doing its job."],
