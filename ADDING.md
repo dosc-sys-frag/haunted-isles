@@ -198,6 +198,14 @@ What stands on a line is never written by hand. `tools/lines.py` works it out ea
 
 **Every line is drawn through its own places,** one after another, on the map, in the light and on the county pages (James, 28 December 2026: "they really should be locked into the places they're supposed to go to"). So `ll` has a point for each name in `m`, in order from one end to the other, and where one of them is a place on our map it uses that place's own `lon` and `lat`.
 
+## Hollow ways
+
+A layer of their own on the map since 29 December 2026 (James: "could we have a hollow ways layer on the map? It could explain what they are first"). Choosing it opens the list, with what a hollow way is at the top. `content/holloways.json` has each one: `id`, `n`, `pl`, `ll` (its real route, along the ground), `tag`, `text`, `visit`, `src`, and `who` for the people seen on it through the veil. **Only ones with a name or a story and a source go in,** and never what the veil finds for itself. A link to one is `index.html#w-shuteslane`.
+
+- **In the veil,** three are shown at most (`pick()` in `js/veil-lanes.js`): these first, wherever they're within 3 km, and then the nearest of what the survey found, and never more than one that no path goes along now.
+- **The people on them** (James: "a bit boring showing exactly the same type each time"): drovers with sheep, a funeral, soldiers, somebody with a lantern, pilgrims, only footsteps, or walkers. `PARTY` in `js/veil.js` draws them, and `WHO` in `js/veil-lanes.js` has what's said. No two near each other are the same. What's said is true of old lanes in general. Never say that anybody has seen them on this one.
+- **This repository can be read by anyone,** and so can this file, on the site itself. Nothing private about anybody goes in it, or in the message on a commit.
+
 ## Secret geometry
 
 The shapes that people have seen in the land, as a layer on the map with its own button beside Old roads (James, 28 December 2026). Live since 28 December, 12:36. What comes next, the hidden star included, is in `claude/BRIEF-ferryman-star.md`. `content/shapes.json` holds them, `tools/shapes.py` works out what stands on each, `js/shapes.js` draws them and writes the card, and `css/shapes.css` is its look. `js/app.js` and `js/light.js` only hand it the map, the tray and the canvas.
