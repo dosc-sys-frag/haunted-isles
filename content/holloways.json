@@ -858,12 +858,11 @@
    ]
   ],
   "who": "pilgrims",
-  "tag": "The abbot who lived at the top was taken to court in 1303, for seizing a man on the road and stealing his horse",
+  "tag": "It goes up through the chalk to a ruined abbey",
   "text": [
-   "The path comes up out of the Alkham valley to St Radegund's Abbey, and it has worn down about six feet into the chalk on the way. The abbey is in ruins now, on a farm. In 1303 it belonged to Abbot William and his canons, who dressed in white, and that was the year when they were accused of robbery.",
-   "The man they had stopped was called Solomon de Wengham, and he was a canon himself, at Bayham Abbey in Sussex. They'd met him on the road at Ash, near Wingham, and had taken his horse and saddle, his prayer book, and a purse with 48 shillings in it. Abbot William told the court that he'd been sent to do it. Solomon was a rebel, he said, and he had orders from the head of all their abbeys, in France, to bring him to St Radegund's to be punished. As for the purse, there had only been four shillings and ninepence in it. The jury believed Abbot William, and let him go."
+   "This path comes up out of the Alkham valley to St Radegund's Abbey, and it has worn down into the chalk on the way. The abbey is in ruins now, on a farm."
   ],
-  "visit": "The path is marked on the map as ER261, and it leaves Ingleton Wood Road to the west of the abbey. It's steep, and slippery after rain. The ruins are on a working farm, and you can see them from the road.",
+  "visit": "The path leaves Ingleton Wood Road to the west of the abbey. It's steep, and slippery after rain. The ruins are on a working farm, and you can see them from the road.",
   "src": [
    [
     "The Dover Historian, on St Radegund's Abbey",
@@ -885,7 +884,8 @@
     "l": "CC BY-SA 2.0",
     "u": "https://www.geograph.org.uk/photo/400377"
    }
-  }
+  },
+  "s": 1
  },
  {
   "id": "whitehorseway",
