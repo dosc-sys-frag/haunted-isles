@@ -13,7 +13,9 @@
   /* the nights, from the list below */
   const by = {}; document.querySelectorAll("#months .month").forEach((s) => s.querySelectorAll("li").forEach((li) => { const d = +li.dataset.d, m = +s.dataset.m; if (!d) return; const k = m + "-" + d; (by[k] = by[k] || { m, d, a: at(m, d), li: [] }).li.push(li); }));
   const L = Object.values(by).sort((a, b) => a.a - b.a); if (!L.length) return;
-  L.forEach((x) => { x.kind = ["back", "sun", "was", "old"].find((k) => x.li.some((l) => l.dataset.k === k)); x.mark = (x.li.find((l) => l.dataset.mark) || { dataset: {} }).dataset.mark; x.icons = [...new Set(x.li.map((l) => pid(l.querySelector("a"))).filter((p) => Drawn.D[p]))]; });
+  L.forEach((x) => { x.kind = ["back", "sun", "was", "old"].find((k) => x.li.some((l) => l.dataset.k === k)); x.mark = (x.li.find((l) => l.dataset.mark) || { dataset: {} }).dataset.mark; x.icons = []; });
+  /* the drawings are a big file, so they come once the top of the page is up, or as soon as the wheel is nearly on the screen, and rise into it. Its lights, its moon and its words don't wait for them */
+  const drawn = () => { L.forEach((x) => { x.icons = [...new Set(x.li.map((l) => pid(l.querySelector("a"))).filter((p) => Drawn.D[p]))]; }); came = performance.now(); dirty(); if (cur) ul.querySelectorAll("li:not(.yat)").forEach((c) => { const p = !c.querySelector("canvas") && Night.tile(pid(c.querySelector("a")), 40); if (p) { c.classList.add("has"); c.querySelector("a").append(p); } }); };
   box.innerHTML = '<div class="yw" aria-hidden="true"><canvas class="yc"></canvas><div class="yr"></div><div class="yz"></div><div class="yt"><b></b><span></span></div></div><div class="yb"><button type="button" data-g="-1">&larr; Earlier</button><button type="button" data-g="1">Later &rarr;</button></div><ul class="cal" aria-live="polite"></ul>'; box.hidden = false;
   const w = box.querySelector(".yw"), ring = w.querySelector(".yr"), cv = w.querySelector("canvas"), g = cv.getContext("2d"), yt = w.querySelector(".yt"), ul = box.querySelector("ul");
   /* the picture is a little bigger than the wheel all round, so that the tallest spike has room */
@@ -90,11 +92,11 @@
     g.fillStyle = "#ffb060"; g.beginPath(); g.moveTo(c - 6, c - R + S * 0.095); g.lineTo(c + 6, c - R + S * 0.095); g.lineTo(c, c - R + S * 0.074); g.fill();
     if (!cur) return;
     /* the middle: the moon, the ground, and whatever comes up out of it */
-    const I = cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565; wane(n); hang();
+    const I = !window.Drawn ? [] : cur.icons.length ? cur.icons.map((id) => (Drawn.D[id] ? id : "ghost")) : cur.kind === "back" ? ["ghost"] : [], e = calm ? 1 : ease((n - came - 120) / 1700), gy = S * 0.565; wane(n); hang();
     /* the bigger drawings, coming up out of the ground */
     if (I.length) { const [wide, left] = I.length > 1 ? [0.31, 0] : fit(I[0]), tall = S * 0.27, q = g.createRadialGradient(c, gy, 0, c, gy, S * 0.27); q.addColorStop(0, "rgba(255,140,46," + 0.36 * e + ")"); q.addColorStop(1, "rgba(255,140,46,0)"); g.save(); g.beginPath(); g.rect(0, 0, S, gy); g.clip(); g.fillStyle = q; g.fillRect(c - S * 0.27, gy - S * 0.27, S * 0.54, S * 0.27); g.restore();
       g.save(); g.beginPath(); g.rect(0, 0, S, gy + S * 0.022 * e); g.clip(); g.globalAlpha = Math.min(1, 0.2 + e); I.length > 2 ? parade(I, n, c, gy + (1 - e) * tall) : I.forEach((id, i) => Drawn.draw(g, id, c + left * S + (i - (I.length - 1) / 2) * S * 0.315, gy + (1 - e) * tall, S * wide, calm ? 9 : n / 1000 + i * 3)); g.restore(); }
-    if (!I.length && cur.mark) { const im = seal(cur.mark), w2 = S * 0.2; if (im.complete && im.naturalWidth) { const h = g.createRadialGradient(c - S * 0.04, gy - S * 0.1, 0, c - S * 0.04, gy - S * 0.1, S * 0.17); h.addColorStop(0, "rgba(214,176,110," + 0.2 * e + ")"); h.addColorStop(1, "rgba(214,176,110,0)"); g.fillStyle = h; g.fillRect(c - S * 0.25, gy - S * 0.28, S * 0.42, S * 0.28); g.globalAlpha = e; g.drawImage(im, c - S * 0.04 - w2 / 2, gy - w2 - S * 0.012 + (1 - e) * S * 0.05, w2, w2); g.globalAlpha = 1; } }
+    if (!I.length && cur.mark && window.Drawn) { const im = seal(cur.mark), w2 = S * 0.2; if (im.complete && im.naturalWidth) { const h = g.createRadialGradient(c - S * 0.04, gy - S * 0.1, 0, c - S * 0.04, gy - S * 0.1, S * 0.17); h.addColorStop(0, "rgba(214,176,110," + 0.2 * e + ")"); h.addColorStop(1, "rgba(214,176,110,0)"); g.fillStyle = h; g.fillRect(c - S * 0.25, gy - S * 0.28, S * 0.42, S * 0.28); g.globalAlpha = e; g.drawImage(im, c - S * 0.04 - w2 / 2, gy - w2 - S * 0.012 + (1 - e) * S * 0.05, w2, w2); g.globalAlpha = 1; } }
     const q = g.createLinearGradient(c - S * 0.22, 0, c + S * 0.22, 0); q.addColorStop(0, "rgba(169,216,210,0)"); q.addColorStop(0.5, "rgba(169,216,210,.75)"); q.addColorStop(1, "rgba(169,216,210,0)"); g.fillStyle = q; g.fillRect(c - S * 0.22, gy, S * 0.44, 1.2);
   }
   let last = 0; function frame(n) {
@@ -130,4 +132,5 @@
   new IntersectionObserver((E) => { seen = E[0].isIntersecting; need = true; }).observe(w); addEventListener("resize", size); if (document.fonts) document.fonts.ready.then(dirty);
   /* it starts on tonight, or the next night that has something, and turns to it from a few weeks before */
   const kept = by[new URLSearchParams(location.search).get("at")], first = kept || L.slice().sort((a, b) => Night.away(a.m, a.d).n - Night.away(b.m, b.d).n)[0]; size(); rot = first.a - (calm || kept ? 0 : 0.7); to = first; show(nearest(rot)); requestAnimationFrame(frame);
+  { let asked = false; const get = () => { if (asked) return; asked = true; Night.drawings().then(drawn).catch(() => { asked = false; setTimeout(get, 8000); }); }, near = new IntersectionObserver((E) => { if (E[0].isIntersecting) { near.disconnect(); get(); } }, { rootMargin: "0px" }); if (window.Drawn) drawn(); else { near.observe(w); addEventListener("sky-whole", () => setTimeout(get, 300), { once: true }); setTimeout(get, 9000); } }
 })();

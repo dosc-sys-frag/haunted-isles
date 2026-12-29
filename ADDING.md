@@ -271,6 +271,15 @@ James, 29 December 2026, 15:03. It was black for nine seconds on a slow phone. N
 
 **Take the picture again when a county goes live, or the colours change:** serve the site and run `python3 tools/still.py http://localhost:8140/ isles`. `main` has fewer places, so it needs one of its own: never copy the one on `draft`.
 
+## How the almanac loads
+
+29 December 2026. It was black for six seconds on a slow phone, because everything waited for the wheel's drawings. Now:
+
+1. **The date and what tonight is,** as soon as the scripts are in.
+2. **The bare sky with its stars** (about 10 KB), fading up. Its foot is dark, because the painting underneath the hills was never meant to be seen.
+3. **The land melts in over it** when all three layers are here (`only()` and `build()` in `js/sky.js`). The stars stay where they are.
+4. **The wheel's drawings last** (`js/drawn.js`, named in `#drawnlib`), once the land is up or as soon as the wheel is on the screen. Until then the wheel has its lights, its moon and its words, and it turns. The drawings rise into it.
+
 ## The galleries on Pictures
 
 `pictures.html` is edited by hand, except for its two galleries, which `galleries()` in `tools/build.py` writes into the page (29 December 2026). They used to be filled in by a script, so everything below them jumped down. Add a picture where it always went, `gal` in `content/site.json` or `content/oldprints.json`, with its width and height, and build. It makes a `.webp` at full size if there isn't one. Never fill in part of a page with a script when it can be written at the build.
