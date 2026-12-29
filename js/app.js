@@ -211,7 +211,9 @@
   }
   /* the leys and old roads a place stands on, each one opening. LINESOF is made from what tools/lines.py worked out */
   const LINESOF = {}; L.forEach((l) => (l.on || []).forEach((o) => (LINESOF[o[1]] = LINESOF[o[1]] || []).push(l)));
-  const onLines = (id) => LINESOF[id] ? '<h3>Lines and old roads here</h3><div class="near">' + LINESOF[id].map((l) => '<button type="button" data-ley="' + l.id + '"><span>' + esc(l.n) + "</span><small>" + LEYKIND[l.k] + "</small></button>").join("") + "</div>" : "";
+  /* the heading says what is really there: one old road, two ley lines, or some of each (tools/places.py says the same) */
+  const lineHead = (a) => { const s = a.length > 1 ? "s" : "", every = (r) => a.every((l) => r.test(l.k)); return every(/^(road|path)$/) ? "The old road" + s + " through here" : every(/^(ley|long)$/) ? "The ley line" + s + " through here" : every(/^(ley|long|built|sky)$/) ? "The line" + s + " through here" : "Lines and old roads through here"; };
+  const onLines = (id) => LINESOF[id] ? '<h3>' + lineHead(LINESOF[id]) + '</h3><div class="near">' + LINESOF[id].map((l) => '<button type="button" data-ley="' + l.id + '"><span>' + esc(l.n) + "</span><small>" + LEYKIND[l.k] + "</small></button>").join("") + "</div>" : "";
   const wireLines = (c) => c.querySelectorAll("[data-ley]").forEach((b) => b.addEventListener("click", () => openLey(b.dataset.ley)));
   /* ---------- a light touched on a phone: a card first, and the whole entry only if they ask for it (James, 28 December 2026, after mock-ups).
      The arrows go to the next nearest place and the one after, never by where the visitor is, because most people have their location switched off. A link to a place, and a place picked from a list, still open in full ---------- */
