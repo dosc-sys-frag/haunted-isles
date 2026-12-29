@@ -144,6 +144,7 @@ body:not(.m-look) #lay,.m-try #closest,.m-try #dials,.m-try #dial,body:has(#foot
 body:not(.m-try) #foot #find,#foot #closest{width:82px;height:82px;padding:0 6px;border-radius:50%;border:1.5px solid rgba(169,216,210,.65);background:rgba(10,18,22,.62);color:var(--wisp);font-size:.98rem;line-height:1.15;box-shadow:0 0 0 5px rgba(169,216,210,.08)}
 #side{justify-self:end;display:flex;gap:4px}#foot .v-bar #side button{min-width:44px;min-height:48px}#side svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
 #side svg{position:relative}#side button[aria-pressed=false]{opacity:.62;position:relative}#side button[aria-pressed=false]:after{content:"";position:absolute;left:50%;top:50%;width:32px;height:1.6px;margin:-.8px 0 0 -16px;background:currentColor;transform:rotate(-45deg)}
+body:not(.m-try) #foot #find.long{font-size:.86rem;line-height:1.12;padding:0 2px}
 /* the ghost is here: the button that scans it lights up where it stands */
 body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.72);color:#ffcf87;box-shadow:0 0 0 6px rgba(217,160,90,.13),0 0 30px rgba(255,190,110,.3)}
 #card.v-told{max-height:44vh}body:has(#card:not([hidden])) #zm{display:none}
@@ -154,8 +155,8 @@ body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.
 #tag:disabled{opacity:.9}
 .v-read{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0 0;padding:10px 12px;border:1px solid rgba(169,216,210,.28);border-radius:10px;background:rgba(169,216,210,.05);font-size:.96rem}
 .v-read dt{color:var(--ash)}.v-read dd{margin:0;color:#dcefe9}
-@media (max-height:480px){#foot #find,body:not(.m-try) #foot #find,#foot #closest{width:64px;height:64px;font-size:.84rem}#foot{padding-top:14px}#rose{top:auto;bottom:90px}}
+@media (max-height:480px){#foot #find,body:not(.m-try) #foot #find,#foot #closest{width:64px;height:64px;font-size:.84rem}body:not(.m-try) #foot #find.long{font-size:.72rem}#foot{padding-top:14px}#rose{top:auto;bottom:90px}}
 
 #lend{display:block;margin:0 0 10px;color:#ffcf87;border-color:rgba(217,160,90,.6)}#lend[hidden],#hollows[hidden]{display:none}
-@media (max-width:350px){body:not(.m-try) #foot #find,#foot #closest{width:70px;height:70px;font-size:.88rem}#mid{gap:12px}}
+@media (max-width:350px){body:not(.m-try) #foot #find,#foot #closest{width:70px;height:70px;font-size:.88rem}body:not(.m-try) #foot #find.long{font-size:.77rem}#mid{gap:12px}}
 #side{position:relative}#foot .v-bar #side #camn{position:absolute;right:0;bottom:calc(100% + 14px);width:218px;min-height:0;padding:10px 14px;background:rgba(13,16,15,.94);border:1px solid var(--moss);border-radius:12px;color:#eef3ee;font-size:.95rem;line-height:1.35;text-align:left;white-space:normal;opacity:1;z-index:4;animation:camn .5s ease-out}#foot .v-bar #side #camn[hidden]{display:none}#camn:after{content:"";position:absolute;right:62px;bottom:-7px;width:12px;height:12px;background:inherit;border:solid var(--moss);border-width:0 1px 1px 0;transform:rotate(45deg)}@keyframes camn{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){#camn{animation:none!important}}
