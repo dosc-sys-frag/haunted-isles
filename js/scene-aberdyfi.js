@@ -3,11 +3,11 @@
   "use strict";
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, TAU = Math.PI * 2;
   const off = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return [c, c.getContext("2d")]; };
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, P = {}, NAMES = ["bay", "room", "street", "stones", "door", "ripple", "light", "lake", "bed", "sea"];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, P = {}, NAMES = ["bay", "room", "street", "stones", "door", "ripple", "light", "lake", "bed", "sea", "ferry", "ferry_dark"];
 
   Scenes.deep = function (cv) {
     const g = cv.getContext("2d"); let W = 0, H = 0, lid = null, dot = null, vig = null, last = 0, lvl = 0, shut = 0, gush = 0, was = false, wx = 0, wy = 0, low = null, lg = null;
-    NAMES.forEach((n) => { if (P[n]) return; const i = (P[n] = new Image()); i.decoding = "async"; i.onload = () => { i.ok = true; if (n === "door" && W) planks(); if (calm) window.dispatchEvent(new Event("resize")); }; i.src = "img/ab_" + n + ".webp"; });
+    NAMES.forEach((n) => { if (P[n]) return; const i = (P[n] = new Image()); i.decoding = "async"; i.onload = () => { i.ok = true; if (n === "door" && W) planks(); if (calm) window.dispatchEvent(new Event("resize")); }; i.src = "img/" + (/^ferry/.test(n) ? "" : "ab_") + n + ".webp"; });
     /* a picture filling the screen. fx, fy: the part of it that stays in view. z: how close */
     function fill(i, fx, fy, z, a, c) { if (!i.ok || a < 0.004) return null; const k = Math.max(W / i.width, H / i.height) * z, w = W / k, h = H / k, x = clamp(fx * i.width - w / 2, 0, i.width - w), y = clamp(fy * i.height - h / 2, 0, i.height - h); (c || g).globalAlpha = a; (c || g).drawImage(i, x, y, w, h, 0, 0, W, H); (c || g).globalAlpha = 1; return { x, y, k }; }
     const glow = (x, y, r, col, a) => { if (a < 0.005) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, "rgba(" + col + "," + a + ")"); q.addColorStop(0.4, "rgba(" + col + "," + a * 0.3 + ")"); q.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
@@ -113,6 +113,12 @@
       const o = ease((s.near || 0) * 2.4) * a; if (o > 0.01) { const X = W * 0.5, wd = W * (W < H ? 0.34 : 0.16) * o, top = H * 0.44, L = g.createLinearGradient(0, top, 0, H); L.addColorStop(0, "rgba(176,206,204,0)"); L.addColorStop(0.25, "rgba(176,206,204," + 0.16 * o + ")"); L.addColorStop(1, "rgba(176,206,204," + 0.36 * o + ")"); g.globalCompositeOperation = "lighter"; g.fillStyle = L; for (let e = 1.3; e > 0.55; e -= 0.05) { g.globalAlpha = 0.085; g.beginPath(); g.moveTo(X - wd * 0.42 * e, top); g.lineTo(X + wd * 0.5 * e, top); g.lineTo(X + wd * 1.35 * e, H); g.lineTo(X - wd * 0.75 * e, H); g.fill(); } g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
     }
 
+    /* the ferryman's lantern, the one on his own page. It stands there cold when the boat is waiting, and lights when the younger man takes the pole: the man in the poem is who he was (James, 29 December 2026) */
+    function lantern(s, t, a) {
+      if (a < 0.004 || !P.ferry_dark.ok) return; const z = W < H ? 1.02 : 1.0, fy = W < H ? 0.5 : 0.56, v = fill(P.ferry_dark, 0.5, fy, z, a), l = ease(s.lit || 0), f = 0.9 + 0.07 * Math.sin(t * 5.1) * Math.sin(t * 1.9) + 0.03 * Math.sin(t * 11); if (!v || l < 0.004) return;
+      fill(P.ferry, 0.5, fy, z, a * l * f); const x = (0.5 * 1254 - v.x) * v.k, y = (0.63 * 1254 - v.y) * v.k; g.globalCompositeOperation = "lighter"; glow(x, y, 1254 * 0.3 * v.k, "255,168,78", 0.24 * a * l * f); g.globalCompositeOperation = "source-over"; glitter(t, x, 1254 * 0.7 * v.k - v.y * v.k, 1254 * 0.5 * v.k, 1254 * 0.2 * v.k, 22, 0.16 * a);
+    }
+
     /* his room again, from under the water */
     function sunk(s, t) {
       const i = P.bed; g.fillStyle = "#03151b"; g.fillRect(0, 0, W, H); if (!i.ok) return; const fx = W < H ? 0.4 : 0.45, fy = W < H ? 0.45 : 0.52, k = Math.max(W / i.width, H / i.height) * 1.05, w = W / k, h = H / k, x = clamp(fx * i.width - w / 2, 0, i.width - w), y = clamp(fy * i.height - h / 2, 0, i.height - h), n = 46;
@@ -126,7 +132,7 @@
       const dt = clamp(t - last, 0, 0.1); last = t; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#04070a"; g.fillRect(0, 0, W, H);
       const dw = s.down || 0, wl = s.well || 0, lk = s.lake || 0, bd = s.bed || 0, sa = s.sea || 0; if (wl < 0.02) { lvl = 0; gush = 0; was = false; }
       if (wl < 0.995 && lk < 0.995 && bd < 0.995) { if (dw < 0.99) above(s, t, 1); rising(dw, t, () => { g.fillStyle = "#03141a"; g.fillRect(0, 0, W, H); street(s, t, 1); }); }
-      if (wl > 0.004 && lk < 0.995 && sa < 0.985) well(s, t, dt, wl); lake(s, t, lk); if (sa > 0.004 && bd < 0.995) rising(sa, t, () => sea(t)); empty(s, t, bd); if (bd > 0.9 && (s.fill || 0) > 0.004) rising(s.fill, t, () => sunk(s, t));
+      if (wl > 0.004 && lk < 0.995 && sa < 0.985) well(s, t, dt, wl); lake(s, t, lk); if (sa > 0.004 && bd < 0.995) rising(sa, t, () => sea(t)); empty(s, t, bd); lantern(s, t, ease(s.ferry || 0) * bd); if (bd > 0.9 && (s.fill || 0) > 0.004) rising(s.fill, t, () => sunk(s, t));
       g.fillStyle = vig; g.fillRect(0, 0, W, H);
     }
     return { size, draw, quick: (s) => (s.well || 0) > 0.3 || ((s.down || 0) > 0.03 && s.down < 0.97) || ((s.sea || 0) > 0.03 && s.sea < 0.97) || ((s.fill || 0) > 0.03 && s.fill < 0.97) };

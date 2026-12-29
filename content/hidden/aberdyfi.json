@@ -203,17 +203,52 @@
     "open": 1,
     "bed": 1,
     "near": 1,
+    "ferry": 1,
+    "lit": 1
+   },
+   "m": {
+    "weep": 0.78,
+    "sea": 0.3
+   },
+   "bed": 0.6,
+   "b": [
+    {
+     "t": "p",
+     "x": "The poem stops soon after that, and whoever wrote it down didn't know where he went."
+    },
+    {
+     "t": "p",
+     "x": "We do. He followed the crying down to the edge of the sea, and [[ferry|there was a boat there the colour of rust]], with an old man in it who'd been listening to her as well. He had carried the dead for longer than anybody could remember, and she was the one that he'd never been able to bring in. He held out the pole, and [[lit|the younger man took it]]."
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "s": {
+    "down": 1,
+    "sea": 1,
+    "well": 1,
+    "plain": 1,
+    "open": 1,
+    "bed": 1,
+    "near": 1,
+    "ferry": 1,
+    "lit": 1,
     "fill": 1
    },
    "m": {
-    "weep": 0.74,
+    "weep": 0.7,
     "well": 0.25
    },
    "bed": 0.6,
    "b": [
     {
      "t": "p",
-     "x": "The poem stops soon after that, [[fill|and nobody knows where he went.]]"
+     "x": "Sixteen towns went under that night without a coin between them. He's been going back for them ever since, and for everybody else who was left on the wrong side. There's one coin that he keeps by him, with a star pressed into it, and that's hers, for when he finds her."
+    },
+    {
+     "t": "p",
+     "x": "If you're ever down by the water at night and you hear a girl crying, [[fill|don't go in after her.]]"
     }
    ]
   }
