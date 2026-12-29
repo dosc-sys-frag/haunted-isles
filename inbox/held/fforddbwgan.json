@@ -1,0 +1,36 @@
+{
+ "id": "fforddbwgan",
+ "n": "Ffordd Bwgan",
+ "pl": "near Penrhyn-side, Llandudno, Conwy",
+ "ll": [
+  [
+   -3.78012,
+   53.29711
+  ],
+  [
+   -3.77972,
+   53.2969
+  ],
+  [
+   -3.77934,
+   53.29668
+  ]
+ ],
+ "who": "nobody",
+ "tag": "The name is Welsh for the Ghost Road",
+ "text": [
+  "For about 80 metres, this track is around a metre lower than the ground on both sides of it. Ffordd is the Welsh for a road, and a bwgan is a ghost, so this is the Ghost Road."
+ ],
+ "visit": "It's a track now, but we haven't walked it. If there's a sign saying that it's private, don't go in.",
+ "src": [
+  [
+   "Welsh Government laser survey",
+   "https://datamap.gov.wales/maps/lidar-viewer/"
+  ],
+  [
+   "OpenStreetMap",
+   "https://www.openstreetmap.org/way/131608689"
+  ]
+ ],
+ "s": 1
+}
