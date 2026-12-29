@@ -269,6 +269,8 @@ James, 29 December 2026: the loading of the veil is "one of my biggest issues", 
 - **Every picture from the camera gets a new `<video>`** (`fresh()` in `js/veil.js`). Safari on iOS 27 paints a second one at about half size in a `<video>` that has already had one, and the page can't tell (James's phone, 29 December 2026, 10:39; WebKit bug 330932). Never put a stream straight into `cam`.
 - `?to=coldrum,kitscoty` leads somebody to one place and then on to the next.
 - **It never tells somebody what to do in the middle of things** ("It breaks the whole ambience", 28 December, of "Look up while you walk"). The safety line is on the first screen.
+- **A ghost is only a sign from far off** (James, 29 December, 11:23). Past 150 metres it's cold mist on the ground that stirs now and then (`sign` in `js/veil.js`). From there it thickens, and by 55 metres it has taken shape (`risen`). It's never drawn much bigger than somebody that far away would be.
+- **A thin piece of the wheel** shows under Height, Landscape and Scan distance, so that people can tell they turn (James, 29 December, 11:33).
 - **A ghost to scan, and the hollow ways, from anywhere:** on the test site's first page only. "Put a ghost in front of me to scan" stands one of the site's own ghosts about six yards off (`lend()`), and the scan isn't kept. The list of hollow ways is at `veil.html#hollows`.
 - **A ghost of one's own:** `veil.html?ghost=1` lets somebody put a made-up one in a room, to see one close to. Where it is stays on that phone. **Never write anybody's home, or a place near it, into the site.**
 - **Checks:** `python3 tools/test/veil.py` and `node tools/test/scan.js`. Only a real phone can check the compass, the camera, the speed and the sound.
