@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link href="css/base.css?v=42de9ceb" rel="stylesheet">
-<link href="css/veil.css?v=c2a1f20e" rel="stylesheet">
+<link href="css/veil.css?v=2222df7d" rel="stylesheet">
 </head>
 <body class="veil" data-page="veil">
 <div id="land" aria-hidden="true"></div>
@@ -82,7 +82,7 @@
   <dl id="nums"></dl>
   <button type="button" id="zero" hidden aria-label="Follow my phone again">Follow phone</button>
   <div id="dials" role="group" aria-label="Change the view"><button type="button" data-d="up"><span>Height</span><b></b></button><button type="button" data-d="gr"><span>Landscape</span><b></b></button><button type="button" data-d="far"><span>Distance</span><b></b></button></div>
-  <input id="dial" type="range" min="0" max="100" value="54">
+  <div id="dial" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" hidden><i></i><i></i></div>
   <div class="v-bar"><button type="button" id="stop">&larr; Back</button><div id="mid"><button type="button" id="closest">Nearest ghost</button><button type="button" id="find">Scan the land</button></div><div id="side"><button type="button" id="camb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button></div></div>
 </section>
 <script src="js/sounds.js?v=943ca428"></script>
@@ -99,6 +99,6 @@
 <script src="js/veil-near.js?v=ac15542a"></script>
 <script src="js/veil-sky.js?v=5c39d99a"></script>
 <script src="js/nav.js?v=c37a6205"></script>
-<script src="js/veil.js?v=eb0a91d4"></script>
+<script src="js/veil.js?v=3b1d2d30"></script>
 </body>
 </html>

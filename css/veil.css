@@ -131,9 +131,13 @@ body:not(.m-look) #lay,.m-try #closest,.m-try #dials,.m-try #dial,body:has(#foot
 #foot #dials button{min-height:48px;border:0;border-radius:0;background:none;padding:2px 0;line-height:1.25;font-size:.85rem;color:var(--ash);text-align:center}
 #dials b{display:block;font-weight:500;font-size:1rem;color:var(--bone);font-variant-numeric:tabular-nums;white-space:nowrap}
 #foot #dials button[aria-pressed=true]{color:var(--wisp);box-shadow:inset 0 -2px 0 -0px rgba(169,216,210,.75)}#dials button[aria-pressed=true] b{color:#fff}
-#dial{display:block;width:100%;height:44px;margin-top:2px;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none;background:repeating-linear-gradient(90deg,rgba(220,238,234,.8) 0 1.5px,transparent 1.5px 10%) 50% 50%/calc(100% - 26px) 18px no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.45) 0 1px,transparent 1px 2%) 50% 50%/calc(100% - 26px) 9px no-repeat}
-#dial::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:40px;border:0;background:radial-gradient(closest-side,rgba(255,190,110,.35),transparent),linear-gradient(#ffcf87,#ffcf87) 50% 50%/3px 32px no-repeat}
-#dial::-moz-range-thumb{width:28px;height:40px;border:0;border-radius:0;background:linear-gradient(#ffcf87,#ffcf87) 50% 50%/3px 32px no-repeat}
+/* the scale is the only thing that moves. The second copy is the same scale in amber, seen only in the middle, so the part that's set is lit and there's no marker on it */
+#dial{position:relative;height:48px;margin-top:2px;overflow:hidden;cursor:grab;touch-action:none;pointer-events:auto;outline-offset:-2px;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}
+#dial:active{cursor:grabbing}
+#dial i{position:absolute;inset:0;pointer-events:none}
+#dial i:before{content:"";position:absolute;left:50%;top:0;width:502px;height:100%;margin-left:-1px;transform:translate3d(var(--x,0),0,0);will-change:transform;background:repeating-linear-gradient(90deg,rgba(214,234,230,.8) 0 2px,transparent 2px 50px) 0 50%/100% 22px no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.5) 0 1.5px,transparent 1.5px 10px) 0 50%/100% 12px no-repeat}
+#dial i+i{-webkit-mask:radial-gradient(34px 40px at 50% 50%,#000 20%,transparent);mask:radial-gradient(34px 40px at 50% 50%,#000 20%,transparent)}
+#dial i+i:before{background:repeating-linear-gradient(90deg,#ffcf87 0 2px,transparent 2px 50px) 0 50%/100% 34px no-repeat,repeating-linear-gradient(90deg,#ffcf87 0 2px,transparent 2px 10px) 0 50%/100% 22px no-repeat;filter:drop-shadow(0 0 5px rgba(255,180,90,.8))}
 #foot .v-bar{margin-top:8px}body:not(.m-try) #foot .v-bar{gap:6px}#foot .v-bar #stop{min-height:48px;font-size:1rem;text-shadow:0 0 8px #04070a,0 0 3px #04070a}
 #mid{display:flex;gap:14px;justify-content:center}
 body:not(.m-try) #foot #find,#foot #closest{width:82px;height:82px;padding:0 6px;border-radius:50%;border:1.5px solid rgba(169,216,210,.65);background:rgba(10,18,22,.62);color:var(--wisp);font-size:.98rem;line-height:1.15;box-shadow:0 0 0 5px rgba(169,216,210,.08)}
