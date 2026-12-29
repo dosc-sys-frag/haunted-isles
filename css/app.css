@@ -260,3 +260,9 @@ figure.filecard img{height:auto;max-height:260px}
 
 /* room under a card's button for the raised Veil in the phone's bar */
 @media(max-width:899.98px){#shbody>.card{padding-bottom:26px}}
+
+/* the name over the place that's open, and a ring where it is (js/app.js, pin_) */
+.herepin{pointer-events:none;display:flex;flex-direction:column;align-items:center;z-index:3;height:0;justify-content:flex-end}
+.herepin b{max-width:210px;padding:5px 12px 6px;border-radius:12px;border:1px solid rgba(233,162,74,.7);background:rgba(16,15,13,.94);color:#f6ead2;font:400 1.08rem/1.2 var(--display);text-align:center;text-wrap:balance;box-shadow:0 3px 18px rgba(0,0,0,.6)}
+.herepin i{width:1.5px;height:24px;background:linear-gradient(rgba(233,162,74,.8),#ffd9a0);margin-bottom:11px}
+.herepin u{position:absolute;left:50%;bottom:-11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid #f3c27c;box-shadow:0 0 0 3px rgba(10,10,10,.55),0 0 16px rgba(233,162,74,.6)}

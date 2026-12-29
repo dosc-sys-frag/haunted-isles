@@ -227,7 +227,7 @@
     c.querySelectorAll('[data-a="read"]').forEach((b) => b.addEventListener("click", readCard));
     body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap("card");
     if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
-    map.easeTo({ center: at, zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 600 });
+    map.easeTo({ center: at, zoom: Math.max(map.getZoom(), clear_(x, 34, 9)), offset: offs(), duration: 600 });
   }
   /* one ghost of several at the same place. Its own few words, on a phone and a computer alike, and the way on is to the whole story */
   function openGhost(g) {
@@ -271,7 +271,7 @@
     const pic = c.querySelector(".d-img img"); if (pic) { const ok = () => pic.classList.remove("in"); if (pic.complete && pic.naturalWidth) ok(); else pic.addEventListener("load", ok); }
     /* the next one along, ready for the arrow */
     setTimeout(() => { if (st.cur !== id) return; const q = byId[order[(i + 1) % order.length]]; if (q && q.im) new Image().src = "img/" + q.im.f + ".webp"; }, 1200);
-    map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 9), offset: offs(), duration: 700 });
+    map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), clear_(p, 64, 9)), offset: offs(), duration: 700 });
   }
   function favButton(d, fav) {
     const fb = d.querySelector('[data-a="fav"]'); if (fb) fb.addEventListener("click", () => { const on = Trips.setFav(fav, !Trips.isFav(fav)); fb.setAttribute("aria-pressed", on); const k = on ? Trips.kept() : null; toast(on ? k[0] : "Taken out of your favourites", on ? k[2] : 1800, on ? k[1] : ""); });
@@ -293,9 +293,13 @@
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); c.querySelectorAll("[data-ley]").forEach((b) => b.addEventListener("click", () => { spot(null); openLey(b.dataset.ley); })); w.appendChild(c);
     if (keep && window.Trips) { tripButton(c, keep); favButton(top, keep); }
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half"); highlight(null, null); spot(x);
-    map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 600 });
+    map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), clear_(x, 64, 10)), offset: offs(), duration: 600 });
   }
-  const spot = (x) => { if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
+  /* the one that's open has its name over it, and a ring where it is. James, 29 December 2026, with the Theatre lost in the middle of London: "I have no way of telling where this location is at this level of zoom". Its own small label often had no room, and at one zoom for everywhere the lights of a city run into each other */
+  let pinned = null; function pin_(x) { if (pinned) { pinned.remove(); pinned = null; } if (window.__map) for (const l of ["pins-l", "ghosts-l", "anc-l"]) if (window.__map.getLayer(l)) window.__map.setFilter(l, x ? ["!=", ["get", "n"], x.n] : null); if (!x || !window.maplibregl || !window.__map) return; const e = el("div", "herepin", "<b>" + esc(x.n) + "</b><i></i><u></u>"); e.setAttribute("aria-hidden", "true"); pinned = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat([x.lon, x.lat]).addTo(window.__map); }
+  /* how far to go in so that the nearest other light stands clear of it by that many dots. In the country that's no closer than it was */
+  function clear_(x, dots, least) { let m = 1e9; for (const L of [P, H, A || []]) for (const q of L) { if (q === x) continue; const d = kmBetween([x.lon, x.lat], [q.lon, q.lat]); if (d > 0.04 && d < m) m = d; } return Math.max(least, Math.min(15, Math.log2(dots * 40075 * Math.cos(x.lat * Math.PI / 180) / (512 * m)))); }
+  const spot = (x) => { pin_(x); if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
   function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   /* an old engraving or photograph of it, where there is one */
   const newPic = (a) => a.im ? Entry.photo(a) : "", oldPic = (a) => a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" style="height:auto" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
@@ -361,15 +365,16 @@
   const fc = (features) => ({ type: "FeatureCollection", features });
   const circlePoly = (c, km, n = 72) => { const pts = []; for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; pts.push([c[0] + (km / (111.2 * Math.cos(c[1] * Math.PI / 180))) * Math.cos(a), c[1] + (km / 111.2) * Math.sin(a)]); } return pts; };
   let lights = null, early = false, shapes = null, onShape = false; /* onShape: what is being opened came from a shape, which stays faintly on the map behind it */
+  let named = ""; /* the one whose name is over it already */
   function highlight(pid, lid) {
     if (shapes && lid !== "-") { shapes.off(onShape); onShape = false; if (document.body.classList.contains("geo-on")) { document.body.classList.remove("geo-on"); layerVis(); } }
-    if (lights) lights.select(pid, lid);
+    if (lights) lights.select(pid, lid); pin_(pid ? byId[pid] : null); named = pid || ""; if (map.getLayer("places-l")) placeFilter();
     if (!map.getLayer("places-sel")) return;
     map.setFilter("places-sel", ["==", ["get", "id"], pid || ""]); map.setFilter("ley-hot", ["==", ["get", "id"], lid || ""]); map.setFilter("ley-pts", ["==", ["get", "ley"], lid || ""]); map.setFilter("ley-pts-l", ["==", ["get", "ley"], lid || ""]);
   }
   function placeFilter() {
     const on = ["haunt", "folk", "stones", "strange"].filter(want), f = ["in", ["get", "k"], ["literal", on]];
-    for (const id of ["places", "places-l"]) map.setFilter(id, f);
+    map.setFilter("places", f); map.setFilter("places-l", named ? ["all", f, ["!=", ["get", "id"], named]] : f);
     /* Heat map view: the markers step aside until you are close enough to want them. */
     for (const id of ["places", "pins"]) map.setLayerZoomRange(id, st.heat ? 8.4 : 0, 24);
     for (const id of ["places-l", "pins-l"]) map.setLayerZoomRange(id, st.heat ? 9.4 : id === "pins-l" ? 9.6 : 6.2, 24);
@@ -488,7 +493,7 @@
     Get("data/shapes.json").then((d) => { shapes.load(d); if (location.hash.startsWith("#g-")) route(); else if (st.view === "list" && (snap !== "peek" || wide())) renderList(); }).catch(() => {});
     layerVis(); placeFilter();
     /* a place opened before the map was here is left as it is being read; the map only goes to it */
-    if (early) { const k = st.view === "card" ? ghostAt(st.cur) : null, x = k || (st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null); if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: k ? 15 : st.view === "place" ? 9 : 10, offset: offs(), duration: 0 }); return; }
+    if (early) { const k = st.view === "card" ? ghostAt(st.cur) : null, x = k || (st.view === "place" ? byId[st.cur] : st.view === "haunt1" ? H[st.cur] : null); if (!x) { renderList(); return; } highlight(st.view === "place" ? st.cur : null, null); if (st.view !== "place") spot(x); map.easeTo({ center: [x.lon, x.lat], zoom: k ? 15 : clear_(x, 64, st.view === "place" ? 9 : 10), offset: offs(), duration: 0 }); return; }
     setSnap(wide() ? "half" : "peek");
     if (!first) map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? padding() : { top: 120, bottom: 76, left: 10, right: 10 }, duration: 0 });
     route() || renderList();
