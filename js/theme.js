@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s), list = $("#add"), ids = [...list.querySelectorAll("[data-add]")].map((b) => b.dataset.add), box = $("#thmap"), wide = matchMedia("(min-width:900px)");
   /* on a computer the map goes above the trip, beside the list */
   const lay = () => { if (wide.matches) $("#side").before(box); else $(".th-l").after(box); }; const r = document.createElement("div"); r.className = "th-r"; $("#side").before(r); r.appendChild($("#side")); lay();
-  const G = await Get("data/guide.json"), P = await Trips.world(G), M = Object.fromEntries(P.map((p) => [p.id, p])), by = (x) => M[x], S = ids.map(by).filter(Boolean), theme = document.body.dataset.theme;
+  const G = await Guide(), P = await Trips.world(G), M = Object.fromEntries(P.map((p) => [p.id, p])), by = (x) => M[x], S = ids.map(by).filter(Boolean), theme = document.body.dataset.theme;
   const D = (await Get("data/themes.json")).find((t) => t.id === theme) || {}, take = $("#thtake"), all = $("#thall"); $("#side").before(take);
   let card = null, ready = false; const panel = Panel({ theme: { id: theme, n: D.n || document.querySelector("h1").textContent, P: S, near: D.near, order: D.order }, side: $("#side"), by, map: () => false, changed: () => { ids.forEach((id) => { const b = list.querySelector('[data-add="' + id + '"]'), on = panelHas(id); b.disabled = on; b.textContent = on ? "Added" : "Add"; }); if (card) card.draw(); if (ready) extras(); } });
   /* on a computer the theme's own button is under its map. Once they've begun, a quiet one by the list adds what is left */

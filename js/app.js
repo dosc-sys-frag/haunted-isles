@@ -24,8 +24,9 @@
   const J = (u) => Get(u);
   const styleOn = J("https://tiles.openfreemap.org/styles/dark"); styleOn.catch(() => {});
   const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
-  const G = await J("data/guide.json");
-  G.witches = []; /* the accused witches are off the map: James, 23 December 2026 */ const P = G.places, L = G.leys;
+  { const m = /(?:^#|\/)p-([a-z0-9]+)$/.exec(location.hash); if (m) More.early(m[1]).catch(() => {}); }   /* a link to one place: the rest of it is asked for at once */
+  const G = await Guide();
+  const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9], ask: h[11] })), leyById = Object.fromEntries(L.map((l) => [l.id, l]));
   let A = [];
   const st = { on: new Set(), look: { towns: true, mist: true }, q: "", where: "map", view: "list", cur: null, me: null, order: [] };
@@ -136,7 +137,7 @@
     /* the header: two ways to look, and a line that says what this is a list of */
     let title, sub, items = [], more = [], cc = [];
     if (sch) {
-      const ok = { p: (x) => x.n + " " + x.pl + " " + x.nat + " " + x.tag + " " + x.story, h: (x) => x.n + " " + x.t + " " + x.d, a: (x) => x.n + " " + x.s, f: (x) => x.n + " " + x.cty + " crop circle", w: (x) => x.n + " " + x.pl + " hollow way holloway sunken lane" };
+      const ok = { p: (x) => x.n + " " + x.pl + " " + x.nat + " " + x.tag + " " + (x.story || ""), h: (x) => x.n + " " + x.t + " " + x.d, a: (x) => x.n + " " + x.s, f: (x) => x.n + " " + x.cty + " crop circle", w: (x) => x.n + " " + x.pl + " hollow way holloway sunken lane" };
       const tw = townQ(), good = tw ? matchWhole : matchQ, where = (o) => o.x.n + " " + (o.x.pl || o.x.cty || "");
       const all = things(), hit = all.filter((o) => good(ok[o.t](o.x))); hit.forEach((o) => { o.r = matchWhole(o.x.n) ? 0 : matchQ(o.x.n) ? 1 : matchWhole(where(o)) ? 2 : matchQ(where(o)) ? 3 : 4; }); hit.sort((a, b) => a.r - b.r);
       items = st.hits = hit.filter((o) => o.r < 4); said = hit.filter((o) => o.r === 4); { const ws = plainText(st.q).split(/[^a-z0-9]+/).filter(Boolean); if (ws.length > 1) { const ph = new RegExp("(^|[^a-z0-9])" + ws.join("[^a-z0-9]+")), as = said.filter((o) => ph.test(plainText(ok[o.t](o.x)))); if (as.length || items.length) said = as; } } cc = CC.filter((c) => good(c.n + " " + c.cty + " crop circle")).map((x) => ({ t: "c", x }));
@@ -222,6 +223,7 @@
     if (i < 0) { cardList = things().filter((q) => q.t !== "f").map((q) => Object.assign(q, { km: kmBetween(at, [q.lon, q.lat]) })).sort((a, b) => a.km - b.km).slice(0, 40); i = cardList.findIndex(same); if (i < 0) { cardList.unshift(o); i = 0; } }
     cardAt = i; cardBack = false; viaLine = null; onShape = false; st.view = "card"; st.cur = o.t === "p" ? x.id : x.i;
     history.replaceState(null, "", "#" + (o.t === "p" ? "p-" : o.t === "h" ? "s-" : "a-") + x.id);
+    if (o.t === "p") More(x).catch(() => {});   /* the rest of it, ready for "Read about it" */
     const kind = o.t === "p" ? KIND[x.k][0] : o.t === "h" ? "Haunting" : ANC[x.g], pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : "", tag = o.t === "p" ? x.tag : o.t === "h" ? x.t : x.s;
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + esc(x.pl || "") + '</small></span><span class="cd-step"><button type="button" data-by="-1" aria-label="The place before"' + (i ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" data-by="1" aria-label="The next nearest place"' + (i < cardList.length - 1 ? "" : " disabled") + ">" + ARROW[1] + "</button></span>";
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openCard(q); }));
@@ -244,9 +246,14 @@
     const o = cardList[cardAt]; if (!o || st.view !== "card") return; cardBack = !wide(); st.order = cardList.filter((q) => q.t === "p").map((q) => q.x.id);
     if (o.t === "p") openPlace(o.x.id); else if (o.t === "h") openHaunt(o.x.i); else openAncient(o.x.i); setSnap("half");
   }
+  /* the rest of a place is fetched when it's opened. It's nearly always there within a blink, and if it isn't, its name, picture and top line are */
+  let tried = null; function bring(p, fromHash) {
+    st.view = "place"; st.cur = p.id; const slow = setTimeout(() => { if (st.view !== "place" || st.cur !== p.id) return; head.innerHTML = "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small></span>"; body.innerHTML = '<div class="detail">' + (p.im ? '<div class="d-img"><img src="img/' + p.im.f + '_t.jpg" alt="" style="aspect-ratio:4/3;width:100%"></div>' : "") + '<p class="tag">' + esc(p.tag) + "</p></div>"; body.scrollTop = 0; if (snap === "peek") setSnap("half"); }, 220);
+    More(p).catch(() => { p.story = p.story || ""; p.rec = p.rec || "The rest of this couldn't be fetched. Open it again when you have a signal."; p.visit = p.visit || ""; p.near = p.near || []; p.src = p.src || []; }).then(() => { clearTimeout(slow); if (st.view !== "place" || st.cur !== p.id) return; tried = p; openPlace(p.id, fromHash); });
+  }
   function openPlace(id, fromHash) {
     spot(null);
-    const p = byId[id]; if (!p) return; st.view = "place"; st.cur = id; const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
+    const p = byId[id]; if (!p) return; if (p.lite && !(tried === p)) return bring(p, fromHash); tried = null; st.view = "place"; st.cur = id; const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
     if (!fromHash) history.replaceState(null, "", "#p-" + id);
     const order = st.order.includes(id) ? st.order : P.slice().sort(sorters.az).map((x) => x.id), i = order.indexOf(id);
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
@@ -272,7 +279,7 @@
     highlight(id, null);
     const pic = c.querySelector(".d-img img"); if (pic) { const ok = () => pic.classList.remove("in"); if (pic.complete && pic.naturalWidth) ok(); else pic.addEventListener("load", ok); }
     /* the next one along, ready for the arrow */
-    setTimeout(() => { if (st.cur !== id) return; const q = byId[order[(i + 1) % order.length]]; if (q && q.im) new Image().src = "img/" + q.im.f + ".webp"; }, 1200);
+    setTimeout(() => { if (st.cur !== id) return; const q = byId[order[(i + 1) % order.length]]; if (q && q.im) new Image().src = "img/" + q.im.f + ".webp"; if (q) More(q).catch(() => {}); }, 1200);
     map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), clear_(p, 64, 9)), offset: offs(), duration: 700 });
   }
   function favButton(d, fav) {
@@ -521,6 +528,8 @@
   }));
   $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim(); if (st.q && (st.on.size || st.heat)) { setHeat(false); setKinds([]); } renderList(); getTowns(); goTown(); if (st.q && (snap === "peek" || snap === "slim")) setSnap("half"); });
   $("#q").addEventListener("focus", getTowns);
+  /* the stories, to look inside them. What matches by name is there straight away, and the rest when they've come */
+  let told = 0; const searching = () => { if (told) return; told = 1; Words(G).then(() => { if (st.q && st.view === "list") renderList(); }, () => { told = 0; }); }; $("#q").addEventListener("focus", searching); $("#q").addEventListener("input", searching);
   /* ---------- the search box, opened (James, 28 December 2026: "search and near me, they're similar actions"). On a phone, finding a place is one thing: touch the box, and the list of everything, Near me and the counties are under it. Nothing lies over the map for them ---------- */
   const fd = $("#finder"), qx = $("#q-x");
   function finder(open) {
@@ -582,5 +591,5 @@
 
   /* what people open next from here, fetched once the map has settled: the featured ghost and Places while the title is up, then the first of its pictures */
   map.once("idle", () => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 4).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : [];
-    Ahead((F ? [F.story] : []).concat(["places.html"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "img/hub_moor.jpg"])); });
+    Ahead((F ? [F.story] : []).concat(["places.html"], row.map((f) => "img/" + f + "_t.jpg"), row.slice(0, 2).map((f) => "img/" + f + ".webp"), ["stories.html", "img/hub_moor.jpg", "data/words.json"])); });   /* the stories, so that a place opens with no signal */
 })();

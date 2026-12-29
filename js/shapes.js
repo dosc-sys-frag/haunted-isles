@@ -28,7 +28,7 @@ window.Shapes = function (o) {
     const [t, id, n, lon, lat, k, close] = s.on[i], r = { t, id, n, lon, lat, k, close };
     if (t === "x") { const p = s.pts.find((q) => q.id === id), q = o.place(p.near); return Object.assign(r, { pl: p.pl, short: p.x, go: "The nearest story: " + q.n, to: ["p", q.id] }); }
     const x = o.find(t, id); if (!x) return Object.assign(r, { pl: "", short: "" });
-    const words = t === "p" ? x.story.split("\n\n")[0] : t === "h" ? x.t : x.s; let short = "";
+    const words = t === "p" ? x.say || (x.story || x.tag).split("\n\n")[0] : t === "h" ? x.t : x.s; let short = "";
     for (const z of words.match(/[^.!?]+[.!?]+["”’']?\s*/g) || [words]) { if (short && (short + z).length > 230) break; short += z; }
     return Object.assign(r, { pl: x.pl || "", tag: t === "p" ? x.tag : "", pic: x.im ? x.im.f + "_t.jpg" : x.et ? x.et.f + ".jpg" : "", im: x.im, short: short.trim(), go: "Read about it", to: [t, id] });
   }

@@ -9,9 +9,10 @@
   addEventListener("pageshow", (e) => { const t = e.persisted && mine && Trips.get(mine.k); if (t && Trips.link(t) !== Trips.link(T)) location.reload(); });
   if (!T.s.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">There is no trip at this address.</p><p><a class="btn" href="plan.html">Plan one</a></p></div>'; return; }
   let G, N = {};
-  try { G = await Get("data/guide.json"); } catch (e) { return; }
+  try { G = await Guide(); } catch (e) { return; }
   try { N = await Get("data/nights.json"); } catch (e) { /* the calendar notes are extra */ }
   const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean);
+  await Promise.all(S.map((p) => More(p).catch(() => { p.visit = p.visit || "Look it up before you go."; p.near = []; p.src = []; })));
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html#new">Plan another</a></p></div>'; return; }
 
   /* the picture at the top is square, like the ones at the stops: an old print if one is near enough to square, or else a photograph from further along the way, so that it isn't the first stop's twice over */

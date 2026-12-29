@@ -44,7 +44,7 @@
   const COIN = '<img class="coin" src="img/coin.svg" width="120" height="120" alt="">', DEV = matchMedia("(min-width:760px)").matches ? "computer" : "phone";
   const NEWS = "Email me every month or so with new ghost stories and events", NEAR = "Your county, if you'd like to hear what's near you";
   /* something to choose a county from: the last part of "near Ashford, Kent" on every place */
-  let shires = null; const counties = async () => { if (shires) return shires; try { const G = await Get("data/guide.json"); shires = [...new Set(G.places.map((p) => (p.pl || "").split(", ").pop().trim()).filter((x) => x.length > 2 && x.length < 40 && /^[A-Z]/.test(x) && !/\d/.test(x)))].sort(); } catch (e) { shires = []; } return shires; };
+  let shires = null; const counties = async () => { if (shires) return shires; try { const G = await Guide(); shires = [...new Set(G.places.map((p) => (p.pl || "").split(", ").pop().trim()).filter((x) => x.length > 2 && x.length < 40 && /^[A-Z]/.test(x) && !/\d/.test(x)))].sort(); } catch (e) { shires = []; } return shires; };
   const fill = (id) => counties().then((c) => { const d = $(id); if (d && !d.firstChild) d.innerHTML = c.map((x) => '<option value="' + esc(x) + '">').join(""); });
   /* The one place where the site asks for an email address (James, 27 December 2026). It leads with what an account gives, and the fare comes last. Somebody who has signed in on this device before is only asked to sign in. */
   function panel(said) {
@@ -96,7 +96,7 @@
     const inn = Account.has(), u = inn ? await Account.who().catch(() => null) : null; /* the page is everybody's: what is kept on this phone shows without signing in (James, 25 December) */
     const place = $("#ferry"); place.classList.add("home"); document.title = "Your Haunted Isles | The Haunted Isles";
     /* what is theirs: trips with the way round drawn over a picture, the places they kept, and the last thing they wrote */
-    let by = {}, secG = ""; try { const G = await Get("data/guide.json"); if (window.Reading && Reading.all().length) secG = Reading.mine(G, await Get("data/ghosts.json")); (await Trips.world(G)).concat(Trips.extras(G)).forEach((p) => { by[p.id] = p; }); } catch (e) { /* the pictures are extra */ }
+    let by = {}, secG = ""; try { const G = await Guide(); if (window.Reading && Reading.all().length) secG = Reading.mine(G, await Get("data/ghosts.json")); (await Trips.world(G)).concat(Trips.extras(G)).forEach((p) => { by[p.id] = p; }); } catch (e) { /* the pictures are extra */ }
     const L = Trips.list(), F = Trips.favIds().map((x) => by[x]).filter(Boolean), W = (await Diary.every().catch(() => [])).filter((e) => (e.t || "").trim() || (e.p || []).length).sort((a, b) => b.at - a.at);
     const pic = (p, big) => (p && (p.im || p.et || p.pic) ? "img/" + (p.im ? p.im.f + (big ? ".webp" : "_t.jpg") : (p.et ? p.et.f : p.pic) + ".jpg") : "");
     const last = W[0], lt = last && L.find((t) => t.k === last.k), where = last && (last.k === "sighting" ? (last.t.match(/^Where:\n([^\n]+)/) || [])[1] || "Something you saw" : by[last.id] ? by[last.id].n : "Your road trip"), said2 = last ? (last.k === "sighting" ? (last.t.match(/What happened:\n([\s\S]*?)(?:\n\n|$)/) || [])[1] || ((last.t.split("The ghost I scanned:\n")[1] || "").split("\n").slice(1, -1).join(". ").replace(/\.$/, "") || last.t) : last.t).trim() : "";
