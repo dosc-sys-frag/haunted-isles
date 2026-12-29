@@ -184,7 +184,7 @@
   const veilLink = () => '<p class="golink byv"><a href="veil.html">' + ICON.veil + "Look beyond the veil</a></p>";
   /* what can be done with a place, side by side (James, 28 December) */
   const gos = (h) => '<div class="gos">' + h + "</div>";
-  const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;destination=" + x.lat + "," + x.lon);
+  const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=" + x.lat + "," + x.lon);
   /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
   /* the page that sent them here, if one did just now: its name, and its address with everything that was chosen on it. Forgotten as soon as the map's own list is opened */
   let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
