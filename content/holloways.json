@@ -183,7 +183,7 @@
  },
  {
   "id": "selbornelane",
-  "n": "The hollow lane at Selborne",
+  "n": "The hollow lanes at Selborne",
   "pl": "Selborne, Hampshire",
   "ll": [
    [
@@ -216,10 +216,11 @@
    ]
   ],
   "who": "people",
-  "tag": "Ladies were frightened to look down into it, and men shuddered as they rode along it",
+  "tag": "Carts and rainwater cut these two lanes so deep into the rock that people were frightened of them",
   "text": [
-   "Gilbert White lived at Selborne in the 1700s and wrote letters about everything that he saw there. Two old lanes led out of the village, he said, one to Alton and the other to the forest, and in places they had been worn down until they were sixteen or eighteen feet below the fields. They looked more like the beds of streams than roads.",
-   "In a hard winter the water that ran down the sides froze and hung there in icicles, all in among the tangled roots. Ladies were frightened when they looked over the edge from the path above, and nervous men shuddered as they rode along the bottom. White loved it down there, because he studied plants, and the damp banks were covered in unusual ferns."
+   "In the 1700s there were two lanes out of Selborne that people didn't like. One went to Alton and the other went to the forest, and for long stretches they ran along the bottom of a trench. Carts and rainwater had cut them down through one layer of rock and into the next, until in many places the road was sixteen or eighteen feet below the fields. They looked more like stream beds than roads.",
+   "Nervous riders shuddered as they went along them. Tangled roots stuck out of the rock on both sides, and after a flood the water came pouring down the broken banks. In a hard frost it froze where it fell, and hung there in icicles of every strange shape. There were paths along the top as well, and ladies who peeped over the edge from up there were frightened by what they saw.",
+   "We know all this from Gilbert White, the naturalist who lived in the village and wrote a famous book about it. He called the lanes gloomy himself, but they didn't put him off. They were full of ferns, and he thought they were a delight."
   ],
   "visit": "Part of it is still a road, so look out for cars. Selborne has a car park behind the pub, and Gilbert White's house is open as a museum.",
   "src": [
@@ -363,8 +364,9 @@
   "who": "people",
   "tag": "The Romans marched along it to Chichester, and the trees have closed over it since",
   "text": [
-   "From the bottom of the hill it looks like a long green pipe with a light at the end. Most old lanes wander about, but this one goes dead straight, because it's part of Stane Street, the road that the Romans built from London to Chichester. It was in use by about the year 70.",
-   "A path turns off halfway up and takes you to the windmill on top of the hill. Hilaire Belloc, the poet, wrote some sad verses about it when it was falling to pieces, because he thought that the old way of life in England was falling to pieces too. The windmill was mended in 1934, and you can walk right up to it."
+   "You start at the bottom, in the village, and walk uphill past Mill Cottage. Then the trees meet over your head and the light drops. The lane has sunk below the ground on either side of it, and there are cobbles and roots underfoot, so for a while you're watching your feet.",
+   "The lane is a piece of Stane Street, the Roman road that ran fifty-seven miles from Chichester to London Bridge. People were using it by AD 70, and all the feet that have come this way since have worn it down into a hollow. The main road out of Chichester follows the same Roman line, but it swings away here to go round the hill, and cars aren't allowed in the tunnel, so the old way is left to people on foot.",
+   "Past the end of the trees a path climbs to the top of Halnaker Hill, and you come out on open grass with the sea in the distance and an old brick windmill in front of you. The windmill is thought to have been built in the 1740s, and by then the road that you've just walked up had been there for nearly 1,700 years."
   ],
   "visit": "Free, and a public footpath. Start from Mill Lane, at the north end of the village. No cars are allowed in the tunnel.",
   "src": [
@@ -375,6 +377,14 @@
    [
     "Halnaker Windmill, Wikipedia",
     "https://en.wikipedia.org/wiki/Halnaker_Windmill"
+   ],
+   [
+    "Stane Street, Wikipedia",
+    "https://en.wikipedia.org/wiki/Stane_Street_(Chichester)"
+   ],
+   [
+    "The windmill trail, Boxgrove Parish Council",
+    "https://boxgroveparishcouncil.gov.uk/media/13680/windmill_trail_leaflet-web.pdf"
    ]
   ],
   "im": {
