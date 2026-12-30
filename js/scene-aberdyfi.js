@@ -3,11 +3,11 @@
   "use strict";
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, TAU = Math.PI * 2;
   const off = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return [c, c.getContext("2d")]; };
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, P = {}, NAMES = ["bay", "room", "street", "stones", "door", "ripple", "light", "lake", "bed", "sea"];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, P = {}, NAMES = ["bay", "room", "street", "stones", "door", "ripple", "light", "lake", "arch", "sea", "ferry", "ferry_dark"];
 
   Scenes.deep = function (cv) {
-    const g = cv.getContext("2d"); let W = 0, H = 0, lid = null, dot = null, vig = null, last = 0, lvl = 0, shut = 0, gush = 0, was = false, wx = 0, wy = 0, low = null, lg = null;
-    NAMES.forEach((n) => { if (P[n]) return; const i = (P[n] = new Image()); i.decoding = "async"; i.onload = () => { i.ok = true; if (n === "door" && W) planks(); if (calm) window.dispatchEvent(new Event("resize")); }; i.src = "img/ab_" + n + ".webp"; });
+    const g = cv.getContext("2d"); let W = 0, H = 0, lid = null, dot = null, vig = null, last = 0, gone = 0, wet = { down: -1, sea: -1, fill: -1, over: -1, dark: -1, leave: -1, row: -1, him: -1 }, busy = false, lvl = 0, shut = 0, gush = 0, was = false, wx = 0, wy = 0, low = null, lg = null;
+    NAMES.forEach((n) => { if (P[n]) return; const i = (P[n] = new Image()); i.decoding = "async"; i.onload = () => { i.ok = true; if (n === "door" && W) planks(); if (calm) window.dispatchEvent(new Event("resize")); }; i.src = "img/" + (/^ferry/.test(n) ? "" : "ab_") + n + ".webp"; });
     /* a picture filling the screen. fx, fy: the part of it that stays in view. z: how close */
     function fill(i, fx, fy, z, a, c) { if (!i.ok || a < 0.004) return null; const k = Math.max(W / i.width, H / i.height) * z, w = W / k, h = H / k, x = clamp(fx * i.width - w / 2, 0, i.width - w), y = clamp(fy * i.height - h / 2, 0, i.height - h); (c || g).globalAlpha = a; (c || g).drawImage(i, x, y, w, h, 0, 0, W, H); (c || g).globalAlpha = 1; return { x, y, k }; }
     const glow = (x, y, r, col, a) => { if (a < 0.005) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, "rgba(" + col + "," + a + ")"); q.addColorStop(0.4, "rgba(" + col + "," + a * 0.3 + ")"); q.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
@@ -44,7 +44,7 @@
       const i = P.street; if (!i.ok || a < 0.004) return; const up = ease(s.tower || 0), port = W < H, k = Math.max(W / i.width, H / i.height) * mix(1.03, 1.12, up), w = W / k, h = H / k, x = clamp((port ? mix(0.36, 0.53, up) : 0.5) * i.width - w / 2, 0, i.width - w), y = clamp(mix(0.6, 0.38, up) * i.height - h / 2, 0, i.height - h);
       g.globalAlpha = a; const n = 46, sh = h / n, dh = H / n; for (let q = 0; q < n; q++) { const o = Math.sin(t * 0.9 + q * 0.33) * 0.0024 * i.width + Math.sin(t * 0.53 + q * 0.13) * 0.002 * i.width; g.drawImage(i, clamp(x + o, 0, i.width - w), y + q * sh, w, sh + 0.6, 0, q * dh, W, dh + 1); } g.globalAlpha = 1;
       /* some of the windows are lit */
-      g.globalCompositeOperation = "lighter"; LAMPS.forEach(([lx, ly], n) => { const on = ease((s.lamps || 0) * 1.7 - n * 0.09), X = (lx * i.width - x) * k + Math.sin(t * 0.9 + ly * 15) * 2, Y = (ly * i.height - y) * k; if (X < -80 || X > W + 80) return; const f = 0.75 + 0.25 * Math.sin(t * (1.1 + n * 0.23) + n * 2); glow(X, Y, H * 0.055, "232,178,96", 0.55 * a * on * f); glow(X, Y, H * 0.014, "255,220,150", 0.9 * a * on * f); });
+      g.globalCompositeOperation = "lighter"; LAMPS.forEach(([lx, ly], n) => { const on = ease((s.lamps || 0) * 1.7 - n * 0.09) * (1 - ease((s.off || 0) * 3.2 - ((n * 5) % 8) * 0.3)), X = (lx * i.width - x) * k + Math.sin(t * 0.9 + ly * 15) * 2, Y = (ly * i.height - y) * k; if (X < -80 || X > W + 80) return; const f = 0.75 + 0.25 * Math.sin(t * (1.1 + n * 0.23) + n * 2); glow(X, Y, H * 0.055, "232,178,96", 0.55 * a * on * f); glow(X, Y, H * 0.014, "255,220,150", 0.9 * a * on * f); });
       /* the bell: rings going out from the top of the tower */
       const b = s.toll || 0; if (b > 0.01) { const X = (0.497 * i.width - x) * k, Y = (0.24 * i.height - y) * k; for (let q = 0; q < 4; q++) { const e = ((t * 0.13 + q / 4) % 1); g.globalAlpha = a * b * 0.34 * Math.sin(Math.PI * e) * (1 - e); g.strokeStyle = "#bfe3da"; g.lineWidth = 1 + H * 0.004 * (1 - e); g.beginPath(); g.ellipse(X, Y, H * (0.03 + e * 0.6), H * (0.022 + e * 0.42), 0, 0, TAU); g.stroke(); } }
       /* shafts of moonlight, and bits hanging in the water */
@@ -54,10 +54,15 @@
     }
 
     /* the top of the water, coming up the screen over whatever was there. k: 0 below the bottom, 1 over the top */
+    /* water comes up at its own pace, however fast somebody scrolls: secs is the quickest that it can fill the screen (James, 30 December 2026: "the water comes in way too fast at the end"). It goes down again quicker, for somebody going back */
+    function pace(n, to, secs, dt) { const v = wet[n]; if (v < 0 || calm) return (wet[n] = to); if (Math.abs(to - v) > 0.004) busy = true; return (wet[n] = v + clamp(to - v, -dt / 1.6, dt / secs)); }
+    /* its top has no edge: what was there fades into it, over a good part of the screen (James, 30 December 2026: "the water should fade"). What's on the screen is kept, the water is drawn over all of it, and what was kept goes back on top with its lower part rubbed away, in strips, so that the fade still rolls */
+    let kept = null, kg = null;
     function rising(k, t, under) {
-      if (k < 0.004) return; const y = H * (1.06 - 1.14 * k), wave = (x) => y + Math.sin(x / W * 7 + t * 1.3) * H * 0.009 + Math.sin(x / W * 17 - t * 1.9) * H * 0.004;
-      g.save(); g.beginPath(); g.moveTo(0, H + 2); for (let x = 0; x <= W + 12; x += 12) g.lineTo(x, wave(x)); g.lineTo(W + 12, H + 2); g.closePath(); g.clip(); under(); g.restore();
-      if (k < 0.985) { g.globalCompositeOperation = "lighter"; for (const [d, al, lw] of [[0, 0.5, 2.2], [H * 0.008, 0.16, 7]]) { g.beginPath(); for (let x = 0; x <= W + 12; x += 12) { const Y = wave(x) + d; x ? g.lineTo(x, Y) : g.moveTo(x, Y); } g.strokeStyle = "rgba(176,220,212," + al + ")"; g.lineWidth = lw; g.stroke(); } g.globalCompositeOperation = "source-over"; }
+      if (k < 0.004) return; if (k > 0.996) { under(); return; } if (!kept || kept.width !== W || kept.height !== H) [kept, kg] = off(W, H);
+      kg.globalCompositeOperation = "copy"; kg.drawImage(cv, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; under(); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+      const deep = H * 0.3, y = H - (H + deep) * k, L = kg.createLinearGradient(0, 0, 0, deep); [[0, 0], [0.2, 0.1], [0.4, 0.35], [0.6, 0.65], [0.8, 0.9], [1, 1]].forEach(([q, a]) => L.addColorStop(q, "rgba(0,0,0," + a + ")")); kg.globalCompositeOperation = "destination-out"; kg.fillStyle = L; const n = Math.ceil(W / 8);
+      for (let q = 0; q < n; q++) { const x = q * 8, Y = Math.round(y + Math.sin(x / W * 7 + t * 1.1) * H * 0.014 + Math.sin(x / W * 15 - t * 1.6) * H * 0.006); kg.setTransform(1, 0, 0, 1, x, Y); kg.fillRect(0, 0, 8, H * 2 + deep); } kg.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(kept, 0, 0);
     }
 
     /* water, looked straight down on */
@@ -105,31 +110,68 @@
     function sea(t) { g.fillStyle = "#03111a"; g.fillRect(0, 0, W, H); const i = P.sea; if (i.ok) { const k = Math.max(W / i.width, H / i.height) * 1.1, w = W / k, h = H / k, n = 40; for (let q = 0; q < n; q++) { const o = Math.sin(t * 0.7 + q * 0.4) * i.width * 0.004 * (0.4 + q / n), v = Math.sin(t * 0.9 - q * 0.55) * i.height * 0.004 * (q / n); g.drawImage(i, (i.width - w) / 2 + o, clamp((i.height - h) / 2 + q * h / n + v, 0, i.height - h / n), w, h / n + 0.6, 0, q * H / n, W, H / n + 1); } }
       /* swells coming in */ for (let q = 0; q < 6; q++) { const e = (t * 0.05 + q / 6) % 1, y = H * (0.02 + e * e), L = g.createLinearGradient(0, y - H * 0.05 * (0.3 + e), 0, y + H * 0.05 * (0.3 + e)); L.addColorStop(0, "rgba(150,205,198,0)"); L.addColorStop(0.5, "rgba(150,205,198," + 0.09 * Math.sin(Math.PI * e) + ")"); L.addColorStop(0.56, "rgba(0,4,8," + 0.34 * Math.sin(Math.PI * e) + ")"); L.addColorStop(1, "rgba(0,4,8,0)"); g.fillStyle = L; g.fillRect(0, y - H * 0.08, W, H * 0.16); } glitter(t, W / 2, 0, W * 0.7, H, 70, 0.28); }
 
-    /* his room, with nobody in it */
-    function empty(s, t, a) {
-      const i = P.bed, v = fill(i, W < H ? 0.4 : 0.45, W < H ? 0.45 : 0.52, 1.03, a); if (!v) return; g.fillStyle = "rgba(2,6,11," + 0.06 * a + ")"; g.fillRect(0, 0, W, H); const x = (0.07 * i.width - v.x) * v.k, y = (0.36 * i.height - v.y) * v.k, b = 0.8 + 0.2 * Math.sin(t * 0.27);
-      glow(x, y, H * 0.42, "150,190,200", 0.16 * a * b); /* the moon goes in, and comes out again */ const m = ease(0.5 + 0.5 * Math.sin(t * 0.17)); g.fillStyle = "rgba(1,4,8," + 0.26 * a * m + ")"; g.fillRect(0, 0, W, H);
-      /* a door behind us has been opened: its light comes over the floor and up the empty bed */
-      const o = ease((s.near || 0) * 2.4) * a; if (o > 0.01) { const X = W * 0.5, wd = W * (W < H ? 0.34 : 0.16) * o, top = H * 0.44, L = g.createLinearGradient(0, top, 0, H); L.addColorStop(0, "rgba(176,206,204,0)"); L.addColorStop(0.25, "rgba(176,206,204," + 0.16 * o + ")"); L.addColorStop(1, "rgba(176,206,204," + 0.36 * o + ")"); g.globalCompositeOperation = "lighter"; g.fillStyle = L; for (let e = 1.3; e > 0.55; e -= 0.05) { g.globalAlpha = 0.085; g.beginPath(); g.moveTo(X - wd * 0.42 * e, top); g.lineTo(X + wd * 0.5 * e, top); g.lineTo(X + wd * 1.35 * e, H); g.lineTo(X - wd * 0.75 * e, H); g.fill(); } g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
+    /* his hall, by night: a stone arch open to the sea, and him standing in it with his back to us, listening. On "the man on his feet" (leave) he goes out through it and down to the water. It was a bedroom until 30 December 2026: "I don't know what this is" (James). The arch is a photograph with the middle cut out, 1000 by 1229, and everything here is measured in that */
+    function hall(s, t, a, go) {
+      const i = P.arch, w = P.sea; if (a < 0.004 || !i.ok || !w.ok) return; const port = W < H, k = Math.max(W / 1000, H * 0.8 / 1229), ox = clamp(W / 2 - 552 * k, W - 1000 * k, 0), oy = port ? H * 0.09 : H * 0.5 - 668 * k;
+      g.globalAlpha = a; g.fillStyle = "#04070a"; g.fillRect(0, 0, W, H); g.save(); g.translate(ox, oy); g.scale(k, k); g.save(); g.beginPath(); g.rect(255, 392, 590, 575); g.clip();
+      g.fillStyle = "#02080c"; g.fillRect(255, 392, 590, 575); const sw = 968, sh = 665, sx = 610 - 0.365 * sw, sy = 775 - 0.765 * sh; g.globalAlpha = a; g.drawImage(w, sx, sy, sw, sh); glitter(t, 610, 778, 120, 150, 26, 0.55 * a); glow(610, sy + 0.33 * sh, 170, "190,222,216", 0.2 * a * (0.8 + 0.2 * Math.sin(t * 0.3)));
+      /* him */ if (go < 0.995) { const e = ease(go), h = mix(318, 150, e), step = go > 0.01 ? Math.sin(t * 3.1) : 0, x = mix(498, 566, e) + Math.sin(t * 0.33) * 1.6, y = mix(962, 1098, e) + Math.abs(step) * 2; g.save(); g.translate(x, y); g.scale(h, h); g.rotate(step * 0.012 + 0.006 * Math.sin(t * 0.45)); g.globalAlpha = a; g.fillStyle = "#01060a";
+        /* a long coat to the ground, heavy shoulders, and a head that is bent a little, towards the sound */ g.beginPath(); g.moveTo(-0.17, 0.02); g.bezierCurveTo(-0.17, -0.3, -0.125, -0.52, -0.128, -0.7); g.bezierCurveTo(-0.13, -0.79, -0.075, -0.825, -0.034, -0.845); g.lineTo(-0.03, -0.875); g.lineTo(0.04, -0.875); g.lineTo(0.042, -0.845); g.bezierCurveTo(0.085, -0.825, 0.132, -0.79, 0.13, -0.7); g.bezierCurveTo(0.128, -0.5, 0.17, -0.28, 0.18, 0.02); g.fill();
+        g.beginPath(); g.ellipse(0.012, -0.925, 0.05, 0.066, 0.2, 0, TAU); g.fill(); /* hair on his collar */ g.beginPath(); g.moveTo(-0.043, -0.94); g.bezierCurveTo(-0.062, -0.88, -0.05, -0.83, -0.02, -0.82); g.lineTo(0.04, -0.82); g.bezierCurveTo(0.07, -0.84, 0.068, -0.89, 0.06, -0.94); g.fill();
+        /* the moon down one side of him */ g.lineWidth = 0.007; g.lineCap = "round"; g.strokeStyle = "rgba(176,212,208," + 0.42 * a + ")"; g.beginPath(); g.moveTo(0.064, -0.93); g.quadraticCurveTo(0.068, -0.87, 0.052, -0.842); g.bezierCurveTo(0.088, -0.822, 0.13, -0.788, 0.128, -0.7); g.bezierCurveTo(0.126, -0.5, 0.166, -0.28, 0.176, 0); g.stroke(); g.restore(); }
+      g.restore(); g.globalAlpha = a; g.drawImage(i, 0, 0, 1000, 1229);
+      /* his shadow, coming back over the floor towards us */ const q = (1 - ease(go * 1.6 > 1 ? 1 : go * 1.6)) * a; if (q > 0.01) { g.save(); g.translate(474, 1040); g.rotate(0.16); g.scale(0.36, 1); const z = g.createRadialGradient(0, -20, 10, 0, 0, 150); z.addColorStop(0, "rgba(1,4,7," + 0.72 * q + ")"); z.addColorStop(1, "rgba(1,4,7,0)"); g.globalAlpha = 1; g.fillStyle = z; g.fillRect(-150, -92, 300, 250); g.restore(); }
+      g.restore(); g.globalAlpha = 1; const m = ease(0.5 + 0.5 * Math.sin(t * 0.17)); g.fillStyle = "rgba(1,4,8," + 0.2 * a * m + ")"; g.fillRect(0, 0, W, H);
     }
 
-    /* his room again, from under the water */
-    function sunk(s, t) {
-      const i = P.bed; g.fillStyle = "#03151b"; g.fillRect(0, 0, W, H); if (!i.ok) return; const fx = W < H ? 0.4 : 0.45, fy = W < H ? 0.45 : 0.52, k = Math.max(W / i.width, H / i.height) * 1.05, w = W / k, h = H / k, x = clamp(fx * i.width - w / 2, 0, i.width - w), y = clamp(fy * i.height - h / 2, 0, i.height - h), n = 46;
-      g.globalAlpha = 0.95; for (let q = 0; q < n; q++) g.drawImage(i, clamp(x + (Math.sin(t * 0.9 + q * 0.33) * 0.005 + Math.sin(t * 0.53 + q * 0.13) * 0.004) * i.width, 0, i.width - w), y + q * h / n, w, h / n + 0.6, 0, q * H / n, W, H / n + 1);
-      const T = g.createLinearGradient(0, 0, 0, H); T.addColorStop(0, "rgba(14,84,92,.6)"); T.addColorStop(0.55, "rgba(6,52,62,.66)"); T.addColorStop(1, "rgba(2,22,30,.84)"); g.globalAlpha = 1; g.fillStyle = T; g.fillRect(0, 0, W, H);
-      g.globalCompositeOperation = "lighter"; for (let q = 0; q < 4; q++) { const X = W * (0.1 + q * 0.24) + Math.sin(t * 0.13 + q) * W * 0.05, wd = W * 0.06, L = g.createLinearGradient(0, 0, 0, H * 0.7); L.addColorStop(0, "rgba(120,196,190," + 0.12 * (0.6 + 0.4 * Math.sin(t * 0.37 + q * 1.7)) + ")"); L.addColorStop(1, "rgba(120,196,190,0)"); g.fillStyle = L; g.beginPath(); g.moveTo(X, 0); g.lineTo(X + wd, 0); g.lineTo(X + wd * 2.4 - W * 0.1, H * 0.7); g.lineTo(X - W * 0.14, H * 0.7); g.fill(); }
-      for (let q = 0; q < 30; q++) { const a1 = (q * 0.618) % 1, b1 = (q * 0.7548 + t * 0.006 * (1 + a1)) % 1, z = (1 + 2.6 * ((q * 0.4142) % 1)) * H / 700; g.globalAlpha = 0.3 * Math.sin(Math.PI * b1); g.drawImage(dot, a1 * W + Math.sin(t * 0.2 + q) * 14, (1 - b1) * H, z * 2, z * 2); } g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; caustic(t, 0.12, 0, H * 0.5, W, H * 0.5, H * 0.34);
+    /* the ferryman's lantern, the one on his own page. It stands there cold when the boat is waiting, and lights when the younger man takes the pole: the man in the poem is who he was, and he was Gwyddno, the king of the drowned land (James, 29 December 2026) */
+    function lantern(s, t, a) {
+      if (a < 0.004 || !P.ferry_dark.ok) return; const z = W < H ? 1.02 : 1.0, fy = W < H ? 0.5 : 0.56, v = fill(P.ferry_dark, 0.5, fy, z, a), l = ease(s.lit || 0), f = 0.9 + 0.07 * Math.sin(t * 5.1) * Math.sin(t * 1.9) + 0.03 * Math.sin(t * 11); if (!v || l < 0.004) return;
+      fill(P.ferry, 0.5, fy, z, a * l * f); const x = (0.5 * 1254 - v.x) * v.k, y = (0.63 * 1254 - v.y) * v.k; g.globalCompositeOperation = "lighter"; glow(x, y, 1254 * 0.3 * v.k, "255,168,78", 0.24 * a * l * f); g.globalCompositeOperation = "source-over"; glitter(t, x, 1254 * 0.7 * v.k - v.y * v.k, 1254 * 0.5 * v.k, 1254 * 0.2 * v.k, 22, 0.16 * a);
     }
+
+    /* his boat, small and dark, with the king standing up in it and the lantern on the bow. x, y: where it sits on the water. h: how tall he is */
+    function boat(x, y, h, t, a, tilt) {
+      if (a < 0.004) return; g.save(); g.translate(x, y); g.rotate(tilt); g.globalAlpha = a; g.fillStyle = "#010508";
+      g.beginPath(); g.moveTo(-h * 1.5, -h * 0.34); g.quadraticCurveTo(-h * 1.1, h * 0.07, -h * 0.5, h * 0.08); g.lineTo(h * 0.6, h * 0.08); g.quadraticCurveTo(h * 1.2, h * 0.05, h * 1.62, -h * 0.42); g.quadraticCurveTo(h * 1.1, -h * 0.2, h * 0.5, -h * 0.19); g.lineTo(-h * 0.6, -h * 0.18); g.quadraticCurveTo(-h * 1.1, -h * 0.2, -h * 1.5, -h * 0.34); g.fill();
+      /* a long coat, a bent head, and both hands on the pole */ const p = 0.05 * Math.sin(t * 0.9); g.beginPath(); g.moveTo(-h * 0.86, -h * 0.1); g.quadraticCurveTo(-h * 0.84, -h * 0.72, -h * 0.68, -h * 0.94); g.quadraticCurveTo(-h * 0.56, -h * 1.0, -h * 0.47, -h * 0.9); g.quadraticCurveTo(-h * 0.4, -h * 0.5, -h * 0.36, -h * 0.1); g.fill(); g.beginPath(); g.ellipse(-h * 0.53, -h * 1.05, h * 0.1, h * 0.125, 0.25, 0, TAU); g.fill();
+      g.strokeStyle = "#010508"; g.lineCap = "round"; g.lineWidth = Math.max(1, h * 0.045); g.beginPath(); g.moveTo(-h * (0.12 - p), -h * 1.6); g.lineTo(-h * (0.42 + p), h * 0.06); g.stroke(); g.lineWidth = Math.max(1, h * 0.09); g.beginPath(); g.moveTo(-h * 0.56, -h * 0.82); g.lineTo(-h * (0.2 - p * 0.5), -h * 0.86); g.moveTo(-h * 0.56, -h * 0.7); g.lineTo(-h * (0.29), -h * 0.58); g.stroke();
+      g.lineWidth = Math.max(1, h * 0.03); g.beginPath(); g.moveTo(h * 1.3, -h * 0.3); g.lineTo(h * 1.3, -h * 0.78); g.stroke(); g.restore(); g.globalAlpha = 1;
+      const X = x + Math.cos(tilt) * h * 1.3 + Math.sin(tilt) * h * 0.7, Y = y + Math.sin(tilt) * h * 1.3 - Math.cos(tilt) * h * 0.7, f = 0.88 + 0.12 * Math.sin(t * 3.7) * Math.sin(t * 1.3); g.globalCompositeOperation = "lighter"; glow(X, Y, h * 3.4, "255,172,84", 0.3 * a * f); glow(X, Y, h * 0.62, "255,190,104", 0.9 * a * f); glow(X, Y, h * 0.2, "255,240,208", a * f); g.globalCompositeOperation = "source-over"; return [X, Y];
+    }
+    /* the open sea by night, and him going out over it: close to when he pushes off, and a long way out by the end. k is how far he has got */
+    function out(t, a, him) {
+      if (a < 0.004) return; const port = W < H, V = night(t, a, H * (port ? 0.54 : 0.58), port ? 0.42 : 0, port ? 0.00086 : 0.00072), h = port ? Math.min(H * 0.095, W * 0.2) : H * 0.1;
+      /* he goes some of the way across, from left to right (James, 30 December 2026: not away into the distance, and not all the way over). He's in the middle of the screen, where the words don't sit on him, and he stays until the next ones have come up */
+      const x = mix(W * (port ? 0.3 : 0.42), W * (port ? 0.66 : 0.62), gone), y = V.hz + H * (port ? 0.088 : 0.1) + Math.sin(t * 0.8) * h * 0.05, L = boat(x, y, h, t, a * him, Math.sin(t * 0.62) * 0.035); if (L) shine(L, y, h, t, a * him, 2.1);
+    }
+    /* the open sea by night, with its horizon at hz, and the water going down into the dark below the picture. mx: where the moon's path is, across the screen (0: wherever it falls). z: how big */
+    function night(t, a, hz, mx, z) {
+      const i = P.sea, k = Math.max(W * 1.02 / i.width, H * z), w = i.width * k, h = i.height * k, x = clamp((mx || 0.44) * W - 0.365 * w, W - w, 0), y = hz - 0.765 * h, low = y + h; if (!i.ok) return { hz };
+      g.globalAlpha = a; g.fillStyle = "#020a0f"; g.fillRect(0, 0, W, H); g.drawImage(i, x, y, w, h); const F = g.createLinearGradient(0, hz + H * 0.03, 0, low); F.addColorStop(0, "rgba(2,10,15,0)"); F.addColorStop(0.92, "rgba(2,10,15,1)"); F.addColorStop(1, "rgba(2,10,15,1)"); g.fillStyle = F; g.fillRect(0, hz + H * 0.03, W, low - hz - H * 0.03 + 2);
+      glitter(t, x + 0.365 * w, hz + H * 0.004, w * 0.13, H * 0.2, 46, 0.45 * a); glow(x + 0.365 * w, y + 0.33 * h, H * 0.2, "176,212,208", 0.12 * a * (0.8 + 0.2 * Math.sin(t * 0.3))); g.globalAlpha = 1; return { hz };
+    }
+    /* the lantern's light on the water, under the boat */
+    function shine(L, y, h, t, a, far) { g.globalCompositeOperation = "lighter"; g.fillStyle = "#ffb765"; for (let q = 0; q < 16; q++) { const e = q / 16, d = Math.sin(t * (1.1 + (q % 5) * 0.23) + q * 1.9); if (d < -0.3) continue; const w = h * (0.5 + 0.7 * ((q * 0.618) % 1)) * (1 - e * 0.4); g.globalAlpha = a * 0.5 * (1 - e) * (0.5 + 0.5 * d); g.fillRect(L[0] - w / 2 + Math.sin(t + q * 2.3) * h * 0.12, y + h * (0.14 + e * far), w, Math.max(1, h * 0.03)); } g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
+    /* the lights of the town, a long way down under him: across from the boat, down from it (both in heights of the screen), and how big */
+    const DEEP = [[-0.17, 0.15, 0.8], [0.09, 0.12, 0.6], [-0.06, 0.21, 1], [0.19, 0.2, 0.75], [0.03, 0.29, 1.15], [-0.2, 0.27, 0.9], [0.14, 0.33, 0.95], [-0.1, 0.36, 1.1], [0.24, 0.29, 0.7], [-0.27, 0.19, 0.6]];
+    /* the end: up on the top of the water again, by moonlight, with him sitting quite still over the place where the towns were. o: it has come. d: their lights go out, one after another, and his is the only one left. It was the bottom of the boat, seen from under it, until 30 December 2026: "quite clunky to finish on and the hull is quite harsh" (James) */
+    function above_it(t, o, d) {
+      if (o < 0.004) return; const port = W < H, hz = H * (port ? 0.4 : 0.5), X = port ? W * 0.5 : W * 0.44; night(t, o, hz, port ? 0.5 : 0, 0.00072);
+      g.globalCompositeOperation = "lighter"; const by = hz + H * 0.085; DEEP.forEach(([a, b, z], n) => { const on = o * (1 - ease(d * 3.4 - ((n * 7) % 10) * 0.26)); if (on < 0.01) return; const f = 0.75 + 0.25 * Math.sin(t * (0.9 + n * 0.17) + n * 2), lx = X + a * H + Math.sin(t * 0.7 + n * 1.7) * H * 0.004, ly = by + b * H + Math.sin(t * 0.5 + n) * H * 0.002; glow(lx, ly, H * 0.05 * z, "214,170,96", 0.34 * on * f); glow(lx, ly, H * 0.013 * z, "255,214,146", 0.6 * on * f); }); g.globalCompositeOperation = "source-over";
+      const bh = port ? Math.min(H * 0.092, W * 0.2) : H * 0.105, B = by + Math.sin(t * 0.7) * bh * 0.035, L = boat(X, B, bh, t * 0.35, o, Math.sin(t * 0.5) * 0.022); if (L) { shine(L, B, bh, t, o, 2.4); g.globalCompositeOperation = "lighter"; glow(L[0], L[1], bh * 5, "255,176,92", 0.13 * o); g.globalCompositeOperation = "source-over"; } g.globalAlpha = 1;
+    }
+    /* the drowned town again, from down in the street */
+    function sunk(t) { g.globalAlpha = 1; g.fillStyle = "#03141a"; g.fillRect(0, 0, W, H); street({ lamps: 1, tower: 0.55 }, t, 1); }
 
     function draw(s, t) {
       const dt = clamp(t - last, 0, 0.1); last = t; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#04070a"; g.fillRect(0, 0, W, H);
-      const dw = s.down || 0, wl = s.well || 0, lk = s.lake || 0, bd = s.bed || 0, sa = s.sea || 0; if (wl < 0.02) { lvl = 0; gush = 0; was = false; }
+      busy = false; const dw = pace("down", s.down || 0, 6, dt), wl = s.well || 0, lk = s.lake || 0, bd = s.bed || 0, sa = pace("sea", s.sea || 0, 5, dt), fl = pace("fill", s.fill || 0, 6.5, dt), ov = pace("over", fl > 0.4 ? s.over || 0 : 0, 4, dt), dk = pace("dark", ov > 0.7 ? s.dark || 0 : 0, 6, dt); if (wl < 0.02) { lvl = 0; gush = 0; was = false; }
       if (wl < 0.995 && lk < 0.995 && bd < 0.995) { if (dw < 0.99) above(s, t, 1); rising(dw, t, () => { g.fillStyle = "#03141a"; g.fillRect(0, 0, W, H); street(s, t, 1); }); }
-      if (wl > 0.004 && lk < 0.995 && sa < 0.985) well(s, t, dt, wl); lake(s, t, lk); if (sa > 0.004 && bd < 0.995) rising(sa, t, () => sea(t)); empty(s, t, bd); if (bd > 0.9 && (s.fill || 0) > 0.004) rising(s.fill, t, () => sunk(s, t));
+      if (wl > 0.004 && lk < 0.995 && sa < 0.985) well(s, t, dt, wl); lake(s, t, lk); if (sa > 0.004 && bd < 0.995) rising(sa, t, () => sea(t)); hall(s, t, bd, pace("leave", s.leave || 0, 9, dt)); lantern(s, t, ease(s.ferry || 0) * bd); { /* he goes over by himself, at his own pace */ const rw = pace("row", s.row || 0, 3.5, dt); if (rw < 0.02) gone = 0; else gone = calm ? 0.4 : Math.min(1, gone + dt / 26); } { const rw = wet.row; if (fl < 0.99) out(t, ease(rw) * bd, 1 - ease(pace("him", rw > 0.95 && (s.away || 0) > 0.97 ? 1 : 0, 3, dt))); } if (bd > 0.9 && fl > 0.004 && ov < 0.996) rising(fl, t, () => sunk(t)); above_it(t, ease(ov), dk);
       g.fillStyle = vig; g.fillRect(0, 0, W, H);
     }
-    return { size, draw, quick: (s) => (s.well || 0) > 0.3 || ((s.down || 0) > 0.03 && s.down < 0.97) || ((s.sea || 0) > 0.03 && s.sea < 0.97) || ((s.fill || 0) > 0.03 && s.fill < 0.97) };
+    return { size, draw, quick: (s) => (s.well || 0) > 0.3 || busy };
   };
 
   /* ---------- its own sounds ---------- each is given the desk (ac), where to play (g), how much echo (send) and how to turn it up (set) */
