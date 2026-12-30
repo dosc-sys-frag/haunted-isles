@@ -397,14 +397,59 @@
   let PATH = [], pathDay = "";
   /* The real sun, and where it really goes down today (James, 30 December 2026: "I also think we should have the real sun and sun set in the veil"). It has a face, it reddens and swells as it sinks, the hills cut it off as it goes behind them, and the sky stays lit along the land for a while afterwards. Where it's going to set is marked until it has, and then where it comes up tomorrow. With the camera on, the real one is in the picture, so only a glow is laid over it. ?hr=15.8 on the address shows it at another time of day */
   const NOW = () => { const h = Q.get("hr"); if (h == null || isNaN(+h)) return Date.now(); const d = new Date(); d.setHours(0, Math.round(+h * 60), 0, 0); return +d; };
+  /* What's on the cards of the sun, its setting and its rising: an old belief about it, a different one every day, and no two of the three on the same step (James, 30 December, 17:24: "a selection of random ones, so it's not the same thing every single night. So choose a dozen of each"). Real beliefs only. Never what everybody knows ("That's just stating the obvious") and never how to use the screen. warm: only from May to August, when there are bats and nightjars */
+  const LORE = {
+      sun: [
+        "Whatever only walks in the dark is waiting until it's gone.",
+        "The Ring of Brodgar in Orkney is supposed to be a party of giants who went on dancing until the sun came up and caught them. They've been stones ever since.",
+        "Going round a church against the sun is called going widdershins. Do it three times, people said, and the Devil would be waiting for you when you got back to the door.",
+        "People used to get up in the dark on Easter morning and climb the nearest hill, because the sun was supposed to dance when it came up.",
+        "In the Hebrides a boat that was putting out to sea was always turned round in the direction that the sun goes. Turning it the other way was asking to be drowned.",
+        "Old sundials often have a warning cut into them. One of the commonest is that it's later than you think.",
+        "Most people in an old churchyard are buried with their feet to the east. On Judgment Day they'll only have to sit up, and they'll be looking at the sunrise.",
+        "Nobody wanted to be buried on the north side of a church, where the sun hardly ever gets to. That was where they put strangers, and anybody they weren't sure about.",
+        "If the sun shines through the branches of the apple trees on Christmas Day, there'll be more apples next year than anybody can carry.",
+        "The Bible has a plague that walks in the dark, and something called the destruction that wastes at noon. So there were people who were as careful in the middle of the day as they were at midnight.",
+        "The Vikings said that there's a wolf running after the sun, all the way across the sky, and that one day he's going to catch it.",
+        "In Shetland a trow who's still out when the sun comes up can't get home until it's gone down again. He has to sit there all day, where anybody can see him."],
+      set: [
+        "The French call the half hour after it 'between dog and wolf', because you can't tell which of them is coming towards you.",
+        "Owl-light is an old name for the half hour after it, when you can see that there's somebody there but you can't see who.",
+        "In Ireland nobody would throw water out of the door after this without calling out first, in case it went over somebody they couldn't see.",
+        "Don't whistle once it's gone. Something might whistle back.",
+        "A bell used to ring in the evening to tell everybody to cover their fires and stay indoors. That's the curfew, and at Sandwich in Kent they still ring it.",
+        "The Celts began each day at sunset, so by their reckoning it'll be tomorrow as soon as the sun's gone.",
+        "In Wales a small light might go by along the road after this, with nobody carrying it. It was a corpse candle, and it was showing the way that the next funeral would go.",
+        "On the Isle of Man somebody put out a bowl of clean water when it got dark. It was for the fairies, who'd be coming in as soon as everybody was in bed.",
+        "If you hear an owl once it's gone, that's what Lady Macbeth called the fatal bellman. The real bellman went to the prison on the night before a hanging, and rang a handbell for whoever was going to die.",
+        "In the Highlands there were places by the river that nobody would go past after this, in case the washerwoman was there. She'd be washing the shirt of somebody who was about to die.",
+        "In Scotland a horse that's standing by the water after this may not be a horse. Its back gets longer to make room for everybody who climbs on, and then it goes in with them.",
+        "In Lancashire the children were told to keep away from the pond once it was getting dark, because Jenny Greenteeth was in there and she'd have them by the ankles."],
+      warm: [
+        "If you're out on a heath tonight you'll hear the nightjars start up after this. In Yorkshire people said that they were the souls of children who had died before they could be christened.",
+        "The bats will be out as soon as it's gone. If one of them flies round a house three times, there's going to be a death in it."],
+      rise: [
+        "In Hamlet the dead king is just about to speak when a cock crows to say that the sun's coming, and he has to go. Every other ghost has to go then as well.",
+        "There was a wedding at Stanton Drew in Somerset where they went on dancing all through Saturday night. When the sun came up on the Sunday they were a ring of stones, and they still are.",
+        "The Devil was digging a valley in Sussex one night to let the sea in, and he had to be finished by sunrise. An old woman lit a candle, and he took it for the sun and ran away.",
+        "In Sweden the last few hours before it are called the hour of the wolf. It's supposed to be when most people die, and when most babies are born.",
+        "If there's a brownie in the house, he'll have done the work and gone by then. Leave him some milk, but never leave him any clothes, because he'll take them and not come back.",
+        "Fishermen in Scotland went down to their boats at about this time. If they met a minister on the way they'd turn round and go home.",
+        "Somebody who's been dancing with the fairies will wake up at about this time, by themselves in a field. It might be the next morning, and it might be seven years later.",
+        "If you've heard hounds going over the house in the night, don't look out until it's up. They'll have gone home by then, with whoever they were after.",
+        "In Ireland the pooka will take somebody up on his back and gallop about with them all night. He throws them off before the sun comes up, and it's usually into a bog.",
+        "If a hare runs across in front of you at about this time, it may be a witch on her way home.",
+        "In Orkney the seals come ashore at night and take their skins off, and they dance on the sand as men and women. They have to be back in the sea before the sun's up.",
+        "When a farmer found his horses tired out and sweating at sunrise, he knew that the witches had been riding them all night. He'd hang a stone with a hole in it over the stable door."] };
+  const lore = (k, t) => { const d = new Date(t), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), m = d.getMonth(), L = k === "set" && m > 3 && m < 8 ? LORE.set.concat(LORE.warm) : LORE[k]; return L[(n * 5 + { sun: 0, set: 3, rise: 7 }[k]) % L.length]; };
   const SUN = { id: "sunnow", name: "The sun", sub: "", k: "sun", sun: true, rank: 1, h: 0.2 }; let NEXT = null, nextFor = "", nextTill = 0, nextAsk = 0;
   function dayEnd(now) {
     const la = S.me.lat, lo = S.me.lon, key = la.toFixed(2) + lo.toFixed(2) + land.level() + new Date(now).toDateString(); if (key === nextFor && now < nextTill && performance.now() < nextAsk) return NEXT; nextFor = key; NEXT = null; nextTill = Infinity; nextAsk = performance.now() + 3000;   /* the hills may not be up yet, so it soon asks again */
     for (const [plus, up] of [[0, true], [0, false], [1, true]]) { const n = new Date(now), e = Layers.edge(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() + plus, 12), la, lo, up, land.skyline); if (!e || e.t <= now) continue;
       const a = e.az * RAD, w = said(new Date(e.t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "2-digit", hour12: true }).replace(":", ".").replace(/\s?(am|pm)/i, "").trim()), day = plus ? "tomorrow" : up ? "this morning" : "today";
       NEXT = { id: "sunnext", name: up ? (plus ? "Tomorrow's sunrise" : "This morning's sunrise") : "Today's sunset", sun: true, k: "sun", v: [1e5 * Math.sin(a), 1e5 * Math.cos(a), 0], az_: e.az, h: 0.7, rank: 1, pl: "At about " + w, sub: "", up,
-        at: e.t, text: () => up ? "The sun comes up here " + day + ", and any ghost that's been out all night has to be gone by then." : "This is where the sun goes down today. The dark comes up from the other side of the sky, so if you stand here and watch it go, the night will be behind you." };
-      SUN.pl = (up ? "It comes up " + day : "It goes down today") + " at about " + w; SUN.text = () => (up ? "" : "Whatever only walks in the dark has to wait until it's gone."); nextTill = e.t; nextAsk = performance.now() + (land.rising() ? 4000 : 12e4); return NEXT; }
+        at: e.t, text: () => up ? "The sun comes up here " + day + ". " + lore("rise", e.t) : "This is where the sun goes down today. " + lore("set", e.t) };
+      SUN.pl = (up ? "It comes up " + day : "It goes down today") + " at about " + w; SUN.text = () => lore("sun", now); nextTill = e.t; nextAsk = performance.now() + (land.rising() ? 4000 : 12e4); return NEXT; }
     return NEXT;
   }
   function heavens(to, px, t, ARR) {
