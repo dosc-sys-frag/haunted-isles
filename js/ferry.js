@@ -25,6 +25,10 @@
   })();
 
   const WHY = { email: "That email address doesn't look right.", wait: "One was just sent. Give it a minute, then try again.", off: "The ferryman isn't here yet. Try again later.", offline: "There's no signal. Try again in a minute." }, why = (e) => WHY[e] || "That didn't work. Try again in a minute.";
+  /* "gmsil.com": one letter wrong, missing, extra or swapped in an address that a lot of people have. The code would go to nobody, and they'd sit waiting for it. mail.com, email.com and ymail.com are real, so they're left alone */
+  const MAILS = ["gmail.com", "googlemail.com", "hotmail.com", "hotmail.co.uk", "outlook.com", "live.co.uk", "yahoo.com", "yahoo.co.uk", "icloud.com", "btinternet.com"], REAL = MAILS.concat("mail.com", "email.com", "ymail.com", "rocketmail.com");
+  const oneOff = (a, b) => { let i = 0, j = 0; while (i < a.length && a[i] === b[i]) i++; while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++; const x = a.slice(i, a.length - j), y = b.slice(i, b.length - j); return (x.length < 2 && y.length < 2) || (x.length === 2 && y.length === 2 && x[0] === y[1] && x[1] === y[0]); };
+  const meant = (v) => { const n = v.lastIndexOf("@"), d = v.slice(n + 1).toLowerCase(); if (n < 1 || REAL.includes(d)) return ""; const m = MAILS.find((x) => oneOff(d, x)); return m ? v.slice(0, n + 1) + m : ""; };
   const say = (m) => { const p = $("#fym"); if (p) p.textContent = m; };
 
   if (!box) return;   /* the ferryman's own page has his lantern and nothing to sign in to */
@@ -62,8 +66,13 @@
   function wire() {
     const f = $("#fjf"), n = $("#fjn"); if (!f) return; $("#fjx").addEventListener("click", () => swap(!!n));   /* the news box is only on the long form */
     if (n) n.addEventListener("change", () => { $("#fjc").hidden = !n.checked; if (n.checked) fill("#fjl"); });
+    let sure = "";   /* an address that they've said is right */
+    const ask = (m) => { const p = $("#fym"), v = email; p.innerHTML = "Did you mean " + esc(m) + '?<span class="fj-did"><button type="button">Yes, use that</button><button type="button">No, mine\'s right</button></span>'; const [y, n] = p.querySelectorAll("button"); y.onclick = () => { $("#fe").value = m; f.requestSubmit(); }; n.onclick = () => { sure = v; f.requestSubmit(); }; };
+    $("#fe").addEventListener("input", () => { if ($("#fym .fj-did")) say(""); });
     f.addEventListener("submit", async (e) => {
-      e.preventDefault(); email = $("#fe").value.trim(); const b = f.querySelector(".btn"); b.disabled = true; say("Sending");
+      e.preventDefault(); email = $("#fe").value.trim(); const b = f.querySelector(".btn"), m = meant(email);
+      if (m && sure !== email) { ask(m); return; }
+      b.disabled = true; say("Sending");
       /* only a tick is remembered: an empty box must never turn off the news of somebody who already gets it */
       mem("hi-news", n && n.checked ? JSON.stringify({ county: $("#fjs").value.trim().slice(0, 60), wording: NEWS, at: Date.now() }) : null);
       const r = await Account.ask(email); if (r.ok) return code(); b.disabled = false; say(why(r.error)); if (r.error === "wait") later();

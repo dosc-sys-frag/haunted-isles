@@ -143,5 +143,5 @@
 
   /* the route, on the same dark map as the rest of the site (js/tripmap.js). A number on it goes down the page to that stop */
   const M = await TripMap({ box: $("#tmap"), near: $("#tnear"), stops: () => S, go: (i, ms) => { const li = $("#tlist").querySelectorAll(".tp-stop")[i], h = li.querySelector("h3"); li.scrollIntoView({ block: "start", behavior: ms ? "smooth" : "auto" }); h.tabIndex = -1; h.focus({ preventScroll: true }); } });
-  if (M) fit = M.fit;
+  if (M) fit = M.fit; else $("#tmap").hidden = $("#tnear").hidden = document.querySelector(".tp-mapcred").hidden = true;   /* no empty box where the map would have been. The stops are all below */
 })();

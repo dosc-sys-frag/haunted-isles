@@ -36,7 +36,7 @@ window.Panel = function (o) {
   /* the same map as on the trip's own page, made the first time that it can be seen */
   function plot() {
     const on = n() > 0 && (sheet || (wide.matches && (!o.map || o.map()))); $(".pn-map").hidden = !on; if (!on) return;
-    if (map) return map.fit(); if (making) return; making = TripMap({ box: $("#pmap"), near: $("#pnear"), stops, go: (i) => { const p = stops()[i]; if (p) Entry.open(p); } }).then((m) => { map = m; making = null; if (m && !$(".pn-map").hidden) m.fit(); });
+    if (map) return map.fit(); if (making) return; making = TripMap({ box: $("#pmap"), near: $("#pnear"), stops, go: (i) => { const p = stops()[i]; if (p) Entry.open(p); } }).then((m) => { map = m; making = null; if (!m) $(".pn-map").hidden = true; if (m && !$(".pn-map").hidden) m.fit(); });
   }
   function open(name) {
     if (wide.matches || sheet) { if (name) { $(".pl-det").open = true; $("#pn").focus(); } return; }

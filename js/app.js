@@ -25,7 +25,9 @@
   const styleOn = J("https://tiles.openfreemap.org/styles/dark"); styleOn.catch(() => {});
   const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
   { const m = /(?:^#|\/)p-([a-z0-9]+)$/.exec(location.hash); if (m) More.early(m[1]).catch(() => {}); }   /* a link to one place: the rest of it is asked for at once */
-  const G = await Guide();
+  /* the picture of the isles is there from the start, so without this the map looks ready when there's nothing to tap or to search. It goes as soon as they've come */
+  const lost = () => { if (document.getElementById("nolist")) return; const t = el("div", "toast", 'The places haven\'t come through yet. Your signal may be weak. <button type="button">Try again</button>'); t.id = "nolist"; t.setAttribute("role", "status"); t.querySelector("button").onclick = () => location.reload(); document.body.appendChild(t); };
+  const late = setTimeout(lost, 12000), G = await Guide().catch((e) => { lost(); throw e; }); clearTimeout(late); { const t = document.getElementById("nolist"); if (t) t.remove(); }
   const P = G.places, L = G.leys;
   const byId = Object.fromEntries(P.map((p) => [p.id, p])), H = G.haunts.map((h, i) => ({ i, lon: h[0], lat: h[1], n: h[2], t: h[3], u: h[4], d: h[5], id: h[6], pl: h[7], et: h[8], im: h[9], ask: h[11] })), leyById = Object.fromEntries(L.map((l) => [l.id, l]));
   let A = [];

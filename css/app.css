@@ -217,7 +217,7 @@ figure.filecard img{height:auto;max-height:260px}
 .cv-tease{margin:1rem auto 0;max-width:21em;font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.4;color:var(--ash);text-wrap:balance}
 .has-feat .cv-tease{margin-top:.35rem}
 .cv-more{font-size:.95rem}
-.toast a{color:var(--wisp);text-underline-offset:4px;margin-left:.2em}
+.toast a,.toast button{color:var(--wisp);text-underline-offset:4px;margin-left:.2em}#nolist{top:auto;bottom:calc(var(--navh) + 44px)}@media(min-width:900px){#nolist{left:calc(50% + 210px);bottom:28px}}.toast button{min-height:44px;margin-top:-10px;margin-bottom:-10px;padding:0 4px;border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
 
 /* a place on a shape that has no picture: its words take the whole card (James, 28 December) */
 .row:not(:has(.ph)){grid-template-columns:1fr;padding:12px 14px}

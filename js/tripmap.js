@@ -29,7 +29,8 @@
   window.TripMap = async function (o) {
     const box = o.box, near = o.near; let S = o.stops(), st; try { [st] = await Promise.all([style(), load()]); } catch (e) { return null; }
     S = o.stops(); if (!S.length) return null;
-    const map = new maplibregl.Map({ container: box, style: st, center: [S[0].lon, S[0].lat], zoom: 8, interactive: !!o.open, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+    /* some browsers can't draw a map at all. The page gets null, and carries on without one */
+    let map; try { map = new maplibregl.Map({ container: box, style: st, center: [S[0].lon, S[0].lat], zoom: 8, interactive: !!o.open, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false }); } catch (e) { return null; }
     { let asked = false; map.on("styleimagemissing", (e) => { if (e.id !== "oneway" || asked) return; asked = true; map.loadImage("img/map-oneway.png").then((r) => { if (!map.hasImage("oneway")) map.addImage("oneway", r.data, { pixelRatio: 2 }); }).catch(() => { asked = false; }); }); }
     if (o.open) { map.touchZoomRotate.disableRotation(); hands(false); }
     function hands(on) { HANDS.forEach((h) => map[h][on ? "enable" : "disable"]()); if (on) map.touchZoomRotate.disableRotation(); }
