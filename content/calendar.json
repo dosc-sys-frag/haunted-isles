@@ -1171,6 +1171,15 @@
   "text": "She beat on a window with her wings at midnight, and then she went in at the door of the inn."
  },
  {
+  "month": 12,
+  "day": 31,
+  "label": "New Year's Eve, 31 December",
+  "kind": "sun",
+  "where": "Llangynwyd, near Maesteg",
+  "link": "llangynwydmari",
+  "text": "A horse's skull in a white sheet comes to the pub door, and her singers have to win a contest of verses before she's let in."
+ },
+ {
   "month": 1,
   "day": 13,
   "label": "Hen Galan (Old New Year), 13 January",
