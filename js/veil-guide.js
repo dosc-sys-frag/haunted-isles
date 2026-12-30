@@ -270,7 +270,7 @@ window.Guide = (function () {
   /* a tap on the picture. True if it was for him or for the coin, and then nothing else gets it */
   function touch(x, y) {
     if (cross) return true; if (hs) { const b = G.box; if (hs.at === "hid" && b && x > b[0] - 14 && x < b[2] + 14 && y > b[1] - 14 && y < b[3] + 14) found_(now_()); return true; } if (coin && coin.box && Math.hypot(x - coin.box[0], (y - coin.box[1]) * 1.3) < coin.box[2]) { taken = { t: now_(), x: coin.box[0], y: coin.box[1], r: 14 }; coin = null; K.coin = 1; K.night = night(); keep(); if (job === "found") job = "with"; VeilSound.tap("stones"); Veil.hush("You\u2019ve got a coin. It\u2019ll pay one ghost\u2019s fare."); purse(); return true; }
-    const b = G.box; if (b && G.want && x > b[0] && x < b[2] && y > b[1] && y < b[3]) { if (!probe) { menu = !menu; told = false; G.poked = now_(); } return true; } if (menu || told) { menu = told = false; return true; } return false;
+    const b = G.box; if (b && G.want && x > b[0] - 14 && x < b[2] + 14 && y > b[1] - 14 && y < b[3] + 14) { if (!probe) { menu = !menu; told = false; G.poked = now_(); } return true; } if (menu || told) { menu = told = false; return true; } return false;
   }
 
   /* ---------- where he is ---------- he stays where he was called. If there's somewhere to go he leads: he goes on ahead, waits until you've nearly caught up, and goes on again */
