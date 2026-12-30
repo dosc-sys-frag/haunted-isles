@@ -30,7 +30,9 @@ window.Guide = (function () {
     for (let i = 0; i < 20; i++) { const k = i * 2.39996, q = Math.sqrt((i + 0.5) / 20); put(0.052 * q * Math.cos(k), 0.925 + 0.066 * q * Math.sin(k), 0.046, 0.115); } for (let i = 0; i < 64; i++) { const u = (i + R()) / 64, y = 0.84 - 0.66 * u, w = 0.02 + 0.13 * Math.sin(Math.min(1, u * 5) * Math.PI / 2) * (1 - 0.62 * u); put((i % 3 ? (i % 2 ? 1 : -1) * (0.5 + 0.45 * R()) : 0.5 * (R() - 0.5)) * w, y, 0.05 + 0.03 * R(), 0.16 * (1 - 0.35 * u)); }
     /* weed, or hair: long strands from the crown, over the shoulders and down past the waist, and two thin arms that hang */
     for (let j = 0; j < 11; j++) { const c0 = j / 10 * 2 - 1, long = 0.42 + 0.34 * R(), n = 26; for (let i = 0; i < n; i++) { const u = i / (n - 1); put(c0 * (0.045 + 0.1 * smooth(u * 2.4)) + 0.012 * Math.sin(u * 7 + j), 0.975 - 0.03 * c0 * c0 - long * u, 0.03 - 0.009 * u, 0.115 * (1 - 0.55 * u), 1, j + u * 2); } }
-    for (const q of [-1, 1]) for (let i = 0; i < 20; i++) { const u = i / 19; put(q * (0.12 + 0.075 * Math.sin(u * 2.2)), 0.78 - 0.55 * u, 0.038 - 0.014 * u, 0.15, 2, q * u); } return L; })());
+    for (const q of [-1, 1]) for (let i = 0; i < 20; i++) { const u = i / 19; put(q * (0.12 + 0.075 * Math.sin(u * 2.2)), 0.78 - 0.55 * u, 0.038 - 0.014 * u, 0.15, 2, q * u); }
+    /* he draws in from just under the shoulders, about a quarter higher up than he did, and goes on getting narrower to the tail (James, 30 December, 08:56: "his shape should thin down a bit higher up. About 20-30%") */
+    for (const q of L) q.x *= 1 - 0.3 * smooth((0.8 - q.y) / 0.26) - 0.3 * smooth((0.56 - q.y) / 0.4); return L; })());
   function trail(o) {
     const { t, dt, c, haze, to, px, F, soil, calm } = o, T = calm ? 0 : t, z0 = soil(0, 0), at = (e, n, z) => { const v = to(e, n, soil(e, n) - z0 + z - 1.6); if (v[2] < 0.7) return null; const [x, y] = px(v); return [x, y, F / v[2]]; };
     drops = drops.filter((q) => t - q.t < 30); if (drops.length > 220) drops.splice(0, drops.length - 220);
@@ -46,7 +48,7 @@ window.Guide = (function () {
     const at = (e, n, z) => { const v = to(e, n, soil(e, n) - z0 + z - 1.6); if (v[2] < 0.7) return null; const [x, y] = px(v); return [x, y, F / v[2]]; };
     if (up < 0.03) { G.box = null; return trail(o); } if (spill > 0.085 && g > 0.06) { spill = 0; drops.push({ e: FOOT.e + (R() - 0.5) * 0.14, n: FOOT.n + (R() - 0.5) * 0.2, r: 0.15 + 0.13 * R(), t, q: R() * 6, z: null }); } if (t > fell && g > 0.35 && up > 0.9) { fell = t + 0.8 + 1.8 * R(); const f = R() * TAU; drops.push({ e: FOOT.e + 0.17 * Math.cos(f), n: FOOT.n + 0.17 * Math.sin(f), r: 0.028 + 0.02 * R(), t, q: R() * 6, z: 0.4 + 0.4 * R(), v: 0, hang: 0.9 + 0.6 * R() }); } trail(o);
     const P0 = at(FOOT.e, FOOT.n, 0); G.box = null; if (!P0) return; const [x, y, S] = P0, h = S * 1.78, dir = tail.length > 14 ? at(tail[14].e, tail[14].n, 0) : null, pull = dir ? clamp((dir[0] - x) / h, -0.4, 0.4) : 0;
-    c.globalCompositeOperation = "source-over"; haze(x, y - h * 0.5, h * 0.2, h * 0.6, DARK, 0.42 * g * up); c.globalCompositeOperation = "lighter";
+    c.globalCompositeOperation = "source-over"; haze(x, y - h * 0.5, h * 0.16, h * 0.6, DARK, 0.42 * g * up); c.globalCompositeOperation = "lighter";
     /* the tail, lying along where it has been and lifting to join the rest of it */
     for (let i = Math.min(tail.length, 48) - 1; i >= 0; i--) { const u = i / 48, m = clamp(1 - g + 0.3 * u, 0, 1), q = at(tail[i].e + 0.05 * Math.sin(i * 0.5 - T * 1.2) * u, tail[i].n, 0.24 * Math.pow(1 - u, 4) + 0.05); if (q) haze(q[0] + m * 0.1 * S * Math.sin(i * 2.4 + T * 0.4), q[1], (0.15 * (1 - u) + 0.03) * S * (1 + m), (0.085 * (1 - u) + 0.02) * S * (1 + m), i % 5 ? MIST : LIT, 0.17 * (0.25 + 0.75 * g) * (1 - u) * smooth(up)); }
     /* and the rest of it, made the way the others are: each light has its own time to come */
@@ -69,6 +71,8 @@ window.Guide = (function () {
   function money(o, x, y, r, flat, a, turn = 0) { const { c } = o; c.save(); c.globalCompositeOperation = "source-over"; c.globalAlpha = clamp(a, 0, 1); c.translate(x, y); c.scale(Math.max(0.08, Math.abs(Math.cos(turn))), flat); c.drawImage(face(), -r, -r, r * 2, r * 2); c.restore(); c.globalCompositeOperation = "lighter"; }
 
   /* ---------- calling him ---------- */
+  /* the phone shakes under the finger, harder as the water comes up, and then once properly when he does. Android only. Safari has never let a page do it, and since iOS 26.5 the one way round that (a hidden switch, clicked by the page) does nothing either */
+  const buzz = (n) => { if (navigator.vibrate) try { navigator.vibrate(Array.isArray(n) ? n : Math.round(n)); } catch (e) { /* not allowed */ } };
   const LONG = 0.95, WAIT = 0.2;
   function ground(x, y) { const { V, F, W, H } = last, d = [0, 1, 2].map((i) => V.f[i] * F + V.r[i] * (x - W / 2) + V.u[i] * (H / 2 - y)), h = Math.hypot(d[0], d[1]) || 1, far = d[2] < 0 ? clamp(1.6 * h / -d[2], 2.7, 6.5) : 6.5; return [d[0] / h * far, d[1] / h * far]; }   /* where on the ground that is. A finger on the sky is taken to mean as far off as he'll go */
   /* another ghost close enough to be seen. He goes by himself then, and won't come */
@@ -76,8 +80,8 @@ window.Guide = (function () {
   function come(e, n, t) { Object.assign(G, { e, n, up: 0, want: 1, v: 0, going: false, lost: 0, born: t, g: 1 }); FOOT.set = false; tail = []; job = "with"; called = true; menu = false; told = false; probe = null; pools.push({ e, n, t, on: true }); VeilSound.tap("haunt"); }
   function sink(t) { if (!G.want) return; G.want = 0; menu = false; probe = null; told = false; pools.push({ e: G.e, n: G.n, t, on: true }); if (job !== "hunt") job = ""; }
   function held(o) {
-    if (!press || press.done) return; const u = o.t - press.t; if (u < WAIT) return; if (!press.at) press.at = ground(press.x, press.y); const k = smooth((u - WAIT) / LONG); pool(o, ...press.at, k); if (k < 1) return; press.done = true;
-    if (other(o)) { pools.push({ e: press.at[0], n: press.at[1], t: o.t }); return Veil.hush("He won\u2019t come up while there\u2019s another ghost here."); } if (job === "hunt") { pools.push({ e: press.at[0], n: press.at[1], t: o.t }); return Veil.hush("He\u2019s still looking. Follow the trail."); } come(...press.at, o.t); if (navigator.vibrate) navigator.vibrate(25);
+    if (!press || press.done) return; const u = o.t - press.t; if (u < WAIT) return; if (!press.at) press.at = ground(press.x, press.y); if (o.t > (press.buzz || 0)) { press.buzz = o.t + 0.13; buzz(8 + 26 * (u - WAIT) / LONG); } const k = smooth((u - WAIT) / LONG); pool(o, ...press.at, k); if (k < 1) return; press.done = true;
+    if (other(o)) { pools.push({ e: press.at[0], n: press.at[1], t: o.t }); return Veil.hush("He won\u2019t come up while there\u2019s another ghost here."); } if (job === "hunt") { pools.push({ e: press.at[0], n: press.at[1], t: o.t }); return Veil.hush("He\u2019s still looking. Follow the trail."); } come(...press.at, o.t); buzz([70, 40, 130]);
   }
 
   /* ---------- looking for a coin ---------- he goes under, and all there is to see of him is the ground getting wet, first one way and then the other. It ends a few steps off, to one side, so that whoever it is has to turn round to follow it */
