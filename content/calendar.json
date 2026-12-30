@@ -1054,5 +1054,31 @@
   "text": "The circus had just arrived, and somebody in the White Horse took a photograph with a clown in it.",
   "link": "whitehorsebearsted"
  },
- {"month": 11, "day": 16, "label": "16 November 1963", "kind": "was", "where": "Saltwood, Kent", "link": "sandlingroad", "text": "Four teenagers met something with no head, on their way to the station."}
+ {
+  "month": 11,
+  "day": 16,
+  "label": "16 November 1963",
+  "kind": "was",
+  "where": "Saltwood, Kent",
+  "link": "sandlingroad",
+  "text": "Four teenagers met something with no head, on their way to the station."
+ },
+ {
+  "month": 12,
+  "day": 31,
+  "label": "New Year's Eve, 31 December",
+  "kind": "sun",
+  "where": "Llangynwyd, near Maesteg",
+  "link": "llangynwydmari",
+  "text": "A horse's skull in a white sheet comes to the pub door, and her singers have to win a contest of verses before she's let in."
+ },
+ {
+  "month": 1,
+  "day": 13,
+  "label": "Hen Galan (Old New Year), 13 January",
+  "kind": "sun",
+  "where": "Llangynwyd, near Maesteg",
+  "link": "llangynwydmari",
+  "text": "A horse's skull in a white sheet comes to the door, and you have to beat her at making up verses, or let her in."
+ }
 ]

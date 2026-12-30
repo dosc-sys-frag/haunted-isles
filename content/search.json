@@ -1531,17 +1531,60 @@
   "title": "The Brownie of Cara, off Gigha: say good morning",
   "desc": "Nobody lives on Cara now but the Brownie. You take off your hat to him when you land, and you don't tell him if you're a Campbell."
  },
- "ghosthill": {"title": "Ghost Hill, Temple Ewell: the lovers on one horse", "desc": "Tom died after riding to London, and Elizabeth met his ghost at this hill near Dover until she was old. The two of them still ride it on one horse."},
- "dunsinane": {"title": "Dunsinane Hill and the lost Stone of Scone", "desc": "After a storm a farm worker saw a black stone in a crack in Dunsinane Hill. People near Scone believed it was the real Stone of Destiny. He never found it again."},
- "lundygiant": {"title": "The Giants' Graves on Lundy, found in 1856", "desc": "In 1856 workmen on Lundy opened a stone grave ten feet long, and the skeleton in it measured more than eight feet. Nobody has been able to find it since."},
- "alfege": {"title": "St Alfege's, Greenwich: the oar that came into leaf", "desc": "The Danes killed Archbishop Alfege at Greenwich in 1012. Then they dipped an oar in his blood and left it in the ground overnight, to see if he was a saint."},
- "ratcliffvicar": {"title": "The Vicar of Ratcliff Wharf, a ghost who was made up", "desc": "Frank Smyth made up the murdering vicar of Ratcliff Wharf for a magazine in 1971. Then two policemen saw him, and the old river men said they already knew him."},
- "stakedman": {"title": "John Williams, buried at a crossroads with a stake", "desc": "On New Year's Eve 1811 ten thousand people watched John Williams go by on a cart. He was buried at a crossroads in Cannon Street Road, with a stake through him."},
- "llantwitanwyl": {"title": "Llantwit Major and the pirate they burned every year", "desc": "The women of Llantwit Major danced on the shore at Colhugh to catch an Irish pirate, and every 3 May the town burned a figure of him in the meadows."},
- "twrchtrwyth": {"title": "Twrch Trwyth, King Arthur and the Preseli Hills", "desc": "King Arthur hunted a boar that had once been a king into the Preseli Hills. It turned on his men, and people say the rocks on the ridge are the ones it killed."},
- "deilskirkyard": {"title": "The Deil's Kirkyard, Queen's Park, Glasgow", "desc": "In about 1831 a woman at the gate of Camphill saw the dead of the battle of Langside get up out of the marsh and march off, with the Devil at the front."},
- "whitehorsebearsted": {"title": "The White Horse, Bearsted, Kent: the ghost clown in the pub", "desc": "A ghost clown only comes to Bearsted Green with the circus. On 31 March 2009 a regular in the White Horse took a photograph, and there was something in it."},
- "theatreshoreditch": {"title": "The Theatre, Shoreditch: the devils in Doctor Faustus", "desc": "In about 1590 there were actors dressed as devils on the stage in Shoreditch when the playhouse itself cracked. Years later the Devil had something to say about it."},
- "sandlingroad": {"title": "Sandling Road, Saltwood: the figure with no head, 1963", "desc": "In November 1963 four teenagers on their way to Sandling station in Kent met a figure with a lantern. Two of them said that it had webbed feet and no head."},
- "gloddaeth": {"title": "The ghost of Gloddaeth Wood, near Llandudno", "desc": "Thomas Davies was up an oak tree waiting for a fox when something naked, with eyes like fire, came through the wood and stared at him until the cock crowed."}
+ "ghosthill": {
+  "title": "Ghost Hill, Temple Ewell: the lovers on one horse",
+  "desc": "Tom died after riding to London, and Elizabeth met his ghost at this hill near Dover until she was old. The two of them still ride it on one horse."
+ },
+ "dunsinane": {
+  "title": "Dunsinane Hill and the lost Stone of Scone",
+  "desc": "After a storm a farm worker saw a black stone in a crack in Dunsinane Hill. People near Scone believed it was the real Stone of Destiny. He never found it again."
+ },
+ "lundygiant": {
+  "title": "The Giants' Graves on Lundy, found in 1856",
+  "desc": "In 1856 workmen on Lundy opened a stone grave ten feet long, and the skeleton in it measured more than eight feet. Nobody has been able to find it since."
+ },
+ "alfege": {
+  "title": "St Alfege's, Greenwich: the oar that came into leaf",
+  "desc": "The Danes killed Archbishop Alfege at Greenwich in 1012. Then they dipped an oar in his blood and left it in the ground overnight, to see if he was a saint."
+ },
+ "ratcliffvicar": {
+  "title": "The Vicar of Ratcliff Wharf, a ghost who was made up",
+  "desc": "Frank Smyth made up the murdering vicar of Ratcliff Wharf for a magazine in 1971. Then two policemen saw him, and the old river men said they already knew him."
+ },
+ "stakedman": {
+  "title": "John Williams, buried at a crossroads with a stake",
+  "desc": "On New Year's Eve 1811 ten thousand people watched John Williams go by on a cart. He was buried at a crossroads in Cannon Street Road, with a stake through him."
+ },
+ "llantwitanwyl": {
+  "title": "Llantwit Major and the pirate they burned every year",
+  "desc": "The women of Llantwit Major danced on the shore at Colhugh to catch an Irish pirate, and every 3 May the town burned a figure of him in the meadows."
+ },
+ "twrchtrwyth": {
+  "title": "Twrch Trwyth, King Arthur and the Preseli Hills",
+  "desc": "King Arthur hunted a boar that had once been a king into the Preseli Hills. It turned on his men, and people say the rocks on the ridge are the ones it killed."
+ },
+ "deilskirkyard": {
+  "title": "The Deil's Kirkyard, Queen's Park, Glasgow",
+  "desc": "In about 1831 a woman at the gate of Camphill saw the dead of the battle of Langside get up out of the marsh and march off, with the Devil at the front."
+ },
+ "whitehorsebearsted": {
+  "title": "The White Horse, Bearsted, Kent: the ghost clown in the pub",
+  "desc": "A ghost clown only comes to Bearsted Green with the circus. On 31 March 2009 a regular in the White Horse took a photograph, and there was something in it."
+ },
+ "theatreshoreditch": {
+  "title": "The Theatre, Shoreditch: the devils in Doctor Faustus",
+  "desc": "In about 1590 there were actors dressed as devils on the stage in Shoreditch when the playhouse itself cracked. Years later the Devil had something to say about it."
+ },
+ "sandlingroad": {
+  "title": "Sandling Road, Saltwood: the figure with no head, 1963",
+  "desc": "In November 1963 four teenagers on their way to Sandling station in Kent met a figure with a lantern. Two of them said that it had webbed feet and no head."
+ },
+ "gloddaeth": {
+  "title": "The ghost of Gloddaeth Wood, near Llandudno",
+  "desc": "Thomas Davies was up an oak tree waiting for a fox when something naked, with eyes like fire, came through the wood and stared at him until the cock crowed."
+ },
+ "llangynwydmari": {
+  "title": "Llangynwyd, near Maesteg: the Mari Lwyd",
+  "desc": "A horse's skull in a white sheet knocks at the door at Llangynwyd in the middle of the winter. You have to beat her in verse, or let her in."
+ }
 }
