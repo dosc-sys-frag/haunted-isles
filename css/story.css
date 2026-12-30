@@ -208,7 +208,7 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .secret .hold.down{transform:none;background:none;color:rgba(230,243,239,.55)}
 .secret .hold:focus-visible{outline:2px solid #a9d8d0;outline-offset:6px}
 .secret #b4 .say{background:none;padding-bottom:0}.secret #b4 .say p{padding:18px 20px;margin:0 -20px;border-radius:18px;background:radial-gradient(100% 100% at 50% 50%,rgba(3,6,8,.78),rgba(3,6,8,.5) 70%,rgba(3,6,8,.1))}
-/* the same gap after every box, however much is in it (James, 30 December 2026: "the gaps between text boxes is too much"). The margins are for watching: the king going out to sea, the lit town, and the windows going dark */
+/* the same gap after every box, however much is in it (James, 30 December 2026: "the gaps between text boxes is too much"). No longer ones at the end: he said the same of those */
 .secret .beat{padding-top:27vh;padding-bottom:27vh;padding-top:27svh;padding-bottom:27svh}
-.secret #b12{margin-bottom:62vh;margin-bottom:62svh}.secret #b13{margin-bottom:45vh;margin-bottom:45svh}.secret #b14{margin-bottom:60vh;margin-bottom:60svh}
+.secret #b14{margin-bottom:18vh;margin-bottom:18svh}
 .secret .say figure{margin:20px auto 0;max-width:340px}
