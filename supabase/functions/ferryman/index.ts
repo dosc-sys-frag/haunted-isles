@@ -9,12 +9,18 @@ const linky = (s: string) => /https?:|www\.|\b[a-z0-9-]+\.(com|co|net|org|io|uk|
 type Any = any;
 let guide: Any[] | null = null, got = 0;
 
+// Why a code was held back, so that the page can say when to try again (James, 30 December 2026). "day": the day's 90 emails have gone. "wait": one went to them less than a minute ago. "hour": too many from them in an hour.
+async function held(sb: Any, to: string) {
+  const since = (s: number) => new Date(Date.now() - s * 1000).toISOString(), log = () => sb.from("mail_log").select("id", { count: "exact", head: true });
+  const { count: all } = await log().gt("at", since(86400)); if ((all ?? 0) >= 90) return "day";
+  const { count: now } = await log().eq("kind", "code").eq("to_code", to).gt("at", since(45)); return (now ?? 0) > 0 ? "wait" : "hour";
+}
 async function code(req: Request, b: Any) {
   if (!isEmail(b.email)) return json(req, { error: "email" }, 400);
   if (!Deno.env.get("RESEND_API_KEY")) return json(req, { error: "off" }, 503);
   const sb = admin(), email = b.email.trim().toLowerCase(), ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
-  const { data: ok, error: e1 } = await sb.rpc("mail_may_send", { p_kind: "code", p_to: await scramble(email), p_ip: ip ? await scramble("ip " + ip) : "", p_user: null });
-  if (e1) throw e1; if (!ok) return json(req, { error: "wait" }, 429);
+  const to = await scramble(email), { data: ok, error: e1 } = await sb.rpc("mail_may_send", { p_kind: "code", p_to: to, p_ip: ip ? await scramble("ip " + ip) : "", p_user: null });
+  if (e1) throw e1; if (!ok) return json(req, { error: await held(sb, to) }, 429);
   const { data, error } = await sb.auth.admin.generateLink({ type: "magiclink", email });
   if (error || !data?.properties?.email_otp) throw error || new Error("no code");
   return (await send(email, codeMail(data.properties.email_otp))) ? json(req, { ok: true }) : json(req, { error: "send" }, 502);
