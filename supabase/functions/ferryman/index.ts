@@ -1,7 +1,7 @@
 // The ferryman: everything the site sends by email. { do: "code" | "invite" | "stop" | "tell" }
 // Open to anybody, so codes are held back by address, by connection and by day. Invitations are only for somebody who is signed in, and only a few a day.
 import { admin, cors, isEmail, json, scramble, send } from "./send.ts";
-import { codeMail, inviteMail, reportMail, SITE } from "./mail.ts";
+import { codeMail, inviteMail, reportMail, SITE, warnMail } from "./mail.ts";
 const FERRYMAN = "ferryman@thehauntedisles.co.uk";
 const clean = (s: unknown, n: number) => String(s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, n);
 const linky = (s: string) => /https?:|www\.|\b[a-z0-9-]+\.(com|co|net|org|io|uk|ru|xyz|info|biz|shop|top|link|me|ly|app|site|online)\b/i.test(s);
@@ -9,6 +9,11 @@ const linky = (s: string) => /https?:|www\.|\b[a-z0-9-]+\.(com|co|net|org|io|uk|
 type Any = any;
 let guide: Any[] | null = null, got = 0;
 
+// Tells James when the day's emails are running out. The database says if there's a warning to send, and only once a day for each kind. It goes after the reply, and if it can't be sent, it's tried again the next time.
+function warn(sb: Any) {
+  const go = (async () => { const { data: w, error } = await sb.rpc("mail_warning"); if (error) throw error; if (w && !(await send(FERRYMAN, warnMail(w)))) await sb.from("mail_warned").update({ at: null }).eq("kind", w.kind); })().catch((e) => console.error("warn", e));
+  (globalThis as Any).EdgeRuntime?.waitUntil?.(go);
+}
 // Why a code was held back, so that the page can say when to try again (James, 30 December 2026). "day": the day's 90 emails have gone. "wait": one went to them less than a minute ago. "hour": too many from them in an hour.
 async function held(sb: Any, to: string) {
   const since = (s: number) => new Date(Date.now() - s * 1000).toISOString(), log = () => sb.from("mail_log").select("id", { count: "exact", head: true });
@@ -20,7 +25,7 @@ async function code(req: Request, b: Any) {
   if (!Deno.env.get("RESEND_API_KEY")) return json(req, { error: "off" }, 503);
   const sb = admin(), email = b.email.trim().toLowerCase(), ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   const to = await scramble(email), { data: ok, error: e1 } = await sb.rpc("mail_may_send", { p_kind: "code", p_to: to, p_ip: ip ? await scramble("ip " + ip) : "", p_user: null });
-  if (e1) throw e1; if (!ok) return json(req, { error: await held(sb, to) }, 429);
+  if (e1) throw e1; warn(sb); if (!ok) return json(req, { error: await held(sb, to) }, 429);
   const { data, error } = await sb.auth.admin.generateLink({ type: "magiclink", email });
   if (error || !data?.properties?.email_otp) throw error || new Error("no code");
   return (await send(email, codeMail(data.properties.email_otp))) ? json(req, { ok: true }) : json(req, { error: "send" }, 502);
@@ -42,7 +47,7 @@ async function invite(req: Request, b: Any) {
   if (!stops.length) return json(req, { error: "stops" }, 400);
   if (!Deno.env.get("RESEND_API_KEY")) return json(req, { error: "off" }, 503);
   const { data: id, error } = await sb.rpc("mail_may_send", { p_kind: "invite", p_to: await scramble(b.to), p_ip: "", p_user: user.id });
-  if (error) throw error; if (!id) return json(req, { error: "wait" }, 429);
+  if (error) throw error; warn(sb); if (!id) return json(req, { error: "wait" }, 429);
   const q = ["s=" + stops.map((x: Any) => x.id).join(".")]; if (name) q.push("n=" + encodeURIComponent(name)); if (date) q.push("d=" + date); if (who) q.push("w=" + encodeURIComponent(who));
   const stop = SITE + "no-more.html#" + id;
   return (await send(b.to.trim(), inviteMail({ from, name, date, note, stops, link: SITE + "trip.html#" + q.join("&"), stop }), user.email)) ? json(req, { ok: true }) : json(req, { error: "send" }, 502);
