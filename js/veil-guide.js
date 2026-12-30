@@ -189,9 +189,10 @@ window.Guide = (function () {
   }
 
   /* ---------- what he can do ---------- */
-  function choices(o) {
-    const b = $("#gd-do"), g = G.box; if (!menu || !g || g[2] < 0 || g[0] > o.W) { b.hidden = true; if (!g) menu = false; b.dataset.k = ""; return; } const key = K.coin ? "c" : "n"; if (b.dataset.k !== key) { b.dataset.k = key; b.replaceChildren(...[[K.coin ? "Take me to a ghost" : "Look for a coin", () => { menu = false; if (K.coin) { Veil.nearest(); return; } if (K.night === night()) return Veil.hush("He\u2019s already found one tonight. Call him again tomorrow."); coin = null; K.looked = 1; seek(now_()); Veil.hush("Follow the trail."); }], ["Let him go", () => sink(now_())]].map(([n, f], i) => { const x = document.createElement("button"); x.type = "button"; x.textContent = n; x.onclick = f; return x; })); }
-    b.hidden = false; const bw = b.offsetWidth, x = (g[0] + g[2]) / 2, right = x < o.W / 2 + 10, tx = clamp(right ? g[2] - 6 : g[0] + 6 - bw, 12, o.W - bw - 12), ty = clamp(g[1] + (g[3] - g[1]) * 0.3, 130, o.H - 200 - b.offsetHeight); b.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px)";
+  /* they come up on whichever side of him has more room, and stay on that side until they're shut, as the tag does. Worked out afresh each time he was drawn, they jumped across him whenever he passed the middle of the screen (James, 30 December 2026) */
+  let side_ = 0; function choices(o) {
+    const b = $("#gd-do"), g = G.box; if (!menu) side_ = 0; if (!menu || !g || g[2] < 0 || g[0] > o.W) { b.hidden = true; if (!g) menu = false; b.dataset.k = ""; return; } const key = K.coin ? "c" : "n"; if (b.dataset.k !== key) { b.dataset.k = key; b.replaceChildren(...[[K.coin ? "Take me to a ghost" : "Look for a coin", () => { menu = false; if (K.coin) { Veil.nearest(); return; } if (K.night === night()) return Veil.hush("He\u2019s already found one tonight. Call him again tomorrow."); coin = null; K.looked = 1; seek(now_()); Veil.hush("Follow the trail."); }], ["Let him go", () => sink(now_())]].map(([n, f], i) => { const x = document.createElement("button"); x.type = "button"; x.textContent = n; x.onclick = f; return x; })); }
+    b.hidden = false; const bw = b.offsetWidth, x = (g[0] + g[2]) / 2, right = (side_ = side_ || (x < o.W / 2 + 10 ? 1 : -1)) > 0, tx = clamp(right ? g[2] - 6 : g[0] + 6 - bw, 12, o.W - bw - 12), ty = clamp(g[1] + (g[3] - g[1]) * 0.3, 130, o.H - 200 - b.offsetHeight); b.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px)";
   }
   /* a tap on the picture. True if it was for him or for the coin, and then nothing else gets it */
   function touch(x, y) {

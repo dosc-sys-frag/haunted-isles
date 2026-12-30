@@ -9,7 +9,8 @@
   addEventListener("pageshow", (e) => { const t = e.persisted && mine && Trips.get(mine.k); if (t && Trips.link(t) !== Trips.link(T)) location.reload(); });
   if (!T.s.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">We can\'t find that trip. Part of the link may be missing.</p><p><a class="btn" href="plan.html">Plan one</a></p></div>'; return; }
   /* its name and how many stops are in the address, so they're there straight away. Everything else is asked for together, and not one after another */
-  if (T.n) box.innerHTML = '<header class="tp-cover"><p class="tp-back"><a href="plan.html">&larr; Trips</a></p><span class="tp-cpic"></span><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(T.n) + "</h1>" + (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") + '<ul class="facts"><li>' + T.s.length + (T.s.length === 1 ? " stop" : " stops") + "</li></ul></div></header>";
+  const from = window.Came && Came(), BACK = '<p class="tp-back"><a href="' + (from ? esc(from[1]) + '" data-came="1' : "plan.html") + '">&larr; ' + (from ? esc(from[0]) : "Trips") + "</a></p>";   /* js/nav.js */
+  if (T.n) box.innerHTML = '<header class="tp-cover">' + BACK + '<span class="tp-cpic"></span><div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(T.n) + "</h1>" + (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") + '<ul class="facts"><li>' + T.s.length + (T.s.length === 1 ? " stop" : " stops") + "</li></ul></div></header>";
   const GP = Guide(), NP = Get("data/nights.json").catch(() => ({})); Get("data/ancient.json").catch(() => {}); T.s.forEach((id) => { if (/^[\w-]+$/.test(id)) More.early(id).catch(() => {}); });
   GP.then(() => TripMap.load()).catch(() => {});   /* the map's own software is bigger than everything else here put together, so it waits its turn */
   let G, N = {};
@@ -25,7 +26,7 @@
   const find = () => Trips.list().find((t) => Trips.link(t) === Trips.link(T)); let mine = find();
   const when = T.d ? new Date(T.d + "T12:00:00Z") : null;
 
-  let h = '<header class="tp-cover"><p class="tp-back"><a href="plan.html">&larr; Trips</a></p>' + (lead ? '<span class="tp-cpic"><img src="img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + '"' + (etched ? "" : Trips.at(lead.im)) + ' alt=""></span>' : "") + '<div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
+  let h = '<header class="tp-cover">' + BACK + '' + (lead ? '<span class="tp-cpic"><img src="img/' + (etched ? lead.et.f + ".jpg" : lead.im.f + ".webp") + '"' + (etched ? "" : Trips.at(lead.im)) + ' alt=""></span>' : "") + '<div class="tp-in"><div class="eyebrow tr">a haunted road trip</div><h1>' + esc(name) + "</h1>" +
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
     '<ul class="facts" id="tfacts"></ul><p class="tp-join" id="tjoin" hidden>' + Trips.lose("this trip") + "</p></div></header>";
   h += '<div class="wrap tp-body">';
