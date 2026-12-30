@@ -1,0 +1,4889 @@
+{
+"apollo": {
+"at": {
+"Mont-Saint-Michel -1.511,48.636": {
+"at": [
+-1.5115,
+48.636
+],
+"km": 0.04,
+"map": "Mont Saint-Michel, Le Mont-Saint-Michel, Avranches, Manche, "
+},
+"Skellig Michael -10.5406,51.7711": {
+"at": [
+-10.5406,
+51.7713
+],
+"km": 0.02,
+"map": "Sceilig Mhichíl, Kenmare Municipal District, County Kerry, M"
+},
+"St Michael's Mount -5.478,50.1169": {
+"at": [
+-5.4776,
+50.1176
+],
+"km": 0.08,
+"map": "Saint Michael's Mount, St. Michael's Mount, Longrock, Kernow"
+}
+},
+"why": "before"
+},
+"arrows": {
+"at": {
+"Devil's Arrows -1.4035,54.093": {
+"at": [
+-1.4037,
+54.0932
+],
+"km": 0.03,
+"map": "Devil's Arrows, Roecliffe Lane, Minskip, Boroughbridge, Nort"
+},
+"Thornborough Henges -1.5632,54.209": {
+"at": [
+-1.5626,
+54.2089
+],
+"km": 0.04,
+"map": "Thornborough Henges, Moor Lane, Nosterfield, Thornborough, W"
+}
+},
+"why": "before"
+},
+"belinus": {
+"at": {
+"Carlisle Cathedral -2.9383,54.8947": {
+"at": [
+-2.9385,
+54.8947
+],
+"km": 0.01,
+"map": "Carlisle Cathedral, The Abbey, Whiteclosegate, Caldewgate, C"
+},
+"Dunfermline Abbey -3.4631,56.0702": {
+"at": [
+-3.4636,
+56.0699
+],
+"km": 0.05,
+"map": "Dunfermline Abbey, St Catherine's Wynd, Heritage Quarter, Ce"
+},
+"Inverhope -4.65,58.5": {
+"old": 1
+},
+"Lee-on-the-Solent -1.2,50.8045": {
+"at": [
+-1.2013,
+50.8029
+],
+"km": 0.2,
+"map": "Lee-on-the-Solent, Gosport, Hampshire, England, PO13 9JG, Un"
+},
+"The Rollright Stones -1.5708,51.9756": {
+"old": 1
+},
+"Winchester Cathedral -1.3134,51.0607": {
+"at": [
+-1.3132,
+51.0607
+],
+"km": 0.01,
+"map": "Winchester Cathedral, Cathedral Close, The Close, Winchester"
+}
+},
+"why": "before"
+},
+"blackwardine": {
+"at": {
+"Blackwardine -2.6906,52.2038": {
+"say": "The hamlet, SO 529 564, beside the Roman settlement (Herefordshire Council, HER 737)"
+},
+"Croft Ambrey -2.8159,52.2966": {
+"at": [
+-2.8162,
+52.2966
+],
+"km": 0.02,
+"map": "Croft Ambrey, B4362, Croft and Yarpole, Lucton, Herefordshir"
+},
+"Risbury Camp -2.6722,52.1936": {
+"old": 1
+},
+"Stretton Grandison -2.5317,52.0915": {
+"at": [
+-2.5401,
+52.0928
+],
+"km": 0.59,
+"map": "Stretton Grandison, Herefordshire, England, United Kingdom",
+"old": 1
+}
+},
+"why": "before"
+},
+"bluestone": {
+"at": {
+"Carn Menyn -4.7025,51.9594": {
+"at": [
+-4.7029,
+51.9598
+],
+"km": 0.05,
+"map": "Carn Menyn, Mynachlogddu, Pembrokeshire, Cymru / Wales, Unit",
+"say": "The place that Robin Heath names himself"
+},
+"Stonehenge -1.8262,51.1789": {
+"at": [
+-1.8262,
+51.1788
+],
+"km": 0.01,
+"map": "Stonehenge, A303, Amesbury, Wiltshire, England, SP4 7DE, Uni"
+}
+},
+"why": "Robin Heath's, and the long side of his triangle. He says himself that the bluestones came from Carn Menyn (The Marriage of the Sun and Moon). Geologists have since found a better match at Carn Goedog, a mile away, and the entry says so. A critic says that his measurements fit Carn Wen, two miles off."
+},
+"coldrum": {
+"at": {
+"Burham 0.4782,51.3314": {
+"at": [
+0.4768,
+51.3314
+],
+"km": 0.1,
+"map": "Burham, Tonbridge and Malling, Kent, England, United Kingdom"
+},
+"Church of St Peter and St Paul, Trottiscliffe 0.3612,51.3202": {
+"old": 1
+},
+"Coldrum Long Barrow 0.3727,51.3215": {
+"at": [
+0.3728,
+51.3216
+],
+"km": 0.01,
+"map": "Coldrum Long Barrow, Coldrum Lane, Trottiscliffe, Addington,"
+},
+"Snodland 0.443,51.3297": {
+"at": [
+0.4426,
+51.3296
+],
+"km": 0.03,
+"map": "Snodland, Tonbridge and Malling, Kent, England, ME6 5DA, Uni"
+}
+},
+"why": "before"
+},
+"cursus": {
+"at": {
+"Martin Down -1.925,50.972": {
+"at": [
+-1.9414,
+50.9769
+],
+"km": 1.27,
+"map": "Martin Down, Martin, New Forest, Hampshire, England, United ",
+"old": 1
+},
+"Thickthorn Down -2.045,50.905": {
+"old": 1
+}
+},
+"why": "before"
+},
+"dinedor": {
+"at": {
+"All Saints, Hereford -2.7175,52.0565": {
+"at": [
+-2.7176,
+52.0565
+],
+"km": 0.01,
+"map": "All Saints, All Saints Street, Widemarsh, Hereford, Hereford"
+},
+"Dinedor Camp -2.6959,52.0235": {
+"at": [
+-2.6959,
+52.0235
+],
+"km": 0.0,
+"map": "Dinedor Camp, Watery Lane, Lower Bullingham, Bullinghope, He"
+},
+"Hereford Cathedral -2.716,52.0542": {
+"at": [
+-2.716,
+52.0543
+],
+"km": 0.01,
+"map": "Hereford Cathedral, St John's Walk, Portfields, Hereford, He"
+}
+},
+"why": "before"
+},
+"dodlane": {
+"at": {
+"Gare Hill -2.316,51.161": {
+"at": [
+-2.3144,
+51.1611
+],
+"km": 0.11,
+"map": "Gare Hill, Maiden Bradley with Yarnfield, Wiltshire, England"
+},
+"Glastonbury Abbey -2.7147,51.1461": {
+"at": [
+-2.7155,
+51.1464
+],
+"km": 0.07,
+"map": "Glastonbury Abbey, Silver Street, Glastonbury Town Centre, G"
+},
+"St Benedict's, Glastonbury -2.72,51.1468": {
+"at": [
+-2.7199,
+51.1465
+],
+"km": 0.03,
+"map": "St Benedict's Close, Glastonbury Town Centre, Northover, Gla"
+},
+"Stonehenge -1.8262,51.1789": {
+"at": [
+-1.8262,
+51.1788
+],
+"km": 0.01,
+"map": "Stonehenge, A303, Amesbury, Wiltshire, England, SP4 7DE, Uni"
+}
+},
+"why": "before"
+},
+"exp-bodmin": {
+"at": {
+"Leskernick stone circle -4.5643,50.5908": {
+"at": [
+-4.5644,
+50.5908
+],
+"km": 0.01,
+"map": "Leskernick North Stone Circle, A30, Codda, Five Lanes, Altar"
+},
+"The Trippet Stones -4.6392,50.545": {
+"at": [
+-4.6392,
+50.545
+],
+"km": 0.0,
+"map": "The Trippet Stones, A30, Temple, Blisland, Kernow / Cornwall"
+},
+"The holy well at Laneast -4.5051,50.6277": {
+"old": 1
+},
+"The holy well near Roche -4.8378,50.4207": {
+"old": 1
+}
+},
+"why": "before"
+},
+"exp-stdavids": {
+"at": {
+"Clyn-Ffwrn burial chamber -5.0581,51.9187": {
+"old": 1
+},
+"Coetan Arthur -5.3081,51.9045": {
+"at": [
+-5.3082,
+51.9045
+],
+"km": 0.01,
+"map": "Coetan Arthur Dolmen, B4583, St. David's and the Cathedral C"
+},
+"Mynydd Crwn standing stone -4.7774,51.9338": {
+"old": 1
+},
+"Tre-Ffynnon burial chamber -5.1223,51.915": {
+"old": 1
+},
+"Tre-Howell burial chamber -5.0674,51.9178": {
+"old": 1
+}
+},
+"why": "before"
+},
+"g-carningli": {
+"at": {
+"Carningli -4.8235,51.9995": {
+"at": [
+-4.8327,
+51.9979
+],
+"km": 0.66,
+"map": "Mynydd Carningli, Newport, Pembrokeshire, Cymru / Wales, Uni",
+"old": 1
+},
+"Crugiau Cemaes -4.7349,52.0409": {
+"old": 1
+},
+"Llech y Drybedd -4.7717,52.0545": {
+"old": 1
+}
+},
+"why": "before"
+},
+"g-choirs": {
+"at": {
+"Carno -3.6044,52.5042": {
+"at": [
+-3.5339,
+52.5575
+],
+"km": 7.61,
+"map": "Carno, Powys, Cymru / Wales, SY17 5LJ, United Kingdom",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+},
+"Croft Hill -1.2319,52.5881": {
+"at": [
+-1.249,
+52.5656
+],
+"km": 2.76,
+"map": "Croft Hill, Blaby, Leicestershire, England, LE9 3GU, United ",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+},
+"Ellesmere -2.9022,52.8553": {
+"at": [
+-2.8939,
+52.9074
+],
+"km": 5.82,
+"map": "Ellesmere, Shropshire, England, SY12 0AR, United Kingdom",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+},
+"Glastonbury -2.715,51.1464": {
+"at": [
+-2.7166,
+51.148
+],
+"km": 0.21,
+"map": "Glastonbury, Somerset, England, United Kingdom"
+},
+"Goring -1.1328,51.5322": {
+"at": [
+-1.1311,
+51.5215
+],
+"km": 1.2,
+"map": "Goring-on-Thames, South Oxfordshire, Oxfordshire, England, R",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+},
+"Llandovery -3.835,51.9631": {
+"at": [
+-3.8029,
+51.9954
+],
+"km": 4.21,
+"map": "Llandovery, Railway Terrace, Llandovery, Sir Gaerfyrddin, Cy",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+},
+"Llantwit Major -3.5056,51.4419": {
+"at": [
+-3.4885,
+51.4086
+],
+"km": 3.89,
+"map": "Llantwit Major, Vale of Glamorgan, Cymru / Wales, United Kin",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+},
+"Stonehenge -1.8262,51.1789": {
+"at": [
+-1.8262,
+51.1788
+],
+"km": 0.01,
+"map": "Stonehenge, A303, Amesbury, Wiltshire, England, SP4 7DE, Uni"
+},
+"Stony Stratford -0.9022,52.0669": {
+"at": [
+-0.8526,
+52.0568
+],
+"km": 3.58,
+"map": "Stony Stratford, City of Milton Keynes, England, United King",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+},
+"The Whiteleaved Oak -2.3508,52.0222": {
+"at": [
+-2.3529,
+52.0293
+],
+"km": 0.8,
+"map": "The Firs, A438, Whiteleaved Oak, Hollybush, Eastnor, Herefor",
+"old": 1
+},
+"Uttoxeter -1.9958,52.8903": {
+"at": [
+-1.8649,
+52.898
+],
+"km": 8.83,
+"map": "Uttoxeter, East Staffordshire, Staffordshire, England, Unite",
+"say": "One of the ten equal points of the ring, called after the nearest place, and not the place itself, which can be up to five and a half miles away"
+}
+},
+"why": "John Michell's ring, with ten equal points round Whiteleaved Oak. Glastonbury and Stonehenge are both 62.5 miles from it. Llantwit church is 64.6, and the point named after it is 63.6."
+},
+"g-dartmoor": {
+"at": {
+"Buttern Hill -3.9132,50.6803": {
+"at": [
+-3.9071,
+50.6795
+],
+"km": 0.44,
+"map": "Buttern Hill, West Devon, Devon, Devon and Torbay, England, "
+},
+"Fernworthy -3.9038,50.6412": {
+"at": [
+-3.9038,
+50.6412
+],
+"km": 0.0,
+"map": "Fernworthy Circle, Sandeman Bridge, Dartmoor Forest, West De"
+},
+"Shovel Down -3.8998,50.6599": {
+"at": [
+-3.9,
+50.656
+],
+"km": 0.43,
+"map": "Shovel Down, West Devon, Devon, Devon and Torbay, England, U"
+},
+"Sittaford -3.9381,50.6289": {
+"at": [
+-3.934,
+50.6311
+],
+"km": 0.38,
+"map": "Sittaford Tor, West Devon, Devon, Devon and Torbay, England,"
+},
+"White Moor -3.9371,50.69": {
+"at": [
+-3.9358,
+50.689
+],
+"km": 0.14,
+"map": "White Moor Stone, Clapper Bridge, Dartmoor Forest, West Devo"
+}
+},
+"why": "before"
+},
+"g-glasgow": {
+"at": {
+"Carmyle fords -4.158,55.834": {
+"old": 1
+},
+"Crookston Castle -4.354,55.8358": {
+"at": [
+-4.3559,
+55.8351
+],
+"km": 0.14,
+"map": "Crookston Castle, Brockburn Road, Crookston Home, Pollok, Gl"
+},
+"Duncolm -4.4515,55.966": {
+"at": [
+-4.4515,
+55.966
+],
+"km": 0.0,
+"map": "Duncolm, West Dunbartonshire, Alba / Scotland, United Kingdo"
+},
+"Queen's Park -4.2742,55.8312": {
+"at": [
+-4.2702,
+55.8314
+],
+"km": 0.25,
+"map": "Queen's Park, Crossmyloof, Glasgow, Glasgow City, Alba / Sco"
+},
+"The Necropolis -4.2317,55.8625": {
+"at": [
+-4.2308,
+55.8627
+],
+"km": 0.06,
+"map": "Glasgow Necropolis, 70, Garngad, Glasgow, Glasgow City, Alba"
+},
+"Tinto -3.6628,55.5917": {
+"at": [
+-3.6626,
+55.5917
+],
+"km": 0.01,
+"map": "Tinto Hill, Millrigg Road, Wiston Place Farm, Wiston, South "
+},
+"Walls Hill -4.535,55.7968": {
+"at": [
+-4.535,
+55.7968
+],
+"km": 0.0,
+"map": "Walls Hill, Howwood, Renfrewshire, Alba / Scotland, United K"
+}
+},
+"why": "before"
+},
+"g-hawksmoor": {
+"at": {
+"Christ Church, Spitalfields -0.0742,51.5192": {
+"at": [
+-0.0738,
+51.5191
+],
+"km": 0.03,
+"map": "Christ Church Spitalfields, Commercial Street, Spitalfields,"
+},
+"St Alfege's, Greenwich -0.0095,51.4806": {
+"at": [
+-0.0125,
+51.4807
+],
+"km": 0.21,
+"map": "St Alfege's Recreation Ground, Bardsley Lane, Greenwich Town"
+},
+"St Anne's, Limehouse -0.0301,51.5117": {
+"at": [
+-0.0303,
+51.5117
+],
+"km": 0.01,
+"map": "Saint Anne's Limehouse, Commercial Road, Ratcliffe, Limehous"
+},
+"St George's, Bloomsbury -0.1247,51.5177": {
+"at": [
+-0.1247,
+51.5177
+],
+"km": 0.0,
+"map": "St George's Bloomsbury, Bloomsbury Way, St Giles, Bloomsbury"
+},
+"St George-in-the-East -0.0597,51.5099": {
+"at": [
+-0.0597,
+51.51
+],
+"km": 0.01,
+"map": "St George-in-the-East, 14, Cannon Street Road, St. George in"
+}
+},
+"why": "before"
+},
+"g-hearts": {
+"at": {
+"Dunsinane -3.2779,56.4706": {
+"at": [
+-3.2779,
+56.4706
+],
+"km": 0.0,
+"map": "Dunsinane Hill, Collace, Perth and Kinross, Alba / Scotland,",
+"say": "The top of the hill, with the fort"
+},
+"High Cross -1.305,52.4934": {
+"at": [
+-1.305,
+52.4934
+],
+"km": 0.0,
+"map": "High Cross, Claybrooke Parva, Harborough, Leicestershire, En",
+"say": "Where Watling Street and the Fosse Way cross, 52.4935 -1.3053"
+},
+"Uisneach -7.562,53.49": {
+"at": [
+-7.5623,
+53.4899
+],
+"km": 0.02,
+"map": "Hill of Uisneach, The Municipal District of Athlone — Moate,"
+}
+},
+"why": "Peter Dawkins's: Uisneach, High Cross and Dunsinane. He calls it almost perfect. The sides are 267, 269 and 286 miles."
+},
+"g-heath": {
+"at": {
+"Carn Menyn -4.7025,51.9594": {
+"at": [
+-4.7029,
+51.9598
+],
+"km": 0.05,
+"map": "Carn Menyn, Mynachlogddu, Pembrokeshire, Cymru / Wales, Unit",
+"say": "The place that Robin Heath names himself"
+},
+"Lundy -4.671,51.178": {
+"at": [
+-4.6687,
+51.1805
+],
+"km": 0.32,
+"map": "Lundy, Torridge, Devon, England, EX39 2LY, United Kingdom",
+"say": "About the middle of the island. Heath doesn't name a spot on it"
+},
+"Stonehenge -1.8262,51.1789": {
+"at": [
+-1.8262,
+51.1788
+],
+"km": 0.01,
+"map": "Stonehenge, A303, Amesbury, Wiltshire, England, SP4 7DE, Uni"
+}
+},
+"why": "Robin Heath's: Stonehenge, Lundy, and Carn Menyn for the bluestones, which he names. The boar's light is on the same hills but it isn't part of the triangle."
+},
+"g-hebden": {
+"at": {
+"The Archer -1.984,53.728": {
+"old": 1
+},
+"The Cat -2.0135,53.7435": {
+"at": [
+-1.8984,
+53.8678
+],
+"km": 15.76,
+"map": "Kalven The Cat Scratcher Specialist, Dalton Lane, Worth Vill",
+"old": 1
+},
+"The Scorpion -1.969,53.739": {
+"old": 1
+}
+},
+"why": "before"
+},
+"g-lughnasa": {
+"at": {
+"Dún Ailinne -6.775,53.115": {
+"at": [
+-6.7755,
+53.1154
+],
+"km": 0.06,
+"map": "Dún Ailinne, R418, Old Kilcullen, Kilcullen ED, The Municipa"
+},
+"Navan Fort -6.6972,54.3481": {
+"at": [
+-6.6982,
+54.348
+],
+"km": 0.07,
+"map": "Navan Fort, Navan Fort Road, Navan, Armagh, Armagh City, Ban"
+},
+"Rathcroghan -8.304,53.802": {
+"at": [
+-8.3042,
+53.8023
+],
+"km": 0.04,
+"map": "Rathcroghan Mound, N5, Cloonyquin ED, Boyle Municipal Distri"
+},
+"Teltown -6.7793,53.7042": {
+"at": [
+-6.7793,
+53.7042
+],
+"km": 0.0,
+"map": "Tailtin, Teltown ED, The Municipal District of Kells, County"
+},
+"Uisneach -7.562,53.49": {
+"at": [
+-7.5623,
+53.4899
+],
+"km": 0.02,
+"map": "Hill of Uisneach, The Municipal District of Athlone — Moate,"
+}
+},
+"why": "Ronald Hicks's three royal sites. He says himself that Tailtiu is \"very near the middle\" of one side and that Uisneach is at the centre of another, so their lights are a mile and a half off the lines, where the places really are."
+},
+"g-nuthampstead": {
+"at": {
+"Arkesden 0.1491,51.9964": {
+"at": [
+0.1491,
+51.9964
+],
+"km": 0.0,
+"map": "Arkesden, Uttlesford, Essex, England, United Kingdom"
+},
+"Great Chishill 0.0746,52.0298": {
+"at": [
+0.0746,
+52.0298
+],
+"km": 0.0,
+"map": "Great Chishill, South Cambridgeshire, Cambridgeshire, Cambri"
+}
+},
+"why": "before"
+},
+"g-serpent": {
+"at": {
+"Avebury -1.8542,51.4286": {
+"at": [
+-1.8517,
+51.4286
+],
+"km": 0.17,
+"map": "Avebury Stone Circle, High Street, Avebury Trusloe, Beckhamp"
+},
+"Beckhampton -1.8734,51.4228": {
+"at": [
+-1.8743,
+51.4188
+],
+"km": 0.45,
+"map": "Beckhampton, Avebury, Wiltshire, England, SN8 1QN, United Ki"
+},
+"The Sanctuary -1.8316,51.411": {
+"at": [
+-1.8313,
+51.4111
+],
+"km": 0.02,
+"map": "The Sanctuary, A4, West Kennett, Avebury, Wiltshire, England"
+}
+},
+"why": "before"
+},
+"g-zodiac": {
+"at": {
+"The Fishes -2.7272,51.1412": {
+"old": 1
+},
+"The Lion -2.735,51.056": {
+"old": 1
+},
+"The Water Carrier -2.6986,51.1444": {
+"old": 1
+}
+},
+"why": "before"
+},
+"gla-camphill": {
+"at": {
+"Camphill, Queen's Park -4.2742,55.8312": {
+"old": 1
+},
+"The Necropolis -4.2317,55.8625": {
+"at": [
+-4.2308,
+55.8627
+],
+"km": 0.06,
+"map": "Glasgow Necropolis, 70, Garngad, Glasgow, Glasgow City, Alba"
+}
+},
+"why": "before"
+},
+"gla-tinto": {
+"at": {
+"Carmyle fords -4.158,55.834": {
+"old": 1
+},
+"Duncolm -4.4515,55.966": {
+"at": [
+-4.4515,
+55.966
+],
+"km": 0.0,
+"map": "Duncolm, West Dunbartonshire, Alba / Scotland, United Kingdo"
+},
+"The Necropolis -4.2317,55.8625": {
+"at": [
+-4.2308,
+55.8627
+],
+"km": 0.06,
+"map": "Glasgow Necropolis, 70, Garngad, Glasgow, Glasgow City, Alba"
+},
+"Tinto -3.6628,55.5917": {
+"at": [
+-3.6626,
+55.5917
+],
+"km": 0.01,
+"map": "Tinto Hill, Millrigg Road, Wiston Place Farm, Wiston, South "
+}
+},
+"why": "before"
+},
+"gla-walls": {
+"at": {
+"Crookston Castle -4.354,55.8358": {
+"at": [
+-4.3559,
+55.8351
+],
+"km": 0.14,
+"map": "Crookston Castle, Brockburn Road, Crookston Home, Pollok, Gl"
+},
+"The Necropolis -4.2317,55.8625": {
+"at": [
+-4.2308,
+55.8627
+],
+"km": 0.06,
+"map": "Glasgow Necropolis, 70, Garngad, Glasgow, Glasgow City, Alba"
+},
+"Walls Hill -4.535,55.7968": {
+"at": [
+-4.535,
+55.7968
+],
+"km": 0.0,
+"map": "Walls Hill, Howwood, Renfrewshire, Alba / Scotland, United K"
+}
+},
+"why": "before"
+},
+"kennetave": {
+"at": {
+"Avebury -1.8542,51.4286": {
+"at": [
+-1.8517,
+51.4286
+],
+"km": 0.17,
+"map": "Avebury Stone Circle, High Street, Avebury Trusloe, Beckhamp"
+},
+"The Sanctuary -1.8316,51.4108": {
+"at": [
+-1.8313,
+51.4111
+],
+"km": 0.04,
+"map": "The Sanctuary, A4, West Kennett, Avebury, Wiltshire, England"
+}
+},
+"why": "before"
+},
+"kilmartin": {
+"at": {
+"Glebe Cairn -5.487,56.1345": {
+"at": [
+-5.4887,
+56.1339
+],
+"km": 0.12,
+"map": "Glebe Cairn, A816, Kilmartin, Argyll and Bute, Alba / Scotla"
+},
+"Ri Cruin -5.4985,56.1175": {
+"at": [
+-5.4994,
+56.1173
+],
+"km": 0.06,
+"map": "Welcome to Ri Cruin Cairn, B8025, Nether Largie, Argyll and "
+}
+},
+"why": "before"
+},
+"longmeg": {
+"at": {
+"Long Meg and Her Daughters -2.6694,54.7284": {
+"at": [
+-2.6674,
+54.7281
+],
+"km": 0.13,
+"map": "Long Meg and her Daughters, Drovers Mount, Hunsonby, Little "
+},
+"The Cockpit -2.7795,54.5935": {
+"old": 1
+}
+},
+"why": "before"
+},
+"m-andover": {
+"at": {
+"Ashe church -1.2358,51.2465": {
+"old": 1
+},
+"Deane church -1.2194,51.2487": {
+"at": [
+-1.1805,
+51.2487
+],
+"km": 2.71,
+"map": "Oakley Church of England Junior School, Oakley Lane, Oakley,",
+"old": 1
+},
+"Freefolk church -1.3041,51.2366": {
+"old": 1
+},
+"Laverstoke church -1.2983,51.2341": {
+"old": 1
+},
+"Worting -1.1393,51.2628": {
+"at": [
+-1.1393,
+51.2628
+],
+"km": 0.0,
+"map": "Worting, Basingstoke and Deane, Hampshire, England, RG23 8PX"
+}
+},
+"why": "before"
+},
+"m-arborlow": {
+"at": {
+"Arbor Low -1.7615,53.1689": {
+"at": [
+-1.7615,
+53.1689
+],
+"km": 0.0,
+"map": "Arbor Low, Long Rake, Middleton and Smerrill, Parsley Hay, D"
+},
+"Birchover -1.6445,53.156": {
+"at": [
+-1.6445,
+53.156
+],
+"km": 0.0,
+"map": "Birchover CP, Derbyshire Dales, Derbyshire, East Midlands, E"
+},
+"Oker Hill -1.5959,53.1482": {
+"at": [
+-1.5959,
+53.1482
+],
+"km": 0.0,
+"map": "Oker Hill, Derbyshire Dales, Derbyshire, East Midlands, Engl"
+},
+"The Hermit's Cave -1.666,53.1571": {
+"old": 1
+},
+"The Wishing Stone -1.5362,53.1416": {
+"old": 1
+},
+"Wensley -1.609,53.1462": {
+"at": [
+-1.609,
+53.1462
+],
+"km": 0.0,
+"map": "Wensley, Derbyshire Dales, Derbyshire, East Midlands, Englan"
+}
+},
+"why": "before"
+},
+"m-bury": {
+"at": {
+"Bulmer Tye 0.6916,52.0179": {
+"at": [
+0.6916,
+52.0179
+],
+"km": 0.0,
+"map": "Bulmer Tye, Bulmer, Braintree, Essex, England, CO10 7EQ, Uni"
+},
+"Bury St Edmunds 0.7195,52.2442": {
+"at": [
+0.7125,
+52.246
+],
+"km": 0.52,
+"map": "Bury St Edmunds, West Suffolk, Suffolk, England, United King",
+"old": 1
+},
+"Hockley 0.6482,51.6074": {
+"at": [
+0.6482,
+51.6074
+],
+"km": 0.0,
+"map": "Hockley, Rochford, Essex, England, United Kingdom"
+},
+"Liston church 0.7018,52.0704": {
+"at": [
+0.7018,
+52.0704
+],
+"km": 0.0,
+"map": "Liston Church, Liston Lane, Liston, Foxearth, Braintree, Ess"
+},
+"Little Braxted church 0.6608,51.8009": {
+"at": [
+0.6825,
+51.8063
+],
+"km": 1.61,
+"map": "Church Chase, Great Braxted, Maldon, Essex, England, CM8 3EW",
+"old": 1
+},
+"Markshall 0.682,51.8876": {
+"at": [
+0.6757,
+51.8937
+],
+"km": 0.8,
+"map": "Markshall, Marks Hall Road, Coggeshall, Braintree, Essex, En",
+"old": 1
+},
+"Wickham Bishops 0.6543,51.7751": {
+"at": [
+0.6543,
+51.7751
+],
+"km": 0.0,
+"map": "Wickham Bishops, Maldon, Essex, England, United Kingdom",
+"say": "Mackmurdo's line goes to a knoll there. Nobody has said which one, so this is the parish"
+}
+},
+"why": "before"
+},
+"m-cambridge": {
+"at": {
+"Conington church -0.0664,52.2769": {
+"at": [
+-0.0664,
+52.2769
+],
+"km": 0.0,
+"map": "St Mary (Conington Parish Church), School Lane, Main Farm, C"
+},
+"Fen Ditton church 0.1691,52.2216": {
+"at": [
+0.1696,
+52.2213
+],
+"km": 0.05,
+"map": "Church Street, Fen Ditton, South Cambridgeshire, Cambridgesh"
+},
+"Fleam Dyke 0.2028,52.2128": {
+"at": [
+0.1932,
+52.2155
+],
+"km": 0.72,
+"map": "High Ditch Road, Fen Ditton, South Cambridgeshire, Cambridge",
+"old": 1
+},
+"Lolworth 0.002,52.2583": {
+"at": [
+0.002,
+52.2583
+],
+"km": 0.0,
+"map": "Lolworth, South Cambridgeshire, Cambridgeshire, Cambridgeshi"
+},
+"Six Mile Bottom 0.3085,52.1884": {
+"at": [
+0.3085,
+52.1884
+],
+"km": 0.0,
+"map": "Six Mile Bottom, Cambridgeshire, Cambridgeshire and Peterbor"
+}
+},
+"why": "before"
+},
+"m-cheshire": {
+"at": {
+"Calverhall church -2.5917,52.9311": {
+"at": [
+-2.5916,
+52.9309
+],
+"km": 0.02,
+"map": "Church Terrace, 1-6, Bletchley Road, Calverhall, Ightfield, "
+},
+"Churche's Mansion, Nantwich -2.5143,53.0655": {
+"at": [
+-2.5143,
+53.0655
+],
+"km": 0.0,
+"map": "Churche's Mansion, 150, Hospital Street, Kingsbourne, Nantwi"
+},
+"Hawkstone Park -2.6309,52.8593": {
+"at": [
+-2.6309,
+52.8593
+],
+"km": 0.0,
+"map": "Hawkstone Park Follies, Weston Heath, Weston-under-Redcastle"
+},
+"Knutsford church -2.3706,53.3033": {
+"at": [
+-2.3705,
+53.3028
+],
+"km": 0.06,
+"map": "Church Walk, Knutsford, Cheshire East, England, WA16 6DR, Un"
+}
+},
+"why": "before"
+},
+"m-clifford": {
+"at": {
+"Clifford Castle -3.1049,52.1045": {
+"at": [
+-3.1049,
+52.1045
+],
+"km": 0.0,
+"map": "Clifford Castle, B4350, Priory Wood, Clifford, Herefordshire"
+},
+"Clifford Priory -3.0922,52.0944": {
+"at": [
+-3.0922,
+52.0944
+],
+"km": 0.0,
+"map": "Priory Farm, Priory Wood, Clifford, Herefordshire, England, "
+},
+"Clifford church -3.1047,52.1037": {
+"at": [
+-3.0933,
+52.0991
+],
+"km": 0.93,
+"map": "Church Road, Priory Wood, Clifford, Herefordshire, England, ",
+"old": 1
+},
+"Little Mountain -3.0508,52.0783": {
+"at": [
+-3.0508,
+52.0783
+],
+"km": 0.0,
+"map": "Little Mountain, Clifford, Herefordshire, England, HR3 6AQ, "
+}
+},
+"why": "before"
+},
+"m-dorchester": {
+"at": {
+"Dorchester church -2.4369,50.7155": {
+"at": [
+-2.4421,
+50.7146
+],
+"km": 0.38,
+"map": "Dorchester Baptist Church, Bridport Road, Fordington, Castle"
+},
+"Tolpuddle church -2.2958,50.7496": {
+"at": [
+-2.2881,
+50.7485
+],
+"km": 0.56,
+"map": "Tolpuddle Methodist Church, Main Road, Burleston and Tolpudd",
+"old": 1
+},
+"Winterborne St Martin church -2.4996,50.6993": {
+"at": [
+-2.5005,
+50.6996
+],
+"km": 0.07,
+"map": "St Martin, Burnside, Winterborne St. Martin, Martinstown, Do"
+}
+},
+"why": "before"
+},
+"m-essex": {
+"at": {
+"Fairstead church 0.5648,51.8222": {
+"at": [
+0.5637,
+51.8209
+],
+"km": 0.16,
+"map": "St Mary the Virgin, Fairstead, Fairstead Hall Road, Fairstea"
+},
+"Faulkbourne Hall 0.6139,51.8175": {
+"at": [
+0.6139,
+51.8175
+],
+"km": 0.0,
+"map": "Faulkbourne Hall, Faulkbourne Road, Faulkbourne, Braintree, "
+},
+"Ford End church 0.4325,51.8253": {
+"at": [
+0.4325,
+51.8253
+],
+"km": 0.0,
+"map": "St John the Evangelist, Ford End, Church Lane, Ringtail Gree"
+},
+"Little Leighs church 0.4928,51.8229": {
+"at": [
+0.4933,
+51.8231
+],
+"km": 0.04,
+"map": "Church Lane, Little Leighs, Great and Little Leighs, Great L"
+},
+"Rivenhall End 0.6664,51.8175": {
+"at": [
+0.6664,
+51.8175
+],
+"km": 0.0,
+"map": "Rivenhall End, Braintree, Essex, England, CM8 3HN, United Ki"
+},
+"St Osyth's Priory 1.0749,51.7991": {
+"at": [
+1.0786,
+51.774
+],
+"km": 2.8,
+"map": "Priory Close, Bel-Air Estate, St. Osyth, Tendring, Essex, En",
+"old": 1
+},
+"Wallbury Camp 0.1652,51.8387": {
+"old": 1
+}
+},
+"why": "before"
+},
+"m-glasto": {
+"at": {
+"Glastonbury Tor -2.7,51.1442": {
+"at": [
+-2.7,
+51.1442
+],
+"km": 0.0,
+"map": "Glastonbury Tor, Wick, Glastonbury, Somerset, England, Unite"
+},
+"Pawlett -3.0187,51.182": {
+"at": [
+-3.0187,
+51.182
+],
+"km": 0.0,
+"map": "Pawlett, Somerset, England, United Kingdom"
+},
+"Stockland Bristol church -3.0886,51.1867": {
+"at": [
+-3.0886,
+51.1867
+],
+"km": 0.0,
+"map": "St Mary Magdalene's Church, Stockland Bristol Road, Stocklan"
+},
+"Woolavington church -2.9341,51.1703": {
+"at": [
+-2.9341,
+51.1703
+],
+"km": 0.0,
+"map": "St Mary's Church, Church Street, Woolavington, Somerset, Eng"
+}
+},
+"why": "before"
+},
+"m-hendon": {
+"at": {
+"Burnt Oak -0.264,51.6028": {
+"at": [
+-0.264,
+51.6028
+],
+"km": 0.0,
+"map": "Burnt Oak, Park Croft, Burnt Oak, Colindale, London Borough "
+},
+"Sarratt church -0.4991,51.6747": {
+"at": [
+-0.4953,
+51.679
+],
+"km": 0.55,
+"map": "Church Lane, Micklefield Green, Sarratt, Three Rivers, Hertf",
+"old": 1
+},
+"St Lawrence, Whitchurch -0.2892,51.6083": {
+"at": [
+-0.2876,
+51.6083
+],
+"km": 0.11,
+"map": "St Lawrence Church, Whitchurch Lane, Canons Park, South Stan"
+}
+},
+"why": "before"
+},
+"m-herefordch": {
+"at": {
+"Aconbury church -2.7079,51.9984": {
+"old": 1
+},
+"All Saints', Hereford -2.7176,52.0565": {
+"at": [
+-2.7176,
+52.0565
+],
+"km": 0.0,
+"map": "All Saints, All Saints Street, Widemarsh, Hereford, Hereford"
+},
+"Holmer church -2.722,52.0751": {
+"at": [
+-2.7207,
+52.0771
+],
+"km": 0.24,
+"map": "Church Way, Munstone, Holmer & Shelwick, Herefordshire, Engl"
+},
+"Wellington church -2.7408,52.13": {
+"at": [
+-2.7359,
+52.1295
+],
+"km": 0.34,
+"map": "Wellington Community Centre, Church Close, Wellington Marsh,"
+}
+},
+"why": "before"
+},
+"m-imber": {
+"at": {
+"Casterley Camp -1.8357,51.2809": {
+"at": [
+-1.8357,
+51.2809
+],
+"km": 0.0,
+"map": "Casterley Camp, Rushall Drove, Rushall, Wiltshire, England, "
+},
+"Imber church -2.0513,51.2345": {
+"at": [
+-2.0495,
+51.2357
+],
+"km": 0.18,
+"map": "Imber / St Giles Church, Imber Range Path, West Lavington, W"
+},
+"Near Warminster -2.146,51.2093": {
+"old": 1
+}
+},
+"why": "before"
+},
+"m-kent2": {
+"at": {
+"Broome Park 1.1806,51.1904": {
+"at": [
+1.1806,
+51.1904
+],
+"km": 0.0,
+"map": "Broome Park, Canterbury Road, Barham, Denton, Canterbury, Ke"
+},
+"Coldred church 1.253,51.1823": {
+"at": [
+1.2516,
+51.181
+],
+"km": 0.17,
+"map": "Church Road, Coldred, Shepherdswell with Coldred, Lydden, Do"
+},
+"Shepherdswell church 1.2311,51.1856": {
+"at": [
+1.2324,
+51.1859
+],
+"km": 0.1,
+"map": "Church Hill, Coldred, Shepherdswell with Coldred, Shepherdsw"
+},
+"West Langdon church 1.3179,51.1785": {
+"at": [
+1.3171,
+51.1788
+],
+"km": 0.07,
+"map": "Church Lane, West Langdon, Langdon, Dover, Kent, England, CT"
+}
+},
+"why": "before"
+},
+"m-kilworth": {
+"at": {
+"Cross in Hand -1.2538,52.4507": {
+"at": [
+-1.2538,
+52.4507
+],
+"km": 0.0,
+"map": "Cross in Hand, Lutterworth, Harborough, Leicestershire, Engl"
+},
+"North Kilworth church -1.0951,52.4432": {
+"at": [
+-1.0951,
+52.4432
+],
+"km": 0.0,
+"map": "St Andrew's Church, Church Street, North Kilworth, Harboroug"
+},
+"Sibbertoft church -0.9989,52.4387": {
+"at": [
+-0.9996,
+52.4364
+],
+"km": 0.26,
+"map": "Church Street, Sibbertoft, West Northamptonshire, England, L"
+}
+},
+"why": "before"
+},
+"m-llangorse": {
+"at": {
+"Castell Dinas -3.1966,51.9632": {
+"at": [
+-3.1966,
+51.9632
+],
+"km": 0.0,
+"map": "Castell Dinas, Powys, Cymru / Wales, LD3 0EP, United Kingdom"
+},
+"Cribyn -3.4196,51.8818": {
+"at": [
+-3.4196,
+51.8818
+],
+"km": 0.0,
+"map": "Cribyn, Powys, Cymru / Wales, United Kingdom"
+},
+"Llangorse church -3.2582,51.9409": {
+"old": 1
+},
+"Mynydd Troed -3.2155,51.9553": {
+"at": [
+-3.2155,
+51.9553
+],
+"km": 0.0,
+"map": "Mynydd Troed, Powys, Cymru / Wales, United Kingdom"
+}
+},
+"why": "before"
+},
+"m-llanthony": {
+"at": {
+"Chwarel y Fan -3.081,51.9583": {
+"at": [
+-3.081,
+51.9583
+],
+"km": 0.0,
+"map": "Chwarel y Fan, Monmouthshire, Cymru / Wales, United Kingdom"
+},
+"Garway church -2.783,51.9007": {
+"at": [
+-2.8111,
+51.9335
+],
+"km": 4.13,
+"map": "Garway Hill Methodist Chapel, Garway Road, Bagwyllydiart, Or",
+"old": 1
+},
+"Grosmont church -2.8668,51.9141": {
+"at": [
+-2.9231,
+51.925
+],
+"km": 4.05,
+"map": "Llancillo Church, A465, Llangua, Grosmont, Pandy, Monmouthsh",
+"old": 1
+},
+"Llancillo church -2.9231,51.925": {
+"at": [
+-2.9231,
+51.925
+],
+"km": 0.0,
+"map": "Llancillo Church, A465, Llangua, Grosmont, Pandy, Monmouthsh"
+}
+},
+"why": "before"
+},
+"m-longmynd": {
+"at": {
+"Buildwas Abbey -2.5285,52.6355": {
+"at": [
+-2.5285,
+52.6355
+],
+"km": 0.0,
+"map": "Buildwas Abbey, Buildwas Road, Buildwas, Shropshire, England"
+},
+"Castle Pulverbatch -2.8194,52.6303": {
+"at": [
+-2.8194,
+52.6303
+],
+"km": 0.0,
+"map": "Castle Place, Church Pulverbatch, Shropshire, England, Unite"
+},
+"Cressage church -2.6039,52.6323": {
+"at": [
+-2.6039,
+52.6323
+],
+"km": 0.0,
+"map": "Christ Church, Harley Road, Cressage, Shropshire, England, S"
+},
+"Pitchford -2.705,52.6327": {
+"at": [
+-2.705,
+52.6327
+],
+"km": 0.0,
+"map": "Pitchford, Shropshire, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"m-newradnor": {
+"at": {
+"Canon Pyon church -2.7874,52.136": {
+"old": 1
+},
+"Harpton Court -3.1247,52.2323": {
+"old": 1
+},
+"New Radnor castle mound -3.1564,52.2421": {
+"old": 1
+},
+"Old Radnor church -3.1003,52.2247": {
+"old": 1
+},
+"Weobley Castle -2.8734,52.1574": {
+"at": [
+-2.8734,
+52.1574
+],
+"km": 0.0,
+"map": "Weobley Castle, Hereford Road, Weobley, Herefordshire, Engla"
+}
+},
+"why": "before"
+},
+"m-norfolk": {
+"at": {
+"Bawdeswell 1.0359,52.747": {
+"at": [
+1.0359,
+52.747
+],
+"km": 0.0,
+"map": "Bawdeswell, Breckland, Norfolk, England, United Kingdom"
+},
+"Burgh next Aylsham 1.2873,52.7778": {
+"at": [
+1.2882,
+52.7788
+],
+"km": 0.13,
+"map": "Burgh next Aylsham, Burgh and Tuttington, Brampton, Broadlan"
+},
+"Castle Acre castle 0.6913,52.7031": {
+"at": [
+0.6913,
+52.7031
+],
+"km": 0.0,
+"map": "Castle Acre Castle, Cuckstool Lane, Castle Acre, King's Lynn"
+},
+"Happisburgh 1.5382,52.8142": {
+"at": [
+1.5382,
+52.8142
+],
+"km": 0.0,
+"map": "Happisburgh, North Norfolk, Norfolk, England, United Kingdom"
+},
+"Skeyton 1.3263,52.7857": {
+"at": [
+1.3263,
+52.7857
+],
+"km": 0.0,
+"map": "Skeyton, North Norfolk, Norfolk, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"m-radnor": {
+"at": {
+"Cusop church -3.1101,52.067": {
+"at": [
+-3.1101,
+52.067
+],
+"km": 0.0,
+"map": "St Mary's (Cusop Parish Church), Church Lane, Cusop, Herefor"
+},
+"Hay bridge -3.1274,52.0764": {
+"at": [
+-3.1274,
+52.0764
+],
+"km": 0.0,
+"map": "Hay Bridge, Hay, Hay on Wye, Powys, Cymru / Wales, HR3 5DE, "
+},
+"Penarth Mound -3.1485,52.0863": {
+"old": 1
+}
+},
+"why": "before"
+},
+"m-ross": {
+"at": {
+"Great Doward -2.6562,51.8437": {
+"at": [
+-2.6562,
+51.8437
+],
+"km": 0.0,
+"map": "Great Doward, Whitchurch, Symonds Yat West, Herefordshire, E"
+},
+"Much Marcle church -2.5002,51.9928": {
+"old": 1
+},
+"Old Gore -2.5397,51.9556": {
+"at": [
+-2.5397,
+51.9556
+],
+"km": 0.0,
+"map": "Old Gore, Foy, Herefordshire, England, HR9 7QR, United Kingd"
+},
+"Ross market place -2.5841,51.9143": {
+"at": [
+-2.5842,
+51.9143
+],
+"km": 0.01,
+"map": "Made In Ross Gallery, Market Place, Merrivale, Ross-on-Wye, "
+},
+"The Queen Stone -2.6387,51.8608": {
+"old": 1
+},
+"Wall Hills Camp -2.4463,52.0421": {
+"old": 1
+},
+"Whitchurch church -2.6457,51.8543": {
+"at": [
+-2.6457,
+51.8543
+],
+"km": 0.0,
+"map": "St Dubricius Church, Old Wharf Lane, Whitchurch, Trewen, Whi"
+}
+},
+"why": "before"
+},
+"m-ruabon": {
+"at": {
+"Plassey -2.9747,53.0016": {
+"at": [
+-2.9747,
+53.0016
+],
+"km": 0.0,
+"map": "Plassey Golf Club, B5426, Cock Bank, Erbistock, Eyton, Wrexh"
+},
+"Ruabon Mountain -3.1398,53.0033": {
+"at": [
+-3.1398,
+53.0033
+],
+"km": 0.0,
+"map": "Ruabon Mountain, Wrexham, Cymru / Wales, United Kingdom"
+},
+"Tushingham church -2.7109,53.0015": {
+"at": [
+-2.7057,
+53.0118
+],
+"km": 1.2,
+"map": "Old St. Chad's Church, Old Chads Lane, Bell o' th' Hill, Tus",
+"old": 1
+}
+},
+"why": "before"
+},
+"m-sinodun": {
+"at": {
+"Beacon Hill -0.9396,51.6652": {
+"at": [
+-0.9389,
+51.6646
+],
+"km": 0.08,
+"map": "Beacon Hill, South Oxfordshire, Oxfordshire, England, OX49 5"
+},
+"Cuxham church -1.0375,51.6517": {
+"at": [
+-1.0085,
+51.6565
+],
+"km": 2.07,
+"map": "Church Lane, Pyrton, Cuxham, South Oxfordshire, Oxfordshire,",
+"old": 1
+},
+"Pyrton Manor -1.0064,51.6561": {
+"old": 1
+},
+"Shirburn Castle -0.9944,51.6584": {
+"at": [
+-0.9944,
+51.6584
+],
+"km": 0.0,
+"map": "Shirburn Castle, Castle Road, Shirburn, South Oxfordshire, O"
+},
+"Sinodun Hill -1.1787,51.6278": {
+"old": 1
+}
+},
+"why": "before"
+},
+"m-tyler-a": {
+"at": {
+"Holybourne church -0.9538,51.1658": {
+"at": [
+-0.9535,
+51.1654
+],
+"km": 0.05,
+"map": "Church Pond, Neatham, Alton, Holybourne, East Hampshire, Ham"
+},
+"Hursley church -1.3914,51.0253": {
+"at": [
+-1.3928,
+51.0234
+],
+"km": 0.23,
+"map": "Church Coppice, Ladwell, Hursley, Winchester, Hampshire, Eng"
+},
+"Itchen Stoke -1.2041,51.0881": {
+"at": [
+-1.2041,
+51.0881
+],
+"km": 0.0,
+"map": "Itchen Stoke, Itchen Stoke and Ovington, Winchester, Hampshi"
+},
+"Medstead church -1.0658,51.13": {
+"at": [
+-1.0658,
+51.13
+],
+"km": 0.0,
+"map": "St. Andrew's Parish Church, High Street, South Town, Medstea"
+},
+"Old Alresford church -1.1627,51.1022": {
+"old": 1
+},
+"St Cross -1.322,51.047": {
+"at": [
+-1.3227,
+51.0492
+],
+"km": 0.25,
+"map": "St Cross, Winchester, Hampshire, England, SO23 9RE, United K"
+}
+},
+"why": "before"
+},
+"m-tyler-b": {
+"at": {
+"Avington church -1.2423,51.0858": {
+"old": 1
+},
+"Bishop's Sutton church -1.1362,51.0843": {
+"at": [
+-1.1359,
+51.084
+],
+"km": 0.04,
+"map": "Church Lane, Bishops Sutton, Bishop's Sutton, Winchester, Ha"
+},
+"Easton church -1.2728,51.0859": {
+"at": [
+-1.272,
+51.0862
+],
+"km": 0.07,
+"map": "Church Lane, Martyr Worthy, Itchen Valley, Easton, Wincheste"
+},
+"Itchen Stoke -1.2041,51.0881": {
+"at": [
+-1.2041,
+51.0881
+],
+"km": 0.0,
+"map": "Itchen Stoke, Itchen Stoke and Ovington, Winchester, Hampshi"
+},
+"Ropley church -1.0793,51.0834": {
+"at": [
+-1.0797,
+51.0831
+],
+"km": 0.04,
+"map": "Church Street, Gilbert Street, Ropley, East Hampshire, Hamps"
+}
+},
+"why": "before"
+},
+"m-tyne": {
+"at": {
+"Aydon Castle -1.9994,54.9914": {
+"at": [
+-1.9994,
+54.9914
+],
+"km": 0.0,
+"map": "Aydon Castle, Aydon Road, Aydon, Corbridge, Northumberland, "
+},
+"Ovingham church -1.8688,54.9679": {
+"at": [
+-1.8724,
+54.9653
+],
+"km": 0.37,
+"map": "Ovingham Church of England First School, West Road, Ovingham"
+},
+"Prudhoe Castle -1.8585,54.9651": {
+"at": [
+-1.8585,
+54.9651
+],
+"km": 0.0,
+"map": "Prudhoe Castle, Castle View, Prudhoe, Northumberland, North "
+},
+"Ravensworth Castle -1.6383,54.9265": {
+"at": [
+-1.6383,
+54.9265
+],
+"km": 0.0,
+"map": "Ravensworth Castle, Cross Lane, Lamesley, Whickham, Gateshea"
+}
+},
+"why": "before"
+},
+"m-uffington2": {
+"at": {
+"Bishopstone church -1.6475,51.5521": {
+"at": [
+-1.6472,
+51.5511
+],
+"km": 0.11,
+"map": "Bishopstone Church of England Primary School, The City, Hint"
+},
+"Great Haseley church -1.0689,51.7103": {
+"at": [
+-1.0695,
+51.7099
+],
+"km": 0.06,
+"map": "Church Hill, Great Haseley, Great Milton, South Oxfordshire,"
+},
+"Uffington Castle -1.5691,51.575": {
+"at": [
+-1.5691,
+51.575
+],
+"km": 0.0,
+"map": "Uffington Castle, The Ridgeway, Uffington, Vale of White Hor"
+},
+"Wayland's Smithy -1.5961,51.5667": {
+"at": [
+-1.5961,
+51.5667
+],
+"km": 0.0,
+"map": "Wayland's Smithy, The Ridgeway, Ashbury, Vale of White Horse"
+}
+},
+"why": "before"
+},
+"m-worcester": {
+"at": {
+"Stanford Bridge -2.4186,52.2894": {
+"at": [
+-2.4186,
+52.2894
+],
+"km": 0.0,
+"map": "Stanford Bridge, Shelsley Kings, Malvern Hills, Worcestershi"
+},
+"Stoulton church -2.1273,52.1548": {
+"at": [
+-2.1396,
+52.1463
+],
+"km": 1.26,
+"map": "Church Lane, Hawbridge, Stoulton, Wychavon, Worcestershire, ",
+"old": 1
+},
+"Wichenford Court -2.3121,52.2438": {
+"old": 1
+}
+},
+"why": "before"
+},
+"m-yazor": {
+"at": {
+"Birley Hill -2.7857,52.1732": {
+"at": [
+-2.7857,
+52.1732
+],
+"km": 0.0,
+"map": "Birley with Upper Hill, Herefordshire, England, United Kingd"
+},
+"Pen y Gadair Fawr -3.1226,51.952": {
+"at": [
+-3.1226,
+51.952
+],
+"km": 0.0,
+"map": "Pen Y Gadair Fawr, Powys, Cymru / Wales, United Kingdom"
+},
+"Yazor old church -2.8709,52.1139": {
+"old": 1
+}
+},
+"why": "before"
+},
+"oldsarum": {
+"at": {
+"Clearbury Ring -1.7839,51.0188": {
+"at": [
+-1.784,
+51.0189
+],
+"km": 0.01,
+"map": "Clearbury Ring, Nunton Drove, Odstock, Nunton, Wiltshire, En"
+},
+"Frankenbury -1.7635,50.937": {
+"at": [
+-1.764,
+50.937
+],
+"km": 0.04,
+"map": "Frankenbury, New Forest, Hampshire, England, SP6 2LT, United"
+},
+"Old Sarum -1.8047,51.0933": {
+"at": [
+-1.8047,
+51.0934
+],
+"km": 0.01,
+"map": "Old Sarum, Phillips Lane, Bemerton Heath, Stratford-sub-Cast"
+},
+"Salisbury Cathedral -1.7974,51.0649": {
+"at": [
+-1.7973,
+51.065
+],
+"km": 0.01,
+"map": "Salisbury Cathedral, The Close, Salisbury, Wiltshire, Englan"
+},
+"Stonehenge -1.8262,51.1789": {
+"at": [
+-1.8262,
+51.1788
+],
+"km": 0.01,
+"map": "Stonehenge, A303, Amesbury, Wiltshire, England, SP4 7DE, Uni"
+}
+},
+"why": "before"
+},
+"path-aston": {
+"at": {
+"Aston Magna -1.709,52.0147": {
+"at": [
+-1.71,
+52.02
+],
+"km": 0.59,
+"map": "Aston Magna, Cotswold, Gloucestershire, England, GL56 9QJ, U",
+"old": 1
+},
+"Blockley church -1.762,52.0128": {
+"at": [
+-1.7323,
+52.0383
+],
+"km": 3.49,
+"map": "Church, B4479, Blockley, Paxford, Cotswold, Gloucestershire,",
+"old": 1
+}
+},
+"why": "before"
+},
+"path-lych": {
+"at": {
+"Below Devil's Tor -3.985,50.599": {
+"old": 1
+},
+"Lydford church -4.1085,50.644": {
+"at": [
+-4.11,
+50.6432
+],
+"km": 0.14,
+"map": "St Petroc's Church, Devils Cauldron Path, Lydford, West Devo"
+}
+},
+"why": "before"
+},
+"path-rydal": {
+"at": {
+"Ambleside -2.9628,54.432": {
+"at": [
+-2.9631,
+54.432
+],
+"km": 0.02,
+"map": "Ambleside, Westmorland and Furness, England, LA22 9BT, Unite"
+},
+"Rydal -2.9815,54.4478": {
+"at": [
+-2.9797,
+54.4472
+],
+"km": 0.13,
+"map": "Rydal, Westmorland and Furness, England, LA22 9LX, United Ki"
+}
+},
+"why": "before"
+},
+"path-stretton": {
+"at": {
+"Blockley church -1.762,52.0128": {
+"at": [
+-1.7323,
+52.0383
+],
+"km": 3.49,
+"map": "Church, B4479, Blockley, Paxford, Cotswold, Gloucestershire,",
+"old": 1
+},
+"Stretton-on-Fosse -1.677,52.0456": {
+"at": [
+-1.6774,
+52.044
+],
+"km": 0.18,
+"map": "Stretton-on-Fosse, Stratford-on-Avon, Warwickshire, England,"
+}
+},
+"why": "before"
+},
+"pen-a1": {
+"at": {
+"Boscawen-Un -5.6193,50.0898": {
+"at": [
+-5.6193,
+50.0898
+],
+"km": 0.0,
+"map": "Boscawen-Un Stone Circle, A30, Catchall, St Buryan, Lamorna "
+},
+"St Piran's -5.4456,50.1149": {
+"at": [
+-5.4458,
+50.1149
+],
+"km": 0.01,
+"map": "Saint Piran and Saint Michael's Church, Boat Cove Lane, Gold"
+},
+"Tresvennack Pillar -5.5786,50.0957": {
+"old": 1
+}
+},
+"why": "before"
+},
+"pen-a3": {
+"at": {
+"Boscawen-Un -5.6193,50.0898": {
+"at": [
+-5.6193,
+50.0898
+],
+"km": 0.0,
+"map": "Boscawen-Un Stone Circle, A30, Catchall, St Buryan, Lamorna "
+},
+"Standing stone -5.5688,50.0847": {
+"at": [
+-5.6157,
+50.0918
+],
+"km": 3.44,
+"map": "Standing Stone, A30, Catchall, St Buryan, Lamorna and Paul, ",
+"old": 1
+},
+"The old site of St Clement's -5.532,50.0809": {
+"old": 1
+}
+},
+"why": "before"
+},
+"pen-b1": {
+"at": {
+"Longstone -5.6398,50.1391": {
+"at": [
+-5.5948,
+50.0598
+],
+"km": 9.39,
+"map": "Boscawen-Ros East, B3315, St Buryan, Lamorna and Paul, St. B",
+"old": 1
+},
+"Standing stone by a courtyard house -5.5667,50.1598": {
+"old": 1
+},
+"Tregeseal stone circle -5.6584,50.1338": {
+"at": [
+-5.6586,
+50.1337
+],
+"km": 0.02,
+"map": "Tregeseal East Stone Circle, Lower Bostraze, Trewellard, St "
+},
+"West Lanyon Quoit -5.6085,50.1479": {
+"old": 1
+}
+},
+"why": "before"
+},
+"pen-b1a": {
+"at": {
+"Chysauster -5.5406,50.1612": {
+"at": [
+-5.5405,
+50.1566
+],
+"km": 0.51,
+"map": "Chysauster, Madron, Kernow / Cornwall, England, TR20 8FN, Un",
+"old": 1
+},
+"Mên-an-Tol -5.6044,50.1585": {
+"at": [
+-5.6045,
+50.1586
+],
+"km": 0.01,
+"map": "Mên-an-Tol, Bosullow Vean, Little Bosullow, Madron, Kernow /"
+},
+"Standing stone -5.5586,50.16": {
+"at": [
+-5.6157,
+50.0918
+],
+"km": 8.61,
+"map": "Standing Stone, A30, Catchall, St Buryan, Lamorna and Paul, ",
+"old": 1
+}
+},
+"why": "before"
+},
+"pen-b1b": {
+"at": {
+"Barrow -5.6348,50.1248": {
+"at": [
+-5.5975,
+50.1522
+],
+"km": 4.05,
+"map": "Bosiliack Barrow, Bosullow Vean, Little Bosullow, Madron, Ke",
+"old": 1
+},
+"Barrow -5.6657,50.1086": {
+"at": [
+-5.7015,
+50.1223
+],
+"km": 2.98,
+"map": "Ballowall Barrow, Carn Gloose Road, Bollowall, Bosavern, St ",
+"old": 1
+},
+"Standing stone -5.5849,50.1507": {
+"at": [
+-5.6157,
+50.0918
+],
+"km": 6.91,
+"map": "Standing Stone, A30, Catchall, St Buryan, Lamorna and Paul, ",
+"old": 1
+},
+"Standing stone by a courtyard house -5.5667,50.1598": {
+"old": 1
+}
+},
+"why": "before"
+},
+"pen-b1c": {
+"at": {
+"Chysauster -5.5406,50.1612": {
+"at": [
+-5.5405,
+50.1566
+],
+"km": 0.51,
+"map": "Chysauster, Madron, Kernow / Cornwall, England, TR20 8FN, Un",
+"old": 1
+},
+"Lanyon Quoit -5.599,50.1474": {
+"at": [
+-5.5991,
+50.1474
+],
+"km": 0.01,
+"map": "Lanyon Quoit, Trewern Lane, Trewern, Madron, Kernow / Cornwa"
+},
+"Standing stone -5.5849,50.1507": {
+"at": [
+-5.6157,
+50.0918
+],
+"km": 6.91,
+"map": "Standing Stone, A30, Catchall, St Buryan, Lamorna and Paul, ",
+"old": 1
+},
+"Tregeseal stone circle -5.6584,50.1338": {
+"at": [
+-5.6586,
+50.1337
+],
+"km": 0.02,
+"map": "Tregeseal East Stone Circle, Lower Bostraze, Trewellard, St "
+}
+},
+"why": "before"
+},
+"r-akeman": {
+"at": {
+"Alchester, by Bicester -1.1519,51.8988": {
+"old": 1
+},
+"Aylesbury -0.813,51.8161": {
+"at": [
+-0.813,
+51.8161
+],
+"km": 0.0,
+"map": "Aylesbury, Buckinghamshire, England, United Kingdom"
+},
+"Berkhamsted -0.5653,51.7607": {
+"at": [
+-0.5653,
+51.7607
+],
+"km": 0.0,
+"map": "Berkhamsted, Northchurch, Dacorum, Hertfordshire, England, U"
+},
+"Cirencester -1.9662,51.7171": {
+"at": [
+-1.9662,
+51.7171
+],
+"km": 0.0,
+"map": "Cirencester, Stratton, Cotswold, Gloucestershire, England, U"
+},
+"St Albans -0.338,51.7531": {
+"at": [
+-0.338,
+51.7531
+],
+"km": 0.0,
+"map": "St Albans, Hertfordshire, England, United Kingdom"
+},
+"Tring -0.6609,51.794": {
+"at": [
+-0.6609,
+51.794
+],
+"km": 0.0,
+"map": "Tring, Wigginton, Dacorum, Hertfordshire, England, United Ki"
+}
+},
+"why": "before"
+},
+"r-assail": {
+"at": {
+"Lough Owel -7.39,53.57": {
+"at": [
+-7.3915,
+53.5762
+],
+"km": 0.7,
+"map": "Lough Owel, The Municipal District of Mullingar — Kinnegad, ",
+"old": 1
+},
+"Rathcroghan -8.304,53.802": {
+"at": [
+-8.3042,
+53.8023
+],
+"km": 0.04,
+"map": "Rathcroghan Mound, N5, Cloonyquin ED, Boyle Municipal Distri"
+},
+"Tara -6.6122,53.58": {
+"at": [
+-6.6122,
+53.58
+],
+"km": 0.0,
+"map": "Hill of Tara, The Municipal District of Ashbourne, County Me"
+}
+},
+"why": "before"
+},
+"r-brighton": {
+"at": {
+"Ardingly -0.078,51.048": {
+"at": [
+-0.0789,
+51.0484
+],
+"km": 0.08,
+"map": "Ardingly, Mid Sussex, West Sussex, England, United Kingdom"
+},
+"Clayton -0.153,50.911": {
+"at": [
+-0.1533,
+50.9106
+],
+"km": 0.05,
+"map": "Clayton, Mid Sussex, West Sussex, England, BN6 9PQ, United K"
+},
+"Croydon -0.099,51.372": {
+"at": [
+-0.1003,
+51.3737
+],
+"km": 0.21,
+"map": "Croydon, Greater London, England, CR9 1PD, United Kingdom"
+},
+"Felbridge -0.04,51.14": {
+"at": [
+-0.038,
+51.1386
+],
+"km": 0.21,
+"map": "Felbridge, North End, East Grinstead, Mid Sussex, West Susse"
+},
+"Godstone -0.068,51.248": {
+"at": [
+-0.0673,
+51.2483
+],
+"km": 0.06,
+"map": "Godstone, Tandridge, Surrey, England, RH9 8DR, United Kingdo"
+},
+"Hassocks -0.146,50.924": {
+"at": [
+-0.1453,
+50.9243
+],
+"km": 0.06,
+"map": "Hassocks, Keymer, Mid Sussex, West Sussex, England, United K"
+},
+"Haywards Heath -0.103,51.0": {
+"at": [
+-0.105,
+51.0
+],
+"km": 0.14,
+"map": "Haywards Heath, Mid Sussex, West Sussex, England, United Kin"
+},
+"Kennington Park -0.109,51.484": {
+"at": [
+-0.1091,
+51.4833
+],
+"km": 0.08,
+"map": "Kennington Park, Kennington, London Borough of Lambeth, Grea"
+},
+"Portslade -0.216,50.843": {
+"at": [
+-0.2053,
+50.8357
+],
+"km": 1.11,
+"map": "Portslade, Portland Road, Hangleton, Portslade by Sea, Hove,",
+"old": 1
+},
+"Streatham -0.129,51.429": {
+"at": [
+-0.1311,
+51.4298
+],
+"km": 0.17,
+"map": "Streatham, London Borough of Lambeth, Greater London, Englan"
+}
+},
+"why": "before"
+},
+"r-cade": {
+"at": {
+"Brough on the Humber -0.5669,53.7296": {
+"old": 1
+},
+"Chester-le-Street -1.575,54.8543": {
+"at": [
+-1.575,
+54.8543
+],
+"km": 0.0,
+"map": "Chester-le-Street, County Durham, North East, England, Unite"
+},
+"Newcastle upon Tyne -1.6132,54.9738": {
+"at": [
+-1.6132,
+54.9738
+],
+"km": 0.0,
+"map": "Newcastle upon Tyne, Tyne and Wear, North East, England, Uni"
+},
+"Thornton-le-Street -1.3663,54.2703": {
+"at": [
+-1.3663,
+54.2703
+],
+"km": 0.0,
+"map": "Thornton-le-Street, North Yorkshire, York and North Yorkshir"
+},
+"Thorpe le Street -0.7267,53.8862": {
+"at": [
+-0.7267,
+53.8862
+],
+"km": 0.0,
+"map": "Thorpe le Street, Hayton, East Riding of Yorkshire, Hull and"
+}
+},
+"why": "before"
+},
+"r-chualann": {
+"at": {
+"Dublin -6.2606,53.3494": {
+"at": [
+-6.2606,
+53.3494
+],
+"km": 0.0,
+"map": "Dublin, County Dublin, Leinster, Éire / Ireland"
+},
+"Tara -6.6122,53.58": {
+"at": [
+-6.6122,
+53.58
+],
+"km": 0.0,
+"map": "Hill of Tara, The Municipal District of Ashbourne, County Me"
+},
+"Waterford -7.1101,52.2593": {
+"at": [
+-7.1119,
+52.261
+],
+"km": 0.23,
+"map": "Waterford, County Waterford, Munster, Éire / Ireland"
+}
+},
+"why": "before"
+},
+"r-crete": {
+"at": {
+"Crete Road East 1.1917,51.097": {
+"at": [
+1.1917,
+51.097
+],
+"km": 0.0,
+"map": "Crete Road East, East Cliff, Folkestone, Old Hawkinge, Folke"
+},
+"Crete Road West 1.1666,51.1016": {
+"at": [
+1.1666,
+51.1016
+],
+"km": 0.0,
+"map": "Crete Road West, Park Farm, Folkestone, Old Hawkinge, Folkes"
+},
+"Dover Hill 1.1964,51.0951": {
+"at": [
+1.1964,
+51.0951
+],
+"km": 0.0,
+"map": "Dover Hill, East Cliff, Folkestone, Folkestone and Hythe, Ke"
+},
+"Etchinghill 1.0938,51.1133": {
+"at": [
+1.0938,
+51.1133
+],
+"km": 0.0,
+"map": "Etchinghill, Folkestone and Hythe, Kent, England, CT18 8BT, "
+},
+"Paddlesworth 1.1356,51.1162": {
+"at": [
+1.1356,
+51.1162
+],
+"km": 0.0,
+"map": "Paddlesworth, Densole, Folkestone and Hythe, Kent, England, "
+}
+},
+"why": "before"
+},
+"r-deal": {
+"at": {
+"Adisham 1.1896,51.2413": {
+"at": [
+1.1896,
+51.2413
+],
+"km": 0.0,
+"map": "Adisham, Canterbury, Kent, England, United Kingdom"
+},
+"Canterbury 1.0819,51.2786": {
+"at": [
+1.0803,
+51.28
+],
+"km": 0.19,
+"map": "Canterbury, Kent, England, CT1 2JA, United Kingdom"
+},
+"Deal 1.4027,51.224": {
+"at": [
+1.4027,
+51.224
+],
+"km": 0.0,
+"map": "Deal, Dover, Kent, England, United Kingdom"
+},
+"Goodnestone 1.2305,51.2467": {
+"at": [
+1.2305,
+51.2467
+],
+"km": 0.0,
+"map": "Goodnestone, Dover, Kent, England, United Kingdom"
+},
+"Knowlton 1.2668,51.2336": {
+"at": [
+1.2668,
+51.2336
+],
+"km": 0.0,
+"map": "Knowlton, Goodnestone, Dover, Kent, England, CT3 1PT, United"
+},
+"Upper Deal 1.3777,51.2166": {
+"at": [
+1.3777,
+51.2166
+],
+"km": 0.0,
+"map": "Upper Deal, Deal, Ripple, Dover, Kent, England, CT14 9LZ, Un"
+}
+},
+"why": "before"
+},
+"r-dere": {
+"at": {
+"Aldborough -1.3805,54.0911": {
+"at": [
+-1.3805,
+54.0911
+],
+"km": 0.0,
+"map": "Aldborough, Boroughbridge, North Yorkshire, York and North Y"
+},
+"Catterick -1.6315,54.3775": {
+"at": [
+-1.6315,
+54.3775
+],
+"km": 0.0,
+"map": "Catterick, North Yorkshire, York and North Yorkshire, Englan"
+},
+"Corbridge -2.0176,54.974": {
+"at": [
+-2.0176,
+54.974
+],
+"km": 0.0,
+"map": "Corbridge, Northumberland, North East, England, United Kingd"
+},
+"Inveresk -3.0443,55.9356": {
+"at": [
+-3.0443,
+55.9356
+],
+"km": 0.0,
+"map": "Inveresk, East Lothian, Alba / Scotland, EH21 7TE, United Ki"
+},
+"Newstead, by Melrose -2.6962,55.5998": {
+"old": 1
+},
+"Piercebridge -1.6765,54.5374": {
+"at": [
+-1.6765,
+54.5374
+],
+"km": 0.0,
+"map": "Piercebridge, Darlington, Tees Valley, England, United Kingd"
+},
+"York -1.0743,53.9657": {
+"at": [
+-1.0743,
+53.9657
+],
+"km": 0.0,
+"map": "York, York and North Yorkshire, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"r-devana": {
+"at": {
+"Cambridge 0.1392,52.1976": {
+"at": [
+0.1392,
+52.1976
+],
+"km": 0.0,
+"map": "Cambridge, Cambridgeshire, Cambridgeshire and Peterborough, "
+},
+"Chester -2.8909,53.1909": {
+"at": [
+-2.8909,
+53.1909
+],
+"km": 0.0,
+"map": "Chester, Cheshire West and Chester, England, CH1 2ET, United"
+},
+"Colchester 0.8995,51.8897": {
+"at": [
+0.8995,
+51.8897
+],
+"km": 0.0,
+"map": "Colchester, Essex, England, CO1 1SP, United Kingdom"
+},
+"Corby -0.7033,52.4877": {
+"at": [
+-0.7033,
+52.4877
+],
+"km": 0.0,
+"map": "Corby, North Northamptonshire, England, United Kingdom"
+},
+"Godmanchester -0.1747,52.3196": {
+"at": [
+-0.1747,
+52.3196
+],
+"km": 0.0,
+"map": "Godmanchester, Huntingdonshire, Cambridgeshire, Cambridgeshi"
+}
+},
+"why": "before"
+},
+"r-devil": {
+"at": {
+"London Bridge -0.0877,51.508": {
+"at": [
+-0.0877,
+51.508
+],
+"km": 0.0,
+"map": "London Bridge, Fisherman's Hall Wharf, Leadenhall Market, Mo"
+},
+"Silchester -1.1007,51.354": {
+"at": [
+-1.1007,
+51.354
+],
+"km": 0.0,
+"map": "Silchester, Pamber Heath, Basingstoke and Deane, Hampshire, "
+},
+"Staines -0.511,51.434": {
+"at": [
+-0.511,
+51.434
+],
+"km": 0.0,
+"map": "Staines-upon-Thames, Spelthorne, Surrey, England, TW18 4PP, "
+}
+},
+"why": "before"
+},
+"r-doverrich": {
+"at": {
+"Ashley 1.3022,51.1902": {
+"at": [
+1.3022,
+51.1902
+],
+"km": 0.0,
+"map": "Ashley, Sutton, Dover, Kent, England, CT15 5HZ, United Kingd"
+},
+"Dover 1.3134,51.1251": {
+"at": [
+1.3134,
+51.1251
+],
+"km": 0.0,
+"map": "Dover, Kent, England, CT16 1NB, United Kingdom"
+},
+"East Studdal 1.311,51.1995": {
+"at": [
+1.3174,
+51.1989
+],
+"km": 0.45,
+"map": "East Studdal, Sutton, Dover, Kent, England, CT15 5BT, United"
+},
+"Eastry 1.3076,51.2472": {
+"at": [
+1.3076,
+51.2472
+],
+"km": 0.0,
+"map": "Eastry, Dover, Kent, England, CT13 0HD, United Kingdom"
+},
+"Pineham 1.3108,51.1635": {
+"at": [
+1.3108,
+51.1635
+],
+"km": 0.0,
+"map": "Pineham, Whitfield, Dover, Kent, England, CT15 5HB, United K"
+},
+"Richborough 1.332,51.294": {
+"at": [
+1.3252,
+51.2955
+],
+"km": 0.5,
+"map": "Richborough, Dover, Kent, England, CT13 9JH, United Kingdom"
+},
+"West Langdon 1.3125,51.179": {
+"at": [
+1.3179,
+51.1785
+],
+"km": 0.38,
+"map": "West Langdon, Langdon, Dover, Kent, England, CT15 5HG, Unite"
+},
+"Woodnesborough 1.3052,51.2634": {
+"at": [
+1.3052,
+51.2634
+],
+"km": 0.0,
+"map": "Woodnesborough, Eastry, Dover, Kent, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"r-ermin": {
+"at": {
+"Cirencester -1.9662,51.7171": {
+"at": [
+-1.9662,
+51.7171
+],
+"km": 0.0,
+"map": "Cirencester, Stratton, Cotswold, Gloucestershire, England, U"
+},
+"Gloucester -2.2458,51.8654": {
+"at": [
+-2.2458,
+51.8654
+],
+"km": 0.0,
+"map": "Gloucester, Gloucestershire, England, GL1 2AP, United Kingdo"
+},
+"Silchester -1.1007,51.354": {
+"at": [
+-1.1007,
+51.354
+],
+"km": 0.0,
+"map": "Silchester, Pamber Heath, Basingstoke and Deane, Hampshire, "
+}
+},
+"why": "before"
+},
+"r-ermine": {
+"at": {
+"Bishopsgate, London -0.0817,51.5162": {
+"at": [
+-0.0817,
+51.5162
+],
+"km": 0.0,
+"map": "Bishopsgate, City of London, Greater London, England, EC2M 3"
+},
+"Godmanchester -0.1747,52.3196": {
+"at": [
+-0.1747,
+52.3196
+],
+"km": 0.0,
+"map": "Godmanchester, Huntingdonshire, Cambridgeshire, Cambridgeshi"
+},
+"Lincoln -0.5405,53.2294": {
+"at": [
+-0.5405,
+53.2294
+],
+"km": 0.0,
+"map": "Lincoln, Lincolnshire, Greater Lincolnshire, England, LN2 1D"
+},
+"Royston -0.0246,52.0473": {
+"at": [
+-0.0246,
+52.0473
+],
+"km": 0.0,
+"map": "Royston, North Hertfordshire, Hertfordshire, England, United"
+},
+"Water Newton -0.3719,52.5533": {
+"at": [
+-0.3719,
+52.5533
+],
+"km": 0.0,
+"map": "Water Newton, Huntingdonshire, Cambridgeshire, Cambridgeshir"
+},
+"York -1.0743,53.9657": {
+"at": [
+-1.0743,
+53.9657
+],
+"km": 0.0,
+"map": "York, York and North Yorkshire, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"r-fen": {
+"at": {
+"Denver 0.3457,52.5753": {
+"at": [
+0.3457,
+52.5753
+],
+"km": 0.0,
+"map": "Denver, King's Lynn and West Norfolk, Norfolk, England, Unit"
+},
+"March 0.088,52.5506": {
+"at": [
+0.088,
+52.5506
+],
+"km": 0.0,
+"map": "March, Westry, Fenland, Cambridgeshire, Cambridgeshire and P"
+},
+"Peterborough -0.2427,52.5726": {
+"at": [
+-0.2427,
+52.5726
+],
+"km": 0.0,
+"map": "Peterborough, Cambridgeshire, Cambridgeshire and Peterboroug"
+},
+"Whittlesey -0.1226,52.555": {
+"at": [
+-0.1226,
+52.555
+],
+"km": 0.0,
+"map": "Whittlesey, Fenland, Cambridgeshire, Cambridgeshire and Pete"
+}
+},
+"why": "before"
+},
+"r-fosse": {
+"at": {
+"Bath -2.3597,51.3814": {
+"at": [
+-2.3597,
+51.3814
+],
+"km": 0.0,
+"map": "Bath, Bath and North East Somerset, West of England, England"
+},
+"Cirencester -1.9662,51.7171": {
+"at": [
+-1.9662,
+51.7171
+],
+"km": 0.0,
+"map": "Cirencester, Stratton, Cotswold, Gloucestershire, England, U"
+},
+"Exeter -3.5269,50.7256": {
+"at": [
+-3.5269,
+50.7256
+],
+"km": 0.0,
+"map": "Exeter, Devon, Devon and Torbay, England, United Kingdom"
+},
+"Ilchester -2.6824,51.0029": {
+"at": [
+-2.6824,
+51.0029
+],
+"km": 0.0,
+"map": "Ilchester, Somerset, England, United Kingdom"
+},
+"Leicester -1.1332,52.6362": {
+"at": [
+-1.1332,
+52.6362
+],
+"km": 0.0,
+"map": "Leicester, City of Leicester, England, LE1 4FB, United Kingd"
+},
+"Lincoln -0.5405,53.2294": {
+"at": [
+-0.5405,
+53.2294
+],
+"km": 0.0,
+"map": "Lincoln, Lincolnshire, Greater Lincolnshire, England, LN2 1D"
+}
+},
+"why": "before"
+},
+"r-gask": {
+"at": {
+"Ardoch -3.8797,56.264": {
+"at": [
+-3.874,
+56.2658
+],
+"km": 0.41,
+"map": "Ardoch, Braco, Perth and Kinross, Alba / Scotland, FK15 9PY,"
+},
+"Bertha, by Perth -3.4269,56.3877": {
+"old": 1
+},
+"Strageath -3.8113,56.3415": {
+"at": [
+-3.8113,
+56.3415
+],
+"km": 0.0,
+"map": "Strageath Hall, Crieff, Perth and Kinross, Alba / Scotland, "
+}
+},
+"why": "before"
+},
+"r-greensand": {
+"at": {
+"Barcombe Mills 0.04,50.915": {
+"at": [
+0.0417,
+50.9158
+],
+"km": 0.15,
+"map": "Barcombe Mills, Barcombe, Lewes, East Sussex, England, BN8 5"
+},
+"Hardham -0.523,50.948": {
+"at": [
+-0.5217,
+50.9484
+],
+"km": 0.1,
+"map": "Hardham, Coldwaltham, Horsham, West Sussex, England, RH20 1L"
+},
+"Hassocks -0.146,50.924": {
+"at": [
+-0.1453,
+50.9243
+],
+"km": 0.06,
+"map": "Hassocks, Keymer, Mid Sussex, West Sussex, England, United K"
+}
+},
+"why": "before"
+},
+"r-harrow": {
+"at": {
+"Basingstoke -1.0862,51.2628": {
+"at": [
+-1.0862,
+51.2628
+],
+"km": 0.0,
+"map": "Basingstoke, Basingstoke and Deane, Hampshire, England, Unit"
+},
+"Farnham -0.7985,51.2152": {
+"at": [
+-0.7985,
+51.2152
+],
+"km": 0.0,
+"map": "Farnham, Hale, Waverley, Surrey, England, United Kingdom"
+},
+"Seaton -3.0705,50.7046": {
+"at": [
+-3.0705,
+50.7046
+],
+"km": 0.0,
+"map": "Seaton, Beer, East Devon, Devon, Devon and Torbay, England, "
+},
+"Weyhill -1.546,51.2182": {
+"at": [
+-1.546,
+51.2182
+],
+"km": 0.0,
+"map": "Weyhill, Test Valley, Hampshire, England, SP11 0PT, United K"
+}
+},
+"why": "before"
+},
+"r-high": {
+"at": {
+"Ambleside -2.9631,54.432": {
+"at": [
+-2.9631,
+54.432
+],
+"km": 0.0,
+"map": "Ambleside, Westmorland and Furness, England, LA22 9BT, Unite"
+},
+"Brougham -2.719,54.654": {
+"at": [
+-2.7296,
+54.6481
+],
+"km": 0.95,
+"map": "Brougham, Eamont Bridge, Westmorland and Furness, England, U",
+"old": 1
+},
+"The top of High Street -2.8647,54.4917": {
+"old": 1
+}
+},
+"why": "before"
+},
+"r-icknield": {
+"at": {
+"Baldock -0.1882,51.989": {
+"at": [
+-0.1882,
+51.989
+],
+"km": 0.0,
+"map": "Baldock, North Hertfordshire, Hertfordshire, England, SG7 6A"
+},
+"Dunstable -0.5209,51.8861": {
+"at": [
+-0.5209,
+51.8861
+],
+"km": 0.0,
+"map": "Dunstable, Central Bedfordshire, England, United Kingdom"
+},
+"Ivinghoe Beacon -0.6076,51.8419": {
+"at": [
+-0.6076,
+51.8419
+],
+"km": 0.0,
+"map": "Ivinghoe Beacon, B489, Ivinghoe, Ivinghoe Aston, Buckinghams"
+},
+"Knettishall Heath 0.8685,52.3872": {
+"at": [
+0.8685,
+52.3872
+],
+"km": 0.0,
+"map": "Knettishall Heath, Knettishall, West Suffolk, Suffolk, Engla"
+},
+"Royston -0.0246,52.0473": {
+"at": [
+-0.0246,
+52.0473
+],
+"km": 0.0,
+"map": "Royston, North Hertfordshire, Hertfordshire, England, United"
+}
+},
+"why": "before"
+},
+"r-lewes": {
+"at": {
+"Ashdown Forest 0.076,51.056": {
+"at": [
+0.06,
+51.054
+],
+"km": 1.14,
+"map": "Ashdown Forest, Danehill, Wealden, East Sussex, England, Uni",
+"old": 1
+},
+"Barcombe Mills 0.04,50.915": {
+"at": [
+0.0417,
+50.9158
+],
+"km": 0.15,
+"map": "Barcombe Mills, Barcombe, Lewes, East Sussex, England, BN8 5"
+},
+"Edenbridge 0.065,51.197": {
+"at": [
+0.0639,
+51.1958
+],
+"km": 0.15,
+"map": "Edenbridge, Sevenoaks, Kent, England, United Kingdom"
+},
+"Lewes 0.017,50.874": {
+"at": [
+0.0121,
+50.8741
+],
+"km": 0.34,
+"map": "Lewes, East Sussex, England, United Kingdom"
+},
+"Peckham -0.069,51.474": {
+"at": [
+-0.0699,
+51.4734
+],
+"km": 0.09,
+"map": "Peckham, London Borough of Southwark, Greater London, Englan"
+},
+"Titsey 0.018,51.276": {
+"at": [
+0.019,
+51.2761
+],
+"km": 0.07,
+"map": "Titsey, Limpsfield, Tandridge, Surrey, England, United Kingd"
+},
+"West Wickham -0.019,51.376": {
+"at": [
+-0.0147,
+51.3758
+],
+"km": 0.3,
+"map": "West Wickham, London Borough of Bromley, Greater London, Eng"
+}
+},
+"why": "before"
+},
+"r-lympne": {
+"at": {
+"Blackhouse Hill 1.096,51.0794": {
+"at": [
+1.096,
+51.0794
+],
+"km": 0.0,
+"map": "Blackhouse Hill, Orchard Valley, Hythe, Seabrook, Folkestone"
+},
+"Cheriton 1.1247,51.0858": {
+"at": [
+1.1359,
+51.0916
+],
+"km": 1.01,
+"map": "Cheriton, Folkestone, Folkestone and Hythe, Kent, England, C",
+"old": 1
+},
+"Church Hougham 1.2546,51.1144": {
+"at": [
+1.2546,
+51.1144
+],
+"km": 0.0,
+"map": "Church Hougham, Hougham Without, Dover, Kent, England, CT15 "
+},
+"Dover 1.3134,51.1251": {
+"at": [
+1.3134,
+51.1251
+],
+"km": 0.0,
+"map": "Dover, Kent, England, CT16 1NB, United Kingdom"
+},
+"Dover Hill 1.1964,51.0951": {
+"at": [
+1.1964,
+51.0951
+],
+"km": 0.0,
+"map": "Dover Hill, East Cliff, Folkestone, Folkestone and Hythe, Ke"
+},
+"Foord 1.1779,51.0845": {
+"at": [
+1.182,
+51.0868
+],
+"km": 0.38,
+"map": "Foord, Folkestone, Folkestone and Hythe, Kent, England, CT19"
+},
+"Hythe 1.0862,51.0736": {
+"at": [
+1.084,
+51.0692
+],
+"km": 0.51,
+"map": "Hythe, Folkestone and Hythe, Kent, England, United Kingdom",
+"old": 1
+},
+"Lympne 1.0237,51.0721": {
+"at": [
+1.0273,
+51.0758
+],
+"km": 0.48,
+"map": "Lympne, Newingreen, Folkestone and Hythe, Kent, England, Uni"
+},
+"West Hougham 1.2355,51.1161": {
+"at": [
+1.2355,
+51.1161
+],
+"km": 0.0,
+"map": "West Hougham, Hougham Without, Dover, Kent, England, CT15 7B"
+}
+},
+"why": "before"
+},
+"r-maiden": {
+"at": {
+"Carvoran -2.5256,54.9876": {
+"at": [
+-2.5256,
+54.9876
+],
+"km": 0.0,
+"map": "Milecastle 36 (Carvoran), Hadrian's Cycleway-National Route#"
+},
+"Kirkby Thore -2.5586,54.6339": {
+"at": [
+-2.5586,
+54.6339
+],
+"km": 0.0,
+"map": "Kirkby Thore, Westmorland and Furness, England, United Kingd"
+},
+"Whitley Castle -2.4765,54.8322": {
+"at": [
+-2.4765,
+54.8322
+],
+"km": 0.0,
+"map": "Whitley Castle, A689, Kirkhaugh, Knaresdale with Kirkhaugh, "
+}
+},
+"why": "before"
+},
+"r-midluachra": {
+"at": {
+"Dunseverick -6.448,55.2375": {
+"at": [
+-6.4386,
+55.236
+],
+"km": 0.62,
+"map": "Dunseverick, Currysheskin, Causeway Coast and Glens District",
+"old": 1
+},
+"Navan Fort -6.6982,54.348": {
+"at": [
+-6.6982,
+54.348
+],
+"km": 0.0,
+"map": "Navan Fort, Navan Fort Road, Navan, Armagh, Armagh City, Ban"
+},
+"Slane -6.5432,53.7086": {
+"at": [
+-6.5432,
+53.7086
+],
+"km": 0.0,
+"map": "Slane, The Municipal District of Laytown — Bettystown, Count"
+},
+"Tara -6.6122,53.58": {
+"at": [
+-6.6122,
+53.58
+],
+"km": 0.0,
+"map": "Hill of Tara, The Municipal District of Ashbourne, County Me"
+}
+},
+"why": "before"
+},
+"r-oldfolk": {
+"at": {
+"Abbot's Cliff 1.2364,51.1024": {
+"at": [
+1.2513,
+51.1024
+],
+"km": 1.04,
+"map": "Abbot's Cliff, Hougham Without, Dover, Kent, England, United",
+"old": 1
+},
+"Aycliffe 1.2932,51.1131": {
+"at": [
+1.2923,
+51.1133
+],
+"km": 0.07,
+"map": "Aycliffe, Dover, Kent, England, CT17 9HB, United Kingdom"
+},
+"Capel-le-Ferne 1.2117,51.1022": {
+"at": [
+1.2117,
+51.1022
+],
+"km": 0.0,
+"map": "Capel-le-Ferne, Dover, Kent, England, United Kingdom"
+},
+"Dover 1.3134,51.1251": {
+"at": [
+1.3134,
+51.1251
+],
+"km": 0.0,
+"map": "Dover, Kent, England, CT16 1NB, United Kingdom"
+},
+"Dover Hill 1.1964,51.0951": {
+"at": [
+1.1964,
+51.0951
+],
+"km": 0.0,
+"map": "Dover Hill, East Cliff, Folkestone, Folkestone and Hythe, Ke"
+},
+"Folkestone 1.1779,51.082": {
+"at": [
+1.1794,
+51.0791
+],
+"km": 0.34,
+"map": "Folkestone, Folkestone and Hythe, Kent, England, United King"
+},
+"Round Down 1.2703,51.107": {
+"at": [
+1.2703,
+51.1058
+],
+"km": 0.13,
+"map": "Round Down Cliff, Dover, Kent, England, United Kingdom"
+},
+"Western Heights 1.3035,51.1171": {
+"at": [
+1.3036,
+51.1145
+],
+"km": 0.29,
+"map": "Western Heights Roundabout, Clarendon, Dover, Kent, England,"
+}
+},
+"why": "before"
+},
+"r-peddars": {
+"at": {
+"Castle Acre 0.6879,52.704": {
+"at": [
+0.6879,
+52.704
+],
+"km": 0.0,
+"map": "Castle Acre, King's Lynn and West Norfolk, Norfolk, England,"
+},
+"Holme-next-the-Sea 0.5428,52.9639": {
+"at": [
+0.5428,
+52.9639
+],
+"km": 0.0,
+"map": "Holme next the Sea, King's Lynn and West Norfolk, Norfolk, E"
+},
+"Knettishall Heath 0.8685,52.3872": {
+"at": [
+0.8685,
+52.3872
+],
+"km": 0.0,
+"map": "Knettishall Heath, Knettishall, West Suffolk, Suffolk, Engla"
+}
+},
+"why": "before"
+},
+"r-pilgrims": {
+"at": {
+"Canterbury 1.0803,51.28": {
+"at": [
+1.0803,
+51.28
+],
+"km": 0.0,
+"map": "Canterbury, Kent, England, CT1 2JA, United Kingdom"
+},
+"Charing 0.7886,51.2142": {
+"at": [
+0.7886,
+51.2142
+],
+"km": 0.0,
+"map": "Charing, Ashford, Kent, England, United Kingdom"
+},
+"Chilham 0.9632,51.2441": {
+"at": [
+0.9632,
+51.2441
+],
+"km": 0.0,
+"map": "Chilham, Old Wives Lees, Ashford, Kent, England, United King"
+},
+"Dorking -0.3307,51.2325": {
+"at": [
+-0.3307,
+51.2325
+],
+"km": 0.0,
+"map": "Dorking, Mole Valley, Surrey, England, United Kingdom"
+},
+"Farnham -0.7985,51.2152": {
+"at": [
+-0.7985,
+51.2152
+],
+"km": 0.0,
+"map": "Farnham, Hale, Waverley, Surrey, England, United Kingdom"
+},
+"Guildford -0.5732,51.2356": {
+"at": [
+-0.5732,
+51.2356
+],
+"km": 0.0,
+"map": "Guildford, Surrey, England, GU1 3DP, United Kingdom"
+},
+"Otford 0.1867,51.3109": {
+"at": [
+0.1867,
+51.3109
+],
+"km": 0.0,
+"map": "Otford, Sevenoaks, Kent, England, United Kingdom"
+},
+"Reigate -0.2057,51.2377": {
+"at": [
+-0.2057,
+51.2377
+],
+"km": 0.0,
+"map": "Reigate, Reigate and Banstead, Surrey, England, RH2 7AA, Uni"
+}
+},
+"why": "before"
+},
+"r-portway": {
+"at": {
+"Old Sarum -1.8047,51.0934": {
+"at": [
+-1.8047,
+51.0934
+],
+"km": 0.0,
+"map": "Old Sarum, Phillips Lane, Bemerton Heath, Stratford-sub-Cast"
+},
+"Silchester -1.1007,51.354": {
+"at": [
+-1.1007,
+51.354
+],
+"km": 0.0,
+"map": "Silchester, Pamber Heath, Basingstoke and Deane, Hampshire, "
+},
+"St Mary Bourne -1.3969,51.2508": {
+"at": [
+-1.3969,
+51.2508
+],
+"km": 0.0,
+"map": "St. Mary Bourne, Stoke, Basingstoke and Deane, Hampshire, En"
+}
+},
+"why": "before"
+},
+"r-reculver": {
+"at": {
+"Canterbury 1.0819,51.2786": {
+"at": [
+1.0803,
+51.28
+],
+"km": 0.19,
+"map": "Canterbury, Kent, England, CT1 2JA, United Kingdom"
+},
+"Reculver 1.2,51.379": {
+"at": [
+1.1978,
+51.3787
+],
+"km": 0.16,
+"map": "Reculver, Hillborough, Canterbury, Kent, England, CT6 6SU, U"
+}
+},
+"why": "before"
+},
+"r-richborough": {
+"at": {
+"Canterbury 1.0819,51.2786": {
+"at": [
+1.0803,
+51.28
+],
+"km": 0.19,
+"map": "Canterbury, Kent, England, CT1 2JA, United Kingdom"
+},
+"Richborough 1.332,51.294": {
+"at": [
+1.3252,
+51.2955
+],
+"km": 0.5,
+"map": "Richborough, Dover, Kent, England, CT13 9JH, United Kingdom"
+}
+},
+"why": "before"
+},
+"r-ridgeway": {
+"at": {
+"Barbury Castle -1.7865,51.4853": {
+"at": [
+-1.7865,
+51.4853
+],
+"km": 0.0,
+"map": "Barbury Castle, The Ridgeway, Wroughton, Swindon, England, U"
+},
+"Ivinghoe Beacon -0.6076,51.8419": {
+"at": [
+-0.6076,
+51.8419
+],
+"km": 0.0,
+"map": "Ivinghoe Beacon, B489, Ivinghoe, Ivinghoe Aston, Buckinghams"
+},
+"Liddington Castle -1.7003,51.5158": {
+"at": [
+-1.7003,
+51.5158
+],
+"km": 0.0,
+"map": "Liddington Castle, The Ridgeway, Medbourne, Liddington, Swin"
+},
+"Overton Hill -1.8305,51.4117": {
+"at": [
+-1.8305,
+51.4117
+],
+"km": 0.0,
+"map": "Overton Hill, West Overton, Wiltshire, England, SN8 4EY, Uni"
+},
+"Segsbury Camp -1.447,51.559": {
+"old": 1
+},
+"Streatley -1.1503,51.5219": {
+"at": [
+-1.1503,
+51.5219
+],
+"km": 0.0,
+"map": "Streatley, West Berkshire, England, United Kingdom"
+},
+"Uffington Castle -1.5691,51.575": {
+"at": [
+-1.5691,
+51.575
+],
+"km": 0.0,
+"map": "Uffington Castle, The Ridgeway, Uffington, Vale of White Hor"
+},
+"Wayland's Smithy -1.5961,51.5667": {
+"at": [
+-1.5961,
+51.5667
+],
+"km": 0.0,
+"map": "Wayland's Smithy, The Ridgeway, Ashbury, Vale of White Horse"
+}
+},
+"why": "before"
+},
+"r-ryknild": {
+"at": {
+"Alcester -1.8696,52.215": {
+"at": [
+-1.8696,
+52.215
+],
+"km": 0.0,
+"map": "Alcester, Stratford-on-Avon, Warwickshire, England, United K"
+},
+"Bourton-on-the-Water -1.7573,51.8841": {
+"at": [
+-1.7573,
+51.8841
+],
+"km": 0.0,
+"map": "Bourton-on-the-Water, Cotswold, Gloucestershire, England, Un"
+},
+"Burton upon Trent -1.6299,52.8027": {
+"at": [
+-1.6299,
+52.8027
+],
+"km": 0.0,
+"map": "Burton upon Trent, East Staffordshire, Staffordshire, Englan"
+},
+"Derby -1.472,52.9142": {
+"at": [
+-1.472,
+52.9142
+],
+"km": 0.0,
+"map": "Derby, East Midlands, England, United Kingdom"
+},
+"Lichfield -1.8275,52.6844": {
+"at": [
+-1.8275,
+52.6844
+],
+"km": 0.0,
+"map": "Lichfield, Staffordshire, England, United Kingdom"
+},
+"Metchley Fort, Birmingham -1.9384,52.451": {
+"at": [
+-1.9384,
+52.451
+],
+"km": 0.0,
+"map": "Metchley Roman Fort, Vincent Drive, Bournbrook, Metchley, Bi"
+},
+"Templeborough -1.3856,53.4182": {
+"at": [
+-1.3856,
+53.4182
+],
+"km": 0.0,
+"map": "Templeborough, Rotherham, South Yorkshire, England, S60 1DX,"
+}
+},
+"why": "before"
+},
+"r-sarnhelen": {
+"at": {
+"Betws-y-Coed -3.8251,53.0942": {
+"at": [
+-3.8251,
+53.0942
+],
+"km": 0.0,
+"map": "Betws-y-coed, Conwy, Cymru / Wales, United Kingdom"
+},
+"Caerhun -3.8405,53.2169": {
+"at": [
+-3.8405,
+53.2169
+],
+"km": 0.0,
+"map": "Caerhun, Ty'n y Groes, Conwy, Cymru / Wales, United Kingdom"
+},
+"Carmarthen -4.3116,51.8591": {
+"at": [
+-4.3116,
+51.8591
+],
+"km": 0.0,
+"map": "Carmarthen, Sir Gaerfyrddin, Cymru / Wales, SA31 1RT, United"
+},
+"Dolgellau -3.8856,52.7427": {
+"at": [
+-3.8856,
+52.7427
+],
+"km": 0.0,
+"map": "Dolgellau, Gwynedd, Cymru / Wales, LL40 1PS, United Kingdom"
+},
+"Llanio -4.0815,52.4188": {
+"at": [
+-4.0815,
+52.4188
+],
+"km": 0.0,
+"map": "Llanio, North Road, Aberystwyth, Ceredigion, Cymru / Wales, "
+},
+"Pumsaint -3.9609,52.0478": {
+"at": [
+-3.9609,
+52.0478
+],
+"km": 0.0,
+"map": "Pumsaint, Sir Gaerfyrddin, Cymru / Wales, SA19 8YT, United K"
+},
+"Tomen y Mur -3.9264,52.9295": {
+"at": [
+-3.9264,
+52.9295
+],
+"km": 0.0,
+"map": "Tomen Y Mur Roman Fort, Roman Road, Maentwrog, Gwynedd, Cymr"
+}
+},
+"why": "before"
+},
+"r-slimhor": {
+"at": {
+"Clonard -7.0218,53.4513": {
+"at": [
+-7.0218,
+53.4513
+],
+"km": 0.0,
+"map": "Clonard, The Municipal District of Trim, County Meath, Leins"
+},
+"Clonmacnoise -7.9857,53.3263": {
+"at": [
+-7.9857,
+53.3263
+],
+"km": 0.0,
+"map": "Clonmacnoise, Pilgrim's Path, Clonmacnoise, Clonmacnoise ED,"
+},
+"Dublin -6.2606,53.3494": {
+"at": [
+-6.2606,
+53.3494
+],
+"km": 0.0,
+"map": "Dublin, County Dublin, Leinster, Éire / Ireland"
+},
+"Durrow -7.5107,53.3304": {
+"at": [
+-7.5107,
+53.3304
+],
+"km": 0.0,
+"map": "Durrow, The Municipal District of Tullamore, County Offaly, "
+},
+"Galway -9.0491,53.2744": {
+"at": [
+-9.0491,
+53.2744
+],
+"km": 0.0,
+"map": "Cathair na Gaillimhe, County Galway, Connacht, Éire / Irelan"
+}
+},
+"why": "before"
+},
+"r-stane": {
+"at": {
+"Bignor -0.5992,50.9204": {
+"at": [
+-0.5992,
+50.9204
+],
+"km": 0.0,
+"map": "Bignor, Chichester, West Sussex, England, United Kingdom"
+},
+"Chichester -0.7792,50.8365": {
+"at": [
+-0.7792,
+50.8365
+],
+"km": 0.0,
+"map": "Chichester, Apuldram, Chichester, West Sussex, England, Unit"
+},
+"Dorking -0.3307,51.2325": {
+"at": [
+-0.3307,
+51.2325
+],
+"km": 0.0,
+"map": "Dorking, Mole Valley, Surrey, England, United Kingdom"
+},
+"Ewell -0.2512,51.3502": {
+"at": [
+-0.2512,
+51.3502
+],
+"km": 0.0,
+"map": "Ewell, Epsom and Ewell, Surrey, England, KT17 1TZ, United Ki"
+},
+"London Bridge -0.0877,51.508": {
+"at": [
+-0.0877,
+51.508
+],
+"km": 0.0,
+"map": "London Bridge, Fisherman's Hall Wharf, Leadenhall Market, Mo"
+},
+"Pulborough -0.5098,50.9576": {
+"at": [
+-0.5098,
+50.9576
+],
+"km": 0.0,
+"map": "Pulborough, Marehill, Horsham, West Sussex, England, United "
+}
+},
+"why": "before"
+},
+"r-stanegate": {
+"at": {
+"Carlisle -2.9362,54.8948": {
+"at": [
+-2.9362,
+54.8948
+],
+"km": 0.0,
+"map": "Carlisle, Cumberland, England, United Kingdom"
+},
+"Corbridge -2.0176,54.974": {
+"at": [
+-2.0176,
+54.974
+],
+"km": 0.0,
+"map": "Corbridge, Northumberland, North East, England, United Kingd"
+},
+"Vindolanda -2.3608,54.9911": {
+"at": [
+-2.3603,
+54.9914
+],
+"km": 0.05,
+"map": "Castra Vindolanda, Stanegate, Henshaw, Bardon Mill, Northumb"
+}
+},
+"why": "before"
+},
+"r-stonestreet": {
+"at": {
+"Canterbury 1.0819,51.2786": {
+"at": [
+1.0803,
+51.28
+],
+"km": 0.19,
+"map": "Canterbury, Kent, England, CT1 2JA, United Kingdom"
+},
+"Lympne 1.0207,51.0683": {
+"at": [
+1.0273,
+51.0758
+],
+"km": 0.95,
+"map": "Lympne, Newingreen, Folkestone and Hythe, Kent, England, Uni",
+"old": 1
+}
+},
+"why": "before"
+},
+"r-watling": {
+"at": {
+"Canterbury 1.0803,51.28": {
+"at": [
+1.0803,
+51.28
+],
+"km": 0.0,
+"map": "Canterbury, Kent, England, CT1 2JA, United Kingdom"
+},
+"Dover 1.3134,51.1251": {
+"at": [
+1.3134,
+51.1251
+],
+"km": 0.0,
+"map": "Dover, Kent, England, CT16 1NB, United Kingdom"
+},
+"London Bridge -0.0877,51.508": {
+"at": [
+-0.0877,
+51.508
+],
+"km": 0.0,
+"map": "London Bridge, Fisherman's Hall Wharf, Leadenhall Market, Mo"
+},
+"Rochester 0.5036,51.389": {
+"at": [
+0.5049,
+51.3884
+],
+"km": 0.11,
+"map": "Rochester, Kent, England, United Kingdom"
+},
+"St Albans -0.338,51.7531": {
+"at": [
+-0.338,
+51.7531
+],
+"km": 0.0,
+"map": "St Albans, Hertfordshire, England, United Kingdom"
+},
+"Wroxeter -2.6466,52.6713": {
+"at": [
+-2.6466,
+52.6713
+],
+"km": 0.0,
+"map": "Wroxeter, Shropshire, England, SY5 6PH, United Kingdom"
+}
+},
+"why": "before"
+},
+"saintbury": {
+"at": {
+"Saintbury -1.8312,52.0604": {
+"at": [
+-1.8317,
+52.0547
+],
+"km": 0.63,
+"map": "Saintbury, Cotswold, Gloucestershire, England, United Kingdo",
+"old": 1
+},
+"Saintbury Cross -1.8311,52.0606": {
+"at": [
+-1.8311,
+52.0606
+],
+"km": 0.0,
+"map": "Saintbury Cross, B4632, Saintbury, Weston-sub-Edge, Cotswold"
+},
+"Seven Wells -1.8283,52.01": {
+"at": [
+-1.8283,
+52.01
+],
+"km": 0.0,
+"map": "Seven Wells, Chipping Campden, Cotswold, Gloucestershire, En"
+}
+},
+"why": "before"
+},
+"silbury": {
+"at": {
+"Avebury -1.8542,51.4286": {
+"at": [
+-1.8517,
+51.4286
+],
+"km": 0.17,
+"map": "Avebury Stone Circle, High Street, Avebury Trusloe, Beckhamp"
+},
+"Bincknoll Castle -1.8462,51.5123": {
+"at": [
+-1.8459,
+51.512
+],
+"km": 0.04,
+"map": "Bincknoll Castle, Chaddington Lane, Broad Town, Wiltshire, E"
+},
+"Marden Henge -1.8711,51.3229": {
+"at": [
+-1.8695,
+51.3249
+],
+"km": 0.25,
+"map": "Marden Henge, Hatfields, Marden, Wiltshire, England, SN10 3R"
+},
+"Silbury Hill -1.8574,51.4157": {
+"at": [
+-1.8574,
+51.4157
+],
+"km": 0.0,
+"map": "Silbury Hill, Avebury Trusloe, Beckhampton, Avebury, Wiltshi"
+}
+},
+"why": "before"
+},
+"sky-ballochroy-cara": {
+"at": {
+"Ballochroy -5.614,55.712": {
+"at": [
+-5.619,
+55.7097
+],
+"km": 0.4,
+"map": "Ballochroy, Argyll and Bute, Alba / Scotland, United Kingdom"
+},
+"Cara Island -5.75,55.636": {
+"at": [
+-5.7523,
+55.6326
+],
+"km": 0.4,
+"map": "Cara, Argyll and Bute, Alba / Scotland, United Kingdom"
+}
+},
+"why": "before"
+},
+"sky-ballochroy-jura": {
+"at": {
+"Ballochroy -5.614,55.712": {
+"at": [
+-5.619,
+55.7097
+],
+"km": 0.4,
+"map": "Ballochroy, Argyll and Bute, Alba / Scotland, United Kingdom"
+},
+"Corra Bheinn, Jura -5.957,55.918": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-boscawen": {
+"at": {
+"Boscawen-Un -5.6193,50.0898": {
+"at": [
+-5.6193,
+50.0898
+],
+"km": 0.0,
+"map": "Boscawen-Un Stone Circle, A30, Catchall, St Buryan, Lamorna "
+},
+"Midwinter sunrise -5.576,50.0669": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-bryncelli": {
+"at": {
+"Bryn Celli Ddu -4.2361,53.2077": {
+"at": [
+-4.2361,
+53.2077
+],
+"km": 0.0,
+"map": "Bryn Celli Ddu Chambered Tomb, Plas Llwynonn, Cefn-bach, Lla"
+},
+"Midsummer sunrise -4.1921,53.2323": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-clava": {
+"at": {
+"Clava Cairns -4.0744,57.4737": {
+"at": [
+-4.0737,
+57.4731
+],
+"km": 0.08,
+"map": "Balnuaran of Clava, C22, Clava, Newlands of Culloden, Highla"
+},
+"Midwinter sunset -4.1181,57.4463": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-dowth": {
+"at": {
+"Dowth -6.4502,53.7037": {
+"at": [
+-6.4504,
+53.7038
+],
+"km": 0.02,
+"map": "Dowth, L1607, Mellifont ED, The Municipal District of Laytow"
+},
+"Midwinter sunset -6.4943,53.6788": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-drombeg": {
+"at": {
+"Drombeg -9.087,51.5646": {
+"at": [
+-9.0901,
+51.566
+],
+"km": 0.27,
+"map": "Drombeg, Kilfaughnabeg, West Cork, County Cork, Munster, Éir"
+},
+"Midwinter sunset -9.1307,51.5409": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-grange": {
+"at": {
+"Grange stone circle -8.5419,52.5142": {
+"at": [
+-8.5419,
+52.5142
+],
+"km": 0.0,
+"map": "Grange Stone Circle, R512, Holycross, Grange, The Municipal "
+},
+"Midsummer sunrise -8.498,52.5384": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-knockroe": {
+"at": {
+"Knockroe -7.3997,52.4317": {
+"at": [
+-7.399,
+52.4322
+],
+"km": 0.07,
+"map": "Knockroe, L5099, Killamery, The Municipal District of Callan"
+},
+"Midwinter sunset -7.4436,52.4076": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-longmeg": {
+"at": {
+"Long Meg and Her Daughters -2.6677,54.7279": {
+"at": [
+-2.6674,
+54.7281
+],
+"km": 0.03,
+"map": "Long Meg and her Daughters, Drovers Mount, Hunsonby, Little "
+},
+"Midwinter sunset -2.7119,54.7024": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-loughcrew": {
+"at": {
+"Cairn T -7.1125,53.7447": {
+"at": [
+-7.1123,
+53.7447
+],
+"km": 0.01,
+"map": "Cairn T, L2800-7, Stonefield ED, The Municipal District of K"
+},
+"Sunrise at the equinox -7.0517,53.7447": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-maeshowe": {
+"at": {
+"Maeshowe -3.1882,58.9966": {
+"at": [
+-3.1882,
+58.9965
+],
+"km": 0.01,
+"map": "Maes Howe, Stoneyhill Road, Bimbister, Orkney Islands, Alba "
+},
+"Midwinter sunset -3.231,58.968": {
+"old": 1
+}
+},
+"why": "before"
+},
+"sky-newgrange": {
+"at": {
+"Midwinter sunrise -6.4315,53.6698": {
+"old": 1
+},
+"Newgrange -6.4756,53.6947": {
+"at": [
+-6.4756,
+53.6947
+],
+"km": 0.0,
+"map": "Newgrange, L1608, Mellifont ED, The Municipal District of La"
+}
+},
+"why": "before"
+},
+"sky-stoney": {
+"at": {
+"Midwinter sunrise -2.338,51.2898": {
+"old": 1
+},
+"Stoney Littleton -2.3817,51.3133": {
+"at": [
+-2.3941,
+51.3076
+],
+"km": 1.07,
+"map": "Stoney Littleton, Shoscombe, Bath and North East Somerset, W",
+"old": 1
+}
+},
+"why": "before"
+},
+"solstice": {
+"at": {
+"Castle Ditches -2.0537,51.0544": {
+"at": [
+-2.055,
+51.0558
+],
+"km": 0.18,
+"map": "Castle Ditches, Swallowcliffe, Wiltshire, England, United Ki"
+},
+"Grovely Castle -1.932,51.1213": {
+"at": [
+-1.9322,
+51.121
+],
+"km": 0.04,
+"map": "Grovely Castle, Wilton Road, Little Langford, Steeple Langfo"
+},
+"Sidbury Hill -1.6918,51.2542": {
+"at": [
+-1.6912,
+51.2539
+],
+"km": 0.05,
+"map": "Sidbury Hill, Tidworth, Wiltshire, England, United Kingdom"
+},
+"Stonehenge -1.8262,51.1789": {
+"at": [
+-1.8262,
+51.1788
+],
+"km": 0.01,
+"map": "Stonehenge, A303, Amesbury, Wiltshire, England, SP4 7DE, Uni"
+}
+},
+"why": "before"
+},
+"stavenue": {
+"at": {
+"King Barrow Ridge -1.801,51.1826": {
+"at": [
+-1.8088,
+51.1809
+],
+"km": 0.58,
+"map": "King Barrow Ridge, A303, Amesbury, Wiltshire, England, SP4 7",
+"old": 1
+},
+"Stonehenge -1.8262,51.1789": {
+"at": [
+-1.8262,
+51.1788
+],
+"km": 0.01,
+"map": "Stonehenge, A303, Amesbury, Wiltshire, England, SP4 7DE, Uni"
+},
+"The River Avon -1.7968,51.1711": {
+"at": [
+-1.7979,
+51.0703
+],
+"km": 11.21,
+"map": "River Avon, The Close, Salisbury, Wiltshire, England, SP1 1B",
+"old": 1
+},
+"The elbow -1.8197,51.1834": {
+"old": 1
+}
+},
+"why": "before"
+},
+"stcursus": {
+"at": {
+"The long barrow at the eastern end -1.8046,51.1877": {
+"old": 1
+},
+"Western end -1.8456,51.1853": {
+"old": 1
+}
+},
+"why": "before"
+},
+"stmichael": {
+"at": {
+"Avebury -1.8542,51.4286": {
+"at": [
+-1.8517,
+51.4286
+],
+"km": 0.17,
+"map": "Avebury Stone Circle, High Street, Avebury Trusloe, Beckhamp"
+},
+"Brent Tor -4.1625,50.6032": {
+"at": [
+-4.1425,
+50.592
+],
+"km": 1.88,
+"map": "Dartmoor Gliding Society, Brentor Road, Mary Tavy, West Devo",
+"old": 1
+},
+"Burrow Mump -2.916,51.0706": {
+"at": [
+-2.9161,
+51.0705
+],
+"km": 0.01,
+"map": "Burrow Mump, Burrowbridge, Somerset, England, TA7 0FA, Unite"
+},
+"Bury St Edmunds 0.719,52.244": {
+"at": [
+0.7125,
+52.246
+],
+"km": 0.5,
+"map": "Bury St Edmunds, West Suffolk, Suffolk, England, United King"
+},
+"Glastonbury Tor -2.6986,51.1444": {
+"at": [
+-2.6988,
+51.1447
+],
+"km": 0.04,
+"map": "Glastonbury Tor, Glastonbury, Somerset, England, BA6 8BG, Un"
+},
+"Hopton 1.73,52.539": {
+"at": [
+1.7289,
+52.5394
+],
+"km": 0.09,
+"map": "Hopton-on-Sea, Great Yarmouth, Norfolk, England, NR31 9BH, U"
+},
+"St Michael's Mount -5.478,50.1169": {
+"at": [
+-5.4776,
+50.1176
+],
+"km": 0.08,
+"map": "Saint Michael's Mount, St. Michael's Mount, Longrock, Kernow"
+},
+"The Hurlers -4.458,50.516": {
+"at": [
+-4.4562,
+50.5141
+],
+"km": 0.25,
+"map": "The Hurlers, Grasmere Lane, Minions, Linkinhorne, Kernow / C"
+}
+},
+"why": "before"
+},
+"stpauls": {
+"at": {
+"St Bride's -0.1058,51.5138": {
+"at": [
+-0.106,
+51.5138
+],
+"km": 0.01,
+"map": "St. Bride's Avenue, West Smithfield, Blackfriars, City of Lo"
+},
+"St Dunstan's, Stepney -0.0417,51.5169": {
+"at": [
+-0.0417,
+51.5168
+],
+"km": 0.01,
+"map": "St Dunstan's, Stepney High Street, Ratcliffe, Stepney, Londo"
+},
+"St Helen's Bishopsgate -0.0817,51.5148": {
+"at": [
+-0.0817,
+51.5148
+],
+"km": 0.0,
+"map": "St Helen's Bishopsgate, Great St. Helens, Leadenhall Market,"
+},
+"St Paul's Cathedral -0.0983,51.5139": {
+"at": [
+-0.0985,
+51.5138
+],
+"km": 0.02,
+"map": "St Paul's Cathedral, St Paul's Churchyard, West Smithfield, "
+},
+"Temple Church -0.1104,51.5132": {
+"at": [
+-0.1102,
+51.5133
+],
+"km": 0.02,
+"map": "Temple Church, Church Court, Inner and Middle Temples, City "
+}
+},
+"why": "before"
+},
+"strand": {
+"at": {
+"St Clement Danes -0.1139,51.5131": {
+"at": [
+-0.1138,
+51.5131
+],
+"km": 0.01,
+"map": "St Clement Danes, Strand, St Clement Danes, Covent Garden, C"
+},
+"St Dunstan-in-the-West -0.1102,51.5142": {
+"at": [
+-0.1102,
+51.5142
+],
+"km": 0.0,
+"map": "St Dunstan-in-the-West, 186a, Fleet Street, Blackfriars, Cit"
+},
+"St Martin-in-the-Fields -0.1269,51.5089": {
+"at": [
+-0.1267,
+51.5088
+],
+"km": 0.02,
+"map": "St Martin-in-the-Fields, 5, St Martin's Place, Westminster, "
+},
+"St Mary le Strand -0.1169,51.5122": {
+"at": [
+-0.1168,
+51.5122
+],
+"km": 0.01,
+"map": "St Mary le Strand, Strand, St Clement Danes, Covent Garden, "
+}
+},
+"why": "before"
+},
+"thornborough": {
+"at": {
+"Thornborough north -1.5697,54.2157": {
+"at": [
+-1.5766,
+54.2141
+],
+"km": 0.48,
+"map": "North Lake, Nosterfield, Thornborough, West Tanfield, North "
+},
+"Thornborough south -1.556,54.2043": {
+"at": [
+-1.4153,
+54.3226
+],
+"km": 16.02,
+"map": "South Thornborough Farm, Romanby, North Yorkshire, York and ",
+"old": 1
+}
+},
+"why": "before"
+},
+"uffington": {
+"at": {
+"Dragon Hill -1.5675,51.5803": {
+"at": [
+-1.5675,
+51.5799
+],
+"km": 0.04,
+"map": "Dragon Hill, Vale of White Horse, Oxfordshire, England, Unit"
+},
+"Uffington -1.56,51.6025": {
+"at": [
+-1.5626,
+51.6009
+],
+"km": 0.25,
+"map": "Uffington, Vale of White Horse, Oxfordshire, England, United"
+},
+"Uffington Castle -1.5693,51.575": {
+"at": [
+-1.5691,
+51.575
+],
+"km": 0.01,
+"map": "Uffington Castle, The Ridgeway, Uffington, Vale of White Hor"
+}
+},
+"why": "before"
+},
+"w1": {
+"at": {
+"Birdlip -2.1079,51.8275": {
+"at": [
+-2.1089,
+51.8278
+],
+"km": 0.08,
+"map": "Birdlip, Cotswold, Gloucestershire, England, GL4 8BN, United"
+},
+"Breinton Camp -2.7705,52.0512": {
+"say": "The scheduled earthwork, SO 4726 3948 (gatehouse-gazetteer.info). Watkins wrote \"Breinton Camp and Ford\""
+},
+"Colva Hill -3.1798,52.1909": {
+"at": [
+-3.1801,
+52.1908
+],
+"km": 0.02,
+"map": "Colva Hill, Powys, Cymru / Wales, United Kingdom"
+},
+"Holme Lacy -2.6559,52.0107": {
+"at": [
+-2.6499,
+52.0179
+],
+"km": 0.9,
+"map": "Holme Lacy, Herefordshire, England, United Kingdom",
+"old": 1
+},
+"Yatton -2.5349,51.9733": {
+"at": [
+-2.5327,
+51.9732
+],
+"km": 0.15,
+"map": "Yatton, Herefordshire, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"w2": {
+"at": {
+"Brimpsfield Castle -2.0877,51.8135": {
+"say": "The castle on the open map"
+},
+"Dinedor Cross -2.7015,52.0191": {
+"say": "The hamlet on the open map. Watkins wrote \"Dinedor Cross, Tump\""
+},
+"Gloucester Cathedral -2.2465,51.8674": {
+"at": [
+-2.2467,
+51.8673
+],
+"km": 0.02,
+"map": "Gloucester Cathedral, Cathedral Close, City Centre, Gloucest"
+},
+"Gwaunceste Hill -3.2329,52.1917": {
+"at": [
+-3.2329,
+52.1917
+],
+"km": 0.0,
+"map": "Gwaunceste Hill, Powys, Cymru / Wales, United Kingdom"
+},
+"Michaelchurch-on-Arrow -3.1009,52.1489": {
+"at": [
+-3.1016,
+52.1489
+],
+"km": 0.05,
+"map": "Michaelchurch on Arrow, Powys, Cymru / Wales, HR5 3QD, Unite"
+}
+},
+"why": "before"
+},
+"w3": {
+"at": {
+"Colva -3.1726,52.1695": {
+"at": [
+-3.1706,
+52.1709
+],
+"km": 0.21,
+"map": "Colva, Gladestry, Powys, Cymru / Wales, HR5 3RA, United King"
+},
+"Gwaunceste Hill -3.2329,52.1917": {
+"at": [
+-3.2329,
+52.1917
+],
+"km": 0.0,
+"map": "Gwaunceste Hill, Powys, Cymru / Wales, United Kingdom"
+},
+"Llanthony Secunda Priory -2.256,51.859": {
+"at": [
+-2.2558,
+51.8597
+],
+"km": 0.08,
+"map": "Llanthony Secunda Priory, Saint Ann Way, Linden, Gloucester,"
+},
+"Monnington on Wye -2.9174,52.0868": {
+"at": [
+-2.9163,
+52.0864
+],
+"km": 0.09,
+"map": "Monnington on Wye, Herefordshire, England, HR4 7NL, United K"
+},
+"West Tump -2.1299,51.8176": {
+"at": [
+-2.1299,
+51.8176
+],
+"km": 0.0,
+"map": "West Tump, Buckholt Road, Brimpsfield, Cotswold, Gloucesters",
+"say": "Historic England 1016078, SO 9114 1323"
+}
+},
+"why": "before"
+},
+"w4": {
+"at": {
+"Arthur's Stone -2.9953,52.0823": {
+"at": [
+-3.0,
+52.0842
+],
+"km": 0.38,
+"map": "Arthur's Stone Lane, Dorstone, Herefordshire, England, HR3 6",
+"say": "The tomb at Dorstone, SO 318 431. The Arthur's Stone with a light of its own is another one"
+},
+"Great Malvern Priory -2.3286,52.1105": {
+"at": [
+-2.3286,
+52.1105
+],
+"km": 0.0,
+"map": "Great Malvern Priory, Priory Steps, Great Malvern, Malvern, "
+},
+"Moccas -2.9391,52.0791": {
+"at": [
+-2.9393,
+52.0787
+],
+"km": 0.05,
+"map": "Moccas, Herefordshire, England, United Kingdom"
+},
+"Pipe and Lyde -2.7149,52.0921": {
+"at": [
+-2.7157,
+52.0921
+],
+"km": 0.05,
+"map": "Pipe and Lyde, Herefordshire, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"w5": {
+"at": {
+"Hay Bluff -3.1027,52.0229": {
+"at": [
+-3.1027,
+52.0229
+],
+"km": 0.0,
+"map": "Hay Bluff, Powys, Cymru / Wales, United Kingdom"
+},
+"Mathon -2.3908,52.1099": {
+"at": [
+-2.3906,
+52.1096
+],
+"km": 0.04,
+"map": "Mathon, Herefordshire, England, United Kingdom"
+},
+"North Hill -2.3382,52.1151": {
+"at": [
+-2.3383,
+52.1151
+],
+"km": 0.01,
+"map": "North Hill, Malvern Hills, Worcestershire, England, WR14 4LX"
+},
+"Stretton Grandison -2.5317,52.0915": {
+"at": [
+-2.5401,
+52.0928
+],
+"km": 0.59,
+"map": "Stretton Grandison, Herefordshire, England, United Kingdom",
+"old": 1
+}
+},
+"why": "before"
+},
+"w6": {
+"at": {
+"Clyro -3.1492,52.0853": {
+"at": [
+-3.1485,
+52.0863
+],
+"km": 0.12,
+"map": "Clyro, Powys, Cymru / Wales, HR3 5HZ, United Kingdom"
+},
+"Croft Ambrey -2.8159,52.2966": {
+"at": [
+-2.8162,
+52.2966
+],
+"km": 0.02,
+"map": "Croft Ambrey, B4362, Croft and Yarpole, Lucton, Herefordshir"
+},
+"Llowes -3.1797,52.0671": {
+"at": [
+-3.1783,
+52.0673
+],
+"km": 0.1,
+"map": "Llowes, Powys, Cymru / Wales, HR3 5JA, United Kingdom"
+},
+"Slwch Tump -3.3745,51.9462": {
+"at": [
+-3.3756,
+51.947
+],
+"km": 0.12,
+"map": "Slwch Tump, Brecon, Powys, Cymru / Wales, LD3 7RR, United Ki"
+}
+},
+"why": "before"
+},
+"w7": {
+"at": {
+"Bailey Hill -3.1083,52.3454": {
+"at": [
+-3.1126,
+52.3426
+],
+"km": 0.43,
+"map": "Bailey Hill, Powys, Cymru / Wales, LD7 1TE, United Kingdom"
+},
+"Fownhope -2.6151,52.0083": {
+"at": [
+-2.6185,
+52.0098
+],
+"km": 0.29,
+"map": "Fownhope, Herefordshire, England, United Kingdom"
+},
+"Holmer -2.7191,52.0772": {
+"at": [
+-2.7222,
+52.0771
+],
+"km": 0.21,
+"map": "Holmer, Holmer & Shelwick, Herefordshire, England, HR1 1RE, "
+},
+"May Hill -2.4438,51.8892": {
+"at": [
+-2.4442,
+51.8894
+],
+"km": 0.04,
+"map": "May Hill, Forest of Dean, Gloucestershire, England, GL17 0RF"
+},
+"Presteigne -3.0058,52.2718": {
+"at": [
+-3.006,
+52.2724
+],
+"km": 0.07,
+"map": "Presteigne, Powys, Cymru / Wales, LD8 2UG, United Kingdom"
+}
+},
+"why": "before"
+},
+"w8": {
+"at": {
+"Almeley -2.9763,52.1589": {
+"at": [
+-2.9765,
+52.1583
+],
+"km": 0.07,
+"map": "Almeley, Herefordshire, England, United Kingdom"
+},
+"Glascwm Hill -3.2163,52.1645": {
+"at": [
+-3.256,
+52.1749
+],
+"km": 2.95,
+"map": "Little Hill, Glascwm, Powys, Cymru / Wales, United Kingdom",
+"old": 1
+},
+"Weobley -2.875,52.1596": {
+"at": [
+-2.8725,
+52.1591
+],
+"km": 0.18,
+"map": "Weobley, Herefordshire, England, United Kingdom"
+}
+},
+"why": "before"
+},
+"winchester": {
+"at": {
+"St Catherine's Hill -1.3106,51.0463": {
+"at": [
+-1.3108,
+51.0463
+],
+"km": 0.01,
+"map": "St. Catherine's Hill, Winchester, Hampshire, England, SO23 9"
+},
+"Tidbury Ring -1.3393,51.1836": {
+"old": 1
+},
+"Winchester Cathedral -1.3134,51.0607": {
+"at": [
+-1.3132,
+51.0607
+],
+"km": 0.01,
+"map": "Winchester Cathedral, Cathedral Close, The Close, Winchester"
+}
+},
+"why": "before"
+}
+}

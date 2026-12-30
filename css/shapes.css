@@ -2,7 +2,11 @@
 .sh-head.geo{display:block;padding:0 14px 8px;max-height:62dvh;overflow:hidden}
 .sh-head.geo b{display:block}.sh-head.geo .g-n{font-size:1.5rem;line-height:1.1}
 .sh-head.geo small{font-size:.92rem}
-.g-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 38px 4px -8px}
+.g-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-8px 38px 4px -8px}
+/* low: its name and the arrows, and nothing else. In the middle, what's under the heading waits until the card is pulled up */
+.g-low{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 44px 2px 0}.sh-head.geo .g-low small{font-size:.82rem}
+#sheet:not(.low) .g-low,#sheet.low .sh-head.geo>:not(.g-low){display:none}
+#sheet[data-snap="card"]:not(.drag) .sh-head.geo+.sh-body{visibility:hidden}
 .g-bar button,.g-lk{border:0;background:none;color:var(--wisp);cursor:pointer;min-height:44px}
 .g-to{display:flex;align-items:center;gap:7px;padding:0 8px;min-width:0;text-align:left;font-size:.98rem}.g-to i{font-style:normal}.g-to span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}
 .g-ar{display:flex;align-items:center;flex:none}.g-ar button{width:44px;display:grid;place-items:center;padding:0}.g-ar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sh-head.geo .g-ar small{white-space:nowrap;font-size:.86rem}
@@ -19,3 +23,6 @@
 .lt.geo{width:13px;height:13px;border-radius:50%;background:none;border:1.5px solid var(--c);box-shadow:0 0 7px 0 var(--c)}
 /* with a shape open, the night's own picture steps aside */
 #nights{transition:opacity .3s}.geo-on #nights{opacity:0}
+
+/* a short phone: a light's words are cut to what fits above the bar, and are whole when the card is pulled up */
+@media(max-height:640px){#sheet[data-snap="card"] .g-sh,#sheet[data-snap="card"] .g-tag{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2}#sheet[data-snap="card"] .g-sp .g-tag{-webkit-line-clamp:3}#sheet[data-snap="card"] .g-sp img{height:84px}.sh-head.geo{max-height:70dvh}}
