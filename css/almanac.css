@@ -56,3 +56,6 @@
 #al-bo h3.ruled{margin-top:30px;padding-top:26px;border-top:1px solid var(--moss)}#al-at button{padding:0}
 /* the line about a place under an old day: words with a link in them, and never a card's box */#year .cal .yold .om a{display:inline;position:static;height:auto;padding:0;background:none;border:0;border-radius:0;color:inherit;text-decoration:underline;text-decoration-color:var(--lichen);text-underline-offset:3px}#year .cal .yold .om canvas{display:none}
 /* a line above who's out tonight, like the other parts (James, 30 December, 16:17) */#al-close:not(:empty){margin-top:34px;padding-top:26px;border-top:1px solid var(--moss)}#al-close>h2:first-child{margin-top:0}/* the town box is on top of it, and has the line when it shows */#al-town:not([hidden])+#al-close{border-top:0;padding-top:0}#al-close+#al-at{margin-top:12px;padding-top:0;border-top:0}
+
+/* the old saying under the intro, when there is one that fits */
+#al-say{margin:22px 0 26px;padding-left:16px;border-left:2px solid #6d5f3f}#al-say[hidden]{display:none}
