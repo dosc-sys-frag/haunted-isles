@@ -14,6 +14,7 @@ body.page[data-page=account],body.page[data-page=""]{background:#05070d}
 .fy-in input:focus{outline:0;border-color:#e9a24a;box-shadow:0 0 0 1px #e9a24a,0 0 26px rgba(233,162,74,.22)}
 .fy-in .btn{min-height:46px;justify-content:center;background:rgba(212,143,102,.16);border-color:rgba(233,162,74,.75);color:#f3c9a0;font-size:.95rem;margin-top:6px}.fy-in .btn:disabled{opacity:.45}
 .fy-q{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}.fy-q button,.fy-q a{min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:400 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center}
+.fj-did{display:flex;flex-wrap:wrap;gap:0 22px}.fj-did button{min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .fy-m{min-height:1.5em;color:#e9c08a!important;margin:8px 0 0!important}
 @media(min-width:760px){.fy-pic{height:62svh}}
 /* signed in: what is theirs, by the light of the lantern */
