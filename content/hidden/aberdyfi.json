@@ -291,7 +291,7 @@
    "b": [
     {
      "t": "p",
-     "x": "[[row|The king pushed off]], and went out towards the crying."
+     "x": "The king pushed off, and went out towards the crying."
     }
    ]
   },
@@ -319,7 +319,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Sixteen towns had drowned in one night, and there wasn't a coin between them. Whenever one of their coins turns up he goes back, and takes somebody across. But Mererid still won't come to the boat. It was she who let the sea in, and she thinks that [[fill|they're all still down there]]."
+     "x": "Sixteen towns had drowned in one night, and [[fill|there wasn't a coin between them]]. Whenever one of their coins turns up he goes back, and takes somebody across. But Mererid still won't come to the boat. It was she who let the sea in, and she thinks that they're all still down there."
     }
    ]
   },
@@ -349,7 +349,7 @@
    "b": [
     {
      "t": "p",
-     "x": "He keeps one coin for her. On quiet nights he takes the boat out over the place where the towns were, and [[over|holds up his lantern]], and [[dark|waits for her to stop crying.]]"
+     "x": "He keeps one coin for her. [[over|On quiet nights]] he takes the boat out over the place where the towns were, and holds up his lantern, and [[dark|waits for her to stop crying.]]"
     }
    ]
   }

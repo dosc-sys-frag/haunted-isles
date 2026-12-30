@@ -6,7 +6,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, P = {}, NAMES = ["bay", "room", "street", "stones", "door", "ripple", "light", "lake", "arch", "sea", "ferry", "ferry_dark"];
 
   Scenes.deep = function (cv) {
-    const g = cv.getContext("2d"); let W = 0, H = 0, lid = null, dot = null, vig = null, last = 0, gone = 0, wet = { down: -1, sea: -1, fill: -1, over: -1, dark: -1, leave: -1, row: -1 }, busy = false, lvl = 0, shut = 0, gush = 0, was = false, wx = 0, wy = 0, low = null, lg = null;
+    const g = cv.getContext("2d"); let W = 0, H = 0, lid = null, dot = null, vig = null, last = 0, gone = 0, wet = { down: -1, sea: -1, fill: -1, over: -1, dark: -1, leave: -1, row: -1, him: -1 }, busy = false, lvl = 0, shut = 0, gush = 0, was = false, wx = 0, wy = 0, low = null, lg = null;
     NAMES.forEach((n) => { if (P[n]) return; const i = (P[n] = new Image()); i.decoding = "async"; i.onload = () => { i.ok = true; if (n === "door" && W) planks(); if (calm) window.dispatchEvent(new Event("resize")); }; i.src = "img/" + (/^ferry/.test(n) ? "" : "ab_") + n + ".webp"; });
     /* a picture filling the screen. fx, fy: the part of it that stays in view. z: how close */
     function fill(i, fx, fy, z, a, c) { if (!i.ok || a < 0.004) return null; const k = Math.max(W / i.width, H / i.height) * z, w = W / k, h = H / k, x = clamp(fx * i.width - w / 2, 0, i.width - w), y = clamp(fy * i.height - h / 2, 0, i.height - h); (c || g).globalAlpha = a; (c || g).drawImage(i, x, y, w, h, 0, 0, W, H); (c || g).globalAlpha = 1; return { x, y, k }; }
@@ -140,11 +140,16 @@
       const X = x + Math.cos(tilt) * h * 1.3 + Math.sin(tilt) * h * 0.7, Y = y + Math.sin(tilt) * h * 1.3 - Math.cos(tilt) * h * 0.7, f = 0.88 + 0.12 * Math.sin(t * 3.7) * Math.sin(t * 1.3); g.globalCompositeOperation = "lighter"; glow(X, Y, h * 3.4, "255,172,84", 0.3 * a * f); glow(X, Y, h * 0.62, "255,190,104", 0.9 * a * f); glow(X, Y, h * 0.2, "255,240,208", a * f); g.globalCompositeOperation = "source-over"; return [X, Y];
     }
     /* the open sea by night, and him going out over it: close to when he pushes off, and a long way out by the end. k is how far he has got */
-    function out(s, t, a) {
-      const i = P.sea, k = gone, port = W < H, v = fill(i, port ? 0.39 : 0.5, 0.6, port ? 1.14 : 1.06, a); if (!v) return; const hz = (0.765 * i.height - v.y) * v.k, mx = (0.365 * i.width - v.x) * v.k;
-      glitter(t, mx, hz + H * 0.004, i.width * 0.16 * v.k, H - hz, 60, 0.5 * a); glow((0.365 * i.width - v.x) * v.k, (0.33 * i.height - v.y) * v.k, H * 0.26, "176,212,208", 0.12 * a * (0.8 + 0.2 * Math.sin(t * 0.3)));
-      /* he goes some of the way across, from left to right, and fades as the next words come up (James, 30 December 2026). Not away into the distance, and not all the way over */ const h = port ? Math.min(H * 0.085, W * 0.19) : H * 0.085, x = mix(W * (port ? 0.2 : 0.27), W * (port ? 0.62 : 0.52), k), y = hz + H * (port ? 0.085 : 0.12) + Math.sin(t * 0.8) * h * 0.05, him = a * (1 - ease((s.away || 0) * 1.5)), L = boat(x, y, h, t, him, Math.sin(t * 0.62) * 0.035);
-      if (L) shine(L, y, h, t, him, 2.1);
+    function out(t, a, him) {
+      if (a < 0.004) return; const port = W < H, V = night(t, a, H * (port ? 0.54 : 0.58), port ? 0.42 : 0, port ? 0.00086 : 0.00072), h = port ? Math.min(H * 0.095, W * 0.2) : H * 0.1;
+      /* he goes some of the way across, from left to right (James, 30 December 2026: not away into the distance, and not all the way over). He's in the middle of the screen, where the words don't sit on him, and he stays until the next ones have come up */
+      const x = mix(W * (port ? 0.3 : 0.42), W * (port ? 0.66 : 0.62), gone), y = V.hz + H * (port ? 0.088 : 0.1) + Math.sin(t * 0.8) * h * 0.05, L = boat(x, y, h, t, a * him, Math.sin(t * 0.62) * 0.035); if (L) shine(L, y, h, t, a * him, 2.1);
+    }
+    /* the open sea by night, with its horizon at hz, and the water going down into the dark below the picture. mx: where the moon's path is, across the screen (0: wherever it falls). z: how big */
+    function night(t, a, hz, mx, z) {
+      const i = P.sea, k = Math.max(W * 1.02 / i.width, H * z), w = i.width * k, h = i.height * k, x = clamp((mx || 0.44) * W - 0.365 * w, W - w, 0), y = hz - 0.765 * h, low = y + h; if (!i.ok) return { hz };
+      g.globalAlpha = a; g.fillStyle = "#020a0f"; g.fillRect(0, 0, W, H); g.drawImage(i, x, y, w, h); const F = g.createLinearGradient(0, hz + H * 0.03, 0, low); F.addColorStop(0, "rgba(2,10,15,0)"); F.addColorStop(0.92, "rgba(2,10,15,1)"); F.addColorStop(1, "rgba(2,10,15,1)"); g.fillStyle = F; g.fillRect(0, hz + H * 0.03, W, low - hz - H * 0.03 + 2);
+      glitter(t, x + 0.365 * w, hz + H * 0.004, w * 0.13, H * 0.2, 46, 0.45 * a); glow(x + 0.365 * w, y + 0.33 * h, H * 0.2, "176,212,208", 0.12 * a * (0.8 + 0.2 * Math.sin(t * 0.3))); g.globalAlpha = 1; return { hz };
     }
     /* the lantern's light on the water, under the boat */
     function shine(L, y, h, t, a, far) { g.globalCompositeOperation = "lighter"; g.fillStyle = "#ffb765"; for (let q = 0; q < 16; q++) { const e = q / 16, d = Math.sin(t * (1.1 + (q % 5) * 0.23) + q * 1.9); if (d < -0.3) continue; const w = h * (0.5 + 0.7 * ((q * 0.618) % 1)) * (1 - e * 0.4); g.globalAlpha = a * 0.5 * (1 - e) * (0.5 + 0.5 * d); g.fillRect(L[0] - w / 2 + Math.sin(t + q * 2.3) * h * 0.12, y + h * (0.14 + e * far), w, Math.max(1, h * 0.03)); } g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
@@ -152,20 +157,18 @@
     const DEEP = [[-0.17, 0.15, 0.8], [0.09, 0.12, 0.6], [-0.06, 0.21, 1], [0.19, 0.2, 0.75], [0.03, 0.29, 1.15], [-0.2, 0.27, 0.9], [0.14, 0.33, 0.95], [-0.1, 0.36, 1.1], [0.24, 0.29, 0.7], [-0.27, 0.19, 0.6]];
     /* the end: up on the top of the water again, by moonlight, with him sitting quite still over the place where the towns were. o: it has come. d: their lights go out, one after another, and his is the only one left. It was the bottom of the boat, seen from under it, until 30 December 2026: "quite clunky to finish on and the hull is quite harsh" (James) */
     function above_it(t, o, d) {
-      if (o < 0.004) return; const i = P.sea, port = W < H, k = Math.max(W * 1.02 / i.width, H * 0.00072), w = i.width * k, h = i.height * k, hz = H * (port ? 0.4 : 0.5), X = port ? W * 0.5 : W * 0.44, x = clamp(X - 0.365 * w, W - w, 0), y = hz - 0.765 * h, low = y + h;
-      g.globalAlpha = o; g.fillStyle = "#020a0f"; g.fillRect(0, 0, W, H); g.drawImage(i, x, y, w, h); const F = g.createLinearGradient(0, hz + H * 0.03, 0, low); F.addColorStop(0, "rgba(2,10,15,0)"); F.addColorStop(0.92, "rgba(2,10,15,1)"); F.addColorStop(1, "rgba(2,10,15,1)"); g.fillStyle = F; g.fillRect(0, hz + H * 0.03, W, low - hz - H * 0.03 + 2);
-      glitter(t, x + 0.365 * w, hz + H * 0.004, w * 0.13, H * 0.2, 46, 0.45 * o); glow(x + 0.365 * w, y + 0.33 * h, H * 0.2, "176,212,208", 0.12 * o * (0.8 + 0.2 * Math.sin(t * 0.3)));
+      if (o < 0.004) return; const port = W < H, hz = H * (port ? 0.4 : 0.5), X = port ? W * 0.5 : W * 0.44; night(t, o, hz, port ? 0.5 : 0, 0.00072);
       g.globalCompositeOperation = "lighter"; const by = hz + H * 0.085; DEEP.forEach(([a, b, z], n) => { const on = o * (1 - ease(d * 3.4 - ((n * 7) % 10) * 0.26)); if (on < 0.01) return; const f = 0.75 + 0.25 * Math.sin(t * (0.9 + n * 0.17) + n * 2), lx = X + a * H + Math.sin(t * 0.7 + n * 1.7) * H * 0.004, ly = by + b * H + Math.sin(t * 0.5 + n) * H * 0.002; glow(lx, ly, H * 0.05 * z, "214,170,96", 0.34 * on * f); glow(lx, ly, H * 0.013 * z, "255,214,146", 0.6 * on * f); }); g.globalCompositeOperation = "source-over";
       const bh = port ? Math.min(H * 0.092, W * 0.2) : H * 0.105, B = by + Math.sin(t * 0.7) * bh * 0.035, L = boat(X, B, bh, t * 0.35, o, Math.sin(t * 0.5) * 0.022); if (L) { shine(L, B, bh, t, o, 2.4); g.globalCompositeOperation = "lighter"; glow(L[0], L[1], bh * 5, "255,176,92", 0.13 * o); g.globalCompositeOperation = "source-over"; } g.globalAlpha = 1;
     }
-    /* the drowned town again, from down in the street, and then up to where he is */
-    function sunk(s, t) { const o = ease(s.over || 0); if (o < 0.996) { g.globalAlpha = 1; g.fillStyle = "#03141a"; g.fillRect(0, 0, W, H); street({ lamps: 1, tower: 0.55 }, t, 1); } above_it(t, o, s.dark || 0); }
+    /* the drowned town again, from down in the street */
+    function sunk(t) { g.globalAlpha = 1; g.fillStyle = "#03141a"; g.fillRect(0, 0, W, H); street({ lamps: 1, tower: 0.55 }, t, 1); }
 
     function draw(s, t) {
       const dt = clamp(t - last, 0, 0.1); last = t; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#04070a"; g.fillRect(0, 0, W, H);
-      busy = false; const dw = pace("down", s.down || 0, 6, dt), wl = s.well || 0, lk = s.lake || 0, bd = s.bed || 0, sa = pace("sea", s.sea || 0, 5, dt), fl = pace("fill", s.fill || 0, 8, dt), ov = pace("over", fl > 0.8 ? s.over || 0 : 0, 6, dt), dk = pace("dark", ov > 0.6 ? s.dark || 0 : 0, 7, dt); if (wl < 0.02) { lvl = 0; gush = 0; was = false; }
+      busy = false; const dw = pace("down", s.down || 0, 6, dt), wl = s.well || 0, lk = s.lake || 0, bd = s.bed || 0, sa = pace("sea", s.sea || 0, 5, dt), fl = pace("fill", s.fill || 0, 6.5, dt), ov = pace("over", fl > 0.4 ? s.over || 0 : 0, 4, dt), dk = pace("dark", ov > 0.7 ? s.dark || 0 : 0, 6, dt); if (wl < 0.02) { lvl = 0; gush = 0; was = false; }
       if (wl < 0.995 && lk < 0.995 && bd < 0.995) { if (dw < 0.99) above(s, t, 1); rising(dw, t, () => { g.fillStyle = "#03141a"; g.fillRect(0, 0, W, H); street(s, t, 1); }); }
-      if (wl > 0.004 && lk < 0.995 && sa < 0.985) well(s, t, dt, wl); lake(s, t, lk); if (sa > 0.004 && bd < 0.995) rising(sa, t, () => sea(t)); hall(s, t, bd, pace("leave", s.leave || 0, 9, dt)); lantern(s, t, ease(s.ferry || 0) * bd); { /* he goes over by himself, at his own pace */ const rw = pace("row", s.row || 0, 4.5, dt); if (rw < 0.02) gone = 0; else gone = calm ? 0.4 : Math.min(1, gone + dt / 20); } { const rw = wet.row; if (fl < 0.99) out(s, t, ease(rw) * bd); } if (bd > 0.9 && fl > 0.004) rising(fl, t, () => sunk({ over: ov, dark: dk }, t));
+      if (wl > 0.004 && lk < 0.995 && sa < 0.985) well(s, t, dt, wl); lake(s, t, lk); if (sa > 0.004 && bd < 0.995) rising(sa, t, () => sea(t)); hall(s, t, bd, pace("leave", s.leave || 0, 9, dt)); lantern(s, t, ease(s.ferry || 0) * bd); { /* he goes over by himself, at his own pace */ const rw = pace("row", s.row || 0, 4, dt); if (rw < 0.02) gone = 0; else gone = calm ? 0.4 : Math.min(1, gone + dt / 20); } { const rw = wet.row; if (fl < 0.99) out(t, ease(rw) * bd, 1 - ease(pace("him", rw > 0.95 && (s.away || 0) > 0.7 ? 1 : 0, 2.5, dt))); } if (bd > 0.9 && fl > 0.004 && ov < 0.996) rising(fl, t, () => sunk(t)); above_it(t, ease(ov), dk);
       g.fillStyle = vig; g.fillRect(0, 0, W, H);
     }
     return { size, draw, quick: (s) => (s.well || 0) > 0.3 || busy };
