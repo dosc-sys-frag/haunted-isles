@@ -165,5 +165,11 @@
   "place": "organ",
   "kind": "place",
   "try": []
+ },
+ {
+  "place": "gloddaeth",
+  "kind": "place",
+  "try": [],
+  "note": "The wood above Gloddaeth Hall, bare trees or mist"
  }
 ]

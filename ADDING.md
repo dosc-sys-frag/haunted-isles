@@ -225,7 +225,7 @@ The shapes that people have seen in the land, as a layer on the map with its own
 - **From far out they're faint while everything is on** (James, 28 December), and come up on zooming in, or straight away when the button is tapped, like the coloured lights. **The icon for tonight only shows while its own kind of place does,** so it isn't there with the shapes alone.
 - **The lines are light and never drawn** (James, 28 December: "a bit too vector", "a little bit more softer in places"). `line()` in `js/shapes.js` lays mist along each one and a thread that comes and goes, and nothing on the layer has a hard edge.
 - **No names are written on the map.** The card says what everything is (James, same day). From far out a shape that's too small to see is a little ring of light, and it can be tapped.
-- **What's on it:** `on` names the places that the shape is made of. Every full place within `near` miles is added by itself under "Close to it", so a new place joins in without being told.
+- **Places on the shape:** `on` names the places that the shape is made of. Every full place within `near` miles is added by itself under "Places nearby", so a new place joins in without being told.
 - **A point with no entry of its own** has an id that starts with `x-`, a few words in `x` that make sense read alone, and the id of the nearest story in `near`. When it gets an entry, take the `x-` id off the point and put the place's id in `on`.
 - **Say whose idea it was.** Never that the land made it, and never that it's proved.
 - **The way back:** a place opened from a shape has the shape's name at the top, and that and the phone's own Back both return to the same light.
@@ -408,6 +408,10 @@ Agreed with James on 25 December 2026, after mock-ups. A screen is for reading t
 - **Order:** the words, then what it leads to (the lines it is on, what is nearby), then the sources. On a short haunting or old stone, the lines and nearby places come straight after the words. On a line, "What is a ley line?" is a closed fold-out below its places.
 - **The other pages follow it too** (25 December, 14:30): "Make this a road trip" is the warm one on each trail of the Trails page; on a trip page it is Directions on your own trip and "Keep this trip" on one that was sent to you; "Send me a code" on the sign-in page; the first of the two links at the foot of a page. No button is filled solid, in amber or in blue. The chosen filter is a blue tint with an outline, not solid blue. The title screen has no amber button (James, 25 December, 14:36: "it draws too much attention to it... I want to give them jumping off points"): "Start with" is pale blue, then a link to Places, then one line saying what the site holds. The amber words on the Scariest list are gradings, not buttons, and stay.
 - A place opened from a ley or road has "← The line" (or road, or path) at the top and goes back to it.
+
+## Headings, buttons and small messages
+
+James, 29 December 2026, on "Where it's done" over the wassail's places: "horrible language". **A heading names the thing. It never says "it" or "this"** and leaves the reader to work out what, and it has to be right for every page that uses it: a wassail, a Burry Man and a hooden horse all end on "See it for yourself". **A message says what happened and what to do, as a person would,** not what the computer did: "We couldn't find that. Try a town, a county or a ghost", never "Nothing matches", "at this address" or "couldn't be fetched". **The line at the top of a page isn't a list of what's on it.** The same goes for the text shown when a page is shared.
 
 ## A person's own page
 

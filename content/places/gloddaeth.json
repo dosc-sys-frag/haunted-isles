@@ -1,0 +1,58 @@
+{
+ "id": "gloddaeth",
+ "n": "Gloddaeth Wood",
+ "pl": "near Llandudno, Conwy",
+ "nat": "Wales",
+ "k": "haunt",
+ "era": "1800s",
+ "lat": 53.3112,
+ "lon": -3.7905,
+ "tag": "Something came through the wood to a man who was up a tree with a gun",
+ "text": [
+  "Thomas Davies was sitting in an oak tree in Gloddaeth Wood with his gun, waiting for a fox. The parishes round there paid half a crown for every one that was killed, and he'd found a den with cubs in it, right opposite the tree. He knew that the vixen would come out to hunt when it was dark and quiet.",
+  "What he heard instead was a scream from the direction of the sea, \"Oh, oh\", like a man in trouble. Boats were often wrecked along there. But it was a long way off, and Davies decided that it was none of his business and stayed where he was. Then he heard it again, nearer, and after that it was coming through the wood towards him.",
+  "The crying stopped a few yards from his tree, and he saw something naked standing there, with eyes that burned like fire. It crouched down and it stood up again, and it never once took its eyes off him. He thought of shooting it, but he didn't dare. He kept shutting his eyes, and every time he opened them it was still there.",
+  "At about four in the morning, while his eyes were shut, a cock crowed at a farm. He opened them, and it had gone… or had it?"
+ ],
+ "visit": "A footpath goes up between the houses at Penrhynside and into the wood, along the old boundary wall of Gloddaeth Hall. The hall is a school now, so keep to the path. It can be hard going after heavy rain.",
+ "grade": {
+  "last": "No single date",
+  "by": "Thomas Davies, who was up a tree with a gun, waiting for a fox",
+  "temper": 4,
+  "place": 1
+ },
+ "src": [
+  [
+   "Elias Owen, Welsh Folk-lore, 1887, at Project Gutenberg",
+   "https://www.gutenberg.org/files/20096/20096.txt"
+  ],
+  [
+   "Mysterious Britain, the Gloddaeth ghost",
+   "https://www.mysteriousbritain.co.uk/hauntings/the-gloddaeth-ghost/"
+  ],
+  [
+   "A walk through the wood, Car Free Walks",
+   "https://www.carfreewalks.org/walks/993/little_orme_to_penrhynside"
+  ]
+ ],
+ "checked": "2026-12-29",
+ "claims": [
+  {
+   "says": "Thomas Davies, the oak, the den, half a crown, the cry from the sea, naked with eyes like fire a dozen yards off, cock crow at about four. Printed in 1887",
+   "src": "https://www.gutenberg.org/files/20096/20096.txt"
+  },
+  {
+   "says": "The footpath into the wood and the boundary wall",
+   "src": "https://www.carfreewalks.org/walks/993/little_orme_to_penrhynside"
+  }
+ ],
+ "im": {
+  "f": "wood_gloddaeth",
+  "w": 960,
+  "h": 720,
+  "own": 1,
+  "cap": "Thomas Davies up the oak with his gun, and what came through the wood"
+ },
+ "looked": "Wikimedia Commons (it was refusing searches on 29 December 2026) and Hugging Face, which had nothing of the wood. Drawn for the site",
+ "ex": null
+}
