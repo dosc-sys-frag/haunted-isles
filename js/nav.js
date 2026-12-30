@@ -41,6 +41,12 @@
   const menu = document.createElement("div"); menu.className = "sn-menu"; menu.id = "sn-menu"; menu.hidden = true;
   menu.innerHTML = MORE.map((p) => link(p, false) + (p[0] === "account" ? SIGNIN : "")).join("");
   document.body.appendChild(shade); document.body.appendChild(menu);
+  /* the site's icon on somebody's phone: js/phone.js says how. Only on a phone, and never once it's been opened from the icon */
+  { const U = navigator.userAgent, phone = /iPhone|iPad|iPod|Android/.test(U) || (/Macintosh/.test(U) && navigator.maxTouchPoints > 1); let ask = null; addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ask = e; });
+    if (phone && !navigator.standalone && !matchMedia("(display-mode:standalone)").matches) {
+      const go = async (b) => { set(false); if (ask) { const a = ask; ask = null; a.prompt(); return; } if (!window.OnPhone) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/phone.js"; s.onload = ok; s.onerror = no; document.head.append(s); }).catch(() => {}); if (window.OnPhone) OnPhone(b); };
+      menu.insertAdjacentHTML("beforeend", '<button type="button" class="sn-put"><span>Add this site to your phone</span></button>'); document.querySelectorAll("[data-put]").forEach((x) => { x.hidden = false; }); document.querySelectorAll(".sn-put").forEach((b) => b.addEventListener("click", () => go(b)));
+    } }
   const btn = nav.querySelector(".sn-more");
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };
   btn.addEventListener("click", () => set(menu.hidden));

@@ -856,6 +856,8 @@ The wailing ghost, chosen by James on 29 December 2026. There are two drawings o
 
 ## The sound
 
+**Add this site to your phone** (James, 30 December 2026, 17:55: "creating an icon on someone's desktop on their phone"). It's last in the More menu, and at the foot of the almanac. It's only there on a phone, and not once the site has been opened from its icon. `js/nav.js` shows it, and `js/phone.js` says how, one way for an iPhone and another for Android. If Apple or Google moves a button, change the steps there. The icon itself is `site.webmanifest`.
+
 **One sound for the whole site, and one switch** (James, 28 December 2026, 15:29: "it just literally plays, not based on page, but across the entire thing. And you get a sound thing that you can just turn it off by"). It's at the end of `js/nav.js`, so every page with the menu has it: the button is at the top right on a phone, in the bar on a computer, and in the More menu. The map, the Fireside tales, the stories and the camera page keep a sound of their own, with the same night in it, and use the same switch (`hi-sound`). The almanac adds only its weather.
 
 - It plays once somebody has opened the title screen or pressed a sound button on this visit, never to somebody who has just come in from a search.
