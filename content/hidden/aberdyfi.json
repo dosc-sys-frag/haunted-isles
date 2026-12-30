@@ -285,7 +285,8 @@
     "ferry": 1,
     "lit": 1,
     "fill": 1,
-    "row": 1
+    "row": 1,
+    "away": 1
    },
    "m": {
     "weep": 0.7,
@@ -314,7 +315,8 @@
     "fill": 1,
     "row": 1,
     "over": 1,
-    "dark": 1
+    "dark": 1,
+    "away": 1
    },
    "m": {
     "weep": 0.7,
