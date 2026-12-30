@@ -69,7 +69,7 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
   body.page{padding-top:var(--navh);padding-bottom:40px}
 }
 /* room for every link in the bar. Narrower than this, the rest are under More, as they are on a phone */
-@media(min-width:1240px){.sn-more{display:none}.sn-wide{display:flex!important}.sn-links>a{padding:0 12px}.sn-menu,.sn-shade{display:none!important}}
+@media(min-width:1400px){.sn-more{display:none}.sn-wide{display:flex!important}.sn-links>a{padding:0 12px}.sn-menu,.sn-shade{display:none!important}}
 .glyph{display:block;width:100%;height:100%;background:radial-gradient(60% 50% at 50% 62%,rgba(169,216,210,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.stones{background:radial-gradient(60% 50% at 50% 62%,rgba(207,186,92,.25),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.strange{background:radial-gradient(60% 50% at 50% 62%,rgba(212,143,102,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
@@ -289,7 +289,6 @@ html.ly-on{overflow:hidden}
 #site-snd[data-now="play"] .wv{animation:snd 2.6s ease-in-out infinite}@keyframes snd{50%{opacity:.35}}#site-snd[data-now="wait"] .wv{opacity:.3}#site-snd[data-now="wait"]::after{content:"Tap for sound";position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;font:400 .9rem/1 var(--caps);color:var(--bone);background:rgba(10,14,18,.7);padding:8px 10px;border-radius:99px;pointer-events:none}.sn-links #site-snd[data-now="wait"]::after{display:none}@media(prefers-reduced-motion:reduce){#site-snd .wv{animation:none!important}}
 
 /* ---- a phone's bar and lantern (James, 28 December 2026). The bar is five places to go, with the camera page in the middle in amber, and a line over the one they're on. Everything else is behind the lantern, top right on every page ---- */
-.sn-veil{display:none!important}
 @media(max-width:899.98px){
   /* no blur on the bar here: with it, the lantern inside the bar couldn't be fixed to the top of the screen */
   .site-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,16,15,.98)}

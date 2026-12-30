@@ -16,7 +16,7 @@
   };
   /* the almanac is in the bar (James, 28 December 2026).
      On a phone the bar is Almanac, Map, Veil, Tales, Trips, and everything else is behind the lantern at the top right of every page (James, 28 December, 17:48: "Build on the test site now", after mock-ups).
-     Second sight is the page that's held up to look through (veil.html). It was Veil until 29 December 2026, 17:24, when James chose this: it's an old belief of these islands, and it says what the button does. It's amber, in the middle, the same size as the rest ("I think we should do the level one"), and a computer's bar leaves it out, because the page is for something that can be held up */
+     Second sight is the page that's held up to look through (veil.html). It was Veil until 29 December 2026, 17:24, when James chose this: it's an old belief of these islands, and it says what the button does. It's amber, in the middle, the same size as the rest ("I think we should do the level one"). A computer's bar has it as well since 30 December, when its page there was made for looking round from a chair */
   const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Second sight", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
