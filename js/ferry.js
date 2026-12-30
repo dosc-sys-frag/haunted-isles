@@ -24,7 +24,7 @@
     });
   })();
 
-  const WHY = { email: "That email address doesn't look right.", wait: "One was just sent. Give it a minute, then try again.", off: "The ferryman isn't here yet. Try again later.", offline: "There's no signal. Try again in a minute." }, why = (e) => WHY[e] || "That didn't work. Try again in a minute.";
+  const WHY = { email: "That email address doesn't look right.", wait: "One was just sent. Give it a minute, then try again.", hour: "That's as many codes as we can send for now. Try again in an hour.", day: "We've sent all the emails that we can for today. Try again tomorrow. You don't have to sign in for the stories, the map or the almanac.", off: "The ferryman isn't here yet. Try again later.", offline: "There's no signal. Try again in a minute." }, why = (e) => WHY[e] || "That didn't work. Try again in a minute.";
   /* "gmsil.com": one letter wrong, missing, extra or swapped in an address that a lot of people have. The code would go to nobody, and they'd sit waiting for it. mail.com, email.com and ymail.com are real, so they're left alone */
   const MAILS = ["gmail.com", "googlemail.com", "hotmail.com", "hotmail.co.uk", "outlook.com", "live.co.uk", "yahoo.com", "yahoo.co.uk", "icloud.com", "btinternet.com"], REAL = MAILS.concat("mail.com", "email.com", "ymail.com", "rocketmail.com");
   const oneOff = (a, b) => { let i = 0, j = 0; while (i < a.length && a[i] === b[i]) i++; while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++; const x = a.slice(i, a.length - j), y = b.slice(i, b.length - j); return (x.length < 2 && y.length < 2) || (x.length === 2 && y.length === 2 && x[0] === y[1] && x[1] === y[0]); };
@@ -75,7 +75,7 @@
       b.disabled = true; say("Sending");
       /* only a tick is remembered: an empty box must never turn off the news of somebody who already gets it */
       mem("hi-news", n && n.checked ? JSON.stringify({ county: $("#fjs").value.trim().slice(0, 60), wording: NEWS, at: Date.now() }) : null);
-      const r = await Account.ask(email); if (r.ok) return code(); b.disabled = false; say(why(r.error)); if (r.error === "wait") later();
+      const r = await Account.ask(email); if (r.ok) return code(); b.disabled = false; say(why(r.error)); if (/^(wait|hour|day)$/.test(r.error)) later();
     });
   }
   function start() {
