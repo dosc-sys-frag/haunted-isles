@@ -48,28 +48,69 @@
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
   let snap = "peek";
-  const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight,
+  const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26 + (chosen() ? room() : 0)), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight,
     /* card: only as tall as the card that comes up when a light is touched */ card: () => Math.min(Math.round(innerHeight * 0.52), 26 + head.offsetHeight + (body.firstElementChild ? body.firstElementChild.offsetHeight + 16 : 0)) };
+  /* something on the map has been chosen: a place, a stone, a crop circle, a ley. Its name stays on the map until it's put away or another is touched (James, 30 December 2026). A shape of Secret geometry has its own ways, in js/shapes.js */
+  const chosen = () => st.view !== "list" && st.view !== "shape", isLow = () => !wide() && snap === "slim" && chosen();
+  /* the space under the name when the card is low. The raised button in the bar only gets in the way of a last line that runs as far as the middle, so only that one is lifted clear of it */
+  function room() { const t = head.querySelector("small") || head.querySelector("b"); if (!t) return 2; const r = document.createRange(); r.selectNodeContents(t); const q = [...r.getClientRects()], foot = Math.max(...q.map((x) => x.bottom)); return q.some((x) => foot - x.bottom < 4 && x.right > innerWidth / 2 - 40) ? 24 : 2; }
   const sheetPx = () => (wide() ? 0 : visible[snap]());
-  function setSnap(s) { snap = s; sheet.dataset.snap = s; sheet.classList.toggle("shut", s === "peek" && !wide()); if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
+  function setSnap(s) { snap = s; sheet.dataset.snap = s; sheet.classList.toggle("shut", s === "peek" && !wide()); if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.inert = shut; sheet.classList.toggle("low", isLow()); body.inert = isLow(); $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. */
   function closeSheet() { history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" ? 64 : 30 });
   const offs = () => { const p = padding(); return [(p.left - p.right) / 2, (p.top - p.bottom) / 2]; };
+  /* THREE HEIGHTS ON A PHONE, and any flick moves one step, whatever has been touched and wherever the finger started (James, 30 December 2026, 19:33: "flicking up and flicking down produced different results for different ones"):
+       low: its name, just above the bar.   up: the card.   full: the whole entry.
+     A place, a short haunting and an old stone all go low, card, full and back the same way. What has no card (a ley, a crop circle, a hollow way) has half of its entry in the middle instead. It only goes away from low, or with its cross. */
+  const up_ = () => (st.view === "card" ? "card" : "half");
+  /* a whole entry becomes its card again on the way down. Where they'd read to is kept, for when they go back up */
+  let readTo = null;
+  function toCard(s) { const o = curThing(); if (!o) return setSnap(s === "card" ? "half" : s); readTo = { x: o.x, y: body.scrollTop }; openCard(o, { snap: s, via: cameFrom }); }
+  const down_ = () => (snap === "full" ? toCard("card") : snap === "slim" ? closeSheet() : snap === "half" ? toCard("slim") : setSnap("slim"));
+  const rise_ = () => (snap === "slim" ? raise() : snap === "card" ? readCard() : setSnap("full"));
+  /* they're looking round the map: the card gets out of the way and waits */
+  function lower() { if (!wide() && chosen() && snap !== "peek" && snap !== "slim") toCard("slim"); }
+  /* is it on the bit of the map that can be seen? */
+  const inView = (at) => { const q = map.project(at), foot = innerHeight - (parseFloat(getComputedStyle(sheet).bottom) || 58) - sheetPx(); return q.x > 24 && q.x < innerWidth - 24 && q.y > 190 && q.y < foot - 14; };
+  /* and up again, with the map brought back to it if they've wandered off */
+  function raise() {
+    setSnap(up_()); if (!map || !chosen()) return;
+    if (pinned) { const at = pinned.getLngLat(); if (!inView(at)) map.easeTo({ center: at, offset: offs(), duration: 600 }); }
+    else if (st.view === "ley") { const v = map.getBounds(), l = leyById[st.cur]; if (l && !l.ll.some((q) => v.contains(q))) fitLey(l); }
+  }
   (function drag() {
-    let y0 = 0, t0 = 0, start = 0, moved = false, on = false;
+    let y0 = 0, t0 = 0, start = 0, moved = false, on = false, way = [], hush = 0;
     const cur = () => new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42;
-    const down = (e) => { if (wide() || (e.currentTarget === head && e.target.closest("button,a"))) return; on = true; moved = false; y0 = e.clientY; start = cur(); sheet.classList.add("drag"); e.currentTarget.setPointerCapture(e.pointerId); };
-    const move = (e) => { if (!on) return; const dy = e.clientY - y0; if (Math.abs(dy) > 4) moved = true; const max = sheet.offsetHeight; t0 = Math.max(0, Math.min(max, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
-    const up = (e) => { if (!on) return; on = false; sheet.classList.remove("drag");
-      /* a card: a tap on its top or a pull upwards opens the whole entry, and a pull down puts it away */
-      if (snap === "card") { const dy = t0 - start; if (!moved || dy < -40) readCard(); else if (dy > 40) closeSheet(); else setSnap("card"); return; }
-      if (!moved) { setSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half"); return; }
-      const dy = t0 - start, vis = sheet.offsetHeight - t0;
-      if (dy > 50) { if (snap === "half" || vis < visible.half() * 0.75) closeSheet(); else setSnap("half"); }
-      else setSnap(dy < -50 ? "full" : snap); };
-    for (const h of [$("#grab"), head]) { h.addEventListener("pointerdown", down); h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up); }
+    const begin = (y, t) => { on = true; moved = false; y0 = y; way = [[y, t]]; start = t0 = cur(); };
+    const pull = (y, t) => { const dy = y - y0; if (!moved) { if (Math.abs(dy) < 6) return; moved = true; sheet.classList.add("drag"); } way.push([y, t]); t0 = Math.max(0, Math.min(sheet.offsetHeight, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
+    const drop = (lost, t) => { if (!on) return; on = false; sheet.classList.remove("drag"); if (!moved) return; hush = performance.now(); if (lost) return setSnap(snap);
+      /* which way: how it was going in the last tenth of a second, or if it had all but stopped, how far it has come */
+      const last = way[way.length - 1], from = way.find((w) => last[1] - w[1] <= 100) || last, v = t - last[1] < 90 && last[1] > from[1] ? (last[0] - from[0]) / (last[1] - from[1]) : 0, dy = last[0] - y0;
+      const dir = Math.abs(v) > 0.25 ? Math.sign(v) : Math.abs(dy) > 24 ? Math.sign(dy) : 0;
+      if (!dir || dir * dy <= 0) return setSnap(snap);
+      if (st.view === "list") { if (dir < 0) setSnap("full"); else if (snap === "full") setSnap("half"); else closeSheet(); return; }
+      if (dir > 0) down_(); else rise_(); };
+    /* a tap on the top of it */
+    const tap = () => { hush = performance.now(); if (snap === "full") { if (st.view === "list" || st.view === "shape") setSnap("half"); else down_(); } else if (st.view === "list") setSnap("full"); else rise_(); };
+    /* anywhere on it but the words: the handle, the name, the arrows, the cross, and the space under the name. A pull that starts on a button moves the card, and doesn't press it */
+    sheet.addEventListener("pointerdown", (e) => { if (wide() || !e.isPrimary || body.contains(e.target)) return; begin(e.clientY, e.timeStamp); });
+    sheet.addEventListener("pointermove", (e) => { if (!on || mine) return; const was = moved; pull(e.clientY, e.timeStamp); if (moved && !was) try { sheet.setPointerCapture(e.pointerId); } catch (x) {} });
+    sheet.addEventListener("pointerup", (e) => { if (!on || mine) return; const still = !moved, b = e.target.closest("button:not(#grab),a"); drop(false, e.timeStamp); if (still && !b) tap(); }); sheet.addEventListener("pointercancel", () => { if (!mine) drop(true); });
+    $("#grab").addEventListener("click", (e) => { if (!e.detail && !wide()) tap(); });   /* from a keyboard */
+    /* the end of a pull, or the tap that brought it up, mustn't press what has come up under the finger */
+    sheet.addEventListener("click", (e) => { if (e.detail && performance.now() - hush < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+    /* The words and the picture move it as well. In full, only from the very top of the words and downwards: anywhere else that scrolls them, so that nobody loses their place */
+    let a = null, mine = false;
+    body.addEventListener("touchstart", (e) => { if (mine) { mine = false; drop(true); } a = !wide() && chosen() && e.touches.length === 1 && !e.target.closest("audio,video,input,textarea") ? { x: e.touches[0].clientX, y: e.touches[0].clientY, top: body.scrollTop <= 0, t: e.timeStamp } : null; }, { passive: true });
+    body.addEventListener("touchmove", (e) => {
+      if (!a) return; const q = e.touches[0], dx = q.clientX - a.x, dy = q.clientY - a.y;
+      if (!mine) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; if (Math.abs(dx) > Math.abs(dy) || !e.cancelable || !(snap === "card" || (a.top && (dy > 0 || snap === "half")))) { a = null; return; } mine = true; begin(a.y, a.t); }
+      e.preventDefault(); pull(q.clientY, e.timeStamp);
+    }, { passive: false });
+    body.addEventListener("touchend", (e) => { a = null; if (mine) { mine = false; drop(false, e.timeStamp); } }); body.addEventListener("touchcancel", () => { a = null; if (mine) { mine = false; drop(true); } });
     addEventListener("resize", () => setSnap(snap));
+    new ResizeObserver(() => { if (isLow() && !on) setSnap("slim"); }).observe(head);   /* a longer name, or a shorter one */
   })();
 
   /* ---------- filters ---------- */
@@ -132,7 +173,7 @@
 
   /* ---------- list view ---------- */
   function renderList() {
-    sentBy = null; cardBack = false; if (snap === "card") setSnap("half");
+    sentBy = null; cardBack = false; stay = null; if (snap === "card" || isLow()) setSnap("half");
     spot(null); st.view = "list"; st.cur = null; nameButton();
     let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !lined() && !only("witch") && !only("hollow");
     const geo = shapes && ((sch && shapes.rows(townQ() ? matchWhole : matchQ)) || (!sch && st.on.has("geo") && lined() && shapes.rows()));
@@ -222,10 +263,13 @@
   let cardBack = false, cardList = [], cardAt = 0;
   const curThing = () => (st.view === "place" && byId[st.cur] ? { t: "p", x: byId[st.cur] } : st.view === "haunt1" && H[st.cur] ? { t: "h", x: H[st.cur] } : st.view === "anc1" && A[st.cur] ? { t: "a", x: A[st.cur] } : null);
   const ARROW = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500l7.500 7.500L9 19.500"/></svg>'];
-  function openCard(o) {
+  /* go: { snap, via } when a whole entry is becoming its card again. via is the ley, road or shape that it was opened from, so that the way back to it isn't lost */
+  let cameFrom = null, cardVia = null, stay = null;
+  function openCard(o, go) {
+    const keep = go ? go.snap === "slim" : isLow();   /* somebody going from light to light with the card down isn't interrupted: it stays down, and the map stays as far out as they have it */
     const x = o.x, at = [x.lon, x.lat], same = (q) => q.t === o.t && q.x === x; let i = cardList.findIndex(same);
     if (i < 0) { cardList = things().filter((q) => q.t !== "f").map((q) => Object.assign(q, { km: kmBetween(at, [q.lon, q.lat]) })).sort((a, b) => a.km - b.km).slice(0, 40); i = cardList.findIndex(same); if (i < 0) { cardList.unshift(o); i = 0; } }
-    cardAt = i; cardBack = false; viaLine = null; onShape = false; st.view = "card"; st.cur = o.t === "p" ? x.id : x.i;
+    cardAt = i; cardBack = false; viaLine = stay = null; cardVia = go ? go.via : null; onShape = !!cardVia && cardVia[0] === "#"; if (!go) readTo = null; st.view = "card"; st.cur = o.t === "p" ? x.id : x.i;
     history.replaceState(null, "", "#" + (o.t === "p" ? "p-" : o.t === "h" ? "s-" : "a-") + x.id);
     if (o.t === "p") More(x).catch(() => {});   /* the rest of it, ready for "Read about it" */
     const kind = o.t === "p" ? KIND[x.k][0] : o.t === "h" ? "Haunting" : ANC[x.g], pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : "", tag = o.t === "p" ? x.tag : o.t === "h" ? x.t : x.s;
@@ -233,9 +277,10 @@
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openCard(q); }));
     const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + pc + '.jpg"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + "</div>");
     c.querySelectorAll('[data-a="read"]').forEach((b) => b.addEventListener("click", readCard));
-    body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap("card");
+    body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap(keep ? "slim" : "card");
     if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
-    map.easeTo({ center: at, zoom: Math.max(map.getZoom(), clear_(x, 34, 9)), offset: offs(), duration: 600 });
+    if (go) { if (!keep && !inView(at)) map.easeTo({ center: at, offset: offs(), duration: 600 }); }
+    else if (!keep) map.easeTo({ center: at, zoom: Math.max(map.getZoom(), clear_(x, 34, 9)), offset: offs(), duration: 600 }); else if (!inView(at)) map.easeTo({ center: at, offset: offs(), duration: 600 });
   }
   /* one ghost of several at the same place. Its own few words, on a phone and a computer alike, and the way on is to the whole story */
   function openGhost(g) {
@@ -244,12 +289,14 @@
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openGhost(q.x); }));
     const c = el("div", "card", (sentBy ? '<div class="d-top">' + backTo(sentBy[0]) + "</div>" : "") + '<p class="cd-tag" style="margin-top:0">' + esc(g.tag) + "</p><p>" + esc(g.t) + "</p>" + (g.a ? "<p>" + esc(g.a) + "</p>" : "") + '<div class="cd-go"><button type="button" class="cd-read" data-a="whole">Read about ' + esc(g.p.n) + "</button>" + "</div>");
     if (sentBy) { c.querySelector('[data-a="back"]').addEventListener("click", goBack); fitBack(c.querySelector(".d-top")); }
-    c.querySelector('[data-a="whole"]').addEventListener("click", () => { spot(null); if (wide()) openPlace(g.p.id); else { openPlace(g.p.id); setSnap("half"); } });
+    c.querySelector('[data-a="whole"]').addEventListener("click", () => { spot(null); if (wide()) openPlace(g.p.id); else { openPlace(g.p.id); setSnap("full"); } });
     body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap(wide() ? "half" : "card"); highlight(null, null); spot(g); map.easeTo({ center: [g.lon, g.lat], zoom: Math.max(map.getZoom(), 15), offset: offs(), duration: 600 });
   }
   function readCard() {
-    const o = cardList[cardAt]; if (!o || st.view !== "card") return; cardBack = !wide(); st.order = cardList.filter((q) => q.t === "p").map((q) => q.x.id);
-    if (o.t === "p") openPlace(o.x.id); else if (o.t === "h") openHaunt(o.x.i); else openAncient(o.x.i); setSnap("half");
+    const o = cardList[cardAt]; if (!o || st.view !== "card") return; const tall = wide() ? "half" : "full";
+    if (o.t === "k") { spot(null); cardBack = false; openPlace(o.x.p.id); setSnap(tall); return; }   /* one ghost of several: its place */
+    cardBack = !wide() && !cardVia; viaLine = cardVia; stay = o.x; st.order = cardList.filter((q) => q.t === "p").map((q) => q.x.id); const back = readTo && readTo.x === o.x ? readTo.y : 0;
+    if (o.t === "p") openPlace(o.x.id); else if (o.t === "h") openHaunt(o.x.i); else openAncient(o.x.i); setSnap(tall); if (back) body.scrollTop = back;
   }
   /* the rest of a place is fetched when it's opened. It's nearly always there within a blink, and if it isn't, its name, picture and top line are */
   let tried = null; function bring(p, fromHash) {
@@ -258,7 +305,7 @@
   }
   function openPlace(id, fromHash) {
     spot(null);
-    const p = byId[id]; if (!p) return; if (p.lite && !(tried === p) && !Whole(p)) return bring(p, fromHash); tried = null; st.view = "place"; st.cur = id; const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
+    const p = byId[id]; if (!p) return; if (p.lite && !(tried === p) && !Whole(p)) return bring(p, fromHash); tried = null; st.view = "place"; st.cur = id; const from = cameFrom = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
     if (!fromHash) history.replaceState(null, "", "#p-" + id);
     const order = st.order.includes(id) ? st.order : P.slice().sort(sorters.az).map((x) => x.id), i = order.indexOf(id);
     head.innerHTML = '<span><b>' + esc(p.n) + '</b><small>' + esc(p.pl) + "</small></span>";
@@ -280,12 +327,12 @@
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => openPlace(b.dataset.go))); wireLines(c); if (window.Tales) Tales(c);
     tripButton(c, id);
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (window.Night) Night.page(c, id); if (window.Coins) Coins.lay(c, id);
-    if (snap === "peek") setSnap("half");
+    if (snap === "peek" || isLow()) setSnap("half");
     highlight(id, null);
     const pic = c.querySelector(".d-img img"); if (pic) { const ok = () => pic.classList.remove("in"); if (pic.complete && pic.naturalWidth) ok(); else pic.addEventListener("load", ok); }
     /* the next one along, ready for the arrow */
     setTimeout(() => { if (st.cur !== id) return; const q = byId[order[(i + 1) % order.length]]; if (q && q.im) new Image().src = "img/" + q.im.f + ".webp"; if (q) More(q).catch(() => {}); }, 1200);
-    map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), clear_(p, 64, 9)), offset: offs(), duration: 700 });
+    if (stay !== p) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), clear_(p, 64, 9)), offset: offs(), duration: 700 });
   }
   function favButton(d, fav) {
     const fb = d.querySelector('[data-a="fav"]'); if (fb) fb.addEventListener("click", () => { const on = Trips.setFav(fav, !Trips.isFav(fav)); fb.setAttribute("aria-pressed", on); const k = on ? Trips.kept() : null; toast(on ? k[0] : "Taken out of your favourites", on ? k[2] : 1800, on ? k[1] : ""); });
@@ -296,8 +343,20 @@
   function tripButton(c, id) {
     const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => Trips.choose({ ids: [id], by: anyPlace }));
   }
+  /* arrows for the lowered card of what has no card of its own (James, 30 December 2026: "there should be arrows, even on the collapse state"). A ley has its own beside the way back, so these show only while it's low. Everything else has them at every height ("hollow ways don't seem to have arrows on, and they should do") */
+  function lowArrows(prev, next, always) {
+    const d = el("span", "cd-step" + (always ? "" : " lo"), '<button type="button" aria-label="The one before"' + (prev ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" aria-label="The next one"' + (next ? "" : " disabled") + ">" + ARROW[1] + "</button>");
+    [prev, next].forEach((f, i) => f && d.children[i].addEventListener("click", f)); head.appendChild(d);
+  }
+  /* hollow ways, crop circles, short hauntings and old stones: the nearest to the first one touched, then the next nearest */
+  let walk = [];
+  function walkArrows(x, list, open) {
+    let i = walk.indexOf(x); if (i < 0) { walk = list.slice().sort((a, b) => kmBetween([x.lon, x.lat], [a.lon, a.lat]) - kmBetween([x.lon, x.lat], [b.lon, b.lat])).filter((y) => y !== x).slice(0, 40); walk.unshift(x); i = 0; }
+    const go = (y) => () => { if (cameFrom && cameFrom[0] === "#") viaLine = cameFrom; open(y.i); }; lowArrows(i ? go(walk[i - 1]) : null, i < walk.length - 1 ? go(walk[i + 1]) : null, true);
+  }
   function openSimple(kind, x, eyebrow, text, link, keep) {
-    st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search); const from = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
+    const down = isLow() && !/^(haunt1|anc1)$/.test(kind);
+    st.view = kind; st.cur = x.i; history.replaceState(null, "", location.pathname + location.search); const from = cameFrom = viaLine; viaLine = null; onShape = !!from && from[0] === "#";
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + eyebrow + "</small></span>";
     const w = el("div", "detail"), top = el("div", "d-top", backTo(from ? fromName(from) : sentBy ? sentBy[0] : cardBack ? "Map" : "List") + (keep && window.Trips ? '<span><button type="button" class="ic fav" data-a="fav" aria-pressed="' + Trips.isFav(keep) + '" aria-label="Favourite">' + Trips.MARK + "</button></span>" : ""));
     top.firstChild.addEventListener("click", () => { spot(null); if (from) fromGo(from); else if (sentBy) goBack(); else if (cardBack && curThing()) openCard(curThing()); else renderList(); }); w.appendChild(top); fitBack(top);
@@ -306,24 +365,33 @@
     const pi = c.querySelector(".d-img img"); if (pi) { const ok = () => pi.classList.remove("in"); if (pi.complete && pi.naturalWidth) ok(); else pi.addEventListener("load", ok); }
     c.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { spot(null); openPlace(b.dataset.go); })); c.querySelectorAll("[data-ley]").forEach((b) => b.addEventListener("click", () => { spot(null); openLey(b.dataset.ley); })); w.appendChild(c);
     if (keep && window.Trips) { tripButton(c, keep); favButton(top, keep); }
-    body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek") setSnap("half"); highlight(null, null); spot(x);
-    map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), clear_(x, 64, kind === "hollow1" ? 14 : 10)), offset: offs(), duration: 600 });
+    body.textContent = ""; body.appendChild(w); body.scrollTop = 0; if (snap === "peek" || (isLow() && !down)) setSnap("half"); highlight(null, null); spot(x);
+    if (down) { if (!inView([x.lon, x.lat])) map.easeTo({ center: [x.lon, x.lat], offset: offs(), duration: 600 }); }
+    else if (stay !== x) map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), clear_(x, 64, kind === "hollow1" ? 14 : 10)), offset: offs(), duration: 600 });
   }
   /* the one that's open has its name over it, and a ring where it is. James, 29 December 2026, with the Theatre lost in the middle of London: "I have no way of telling where this location is at this level of zoom". Its own small label often had no room, and at one zoom for everywhere the lights of a city run into each other */
-  let pinned = null; function pin_(x) { if (pinned) { pinned.remove(); pinned = null; } if (window.__map) { hot_(null); } if (window.__map) for (const l of ["pins-l", "ghosts-l", "anc-l", "hollow-l"]) if (window.__map.getLayer(l)) window.__map.setFilter(l, x ? ["!=", ["get", "n"], x.n] : null); if (!x || !window.maplibregl || !window.__map) return; const e = el("div", "herepin", "<b>" + esc(x.n) + "</b><i></i><u></u>"); e.setAttribute("aria-hidden", "true"); pinned = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat([x.lon, x.lat]).addTo(window.__map); }
+  let pinned = null; function pin_(x) { if (pinned) { pinned.remove(); pinned = null; } if (window.__map) { hot_(null); if (window.__map.getLayer("room")) window.__map.setLayoutProperty("room", "visibility", "none"); } if (window.__map) for (const l of ["pins-l", "ghosts-l", "anc-l", "hollow-l"]) if (window.__map.getLayer(l)) window.__map.setFilter(l, x ? ["!=", ["get", "n"], x.n] : null); if (!x || !window.maplibregl || !window.__map) return; const e = el("div", "herepin", "<b>" + esc(x.n) + "</b><i></i><u></u>"); e.setAttribute("aria-hidden", "true"); pinned = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat([x.lon, x.lat]).addTo(window.__map); const b = e.firstChild, r = document.createRange(); r.selectNodeContents(b); const w = r.getBoundingClientRect().width; if (w) b.style.width = Math.ceil(w) + 24 + "px"; /* no wider than its words when they take two lines */ room_(x, b); }
+  /* the map's own names keep out from under it and its ring: an empty picture of the same size, which the map finds room for before anything else */
+  let roomN = 0; function room_(x, b) {
+    const m = window.__map; if (!m.getLayer("places-l")) return; const w = Math.ceil(b.offsetWidth) + 8, h = Math.ceil(b.offsetHeight) + 52, id = "room" + ++roomN;
+    m.addImage(id, { width: w, height: h, data: new Uint8Array(w * h * 4) }); const d = fc([{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }]);
+    if (m.getSource("room")) { m.getSource("room").setData(d); m.setLayoutProperty("room", "icon-image", id); m.setLayoutProperty("room", "visibility", "visible"); if (m.hasImage("room" + (roomN - 1))) m.removeImage("room" + (roomN - 1)); }
+    else { m.addSource("room", { type: "geojson", data: d }); m.addLayer({ id: "room", type: "symbol", source: "room", layout: { "icon-image": id, "icon-anchor": "bottom", "icon-offset": [0, 15], "icon-allow-overlap": true } }); }
+    m.moveLayer("room");
+  }
   /* how far to go in so that the nearest other light stands clear of it by that many dots. In the country that's no closer than it was */
   function clear_(x, dots, least) { let m = 1e9; for (const L of [P, H, A || []]) for (const q of L) { if (q === x) continue; const d = kmBetween([x.lon, x.lat], [q.lon, q.lat]); if (d > 0.04 && d < m) m = d; } return Math.max(least, Math.min(15, Math.log2(dots * 40075 * Math.cos(x.lat * Math.PI / 180) / (512 * m)))); }
   const spot = (x) => { pin_(x); if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
   function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   /* an old engraving or photograph of it, where there is one */
   const newPic = (a) => a.im ? Entry.photo(a) : "", oldPic = (a) => a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" style="height:auto" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
-  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", newPic(h) + (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + Entry.rest(h) + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
+  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", newPic(h) + (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + Entry.rest(h) + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); walkArrows(h, H, openHaunt); }
   let CF = [], CC = [];
   /* the hollow ways that have a name: content/holloways.json. James, 29 December 2026: "Also could we have a hollow ways layer on the map? It could explain what they are first" */
   let HW = []; const HOLLOW = "A hollow way is a lane that has sunk. Feet, hooves and cartwheels went along it for so many hundreds of years that they wore it down into the ground, and in some of them the fields are higher than your head. The name comes from the Old English for a sunken road.";
-  function openHollow(i) { const x = HW[i]; openSimple("hollow1", x, esc(x.pl), (x.im ? Entry.photo({ n: x.n, story: 1, im: Object.assign({}, x.im, { a: x.im.alt }) }) : "") + '<p class="tag">' + esc(x.tag) + "</p>" + x.text.map((t) => "<p>" + esc(t) + "</p>").join("") + '<details class="whatis"><summary>What a hollow way is</summary><p>' + HOLLOW + "</p></details>" + (x.visit ? "<h3>Visiting</h3><p>" + esc(x.visit) + "</p>" : "") + '<p class="srcs">Sources: ' + x.src.map((s) => '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join(", ") + "</p>", null); history.replaceState(null, "", "#w-" + x.id); hot_(x.id); }
+  function openHollow(i) { const x = HW[i]; openSimple("hollow1", x, esc(x.pl), (x.im ? Entry.photo({ n: x.n, story: 1, im: Object.assign({}, x.im, { a: x.im.alt }) }) : "") + '<p class="tag">' + esc(x.tag) + "</p>" + x.text.map((t) => "<p>" + esc(t) + "</p>").join("") + '<details class="whatis"><summary>What a hollow way is</summary><p>' + HOLLOW + "</p></details>" + (x.visit ? "<h3>Visiting</h3><p>" + esc(x.visit) + "</p>" : "") + '<p class="srcs">Sources: ' + x.src.map((s) => '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join(", ") + "</p>", null); history.replaceState(null, "", "#w-" + x.id); hot_(x.id); walkArrows(x, HW, openHollow); }
   const hot_ = (id) => { if (map.getLayer("hollow-hot")) map.setFilter("hollow-hot", ["==", ["get", "id"], id || ""]); };
-  function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); }
+  function openCropStory(i) { const c = CF[i]; openSimple("crop1", c, "Crop circle &middot; " + esc(c.when), '<p class="pl">' + esc(c.cty) + "</p><p>" + esc(c.t) + "</p>", c.u); walkArrows(c, CF, openCropStory); }
   const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], num = (n) => NUM[n] || String(n), Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const SITE = { "www.cropcircleconnector.com": "Crop Circle Connector", "www.cropcirclearchives.co.uk": "The Crop Circle Archives", "temporarytemples.co.uk": "Temporary Temples" };
   const years = (c) => { const y = c.d.map((x) => +x[0].slice(-4)); return [Math.min(...y), Math.max(...y)]; };
@@ -333,18 +401,18 @@
     const c = CC[i], n = c.d.length, [a, b] = years(c);
     const say = n === 1 ? "" : "<p>" + Cap(num(n)) + " crop circles have been reported here" + (a === b ? ", all in " + a : ", between " + a + " and " + b) + ".</p>";
     openSimple("crop2", c, esc(c.cty) + " &middot; " + (n === 1 ? "crop circle" : n + " crop circles"), say + '<ul class="cards">' + c.d.map((x) => { let h = ""; try { h = SITE[new URL(x[1]).hostname] || ""; } catch (e) {} const t = "<b>" + esc(x[0]) + "</b><small>" + (h ? (x[2] ? "Photographs" : "Page") + " at " + h : "No page for this one") + "</small>"; return "<li>" + (h ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + t + '<i aria-hidden="true">&rarr;</i></a>' : "<span>" + t + "</span>") + "</li>"; }).join("") + "</ul>" + (c.field ? "" : '<p class="pl">The light is on the village. The field was close by.</p>'));
-    history.replaceState(null, "", "#c-" + c.lon + "," + c.lat);
+    history.replaceState(null, "", "#c-" + c.lon + "," + c.lat); walkArrows(c, CC, openCrop);
   }
 
   function openAncient(i) {
     const a = A[i], old = oldPic(a);
-    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + Entry.rest(a) + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
+    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + Entry.rest(a) + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id); walkArrows(a, A, openAncient);
   }
   function openLey(id, fromHash) {
-    const l = leyById[id]; if (!l) return; st.view = "ley"; st.cur = id; viaLine = null;
+    const l = leyById[id]; if (!l) return; const down = isLow(); st.view = "ley"; st.cur = id; viaLine = null;
     if (!fromHash) history.replaceState(null, "", "#l-" + id);
     const i = L.indexOf(l);
-    head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + miles(l.km) + "</small></span>";
+    head.innerHTML = '<span><b>' + esc(l.n) + '</b><small>' + LEYKIND[l.k] + " &middot; " + miles(l.km) + "</small></span>"; lowArrows(() => openLey(L[(i - 1 + L.length) % L.length].id), () => openLey(L[(i + 1) % L.length].id));
     const w = el("div", "detail");
     w.appendChild(detailTop(() => openLey(L[(i - 1 + L.length) % L.length].id), () => openLey(L[(i + 1) % L.length].id), () => share(l.n, l.note), window.Trips && Trips.lineId(id)));
     /* a place on the line that is also on the map can be opened: it has to be close by and share its name */
@@ -368,7 +436,7 @@
     { const pic = c.querySelector(".d-img img"); if (pic) { const ok = () => pic.classList.remove("in"); if (pic.complete && pic.naturalWidth) ok(); else pic.addEventListener("load", ok); } }
     c.querySelector('[data-a="zoom"]').addEventListener("click", () => { if (!wide()) setSnap("slim"); fitLey(l); }); c.querySelector('[data-a="share"]').addEventListener("click", () => share(l.n, l.note));
     body.textContent = ""; body.appendChild(w); body.scrollTop = 0;
-    if (snap !== "half") setSnap("half");
+    if (snap !== "half") setSnap(down ? "slim" : "half");
     { const kk = isRoad(l) ? "road" : "ley"; if (!want(kk)) setKinds([...st.on, kk]); } if (st.heat) setHeat(false);
     highlight(null, id); fitLey(l);
   }
@@ -509,8 +577,10 @@
       if (shapes && !st.heat && want("geo") && shapes.tap(e.point)) return;
       const wf = map.getLayoutProperty("witches", "visibility") === "visible" ? map.queryRenderedFeatures(box, { layers: ["witches"] }) : [];
       if (wf.length) toast(wf[0].properties.n + " accused of witchcraft, " + (wf[0].properties.pl || "this place"));
+      else if (!wide() && chosen()) lower();   /* an empty bit of the map: easily done by accident, so nothing is let go of */
       else if (wide() ? st.view !== "list" : snap !== "peek") closeSheet();
     });
+    for (const w of ["dragstart", "zoomstart"]) map.on(w, (e) => { if (e.originalEvent) lower(); });
     { let on = ""; map.on("mousemove", "places", (e) => { const i = e.features[0].properties.id; if (i !== on && byId[on = i]) More(byId[i]).catch(() => {}); }); }   /* a mouse over a light fetches what it says, ready for the click */
     for (const id of ["places", "ghosts", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", (e) => { if (e.originalEvent && st.where === "me" && gone()) st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });
@@ -586,7 +656,7 @@
     if (h.startsWith("w-")) { const x = HW.find((y) => y.id === h.slice(2)); if (x) { openHollow(x.i); return true; } }
     if (h.startsWith("k-")) { const g = ghostAt(h.slice(2)); if (g) { openGhost(g); return true; } }
     if (h.startsWith("c-")) { const x = CC.find((y) => y.lon + "," + y.lat === h.slice(2)); if (x) { openCrop(x.i); map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), 10), offset: offs(), duration: 0 }); return true; } } if (h.startsWith("a-")) { const x = A.find((y) => y.id === h.slice(2)); if (x) { openAncient(x.i); return true; } } if (h.startsWith("s-")) { const x = H.find((y) => y.id === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (h.startsWith("h-")) { const x = H.find((y) => slug(y.n) === h.slice(2)); if (x) { openHaunt(x.i); return true; } } if (/^[pas]-/.test(h) && byId[h.slice(2)]) { openPlace(h.slice(2), true); return true; } if (h.startsWith("l-") && leyById[h.slice(2)]) { openLey(h.slice(2), true); return true; } return false; }
-  addEventListener("hashchange", () => { route() || renderList(); });
+  addEventListener("hashchange", () => { if (isLow()) setSnap("half"); route() || renderList(); });
   if (first) { early = true; if (wide()) setSnap("half"); route(); }
 
   /* ---------- the map itself ---------- */

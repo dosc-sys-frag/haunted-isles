@@ -269,6 +269,25 @@ def ancient():
     for c in D['c']:
         if not any(d[1] for d in c[5]): E.append(f'crop circle {c[2]}: no page to read and nothing written, so there is nothing to open')
     return E, W
+# ---------- a ley beside a shape ----------
+def sides(leys=None, shapes=None):
+    """A ley and the side of a shape that start at the same place and go to nearly the same place, but not quite, look like a mistake on the map: the bluestone line and the Stonehenge Triangle did (James, 30 December 2026). They either end at the same spot, or the ley says why not, in "apart": {"shape id": "the reason"}. And a place with one name is in one spot, on both."""
+    leys = leys or J('content/site.json')['leys']; shapes = shapes or J('content/shapes.json'); E = []; d = lambda a, b: km(dict(lon=a[0], lat=a[1]), dict(lon=b[0], lat=b[1]))
+    for l in leys:
+        if l['k'] in ('road', 'path'): continue
+        a = [l['ll'][0], l['ll'][-1]]; long = d(*a)
+        for s in shapes:
+            named = {q['n'].lower(): (q['lon'], q['lat']) for q in s.get('pts', [])}
+            for n, q in (zip(l['m'], l['ll']) if len(l['m']) == len(l['ll']) else []):
+                if n.lower() in named and d(q, named[n.lower()]) > .05: E.append(f"{l['n']} and {s['n']}: {n} is in two different spots, {d(q, named[n.lower()]):.1f} km apart")
+            if s['id'] in l.get('apart', {}): continue
+            p = s.get('poly', []); side = list(zip(p, p[1:] + p[:1])) + [(x[0], x[-1]) for x in s.get('lines', []) if len(x) > 1]
+            for b in side:
+                if b[0] == b[1]: continue
+                for b in (b, b[::-1]):
+                    near, off = sorted((d(a[0], b[0]), d(a[1], b[1])))
+                    if near < .3 and .05 < off < min(12, long / 5): E.append(f"{l['n']} runs beside a side of {s['n']} and ends {off:.1f} km away from it. Which end is right?")
+    return E
 def main():
     brief = '--brief' in sys.argv; P = [J(f) for f in sorted(glob.glob('content/places/*.json'))]; ne = 0; kinds = {}
     for c in P:
@@ -288,6 +307,7 @@ def main():
     for e in E0: print('ERROR  ', e)
     import heavy; H = heavy.check()[0]; ne += len(H)   # no page heavier than its kind is allowed to be, and no lettering from Google
     for e in H[:12] + ([f'and {len(H) - 12} more: python3 tools/heavy.py'] if len(H) > 12 else []): print('ERROR  ', e)
+    for e in sides(): ne += 1; print('ERROR  ', e)
     E, W = connected(); e, w = stories(); E += e; W += w; e, w = ancient(); E += e; W += w; ne += len(E)
     for e in E: print('ERROR  ', e)
     if not brief:
