@@ -45,8 +45,8 @@ M = dict(
  daisy='<circle cx="17" cy="17" r="13.500"/>' + R(6, 'M17 17Q10.250 10.250 17 3.500Q23.750 10.250 17 17'),
  foot='<path d="M10 30V5.500h15V30M6 30h23M3.500 33h28"/><path d="M10 5.500L3.500 8v24.500L10 30M8 19v1.500"/><path fill="currentColor" stroke-width=".6" d="M17.700 10.200a2.100 2.300 0 1 1-.01 0zM14.300 29.500l.5-7-1-.5.4-6c.2-1.800 1.600-2.400 3.500-2.400s3.300.6 3.500 2.400l.4 6-1 .5.5 7h-2.300l-1.100-6-1.100 6z"/><path d="M21.500 21.500h2.200v2h-2.200z" fill="currentColor"/>',
  vv='<path d="M4 6l8 22L20 6M13 6l8 22 9-22M2.500 6h4M28 6h3.500"/>')
-WX = dict(fog=['richborough', 'scarborough', 'macdui', 'elspeth', 'tinto', 'coininghouse'], thunder=['culzean', 'rhossili', 'blythburgh', 'borth', 'northberwick', 'longmeg', 'beaulieu'], rain=['greyfriars', 'soutra', 'knock', 'goodrich', 'wemyss'],
- snow=['hoofmarks', 'brodgar', 'kilchreest', 'corryvreckan'], wind=['reculver', 'barnbougle', 'coeffin', 'blaskets', 'dunluce', 'aranslip'], clear=['loughgur', 'tinkinswood', 'cadair', 'bucklandshag', 'arthurstone'])   # each was read, and that weather is part of what happens there
+WX = dict(fog=['richborough', 'scarborough', 'macdui', 'tinto'], thunder=['culzean', 'rhossili', 'blythburgh', 'borth', 'northberwick', 'longmeg', 'beaulieu'], rain=['greyfriars', 'knock', 'goodrich'],
+ snow=['hoofmarks', 'brodgar', 'corryvreckan'], wind=['reculver', 'barnbougle', 'coeffin', 'blaskets', 'dunluce', 'aranslip'], clear=['cadair'])   # each was read, and it wouldn't have happened without that weather. Being set on a moonlit night isn't enough
 def svg(m): return f'<svg viewBox="0 0 34 34" aria-hidden="true">{M[m]}</svg>'
 def said(w):
     m = re.fullmatch(r'(\d+)-(\d+)', w)
