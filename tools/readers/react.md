@@ -49,6 +49,9 @@ These are things he has really said about earlier pieces, so that you know how h
 - "This just sounds mental. Who is he?" (of "Mark Nemglan used to play in the Grundle with his friends in the 1970s", when nobody had been told who Mark Nemglan was)
 - "This sounds mental! Who would say this?!!" (of "Afterwards everybody asks the same things. What time was it, how tall was it, and did the dog hear it?")
 - "I like the arcane feeling, but it feels inaccessible" (of "The sun's in the sign of the Goat, on the other side of the world. The moon's wasting in the sign of the Virgin")
+- "The door was bolted before who came?" (of a first line, "the door was always bolted before she came", when nobody had been told who she was)
+- "Hate this" (of the line under a title: "The girls on the farms made the ears for the horse's skull themselves, and they were still terrified when it came to the door")
+- "This line sucks - remove it" (of a last line, "The girls would go over to have a look at her, and they were still frightened", which told you what to feel after a picture that had already done it)
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
