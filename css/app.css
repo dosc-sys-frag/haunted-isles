@@ -248,6 +248,7 @@ figure.filecard img{height:auto;max-height:260px}
 }
 /* a light touched on a phone: a card, with the way into the whole entry */
 .cd-step{flex:none;display:flex;margin:-8px 0;align-self:flex-start}   /* level with the cross */
+#sheet:not(.low) .cd-step.lo{display:none}
 .cd-step button{width:40px;height:44px;padding:0;border:0;background:none;color:var(--bone);display:grid;place-items:center;cursor:pointer}.cd-step button:disabled{color:#46534d;cursor:default}
 .cd-step svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cd-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}.cd-row:not(:has(.ph)){grid-template-columns:minmax(0,1fr)}
