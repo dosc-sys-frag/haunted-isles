@@ -180,8 +180,7 @@
     "well": 1,
     "plain": 1,
     "open": 1,
-    "bed": 1,
-    "leave": 1
+    "bed": 1
    },
    "m": {
     "weep": 0.8
@@ -190,7 +189,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The poem is spoken by a man, and he never gives his name. He lies in his room at night and [[weep|he can hear Mererid out in the bay]], crying, though she must have drowned with everybody else. He says that it's too much for him, and that he can't rest. Then he says that it's [[leave|driving him out of his room]]."
+     "x": "The poem is spoken by a man, and he never gives his name. He's in his room at night and he can't rest, because [[weep|he can hear Mererid out in the bay]]. She must have drowned with everyone else. And she's still crying."
     }
    ]
   },
@@ -213,7 +212,7 @@
    "b": [
     {
      "t": "p",
-     "x": "The poem ends with the man on his feet in the middle of the night, and it doesn't say where he was going."
+     "x": "The poem ends with [[leave|the man on his feet]] in the middle of the night, and it doesn't say where he was going."
     },
     {
      "t": "p",
