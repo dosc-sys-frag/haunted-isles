@@ -420,6 +420,7 @@ body[data-page="places"] .toast a{color:var(--wisp);text-underline-offset:4px}
 .isl-card .sh{fill:#16302c;stroke:#bfeae3;stroke-width:.9;stroke-linejoin:round}.isl-card .pt{fill:none;stroke:#fffdf2;stroke-width:2.4;stroke-linecap:round}
 .isl-card b{font:400 1.7rem/1.1 var(--display);font-size:min(1.7rem,calc(190cqw/var(--l)))}   /* the longest word of the name always fits on its line */
 .isl-card small{color:#cfc8b6;font-size:.95rem}.isl-card .btn{margin-top:10px}
+.isl-more{margin:12px 0 0;color:#cfc8b6}   /* why some of the map is dark (James, 30 December 2026). Take it off when the counties are done, or if they stop */
 .isl-all summary{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:var(--wisp);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}.isl-all summary::-webkit-details-marker{display:none}
 .isl-names{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0;padding:0}
 .isl-names a{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-bottom:1px solid var(--moss);color:var(--bone);text-decoration:none;font:400 1.15rem/1.1 var(--display)}.isl-names small{color:var(--ash);font:400 .92rem var(--body)}
