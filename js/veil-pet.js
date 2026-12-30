@@ -25,8 +25,8 @@ window.GuidePet = function (X) {
   /* the eight sorts, as shares that add up to one */
   function shares(q = p()) { const f = S(q.full, 0.22, 0.58), t = S(q.trust, 0.33, 0.63), w = S(q.wild, 0.3, 0.66); return { bouncy: f * t * w, friend: f * t * (1 - w), mean: f * (1 - t) * w, brood: f * (1 - t) * (1 - w), frantic: (1 - f) * t * w, cling: (1 - f) * t * (1 - w), thief: (1 - f) * (1 - t) * w, husk: (1 - f) * (1 - t) * (1 - w) }; }
   const top_ = () => { const s = shares(); return SORTS.reduce((a, b) => (s[b] > s[a] ? b : a)); };
-  /* he goes by about his last thirty feeds */
-  function diet() { const q = p(), D = {}, n = Math.max(6, q.ate.length); for (const k of KINDS) D[k] = q.ate.filter((x) => x === k).length / n; return D; }
+  /* James, 30 December, 23:16, of ten hauntings after a mixed diet: "that number is too high". So it takes three of one kind to change him, whatever he's eaten before. It comes quickly and goes slowly: each one takes him about a fifth of the way there, and each meal of another kind only takes a fourteenth of it off again */
+  function diet() { const q = p(), D = {}; for (const k of KINDS) D[k] = 0; for (let i = q.ate.length - 1; i >= 0; i--) for (const k of KINDS) D[k] = q.ate[i] === k ? D[k] + (1 - D[k]) * 0.22 : D[k] * 0.93; return D; }
 
   /* ---------- what that makes him look like ---------- each is a number from nothing up, and he's drawn from these and nothing else */
   function look() {
@@ -52,7 +52,7 @@ window.GuidePet = function (X) {
     if (t > 0) { const by = Math.min(t * (1 - 0.55 * q.scar), Math.max(0, 0.16 * (1 - 0.6 * q.scar) - q.got)); q.got += by; q.trust = Math.min(1, q.trust + by); } else if (t < 0) { q.trust = Math.max(0.04, Math.min(q.trust, Math.max(young() ? Math.min(q.trust, 0.36) : 0, q.trust + t * (young() ? 0.5 : 1)))); badT = now; }
     q.wild = clamp(q.wild + w, 0, 1); if (c) q.clever = clamp(q.clever + c * (1.2 - q.clever), 0, 1); if (DID[k]) q.log = [{ k, t: Date.now() }, ...q.log.filter((x) => x.k !== k)].slice(0, 6);
     if (t || w) { const n = X.habit() || (now - (doing.t || -99) < 4 ? doing.k : ""); if (n && n !== "doze" && n !== "sick" && (k === "feed" || k === "stroke" || k === "poke" || k === "shake")) { const m = q.tricks[n] || 1, to = clamp(m + (good ? 0.45 : -0.35), 0.15, 5); q.tricks[n] = to; if (good && to > 1.8) q.taught = n; } }
-    if (!good && q.trust < 0.45 && (k === "leap" || k === "shake" || k === "tease" || k === "tip")) sulk = now + 14 + 10 * R(); if (k !== "night") bead(good); chase(k === "feed" ? 0.16 : k === "shake" || k === "leap" ? 0.1 : 0.05); settle(); keep();
+    if (!good && q.trust < 0.45 && (k === "leap" || k === "shake" || k === "tease" || k === "tip")) sulk = now + 14 + 10 * R(); if (k !== "night") bead(good); chase(k === "feed" ? 0.3 : k === "shake" || k === "leap" ? 0.1 : 0.05); settle(); keep();
   }
   /* it shows where he was touched, and stays there: warm and spreading for what he liked, a sour ripple for what he didn't, with a low note that goes up or down. It used to go down into his chest as a light, and James took that for food: "It seems to be fed constantly by tapping its belly" (22:29) */
   function bead(good) { const now = X.now(); if (beads.length > 4 || now - (bead.t || -9) < 0.5) return; bead.t = now; beads.push({ t: now, x: tip[0], y: tip[1], good, s: R() * 9 }); if (good) { thump(104, 156, 0.5, 0.12, 0.55); thump(156, 208, 0.45, 0.07, 0.72); } else { thump(150, 78, 0.6, 0.16, 0.55); rustle(0.5, 180, 100, 0.06, 0.55); } }
