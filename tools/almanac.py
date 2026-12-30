@@ -1,5 +1,5 @@
 """The almanac's own parts: the old days of the year (content/olddays.json) written out on the page, their scratched drawings, and data/almanac.json, which holds the places it can bring up.
-A day in olddays.json: id, when (month-day, or easter-48, mon>1-6, lastthu10, harvestmoon), name, text, before (the line in the margin in the nights leading up to it), mark (a drawing below), src. It may have names and alt, for ie, sc, wa and im, where a night is called something else or kept another way; after, for the morning after; nights, if it's more than one; place, a story that goes with it; go, a page of ours."""
+A day in olddays.json: id, when (month-day, or easter-48, mon>1-6, lastthu10, harvestmoon), name, text, before (the line in the margin in the nights leading up to it), mark (a drawing below), src. It may have names and alt, for ie, sc, wa and im, where a night is called something else or kept another way; after, for the morning after; nights, if it's more than one; place, a story that goes with it, and say, what happens there that night, with the words that lead to it in [ ]; go, a page of ours."""
 import json, html, re
 J = lambda p: json.load(open(p, encoding='utf8')); e = lambda t: html.escape(t, False); q = lambda t: html.escape(t, True)
 MON = 'January February March April May June July August September October November December'.split()
@@ -60,7 +60,7 @@ def days(SLUG, P):
     for d in sorted(J('content/olddays.json'), key=key):
         more = ''
         if d.get('go'): more = f'<a href="{d["go"][0]}">{e(d["go"][1])}</a>'
-        elif d.get('place') in P: p = d['place']; more = f'{e(P[p]["pl"].split(",")[0])}: <a href="places/{SLUG[p]}/" data-p="{p}">{e(P[p]["n"])}</a>'
+        elif d.get('place') in P: p = d['place']; assert d['say'].count('[') == 1, d['id'] + ': say needs one [link]'; more = e(d['say']).replace('[', f'<a href="places/{SLUG[p]}/" data-p="{p}">').replace(']', '</a>')
         n = d.get('names', {}); g = d.get('alt', {}); own = [f'{e(v)} in {WHO[k]}' for k, v in n.items() if k in WHO and v != d['name']]
         o.append(f'<article class="oday" id="day-{d["id"]}" data-when="{q(d["when"])}" data-before="{q(d["before"])}"' + (f' data-after="{q(d["after"])}"' if d.get('after') else '') + (f' data-nights="{d["nights"]}"' if d.get('nights') else '') + (f" data-names='{html.escape(json.dumps(n, ensure_ascii=False), True)}'" if n else '') + (f" data-alt='{html.escape(json.dumps(g, ensure_ascii=False), True)}'" if g else '')
           + f'>{svg(d["mark"])}<h3>{e(d["name"])}</h3><p class="od">{said(d["when"])}{". " + "; ".join(own) + "." if own else ""}</p><p class="ot">{e(d["text"])}</p>' + ''.join(f'<p><b>In {WHO[k]}.</b> {e(v)}</p>' for k, v in g.items()) + (f'<p class="om">{more}</p>' if more else '') + '</article>')

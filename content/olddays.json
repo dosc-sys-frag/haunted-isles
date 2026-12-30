@@ -83,7 +83,8 @@
    "ie": "Imbolc (St Brigid's Eve)"
   },
   "place": "brigidwell",
-  "after": "If you left a cloth out for her, bring it in before the dew's gone."
+  "after": "If you left a cloth out for her, bring it in before the dew's gone.",
+  "say": "People will be at [St Brigid's Well] tomorrow, in County Clare, whatever the weather's like. If you see an eel in the water, your prayer's been heard."
  },
  {
   "id": "candlemas",
@@ -159,7 +160,8 @@
   "mark": "door",
   "src": "Chambers's Book of Days; and T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809",
   "place": "burtonlincoln",
-  "after": "Somebody sat in the church porch and saw who's going to die this year. They're not saying."
+  "after": "Somebody sat in the church porch and saw who's going to die this year. They're not saying.",
+  "say": "In 1631 [two men at Burton], near Lincoln, sat up to watch. They saw five people go into the church, and three of them were their neighbours."
  },
  {
   "id": "beltane",
@@ -238,7 +240,8 @@
    "ie": "There's a fire on every hill tonight. Farmers jump through it for the crops, and if two of you jump together you'll be married. When it's burnt down they'll drive the last of the cattle through the smoke, and carry the embers home. Take one, and keep it in the house.",
    "im": "The rent for the whole island is due tonight, and it's paid in rushes. It goes to Manannan, who was king here before anybody else came, and hides the island under his cloak when he sees a ship. Carry a green bundle up the hill and leave it there for him."
   },
-  "place": "chanctonbury"
+  "place": "chanctonbury",
+  "say": "You can raise the Devil tonight as well. Go up to [Chanctonbury Ring], in Sussex, and at midnight run round the trees seven times, backwards."
  },
  {
   "id": "dogdays",
@@ -284,7 +287,8 @@
   "alt": {
    "ie": "Harvest starts today, and everybody climbs the hill. Nobody comes down until it's dark. You pick bilberries, and dance, and look at who's dancing with who. Eat all the berries that you want, because once the day's over they're not for you any more."
   },
-  "place": "brigidwell"
+  "place": "brigidwell",
+  "say": "In Ireland people kept the start of the harvest by staying up all night at [St Brigid's Well], in County Clare. They came over from the Aran Islands in boats, and the women sang until the morning."
  },
  {
   "id": "nutting",
@@ -368,7 +372,8 @@
    "im": "Something will walk through the house tonight and leave you a message. Rake the ashes smooth before you go to bed, and look for a footprint in the morning. If it points into the room, there'll be a baby. If it points to the door, one of you is going out of it in a coffin."
   },
   "place": "oweynagat",
-  "after": "Look at the ashes in the grate before anybody else is up. There may be a footprint."
+  "after": "Look at the ashes in the grate before anybody else is up. There may be a footprint.",
+  "say": "In County Roscommon there's a cave called [Oweynagat], and it opens tonight. Three wild cats as big as men come out of it."
  },
  {
   "id": "souls",
@@ -378,7 +383,8 @@
   "before": "On the night before All Souls', people went round the houses in Cheshire and Shropshire singing for cakes, and you gave them one for each of your dead. You'll want to work out how many that is.",
   "mark": "cake",
   "src": "T. F. Thiselton Dyer, British Popular Customs, 1876: https://www.gutenberg.org/ebooks/58809 (Cheshire and Shropshire)",
-  "place": "prestbury"
+  "place": "prestbury",
+  "say": "Tomorrow is All Souls' Day, when the Black Abbot comes out of the church at [Prestbury], in Gloucestershire. He crosses the churchyard and goes into the wall of somebody's cottage."
  },
  {
   "id": "stone",
@@ -388,7 +394,8 @@
   "before": "There's a big stone under an oak at Shebbear, in Devon, with the Devil underneath it. The bell ringers go out every 5 November and turn it over, to keep him down. They're looking for the crowbars.",
   "mark": "stone",
   "src": "Calendar Customs: https://calendarcustoms.com/articles/turning-the-devils-stone/",
-  "place": "shebbear"
+  "place": "shebbear",
+  "say": "In November 1939, when the war had just started, they left [the stone at Shebbear] alone. The news was so bad that a week later they all went out and turned it over."
  },
  {
   "id": "martin",
@@ -426,7 +433,8 @@
   "mark": "sun",
   "src": "The site's own entry for Newgrange",
   "place": "newgrange",
-  "after": "It gets a bit lighter every day from now."
+  "after": "It gets a bit lighter every day from now.",
+  "say": "In 1967 an archaeologist went into [Newgrange] by himself before dawn, to see if the sun really did come in. As far as anybody knows, he was the first person to watch it for thousands of years."
  },
  {
   "id": "christmaseve",
@@ -436,7 +444,8 @@
   "before": "In Devon they burn a bundle of ash sticks on Christmas Eve, not a log, and everybody has a drink each time one of the bands round it bursts. They're tying it up now, with nine.",
   "mark": "star",
   "src": "John Brand, Popular Antiquities (a man near Launceston, 1790); https://en.wikipedia.org/wiki/Ashen_faggot",
-  "place": "cadburycastle"
+  "place": "cadburycastle",
+  "say": "King Arthur lives inside the hill at [Cadbury Castle], in Somerset. Tonight he rides down with his men, and they water their horses at the spring by the church."
  },
  {
   "id": "wren",
@@ -482,6 +491,7 @@
    "im": "The first person to come in tomorrow brings your luck for the year. He's called the qualtagh, and he'd better be dark, because a fair one's bad luck. Tonight the ashes get raked smooth, and you look for a footprint in the morning. If it points to the door, somebody's going to die."
   },
   "place": "knighton",
-  "after": "Whoever came in first has settled your luck for the year."
+  "after": "Whoever came in first has settled your luck for the year.",
+  "say": "On the Isle of Wight you might hear a party going on in an empty field tonight. There was a house there called [Knighton Gorges], and it was pulled down two hundred years ago."
  }
 ]
