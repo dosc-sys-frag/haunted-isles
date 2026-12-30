@@ -210,5 +210,7 @@ body.st{background:#04070a;padding:0;overflow-x:hidden}
 .secret #b4 .say{background:none;padding-bottom:0}.secret #b4 .say p{padding:18px 20px;margin:0 -20px;border-radius:18px;background:radial-gradient(100% 100% at 50% 50%,rgba(3,6,8,.78),rgba(3,6,8,.5) 70%,rgba(3,6,8,.1))}
 /* the same gap after every box, however much is in it (James, 30 December 2026: "the gaps between text boxes is too much"). No longer ones at the end: he said the same of those */
 .secret .beat{padding-top:27vh;padding-bottom:27vh;padding-top:27svh;padding-bottom:27svh}
-.secret #b14{margin-bottom:18vh;margin-bottom:18svh}
+.secret #b14{margin-bottom:24vh;margin-bottom:24svh}
+/* the skull sits by "Where it happened", so that it doesn't cross the boat */
+.secret .fin{top:-52px}
 .secret .say figure{margin:20px auto 0;max-width:340px}
