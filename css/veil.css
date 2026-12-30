@@ -204,8 +204,8 @@ body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.
 /* ---------- what the scan reads out ---------- James, 30 December, 21:38: "a lot more computerized and digital". The phone's own typewriter lettering, so there's nothing to fetch. typed() in js/veil.js */
 #tag{--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono","DejaVu Sans Mono",monospace;max-width:min(222px,60vw);padding:10px 12px;border:0;border-radius:2px;background:linear-gradient(rgba(150,226,214,.95),rgba(150,226,214,.95)) 0 0/14px 1.5px,linear-gradient(rgba(150,226,214,.95),rgba(150,226,214,.95)) 0 0/1.5px 14px,linear-gradient(rgba(150,226,214,.95),rgba(150,226,214,.95)) 100% 100%/14px 1.5px,linear-gradient(rgba(150,226,214,.95),rgba(150,226,214,.95)) 100% 100%/1.5px 14px,repeating-linear-gradient(rgba(150,226,214,.05) 0 1px,transparent 1px 3px),rgba(4,15,18,.88);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat}
 #tag b{margin-bottom:4px;font-size:1.12rem;line-height:1.15;animation:tag-name 1.5s ease-out}@keyframes tag-name{from{opacity:0;filter:blur(8px)}}
-#tag .hd,#tag .ln,#tag i{font:500 .7rem/1.55 var(--mono);letter-spacing:0;color:#a9f0e2;text-shadow:0 0 9px rgba(120,230,206,.5)}
-#tag .ln span{display:inline}#tag .hd{display:inline-block;vertical-align:top}#tag small{font:inherit;color:#7fa9a2;text-shadow:none}
+#tag .hd,#tag .ln,#tag i{font:500 .72rem/1.55 var(--mono);letter-spacing:0;color:#a9f0e2;text-shadow:0 0 9px rgba(120,230,206,.5)}
+#tag .ln span{display:inline;font:inherit}#tag .hd{display:inline-block;vertical-align:top}#tag small{font:inherit;color:#7fa9a2;text-shadow:none}
 #tag .hd{text-transform:uppercase;letter-spacing:.06em}#tag i{float:right;font-style:normal;margin-left:14px;font-variant-numeric:tabular-nums}
 #tag u{display:block;height:5px;margin:7px 0 4px;background:repeating-linear-gradient(90deg,#a9f0e2 0 3px,transparent 3px 6px) 0 0/var(--p,0%) 100% no-repeat,repeating-linear-gradient(90deg,rgba(150,226,214,.2) 0 3px,transparent 3px 6px)}
 #tag.on{min-width:172px}
