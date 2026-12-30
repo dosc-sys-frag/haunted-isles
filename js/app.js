@@ -48,28 +48,62 @@
   /* ---------- sheet ---------- */
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
   let snap = "peek";
-  const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight,
+  const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26 + (chosen() ? 30 : 0)),   /* 30: clear of the raised button in the phone's bar */ half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight,
     /* card: only as tall as the card that comes up when a light is touched */ card: () => Math.min(Math.round(innerHeight * 0.52), 26 + head.offsetHeight + (body.firstElementChild ? body.firstElementChild.offsetHeight + 16 : 0)) };
+  /* something on the map has been chosen: a place, a stone, a crop circle, a ley. Its name stays on the map until it's put away or another is touched (James, 30 December 2026). A shape of Secret geometry has its own ways, in js/shapes.js */
+  const chosen = () => st.view !== "list" && st.view !== "shape", isLow = () => !wide() && snap === "slim" && chosen();
   const sheetPx = () => (wide() ? 0 : visible[snap]());
-  function setSnap(s) { snap = s; sheet.dataset.snap = s; sheet.classList.toggle("shut", s === "peek" && !wide()); if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.inert = shut; $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
+  function setSnap(s) { snap = s; sheet.dataset.snap = s; sheet.classList.toggle("shut", s === "peek" && !wide()); if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.inert = shut; sheet.classList.toggle("low", isLow()); body.inert = isLow(); $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. */
   function closeSheet() { history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "peek"); }
   const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" ? 64 : 30 });
   const offs = () => { const p = padding(); return [(p.left - p.right) / 2, (p.top - p.bottom) / 2]; };
+  /* The card has three heights on a phone, and a flick moves it one step: low (its name, just above the bar), up (the card, or half of the whole entry) and full. It only goes away from low, or with its cross. James, 30 December 2026: "rather than it just closing instantly as soon as you move something down" */
+  const up_ = () => (st.view === "card" ? "card" : "half");
+  /* they're looking round the map: the card gets out of the way and waits */
+  function lower() { if (!wide() && chosen() && snap !== "peek" && snap !== "slim") setSnap("slim"); }
+  /* is it on the bit of the map that can be seen? */
+  const inView = (at) => { const q = map.project(at), foot = innerHeight - (parseFloat(getComputedStyle(sheet).bottom) || 58) - sheetPx(); return q.x > 24 && q.x < innerWidth - 24 && q.y > 190 && q.y < foot - 14; };
+  /* and up again, with the map brought back to it if they've wandered off */
+  let rose = 0; body.addEventListener("click", (e) => { if (performance.now() - rose < 450) { e.preventDefault(); e.stopPropagation(); } }, true);   /* the touch that brought it up mustn't press what has come up under the finger */
+  function raise() {
+    rose = performance.now(); setSnap(up_()); if (!map || !chosen()) return;
+    if (pinned) { const at = pinned.getLngLat(); if (!inView(at)) map.easeTo({ center: at, offset: offs(), duration: 600 }); }
+    else if (st.view === "ley") { const v = map.getBounds(), l = leyById[st.cur]; if (l && !l.ll.some((q) => v.contains(q))) fitLey(l); }
+  }
   (function drag() {
-    let y0 = 0, t0 = 0, start = 0, moved = false, on = false;
+    let y0 = 0, t0 = 0, start = 0, moved = false, on = false, ly = 0, lt = 0, v = 0;
     const cur = () => new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42;
-    const down = (e) => { if (wide() || (e.currentTarget === head && e.target.closest("button,a"))) return; on = true; moved = false; y0 = e.clientY; start = cur(); sheet.classList.add("drag"); e.currentTarget.setPointerCapture(e.pointerId); };
-    const move = (e) => { if (!on) return; const dy = e.clientY - y0; if (Math.abs(dy) > 4) moved = true; const max = sheet.offsetHeight; t0 = Math.max(0, Math.min(max, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
-    const up = (e) => { if (!on) return; on = false; sheet.classList.remove("drag");
-      /* a card: a tap on its top or a pull upwards opens the whole entry, and a pull down puts it away */
-      if (snap === "card") { const dy = t0 - start; if (!moved || dy < -40) readCard(); else if (dy > 40) closeSheet(); else setSnap("card"); return; }
-      if (!moved) { setSnap(snap === "peek" ? "half" : snap === "half" ? "full" : "half"); return; }
-      const dy = t0 - start, vis = sheet.offsetHeight - t0;
-      if (dy > 50) { if (snap === "half" || vis < visible.half() * 0.75) closeSheet(); else setSnap("half"); }
-      else setSnap(dy < -50 ? "full" : snap); };
-    for (const h of [$("#grab"), head]) { h.addEventListener("pointerdown", down); h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up); }
+    const begin = (y, t) => { on = true; moved = false; y0 = ly = y; lt = t; v = 0; start = t0 = cur(); sheet.classList.add("drag"); };
+    const pull = (y, now) => { const dy = y - y0; if (Math.abs(dy) > 4) moved = true; if (now > lt) { v = 0.6 * ((y - ly) / (now - lt)) + 0.4 * v; ly = y; lt = now; } t0 = Math.max(0, Math.min(sheet.offsetHeight, start + dy)); sheet.style.transform = "translateY(" + t0 + "px)"; };
+    const drop = (lost, now) => { if (!on) return; on = false; sheet.classList.remove("drag"); if (lost) return setSnap(snap);
+      const dy = t0 - start, vis = sheet.offsetHeight - t0; if (now - lt > 120) v = 0;   /* they stopped before letting go, so it's a drag and not a flick */
+      const flick = Math.abs(v) > 0.35 && Math.abs(dy) > 12 && v * dy > 0 ? Math.sign(dy) : 0;
+      if (st.view === "list") { if (!moved) setSnap(snap === "half" ? "full" : "half"); else if (dy > 50) { if (snap === "half" || vis < visible.half() * 0.75) closeSheet(); else setSnap("half"); } else setSnap(dy < -50 ? "full" : snap); return; }
+      const up = () => (snap === "slim" ? raise() : snap === "card" ? readCard() : setSnap("full")), down = () => (snap === "full" ? setSnap("half") : snap === "slim" ? closeSheet() : setSnap("slim"));
+      if (!moved) return snap === "full" ? setSnap("half") : up();
+      if (flick) return flick > 0 ? down() : up();
+      if (snap === "slim" && dy > 30) return closeSheet();
+      /* a slow drag: whichever height is nearest, but a real pull always counts for one step */
+      if (snap === "card" && dy < -40) return readCard();
+      const near = ["slim", up_()].concat(st.view === "card" ? [] : "full").sort((a, b) => Math.abs(visible[a]() - vis) - Math.abs(visible[b]() - vis))[0];
+      if (near === snap) { if (Math.abs(dy) > 40) dy > 0 ? down() : up(); else setSnap(snap); } else if (snap === "slim" && near === up_()) raise(); else setSnap(near); };
+    for (const h of [$("#grab"), head]) {
+      h.addEventListener("pointerdown", (e) => { if (wide() || !e.isPrimary || (e.currentTarget === head && e.target.closest("button,a"))) return; begin(e.clientY, e.timeStamp); e.currentTarget.setPointerCapture(e.pointerId); });
+      h.addEventListener("pointermove", (e) => { if (on) pull(e.clientY, e.timeStamp); }); h.addEventListener("pointerup", (e) => drop(false, e.timeStamp)); h.addEventListener("pointercancel", () => drop(true));
+    }
+    $("#grab").addEventListener("click", (e) => { if (!e.detail && !wide()) { begin(0, 0); drop(false, 0); } });   /* from a keyboard */
+    /* The words and the picture can be pulled as well. In a whole entry that only moves the card from the very top of the words: anywhere else it scrolls them, so that nobody loses their place */
+    let a = null, mine = false;
+    body.addEventListener("touchstart", (e) => { a = !wide() && chosen() && e.touches.length === 1 && !e.target.closest("audio,video,input,textarea") ? { x: e.touches[0].clientX, y: e.touches[0].clientY, top: body.scrollTop <= 0, t: e.timeStamp } : null; if (mine) { mine = false; drop(true); } }, { passive: true });
+    body.addEventListener("touchmove", (e) => {
+      if (!a) return; const q = e.touches[0], dx = q.clientX - a.x, dy = q.clientY - a.y;
+      if (!mine) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; if (Math.abs(dx) > Math.abs(dy) || !e.cancelable || !(snap === "card" || (a.top && dy > 0))) { a = null; return; } mine = true; begin(a.y, a.t); }
+      e.preventDefault(); pull(q.clientY, e.timeStamp);
+    }, { passive: false });
+    body.addEventListener("touchend", (e) => { a = null; if (mine) { mine = false; drop(false, e.timeStamp); } }); body.addEventListener("touchcancel", () => { a = null; if (mine) { mine = false; drop(true); } });
     addEventListener("resize", () => setSnap(snap));
+    new ResizeObserver(() => { if (isLow() && !on) setSnap("slim"); }).observe(head);   /* a longer name, or a shorter one */
   })();
 
   /* ---------- filters ---------- */
@@ -132,7 +166,7 @@
 
   /* ---------- list view ---------- */
   function renderList() {
-    sentBy = null; cardBack = false; if (snap === "card") setSnap("half");
+    sentBy = null; cardBack = false; if (snap === "card" || isLow()) setSnap("half");
     spot(null); st.view = "list"; st.cur = null; nameButton();
     let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !lined() && !only("witch") && !only("hollow");
     const geo = shapes && ((sch && shapes.rows(townQ() ? matchWhole : matchQ)) || (!sch && st.on.has("geo") && lined() && shapes.rows()));
@@ -223,6 +257,7 @@
   const curThing = () => (st.view === "place" && byId[st.cur] ? { t: "p", x: byId[st.cur] } : st.view === "haunt1" && H[st.cur] ? { t: "h", x: H[st.cur] } : st.view === "anc1" && A[st.cur] ? { t: "a", x: A[st.cur] } : null);
   const ARROW = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500l7.500 7.500L9 19.500"/></svg>'];
   function openCard(o) {
+    const keep = isLow();   /* somebody going from light to light with the card down isn't interrupted: it stays down, and the map stays as far out as they have it */
     const x = o.x, at = [x.lon, x.lat], same = (q) => q.t === o.t && q.x === x; let i = cardList.findIndex(same);
     if (i < 0) { cardList = things().filter((q) => q.t !== "f").map((q) => Object.assign(q, { km: kmBetween(at, [q.lon, q.lat]) })).sort((a, b) => a.km - b.km).slice(0, 40); i = cardList.findIndex(same); if (i < 0) { cardList.unshift(o); i = 0; } }
     cardAt = i; cardBack = false; viaLine = null; onShape = false; st.view = "card"; st.cur = o.t === "p" ? x.id : x.i;
@@ -233,9 +268,9 @@
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openCard(q); }));
     const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + pc + '.jpg"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + "</div>");
     c.querySelectorAll('[data-a="read"]').forEach((b) => b.addEventListener("click", readCard));
-    body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap("card");
+    body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap(keep ? "slim" : "card");
     if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
-    map.easeTo({ center: at, zoom: Math.max(map.getZoom(), clear_(x, 34, 9)), offset: offs(), duration: 600 });
+    if (!keep) map.easeTo({ center: at, zoom: Math.max(map.getZoom(), clear_(x, 34, 9)), offset: offs(), duration: 600 }); else if (!inView(at)) map.easeTo({ center: at, offset: offs(), duration: 600 });
   }
   /* one ghost of several at the same place. Its own few words, on a phone and a computer alike, and the way on is to the whole story */
   function openGhost(g) {
@@ -310,7 +345,15 @@
     map.easeTo({ center: [x.lon, x.lat], zoom: Math.max(map.getZoom(), clear_(x, 64, kind === "hollow1" ? 14 : 10)), offset: offs(), duration: 600 });
   }
   /* the one that's open has its name over it, and a ring where it is. James, 29 December 2026, with the Theatre lost in the middle of London: "I have no way of telling where this location is at this level of zoom". Its own small label often had no room, and at one zoom for everywhere the lights of a city run into each other */
-  let pinned = null; function pin_(x) { if (pinned) { pinned.remove(); pinned = null; } if (window.__map) { hot_(null); } if (window.__map) for (const l of ["pins-l", "ghosts-l", "anc-l", "hollow-l"]) if (window.__map.getLayer(l)) window.__map.setFilter(l, x ? ["!=", ["get", "n"], x.n] : null); if (!x || !window.maplibregl || !window.__map) return; const e = el("div", "herepin", "<b>" + esc(x.n) + "</b><i></i><u></u>"); e.setAttribute("aria-hidden", "true"); pinned = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat([x.lon, x.lat]).addTo(window.__map); }
+  let pinned = null; function pin_(x) { if (pinned) { pinned.remove(); pinned = null; } if (window.__map) { hot_(null); if (window.__map.getLayer("room")) window.__map.setLayoutProperty("room", "visibility", "none"); } if (window.__map) for (const l of ["pins-l", "ghosts-l", "anc-l", "hollow-l"]) if (window.__map.getLayer(l)) window.__map.setFilter(l, x ? ["!=", ["get", "n"], x.n] : null); if (!x || !window.maplibregl || !window.__map) return; const e = el("div", "herepin", "<b>" + esc(x.n) + "</b><i></i><u></u>"); e.setAttribute("aria-hidden", "true"); pinned = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat([x.lon, x.lat]).addTo(window.__map); const b = e.firstChild, r = document.createRange(); r.selectNodeContents(b); const w = r.getBoundingClientRect().width; if (w) b.style.width = Math.ceil(w) + 24 + "px"; /* no wider than its words when they take two lines */ room_(x, b); }
+  /* the map's own names keep out from under it and its ring: an empty picture of the same size, which the map finds room for before anything else */
+  let roomN = 0; function room_(x, b) {
+    const m = window.__map; if (!m.getLayer("places-l")) return; const w = Math.ceil(b.offsetWidth) + 8, h = Math.ceil(b.offsetHeight) + 52, id = "room" + ++roomN;
+    m.addImage(id, { width: w, height: h, data: new Uint8Array(w * h * 4) }); const d = fc([{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }]);
+    if (m.getSource("room")) { m.getSource("room").setData(d); m.setLayoutProperty("room", "icon-image", id); m.setLayoutProperty("room", "visibility", "visible"); if (m.hasImage("room" + (roomN - 1))) m.removeImage("room" + (roomN - 1)); }
+    else { m.addSource("room", { type: "geojson", data: d }); m.addLayer({ id: "room", type: "symbol", source: "room", layout: { "icon-image": id, "icon-anchor": "bottom", "icon-offset": [0, 15], "icon-allow-overlap": true } }); }
+    m.moveLayer("room");
+  }
   /* how far to go in so that the nearest other light stands clear of it by that many dots. In the country that's no closer than it was */
   function clear_(x, dots, least) { let m = 1e9; for (const L of [P, H, A || []]) for (const q of L) { if (q === x) continue; const d = kmBetween([x.lon, x.lat], [q.lon, q.lat]); if (d > 0.04 && d < m) m = d; } return Math.max(least, Math.min(15, Math.log2(dots * 40075 * Math.cos(x.lat * Math.PI / 180) / (512 * m)))); }
   const spot = (x) => { pin_(x); if (lights) lights.spot(x); const src = map.getSource("spot"); if (src) src.setData(fc(x ? [{ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: {} }] : [])); };
@@ -509,8 +552,10 @@
       if (shapes && !st.heat && want("geo") && shapes.tap(e.point)) return;
       const wf = map.getLayoutProperty("witches", "visibility") === "visible" ? map.queryRenderedFeatures(box, { layers: ["witches"] }) : [];
       if (wf.length) toast(wf[0].properties.n + " accused of witchcraft, " + (wf[0].properties.pl || "this place"));
+      else if (!wide() && chosen()) lower();   /* an empty bit of the map: easily done by accident, so nothing is let go of */
       else if (wide() ? st.view !== "list" : snap !== "peek") closeSheet();
     });
+    for (const w of ["dragstart", "zoomstart"]) map.on(w, (e) => { if (e.originalEvent) lower(); });
     { let on = ""; map.on("mousemove", "places", (e) => { const i = e.features[0].properties.id; if (i !== on && byId[on = i]) More(byId[i]).catch(() => {}); }); }   /* a mouse over a light fetches what it says, ready for the click */
     for (const id of ["places", "ghosts", "pins", "anc", "crops", "cropf", "leys-hit"]) { map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer")); map.on("mouseleave", id, () => (map.getCanvas().style.cursor = "")); }
     map.on("moveend", (e) => { if (e.originalEvent && st.where === "me" && gone()) st.where = "map"; if (st.view === "list" && !(st.where === "me")) { if (snap === "peek" && !wide()) nameButton(); else renderList(); } });

@@ -31,6 +31,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 
 #sheet{position:fixed;left:0;right:0;bottom:var(--navh);z-index:6;height:calc(92dvh - var(--navh));background:var(--peat);border:1px solid var(--moss);border-bottom:0;border-radius:18px 18px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.45);touch-action:none}
 #sheet.drag{transition:none}
+#sheet.low:not(.drag) #shbody{visibility:hidden}   /* down at the bar there is only its name */
+#sheet.low .sh-head{cursor:pointer}
 #shbody::after{content:"";display:block;height:var(--under,0px)}   /* what hangs below the screen when the tray is half up, so that the end can still be scrolled to */
 #sheet.shut{visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
 .sh-x{position:absolute;right:8px;top:18px;width:44px;height:44px;border:0;background:transparent;color:var(--ash);font-size:1.05rem;cursor:pointer;z-index:1}
@@ -245,7 +247,7 @@ figure.filecard img{height:auto;max-height:260px}
   .maplibregl-ctrl-bottom-right{bottom:calc(var(--navh) + 2px)}
 }
 /* a light touched on a phone: a card, with the way into the whole entry */
-.cd-step{flex:none;display:flex;margin:-8px 0}
+.cd-step{flex:none;display:flex;margin:-8px 0;align-self:flex-start}   /* level with the cross */
 .cd-step button{width:40px;height:44px;padding:0;border:0;background:none;color:var(--bone);display:grid;place-items:center;cursor:pointer}.cd-step button:disabled{color:#46534d;cursor:default}
 .cd-step svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cd-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}.cd-row:not(:has(.ph)){grid-template-columns:minmax(0,1fr)}
@@ -263,7 +265,7 @@ figure.filecard img{height:auto;max-height:260px}
 
 /* the name over the place that's open, and a ring where it is (js/app.js, pin_) */
 .herepin{pointer-events:none;display:flex;flex-direction:column;align-items:center;z-index:3;height:0;justify-content:flex-end}
-.herepin b{max-width:210px;padding:5px 12px 6px;border-radius:12px;border:1px solid rgba(233,162,74,.7);background:rgba(16,15,13,.94);color:#f6ead2;font:400 1.08rem/1.2 var(--display);text-align:center;text-wrap:balance;box-shadow:0 3px 18px rgba(0,0,0,.6)}
+.herepin b{width:max-content;max-width:264px;box-sizing:border-box;padding:4px 10px 5px;border-radius:12px;border:1px solid rgba(233,162,74,.7);background:rgba(16,15,13,.94);color:#f6ead2;font:400 .98rem/1.2 var(--display);text-align:center;text-wrap:balance;box-shadow:0 3px 18px rgba(0,0,0,.6)}
 .herepin i{width:1.5px;height:24px;background:linear-gradient(rgba(233,162,74,.8),#ffd9a0);margin-bottom:11px}
 .herepin u{position:absolute;left:50%;bottom:-11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid #f3c27c;box-shadow:0 0 0 3px rgba(10,10,10,.55),0 0 16px rgba(233,162,74,.6)}
 
