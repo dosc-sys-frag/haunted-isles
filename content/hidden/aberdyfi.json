@@ -240,7 +240,7 @@
    "b": [
     {
      "t": "p",
-     "x": "He was going down to the sea to find her. His name was Gwyddno, and he'd been the king of all sixteen towns. [[ferry|There was a boat at the edge of the water]], the colour of rust, with an old man standing in it. The old man had carried the dead across for longer than anybody could remember, and he couldn't put the pole down until somebody else took hold of it."
+     "x": "He was going down to the sea to find her. His name was Gwyddno, and he'd been the king of all sixteen towns. There was a boat at the edge of the water, the colour of rust, with [[ferry|an old man standing in it]]. The old man had carried the dead across for longer than anybody could remember, and he couldn't put the pole down until somebody else took hold of it."
     }
    ]
   },
@@ -255,7 +255,8 @@
     "bed": 1,
     "ferry": 1,
     "lit": 1,
-    "leave": 1
+    "leave": 1,
+    "row": 1
    },
    "m": {
     "weep": 0.78,
@@ -265,7 +266,7 @@
    "b": [
     {
      "t": "p",
-     "x": "[[lit|He held it out]], and the king took it. The old man climbed out on to the sand and went away up the beach, and he didn't look back."
+     "x": "He held it out, and the king took it. [[row|The old man climbed out]] on to the sand and went away up the beach, and he didn't look back."
     }
    ]
   },
@@ -319,7 +320,7 @@
    "b": [
     {
      "t": "p",
-     "x": "Sixteen towns had drowned in one night, and [[fill|there wasn't a coin between them]]. Whenever one of their coins turns up he goes back, and takes somebody across. But Mererid still won't come to the boat. It was she who let the sea in, and she thinks that they're all still down there."
+     "x": "Sixteen towns had drowned in one night, and there wasn't a coin between them. Whenever one of their coins turns up he goes back, and takes somebody across. [[fill|But Mererid still]] won't come to the boat. It was she who let the sea in, and she thinks that they're all still down there."
     }
    ]
   },
