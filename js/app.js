@@ -343,16 +343,16 @@
   function tripButton(c, id) {
     const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => Trips.choose({ ids: [id], by: anyPlace }));
   }
-  /* arrows for the lowered card of what has no card of its own (James, 30 December 2026: "there should be arrows, even on the collapse state"). They show only while it's low */
-  function lowArrows(prev, next) {
-    const d = el("span", "cd-step lo", '<button type="button" aria-label="The one before"' + (prev ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" aria-label="The next one"' + (next ? "" : " disabled") + ">" + ARROW[1] + "</button>");
+  /* arrows for the lowered card of what has no card of its own (James, 30 December 2026: "there should be arrows, even on the collapse state"). A ley has its own beside the way back, so these show only while it's low. Everything else has them at every height ("hollow ways don't seem to have arrows on, and they should do") */
+  function lowArrows(prev, next, always) {
+    const d = el("span", "cd-step" + (always ? "" : " lo"), '<button type="button" aria-label="The one before"' + (prev ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" aria-label="The next one"' + (next ? "" : " disabled") + ">" + ARROW[1] + "</button>");
     [prev, next].forEach((f, i) => f && d.children[i].addEventListener("click", f)); head.appendChild(d);
   }
-  /* hollow ways and crop circles: the nearest to the first one touched, then the next nearest */
+  /* hollow ways, crop circles, short hauntings and old stones: the nearest to the first one touched, then the next nearest */
   let walk = [];
   function walkArrows(x, list, open) {
     let i = walk.indexOf(x); if (i < 0) { walk = list.slice().sort((a, b) => kmBetween([x.lon, x.lat], [a.lon, a.lat]) - kmBetween([x.lon, x.lat], [b.lon, b.lat])).filter((y) => y !== x).slice(0, 40); walk.unshift(x); i = 0; }
-    lowArrows(i ? () => open(walk[i - 1].i) : null, i < walk.length - 1 ? () => open(walk[i + 1].i) : null);
+    const go = (y) => () => { if (cameFrom && cameFrom[0] === "#") viaLine = cameFrom; open(y.i); }; lowArrows(i ? go(walk[i - 1]) : null, i < walk.length - 1 ? go(walk[i + 1]) : null, true);
   }
   function openSimple(kind, x, eyebrow, text, link, keep) {
     const down = isLow() && !/^(haunt1|anc1)$/.test(kind);
@@ -385,7 +385,7 @@
   function slug(n) { return n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   /* an old engraving or photograph of it, where there is one */
   const newPic = (a) => a.im ? Entry.photo(a) : "", oldPic = (a) => a.et ? '<figure class="ex"><img loading="lazy" src="img/' + a.et.f + '.jpg" width="' + a.et.w + '" height="' + a.et.h + '" style="height:auto" alt=""><figcaption>' + esc(a.et.cap) + ". " + esc(a.et.by.charAt(0).toUpperCase() + a.et.by.slice(1)) + (a.et.when ? ", " + esc(a.et.when) : "") + '. From <a href="' + esc(a.et.u) + '" rel="noopener">' + esc(a.et.book) + "</a></figcaption></figure>" : "";
-  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", newPic(h) + (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + Entry.rest(h) + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); }
+  function openHaunt(i) { const h = H[i]; openSimple("haunt1", h, "Haunting", newPic(h) + (h.d ? '<p class="pl">' + esc(h.d.charAt(0).toUpperCase() + h.d.slice(1)) + "</p>" : "") + (h.t ? "<p>" + esc(h.t) + "</p>" : "") + Entry.rest(h) + oldPic(h), h.u, h.id); history.replaceState(null, "", "#s-" + h.id); walkArrows(h, H, openHaunt); }
   let CF = [], CC = [];
   /* the hollow ways that have a name: content/holloways.json. James, 29 December 2026: "Also could we have a hollow ways layer on the map? It could explain what they are first" */
   let HW = []; const HOLLOW = "A hollow way is a lane that has sunk. Feet, hooves and cartwheels went along it for so many hundreds of years that they wore it down into the ground, and in some of them the fields are higher than your head. The name comes from the Old English for a sunken road.";
@@ -406,7 +406,7 @@
 
   function openAncient(i) {
     const a = A[i], old = oldPic(a);
-    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + Entry.rest(a) + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id);
+    openSimple("anc1", a, ANC[a.g] + ", " + esc(a.pl), newPic(a) + "<p>" + esc(a.s) + "</p>" + Entry.rest(a) + old, a.w, a.id); history.replaceState(null, "", "#a-" + a.id); walkArrows(a, A, openAncient);
   }
   function openLey(id, fromHash) {
     const l = leyById[id]; if (!l) return; const down = isLow(); st.view = "ley"; st.cur = id; viaLine = null;
