@@ -40,7 +40,7 @@
   const finding = () => !!(st.q || st.nat || st.k !== "all");
   function face() {
     const h = location.hash.slice(1), list = finding() || h === "every" || h === "fav";
-    $("#themes").hidden = list; $("#plist").hidden = !list; $("#pf").classList.toggle("stuck", list); $("#pback").hidden = !(list && !finding());
+    $("#themes").hidden = list; $("#plist").hidden = !list; $("#pf").classList.toggle("stuck", list); { const c = !inside && window.Came && Came(), a = $("#pback a"); $("#pback").hidden = !(list && (!finding() || (c && h === "fav")));   /* favourites count as a filter, and somebody sent here from their own page still needs the way back */ a.textContent = "\u2190 " + (c ? c[0] : "Places"); a.href = c ? c[1] : "places.html"; if (c) a.dataset.came = "1"; else delete a.dataset.came; }
     H1.textContent = list && !finding() ? "Every place" : "Places"; 
     const n = (st.k !== "all") + !!st.nat; $("#pfb span").textContent = n ? "Filter (" + n + ")" : "Filter"; $("#pfb").classList.toggle("on", !!n);
     if (list) draw(); else $("#cohit").hidden = true; return list;
@@ -101,7 +101,7 @@
   document.querySelectorAll("#pk button").forEach((b) => b.addEventListener("click", () => { st.k = b.dataset.k; document.querySelectorAll("#pk button").forEach((x) => x.setAttribute("aria-pressed", x === b)); if (st.k === "all" && location.hash === "#fav") history.replaceState(null, "", location.pathname); face(); }));
   $("#pfb").addEventListener("click", () => { const p = $("#pfp"); p.hidden = !p.hidden; $("#pfb").setAttribute("aria-expanded", !p.hidden); });
   addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="places.html#"],a[data-every]'); if (a && !e.defaultPrevented && !$("#themes").hidden && !e.metaKey && !e.ctrlKey && !e.shiftKey) { homeY = scrollY; inside = true; e.preventDefault(); location.hash = a.dataset.every ? "every" : a.hash; } }, true);   /* before js/pics.js hears of it, which would take it for a link to another page and stop the drawing */
-  $("#pback a").addEventListener("click", (e) => { e.preventDefault(); if (inside) history.back(); else { history.pushState(null, "", location.pathname); turned(); } });
+  $("#pback a").addEventListener("click", (e) => { if (e.target.dataset.came) return; e.preventDefault(); if (inside) history.back(); else { history.pushState(null, "", location.pathname); turned(); } });
   function turned() { if (location.hash === "#fav" && st.k !== "fav") document.querySelector('#pk [data-k="fav"]').click(); const deep = face(); if (!deep) inside = false; scrollTo({ top: deep ? 0 : homeY, behavior: "instant" }); if (deep) { H1.tabIndex = -1; H1.focus({ preventScroll: true }); } }
   addEventListener("hashchange", turned);
   $("#all").addEventListener("click", (e) => { const b = e.target.closest(".pc-star"); if (!b) return; e.preventDefault(); const id = b.dataset.fav, on = Trips.setFav(id, !Trips.isFav(id)), n = (b.getAttribute("aria-label") || "").replace(/^(Take|Keep) | (out of|in) your favourites$/g, ""); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Take " + n + " out of" : "Keep " + n + " in") + " your favourites"); said(on); });

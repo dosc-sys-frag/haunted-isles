@@ -79,16 +79,29 @@
   addEventListener("load", () => setTimeout(() => { if (!window.LATER && window.Ahead && !/^(map|places|stories|veil)$/.test(here)) Ahead(MAPPARTS); }, 6000));
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
-  const NAMED = { almanac: "Almanac", places: "Places", scariest: "Scariest", themes: "Themes", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), n = document.body.dataset.back || NAMED[document.body.dataset.page]; if (!a || !n) return; try { sessionStorage.setItem("hi-back", JSON.stringify([n, location.pathname + location.search + (document.body.dataset.page === "places" && !document.body.dataset.back ? location.hash : ""), Date.now()])); } catch (x) { /* no storage */ } }, true);
-  /* the arrow at the top of a suggested trip or a theme goes back to the page that sent them there, by its name: "← County Meath" (James, 28 December 2026). From the list of suggestions, or from outside, it says "← Suggestions" */
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href*="themes/"]'); if (!a || document.body.dataset.page === "theme") return; const n = document.body.dataset.page === "trips" ? "Trips" : document.body.dataset.page === "themes" ? "" : document.body.dataset.back || NAMED[document.body.dataset.page]; try { if (n) sessionStorage.setItem("hi-from", JSON.stringify([new URL(a.href, location.href).pathname, n, location.pathname + location.search])); else sessionStorage.removeItem("hi-from"); } catch (x) { /* no storage */ } }, true);
-  (() => {
-    const a = document.body.dataset.page === "theme" && document.querySelector(".th-back a"); if (!a) return; let f = null; try { f = JSON.parse(sessionStorage.getItem("hi-from")); } catch (x) { /* no storage */ }
-    if (!f || f[0] !== location.pathname) return; a.textContent = "\u2190 " + f[1]; a.href = f[2];
-    /* straight back, so that the page is where they left it, if it's the one before this */
-    a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || !document.referrer) return; const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname + r.search === f[2] && history.length > 1) { e.preventDefault(); history.back(); } });
-  })();
+  const NAMED = { almanac: "Almanac", places: "Places", scariest: "Scariest", themes: "Suggestions", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
+  /* where somebody is now, by the name that the way back will have, and its address. A page about one thing (a place, a tale, a custom) goes by its own heading, so that "Back to" never names one page and opens another. On the map it's whatever is open in the panel */
+  const whence = () => {
+    const D = document.body.dataset, p = location.pathname, h = document.querySelector(D.page === "map" ? "#shhead b" : "h1"), own = D.page === "map" || /\/(places\/[^/]+|customs\/[^/]+|story-\w+\.html|sightings\.html|ghost-guide\.html)/.test(p);
+    const n = D.back || (own ? h && h.textContent.trim() : { trip: "The trip", trips: "Trips" }[D.page] || NAMED[D.page]);
+    return n ? [n, p + location.search + (/^(map|trips?)$/.test(D.page) || /\/places\.html$/.test(p) ? location.hash : "")] : null;
+  };
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), w = a && !a.dataset.open && document.body.dataset.page !== "map" && whence(); if (!w) return; try { sessionStorage.setItem("hi-back", JSON.stringify(w.concat(Date.now()))); } catch (x) { /* no storage */ } }, true);
+  /* The same for every other page with an arrow at the top: a suggested trip or a theme (James, 28 December 2026: "\u2190 County Meath"), a place's own page, a trip, a tale, and Places when it opens on favourites (James, 30 December: he opened a ghost from Your Haunted Isles, and the arrow only said Places). From outside, or from the page that the arrow names anyway, it stays as it's written.
+     Came() is [name, address] or null. It's kept with this page's place in the browser's history, so that going back and forward never mixes two of them up. A link with data-came goes straight back, so that the page before is where they left it */
+  const HERE = document.body.dataset.page;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="themes/"],a[href*="places/"],a[href*="trip.html"],a[href*="places.html#"],a[href*="story-"]'); if (!a || a.dataset.p || a.dataset.open || a.dataset.came) return;
+    const to = new URL(a.href, location.href).pathname, theme = /\/themes\//.test(to), w = (theme && /^themes?$/.test(HERE)) || (/trip\.html$/.test(to) && /^trips?$/.test(HERE)) || (/story-/.test(to) && HERE === "stories") || (/places\.html$/.test(to) && HERE === "places") ? null : whence();
+    try { if (w) sessionStorage.setItem("hi-from", JSON.stringify([to, w[0], w[1], Date.now()])); else sessionStorage.removeItem("hi-from"); } catch (x) { /* no storage */ }
+  }, true);
+  let came; window.Came = () => {
+    if (came !== undefined) return came; came = (history.state && history.state.from) || null;
+    try { const f = JSON.parse(sessionStorage.getItem("hi-from")); sessionStorage.removeItem("hi-from"); if (!came && f && f[0] === location.pathname && Date.now() - f[3] < 60000) { came = [f[1], f[2]]; history.replaceState(Object.assign({}, history.state, { from: came }), ""); } } catch (x) { /* no storage */ }
+    return came;
+  };
+  { const a = document.querySelector(".th-back a:not(#chback),.pp-back a,body.st:not(.secret) .st-top a"), c = Came(); if (a && c) { a.textContent = "\u2190 " + c[0]; a.href = c[1]; a.dataset.came = "1"; } }
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-came]"), c = a && Came(); if (!c || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !document.referrer) return; const r = new URL(document.referrer), t = new URL(c[1], location.href); if (r.origin === location.origin && r.pathname + r.search === t.pathname + t.search && history.length > 1) { e.preventDefault(); history.back(); } });
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
 
