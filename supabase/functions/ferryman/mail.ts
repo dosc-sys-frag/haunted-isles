@@ -85,3 +85,20 @@ export function reportMail(o: { words: string; name: string; show: boolean; pict
     text: `Sent to the ferryman\n\n${o.words}\n\n` + facts.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nReply to this email to write to them. Nothing goes on the site until they have been asked.\n\nThe Haunted Isles\n${SITE}`,
   };
 }
+
+// A warning to James that the day's emails are running out. The red circle is so that he can see it in a full inbox (James, 30 December 2026)
+export function warnMail(o: { kind: string; all: number; invites: number }) {
+  const pay = "Go to resend.com and move to the Pro plan. Then ask Claude to raise the site's own limit, because paying won't lift that by itself.";
+  const W: Record<string, [string, string[]]> = {
+    soon: [`${o.all} of today's 90 emails have gone`, ["Nobody has been turned away yet. If it gets to 90, people won't be able to get a sign-in code until tomorrow.", pay]],
+    full: ["today's emails have run out", ["All 90 have gone, so nobody can get a sign-in code until tomorrow. They're being told that, and everything else on the site still works.", pay]],
+    invites: ["today's 40 invitations have gone", ["People can't email a trip to a friend until tomorrow. They can still send a link, and signing in still works.", "If this keeps happening: " + pay.charAt(0).toLowerCase() + pay.slice(1)]],
+    test: ["this is a test warning", ["The warnings are working. A real one will look like this, and come to this address.", "You'll get one when 60 of the day's 90 emails have gone, another if all 90 go, and one if the 40 for invitations run out. Each comes once a day at most."]],
+  };
+  const [t, L] = W[o.kind] || W.test, count = `In the last day: ${o.all} emails, and ${o.invites} of them were invitations.`, title = t.charAt(0).toUpperCase() + t.slice(1);
+  return {
+    subject: `\u{1F534} Haunted Isles: ${t}`,
+    html: shell({ title, pre: L[0], top: "", body: eyebrow("A warning about emails") + h1(title) + L.map((x) => p(esc(x))).join("") + p(esc(count), "color:#a8a494;font-size:15px"), foot: home }),
+    text: `${title}\n\n${L.join("\n\n")}\n\n${count}\n\nThe Haunted Isles\n${SITE}`,
+  };
+}
