@@ -72,4 +72,5 @@ def data(SLUG, P):
         if x['kind'] == 'back' and x['day']: C.setdefault(x['link'], []).append(f"{x['month']}-{x['day']}")
     near = [p for p in P if P[p]['k'] == 'haunt']; wx = {k: [i for i in v if i in P] for k, v in WX.items()}
     row = lambda p: [p['id'], p['n'], p['pl'], p['tag'], round(p['lon'], 3), round(p['lat'], 3), (p.get('im') or {}).get('f', ''), f'places/{SLUG[p["id"]]}/', C.get(p['id'], 0)]
+    json.dump(J('content/marks.json'), open('data/marks.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(dict(near=near, wx=wx, p={i: row(P[i]) for i in dict.fromkeys(near + sum(wx.values(), []) + [x['link'] for x in J('content/calendar.json') if x['link'] in P] + [d['place'] for d in J('content/olddays.json') if d.get('place') in P])}), open('data/almanac.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
