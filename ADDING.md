@@ -832,7 +832,7 @@ The wailing ghost, chosen by James on 29 December 2026. There are two drawings o
 
 **Nothing in Second sight clicks on or off** (James, 30 December, 19:54: "they should fade those things in and out"). Words on a button change with `swap` in `js/veil.js`. Anything that appears or goes is in the list at the end of `css/veil.css`, so add a new one there.
 
-**The layers in Second sight come out of the compass** (James, 30 December, 20:46: "build the compass version because I absolutely love that"). `ring_` in `js/veil.js`, and the end of `css/veil.css`. A new layer needs a name in the list and a sign in `SIGNS`, and the ring makes room for it. It glows with "What to show" under it until somebody has opened it once (`hi-veil-ring`).
+**The layers in Second sight come out of the compass** (James, 30 December, 20:46: "build the compass version because I absolutely love that"). `ring_` in `js/veil.js`, and the end of `css/veil.css`. A new layer needs a name in the list and a sign in `SIGNS`, and the ring makes room for it. It's at the very top, above his button, because it covers everything in the view (21:08). It glows until somebody has opened it once (`hi-veil-ring2`), and words beside it say what it's for, with a thread of light leading to it. "What to show" was on it for an hour, and James said "most people" wouldn't understand it. On the test site the words come up every time.
 
 **The net in the sky** (James, 30 December 2026, 18:30: "like a map of the sky, a framework"). `net()` in `js/veil.js` works out the sun's way over on each of the five old nights, the threads that join the hours, and tonight's moon. It's worked out on the phone, so there's nothing to keep up. It goes off with "Sun and moon".
 
