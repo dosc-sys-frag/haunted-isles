@@ -46,7 +46,7 @@
   const sent = (v) => { try { if (v === undefined) { const c = JSON.parse(localStorage.getItem("hi-code")); return c && Date.now() - c.at < 36e5 ? c.email : ""; } if (v) localStorage.setItem("hi-code", JSON.stringify({ email: v, at: Date.now() })); else localStorage.removeItem("hi-code"); } catch (e) {} return ""; };
   const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ""; };
   const COIN = '<img class="coin" src="img/coin.svg" width="120" height="120" alt="">', DEV = matchMedia("(min-width:760px)").matches ? "computer" : "phone";
-  const NEWS = "Email me every month or so with new ghost stories and events", NEAR = "Your county, if you'd like to hear what's near you";
+  const NEWS = "Email me every month or so with new ghost stories, events and the odd offer", NEAR = "Your county, if you'd like to hear what's near you";
   /* something to choose a county from: the last part of "near Ashford, Kent" on every place */
   let shires = null; const counties = async () => { if (shires) return shires; try { const G = await Guide(); shires = [...new Set(G.places.map((p) => (p.pl || "").split(", ").pop().trim()).filter((x) => x.length > 2 && x.length < 40 && /^[A-Z]/.test(x) && !/\d/.test(x)))].sort(); } catch (e) { shires = []; } return shires; };
   const fill = (id) => counties().then((c) => { const d = $(id); if (d && !d.firstChild) d.innerHTML = c.map((x) => '<option value="' + esc(x) + '">').join(""); });
