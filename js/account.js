@@ -16,8 +16,8 @@ window.Account = (function () {
     return r.json().catch(() => ({ error: "broken" }));
   }
   const ask = (email) => call({ do: "code", email });
-  async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); await ticked().catch(() => {}); return true; }
-  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
+  async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); await ticked().catch(() => {}); await waited().catch(() => {}); return true; }
+  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page", "hi-born"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
   /* signing out leaves everything where it is. If somebody else then signs in here, they start with a clean page. */
   async function own(id) { let was = ""; try { was = localStorage.getItem("hi-owner") || ""; } catch (e) {} if (was && was !== id) await wipe(); try { localStorage.setItem("hi-owner", id); } catch (e) {} }
   async function out() { const c = await client(); await sync(); try { await c.auth.signOut({ scope: "local" }); } catch (e) {} try { localStorage.removeItem(AUTH); } catch (e) {} user = null; }
@@ -63,8 +63,16 @@ window.Account = (function () {
   }
   /* the box that was ticked before the code was sent */
   async function ticked() { let p = null; try { p = JSON.parse(localStorage.getItem("hi-news")); localStorage.removeItem("hi-news"); } catch (e) {} if (p && Date.now() - p.at < 36e5) await setNews(true, p.county, p.wording); }
+  /* The mark from the night they were born, with the town the almanac goes by (js/mark.js). It's on the account's own record, not in a table, so it goes when the account goes. Newest wins, and one that's been taken off stays off. Only the almanac and Your Haunted Isles ask for it */
+  async function mark() {
+    try { if (!(await who())) return false; const { data, error } = await sb.auth.getUser(); if (error || !data.user) return false; const m = read("hi-born", null), r = (data.user.user_metadata || {}).born;
+      if (r && (!m || r.at > m.at)) { write("hi-born", r); dispatchEvent(new Event("hi-mark")); } else if (m && (!r || m.at > r.at)) { const x = await sb.auth.updateUser({ data: { born: m } }); if (x.error) return false; } return true; } catch (e) { return false; }
+  }
+  /* the one they asked to keep before they joined */
+  async function waited() { const p = read("hi-born-wait", null); try { localStorage.removeItem("hi-born-wait"); } catch (e) {} if (p && Date.now() - p.at < 36e5) write("hi-born", Object.assign(p, { at: Date.now() })); await mark(); }
+  if (has() && document.querySelector("#alm,#fyin")) mark();
   /* What somebody sends the ferryman from their ghost diary. The database takes five a day from a person. */
   async function tell(o) { if (!(await who())) return { error: "sign-in" }; const { data, error } = await sb.from("reports").insert({ entry: String(o.entry).slice(0, 60), words: o.words.slice(0, 20000), name: (o.name || "").slice(0, 80), may_show: !!o.show, pictures: o.pictures || 0 }).select("id").single(); if (error) return { error: error.code === "42501" ? "wait" : "broken" }; call({ do: "tell", id: data.id }); return { ok: true }; }   /* it is kept first, and then the ferryman is emailed: if the email fails, it is still kept */
   async function told() { if (!(await who())) return []; const { data } = await sb.from("reports").select("entry,sent_at"); return data || []; }
-  return { has, who, ask, enter, out, gone, sync, nudge, news, setNews, tell, told, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
+  return { has, who, ask, enter, out, gone, sync, nudge, news, setNews, mark, tell, told, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
 })();
