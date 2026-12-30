@@ -41,26 +41,28 @@ window.Shapes = function (o) {
     const list = (c) => s.on.map((x, i) => (x[6] === c ? row(x, i) : "")).join(""), on = list(0), near = list(1);
     return (on ? "<h3>" + (/church/i.test(s.n) ? "The churches" : "Places on the " + ((/triangle|zodiac|circle|serpent|arc\b/i.exec(s.n) || ["map"])[0].toLowerCase())) + "</h3><ul class=\"rows onl\">" + on + "</ul>" : "") + (near ? "<h3>Places nearby</h3><ul class=\"rows onl\">" + near + "</ul>" : "");
   }
+  /* the card when it's low, just above the bar: its name, who saw it or where it is, and the arrows. css/shapes.css shows this or the rest of the heading, never both */
+  const lowly = (n, sub, a, b) => '<div class="g-low"><span><b>' + esc(n) + "</b><small>" + esc(sub) + '</small></span><span class="cd-step"><button type="button" data-g="prev" aria-label="' + a + '">' + AR(-1) + '</button><button type="button" data-g="next" aria-label="' + b + '">' + AR(1) + "</button></span></div>";
   /* i: which light on it, or -1 for the shape itself. It says what is open in the address, so that it can be sent to somebody or come back to */
   function open(id, i, quick) {
-    const s = by(id); if (!s) return false; const fresh = !cur || cur.id !== id || back; if (typeof i === "string") i = s.on.findIndex((x) => x[1] === i); if (!(i >= 0)) i = -1;
+    const s = by(id); if (!s) return false; const keep = o.low(), fresh = !cur || cur.id !== id || back; if (typeof i === "string") i = s.on.findIndex((x) => x[1] === i); if (!(i >= 0)) i = -1;
     o.view(s.id); cur = s; spot = i; back = false; if (fresh) { from = performance.now(); if (i >= 0 || quick) from -= 9000; }
     history.replaceState(null, "", "#g-" + s.id + (i >= 0 ? "/" + s.on[i][1] : "")); head.className = "sh-head geo";
     if (i >= 0) {
       const x = thing(s, i), n = s.on.length;
-      head.innerHTML = bar("shape", s.n, i + 1 + " of " + n, "The place before", "The next place") + '<div class="g-sp' + (x.pic ? "" : " no") + '">' + (x.pic ? '<img src="img/' + x.pic + '"' + (x.im ? o.crop(x.im) : "") + ' alt="">' : "") + "<div><b>" + esc(x.n) + "</b><small>" + esc(x.pl) + "</small>" + (x.tag ? '<p class="g-tag">' + esc(x.tag) + "</p>" : "") + '</div></div><p class="g-sh">' + esc(x.short) + "</p>" + (x.to ? '<div class="g-ft"><button type="button" class="g-go' + (x.t === "x" ? " far" : "") + '" data-g="read">' + esc(x.go) + "</button></div>" : "");
+      head.innerHTML = lowly(x.n, x.pl || s.n, "The place before", "The next place") + bar("shape", s.n, i + 1 + " of " + n, "The place before", "The next place") + '<div class="g-sp' + (x.pic ? "" : " no") + '">' + (x.pic ? '<img src="img/' + x.pic + '"' + (x.im ? o.crop(x.im) : "") + ' alt="">' : "") + "<div><b>" + esc(x.n) + "</b><small>" + esc(x.pl) + "</small>" + (x.tag ? '<p class="g-tag">' + esc(x.tag) + "</p>" : "") + '</div></div><p class="g-sh">' + esc(x.short) + "</p>" + (x.to ? '<div class="g-ft"><button type="button" class="g-go' + (x.t === "x" ? " far" : "") + '" data-g="read">' + esc(x.go) + "</button></div>" : "");
       body.innerHTML = '<div class="detail">' + onIt(s) + "</div>";
     } else {
-      if (s.star) head.innerHTML = bar("all", "All the shapes", S.indexOf(s) + 1 + " of " + S.length, "The shape before", "The next shape") + '<b class="g-n">' + esc(s.n) + '</b><p class="g-st">' + esc(s.story[0]) + '</p><div class="g-ft"><button type="button" class="g-go" data-g="tale">' + esc(s.go) + "</button></div>";
-      else head.innerHTML = bar("all", "All the shapes", S.indexOf(s) + 1 + " of " + S.length, "The shape before", "The next shape") + '<b class="g-n">' + esc(s.n) + "</b><small>Seen by " + esc(s.who) + " " + esc(s.when) + '</small><p class="g-tag">' + esc(s.tag) + '</p><div class="g-ft"><button type="button" class="g-lk" data-g="more"><span class="g-op">Read about it</span><span class="g-cl">Close</span></button></div>';
+      const L = lowly(s.n, s.star ? "Found by you" : "Seen by " + s.who + " " + s.when, "The shape before", "The next shape"); if (s.star) head.innerHTML = L + bar("all", "All the shapes", S.indexOf(s) + 1 + " of " + S.length, "The shape before", "The next shape") + '<b class="g-n">' + esc(s.n) + '</b><p class="g-st">' + esc(s.story[0]) + '</p><div class="g-ft"><button type="button" class="g-go" data-g="tale">' + esc(s.go) + "</button></div>";
+      else head.innerHTML = L + bar("all", "All the shapes", S.indexOf(s) + 1 + " of " + S.length, "The shape before", "The next shape") + '<b class="g-n">' + esc(s.n) + "</b><small>Seen by " + esc(s.who) + " " + esc(s.when) + '</small><p class="g-tag">' + esc(s.tag) + '</p><div class="g-ft"><button type="button" class="g-lk" data-g="more"><span class="g-op">Read about it</span><span class="g-cl">Close</span></button></div>';
       body.innerHTML = s.star ? '<div class="detail">' + onIt(s) + "</div>" : '<div class="detail">' + s.story.map((t) => "<p>" + esc(t) + "</p>").join("") + onIt(s) + "<h3>Read more</h3><ul class=\"links\">" + s.src.map((x) => "<li>" + (x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + "</a>" : esc(x[0])) + "</li>").join("") + "</ul></div>";
     }
-    body.scrollTop = 0; o.snap(wide() ? "half" : "slim"); fly(quick ? 0 : 1100); light(); return true;
+    body.scrollTop = 0; o.snap(wide() ? "half" : keep ? "slim" : "card"); if (!keep || spot < 0) fly(quick ? 0 : 1100); else if (!o.inView([s.on[spot][3], s.on[spot][4]])) map.easeTo({ center: [s.on[spot][3], s.on[spot][4]], duration: 600 }); light(); return true;
   }
   function press(e) {
     const g = e.target.closest("[data-g]"), r = e.target.closest("[data-s]"); if (!cur) return;
     if (r) return void open(cur.id, +r.dataset.s); if (!g) return; const n = cur.on.length, k = g.dataset.g, d = k === "prev" ? -1 : 1;
-    if (k === "all") all(); else if (k === "shape") open(cur.id); else if (k === "more") o.snap(o.snapped() === "slim" ? "half" : "slim");
+    if (k === "all") all(); else if (k === "shape") open(cur.id); else if (k === "more") o.snap(o.snapped() === "full" ? "card" : "full");
     else if (k === "tale" && cur.to[0] === "u") location.href = cur.to[1];
     else if (k === "tale") { back = true; o.read(cur.to, "#g-" + cur.id, []); }
     else if (k === "read") { const x = thing(cur, spot), at = "#g-" + cur.id + "/" + x.id; back = true; o.read(x.to, at, cur.on.filter((q) => q[0] === "p").map((q) => q[1])); }
@@ -74,6 +76,8 @@ window.Shapes = function (o) {
     if (spot < 0) map.fitBounds(cur.box, { padding: pad, maxZoom: 14, duration: ms }); else { const x = cur.on[spot]; map.easeTo({ center: [x[3], x[4]], zoom: cam.zoom + 1.25, offset: [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2], duration: ms }); }
   }
   function all() { o.close(); t0 = performance.now() - 9000; map.fitBounds([[-10.6, 49.9], [1.9, 59.2]], { padding: wide() ? o.padding() : { top: 120, bottom: 100, left: 10, right: 10 }, duration: 900 }); }
+  /* the card has been brought up again: go back to it if it's out of sight */
+  function backTo() { if (!cur) return; if (spot >= 0) { if (!o.inView([cur.on[spot][3], cur.on[spot][4]])) fly(600); return; } const v = map.getBounds(), b = cur.box; if (b[1][0] < v.getWest() || b[0][0] > v.getEast() || b[1][1] < v.getSouth() || b[0][1] > v.getNorth()) fly(600); }
   /* anything else has been opened */
   function off(keep) { head.className = "sh-head"; if (!keep) { cur = null; spot = -1; back = false; } }
 
@@ -138,7 +142,7 @@ window.Shapes = function (o) {
   const near = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return Math.hypot(p[0] - a[0] - t * x, p[1] - a[1] - t * y); };
   function tap(pt) {
     const p = [pt.x, pt.y];
-    if (cur && !back) { let b = -1, m = 28; cur.on.forEach((x, i) => { const q = map.project([x[3], x[4]]), d = Math.hypot(q.x - p[0], q.y - p[1]); if (d < m) { m = d; b = i; } }); if (b >= 0) open(cur.id, b); else if (spot >= 0) open(cur.id); else all(); return true; }
+    if (cur && !back) { let b = -1, m = 28; cur.on.forEach((x, i) => { const q = map.project([x[3], x[4]]), d = Math.hypot(q.x - p[0], q.y - p[1]); if (d < m) { m = d; b = i; } }); if (b >= 0) open(cur.id, b); else if (!wide()) o.lower(); else if (spot >= 0) open(cur.id); else all(); return true; }
     /* the shape whose line is nearest. One that's too small to see from this high up is a ring of light, and that has the first say */
     let best = null, m = 22; for (const [s, , c] of HIT) { const d = c ? Math.hypot(p[0] - c[0], p[1] - c[1]) : 99; if (d < m) { m = d; best = s; } }
     if (!best) { m = 20; for (const [s, Q] of HIT) for (const l of Q) for (let i = 1; i < l.length; i++) { const d = near(p, l[i - 1], l[i]); if (d < m) { m = d; best = s; } } }
@@ -154,5 +158,5 @@ window.Shapes = function (o) {
     const L = S.filter((s) => !ok || ok(s.n + " " + s.who + " " + s.tag + " " + s.pts.map((p) => p.n).join(" "))); if (!L.length) return null;
     const ul = el("ul", "rows"); L.forEach((s) => { const li = el("li"), b = el("button", "row"); b.type = "button"; b.innerHTML = '<span class="ph geo' + (s.star ? " brass" : "") + '">' + small(s) + '</span><span><b>' + esc(s.n) + '</b><span class="pl">' + (s.star ? "Found by you" : "Seen by " + esc(s.who) + " " + esc(s.when)) + '</span><span class="tg">' + esc(s.tag) + "</span></span>"; b.addEventListener("click", () => open(s.id)); li.appendChild(b); ul.appendChild(li); }); return ul;
   }
-  return { load, open, off, draw, tap, rows, has: () => S.length, name: (h) => (by(h.slice(3).split("/")[0]) || { n: "The shape" }).n, again: () => cur && !back && open(cur.id, spot, true), stats: () => ({ cur: cur && cur.id, spot, back }) };
+  return { load, open, back: backTo, off, draw, tap, rows, has: () => S.length, name: (h) => (by(h.slice(3).split("/")[0]) || { n: "The shape" }).n, again: () => { if (!cur || back) return; const h = o.snapped(); open(cur.id, spot, true); o.snap(h); }, stats: () => ({ cur: cur && cur.id, spot, back }) };
 };

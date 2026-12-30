@@ -49,26 +49,26 @@
   const sheet = $("#sheet"), head = $("#shhead"), body = $("#shbody");
   let snap = "peek";
   const visible = { peek: () => 0, slim: () => Math.round(head.getBoundingClientRect().height + 26 + (chosen() ? room() : 0)), half: () => Math.round(innerHeight * 0.52), full: () => sheet.offsetHeight,
-    /* card: only as tall as the card that comes up when a light is touched */ card: () => Math.min(Math.round(innerHeight * 0.52), 26 + head.offsetHeight + (body.firstElementChild ? body.firstElementChild.offsetHeight + 16 : 0)) };
-  /* something on the map has been chosen: a place, a stone, a crop circle, a ley. Its name stays on the map until it's put away or another is touched (James, 30 December 2026). A shape of Secret geometry has its own ways, in js/shapes.js */
-  const chosen = () => st.view !== "list" && st.view !== "shape", isLow = () => !wide() && snap === "slim" && chosen();
+    /* card: only as tall as the card that comes up when a light is touched */ card: () => (st.view === "shape" ? 26 + head.offsetHeight + (/g-ft/.test(head.innerHTML) ? 26 : 4) : Math.min(Math.round(innerHeight * 0.52), 26 + head.offsetHeight + (body.firstElementChild ? body.firstElementChild.offsetHeight + 16 : 0))) };
+  /* something on the map has been chosen: a place, a stone, a crop circle, a ley. Its name stays on the map until it's put away or another is touched (James, 30 December 2026). A shape of Secret geometry is the same (21:26), and js/shapes.js writes its card */
+  const chosen = () => st.view !== "list", isLow = () => !wide() && snap === "slim" && chosen();
   /* the space under the name when the card is low. The raised button in the bar only gets in the way of a last line that runs as far as the middle, so only that one is lifted clear of it */
   function room() { const t = head.querySelector("small") || head.querySelector("b"); if (!t) return 2; const r = document.createRange(); r.selectNodeContents(t); const q = [...r.getClientRects()], foot = Math.max(...q.map((x) => x.bottom)); return q.some((x) => foot - x.bottom < 4 && x.right > innerWidth / 2 - 40) ? 24 : 2; }
   const sheetPx = () => (wide() ? 0 : visible[snap]());
-  function setSnap(s) { snap = s; sheet.dataset.snap = s; sheet.classList.toggle("shut", s === "peek" && !wide()); if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.inert = shut; sheet.classList.toggle("low", isLow()); body.inert = isLow(); $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
+  function setSnap(s) { snap = s; sheet.dataset.snap = s; sheet.classList.toggle("low", isLow()); sheet.classList.toggle("shut", s === "peek" && !wide()); if (!wide()) sheet.style.transform = "translateY(" + (sheet.offsetHeight - visible[s]()) + "px)"; body.style.overflowY = s === "peek" ? "hidden" : "auto"; body.style.setProperty("--under", (wide() ? 0 : sheet.offsetHeight - visible[s]()) + "px"); const shut = s === "peek" && !wide(); sheet.inert = shut; body.inert = isLow(); $("#b-list").hidden = !shut; $("#b-locate").hidden = !shut; if (shut) try { nameButton(); } catch (e) {} }
   /* Put the tray away and let go of whatever was selected. */
   function closeSheet() { history.replaceState(null, "", location.pathname + location.search); renderList(); setSnap(wide() ? snap : "peek"); }
-  const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" ? 64 : 30 });
+  const padding = () => (wide() ? { left: 440, top: 170, right: 70, bottom: 60 } : { top: 130, bottom: Math.min(sheetPx(), innerHeight * 0.52) + (snap === "peek" ? 90 : 80), left: 30, right: snap === "slim" || st.view === "shape" ? 64 : 30 });
   const offs = () => { const p = padding(); return [(p.left - p.right) / 2, (p.top - p.bottom) / 2]; };
   /* THREE HEIGHTS ON A PHONE, and any flick moves one step, whatever has been touched and wherever the finger started (James, 30 December 2026, 19:33: "flicking up and flicking down produced different results for different ones"):
        low: its name, just above the bar.   up: the card.   full: the whole entry.
-     A place, a short haunting and an old stone all go low, card, full and back the same way. What has no card (a ley, a crop circle, a hollow way) has half of its entry in the middle instead. It only goes away from low, or with its cross. */
-  const up_ = () => (st.view === "card" ? "card" : "half");
+     A place, a short haunting and an old stone all go low, card, full and back the same way. A shape of Secret geometry, and a light on one, do as well. What has no card (a ley, a crop circle, a hollow way) has half of its entry in the middle instead. It only goes away from low, or with its cross. */
+  const up_ = () => (st.view === "card" || st.view === "shape" ? "card" : "half");
   /* a whole entry becomes its card again on the way down. Where they'd read to is kept, for when they go back up */
   let readTo = null;
-  function toCard(s) { const o = curThing(); if (!o) return setSnap(s === "card" ? "half" : s); readTo = { x: o.x, y: body.scrollTop }; openCard(o, { snap: s, via: cameFrom }); }
+  function toCard(s) { if (st.view === "shape") return setSnap(s); const o = curThing(); if (!o) return setSnap(s === "card" ? "half" : s); readTo = { x: o.x, y: body.scrollTop }; openCard(o, { snap: s, via: cameFrom }); }
   const down_ = () => (snap === "full" ? toCard("card") : snap === "slim" ? closeSheet() : snap === "half" ? toCard("slim") : setSnap("slim"));
-  const rise_ = () => (snap === "slim" ? raise() : snap === "card" ? readCard() : setSnap("full"));
+  const rise_ = () => (snap === "slim" ? raise() : snap === "card" && st.view === "card" ? readCard() : setSnap("full"));
   /* they're looking round the map: the card gets out of the way and waits */
   function lower() { if (!wide() && chosen() && snap !== "peek" && snap !== "slim") toCard("slim"); }
   /* is it on the bit of the map that can be seen? */
@@ -77,6 +77,7 @@
   function raise() {
     setSnap(up_()); if (!map || !chosen()) return;
     if (pinned) { const at = pinned.getLngLat(); if (!inView(at)) map.easeTo({ center: at, offset: offs(), duration: 600 }); }
+    else if (st.view === "shape") shapes.back();
     else if (st.view === "ley") { const v = map.getBounds(), l = leyById[st.cur]; if (l && !l.ll.some((q) => v.contains(q))) fitLey(l); }
   }
   (function drag() {
@@ -92,7 +93,7 @@
       if (st.view === "list") { if (dir < 0) setSnap("full"); else if (snap === "full") setSnap("half"); else closeSheet(); return; }
       if (dir > 0) down_(); else rise_(); };
     /* a tap on the top of it */
-    const tap = () => { hush = performance.now(); if (snap === "full") { if (st.view === "list" || st.view === "shape") setSnap("half"); else down_(); } else if (st.view === "list") setSnap("full"); else rise_(); };
+    const tap = () => { hush = performance.now(); if (snap === "full") { if (st.view === "list") setSnap("half"); else down_(); } else if (st.view === "list") setSnap("full"); else rise_(); };
     /* anywhere on it but the words: the handle, the name, the arrows, the cross, and the space under the name. A pull that starts on a button moves the card, and doesn't press it */
     sheet.addEventListener("pointerdown", (e) => { if (wide() || !e.isPrimary || body.contains(e.target)) return; begin(e.clientY, e.timeStamp); });
     sheet.addEventListener("pointermove", (e) => { if (!on || mine) return; const was = moved; pull(e.clientY, e.timeStamp); if (moved && !was) try { sheet.setPointerCapture(e.pointerId); } catch (x) {} });
@@ -587,7 +588,7 @@
     /* town names arrive with the map's own pieces, sometimes just after it has stopped */
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     /* Secret geometry: js/shapes.js, with what it needs from here */
-    shapes = Shapes({ el, esc, map, head, body, light: () => lights.refresh(), padding, snap: setSnap, snapped: () => snap, close: closeSheet, crop: (im) => (window.Trips ? Trips.at(im) : ""), ley: (id) => leyById[id], place: (id) => byId[id], find: (t, id) => (t === "p" ? byId[id] : t === "a" ? A.find((x) => x.id === id) : H.find((x) => x.id === id)),
+    shapes = Shapes({ el, esc, map, head, body, light: () => lights.refresh(), padding, snap: setSnap, snapped: () => snap, low: isLow, lower, inView, close: closeSheet, crop: (im) => (window.Trips ? Trips.at(im) : ""), ley: (id) => leyById[id], place: (id) => byId[id], find: (t, id) => (t === "p" ? byId[id] : t === "a" ? A.find((x) => x.id === id) : H.find((x) => x.id === id)),
       view: (id) => { if (st.heat) setHeat(false); if (!want("geo")) setKinds([...st.on, "geo"]); spot(null); st.view = "shape"; st.cur = id; sentBy = null; viaLine = null; highlight(null, "-"); document.body.classList.add("geo-on"); layerVis(); },
       read: (to, at, order) => { const x = to[0] === "p" ? null : (to[0] === "a" ? A : H).find((y) => y.id === to[1]); if (to[0] !== "p" && !x) return; history.pushState(null, "", "#" + (to[0] === "p" ? "p-" : to[0] === "a" ? "a-" : "s-") + to[1]); viaLine = at; st.order = order; if (to[0] === "p") openPlace(to[1], true); else if (to[0] === "a") openAncient(x.i); else openHaunt(x.i); setSnap(wide() ? "half" : "full"); } });
     Get("data/shapes.json").then((d) => { shapes.load(d); if (location.hash.startsWith("#g-")) route(); else if (st.view === "list" && (snap !== "peek" || wide())) renderList(); }).catch(() => {});

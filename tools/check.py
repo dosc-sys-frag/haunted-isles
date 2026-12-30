@@ -308,6 +308,8 @@ def main():
     import heavy; H = heavy.check()[0]; ne += len(H)   # no page heavier than its kind is allowed to be, and no lettering from Google
     for e in H[:12] + ([f'and {len(H) - 12} more: python3 tools/heavy.py'] if len(H) > 12 else []): print('ERROR  ', e)
     for e in sides(): ne += 1; print('ERROR  ', e)
+    import anchors; AN, _, old_ = anchors.points()   # every ley, road and shape tied to the right places: tools/anchors.py
+    for e in AN + anchors.agree(): ne += 1; print('ERROR  ', e)
     E, W = connected(); e, w = stories(); E += e; W += w; e, w = ancient(); E += e; W += w; ne += len(E)
     for e in E: print('ERROR  ', e)
     if not brief:
@@ -317,6 +319,7 @@ def main():
     if due(P): print('  ready for a county page: ' + ', '.join(f'{n} ({k})' for n, k in due(P)))
     import counties; long = [c['id'] for c in counties.all_() if len(c['open'][0].split()) > 150]
     if long: print(f"  {len(long):3} county openings are over 150 words before the map. Is each an overview, or one story told step by step? ({', '.join(long)})")
+    if old_: print(f'  {old_:3} points on old lines and shapes that the open map can\'t settle: content/anchors.json, "old"')
     print(f'  {len(W):3} mention a date and are not on the calendar')
     if os.path.exists('content/ready.json') and os.path.basename(sys.argv[0]) == 'check.py':
         import ready; D = ready.everything(); B = J(ready.BOOK); n = [k for k in D if ready.needs(D, B, k)]
