@@ -178,9 +178,11 @@ body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.
 #foot #find,body:not(.m-try) #foot #find,#foot #closest{transition:color .22s,opacity .35s,visibility .35s,border-color .6s,box-shadow .6s,background .6s}
 #foot #find.swap,#foot #find.hot.swap,body:not(.m-try) #foot #find.swap,body:not(.m-try) #foot #find.hot.swap,#foot #closest.swap{color:transparent}
 #foot #find.out,#foot #find.busy.out{opacity:0;visibility:hidden}
-#lay,#aim,#say,#dial,#gd-call,#gd-do{transition:opacity .42s ease,display .42s allow-discrete}#tag,#card{transition:opacity .24s ease,display .24s allow-discrete}
+#lay,#aim,#say,#gd-call,#gd-do{transition:opacity .42s ease,display .42s allow-discrete}#tag,#card{transition:opacity .24s ease,display .24s allow-discrete}
 #foot #zero{transition:opacity .35s ease,display .35s allow-discrete}
 :is(#aim,#say,#tag,#card,#dial,#gd-do)[hidden],#foot #zero[hidden],body:not(.m-look) #lay,.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#card:not([hidden])) #gd-call,body:has(#tag:not([hidden])) #gd-call{opacity:0;pointer-events:none}
 body:not(.m-look) #lay *,:is(#aim,#card,#tag,#gd-do)[hidden] *{pointer-events:none!important}
 @starting-style{#lay,#aim,#say,#tag,#card,#dial,#gd-call,#gd-do,#foot #zero{opacity:0}}
 #foot button,#lay button,#aim button,#gd-do button{-webkit-tap-highlight-color:transparent}
+/* James, 30 December, 20:43: "there's a significant pause where the bottom line disappears and then it drops down". So the line under a dial goes and gives up its room in one movement */
+#dial{transition:opacity .22s ease,height .3s cubic-bezier(.3,.1,.2,1),margin-top .3s,display .3s allow-discrete}#dial[hidden]{height:0;margin-top:0}@starting-style{#dial{height:0;margin-top:0}}
