@@ -38,3 +38,19 @@
 /* only on the test site, with ?try */.al-try{position:fixed;left:0;right:0;bottom:var(--navh,62px);z-index:41;background:rgba(10,14,18,.86);border-top:1px solid var(--moss);padding:6px 8px;display:grid;gap:6px}.al-try div{display:flex;gap:6px;overflow-x:auto}.al-try button{flex:none;min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--moss);background:none;color:var(--bone);font:400 .95rem var(--body)}.al-try button[aria-pressed="true"]{border-color:var(--wisp);color:var(--wisp)}@media(min-width:760px){.al-try{bottom:0}.al-try div{justify-content:center}}
 #year .cal .yat{border:0;padding:0}#year .cal .ynone{color:var(--ash);text-align:center;padding:10px 0;border:0}
 #year .cal .yat a.al-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border:1px solid var(--moss);border-radius:14px}#year .cal .yat .al-row span{display:block}
+
+/* the mark somebody has kept, by the date, and the line that leads down to finding it (James, 30 December) */
+#al-mine{position:absolute;right:max(18px,calc((100% - 1040px)/2));bottom:12px;pointer-events:auto}#al-mine[hidden],#al-ask[hidden]{display:none}#al-mine svg{display:block;width:78px;height:78px;fill:none;stroke:#e3cc98;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 1px 8px #000)}#al-ask{margin:6px 0 0}#al-ask a{display:inline-flex;align-items:center;min-height:44px}#born{scroll-margin-top:84px}
+.al-keep{margin:18px 0 24px;padding:16px 18px 18px;border:1px solid var(--moss);border-radius:14px;background:var(--bog)}.al-keep p:last-child{margin:10px 0 0!important}.al-keep .al-off{border:0;background:none;padding:0;min-height:44px;color:var(--wisp);font:400 1rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:350px){#al-mine svg{width:60px;height:60px}}@media(min-width:760px){#al-mine{right:max(18px,calc((100% - 668px)/2))}#al-mine svg{width:104px;height:104px}}
+
+/* the intro goes by the night: an old day, a ghost, or the night outside (James, 30 December). The sky is a small line under its signs */
+#al-sky{color:var(--ash);font-size:1rem;line-height:1.45;margin:0 0 14px}#lede[hidden]{display:none}#al-old .al-day{margin:4px 0 18px}#al-old .al-day p{font-size:1.2rem;line-height:1.5}.al-ghost small{display:block;color:var(--ash);font-size:.98rem}.al .wrap .al-ghost h2{margin:4px 0 4px}.al-ghost h2 a{color:inherit;text-decoration:none}#al-old .al-ghost p{margin:12px 0 0}#al-old .al-ghost .byv{display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
+
+@keyframes al-in{from{opacity:0}}.al-in{animation:al-in 1.3s ease-out both}.al-seal.al-in{animation-duration:2.4s}#al-mine.al-in{animation-duration:2s}#lede:not(.al-in){opacity:0}.al-top{padding-top:14px}#al-old:empty{display:none}#al-old .al-day{margin:4px 0 18px}#signs{margin:16px 0 8px}.al-keep h3{font-size:1.35rem;margin:0 0 6px!important}.al-seal+div .al-keep{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.al-in{animation:none}}
+
+/* the sky and the town are two different things, and ran together as one paragraph (James, 30 December, 09:35) */
+#al-sky{font-size:.98rem}#al-town,#al-at{margin-top:34px;padding-top:26px;border-top:1px solid var(--moss)}#al-town label{color:var(--bone);margin-bottom:4px}#al-old .al-day+*{margin-top:0}#al-old:not(:empty)+#signs{margin-top:28px}
+
+#al-bo h3.ruled{margin-top:30px;padding-top:26px;border-top:1px solid var(--moss)}#al-at button{padding:0}
