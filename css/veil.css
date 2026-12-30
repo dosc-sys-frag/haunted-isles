@@ -131,7 +131,9 @@ body:not(.m-look) #lay,.m-try #closest,.m-try #dials,.m-try #dial,body:has(#foot
 #foot #dials button{min-height:48px;border:0;border-radius:0;background:none;padding:2px 0;line-height:1.25;font-size:.85rem;color:var(--ash);text-align:center}
 #dials b{display:block;font-weight:500;font-size:1rem;color:var(--bone);font-variant-numeric:tabular-nums;white-space:nowrap}
 #dials button:after{content:"";display:block;height:9px;margin:4px auto 0;width:84px;background:linear-gradient(#ffcf87,#ffcf87) 50% 50%/2px 9px no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.62) 0 1px,transparent 1px 6px) calc(50% + var(--w,0px)) 50%/6px 5px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 34%,#000 66%,transparent);mask:linear-gradient(90deg,transparent,#000 34%,#000 66%,transparent)}
-#foot #dials button[aria-pressed=true]{color:var(--wisp)}#dials button[aria-pressed=true]:after{opacity:0}#dials button[aria-pressed=true] b{color:#fff}
+#foot #dials button[aria-pressed=true]{color:var(--wisp)}#dials button[aria-pressed=true]:after{opacity:0}#dials button[aria-pressed=true] b{color:#ffcf87;text-shadow:0 0 12px rgba(255,190,110,.55)}
+/* James, 30 December, 17:39: "the one that you tapped should be a bit brighter and the other's a bit darker... the difference needs to be heightened" */
+#foot #dials button{transition:opacity .25s,color .25s}#foot #dials button[aria-pressed=true]{color:#fff}#dials:has(button[aria-pressed=true]) button[aria-pressed=false]{opacity:.42}
 /* the scale is the only thing that moves. The second copy is the same scale in amber, seen only in the middle, so the part that's set is lit and there's no marker on it */
 #dial{position:relative;height:48px;margin-top:2px;overflow:hidden;cursor:grab;touch-action:none;pointer-events:auto;outline-offset:-2px;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}
 #dial:active{cursor:grabbing}
