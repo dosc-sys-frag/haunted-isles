@@ -16,6 +16,8 @@
   window.Guide = () => list || (list = Get((document.querySelector('link[href*="data/list.json"]') || {}).href || "data/list.json").then((G) => { G.places.forEach((p) => { p.lite = 1; }); G.witches = []; return G; }, (e) => { list = null; throw e; }));
   const some = () => words || (words = quick("data/words.json", 60000).then((w) => (W = w)).catch((e) => { words = null; throw e; }));
   More.early = (id) => coming[id] || (coming[id] = quick("data/more/" + id + ".json", 9000, 1).catch(() => quick("data/more/" + id + ".json", 20000)).catch((e) => { delete coming[id]; throw e; }));
+  /* the spirit guide in Second sight eats what's been read: each place opened leaves him one light of its own kind (James, 30 December 2026). Kept on this phone, the last dozen, and js/veil-pet.js takes them from there */
+  window.Fed = (id) => { try { const L = JSON.parse(localStorage.getItem("hi-larder")) || []; if (id) localStorage.setItem("hi-larder", JSON.stringify([id, ...L.filter((x) => x !== id)].slice(0, 12))); } catch (e) { /* private window */ } };
   async function More(p) {
     if (!p || !p.lite || Whole(p)) return p;
     try { const m = await More.early(p.id); if (p.lite) { Object.assign(p, m); p.near = p.near || []; p.src = p.src || []; delete p.lite; } }

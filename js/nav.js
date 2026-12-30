@@ -156,6 +156,8 @@
   })();
 
   /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */
+  /* a place's own page, or a Fireside tale, feeds the spirit guide as well (js/pics.js) */
+  { const m = location.pathname.match(/\/places\/([\w-]+)\/(?:index\.html)?$/), tale = /\/story-[\w-]+(\.html)?$/.test(location.pathname); if (window.Fed && (m || tale)) Fed(m ? m[1] : "tale"); }
   if (window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && document.body.dataset.page !== "map") {
     let a = document.querySelector(".pp-back a"); if (!a) { const p = document.createElement("p"); p.className = "pp-back cam"; a = document.createElement("a"); p.append(a); (document.querySelector("main") || document.body).prepend(p); }
     a.href = "veil.html"; a.textContent = "\u2190 Second sight"; a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.close(); setTimeout(() => (location.href = "veil.html"), 400); });

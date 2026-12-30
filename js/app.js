@@ -300,7 +300,7 @@
   }
   /* the rest of a place is fetched when it's opened. It's nearly always there within a blink, and if it isn't, its name, picture and top line are */
   let tried = null; function bring(p, fromHash) {
-    st.view = "place"; st.cur = p.id; const slow = setTimeout(() => { if (st.view !== "place" || st.cur !== p.id) return; head.innerHTML = "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small></span>"; body.innerHTML = '<div class="detail">' + (p.im ? '<div class="d-img"><img src="img/' + p.im.f + '_t.jpg" alt="" style="aspect-ratio:4/3;width:100%"></div>' : "") + '<p class="tag">' + esc(p.tag) + "</p></div>"; body.scrollTop = 0; if (snap === "peek") setSnap("half"); }, 220);
+    if (window.Fed) Fed(p.id); st.view = "place"; st.cur = p.id; const slow = setTimeout(() => { if (st.view !== "place" || st.cur !== p.id) return; head.innerHTML = "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small></span>"; body.innerHTML = '<div class="detail">' + (p.im ? '<div class="d-img"><img src="img/' + p.im.f + '_t.jpg" alt="" style="aspect-ratio:4/3;width:100%"></div>' : "") + '<p class="tag">' + esc(p.tag) + "</p></div>"; body.scrollTop = 0; if (snap === "peek") setSnap("half"); }, 220);
     More(p).catch(() => { p.story = p.story || ""; p.rec = p.rec || "The rest of the story hasn't loaded. Open it again when you've got a signal."; p.visit = p.visit || ""; p.near = p.near || []; p.src = p.src || []; }).then(() => { clearTimeout(slow); if (st.view !== "place" || st.cur !== p.id) return; tried = p; openPlace(p.id, fromHash); });
   }
   function openPlace(id, fromHash) {
