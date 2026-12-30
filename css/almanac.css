@@ -52,3 +52,5 @@
 
 /* the sky and the town are two different things, and ran together as one paragraph (James, 30 December, 09:35) */
 #al-sky{font-size:.98rem}#al-town,#al-at{margin-top:34px;padding-top:26px;border-top:1px solid var(--moss)}#al-town label{color:var(--bone);margin-bottom:4px}#al-old .al-day+*{margin-top:0}#al-old:not(:empty)+#signs{margin-top:28px}
+
+#al-bo h3.ruled{margin-top:30px;padding-top:26px;border-top:1px solid var(--moss)}#al-at button{padding:0}
