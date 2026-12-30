@@ -26,7 +26,7 @@
 <link rel="preload" as="fetch" href="data/veil.json?v=66e34504" crossorigin>
 <link rel="later" id="wordsfile" href="data/veil-words.json?v=4ca46c18">
 <link href="css/base.css?v=0b726ac5" rel="stylesheet">
-<link href="css/veil.css?v=c0b3e730" rel="stylesheet">
+<link href="css/veil.css?v=82a098f1" rel="stylesheet">
 </head>
 <body class="veil" data-page="veil">
 <div id="land" aria-hidden="true"></div>
@@ -72,12 +72,13 @@
 <div id="aim" hidden><div><b></b><small></small></div><button type="button">Stop</button></div>
 <button type="button" id="as" hidden>Show me Coldrum's lines for now</button>
 <button type="button" id="put" hidden>Put a ghost there</button>
-<button type="button" id="rose" hidden aria-label="Which way you're facing"><canvas width="240" height="240"></canvas><i hidden></i><u></u></button>
+<button type="button" id="rose" hidden aria-label="Turn ghosts, ley lines and old roads on or off" aria-expanded="false"><canvas width="240" height="240"></canvas><i hidden></i><u></u><em>Tap to turn ghosts, ley lines and old roads on or off<svg viewBox="0 0 64 34" aria-hidden="true"><path d="M2 21c9-13 16 9 26 1s8-17 18-12 6 12 16 6"/></svg></em></button>
 <button type="button" id="zm" hidden aria-label="Back to normal size"></button>
 <section id="try" hidden aria-label="Try them out"><label>How near<input id="near" type="range" min="0" max="100" value="80"></label><div></div></section>
 <button type="button" id="tag" hidden></button>
 <section id="card" hidden aria-live="polite"></section>
-<div class="v-ch" id="lay" role="group" aria-label="What to show"></div>
+<button type="button" id="shade" tabindex="-1" aria-label="Close"></button>
+<div id="lay" role="group" aria-label="Turn these on or off"></div>
 <div hidden><input id="far" type="range" min="0" max="100" value="46"><b id="farn"></b><input id="up" type="range" min="0" max="100" step="any" value="54"><b id="upn"></b><input id="gr" type="range" min="0" max="100" value="22"><b id="grn"></b></div>
 
 <section id="foot" hidden>
@@ -103,6 +104,6 @@
 <script src="js/veil-near.js?v=ac15542a"></script>
 <script src="js/veil-sky.js?v=5c39d99a"></script>
 <script src="js/nav.js?v=5c2595e8"></script>
-<script src="js/veil.js?v=c59d491c"></script>
+<script src="js/veil.js?v=a00710dc"></script>
 </body>
 </html>
