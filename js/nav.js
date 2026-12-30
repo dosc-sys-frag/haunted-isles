@@ -95,10 +95,10 @@
   /* a steady sound (the wind, the almanac's rain) from its file, going round for ever. Made live, the wind alone was two thirds of what the whole mix cost, and rain more than that (28 December 2026). `live` is what to do if the file can't be had */
   const heardOf = {}; window.NightLoop = (ac, to, file, live) => {
     let s = null, off = false; const got = heardOf[file] || (heardOf[file] = fetch(file).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))));
-    got.then((b) => { if (off) return; s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = 0.25; s.loopEnd = 40.25; s.connect(to); s.start(0, 0.25 + Math.random() * 30); }).catch(() => { delete heardOf[file]; if (!off && live) s = live(); });
+    got.then((b) => { if (off) return; s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = 0.25; s.loopEnd = 0.25 + Math.floor(b.duration - 0.9); s.connect(to); s.start(0, 0.25 + Math.random() * (b.duration - 2)); }).catch(() => { delete heardOf[file]; if (!off && live) s = live(); });
     const stop = () => { off = true; if (s) { try { (s.remove || s.stop).call(s); } catch (e) { /* stopped already */ } } }; return { stop, remove: stop };
   };
-  window.WINDFILE = "audio/bed_0dd85226.mp3";
+  window.WINDFILE = "audio/bed_e5543339.mp3";   /* recorded in real time, so that the gusts are in it (tools/bed.py) */
   /* how long each of the night's voices waits before it's first heard. The engine lets each one out at the same few seconds every time, so every press of the button began with the wolves (James, 28 December 2026: "incredibly repetitive"). Now one of them comes first, by chance, never either of the last two that did, and the others follow well apart in any order. An iPhone starts again on every page, so the last two are kept */
   window.NightOrder = (types) => {
     const R = Math.random, mix = types.map((t) => [R(), t]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); let last = []; try { last = (localStorage.getItem("hi-first") || "").split(",").filter(Boolean); } catch (e) { /* no storage */ }
@@ -116,13 +116,13 @@
     const b = document.createElement("button"); b.type = "button"; b.id = "site-snd"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.500v-11L7 10z"/><path class="wv" d="M14.500 9.500a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 9.500l5 5M20 9.500l-5 5"/></svg>';
     const wide = matchMedia("(min-width:900px)") /* where the bar goes to the top of the screen */, seat = () => (wide.matches ? nav.querySelector(".sn-links") : document.body).appendChild(b); seat(); wide.addEventListener("change", seat);
     const row = document.createElement("button"); row.type = "button"; row.className = "sn-snd"; menu.appendChild(row);   /* and in the menu, for somebody who's a long way down a page */
-    let ac = null, out = null, rows = [], going = false;
+    let ac = null, out = null, rows = [], going = false, windy = null, blow = 1;
     const show = () => { const on = want(); b.setAttribute("aria-pressed", on); b.dataset.now = on ? (going ? "play" : "wait") : "off"; /* wait: it's on, but the phone won't start it until it's touched */ b.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); row.textContent = on ? "Turn the sound off" : "Turn the sound on"; };
     let busy = null; const tell = () => dispatchEvent(new CustomEvent("hi-sound", { detail: going }));
     const engine = () => busy || (busy = window.SACore ? Promise.resolve() : document.querySelector('script[src*="js/sounds.js"]') ? new Promise((ok) => { const n = setInterval(() => { if (window.SACore) { clearInterval(n); ok(); } }, 60); }) /* it's on its way already: never two of them */ : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/sounds.js"; s.onload = ok; s.onerror = () => { busy = null; no(); }; document.head.appendChild(s); }));
     function begin() {
       if (going || !want() || !window.SACore) return; ac = SACore.ctx(); if (!ac) return;
-      const go = () => { if (going || !want() || ac.state !== "running") return; going = true; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); const m = SACore.decode("SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40|ghost.58.0.85.0.46.78.40"), bus = SACore.Bus(ac, out); bus.setVolume(m.vol); bus.setEcho(m.echo); bus.setPhone(false); const to = out, wait = NightOrder(m.rows.map((r) => r.type).filter((t) => t !== "wind")), put1 = (r) => { const l = bus.add(r.type, r.p); l.start(); return l; }; m.rows.forEach((r, i) => { if (r.type === "wind") rows.push(NightLoop(ac, to, WINDFILE, () => put1(r))); else setTimeout(() => { if (going && out === to) rows.push(put1(r)); }, 90 * i + wait[r.type]); /* never two at once, so that the page never stops for them */ }); out.gain.setTargetAtTime(1.7, ac.currentTime, 0.5); tell(); show(); };
+      const go = () => { if (going || !want() || ac.state !== "running") return; going = true; out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); const m = SACore.decode("SA1|80.45.0|wind.46.0.30.0.20.25.15.45|owl.73.0.99.0.45.80|thunder.70.0.50.0.30.74|wolf.66.0.75.0.30.75.40|ghost.58.0.85.0.46.78.40"), bus = SACore.Bus(ac, out); bus.setVolume(m.vol); bus.setEcho(m.echo); bus.setPhone(false); windy = ac.createGain(); windy.gain.value = blow; windy.connect(out); const to = out, gale = windy, wait = NightOrder(m.rows.map((r) => r.type).filter((t) => t !== "wind")), put1 = (r) => { const l = bus.add(r.type, r.p); l.start(); return l; }; m.rows.forEach((r, i) => { if (r.type === "wind") rows.push(NightLoop(ac, gale, WINDFILE, () => put1(r))); else setTimeout(() => { if (going && out === to) rows.push(put1(r)); }, 90 * i + wait[r.type]); /* never two at once, so that the page never stops for them */ }); out.gain.setTargetAtTime(1.7, ac.currentTime, 0.5); tell(); show(); };
       if (ac.state === "running") go(); else ac.resume().then(go, () => {});
     }
     function end(now) { if (!going) return; going = false; tell(); show(); const o = out, R = rows, x = ac; rows = []; o.gain.cancelScheduledValues(x.currentTime); o.gain.setTargetAtTime(0, x.currentTime, now ? 0.03 : 0.25); setTimeout(() => { R.forEach((l) => l.remove()); o.disconnect(); if (!going) x.suspend(); }, now ? 120 : 1300); }
@@ -132,7 +132,8 @@
     if (want()) engine().then(begin, () => {});
     document.addEventListener("visibilitychange", () => { if (going) document.hidden ? ac.suspend() : ac.resume(); });
     addEventListener("pagehide", () => end(true)); addEventListener("pageshow", (e) => { if (e.persisted) { show(); if (want()) begin(); } });
-    window.SiteSound = { on: () => going };
+    /* there is one wind, and the almanac's weather turns it up. A second one on top of it sounded wrong (James, 30 December 2026) */
+    window.SiteSound = { on: () => going, wind: (v) => { blow = v; if (going && windy) windy.gain.setTargetAtTime(v, ac.currentTime, 1.2); } };
   })();
 
   /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */
