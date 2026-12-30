@@ -6,11 +6,11 @@
      Looking for a coin, he goes under and his trail runs off along the ground. It never goes more than a few steps from whoever's holding the phone.
      He's never there at the same time as another ghost ("It's odd when you have your own ghost on screen at the same time as another").
      When a ghost has been scanned, its card has a button that pays its fare. Not for the places where real people were killed or treated cruelly.
-   He never speaks. His name isn't settled: James doesn't want "the seep", and "the Swimmer" is Claude's.
+   He never speaks. He's the Sunken Wight (James, 09:59), and what his tag says of him is James's as well (09:54).
    js/veil.js calls draw, touch, held, here and scan if this has been loaded. Distances are in metres, east and north of whoever's holding the phone. */
 window.Guide = (function () {
   "use strict";
-  const NAME = "The Swimmer", TAU = Math.PI * 2, $ = (s) => document.querySelector(s), wrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; }, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, now_ = () => performance.now() / 1000;
+  const NAME = "The Sunken Wight", TAU = Math.PI * 2, $ = (s) => document.querySelector(s), wrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; }, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, now_ = () => performance.now() / 1000;
   const G = { e: 0, n: 0, v: 0, up: 0, want: 0, going: false, still: null, lost: 0, box: null, poked: -99, born: -99, g: 0 };
   let job = "", hunt = null, coin = null, taken = null, press = null, pools = [], menu = false, probe = null, told = false, cross = null, last = null, called = false, near_ = false;
 
@@ -142,7 +142,7 @@ window.Guide = (function () {
   }
 
   /* ---------- scanning him ---------- the same light and the same tag as any other ghost's */
-  const SAID = [NAME, "Name: nobody knows", "Class 3 partial-form seeker", "Free-roaming, sociable", "Ecto: clinging"], WHY = "He hadn\u2019t got the fare, so he tried to swim.";
+  const SAID = [NAME, "Name: nobody knows", "Class 3 partial-form seeker", "Free-roaming, sociable", "Ecto: clinging"], WHY = "He couldn\u2019t pay the ferryman, so he tried to swim.";
   function scan() { if (probe || !G.box) return; menu = false; told = false; probe = { u: 0 }; G.lean = (G.box[0] + G.box[2]) / 2 < last.W / 2 ? -1 : 1;   /* he moves over to leave room for his tag */ G.poked = now_(); VeilSound.tap("stones"); }
   const HIM = {}; let tagged_ = false; function reading(o) {
     const { t, dt, W, calm } = o, g = G.box; if ((!probe && !told) || !g) { if (tagged_) { tagged_ = false; o.untie(); } if (!g) told = false; return; } tagged_ = true;
