@@ -182,11 +182,6 @@ figure.filecard img{height:auto;max-height:260px}
 /* the featured ghost on the cover, and the snow (js/featured.js) */
 .cv-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cv-frame,.cv-go{z-index:1}.cv-frame{position:relative}.cv-snow.near{z-index:2}
-.cv-feat{display:inline-block;margin:1.9rem auto 0;padding:.7rem 1.35rem .8rem;border:1px solid rgba(214,226,246,.34);border-radius:999px;background:rgba(13,16,20,.42);color:var(--bone);text-decoration:none;box-shadow:0 0 26px rgba(190,210,245,.1);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-.cv-feat small{display:block;font-family:var(--caps);letter-spacing:.14em;font-size:.86rem;line-height:1.3;color:#cbd8ee}
-.cv-feat b{display:block;font-family:var(--display);font-weight:400;font-style:italic;font-size:1.2rem;line-height:1.3}
-.cv-feat:hover,.cv-feat:focus-visible{border-color:rgba(214,226,246,.7);background:rgba(28,34,44,.6)}
-@media (max-height:640px){.has-feat .cv-by{margin-top:1rem}.has-feat .cv-rule{margin:1rem auto}.cv-feat{margin-top:1.2rem}}
 @keyframes cvbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
 @media (prefers-reduced-motion:reduce){.cv-go{animation:none}}
 
@@ -208,17 +203,18 @@ figure.filecard img{height:auto;max-height:260px}
 .hear{border:1px solid var(--moss);border-radius:12px;padding:12px 14px}.hear figcaption{margin:0;font-size:.95rem;color:var(--bone)}.hear audio{display:block;width:100%;margin-top:10px}
 /* the time of year, on the title screen (js/featured.js) */
 .cv-ed{margin:1rem 0 0;font-family:var(--caps);letter-spacing:.16em;font-size:1.12rem;color:#cbd8ee}
-.cv-more{display:flex;align-items:center;justify-content:center;min-height:44px;width:max-content;max-width:100%;margin:.5rem auto 0;color:#cbd8ee;font:400 1rem/1.3 var(--body);text-decoration:underline;text-decoration-color:rgba(203,216,238,.45);text-underline-offset:5px;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-@media (max-height:640px){.cv-ed{margin-top:.6rem}.cv-more{margin-top:.1rem}}
+@media (max-height:640px){.cv-ed{margin-top:.6rem}.cv-by{margin-top:1rem}.cv-rule{margin:1.1rem auto}}
 
 .row.brief:has(.ph){display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}.row.brief .ph{width:64px;height:64px;border-radius:9px;overflow:hidden}.row.brief .ph img{width:100%;height:100%;object-fit:cover}
 
 .what{margin:18px 0 0;border-top:1px solid var(--moss);border-bottom:1px solid var(--moss)}.what summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;font:400 1.15rem/1.2 var(--display)}.what summary::-webkit-details-marker{display:none}.what summary::after{content:"";margin-left:auto;margin-right:4px;width:9px;height:9px;border:solid var(--ash);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}.what[open] summary::after{transform:rotate(-135deg)}.what>div{padding:0 0 12px}.what>div p:first-child{margin-top:0}
 
 /* the title screen says what the site holds, under the ways in (James, 25 December) */
-.cv-tease{margin:1rem auto 0;max-width:21em;font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.4;color:var(--ash);text-wrap:balance}
-.has-feat .cv-tease{margin-top:.35rem}
-.cv-more{font-size:.95rem}
+.cv-tease{margin:0 auto;max-width:19.5em;font-family:var(--display);font-style:italic;font-size:1.24rem;line-height:1.45;color:#cfd3cb;text-wrap:balance}
+/* what there is to do glows, and none of it's a link (James, 31 December 2026, 14:43: "pull out some of the different things that you could do on there in like a little glowing orange, but without it necessarily being a link") */
+/* three short pieces, so that it isn't a wall of type (James, 15:19) */
+.cv-tease p{margin:0 auto;text-wrap:balance}.cv-tease p+p{margin-top:1.15rem;font-size:1.14rem}@media (max-height:640px){.cv-tease p+p{margin-top:.7rem}}
+.cv-tease b{font-weight:400;color:#ffc27a;text-shadow:0 0 14px rgba(255,160,70,.6),0 0 4px rgba(255,170,90,.35)}
 .toast a,.toast button{color:var(--wisp);text-underline-offset:4px;margin-left:.2em}#nolist{top:auto;bottom:calc(var(--navh) + 44px)}@media(min-width:900px){#nolist{left:calc(50% + 210px);bottom:28px}}.toast button{min-height:44px;margin-top:-10px;margin-bottom:-10px;padding:0 4px;border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
 
 /* a place on a shape that has no picture: its words take the whole card (James, 28 December) */

@@ -26,7 +26,7 @@
 <link rel="preload" as="fetch" href="data/veil.json?v=db94a556" crossorigin>
 <link rel="later" id="wordsfile" href="data/veil-words.json?v=6cfba14a">
 <link href="css/base.css?v=0b726ac5" rel="stylesheet">
-<link href="css/veil.css?v=142bfed9" rel="stylesheet">
+<link href="css/veil.css?v=1d00d21f" rel="stylesheet">
 </head>
 <body class="veil" data-page="veil">
 <div id="land" aria-hidden="true"></div>
@@ -41,8 +41,6 @@
   <h1>Second sight</h1>
   <p id="to">See beyond the veil</p>
   <p id="intro">Hold up your phone and look round. You'll see the hills around you in the dark, with the haunted places, ley lines and old roads on them. Tap a place and a ghost path will lead you there. Get close to a haunting and you'll see what people have seen there.</p>
-  <p id="scans">When you reach a ghost, press Scan. It tells you what type of ghost it is and what it does there, and adds it to the ghosts you've found.</p>
-  <p id="lands">Out in the open, press Sacred geometry scan. It finds old shapes in the land and buildings in front of you, and draws them.</p>
   <p id="desk" hidden>Pick somewhere to stand, and look round it in the dark. On a phone, Second sight shows you what's around you, wherever you are.</p>
   <div class="v-go2"><button type="button" id="go" disabled>Parting the veil&hellip;</button><span id="omen" aria-hidden="true"></span><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
   <script>/* what's happening on the other side while the button is waiting (James, 31 December 2026). It's here and not in js/veil.js because it has to start before the scripts have come. One of each to begin with, in this order, then whatever's left. They're a status line, small and grey, that only shows something's going on. James, 31 December, 09:00: "not that it's an overt piece of information, because otherwise it prioritizes it". So each says what's being done, none is news, and it just goes when Start is ready */
@@ -54,6 +52,21 @@
     var look = function () { clearTimeout(clock); if (go.disabled) next(); else say(); };
     next(); new MutationObserver(function () { setTimeout(look); }).observe(go, { attributes: true, attributeFilter: ["disabled"] }); })();</script>
   <p class="v-sm" id="asks">Your phone will ask about motion, your location and the camera, all at the start. The camera stays off until you turn it on. Stand still somewhere safe while you look.</p>
+  <!-- under Start, so that nobody has to scroll to it (James, 31 December 2026, 14:32: "a couple of small subheadings so it separates out some of the different things that you can do") -->
+  <div id="more">
+  <h2>Scan a ghost</h2>
+  <p>When you reach a ghost, press Scan. It tells you what type of ghost it is and what it does there, and adds it to the ghosts you've found.</p>
+  <h2>Look for old shapes</h2>
+  <p>Out in the open, press Sacred geometry scan. It finds old shapes, such as circles, triangles and arches, in the land and buildings in front of you, and draws them.</p>
+  <h2>Look after a spirit guide</h2>
+  <p>Press the green ghost at the top and a spirit guide comes up out of the ground. It's yours to feed and look after, and it changes with what it eats and how you treat it. Send it to look for a coin as well. A ghost with a coin can pay the ferryman, and he'll row it over to the other side.</p>
+  <h2>Play with your spirit guide</h2>
+  <p>Play hide and seek or fetch, throw lights at targets, or put it in a minecart and ride the ley lines, old roads and hollow ways near you.</p>
+  <h2>Take a photo together</h2>
+  <p>Your spirit guide will pose with you for a selfie, or stand in front of the view.</p>
+  <h2>Change what you can see</h2>
+  <p>Tap the compass to turn the ghosts, ley lines and old roads on or off. Slide a finger up to rise over the hills, and pinch to look closer.</p>
+  </div>
   <h2 id="elsewhere" hidden>Not out there yet?</h2>
   <button type="button" id="lend" hidden>Put a ghost in front of me to scan</button>
   <button type="button" id="ex" hidden>Meet the ghosts one by one</button>
@@ -98,11 +111,11 @@
 </section>
 <link rel="later" id="desklib" href="js/veil-desk.js?v=9cbdc6a4">
 <link rel="later" id="acclib" href="js/account.js?v=45672913">
-<link rel="later" id="petlib" href="js/veil-pet.js?v=4ec8bc98">
+<link rel="later" id="petlib" href="js/veil-pet.js?v=2be55016">
 <link rel="later" id="landlib" href="js/veil-land.js?v=97cd8a17">
-<link rel="later" id="cartlib" href="js/veil-cart.js?v=13a1d623">
-<link rel="later" id="photolib" href="js/veil-photo.js?v=26f78ec6">
-<link rel="later" id="wightlib" href="js/veil-guide.js?v=26332021">
+<link rel="later" id="cartlib" href="js/veil-cart.js?v=25f371c5">
+<link rel="later" id="photolib" href="js/veil-photo.js?v=de7a07ac">
+<link rel="later" id="wightlib" href="js/veil-guide.js?v=880c72b0">
 <script src="js/sounds.js?v=943ca428"></script>
 <script src="js/veil-sound.js?v=c5cdab1d"></script>
 <script src="js/veil-layers.js?v=db175596"></script>
@@ -118,6 +131,6 @@
 <script src="js/veil-near.js?v=ac15542a"></script>
 <script src="js/veil-sky.js?v=5c39d99a"></script>
 <script src="js/nav.js?v=f0b55667"></script>
-<script src="js/veil.js?v=21ad5d71"></script>
+<script src="js/veil.js?v=845cfe83"></script>
 </body>
 </html>
