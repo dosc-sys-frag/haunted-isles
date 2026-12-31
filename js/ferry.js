@@ -191,7 +191,7 @@
       : panel(said ? esc(said) : "") + (some ? '<div class="fj-here"><h2>What you\'ve saved so far</h2><p>You haven\'t got an account yet, so this could disappear if you don\'t come back for a week or so. A free one keeps it for you.</p></div>' + (L.length ? secT : "") + (F.length ? secF : "") + secP + secG + (last ? secD : "") + secM + (coins ? '<section class="fh-coins"><div class="fh-h"><h2>The ferryman</h2></div>' + coins + "</section>" : "")
         : '<div class="fy-q fj-on"><a href="index.html">Open the map</a><a href="plan.html">Plan a road trip</a><a href="sightings.html">Seen a ghost?</a></div>'));
     box.querySelectorAll("[data-off]").forEach((x) => x.addEventListener("click", async () => { const id = x.dataset.off, n = by[id] ? by[id].n : "It"; Trips.setFav(id, false); await done(false); const h = $("#fhf .fh-h"); if (!h) return; const p = document.createElement("p"); p.className = "fh-undo"; p.setAttribute("role", "status"); p.innerHTML = esc(n) + ' has been taken out. <button type="button">Put it back</button>'; h.after(p); p.querySelector("button").addEventListener("click", () => { Trips.setFav(id, true); done(false); }); }));
-    christen(); again(); shelf(); if (location.hash === "#guide" && $("#guide")) $("#guide").scrollIntoView();
+    christen(); again(); shelf(); if (window.Reading) Reading.show(box); if (location.hash === "#guide" && $("#guide")) $("#guide").scrollIntoView();
     if (location.hash === "#coins" && $("#coins")) $("#coins").scrollIntoView();
     dispatchEvent(new Event("hi-kept"));   /* the menu takes Sign in away, or puts it back */
     if (!inn) { wire(); return; }

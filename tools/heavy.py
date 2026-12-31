@@ -24,7 +24,8 @@ def sizes():
     for p in sorted(pages()):
         s = open(p, encoding='utf8').read()
         if 'http-equiv="refresh"' in s: continue
-        A = set(re.findall(r'(?:src|href)="((?:js|css)/[\w.-]+)', s)); yield p, z(p), sum(z(a) for a in A if a not in LATER and 'maplibre' not in a), s
+        A = set(re.findall(r'(?:src|href)="((?:js|css)/[\w.-]+)', s)); yield p, z(p), sum(z(a) for a in A if a not in LATER and 'maplibre' not in a and not (p == 'account.html' and a == 'js/veil-ghosts.js')), s
+# js/veil-ghosts.js is fetched by Your Haunted Isles only when there's a scanned ghost to draw (Reading.show), so it isn't counted there
 def check():
     E = []; n = len(json.load(open('data/guide.json', encoding='utf8'))['places']); worst = {}
     for p, page, code, s in sizes():
