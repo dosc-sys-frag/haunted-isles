@@ -88,7 +88,7 @@ body.veil.v-low #say{bottom:calc(var(--foot,240px) + var(--vl) + 12px)}
 #card.v-scan p{margin-top:7px}
 .trying #card.v-scan{background:#0a0e10}
 .v-more{width:100%;margin-top:6px;border-top:1px solid rgba(168,164,148,.18)}.v-more details{border-bottom:1px solid rgba(168,164,148,.18);font-size:.95rem}
-#start h2{font-size:1.35rem;margin:14px 0 0}
+#start h2{font-size:1.35rem;margin:14px 0 0}#more{display:grid;gap:7px}#more[hidden]{display:none}#more h2{margin:13px 0 0;color:#ffd59c}#more p{margin:0}
 #start details{color:var(--ash)}#start summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#start details p{margin:0 0 10px!important}
 .v-go2{display:flex;justify-self:stretch;width:100%;flex-wrap:wrap;align-items:center;gap:8px 20px}.v-get{display:inline-flex;align-items:center;min-height:44px}
 /* the words beside the button while the veil parts. They gather out of mist and go back to it, and take up no room of their own, so nothing moves */

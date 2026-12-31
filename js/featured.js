@@ -28,9 +28,8 @@ window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
 
 (function () {
   "use strict";
-  /* the first button on the title screen is the almanac, all year round (James, 28 December 2026: "That button should always be the first thing") */
-  const cover = document.getElementById("cover"), first = document.createElement("a"); let frame, tease;
-  if (cover) { frame = cover.querySelector(".cv-frame"); tease = frame.querySelector(".cv-tease"); first.className = "cv-feat"; first.href = "almanac.html"; first.draggable = false; const s = document.createElement("small"), b = document.createElement("b"); s.textContent = "Start with"; b.textContent = "Tonight's almanac"; first.append(s, b); frame.insertBefore(first, tease); cover.classList.add("has-feat"); first.addEventListener("click", () => { try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} }); }
+  /* there's nothing to press on the title screen but the arrow. James, 31 December 2026, 14:42: "I don't think we need the driver to the almanac as a CTA on that first bit. I think they just need to go down, see the map, and explore from there". What there is to do is in the words (.cv-tease in index.html) */
+  const cover = document.getElementById("cover"), frame = cover && cover.querySelector(".cv-frame");
   const F = window.HI_FEATURED, d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   if (!F || today < F.from || today > F.until) { window.HI_FEATURED = null; return; }
   /* the story itself: the same snow, up to the moment the view closes in on the bus */
@@ -42,12 +41,8 @@ window.HI_FEATURED.row = { title: "Christmas ghost stories", list: [
   /* Places: the same snow over the top of the page, gone by the time the reader is past the first row */
   if (document.body.dataset.page === "places") { if (F.snow) { document.body.classList.add("snowy"); Snow(document.body, () => { const t = document.getElementById("themes"); return t && t.hidden ? 0 : Math.max(0, Math.min(1, 1.5 - scrollY / (innerHeight * 0.6))); }); } return; }
   if (!cover) return;
-  /* which edition it is, under the title (James had "Christmas Edition" taken off on 29 December 2026, 23:22, so it's empty), and the way to the rest of the row on Places */
+  /* which edition it is, under the title (James had "Christmas Edition" taken off on 29 December 2026, 23:22, so it's empty) */
   if (F.edition) { const p = document.createElement("p"); p.className = "cv-ed"; p.textContent = F.edition; frame.querySelector("h1").after(p); }
-  const left = F.row ? F.row.list.length - 1 : 0;
-  const m = document.createElement("a"); if (F.more && left > 1) { m.className = "cv-more"; m.href = "places.html"; m.draggable = false; m.textContent = F.more.replace("#", left); frame.insertBefore(m, tease); }
-  /* so that coming back from the story lands on the map */
-  [m].forEach((x) => x.addEventListener("click", () => { try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} }));
   if (F.snow) Snow(cover);
 
   /* Snow, made the way it is made on the Far Shore: three depths of flake, each with its own size and speed, swaying as they come down;
