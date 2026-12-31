@@ -108,8 +108,9 @@ body.veil.v-low #say{bottom:calc(var(--foot,240px) + var(--vl) + 12px)}
 #try{z-index:2}
 #say{z-index:3}
 
-/* the first page has the site's bar, because the bar is how people get here (James, 28 December 2026). Once the camera's on there's nothing but the camera */
-body.veil #start{padding-bottom:calc(var(--navh) + 24px + env(safe-area-inset-bottom,0px))}
+/* on a phone the first page has no bar at the foot (James, 31 December 2026, 17:05: "Maybe the entire nav at the bottom disappears altogether on this page?"), because Second sight was lit up in it before they'd gone in. The way back to the map and the menu are at the top. A wide screen keeps its bar along the top. Once the camera's on there's nothing but the camera */
+body.veil #start{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+@media(max-width:899px){body.veil .site-nav{height:0;padding:0;border:0;background:none}body.veil .sn-links>a{display:none!important}}
 body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-menu,body.veil:has(#start[hidden]) .sn-shade{display:none!important}
 @media(min-width:900px){body.veil #start{padding-top:calc(var(--navh) + 24px);padding-bottom:24px}}
 
