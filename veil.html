@@ -6,8 +6,8 @@
 <title>Second sight: ghosts and ley lines through your phone</title>
 <meta name="description" content="Hold your phone up and see the ley lines, old roads and ghosts around you, laid over the real hills. It can lead you to one, or look for hidden shapes.">
 <meta name="theme-color" content="#04070a">
-<link rel="icon" href="favicon.ico?v=be14abc2" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=ee25f9a0" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=70f2392e" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=7d8eb73b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=ddd7215f">
 <link rel="manifest" href="site.webmanifest?v=3ef9d5fb">
 <link rel="canonical" href="https://thehauntedisles.co.uk/veil.html">
@@ -26,7 +26,7 @@
 <link rel="preload" as="fetch" href="data/veil.json?v=db94a556" crossorigin>
 <link rel="later" id="wordsfile" href="data/veil-words.json?v=6cfba14a">
 <link href="css/base.css?v=0b726ac5" rel="stylesheet">
-<link href="css/veil.css?v=840ab020" rel="stylesheet">
+<link href="css/veil.css?v=6ba4ec53" rel="stylesheet">
 </head>
 <body class="veil" data-page="veil">
 <div id="land" aria-hidden="true"></div>
@@ -44,7 +44,15 @@
   <p id="scans">When you reach a ghost, press Scan. It tells you what type of ghost it is and what it does there, and adds it to the ghosts you've found.</p>
   <p id="lands">Out in the open, press Sacred geometry scan. It finds old shapes in the land and buildings in front of you, and draws them.</p>
   <p id="desk" hidden>Pick somewhere to stand, and look round it in the dark. On a phone, Second sight shows you what's around you, wherever you are.</p>
-  <div class="v-go2"><button type="button" id="go" disabled>Parting the veil&hellip;</button><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
+  <div class="v-go2"><button type="button" id="go" disabled>Parting the veil&hellip;</button><span id="omen" aria-hidden="true"></span><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
+  <script>/* what's happening on the other side while the button is waiting (James, 31 December 2026). It's here and not in js/veil.js because it has to start before the scripts have come. One of each to begin with, in this order, then whatever's left */
+  (function () { var L = [["The candles burn blue", "The dogs have gone quiet", "The clocks have stopped", "The lanterns are lit"], ["The stones are stirring", "The old roads are waking", "The ferryman looks up", "The dead are listening"], ["The mist is thinning", "Your eyes are adjusting", "Shapes in the dark", "Something has seen you"]], go = document.getElementById("go"), box = document.getElementById("omen"), Q = [], clock = 0, since = 0;
+    var mix = function (a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); };
+    var fill = function () { var M = L.map(mix); for (var i = 0; i < 4; i++) M.forEach(function (m) { Q.push(m[i]); }); };
+    var say = function (t) { var old = box.querySelector("b:not(.off)"); if (old) { old.className = "off"; setTimeout(function () { old.remove(); }, 700); } if (t) { var b = document.createElement("b"); b.textContent = t; box.append(b); } since = Date.now(); };
+    var next = function () { if (!Q.length) fill(); say(Q.shift()); clock = setTimeout(next, 1700); };
+    var look = function () { clearTimeout(clock); if (go.disabled) next(); else if (go.textContent === "Start") clock = setTimeout(function () { say("The veil is open"); clock = setTimeout(say, 3200); }, Math.max(0, 900 - (Date.now() - since))); else say(); };
+    next(); new MutationObserver(function () { setTimeout(look); }).observe(go, { attributes: true, attributeFilter: ["disabled"] }); })();</script>
   <p class="v-sm" id="asks">Your phone will ask about motion, your location and the camera, all at the start. The camera stays off until you turn it on. Stand still somewhere safe while you look.</p>
   <h2 id="elsewhere" hidden>Not out there yet?</h2>
   <button type="button" id="lend" hidden>Put a ghost in front of me to scan</button>
@@ -90,8 +98,8 @@
 </section>
 <link rel="later" id="desklib" href="js/veil-desk.js?v=9cbdc6a4">
 <link rel="later" id="acclib" href="js/account.js?v=0ce6de0b">
-<link rel="later" id="petlib" href="js/veil-pet.js?v=106e478e">
-<link rel="later" id="wightlib" href="js/veil-guide.js?v=c2993859">
+<link rel="later" id="petlib" href="js/veil-pet.js?v=9ee5b10d">
+<link rel="later" id="wightlib" href="js/veil-guide.js?v=c3c47296">
 <script src="js/sounds.js?v=943ca428"></script>
 <script src="js/veil-sound.js?v=c5cdab1d"></script>
 <script src="js/veil-layers.js?v=db175596"></script>
@@ -103,9 +111,10 @@
 <script src="js/veil-eye.js?v=26d22a68"></script>
 <script src="js/veil-ghosts.js?v=4848d54a"></script>
 <script src="js/veil-scan.js?v=43ace790"></script>
+<script src="js/veil-tray.js?v=6891ddea"></script>
 <script src="js/veil-near.js?v=ac15542a"></script>
 <script src="js/veil-sky.js?v=5c39d99a"></script>
 <script src="js/nav.js?v=f0b55667"></script>
-<script src="js/veil.js?v=24d99c1c"></script>
+<script src="js/veil.js?v=3581e34b"></script>
 </body>
 </html>
