@@ -876,6 +876,8 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 **Sick from spinning** (James, 10:33). About three and a half turns, in one go or close together, and he's sick a moment after. After five and a half he won't go round any more. `ailing()` is true while it lasts, and a lean, a step or a finger doesn't stop it.
 
+**Starting again with a new guide** (James, 31 December, 12:09: "I would like the ability to reset my guide. And for it to ask me twice just in case"). It's at the foot of the guide's card in Your Haunted Isles (`again()` in `js/ferry.js`), and the guide's own tray links to it (`account.html#again`). What's left behind is a mark (`anew`), which `hatch()` in `js/veil-pet.js` makes into a whole guide. `K.reset` is when it was done: `old_` in `js/account.js` then drops any other guide that was already alive at that time, on any device. The coin and the ghosts helped across are kept.
+
 **The way back in the collection** (James, 10:26). Set `wayback = [words, what to do]` just before `fill` and the tray gets a back button at the top. The cross still closes it all.
 
 **Presses in his tray** (James, 08:09, of the collection buttons not always working). A finger has to move 13 pixels before it's a pull on the tray, and presses are taken in `trays()` where the finger lifts. The collection shows every type without pulling it up.
