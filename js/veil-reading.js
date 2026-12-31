@@ -37,11 +37,11 @@ window.Reading = (function () {
   }
   /* what the scan said, a line to each, for a page of the diary */
   const lines = (r) => [r.name && "Name: " + (r.name === "Nobody knows" ? "nobody knows" : r.name), r.top, r.low, r.ecto && "Ecto: " + r.ecto, r.means].filter(Boolean);
-  function mine(G, w) {
+  function mine(G, w, over) {
     const L = all(), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return ""; const by = book(G, w); let n = 0;
     G.places.forEach((p) => { if (!w[p.id]) return; if (p.led) n += (p.sp && p.sp.length) || 1; });
     const R = L.map((x) => by[x.id] && Object.assign({ at: x.at, id: x.id }, by[x.id])).filter(Boolean); if (!R.length) return "";
-    return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for all of them.</p><ul class=\"fh-ghosts\">" + R.map((x) => '<li><a href="' + esc(x.u) + '"' + (/^places/.test(x.u) ? ' data-p="' + esc(x.id) + '"' : "") + '><b>' + esc(x.n) + "</b><small>" + esc(x.pl) + "</small><i>" + esc(x.r.top) + "</i><i>" + esc(x.r.low) + "</i></a></li>").join("") + "</ul></section>";
+    return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for " + (R.some((x) => (over || []).includes(x.id)) ? "the rest" : "all of them") + ".</p><ul class=\"fh-ghosts\">" + R.map((x) => '<li><a href="' + esc(x.u) + '"' + (/^places/.test(x.u) ? ' data-p="' + esc(x.id) + '"' : "") + '><b>' + esc(x.n) + "</b><small>" + esc(x.pl) + "</small><i>" + esc(x.r.top) + "</i><i>" + esc(x.r.low) + "</i>" + ((over || []).includes(x.id) ? "<em>You gave it a coin, and it crossed over</em>" : "") + "</a></li>").join("") + "</ul></section>";
   }
   return { of, book, lines, has, keep, all, mine, CLASS };
 })();
