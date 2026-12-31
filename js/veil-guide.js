@@ -120,7 +120,7 @@ window.Guide = (function () {
   }
   const trick = () => { if (POSE && G.up > 0.97 && !habit) begin_(pose_(), now_()); };
   function posing(o) {
-    last = o; if (Pet) Pet.tick(o); G.still = [...o.still]; G.walk = G.v = G.vr = G.va = G.alone = G.lost = 0; G.want = 1; G.e = o.at[0]; G.n = o.at[1]; G.up = clamp(G.up + o.dt / 2.6, 0, 1); habits(o); const { c } = o; c.save(); c.globalCompositeOperation = "lighter"; him(o, smooth(G.up)); c.restore(); rings = []; SHAPE = [];
+    last = o; if (Pet) Pet.tick(o); G.still = [...o.still]; G.walk = G.v = G.vr = G.va = G.alone = G.lost = 0; G.want = 1; G.e = o.at[0]; G.n = o.at[1]; G.up = clamp(G.up + o.dt / 2.6, 0, 1); if (!habit) due = Math.max(due, o.t + 3);   /* he only sways while he's being lined up, and does a trick when he's tapped */ habits(o); const { c } = o; c.save(); c.globalCompositeOperation = "lighter"; him(o, smooth(G.up)); c.restore(); rings = []; SHAPE = [];
   }
   /* the playful ones. All of it goes by the clock, from nothing back to nothing. Sideways is in metres, and how far the edge of the screen is depends on how far off he is */
   const run = (u, a, b) => smooth((u - a) / (b - a)), hump = (u, a, b, c, d) => run(u, a, b) * (1 - run(u, c, d));

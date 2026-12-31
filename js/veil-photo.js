@@ -8,7 +8,7 @@ window.GuidePhoto = function (X) {
   /* the camera's own dark sheet is much thinner here, so that people can be seen. TINT is used for the screen and for what's saved, so the two match */
   const TINT = "rgba(8,20,36,.3)", L = {};
   function build() {
-    const st = el("style"); st.textContent = "body.ph-on>:not(#land,#cam,#tint,#ground,#see,#ph,script,style,link){display:none!important}.ph-on #ground{opacity:0}.ph-on.hills #ground{opacity:1}.ph-on #tint{background:" + TINT + "}.ph-self #cam{transform:scaleX(-1)}"
+    const st = el("style"); st.textContent = "body.ph-on>:not(#land,#cam,#tint,#ground,#see,#ph,script,style,link){display:none!important}.ph-on #ground{visibility:hidden}.ph-on #land{background:#050b0e!important;transform:none!important}.ph-on #see{transform-origin:0 0;will-change:transform}.ph-on #tint{background:" + TINT + "}.ph-self #cam{transform:scaleX(-1)}"
       + "#ph{position:fixed;inset:0;z-index:20;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#eef3ee}#ph button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;font:inherit;color:inherit}"
       + ".ph-foot{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:16px;text-shadow:0 0 6px #04070a,0 0 3px #04070a}.ph-say{margin:0;max-width:300px;text-align:center;font-size:1rem;line-height:1.35;pointer-events:none;transition:opacity .6s}.ph-say.off{opacity:0}"
       + ".ph-pick{display:flex;border-radius:24px;background:rgba(8,14,17,.55);padding:3px}.ph-pick button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:none;font-size:1rem}.ph-pick button[aria-pressed=true]{background:rgba(238,243,238,.2);color:#fff}"
@@ -51,7 +51,7 @@ window.GuidePhoto = function (X) {
   /* the same as the screen, from the camera's own picture, so it's as sharp as the camera gives it */
   async function take() {
     const { cam } = Veil.camera(), vw = cam.videoWidth, vh = cam.videoHeight, W = innerWidth, H = innerHeight; if (!vw || busy) return; busy = true; const k = Math.max(W / vw, H / vh), z = clamp(1 / k, 2, 3.5), o = document.createElement("canvas"); o.width = Math.round(W * z); o.height = Math.round(H * z); const g = o.getContext("2d"); g.scale(z, z);
-    g.save(); if (B.contains("ph-self")) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(cam, (W - vw * k) / 2, (H - vh * k) / 2, vw * k, vh * k); g.restore(); g.fillStyle = TINT; g.fillRect(0, 0, W, H); g.drawImage($("#see"), 0, 0, W, H);
+    g.save(); if (B.contains("ph-self")) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(cam, (W - vw * k) / 2, (H - vh * k) / 2, vw * k, vh * k); g.restore(); g.fillStyle = TINT; g.fillRect(0, 0, W, H); g.drawImage(Veil.develop(z), 0, 0, W, H);
     L.flash.classList.remove("go"); void L.flash.offsetWidth; L.flash.classList.add("go"); X.buzz(20); const b = await new Promise((ok) => o.toBlob(ok, "image/jpeg", 0.92)); busy = false; if (!b || !on) return; drop(); file = new File([b], "spirit-guide.jpg", { type: "image/jpeg" }); url = URL.createObjectURL(b); L.img.src = url; L.save.textContent = can() ? "Save or share" : "Save"; L.done.hidden = false; L.save.focus({ preventScroll: true });
   }
   const can = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; } };
