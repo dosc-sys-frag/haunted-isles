@@ -855,6 +855,8 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 - **Reading** about places can give one part of each type and no more (`READ`).
 - **What's kept where:** the names of the places go with him to the account (`parts`). Where they are, to about half a mile, stays on the phone (`hi-been`). The privacy page says so. If either changes, change the page.
 - **Two phones on one account** add up: `gather` in `js/account.js`.
+- **At a haunting he can come up once its ghost has been scanned** (`beside_` in `js/veil-guide.js`; James said yes to it, 31 December, 10:38). He stands well to the other side of the picture from the ghost, and moves over if it does. Before the scan he says to scan it first.
+- **His companion has a real body** (`BEAST`, `walk`, `beast`, `bird`, `child` in `js/veil-pet.js`). James, 10:40, of the first ones, which were flat and squeezed: they "are cheating their movement by stretching and condensing them". So bones never change length, a foot stays where it's put until it's lifted, it only goes the way it faces, and it turns by walking round. Never scale one to turn it. It can be stroked as well (`palRub`), and each takes it differently. The beast on the chain takes a few strokes to come round.
 - **Hauntings** (`omen`, `SPELL`, `WAYS_`): what's seen there (`content/ghosts.json`) says what he turns into for three days: a monster, scared, sad, a pest, silly or marching. He keeps one habit from it (`quirk`). Where somebody real was killed or treated cruelly he only goes quiet.
 - **A new part or type** needs its look (`bitOf(kind, 0 to 2)`), its portraits in `img/guide` (kind1, kind2 and kind, calm and cross) and a shape for its food (`FOOD`).
 - **To try it:** on the test site, his menu, Scan, "Try every kind", then "Pretend you're out somewhere".
@@ -866,7 +868,7 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 - **Flicking:** a heap of nine lights that's filled again at once (`HEAP`). One leaves as the finger goes and not when it lifts (`drag`, then `fire`), at 34 to 60 metres a second. The line of the flick picks the target and how hard it was settles ties. A flick that's a bit off is put about four fifths right.
 - **A hit:** a ping, each row on its own note, and the light comes off the face at an angle, so it can knock down another. The target flips over and falls.
 - **The lights never run out.** It stops by itself after four minutes with no flick, or one minute once they're all down.
-- **The two of them:** his companion runs after lights that have stopped (`errand`), and now and then he eats one. He can still be stroked.
+- **He can still be stroked** while they play, and now and then he eats a light. His companion doesn't fetch them: James, 31 December, 10:42, that it "doesn't make sense when you have infinite shots".
 
 **He, she or it** (James, 31 December, 10:29: "needs to be consistent across messaging once allocated"). Write everything about him as "he" and put it through `who()` in `js/veil-guide.js` (`tell_`, `say` and `el` do it for you). It's what they chose with his name, or "it" until he has one. The ferryman is always "he" and doesn't go through it.
 
