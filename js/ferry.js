@@ -82,7 +82,7 @@
   /* the coin. It's apart from the ferryman's five coins, which are found on the pages of places */
   function store(k, q, him) {
     const He = HE[him], eaten = !k.coin && q.stolen && q.stolen.k === "coin", over = (k.over || []).filter((x) => x && !/^undefined/.test(x)).length;
-    return '<div class="fg-h"><h3>Your coin</h3><p>' + (k.coin ? "You\u2019ve got one. Give it to a ghost that you\u2019ve scanned, and that ghost can cross over." : eaten ? He + " has swallowed your coin. Pet " + him + " gently in Second sight to get it back." : "You haven\u2019t got one. " + He + " can look for one in Second sight, and a ghost needs a coin to cross over.") + "</p>" + (over ? "<p>You\u2019ve helped " + (over === 1 ? "one ghost" : over + " ghosts") + " across so far.</p>" : "") + "</div>";
+    return '<div class="fg-h"><h3>Your coin</h3><p>' + (k.coin ? "You\u2019ve got one. Give it to a ghost that you\u2019ve scanned, and that ghost can cross over." : eaten ? He + " has swallowed your coin. Make a fuss of " + him + " to get it back." : "You haven\u2019t got one. " + He + " can look for one in Second sight, and a ghost needs a coin to cross over.") + "</p>" + (over ? "<p>You\u2019ve helped " + (over === 1 ? "one ghost" : over + " ghosts") + " across so far.</p>" : "") + "</div>";
   }
   /* where the guide's been by itself, and when it'll be back (js/guide-out.js) */
   const more_ = () => !!document.querySelector(".fg-k[open]"), fit_ = (q) => !!window.GuideOut && !q.anew && (q.meals || 0) > 0 && (q.full == null ? 0.5 : q.full) - Math.max(0, Date.now() - (q.at || Date.now())) / 6048e5 > 0.2;
