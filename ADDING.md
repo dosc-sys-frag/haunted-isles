@@ -850,6 +850,7 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 - **Eight types:** sea, river, wood, hill, stone, road (towns), haunt and sky (after dark). `Land.at` finds the first four and the towns from OpenFreeMap and the height tiles; stones and hauntings are the site's own, within 450 metres. With no signal it goes by the nearest place on the site (`data/lands.json`).
 - **When places are added, run `python3 tools/lands.py`.** It takes a few minutes and isn't part of `build.py`. Without it a new place still works, but it won't be suggested as the next place to go.
+- **Out at a place there are five lights:** three of that place's food and two ordinary ones (James, 10:30). That three of them grow something new is said once, after the very first (`grew`; 10:29).
 - **Three different places finish a type, one new part from each** (`PARTS`), and three lights from a place give the part. Two places count as different when they're two miles apart. Nothing he's found is ever lost. A place that has already given its part gives food and no new part.
 - **Reading** about places can give one part of each type and no more (`READ`).
 - **What's kept where:** the names of the places go with him to the account (`parts`). Where they are, to about half a mile, stays on the phone (`hi-been`). The privacy page says so. If either changes, change the page.
@@ -861,11 +862,17 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 **Targets, his third game** (James, 31 December 2026; the third go at it, after his note at 08:57: an old rifle range, no rounds, "a bit like a fidget toy"). It's `knock` in `js/veil-pet.js`.
 
-- **The range:** wherever they look there are about nine lit targets, floating, in five rows from 8 to 38 metres off (`ROWS`: how far, lowest, highest). `stock` puts a new one in when one goes. Two in five have something in them: skull, bottle, bell, crow or turnip lantern. A new one goes in `KIND`, `BITS`, `NOISE_` and `LOOK`.
+- **The range:** six lit targets (`SET_`), floating, in five rows from 8 to 38 metres off (`ROWS`: how far, lowest, highest). James, 31 December, 10:25: "The target game needs to have less targets and not refresh endlessly". They sway to and fro and stay down once hit. When all six are down it says how long that took, and Six more and Finish are beside his button. Half have something in them: skull, bottle, bell, crow or turnip lantern. A new one goes in `KIND`, `BITS`, `NOISE_` and `LOOK`.
 - **Flicking:** a heap of nine lights that's filled again at once (`HEAP`). One leaves as the finger goes and not when it lifts (`drag`, then `fire`), at 34 to 60 metres a second. The line of the flick picks the target and how hard it was settles ties. A flick that's a bit off is put about four fifths right.
 - **A hit:** a ping, each row on its own note, and the light comes off the face at an angle, so it can knock down another. The target flips over and falls.
-- **Nothing's counted and nothing ends it** but Stop the game, or four minutes with no flick.
+- **The lights never run out.** It stops by itself after four minutes with no flick, or one minute once they're all down.
 - **The two of them:** his companion runs after lights that have stopped (`errand`), and now and then he eats one. He can still be stroked.
+
+**He, she or it** (James, 31 December, 10:29: "needs to be consistent across messaging once allocated"). Write everything about him as "he" and put it through `who()` in `js/veil-guide.js` (`tell_`, `say` and `el` do it for you). It's what they chose with his name, or "it" until he has one. The ferryman is always "he" and doesn't go through it.
+
+**Sick from spinning** (James, 10:33). About three and a half turns, in one go or close together, and he's sick a moment after. After five and a half he won't go round any more. `ailing()` is true while it lasts, and a lean, a step or a finger doesn't stop it.
+
+**The way back in the collection** (James, 10:26). Set `wayback = [words, what to do]` just before `fill` and the tray gets a back button at the top. The cross still closes it all.
 
 **Presses in his tray** (James, 08:09, of the collection buttons not always working). A finger has to move 13 pixels before it's a pull on the tray, and presses are taken in `trays()` where the finger lifts. The collection shows every type without pulling it up.
 
@@ -875,7 +882,10 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 - **The whole view goes with the cart.** `Veil.ride({ e, n, z, w, k, V })` in `js/veil.js` moves where everything is drawn from, hills and sky as well, and `Veil.ride(null)` gives it back. Anything new that's drawn has to go through `to` and `V`, and it comes along by itself. `V0` is the phone's own direction, and that's what tilting reads.
 - **The rides** are in `KINDS`, as pieces laid end to end: how long, how far it turns, how far it climbs, or a loop, a twist or a lip. A ring closes itself. `settle` lays it over the real land. The name is the real line nearest to them, but the rails start where they stand and don't follow the real one.
-- **The stunt ride** (09:03: "a jump and it goes flying off, and at that point the camera stops following") ends in the air: `leap`, `fly` and `land`. Tilting rolls it, a flick up turns it over, and it has to come down the right way up to count.
+- **The stunt ride** (09:03) ends in the air: `leap`, `fly` and `land`. James, 10:38: "It needs to follow them then stop and watch as they sail off and crash. It needs to feel like a physical lift off and landing". So the view runs out behind the cart, swings wide and low, stops, and watches the arc. Every landing breaks the cart up (`crash`, `wreck`) unless it's been rolled (tilt) or turned over (a flick up) and comes down level. Upside down doesn't count. Posts every 50 yards (`mark`) show how far. The best is `K.pet.best.jump`; `best.stunt` is from before it fell at a real speed.
+- **Loops and rolls go through hoops of light** with a line down each side (`hoops`; 10:38: "I think it needs an effect at the sides").
+- **The end of a round** (10:25: "slow down like at a fair as it goes through the start again, with a clear end of some kind in terms of scenery"): the last 62 metres (`RUN_IN`) are straight, between lanterns, with the brakes on, and it stops at the platform (`station`, `halt`). A flick on the way in goes straight through for another.
+- **Choosing a track** (10:45): whenever it's at the platform all four are there to press (`tracks`, `change`).
 - **Nobody comes off the rails** (09:44: "I actually don't think it should be about staying in the track. I think it should be about optimising the speed and the experience through moving correctly and flicking at the right time"). Leaning into a corner gains a little speed and not leaning scrapes it off. `heat` finds where a flick is worth most (over a hilltop, out of a corner or a loop, up to the jump), those rails light up, and several in a row raise the top speed (`cap`). A flick at the wrong time gives a little and blocks the next for three quarters of a second. The only way to be thrown out is to land a jump upside down.
 - **The view is behind the cart from start to finish,** and never goes back to where the phone's pointing between runs. After a jump it goes dark for a moment and starts again behind the cart (`home`).
 - **What's drawn is where the cart was when the view was set,** and only then is it moved on (`run`). Do it the other way about and the cart shudders against the rails.
