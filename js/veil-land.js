@@ -1,0 +1,38 @@
+/* The Haunted Isles: what sort of country somebody's in, for the food their spirit guide finds there (veil.html). Fetched by js/veil-pet.js once he's up.
+   James, 31 December 2026, 07:39: "food types that change based on where we are geographically when we feed them". It asks the same map the site uses, OpenFreeMap, for the water, the woods and the nearest town, and the height tiles for the hills. Those are asked for by square, about four miles across, as any map does. Where somebody is stays on their phone.
+   With no signal it goes by the nearest place on the site, whose country was worked out beforehand (tools/lands.py, data/lands.json). The rules here and there are the same. */
+window.GuideLand = (function () {
+  "use strict";
+  const RAD = Math.PI / 180, Z = 12, N = 2 ** Z, KEEP = new Map(), utf = new TextDecoder(), WANT = ["water", "waterway", "landcover", "place"]; let tpl = null, LANDS = null, asked = null;
+  const known = () => asked || (asked = fetch("data/lands.json").then((r) => r.json()).then((d) => (LANDS = d)).catch(() => { asked = null; return (LANDS = LANDS || {}); }));
+  /* a small reader for the map's own files, as in js/veil-lanes.js, for the four layers wanted here */
+  function read(buf) {
+    const b = new Uint8Array(buf); let p = 0; const num = () => { let r = 0, m = 1, x; do { x = b[p++]; r += (x & 127) * m; m *= 128; } while (x > 127); return r; };
+    const each = (end, f) => { while (p < end) { const k = num(), w = k & 7, t = Math.floor(k / 8); if (w === 2) { const n = num(), e = p + n; f(t, e, w); p = e; } else if (w === 0) f(t, num(), w); else { f(t, p, w); p += w === 5 ? 4 : 8; } } }, out = [];
+    each(b.length, (t, e) => { if (t !== 3) return; let name = "", ext = 4096; const keys = [], vals = [], feats = [], at = p; each(e, (q, x, w) => { if (q === 1) name = utf.decode(b.subarray(p, x)); else if (q === 5 && w === 0) ext = x; }); p = at; if (!WANT.includes(name)) return;
+      each(e, (q, x) => { if (q === 3) keys.push(utf.decode(b.subarray(p, x))); else if (q === 4) { let v = null; each(x, (a, y, w) => { v = a === 1 ? utf.decode(b.subarray(p, y)) : w === 0 ? y : null; }); vals.push(v); } else if (q === 2) feats.push([p, x]); });
+      for (const [s, x] of feats) { p = s; let type = 0; const tags = [], g = []; each(x, (a, y, w) => { if (a === 3 && w === 0) type = y; else if (a === 2 && w === 2) while (p < y) tags.push(num()); else if (a === 4 && w === 2) while (p < y) g.push(num()); }); const o = {}; for (let i = 0; i < tags.length; i += 2) o[keys[tags[i]]] = vals[tags[i + 1]];
+        const L = []; let i = 0, cx = 0, cy = 0; const zz = (v) => (v % 2 ? -(v + 1) / 2 : v / 2); while (i < g.length) { const c = g[i] & 7, n = g[i++] >> 3; for (let k = 0; k < n && c !== 7; k++) { cx += zz(g[i++]); cy += zz(g[i++]); if (c === 1) L.push([]); L[L.length - 1].push([cx / ext, cy / ext]); } } out.push({ l: name, k: o.class, n: o.name, L, type }); } });
+    return out;
+  }
+  const X = (lo) => (lo + 180) / 360, Y = (la) => (1 - Math.asinh(Math.tan(la * RAD)) / Math.PI) / 2, get = async (u) => { const r = await fetch(u); if (!r.ok) throw Error(u); return r; };
+  function tile(x, y) { const k = x + "/" + y; if (!KEEP.has(k)) { const p = (async () => { if (!tpl) tpl = get("https://tiles.openfreemap.org/planet").then((r) => r.json()).then((d) => d.tiles[0]); const t = await tpl; return read(await (await get(t.replace("{z}", Z).replace("{x}", x).replace("{y}", y))).arrayBuffer()).map((f) => Object.assign(f, { L: f.L.map((l) => l.map(([u, v]) => [x + u, y + v])) })); })(); p.catch(() => { KEEP.delete(k); tpl = null; }); KEEP.set(k, p); if (KEEP.size > 12) KEEP.delete(KEEP.keys().next().value); } return KEEP.get(k); }
+  const inside = (L, x, y) => { let n = false; for (const r of L) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) n = !n; return n; };
+  const off = (L, x, y, shut) => { let m = 9e9; for (const r of L) for (let i = shut ? 0 : 1; i < r.length; i++) { const [ax, ay] = r[i ? i - 1 : r.length - 1], dx = r[i][0] - ax, dy = r[i][1] - ay, u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); m = Math.min(m, Math.hypot(x - ax - u * dx, y - ay - u * dy)); } return m; };
+  /* the height of the ground, from the same tiles as the hills */
+  const HIGH = new Map(); async function high(la, lo) { const n = 2 ** 11, x = X(lo) * n, y = Y(la) * n, k = Math.floor(x) + "/" + Math.floor(y); if (!HIGH.has(k)) { const p = (async () => { const i = await createImageBitmap(await (await get("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/" + k + ".png")).blob()), c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(i, 0, 0); return g.getImageData(0, 0, 256, 256).data; })(); p.catch(() => HIGH.delete(k)); HIGH.set(k, p); } const d = await HIGH.get(k), i = (Math.floor((y % 1) * 256) * 256 + Math.floor((x % 1) * 256)) * 4; return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768; }
+  const BIG = { city: 9000, town: 5200, suburb: 2600, village: 2400, hamlet: 900 };
+  /* { n: the nearest town or village, kinds: ["sea", "river", "wood", "hill", "road"] } */
+  async function at(la, lo) {
+    const x = X(lo) * N, y = Y(la) * N, m = 40075016 * Math.cos(la * RAD) / N, r = 1300 / m, T = [], kinds = []; for (let i = Math.floor(x - r); i <= Math.floor(x + r); i++) for (let j = Math.floor(y - r); j <= Math.floor(y + r); j++) T.push(tile(i, j)); const F = (await Promise.all(T)).flat();
+    const near = (ok, d) => F.some((f) => ok(f) && ((f.type === 3 && inside(f.L, x, y)) || off(f.L, x, y, f.type === 3) * m < d)); if (near((f) => f.l === "water" && f.k === "ocean", 1200)) kinds.push("sea"); if (near((f) => (f.l === "water" && (f.k === "river" || f.k === "lake")) || (f.l === "waterway" && (f.k === "river" || f.k === "canal")), 260)) kinds.push("river");
+    const W = F.filter((f) => f.l === "landcover" && f.k === "wood"), P = [[0, 0]]; for (const d of [90, 200]) for (let i = 0; i < 8; i++) P.push([Math.cos(i * Math.PI / 4) * d / m, Math.sin(i * Math.PI / 4) * d / m]); if (P.filter(([a, b]) => W.some((f) => inside(f.L, x + a, y + b))).length >= 8) kinds.push("wood");
+    try { const h = await high(la, lo), R = []; for (const d of [1000, 2000]) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; R.push(await high(la + d * Math.cos(a) / 111195, lo + d * Math.sin(a) / (111195 * Math.cos(la * RAD)))); } const low = R.slice().sort((a, b) => a - b)[4], mid = R.reduce((a, b) => a + b, 0) / R.length; if (h > 280 || (h > 90 && h - low > 55 && h > mid)) kinds.push("hill"); } catch (e) { /* no heights */ }
+    const towns = F.filter((f) => f.l === "place" && BIG[f.k] && f.n && f.L[0]).map((f) => ({ n: f.n, k: f.k, d: Math.hypot(f.L[0][0][0] - x, f.L[0][0][1] - y) * m })).sort((a, b) => a.d / BIG[a.k] - b.d / BIG[b.k]), t = towns.find((f) => f.k !== "suburb") || towns[0]; if (t && ((t.k === "city" && t.d < 3000) || (t.k === "town" && t.d < 1300) || (t.k === "village" && t.d < 450))) kinds.push("road");
+    return { n: t && t.d < 12000 ? t.n : "", kinds };
+  }
+  /* near: places on the site, nearest first, for when the map can't be reached */
+  async function guess(near) { const d = await known(), q = near[0]; return q && q.d < 1900 ? { n: q.name, kinds: of(q.gid || q.id, d) } : null; }
+  const LET = { s: "sea", r: "river", w: "wood", h: "hill" }, of = (id, d = LANDS) => [...((d && d[id]) || "")].map((c) => LET[c]);
+  return { at, guess, known, of };
+})();
