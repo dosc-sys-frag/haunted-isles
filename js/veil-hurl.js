@@ -10,8 +10,8 @@ window.GuideHurl = function (X, PET_) {
     bouncy: { arc: 0.17, fast: 1.08, gap: 0.95, wind: 1, fake: 0.05, bend: 0.4 }, friend: { arc: 0.11, fast: 1.08, gap: 1.05, wind: 1.1, fake: 0.03, bend: 0.3 }, mean: { arc: 0.02, fast: 0.88, gap: 0.95, wind: 0.85, fake: 0.05, bend: 0.2 }, brood: { arc: 0.03, fast: 0.95, gap: 1.12, wind: 1.6, fake: 0.08, bend: 0.3 },
     frantic: { arc: 0.08, fast: 1.05, gap: 0.76, wind: 0.6, fake: 0.08, bend: 0.8 }, cling: { arc: 0.13, fast: 1.15, gap: 1.05, wind: 1.2, fake: 0.03, bend: 0.3 }, thief: { arc: 0.05, fast: 0.98, gap: 0.95, wind: 0.75, fake: 0.24, bend: 0.6 }, husk: { arc: 0.06, fast: 1.05, gap: 1, wind: 1.2, fake: 0.08, bend: 1 } };
   let at = "", T = 0, L = [], P = [], B = [], hits = 0, got = 0, made = 0, arm = null, due = 0, over = 0, safe = 0, dark = 0, streak = 0, warned = false, faster = 0, way = WAY.friend, out_ = 0, v_ = 0, laugh = -9, rgb = HOT, best0 = 0;
-  /* how far on it is. It goes up by one for every three or four he's thrown. It was seven, and James, 31 December, 21:12, once he'd played it: "It's too simple for too long. It needs to get harder faster" */
-  const lv = () => made / 3.5, trip = () => Math.max(0.58, 1.55 * Math.exp(-0.07 * lv())) * way.fast, wait = () => Math.max(0.18, 0.86 * Math.exp(-0.1 * lv())) * way.gap;
+  /* how far on it is. It goes up by one for every four he has thrown. It was seven, and James, 31 December, 21:12, once he'd played it: "It's too simple for too long. It needs to get harder faster". At 21:57, of three and a half: "just a little bit easier", and then "Maybe two tenths" */
+  const lv = () => made / 4.2, trip = () => Math.max(0.7, 1.86 * Math.exp(-0.07 * lv())) * way.fast, wait = () => Math.max(0.22, 1.03 * Math.exp(-0.1 * lv())) * way.gap;
   const foot = (o) => { const f = $("#foot"), v = f && !f.hidden && f.querySelector(".v-bar"); return v ? Math.min(o.H - 90, v.getBoundingClientRect().top - 24) : o.H - 100; };
   const paused = () => document.body.classList.contains("pt-open") || document.hidden;
 
