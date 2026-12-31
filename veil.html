@@ -26,7 +26,7 @@
 <link rel="preload" as="fetch" href="data/veil.json?v=6f23bb73" crossorigin>
 <link rel="later" id="wordsfile" href="data/veil-words.json?v=b46c1157">
 <link href="css/base.css?v=5e79c13a" rel="stylesheet">
-<link href="css/veil.css?v=840ab020" rel="stylesheet">
+<link href="css/veil.css?v=3cbe48f8" rel="stylesheet">
 </head>
 <body class="veil" data-page="veil">
 <div id="land" aria-hidden="true"></div>
@@ -44,7 +44,15 @@
   <p id="scans">When you reach a ghost, press Scan. It tells you what type of ghost it is and what it does there, and adds it to the ghosts you've found.</p>
   <p id="lands">Out in the open, press Sacred geometry scan. It finds old shapes in the land and buildings in front of you, and draws them.</p>
   <p id="desk" hidden>Pick somewhere to stand, and look round it in the dark. On a phone, Second sight shows you what's around you, wherever you are.</p>
-  <div class="v-go2"><button type="button" id="go" disabled>Parting the veil&hellip;</button><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
+  <div class="v-go2"><button type="button" id="go" disabled>Parting the veil&hellip;</button><span id="omen" aria-hidden="true"></span><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
+  <script>/* what's happening on the other side while the button is waiting (James, 31 December 2026). It's here and not in js/veil.js because it has to start before the scripts have come. One of each to begin with, in this order, then whatever's left */
+  (function () { var L = [["The candles burn blue", "The dogs have gone quiet", "The clocks have stopped", "The lanterns are lit"], ["The stones are stirring", "The old roads are waking", "The ferryman looks up", "The dead are listening"], ["The mist is thinning", "Your eyes are adjusting", "Shapes in the dark", "Something has seen you"]], go = document.getElementById("go"), box = document.getElementById("omen"), Q = [], clock = 0, since = 0;
+    var mix = function (a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); };
+    var fill = function () { var M = L.map(mix); for (var i = 0; i < 4; i++) M.forEach(function (m) { Q.push(m[i]); }); };
+    var say = function (t) { var old = box.querySelector("b:not(.off)"); if (old) { old.className = "off"; setTimeout(function () { old.remove(); }, 700); } if (t) { var b = document.createElement("b"); b.textContent = t; box.append(b); } since = Date.now(); };
+    var next = function () { if (!Q.length) fill(); say(Q.shift()); clock = setTimeout(next, 1700); };
+    var look = function () { clearTimeout(clock); if (go.disabled) next(); else if (go.textContent === "Start") clock = setTimeout(function () { say("The veil is open"); clock = setTimeout(say, 3200); }, Math.max(0, 900 - (Date.now() - since))); else say(); };
+    next(); new MutationObserver(function () { setTimeout(look); }).observe(go, { attributes: true, attributeFilter: ["disabled"] }); })();</script>
   <p class="v-sm" id="asks">Your phone will ask about motion, your location and the camera, all at the start. The camera stays off until you turn it on. Stand still somewhere safe while you look.</p>
   <h2 id="elsewhere" hidden>Not out there yet?</h2>
   <button type="button" id="lend" hidden>Put a ghost in front of me to scan</button>
@@ -106,6 +114,6 @@
 <script src="js/veil-near.js?v=ac15542a"></script>
 <script src="js/veil-sky.js?v=5c39d99a"></script>
 <script src="js/nav.js?v=d2bb1a2d"></script>
-<script src="js/veil.js?v=24d99c1c"></script>
+<script src="js/veil.js?v=38dfc4d2"></script>
 </body>
 </html>

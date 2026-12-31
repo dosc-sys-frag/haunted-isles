@@ -86,8 +86,7 @@
     const { g, a, s } = DATA; g.places.forEach((p) => Object.assign(p, w.p[p.id])); g.leys.forEach((l) => Object.assign(l, w.l[l.id])); s.forEach((x) => Object.assign(x, w.s[x.id])); g.haunts.forEach((h) => Object.assign(h, w.h[h[6]])); a.forEach((x) => Object.assign(x, w.a[x[6]])); DATA.told = true;
     if (aim && aim.gid && !aim.sp && !aim.tag && w.p[aim.gid]) aim.tag = w.p[aim.gid].tag; const open = !$("#card").hidden && !scan && sel; lay_all(); if (open) { sel = sel || open; if (sel.id === open.id) card(sel); }
   }
-  /* while it loads, the button says what it might be doing to let them see the other side (James, 29 December, 10:43), and says something else if it takes a while. If it fails it says so plainly */
-  setTimeout(() => { if (!DATA && $("#go").disabled && /Parting/.test($("#go").textContent)) $("#go").textContent = "Letting your eyes adjust\u2026"; }, 3500);
+  /* while it loads, the button says what it might be doing to let them see the other side (James, 29 December, 10:43), and the words beside it change (#omen in veil.html). If it fails it says so plainly */
   function lost_() { const b = $("#go"); b.textContent = "Try again"; b.disabled = false; b.onclick = () => { b.textContent = "Trying again\u2026"; b.disabled = true; knock(); }; if (!$("#nosig")) { const p = document.createElement("p"); p.className = "v-sm"; p.id = "nosig"; p.textContent = "There isn't enough signal to load the ghosts. It'll keep trying."; b.parentNode.after(p); } }
   /* the short hauntings and old stones have no visiting note, so their own words say whether it's safe to lead anybody there. tools/build.py reads them, and names the ones that aren't in DATA.no. Places are marked there as well */
   /* what a tap says about something, and where on the site it goes */
