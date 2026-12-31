@@ -888,7 +888,7 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 **Zoom lets itself go** (James, 31 December, 14:23: "you can get a bit lost there... it shouldn't be too long before it elastically pulls back out"). It stays while a finger's on the screen, and 1.25 seconds after the last one lifts it springs back in about three quarters of a second (`ease_`, `BACK` in js/veil.js). Not while a photo's being lined up.
 
-**The first page of Second sight** has Start straight under the opening, and what else there is to do under it, a small heading to each (`#more` in veil.html, James, 14:32). A new thing to do gets a line there. Taking photos isn't in it yet, because that isn't live.
+**The first page of Second sight** has Start straight under the opening, and what else there is to do under it, a small heading to each (`#more` in veil.html, James, 14:32). A new thing to do gets a line there.
 
 **The title screen has nothing to press but the arrow** (James, 14:42 and 14:43). What there is to do is in its words, in glowing orange, and none of it's a link (`.cv-tease b`).
 
