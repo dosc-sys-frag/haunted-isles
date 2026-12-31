@@ -876,6 +876,16 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 - **It stops by itself** after four minutes with no flick, or one minute once it's over.
 - **He can still be stroked** while they play, and now and then he eats a light. His companion saves one missed light in each round (`stray`, `save_`). It used to fetch them all, which made no sense while they never ran out (James, 10:42).
 
+**Incoming, his fifth game** (James, 31 December 2026, 19:08: "He has a bunch of lights in his hands and he throws them at you, and you have to tap those lights as they come towards you, and they get faster and more of them"). It's `js/veil-hurl.js` (`hurl`), fetched like Targets, through `#hurllib`.
+
+- **On the glass, not in the land.** A light goes from his hand, wherever that is on the screen, to a place a thumb can reach. All of them come from in front, so nobody has to spin round.
+- **It ends at three hits,** with the card that Targets has (`endcard` in `js/veil-pet.js`, for any game). The best is kept as `hurl` beside `range`.
+- **It gets harder with every light:** `lv` goes up by one for each seven thrown. `trip` is how long one takes, `wait` is the gap between them, and `wind` is how many go at once, up to four. There's a breath after every 14.
+- **Skulls aren't to be tapped,** from about the ninth light, never two at once. Tapping one is a hit, and leaving it alone costs nothing. They're there so that nobody can win by hammering the screen.
+- **`WAY` is how each sort throws:** how high, how fast, how often, how far it bends, and how often he only pretends. The thief pretends most.
+- **After a hit nothing else counts for 0.8 seconds,** so one volley can't end it. Opening his menu stops the clock.
+- **Taps are heard for themselves** (the `pointerdown` at the foot of the file), so two thumbs work, and nothing else on the picture hears them.
+
 **He, she or it** (James, 31 December, 10:29: "needs to be consistent across messaging once allocated"). Write everything about him as "he" and put it through `who()` in `js/veil-guide.js` (`tell_`, `say` and `el` do it for you). It's what they chose with his name, or "it" until he has one. The ferryman is always "he" and doesn't go through it.
 
 **Pictures of the ghosts they've scanned** (James, 31 December, 15:38: "Ghosts we've scanned in the account haunted isle page should really have an image of them"). `show` in `js/veil-reading.js` draws each one with the same code as Second sight, and fetches it (`#ghostlib`) only if there's a ghost to show. `FIT` is how each kind sits in its frame, so a new kind of ghost needs a line there.
