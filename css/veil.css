@@ -171,10 +171,10 @@ body:has(#card:not([hidden],[data-h=low])) #zm{display:none}
 #gd-call svg{width:21px;height:33px;display:block;overflow:visible;opacity:.75;filter:drop-shadow(0 0 4px rgba(140,240,180,.4))}#gd-call path{fill:#a6ecc2}#gd-call ellipse{fill:#07231a}
 #gd-call.small{padding:0;width:48px;justify-content:center;margin-left:14px;border-radius:50%}#gd-call.small span{display:none}
 #gd-call.up{animation:none;background:rgba(6,22,17,.45);border-color:rgba(140,226,176,.26);box-shadow:none}#gd-call.up svg{opacity:.5;filter:none}
-#gd-call:active{background:rgba(24,70,50,.85)}
+#gd-call.wait{animation:gd-wait 1.3s ease-in-out infinite alternate}@keyframes gd-wait{to{border-color:rgba(182,255,214,.95);box-shadow:0 0 26px rgba(130,245,180,.6),inset 0 0 14px rgba(104,214,150,.35)}}#gd-call:active{background:rgba(24,70,50,.85)}
 @keyframes gd-glow{0%,100%{box-shadow:0 0 9px rgba(104,214,150,.14),inset 0 0 10px rgba(104,214,150,.08)}50%{box-shadow:0 0 18px rgba(104,214,150,.3),inset 0 0 14px rgba(104,214,150,.16)}}
 .scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#start:not([hidden])) #gd-call,body:has(#card:not([hidden],[data-h=low])) #gd-call,body:not(.v-low):has(#tag:not([hidden])) #gd-call{display:none}
-@media(prefers-reduced-motion:reduce){#gd-call{animation:none}}
+@media(prefers-reduced-motion:reduce){#gd-call,#gd-call.wait{animation:none}#gd-call.wait{border-color:#b6ffd6}}
 /* messages and the name of wherever they're going keep clear of it. On the way somewhere it's only ever the sign */
 .m-look #say{right:104px}.aimed #aim{right:104px;margin-left:0}.aimed:has(#gd-call) #aim{left:92px;min-height:72px}.aimed:has(#gd-call) #aim b{font-size:1.2rem}.aimed:has(#gd-call) #aim small{display:block;font-size:.9rem;line-height:1.25}
 .aimed #gd-call{padding:0;width:48px;justify-content:center;margin-left:14px;border-radius:50%}.aimed #gd-call span{display:none}.aimed:has(#gd-call) #say{top:calc(104px + env(safe-area-inset-top,0px));right:104px}
