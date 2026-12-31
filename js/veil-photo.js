@@ -23,7 +23,7 @@ window.GuidePhoto = function (X) {
   }
   /* where he starts. In a selfie he's at one side, behind a shoulder, and otherwise he's in the middle, further off. A finger can put him anywhere, but some of him always stays on the picture */
   const start = () => (self ? { x: innerWidth * 0.76, y: innerHeight * 0.86, h: innerHeight * 0.62 } : { x: innerWidth * 0.5, y: innerHeight * 0.78, h: innerHeight * 0.5 });
-  function place(s) { const W = innerWidth, H = innerHeight; s.h = clamp(s.h, H * 0.14, H * 2.2); s.x = clamp(s.x, 0, W); s.y = clamp(s.y, H * 0.12, H * 0.2 + s.h * 0.95); }
+  function place(s) { const W = innerWidth, H = innerHeight; s.h = clamp(s.h, H * 0.14, H * 2.2); s.x = clamp(s.x, 0, W); const b = s.b, top = b ? clamp(b[3] / 2 - b[1], 0.2, 1) : 0.95; s.y = clamp(s.y, H * 0.12, H * 0.82 + s.h * top); }   /* y is his feet. The top of him can go down to the last fifth of the picture. It was the first fifth, so he jumped up when he was touched and wouldn't come down again (James, 31 December, 15:43) */
   function hands() {
     const F = new Map(); let two = null, one = null; const mid = () => { const [p, q] = [...F.values()]; return { x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2, d: Math.hypot(p[0] - q[0], p[1] - q[1]) || 1 }; }, skip = (e) => e.target.closest("button,.ph-done");
     box.addEventListener("pointerdown", (e) => { if (skip(e)) return; F.set(e.pointerId, [e.clientX, e.clientY]); try { box.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ } one = F.size === 1 ? { far: 0, x: e.clientX, y: e.clientY } : null; two = F.size === 2 ? mid() : null; });
