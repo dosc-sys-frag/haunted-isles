@@ -846,6 +846,14 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 **Lanterns, his third game** (James, 31 December 2026, 07:09). Five turnip lanterns on sticks, three near and two further off, and five lights along the foot of the screen to flick at them. It's `knock` in `js/veil-pet.js`, and `js/veil-guide.js` treats it as fetch (`FET.at === "knock"`), so everything that waits for fetch waits for it too. A flick goes where it points, with a little help towards the nearest one that's standing, and how fast the finger was going is how far it flies. He watches from behind, eats any light that gets as far as him, and goes round and eats the rest when it's over. They don't count as food.
 
+**What he brings back, sending him out, and his card in the account** (James, 31 December 2026, 07:31 to 07:47).
+
+- **Odd things:** just over half of his fetches end in one, out of 24. New ones go in `FINDS` in `js/veil-guide.js`: what to call it, its shape, what's cut out of it, and its lines, in a square of 40 with nothing at the middle. He goes through them all before one comes round again.
+- **Over the horizon:** a flick faster than 2,900 pixels a second (`f.over`) goes out of sight. He chases it till he fades, comes back slowly with nothing, and droops for five seconds (`f.at === "sad"`) before a new light comes.
+- **Sent to a ghost:** he goes out to about 27 metres and shrinks, waits, and comes back to about 10 to fetch you (`lead_`).
+- **His name on the glass:** once when he's named, then now and again at random, never sooner than seven minutes after the last.
+- **His card in the account** (`guide()` in `js/ferry.js`): the picture is really him, one of 13 in `img/guide`, each type calm and cross, and a husk when he's starved. If his looks change in Second sight, those want taking again.
+
 **A coin has to explain itself** (James, 31 December 2026, 07:20: "Do we know what paying ghosts fare means as a user?"). Nobody can be expected to have read about the ferryman, so "fare" isn't used in Second sight. It says that ghosts are stuck here because they couldn't pay the ferryman, that he'll find a coin to give to one, and that with it the ghost can cross over.
 
 **Nothing in Second sight clicks on or off** (James, 30 December, 19:54: "they should fade those things in and out"). Words on a button change with `swap` in `js/veil.js`. Anything that appears or goes is in the list at the end of `css/veil.css`, so add a new one there.
