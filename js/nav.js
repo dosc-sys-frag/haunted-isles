@@ -33,7 +33,7 @@
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
     [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
-    /* More. On a phone it's the lantern, fixed at the top right, and it's still inside the bar so that whatever hides the bar hides it too */
+    /* More. On a phone it's the lantern, at the top right */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
   /* The phone menu lives outside the bar, as its own layer, so nothing in the bar can swallow its taps. */
@@ -44,14 +44,18 @@
   /* the site's icon on somebody's phone: js/phone.js says how. Only on a phone, and never once it's been opened from the icon */
   { const U = navigator.userAgent, phone = /iPhone|iPad|iPod|Android/.test(U) || (/Macintosh/.test(U) && navigator.maxTouchPoints > 1); let ask = null; addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ask = e; });
     if (phone && !navigator.standalone && !matchMedia("(display-mode:standalone)").matches) {
-      const go = async (b) => { set(false); if (ask) { const a = ask; ask = null; a.prompt(); return; } if (!window.OnPhone) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/phone.js"; s.onload = ok; s.onerror = no; document.head.append(s); }).catch(() => {}); if (window.OnPhone) OnPhone(b); };
+      /* fetched before it's needed, so it opens at once. Tapping again while it was coming used to put up one box on top of another, and the cross only shut the top one (James, 31 December 2026, 17:31) */
+      let coming = null; const get = () => coming || (coming = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/phone.js"; s.onload = ok; s.onerror = () => { coming = null; s.remove(); no(); }; document.head.append(s); })); addEventListener("load", () => setTimeout(() => get().catch(() => {}), 2500));
+      let busy = false; const go = async (b) => { if (busy || document.querySelector(".ly.ph")) return; set(false); if (ask) { const a = ask; ask = null; a.prompt(); return; } busy = true; const word = b.querySelector("span") || b, was = word.textContent; if (!window.OnPhone) word.textContent = "One moment"; await get().catch(() => {}); word.textContent = window.OnPhone ? was : "That didn't load. Try again"; busy = false; if (window.OnPhone) OnPhone(b); };
       menu.insertAdjacentHTML("beforeend", '<button type="button" class="sn-put"><span>Add this site to your phone</span></button>'); document.querySelectorAll("[data-put]").forEach((x) => { x.hidden = false; }); document.querySelectorAll(".sn-put").forEach((b) => b.addEventListener("click", () => go(b)));
     } }
   const btn = nav.querySelector(".sn-more");
+  /* on a phone the lantern stands by itself and not inside the bar. It was a fixed thing inside a fixed thing, and an iPhone shook it about whenever Safari's own bar grew or shrank (James, 31 December 2026, 17:34: "juddering all over the show"). Whatever hides the bar has to hide .sn-more as well */
+  { const wide = matchMedia("(min-width:900px)"), home = () => (wide.matches ? nav.querySelector(".sn-links") : document.body).append(btn); home(); wide.addEventListener("change", home); }
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };
   btn.addEventListener("click", () => set(menu.hidden));
   /* down a long page the lantern gets out of the way of the words, and comes back as soon as they scroll up again */
-  { let ly = 0; const stays = !!document.querySelector(".st-top:not(.hub-snd)"); /* on a tale the way back and the sound stay put beside it, so it does too: going by itself, it looked like a fault (James, 28 December) */ addEventListener("scroll", () => { const y = Math.max(0, scrollY), d = y - ly; if (Math.abs(d) < 6) return; ly = y; btn.classList.toggle("away", d > 0 && y > 90 && menu.hidden && !stays); }, { passive: true }); }
+  { let ly = 0; const stays = !!document.querySelector(".st-top:not(.hub-snd)"); /* on a tale the way back and the sound stay put beside it, so it does too: going by itself, it looked like a fault (James, 28 December) */ addEventListener("scroll", () => { const y = Math.max(0, scrollY), d = y - ly; if (Math.abs(d) < 12 || y > document.documentElement.scrollHeight - innerHeight - 2) return; ly = y; btn.classList.toggle("away", d > 0 && y > 90 && menu.hidden && !stays); }, { passive: true }); }
   /* a small light on More once anything has been kept, so that people who missed the message can find it (James, 25 December) */
   /* a trip counts as well as a favourite. Under "Your Haunted Isles" the menu counts what they have, so that anybody can see what the page is, and somebody with nothing yet is told what it is for (James, 29 December 2026: "Only on this phone" was "inhuman AI speak"). The number of diary notes is left by js/diary.js */
   const kept = () => {
