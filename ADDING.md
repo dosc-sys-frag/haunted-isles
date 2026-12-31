@@ -830,7 +830,7 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 ## The site's icon
 
-The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone's home screen (`tools/appicon/`). **A browser tab has the spirit guide instead** (James, 31 December 2026: "a favicon that looks like the ghost icon of our spirit guide"): `favicon.svg` is the outline on his button (`button_` in `js/veil-guide.js`), as slim as he is there (08:23), with only the eyes a little bigger. `python3 tools/appicon.py` makes every size from them. Run it only when a drawing changes, then `build.py`, which puts a new mark on the icon's address so that browsers fetch the new one.
+The spirit guide, on a phone's home screen and in a browser tab (James, 31 December 2026, 18:14). Home screens had the wailing ghost from 29 December till then, and he's still in `tools/appicon/` as `ghost*.svg`. **The tab's** (James, 31 December 2026: "a favicon that looks like the ghost icon of our spirit guide"): `favicon.svg` is the outline on his button (`button_` in `js/veil-guide.js`), as slim as he is there (08:23), with only the eyes a little bigger. `python3 tools/appicon.py` makes every size from them. Run it only when a drawing changes, then `build.py`, which puts a new mark on the icon's address so that browsers fetch the new one.
 
 ## The page at a wrong address
 
