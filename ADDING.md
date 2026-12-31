@@ -880,8 +880,8 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 
 - **On the glass, not in the land.** A light goes from his hand, wherever that is on the screen, to a place a thumb can reach. All of them come from in front, so nobody has to spin round.
 - **It ends at three hits,** with the card that Targets has (`endcard` in `js/veil-pet.js`, for any game). The best is kept as `hurl` beside `range`.
-- **It gets harder with every light:** `lv` goes up by one for each seven thrown. `trip` is how long one takes, `wait` is the gap between them, and `wind` is how many go at once, up to four. There's a breath after every 14.
-- **Skulls aren't to be tapped,** from about the ninth light, never two at once. Tapping one is a hit, and leaving it alone costs nothing. They're there so that nobody can win by hammering the screen.
+- **It gets harder with every light:** `lv` goes up by one for every three or four thrown (it was seven, and James found it "too simple for too long", 21:12). `trip` is how long one takes, `wait` is the gap between them, and `wind` is how many go at once, up to four. There's a short breath after every 18.
+- **Only the lights are to be tapped.** From about the sixth, one in five or so is something else: a skull first, and then a crow, a toad, a spider or a dead man's hand (James, 21:13: "Can we have a few things other than skulls as well"). Tapping one is a hit, and leaving it alone costs nothing. They're there so that nobody can win by hammering the screen. A new one goes in `ODD`, `LOOK`, `CRY` (its noise), `SPINS`, and the list of what each does on the glass in `draw`. They're solid with a pale edge, so that none could be taken for a light.
 - **`WAY` is how each sort throws:** how high, how fast, how often, how far it bends, and how often he only pretends. The thief pretends most.
 - **After a hit nothing else counts for 0.8 seconds,** so one volley can't end it. Opening his menu stops the clock.
 - **Taps are heard for themselves** (the `pointerdown` at the foot of the file), so two thumbs work, and nothing else on the picture hears them.
