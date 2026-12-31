@@ -886,6 +886,15 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 - **After a hit nothing else counts for 0.8 seconds,** so one volley can't end it. Opening his menu stops the clock.
 - **Taps are heard for themselves** (the `pointerdown` at the foot of the file), so two thumbs work, and nothing else on the picture hears them.
 
+**The score boards** (James, 31 December 2026, 22:31, 22:46: "Could the scoreboard come up after each game? As a bit of an interstitial", and 22:54: "Your first run shouldn't have a board at all"). `scores` and `board` in `js/veil-pet.js`.
+
+- **They're the person's and not the guide's.** They're in `K.runs`, beside the coin, so starting a new guide keeps them. Each has the five best: how much, lanterns (or -1), the day, and who was out. A board that hasn't been started yet starts from whatever each guide kept as its own best.
+- **They open by themselves under the score,** about a second after it, and this go drops into its place. Outside the five, it's under them with how far off it was. A first go has no board and no words about being the first.
+- **On the minecart** the board has the room the other tracks had, so there are only two buttons, Go again and Another track. The second folds the board away and brings the tracks.
+- **A new game** calls `scores.add(key, name, how much)` before it changes the guide's own best, and passes what comes back to `endcard`. If more is better, its key goes in `UP` in `js/veil-pet.js`, and in the same words in `js/account.js` and `js/ferry.js`.
+- **They take up to 2,600 letters** of the 20,000 that the account allows for everything about him. Past that the board that hasn't been played for longest goes.
+- **Two phones on one account:** `join_` in `js/account.js` makes one board of both, so no run is lost whichever copy wins. All of them are in Your Haunted Isles, under Best scores (`scores_` in `js/ferry.js`).
+
 **He, she or it** (James, 31 December, 10:29: "needs to be consistent across messaging once allocated"). Write everything about him as "he" and put it through `who()` in `js/veil-guide.js` (`tell_`, `say` and `el` do it for you). It's what they chose with his name, or "it" until he has one. The ferryman is always "he" and doesn't go through it.
 
 **Pictures of the ghosts they've scanned** (James, 31 December, 15:38: "Ghosts we've scanned in the account haunted isle page should really have an image of them"). `show` in `js/veil-reading.js` draws each one with the same code as Second sight, and fetches it (`#ghostlib`) only if there's a ghost to show. `FIT` is how each kind sits in its frame, so a new kind of ghost needs a line there.

@@ -65,6 +65,8 @@ window.Account = (function () {
     for (const g of had) { const id = g.pet.id; if (id === me || let_.includes(id)) continue; const n = rest.findIndex((x) => x.pet.id === id); if (n < 0) { rest.push(g); more = true; } else if ((g.t || 0) > (rest[n].t || 0)) { rest[n] = g; more = true; } }
     return more ? { rest, let: let_ } : null;
   }
+  /* the score boards (scores in js/veil-pet.js) from two phones made into one: the best five of both */
+  function join_(a, b) { const R = Object.assign({}, a); for (const k in b || {}) { if (!R[k]) { R[k] = b[k]; continue; } const up = /^(jump|splat|targets)$/.test(k), seen = {}; R[k] = { n: R[k].n, t: Math.max(R[k].t || 0, b[k].t || 0), r: [...R[k].r, ...b[k].r].filter((x) => !seen[x] && (seen[x] = 1)).sort((x, y) => (up ? y[0] - x[0] : x[0] - y[0])).slice(0, 5) }; } while (JSON.stringify(R).length > 2600) delete R[Object.keys(R).sort((x, y) => R[x].t - R[y].t)[0]]; return R; }
   function gather(q, o) {
     let more = false; q.parts = q.parts || {}; for (const k in o.parts || {}) { const L = q.parts[k] || []; for (const x of o.parts[k]) if (L.length < 3 && !L.some((y) => (y.n || "") === (x.n || "") && (x.n || L.length >= o.parts[k].length))) { L.push(x); more = true; } if (L.length) q.parts[k] = L; }
     /* a new part that's still to come (js/veil-pet.js) */ q.owed = (q.owed || []).filter((x) => !((q.parts[x.k] || []).some((y) => y.n === x.n))); for (const x of o.owed || []) if (!q.owed.some((y) => y.k === x.k && y.n === x.n) && !(q.parts[x.k] || []).some((y) => y.n === x.n)) { q.owed.push(x); more = true; }
@@ -75,6 +77,7 @@ window.Account = (function () {
     const far = data && data.state && data.state.pet ? data.state : null, near = read("hi-swimmer", null), here = near && near.pet && near.at ? near : null; if (!far && !here) return true; let win = better(here, far); let lost = win === here ? far : here;
     /* the ghosts they've helped across are theirs and not the guide's, so none is lost whichever copy wins, or if they've started again */
     { const over = [...new Set([...(win.over || []), ...((lost && lost.over) || [])])]; if (over.length > (win.over || []).length) win = Object.assign({}, win, { over, at: Date.now() }); }
+    if (lost && lost.runs) { const R = join_(win.runs, lost.runs); if (JSON.stringify(R) !== JSON.stringify(win.runs || {})) win = Object.assign({}, win, { runs: R, at: Date.now() }); }
     if (lost) { const dead = old_(lost, win), F = flock(win, lost, dead); if (F) win = Object.assign({}, win, F, { at: Date.now() }); if ((lost.reset || 0) > (win.reset || 0)) win = Object.assign({}, win, { reset: lost.reset });
       if (lost.pet.id === win.pet.id) { if (gather(win.pet, lost.pet)) win = Object.assign({}, win, { at: Date.now() }); } /* he may be out with two people at once, so what either of them has found for him is kept (James, 31 December, 08:54) */
       else if (lost.coin && !win.coin && !known(win, lost.pet.id) && !dead) win = Object.assign({}, win, { coin: 1, at: Date.now() }); }
