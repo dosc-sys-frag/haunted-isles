@@ -1,4 +1,4 @@
-/* The Haunted Isles: signing in, and keeping favourites, trips and the words in a diary the same on every device.
+/* The Haunted Isles: signing in, and keeping favourites, trips, the spirit guide and the words in a diary the same on every device.
    Nothing is loaded from Supabase unless somebody is signed in or is signing in. Newest wins, and something taken off on one device stays off. */
 window.Account = (function () {
   "use strict";
@@ -17,7 +17,7 @@ window.Account = (function () {
   }
   const ask = (email) => call({ do: "code", email });
   async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); await ticked().catch(() => {}); await waited().catch(() => {}); return true; }
-  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page", "hi-born"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
+  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page", "hi-born", "hi-swimmer", "hi-larder"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
   /* signing out leaves everything where it is. If somebody else then signs in here, they start with a clean page. */
   async function own(id) { let was = ""; try { was = localStorage.getItem("hi-owner") || ""; } catch (e) {} if (was && was !== id) await wipe(); try { localStorage.setItem("hi-owner", id); } catch (e) {} }
   async function out() { const c = await client(); await sync(); try { await c.auth.signOut({ scope: "local" }); } catch (e) {} try { localStorage.removeItem(AUTH); } catch (e) {} user = null; }
@@ -48,9 +48,22 @@ window.Account = (function () {
         if (du.length) { const { error } = await sb.from("diary").upsert(du.map((e) => ({ user_id: uid, k: e.k, place_id: e.id, words: e.t.slice(0, 20000), updated_at: iso(e.at) }))); if (error) throw error; }
         const dead = Object.values(by).filter((x) => x.gone && D.data.some((r) => r.k === x.k)).map((x) => x.k); if (dead.length) { await sb.from("diary").delete().in("k", dead); }
       }
+      await guide();
       if (changed) dispatchEvent(new Event("hi-synced")); return true;
     })().catch((e) => { console.warn("sync", e && e.message); return false; }).finally(() => { busy = null; }));
   }
+  /* The spirit guide (js/veil-pet.js keeps him in hi-swimmer). K.at is when somebody last did something with him. Without it he's only just been made and nobody has touched him, so he's never sent, and never put over one that has.
+     The same guide on two devices: newest wins. Two different ones, because he was looked after here before they signed in: the one that's been fed more is kept, and it gets everything the other had collected */
+  const better = (a, b) => (!a || !a.at ? b : !b || !b.at ? a : a.pet.id === b.pet.id ? (a.at >= b.at ? a : b) : (a.pet.meals || 0) >= (b.pet.meals || 0) ? a : b);
+  async function guide() {
+    if (!(await who())) return false; const { data, error } = await sb.from("guide").select("state").maybeSingle(); if (error) { console.warn("guide", error.message); return false; }
+    const far = data && data.state && data.state.pet ? data.state : null, near = read("hi-swimmer", null), here = near && near.pet && near.at ? near : null; if (!far && !here) return true; let win = better(here, far); const lost = win === here ? far : here;
+    if (lost && lost.pet.id !== win.pet.id) { win = JSON.parse(JSON.stringify(win)); const q = win.pet, o = lost.pet; q.own = Object.assign({}, o.own, q.own); q.jar = [...(q.jar || []), ...(o.jar || [])].slice(0, 6); win.at = Date.now(); }
+    if (!here || win.at !== here.at || win.pet.id !== here.pet.id) { write("hi-swimmer", win); dispatchEvent(new Event("hi-guide")); }
+    if (!far || win.at !== far.at || win.pet.id !== far.pet.id) { const r = await sb.from("guide").upsert({ user_id: user.id, state: win, updated_at: iso(win.at) }); if (r.error) { console.warn("guide", r.error.message); return false; } } return true;
+  }
+  let soon = 0; const tend = () => { if (!has()) return; clearTimeout(soon); soon = setTimeout(() => { soon = 0; guide().catch(() => {}); }, 6000); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden && soon) { clearTimeout(soon); soon = 0; guide().catch(() => {}); } });
   /* something was changed here: send it on in a moment */
   const nudge = () => { if (!has()) return; clearTimeout(later); later = setTimeout(sync, 1200); };
   if (has()) { sync(); document.addEventListener("visibilitychange", () => { if (document.hidden) { if (later) { clearTimeout(later); sync(); } } else sync(); }); }
@@ -74,5 +87,5 @@ window.Account = (function () {
   /* What somebody sends the ferryman from their ghost diary. The database takes five a day from a person. */
   async function tell(o) { if (!(await who())) return { error: "sign-in" }; const { data, error } = await sb.from("reports").insert({ entry: String(o.entry).slice(0, 60), words: o.words.slice(0, 20000), name: (o.name || "").slice(0, 80), may_show: !!o.show, pictures: o.pictures || 0 }).select("id").single(); if (error) return { error: error.code === "42501" ? "wait" : "broken" }; call({ do: "tell", id: data.id }); return { ok: true }; }   /* it is kept first, and then the ferryman is emailed: if the email fails, it is still kept */
   async function told() { if (!(await who())) return []; const { data } = await sb.from("reports").select("entry,sent_at"); return data || []; }
-  return { has, who, ask, enter, out, gone, sync, nudge, news, setNews, mark, tell, told, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
+  return { has, who, ask, enter, out, gone, sync, nudge, guide, tend, news, setNews, mark, tell, told, invite: async (o) => { await who(); return call(Object.assign({ do: "invite" }, o)); }, noMore: (id) => call({ do: "stop", id }) };
 })();

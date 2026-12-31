@@ -55,12 +55,12 @@
   /* a small light on More once anything has been kept, so that people who missed the message can find it (James, 25 December) */
   /* a trip counts as well as a favourite. Under "Your Haunted Isles" the menu counts what they have, so that anybody can see what the page is, and somebody with nothing yet is told what it is for (James, 29 December 2026: "Only on this phone" was "inhuman AI speak"). The number of diary notes is left by js/diary.js */
   const kept = () => {
-    let on = false, lone = false, says = ""; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"), n = [[Object.keys(f).filter((k) => f[k] && f[k][1]).length, "favourite"], [(JSON.parse(localStorage.getItem("hi-trips") || "[]") || []).filter((t) => t && !t.gone && (t.s || []).length).length, "trip"], [+localStorage.getItem("hi-notes") || 0, "diary note"]].filter((x) => x[0]); on = n.length > 0; says = n.map((x) => x[0] + " " + x[1] + (x[0] > 1 ? "s" : "")).join(", "); lone = on && !localStorage.getItem("hi-auth"); } catch (e) {}
+    let on = false, lone = false, says = ""; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"), n = [[Object.keys(f).filter((k) => f[k] && f[k][1]).length, "favourite"], [(JSON.parse(localStorage.getItem("hi-trips") || "[]") || []).filter((t) => t && !t.gone && (t.s || []).length).length, "trip"], [+localStorage.getItem("hi-notes") || 0, "diary note"]].filter((x) => x[0]), pet = (JSON.parse(localStorage.getItem("hi-swimmer")) || {}).at; if (pet) n.push([1, "spirit guide"]); on = n.length > 0; says = n.map((x) => x[0] + " " + x[1] + (x[0] > 1 ? "s" : "")).join(", "); lone = on && !localStorage.getItem("hi-auth"); } catch (e) {}
     try { const inn = !!localStorage.getItem("hi-auth"); document.querySelectorAll(".sn-in").forEach((a) => { a.hidden = inn; }); } catch (e) { /* no storage: it stays */ }
     if (on) btn.dataset.yours = "1"; else delete btn.dataset.yours;
     document.querySelectorAll("a[data-you]").forEach((a) => { let s = a.querySelector(".sn-has"); if (!s) { s = document.createElement("small"); s.className = "sn-has"; a.querySelector("span").append(s); } s.textContent = says || "Save favourites and plan trips"; if (lone) a.dataset.lone = "1"; else delete a.dataset.lone; });
   };
-  kept(); ["hi-kept", "hi-synced", "storage", "pageshow"].forEach((e) => addEventListener(e, kept));
+  kept(); ["hi-kept", "hi-synced", "hi-guide", "storage", "pageshow"].forEach((e) => addEventListener(e, kept));
   /* a small moon beside Almanac on the days when something comes back or happened (James, 27 December). The days are the calendar's own. ?on=12-31 tries another day, as it does in js/night.js */
   const moon = async () => {
     let on = new URLSearchParams(location.search).get("on"), n = new Date(), yes = null; try { on = on || sessionStorage.getItem("hi-on"); } catch (e) {}
@@ -156,6 +156,8 @@
   })();
 
   /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */
+  /* a place's own page, or a Fireside tale, feeds the spirit guide as well (js/pics.js) */
+  { const m = location.pathname.match(/\/places\/([\w-]+)\/(?:index\.html)?$/), tale = /\/story-[\w-]+(\.html)?$/.test(location.pathname); if (window.Fed && (m || tale)) Fed(m ? m[1] : "tale"); }
   if (window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && document.body.dataset.page !== "map") {
     let a = document.querySelector(".pp-back a"); if (!a) { const p = document.createElement("p"); p.className = "pp-back cam"; a = document.createElement("a"); p.append(a); (document.querySelector("main") || document.body).prepend(p); }
     a.href = "veil.html"; a.textContent = "\u2190 Second sight"; a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.close(); setTimeout(() => (location.href = "veil.html"), 400); });
