@@ -67,6 +67,7 @@ window.Account = (function () {
   }
   function gather(q, o) {
     let more = false; q.parts = q.parts || {}; for (const k in o.parts || {}) { const L = q.parts[k] || []; for (const x of o.parts[k]) if (L.length < 3 && !L.some((y) => (y.n || "") === (x.n || "") && (x.n || L.length >= o.parts[k].length))) { L.push(x); more = true; } if (L.length) q.parts[k] = L; }
+    /* a new part that's still to come (js/veil-pet.js) */ q.owed = (q.owed || []).filter((x) => !((q.parts[x.k] || []).some((y) => y.n === x.n))); for (const x of o.owed || []) if (!q.owed.some((y) => y.k === x.k && y.n === x.n) && !(q.parts[x.k] || []).some((y) => y.n === x.n)) { q.owed.push(x); more = true; }
     for (const f of ["quirk", "own"]) { q[f] = q[f] || {}; for (const k in o[f] || {}) if (!q[f][k]) { q[f][k] = o[f][k]; more = true; } } return more;
   }
   async function guide() {
