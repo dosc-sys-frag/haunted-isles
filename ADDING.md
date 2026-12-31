@@ -858,19 +858,20 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 **Long names on the glass** (James, 07:56). A name of nine letters or more with a space or hyphen goes on two lines (`halves`).
 
-**The minecart, his fourth game** (James, 30 December 2026, 21:36: "put him on a minecart and he could whiz around like a go-kart on ley lines and old roads and hollow lanes"; begun 31 December). `js/veil-cart.js`, which `js/veil-pet.js` fetches through `#cartlib` in `veil.html` when Play is first opened. `js/veil-guide.js` runs it while `FET.at === "cart"`, and nothing else has a turn then.
+**The minecart** (James, 30 December 2026, 21:36: "put him on a minecart and he could whiz around like a go-kart on ley lines and old roads and hollow lanes"; 31 December, 09:02: "camera fixed just back behind the cart's head... it feels like the person's on the ride"). `js/veil-cart.js`, which `js/veil-pet.js` fetches through `#cartlib` in `veil.html` when Play is first opened. `js/veil-guide.js` runs it while `FET.at === "cart"`, and nothing else has a turn then.
 
-- **The three lines** are in `KINDS`: a ley line, an old road and a hollow way, each a ring of points (right, away, up, in metres) with the same way home behind whoever's playing. The name is the real line of that kind nearest to them, but the rails are laid in front of them and not where the line is, because this is mostly played from an armchair. A new kind needs its points, its colour, and how it rides.
-- **`seat()` says where the cart has him,** and `swim` in `js/veil-guide.js` puts him there, because nothing about how he moves by himself could keep up. How he sits is `ride`, by which of the eight sorts he is.
-- **How hard it is:** about 28 miles an hour round the far bend without leaning, and about 45 with. The side of the screen to lean towards lights up first. If the points are changed, work this out again from `lean`, because a corner that looks smooth can still be too sharp.
-- **Tilting the phone leans him.** So does holding a side of the screen, for anybody lying down, or the arrow keys.
-- His best on each kind is `K.pet.rode`, and is kept with the rest of him.
-- **Not built:** being in the cart behind him, riding the real line over the real hills.
+- **The whole view goes with the cart.** `Veil.ride({ e, n, z, w, k, V })` in `js/veil.js` moves where everything is drawn from, hills and sky as well, and `Veil.ride(null)` gives it back. Anything new that's drawn has to go through `to` and `V`, and it comes along by itself. `V0` is the phone's own direction, and that's what tilting reads.
+- **The rides** are in `KINDS`, as pieces laid end to end: how long, how far it turns, how far it climbs, or a loop, a twist or a lip. A ring closes itself. `settle` lays it over the real land. The name is the real line nearest to them, but the rails start where they stand and don't follow the real one.
+- **The stunt ride** (09:03: "a jump and it goes flying off, and at that point the camera stops following") ends in the air: `leap`, `fly` and `land`. Tilting rolls it, a flick up turns it over, and it has to come down the right way up to count.
+- **What's drawn is where the cart was when the view was set,** and only then is it moved on (`run`). Do it the other way about and the cart shudders against the rails.
+- **Controls:** a flick up is a push, a flick down or tipping the top of the phone away presses down in a dip, and tilting leans. Holding a side of the screen or the arrow keys lean as well. The side to lean towards lights up first, and the bottom of the screen in a dip.
+- **Set to less motion,** it's slower, level and doesn't shake.
+- His best on each is `K.pet.ran`.
 
 **What he brings back, sending him out, and his card in the account** (James, 31 December 2026, 07:31 to 07:47).
 
 - **Odd things:** just over half of his fetches end in one, out of 24. New ones go in `FINDS` in `js/veil-guide.js`: what to call it, its shape, what's cut out of it, and its lines, in a square of 40 with nothing at the middle. He goes through them all before one comes round again.
-- **Over the horizon:** a flick faster than 2,900 pixels a second (`f.over`) goes out of sight. He chases it till he fades, comes back slowly with nothing, and droops for five seconds (`f.at === "sad"`) before a new light comes.
+- **Over the horizon:** a flick faster than 2,700 pixels a second goes from 72 metres up to 420, and he brings it back from there. It's only lost (`f.over`) if there's a hill in the way or it's gone nearly as far as it can (James, 31 December, 09:06). He chases it till he fades, comes back slowly with nothing, and droops for five seconds (`f.at === "sad"`) before a new light comes.
 - **Sent to a ghost:** he goes out to about 27 metres and shrinks, waits, and comes back to about 10 to fetch you (`lead_`).
 - **His name on the glass:** once when he's named, then now and again at random, never sooner than seven minutes after the last.
 - **His card in the account** (`guide()` in `js/ferry.js`): the picture is really him, one of 13 in `img/guide`, each type calm and cross, and a husk when he's starved. If his looks change in Second sight, those want taking again.
