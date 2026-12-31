@@ -41,11 +41,11 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 .scanning #foot{opacity:0;pointer-events:none;transition:opacity .3s}
 #card{position:fixed;left:0;right:0;bottom:0;z-index:8;max-width:520px;height:92dvh;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;background:rgba(10,14,16,.95);border:1px solid var(--moss);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45);font-size:1rem;line-height:1.45;transform:translateY(100%);touch-action:none}
 #card.drag{transition:none!important}#card header{flex:none;position:relative;padding:0 16px 11px;cursor:pointer}#card .v-gr{display:grid;place-items:center;width:100%;height:24px;min-height:0;padding:0;border:0;background:none}#card .v-gr:before{content:"";width:44px;height:5px;border-radius:9px;background:#3b4741}
-#card .v-in{flex:0 1 auto;min-height:0;overflow:hidden;overscroll-behavior:contain}#card .v-in>div{padding:0 16px 4px;overflow:hidden}#card[data-h=full] .v-in{overflow-y:auto;touch-action:pan-y}@media(hover:hover){#card .v-in{overflow-y:auto}}
-#card .v-in:last-child>div{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-/* up, only the first two of the ways on, so that the words have the room */
-#card .v-end{flex:none;margin:0;padding:11px 16px calc(14px + env(safe-area-inset-bottom,0px))}#card[data-h=up]:not(.v-scan) .v-end>:nth-child(n+3){display:none}
-body.veil:has(#card.v-lift[data-h=up]:not([hidden])) :is(#cam,#land,#ground,#see,#words){translate:0 -15dvh}.v-lifts :is(#cam,#land,#ground,#see,#words){transition:translate .42s cubic-bezier(.2,.85,.3,1)}
+#card .v-in{flex:none;min-height:0;overflow:hidden;overscroll-behavior:contain;transition:opacity .2s}#card .v-in>div{padding:0 16px calc(22px + env(safe-area-inset-bottom,0px));overflow:hidden}#card[data-h=full] .v-in{overflow-y:auto;touch-action:pan-y}
+/* low, the controls are on the tray, in the room under its name. They fade as it goes up, and what's in it fades in */
+#card[data-h=low]:not(.drag) .v-in{opacity:0}#card .v-end{margin:14px 0 0}#gd-fare .v-go{margin-top:10px}
+#foot{transition:opacity .22s}body:has(#card:not([hidden])) #foot{z-index:9}body:is(.v-up,:has(#card.drag)) #foot{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+body.veil:has(#card.v-lift:not([hidden],[data-h=low])) :is(#cam,#land,#ground,#see,#words){translate:0 -15dvh}.v-lifts :is(#cam,#land,#ground,#see,#words){transition:translate .42s cubic-bezier(.2,.85,.3,1)}
 body.veil.v-low #say{bottom:calc(var(--foot,240px) + var(--vl) + 12px)}
 #card p{margin:10px 0 0}
 #card h2{margin:0;font-size:1.35rem;line-height:1.15;padding-right:44px}
@@ -92,7 +92,7 @@ body.veil.v-low #say{bottom:calc(var(--foot,240px) + var(--vl) + 12px)}
 #start details{color:var(--ash)}#start summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#start details p{margin:0 0 10px!important}
 .v-go2{display:flex;justify-self:stretch;width:100%;flex-wrap:wrap;align-items:center;gap:8px 20px}.v-get{display:inline-flex;align-items:center;min-height:44px}
 /* the words beside the button while the veil parts. They gather out of mist and go back to it, and take up no room of their own, so nothing moves */
-@media(max-width:359px){#omen b{font-size:.98rem!important;line-height:1.1!important}}#omen{position:relative;flex:1 1 0;min-width:0;height:52px}#omen b{position:absolute;inset:0;display:flex;align-items:center;font:400 1.14rem/1.18 var(--display);color:#c4e6df;text-shadow:0 0 12px rgba(150,220,208,.55);animation:omen 1s ease-out both}#omen .off{animation:omen-off .65s ease-in both}@keyframes omen{from{opacity:0;filter:blur(9px);translate:8px 3px}}@keyframes omen-off{to{opacity:0;filter:blur(8px);translate:-5px -4px}}#omen:empty{flex:0 0 0;margin-left:-20px}@media(prefers-reduced-motion:reduce){@keyframes omen{from{opacity:0}}@keyframes omen-off{to{opacity:0}}}
+#omen{position:relative;flex:1 1 0;min-width:0;height:52px}#omen b{position:absolute;inset:0;display:flex;align-items:center;font:400 .88rem/1.25 var(--body);color:#87918b;animation:omen .35s .2s ease-out both}#omen .off{animation:omen-off .25s ease-in both}@keyframes omen{from{opacity:0}}@keyframes omen-off{to{opacity:0}}#omen:empty{flex:0 0 0;margin-left:-20px}
 .v-more summary{justify-content:space-between}.v-more summary:after{content:"+";font-size:1.4rem;line-height:1;color:var(--wisp)}.v-more details[open] summary:after{content:"\2212"}
 /* the compass: the card turns, the notch at the top stays, and the amber mark is what they're going to */
 #rose{position:fixed;right:12px;top:calc(22px + env(safe-area-inset-top,0px));width:78px;height:78px;padding:0;border:0;border-radius:50%;background:none;touch-action:manipulation}
@@ -181,7 +181,7 @@ body:has(#card:not([hidden],[data-h=low])) #zm{display:none}
 #foot #find,body:not(.m-try) #foot #find,#foot #closest{transition:color .22s,opacity .35s,visibility .35s,border-color .6s,box-shadow .6s,background .6s}
 #foot #find.swap,#foot #find.hot.swap,body:not(.m-try) #foot #find.swap,body:not(.m-try) #foot #find.hot.swap,#foot #closest.swap{color:transparent}
 #foot #find.out,#foot #find.busy.out{opacity:0;visibility:hidden}
-#aim,#say,#gd-call,#gd-do{transition:opacity .42s ease,display .42s allow-discrete}#tag{transition:opacity .24s ease,display .24s allow-discrete}#card{transition:transform .32s cubic-bezier(.2,.8,.2,1),clip-path .32s cubic-bezier(.2,.8,.2,1),opacity .3s ease,display .32s allow-discrete}
+#aim,#say,#gd-call,#gd-do{transition:opacity .42s ease,display .42s allow-discrete}#tag{transition:opacity .24s ease,display .24s allow-discrete}#card{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .3s ease,display .32s allow-discrete}
 #foot #zero{transition:opacity .35s ease,display .35s allow-discrete}
 :is(#aim,#say,#tag,#card,#dial,#gd-do)[hidden],#foot #zero[hidden],.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#card:not([hidden],[data-h=low])) #gd-call,body:not(.v-low):has(#tag:not([hidden])) #gd-call{opacity:0;pointer-events:none}
 :is(#aim,#card,#tag,#gd-do)[hidden] *{pointer-events:none!important}
