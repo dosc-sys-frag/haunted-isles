@@ -39,13 +39,20 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 .aimed #say{top:calc(140px + env(safe-area-inset-top,0px))}
 #to{font:400 1.25rem/1.3 var(--display)}
 .scanning #foot{opacity:0;pointer-events:none;transition:opacity .3s}
-#card{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;max-height:52vh;overflow:auto;margin:auto;background:rgba(10,14,16,.93);border:1px solid var(--moss);border-radius:16px;padding:16px;font-size:1rem;line-height:1.45}
+#card{position:fixed;left:0;right:0;bottom:0;z-index:8;max-width:520px;height:92dvh;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;background:rgba(10,14,16,.95);border:1px solid var(--moss);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45);font-size:1rem;line-height:1.45;transform:translateY(100%);touch-action:none}
+#card.drag{transition:none!important}#card header{flex:none;position:relative;padding:0 16px 11px;cursor:pointer}#card .v-gr{display:grid;place-items:center;width:100%;height:24px;min-height:0;padding:0;border:0;background:none}#card .v-gr:before{content:"";width:44px;height:5px;border-radius:9px;background:#3b4741}
+#card .v-in{flex:0 1 auto;min-height:0;overflow:hidden;overscroll-behavior:contain}#card .v-in>div{padding:0 16px 4px;overflow:hidden}#card[data-h=full] .v-in{overflow-y:auto;touch-action:pan-y}@media(hover:hover){#card .v-in{overflow-y:auto}}
+#card .v-in:last-child>div{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+/* up, only the first two of the ways on, so that the words have the room */
+#card .v-end{flex:none;margin:0;padding:11px 16px calc(14px + env(safe-area-inset-bottom,0px))}#card[data-h=up]:not(.v-scan) .v-end>:nth-child(n+3){display:none}
+body.veil:has(#card.v-lift[data-h=up]:not([hidden])) :is(#cam,#land,#ground,#see,#words){translate:0 -15dvh}.v-lifts :is(#cam,#land,#ground,#see,#words){transition:translate .42s cubic-bezier(.2,.85,.3,1)}
+body.veil.v-low #say{bottom:calc(var(--foot,240px) + var(--vl) + 12px)}
 #card p{margin:10px 0 0}
-#card h2{font-size:1.35rem;padding-right:38px}
-#card small{display:block;color:var(--ash);font-size:.88rem;margin-top:3px}
-#card .v-tag{font-family:var(--display);font-size:1.08rem}
+#card h2{margin:0;font-size:1.35rem;line-height:1.15;padding-right:44px}
+#card small{display:block;color:var(--ash);font-size:.88rem;margin-top:3px;padding-right:44px}
+#card .v-tag{margin:0;font-family:var(--display);font-size:1.08rem;line-height:1.3}
 #card .v-sm{font-size:.9rem;color:var(--ash)}
-#card .v-x{position:absolute;right:6px;top:6px;width:44px;min-height:44px;padding:0;border:0;background:none;font-size:1.7rem;color:var(--ash)}
+#card .v-x{position:absolute;right:8px;top:18px;width:44px;min-height:44px;padding:0;border:0;background:none;font-size:1.7rem;color:var(--ash)}
 .v-top{display:flex;gap:12px}
 .v-top img{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none}
 .v-end{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -56,7 +63,7 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #nums dt{color:var(--ash)}
 #nums dd{margin:0}
 [hidden]{display:none!important}
-@media (max-height:480px){#start{justify-content:flex-start}#card{max-height:80vh}.v-bar{margin-top:0}}
+@media (max-height:480px){#start{justify-content:flex-start}.v-bar{margin-top:0}}
 #see,#words{transition:opacity 2.5s}
 .walking #see,.walking #words{opacity:.5}
 .walking #ground{opacity:calc(var(--gr,.22) * .5);transition:opacity 2.5s}
@@ -75,12 +82,10 @@ html,body.veil{height:100%;overflow:hidden;background:#04070a;overscroll-behavio
 #try button[aria-pressed=true]{color:#ffcf87;border-color:#d9a05a;background:rgba(217,144,63,.16)}
 .trying #nums,.trying #put{display:none!important}
 .trying #foot{background:linear-gradient(transparent,rgba(4,7,10,.8))}
-.trying #card{bottom:calc(20px + env(safe-area-inset-bottom,0px));max-height:42vh}
 .scanning #try{opacity:.35}
 /* after a scan the card keeps low, so that what it's talking about can be seen */
-#card.v-scan,.trying #card.v-scan{bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:36vh;font-size:.97rem;background:rgba(10,14,16,.86)}
+#card.v-scan{font-size:.97rem;background:rgba(10,14,16,.9)}
 #card.v-scan p{margin-top:7px}
-@media (max-height:480px){#card.v-scan{max-height:60vh;right:auto;width:46vw}}
 .trying #card.v-scan{background:#0a0e10}
 .v-more{width:100%;margin-top:6px;border-top:1px solid rgba(168,164,148,.18)}.v-more details{border-bottom:1px solid rgba(168,164,148,.18);font-size:.95rem}
 #start h2{font-size:1.35rem;margin:14px 0 0}
@@ -110,7 +115,7 @@ body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-menu,b
 
 /* with the camera off the real hills are drawn (js/veil-ground.js), so the sky goes on down behind them and there's no flat line */
 .hills #land{background:linear-gradient(#0a1420 0,#16293a 47%,#1a3042 51.5%,#152636 54%,#070d12 57%,#05090b 80%)}.hills #ground{opacity:1}.hills.walking #ground{opacity:.8}
-.trying:has(#card.v-scan:not([hidden])) #try{display:none}
+.trying:has(#card:is(.v-scan,[data-h=up],[data-h=full]):not([hidden])) #try{display:none}
 /* a building has come through (js/veil-walls.js). It's on the same sheet as the ground, which is made faint by its own dots and not by the sheet */
 .walled #ground{opacity:1}.walled.walking #ground{opacity:.7}
 
@@ -147,7 +152,7 @@ body:not(.m-try) #foot #find,#foot #closest{width:82px;height:82px;padding:0 6px
 body:not(.m-try) #foot #find.long{font-size:.86rem;line-height:1.12;padding:0 2px}
 /* the ghost is here: the button that scans it lights up where it stands */
 body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.72);color:#ffcf87;box-shadow:0 0 0 6px rgba(217,160,90,.13),0 0 30px rgba(255,190,110,.3)}
-#card.v-told{max-height:44vh}body:has(#card:not([hidden])) #zm{display:none}
+body:has(#card:not([hidden],[data-h=low])) #zm{display:none}
 /* the tag that a scan leaves on a ghost */
 #tag{position:fixed;left:0;top:0;max-width:min(218px,58vw);min-height:44px;padding:9px 13px 10px;border-radius:4px 14px 14px 14px;border:1px solid rgba(169,216,210,.5);background:rgba(8,16,20,.8);color:#dcefe9;text-align:left;box-shadow:0 0 22px rgba(120,210,196,.16);touch-action:manipulation;z-index:1}
 #tag b{display:block;font:400 1.18rem/1.2 var(--display);color:#fff}
@@ -167,7 +172,7 @@ body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.
 #gd-call.up{animation:none;background:rgba(6,22,17,.45);border-color:rgba(140,226,176,.26);box-shadow:none}#gd-call.up svg{opacity:.5;filter:none}
 #gd-call:active{background:rgba(24,70,50,.85)}
 @keyframes gd-glow{0%,100%{box-shadow:0 0 9px rgba(104,214,150,.14),inset 0 0 10px rgba(104,214,150,.08)}50%{box-shadow:0 0 18px rgba(104,214,150,.3),inset 0 0 14px rgba(104,214,150,.16)}}
-.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#start:not([hidden])) #gd-call,body:has(#card:not([hidden])) #gd-call,body:has(#tag:not([hidden])) #gd-call{display:none}
+.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#start:not([hidden])) #gd-call,body:has(#card:not([hidden],[data-h=low])) #gd-call,body:not(.v-low):has(#tag:not([hidden])) #gd-call{display:none}
 @media(prefers-reduced-motion:reduce){#gd-call{animation:none}}
 /* messages and the name of wherever they're going keep clear of it. On the way somewhere it's only ever the sign */
 .m-look #say{right:104px}.aimed #aim{right:104px;margin-left:0}.aimed:has(#gd-call) #aim{left:92px;min-height:72px}.aimed:has(#gd-call) #aim b{font-size:1.2rem}.aimed:has(#gd-call) #aim small{display:block;font-size:.9rem;line-height:1.25}
@@ -176,9 +181,9 @@ body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.
 #foot #find,body:not(.m-try) #foot #find,#foot #closest{transition:color .22s,opacity .35s,visibility .35s,border-color .6s,box-shadow .6s,background .6s}
 #foot #find.swap,#foot #find.hot.swap,body:not(.m-try) #foot #find.swap,body:not(.m-try) #foot #find.hot.swap,#foot #closest.swap{color:transparent}
 #foot #find.out,#foot #find.busy.out{opacity:0;visibility:hidden}
-#aim,#say,#gd-call,#gd-do{transition:opacity .42s ease,display .42s allow-discrete}#tag,#card{transition:opacity .24s ease,display .24s allow-discrete}
+#aim,#say,#gd-call,#gd-do{transition:opacity .42s ease,display .42s allow-discrete}#tag{transition:opacity .24s ease,display .24s allow-discrete}#card{transition:transform .32s cubic-bezier(.2,.8,.2,1),clip-path .32s cubic-bezier(.2,.8,.2,1),opacity .3s ease,display .32s allow-discrete}
 #foot #zero{transition:opacity .35s ease,display .35s allow-discrete}
-:is(#aim,#say,#tag,#card,#dial,#gd-do)[hidden],#foot #zero[hidden],.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#card:not([hidden])) #gd-call,body:has(#tag:not([hidden])) #gd-call{opacity:0;pointer-events:none}
+:is(#aim,#say,#tag,#card,#dial,#gd-do)[hidden],#foot #zero[hidden],.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#card:not([hidden],[data-h=low])) #gd-call,body:not(.v-low):has(#tag:not([hidden])) #gd-call{opacity:0;pointer-events:none}
 :is(#aim,#card,#tag,#gd-do)[hidden] *{pointer-events:none!important}
 @starting-style{#aim,#say,#tag,#card,#dial,#gd-call,#gd-do,#foot #zero{opacity:0}}
 #foot button,#lay button,#aim button,#gd-do button{-webkit-tap-highlight-color:transparent}
@@ -220,3 +225,5 @@ body:not(.m-try) #foot #find.hot{border-color:#d9a05a;background:rgba(66,42,18,.
 body.veil{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}body.veil :is(#start,#card) p{-webkit-user-select:text;user-select:text}
 /* James, 30 December, 22:40, of a message in the middle of the view with his ghost behind it: "The positioning of these messages is really bad". Every one of them is now a small one just above whatever's at the bottom of the screen, on the ground, where there's nothing else. --foot is how tall that is (js/veil.js) */
 body.veil #say{top:auto!important;left:50%!important;right:auto!important;bottom:calc(var(--foot,240px) + 2px);width:max-content;height:auto;max-width:min(320px,calc(100vw - 40px));box-sizing:border-box;margin:0;padding:7px 15px;border:0;border-radius:18px;background:rgba(5,12,15,.72);color:#f0f3ec;font-size:.94rem;line-height:1.3;text-align:center;text-wrap:balance;transform:translateX(-50%)}   /* top and sides are held to with !important, because the older rules for when somebody's being led (.aimed) set the top as well, and it stretched from one to the other (23:24: "This is terrible as a notification") */
+
+@media(prefers-reduced-motion:reduce){#card{transition:none}.v-lifts :is(#cam,#land,#ground,#see,#words){transition:none}}
