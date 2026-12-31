@@ -17,7 +17,7 @@ window.Account = (function () {
   }
   const ask = (email) => call({ do: "code", email });
   async function enter(email, code) { const c = await client(), { data, error } = await c.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" }); if (error || !data.user) return false; user = data.user; await own(user.id); await sync(); await ticked().catch(() => {}); await waited().catch(() => {}); return true; }
-  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page", "hi-born", "hi-swimmer", "hi-larder"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
+  const wipe = async () => { try { ["hi-favs", "hi-trips", "hi-draft", "hi-page", "hi-born", "hi-swimmer", "hi-larder", "hi-been", "hi-name", "hi-sent"].forEach((k) => localStorage.removeItem(k)); if (window.Diary) await Diary.clear(); } catch (e) {} };
   /* signing out leaves everything where it is. If somebody else then signs in here, they start with a clean page. */
   async function own(id) { let was = ""; try { was = localStorage.getItem("hi-owner") || ""; } catch (e) {} if (was && was !== id) await wipe(); try { localStorage.setItem("hi-owner", id); } catch (e) {} }
   async function out() { const c = await client(); await sync(); try { await c.auth.signOut({ scope: "local" }); } catch (e) {} try { localStorage.removeItem(AUTH); } catch (e) {} user = null; }
@@ -53,20 +53,30 @@ window.Account = (function () {
     })().catch((e) => { console.warn("sync", e && e.message); return false; }).finally(() => { busy = null; }));
   }
   /* The spirit guide (js/veil-pet.js keeps him in hi-swimmer). K.at is when somebody last did something with him. Without it he's only just been made and nobody has touched him, so he's never sent, and never put over one that has.
-     The same guide on two devices: newest wins. Two different ones, because he was looked after here before they signed in: the one that's been fed more is kept, and it gets everything the other had collected */
+     The same guide on two devices: newest wins. Two different ones, because he was looked after here before they signed in: the one that's been fed more stays out, and the other is put away with the saved ones */
   /* James, 31 December, 12:09: "I would like the ability to reset my guide". The time they did it is kept beside him (reset), and any other guide that was already alive then is one they've let go of. So another phone, or the account, can't bring it back */
-  const old_ = (a, b) => !!(a && b && b.reset && a.pet.id !== b.pet.id && (a.pet.born || 0) < b.reset);
-  const better = (a, b) => (old_(a, b) ? b : old_(b, a) ? a : !a || !a.at ? b : !b || !b.at ? a : a.pet.id === b.pet.id ? (a.at >= b.at ? a : b) : (a.pet.meals || 0) >= (b.pet.meals || 0) ? a : b);
+  /* James, 31 December, 14:49: "you should be able to save it and have another one if you wanted". One is out at a time, and the others are kept beside it: K.rest is the ones put away, each with its own card and when that was (t), and K.let is the ids of any they've let go of for good, so that no other phone can bring one back */
+  const known = (k, id) => (k.rest || []).some((g) => g.pet.id === id), freed = (k, id) => (k.let || []).includes(id), old_ = (a, b) => !!(a && b && a.pet.id !== b.pet.id && (freed(b, a.pet.id) || (b.reset && !known(b, a.pet.id) && (a.pet.born || 0) < b.reset)));
+  const better = (a, b) => (old_(a, b) ? b : old_(b, a) ? a : !a || !a.at ? b : !b || !b.at ? a : a.pet.id === b.pet.id || known(a, b.pet.id) || known(b, a.pet.id) ? (a.at >= b.at ? a : b) : (a.pet.meals || 0) >= (b.pet.meals || 0) ? a : b);
+  /* what the copy that lost had and the other hasn't: guides put away, and the one that was out, if anybody had looked after it */
+  function flock(win, lost, dead) {
+    const let_ = [...new Set([...(win.let || []), ...(lost.let || [])])].slice(-40), me = win.pet.id, rest = (win.rest || []).filter((g) => g.pet.id !== me && !let_.includes(g.pet.id)), had = (lost.rest || []).slice(); let more = let_.length > (win.let || []).length || rest.length < (win.rest || []).length;
+    if (!dead && lost.pet.id !== me && (lost.pet.meals || lost.pet.name)) had.push({ pet: lost.pet, card: lost.card, mood: lost.mood, felt: lost.felt, t: lost.at });
+    for (const g of had) { const id = g.pet.id; if (id === me || let_.includes(id)) continue; const n = rest.findIndex((x) => x.pet.id === id); if (n < 0) { rest.push(g); more = true; } else if ((g.t || 0) > (rest[n].t || 0)) { rest[n] = g; more = true; } }
+    return more ? { rest, let: let_ } : null;
+  }
   function gather(q, o) {
     let more = false; q.parts = q.parts || {}; for (const k in o.parts || {}) { const L = q.parts[k] || []; for (const x of o.parts[k]) if (L.length < 3 && !L.some((y) => (y.n || "") === (x.n || "") && (x.n || L.length >= o.parts[k].length))) { L.push(x); more = true; } if (L.length) q.parts[k] = L; }
     for (const f of ["quirk", "own"]) { q[f] = q[f] || {}; for (const k in o[f] || {}) if (!q[f][k]) { q[f][k] = o[f][k]; more = true; } } return more;
   }
   async function guide() {
     if (!(await who())) return false; const { data, error } = await sb.from("guide").select("state").maybeSingle(); if (error) { console.warn("guide", error.message); return false; }
-    const far = data && data.state && data.state.pet ? data.state : null, near = read("hi-swimmer", null), here = near && near.pet && near.at ? near : null; if (!far && !here) return true; let win = better(here, far); let lost = win === here ? far : here; if (old_(lost, win)) lost = null; else if (lost && (lost.reset || 0) > (win.reset || 0)) win = Object.assign({}, win, { reset: lost.reset });
-    if (lost && lost.pet.id !== win.pet.id) { win = JSON.parse(JSON.stringify(win)); const q = win.pet, o = lost.pet; q.own = Object.assign({}, o.own, q.own); q.jar = [...(q.jar || []), ...(o.jar || [])].slice(0, 6); win.at = Date.now(); }
-    /* one guide for each email, and he may be out with two people at once, so what either of them has found for him is kept (James, 31 December, 08:54) */
-    if (lost && gather(win.pet, lost.pet)) win = Object.assign({}, win, { at: Date.now() });
+    const far = data && data.state && data.state.pet ? data.state : null, near = read("hi-swimmer", null), here = near && near.pet && near.at ? near : null; if (!far && !here) return true; let win = better(here, far); let lost = win === here ? far : here;
+    /* the ghosts they've helped across are theirs and not the guide's, so none is lost whichever copy wins, or if they've started again */
+    { const over = [...new Set([...(win.over || []), ...((lost && lost.over) || [])])]; if (over.length > (win.over || []).length) win = Object.assign({}, win, { over, at: Date.now() }); }
+    if (lost) { const dead = old_(lost, win), F = flock(win, lost, dead); if (F) win = Object.assign({}, win, F, { at: Date.now() }); if ((lost.reset || 0) > (win.reset || 0)) win = Object.assign({}, win, { reset: lost.reset });
+      if (lost.pet.id === win.pet.id) { if (gather(win.pet, lost.pet)) win = Object.assign({}, win, { at: Date.now() }); } /* he may be out with two people at once, so what either of them has found for him is kept (James, 31 December, 08:54) */
+      else if (lost.coin && !win.coin && !known(win, lost.pet.id) && !dead) win = Object.assign({}, win, { coin: 1, at: Date.now() }); }
     if (!here || win.at !== here.at || win.pet.id !== here.pet.id) { write("hi-swimmer", win); dispatchEvent(new Event("hi-guide")); }
     if (!far || win.at !== far.at || win.pet.id !== far.pet.id) { const r = await sb.from("guide").upsert({ user_id: user.id, state: win, updated_at: iso(win.at) }); if (r.error) { console.warn("guide", r.error.message); return false; } } return true;
   }

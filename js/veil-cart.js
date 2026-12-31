@@ -72,7 +72,11 @@ window.GuideCart = function (X) {
 
   /* ---------- where the rails really are ---------- the pieces turned the way they were facing, and laid over the land. The land under them is smoothed, or every molehill would be a jolt, and it's never let go underground */
   function settle(o) {
-    settled = o.t; const n = T.N, g0 = o.soil(0, 0), E = T.S.map((q) => [r0[0] * q.p[0] + f0[0] * q.p[1], r0[1] * q.p[0] + f0[1] * q.p[1]]), H = E.map((q) => o.soil(q[0] + O.e, q[1] + O.n) - g0), I = [0]; for (const h of H) I.push(I[I.length - 1] + h); const w = 26, sm = H.map((h, i) => { const a = Math.max(0, i - w), b = Math.min(n, i + w + 1); return Math.max(h, (I[b] - I[a]) / (b - a)); }), J = [0]; for (const h of sm) J.push(J[J.length - 1] + h); const g1 = sm[0], sm2 = sm.map((h, i) => { const a = Math.max(0, i - 9), b = Math.min(n, i + 10); return (J[b] - J[a]) / (b - a); });
+    settled = o.t; const n = T.N, g0 = o.soil(0, 0), E = T.S.map((q) => [r0[0] * q.p[0] + f0[0] * q.p[1], r0[1] * q.p[0] + f0[1] * q.p[1]]), H = E.map((q) => o.soil(q[0] + O.e, q[1] + O.n) - g0), ring = !T.open;
+    /* each height is the middle of what's round it. On a ring that goes on past the end and into the start. It didn't, so on a slope the end and the start came out at different heights, and the cart waiting on the join was tipped right up (James, 31 December, 15:14: "These aren't right at the start of the game") */
+    const even = (L_, w, most) => { const at = (i) => L_[((i % n) + n) % n], I = [0]; for (let i = -w; i < n + w; i++) I.push(I[I.length - 1] + (ring || (i >= 0 && i < n) ? at(i) : 0)); return L_.map((h, i) => { const a = ring ? i - w : Math.max(0, i - w), b = ring ? i + w + 1 : Math.min(n, i + w + 1), m = (I[b + w] - I[a + w]) / (b - a); return most ? Math.max(h, m) : m; }); }, sm2 = even(even(H, 26, true), 9);
+    /* and the platform is level, with the rails coming down to it, or up */
+    { const back = ring ? 30 : 0, on_ = 22, way = 90, at = (i) => ((i % n) + n) % n; let top = -1e9; for (let i = -back; i <= on_; i++) top = Math.max(top, sm2[at(i)]); for (let i = ring ? -back - way : 0; i <= on_ + way; i++) { const w_ = i < -back ? smooth((i + back + way) / way) : i > on_ ? smooth((on_ + way - i) / way) : 1, k = at(i); sm2[k] += (top - sm2[k]) * w_; } }
     { const a = T.S.findIndex((q) => q.tag === "water"); if (a >= 0) { let b = a; while (T.S[b + 1] && T.S[b + 1].tag === "water") b++; const flat = Math.max(...sm2.slice(a, b + 1)), way = 70; T.level = flat; for (let i = Math.max(0, a - way); i <= Math.min(n - 1, b + way); i++) { const w_ = i < a ? smooth((i - a + way) / way) : i > b ? smooth((b + way - i) / way) : 1; sm2[i] += (flat - sm2[i]) * w_; } } }
     const dir = (v) => [r0[0] * v[0] + f0[0] * v[1], r0[1] * v[0] + f0[1] * v[1], v[2]]; T.W = T.S.map((q, i) => ({ p: [E[i][0], E[i][1], sm2[i] + q.p[2]], f: dir(q.f), u: dir(q.u), k: q.k, g: H[i], tag: q.tag }));
     T.W.forEach((q, i) => { const a = T.W[T.open ? Math.max(0, i - 1) : (i - 1 + n) % n], b = T.W[T.open ? Math.min(n - 1, i + 1) : (i + 1) % n]; q.s = q.tag === "loop" ? q.f[2] : (b.p[2] - a.p[2]) / (DS * (T.open && (!i || i === n - 1) ? 1 : 2)); if (q.tag !== "loop") { q.f = unit(add(b.p, a.p, -1)); q.u = unit(add(q.u, q.f, -dot(q.u, q.f))); } });
@@ -93,7 +97,6 @@ window.GuideCart = function (X) {
   }
   function start(o) {
     const a = Math.atan2(o.V.f[0], o.V.f[1]); f0 = [Math.sin(a), Math.cos(a)]; r0 = [f0[1], -f0[0]]; O.e = O.n = 0; names = look(); kind = names[0].k; on = 0; cam = null; begin(o); document.body.classList.add("pt-kn"); hands();
-    X.say("Pick a track, then wait for Go and flick up. Tilt into the corners to keep your speed, and flick again when the rails light up.");
   }
   function begin(o) { cheer(null); got = 0; done = -99; country(); const q_ = names.find((q) => q.k === kind); land = q_.land; T = plan(q_); hung = 0; settle(o); heat(); streak = 0; hit = passed = -1; tight = 0; again = false; station(); at = "lay"; t0 = idle = o.t; s = v = tip = L = laps = 0; air = off = null; sparks = []; wind = []; grown = rise = 0; turn = 0; left = 0; dim = 1; best = rode()[key_()] || 0; mark(o); plant(); dress(o); read(); rustle(1.6, 120, 380, 0.13); thump(90, 50, 0.6, 0.12, 0.9); }
 /* ---------- which track ---------- James, 31 December, 10:45: "Rather than just finishing a track and pressing stop you should have an option to try another track". So whenever it's standing at the platform all four are there to press, the one it's on first */
@@ -104,7 +107,7 @@ window.GuideCart = function (X) {
   }
   const told_ = (q) => (q.k === "stunt" || !LANDS[q.land] ? KINDS[q.k].say : LANDS[q.land].say);
   /* ---------- three, two, one ---------- James, 31 December, 13:53: "Once you've chosen a track and the ghost jumps into the cart, you should have a 3, 2, 1, go, and then you flick it, rather than the same menu again". So a track's only ever chosen once, and a flick before Go does nothing */
-  const BEAT = 0.8, went = () => count >= 0 && X.now() - count >= 3 * BEAT; function pick() { if (at !== "ready" || picked) return; picked = true; count = -1; soon = -9; early = null; cheer(null); }
+  const BEAT = 0.8, went = () => count >= 0 && X.now() - count >= 3 * BEAT; function pick() { if (at !== "ready" || picked) return; picked = true; count = -1; soon = -9; early = null; cheer(null); if (!tried) X.say("Flick up on Go. Tilt into the corners to keep your speed, and flick again when the rails light up."); }   /* it used to be said while the list was up, and covered it */
   function counting(t) {
     if (at !== "ready" || !picked || night) return; if (count < 0) { if (t - t0 < 0.25) return; count = t; beat_ = -1; idle = t; } const i = Math.min(3, Math.floor((t - count) / BEAT)); if (i === 3 && early != null) { const p = early; early = null; push(p); return; } if (i === beat_) return; beat_ = i; idle = t; if (i < 3) { thump(294, 292, 0.32, 0.22); thump(588, 584, 0.16, 0.06); buzz(25); } else { for (const f of [587, 880, 1174]) thump(f, f * 0.998, 0.8, 0.13); rustle(0.5, 400, 1400, 0.12); buzz([60, 30, 60]); }
   }
@@ -120,7 +123,7 @@ window.GuideCart = function (X) {
   /* James, 31 December, 14:09: "if you stop, you might not want to stop playing, you just might want a different track". So stopping is one step at a time. On a run it brings him back to the platform with the tracks to choose from, and only there does it say Finish (now_ in js/veil-pet.js) */
   const out = () => at === "ride" || at === "fly" || (at === "ready" && picked); function halt_() { if (!out()) return; picked = false; count = -1; next = ""; cheer(null); quiet(); if (at === "ready") { t0 = X.now() - 0.4; return; } at = "home"; t0 = X.now(); off = null; }
   const key_ = () => keep_(names.find((q) => q.k === kind));   /* "stunt" was how far it flew when it fell more slowly */
-  const waiting = () => at === "ready" || at === "board" || at === "lay" || at === "hop";
+  const waiting = () => at === "ready" || at === "lay" || at === "hop";
 
   /* ---------- their hands ---------- up the screen is a push, down the screen presses the cart down. A finger that's held still on one side leans that way, for anybody lying down or on a computer */
   function hands() {
@@ -159,12 +162,12 @@ window.GuideCart = function (X) {
   }
   const seat = () => box;
   function run(o) {
-    const { t, dt, V } = o; calm_ = !!o.calm; counting(t); tracks(); G.unled = t; who = who || sort(); controls(o); grown = Math.min(1, grown + dt / 1.5); rise = Math.min(1, rise + dt / 1.3); box = null; const size = 0.86 + 0.24 * clamp(X.L().size, 0.8, 1.5); if (at !== "ride" && at !== "fly" && at !== "home" && t - settled > 2) { settle(o); heat(); }
+    const { t, dt, V } = o; calm_ = !!o.calm; counting(t); tracks(); G.unled = t; who = who || sort(); controls(o); grown = Math.min(1, grown + dt / 1.5); rise = Math.min(1, rise + dt / 0.6); box = null; const size = 0.86 + 0.24 * clamp(X.L().size, 0.8, 1.5); if (at !== "ride" && at !== "fly" && at !== "home" && t - settled > 2) { settle(o); heat(); }
     if (at !== "ride" && at !== "fly" && at !== "home") { on = Math.min(1, on + dt / 1.4); s = 0; v = 0; chase(o); }
-    if (at === "ride" || at === "ready" || at === "hop" || at === "board" || at === "lay") { const q = frame(s); spin += v * dt / 0.17; const up = -0.95 * (1 - smooth((rise - 0.35) / 0.6)); B = Object.assign({ r: unit(cross(q.f, q.u)), big: size, a: smooth((rise - 0.35) / 0.6), up }, q); }
-    if (at === "lay") { if (rise > 0.75) { at = "board"; t0 = t; vz = 0; } step_to(o, 1.6); return true; }
-    if (at === "board") { if (step_to(o, 0) < 0.9 || t - t0 > 7) { at = "hop"; t0 = t; off = { e: G.e, n: G.n }; rustle(0.3, 200, 420, 0.1); } return true; }
-    if (at === "hop") { const u = clamp((t - t0) / 0.6, 0, 1), k = smooth(u); G.e = off.e + (B.p[0] - off.e) * k; G.n = off.n + (B.p[1] - off.n) * k; sit(o, [G.e, G.n, B.p[2] + 0.28 * size * k + 0.7 * Math.sin(u * Math.PI)], [0, 0, 1], 1); M.dip = 0.26 * k; M.la = M.ra = 0.7 * Math.sin(u * Math.PI); if (u >= 1) { at = "ready"; idle = t0 = t; who = sort(); thump(110, 58, 0.24, 0.2); rustle(0.2, 500, 240, 0.08); } return true; }
+    if (at === "ride" || at === "ready" || at === "hop" || at === "lay") { const q = frame(s); spin += v * dt / 0.17; const up = -0.95 * (1 - smooth((rise - 0.35) / 0.6)); B = Object.assign({ r: unit(cross(q.f, q.u)), big: size, a: smooth((rise - 0.35) / 0.6), up }, q); }
+    /* James, 15:14: "it takes ages for it to get into the cart". So there's no walking over to it. The cart comes up and he jumps straight in from wherever he is, in about a second */
+    if (at === "lay") { M.dip = 0.12 * smooth(rise / 0.55); if (rise > 0.55) { at = "hop"; t0 = t; off = { e: G.e, n: G.n }; rustle(0.3, 200, 420, 0.1); } return true; }
+    if (at === "hop") { const u = clamp((t - t0) / 0.5, 0, 1), k = smooth(u); G.e = off.e + (B.p[0] - off.e) * k; G.n = off.n + (B.p[1] - off.n) * k; sit(o, [G.e, G.n, B.p[2] + 0.28 * size * k + 0.7 * Math.sin(u * Math.PI)], [0, 0, 1], 1); M.dip = 0.26 * k; M.la = M.ra = 0.7 * Math.sin(u * Math.PI); if (u >= 1) { at = "ready"; idle = t0 = t; who = sort(); thump(110, 58, 0.24, 0.2); rustle(0.2, 500, 240, 0.08); } return true; }
     if (at === "home") return home(o);
     if (at === "fly") return fly(o, size);
     if (at === "ready" && t - idle > 75) { X.stop(); return true; }
@@ -198,8 +201,6 @@ window.GuideCart = function (X) {
     chase(o); hum(1, V); return true;
   }
   const lean = (b, a) => { if (!a) return; b.u = turn3(b.u, b.f, a); b.r = unit(cross(b.f, b.u)); };
-  /* walking over to the cart */
-  function step_to(o, by) { const { t, dt, V } = o, g = frame(0).p, x = g[0] + f0[0] * by - G.e, y = g[1] + f0[1] * by - G.n, d = Math.hypot(x, y) || 0.01; vz = Math.min(5, vz + 18 * dt, d * 4.5 + 0.7); G.e += x / d * vz * dt; G.n += y / d * vz * dt; const side = (x * V.r[0] + y * V.r[1]) / d * vz / 6; M.fast = 0.9; M.roll = (q) => side * 0.9 * (1.2 - 0.8 * q) + 0.1 * Math.sin(t * 9 - q * 4) * Math.min(1, vz / 4); M.hop = 0.05 * Math.abs(Math.sin(t * 8)) * Math.min(1, vz / 3); read(); return d; }
   /* he's put where the cart is, the way up that it is. His head is pinned to where it would be if he were stood on that spot, turned as far round on the screen as the cart is */
   function sit(o, p, up, k) {
     const a = P_(o, p), b = P_(o, add(p, up, 0.6)); G.e = p[0]; G.n = p[1]; box = { e: p[0], n: p[1], z: p[2] - (o.soil(p[0], p[1]) - o.soil(0, 0)), h: 0, v: 4, big: k }; if (!a || !b) { M.vis = 0; return; } const th = Math.atan2(b[0] - a[0], a[1] - b[1]), h = 0.9 * a[2] * 1.78 * X.L().size * k * clamp(Math.hypot(b[0] - a[0], b[1] - a[1]) / (0.6 * a[2]), 0.35, 1); M.pin = 1; M.rot = th; M.big = 1; M.tx = a[0] + Math.sin(th) * h; M.ty = a[1] - Math.cos(th) * h;
@@ -216,8 +217,8 @@ window.GuideCart = function (X) {
   function home(o) {
     const u = o.t - t0; if (!off) { night = Math.min(1, u / 0.4); M.vis = 1; if (B) B.a = Math.min(B.a, 1 - night); box = null; if (night < 1) { M.vis = 0; aim_(o, look_, 1); return true; } off = 1; }
     if (!next) { /* the same track: he's already in the cart, and all four are there to choose from */ s = v = tip = L = 0; air = null; streak = 0; tight = 0; hit = passed = -1; again = false; rise = grown = 1; on = 1; look_ = null; off = null; hold = null; sparks = []; wind = []; at = "ready"; t0 = idle = o.t; M.vis = 1; chase(o); read(); return true; }
-    kind = next; next = ""; begin(o);
-    B = null; G.e = f0[0] * 4.2 + r0[0] * 1.2; G.n = f0[1] * 4.2 + r0[1] * 1.2; X.put(); s = v = tip = L = 0; air = null; streak = 0; tight = 0; hit = passed = -1; rise = 0; on = 1; look_ = null; off = null; at = "lay"; t0 = idle = o.t; vz = 0; sparks = []; wind = []; chase(o); read(); return true;
+    /* another track: he's already sitting in the cart when the picture comes back. He used to be left standing some way off, with an empty cart in front of them */
+    kind = next; next = ""; begin(o); s = v = tip = L = 0; air = null; streak = 0; tight = 0; hit = passed = -1; rise = grown = 1; on = 1; look_ = null; off = null; hold = null; picked = true; count = -1; at = "ready"; t0 = idle = o.t; M.vis = 1; X.put(); sparks = []; wind = []; chase(o); read(); return true;
   }
   function clear_() { cam = null; on = 0; Veil.ride(null); document.body.classList.remove("pt-ride"); }
 
