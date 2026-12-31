@@ -4,7 +4,7 @@ Sizes are in KB as they're sent, squeezed. "page" is the page itself, "code" the
 
 When something is over: see what can wait until the page is on the screen, or until it's asked for, and load that later (ADDING.md, "What's fetched ahead" and "The places, and what a page fetches"). Only raise a limit when the thing is worth the wait, and tell James what it costs."""
 import glob, gzip, json, os, re, sys
-LATER = ('js/drawn.js', 'js/veil-guide.js', 'js/veil-pet.js', 'js/veil-voice.js', 'js/veil-scan.js', 'js/veil-eye.js', 'js/veil-sheet.js', 'js/veil-pal.js', 'js/veil-range.js', 'js/veil-hurl.js', 'js/veil-name.js', 'js/veil-cart.js', 'js/veil-photo.js', 'js/veil-land.js', 'js/veil-desk.js')
+LATER = ('js/drawn.js', 'js/veil-guide.js', 'js/veil-pet.js', 'js/veil-voice.js', 'js/veil-scan.js', 'js/veil-eye.js', 'js/veil-sheet.js', 'js/veil-pal.js', 'js/veil-range.js', 'js/veil-hurl.js', 'js/veil-name.js', 'js/veil-cart.js', 'js/veil-photo.js', 'js/guide-home.js', 'js/veil-land.js', 'js/veil-desk.js')
 #        page, code
 LIMIT = {
     'index.html': (8, 180), 'almanac.html': (50, 135), 'veil.html': (8, 225), 'places.html': (60, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
@@ -24,8 +24,8 @@ def sizes():
     for p in sorted(pages()):
         s = open(p, encoding='utf8').read()
         if 'http-equiv="refresh"' in s: continue
-        A = set(re.findall(r'(?:src|href)="((?:js|css)/[\w.-]+)', s)); yield p, z(p), sum(z(a) for a in A if a not in LATER and 'maplibre' not in a and not (p == 'account.html' and a == 'js/veil-ghosts.js')), s
-# js/veil-ghosts.js is fetched by Your Haunted Isles only when there's a scanned ghost to draw (Reading.show), so it isn't counted there
+        A = set(re.findall(r'(?:src|href)="((?:js|css)/[\w.-]+)', s)); L_ = set(re.findall(r'<link rel="later"[^>]*href="((?:js|css)/[\w.-]+)', s)) if p == 'account.html' else (); yield p, z(p), sum(z(a) for a in A if a not in LATER and a not in L_ and 'maplibre' not in a), s
+# Your Haunted Isles is filled from the top down (fill_ in js/ferry.js), and its rel="later" pieces come after the page is up, so they aren't counted there
 def check():
     E = []; n = len(json.load(open('data/guide.json', encoding='utf8'))['places']); worst = {}
     for p, page, code, s in sizes():
