@@ -305,7 +305,7 @@
   function knock_(t) { if (!last) return; FET = { at: "knock", e: 0, n: 0, t, idle: t, S: [] }; menu = told = false; habit = null; job = "with"; Pet.knock.start(last); }
   /* the minecart (js/veil-cart.js). Nothing else gets a turn while he's in it: he can't be stroked or spun, a flick isn't a shake, and tilting the phone leans the cart */
   function cart_(t) { if (!last || !Pet.cart) return; FET = { at: "cart", e: 0, n: 0, t, idle: t, S: [] }; menu = told = false; habit = null; job = "with"; Pet.cart.start(last); }
-  /* Incoming (js/veil-hurl.js): he throws lights and they tap them. Nothing else gets a turn while it's on, and it hears the taps for itself */
+  /* Splat (js/veil-hurl.js): he throws lights and they tap them. Nothing else gets a turn while it's on, and it hears the taps for itself */
   function hurl_(t) { if (!last || !Pet.hurl) return; FET = { at: "hurl", e: 0, n: 0, t, idle: t, S: [] }; menu = told = false; habit = null; job = "with"; Pet.hurl.start(last); }
   const seat_ = () => (FET && FET.at === "cart" ? Pet.cart.seat() : null);   /* where the cart has him. Nothing about how he moves by himself can keep up with it */
   const near_light = (x, y) => !!(FET && FET.at === "ready" && FET.box && Math.hypot(x - FET.box[0], y - FET.box[1]) < 115);

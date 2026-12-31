@@ -483,7 +483,7 @@ window.GuidePet = function (X) {
   const gaming = () => X.playing();
   function items() {
     const q_ = p(), away = ["bye", "Dismiss", C_.bye, () => { free(); X.sink(); }]; if (X.calling() || gaming()) return [...now_().map(([s_, n, f]) => [s_, n, C_.coin, f]), away];
-    if (open === "play") return [["hide", "Hide and seek", C_.play, () => game("hide")], ["play", "Fetch", C_.food, () => game("fetch")], ["lamp", "Targets", C_.lamp, () => game("knock")], ["hurl", "Incoming", C_.scan, () => game("hurl")], ["cart", "Minecart", C_.coin, () => game("cart")], ["back", "Back", C_.bye, () => turn("main"), 1]];
+    if (open === "play") return [["hide", "Hide and seek", C_.play, () => game("hide")], ["play", "Fetch", C_.food, () => game("fetch")], ["lamp", "Targets", C_.lamp, () => game("knock")], ["hurl", "Splat", C_.scan, () => game("hurl")], ["cart", "Minecart", C_.coin, () => game("cart")], ["back", "Back", C_.bye, () => turn("main"), 1]];
     return [["food", "Feed", C_.food, () => { free(); feed(); }], ["play", "Play", C_.play, () => turn("play"), 1], K.coin ? ["ghost", "Take your coin to a ghost", C_.coin, () => { free(); X.errand(); }] : ["coin", "Find a coin", C_.coin, () => { if (q_.stolen && q_.stolen.k === "coin") return ask(); free(); X.errand(); }], ["scan", "Scan", C_.scan, () => { free(); X.scan(); }], ["photo", "Take a photo", C_.photo, () => { free(); shutter(); }], ["types", "Collection", C_.jar, collect], away];
   }
   let gone_ = -1e9;   /* the menu has shut and its place in the history is on its way out, which mustn't shut one that's been opened again since */

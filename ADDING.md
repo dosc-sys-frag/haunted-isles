@@ -876,7 +876,7 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 - **It stops by itself** after four minutes with no flick, or one minute once it's over.
 - **He can still be stroked** while they play, and now and then he eats a light. His companion saves one missed light in each round (`stray`, `save_`). It used to fetch them all, which made no sense while they never ran out (James, 10:42).
 
-**Incoming, his fifth game** (James, 31 December 2026, 19:08: "He has a bunch of lights in his hands and he throws them at you, and you have to tap those lights as they come towards you, and they get faster and more of them"). It's `js/veil-hurl.js` (`hurl`), fetched like Targets, through `#hurllib`.
+**Splat, his fifth game** (called Incoming for its first two hours: "Incoming is a bad name", James, 22:30, and "Splat it is", 22:33. James, 31 December 2026, 19:08: "He has a bunch of lights in his hands and he throws them at you, and you have to tap those lights as they come towards you, and they get faster and more of them"). It's `js/veil-hurl.js` (`hurl`), fetched like Targets, through `#hurllib`.
 
 - **On the glass, not in the land.** A light goes from his hand, wherever that is on the screen, to a place a thumb can reach. All of them come from in front, so nobody has to spin round.
 - **It ends at three hits,** with the card that Targets has (`endcard` in `js/veil-pet.js`, for any game). The best is kept as `hurl` beside `range`.
