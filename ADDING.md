@@ -858,6 +858,15 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 
 **Long names on the glass** (James, 07:56). A name of nine letters or more with a space or hyphen goes on two lines (`halves`).
 
+**The minecart, his fourth game** (James, 30 December 2026, 21:36: "put him on a minecart and he could whiz around like a go-kart on ley lines and old roads and hollow lanes"; begun 31 December). `js/veil-cart.js`, which `js/veil-pet.js` fetches through `#cartlib` in `veil.html` when Play is first opened. `js/veil-guide.js` runs it while `FET.at === "cart"`, and nothing else has a turn then.
+
+- **The three lines** are in `KINDS`: a ley line, an old road and a hollow way, each a ring of points (right, away, up, in metres) with the same way home behind whoever's playing. The name is the real line of that kind nearest to them, but the rails are laid in front of them and not where the line is, because this is mostly played from an armchair. A new kind needs its points, its colour, and how it rides.
+- **`seat()` says where the cart has him,** and `swim` in `js/veil-guide.js` puts him there, because nothing about how he moves by himself could keep up. How he sits is `ride`, by which of the eight sorts he is.
+- **How hard it is:** about 28 miles an hour round the far bend without leaning, and about 45 with. The side of the screen to lean towards lights up first. If the points are changed, work this out again from `lean`, because a corner that looks smooth can still be too sharp.
+- **Tilting the phone leans him.** So does holding a side of the screen, for anybody lying down, or the arrow keys.
+- His best on each kind is `K.pet.rode`, and is kept with the rest of him.
+- **Not built:** being in the cart behind him, riding the real line over the real hills.
+
 **What he brings back, sending him out, and his card in the account** (James, 31 December 2026, 07:31 to 07:47).
 
 - **Odd things:** just over half of his fetches end in one, out of 24. New ones go in `FINDS` in `js/veil-guide.js`: what to call it, its shape, what's cut out of it, and its lines, in a square of 40 with nothing at the middle. He goes through them all before one comes round again.
