@@ -828,7 +828,7 @@ A county page shows a still of its map until the live one has loaded. Take it ag
 
 ## The site's icon
 
-The wailing ghost, chosen by James on 29 December 2026. There are two drawings of him: a plain one for a browser tab (`favicon.svg`), because brush strokes are lost at that size, and a detailed one for a phone's home screen (`tools/appicon/`). `python3 tools/appicon.py` makes every size from them. Run it only when a drawing changes, then `build.py`, which puts a new mark on the icon's address so that browsers fetch the new one.
+The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone's home screen (`tools/appicon/`). **A browser tab has the spirit guide instead** (James, 31 December 2026: "a favicon that looks like the ghost icon of our spirit guide"): `favicon.svg` is the outline on his button (`button_` in `js/veil-guide.js`), with a bigger head and eyes, because at 16 across the button's own are lost. `python3 tools/appicon.py` makes every size from them. Run it only when a drawing changes, then `build.py`, which puts a new mark on the icon's address so that browsers fetch the new one.
 
 ## The page at a wrong address
 

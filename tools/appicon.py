@@ -1,5 +1,5 @@
 """Makes the site's own icon in every size it is asked for, from the four drawings James chose on 29 December 2026 (number 15, the wailing ghost). Needs rsvg-convert and Pillow. Not part of build.py: run it by hand when a drawing changes, then build.
-favicon.svg is the plain one, for a browser tab, where brush strokes are lost. In tools/appicon: ghost.svg (corners cut), ghost-square.svg (an iPhone cuts its own), ghost-round.svg (Android may cut a circle, so the ghost is smaller)."""
+favicon.svg is for a browser tab, and is the spirit guide (31 December 2026). In tools/appicon: ghost.svg (corners cut), ghost-square.svg (an iPhone cuts its own), ghost-round.svg (Android may cut a circle, so the ghost is smaller)."""
 import io, os, subprocess
 from PIL import Image
 def draw(f, n): return Image.open(io.BytesIO(subprocess.run(['rsvg-convert', '-w', str(n), '-h', str(n), f], check=True, capture_output=True).stdout)).convert('RGBA')
