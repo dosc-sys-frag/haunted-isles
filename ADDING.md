@@ -1040,3 +1040,5 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 **The lantern at the top right of a phone** (`.sn-more`) is a child of the page and not of the bar, because an iPhone shakes a fixed thing inside a fixed thing. Whatever hides `.site-nav` has to hide `.sn-more` too.
 
 **Adding the site to a phone** (`js/phone.js`) says where Share is for the version of Safari: three lines from 27, three dots in 26, on the bar before that. It's fetched soon after a page opens. Only one box can be open.
+
+**Saved food** (James, 31 December, 17:34: "there's something there that doesn't quite make sense from a user", and 18:11: "Build the jar that way"). In Your Haunted Isles the jar is beside when the guide was last fed, and not under Collection, which is only what the guide has become. `larder` in `js/ferry.js` puts lights of one kind from one place together and says what feeding them will do. If the rules for growing change in `gain` or `same` (`js/veil-pet.js`), change them there too. Its button goes to `veil.html#feed`: after Start, the guide comes by itself and the jar is out (`sentFor`).
