@@ -9,14 +9,14 @@ window.GuideHurl = function (X, PET_) {
   const WAY = {
     bouncy: { arc: 0.17, fast: 1.08, gap: 0.95, wind: 1, fake: 0.05, bend: 0.4 }, friend: { arc: 0.11, fast: 1.08, gap: 1.05, wind: 1.1, fake: 0.03, bend: 0.3 }, mean: { arc: 0.02, fast: 0.88, gap: 0.95, wind: 0.85, fake: 0.05, bend: 0.2 }, brood: { arc: 0.03, fast: 0.95, gap: 1.12, wind: 1.6, fake: 0.08, bend: 0.3 },
     frantic: { arc: 0.08, fast: 1.05, gap: 0.76, wind: 0.6, fake: 0.08, bend: 0.8 }, cling: { arc: 0.13, fast: 1.15, gap: 1.05, wind: 1.2, fake: 0.03, bend: 0.3 }, thief: { arc: 0.05, fast: 0.98, gap: 0.95, wind: 0.75, fake: 0.24, bend: 0.6 }, husk: { arc: 0.06, fast: 1.05, gap: 1, wind: 1.2, fake: 0.08, bend: 1 } };
-  let at = "", T = 0, L = [], P = [], B = [], hits = 0, got = 0, made = 0, arm = null, due = 0, over = 0, safe = 0, dark = 0, streak = 0, warned = false, faster = 0, way = WAY.friend, out_ = 0, v_ = 0, laugh = -9, rgb = HOT, best0 = 0;
+  let at = "", T = 0, L = [], P = [], B = [], hits = 0, got = 0, made = 0, arm = null, due = 0, over = 0, safe = 0, dark = 0, streak = 0, warned = false, faster = 0, way = WAY.friend, out_ = 0, v_ = 0, laugh = -9, rgb = HOT, ran = null;
   /* how far on it is. It goes up by one for every four he has thrown. It was seven, and James, 31 December, 21:12, once he'd played it: "It's too simple for too long. It needs to get harder faster". At 21:57, of three and a half: "just a little bit easier", and then "Maybe two tenths" */
   const lv = () => made / 4.2, trip = () => Math.max(0.7, 1.86 * Math.exp(-0.07 * lv())) * way.fast, wait = () => Math.max(0.22, 1.03 * Math.exp(-0.1 * lv())) * way.gap;
   const foot = (o) => { const f = $("#foot"), v = f && !f.hidden && f.querySelector(".v-bar"); return v ? Math.min(o.H - 90, v.getBoundingClientRect().top - 24) : o.H - 100; };
   const paused = () => document.body.classList.contains("pt-open") || document.hidden;
 
   function start(o) {
-    at = "play"; T = 0; L = []; P = []; B = []; hits = got = made = streak = faster = 0; arm = null; due = 1.3; over = safe = dark = out_ = v_ = 0; laugh = -9; warned = false; was = ""; way = WAY[PET_.top_()] || WAY.friend; rgb = RGB[kin()] || HOT; best0 = p().hurl || 0; PET_.NAME = PET_.FOG = null; PET_.endcard(); if (!start.st) { start.st = document.createElement("style"); start.st.textContent = ".pt-hurl #rose em{opacity:0!important;visibility:hidden!important}"; document.head.append(start.st); } document.body.classList.add("pt-kn", "pt-hurl"); say("Tap each light before it hits you. Three hits and it\u2019s over.");
+    at = "play"; T = 0; L = []; P = []; B = []; hits = got = made = streak = faster = 0; arm = null; due = 1.3; over = safe = dark = out_ = v_ = 0; laugh = -9; warned = false; was = ""; way = WAY[PET_.top_()] || WAY.friend; rgb = RGB[kin()] || HOT; ran = null; PET_.NAME = PET_.FOG = null; PET_.endcard(); if (!start.st) { start.st = document.createElement("style"); start.st.textContent = ".pt-hurl #rose em{opacity:0!important;visibility:hidden!important}"; document.head.append(start.st); } document.body.classList.add("pt-kn", "pt-hurl"); say("Tap each light before it hits you. Three hits and it\u2019s over.");
   }
   const again = () => { start(X.last()); rustle(0.5, 300, 700, 0.12); };
   const hand = (s) => { const h = X.hands()[s]; if (!h) return null; const q = X.screen(...h); return isFinite(q[0]) ? q : null; };
@@ -60,8 +60,8 @@ window.GuideHurl = function (X, PET_) {
     thump(120, 46, 0.34, 0.5); rustle(0.3, 900, 180, 0.32); if (l.skull) CRY[l.skull](); X.buzz([70, 40, 50]); if (hits < LIVES) setTimeout(() => X.hurling() && PET_.speak(1, "content", true), 260); else end();
   }
   function end() {
-    over = T; const q_ = p(); if (got > best0) q_.hurl = got; if (got) did("hurl"); save(); for (const l of L) if (!l.end) { l.end = T; const q = where(l); P.push({ x: q.x, y: q.y, r: q.r, t: T, c: l.c, n: 5, s: l.sp }); } thump(220, 208, 0.7, 0.14); thump(165, 155, 1, 0.14, 0.24);
-    setTimeout(() => X.hurling() && over && PET_.endcard("He got you", "You stopped " + got + (got === 1 ? " light" : " lights"), !got ? "" : got > best0 ? "Your best yet" : "Your best is " + best0, again), 700);
+    over = T; const q_ = p(); ran = got ? PET_.scores.add("splat", "Splat", got) : null; if (got > (q_.hurl || 0)) q_.hurl = got; if (got) did("hurl"); save(); for (const l of L) if (!l.end) { l.end = T; const q = where(l); P.push({ x: q.x, y: q.y, r: q.r, t: T, c: l.c, n: 5, s: l.sp }); } thump(220, 208, 0.7, 0.14); thump(165, 155, 1, 0.14, 0.24);
+    setTimeout(() => X.hurling() && over && PET_.endcard("He got you", "You stopped " + got + (got === 1 ? " light" : " lights"), ran && !ran.first && !ran.at ? "Your best yet" : "", again, ran), 700);
   }
 
   /* true while it has hold of him */
