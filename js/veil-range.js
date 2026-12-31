@@ -15,7 +15,7 @@ window.GuideRange = function (X, PET_) {
     let round = 1, over_ = 0, saved = false, dry = 0; const lights = () => Math.max(7, 9 - Math.floor((round - 1) / 2)), hand_ = () => { H_ = Array.from({ length: lights() }, (_, i) => bead(i, 0.05 * i)); };
     function start(o) { at = "play"; t0 = shot = o.t; T = []; B = []; D = []; held = eat_ = null; spent = saved = false; more = made = clear_ = over_ = dry = 0; round = 1; v_ = 0; hungry = o.t + 9; PET_.NAME = PET_.FOG = null; document.body.classList.add("pt-kn"); hand_(); say("Six targets and nine lights. Flick a light to throw it."); }
     function next(t) { round++; made = clear_ = more = dry = 0; saved = false; shot = t; T = T.filter((q) => q.hit); hand_(); rustle(0.5, 300, 700, 0.12); }
-    /* the card is endcard in js/veil-pet.js, which Incoming has as well */
+    /* the card is endcard in js/veil-pet.js, which Splat has as well */
     const told_ = (line_, best) => PET_.endcard("Out of lights", line_, best, again), hide_ = () => PET_.endcard();
     function again() { hide_(); start(X.last()); rustle(0.5, 300, 700, 0.12); }
     /* what his companion could go and get: the nearest that missed and has come to rest, where it can be seen */

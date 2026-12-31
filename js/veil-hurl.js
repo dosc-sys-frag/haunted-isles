@@ -1,4 +1,4 @@
-/* The Haunted Isles: Incoming, one of the spirit guide's games. js/veil-pet.js fetches it when he's up and it's quiet, or at once when it's pressed.
+/* The Haunted Isles: Splat, one of the spirit guide's games. js/veil-pet.js fetches it when he's up and it's quiet, or at once when it's pressed.
    James, 31 December 2026, 19:08: "could we have a game where He has a bunch of lights in his hands and he throws them at you, and you have to tap those lights as they come towards you, and they get faster and more of them." Then 20:10, of three hits and a skull now and then that isn't to be tapped: "Yeah, build the throwing game on the test site".
    Everything's worked out on the glass and not out in the land. A light leaves his hand, wherever that is on the screen, and comes to a place on the glass, growing as something coming at you does. Nothing ever comes from behind them, so nobody has to spin round. How he throws is what he's like (WAY). */
 window.GuideHurl = function (X, PET_) {
