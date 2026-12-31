@@ -876,10 +876,12 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 - **The whole view goes with the cart.** `Veil.ride({ e, n, z, w, k, V })` in `js/veil.js` moves where everything is drawn from, hills and sky as well, and `Veil.ride(null)` gives it back. Anything new that's drawn has to go through `to` and `V`, and it comes along by itself. `V0` is the phone's own direction, and that's what tilting reads.
 - **The rides** are in `KINDS`, as pieces laid end to end: how long, how far it turns, how far it climbs, or a loop, a twist or a lip. A ring closes itself. `settle` lays it over the real land. The name is the real line nearest to them, but the rails start where they stand and don't follow the real one.
 - **The stunt ride** (09:03: "a jump and it goes flying off, and at that point the camera stops following") ends in the air: `leap`, `fly` and `land`. Tilting rolls it, a flick up turns it over, and it has to come down the right way up to count.
+- **Nobody comes off the rails** (09:44: "I actually don't think it should be about staying in the track. I think it should be about optimising the speed and the experience through moving correctly and flicking at the right time"). Leaning into a corner gains a little speed and not leaning scrapes it off. `heat` finds where a flick is worth most (over a hilltop, out of a corner or a loop, up to the jump), those rails light up, and several in a row raise the top speed (`cap`). A flick at the wrong time gives a little and blocks the next for three quarters of a second. The only way to be thrown out is to land a jump upside down.
+- **The view is behind the cart from start to finish,** and never goes back to where the phone's pointing between runs. After a jump it goes dark for a moment and starts again behind the cart (`home`).
 - **What's drawn is where the cart was when the view was set,** and only then is it moved on (`run`). Do it the other way about and the cart shudders against the rails.
 - **Controls:** a flick up is a push, a flick down or tipping the top of the phone away presses down in a dip, and tilting leans. Holding a side of the screen or the arrow keys lean as well. The side to lean towards lights up first, and the bottom of the screen in a dip.
 - **Set to less motion,** it's slower, level and doesn't shake.
-- His best on each is `K.pet.ran`.
+- His best on each is `K.pet.best`: seconds for a round, and yards for the jump.
 
 **What he brings back, sending him out, and his card in the account** (James, 31 December 2026, 07:31 to 07:47).
 
