@@ -23,7 +23,7 @@
 .co-card .c{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:10px 46px 10px 10px;color:var(--bone);text-decoration:none}.co-card .c.no{grid-template-columns:1fr;padding:16px 50px 17px 18px}
 .co-card img{width:92px;height:92px;object-fit:cover;border-radius:10px}.co-card b{display:block;font:400 1.25rem/1.12 var(--display)}.co-card small{display:block;color:var(--ash)}.co-card span span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:.95rem;line-height:1.34;margin-top:3px}.co-card .c.no{display:grid}.co-card em{font-style:normal;color:var(--wisp);text-decoration:underline;text-underline-offset:3px;font-size:.92rem;margin-top:4px;display:block}
 .co-card button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--ash);font-size:1.5rem;line-height:1;cursor:pointer}
-.mapfull .site-nav{display:none!important}
+.mapfull .site-nav,.mapfull .sn-more{display:none!important}
 .co-map.full{position:fixed;inset:0;z-index:90;height:auto;margin:0;border-radius:0}.full .co-big .o{display:none}.full .co-big .x{display:inline}.full .co-key{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:8px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(8,12,12,.9);border-top:1px solid var(--moss)}.full .co-big,.full .co-all{top:calc(12px + env(safe-area-inset-top))}.full .co-card{bottom:calc(104px + env(safe-area-inset-bottom))}
 .co .cred{margin:8px 0 0}
 .co-trip{margin-top:40px;padding:20px 18px 20px;border:1px solid var(--moss);border-radius:16px;background:var(--bog)}.co-trip h2{margin:0 0 8px}.co-trip p{margin:0 0 14px;max-width:42em}

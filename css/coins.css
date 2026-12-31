@@ -28,8 +28,8 @@ p.cu-l{font:italic 400 1.32rem/1.34 var(--display)!important;color:#f0dcab!impor
 @media(max-height:600px){.coin-up{--y:21%;--c:110px}.cu-w h2{font-size:1.7rem}p.cu-l{font-size:1.15rem!important}}
 body.coin-open{overflow:hidden}
 /* while the star comes up there's nothing on the map but the star */
-.star-rising #sheet,.star-rising .top,.star-rising .fabs,.star-rising .dock,.star-rising .site-nav,.star-rising #nights{opacity:0!important;pointer-events:none!important}
-.star-up #sheet,.star-up .top,.star-up .fabs,.star-up .dock,.star-up .site-nav{animation:su-in 1.8s ease both}@keyframes su-in{from{opacity:0}}
+.star-rising #sheet,.star-rising .top,.star-rising .fabs,.star-rising .dock,.star-rising .site-nav,.star-rising .sn-more,.star-rising #nights{opacity:0!important;pointer-events:none!important}
+.star-up #sheet,.star-up .top,.star-up .fabs,.star-up .dock,.star-up .site-nav,.star-up .sn-more{animation:su-in 1.8s ease both}@keyframes su-in{from{opacity:0}}
 
 .coins5{position:relative;width:214px;height:206px;margin:16px auto 12px;scroll-margin-top:90px}.coins5>*{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px}.coins5 i{border:1.5px solid #4a3d22;border-radius:50%;background:radial-gradient(circle at 50% 60%,#0b0c0c,#17140c)}.coins5 img{filter:drop-shadow(0 3px 6px #000)}.coins5 .new{animation:cl-in 2s .4s ease both}
 .coin-hint{display:grid;grid-template-columns:36px minmax(0,1fr);gap:13px;align-items:center;margin:14px 0;padding:11px 14px;border:1px solid #4b3d22;border-radius:12px;background:#15130d;max-width:620px}.coin-hint img{width:36px}.coin-hint p{margin:0;font:italic 400 1.1rem/1.32 var(--display);color:#dccfae}

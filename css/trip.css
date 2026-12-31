@@ -133,7 +133,7 @@ body[data-page=trips],body[data-page=trip]{overflow-x:clip}body[data-page=trips]
 /* ---------- on paper ---------- */
 @media print{
   html,body{background:#fff!important;color:#111!important}
-  .site-nav,.sn-menu,.sn-shade,.tp-acts,.tp-do,.tp-back,#tmsg,.tp-end,.tp-send,#dsign,.tp-more,.tp-diary>p,.di textarea,.di-add,.di-m,.di-p button,.maplibregl-ctrl{display:none!important}
+  .site-nav,.sn-more,.sn-menu,.sn-shade,.tp-acts,.tp-do,.tp-back,#tmsg,.tp-end,.tp-send,#dsign,.tp-more,.tp-diary>p,.di textarea,.di-add,.di-m,.di-p button,.maplibregl-ctrl{display:none!important}
   body.page{padding:0}
   .tp-cover{min-height:0;background:none!important;display:block}.tp-cover::before{display:none}
   .tp-cover h1{text-shadow:none;font-size:34pt;color:#111}.tp-who,.tp-stop .tag,.tp-visit,.tp-cal{color:#222}

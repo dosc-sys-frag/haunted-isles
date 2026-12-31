@@ -1034,3 +1034,9 @@ The wailing ghost, chosen by James on 29 December 2026. He's the one on a phone'
 - **The almanac's rain, wind and thunder are the Far Shore's,** and nothing is mixed in with them. Leave out its chimes, sparkles and music everywhere (James, 28 December, 18:10).
 
 **The guide's ring, the minecart on hills, and the "too fast" message (31 December, late afternoon).** The ring round the guide's button is only red when he's angry, sulking or doesn't trust them (trust under 0.42), and never while he's smiling. Something swallowed or stolen gets the dot, not a red ring. In the minecart, tipping the phone back on a climb helps the cart up it, as tipping forward helps it down; the words saying so go once it's been done three times. The track buttons are the width of the score card. "You're moving too fast" needs six seconds of real travel, and is never said during a game, because a phone that's being swung about can report a speed it isn't doing.
+
+**One new part a day** (James, 31 December, 17:30). The guide grows one new part a day at most. Lights are never wasted: a part earned on a day when he's already grown one goes in `q.owed` and comes on a later day, one a day (`owing` and `sprout` in `js/veil-pet.js`; `gather` in `js/account.js` joins two phones' lists).
+
+**The lantern at the top right of a phone** (`.sn-more`) is a child of the page and not of the bar, because an iPhone shakes a fixed thing inside a fixed thing. Whatever hides `.site-nav` has to hide `.sn-more` too.
+
+**Adding the site to a phone** (`js/phone.js`) says where Share is for the version of Safari: three lines from 27, three dots in 26, on the bar before that. It's fetched soon after a page opens. Only one box can be open.
