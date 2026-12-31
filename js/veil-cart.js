@@ -33,8 +33,8 @@ window.GuideCart = function (X) {
   const world = (p) => ({ e: O.e + r[0] * p[0] + f[0] * p[1], n: O.n + r[1] * p[0] + f[1] * p[1], z: p[2] });
   /* a mean one aims at whoever's holding the phone. It leaves the rails to do it */
   const sort = () => { const q = X.shares(); return Object.keys(q).reduce((a, b) => (q[b] > q[a] ? b : a)); };
-  let who = "";
-  function place(u) { const p = last_(T.P, u).slice(); if (who === "mean" && at === "ride") { const i = ((u % T.N) + T.N) % T.N; if (i > T.home) { const k = smooth((13 - p[1]) / 7) * smooth((p[1] + 1.5) / 3); p[0] += (0.12 - p[0]) * k; } } return world(p); }
+  let who = "", calm_ = false;
+  function place(u) { const p = last_(T.P, u).slice(); if (who === "mean" && at === "ride" && !calm_) { const i = ((u % T.N) + T.N) % T.N; if (i > T.home) { const k = smooth((13 - p[1]) / 7) * smooth((p[1] + 1.5) / 3); p[0] += (0.12 - p[0]) * k; } } return world(p); }
   const heading = (u) => { const i = Math.floor(u), n = T.N, a = T.head[((i % n) + n) % n], b = T.head[(((i + 1) % n) + n) % n]; return a + wrap(b - a) * (u - i) + Math.atan2(f[0], f[1]); };
   const far_ = (d) => 1 + clamp(d - 6, 0, 70) / 42;   /* drawn a little bigger than he'd really be a long way off, so that he can still be seen */
 
@@ -78,7 +78,7 @@ window.GuideCart = function (X) {
   }
   const seat = () => (box ? box : null);
   function run(o) {
-    const { t, dt, V } = o; G.unled = t; who = who || sort(); L += (tilt(o) - L) * Math.min(1, dt * 7); grown = Math.min(1, grown + dt / 1.3); rise = Math.min(1, rise + dt / 1.3); const size = 0.86 + 0.24 * clamp(X.L().size, 0.8, 1.5); box = null;
+    const { t, dt, V } = o; calm_ = !!o.calm; G.unled = t; who = who || sort(); L += (tilt(o) - L) * Math.min(1, dt * 7); grown = Math.min(1, grown + dt / 1.3); rise = Math.min(1, rise + dt / 1.3); const size = 0.86 + 0.24 * clamp(X.L().size, 0.8, 1.5); box = null;
     if (hold && at === "ready") hold.t = Math.max(hold.t, t - 0.1);
     if (at === "lay") { if (grown > 0.75) { at = "board"; t0 = t; vz = 0; } }
     const c_ = place(s), h_ = heading(s), d_ = Math.hypot(c_.e, c_.n), big = size * far_(d_); if (at !== "off" && at !== "back") { spin += v * dt / 0.17; B = { ...c_, h: h_, big, roll: 0, a: smooth((rise - 0.35) / 0.6), up: at === "ride" ? 0 : -0.9 * (1 - smooth((rise - 0.35) / 0.6)) }; }
@@ -95,7 +95,7 @@ window.GuideCart = function (X) {
     /* on the rails */
     const slope = last_(T.slope, s), need = last_(T.lean, s), K_ = KINDS[kind];
     if (at === "ride") {
-      v += (-9.81 * 0.42 * slope - v * v * K_.drag - 0.12) * dt; const u0 = s % T.N; if (v < 6 + Math.min(4, laps * 0.4)) v += (6 + Math.min(4, laps * 0.4) - v) * Math.min(1, dt * 3); s += v * dt; const u1 = s % T.N;
+      v += (-9.81 * 0.42 * slope - v * v * K_.drag - 0.12) * dt; const u0 = s % T.N; if (v < 6 + Math.min(4, laps * 0.4)) v += (6 + Math.min(4, laps * 0.4) - v) * Math.min(1, dt * 3); s += v * dt; const u1 = s % T.N; if (o.calm) v = Math.min(v, 11);   /* somebody who's asked their phone for less movement gets a gentle ride, and nothing rushes at them */
       for (const j of T.joints) if ((u0 < j && u1 >= j) || (u1 < u0 && (j > u0 || j <= u1))) knock(d_, V, c_);
       if (u1 < u0) { laps++; fresh = true; held_ = -1; if (laps > best) { best = X.p().rode[kind] = laps; } read(); if (queued) give(queued); }
       /* nobody's pushed him, so he runs down, and stops where he started */
@@ -109,7 +109,7 @@ window.GuideCart = function (X) {
 
     const p = place(s), d = Math.hypot(p.e, p.n), h = heading(s), jolt = K_.shake * Math.min(1, v / 12) * (0.035 * drift(t * 21, 5) + 0.02 * drift(t * 37, 6)); B = Object.assign(B, p, { h, big: size * far_(d), z: p.z + Math.max(0, jolt) }); B.roll = 0.3 * L * smooth(v / 5) - (B.side || 1) * Math.max(0, tip) * 0.42 + jolt * 1.6;
     G.e = p.e; G.n = p.n; G.v = v; box = { e: p.e, n: p.n, z: B.z + 0.28 * size * far_(d), h, v, big: far_(d) }; near = d; ride(o, d, h, slope);
-    if (at === "ride") { if (d < 4 && was >= 4 && s % T.N > T.home) { rustle(0.9, 260, 760, 0.4 * clamp(v / 16, 0.35, 1)); thump(110, 42, 0.6, 0.3); buzz(who === "mean" ? [40, 30, 90] : 40); if (who === "mean") growl(0.7, 0.32, 0.8); } dark = Math.max(dark - dt * 2.6, who === "mean" && d < 1.9 && s % T.N > T.home ? 1 : 0); was = d; } hum(d, V, p); dash(); return true;
+    if (at === "ride") { if (d < 4 && was >= 4 && s % T.N > T.home) { rustle(0.9, 260, 760, 0.4 * clamp(v / 16, 0.35, 1)); thump(110, 42, 0.6, 0.3); buzz(who === "mean" ? [40, 30, 90] : 40); if (who === "mean") growl(0.7, 0.32, 0.8); } dark = Math.max(dark - dt * 2.6, !o.calm && who === "mean" && d < 1.9 && s % T.N > T.home ? 1 : 0); was = d; } hum(d, V, p); dash(); return true;
   }
   /* how he sits, by what he's like. About is which way round he is to them: nothing is facing them */
   function ride(o, d, h, slope) {
@@ -161,13 +161,13 @@ window.GuideCart = function (X) {
   /* the rails are two threads of the line's own light that waver and thin out, never ruled lines, with sleepers under them close to, and mist hanging down where they're off the ground */
   function rails(o, first) {
     const { c, t, haze } = o, rgb = KINDS[kind].rgb, mine = Math.hypot(G.e, G.n), n = T.N, reach = smooth(grown) * 1.05 * n, L_ = []; let i = 0;
-    while (i <= n) { const p = T.P[i % n], w = world(p), h = heading(i), d = Math.hypot(w.e, w.n), g = 0.31 * (1 + (far_(d) - 1) * 0.55), cs = Math.cos(h), sn = Math.sin(h), A = spot(o, w.e - cs * g, w.n + sn * g, w.z), C = spot(o, w.e + cs * g, w.n - sn * g, w.z); L_.push({ A, C, d, i, z: w.z, w }); i += d < 30 ? 1 : 2; if (i > n && L_[L_.length - 1].i < n) i = n; }
-    c.save(); c.lineCap = "round"; const lit = B && at === "ride" ? s % n : -99;
+    while (i <= n) { const p = last_(T.P, i), w = world(p), h = heading(i), d = Math.hypot(w.e, w.n), g = 0.31 * (1 + (far_(d) - 1) * 0.55), cs = Math.cos(h), sn = Math.sin(h), A = spot(o, w.e - cs * g, w.n + sn * g, w.z), C = spot(o, w.e + cs * g, w.n - sn * g, w.z); L_.push({ A, C, d, i, z: w.z, w }); if (i >= n) break; i = d < 13 ? Math.round(i * 4 + 1) / 4 : d < 30 ? Math.floor(i) + 1 : Math.floor(i) + 2; if (i > n) i = n; }
+    c.save(); const lit = B && at === "ride" ? s % n : -99;
     for (let k = 1; k < L_.length; k++) {
       const a = L_[k - 1], b = L_[k]; if (!a.A || !b.A || !a.C || !b.C || (b.d > mine) !== first) continue; const on = smooth((reach - b.i) / 6) * dim; if (on <= 0) continue; const q = b.A[2], far = 1 - 0.55 * smooth((b.d - 22) / 34), glow = Math.exp(-Math.pow(Math.min(Math.abs(b.i - lit), n - Math.abs(b.i - lit)) / 5, 2)), al = on * far * (0.5 + 0.3 * drift(b.i * 0.31 - t * 0.7, 31) + 0.5 * glow);
-      if (b.d < 26) { const m = 0.24, ax = b.A[0] + (b.A[0] - b.C[0]) * m, ay = b.A[1] + (b.A[1] - b.C[1]) * m + 0.05 * q, bx = b.C[0] + (b.C[0] - b.A[0]) * m, by = b.C[1] + (b.C[1] - b.A[1]) * m + 0.05 * q; c.globalCompositeOperation = "source-over"; c.strokeStyle = "rgba(46,38,34," + (0.85 * on * (1 - smooth((b.d - 14) / 12))).toFixed(3) + ")"; c.lineWidth = clamp(0.13 * q * (b.A[1] > o.H * 0.5 ? 0.5 : 0.3), 1, 15); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); }
-      if (b.z > 0.7 && b.i % 4 < (b.d < 30 ? 1 : 2)) { const g = spot(o, b.w.e, b.w.n, 0); if (g) { const x = (b.A[0] + b.C[0]) / 2, y = (b.A[1] + b.C[1]) / 2, m = 7; c.globalCompositeOperation = "lighter"; for (let j = 1; j <= m; j++) { const v_ = j / m; haze(x + (g[0] - x) * v_ + 0.05 * q * drift(t * 0.3 + b.i + j, 33), y + (g[1] - y) * v_, Math.max(1.5, 0.09 * q * (1 - 0.3 * v_)), Math.max(2, (g[1] - y) / m * 0.8), rgb, 0.3 * on * far * (1 - 0.75 * v_)); } } }
-      c.globalCompositeOperation = "lighter"; for (const [u, w] of [[a.A, b.A], [a.C, b.C]]) { c.beginPath(); c.moveTo(u[0], u[1]); c.lineTo(w[0], w[1]); c.strokeStyle = "rgba(" + rgb + "," + (0.13 * al).toFixed(3) + ")"; c.lineWidth = clamp(0.16 * q, 3.5, 26); c.stroke(); c.strokeStyle = "rgba(" + rgb + "," + (0.8 * al).toFixed(3) + ")"; c.lineWidth = clamp(0.034 * q, 0.9, 5.5); c.stroke(); }
+      const whole = b.i % 1 === 0; c.lineCap = "round"; if (whole && b.d < 26) { const m = 0.24, ax = b.A[0] + (b.A[0] - b.C[0]) * m, ay = b.A[1] + (b.A[1] - b.C[1]) * m + 0.05 * q, bx = b.C[0] + (b.C[0] - b.A[0]) * m, by = b.C[1] + (b.C[1] - b.A[1]) * m + 0.05 * q; c.globalCompositeOperation = "source-over"; c.strokeStyle = "rgba(46,38,34," + (0.85 * on * (1 - smooth((b.d - 14) / 12))).toFixed(3) + ")"; c.lineWidth = clamp(0.13 * q * (b.A[1] > o.H * 0.5 ? 0.5 : 0.3), 1, 15); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); }
+      if (whole && b.z > 0.7 && b.i % 4 < (b.d < 30 ? 1 : 2)) { const g = spot(o, b.w.e, b.w.n, 0); if (g) { const x = (b.A[0] + b.C[0]) / 2, y = (b.A[1] + b.C[1]) / 2, m = 7; c.globalCompositeOperation = "lighter"; for (let j = 1; j <= m; j++) { const v_ = j / m; haze(x + (g[0] - x) * v_ + 0.05 * q * drift(t * 0.3 + b.i + j, 33), y + (g[1] - y) * v_, Math.max(1.5, 0.09 * q * (1 - 0.3 * v_)), Math.max(2, (g[1] - y) / m * 0.8), rgb, 0.3 * on * far * (1 - 0.75 * v_)); } } }
+      c.lineCap = "butt"; c.globalCompositeOperation = "lighter"; for (const [u, w] of [[a.A, b.A], [a.C, b.C]]) { c.beginPath(); c.moveTo(u[0], u[1]); c.lineTo(w[0], w[1]); c.strokeStyle = "rgba(" + rgb + "," + (0.13 * al).toFixed(3) + ")"; c.lineWidth = clamp(0.16 * q, 3.5, 26); c.stroke(); c.strokeStyle = "rgba(" + rgb + "," + (0.8 * al).toFixed(3) + ")"; c.lineWidth = clamp(0.034 * q, 0.9, 5.5); c.stroke(); }
     }
     /* lights that run along it, and more of them just ahead of him */
     c.globalCompositeOperation = "lighter"; for (let k = 0; k < 16; k++) { const u = (k * n / 16 + t * (5 + (k % 3) * 1.7)) % n; if (u > reach) continue; const w = place(u), d = Math.hypot(w.e, w.n); if ((d > mine) !== first) continue; const P = spot(o, w.e, w.n, w.z + 0.06); if (!P) continue; const q = clamp(0.05 * P[2], 1.2, 9), a = 0.5 * dim * (0.6 + 0.4 * Math.sin(t * 3 + k)); haze(P[0], P[1], q * 2.6, q * 2, rgb, 0.4 * a); haze(P[0], P[1], q * 0.8, q * 0.8, "255,250,236", a); }
