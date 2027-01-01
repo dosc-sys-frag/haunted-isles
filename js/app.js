@@ -546,7 +546,6 @@
     map.addSource("leypts", { type: "geojson", data: fc(L.flatMap((l) => l.ll.map((q, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: q }, properties: { ley: l.id, n: l.m[i] } })))) });
     map.addSource("crop", { type: "geojson", data: fc([{ type: "Feature", geometry: { type: "LineString", coordinates: circlePoly(G.crop, 22) }, properties: { n: "crop circle country" } }]) });
     map.addSource("places", { type: "geojson", data: fc(P.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { id: p.id, k: p.k, n: p.n } }))) });
-    map.addSource("me", { type: "geojson", data: fc([]) });
 
     map.addLayer({ id: "haunts", type: "heatmap", source: "haunts", maxzoom: 12, paint: {
       "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 4, 16, 8, 38, 11, 60], "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 9, 1],
@@ -598,7 +597,6 @@
     map.addLayer({ id: "places-l", type: "symbol", source: "places", minzoom: 6.2, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#e9e2d0", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } });
     if (GHOSTS.length) { map.addSource("ghosts", { type: "geojson", data: fc(GHOSTS.map((g) => ({ type: "Feature", geometry: { type: "Point", coordinates: [g.lon, g.lat] }, properties: { key: g.key, n: g.n, k: "haunt" } }))) }); map.addLayer({ id: "ghosts", type: "circle", source: "ghosts", minzoom: 13, paint: { "circle-radius": 14, "circle-opacity": 0 } });
       map.addLayer({ id: "ghosts-l", type: "symbol", source: "ghosts", minzoom: 13, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#cfe6e1", "text-halo-color": "#0d100f", "text-halo-width": 1.6 } }); }
-    map.addLayer({ id: "me", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#e9e2d0", "circle-stroke-color": "#a9d8d2", "circle-stroke-width": 3 } });
 
     /* The markers people see are drawn by js/light.js. These stay so that they can be tapped. */
     for (const id of ["witches", "anc", "pins", "crops", "cropf", "spot", "places-sel", "places"]) { map.setPaintProperty(id, "circle-opacity", 0); map.setPaintProperty(id, "circle-stroke-opacity", 0); }
@@ -690,11 +688,46 @@
     const mid = clearView().mid; st.where = "map"; setSnap("half"); renderList(); if (!far() && !st.q) map.easeTo({ center: mid, offset: offs(), duration: 450 });
   });
   $("#sh-x").addEventListener("click", closeSheet);
+  /* Where somebody is. Near me and the third button in .fabs ("Where am I") both use it, and it's asked for only when one of them is pressed (James, 1 January 2027: "ask you at point of need, not before that").
+     The lantern is drawn by lantern(). Near me looks once. The button goes on looking while the map is open, so the lantern moves with them, and stops while the phone is put away. */
+  const noFix = (err) => { const no = err && err.code === 1; toast(no ? "Location is switched off for this site. Turn it on for your browser in your phone's settings, then press this again. Or search for a town." : "Couldn't find where you are this time. Try again, or search for a town.", no ? 9000 : 5000); };
+  const onMap = (p) => p[0] > -12 && p[0] < 3 && p[1] > 48.8 && p[1] < 61.5;
+  let lamp = null, meAt = 0, meAcc = 0, looking = 0, wants = false, going = 0;
+  function lantern(pos) {
+    const to = [pos.coords.longitude, pos.coords.latitude]; if (!onMap(to)) { toast("You\u2019re too far away to show on this map. It only covers Britain and Ireland.", 6000); return false; }
+    const was = st.me && lamp ? lamp.getLngLat() : null; st.me = to; meAt = Date.now(); meAcc = pos.coords.accuracy || 0;
+    if (!lamp) {
+      const e = el("div", "melamp", '<u></u><i></i><svg viewBox="0 0 34 46" aria-hidden="true"><path d="M11 9a6 6 0 0 1 12 0"/><path class="d" d="M10 10h14l2 5H8z"/><path class="g" d="M9 15h16l2 22H7z"/><path class="d" d="M5 37h24v4H5z"/><path class="f" d="M17 20c4 4.500 5 7.500 5 10a5 5 0 0 1-10 0c0-2.500 1-5.500 5-10z"/></svg>');
+      lamp = new maplibregl.Marker({ element: e, anchor: "center" }).setLngLat(to).addTo(map); e.setAttribute("aria-label", "You are here"); e.setAttribute("role", "img"); map.on("zoom", unsure);
+    } else {
+      /* it walks from the last place to this one, and doesn't jump */
+      cancelAnimationFrame(going); const t0 = performance.now(), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, a = [was.lng, was.lat], step = (n) => { const k = calm ? 1 : Math.min(1, (n - t0) / 1100), q = k * k * (3 - 2 * k); lamp.setLngLat([a[0] + (to[0] - a[0]) * q, a[1] + (to[1] - a[1]) * q]); if (k < 1) going = requestAnimationFrame(step); }; step(t0); going = requestAnimationFrame(step);
+    }
+    unsure(); return true;
+  }
+  /* a faint ring for how far out the phone may be, when that's big enough to see: somebody who only shares a rough position can be miles off */
+  function unsure() { const r = meAcc / (78271.5 * Math.cos(st.me[1] * Math.PI / 180) / Math.pow(2, map.getZoom())), u = lamp.getElement().firstChild; u.style.width = u.style.height = 2 * r + "px"; u.style.opacity = r > 46 ? 1 : 0; }
+  const unwatch = () => { if (looking) navigator.geolocation.clearWatch(looking); looking = 0; };
+  function watch(first) {
+    unwatch(); let done = false;
+    looking = navigator.geolocation.watchPosition((pos) => { if (!wants) return; if (!lantern(pos)) { wants = false; unwatch(); $("#b-here").classList.remove("on"); return; } $("#b-here").classList.add("on"); if (!done) { done = true; if (first) first(); } },
+      (err) => { if (err.code !== 1 && (done || st.me)) return; wants = false; unwatch(); $("#b-here").classList.remove("on"); noFix(err); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 15000 });
+  }
+  $("#b-here").addEventListener("click", () => {
+    const show = () => { st.where = "map"; if (!wide() && snap !== "peek" && snap !== "slim") { if (chosen()) setSnap("slim"); else closeSheet(); } const z = map.getZoom(); map.easeTo({ center: st.me, zoom: Math.max(z, 11), offset: offs(), duration: z < 8 ? 2400 : 900 }); };
+    if (!navigator.geolocation) return toast("This browser can't share where you are");
+    if (!map) return toast("The map is still loading. Try again in a moment");
+    if (looking && st.me) return show(); if (st.me) show(); else toast("Finding you", 2500); const had = !!st.me; wants = true; watch(had ? null : show);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) unwatch(); else if (wants && !looking) watch(null); });
+  /* going on to Second sight, it's told where they are, so the land can begin to draw while the phone is still asking (js/veil.js reads it once and throws it away). Nothing is kept at any other time */
+  try { sessionStorage.removeItem("hi-here"); } catch (e) { /* no storage */ }
+  document.addEventListener("click", (e) => { const a = st.me && e.target.closest && e.target.closest('a[href*="veil.html"]'); if (a) try { sessionStorage.setItem("hi-here", JSON.stringify({ la: st.me[1], lo: st.me[0], acc: meAcc, t: looking ? Date.now() : meAt })); } catch (x) { /* no storage */ } }, true);
   function locate() {
     const show = () => { st.where = "me"; const c = { center: st.me, zoom: Math.max(map.getZoom(), 9.2) }; if (snap === "peek") setSnap("half"); renderList(); map.easeTo(Object.assign(c, { offset: offs(), duration: 900 })); };
     if (st.me) return show(); if (!navigator.geolocation) return toast("This browser can't share where you are");
     toast("Finding you", 2500);
-    navigator.geolocation.getCurrentPosition((pos) => { st.me = [pos.coords.longitude, pos.coords.latitude]; if (map.getSource("me")) map.getSource("me").setData(fc([{ type: "Feature", geometry: { type: "Point", coordinates: st.me }, properties: {} }])); show(); }, (err) => toast(err && err.code === 1 ? "Location is switched off for this site. Turn it on for your browser in your phone's settings, then press this again. Or search for a town." : "Couldn't find where you are this time. Try again, or search for a town.", err && err.code === 1 ? 9000 : 5000), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+    navigator.geolocation.getCurrentPosition((pos) => { if (lantern(pos)) show(); }, noFix, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   }
   $("#b-locate").addEventListener("click", locate);
   /* a tablet turned round, or a window pulled wider: the card and the opened search box are only for a phone's width */
