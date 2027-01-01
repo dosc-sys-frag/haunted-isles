@@ -1,6 +1,6 @@
 /* The Haunted Isles: three ways of moving about a place from a chair, for James to choose from (visit-chigasaki.html?move=1 and visit-dover.html?move=1). Test site only, fetched by js/veil-visit.js, and never linked to.
    James, 1 January 2027, 15:33: "the standard thing you've got about trying to move forward is not working. We need some other views on this. Maybe it's using the mini map, or maybe it's using forward and back arrows, something else."
-   1 Hold to go: one button. Held, they go the way they're looking, at a steady run, and stop when they let go.
+   1 Hold to go: one button. Held, they go the way they're looking, and turning the view steers. They stop when they let go (Visit.drive in js/veil-visit.js).
    2 Steps: forward and back a hundred yards at a touch, and a quarter turn to either side.
    3 Small map: where they are, with the lights round them. A touch on it takes them to that spot.
    The strip at the top changes between them. Touching a light and "Take me there" work the same in all three. When he's chosen, the one he wants goes into js/veil-visit.js and this file goes. */
@@ -16,7 +16,9 @@
   const button = (label, html) => { const b = el("button", BTN, html); b.type = "button"; b.setAttribute("aria-label", label); return b; };
   function controls(m) {
     box.innerHTML = ""; map.style.display = m === 3 ? "block" : "none"; V.halt();
-    if (m === 1) { const b = button("Hold to go forward", ARROW(0)); b.style.width = b.style.height = "72px"; press(b, () => ahead(6000, 16), () => V.halt()); box.append(b, el("small", "font:12px/1.2 Spectral,Georgia,serif;color:#c4cdd0;text-shadow:0 1px 3px #000", "Hold to go")); }
+    if (m === 1) { const b = button("Hold to go forward", ARROW(0)); b.style.width = b.style.height = "72px"; press(b, () => V.drive(true), () => V.drive(false)); b.addEventListener("lostpointercapture", () => V.drive(false));
+      /* and from a keyboard, or a switch: held down with the space bar or Enter */
+      b.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) V.drive(true); } }); addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") V.drive(false); }); box.append(b, el("small", "font:12px/1.2 Spectral,Georgia,serif;color:#c4cdd0;text-shadow:0 1px 3px #000", "Hold to go")); }
     if (m === 2) { const f = button("Forward a hundred yards", ARROW(0)), bk = button("Back a hundred yards", ARROW(180)), l = button("Turn left", ARROW(-90)), r = button("Turn right", ARROW(90)), row = el("div", "display:flex;gap:8px");
       press(f, () => ahead(92)); press(bk, () => ahead(-92, 0, true)); press(l, () => V.face((K.S.look.az + 315) % 360)); press(r, () => V.face((K.S.look.az + 45) % 360)); row.append(l, r); box.append(f, row, bk); }
   }
@@ -31,6 +33,8 @@
   }
   map.addEventListener("pointerdown", (e) => { e.preventDefault(); const b = map.getBoundingClientRect(), x = (e.clientX - b.left - 66) / 66, y = (e.clientY - b.top - 66) / 66; if (Math.hypot(x, y) > 1.02) return; V.to(x * R, -y * R); });
   setInterval(draw, 200);
+  /* it never carries on by itself: not when the phone takes the finger away for a call or a swipe home, nor when the page is put away */
+  for (const k of ["blur", "pagehide"]) addEventListener(k, () => V.drive(false)); document.addEventListener("visibilitychange", () => { if (document.hidden) V.drive(false); });
   /* the strip that changes between them */
   const bar = el("div", "position:fixed;z-index:99;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 132px);display:flex;gap:6px;font:600 13px/1 system-ui,sans-serif"), NAMES = ["Hold to go", "Steps", "Small map"]; let mode = Math.max(1, Math.min(3, +new URLSearchParams(location.search).get("move") || 1));
   NAMES.forEach((n, i) => { const b = el("button", "flex:1;padding:9px 4px;border-radius:8px;border:1px solid rgba(160,220,205,.5);font:inherit;color:#dfeee9"); b.type = "button"; b.textContent = (i + 1) + ". " + n; b.onclick = () => { mode = i + 1; show(); }; bar.append(b); }); document.body.append(bar);
