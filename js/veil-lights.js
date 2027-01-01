@@ -4,40 +4,46 @@
    1, the low light: the dots where they've always been, lit by the slope. 2, the even grid: the dots laid evenly over the land, so that they gather along a ridge. 3, the same, with gold banks and violet ditches close to. */
 window.VeilLights = function (gl, CAM, make, G) {
   "use strict";
-  const TAU = Math.PI * 2, F = 11, S0 = 1.5, N = 96, LEV = 9;
-  let look = 0, dirty = false, n = 0, half = 0, A = null, B = null, cut = [], drawn = 0, zero = null, gain = [1, 1, 1], flat = 0, low = 0, tall = 100, had = -1;
+  const TAU = Math.PI * 2, F = 12, S0 = 1.5, N = 96, LEV = 9;
+  let look = 0, dirty = false, n = 0, A = null, B = null, cut = [], drawn = 0, zero = null, gain = [1, 1, 1], flat = 0, low = 0, tall = 100, bump = 0.05, had = -1;
   /* the same number for the same bit of ground every time, so that walking on never shuffles the dots */
   const hash = (i, j, k) => { let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(k, 1274126177)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   /* how the ground slopes there, measured over a wider piece of it the further off it is. Near the edge of one set of heights it's mixed with the next, so that no line shows where they meet */
   const one = (l, x, y, d, o) => { const m = 40075016 * Math.cos(G.me().lat * Math.PI / 180) / 2 ** l.z / 256, w = Math.max(1, Math.min(8, Math.round(d / 160 / m))), i = Math.max(w, Math.min(l.S - 1 - w, Math.round(x))), j = Math.max(w, Math.min(l.S - 1 - w, Math.round(y))), q = j * l.S + i, a = l.a; o[0] = (a[q + w] - a[q - w]) / (2 * w * m); o[1] = (a[q - w * l.S] - a[q + w * l.S]) / (2 * w * m); };
+  /* the same sum as pick() in js/veil-ground.js, to within a hand's breadth, without working out the curve of the map afresh for every dot */
+  let Q_ = []; const ready = () => { const me = G.me(), R = Math.PI / 180, Y = (la) => (1 - Math.asinh(Math.tan(la * R)) / Math.PI) / 2, h = 0.2, y0 = me ? Y(me.lat) : 0, a = me ? Y(me.lat + h) : 0, b = me ? Y(me.lat - h) : 0; Q_ = me ? G.levels().map((l) => { const w = 2 ** l.z * 256; return { l, x: (me.lon + 180) / 360 * w - l.x0 - 0.5, kx: w / 360 / 111195, y: y0 * w - l.y0 - 0.5, k1: (a - b) / (2 * h) * w / 111195, k2: (a + b - 2 * y0) / (2 * h * h) * w / 111195 / 111195 }; }) : []; };
+  const pick = (e, no, not) => { if (!Q_.length) return null; const c = Math.cos((G.me().lat + no / 222390) * Math.PI / 180); for (const q of Q_) { const l = q.l; if (not && l.z >= not.z) continue; const x = q.x + e * q.kx / c, y = q.y + no * q.k1 + no * no * q.k2; if (x >= 9 && y >= 9 && x < l.S - 10 && y < l.S - 10) return [l, x, y]; } return null; };
   const o1 = [0, 0], o2 = [0, 0];
-  function slope(e, no, d, p) { const [l, x, y] = p; one(l, x, y, d, o1); const edge = Math.min(x, y, l.S - x, l.S - y) / (l.S * 0.16); if (edge < 1) { const r = G.pick(e, no, l); if (r) { one(r[0], r[1], r[2], d, o2); const k = Math.max(0, edge); o1[0] += (o2[0] - o1[0]) * (1 - k); o1[1] += (o2[1] - o1[1]) * (1 - k); } } return o1; }
+  function slope(e, no, d, p) { const [l, x, y] = p; one(l, x, y, d, o1); const edge = Math.min(x, y, l.S - x, l.S - y) / (l.S * 0.16); if (edge < 1) { const r = pick(e, no, l); if (r) { one(r[0], r[1], r[2], d, o2); const k = Math.max(0, edge); o1[0] += (o2[0] - o1[0]) * (1 - k); o1[1] += (o2[1] - o1[1]) * (1 - k); } } return o1; }
   function dot(k, e, no, rnd, fade) {
-    const d = Math.hypot(e, no), p = G.pick(e, no), b = G.base(); let h = 0, rel = 0, sea = 0, s = null;
+    const d = Math.hypot(e, no), p = pick(e, no), b = G.base(); let h = 0, rel = 0, sea = 0, s = null;
     if (p) { h = G.mix(p[0].a, p[1], p[2], p[0].S); if (p[0].rel) rel = G.mix(p[0].rel, p[1], p[2], p[0].S); s = slope(e, no, d, p); if (h < -3.5 || (Math.abs(h) < 0.02 && !s[0] && !s[1])) { sea = 1; h = 0; } }
     const top = h; h = p ? h - b - G.fall(d) : -G.fall(d); const r = G.ring(e, no, d); if (!sea && r[0] > h) h = r[0];
-    k *= F; A[k] = e; A[k + 1] = no; A[k + 2] = h; A[k + 3] = r[1]; A[k + 4] = rel; A[k + 5] = rnd; A[k + 6] = s && !sea ? s[0] : 0; A[k + 7] = s && !sea ? s[1] : 0; A[k + 8] = sea; A[k + 9] = fade; A[k + 10] = top;
+    /* does it stand up from the ground round it, or lie below it? That's what tells a spur from a gully on the same slope. Over a wider piece the further off it is, and at two sizes, so that there's texture on a hill as well as the shape of one */
+    let lie = 0; if (p && !sea) { const l = p[0], m = 40075016 * Math.cos(G.me().lat * Math.PI / 180) / 2 ** l.z / 256; for (const [f, w] of [[0.016, 0.55], [0.06, 0.45]]) { const q = Math.max(1.2, Math.min(40, d * f / m)), x0 = Math.max(0, p[1] - q), x1 = Math.min(l.S - 2, p[1] + q), y0 = Math.max(0, p[2] - q), y1 = Math.min(l.S - 2, p[2] + q); lie += w * (top - (G.mix(l.a, x0, p[2], l.S) + G.mix(l.a, x1, p[2], l.S) + G.mix(l.a, p[1], y0, l.S) + G.mix(l.a, p[1], y1, l.S)) / 4) / (q * m); } }
+    k *= F; A[k + 11] = lie; A[k] = e; A[k + 1] = no; A[k + 2] = h; A[k + 3] = r[1]; A[k + 4] = rel; A[k + 5] = rnd; A[k + 6] = s && !sea ? s[0] : 0; A[k + 7] = s && !sea ? s[1] : 0; A[k + 8] = sea; A[k + 9] = fade; A[k + 10] = top;
   }
   function lay() {
-    if (!look) return; const me = G.me(); n = 0;
-    if (look === 1) { const P = G.P, c = P.length / 5; if (!A || A.length !== c * F) A = new Float32Array(c * F); for (let i = 0; i < c; i++) { const q = i * 2 < c ? i * 2 : (i - Math.ceil(c / 2)) * 2 + 1; dot(i, P[q * 5], P[q * 5 + 1], P[q * 5 + 4], 0); } n = c; half = Math.ceil(c / 2); }
+    if (!look) return; const me = G.me(); n = 0; ready();
+    if (look === 1) { const P = G.P, c = P.length / 5; if (!A || A.length !== c * F) A = new Float32Array(c * F); for (let i = 0; i < c; i++) { const q = i * 2 < c ? i * 2 : (i - Math.ceil(c / 2)) * 2 + 1; dot(i, P[q * 5], P[q * 5 + 1], P[q * 5 + 4], 0); } n = c; }
     else {
       const most = Math.ceil(LEV * (2 * N + 1) ** 2 * 0.68); if (!A || A.length !== most * F) A = new Float32Array(most * F);
       /* squares inside squares, each twice as coarse as the one within it. Every dot of a coarse one is a dot of the finer one too, and the rest fade out before their edge, so there's never a line between two */
       let ox = 0, oy = 0; if (me) { zero = zero && Math.hypot(me.lat - zero.lat, me.lon - zero.lon) < 0.5 ? zero : me; ox = (me.lon - zero.lon) * 111195 * Math.cos(zero.lat * Math.PI / 180); oy = (me.lat - zero.lat) * 111195; }
-      for (let odd = 0; odd < 2; odd++) { for (let k = 0; k < LEV; k++) { const s = S0 * 2 ** k, R = N * s, last = k === LEV - 1, i0 = Math.round(ox / s), j0 = Math.round(oy / s); for (let i = i0 - N; i <= i0 + N; i++) for (let j = j0 - N; j <= j0 + N; j++) { if (!last && !(i & 1) && !(j & 1)) continue; if (((i + j) & 1) !== odd) continue; const e = (i + (hash(i, j, k) - 0.5) * 0.9) * s - ox, no = (j + (hash(i, j, k + 40) - 0.5) * 0.9) * s - oy; if (e * e + no * no > R * R || n >= most) continue; dot(n++, e, no, hash(i, j, k + 80), last ? -R : R); } } if (!odd) half = n; }
+      for (let odd = 0; odd < 2; odd++) { for (let k = 0; k < LEV; k++) { const s = S0 * 2 ** k, R = N * s, last = k === LEV - 1, i0 = Math.round(ox / s), j0 = Math.round(oy / s); for (let i = i0 - N; i <= i0 + N; i++) for (let j = j0 - N; j <= j0 + N; j++) { if (!last && !(i & 1) && !(j & 1)) continue; if (((i + j) & 1) !== odd) continue; const e = (i + (hash(i, j, k) - 0.5) * 0.9) * s - ox, no = (j + (hash(i, j, k + 40) - 0.5) * 0.9) * s - oy; if (e * e + no * no > R * R || n >= most) continue; dot(n++, e, no, hash(i, j, k + 80), last ? -R : R); } } }
     }
-    /* put in order by which way they lie, so that only what's in front is drawn: first what's at their feet, then sixteen slices. In each, half the dots come first, for a phone that is finding it hard */
-    { const W = (i) => { const k = i * F, e = A[k], no = A[k + 1]; return e * e + no * no < 2500 ? 0 : 1 + Math.floor(((Math.atan2(e, no) / TAU + 1) % 1) * 15.9999); }, c = new Uint32Array(35), w = new Uint8Array(n); for (let i = 0; i < n; i++) { w[i] = W(i) * 2 + (i >= half ? 1 : 0); c[w[i] + 1]++; } for (let i = 1; i < 35; i++) c[i] += c[i - 1]; cut = Array.from({ length: 17 }, (_, i) => [c[i * 2], c[i * 2 + 1], c[i * 2 + 2]]); if (!B || B.length !== A.length) B = new Float32Array(A.length); const at = c.slice(); for (let i = 0; i < n; i++) { const k = i * F, q = at[w[i]]++ * F; for (let j = 0; j < F; j++) B[q + j] = A[k + j]; } [A, B] = [B, A]; }
+    /* put in order by which way they lie, so that only what's in front is drawn: first what's at their feet, then sixteen slices, each in two parts, because close to there has to be more on each piece of ground */
+    { const W = (i) => { const k = i * F, e = A[k], no = A[k + 1], q = e * e + no * no; return q < 2500 ? 0 : 1 + Math.floor(((Math.atan2(e, no) / TAU + 1) % 1) * 15.9999) + (q < 120000 ? 0 : 16); }, m = 34, c = new Uint32Array(m), w = new Uint8Array(n); for (let i = 0; i < n; i++) c[(w[i] = W(i)) + 1]++; for (let i = 1; i < m; i++) c[i] += c[i - 1]; cut = Array.from({ length: m - 1 }, (_, i) => [c[i], c[i + 1]]); if (!B || B.length !== A.length) B = new Float32Array(A.length); const at = c.slice(); for (let i = 0; i < n; i++) { const k = i * F, q = at[w[i]]++ * F; for (let j = 0; j < F; j++) B[q + j] = A[k + j]; } [A, B] = [B, A]; }
     /* as the eye gets used to the dark: on flat land a slight rise counts for more, and among mountains for less. Worked out close to, further off and far away */
     const Z = [[], [], []]; for (let i = 0; i < n; i += 7) { const k = i * F; if (A[k + 8]) continue; const d = Math.hypot(A[k], A[k + 1]); if (d < 15 || d > 24000) continue; Z[d < 400 ? 0 : d < 4000 ? 1 : 2].push(Math.hypot(A[k + 6], A[k + 7])); }
     { const T = []; for (let i = 0; i < n; i += 11) { const k = i * F, d = Math.hypot(A[k], A[k + 1]); if (d > 100 && d < 14000 && !A[k + 8]) T.push(A[k + 10]); } T.sort((a, b) => a - b); if (T.length > 50) { low = T[T.length * 0.3 | 0]; tall = Math.max(40, T[T.length * 0.985 | 0] - low); } }   /* how high the land goes round here, so that the Tor is as white at the top as a mountain is */
-    const mid = Z.map((z) => (z.length > 40 ? z.sort((a, b) => a - b)[z.length * 0.8 | 0] : 0.12)); gain = mid.map((m) => Math.max(1, Math.min(4.5, Math.pow(0.17 / Math.max(m, 0.002), 0.7)))); flat = Math.max(0, Math.min(1, 1 - (Math.max(mid[0], mid[1]) - 0.025) / 0.05)); dirty = true;
+    const mid = Z.map((z) => (z.length > 40 ? z.sort((a, b) => a - b)[z.length * 0.8 | 0] : 0.12)); { const q = []; for (let i = 0; i < n; i += 9) { const k = i * F; if (!A[k + 8] && A[k] ** 2 + A[k + 1] ** 2 > 900) q.push(Math.abs(A[k + 11])); } q.sort((a, b) => a - b); bump = Math.max(0.006, q[q.length * 0.85 | 0] || 0.05); } gain = mid.map((m) => Math.max(1, Math.min(4.5, Math.pow(0.17 / Math.max(m, 0.002), 0.7)))); flat = Math.max(0, Math.min(1, 1 - (Math.max(mid[0], mid[1]) - 0.025) / 0.05)); dirty = true;
   }
-  const RISE = "uniform float Q;float up(vec2 p){float k=clamp(Q*1.6-log(max(length(p),2.5)/2.5)/9.74*.6,0.,1.);return k*k*(3.-2.*k);}";
+  /* every so often a wave goes out over the land from their feet, with two or three smaller ones behind it, and lifts the hills themselves a little as it passes (James, 1 January 2027, 09:56: "little waves and ripples come out and shift the land slightly every now and then") */
+  const RISE = "uniform float Q,T;float rip(float d){float q=log(max(d,2.5)/2.5)-mod(T*1.1,15.);return exp(-q*q*(q>0.?16.:1.1))*(.62+.38*cos(q*8.5));}float up(vec2 p){float k=clamp(Q*1.6-log(max(length(p),2.5)/2.5)/9.74*.6,0.,1.);return k*k*(3.-2.*k);}";
   /* the solid land, nearly black, so that each ridge cuts across the one behind */
-  const hills = make(CAM + RISE + "layout(location=0) in vec3 a;layout(location=3) in vec2 w;out float d;void main(){vec3 p=vec3(a.xy-O,mix(w.x,a.z,up(a.xy)));d=length(p.xy);gl_Position=cam(p);}", "in float d;out vec4 o;void main(){float f=1.-exp(-d*.000034);o=vec4(mix(vec3(.006,.010,.016),vec3(.062,.075,.135),f),1.);}");
-  const dots = make(CAM + RISE + `layout(location=0) in vec4 a;layout(location=1) in vec4 b;layout(location=2) in vec3 c_;uniform float T,S,D,L,G,M,Y;uniform vec3 X;uniform vec2 Z;out vec4 c;
+  const hills = make(CAM + RISE + "layout(location=0) in vec3 a;layout(location=3) in vec2 w;out float d;void main(){vec3 p=vec3(a.xy-O,mix(w.x,a.z,up(a.xy)));d=length(p.xy);p.z+=d*.009*rip(d);gl_Position=cam(p);}", "in float d;out vec4 o;void main(){float f=1.-exp(-d*.000034);o=vec4(mix(vec3(.006,.010,.016),vec3(.062,.075,.135),f),1.);}");
+  const dots = make(CAM + RISE + `layout(location=0) in vec4 a;layout(location=1) in vec4 b;layout(location=2) in vec4 c_;uniform float S,D,L,G,M,Y;uniform vec3 X;uniform vec3 Z;out vec4 c;
     float h1(float x){return fract(sin(x*12.9898)*43758.5453);}
     float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float q=dot(i,vec2(1.,57.));return mix(mix(h1(q),h1(q+1.),f.x),mix(h1(q+57.),h1(q+58.),f.x),f.y);}
     void main(){float id=float(gl_InstanceID),rn=fract(b.y+id*.618),s=rn*6.283,cell=min(abs(c_.y)/96.,length(a.xy)*.035);vec2 j=id<.5?vec2(0.):(vec2(h1(rn*71.+id),h1(rn*37.+id*2.))-.5)*1.5*cell;
@@ -47,31 +53,31 @@ window.VeilLights = function (gl, CAM, make, G) {
     /* the light comes from over their own shoulder, a little to one side, so that the face of every hill they look at is lit, as Fuji's is from Chigasaki */
     vec2 to=-p.xy/max(d,1.);to=vec2(to.x*.74-to.y*.67,to.x*.67+to.y*.74);float lit=max(0.,dot(n,normalize(vec3(to*.8,.34)))),sl=1.-n.z,
     /* white towards the tops, and along the edge where a hill turns away */
-    crest=smoothstep(.25,1.,(c_.z-Z.x)/Z.y)*smoothstep(.004,.05,sl),rim=pow(1.-abs(dot(normalize(vec3(-b.zw,1.)),normalize(vec3(p.xy,p.z-E)))),5.)*smoothstep(.01,.08,sl)*smoothstep(150.,600.,d),edge=c_.y>0.?1.-smoothstep(.5,.97,length(a.xy)/c_.y):1.,tw=.66+.34*sin(T*(.4+h1(rn*97.))+s*3.);
-    float g=(.10+1.25*lit*lit*lit*smoothstep(0.,.03,sl)+2.6*sl+crest*.9+rim*.8)*tw*mix(1.,.62,smoothstep(1200.,9000.,d));
-    vec3 col=mix(vec3(.30,.57,.70),vec3(.76,.90,.84),clamp(sl*4.5+lit*lit*.25,0.,1.));
-    col=mix(col,vec3(.90,.94,1.),clamp(crest*.9+rim*.5,0.,1.));
+    crest=smoothstep(.25,1.,(c_.z-Z.x)/Z.y)*smoothstep(.004,.05,sl),rim=pow(1.-abs(dot(normalize(vec3(-b.zw,1.)),normalize(vec3(p.xy,p.z-E)))),5.)*smoothstep(.01,.08,sl)*smoothstep(150.,600.,d),edge=c_.y>0.?1.-smoothstep(.5,.97,length(a.xy)/c_.y):1.,lie=clamp(c_.w/Z.z,-1.6,1.9),tone=exp(lie*1.15),tw=.66+.34*sin(T*(.4+h1(rn*97.))+s*3.);
+    float g=(.05+(.17+.95*lit*lit*lit*smoothstep(0.,.03,sl)+1.5*sl+crest*.6)*tone+max(0.,lie)*.28+rim*1.)*tw*mix(1.,.62,smoothstep(1200.,9000.,d));
+    vec3 col=mix(vec3(.30,.57,.70),vec3(.76,.90,.84),clamp(sl*2.2+lit*lit*.15+lie*.3,0.,1.));
+    col=mix(col,vec3(.90,.94,1.),clamp(crest*.75+rim*.5+max(0.,lie-.6)*.35,0.,1.));
     float bk=clamp(abs(b.x)*1.3-.14,0.,1.3)*r_;g+=bk*.42*(1.-smoothstep(700.,2200.,d));
     float cl=M*(1.-smoothstep(75.,125.,d));col=mix(col,b.x>0.?vec3(1.,.78,.36):vec3(.64,.45,1.),clamp(bk*1.6,0.,1.)*cl);g+=bk*.5*cl;
     /* flat country has nothing for the light to catch, so a low mist lies on it, and moves */
     float m_=no(p.xy/90.+vec2(T*.045,-T*.02))*.6+no(p.xy/31.+vec2(-T*.06,T*.05))*.4;m_=smoothstep(.5,.78,m_)*Y*(1.-smoothstep(.02,.07,length(b.zw)))*(1.-sea)*smoothstep(20.,90.,d)*(1.-smoothstep(2500.,7000.,d));p.z+=m_*(.4+3.2*rn*rn);g+=m_*.5*(1.-.6*rn);col=mix(col,vec3(.62,.80,.86),m_*.6);
     float gs=pow(.5+.5*sin(T*(.9+1.7*h1(rn*31.))+s*5.),6.);g=mix(g,.05+.62*gs,sea);col=mix(col,vec3(.55,.78,.88),sea);
-    p.z+=.1+d*.0016;float q=l-mod(T*1.1,15.),ring=exp(-q*q*(q>0.?26.:1.6)),v=l-S*3.4,sc=exp(-v*v*(v>0.?40.:.9))*step(0.,S);p.z+=d*.012*(ring*.35+sc)*rn;g=g*(1.+ring*.9)+ring*.1+sc*.9;
-    g*=edge*mix(.5,1.,smoothstep(60.,420.,d))*smoothstep(4.,22.,d)*(1.-smoothstep(D*.8,D*1.3+300.,d));c=vec4(col+sc*.3,clamp(g*G,0.,1.));gl_Position=cam(p);
+    p.z+=.1+d*.0016;float ring=rip(d),v=l-S*3.4,sc=exp(-v*v*(v>0.?40.:.9))*step(0.,S);p.z+=d*(.009*ring+.012*(ring*.5+sc)*rn);p.xy+=d*.003*vec2(sin(T*.5+s*7.),cos(T*.43+s*5.));g=g*(1.+ring*1.5)+ring*.12+sc*.9;
+    g*=edge*mix(.5,1.,smoothstep(60.,420.,d))*smoothstep(4.,22.,d)*(1.-smoothstep(D*.8,D*1.3+300.,d));c=vec4(col+sc*.3,1.-exp(-g*G*1.8));gl_Position=cam(p);
     /* the solid land is made of bigger pieces than the dots are, so a dot just under one of them still shows */
     float nw=gl_Position.w*mix(.985,.93,smoothstep(40.,500.,d));if(nw>3.)gl_Position.z=(nw*1.00004-3.)/nw*gl_Position.w;gl_PointSize=edge<.01?0.:L*clamp(1.6+46./(d+16.)+ring*.5+sc*1.6+sl*1.1,1.6,4.2);}`,
     "in vec4 c;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=c.a*(1.-smoothstep(.05,1.,r));o=vec4(c.rgb*a,a*.25);}");
   /* the crossing's sky: black overhead, and a cold light along the land for the hills to stand against */
-  const sky = document.createElement("style"); sky.textContent = ".hills #land{background:linear-gradient(#04070c 0,#090d18 20%,#12172b 36%,#1d2443 50%,#171d36 54%,#05070d 60%)}"; sky.media = "not all"; document.head.append(sky);
-  const va = gl.createVertexArray(), vb = gl.createBuffer(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); [[0, 4, 0], [1, 4, 4], [2, 3, 8]].forEach(([i, c, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, c, gl.FLOAT, false, F * 4, o * 4); }); gl.bindVertexArray(null);
+  const sky = document.createElement("style"); sky.textContent = "#dials [data-d=gr]{display:none!important}#dials{grid-template-columns:repeat(2,1fr)!important}.hills #land{background:linear-gradient(#04070c 0,#090d18 20%,#12172b 36%,#1d2443 50%,#171d36 54%,#05070d 60%)}"; sky.media = "not all"; document.head.append(sky);
+  const va = gl.createVertexArray(), vb = gl.createBuffer(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); [[0, 4, 0], [1, 4, 4], [2, 4, 8]].forEach(([i, c, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, c, gl.FLOAT, false, F * 4, o * 4); }); gl.bindVertexArray(null);
   return {
     hills, lay, on: () => look > 0, count: () => n, info: () => ({ look, n, drawn, gain, flat }),
     set(k) { look = k; lay(); sky.media = k ? "all" : "not all"; },
     draw(put, t, scan, far, L, solid, soft, lite, V, f, wide, moved) {
       if (!n) return; gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); if (had !== A.length) { gl.bufferData(gl.ARRAY_BUFFER, A.byteLength, gl.DYNAMIC_DRAW); had = A.length; } gl.bufferSubData(gl.ARRAY_BUFFER, 0, A, 0, n * F); dirty = false; }
-      put(dots); const u = dots.u; gl.uniform1f(u.T, t); gl.uniform1f(u.S, scan); gl.uniform1f(u.D, far); gl.uniform1f(u.L, L); gl.uniform1f(u.G, solid ? Math.min(3, 0.5 + solid * 5) : soft * 0.85); gl.uniform1f(u.M, look === 3 ? 1 : 0); gl.uniform1f(u.Y, flat); gl.uniform3fv(u.X, gain); gl.uniform2f(u.Z, low, tall);
-      gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const many = look === 1 ? 1 : lite ? 2 : 4, all = moved || Math.abs(V.f[2]) > 0.55, az = Math.atan2(V.f[0], V.f[1]), open = Math.atan(wide / 2 / f) * 1.25 + TAU / 32 + 0.06; drawn = 0;
-      cut.forEach(([a, b, c], i) => { if (i && !all) { const m = ((i - 0.5) / 16 * TAU - az + TAU * 2.5) % TAU - Math.PI; if (Math.abs(m) > open) return; } const k = (lite ? b : c) - a; if (k > 0) { gl.drawArraysInstanced(gl.POINTS, a, k, many); drawn += k * many; } });
+      put(dots); const u = dots.u; gl.uniform1f(u.T, t); gl.uniform1f(u.S, scan); gl.uniform1f(u.D, far); gl.uniform1f(u.L, L); gl.uniform1f(u.G, solid ? 2.1 : soft * 0.85); gl.uniform1f(u.M, look === 3 ? 1 : 0); gl.uniform1f(u.Y, flat); gl.uniform3fv(u.X, gain); gl.uniform3f(u.Z, low, tall, bump);
+      gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const all = moved || Math.abs(V.f[2]) > 0.55, az = Math.atan2(V.f[0], V.f[1]), open = Math.atan(wide / 2 / f) * 1.25 + TAU / 32 + 0.06; drawn = 0;
+      cut.forEach(([a, b], i) => { if (i && !all) { const m = (((i - 1) % 16 + 0.5) / 16 * TAU - az + TAU * 2.5) % TAU - Math.PI; if (Math.abs(m) > open) return; } const many = look === 1 ? 1 : i < 17 ? (lite ? 4 : 10) : lite ? 2 : 4; if (b > a) { gl.drawArraysInstanced(gl.POINTS, a, b - a, many); drawn += (b - a) * many; } });
     },
   };
 };
