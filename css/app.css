@@ -276,10 +276,10 @@ p.whatis{margin:4px 2px 16px;color:#d9d2c0;line-height:1.5}details.whatis{margin
 /* what was in the tray, over what's there now, while it fades (js/app.js, ease) */
 .sh-was{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;overflow:hidden;pointer-events:none;contain:strict}.sh-was .sh-body{overflow:hidden}
 /* where somebody is: their lantern (js/app.js, lantern()). It stands on the spot, above the lights and the mist, and nothing about it can be tapped */
-.melamp{pointer-events:none;width:0;height:0;z-index:2}.melamp>*{position:absolute}
+.melayer{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}.melamp{position:absolute;left:0;top:0;width:0;height:0}.melamp>*{position:absolute}
 .melamp i{left:-58px;top:-58px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle,rgba(255,186,92,.55),rgba(255,160,60,.2) 35%,transparent 68%);animation:me-br 3.7s ease-in-out infinite}
 .melamp u{left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,198,115,.45);background:rgba(255,180,90,.05);transition:opacity .4s}
-.melamp svg{left:-17px;top:-41px;width:34px;height:46px;fill:none;stroke:#ffcf87;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 8%;animation:me-sw 4.3s ease-in-out infinite}
+.melamp svg{left:-17px;top:-41px;width:34px;height:46px;fill:none;stroke:#ffcf87;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 8%;filter:drop-shadow(0 0 3px rgba(12,6,2,.95)) drop-shadow(0 0 7px rgba(12,6,2,.7));animation:me-sw 4.3s ease-in-out infinite}
 .melamp .d{fill:#2a1c0c}.melamp .g{fill:#5a3710}.melamp .f{fill:#ffd98f;stroke:#fff3d6;stroke-width:1}
 @keyframes me-br{50%{opacity:.68;transform:scale(.92)}}@keyframes me-sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.melamp i,.melamp svg{animation:none}}
