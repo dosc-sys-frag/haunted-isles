@@ -6,7 +6,13 @@
   if (window.Reels) Reels();
   /* A still of the map is there from the start (img/map_<county>.webp, tools/still.py). The live one is brought in once the page has settled, or as soon as somebody touches it. */
   const still = $("#costill"), rest = () => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 300 }) : setTimeout(ok, 30)));
-  await new Promise((ok) => { const go = () => ok(), ready = () => setTimeout(go, 1800); if (document.readyState === "complete") ready(); else addEventListener("load", ready); ["pointerdown", "scroll", "keydown"].forEach((t) => addEventListener(t, go, { once: true, passive: true })); });
+/* The live map is over 300 KB and hard work for a phone. Scrolling used to start it, so it held up the very pictures that they were scrolling to (James, 1 January 2027, 17:33: "what comes up is often lacking images"). Now it waits until the page is in, the map is on the screen and the pictures asked for so far have come, or until somebody touches it. Something pressed meanwhile is done when it's ready */
+  let asked = null; const early = (e) => { const b = e.target.closest && e.target.closest(".co-on,#cokinds button"); if (b) { asked = b; if (b.matches(".co-on")) box.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); } }; document.addEventListener("click", early);
+  await new Promise((ok) => {
+    const busy = () => [...document.images].some((i) => !i.complete && i.loading !== "lazy"), quiet = (n) => (n && busy() ? setTimeout(() => quiet(n - 1), 250) : ok());
+    const ready = () => setTimeout(() => { if (!window.IntersectionObserver) return ok(); const o = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { o.disconnect(); quiet(24); } }); o.observe(box); }, 1800);
+    if (document.readyState === "complete") ready(); else addEventListener("load", ready); document.addEventListener("pointerdown", (e) => { if (e.target.closest && e.target.closest("#comap,#cokinds,.co-on")) ok(); }); addEventListener("keydown", (e) => { if (e.target.closest && e.target.closest("#comap,#cokinds,.co-on")) ok(); });
+  });
   /* ---------- what is on it ---------- */
   const lib = new Promise((ok, no) => { const go = (n) => { const s = document.createElement("script"); s.src = "js/maplibre-4.7.1.js"; s.onload = ok; s.onerror = () => (n < 4 ? setTimeout(() => go(n + 1), 800 * 2 ** n) : no()); document.head.appendChild(s); }; go(0); });
   let G, A, C, style;
@@ -30,7 +36,7 @@
     await rest(); cut(); lights = Light(map, { box, clip: () => trace(), covered: () => !seen, see: () => ({ place: true, haunt: want("haunt"), stones: want("stones"), strange: want("strange"), folk: want("folk"), pin: want("haunt"), anc: want("stones"), crop: want("crop"), cropf: want("crop"), witch: false, ley: want("ley"), road: want("road"), tint: true, leyOnly: on.size > 0 && [...on].every((k) => k === "ley" || k === "road"), glow: true, cropOnly: on.has("crop"), witchOnly: false }) });
     lights.add("place", null, P); lights.add("pin", "haunt", H); lights.add("anc", "stones", S); lights.add("crop", "crop", CC); lights.add("cropf", "crop", CF); lights.lines(L);
     new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (seen) lights.refresh(); }).observe(box);
-    new ResizeObserver(() => { map.resize(); lights.size(); }).observe(box); show(); lights.ready();
+    new ResizeObserver(() => { map.resize(); lights.size(); }).observe(box); show(); lights.ready(); document.removeEventListener("click", early); if (asked) asked.click();
     if (map.loaded()) still.classList.add("off"); else map.once("idle", () => still.classList.add("off")); setTimeout(() => still.classList.add("off"), 2500);
   });
 

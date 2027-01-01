@@ -10,6 +10,8 @@
   const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" srcset="img/' + f + '_m.webp 640w, img/' + f + '.webp 1000w" sizes="(min-width:900px) 480px, 200px" style="background:#0f1614' + (at ? ";object-position:" + at : "") + '" alt="">';
   if (window.Reels) Reels();
   /* the map of the isles: a tap picks the county nearest to it, and a second tap on the same one goes to its page. With a mouse, going over it is enough to pick */
+  /* the countries that were open stay open when they come back from a county (James, 1 January 2027, 18:04) */
+  { const K = "hi-lands", D = [...document.querySelectorAll(".isl-acc details")]; let on = []; try { on = JSON.parse(sessionStorage.getItem(K)) || []; } catch (e) { /* no storage */ } D.forEach((d) => { if (on.includes(d.dataset.t)) d.open = true; d.addEventListener("toggle", () => { try { sessionStorage.setItem(K, JSON.stringify(D.filter((x) => x.open).map((x) => x.dataset.t))); } catch (e) { /* no storage */ } }); }); }
   const isl = $("#isl"), CO = [...document.querySelectorAll(".isl-card")];
   if (isl) {
     /* the shape on each card comes after the page (data/isles.json, from tools/isles.py). Until it does, the card has its name, how many places there are and the way in */
@@ -17,16 +19,15 @@
     const shapes = () => { shapes.on = shapes.on || Get($("#islfile").href).then((o) => { O = o; CO.forEach((c) => { if (!c.hidden) fill(c); }); }).catch(() => { shapes.on = null; }); };
     if (document.readyState === "complete") shapes(); else addEventListener("load", shapes);
     const svg = isl.querySelector("svg"), S = [...isl.querySelectorAll(".co")], ring = isl.querySelector(".ring"); let now = "";
-    const pick = (id) => { if (id === now) return; now = id; S.forEach((s) => s.classList.toggle("on", s.dataset.c === id)); CO.forEach((c) => { c.hidden = c.id !== "isl-" + id; if (!c.hidden) fill(c); }); const s = S.find((x) => x.dataset.c === id), b = s.getBBox(); ring.style.transform = "translate(" + s.dataset.x + "px," + s.dataset.y + "px) scale(" + Math.max(0.6, Math.hypot(b.width, b.height) / 15).toFixed(2) + ")"; };
+    /* the county that's picked is fetched at once, with the picture of its map, so that it's there when they go to it (James, 1 January 2027, 17:33: "Counties take too long to load") */
+    const ahead = (id) => { const go = () => id === now && Ahead([$("#isl-" + id).getAttribute("href"), "img/map_" + id + ".webp"], 1); if (document.readyState === "complete") setTimeout(go, 250); else addEventListener("load", go, { once: true }); };
+    const pick = (id) => { if (id === now) return; now = id; S.forEach((s) => s.classList.toggle("on", s.dataset.c === id)); CO.forEach((c) => { c.hidden = c.id !== "isl-" + id; if (!c.hidden) fill(c); }); ahead(id); const s = S.find((x) => x.dataset.c === id), b = s.getBBox(); ring.style.transform = "translate(" + s.dataset.x + "px," + s.dataset.y + "px) scale(" + Math.max(0.6, Math.hypot(b.width, b.height) / 15).toFixed(2) + ")"; };
     const near = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return S.map((s) => [s.isPointInFill && s.isPointInFill(p) ? 0 : Math.hypot(p.x - s.dataset.x, p.y - s.dataset.y), s.dataset.c]).sort((a, b) => a[0] - b[0])[0]; };
     pick(isl.dataset.first); isl.addEventListener("pointerdown", shapes); let kind = "", was = "";
     svg.addEventListener("pointerdown", (e) => { kind = e.pointerType; was = now; });
     svg.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const n = near(e); if (n[0] < 14) pick(n[1]); } });
     svg.addEventListener("click", (e) => { const n = near(e); if (n[0] > 40) return; if (n[1] === was && n[0] < 14) location.href = $("#isl-" + n[1]).getAttribute("href"); else pick(n[1]); });
   }
-  /* a row that is on the screen keeps four pictures ahead of the thumb, instead of starting each one when it is already in view */
-  const io = window.IntersectionObserver && new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const r = e.target, im = [...r.querySelectorAll("img")]; io.unobserve(r); const go = () => { const n = Math.ceil((r.scrollLeft + r.clientWidth) / ((r.firstElementChild || r).offsetWidth + 12)) + 3; im.slice(0, n).forEach((i) => { i.loading = "eager"; }); }; go(); r.addEventListener("scroll", go, { passive: true }); }), { rootMargin: "250px 0px" });
-  if (io) document.querySelectorAll("#themes .reel").forEach((r) => io.observe(r));
   /* every card here opens on the map, so the map is fetched while the page is being looked at */
   { const go = () => { Later(); setTimeout(() => Ahead(MAPPARTS), 1200); }; if (document.readyState === "complete") go(); else addEventListener("load", go); }   /* the stories first */
   const st = { k: "all", q: "", nat: "", sort: "co" };
