@@ -48,18 +48,39 @@ window.GuideCart = function (X) {
   const hash = (x) => { let h = 2166136261; for (const c of String(x)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }, dice = (h) => () => { h = (h + 0x6d2b79f5) | 0; let z = Math.imul(h ^ (h >>> 15), 1 | h); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
   /* how much a real line bends: nothing for a ley, and 1 for a lane that never goes straight */
   const bends = (l) => { let a = 0, d = 0; for (const Q of (l && l.runs) || []) for (let i = 1; i < Q.length; i++) { const x = Q[i].e - Q[i - 1].e, y = Q[i].n - Q[i - 1].n; d += Math.hypot(x, y); if (i > 1) a += Math.abs(wrap(Math.atan2(x, y) - Math.atan2(Q[i - 1].e - Q[i - 2].e, Q[i - 1].n - Q[i - 2].n))); } return d ? clamp(a / d * 1000 / 5, 0, 1) : 0.4; };
-  const SHAPE = { ley: { turns: [[1, 1], [1, 1, -0.35], [0.7, 1, 0.8]], per: 0.62, least: 42, hill: [9, 16], tight: 0.06, long: [620, 1000] }, road: { turns: [[1, -0.7, 1.2, 1], [0.8, 1, -0.6, 1.1], [1, 0.9, -0.8, 0.5, 1]], per: 0.44, least: 32, hill: [2, 7], tight: 0.085, long: [430, 800] }, trail: { turns: [[0.6, -0.7, 0.9, 1, -0.6, 1], [0.9, 0.8, -0.8, 0.7, 0.9], [-0.6, 1, 0.8, -0.7, 1, 0.8]], per: 0.42, least: 26, hill: [3, 9], tight: 0.088, long: [430, 800] } };
-  function draft_(k, r, land, bend) {
-    const H = SHAPE[k], Z = LANDS[land] || {}, side = r() < 0.5 ? -1 : 1, W = H.turns[r() * H.turns.length | 0], sum = W.reduce((a, b) => a + b, 0), all = 215 + 90 * r(), hill = () => (H.hill[0] + (H.hill[1] - H.hill[0]) * r()) * (Z.tall || 1), P = [[24 + 12 * r(), 0, 0]], mid = 1 + (r() * (W.length - 1) | 0);
+  const SHAPE = { ley: { turns: [[1, 1], [1, 1, -0.35], [0.7, 1, 0.8]], more: [[1.2, 0.8], [-0.4, 1, 1], [0.9, -0.3, 1.1], [0.6, 0.6, 0.9, 0.5], [1.3, -0.45, 0.9]], per: 0.62, least: 42, hill: [9, 16], tight: 0.06, long: [620, 1000] }, road: { turns: [[1, -0.7, 1.2, 1], [0.8, 1, -0.6, 1.1], [1, 0.9, -0.8, 0.5, 1]], more: [[1.2, -0.9, 0.7, 1], [-0.6, 1, 1, 0.9], [0.5, 0.5, -0.8, 1.2, 0.8], [1.3, -1, 1, -0.5, 1], [0.9, 1.1, -1, 1]], per: 0.44, least: 32, hill: [2, 7], tight: 0.085, long: [430, 800] }, trail: { turns: [[0.6, -0.7, 0.9, 1, -0.6, 1], [0.9, 0.8, -0.8, 0.7, 0.9], [-0.6, 1, 0.8, -0.7, 1, 0.8]], more: [[1, -1, 1, -0.8, 1, 0.7], [0.5, 0.9, -1, 1, 0.6, 0.6], [-0.9, 0.9, 1, -0.5, 0.9, 1], [1.1, -0.5, -0.5, 1.2, 1]], per: 0.42, least: 26, hill: [3, 9], tight: 0.088, long: [430, 800] } };
+  function draft_(k, r, land, bend, more) {
+    const H = SHAPE[k], Z = LANDS[land] || {}, side = r() < 0.5 ? -1 : 1, Q_ = more ? H.turns.concat(H.more) : H.turns, W = Q_[r() * Q_.length | 0], sum = W.reduce((a, b) => a + b, 0), all = 215 + 90 * r(), hill = () => (H.hill[0] + (H.hill[1] - H.hill[0]) * r()) * (Z.tall || 1), P = [[24 + 12 * r(), 0, 0]], mid = 1 + (r() * (W.length - 1) | 0);
     const rise = () => { const h = hill(), l = Math.max(16, h * (k === "ley" ? 3 : 3.4)); P.push([l, 0, h]); if (h > 7) P.push([8, 0, 0.3]); P.push([l * (Z.tall ? 1 : 1.12), 0, -h * (0.9 + 0.15 * r())]); };
     rise(); W.forEach((w, i) => { let a = w / sum * all * (w < 0 ? 0.6 + 0.9 * bend : 1) * (0.85 + 0.3 * r()); a = clamp(a, -120, 140); P.push([Math.max(H.least, Math.abs(a) * H.per), a * side, (r() - 0.5) * 3]); if (i + 1 === mid) { if (Z.zone) P.push([18, 0, 0], { zone: Z.zone, long: Z.long }, [16, 0, 0]); else if (Z.town) P.push([14, 0, 0], [24, 54 * side, 0], [34, -108 * side, 0.4], [24, 54 * side, 0], [12, 0, 0]); else rise(); } else if (r() < 0.75) rise(); else P.push([14 + 14 * r(), 0, 0]); });
     return P;
   }
-  /* the first few goes at it that a cart could really run on: no bend too sharp, a sensible length, and never running into itself */
-  const DONE = {}; function plan(q) {
-    if (q.k === "stunt") return lay("stunt"); const id = keep_(q); if (DONE[id]) return lay(q.k, DONE[id]); const H = SHAPE[q.k], b = bends(q.l); let best_ = null, low = 1e9; for (let i = 0; i < 26 && low > 0; i++) {
-      const P = draft_(q.k, dice(hash(q.n + "/" + i)), q.land, b), T_ = lay(q.k, P), S = T_.S; let bad = 0; let steep = 0; for (const z of S) { bad = Math.max(bad, Math.abs(z.k)); steep = Math.max(steep, Math.abs(z.f[2])); } bad = Math.max(0, bad / H.tight - 1) * 3 + Math.max(0, steep - 0.62) * 6 + Math.max(0, H.long[0] - T_.long, T_.long - H.long[1]) / 100; for (let a = 0; a < S.length && bad < low; a += 8) for (let c = a + 60; c < S.length - 30; c += 8) { if (a < 30 && c > S.length - 60) break; const x = S[a].p, y = S[c].p, d = Math.hypot(x[0] - y[0], x[1] - y[1]); if (d < 5 && Math.abs(x[2] - y[2]) < 4) bad += 0.15; }
-      if (bad < low) { low = bad; best_ = P; } } DONE[id] = best_; return lay(q.k, best_);
+  /* the stunt ride: the things to do come in another order and another size. The last hill, the dip and the lip are always the same, or one jump couldn't be held against another */
+  function stunts(r, land) {
+    const big = LANDS[land] && LANDS[land].tall ? 1.15 : 1, side = r() < 0.5 ? -1 : 1, up = (15 + 7 * r()) * big, P = [[20, 0, 0], [up * 2.45, 0, up], [8, 0, 0.3], [up * 2.75, 0, -up], [12, 0, 0]], flat = () => P.push([12 + 6 * r(), 0, 0]), loop = () => 6.4 + 3 * r();
+    const DO = { one: () => P.push({ loop: loop() }), two: () => P.push({ loop: 8 + 1.2 * r() }, [18, 0, 0], { loop: 6.4 + r() }), roll: () => P.push({ twist: 28 + 12 * r() }), rolls: () => P.push({ twist: 30 }, [20, 0, 0], { twist: 30 }), hill: () => { const h = 6 + 5 * r(); P.push([h * 3.2, 0, h], [h * 3.3, 0, -h]); } };
+    const LIST = [["one", "roll", "one"], ["two", "roll"], ["roll", "one", "hill", "one"], ["one", "hill", "rolls"], ["roll", "two"], ["hill", "one", "roll", "one"], ["rolls", "one"], ["one", "one", "roll"]], L = LIST[r() * LIST.length | 0]; let turned = 0;
+    L.forEach((k, i) => { DO[k](); flat(); if (i < L.length - 1) { const a = (40 + 32 * r()) * (turned ? -Math.sign(turned) : side); turned += a; P.push([Math.max(36, Math.abs(a) * 0.72), a, (r() - 0.5) * 2], [12, 0, 0]); } });
+    P.push([40, 0, 13], [46, 0, -13], [14, 0, 0], { lip: 24, up: 34 }); return P;
+  }
+  /* roughly how a go at it would turn out: the seconds it takes round a ring, or the speed it has at the lip. Only for holding one layout against another */
+  function pace(T_, k) {
+    let u = 18, sec = 0; for (const z of T_.S) { const g = z.f[2], a = -GRAV * g * (g > 0 ? 0.6 : 1) - u * u * KINDS[k].drag - 0.25 - Math.abs(z.k) * u * 0.6; u = clamp(u + a * DS / u, 9, 40); if (u < 15) u += 7; sec += DS / u; } return T_.open ? u : sec;
+  }
+  /* how far a layout is from one that a cart could really run on: no bend too sharp, a sensible length, and never running into itself */
+  function wrong(T_, k, low) {
+    const S = T_.S, H = SHAPE[k] || { tight: 0.05, long: [330, 640] }, far = T_.open ? 130 : 60; let bad = 0, steep = 0; for (const z of S) { bad = Math.max(bad, Math.abs(z.k)); if (!T_.open || !z.tag) steep = Math.max(steep, Math.abs(z.f[2])); } bad = Math.max(0, bad / H.tight - 1) * 3 + Math.max(0, steep - 0.62) * 6 + Math.max(0, H.long[0] - T_.long, T_.long - H.long[1]) / 100;
+    for (let a = 0; a < S.length && bad < low; a += 8) for (let c = a + far; c < S.length - (T_.open ? 0 : 30); c += 8) { if (!T_.open && a < 30 && c > S.length - 60) break; const x = S[a].p, y = S[c].p, d = Math.hypot(x[0] - y[0], x[1] - y[1]); if (d < 5 && Math.abs(x[2] - y[2]) < (T_.open ? 9 : 4)) bad += 0.15; } return bad;
+  }
+  /* James, 1 January 2027, 00:19: "Can we vary the stunt track", and "In fact can they all be varied". So every time the minecart's opened, all four have a new layout, and it stays the same for as long as they're riding, so that it can be learnt (fresh). A real line still bends as much as it really does, and has its country's scenery and the one thing to do there. Its first layout, from its name, is never ridden now: it's what the others are held against. A new one has to take about as long, so that a best on it is still worth something */
+  const DONE = {}, PAR = {}; let seed = 0; const fresh = () => { seed = Math.random() * 1e9 | 0; for (const k in DONE) delete DONE[k]; };
+  function first(q, b) { let best_ = null, low = 1e9; for (let i = 0; i < 26 && low > 0; i++) { const P = draft_(q.k, dice(hash(q.n + "/" + i)), q.land, b), bad = wrong(lay(q.k, P), q.k, low); if (bad < low) { low = bad; best_ = P; } } return best_; }
+  function plan(q) {
+    const id = keep_(q) + (q.land || ""), ring = q.k !== "stunt"; if (DONE[id]) return lay(q.k, DONE[id]); const b = ring ? bends(q.l) : 0, own = PAR[id] || (PAR[id] = (() => { const P = ring ? first(q, b) : KINDS.stunt.P; return { P, v: pace(lay(q.k, P), q.k) }; })()); let best_ = own.P, low = 1e9;
+    for (let i = 0; i < 48 && low > 0; i++) { const r = dice(hash(id + "/" + seed + "/" + i)), P = ring ? draft_(q.k, r, q.land, b, true) : stunts(r, q.land); let T_ = lay(q.k, P), v_ = pace(T_, q.k) / own.v;
+      for (let j = 0; ring && j < 3 && Math.abs(v_ - 1) > 0.02; j++) { const by = clamp(1 / v_, 0.8, 1.3); P.forEach((z) => { if (!z.zone) z[0] = Math.max(10, z[0] * by); }); T_ = lay(q.k, P); v_ = pace(T_, q.k) / own.v; }   /* a bit longer or shorter all over, till it takes as long */
+      const off_by = Math.max(0, Math.abs(v_ - 1) - 0.03) * 12; if (off_by >= low) continue; const bad = off_by + wrong(T_, q.k, low - off_by); if (bad < low) { low = bad; best_ = P; } }
+    DONE[id] = best_; return lay(q.k, best_);
   }
   /* what a best is kept under: this line, in this sort of country */
   const keep_ = (q) => (q.k === "stunt" ? "jump" : q.n + (q.at || "") + (q.land ? ", " + q.land : ""));
@@ -102,7 +123,7 @@ window.GuideCart = function (X) {
     const N = ["ley", "road", "trail"].map((k) => { let b = null; for (const l of (window.Veil && Veil.lines()) || []) if (l.k === k && (!b || l.d < b.d)) b = l; return { k, n: b ? (b.n === "A hollow way" ? "The nearest hollow way" : b.n) : KINDS[k].any, d: b ? b.d : 1e9, l: b }; }); N.sort((a, b) => a.d - b.d); N.push({ k: "stunt", n: KINDS.stunt.any, d: 0 }); return N;
   }
   function start(o) {
-    const a = Math.atan2(o.V.f[0], o.V.f[1]); f0 = [Math.sin(a), Math.cos(a)]; r0 = [f0[1], -f0[0]]; O.e = O.n = 0; names = look(); kind = names[0].k; on = 0; cam = null; begin(o); document.body.classList.add("pt-kn"); hands();
+    const a = Math.atan2(o.V.f[0], o.V.f[1]); f0 = [Math.sin(a), Math.cos(a)]; r0 = [f0[1], -f0[0]]; O.e = O.n = 0; fresh(); names = look(); kind = names[0].k; on = 0; cam = null; begin(o); document.body.classList.add("pt-kn"); hands();
   }
   function begin(o) { cheer(null); got = 0; done = -99; country(); const q_ = names.find((q) => q.k === kind); land = q_.land; T = plan(q_); hung = 0; settle(o); heat(); streak = 0; hit = passed = -1; tight = 0; again = false; station(); at = "lay"; t0 = idle = o.t; s = v = tip = L = laps = 0; air = off = null; sparks = []; wind = []; grown = rise = 0; turn = 0; left = 0; dim = 1; best = X.scores.best(key_()) || 0; mark(o); plant(); dress(o); read(); rustle(1.6, 120, 380, 0.13); thump(90, 50, 0.6, 0.12, 0.9); }
 /* ---------- which track ---------- James, 31 December, 10:45: "Rather than just finishing a track and pressing stop you should have an option to try another track". So whenever it's standing at the platform all four are there to press, the one it's on first */
