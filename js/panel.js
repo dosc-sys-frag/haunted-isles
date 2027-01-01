@@ -6,12 +6,12 @@
 window.Panel = function (o) {
   "use strict";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), by = o.by, MAX = 24, wide = matchMedia("(min-width:900px)");
-  const blank = () => ({ k: "", n: "", d: "", w: "", s: [] }), copy = (t) => ({ k: t.k, n: t.n || "", d: t.d || "", w: t.w || "", s: t.s.filter((x) => by(x)) });
+  const blank = () => ({ k: "", n: "", d: "", w: "", s: [] }), copy = (t) => ({ k: t.k, n: t.n || "", d: t.d || "", w: t.w || "", s: t.s.slice() });   /* every stop, known here or not: Trips.knit */
   const read = () => { try { return JSON.parse(sessionStorage.getItem(Panel.NOW)) || {}; } catch (e) { return {}; } }, keep = () => { try { sessionStorage.setItem(Panel.NOW, JSON.stringify({ k: D.k, f: afresh ? 1 : 0, m: made ? 1 : 0 })); } catch (e) {} };
   /* afresh: they have said that they want a new one. made: it was started on this visit, so it can be called "your new trip" until it has a name */
   let D = blank(), afresh = false, made = false, map = null, making = null, sheet = null;
   { const n = read(), t = n.k && Trips.get(n.k); afresh = !!n.f; made = !!n.m; if (t && t.s.length) D = copy(t); }
-  const stops = () => D.s.map((x) => by(x)), n = () => D.s.length, mi = () => (n() > 1 ? "about " + Trips.say(Trips.total(stops()) * Trips.ROAD) : ""), count = () => n() + (n() === 1 ? " stop" : " stops");
+  const stops = () => D.s.map((x) => by(x)).filter(Boolean), n = () => D.s.length, mi = () => (stops().length > 1 ? "about " + Trips.say(Trips.total(stops()) * Trips.ROAD) : ""), count = () => n() + (n() === 1 ? " stop" : " stops");
   const called = () => D.n || (made || !D.k ? "Your new trip" : Trips.title(D, stops()));
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
 
@@ -24,18 +24,18 @@ window.Panel = function (o) {
   const TH = o.theme; let begun = false; if (TH) { try { begun = sessionStorage.getItem("hi-begun") === TH.id + "/" + D.k && !!D.k; } catch (e) {} if (D.k && TH.P.every((p) => D.s.includes(p.id))) begun = true; }
   const begin = () => { if (!TH) return; begun = n() > 0; try { sessionStorage.setItem("hi-begun", TH.id + "/" + D.k); } catch (e) {} }, about = () => !!TH && !begun;
   const store = () => { D = Trips.setDraft(D); keep(); };
-  const list = Order($("#stops"), { stops, thumb, esc, move: (s) => { D.s = s; store(); if (!s.length) { const f = sheet; D = blank(); made = begun = false; keep(); if (f) f.close(); } draw(); }, open: (p) => Entry.open(p) });
+  const list = Order($("#stops"), { stops, thumb, esc, move: (s) => { D.s = Trips.knit(D.s, s, by); store(); if (!D.s.length) { const f = sheet; D = blank(); made = begun = false; keep(); if (f) f.close(); } draw(); }, open: (p) => Entry.open(p) });
   const fill = () => [["#pn", D.n], ["#pd", D.d], ["#pw", D.w]].forEach(([s, v]) => { if (document.activeElement !== $(s)) $(s).value = v; });
   function draw() {
-    const S = stops(), c = n(); $("#yname").textContent = called(); $("#pcount").textContent = c ? count() + (c > 1 ? ", " + mi() + "." : ".") : "The places that you add will be listed here.";
-    $("#swap").hidden = !Trips.list().length; $("#sort").hidden = c < 3; $("#stops").hidden = $(".pl-det").hidden = $(".pn-go").hidden = !c; $("#pn").placeholder = c ? Trips.title({ n: "" }, S) : ""; list();
+    const S = stops(), c = n(), lost = c - S.length; $("#yname").textContent = called(); $("#pcount").textContent = c ? count() + (mi() ? ", " + mi() + "." : ".") + (lost ? " " + Trips.strange(lost) : "") : "The places that you add will be listed here.";
+    $("#swap").hidden = !Trips.list().length; $("#sort").hidden = S.length < 3; $("#stops").hidden = !S.length; $(".pl-det").hidden = $(".pn-go").hidden = !c; $("#pn").placeholder = c ? Trips.title({ n: "" }, S) : ""; list();
     pn.classList.toggle("none", !c); const th = about(), up = th ? !!TH.near : !!c; bar.hidden = !up; document.body.classList.toggle("has-bar", up); document.body.classList.toggle("on-theme", th);
     const go = bar.querySelector(".btn"), sum = bar.querySelector("#barsum"); go.textContent = th ? "Make this a trip" : GO; sum.disabled = th;
-    if (th) sum.innerHTML = '<span class="bn">' + esc(TH.n) + '</span><span class="bc">' + TH.P.length + " places" + (TH.order ? " \u00b7 about " + Trips.say(Trips.total(TH.P) * Trips.ROAD) : "") + "</span>"; else sum.innerHTML = '<span class="bn">' + esc(called()) + '</span><span class="bc">' + count() + (c > 1 ? " \u00b7 " + mi() : "") + "</span>"; plot(); if (o.changed) o.changed();
+    if (th) sum.innerHTML = '<span class="bn">' + esc(TH.n) + '</span><span class="bc">' + TH.P.length + " places" + (TH.order ? " \u00b7 about " + Trips.say(Trips.total(TH.P) * Trips.ROAD) : "") + "</span>"; else sum.innerHTML = '<span class="bn">' + esc(called()) + '</span><span class="bc">' + count() + (mi() ? " \u00b7 " + mi() : "") + "</span>"; plot(); if (o.changed) o.changed();
   }
   /* the same map as on the trip's own page, made the first time that it can be seen */
   function plot() {
-    const on = n() > 0 && (sheet || (wide.matches && (!o.map || o.map()))); $(".pn-map").hidden = !on; if (!on) return;
+    const on = stops().length > 0 && (sheet || (wide.matches && (!o.map || o.map()))); $(".pn-map").hidden = !on; if (!on) return;
     if (map) return map.fit(); if (making) return; making = TripMap({ box: $("#pmap"), near: $("#pnear"), stops, go: (i) => { const p = stops()[i]; if (p) Entry.open(p); } }).then((m) => { map = m; making = null; if (!m) $(".pn-map").hidden = true; if (m && !$(".pn-map").hidden) m.fit(); });
   }
   function open(name) {
@@ -45,7 +45,7 @@ window.Panel = function (o) {
   }
   /* which trip the places are going on, changed without leaving the list */
   function swap() {
-    const l = Layer('<h3>Switch trip</h3><ul class="ly-trips"><li><button type="button" data-t=""><b>Start a new road trip</b></button></li>' + Trips.list().map((t) => { const S = t.s.map(by).filter(Boolean), me = t.k === D.k; return '<li><button type="button" data-t="' + t.k + '"' + (me ? " disabled" : "") + "><b>" + esc(me ? called() : Trips.title(t, S)) + "</b><small>" + (me ? "You're adding to this one now" : S.length + (S.length === 1 ? " stop" : " stops") + (t.d ? ", " + esc(Trips.longDate(t.d)) : "")) + "</small></button></li>"; }).join("") + "</ul>", { cls: "sheet", label: "Switch trip" });
+    const l = Layer('<h3>Switch trip</h3><ul class="ly-trips"><li><button type="button" data-t=""><b>Start a new road trip</b></button></li>' + Trips.list().map((t) => { const S = t.s.map(by).filter(Boolean), me = t.k === D.k; return '<li><button type="button" data-t="' + t.k + '"' + (me ? " disabled" : "") + "><b>" + esc(me ? called() : Trips.title(t, S)) + "</b><small>" + (me ? "You're adding to this one now" : t.s.length + (t.s.length === 1 ? " stop" : " stops") + (t.d ? ", " + esc(Trips.longDate(t.d)) : "")) + "</small></button></li>"; }).join("") + "</ul>", { cls: "sheet", label: "Switch trip" });
     l.body.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const t = b.dataset.t && Trips.get(b.dataset.t); if (t) use(t); else fresh(); l.close(); if (!t && sheet) setTimeout(() => sheet && sheet.close(), 60); });
   }
   function use(t) { D = copy(t); afresh = made = false; store(); begin(); fill(); draw(); }
@@ -67,11 +67,11 @@ window.Panel = function (o) {
   const again = () => { if (pn.querySelector(".dragging")) return; const t = D.k && Trips.get(D.k); if (D.k) { D = t && t.s.length ? copy(t) : blank(); if (!D.k) { made = false; keep(); } } fill(); draw(); };
   const saved = () => { try { sessionStorage.setItem("hi-done", D.k); } catch (e) {} }, see = () => { if (n()) { store(); if (o.go) saved(); location.href = Trips.link(D); } };
   pn.addEventListener("click", (e) => { if (e.target.closest("[data-see]")) see(); }); bar.addEventListener("click", (e) => { if (about()) { if (e.target.closest("[data-see]")) take(); return; } if (e.target.closest("[data-see]")) see(); else open(); });
-  $("#swap").addEventListener("click", swap); $("#sort").addEventListener("click", () => { const was = Trips.total(stops()), S = Trips.shortest(stops()), less = (was - Trips.total(S)) * Trips.ROAD; if (less < 1) return tell("They're in the shortest order already."); D.s = S.map((p) => p.id); store(); draw(); tell("That's about " + Trips.say(less) + " shorter."); });
+  $("#swap").addEventListener("click", swap); $("#sort").addEventListener("click", () => { const was = Trips.total(stops()), S = Trips.shortest(stops()), less = (was - Trips.total(S)) * Trips.ROAD; if (less < 1) return tell("They're in the shortest order already."); D.s = Trips.knit(D.s, S.map((p) => p.id), by); store(); draw(); tell("That's about " + Trips.say(less) + " shorter."); });
   [["#pn", "n"], ["#pd", "d"], ["#pw", "w"]].forEach(([s, k]) => $(s).addEventListener("input", (e) => { D[k] = e.target.value.trim(); store(); draw(); }));
   addEventListener("pageshow", (e) => { if (e.persisted) again(); }); addEventListener("hi-synced", again); wide.addEventListener("change", () => { if (sheet) sheet.close(); else plot(); });
   fill(); draw();
-  return { swap, key: () => D.k, where: () => (n() ? D.n || (made || !D.k ? "your new trip" : called()) : afresh ? "a new trip" : ""), take, rest, about, has: (id) => D.s.includes(id), add, use, fresh, open, again, plot, stops, last: () => by(D.s[D.s.length - 1]) || null, label: () => (n() ? "Add it to " + (D.n || (made ? "your new trip" : called())) : !afresh && Trips.list().length ? "Add it to a road trip" : "Start a road trip here") };
+  return { swap, key: () => D.k, where: () => (n() ? D.n || (made || !D.k ? "your new trip" : called()) : afresh ? "a new trip" : ""), take, rest, about, has: (id) => D.s.includes(id), add, use, fresh, open, again, plot, stops, last: () => stops().pop() || null, label: () => (n() ? "Add it to " + (D.n || (made ? "your new trip" : called())) : !afresh && Trips.list().length ? "Add it to a road trip" : "Start a road trip here") };
 };
 window.Panel.NOW = "hi-now:" + location.pathname;
 /* A place in a list or on a map: a tap reads about it over the page, with the same Add at the bottom */

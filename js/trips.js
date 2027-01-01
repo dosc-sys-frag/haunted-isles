@@ -63,8 +63,8 @@ window.Trips = (function () {
   /* the part of a picture to keep when it is cropped */
   const at = (im) => (im && im.p ? ' style="object-position:' + im.p + '"' : "");
   function card(t, by) {
-    const S = t.s.map(by).filter(Boolean), a = S.find((p) => p.im) || S.find((p) => p.et), n = S.length;
-    return '<a class="fh-trip" href="' + esc(link(t)) + '"><span class="ph">' + (a ? '<img loading="lazy" src="img/' + (a.im ? a.im.f + ".webp" : a.et.f + ".jpg") + '"' + at(a.im) + ' alt="">' : "") + route(S) + "</span><b>" + esc(title(t, S)) + "</b><small>" + [t.d ? longDate(t.d) : "", stops(n), n > 1 ? "about " + say(total(S) * ROAD) : ""].filter(Boolean).map(esc).join(" &middot; ") + '</small><span class="see">Open the trip</span></a>';
+    const S = t.s.map(by).filter(Boolean), a = S.find((p) => p.im) || S.find((p) => p.et), n = t.s.length;
+    return '<a class="fh-trip" href="' + esc(link(t)) + '"><span class="ph">' + (a ? '<img loading="lazy" src="img/' + (a.im ? a.im.f + ".webp" : a.et.f + ".jpg") + '"' + at(a.im) + ' alt="">' : "") + route(S) + "</span><b>" + esc(title(t, S)) + "</b><small>" + [t.d ? longDate(t.d) : "", stops(n), S.length > 1 ? "about " + say(total(S) * ROAD) : ""].filter(Boolean).map(esc).join(" &middot; ") + '</small><span class="see">Open the trip</span></a>';
   }
 
   /* a trip as a link, and back again. Stops that are no longer on the map are left out by whoever opens it. */
@@ -76,6 +76,14 @@ window.Trips = (function () {
     const o = {}; String(hash || "").replace(/^#/, "").split("&").forEach((p) => { const i = p.indexOf("="); if (i > 0) { try { o[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, " ")); } catch (e) { /* a broken part is left out */ } } });
     return { n: (o.n || "").slice(0, 60), d: /^\d{4}-\d\d-\d\d$/.test(o.d || "") ? o.d : "", w: (o.w || "").slice(0, 60), s: (o.s || "").split(".").filter((x) => /^[a-z0-9]{1,24}$/.test(x)).slice(0, 24) };
   }
+
+  /* A trip can have stops that this page doesn't know: places in another country, one that isn't on this copy of the site, or a list that didn't load. They're never thrown away. knit(was, now, by) puts a new order, or a shorter or longer one, back into the whole list with those left where they stood. */
+  function knit(was, now, by) {
+    const L = now.slice(), out = []; was.forEach((x) => { if (!by(x)) out.push(x); else if (L.length) out.push(L.shift()); }); return out.concat(L);
+  }
+  const strange = (n) => (n === 1 ? "One of the stops isn't on this map." : n + " of the stops aren't on this map.");
+  /* somewhere nobody can go in. A place with no gradings has a 0 there as well, and that says nothing, so those say it for themselves (private in content/places/) */
+  const shut = (p) => !!(p.shut || (p.g && p.g[0] && p.g[3] === 0));
 
   /* what a trip is called when nobody has named it: its first stop to its last */
   const title = (t, st) => t.n || (st.length > 1 ? st[0].n + " to " + st[st.length - 1].n.replace(/^The /, "the ") : st.length ? st[0].n : "A haunted road trip");
@@ -167,5 +175,5 @@ window.Trips = (function () {
   const lose = (what, it) => "You haven't got an account yet, so " + what + ' could disappear. <a href="account.html">Get a free one</a> to keep ' + (it || "it") + ".";
   const lone = () => { if (window.Account && Account.has()) return false; try { if (sessionStorage.getItem("hi-said")) return false; sessionStorage.setItem("hi-said", "1"); } catch (e) {} return true; };
   const kept = () => (lone() ? ["Saved, but it could disappear.", " " + JOIN + " to keep it", 5000] : ["Saved in", ' <a href="account.html">Your Haunted Isles</a>', 5000]);
-  return { world, extras, DEV, JOIN, lose, kept, lineId, onMap, isFav, setFav, favIds, door, setDoor, away, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { world, extras, DEV, JOIN, lose, kept, lineId, onMap, isFav, setFav, favIds, door, setDoor, away, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, knit, strange, shut, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();
