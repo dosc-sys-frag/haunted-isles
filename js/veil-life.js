@@ -13,7 +13,8 @@ window.GuideLife = function (X, PET_) {
   const bit = (k, l = 1) => PET_.bit(k, l);
 
   /* ---------- his body ---------- */
-  let lean = [0, 0], to = [0, 0], leanAt = 0, wind = 0, ph = 0, was = null, moth = null, mothAt = 0, plan = null, head = 0;
+  /* James, 1 January 2027, 07:13: "A few times it sounded like he was panting. I don't want that kind of panting noise. That was a bit too repetitive and higher." So it's only seen, and he lets out one low breath when he stops. Nothing he does may be a run of quick breaths */
+  let blown = 0, lean = [0, 0], to = [0, 0], leanAt = 0, wind = 0, ph = 0, was = null, moth = null, mothAt = 0, plan = null, head = 0;
   function body(o) {
     const { t, dt } = o, k = X.habit(), rest = !X.playing() && !X.riding() && !X.led(); MO.mouth = 0; MO.shut = 0; if (!G.want) { was = moth = null; wind = 0; return; }
     /* he comes up with his back to them already, because he was in the middle of something */
@@ -23,7 +24,7 @@ window.GuideLife = function (X, PET_) {
     if (t > leanAt) { leanAt = t + wait(3, 6, 24); to = R() < 0.25 ? [0, 0] : [0.17 * (2 * R() - 1), 0.2 * (2 * R() - 1)]; } for (const i of [0, 1]) lean[i] += (to[i] - lean[i]) * Math.min(1, dt * 1.3); if (rest) { MO.side += lean[0]; MO.tilt += lean[1]; MO.hop -= 0.03 * Math.min(1, 2.5 * Math.abs(to[0] - lean[0])); }
     /* out of breath. It goes by how far and how fast he's been, so a long throw does it and a short one doesn't */
     const v = was ? Math.hypot(G.e - was[0], G.n - was[1]) / Math.max(dt, 0.001) : 0; was = [G.e, G.n]; if (v < 90) wind = clamp(wind + dt * (0.3 * S(v, 2.5, 9) * (0.7 + PET_.heavy()) - (v < 1.5 ? 0.1 : 0)), 0, 1);
-    if (wind > 0.12 && v < 1.5) { ph += dt * (0.62 + 0.75 * wind) * (1 + 0.25 * drift(t * 0.6, 411)); if (ph > 1) { ph -= 1; if (wind > 0.25 && R() < 0.75) bit("pant", 0.5 + 0.6 * wind); } const b = 0.5 - 0.5 * Math.cos(ph * 6.283); MO.hop -= 0.045 * wind * b; MO.tilt += 0.1 * wind * b; MO.mouth = 0.55 * wind * b; }
+    if (wind > 0.12 && v < 1.5) { ph += dt * (0.62 + 0.75 * wind) * (1 + 0.25 * drift(t * 0.6, 411)); if (ph > 1) ph -= 1; if (wind > 0.35 && !X.led() && t > blown) { blown = t + 14 + 10 * R(); bit("blow", 0.6 + 0.4 * wind); } const b = 0.5 - 0.5 * Math.cos(ph * 6.283); MO.hop -= 0.045 * wind * b; MO.tilt += 0.1 * wind * b; MO.mouth = 0.55 * wind * b; }
     mothing(o, k, rest);
   }
   /* now and then a moth comes by, drawn to his light. He may not see it. If he does his head goes round after it, a little late, and sometimes he has a go at it */
@@ -46,8 +47,8 @@ window.GuideLife = function (X, PET_) {
     if (!FR.on) { if (fear > 0.4) { FR.on = t; FR.next = t + wait(3.5, 3, 11); if (t - FR.gasped > 25) { FR.gasped = t; bit("gasp"); jump(); } } }
     else if (fear < 0.2) { const long = t - FR.on; FR.on = 0; if (long > 6 && X.habit() !== "shiver") { bit("relief"); if (!X.busy() && !X.playing() && !X.habit() && R() < 0.6) setTimeout(() => G.want && !X.busy() && !X.playing() && !X.habit() && X.begin("shiver"), 1500); } }
     else if (t > FR.next) {
-      const k = other("fright", { hush: 2.6 - 2 * near, chatter: 1.3, swallow: 1.2, creak: 0.9, shallow: 0.5 + 1.5 * near, whimper: 0.4 + 0.9 * near, voice: 0.35, drip: 0.7, sniff: 0.5 }); FR.next = t + (k === "hush" ? wait(7, 6, 24) : wait(2.6, 5, 17)) * (1 - 0.5 * near);
-      if (k === "voice") { PET_.speak(0.75, "afraid"); jump(); } else if (k !== "hush") { bit(k, 0.75 + 0.35 * R()); if (k === "chatter") FR.chat = t; if (k === "swallow") FR.gulp = t; if (k === "whimper" || k === "shallow") jump(); } }
+      const k = other("fright", { hush: 2.6 - 2 * near, chatter: 1.3, swallow: 1.2, creak: 0.9, held: 0.5 + 0.9 * near, whimper: 0.4 + 0.9 * near, voice: 0.35, drip: 0.7, sniff: 0.5 }); FR.next = t + (k === "hush" ? wait(7, 6, 24) : wait(2.6, 5, 17)) * (1 - 0.5 * near);
+      if (k === "voice") { PET_.speak(0.75, "afraid"); jump(); } else if (k !== "hush") { bit(k, 0.75 + 0.35 * R()); if (k === "chatter") FR.chat = t; if (k === "swallow") FR.gulp = t; if (k === "whimper") jump(); } }
     if (t - FR.chat < 1.3) MO.tilt += 0.09 * Math.sin(t * 58) * (1 - (t - FR.chat) / 1.3); if (t - FR.gulp < 0.7) MO.hop -= 0.035 * Math.sin((t - FR.gulp) / 0.7 * Math.PI);
   }
   const flinch = () => FR.f || -9;
