@@ -640,6 +640,10 @@ Live since 28 December 2026, 20:35. Built that day, after two rounds of mock-ups
 - **No big filled buttons** ("the read more CTA is massive and needs reducing"). "Read about it" is a blue tint with an outline, like a chosen filter.
 - **How the map looks, the sound and Where am I are one quiet control** (`.fabs`), and the map's credit starts folded into its "i".
 
+### When an iPhone leaves the bar halfway up
+
+An iPhone moves the page to make room for its keyboard and sometimes doesn't move it back, so everything fixed to the screen stays as high as the keyboard was (James, 1 January 2027, 17:05). It's a fault in iOS that other sites have too: https://developer.apple.com/forums/thread/800154 . `js/adrift.js`, which only an iPhone or an iPad fetches, moves the page one pixel and back when a box for typing is left, and then measures. If there's still a gap, `<html>` gets the class `adrift` and `--drop`, and one line in `css/base.css` moves the bar, the lantern and the trays down by that much. **Anything new that's fixed to the foot of a phone's screen goes in that line.** Test: `python3 tools/test/keyboard.py`. It pretends, because Chrome on a computer doesn't have the fault.
+
 ## The two controls on the map
 
 The row at the top decides **what** is on the map and in the list. The button on the right decides **how** the map looks (lights or heat map, towns and roads, and mist). A new kind of place goes in the row, never in the panel.

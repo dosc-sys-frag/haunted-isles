@@ -52,6 +52,8 @@
   const btn = nav.querySelector(".sn-more");
   /* on a phone the lantern stands by itself and not inside the bar. It was a fixed thing inside a fixed thing, and an iPhone shook it about whenever Safari's own bar grew or shrank (James, 31 December 2026, 17:34: "juddering all over the show"). Whatever hides the bar has to hide .sn-more as well */
   { const wide = matchMedia("(min-width:900px)"), home = () => (wide.matches ? nav.querySelector(".sn-links") : document.body).append(btn); home(); wide.addEventListener("change", home); }
+  /* an iPhone can leave the bar halfway up the screen after its keyboard has gone. js/adrift.js puts it back, and only an iPhone or an iPad fetches it */
+  if (window.visualViewport && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) { const get = () => { const s = document.createElement("script"); s.src = "js/adrift.js"; document.head.append(s); }; document.readyState === "complete" ? get() : addEventListener("load", get); }
   const set = (open) => { menu.hidden = shade.hidden = !open; btn.setAttribute("aria-expanded", open); if (open) document.querySelectorAll(".toast").forEach((t) => t.remove()); /* a message still showing would sit behind the menu */ };
   btn.addEventListener("click", () => set(menu.hidden));
   /* down a long page the lantern gets out of the way of the words, and comes back as soon as they scroll up again */
