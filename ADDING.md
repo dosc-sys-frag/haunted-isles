@@ -1163,6 +1163,16 @@ The two ends of the crossing are places to go round in Second sight since 1 Janu
 - **A strip for finding what a phone struggles with** (`js/veil-try.js`, 1 January 2027): `visit-chigasaki.html?try=1`. It shows how many pictures a second the phone manages, and switches the sound, the land in lights and the drawing of ghosts and the spirit guide off and on. It's only fetched with `?try` on the address and is never linked to. Take it away once the fault with the spirit guide and "Take me there" is found.
 - **Every breath sound shares one echo** (`echo_` in `js/veil-sound.js`). Each used to make its own, and two or three were running at once whenever somebody was near a ghost with the guide out.
 
+## Land and sea in Second sight: on the test site only
+
+James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.
+
+- **`js/veil-sea.js`** is fetched three seconds after the page is up, after `js/veil-land.js`, whose reader of the map's own files it uses (`GuideLand.tile`). It asks OpenFreeMap for the sea within about seven miles, one to four files, and paints it into one small picture. It's made again when somebody has gone three miles. Inland the picture is empty and nothing changes.
+- **The land's dots read the picture** (`sea()`, `W` and `B` in `js/veil-lights.js`): on the sea they're dark, with a slow glint on a few of them, and where land meets sea they're a thin pale line. The heights alone can't say where the sea is: off Chigasaki they were taken from space and the water isn't level.
+- **Rivers and lakes are left as land.**
+- **`veil.html` may fetch 227 KB now, where it was 225** (`tools/heavy.py`), for the dozen lines that read the picture. James has been told.
+- It's in ordinary Second sight as well as the two ends, so **it needs James's word before it goes live,** with the rest of `js/veil-lights.js`.
+
 ## One site at both ends: a pilot, on the test site only
 
 James, 1 January 2027: "One site and one way of doing things, for people at both ends", and of the map, "using the same engine and everything that we're doing there. Don't start treating this differently." His list is in `claude/BRIEF-one-site-two-ends.md`. **None of it goes live until he says so.**
