@@ -165,7 +165,7 @@
   function loom() {
     const p = LAY.places && !(aim && aim.test) && !document.body.classList.contains("trying") ? DATA.g.places.filter((x) => x.wl).map((x) => ({ x, d: lay(x.lon, x.lat).d })).filter((q) => q.d < 4000).sort((a, b) => a.d - b.d)[0] : null, id = p ? p.x.id : null; if (id === (big && big.id)) return;
     if (!id) { big = null; land.walls(null); return; } if (BIG[id]) { if (BIG[id].parts) { big = BIG[id]; land.walls(big); } return; }
-    BIG[id] = {}; fetch("data/walls/" + id + ".json").then((r) => { if (!r.ok) throw Error(id); return r.json(); }).then((d) => { BIG[id] = Object.assign(d, { id, p: p.x }); if (S.on && S.me) loom(); }).catch(() => { delete BIG[id]; });
+    BIG[id] = {}; fetch("data/walls/" + id + ".json").then((r) => { if (!r.ok) throw Error(id); return r.json(); }).then((d) => Later.get("wallslib").then(() => d)).then((d) => { /* what draws it is only fetched when there's one to draw */ BIG[id] = Object.assign(d, { id, p: p.x }); if (S.on && S.me) loom(); }).catch(() => { delete BIG[id]; });
   }
   /* where one of them is now. The drummer goes along the wall and back, at a slow walk, and stands a while at each end */
   function spot(s, t) {
