@@ -18,7 +18,7 @@
   try { N = await NP; } catch (e) { /* the calendar notes are extra */ }
   const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean);
   await Promise.all(S.map((p) => More(p).catch(() => { p.visit = p.visit || "Check that you can get to it before you set off."; p.near = []; p.src = []; })));
-  if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on the map any more.</p><p><a class="btn" href="plan.html#new">Plan another</a></p></div>'; return; }
+  if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on this map.</p><p><a class="btn" href="plan.html#new">Plan another</a></p></div>'; return; }
 
   /* the picture at the top is square, like the ones at the stops: an old print if one is near enough to square, or else a photograph from further along the way, so that it isn't the first stop's twice over */
   let name = Trips.title(T, S); const nearly = (p) => p.et && p.et.w / p.et.h > 0.72 && p.et.w / p.et.h < 1.4, lead = S.find(nearly) || S.slice(1).find((p) => p.im) || S.find((p) => p.im || p.et), etched = !!lead && (nearly(lead) || !lead.im);
@@ -30,7 +30,7 @@
     (T.w || T.d ? '<p class="tp-who">' + [T.w ? esc(T.w) : "", T.d ? esc(Trips.longDate(T.d)) : ""].filter(Boolean).join("<br>") + "</p>" : "") +
     '<ul class="facts" id="tfacts"></ul><p class="tp-join" id="tjoin" hidden>' + Trips.lose("this trip") + "</p></div></header>";
   h += '<div class="wrap tp-body">';
-  if (gone) h += '<p class="tp-note">' + (gone === 1 ? "One of the stops is no longer on the map." : gone + " of the stops are no longer on the map.") + "</p>";
+  if (gone) h += '<p class="tp-note">' + Trips.strange(gone) + "</p>";
   h += '<div class="tp-map" id="tmap" role="img" aria-label="The route on a map"></div><p class="tp-quiet tp-near" id="tnear"></p><p class="cred tp-mapcred">Map: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>';
 
   h += '<div class="tp-ord"><div id="torder"><p class="tp-quiet" id="tools"><button type="button" id="tshort">Put them in the shortest order</button><button type="button" id="tedits" aria-pressed="false">Edit</button></p><ol class="pl-stops calm" id="tstops" aria-label="The stops, in order"></ol><p class="tp-quiet"><button type="button" id="tall" hidden></button></p></div><div class="tp-do"><span class="tp-legs" id="tlegs"></span><p class="tp-quiet tp-kept" id="tkept" role="status" hidden></p><p class="tp-quiet" id="tedit"></p></div></div><div class="tp-send" id="tsend" hidden></div><p class="count" id="tmsg" role="status"></p><div class="tp-undo" id="tundo" role="status"></div>';
@@ -57,7 +57,7 @@
     return '<li data-stop="' + p.id + '" class="tp-stop' + (pic ? "" : " bare") + '">' + (pic ? no + pic : "") + '<div class="tp-text">' + (pic ? "" : no) + "<h3>" + esc(p.n) + '</h3><p class="pl">' + esc(p.pl) + "</p>" +
       (brief ? '<p class="tp-say">' + esc(p.story) + "</p>" : '<p class="tag">' + esc(p.tag) + "</p>") +
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
-      (p.g && p.g[3] === 0 ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
+      (Trips.shut(p) ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
       '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read about it') + "</a></p></div>" + (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") + "</li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1]) * Trips.ROAD) + "</li>" : "");
   }
@@ -81,7 +81,7 @@
   let fit = () => {}, editing = false, whole = false; const FEW = 6;
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
   const smooth = () => (matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"), long = () => S.length > FEW + 1;
-  const put = (ids) => { const k = keepIt(); S = ids.map((x) => by[x]); T.s = ids; const t = Trips.get(k); Trips.save({ k, n: t.n, d: t.d, w: t.w, s: ids }); history.replaceState(history.state, "", Trips.link(T)); mine = Trips.get(k); list(); paint(); fit(); openDiary(); };
+  const put = (ids) => { const k = keepIt(); S = ids.map((x) => by[x]); T.s = ids = Trips.knit(T.s, ids, (x) => by[x]); const t = Trips.get(k); Trips.save({ k, n: t.n, d: t.d, w: t.w, s: ids }); history.replaceState(history.state, "", Trips.link(T)); mine = Trips.get(k); list(); paint(); fit(); openDiary(); };
   let undo = 0; const told = (say, was) => { const u = $("#tundo"); clearTimeout(undo); u.innerHTML = "<span>" + say + "</span>" + (was ? '<button type="button">Undo</button>' : ""); u.classList.add("on"); if (was) u.querySelector("button").onclick = () => { u.classList.remove("on"); put(was); }; undo = setTimeout(() => u.classList.remove("on"), 8000); };
   const rows = Order($("#tstops"), { last: true, stops: () => S, thumb, esc, fixed: () => !mine, most: () => (whole || editing || !long() ? S.length : FEW), open: (p) => $('#tlist [data-stop="' + p.id + '"]').scrollIntoView({ block: "start", behavior: smooth() }), move: (ids) => {
     const was = S.map((p) => p.id), out = was.find((x) => !ids.includes(x)); put(ids); if (out) return told(esc(by[out].n) + " taken out.", was);
@@ -105,7 +105,7 @@
   const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); const f = $("#tfacts"); if (mine && !f.querySelector(".sv")) f.insertAdjacentHTML("beforeend", SAVED);
     $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add places</a><a href="plan.html#k=' + mine.k + '&amp;name">Name and date</a>' + QUIET : '<button type="button" data-keep>Keep this trip to change it</button>' + QUIET; list(); Keep.line($("#tkept"), { k: mine && mine.k, stops: S });
     $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#new">Start another trip</a><span class="tp-quiet"><a href="plan.html">All your trips</a><a href="diary.html">Your ghost diary</a><button type="button" id="tdel">Delete this trip</button></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
-  const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: S.map((p) => p.id) }); ending(); } return mine.k; };
+  const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: T.s }); ending(); } return mine.k; };
   ending();
   /* arriving from Done, or from a suggested trip that has just been taken whole */
   try { if (mine && sessionStorage.getItem("hi-done") === mine.k) { sessionStorage.removeItem("hi-done"); told("Saved. It's in your trips."); } } catch (e) {}
