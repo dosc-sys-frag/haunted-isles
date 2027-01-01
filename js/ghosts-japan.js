@@ -1,7 +1,7 @@
 /* The Haunted Isles: the ghosts of Chigasaki. A trial, on the test site only (ghosts-japan.html). Nothing else fetches this yet.
    James, 1 January 2027: the brief is claude/BRIEF-chigasaki-ghosts.md in the project. It works as js/veil-ghosts.js and js/veil-pet.js do: soft lights that forget what shape they were, drift off, and gather somewhere else. Limbs are jointed and their bones never change length, one part leads and the rest follows, and nothing only fades.
    This is the woman, and she comes in two ways:
-     hand   for the What-Time Bridge: a wet hand over the edge, then her hair, then her
+     hand   for the What-Time Bridge: wet, and she rises whole out of the dark and sinks the same way
      print  for Okiku, as the old paintings have her: loose hair, a pale kimono, hands that hang from the wrists, and no feet
    She's only there. She doesn't ask for anything or wait to be answered (James, 12:17: "They just come up and they're there and they're doing stuff"). The others are in js/ghosts-folk.js and js/ghosts-serpent.js.
    She's a model in the round: x across (to the right of the picture), y up from where her feet would be, z towards you, all in her own height. So when she turns, she turns.
@@ -98,14 +98,13 @@ window.GhostsJapan = (function () {
       else if (S.ph === "come") { if (p > 6) phase(S, "up"); }
       else if (S.ph === "up") { T.nod = p < 4.2 ? 0.02 : 0.32; T.lid = p < 4.2 ? 1 : 0.2; T.turn = p < 4.2 ? -T.yaw * 0.9 : p < 7.5 ? S.side * 0.8 : 0; T.x += p > 5 && p < 5.04 ? S.side * 0.03 : 0; if (p > 9.5) phase(S, "leave"); }
       else if (S.ph === "leave") { if (S.fresh) { shape(S, 0, 4.4, 2.9); T.nod = 0.45; } if (p > 7) { S.len = rnd(1.2, 2.4); phase(S, "gone"); } } },
-    /* first only the hand, feeling for the edge. Then she pulls herself up on it, in two goes, looks about, comes a little nearer, and goes down again. The hand is the last of her to go */
+    /* She rises whole out of the dark, hair and all together, looks about, comes a little nearer, and sinks the same way. She used to come up over an edge, hand first, and the hand was the last of her to go, but with no bridge drawn for it to hold it looked like a piece left lying on the ground (James, 1 January 2027, 18:12: "This ghost glitches in quite a few places", and 18:30) */
     hand(S) { const T = S.T, p = S.pt;
       if (!S.ph) phase(S, "gone"), (S.len = 0.5);
-      if (S.ph === "gone") { if (S.fresh) { S.side = S.hx == null ? -1 : -S.side; S.at = S.side * rnd(0.02, 0.16); S.hx = S.at + S.side * rnd(0.12, 0.155); T.x = S.x.x = S.at; S.x.v = 0; T.y = S.y.x = -1.1; S.y.v = 0; T.yaw = -S.side * 0.5; T.turn = 0; T.nod = 0.35; T.lid = 0; T.smile = 0; T.near = 0; T.lean = 0; S.lift = 0; } if (p > S.len) { phase(S, "feel"); S.handMode = 1; S.handSince = S.t; } }
-      else if (S.ph === "feel") { S.lift = smooth(p / 2.1); if (p > 1.5 && !S.mode) shape(S, 1, 2.9, 1.5); if (p > 3.5) phase(S, "rise"); }
-      else if (S.ph === "rise") { T.y = p < 2 ? -0.79 : -0.475; T.lean = S.side * (p < 2 ? 0.1 : 0.05); T.nod = p < 2.6 ? 0.34 : 0.05; if (p > 2.8) { T.turn = -T.yaw * 0.8; T.lid = 1; } if (p > 4.6) phase(S, "look"); }
-      else if (S.ph === "look") { const n = Math.floor(p / 4.3); /* looks at you, looks away along the water, and comes a bit nearer */ T.near = [0, 0.05, 0.2][n] || 0; T.turn = n === 1 ? S.side * 1.1 : -T.yaw * 0.8; T.nod = n === 1 ? 0.14 : 0.02; T.roll = [0, 0.12, -0.08][n] * S.side || 0; T.smile = n === 2 ? 0.8 : 0.2; T.lean = S.side * (0.05 - 0.05 * n); if (p > 12.9) phase(S, "sink"); }
-      else if (S.ph === "sink") { if (S.fresh) T.smile = 0.5; if (p > 0.9) { T.y = -1.1; T.near = 0; T.roll = 0; T.lid = 0.5; } if (p > 2.3 && S.mode) shape(S, 0, 1.6, 1.4); if (p > 4.3 && S.handMode) { S.handMode = 0; S.handSince = S.t; } if (p > 3.9) S.lift = 1 - smooth((p - 3.9) / 2.4); if (p > 6.8) { S.len = rnd(1.2, 2.4); phase(S, "gone"); } }
+      if (S.ph === "gone") { if (S.fresh) { S.side = S.hx == null ? -1 : -S.side; S.at = S.hx = S.side * rnd(0.02, 0.16); T.x = S.x.x = S.at; S.x.v = 0; T.y = S.y.x = -0.42; S.y.v = 0; T.yaw = -S.side * 0.5; T.turn = 0; T.nod = 0.35; T.lid = 0; T.smile = 0; T.near = 0; T.lean = 0; T.roll = 0; T.arms = ["hang", "hang"]; S.lift = 0; } if (p > S.len) { phase(S, "rise"); shape(S, 1, 2.9, 1.5); S.handMode = 1; S.handSince = S.t; } }
+      else if (S.ph === "rise") { T.y = 0; T.nod = p < 2.6 ? 0.34 : 0.05; if (p > 2.8) { T.turn = -T.yaw * 0.8; T.lid = 1; } if (p > 4.6) phase(S, "look"); }
+      else if (S.ph === "look") { const n = Math.floor(p / 4.3); /* looks at you, looks away along the water, and comes a bit nearer */ T.near = [0, 0.05, 0.2][n] || 0; T.turn = n === 1 ? S.side * 1.1 : -T.yaw * 0.8; T.nod = n === 1 ? 0.14 : 0.02; T.roll = [0, 0.12, -0.08][n] * S.side || 0; T.smile = n === 2 ? 0.8 : 0.2; T.lean = S.side * (0.05 - 0.05 * n); T.arms = n === 2 ? ["reach", "hang"] : ["hang", "hang"]; if (p > 12.9) phase(S, "sink"); }
+      else if (S.ph === "sink") { if (S.fresh) { T.smile = 0.5; T.arms = ["hang", "hang"]; } if (p > 0.9) { T.y = -0.42; T.near = 0; T.roll = 0; T.lid = 0.5; } if (p > 1.2 && S.mode) { shape(S, 0, 1.6, 1.4); S.handMode = 0; S.handSince = S.t; } if (p > 5.2) { S.len = rnd(1.2, 2.4); phase(S, "gone"); } }
     }
   };
 
@@ -124,7 +123,7 @@ window.GhostsJapan = (function () {
   /* ---------- drawing her ---------- x and y: where her feet would be (or the edge that she comes up over). h: her height. o.most: how much of a shape she may have, 0 to 1, by how far off she is */
   function draw(c, kind, x, y, h, t, a, o = {}) {
     const key = o.key || kind, S = who[key] && who[key].kind === kind ? who[key] : born(key, kind, t), K = S.M.K; if (o.fixed) { if (!S.set) { S.set = true; let T = t - 9; S.t = T; S.since = T; for (let i = 0; i < 400; i++) step(S, (T += 0.0225)); } } else step(S, t);
-    if (a < 0.01) return S; const most = o.most == null ? 1 : o.most, edge = kind === "hand", B = c.getTransform(), k0 = B.a, was = c.globalCompositeOperation; h *= 1 + S.near.x; y += edge ? 0 : S.near.x * 0.25 * h;
+    if (a < 0.01) return S; const most = o.most == null ? 1 : o.most, edge = false /* nobody comes up over an edge any more */, B = c.getTransform(), k0 = B.a, was = c.globalCompositeOperation; h *= 1 + S.near.x; y += edge ? 0 : S.near.x * 0.25 * h;
     const few = h < 90 ? 3 : h < 180 ? 2 : 1, more = few === 1 ? 1 : few === 2 ? 1.5 : 1.9, br = Math.sin(t * 0.9) * 0.5 + 0.5;
     const OUT = { back: [], light: [], ink: [], front: [], top: [] };
     /* a soft mark, longer one way than the other. X, Y in her height; l and s: half its length and half its width; n: the way it lies */
