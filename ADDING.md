@@ -616,7 +616,9 @@ Two different places less than 300 m apart are stopped as the same place. If the
 
 ## The Places page
 
-James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible". It had grown to 67 screens, with seventeen rows the same size and four sets of controls on top. It has three faces now, each with an address, so that Back works: the front (search and Filter, the row for the season, the scariest, the counties, the theme tiles, one button), a theme (`places.html#t-road`), and the list of everything (`#every`), which a search or a filter opens as well. `face()` in `js/places.js` decides which one shows. The words of every place are linked from `places/`, for search engines.
+James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible". It had grown to 67 screens, with seventeen rows the same size and four sets of controls on top. It has three faces now, each with an address, so that Back works: the front (search and Filter, the counties, "See all", the scariest, the next night out, the theme tiles), a theme (`places.html#t-road`), and the list of everything (`#every`), which a search or a filter opens as well. `face()` in `js/places.js` decides which one shows. The words of every place are linked from `places/`, for search engines.
+
+**The counties come first, and every county with a page is named there as a plain link, under its country** (James, 1 January 2027, 15:52: "put the counties at the top of places, and reorganise that page so it makes sense hierarchically"). That's what most people come to choose, and it's how search engines get from Places to the counties. "See all" is straight after them, for somebody whose county has no page yet. The Christmas row is off. A row for a season, if there's another, goes after the counties, never before. Headings are in order: one `h1` that says what the page is, `h2` for each part, `h3` for a country.
 
 **Before adding anything to a page:** say what it's for and what it replaces. One set of controls, next to the thing it controls. Pictures or a map on the first screen, not buttons. A row for the few things that matter most, tiles for the rest. A county's page follows the same idea: nothing lies over the map, the key under it is the filter, and a part of the county is shown from its own heading ("On the map").
 
@@ -1152,6 +1154,8 @@ The two ends of the crossing are places to go round in Second sight since 1 Janu
 - **A scan in a visit isn't kept** with the ghosts somebody has found, because they haven't been there.
 - **Never give the exact spot** of the tanuki's grave, the Jizo that cried or the one that got thin: they're at people's homes. The pins are rough on purpose.
 - **Checks:** `python3 tools/test/visit.py`.
+- **A strip for finding what a phone struggles with** (`js/veil-try.js`, 1 January 2027): `visit-chigasaki.html?try=1`. It shows how many pictures a second the phone manages, and switches the sound, the land in lights and the drawing of ghosts and the spirit guide off and on. It's only fetched with `?try` on the address and is never linked to. Take it away once the fault with the spirit guide and "Take me there" is found.
+- **Every breath sound shares one echo** (`echo_` in `js/veil-sound.js`). Each used to make its own, and two or three were running at once whenever somebody was near a ghost with the guide out.
 
 ## The land in lights
 

@@ -15,6 +15,7 @@ window.Visit = (function () {
     if (p) { const a = 200 * RAD, m = (p.near || 12) + 150; at = { lat: p.lat + m * Math.cos(a) / 111195, lon: p.lon + m * Math.sin(a) / (111195 * Math.cos(p.lat * RAD)), face: 20, tilt: -2 }; }
     $("#far").value = V.far || 14; $("#up").value = V.up || 30; $("#up").oninput(); K.far(); S.nocam = true; K.begin(at); if (p) setTimeout(() => S.on && K.lead(K.goal(p)), 1800);
     setTimeout(() => document.body.classList.add("here"), 500); setTimeout(ghosts, 3500);
+    if (Q.has("try")) document.head.append(Object.assign(document.createElement("script"), { src: "js/veil-try.js" }));   /* a strip for finding what a phone struggles with: test site only */
   }
   /* the ghosts that are only in Japan come once the land is up, and sooner if they're wanted */
   const LIBS = { hand: "japanlib", print: "japanlib", bride: "japanlib", nobride: "japanlib", serpent: "serpentlib" }, lib = (k) => LIBS[k] || "folklib"; let drawn = {};
