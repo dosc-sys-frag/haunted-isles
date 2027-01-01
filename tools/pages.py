@@ -150,7 +150,7 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 <details><summary>Who took the pictures <small id="crn"></small></summary><div><input type="search" id="crq" placeholder="Find a picture or a photographer" aria-label="Find a picture or a photographer"><ul id="credits" class="crl"></ul></div></details>
 <p class="legal"><a href="privacy.html">Privacy and terms</a></p></div></div></section>'''
 page('about.html','about','About','Ghosts, strange lights and old stones in England, Scotland, Wales and Ireland.',about)
-legal=sec('','Privacy and terms','Last changed on 30 December 2026.','''
+legal=sec('','Privacy and terms','Last changed on 1 January 2027.','''
 <div class="sect"><h3>In short</h3>
 <ul><li>You can use the site without an account. It has no cookies, analytics or tracking.</li>
 <li>If you join, the site keeps your email address and what you save. You can delete your account, and everything in it, at any time, at the bottom of <a href="account.html">Your Haunted Isles</a>.</li>
