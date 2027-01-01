@@ -53,6 +53,12 @@ These are things he has really said about earlier pieces, so that you know how h
 - "Hate this" (of the line under a title: "The girls on the farms made the ears for the horse's skull themselves, and they were still terrified when it came to the door")
 - "This line sucks - remove it" (of a last line, "The girls would go over to have a look at her, and they were still frightened", which told you what to feel after a picture that had already done it)
 - And of ones he liked: "It gets so much of it right." "A really great way to finish it." "Pretty darn, not quite perfect, but as close as we're going to get it."
+- "This is very flat: and both men got what they'd wished for and slightly incongruent in the way it's told" (straight after the Devil had run out of a barn shouting)
+- "If this is the last line it's also pretty flat: After that his nephew gave up"
+- "Woodstock comes across as quite confusing" (of a piece that opened with a man looking under a bed for a dog that nobody had been told about, and jumped about in time)
+- "That sounds bonkers. I know what it means, but a reader coming in doesn't know what that means" (of a first sentence, "A lot of Edinburgh is underneath the rest of it")
+- "That doesn't make sense as an opening" (of "In Argyll a ghost usually belongs to one of the old families, and it's been with them for so long that it's nearly one of them")
+- "I think you've got into a bit of a tick" (of three county openings that each began with a puzzling claim about the whole county)
 
 For each piece you're given, read it once, straight through. Then answer in one of two ways:
 
