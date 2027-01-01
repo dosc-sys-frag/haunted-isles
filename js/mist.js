@@ -34,7 +34,8 @@ void main(){
   gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, "p"); const pl = gl.getAttribLocation(P, "p"); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
   const U = {}; for (const k of ["size", "t", "fade", "calmth", "org", "w", "box", "act", "near"]) U[k] = gl.getUniformLocation(P, k);
   /* how much is going on, everywhere: painted once into a small picture of the islands */
-  const X0 = 0.462, X1 = 0.51, Y0 = 0.27, Y1 = 0.345; let ready = false, dead = false;
+  /* another island's map has its own small picture, round its own places: without one there was no mist there at all (James, 1 January 2027, 17:51: "Look at the difference in fog between uk and japan") */
+  const [X0, X1, Y0, Y1] = (window.ISLE || {}).fog || [0.462, 0.51, 0.27, 0.345]; let ready = false, dead = false;
   function activity(pts, lines) {
     const s = 512, x = document.createElement("canvas"); x.width = x.height = s; const g = x.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, s, s); g.globalCompositeOperation = "lighter";
     const at = (p) => [(p[0] - X0) / (X1 - X0) * s, (p[1] - Y0) / (Y1 - Y0) * s], dot = (p, r, a) => { const [u, v] = at(p), q = g.createRadialGradient(u, v, 0, u, v, r); q.addColorStop(0, "rgba(255,0,0," + a + ")"); q.addColorStop(0.5, "rgba(255,0,0," + a * 0.32 + ")"); q.addColorStop(1, "rgba(255,0,0,0)"); g.fillStyle = q; g.fillRect(u - r, v - r, r * 2, r * 2); };

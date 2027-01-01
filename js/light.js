@@ -58,7 +58,8 @@ window.Light = function (map, opt) {
   }
   /* With the whole country on the screen the lights lie on top of each other, and all that light added together burned out to white (James, 27 December 2026).
      So each light knows how crowded it is, by the kinds that are showing, and when the map is zoomed right out it draws in and dims by that much. From zoom 6.6 inwards nothing is changed. */
-  const FAR0 = 5.2, FAR1 = 6.6, REACH = 0.0013, CROWD = { place: 1, pin: 0.6, anc: 0.35, crop: 0.12, cropf: 0.3, hollow: 0.3 }, kin = (p) => p.sort === "place" ? p.k : p.sort;
+  /* Another island can be one town's worth of places, which burn together from much closer in (James, 1 January 2027, of Chigasaki: "This shouldn't be burning out"). Its own map says where the same rule starts and stops, and how near counts as crowded (ISLE.crowd, from tools/visit.py) */
+  const [FAR0, FAR1, REACH, MORE_, LOW_] = (window.ISLE || {}).crowd || [5.2, 6.6, 0.0013, 1, 1], CROWD = { place: 1, pin: 0.6, anc: 0.35, crop: 0.12, cropf: 0.3, hollow: 0.3 }, kin = (p) => p.sort === "place" ? p.k : p.sort;
   /* From far out every place is the same cold blue, most of them faint and a few bright, so that the map gets deeper and not more colourful as places are added, and the lines are the only other colour
      (James, 27 December 2026: "it looks more like a Christmas tree"). The colours of the kinds come through between these two zooms, or straight away when somebody taps a kind (see().tint). */
   const COLD0 = 5.9, COLD1 = 7.4; let tint = -1;
@@ -112,7 +113,7 @@ window.Light = function (map, opt) {
       if (p.hit) { const q = (t - p.hit) / 1500; if (q < 1) br += (1 - q) * (1 - q) * 0.9; else p.hit = 0; }
       const mine = sel && p.sort === "place" && p.id === sel, dim = (sel || spot) && !mine ? 0.5 : 1, apart = p.sp || p.sort === "ghost" ? clamp((z - PART[0]) / (PART[1] - PART[0]), 0, 1) : 0, a = Q[2] * p.f * (p.sort === "ghost" ? apart : 1 - apart * 0.9) * b * dim * (p.sort === "crop" ? (see.cropOnly ? 2.1 : z < 9 ? 0.6 : 0.85) : p.sort === "witch" ? (see.witchOnly ? 0.8 : 0.13) : 1); if (mine) br += 0.5;
       let m = 0; if (far && !mine) for (const k in p.near) if (shows[k]) m += p.near[k]; m = p.m = p.m === undefined || calm || moving ? m : p.m + (m - p.m) * 0.09;
-      const less = (k, low) => 1 - far * (1 - Math.max(low, 1 / (1 + k * m))), dimH = less(0.07, 0.36), dimC = less(0.02, 0.66), smallH = less(0.006, 0.94), smallC = less(0.035, 0.74);
+      const less = (k, low) => 1 - far * (1 - Math.max(low * LOW_, 1 / (1 + k * MORE_ * m))), dimH = less(0.07, 0.36), dimC = less(0.02, 0.66), smallH = less(0.006, 0.94), smallC = less(0.035, 0.74);
       const own = mine || (FT && p.id === FT.id && p.sort === "place") ? 1 : Math.max(tint, KEEP[p.k] ? KEEP[p.k][0] : 0), lift = KEEP[p.k] && !mine ? 1 + (KEEP[p.k][1] + p.h3 * p.h3 * (KEEP[p.k][2] - KEEP[p.k][1]) - 1) * (1 - tint) : 1, vary = p.h3 > 0.86 ? 1.25 : 0.3 + p.h3 * 0.45;   /* own: how much of its own colour it shows */
       const rh = hr * Q[1] * big * (0.82 + br * 0.28) * (mine ? 1.5 : 1) * smallH;
       if (p.sort !== "crop" || z > 9) { const A = a * (0.5 + 0.42 * br) * (see.glow || mine ? 1 : 0.35) * thin * dimH, w = p.h * TAU + sec * (p.h2 - 0.5) * 0.35; turn(HALO.cold[p.v], x, y, rh, A * (1 - own) * vary * 0.8, w); turn(HALO[p.k][p.v], x, y, rh, A * own * lift, w); }
