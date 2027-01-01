@@ -18,13 +18,21 @@
      On a phone the bar is Almanac, Map, Veil, Tales, Trips, and everything else is behind the lantern at the top right of every page (James, 28 December, 17:48: "Build on the test site now", after mock-ups).
      Second sight is the page that's held up to look through (veil.html). It was Veil until 29 December 2026, 17:24, when James chose this: it's an old belief of these islands, and it says what the button does. It's amber, in the middle, the same size as the rest ("I think we should do the level one"). A computer's bar has it as well since 30 December, when its page there was made for looking round from a chair */
   const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Second sight", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
-  /* Which island they're on (James, 1 January 2027: "One site and one way of doing things, for people at both ends"). A page that belongs to one says so (window.ISLE on its map and its places, window.VISIT in Second sight), and the map and Second sight of Britain and Ireland say so by being themselves. Pages that belong to none, such as the Almanac, go by the last page that did. The bar's Map and Second sight are that island's own */
-  const ISLES = { japan: ["map-japan.html", "visit-chigasaki.html"] };
-  const AT = (() => { let a = (window.ISLE || window.VISIT || {}).isle || (/^(map|veil)$/.test(document.body.dataset.page) ? "isles" : ""); try { if (a) localStorage.setItem("hi-at", a); else a = localStorage.getItem("hi-at"); } catch (e) { /* private window */ } return a || "isles"; })();
-  if (ISLES[AT]) { MAIN[0][2] = ISLES[AT][0]; MAIN[2][2] = ISLES[AT][1]; }
-  else { try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"), t = (k) => (f[k] && f[k][1] ? f[k][0] : 0); if (t("doordover") > t("doorchigasaki")) MAIN[2][2] = "visit-dover.html"; } catch (e) { /* no storage */ } }   /* ADDING.md, "Your portal" */
-  window.Island = { at: AT, map: MAIN[0][2] };
-  const OFF = ISLES[AT] ? "almanac" : "";
+  /* Which end they're at (AT) and which is their own (OWN). Only the portal moves anybody: opening the other island's map doesn't. ADDING.md, "Who's where" */
+  const ISLES = { japan: ["map-japan.html", "visit-chigasaki.html"] }, MINE = { doordover: "japan", doorchigasaki: "isles" }, LIVE = /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname);
+  let AT = "isles", OWN = "isles"; if (!LIVE) try {
+    const L = localStorage, f = JSON.parse(L.getItem("hi-favs") || "{}"), d = Object.keys(MINE).filter((k) => f[k] && f[k][1]).sort((x, y) => f[y][0] - f[x][0])[0];
+    OWN = d ? MINE[d] : Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo" ? "japan" : "isles"; AT = (window.VISIT || {}).isle || (Date.now() - (+L.getItem("hi-on") || 0) < 216e5 && L.getItem("hi-at")) || OWN;   /* six hours away, and they're back at their own end */
+    L.setItem("hi-at", AT); L.setItem("hi-on", Date.now());
+  } catch (e) { /* private window */ }
+  if (ISLES[AT]) { MAIN[0][2] = ISLES[AT][0]; MAIN[2][2] = ISLES[AT][1]; } else if (OWN !== "isles") MAIN[2][2] = "visit-dover.html";
+  const SHOWN = (window.ISLE || {}).isle || (document.body.dataset.page === "map" ? "isles" : AT);
+  window.Island = { at: AT, own: OWN, map: MAIN[0][2], far: SHOWN !== OWN }; document.body.classList.toggle("far", SHOWN !== OWN); document.body.classList.toggle("abroad", AT !== "isles");
+  addEventListener("pageshow", (e) => { try { if (e.persisted && !window.VISIT && !LIVE && localStorage.getItem("hi-at") !== AT) location.reload(); } catch (x) { /* no storage */ } });
+  /* from the Japan end a place in these islands opens its own page to read, and not the map here */
+  if (AT !== "isles" && document.body.dataset.page !== "map") document.addEventListener("click", (e) => { const x = e.target.closest && e.target.closest('a[href*="index.html"]'), m = x && /index\.html(?:#[pk]-([a-z0-9]+).*)?$/.exec(x.getAttribute("href")); if (!m || x.dataset.p || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopImmediatePropagation(); if (!m[1]) { location.href = MAIN[0][2]; return; } fetch("data/list.json").then((r) => r.json()).then((G) => { const p = G.places.find((y) => y.id === m[1]); location.href = p ? "places/" + p.u + "/" : x.href; }).catch(() => { location.href = x.href; }); }, true);
+  /* At the Japan end the bar is Map, Second sight and Trips: the Almanac and the tales are about these islands (James, 1 January 2027, 21:01: "removes them and they will move along so it fits either side of the veil nicely"). Anybody who's here has all five, wherever they've come from */
+  const BAR = ISLES[AT] ? MAIN.filter((p) => !/^(almanac|stories)$/.test(p[0])) : MAIN;
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
   /* somebody who already has an account needs to see the words "Sign in" (James, 29 December 2026). It goes once they're in */
@@ -32,13 +40,13 @@
   const MORE = [["account", "Your Haunted Isles", "account.html"], ["hidden", "The hidden land", "hidden-land.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
-  const link = (p, withIcon) => "<a" + (p[0] === OFF ? ' class="sn-off" role="link" aria-disabled="true"' : ' href="' + p[2] + '"') + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil' + (fresh ? " fresh" : "") + '"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
+  const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil' + (fresh ? " fresh" : "") + '"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
   /* until somebody has opened Beyond the veil once, its button has an amber glow behind it (James, 29 December 2026: "When you first go to the site the veil should have an orange glow behind it to draw the eye") */
   let fresh = false; try { if (here === "veil") localStorage.setItem("hi-veiled", "1"); else fresh = !localStorage.getItem("hi-veiled"); } catch (e) { /* no storage */ }
   const inMore = MORE.some((p) => p[0] === here);
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
-  nav.innerHTML = '<a class="sn-brand" href="' + MAIN[0][2] + '">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
+  nav.innerHTML = '<a class="sn-brand" href="' + MAIN[0][2] + '">Haunted <em>Isles</em></a><div class="sn-links">' + BAR.map((p) => link(p, true)).join("") +
     [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
     /* More. On a phone it's the lantern, at the top right */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
@@ -107,7 +115,7 @@
     const n = D.back || (own ? h && h.textContent.trim() : { trip: "The trip", trips: "Trips" }[D.page] || NAMED[D.page]);
     return n ? [n, p + location.search + (/^(map|trips?)$/.test(D.page) || /\/places\.html$/.test(p) ? location.hash : "")] : null;
   };
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), w = a && !a.dataset.open && document.body.dataset.page !== "map" && whence(); if (!w) return; try { sessionStorage.setItem("hi-back", JSON.stringify(w.concat(Date.now()))); } catch (x) { /* no storage */ } }, true);
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), w = a && AT === "isles" && !a.dataset.open && document.body.dataset.page !== "map" && whence(); if (!w) return; try { sessionStorage.setItem("hi-back", JSON.stringify(w.concat(Date.now()))); } catch (x) { /* no storage */ } }, true);
   /* The same for every other page with an arrow at the top: a suggested trip or a theme (James, 28 December 2026: "\u2190 County Meath"), a place's own page, a trip, a tale, and Places when it opens on favourites (James, 30 December: he opened a ghost from Your Haunted Isles, and the arrow only said Places). From outside, or from the page that the arrow names anyway, it stays as it's written.
      Came() is [name, address] or null. It's kept with this page's place in the browser's history, so that going back and forward never mixes two of them up. A link with data-came goes straight back, so that the page before is where they left it */
   const HERE = document.body.dataset.page;
@@ -124,7 +132,7 @@
   { const a = document.querySelector(".th-back a:not(#chback),.pp-back a,body.st:not(.secret) .st-top a"), c = Came(); if (a && c) { a.textContent = "\u2190 " + c[0]; a.href = c[1]; a.dataset.came = "1"; } }
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-came]"), c = a && Came(); if (!c || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !document.referrer) return; const r = new URL(document.referrer), t = new URL(c[1], location.href); if (r.origin === location.origin && r.pathname + r.search === t.pathname + t.search && history.length > 1) { e.preventDefault(); history.back(); } });
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || AT !== "isles" || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
 
   /* a steady sound (the wind, the almanac's rain) from its file, going round for ever. Made live, the wind alone was two thirds of what the whole mix cost, and rain more than that (28 December 2026). `live` is what to do if the file can't be had */
   const heardOf = {}; window.NightLoop = (ac, to, file, live) => {

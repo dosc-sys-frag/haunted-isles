@@ -1163,7 +1163,7 @@ The two ends of the crossing are places to go round in Second sight since 1 Janu
 - **In Japan the heights were taken from space,** and a big building is a hill 25 metres high. `strip()` in `js/veil-ground.js` takes those off on low ground. Nothing finer than squares of 13 is fetched there, because there's nothing finer to see.
 - **Mount Fuji** is a picture made once from the real heights (`tools/fuji.py`), 2.7 times as tall as it is, as in the crossing.
 - **No hollow ways, listed sites, crop circles, old beliefs about the sun, coins for the ferryman or ghost diary abroad.** They're all about these islands.
-- **A scan in a visit isn't kept** with the ghosts somebody has found, because they haven't been there.
+- **A scan in a visit is kept only in the other country:** see "Who's where".
 - **Never give the exact spot** of the tanuki's grave, the Jizo that cried or the one that got thin: they're at people's homes. The pins are rough on purpose.
 - **Checks:** `python3 tools/test/visit.py`.
 - **The radar is how they get about** (`js/veil-radar.js`; James, 1 January 2027, 20:30: "I think it's just the radar one that's working for me"). He chose it from three that were on trial (Hold to go, Steps and the radar), and the other two are gone. His words for it, 19:50: "pressing on either anywhere within the radar pings and it will move to that, but if you press the arrows top or bottom, it'll also move you in that direction... It needs to be quite responsive though".
@@ -1200,7 +1200,7 @@ James, 1 January 2027, 18:01: "We should be able to tell the difference between 
 
 James, 1 January 2027: "One site and one way of doing things, for people at both ends", and of the map, "using the same engine and everything that we're doing there. Don't start treating this differently." His list is in `claude/BRIEF-one-site-two-ends.md`. **None of it goes live until he says so.**
 
-- **Which island somebody is on** is `AT` in `js/nav.js`. A page that belongs to one says so: `window.ISLE` on its map and its places, `window.VISIT` in Second sight, and the map and Second sight of Britain and Ireland by being themselves. Pages that belong to none (the Almanac, the tales, Trips) go by the last page that did (`hi-at` on the phone). The bar's Map and Second sight are that island's own (`ISLES` there). A new island is a line in `ISLES`.
+- **Which island somebody is on:** see "Who's where". A new island is a line in `ISLES` in `js/nav.js`.
 - **The map of Japan is the map page itself** (`map-japan.html`, made from `index.html` by `chart()` in `tools/visit.py`; never edited by hand). It has no cover and no picture of the isles. Everything that's different is in `window.ISLE`: its list, where its places' own files are, where it opens, how far it shows (`hole`, the gap in the map's dark mask), its door and its Second sight. `js/app.js` reads those in about ten places, each marked `ISLE`, and leaves out the crop circles, hollow ways, old stones, shapes and town search, which are all about these islands.
 - **Japan's places are in the same form as the ones here:** `data/visit/japan-list.json` is `data/list.json`, and `data/visit/more/ID.json` is `data/more/ID.json`. So the lights, the card's three heights and the tray are the same code. They still never go in `data/guide.json`. An id in Japan mustn't be one that's used here: the build stops if it is.
 - **It opens on the town,** on the places within a mile and a half of the door. Opened on all forty, the middle is one white blur.
@@ -1216,6 +1216,22 @@ James, 1 January 2027: "One site and one way of doing things, for people at both
 
 James, 1 January 2027, 20:32, when it was 3 KB over: "let's not get overly precious on second sight until the memory starts getting too heavy, and then you can tell me". So `veil.html` may fetch 250 KB and the two ends 260 (`tools/heavy.py`), which leaves room. Don't hold up work or trim for a few KB. **When it gets near those, or a phone starts to struggle, tell him** and don't just raise them again. This replaces any smaller figure given elsewhere on this page.
 
+## Who's where: on the test site only
+
+James, 1 January 2027, 20:42: "what it stops and what it starts and what it allows you to do and what it doesn't allow you to do." `js/nav.js` works it out once for every page and puts it in `window.Island`: `at` is the end they're at, `own` is their own end, and `far` is true when the map being looked at, or the end they're at, isn't their own.
+
+- **Only the portal moves anybody** (`hi-at`, set when a crossing ends and by Second sight at either end). Opening the other island's map shows it and doesn't move them. After six hours away they're back at their own end (20:58).
+- **Their own end** is the side they first crossed from, and before that the phone's time zone. Nobody is asked.
+- **Nothing that goes by where the phone is, while they're across** (20:56: "I shouldn't be allowed to do that"): the lantern, Near me and Directions. `body.far` in `css/base.css`. At their own end it all works, anywhere in Japan included.
+- **At the Japan end** (`body.abroad`): the Almanac and the Fireside tales are out of the bar, which closes up to Map, Second sight and Trips (21:01); a tale opened some other way, and a place's own page, lose "See it on the map" (20:57: "are there any links out to the UK site from there that might confuse things?"); and any other link to a place here opens its own page to read. No road trips to places in Japan.
+- **The first crossing is free, there and back. After that it takes an account to set off from their own side** (20:57). Coming back never does (`owes` in `js/crossing.js`).
+- **A ghost scanned from a chair counts in the other country** (20:58: "it's unlikely that you're ever going to go there"), and is listed on Your Haunted Isles under the town's name (`away` in `js/veil-reading.js`). In their own country they still have to go there.
+- None of this does anything on the live site's address.
+
+## The portal on the map: on the test site only
+
+James, 1 January 2027, 20:59: "it could be kind of swirling on the map... a bit more obvious... that calls you to it. So you go to the map, that's your home button." `js/portal.js`, fetched once the map is up, and only on the map of the end that somebody's at. Pale green light going round and in, at the door's own place (`DOOR` in `js/app.js`). Touching it opens the crossing. Nothing else on the map may turn, or be that green. Close in, it stands above the place's own light so that both can be touched. With less movement asked for it's still. It's how people get back, so there's no separate button for that (20:55).
+
 ## Your portal: on the test site only
 
 James, 1 January 2027, 14:59: "if you've discovered it, maybe it goes onto your account page as well, so you can always shortcut to it like a bookmark", and 15:12: "It would be the Chigasaki portal they would want to save on their account... We have to think about both journeys."
@@ -1225,7 +1241,6 @@ James, 1 January 2027, 14:59: "if you've discovered it, maybe it goes onto your 
 - **Nothing hints at it until they've crossed,** and it's left off on the live site's address (`D_` in `js/ferry.js`). Its name and where it starts come from `data/doors/`, so a new portal needs no new code there. `.portal` is in `css/app.css` and `css/ferry.css`: change both together.
 - **Their own end also settles the bar.** Somebody whose own end is Japan goes round Dover from a chair, so at this end their Second sight is `visit-dover.html`, which never asks where they are. `window.Island` says which island a page is being looked at from, and which map is theirs.
 - **Places kept in Chigasaki are listed on Your Haunted Isles under the town's name** (`away` in `js/trips.js`). Japan's list is only fetched for somebody who has kept something that isn't on the map here. They aren't on Places, and can't go on a road trip yet.
-- **The Almanac is dulled at the Japan end** (James, 20:03: "you just dull it back as a button and don't let it work, and then bring it back on when you're in the UK"): `OFF` in `js/nav.js`. It stays dulled on pages that belong to neither end, until they're back on this side.
 - **Not done:** carrying on from the last place they stood over there. That's in `js/veil-visit.js`.
 
 ## The land in lights

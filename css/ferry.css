@@ -118,3 +118,4 @@ body[data-page=account] :is(#pt-jar,#pt-chip,#pt-ring,#pt-dim,#gd-call,#gd-do){d
 .portal i:after{width:12px;height:12px;border:1px solid rgba(190,255,225,.7);animation:portal 3.4s ease-out infinite}@keyframes portal{from{transform:scale(1);opacity:.8}to{transform:scale(3.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.portal i:after{animation:none;transform:scale(2.2);opacity:.35}}
 .fh-town{font:400 1.3rem/1.2 var(--display);margin:20px 0 10px}
+.fh-ghosts a>img{display:block;width:104px;height:124px;object-fit:cover;border-radius:10px;filter:saturate(.75) brightness(.85)}

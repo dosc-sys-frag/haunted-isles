@@ -37,6 +37,11 @@ window.Reading = (function () {
   }
   /* what the scan said, a line to each, for a page of the diary */
   const lines = (r) => [r.name && "Name: " + (r.name === "Nobody knows" ? "nobody knows" : r.name), r.top, r.low, r.ecto && "Ecto: " + r.ecto, r.means].filter(Boolean);
+  /* the ones from the other end, under the town's name. J: its places. v: who's at each */
+  function away(J, v) {
+    const L = all().map((x) => [J.places.find((p) => p.id === x.id), v[x.id]]).filter((x) => x[0] && x[1]), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return "";
+    return '<h3 class="fh-town">Chigasaki</h3><p>' + L.length + " of " + Object.keys(v).length + '.</p><ul class="fh-ghosts">' + L.map(([p, w]) => { const r = of(w, p.g); return '<li><a href="map-japan.html#p-' + esc(p.id) + '">' + (p.im ? '<img loading="lazy" src="img/' + esc(p.im.f) + '_t.jpg" alt="">' : "") + "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><i>" + esc(r.top) + "</i><i>" + esc(r.low) + "</i></span></a></li>"; }).join("") + "</ul>";
+  }
   function mine(G, w, over) {
     const L = all(), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return ""; const by = book(G, w); let n = 0;
     G.places.forEach((p) => { if (!w[p.id]) return; if (p.led) n += (p.sp && p.sp.length) || 1; });
@@ -55,5 +60,5 @@ window.Reading = (function () {
     const go = () => { const w = new IntersectionObserver((E) => E.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" }); L.forEach((v) => w.observe(v)); requestAnimationFrame(step); };
     if (window.Ghosts) return go(); const s = document.createElement("script"); s.src = lib.href; s.onload = go; document.head.append(s);
   }
-  return { show, of, book, lines, has, keep, all, mine, CLASS };
+  return { show, of, book, lines, has, keep, all, mine, away, CLASS };
 })();

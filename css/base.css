@@ -293,7 +293,7 @@ html.ly-on{overflow:hidden}
   /* no blur on the bar here: with it, the lantern inside the bar couldn't be fixed to the top of the screen */
   .site-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,16,15,.98)}
   .sn-links>a{position:relative}
-  .sn-links{grid-template-columns:1fr 1fr 1.35fr 1fr 1fr}.sn-links>a.sn-veil span{white-space:nowrap}   /* Second sight is on one line, so the middle is wider */
+  .sn-links{grid-template-columns:1fr 1fr 1.35fr 1fr 1fr}.abroad .sn-links{grid-template-columns:1fr 1.35fr 1fr}.sn-links>a.sn-veil span{white-space:nowrap}   /* Second sight is on one line, so the middle is wider */
   .sn-links>a.sn-veil{display:flex!important;color:#f3c9a0}
   /* Veil stands a little above the bar with a ring round it (James, 29 December 2026: "with a circle around it and raised slightly") */
   .sn-links>a.sn-veil svg{stroke:#e9a24a;box-sizing:border-box;width:54px;height:54px;padding:13px;margin:-30px 0 0;border-radius:50%;border:1.5px solid rgba(233,162,74,.75);background:#17130d;box-shadow:0 0 0 5px rgba(13,16,15,.98),0 0 20px rgba(233,162,74,.22)}
@@ -324,4 +324,5 @@ html.ly-on{overflow:hidden}
 
 /* Sign in, by Your Haunted Isles in the menu, for anybody who isn't */
 .sn-in[hidden]{display:none!important}.sn-menu a.sn-in,.sn-links a.sn-in{color:#f3c9a0}
-.sn-links>a.sn-off{opacity:.35;cursor:default;pointer-events:none}
+/* across from their own end: nothing that goes by where the phone is. At the Japan end: no way out to the map here from a tale or a place's page (js/nav.js) */
+.far #b-here,.far #b-locate,.far [data-w="me"],.far [data-s="near"],.far #thnear,.abroad .pp-go a[href*="index.html#p-"],.abroad a.go[href*="index.html#p-"]{display:none!important}
