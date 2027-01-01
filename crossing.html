@@ -14,6 +14,7 @@ html,body{margin:0;height:100%;background:#04070a;overflow:hidden;overscroll-beh
 #where{top:calc(env(safe-area-inset-top) + 64px)}#say{bottom:calc(env(safe-area-inset-bottom) + 130px);padding:0 24px;font-size:1.1rem;color:#dfe7e2}
 #where.on,#say.on{opacity:1}#name{display:block;font:400 2rem/1.2 var(--display);color:#f0eadb}#time{display:block;margin-top:4px;color:#a9b9b9;font-size:1.05rem}
 #marks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}#marks circle{fill:#d5e0dc}#marks line{stroke:#c3d0cf;stroke-width:.8;opacity:.75}#marks text{font:400 12px/1 var(--body,Spectral,Georgia,serif);fill:#cfdad8;letter-spacing:.02em;paint-order:stroke;stroke:#04070a;stroke-opacity:.55;stroke-width:3px}
+#to{position:fixed;left:0;top:0;min-height:44px;padding:0 11px;border:1px solid rgba(174,247,210,.6);border-radius:6px;background:rgba(4,14,14,.72);color:#aef7d2;font:400 1.05rem/1 var(--display);white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden}#to::before{content:"";position:absolute;left:-1px;top:21px;width:25px;height:1px;background:rgba(174,247,210,.75);transform-origin:0 50%;transform:rotate(135deg)}#to.left::before{left:auto;right:-1px;transform-origin:100% 50%;transform:rotate(-135deg)}
 #snd{position:fixed;right:calc(env(safe-area-inset-right) + 8px);bottom:calc(env(safe-area-inset-bottom) + 12px);min-height:44px;padding:0 14px;border:0;background:none;color:#a9b9b9;font:inherit;font-size:1rem;cursor:pointer}
 #round{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 68px);transform:translateX(-50%);min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border:1px solid rgba(233,162,74,.75);border-radius:99px;background:rgba(40,22,10,.6);color:#f3c9a0;text-decoration:none;white-space:nowrap;font-size:1.05rem;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .9s,visibility .9s}#round.on{opacity:1;pointer-events:auto;visibility:visible}body.go #c{opacity:0;transition-duration:.6s}
 #door{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);opacity:0;pointer-events:none}#door:focus-visible{opacity:1;pointer-events:auto}
@@ -24,6 +25,7 @@ html,body{margin:0;height:100%;background:#04070a;overflow:hidden;overscroll-beh
 <svg id="marks" aria-hidden="true"></svg>
 <p id="where" aria-live="polite"><span id="name"></span><span id="time"></span></p>
 <p id="say" role="status"></p>
+<button type="button" id="to" tabindex="-1" aria-hidden="true"></button>
 <a id="round"></a>
 <button type="button" id="door">Cross to the other side</button>
 <button type="button" id="snd" aria-pressed="true">Sound on</button>
