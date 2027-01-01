@@ -1131,6 +1131,7 @@ James, 1 January 2027. `crossing.html`, `js/crossing.js`, `data/doors/` and `img
 - **A few names go past with the things themselves** (James, 10:18: "a dot on the thing, a line that goes off at diagonal", and "they're not there for information's sake, they're there to let you feel like you're going past certain places"). They're `marks` in a place's file, and `name` and `peak` in `ways.json`. Two or three to a place, a name and nothing else, and never one on something that can't be seen. They sit well back (10:32: "not quite so in your face"). A mountain's dot goes on a top near the way, because a phone's screen is narrow and its real summit can be off the side.
 - **The view turns towards one light and then the next,** always the same way round, and never starts to turn suddenly.
 - **If the far side hasn't come,** the water goes on, and after fourteen seconds they're put back where they were with a line saying so. The second time, a tap skips to the end. With less movement asked for, it fades across.
+- **Its words have to be right for somebody from either end** (James, 1 January 2027). So a light says where it goes, and never "home", and both names have their country: "Dover, England" and "Chigasaki, Japan".
 - `crossing.html?from=chigasaki` starts at the other end. `Crossing.at(6)` in the console goes to six seconds.
 
 ## The land in lights: a trial, on the test site only
