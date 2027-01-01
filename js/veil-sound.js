@@ -41,9 +41,10 @@ window.VeilSound = (function () {
   }
   /* s: how near, 0 to 1. side: -1 left to 1 right. face: 0 turned away to 1 straight at it. inside: it's in the room with them.
      Nothing is held on and on (James, 28 December: "The constant wail of the ghost in front of me was wrong"). What grows is how close the breaths are, and how often they come. In a room there is mostly silence, and then one */
+  let since_ = -99;
   function feel(s, side, face, inside) {
     if (!on || !out) return; lead(); const now = ac.currentTime, k = s * (0.3 + 0.7 * face), v = inside ? 0.12 : k; if (pan.pan) pan.pan.setTargetAtTime(side * 0.85, now, 0.15);
-    if (now > next && k > 0.12) { breath(pan, inside ? 0.15 + 0.1 * Math.random() : 0.05 + 0.18 * k * k); next = now + (inside ? 13 + Math.random() * 20 : 7 + Math.random() * (18 - 9 * k)); }
+    if (now > next && k > 0.12) { since_ = now; breath(pan, inside ? 0.15 + 0.1 * Math.random() : 0.05 + 0.18 * k * k); next = now + (inside ? 13 + Math.random() * 20 : 7 + Math.random() * (18 - 9 * k)); }
     if (Math.abs(v - level) < 0.03) return; level = v; near.L.forEach((L) => L.set("vol", L.most * Math.max(0, Math.min(1, (v - L.from) / 0.3)) * (0.55 + 0.45 * v)));
   }
   /* a wartime radio: the one behind the hag stone and Dover Castle in Strange Advantages, with its hiss, its whistles, voices through a wall, and Morse. James, 28 December, 21:02: "It would be good to get that on the veil... if we got near to any of those locations".
@@ -78,5 +79,5 @@ window.VeilSound = (function () {
   function stop() { if (!on) return; on = false; timers.forEach(clearTimeout); timers = []; quiet(); if (set_) { rows.push(set_.L); set_ = null; } const o = out, R = rows.concat(Object.values(taps).map((x) => x.L)); out = bus = null; rows = []; taps = {}; if (o) { o.gain.cancelScheduledValues(ac.currentTime); o.gain.setTargetAtTime(0, ac.currentTime, 0.3); setTimeout(() => { R.forEach((L) => L.remove()); if (gust && !on) { gust.stop(); gust = null; } o.disconnect(); if (!on) ac.suspend(); }, 1300); } }
   document.addEventListener("visibilitychange", () => { if (on && ac) document.hidden ? ac.suspend() : ac.resume(); });
   addEventListener("pagehide", () => { try { sessionStorage.setItem("hi-veil-sound", loud && heard ? "1" : "0"); } catch (e) { /* private window */ } });   /* so that the map carries on with it */
-  return { start, swell, stop, step, drum, beats: () => beats, radio, radioing: () => (set_ ? { word: set_.word, clear: set_.L.p && set_.L.p.clear, vol: set_.L.p && set_.L.p.vol } : null), feel, quiet, tap, breath: () => breath(out, 0.2), loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.length }), ac: () => ac, out: () => out };
+  return { start, swell, stop, step, drum, beats: () => beats, pan: () => pan || out, due: () => next, since: () => since_, radio, radioing: () => (set_ ? { word: set_.word, clear: set_.L.p && set_.L.p.clear, vol: set_.L.p && set_.L.p.vol } : null), feel, quiet, tap, breath: () => breath(out, 0.2), loud: () => loud, turn() { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) { /* private window */ } loud ? start() : stop(); return loud; }, state: () => ({ on, near: !!near, level, vols: near && near.L.length }), ac: () => ac, out: () => out };
 })();
