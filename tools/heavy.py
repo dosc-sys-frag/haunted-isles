@@ -4,7 +4,7 @@ Sizes are in KB as they're sent, squeezed. "page" is the page itself, "code" the
 
 When something is over: see what can wait until the page is on the screen, or until it's asked for, and load that later (ADDING.md, "What's fetched ahead" and "The places, and what a page fetches"). Only raise a limit when the thing is worth the wait, and tell James what it costs."""
 import glob, gzip, json, os, re, sys
-LATER = ('js/drawn.js', 'js/veil-guide.js', 'js/veil-pet.js', 'js/veil-voice.js', 'js/veil-life.js', 'js/veil-world.js', 'js/veil-haunt.js', 'js/veil-hare.js', 'js/veil-scan.js', 'js/veil-eye.js', 'js/veil-sheet.js', 'js/veil-pal.js', 'js/veil-range.js', 'js/veil-hurl.js', 'js/veil-name.js', 'js/veil-cart.js', 'js/veil-photo.js', 'js/guide-home.js', 'js/veil-land.js', 'js/veil-desk.js')
+LATER = ('js/drawn.js', 'js/veil-walls.js', 'js/veil-guide.js', 'js/veil-pet.js', 'js/veil-voice.js', 'js/veil-life.js', 'js/veil-world.js', 'js/veil-haunt.js', 'js/veil-hare.js', 'js/veil-scan.js', 'js/veil-eye.js', 'js/veil-sheet.js', 'js/veil-pal.js', 'js/veil-range.js', 'js/veil-hurl.js', 'js/veil-name.js', 'js/veil-cart.js', 'js/veil-photo.js', 'js/guide-home.js', 'js/veil-land.js', 'js/veil-desk.js')
 #        page, code
 LIMIT = {
     'index.html': (8, 180), 'almanac.html': (50, 135), 'veil.html': (8, 225), 'places.html': (60, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
