@@ -94,6 +94,10 @@ window.GuideVoice = function (ac, out) {
     blow: (p, l) => breath(0, about(0.85, 0.25), 430 * p, 190 * p, 0.24 * l, 1.1),
     yawn: (p, l) => { breath(0, about(0.95), 280 * p, 640 * p, 0.18 * l, 1.3); throat(about(0.95), about(1.05), about(168 * p), about(82 * p), 0.13 * l, { wet: 0.5, mouth: [about(520), about(900)] }); if (R() < 0.6) { const f = about(330); knock(about(2.4), f, f * 0.6, 0.05, 0.07 * l); } },
     itch: (p, l) => { const n = some(3, 8); let t = 0; for (let i = 0; i < n; i++) { breath(t, 0.055, about(660, 0.2), 480, 0.12 * l * (0.6 + 0.7 * R()), 1.6); t += about(0.125, 0.25); } },
+    /* the air round him, and not him (air() in js/veil-world.js) */
+    bubbles: (p, l) => { const n = some(2, 7); let t = 0; for (let i = 0; i < n; i++) { const f = about(330, 0.25); knock(t, f, f * about(1.7, 0.12), 0.05 + 0.03 * R(), 0.085 * l * (0.5 + 0.7 * R())); t += 0.05 + 0.24 * R() * R() + (R() < 0.2 ? 0.3 : 0); } },
+    gust: (p, l) => { breath(0, about(1.9, 0.3), 170, about(400, 0.2), 0.28 * l, 0.8); breath(about(1.2), about(1.4), 360, 150, 0.2 * l, 0.8); },
+    rumble: (p, l) => { knock(0, about(62), 38, about(1.1, 0.2), 0.34 * l); breath(0.1, about(1.3), 150, 90, 0.26 * l, 0.8); },
     swipe: (p, l) => breath(0, about(0.24), 260, 900, 0.3 * l, 1.1),
     oops: (p, l) => { throat(0, about(0.16), about(150 * p), about(210 * p), 0.14 * l, { wet: 0.3, mouth: [340, 740] }); knock(0.1, 150, 74, 0.18, 0.16 * l); } };
   const HOW = { content: [1, 0.72], want: [0.97, 0.95], cross: [1, 1], afraid: [1.16, 0.72] };
