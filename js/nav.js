@@ -148,6 +148,15 @@
     const wait = {}; let t = R() * 5000; for (const k of mix) { wait[k] = t; t += 9000 + R() * 17000; } return wait;
   };
 
+  /* What a sound's button says, the same everywhere (James, 1 January 2027, 22:04). It's on and heard, it's off, or it's on and the phone is waiting to be touched, when it says so and a touch on it starts the sound and doesn't turn it off. on and live say how things are, and start makes a sound. any: a touch anywhere will do. ADDING.md, "What the sound's button says" */
+  window.SoundSign = (b, on, live, start, any) => {
+    b.classList.add("hs"); const word = b.querySelector("span"), SAYS = { wait: ["Tap for sound", "Tap for sound"], play: ["Sound on", "Turn the sound off"], off: ["Sound off", "Turn the sound on"] };
+    const look = () => { const s = !on() ? "off" : live() ? "play" : "wait"; if (b.dataset.now !== s) { b.dataset.now = s; b.setAttribute("aria-label", SAYS[s][1]); } if (word && word.textContent !== SAYS[s][0]) word.textContent = SAYS[s][0]; }, soon = () => setTimeout(look, 60);
+    addEventListener("click", (e) => { if (!(e.target.closest && e.target.closest("#" + b.id)) || b.dataset.now !== "wait") return soon(); e.stopImmediatePropagation(); e.preventDefault(); start(); soon(); }, true);
+    if (any) for (const n of ["touchend", "click", "keydown"]) addEventListener(n, (e) => { if (b.dataset.now === "wait" && !(e.target.closest && e.target.closest("a,#" + b.id))) { start(); soon(); } }, { passive: true });
+    look(); setInterval(look, 350);
+  };
+
   /* ---------- one sound for the whole site, and one switch (James, 28 December 2026: "it just literally plays, not based on page, but across the entire thing") ----------
      The night from the Far Shore, the same as on the map. The map, the Fireside tales, the stories and the camera page have a sound of their own with this in it, and share the switch (hi-sound in localStorage).
      It plays once somebody has opened the title screen or pressed the button on this visit, so nobody who comes in from a search is startled. A computer carries straight on from page to page. An iPhone won't let a new page play anything until it's been tapped, so there it comes back with the first tap */
@@ -159,7 +168,7 @@
     const wide = matchMedia("(min-width:900px)") /* where the bar goes to the top of the screen */, seat = () => (wide.matches ? nav.querySelector(".sn-links") : document.body).appendChild(b); seat(); wide.addEventListener("change", seat);
     const row = document.createElement("button"); row.type = "button"; row.className = "sn-snd"; menu.appendChild(row);   /* and in the menu, for somebody who's a long way down a page */
     let ac = null, out = null, rows = [], going = false, windy = null, blow = 1;
-    const show = () => { const on = want(); b.setAttribute("aria-pressed", on); b.dataset.now = on ? (going ? "play" : "wait") : "off"; /* wait: it's on, but the phone won't start it until it's touched */ b.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); row.textContent = on ? "Turn the sound off" : "Turn the sound on"; };
+    const show = () => { const on = want(); b.setAttribute("aria-pressed", on); b.dataset.now = on ? (going ? "play" : "wait") : "off"; /* wait: it's on, but the phone won't start it until it's touched */ b.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); row.textContent = on && going ? "Turn the sound off" : "Turn the sound on"; b.setAttribute("aria-label", on && !going ? "Tap for sound" : on ? "Turn the sound off" : "Turn the sound on"); };
     let busy = null; const tell = () => dispatchEvent(new CustomEvent("hi-sound", { detail: going }));
     const engine = () => busy || (busy = window.SACore ? Promise.resolve() : document.querySelector('script[src*="js/sounds.js"]') ? new Promise((ok) => { const n = setInterval(() => { if (window.SACore) { clearInterval(n); ok(); } }, 60); }) /* it's on its way already: never two of them */ : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/sounds.js"; s.onload = ok; s.onerror = () => { busy = null; no(); }; document.head.appendChild(s); }));
     function begin() {
@@ -168,7 +177,7 @@
       if (ac.state === "running") go(); else ac.resume().then(go, () => {});
     }
     function end(now) { if (!going) return; going = false; tell(); show(); const o = out, R = rows, x = ac; rows = []; o.gain.cancelScheduledValues(x.currentTime); o.gain.setTargetAtTime(0, x.currentTime, now ? 0.03 : 0.25); setTimeout(() => { R.forEach((l) => l.remove()); o.disconnect(); if (!going) x.suspend(); }, now ? 120 : 1300); }
-    const turn = () => { if (want()) { put(L, "hi-sound", "off"); end(); } else { put(L, "hi-sound", "on"); put(V, "hi-heard", "1"); if (window.SACore) begin(); else engine().then(begin, () => {}); } show(); };
+    const turn = () => { if (want() && going) { put(L, "hi-sound", "off"); end(); } else { put(L, "hi-sound", "on"); put(V, "hi-heard", "1"); if (window.SACore) begin(); else engine().then(begin, () => {}); } show(); };
     b.addEventListener("click", turn); row.addEventListener("click", turn); show();
     const touch = (e) => { if (going || !want() || (e.target.closest && e.target.closest("a,#site-snd,.sn-snd"))) return; begin(); }; ["pointerup", "touchend", "click", "keydown"].forEach((n) => addEventListener(n, touch, { passive: true }));
     if (want()) engine().then(begin, () => {});

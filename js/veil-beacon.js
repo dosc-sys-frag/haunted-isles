@@ -21,15 +21,17 @@ window.Beacon = (function () {
   const bearing = (a) => { const p = a.lat * RAD, q = AT[0] * RAD, l = (AT[1] - a.lon) * RAD; return Math.atan2(Math.sin(l) * Math.cos(q), Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(l)) / RAD; };
   const NAME = V ? "" : "Portal to Chigasaki", far_ = (km) => { const m = km * 0.621371; return m < 1 ? "less than a mile" : Math.round(m) + (Math.round(m) === 1 ? " mile" : " miles"); };
   let box = null, shown = 0, flying = false;
-  /* drawn with everything else in Second sight, behind the names (js/veil.js calls it) */
+  /* drawn with everything else in Second sight, and by the same rules. James, 1 January 2027, 22:03: "it should still adhere to the same rules of distance and being displayed based on that distance and how far the dial is turned", and of its name, "proportionate based on perspective and again the rules of distance". So it's only there if it's within the scan distance. With the dial right round it's there from anywhere, or nobody in the north or the west could ever find it. Its name goes in with all the others (ARR in js/veil.js), which sizes it and keeps it clear of them */
+  const all_ = () => +(document.getElementById("far") || {}).value >= 100;
   function draw(o) {
-    const { c, to, px, F, W, H, t, S, land, aim, busy } = o; box = null; if (!S.me || flying) return; const me = { lat: S.me.lat, lon: S.me.lon }, w = where(me); if (w.d < 0.7) { shown = 0; return; } /* close by, the portal itself is there */
-    const rim = Math.max(-0.02, Math.min(0.5, land.rim(((bearing(me) % 360) + 360) % 360) || 0)), a = bearing(me) * RAD, p = to(1e5 * Math.sin(a), 1e5 * Math.cos(a), 1e5 * rim); shown += ((busy ? 0.12 : aim ? 0.4 : 1) - shown) * 0.04; if (p[2] < 1e3) return; const [x, y] = px(p); if (x < -90 || x > W + 90 || y < -60 || y > H + 260) return;
-    const h = clamp(mix(74, 190, ss(12, 1, w.d)) * Math.sqrt(S.zoom || 1), 60, H * 0.36); twist(c, x, y + 2, h, calm ? 3 : t, 0.92 * shown); box = [x, y - h / 2, h];
-    if (NAME && shown > 0.3) { c.save(); c.globalCompositeOperation = "source-over"; c.globalAlpha = shown; c.textAlign = "center"; const X = clamp(x, 84, W - 84); c.shadowColor = "#04080a"; c.shadowBlur = 8; c.fillStyle = "#aef7d2"; c.font = '18px "IM Fell English",Georgia,serif'; c.fillText(NAME, X, y - h - 24); c.font = "13px Spectral,Georgia,serif"; c.globalAlpha = 0.8 * shown; c.fillText("At Dover, " + far_(w.d), X, y - h - 7); c.restore(); }
+    const { to, px, c, W, H, t, S, land, aim, busy, ARR } = o; box = null; if (!S.me || flying) return; const me = { lat: S.me.lat, lon: S.me.lon }, w = where(me), m = w.d * 1000; if (w.d < 0.7) { shown = 0; return; } /* close by, the portal itself is there */
+    const in_ = m <= S.far * 1609.344 || all_(); shown += ((!in_ ? 0 : busy ? 0.12 : aim ? 0.4 : 1) - shown) * 0.05; if (shown < 0.02) return;
+    const rim = Math.max(-0.02, Math.min(0.5, land.rim(((bearing(me) % 360) + 360) % 360) || 0)), a = bearing(me) * RAD, p = to(1e5 * Math.sin(a), 1e5 * Math.cos(a), 1e5 * rim); if (p[2] < 1e3) return; const [x, y] = px(p); if (x < -90 || x > W + 90 || y < -60 || y > H + 260) return;
+    const near = clamp(1 - Math.log(m / 700) / Math.log(400)), h = Math.min(H * 0.34, mix(30, 190, Math.pow(near, 1.6)) * Math.sqrt(S.zoom || 1)); twist(c, x, y + 2, h, calm ? 3 : t, mix(0.7, 1, near) * shown); box = [x, y - h / 2, h];
+    if (NAME && shown > 0.5) ARR.push({ p: { id: "beacon", name: NAME, sub: far_(w.d), d: m, k: "door", ink: "#aef7d2", rank: near > 0.5 ? 0 : 1 }, x, y: y - h + 16, near: near * 0.8, hid: false });
   }
   function touch(x, y) {
-    if (!box || flying || Math.abs(x - box[0]) > Math.max(34, box[2] * 0.3) || Math.abs(y - box[1]) > box[2] / 2 + 34) return false;
+    if (flying || !box) return false; const on = Veil.hit().some((q) => q[4] && q[4].id === "beacon" && x > q[0] && x < q[2] && y > q[1] && y < q[3]); if (!on && (Math.abs(x - box[0]) > Math.max(26, box[2] * 0.3) || Math.abs(y - box[1]) > box[2] / 2 + 20)) return false;
     if (V) { const q = Veil.lights().find((l) => l.k === "door"); Veil.shut(); if (q) Visit.cross(q); return true; }
     Veil.shut(); fly(Veil.S.me, Veil.S.look ? Veil.S.look.az : bearing(Veil.S.me)); return true;
   }

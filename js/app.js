@@ -26,6 +26,8 @@
   const ISLE = window.ISLE || null;
   /* the way to the other island, on the card of the place where the door is and no other, so that it stays something to find. Test site only, until James says */
   const DOOR = /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname) ? null : ISLE ? ISLE.door : ["bredenstone", "crossing.html", "Cross to Chigasaki, Japan"];
+  /* where the portal goes is the other end from where they are, whichever map they happen to be looking at. It used to be left off the other map, and James, who was still in Chigasaki, looked for it on this one: "the portal on the map isn't showing up" (1 January 2027, 22:03) */
+  const OVER = (window.Island || {}).at === "japan" ? ["crossing.html?from=chigasaki", "Dover, England"] : ["crossing.html?from=dover", "Chigasaki, Japan"];
   const styleOn = J("https://tiles.openfreemap.org/styles/dark"); styleOn.catch(() => {});
   const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
   { const m = /(?:^#|\/)p-([a-z0-9]+)$/.exec(location.hash); if (m) More.early(m[1]).catch(() => {}); }   /* a link to one place: the rest of it is asked for at once */
@@ -376,7 +378,7 @@
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += Entry.story(p);
     if (window.Grades) h += Grades.facts(p.g, esc);
-    if (DOOR && DOOR[0] === p.id && window.Island && Island.at === (ISLE ? ISLE.isle : "isles")) h += '<p class="portal"><a href="' + DOOR[1] + '"><i aria-hidden="true"></i><span>' + DOOR[2] + "</span></a></p>";   /* the door's own card has its light on it, alive, and a touch starts the crossing (James, 1 January 2027, 14:59) */
+    if (DOOR && DOOR[0] === p.id) h += '<p class="portal"><a href="' + OVER[0] + '"><i aria-hidden="true"></i><span>Cross to ' + OVER[1] + "</span></a></p>";   /* the door's own card has its light on it, alive, and a touch starts the crossing (James, 1 January 2027, 14:59) */
     h += Entry.visit(p) + gos((window.Trips && !ISLE && !(window.Island || {}).far ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + ((window.Island || {}).far ? "" : goTo(p)));
     h += onLines(p.id);
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>" + Entry.src(p);
@@ -768,7 +770,7 @@
   { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 
   /* once the map has settled: every story, and then what people open next from here, which is the Almanac (the first button on the title screen) and Places */
-  /* the portal, turning on the map of whichever end they're at */
-  if (DOOR && window.Island && Island.at === (ISLE ? ISLE.isle : "isles")) map.once("idle", () => { const l = document.getElementById("portallib"), p = byId[DOOR[0]]; if (!l || !p) return; const x = document.createElement("script"); x.src = l.href; x.onload = () => Portal(map, [p.lon, p.lat], DOOR[1], DOOR[2].replace(/^Cross to ([^,]+).*/, "Portal to $1")); document.head.append(x); });
+  /* the portal, turning on both maps */
+  if (DOOR && window.Island) map.once("idle", () => { const l = document.getElementById("portallib"), p = byId[DOOR[0]]; if (!l || !p) return; const x = document.createElement("script"); x.src = l.href; x.onload = () => Portal(map, [p.lon, p.lat], OVER[0], "Portal to " + OVER[1].split(",")[0]); document.head.append(x); });
   map.once("idle", () => { Later().then(() => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 2).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : []; Ahead((ISLE ? [] : ["almanac.html", "places.html"]).concat(row.map((f) => "img/" + f + "_m.webp"))); }); });
 })();
