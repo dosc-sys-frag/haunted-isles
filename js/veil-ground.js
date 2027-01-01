@@ -44,7 +44,7 @@ window.Ground = function (cv) {
     come({ z, a, rel, S, x0: x0 * 256, y0: y0 * 256 });
   }
   function come(l) { lv.push(l); lv.sort((p, q) => q.z - p.z); spread(); if (api.on) api.on(); }
-  function pick(e, no) { const la = me.lat + no / M, lo = me.lon + e / (M * Math.cos((me.lat + no / M / 2) * RAD)); for (const l of lv) { const x = X(lo, l.z) - l.x0 - 0.5, y = Y(la, l.z) - l.y0 - 0.5; if (x >= 9 && y >= 9 && x < l.S - 10 && y < l.S - 10) return [l, x, y]; } return null; }
+  function pick(e, no, not) { const la = me.lat + no / M, lo = me.lon + e / (M * Math.cos((me.lat + no / M / 2) * RAD)); for (const l of lv) { if (not && l.z >= not.z) continue; const x = X(lo, l.z) - l.x0 - 0.5, y = Y(la, l.z) - l.y0 - 0.5; if (x >= 9 && y >= 9 && x < l.S - 10 && y < l.S - 10) return [l, x, y]; } return null; }
   function mix(a, x, y, S) { const i = x | 0, j = y | 0, u = x - i, v = y - j, q = j * S + i; return (a[q] * (1 - u) + a[q + 1] * u) * (1 - v) + (a[q + S] * (1 - u) + a[q + S + 1] * u) * v; }
   const fall = (d) => d * d * 0.87 / 12742000;   /* the curve of the earth */
   /* the height of the ground there, against the ground at their feet */
@@ -64,8 +64,10 @@ window.Ground = function (cv) {
     }
     /* how much moonlight each piece of ground gets, for the hills that are drawn when the camera's off. The light's low, in the south-west, so that a slope and the one behind it are never the same */
     for (let i = 0; i < AZ; i += 2) for (let j = 0; j < RG; j += 2) { const q = i * RG + j, a = (i * RG + Math.min(RG - 2, j + 2)) * 5, a0 = (i * RG + Math.max(0, j - 2)) * 5, b = (((i + 2) % AZ) * RG + j) * 5, b0 = (((i + AZ - 2) % AZ) * RG + j) * 5, x1 = P[a] - P[a0], y1 = P[a + 1] - P[a0 + 1], z1 = P[a + 2] - P[a0 + 2], x2 = P[b] - P[b0], y2 = P[b + 1] - P[b0 + 1], z2 = P[b + 2] - P[b0 + 2]; let X_ = y1 * z2 - z1 * y2, Y_ = z1 * x2 - x1 * z2, Z_ = x1 * y2 - y1 * x2; const L = Math.hypot(X_, Y_, Z_) * (Z_ < 0 ? -1 : 1) || 1; X_ /= L; Y_ /= L; LIT[q] = Math.max(-1, Math.min(1, (-0.75 * X_ - 0.66 * Y_) * 3.2)); }
-    dirty = true; eyeAt = null; if (WALL && me) raise();
+    dirty = true; eyeAt = null; if (WALL && me) raise(); if (LIGHTS) LIGHTS.lay();
   }
+  /* the land drawn in lights, as in the crossing: a trial, on the test site, and only when the address asks for it (js/veil-lights.js) */
+  let LIGHTS = null; const ring = (e, no, d) => { const x = ((Math.atan2(e, no) / TAU + 1) % 1) * AZ, y = Math.max(0, Math.min(RG - 2, Math.log(Math.max(d, R0) / R0) / STEP)), i = x | 0, j = y | 0, u = x - i, v = y - j, a = i % AZ * RG + j, b = (i + 1) % AZ * RG + j, f = (A, m, o) => (A[a * m + o] * (1 - v) + A[(a + 1) * m + o] * v) * (1 - u) + (A[b * m + o] * (1 - v) + A[(b + 1) * m + o] * v) * u; return [f(H, 1, 0), f(WAS, 2, 0)]; };
   /* sky: only a rough idea of where they are has come, so only the skyline is worth fetching */
   const nap = (ms) => new Promise((ok) => setTimeout(ok, ms)), thin = () => { const c = navigator.connection; return !!c && (c.saveData || /2g/.test(c.effectiveType || "")); };
   function here(p, sky) {
@@ -119,13 +121,15 @@ window.Ground = function (cv) {
   /* V: right, up and forward. f: dots to a unit of slope. t: seconds. scan: seconds since the scan began, or below nought */
   api.walls = (d) => { if (!WALL) { if (!d) return; WALL = Walls(gl, CAM, make, M); } WALL.set(d); if (me) raise(); }; api.walled = () => !!WALL && WALL.on(); api.behind = (e, no, z) => !!WALL && WALL.behind(e, no, z, eyeAt === null ? 1.6 : eyeAt, OX, OY); api.wall = () => WALL && WALL.size();
   api.draw = function (V, f, W, Hh, z, t, far, scan, solid, soft = 1) {   /* soft: how strong the dots are over the camera, when there are walls to draw as well */   /* solid: how strong the dots are when the hills are drawn too, or nothing when the camera shows them */
-    if (lost) return; const D = Math.min(api.sharp ? 1.5 : api.lite ? 0.8 : 1.2, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(Hh * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
+    if (lost) return; const NEW = LIGHTS && LIGHTS.on(), D = Math.min(NEW ? (api.lite ? 1.2 : 2) : api.sharp ? 1.5 : api.lite ? 0.8 : 1.2, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(Hh * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
     gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P); gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, LIT); gl.bindBuffer(gl.ARRAY_BUFFER, wb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, WAS); dirty = false; }
     gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
     const put = (x) => { gl.useProgram(x.p); gl.uniform3fv(x.u.R, V.r); gl.uniform3fv(x.u.U, V.u); gl.uniform3fv(x.u.F, V.f); gl.uniform2f(x.u.K, 2 * f / W, 2 * f / Hh); gl.uniform1f(x.u.E, z); gl.uniform2f(x.u.O, OX + CX, OY + CY); if (x.u.Q) gl.uniform1f(x.u.Q, part()); };
-    put(solid ? hills : land); gl.disable(gl.BLEND); if (!solid) gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
-    put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.uniform1f(motes.u.G, solid || soft); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n);
+    put(solid ? (NEW ? LIGHTS.hills : hills) : land); gl.disable(gl.BLEND); if (!solid) gl.colorMask(false, false, false, false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
+    if (NEW) LIGHTS.draw(put, t, scan, far, D, solid, soft, api.lite, V, f, Math.hypot(W, Hh * 0.5), CX || CY || OX * OX + OY * OY > 400); else { put(motes); gl.uniform1f(motes.u.T, t); gl.uniform1f(motes.u.S, scan); gl.uniform1f(motes.u.D, far); gl.uniform1f(motes.u.L, D); gl.uniform1f(motes.u.G, solid || soft); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (api.lite) { gl.bindVertexArray(vl); gl.drawArrays(gl.POINTS, 0, n / 2); } else gl.drawArrays(gl.POINTS, 0, n); }
     if (WALL && WALL.on()) { WALL.look(hidden, performance.now()); WALL.draw(put, t, D, (solid ? 1 : 0.95) * api.shown, api.grown); }
   };
+  const ask = new URLSearchParams(location.search).get("land");
+  if (ask !== null) { const s = document.createElement("script"); s.src = "js/veil-lights.js?v=1"; s.onload = () => { LIGHTS = VeilLights(gl, CAM, make, { P, pick, mix, fall, ring, me: () => me, base: () => base }); api.look = (k) => LIGHTS.set(k); api.lights = LIGHTS; LIGHTS.set(+ask || 0); }; document.head.append(s); }
   return api;
 };

@@ -1126,3 +1126,14 @@ James, 1 January 2027. `crossing.html`, `js/crossing.js`, `data/doors/` and `img
 - **The view turns towards one light and then the next,** always the same way round, and never starts to turn suddenly.
 - **If the far side hasn't come,** the water goes on, and after fourteen seconds they're put back where they were with a line saying so. The second time, a tap skips to the end. With less movement asked for, it fades across.
 - `crossing.html?from=chigasaki` starts at the other end. `Crossing.at(6)` in the console goes to six seconds.
+
+## The land in lights: a trial, on the test site only
+
+James, 1 January 2027: "I love the way the landscape is 3d and has hills and the way the lights describe it", and of the Chigasaki end, "the mountains and the lights and the dots and the definition around things. It's gorgeous." `landscape.html` shows Second sight's own hills drawn that way, in three versions beside how they are now, at six places. **It isn't linked from anywhere. Nothing goes live, and Second sight isn't changed, until he has picked one.**
+
+- **`js/veil-lights.js` is only fetched when the address asks:** `veil.html?land=1` (the low light), `2` (the even grid), `3` (with gold and violet close to). Without `land=`, Second sight draws exactly what it did. `Veil.land.look(2)` changes it while it's open, and `0` puts it back.
+- **Only the lights are new.** The heights, and what hides behind what, are still `js/veil-ground.js`'s, so lines, ghosts and the spirit guide stand where they did.
+- **What makes it look like Chigasaki:** every hill is lit from over the viewer's own shoulder, so its near face is never dark; the tops turn white, by how high the land goes round there and not by feet; the edge where a hill turns away is picked out; the land behind is nearly black; and the sky is indigo.
+- **The even grid** is squares inside squares, each twice as coarse, and the dots of each fade before its edge, so no line shows. Four dots to a point, and only what's in front is drawn.
+- **Flat country** has nothing for the light to catch, so a low mist lies on it and moves, and slight rises count for more.
+- **Look at it with the full number of dots.** A slow test computer makes the page drop to fewer, and then it looks thin.

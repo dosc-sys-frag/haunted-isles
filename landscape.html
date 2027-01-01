@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The land in lights: a trial</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#04070c;color:#e8e3d3;font:16px/1.4 Georgia,serif;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh}
+#phones{flex:1;min-height:0;display:flex;gap:18px;justify-content:center}
+figure{margin:0;flex:1;position:relative;display:flex;flex-direction:column;min-width:0}
+iframe{border:0;flex:1;width:100%;min-height:0;background:#04070c}
+figcaption{display:none}
+#wait{position:absolute;inset:auto 0 46%;text-align:center;color:#9fb4bd;pointer-events:none;transition:opacity .6s}
+footer{padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#070b12;border-top:1px solid #1b2536}
+.row{display:flex;gap:6px;justify-content:center}.row+.row{margin-top:7px}
+.scroll{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;padding-inline:10px}
+button{font:inherit;font-size:15px;color:#b9c9cf;background:none;border:1px solid #26344a;border-radius:20px;min-height:44px;padding:4px 13px;white-space:nowrap;cursor:pointer}
+button[aria-pressed=true]{color:#f2c879;border-color:#b98a3e}
+button:focus-visible{outline:2px solid #f2c879;outline-offset:2px}
+#what{margin:8px 2px 0;font-size:14.5px;color:#9fb4bd;text-align:center;min-height:2.8em}
+@media (min-width:1000px){#phones{padding:18px 18px 8px}figure{max-width:390px}iframe{border:1px solid #26344a;border-radius:26px}figcaption{display:block;text-align:center;padding:8px 0 0;color:#e8e3d3}#looks,#what{display:none}.scroll{justify-content:center}}
+</style>
+</head>
+<body>
+<div id="phones"></div>
+<footer>
+  <div class="row" id="looks" role="group" aria-label="How the land is drawn"></div>
+  <p id="what" aria-live="polite"></p>
+  <div class="row scroll" id="places" role="group" aria-label="Where to stand"></div>
+</footer>
+<script>
+/* A trial of the land drawn in lights (js/veil-lights.js), for James to choose from. Test site only, not linked from anywhere. Each phone is the real Second sight, with its names and buttons put away. */
+(() => {
+  const LOOKS = [["Now", "How Second sight is today."], ["Low light", "The same dots as now, lit by the slope. The lightest on a phone."], ["Even grid", "The closest to Chigasaki. The dots gather along the ridges and turn white at the top."], ["With gold", "The even grid, with gold banks and violet ditches within about a hundred yards."]];
+  const PLACES = [["Glen Coe", "56.6645,-4.985", 250, 4, 40], ["Glastonbury", "51.1405,-2.706", 40, 3, 54], ["Dover", "51.1278,1.3243", 244, 3, 54], ["Avebury", "51.4262,-1.8528", 352, -14, 54], ["Benbulben", "54.351,-8.514", 52, 7, 40], ["Romney Marsh", "51.01,0.88", 330, -4, 54]];
+  const wide = matchMedia("(min-width:1000px)").matches, Q = new URLSearchParams(location.search), $ = (q) => document.querySelector(q);
+  let look = +(Q.get("look") || 2), place = +(Q.get("place") || 0), all = false; const F = (wide ? [1, 2, 3] : [0]).map((k) => { const f = document.createElement("figure"), i = document.createElement("iframe"), w = document.createElement("div"); i.title = wide ? LOOKS[k][0] : "The land"; w.id = "wait"; w.textContent = "The land is coming"; f.append(i, w); if (wide) { const c = document.createElement("figcaption"); c.textContent = LOOKS[k][0]; f.append(c); } $("#phones").append(f); return { i, w, k }; });
+  const bare = (d) => { let s = d.getElementById("bare"); if (!s) { s = d.createElement("style"); s.id = "bare"; d.head.append(s); } s.textContent = all ? "" : "body>*:not(#ground):not(#land):not(script):not(style){opacity:0!important}body>*:not(#ground):not(#land):not(#see){pointer-events:none!important}"; };
+  const go = () => F.forEach(({ i, w, k }) => { const [, at, face, tilt, up] = PLACES[place]; w.style.opacity = 1; i.onload = () => { const W = i.contentWindow, d = i.contentDocument; bare(d); let n = 0; const t = setInterval(() => { const V = W.Veil; if (++n > 400 || i.contentWindow !== W) return clearInterval(t); if (!V || !V.land || !V.land.look || !V.S.on) return; clearInterval(t); const u = d.getElementById("up"); u.value = up; u.oninput(); V.land.look(wide ? k : look); w.style.opacity = 0; }, 60); }; i.src = "veil.html?at=" + at + "&face=" + face + "&tilt=" + tilt + "&hr=23&land=" + (wide ? k : look); });
+  const mark = () => { document.querySelectorAll("#looks button").forEach((b, i) => b.setAttribute("aria-pressed", i === look)); document.querySelectorAll("#places button[data-p]").forEach((b, i) => b.setAttribute("aria-pressed", i === place)); $("#what").textContent = LOOKS[look][1]; $("#names").setAttribute("aria-pressed", all); };
+  LOOKS.forEach(([n], i) => { const b = document.createElement("button"); b.textContent = n; b.onclick = () => { look = i; mark(); F.forEach((f) => { const V = f.i.contentWindow.Veil; if (V && V.land.look) V.land.look(i); }); }; $("#looks").append(b); });
+  PLACES.forEach(([n], i) => { const b = document.createElement("button"); b.textContent = n; b.dataset.p = i; b.onclick = () => { place = i; mark(); go(); b.scrollIntoView({ inline: "center", block: "nearest" }); }; $("#places").append(b); });
+  { const b = document.createElement("button"); b.id = "names"; b.textContent = "Names and ghosts"; b.onclick = () => { all = !all; mark(); F.forEach((f) => bare(f.i.contentDocument)); }; $("#places").prepend(b); }
+  mark(); go();
+})();
+</script>
+</body>
+</html>
