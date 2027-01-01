@@ -5,7 +5,7 @@
   "use strict";
   const $ = (q) => document.querySelector(q), cv = $("#c"), gl = cv.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" }), RAD = Math.PI / 180;
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, Q = new URLSearchParams(location.search);
-  if (!gl) { $("#say").textContent = "This needs a newer phone or browser."; return; }
+  if (!gl) { $("#say").textContent = "This can't be drawn here. Try it on a phone, or in another browser."; $("#say").classList.add("on"); $("#snd").hidden = true; return; }
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); }, wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180, dir = (az, el = 0) => [Math.sin(az * RAD) * Math.cos(el * RAD), Math.cos(az * RAD) * Math.cos(el * RAD), Math.sin(el * RAD)];
   let sd = 9; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
 
