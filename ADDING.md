@@ -1231,7 +1231,16 @@ James, 1 January 2027, 20:42: "what it stops and what it starts and what it allo
 
 ## The portal on the map: on the test site only
 
-James, 1 January 2027, 20:59: "it could be kind of swirling on the map... a bit more obvious... that calls you to it. So you go to the map, that's your home button." `js/portal.js`, fetched once the map is up, and only on the map of the end that somebody's at. Pale green light going round and in, at the door's own place (`DOOR` in `js/app.js`). Touching it opens the crossing. Nothing else on the map may turn, or be that green. Close in, it stands above the place's own light so that both can be touched. With less movement asked for it's still. It's how people get back, so there's no separate button for that (20:55).
+James, 1 January 2027, 20:59: "it could be kind of swirling on the map... a bit more obvious... that calls you to it. So you go to the map, that's your home button." `js/portal.js`, fetched once the map is up, and only on the map of the end that somebody's at. Wisps of pale green light going round, with the map showing through them (21:44, of a black disc with beads on it: "this just doesn't look integrated enough, and I think it's too big when you're further out"), at the door's own place (`DOOR` in `js/app.js`). Touching it opens the crossing. Nothing else on the map may turn, or be that green. Close in, it stands above the place's own light so that both can be touched. With less movement asked for it's still. It's how people get back, so there's no separate button for that (20:55).
+
+## The portal's light on the horizon: a trial, on the test site only
+
+James, 1 January 2027, 14:53: "Wherever you are in the country, you need to be able to go to that portal." `js/veil-beacon.js`, only fetched with `?portal=1`, on `veil.html` and the two ends. A twist of wisps stands on the skyline in the true direction of the portal (`twist`; 21:26: "strands running... it kind of curls up into the sky"). `js/veil.js` has two hooks for it, both on `window.Beacon`. It goes within 700 metres of the portal, where the portal itself is.
+
+- **Touched here,** it carries them to Dover: 5 to 13 seconds by how far it is, over the coast and the towns as loose points (`data/doors/coast.json`, made by `tools/coast.py`) with our places as lights, and into `crossing.html`. From the second time, a tap skips it. Back puts them where they stood. With less movement asked for it's a fade.
+- **Touched at either end,** it does what the portal's own light does there.
+- To try it: `veil.html?portal=1&at=51.1443,-2.6987&face=92&tilt=6` (Glastonbury) and `veil.html?portal=1&at=56.6665,-4.985&face=152&tilt=10` (Glen Coe).
+- **When James has said yes,** load it without `?portal`, and add a line to Second sight's menu for anybody who doesn't see it or uses a screen reader.
 
 ## Your portal: on the test site only
 
