@@ -225,7 +225,8 @@
 
   /* ---------- list view ---------- */
   function renderList() {
-    sentBy = null; cardBack = false; stay = null; if (snap === "card" || isLow()) setSnap("half");
+    /* hollow ways, old stones, crop circles and shapes come a moment after the map, and until then the list stands in for the one they've come to read. So where they came from isn't forgotten yet (James, 1 January 2027, 14:36: Old Charlton Road, opened from Second sight, had "List" at the top) */
+    if (st.cur || !location.hash || location.hash !== LANDED) sentBy = null; cardBack = false; stay = null; if (snap === "card" || isLow()) setSnap("half");
     spot(null); st.view = "list"; st.cur = null; nameButton();
     let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !lined() && !only("witch") && !only("hollow");
     const geo = shapes && ((sch && shapes.rows(townQ() ? matchWhole : matchQ)) || (!sch && st.on.has("geo") && lined() && shapes.rows()));
@@ -282,7 +283,7 @@
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=" + x.lat + "," + x.lon);
   /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
   /* the page that sent them here, if one did just now: its name, and its address with everything that was chosen on it. Forgotten as soon as the map's own list is opened */
-  let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
+  const LANDED = location.hash; let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
   /* opened from the camera page, on top of it: the way back shuts this, and the camera is still going underneath */
   if (!sentBy && window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && location.hash.length > 3) sentBy = ["Second sight", "veil.html", 0];
   const goBack = () => { if (window.opener && sentBy[1] === "veil.html") { window.close(); setTimeout(() => (location.href = sentBy[1]), 400); return; } const from = document.referrer && new URL(document.referrer).pathname === new URL(sentBy[1], location.href).pathname; if (from && history.length > 1) history.back(); else location.href = sentBy[1]; };
@@ -639,7 +640,8 @@
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     /* Secret geometry: js/shapes.js, with what it needs from here */
     shapes = Shapes({ el, esc, map, head, body, light: () => lights.refresh(), padding, snap: setSnap, snapped: () => snap, low: isLow, lower, inView, close: closeSheet, crop: (im) => (window.Trips ? Trips.at(im) : ""), ley: (id) => leyById[id], place: (id) => byId[id], find: (t, id) => (t === "p" ? byId[id] : t === "a" ? A.find((x) => x.id === id) : H.find((x) => x.id === id)),
-      view: (id) => { if (st.heat) setHeat(false); if (!want("geo")) setKinds([...st.on, "geo"]); spot(null); st.view = "shape"; st.cur = id; sentBy = null; viaLine = null; highlight(null, "-"); document.body.classList.add("geo-on"); layerVis(); },
+      sent: () => sentBy && { n: sentBy[0], go: goBack },   /* opened from Second sight, and not from the list of shapes */
+      view: (id) => { if (st.heat) setHeat(false); if (!want("geo")) setKinds([...st.on, "geo"]); spot(null); if (st.cur || location.hash !== LANDED) sentBy = null; st.view = "shape"; st.cur = id; viaLine = null; highlight(null, "-"); document.body.classList.add("geo-on"); layerVis(); },
       read: (to, at, order) => { const x = to[0] === "p" ? null : (to[0] === "a" ? A : H).find((y) => y.id === to[1]); if (to[0] !== "p" && !x) return; history.pushState(null, "", "#" + (to[0] === "p" ? "p-" : to[0] === "a" ? "a-" : "s-") + to[1]); viaLine = at; st.order = order; if (to[0] === "p") openPlace(to[1], true); else if (to[0] === "a") openAncient(x.i); else openHaunt(x.i); setSnap(wide() ? "half" : "full"); } });
     Get("data/shapes.json").then((d) => { shapes.load(d); if (location.hash.startsWith("#g-")) route(); else if (st.view === "list" && (snap !== "peek" || wide())) renderList(); }).catch(() => {});
     layerVis(); placeFilter();
