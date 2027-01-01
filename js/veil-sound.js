@@ -9,7 +9,7 @@ window.VeilSound = (function () {
   const TAP = { stones: ["glass", { vol: 0.34, high: 0.06, many: 0.2, far: 0.8 }], folk: ["glass", { vol: 0.34, high: 0.24, many: 0.3, far: 0.75 }], ley: ["glass", { vol: 0.3, high: 0.12, many: 0.2, far: 0.8 }], road: ["glass", { vol: 0.28, high: 0, many: 0.1, far: 0.85 }], shape: ["glass", { vol: 0.3, high: 0.18, many: 0.3, far: 0.8 }] };
   /* what a place sounds like from a way off, and closer. Each has its own nearness at which it begins */
   const FEEL = [[41, 0.34, 0, 0.5], [55, 0.3, 0.18, 0.5]];   /* a note, how loud, how near it begins, and the most it gets to */
-  let heard = false, ac = null, out = null, bus = null, near = null, pan = null, rows = [], taps = {}, on = false, loud = true, timers = [], level = -1, room = null, hiss = null, next = 0;
+  let heard = false, ac = null, out = null, bus = null, near = null, pan = null, rows = [], taps = {}, on = false, loud = true, timers = [], level = -1, room = null, echo_ = null, hiss = null, next = 0;
   try { loud = localStorage.getItem("hi-sound") !== "off"; } catch (e) { /* private window */ }
   const add = (b, type, p) => { const L = b.add(type, Object.assign({}, SACore.TYPES[type].defs, p)); L.start(); return L; };
   const short = (b) => { const o = b.send && b.send.buffer; if (!o) return; const n = Math.min(o.length, o.sampleRate * 2.2 | 0), f = o.sampleRate * 0.7 | 0, q = ac.createBuffer(o.numberOfChannels, n, o.sampleRate); for (let c = 0; c < o.numberOfChannels; c++) { const d = o.getChannelData(c).slice(0, n); for (let i = 0; i < f; i++) d[n - 1 - i] *= i / f; q.copyToChannel(d, c); } b.send.buffer = q; };
@@ -32,12 +32,14 @@ window.VeilSound = (function () {
     const now = ac.currentTime + 0.05, R = Math.random, long = 3.6 + R() * 2.6, up = long * (0.3 + R() * 0.15), low = 0.85 + R() * 0.3;
     if (!hiss) { const n = ac.sampleRate * 6; hiss = ac.createBuffer(1, n, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < n; i++) d[i] = R() * 2 - 1; }
     if (!room) { const n = Math.floor(ac.sampleRate * 2.6), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += (R() * 2 - 1 - y) * (0.16 * (1 - u) + 0.02); d[i] = y * Math.pow(1 - u, 2.6) * Math.min(1, i / 900); } } room = b; }
-    const out_ = ac.createGain(), wet = ac.createConvolver(), env = ac.createGain(), lp = ac.createBiquadFilter(); wet.buffer = room; lp.type = "lowpass"; lp.frequency.value = 1000; lp.connect(env); env.connect(out_); env.connect(wet).connect(out_); out_.gain.value = loud_; out_.connect(to);
+    /* one echo for every breath. Each used to make its own, and two or three at once are hard work for a phone */
+    if (!echo_ || echo_.to !== out) { echo_ = ac.createConvolver(); echo_.buffer = room; echo_.to = out; echo_.connect(out); }
+    const out_ = ac.createGain(), wet = ac.createGain(), env = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1000; lp.connect(env); env.connect(out_); out_.gain.value = wet.gain.value = loud_; out_.connect(to); env.connect(wet).connect(echo_);
     env.gain.setValueAtTime(0, now); env.gain.linearRampToValueAtTime(1, now + up); env.gain.setTargetAtTime(0, now + up, long * 0.22);
     const src = ac.createBufferSource(); src.buffer = hiss; src.loop = true; src.start(now, R() * 5); src.stop(now + long + 2.5);
     [[250, 5, 1.5], [540, 7, 1.1], [860, 9, 0.35]].forEach(([f, q, a]) => { const b = ac.createBiquadFilter(), g = ac.createGain(); b.type = "bandpass"; b.Q.value = q; b.frequency.setValueAtTime(f * low * 1.12, now); b.frequency.linearRampToValueAtTime(f * low * 0.78, now + long); g.gain.value = a; src.connect(b).connect(g).connect(lp); });
     [62, 65.7].forEach((f) => { const o = ac.createOscillator(), g = ac.createGain(), b = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * low * 1.06, now); o.frequency.linearRampToValueAtTime(f * low * 0.88, now + long); b.type = "bandpass"; b.frequency.value = 390; b.Q.value = 1.4; g.gain.value = 0.16; o.connect(b).connect(g).connect(lp); o.start(now); o.stop(now + long + 2.5); });
-    setTimeout(() => out_.disconnect(), (long + 8) * 1000);
+    setTimeout(() => { out_.disconnect(); wet.disconnect(); }, (long + 8) * 1000);
   }
   /* s: how near, 0 to 1. side: -1 left to 1 right. face: 0 turned away to 1 straight at it. inside: it's in the room with them.
      Nothing is held on and on (James, 28 December: "The constant wail of the ghost in front of me was wrong"). What grows is how close the breaths are, and how often they come. In a room there is mostly silence, and then one */

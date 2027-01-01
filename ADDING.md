@@ -1154,6 +1154,8 @@ The two ends of the crossing are places to go round in Second sight since 1 Janu
 - **A scan in a visit isn't kept** with the ghosts somebody has found, because they haven't been there.
 - **Never give the exact spot** of the tanuki's grave, the Jizo that cried or the one that got thin: they're at people's homes. The pins are rough on purpose.
 - **Checks:** `python3 tools/test/visit.py`.
+- **A strip for finding what a phone struggles with** (`js/veil-try.js`, 1 January 2027): `visit-chigasaki.html?try=1`. It shows how many pictures a second the phone manages, and switches the sound, the land in lights and the drawing of ghosts and the spirit guide off and on. It's only fetched with `?try` on the address and is never linked to. Take it away once the fault with the spirit guide and "Take me there" is found.
+- **Every breath sound shares one echo** (`echo_` in `js/veil-sound.js`). Each used to make its own, and two or three were running at once whenever somebody was near a ghost with the guide out.
 
 ## The land in lights
 
