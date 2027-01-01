@@ -53,17 +53,19 @@ window.VeilLights = function (gl, CAM, make, G) {
     /* the light comes from over their own shoulder, a little to one side, so that the face of every hill they look at is lit, as Fuji's is from Chigasaki */
     vec2 to=-p.xy/max(d,1.);to=vec2(to.x*.74-to.y*.67,to.x*.67+to.y*.74);float lit=max(0.,dot(n,normalize(vec3(to*.8,.34)))),sl=1.-n.z,
     /* white towards the tops, and along the edge where a hill turns away */
-    crest=smoothstep(.25,1.,(c_.z-Z.x)/Z.y)*smoothstep(.004,.05,sl),rim=pow(1.-abs(dot(normalize(vec3(-b.zw,1.)),normalize(vec3(p.xy,p.z-E)))),5.)*smoothstep(.01,.08,sl)*smoothstep(150.,600.,d),edge=c_.y>0.?1.-smoothstep(.5,.97,length(a.xy)/c_.y):1.,lie=clamp(c_.w/Z.z,-1.6,1.9),tone=exp(lie*1.15),tw=.66+.34*sin(T*(.4+h1(rn*97.))+s*3.);
-    float g=(.05+(.17+.95*lit*lit*lit*smoothstep(0.,.03,sl)+1.5*sl+crest*.6)*tone+max(0.,lie)*.28+rim*1.)*tw*mix(1.,.62,smoothstep(1200.,9000.,d));
-    vec3 col=mix(vec3(.30,.57,.70),vec3(.76,.90,.84),clamp(sl*2.2+lit*lit*.15+lie*.3,0.,1.));
+    crest=smoothstep(.25,1.,(c_.z-Z.x)/Z.y)*smoothstep(.004,.05,sl),away=abs(dot(normalize(vec3(-b.zw,1.)),normalize(vec3(p.xy,p.z-E)))),rim=pow(1.-away,5.)*smoothstep(.01,.08,sl)*smoothstep(150.,600.,d),edge=c_.y>0.?1.-smoothstep(.5,.97,length(a.xy)/c_.y):1.,lie=clamp(c_.w/Z.z,-1.6,1.9),tone=exp(lie*1.15),tw=.66+.34*sin(T*(.4+h1(rn*97.))+s*3.);
+    float g=(.022+(.13+.95*lit*lit*lit*smoothstep(0.,.03,sl)+1.5*sl+crest*.6)*tone+max(0.,lie)*.28+rim*.2)*tw*mix(1.,.62,smoothstep(1200.,9000.,d));
+    vec3 col=mix(vec3(.24,.52,.76),vec3(.76,.90,.84),clamp(sl*2.2+lit*lit*.15+lie*.3,0.,1.));
     col=mix(col,vec3(.90,.94,1.),clamp(crest*.75+rim*.5+max(0.,lie-.6)*.35,0.,1.));
     float bk=clamp(abs(b.x)*1.3-.14,0.,1.3)*r_;g+=bk*.42*(1.-smoothstep(700.,2200.,d));
     float cl=M*(1.-smoothstep(75.,125.,d));col=mix(col,b.x>0.?vec3(1.,.78,.36):vec3(.64,.45,1.),clamp(bk*1.6,0.,1.)*cl);g+=bk*.5*cl;
     /* flat country has nothing for the light to catch, so a low mist lies on it, and moves */
     float m_=no(p.xy/90.+vec2(T*.045,-T*.02))*.6+no(p.xy/31.+vec2(-T*.06,T*.05))*.4;m_=smoothstep(.5,.78,m_)*Y*(1.-smoothstep(.02,.07,length(b.zw)))*(1.-sea)*smoothstep(20.,90.,d)*(1.-smoothstep(2500.,7000.,d));p.z+=m_*(.4+3.2*rn*rn);g+=m_*.5*(1.-.6*rn);col=mix(col,vec3(.62,.80,.86),m_*.6);
     float gs=pow(.5+.5*sin(T*(.9+1.7*h1(rn*31.))+s*5.),6.);g=mix(g,.05+.62*gs,sea);col=mix(col,vec3(.55,.78,.88),sea);
-    p.z+=.1+d*.0016;float ring=rip(d),v=l-S*3.4,sc=exp(-v*v*(v>0.?40.:.9))*step(0.,S);p.z+=d*(.009*ring+.012*(ring*.5+sc)*rn);p.xy+=d*.003*vec2(sin(T*.5+s*7.),cos(T*.43+s*5.));g=g*(1.+ring*1.5)+ring*.12+sc*.9;
-    g*=edge*mix(.5,1.,smoothstep(60.,420.,d))*smoothstep(4.,22.,d)*(1.-smoothstep(D*.8,D*1.3+300.,d));c=vec4(col+sc*.3,1.-exp(-g*G*1.8));gl_Position=cam(p);
+    p.z+=.1+d*.0016;float ring=rip(d),v=l-S*3.4,sc=exp(-v*v*(v>0.?40.:.9))*step(0.,S);p.z+=d*(.009*ring+.012*(ring*.5+sc)*rn);p.xy+=d*.003*vec2(sin(T*.5+s*7.),cos(T*.43+s*5.));g=g*(1.+ring*1.1)+ring*.05+sc*.9;
+    /* land seen edge on crowds its dots together, so each is turned down, or every ridge would burn into a solid line and fight the ley lines (James, 1 January 2027, 10:12) */
+    g*=mix(.42,1.,smoothstep(.015,.22,away));
+    g*=edge*mix(.34,1.,smoothstep(80.,600.,d))*smoothstep(4.,22.,d)*(1.-smoothstep(D*.8,D*1.3+300.,d));c=vec4(col+sc*.3,.74*(1.-exp(-g*G*1.05)));gl_Position=cam(p);
     /* the solid land is made of bigger pieces than the dots are, so a dot just under one of them still shows */
     float nw=gl_Position.w*mix(.985,.93,smoothstep(40.,500.,d));if(nw>3.)gl_Position.z=(nw*1.00004-3.)/nw*gl_Position.w;gl_PointSize=edge<.01?0.:L*clamp(1.6+46./(d+16.)+ring*.5+sc*1.6+sl*1.1,1.6,4.2);}`,
     "in vec4 c;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=c.a*(1.-smoothstep(.05,1.,r));o=vec4(c.rgb*a,a*.25);}");
@@ -76,8 +78,8 @@ window.VeilLights = function (gl, CAM, make, G) {
     draw(put, t, scan, far, L, solid, soft, lite, V, f, wide, moved) {
       if (!n) return; gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); if (had !== A.length) { gl.bufferData(gl.ARRAY_BUFFER, A.byteLength, gl.DYNAMIC_DRAW); had = A.length; } gl.bufferSubData(gl.ARRAY_BUFFER, 0, A, 0, n * F); dirty = false; }
       put(dots); const u = dots.u; gl.uniform1f(u.T, t); gl.uniform1f(u.S, scan); gl.uniform1f(u.D, far); gl.uniform1f(u.L, L); gl.uniform1f(u.G, solid ? 2.1 : soft * 0.85); gl.uniform1f(u.M, look === 3 ? 1 : 0); gl.uniform1f(u.Y, flat); gl.uniform3fv(u.X, gain); gl.uniform3f(u.Z, low, tall, bump);
-      gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const all = moved || Math.abs(V.f[2]) > 0.55, az = Math.atan2(V.f[0], V.f[1]), open = Math.atan(wide / 2 / f) * 1.25 + TAU / 32 + 0.06; drawn = 0;
-      cut.forEach(([a, b], i) => { if (i && !all) { const m = (((i - 1) % 16 + 0.5) / 16 * TAU - az + TAU * 2.5) % TAU - Math.PI; if (Math.abs(m) > open) return; } const many = look === 1 ? 1 : i < 17 ? (lite ? 4 : 10) : lite ? 2 : 4; if (b > a) { gl.drawArraysInstanced(gl.POINTS, a, b - a, many); drawn += (b - a) * many; } });
+      gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(gl.MAX); /* dots that lie over each other don't add up */ const all = moved || Math.abs(V.f[2]) > 0.55, az = Math.atan2(V.f[0], V.f[1]), open = Math.atan(wide / 2 / f) * 1.25 + TAU / 32 + 0.06; drawn = 0;
+      cut.forEach(([a, b], i) => { if (i && !all) { const m = (((i - 1) % 16 + 0.5) / 16 * TAU - az + TAU * 2.5) % TAU - Math.PI; if (Math.abs(m) > open) return; } const many = look === 1 ? 1 : i < 17 ? (lite ? 4 : 10) : lite ? 2 : 4; if (b > a) { gl.drawArraysInstanced(gl.POINTS, a, b - a, many); drawn += (b - a) * many; } }); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     },
   };
 };

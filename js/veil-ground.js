@@ -130,6 +130,6 @@ window.Ground = function (cv) {
     if (WALL && WALL.on()) { WALL.look(hidden, performance.now()); WALL.draw(put, t, D, (solid ? 1 : 0.95) * api.shown, api.grown); }
   };
   const ask = new URLSearchParams(location.search).get("land");
-  if (ask !== null) { const s = document.createElement("script"); s.src = "js/veil-lights.js?v=2"; s.onload = () => { LIGHTS = VeilLights(gl, CAM, make, { P, levels: () => lv, mix, fall, ring, me: () => me, base: () => base }); api.look = (k) => LIGHTS.set(k); api.lights = LIGHTS; LIGHTS.set(+ask || 0); }; document.head.append(s); }
+  if (ask !== null) { const s = document.createElement("script"); s.src = "js/veil-lights.js?v=3"; s.onload = () => { LIGHTS = VeilLights(gl, CAM, make, { P, levels: () => lv, mix, fall, ring, me: () => me, base: () => base }); api.look = (k) => LIGHTS.set(k); api.lights = LIGHTS; LIGHTS.set(+ask || 0); }; document.head.append(s); }
   return api;
 };
