@@ -6,7 +6,7 @@ window.VeilLights = function (gl, CAM, make, G) {
   "use strict";
   const TAU = Math.PI * 2, F = 12;
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let look = 0, dirty = false, n = 0, A = null, cut = [], drawn = 0, gain = [1, 1, 1], flat = 0, low = 0, tall = 100, bump = 0.05, had = -1, LOW = [];
+  let SEA = null, look = 0, dirty = false, n = 0, A = null, cut = [], drawn = 0, gain = [1, 1, 1], flat = 0, low = 0, tall = 100, bump = 0.05, had = -1, LOW = [];
   /* Where every dot goes is a big sum: two hundred thousand of them, each asking the ground a dozen things. Done here it stopped a slow phone for a second each time that more ground came, so it's done beside the page, by a worker, and the page carries on. Nothing in it may use anything from outside itself: what it needs is in G, and what it makes is handed back. A phone with no workers does it here.
      James, 1 January 2027, 13:35: "check that we retained all of the optimization techniques" */
   function core() {
@@ -64,12 +64,14 @@ window.VeilLights = function (gl, CAM, make, G) {
   const RISE = "uniform float Q,T,N;float rip(float d){float q=log(max(d,2.5)/2.5)-mod(T*1.1,15.);return N*exp(-q*q*(q>0.?16.:1.1))*(.62+.38*cos(q*8.5));}float up(vec2 p){float k=clamp(Q*1.6-log(max(length(p),2.5)/2.5)/9.74*.6,0.,1.);return k*k*(3.-2.*k);}";
   /* the solid land, nearly black, so that each ridge cuts across the one behind */
   const hills = make(CAM + RISE + "layout(location=0) in vec3 a;layout(location=2) in float l_;layout(location=3) in vec2 w;out float d,l;void main(){l=mix(w.y,l_,up(a.xy));vec3 p=vec3(a.xy-O,mix(w.x,a.z,up(a.xy)));d=length(p.xy);p.z+=d*.009*rip(d);gl_Position=cam(p);}", "in float d,l;uniform float M;out vec4 o;void main(){float f=1.-exp(-d*.000034);o=vec4(mix(mix(vec3(.006,.010,.016),vec3(.021,.040,.047)*mix(.5,1.,smoothstep(-.8,.7,l)),M),vec3(.062,.075,.135),f)+M*vec3(.016,.060,.070)*mix(.25,1.,smoothstep(-.8,.9,l))*smoothstep(150.,1100.,d)*(1.-.6*f),1.);}");
-  const dots = make(CAM + RISE + `layout(location=0) in vec4 a;layout(location=1) in vec4 b;layout(location=2) in vec4 c_;uniform float S,D,L,G,M,Y;uniform vec3 X;uniform vec3 Z;out vec4 c;
+  const dots = make(CAM + RISE + `layout(location=0) in vec4 a;layout(location=1) in vec4 b;layout(location=2) in vec4 c_;uniform float S,D,L,G,M,Y;uniform vec3 X;uniform vec3 Z;uniform sampler2D W;uniform vec3 B;out vec4 c;
     float h1(float x){return fract(sin(x*12.9898)*43758.5453);}
     float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float q=dot(i,vec2(1.,57.));return mix(mix(h1(q),h1(q+1.),f.x),mix(h1(q+57.),h1(q+58.),f.x),f.y);}
     void main(){float id=float(gl_InstanceID),rn=fract(b.y+id*.618),s=rn*6.283,cell=min(abs(c_.y)/96.,length(a.xy)*.035);vec2 j=id<.5?vec2(0.):(vec2(h1(rn*71.+id),h1(rn*37.+id*2.))-.5)*1.5*cell;
     /* several dots to each piece of ground, each moved a little way off over the slope of it */
-    float r_=up(a.xy);vec3 p=vec3(a.xy+j-O,mix(a.w,a.z,r_)+dot(j,b.zw)*r_);float d=length(p.xy),l=log(max(d,2.5)/2.5),sea=c_.x;
+    float r_=up(a.xy);vec3 p=vec3(a.xy+j-O,mix(a.w,a.z,r_)+dot(j,b.zw)*r_);float d=length(p.xy),l=log(max(d,2.5)/2.5);
+    /* where the sea is, from a small picture of it (js/veil-sea.js): dark water, and the shore a thin pale line */
+    vec2 w_=vec2(p.x-B.x,B.y-p.y)*B.z+.5;float ms=B.z>0.&&abs(w_.x-.5)<.5&&abs(w_.y-.5)<.5?texture(W,w_).r:0.,sea=max(c_.x,smoothstep(.45,.8,ms)),sh=1.-smoothstep(.04,.3,abs(ms-.5));
     float lk=log(max(d,1.))/2.3026,ex=mix(mix(X.x,X.y,smoothstep(2.2,2.9,lk)),X.z,smoothstep(3.3,3.9,lk));vec3 n=normalize(vec3(-b.zw*ex,1.));
     /* the light comes from over their own shoulder, a little to one side, so that the face of every hill they look at is lit, as Fuji's is from Chigasaki */
     vec2 to=-p.xy/max(d,1.);to=vec2(to.x*.74-to.y*.67,to.x*.67+to.y*.74);float lit=max(0.,dot(n,normalize(vec3(to*.8,.34)))),sl=1.-n.z,
@@ -83,21 +85,23 @@ window.VeilLights = function (gl, CAM, make, G) {
     float half_=M*smoothstep(-1.7,-.7,lie)*(1.-smoothstep(.1,.9,lie))*(1.-sea);col=mix(col,vec3(.17,.62,.66),half_*.6);g+=half_*(.075+.24*smoothstep(.01,.12,sl))*tw*smoothstep(40.,300.,d);
     /* flat country has nothing for the light to catch, so a low mist lies on it, and moves */
     float m_=no(p.xy/90.+vec2(T*.045,-T*.02))*.6+no(p.xy/31.+vec2(-T*.06,T*.05))*.4;m_=smoothstep(.5,.78,m_)*Y*(1.-smoothstep(.02,.07,length(b.zw)))*(1.-sea)*smoothstep(20.,90.,d)*(1.-smoothstep(2500.,7000.,d));p.z+=m_*(.4+3.2*rn*rn);g+=m_*.5*(1.-.6*rn);col=mix(col,vec3(.62,.80,.86),m_*.6);
-    float gs=pow(.5+.5*sin(T*(.9+1.7*h1(rn*31.))+s*5.),6.);g=mix(g,.05+.62*gs,sea);col=mix(col,vec3(.55,.78,.88),sea);
+    float gs=pow(.5+.5*sin(T*(.35+.5*h1(rn*31.))+s*5.),9.);g=mix(g,.004+.5*gs*step(.94,h1(rn*53.)),sea);col=mix(col,vec3(.55,.78,.88),sea);col=mix(col,vec3(.80,.96,.92),sh*.85);
     p.z+=.1+d*.0016;float ring=rip(d),v=l-S*3.4,sc=exp(-v*v*(v>0.?40.:.9))*step(0.,S);p.z+=d*(.009*ring+.012*(ring*.5+sc)*rn);p.xy+=d*.003*vec2(sin(T*.5+s*7.),cos(T*.43+s*5.));g=g*(1.+ring*1.1)+ring*.05+sc*.9;
     /* land seen edge on crowds its dots together, so each is turned down, or every ridge would burn into a solid line and fight the ley lines (James, 1 January 2027, 10:12) */
     g*=mix(.42,1.,smoothstep(.015,.22,away));
     g*=edge*mix(.34,1.,smoothstep(80.,600.,d))*smoothstep(4.,22.,d)*(1.-smoothstep(D*.8,D*1.3+300.,d));
     /* the slow drift of light that the ground has always had, each dot breathing at its own pace, so that flat land stirs as well. Only some of the dots, and never as bright as a hill */
+    g+=sh*(.16+.5*tw)*edge*smoothstep(4.,22.,d)*(1.-smoothstep(D*.8,D*1.3+300.,d));
     float few=step(.66,fract(rn*7.3)),br=.5+.5*sin(T*(.5+rn*1.6)+s*9.);br*=br;float drift=.5+.5*sin(a.x*.013*18./(18.+d*.05)+T*.21)*sin(a.y*.011*18./(18.+d*.05)-T*.17),st=M*few*(.05+.30*br*drift*drift)*edge*smoothstep(14.,60.,d)*(1.-smoothstep(900.,3500.,d))*(1.-sea);col=mix(col,mix(vec3(.16,.42,.56),vec3(.36,.72,.72),br*drift),st/(st+g+.02));g+=st;
     c=vec4(col+sc*.3,.74*(1.-exp(-g*G*1.05)));gl_Position=cam(p);
     /* the solid land is made of bigger pieces than the dots are, so a dot just under one of them still shows */
-    float nw=gl_Position.w*mix(.985,.93,smoothstep(40.,500.,d));if(nw>3.)gl_Position.z=(nw*1.00004-3.)/nw*gl_Position.w;gl_PointSize=edge<.01?0.:L*clamp(1.6+46./(d+16.)+ring*.5+sc*1.6+sl*1.1,1.6,4.2);}`,
+    float nw=gl_Position.w*mix(.985,.93,smoothstep(40.,500.,d));if(nw>3.)gl_Position.z=(nw*1.00004-3.)/nw*gl_Position.w;gl_PointSize=edge<.01?0.:L*clamp(1.6+46./(d+16.)+ring*.5+sc*1.6+sl*1.1+sh*.9,1.6,4.2);}`,
     "in vec4 c;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=c.a*(1.-smoothstep(.05,1.,r));o=vec4(c.rgb*a,a*.25);}");
   /* the crossing's sky: black overhead, and a cold light along the land for the hills to stand against */
   const sky = document.createElement("style"); sky.textContent = ".hills #land{background:linear-gradient(#04070c 0,#090d18 20%,#12172b 36%,#1d2443 50%,#171d36 54%,#05070d 60%)}"; sky.media = "not all"; document.head.append(sky);
   const va = gl.createVertexArray(), vb = gl.createBuffer(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); [[0, 4, 0], [1, 4, 4], [2, 4, 8]].forEach(([i, c, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, c, gl.FLOAT, false, F * 4, o * 4); }); gl.bindVertexArray(null);
   return {
+    sea(img, at) { if (SEA) gl.deleteTexture(SEA.t); SEA = null; if (!img) return; const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, img); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); SEA = { t, at }; },
     hills, waits: () => waits, tint: () => (look === 3 ? 1 : 0), lay, on: () => look > 0, count: () => n, info: () => ({ look, n, drawn, gain, flat }),
     /* mist lying in the low ground, moving a little. The same mist as along the skyline */
     air(c, FOG, to, px, f, W, H, t, ez, land) {
@@ -106,7 +110,7 @@ window.VeilLights = function (gl, CAM, make, G) {
     set(k) { look = k; lay(); sky.media = k ? "all" : "not all"; },
     draw(put, t, scan, far, L, solid, soft, lite, V, f, wide, moved, wave) {
       if (!n) return; gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); if (had < A.length) { gl.bufferData(gl.ARRAY_BUFFER, A.byteLength, gl.DYNAMIC_DRAW); had = A.length; } gl.bufferSubData(gl.ARRAY_BUFFER, 0, A, 0, n * F); A = null; /* the graphics chip has it now */ dirty = false; }
-      put(dots); const u = dots.u; if (waits) { /* the ground has moved on and the new dots haven't come, so the old ones stay where they were on the land */ const [ox, oy, z_] = G.since(stood); gl.uniform2f(u.O, ox, oy); gl.uniform1f(u.E, z_); gl.uniform1f(u.Q, 1); } gl.uniform1f(u.N, wave); gl.uniform1f(u.T, t); gl.uniform1f(u.S, scan); gl.uniform1f(u.D, far); gl.uniform1f(u.L, L); gl.uniform1f(u.G, solid ? 2.1 : soft * 0.85); gl.uniform1f(u.M, look === 3 ? 1 : 0); gl.uniform1f(u.Y, flat); gl.uniform3fv(u.X, gain); gl.uniform3f(u.Z, low, tall, bump);
+      put(dots); const u = dots.u; if (waits) { /* the ground has moved on and the new dots haven't come, so the old ones stay where they were on the land */ const [ox, oy, z_] = G.since(stood); gl.uniform2f(u.O, ox, oy); gl.uniform1f(u.E, z_); gl.uniform1f(u.Q, 1); } gl.uniform1f(u.N, wave); gl.uniform1f(u.T, t); gl.uniform1f(u.S, scan); gl.uniform1f(u.D, far); gl.uniform1f(u.L, L); gl.uniform1f(u.G, solid ? 2.1 : soft * 0.85); gl.uniform1f(u.M, look === 3 ? 1 : 0); gl.uniform1f(u.Y, flat); gl.uniform3fv(u.X, gain); gl.uniform3f(u.Z, low, tall, bump); if (SEA) { const q = SEA.at(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, SEA.t); gl.uniform1i(u.W, 1); gl.uniform3f(u.B, q[0], q[1], 1 / q[2]); gl.activeTexture(gl.TEXTURE0); } else gl.uniform3f(u.B, 0, 0, 0);
       gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(gl.MAX); /* dots that lie over each other don't add up */ const all = moved || Math.abs(V.f[2]) > 0.55, az = Math.atan2(V.f[0], V.f[1]), open = Math.atan(wide / 2 / f) * 1.25 + TAU / 32 + 0.06; drawn = 0;
       cut.forEach(([a, b], i) => { if (i && !all) { const m = (((i - 1) % 16 + 0.5) / 16 * TAU - az + TAU * 2.5) % TAU - Math.PI; if (Math.abs(m) > open) return; } const few = lite > 1 || moved /* in the minecart all of it is drawn, not only what's in front, and it goes by too fast to count */, many = look === 1 ? 1 : i < 17 ? (lite > 2 ? 2 : few ? 4 : 10) : lite > 2 ? 1 : few ? 2 : 4; if (b > a) { gl.drawArraysInstanced(gl.POINTS, a, b - a, many); drawn += (b - a) * many; } }); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     },

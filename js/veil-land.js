@@ -47,5 +47,5 @@ window.GuideLand = (function () {
   const sort = (n) => (/full moon/.test(n) ? "moon" : Object.values(SHOWERS).includes(n) ? "shower" : Object.values(OLD).includes(n) ? "old" : n);
   /* the next one of a sort that isn't in the list */
   function nextNight(had, t = Date.now()) { const d = new Date(t); d.setHours(22, 0, 0, 0); for (let i = 0; i < 400; i++, d.setDate(d.getDate() + 1)) { const n = night(+d); if (n && !had.includes(sort(n))) return { n, t: +d, i }; } return null; }
-  return { at, guess, known, of, lead, night, sort, nextNight };
+  return { at, guess, known, of, lead, night, sort, nextNight, tile /* js/veil-sea.js reads the sea from the same files */ };
 })();
