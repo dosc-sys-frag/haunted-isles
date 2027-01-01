@@ -1,9 +1,9 @@
 /* The Haunted Isles: the ghosts of Chigasaki. A trial, on the test site only (ghosts-japan.html). Nothing else fetches this yet.
    James, 1 January 2027: the brief is claude/BRIEF-chigasaki-ghosts.md in the project. It works as js/veil-ghosts.js and js/veil-pet.js do: soft lights that forget what shape they were, drift off, and gather somewhere else. Limbs are jointed and their bones never change length, one part leads and the rest follows, and nothing only fades.
-   This is the woman of the What-Time Bridge, three ways:
-     print  from the old paintings: loose hair, a pale kimono, hands that hang from the wrists, and no feet
-     hand   from the tale: a wet hand over the edge of the bridge, then her hair, then her
-     water  hardly there: hair and water, and a face only when she turns
+   This is the woman, and she comes in two ways:
+     hand   for the What-Time Bridge: a wet hand over the edge, then her hair, then her
+     print  for Okiku and Osen, as the old paintings have them: loose hair, a pale kimono, hands that hang from the wrists, and no feet
+   She's only there. She doesn't ask for anything or wait to be answered (James, 12:17: "They just come up and they're there and they're doing stuff"). The others are in js/ghosts-folk.js and js/ghosts-serpent.js.
    She's a model in the round: x across (to the right of the picture), y up from where her feet would be, z towards you, all in her own height. So when she turns, she turns.
    The dead are dressed with the right side of the kimono over the left, the opposite way to the living. From the front that's the long edge of the collar running from the top left of the picture down to the right. So never mirror her. */
 window.GhostsJapan = (function () {
@@ -18,8 +18,7 @@ window.GhostsJapan = (function () {
 
   const KIND = {
     print: { cloth: 1, hair: 1, strands: 46, long: [0.46, 0.66], slim: 1, face: 1, hem: 0.1, drips: 0 },
-    hand: { cloth: 0.82, hair: 1.1, strands: 50, long: [0.4, 0.6], slim: 0.9, face: 1, hem: 0.3, drips: 1 },
-    water: { cloth: 0.2, hair: 1.15, strands: 62, long: [0.72, 0.97], slim: 0.8, face: 0.95, hem: 0.34, drips: 1 }
+    hand: { cloth: 0.82, hair: 1.1, strands: 50, long: [0.4, 0.6], slim: 0.9, face: 1, hem: 0.3, drips: 1 }
   };
 
   /* ---------- what she's made of ---------- */
@@ -67,7 +66,7 @@ window.GhostsJapan = (function () {
   const ARMS = { down: [[0.2, -0.97, 0.12], [0.06, -0.97, 0.24], [0, -1, 0.1]], hang: [[0.16, -0.93, 0.32], [-0.5, 0.42, 0.76], [-0.04, -0.98, 0.2]], low: [[0.16, -0.96, 0.22], [-0.42, -0.1, 0.9], [-0.04, -0.99, 0.14]], reach: [[0.2, -0.74, 0.64], [-0.2, 0.36, 0.91], [0.04, -0.72, 0.69]] };
   const who = {};
   function born(key, kind, t) {
-    const M = make(kind), S = { M, kind, t, t0: t, ph: "", pt: 0, mode: 0, since: t, span: 3, dur: 1.6, handMode: 0, handSince: t, x: V(0), y: V(0), yaw: V(0.3), nod: V(0), roll: V(0), turn: V(0), lean: V(0), lid: V(0.4), smile: V(0), near: V(0), tail: V(0), arms: [], T: {}, past: [], side: 1, asks: 0, asking: 0, called: -99, told: false, drip: [], ring: [] };
+    const M = make(kind), S = { M, kind, t, t0: t, ph: "", pt: 0, mode: 0, since: t, span: 3, dur: 1.6, handMode: 0, handSince: t, x: V(0), y: V(0), yaw: V(0.3), nod: V(0), roll: V(0), turn: V(0), lean: V(0), lid: V(0.4), smile: V(0), near: V(0), tail: V(0), arms: [], T: {}, past: [], side: 1, called: -99, drip: [] };
     for (const q of [0, 1]) S.arms.push([0, 1, 2].map((i) => ARMS.down[i].map(V))); S.T = { x: 0, y: 0, yaw: 0.45, nod: 0.1, roll: 0, turn: 0, lean: 0, lid: 0.3, smile: 0, near: 0, arms: ["down", "down"] }; return (who[key] = S);
   }
   const rnd = (a, b) => a + (b - a) * Math.random();
@@ -78,31 +77,22 @@ window.GhostsJapan = (function () {
     /* gathers, does two or three things, forgets herself from the feet up, and gathers again a yard or so away, facing another way */
     print(S) { const T = S.T, p = S.pt;
       if (!S.ph) phase(S, "gone"), (S.len = 0.6);
-      if (S.ph === "gone") { S.asking = 0; if (S.fresh) { S.side = S.x.x > 0.12 ? -1 : S.x.x < -0.12 ? 1 : Math.random() < 0.5 ? -1 : 1; T.x = S.side * rnd(0.08, 0.28); T.yaw = -S.side * rnd(0.35, 0.75); T.arms = ["down", "down"]; T.nod = 0.3; T.turn = 0; T.near = 0; T.lid = 0; T.smile = 0; T.lean = 0; } if (p > S.len) { phase(S, "come"); shape(S, 1, 3.1, 1.7); } }
-      else if (S.ph === "come") { if (p > 1.6) { T.arms = Math.random() < 0.5 ? ["hang", "low"] : ["low", "hang"]; } if (p > 4.6) { phase(S, "ask"); S.todo = ["near", "away", "hands"].sort(() => Math.random() - 0.5).slice(0, 2); } else if (p > 1.7) S.fresh = false; }
-      else if (S.ph === "ask") { if (S.fresh) { T.nod = 0.02; T.lid = 1; T.turn = -T.yaw * 0.72; T.arms = ["hang", "hang"]; } S.asking = smooth(p - 0.9) * smooth((5 - p) * 1.2); if (p > 5) phase(S, S.todo.pop() || "leave"); }
+      if (S.ph === "gone") { if (S.fresh) { S.side = S.x.x > 0.12 ? -1 : S.x.x < -0.12 ? 1 : Math.random() < 0.5 ? -1 : 1; T.x = S.side * rnd(0.08, 0.28); T.yaw = -S.side * rnd(0.35, 0.75); T.arms = ["down", "down"]; T.nod = 0.3; T.turn = 0; T.near = 0; T.lid = 0; T.smile = 0; T.lean = 0; } if (p > S.len) { phase(S, "come"); shape(S, 1, 3.1, 1.7); } }
+      else if (S.ph === "come") { if (p > 1.6) { T.arms = Math.random() < 0.5 ? ["hang", "low"] : ["low", "hang"]; } if (p > 4.6) { phase(S, "look"); S.todo = ["near", "away", "hands"].sort(() => Math.random() - 0.5).slice(0, 2); } else if (p > 1.7) S.fresh = false; }
+      else if (S.ph === "look") { if (S.fresh) { T.nod = 0.02; T.lid = 1; T.turn = -T.yaw * 0.72; T.arms = ["hang", "hang"]; } if (p > 5) phase(S, S.todo.pop() || "leave"); }
       else if (S.ph === "near") { if (S.fresh) { T.x += S.side * -0.1; T.near = 0.16; T.lean = -S.side * 0.07; T.arms = ["reach", "hang"]; T.smile = 0.8; T.nod = -0.05; } if (p > 4.4) { T.near = 0.05; T.lean = 0; phase(S, S.todo.pop() || "leave"); } }
       else if (S.ph === "away") { if (S.fresh) { T.turn = T.yaw > 0 ? 0.75 : -0.75; T.nod = 0.24; T.lid = 0.2; T.smile = 0; } if (p > 3.6 && p < 3.8) { T.turn = -T.yaw * 0.72; T.nod = 0.03; T.lid = 1; } if (p > 6) phase(S, S.todo.pop() || "leave"); }
       else if (S.ph === "hands") { if (S.fresh) { T.arms = ["low", "low"]; T.nod = 0.3; T.lid = 0.1; } if (p > 2.4) { T.arms = ["hang", "reach"]; T.nod = 0; T.lid = 1; } if (p > 5) phase(S, S.todo.pop() || "leave"); }
-      else if (S.ph === "leave") { if (S.fresh) { shape(S, 0, 4.4, 2.9); T.near = 0; T.nod = 0.1; if (S.told) T.smile = 1; } if (p > 7) { S.told = false; S.len = rnd(1.4, 2.6); phase(S, "gone"); } }
+      else if (S.ph === "leave") { if (S.fresh) { shape(S, 0, 4.4, 2.9); T.near = 0; T.nod = 0.1; } if (p > 7) { S.len = rnd(1.4, 2.6); phase(S, "gone"); } }
     },
-    /* first only the hand, feeling for the edge. Then she pulls herself up on it, in two goes, asks three times and a little closer each time, and goes down again. The hand is the last of her to go */
+    /* first only the hand, feeling for the edge. Then she pulls herself up on it, in two goes, looks about, comes a little nearer, and goes down again. The hand is the last of her to go */
     hand(S) { const T = S.T, p = S.pt;
       if (!S.ph) phase(S, "gone"), (S.len = 0.5);
-      if (S.ph === "gone") { S.asking = 0; if (S.fresh) { S.side = S.hx == null ? -1 : -S.side; S.at = S.side * rnd(0.02, 0.16); S.hx = S.at + S.side * rnd(0.12, 0.155); T.x = S.x.x = S.at; S.x.v = 0; T.y = S.y.x = -1.1; S.y.v = 0; T.yaw = -S.side * 0.5; T.turn = 0; T.nod = 0.35; T.lid = 0; T.smile = 0; T.near = 0; T.lean = 0; S.asks = 0; S.lift = 0; } if (p > S.len) { phase(S, "feel"); S.handMode = 1; S.handSince = S.t; } }
+      if (S.ph === "gone") { if (S.fresh) { S.side = S.hx == null ? -1 : -S.side; S.at = S.side * rnd(0.02, 0.16); S.hx = S.at + S.side * rnd(0.12, 0.155); T.x = S.x.x = S.at; S.x.v = 0; T.y = S.y.x = -1.1; S.y.v = 0; T.yaw = -S.side * 0.5; T.turn = 0; T.nod = 0.35; T.lid = 0; T.smile = 0; T.near = 0; T.lean = 0; S.lift = 0; } if (p > S.len) { phase(S, "feel"); S.handMode = 1; S.handSince = S.t; } }
       else if (S.ph === "feel") { S.lift = smooth(p / 2.1); if (p > 1.5 && !S.mode) shape(S, 1, 2.9, 1.5); if (p > 3.5) phase(S, "rise"); }
-      else if (S.ph === "rise") { T.y = p < 2 ? -0.79 : -0.475; T.lean = S.side * (p < 2 ? 0.1 : 0.05); T.nod = p < 2.6 ? 0.34 : 0.05; if (p > 2.8) { T.turn = -T.yaw * 0.8; T.lid = 1; } if (p > 4.6) phase(S, "ask"); }
-      else if (S.ph === "ask") { const n = Math.floor(p / 4.3), q = p - n * 4.3; S.asks = n; T.near = 0.13 * n; T.nod = 0.03 - 0.03 * n; T.roll = [0, 0.12, -0.08][n] * S.side || 0; T.smile = 0.45 + 0.28 * n; T.lean = S.side * (0.05 - 0.05 * n); S.asking = smooth(q * 1.4 - 0.2) * smooth((4.1 - q) * 1.5); if (S.told || p > 12.9) phase(S, "sink"); }
-      else if (S.ph === "sink") { if (S.fresh) T.smile = S.told ? 1 : 0.2; S.asking = 0; if (p > 0.9) { T.y = -1.1; T.near = 0; T.roll = 0; T.lid = 0.5; } if (p > 2.3 && S.mode) shape(S, 0, 1.6, 1.4); if (p > 4.3 && S.handMode) { S.handMode = 0; S.handSince = S.t; } if (p > 3.9) S.lift = 1 - smooth((p - 3.9) / 2.4); if (p > 6.8) { S.told = false; S.len = rnd(1.2, 2.4); phase(S, "gone"); } }
-    },
-    /* she stands with her back to you, more hair than anything. She turns, head first, and for a moment there's a face */
-    water(S) { const T = S.T, p = S.pt;
-      if (!S.ph) phase(S, "gone"), (S.len = 0.5);
-      if (S.ph === "gone") { S.asking = 0; if (S.fresh) { S.side = Math.random() < 0.5 ? -1 : 1; T.x = (S.x.x > 0 ? -1 : 1) * rnd(0.05, 0.22); T.yaw = Math.PI - S.side * 0.35; T.turn = 0; T.nod = 0.2; T.lid = 0; T.smile = 0; T.near = 0; T.lean = 0; T.arms = ["down", "down"]; } if (p > S.len) { phase(S, "come"); shape(S, 1, 3.3, 1.9); } }
-      else if (S.ph === "come") { if (p > 5) phase(S, "turn"); }
-      else if (S.ph === "turn") { T.yaw = p < 1.1 ? Math.PI - S.side * 0.35 : S.side * 1.0; T.turn = -S.side * (p < 1.1 ? 0.7 : 0.68); T.nod = 0.06; if (p > 2.2) T.lid = 1; T.smile = p > 4 ? 0.7 : 0.1; S.asking = smooth((p - 2.9) * 1.2) * smooth((8 - p) * 1.2); if (S.told || p > 8.4) phase(S, "back"); }
-      else if (S.ph === "back") { S.asking = 0; if (S.told && p < 1) { T.smile = 1; } else { T.yaw = Math.PI - S.side * 0.35; T.turn = S.side * (p < 2.4 ? 0.6 : 0); T.lid = 0.1; T.smile = 0; T.nod = 0.25; } if (p > 3.6) phase(S, S.told || Math.random() < 0.55 ? "leave" : "come"); }
-      else if (S.ph === "leave") { if (S.fresh) shape(S, 0, 4.4, 2.9); if (p > 7.2) { S.told = false; S.len = rnd(1.4, 2.6); phase(S, "gone"); } }
+      else if (S.ph === "rise") { T.y = p < 2 ? -0.79 : -0.475; T.lean = S.side * (p < 2 ? 0.1 : 0.05); T.nod = p < 2.6 ? 0.34 : 0.05; if (p > 2.8) { T.turn = -T.yaw * 0.8; T.lid = 1; } if (p > 4.6) phase(S, "look"); }
+      else if (S.ph === "look") { const n = Math.floor(p / 4.3); /* looks at you, looks away along the water, and comes a bit nearer */ T.near = [0, 0.05, 0.2][n] || 0; T.turn = n === 1 ? S.side * 1.1 : -T.yaw * 0.8; T.nod = n === 1 ? 0.14 : 0.02; T.roll = [0, 0.12, -0.08][n] * S.side || 0; T.smile = n === 2 ? 0.8 : 0.2; T.lean = S.side * (0.05 - 0.05 * n); if (p > 12.9) phase(S, "sink"); }
+      else if (S.ph === "sink") { if (S.fresh) T.smile = 0.5; if (p > 0.9) { T.y = -1.1; T.near = 0; T.roll = 0; T.lid = 0.5; } if (p > 2.3 && S.mode) shape(S, 0, 1.6, 1.4); if (p > 4.3 && S.handMode) { S.handMode = 0; S.handSince = S.t; } if (p > 3.9) S.lift = 1 - smooth((p - 3.9) / 2.4); if (p > 6.8) { S.len = rnd(1.2, 2.4); phase(S, "gone"); } }
     }
   };
 
@@ -138,7 +128,7 @@ window.GhostsJapan = (function () {
     const lay = (bin, rgb, p, X0, Y0, l, s, n, v, clip = 1) => { const [X, Y, g, m] = drift(p, X0, Y0), q = smooth(m * 1.5), s1 = s + (0.05 + 0.035 * p.w) * q, l1 = mix(l, s1 * 1.25, q), thin = Math.pow((s * l) / (s1 * l1), 0.62); put(bin, rgb, X, Y, l1 * (few > 1 ? 1.15 : 1), s1 * (few > 1 ? 1.3 : 1), n + m * 2 * Math.sin(t * 0.3 + p.u * 6), v * thin * (0.13 + 0.87 * g) * more * (clip ? over(Y) : 1)); };
 
     /* the cold that hangs about her. It's what her hair shows dark against */
-    for (let i = 0; i < 9; i++) { const Y = (edge ? 0.02 : 0.1) + 0.1 * i * (edge ? 0.6 : 1), q = i * 1.7; put("back", MIST, S.x.x * 0.8 + 0.1 * Math.sin(t * 0.13 + q), Y + 0.03 * Math.sin(t * 0.19 + q), 0.24 + 0.05 * Math.sin(q), 0.17, 0, (kind === "water" ? 0.05 : 0.036) * (0.5 + 0.5 * most) * (0.5 + 0.5 * S.M.L[i].g) * (edge ? smooth(0.3 + Y * 3) * (0.3 + 0.7 * S.M.L[i].g) : 1)); }
+    for (let i = 0; i < 9; i++) { const Y = (edge ? 0.02 : 0.1) + 0.1 * i * (edge ? 0.6 : 1), q = i * 1.7; put("back", MIST, S.x.x * 0.8 + 0.1 * Math.sin(t * 0.13 + q), Y + 0.03 * Math.sin(t * 0.19 + q), 0.24 + 0.05 * Math.sin(q), 0.17, 0, 0.036 * (0.5 + 0.5 * most) * (0.5 + 0.5 * S.M.L[i].g) * (edge ? smooth(0.3 + Y * 3) * (0.3 + 0.7 * S.M.L[i].g) : 1)); }
     paint("back", "lighter"); OUT.back.length = 0;
 
     /* arms, from the shoulder down */
@@ -152,9 +142,9 @@ window.GhostsJapan = (function () {
     for (let i = 0; i < S.M.L.length; i++) { const p = S.M.L[i], body = /cloth|sleeve|upper|fore/.test(p.p); if (few > 1 && body && !p.fold && i % few) continue;
       if (p.p === "cloth") { const w = wide(p.y) * K.slim, [X, Y, Z] = world(w * Math.sin(p.f), p.y, 0.72 * w * Math.cos(p.f)), [X2, Y2] = world(wide(p.y - 0.02) * K.slim * Math.sin(p.f), p.y - 0.02, 0.72 * wide(p.y - 0.02) * K.slim * Math.cos(p.f)), fr = smooth(0.5 + Z / (w + 0.01) * 0.9), low = smooth((p.y - K.hem + 0.02) / (kind === "print" ? 0.36 : 0.3)); lay("light", p.w > 0.8 ? PALE : CLOTH, p, X, Y, p.l, p.s, Math.atan2(Y2 - Y, X2 - X), p.a * K.cloth * (0.25 + 0.75 * fr) * low * (Math.abs(p.y - 0.57) < 0.018 ? 0.35 : 1)); }
       else if (p.p === "collar") { const w = wide(p.y) * K.slim, q = clamp(p.x / (w || 1), -0.95, 0.95), zz = 0.74 * w * Math.sqrt(1 - q * q) + 0.008, [X, Y, Z] = world(p.x, p.y, zz); const slope = p.b === 1 ? -1.22 : -1.9; lay("light", PALE, p, X, Y, p.l, p.s, slope, p.a * K.cloth * 0.8 * smooth(Z * 24 + 0.3)); }
-      else if (p.p === "neck") { const [X, Y] = world(0, 0.805 + 0.055 * p.k, 0.018); lay("light", CLOTH, p, X, Y, p.l, p.s, 1.57, p.a * 0.8 * (kind === "water" ? 0.5 : 1)); }
+      else if (p.p === "neck") { const [X, Y] = world(0, 0.805 + 0.055 * p.k, 0.018); lay("light", CLOTH, p, X, Y, p.l, p.s, 1.57, p.a * 0.8); }
       else if (p.p === "face" || p.p === "ink") { let yy = p.y, al = p.a; if (p.lid) yy += 0.0014 * S.lid.x; if (p.eye) al *= smooth(S.lid.x * 1.3 - 0.2); if (p.lip != null) { const sm = S.smile.x; yy += p.lip * p.lip * (0.0008 + 0.0042 * sm) + 0.0014 * sm * p.lip; } const q = headAt(p.lip != null ? p.x * (1 + 0.25 * S.smile.x) : p.x, yy, p.z), [X, Y, Z] = world(q[0], q[1], q[2], 0), mid = world(...headAt(0, 0, 0), 0), fr = smooth((Z - mid[2]) * 34 - 0.05); if (fr < 0.01) continue; if (p.p === "face") lay("light", PALE, p, X, Y, p.l * (0.35 + 0.65 * fr), p.s, p.nose ? 1.57 : 0, p.a * K.face * fr * (0.88 + 0.12 * Math.sin(t * 0.7 + p.u * 6))); else { const [, , g] = drift(p, X, Y); if (few === 1) lay("ink", INK, p, X, Y, p.l * (0.45 + 0.55 * fr), p.s, S.roll.x + (p.tilt || 0), al * fr * g * g); } }
-      else { const A = ARM[p.q > 0 ? 1 : 0], ar = kind === "water" ? 0.3 : 1; if (!A.on && /palm|finger/.test(p.p)) continue; const sh = (P, Q, L) => 0.3 + 0.7 * Math.min(1, Math.hypot(Q[0] - P[0], Q[1] - P[1]) / L), dim = (A.on ? 1 : 0.6) * ar * (p.p === "upper" ? (A.grip ? sh(A.s, A.e, UP) : 1) : p.p === "sleeve" && A.grip ? 0.6 * (0.3 + 0.7 * sh(A.s, A.e, UP)) : p.p === "sleeve" ? 0.35 + 0.65 * sh(A.e, A.w, FORE) : sh(A.e, A.w, FORE));
+      else { const A = ARM[p.q > 0 ? 1 : 0], ar = 1; if (!A.on && /palm|finger/.test(p.p)) continue; const sh = (P, Q, L) => 0.3 + 0.7 * Math.min(1, Math.hypot(Q[0] - P[0], Q[1] - P[1]) / L), dim = (A.on ? 1 : 0.6) * ar * (p.p === "upper" ? (A.grip ? sh(A.s, A.e, UP) : 1) : p.p === "sleeve" && A.grip ? 0.6 * (0.3 + 0.7 * sh(A.s, A.e, UP)) : p.p === "sleeve" ? 0.35 + 0.65 * sh(A.e, A.w, FORE) : sh(A.e, A.w, FORE));
         if (p.p === "upper") { const [X, Y] = between(A.s, A.e, p.k); lay("light", CLOTH, p, X, Y, p.l, p.s, way(A.s, A.e), p.a * K.cloth * dim); }
         else if (p.p === "fore") { const [X, Y] = between(A.e, A.w, p.k); if (A.grip) lay("top", p.k > 0.45 ? PALE : CLOTH, p, X, Y, p.l, p.s * 0.92, way(A.e, A.w), p.a * (p.k > 0.45 ? 0.85 : 0.6) * sh(A.e, A.w, FORE)); else lay("light", CLOTH, p, X, Y, p.l, p.s, way(A.e, A.w), p.a * 0.6 * K.cloth * dim); }
         else if (p.p === "sleeve") { const k = A.grip ? p.k * 0.5 : p.k, [X, Y] = k < 0 ? between(A.s, A.e, 1 + k * 2) : between(A.e, A.w, k), sw = p.d * (0.3 * Math.sin(t * 0.8 - p.d * 7 + p.q) * 0.35 - (S.x.v + 0.06 * S.yaw.v) * 1.4), yy = Y - p.d * (A.grip ? 0.6 : 1); lay("light", CLOTH, p, X + sw + p.o * (0.6 + 3 * p.d), yy, p.l, p.s, -1.57 + sw * 2, p.a * K.cloth * dim); }
@@ -170,18 +160,13 @@ window.GhostsJapan = (function () {
         if (A) { const p = s.P[j - 1], X = (A[0] + P[0]) / 2, Y = (A[1] + P[1]) / 2, Z = (A[2] + P[2]) / 2 - mid[2] * 0, l = Math.hypot(P[0] - A[0], P[1] - A[1]) * 0.5 * 1.75 + 0.004, n = Math.atan2(P[1] - A[1], P[0] - A[0]), fr = Z > -0.005, e = 1 - smooth((k - 0.62) / 0.4) * 0.75, wd = s.w * (1 - 0.5 * k), bin = fr ? "front" : "back"; lay(bin, DARK, p, X, Y, l, wd, n, (fr ? 0.62 : 0.5) * K.hair * e * (0.15 + 0.85 * p.g));
           if (s.lit) { const sh = Math.pow(0.5 + 0.5 * Math.sin(k * 7 + s.wave - t * 0.25), 2) * smooth((k - 0.16) / 0.2); lay(fr ? "top" : "light", SHEEN, p, X + 0.002, Y, l, wd * 0.26, n, s.lit * (wetLook ? 0.3 : 0.17) * (0.25 + 0.75 * sh) * smooth((k - 0.2) / 0.2) * e * (fr ? 1 : 0.22)); } }
         A = P; } }
-    /* water off her: drops from the ends of her hair and from the hand, and rings where they land */
+    /* water off her: drops from the ends of her hair and from the hand */
     if (K.drips && !o.fixed) { const on = S.M.L[3].g * most, hand = edge ? S.handMode * S.lift * most : 0; if (few === 1 && Math.random() < 0.1 * (on + hand)) { const H_ = edge && (Math.random() < 0.45 || on < 0.4); S.drip.push({ x: H_ ? S.hx + rnd(-0.03, 0.03) : S.x.x + rnd(-0.11, 0.11), y: H_ ? -0.07 : edge ? rnd(0.1, 0.25) : rnd(0.1, 0.5), v: 0, h: H_ }); }
-      for (const d of S.drip) { d.v += 0.018; d.y -= d.v * 0.3; const low = d.h ? -0.25 : 0; put("top", WET, d.x, d.y, 0.006 + d.v * 0.12, 0.0024, 1.57, 0.5); if (d.y < low) { d.dead = true; if (kind === "water" && S.ring.length < 7) S.ring.push({ x: d.x, r: 0 }); } } S.drip = S.drip.filter((d) => !d.dead); }
-    if (kind === "water") { if (!o.fixed && S.ring.length < 2 && Math.random() < 0.02) S.ring.push({ x: S.x.x + rnd(-0.1, 0.1), r: 0 }); for (const q of S.ring) { q.r += 0.0018; const n = 30, v = 0.1 * (1 - q.r / 0.34) * smooth(q.r * 24) * (0.35 + 0.65 * most); for (let i = 0; i < n; i++) { const g = i / n * TAU; put("top", WET, q.x + q.r * Math.cos(g), 0.005 + q.r * 0.2 * Math.sin(g), 0.012 + q.r * 0.13, 0.0035, Math.atan2(0.2 * Math.cos(g), -Math.sin(g)), v * (0.6 + 0.4 * Math.sin(g * 3 + q.x * 40))); } } S.ring = S.ring.filter((q) => q.r < 0.34);
-      /* her hair goes on down into the water, and comes back up at you out of it */ for (let i = 0; i < 26; i++) { const q = (i * 0.618) % 1, X = S.x.x + sway(0.9) + (q - 0.5) * 0.15, l = 0.03 + 0.06 * ((i * 0.377) % 1), g = S.M.H[i].P[9].g * most; put("front", i % 3 ? DARK : SHEEN, X + 0.006 * Math.sin(t * 1.4 + i), -0.02 - l * (0.6 + q), l, i % 3 ? 0.008 : 0.0028, -1.57 + 0.06 * Math.sin(t * 0.9 + i), (i % 3 ? 0.35 : 0.1) * g); } }
-
+      for (const d of S.drip) { d.v += 0.018; d.y -= d.v * 0.3; const low = d.h ? -0.25 : 0; put("top", WET, d.x, d.y, 0.006 + d.v * 0.12, 0.0024, 1.57, 0.5); if (d.y < low) { d.dead = true; } } S.drip = S.drip.filter((d) => !d.dead); }
     paint("back", "source-over"); paint("light", "screen"); paint("ink", "source-over"); paint("front", "source-over"); paint("top", "screen");
     c.globalAlpha = 1; c.globalCompositeOperation = was; return S;
   }
   /* somebody has tapped her, or scanned her. She comes from wherever she'd got to, and quicker */
   const call = (key) => { const S = who[key]; if (!S) return; if (S.ph === "gone") S.len = 0; if (S.ph === "leave") { S.called = S.t; phase(S, "come"); shape(S, 1, 2.6, 1.5); return; } if (S.ph === "gone" || S.ph === "come" || S.ph === "feel") S.called = S.t; };
-  /* and somebody has told her the time */
-  const tell = (key) => { const S = who[key]; if (!S || !S.mode) return false; S.told = true; if (S.kind === "print" && S.ph !== "leave" && S.ph !== "come") { S.T.smile = 1; phase(S, "leave"); } return true; };
-  return { draw, call, tell, state: (key) => who[key], kinds: Object.keys(KIND) };
+  return { draw, call, state: (key) => who[key], kinds: Object.keys(KIND) };
 })();

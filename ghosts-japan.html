@@ -4,64 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>The woman at the What-Time Bridge, three ways</title>
+<title>The ghosts of Chigasaki</title>
 <link href="css/base.css?v=3d750928" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#070c11;color:#dfe7e6;font:17px/1.5 Spectral,Georgia,serif;color-scheme:dark;overflow-x:clip}
 h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.1;margin:0;color:#f0eadb}
-h1{font-size:clamp(31px,7vw,46px)}h2{font-size:26px}
-p{margin:8px 0 0;max-width:62ch}
-header{padding:26px 20px 14px;max-width:1240px;margin:auto}
-#row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 26px;max-width:1240px;margin:auto;scrollbar-width:none}
-.opt{flex:none;width:min(82vw,350px);scroll-snap-align:center}
-.ph{position:relative;margin:14px 10px 0;aspect-ratio:390/760;border-radius:34px;overflow:hidden;background:#04070c;box-shadow:0 0 0 1px #31424e,0 0 0 9px #030507,0 0 0 10px #31424e}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
-.q{position:absolute;left:0;right:0;top:4.5%;text-align:center;font:400 25px/1.2 "IM Fell English",Georgia,serif;color:#e6eeee;text-shadow:0 0 14px #04070c,0 0 4px #04070c;opacity:0;pointer-events:none;margin:0;max-width:none}
-.b{position:absolute;left:12px;right:12px;bottom:16px;display:flex;gap:8px;justify-content:center}
-button{font:inherit;font-size:16px;color:#d5e0e0;background:rgba(6,11,16,.78);border:1px solid #42545f;border-radius:23px;min-height:46px;padding:4px 15px;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:2px solid #f2c879;outline-offset:2px}
-dl{margin:14px 0 0;font-size:16px;line-height:1.45}dt{color:#a9cbd2}dd{margin:0;color:#c3cecf}dt+dd{margin:0 0 9px}
-footer{background:#101a22;padding:26px 20px 40px}footer div{max-width:1200px;margin:auto}
-@media(min-width:1160px){#row{justify-content:space-between}}
+h1{font-size:clamp(32px,8vw,46px)}h2{font-size:27px}
+p{margin:6px 0 0;max-width:60ch;color:#c3cecf}
+header{padding:26px 20px 8px;max-width:1240px;margin:auto}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 26px;padding:16px 16px 60px;max-width:1240px;margin:auto}
+.ph{position:relative;aspect-ratio:390/520;border-radius:20px;overflow:hidden;background:#04070c;margin-bottom:12px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 </style>
 </head>
 <body>
-<header><h1>The woman at the What-Time Bridge</h1>
-<p>Three ways of drawing her, at the same small bridge. Tap her and she gathers herself sooner. Tell her the time and she goes. “Far off” shows what you’d see from about 150 metres.</p></header>
-<div id="row">
-<section class="opt"><h2>1. From the old paintings</h2><div class="ph" data-k="print"></div>
-<dl><dt>Good</dt><dd>Anybody in Japan would know at once what she is. She can be Okiku and Osen too, with small changes.</dd><dt>Not so good</dt><dd>She’s the ghost that everybody has seen before, and nothing about her belongs to this bridge.</dd></dl></section>
-<section class="opt"><h2>2. From the tale</h2><div class="ph" data-k="hand"></div>
-<dl><dt>Good</dt><dd>A hand comes over the edge before she does, and each time she asks, she’s closer. It’s her own story.</dd><dt>Not so good</dt><dd>She needs an edge to come up over, so she only works at a bridge, a well or a bank. And you have to wait for her.</dd></dl></section>
-<section class="opt"><h2>3. Hardly there</h2><div class="ph" data-k="water"></div>
-<dl><dt>Good</dt><dd>The quietest, and the strangest when she turns round. It would suit somebody drowned anywhere.</dd><dt>Not so good</dt><dd>From a distance she’s easy to miss, and long black hair from behind is the closest of the three to the films.</dd></dl></section>
-</div>
-<footer><div><h2>The one to build: from the tale</h2><p>It’s what the old people said happened, and nobody else’s ghost does it. The woman from the paintings is the same figure underneath, so she could be kept for Okiku and the others.</p></div></footer>
-<script src="js/ghosts-japan.js?v=bfa5d5af"></script>
+<header><h1>The ghosts of Chigasaki</h1><p>Nine pictures, each running by itself. Tap one that has gone and it comes back sooner.</p></header>
+<div id="all"></div>
+<script src="js/ghosts-kit.js?v=52ef8b18"></script>
+<script src="js/ghosts-folk.js?v=447260bf"></script>
+<script src="js/ghosts-serpent.js?v=e5a54011"></script>
+<script src="js/ghosts-japan.js?v=59dcc2fd"></script>
 <script>
-/* A trial for James to choose from, on the test site only and not linked from anywhere. The bridge, the reeds and the river are only here to stand her in */
+/* A trial for James, on the test site only and not linked from anywhere. The river, the field, the road and the sky are only here to stand them in */
 (() => {
-  const W = 390, H = 760, TAU = Math.PI * 2, Q = new URLSearchParams(location.search), still = matchMedia("(prefers-reduced-motion:reduce)").matches, EDGE = 560;
+  const J = window.GhostsJapan, F = window.GhostsFolk, Z = window.GhostSerpent;
+  const LIST = [
+    ["hand", "The woman at the bridge", "The What-Time Bridge. A wet hand first, and then her.", "river", J, 195, 385, 440],
+    ["print", "The woman with no feet", "Okiku and Osen.", "road", J, 195, 470, 410],
+    ["fox", "The fox", "Akabane, Amanuma, the man in the ditch, and the magician\u2019s mother in white. It can go to Lichfield and Gormanston too.", "field", F, 190, 410, 370],
+    ["lanterns", "The line of lanterns", "The fox wedding, the Flower Bride\u2019s Road and Osen\u2019s wedding.", "hill", F, 195, 430, 350],
+    ["rice", "The long thing, in a field", "The serpent of Yabata, and the worms at home that go across land.", "field", Z, 195, 480, 300],
+    ["water", "The long thing, in water", "The eel and the dragon, and Lambton and Filey at home.", "sea", Z, 195, 480, 300],
+    ["kappa", "The kappa", "The river, by the flask.", "sea", F, 195, 400, 470],
+    ["warriors", "Yoshitsune and his men", "In the sky over the old bridge, and ten of them for the guards at Ryuzen-in.", "sky", F, 195, 400, 275],
+    ["giant", "Benkei", "At the end of the pines.", "pines", F, 180, 490, 335]];
+  const W = 390, H = 520, TAU = Math.PI * 2, Q = new URLSearchParams(location.search), still = matchMedia("(prefers-reduced-motion:reduce)").matches, D = Math.min(2, devicePixelRatio || 1);
   const haze = (g, x, y, l, s, n, rgb, a) => { g.save(); g.translate(x, y); g.rotate(n); g.scale(l, s); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); for (let i = 0; i <= 5; i++) q.addColorStop(i / 5, "rgba(" + rgb + "," + a * Math.pow(1 - i / 5, 1.8) + ")"); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); };
-  const back = (d) => { const v = document.createElement("canvas"); v.width = W * d; v.height = H * d; const g = v.getContext("2d"); g.scale(d, d); let r = 77; const R = () => (r = (r * 16807) % 2147483647) / 2147483647, s = g.createLinearGradient(0, 0, 0, H); s.addColorStop(0, "#050a14"); s.addColorStop(0.45, "#0c1620"); s.addColorStop(0.56, "#0a131a"); s.addColorStop(1, "#04080b"); g.fillStyle = s; g.fillRect(0, 0, W, H);
-    for (let i = 0; i < 60; i++) haze(g, W * R(), 330 * R(), 1.4, 1.4, 0, "200,216,230", 0.25 + 0.4 * R() * R());
-    /* the far bank */ for (let i = 0; i < 90; i++) haze(g, W * R(), 404 + 9 * R(), 26, 7, 0, "4,8,10", 0.5); for (let i = 0; i < 120; i++) { const x = W * R(); haze(g, x, 402 - 8 * R(), 1.2, 9 + 9 * R(), 0.1 * (R() - 0.5), "112,138,140", 0.1); }
-    /* the river, with a little of the sky in it */ for (let i = 0; i < 130; i++) { const k = Math.pow(R(), 1.3); haze(g, W * R(), 420 + 135 * k, 12 + 34 * k, 0.8 + 1.5 * k, 0, "126,160,178", 0.05 + 0.08 * R()); }
-    /* reeds, thick on both sides */ for (let i = 0; i < 210; i++) { const e = R() * R(), side = i % 2, x = side ? W + 8 - e * 135 : -8 + e * 135, y = 440 + 120 * R(), t = 70 + 95 * R() * (1 - 0.5 * e), n = (side ? -1 : 1) * 0.1 + 0.28 * (R() - 0.5), lit = R(); for (let j = 0; j < 4; j++) { const k = (j + 0.5) / 4, b = n * (0.5 + k); haze(g, x + Math.sin(b) * t * k, y - Math.cos(b) * t * k, 1.9 - 1.1 * k, t / 4, b, lit > 0.55 ? "126,150,146" : "5,10,11", lit > 0.55 ? 0.15 : 0.5); } }
-    return v; };
-  /* the edge of the bridge: logs laid across, and earth and grass on top. It's in front of her where she comes up */
-  const front = (d) => { const v = document.createElement("canvas"); v.width = W * d; v.height = H * d; const g = v.getContext("2d"); g.scale(d, d); let r = 991; const R = () => (r = (r * 16807) % 2147483647) / 2147483647; const s = g.createLinearGradient(0, EDGE - 5, 0, H); s.addColorStop(0, "rgba(9,13,15,0)"); s.addColorStop(0.035, "rgba(9,13,15,.97)"); s.addColorStop(1, "rgba(4,7,9,1)"); g.fillStyle = s; g.fillRect(0, EDGE - 5, W, H);
-    for (let i = 0; i < 150; i++) haze(g, W * R(), EDGE + 2 + 5 * R(), 14, 2.2, 0, "120,134,132", 0.09); for (let i = 0; i < 26; i++) { const x = (i + 0.5) * W / 26 + 3 * (R() - 0.5); { haze(g, x, EDGE + 20, 9, 9, 0, "96,108,108", 0.1 + 0.07 * R()); haze(g, x - 1.5, EDGE + 16, 6, 4, 0, "130,144,142", 0.1); } } for (let i = 0; i < 90; i++) haze(g, W * R(), EDGE + 34 + 160 * R(), 30, 5, 0, "84,98,100", 0.03); for (let i = 0; i < 130; i++) haze(g, W * R(), EDGE - 1, 0.9, 3 + 5 * R(), 0.7 * (R() - 0.5), "128,146,138", 0.16); return v; };
-  const G = window.GhostsJapan, D = Math.min(2, devicePixelRatio || 1); let BK, FR; const P = [...document.querySelectorAll(".ph")].map((el) => { const k = el.dataset.k, c = document.createElement("canvas"); c.width = W * D; c.height = H * D; c.setAttribute("role", "img"); c.setAttribute("aria-label", { print: "A pale woman with long loose black hair, her hands hanging from her wrists, and no feet", hand: "A wet hand over the edge of a small bridge, and then a woman who pulls herself up on it", water: "A figure made of long wet hair, standing in the water with her back turned" }[k]); const q = document.createElement("p"); q.className = "q"; q.textContent = "“What time is it?”"; const b = document.createElement("div"); b.className = "b"; const tell = document.createElement("button"), far = document.createElement("button"); tell.type = far.type = "button"; tell.textContent = "Tell her the time"; far.textContent = "Far off"; b.append(tell, far); el.append(c, q, b);
-    const p = { el, k, c, g: c.getContext("2d"), q, far: 0, to: Q.has("far") ? 1 : 0, on: true }; c.onclick = () => G.call(k); tell.onclick = () => G.tell(k); far.onclick = () => { p.to = p.to ? 0 : 1; far.textContent = p.to ? "Close to" : "Far off"; if (still) frame(0); }; return p; });
-  const seen = new IntersectionObserver((L) => L.forEach((e) => (P.find((p) => p.el === e.target).on = e.isIntersecting)), { threshold: 0.15 }); P.forEach((p) => seen.observe(p.el));
-  const one = (p, t, dt) => { const g = p.g; p.far += Math.sign(p.to - p.far) * Math.min(Math.abs(p.to - p.far), still ? 1 : dt / 3.2); const f = p.far * p.far * (3 - 2 * p.far), near = { print: 470, hand: 560, water: 425 }[p.k], h = near * Math.pow(0.2, f), most = 1 - 0.9 * f, y = { print: EDGE + 14, hand: EDGE - 1, water: EDGE - 42 }[p.k] * (1 - f) + 440 * f, over = p.k !== "print";
-    g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.drawImage(BK, 0, 0, W, H); if (!over) g.drawImage(FR, 0, 0, W, H);
-    /* the hand has to lie on top of the edge, and the rest of her behind it: she does that herself */ if (over) g.drawImage(FR, 0, 0, W, H); const S = G.draw(g, p.k, W / 2, y, h, t, 1, { most, fixed: still }); p.q.style.opacity = S.asking * (1 - f); };
-  let last = 0, t = 0; const frame = (ms) => { const dt = Math.min(0.05, (ms - last) / 1000 || 0.016); last = ms; t += dt; for (const p of P) if (p.on) one(p, t, dt); };
-  BK = back(D); FR = front(D); if (still) requestAnimationFrame(() => P.forEach((p) => one(p, 20, 1))); else if (Q.has("hold")) window.hold = (s) => { const n = Math.round(s / 0.0333); for (let i = 0; i < n; i++) { t += 0.0333; for (const p of P) one(p, t, 0.0333); } return P.map((p) => [p.k, G.state(p.k).ph]); }; else { const go = (ms) => { if (!document.hidden) frame(ms); requestAnimationFrame(go); }; requestAnimationFrame(go); }
-  window.trial = P;
+  const backs = {}, back = (kind) => backs[kind] || (backs[kind] = (() => { const v = document.createElement("canvas"); v.width = W * D; v.height = H * D; const g = v.getContext("2d"); g.scale(D, D); let r = 77; const R = () => (r = (r * 16807) % 2147483647) / 2147483647, hz = { river: 250, sea: 262, road: 330, field: 292, hill: 250, sky: 470, pines: 372 }[kind], s = g.createLinearGradient(0, 0, 0, H); s.addColorStop(0, "#050a14"); s.addColorStop(hz / H * 0.92, "#0d1822"); s.addColorStop(Math.min(0.99, hz / H), "#0a131a"); s.addColorStop(1, "#05090c"); g.fillStyle = s; g.fillRect(0, 0, W, H); for (let i = 0; i < 55; i++) haze(g, W * R(), (hz - 40) * R(), 1.3, 1.3, 0, "200,216,230", 0.22 + 0.4 * R() * R());
+    const ridge = (y, am, f) => { for (let x = -10; x < W + 10; x += 5) { const yy = y - am * (0.5 + 0.5 * Math.sin(x * f + 1)) - am * 0.3 * Math.sin(x * f * 2.7); haze(g, x, yy + 26, 16, 30, 0, "5,10,13", 0.55); haze(g, x, yy, 7, 2.6, 0, "104,130,138", 0.1); } };
+    if (kind === "river" || kind === "sea") { for (let i = 0; i < 80; i++) haze(g, W * R(), hz + 5 * R(), 26, 6, 0, "4,8,10", 0.5); for (let i = 0; i < 100; i++) haze(g, W * R(), hz - 6 * R(), 1.2, 7 + 8 * R(), 0.1 * (R() - 0.5), "112,138,140", 0.1); for (let i = 0; i < 150; i++) { const k = Math.pow(R(), 1.3); haze(g, W * R(), hz + 14 + (H - hz - 14) * k, 12 + 34 * k, 0.8 + 1.5 * k, 0, "126,160,178", 0.05 + 0.07 * R()); } }
+    if (kind === "field") ridge(hz, 10, 0.011); if (kind === "hill") { ridge(hz + 40, 70, 0.0085); for (let i = 0; i < 200; i++) haze(g, W * R(), hz + 60 + 210 * R(), 16, 1.6, 0, "92,112,112", 0.05); } if (kind === "sky") ridge(hz, 18, 0.014);
+    if (kind === "road" || kind === "pines") { ridge(hz, 8, 0.01); for (let i = 0; i < 190; i++) { const k = R(); haze(g, W * R(), hz + 8 + (H - hz) * k, 10 + 30 * k, 1 + 1.4 * k, 0, "104,122,124", 0.055); } }
+    if (kind === "pines") for (let n = 5; n >= 0; n--) for (const q of [-1, 1]) { const k = Math.pow(0.72, n), x = W / 2 + q * 215 * k, y = hz + 122 * k, t = 420 * k; for (let i = 0; i < 26; i++) { const u = i / 25; haze(g, x + q * 9 * k * Math.sin(u * 5 + n), y - t * u, 9 * k * (1 - 0.5 * u) + 1, t / 26, 0, "6,10,12", 0.7); if (i % 2) haze(g, x - q * 5 * k + q * 9 * k * Math.sin(u * 5 + n), y - t * u, 1.6 * k + 0.4, t / 22, 0, "104,118,118", 0.16); } for (let i = 0; i < 60; i++) { const u = 0.5 + 0.55 * R(); haze(g, x + (R() - 0.5) * 130 * k, y - t * u, 24 * k, 6 * k, 0.2 * (R() - 0.5), i % 3 ? "5,10,11" : "84,108,104", i % 3 ? 0.6 : 0.16); } }
+    if (kind === "field" || kind === "river") for (let i = 0; i < (kind === "river" ? 130 : 0); i++) { const e = R() * R(), side = i % 2, x = side ? W + 8 - e * 120 : -8 + e * 120, y = 290 + 90 * R(), t = 50 + 70 * R(), n = (side ? -1 : 1) * 0.1 + 0.28 * (R() - 0.5), lit = R() > 0.55; for (let j = 0; j < 4; j++) { const k = (j + 0.5) / 4, b = n * (0.5 + k); haze(g, x + Math.sin(b) * t * k, y - Math.cos(b) * t * k, 1.9 - 1.1 * k, t / 4, b, lit ? "126,150,146" : "5,10,11", lit ? 0.15 : 0.5); } }
+    if (kind === "field") for (let i = 0; i < 420; i++) { const k = R(); haze(g, W * R(), hz + 12 + (H - hz) * k, 1, 3 + 12 * k, 0.5 * (R() - 0.5), "118,142,134", 0.07 + 0.05 * k); }
+    if (kind === "river") { const e = 385; g.fillStyle = "#090d0f"; g.fillRect(0, e, W, H); const q = g.createLinearGradient(0, e, 0, H); q.addColorStop(0, "rgba(9,13,15,0)"); q.addColorStop(1, "#040709"); g.fillStyle = q; g.fillRect(0, e, W, H); for (let i = 0; i < 150; i++) haze(g, W * R(), e + 1 + 5 * R(), 14, 2.2, 0, "120,134,132", 0.09); for (let i = 0; i < 24; i++) { const x = (i + 0.5) * W / 24 + 4 * (R() - 0.5); haze(g, x, e + 18, 9, 9, 0, "96,108,108", 0.1 + 0.07 * R()); } for (let i = 0; i < 130; i++) haze(g, W * R(), e - 1, 0.9, 3 + 5 * R(), 0.7 * (R() - 0.5), "128,146,138", 0.16); }
+    return v; })());
+  const P = LIST.map(([k, name, where, bg, G, x, y, h]) => { const s = document.createElement("section"), ph = document.createElement("div"), c = document.createElement("canvas"), a = document.createElement("h2"), b = document.createElement("p"); ph.className = "ph"; c.width = W * D; c.height = H * D; c.setAttribute("role", "img"); c.setAttribute("aria-label", name); a.textContent = name; b.textContent = where; ph.append(c); s.append(ph, a, b); document.getElementById("all").append(s); c.onclick = () => G.call && G.call(k); return { k, c, bg, G, x, y, h, g: c.getContext("2d"), on: false, t: 0 }; });
+  const one = (p, dt) => { p.t += dt; const g = p.g; g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.drawImage(back(p.bg), 0, 0, W, H); const o = { fixed: still, most: 1 }; if (p.G === Z) { o.ground = p.k; Z.draw(g, p.x, p.y, p.h, p.t, 1, o); } else p.G.draw(g, p.k, p.x, p.y, p.h, p.t, 1, o); };
+  const seen = new IntersectionObserver((L) => L.forEach((e) => { const p = P.find((q) => q.c === e.target); p.on = e.isIntersecting; if (still && p.on && !p.t) one(p, 20); }), { rootMargin: "60px" }); P.forEach((p) => seen.observe(p.c));
+  let last = 0; window.trial = { P, hold: (k, s) => { const p = P.find((q) => q.k === k); for (let i = 0; i < Math.round(s * 30); i++) one(p, 1 / 30); return p.c.toDataURL(); } };
+  if (!still && !Q.has("hold")) { const go = (ms) => { const dt = Math.min(0.05, (ms - last) / 1000 || 0.016); last = ms; if (!document.hidden) for (const p of P) if (p.on) one(p, dt); requestAnimationFrame(go); }; requestAnimationFrame(go); }
 })();
 </script>
 </body>
