@@ -18,6 +18,10 @@
      On a phone the bar is Almanac, Map, Veil, Tales, Trips, and everything else is behind the lantern at the top right of every page (James, 28 December, 17:48: "Build on the test site now", after mock-ups).
      Second sight is the page that's held up to look through (veil.html). It was Veil until 29 December 2026, 17:24, when James chose this: it's an old belief of these islands, and it says what the button does. It's amber, in the middle, the same size as the rest ("I think we should do the level one"). A computer's bar has it as well since 30 December, when its page there was made for looking round from a chair */
   const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Second sight", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
+  /* Which island they're on (James, 1 January 2027: "One site and one way of doing things, for people at both ends"). A page that belongs to one says so (window.ISLE on its map and its places, window.VISIT in Second sight), and the map and Second sight of Britain and Ireland say so by being themselves. Pages that belong to none, such as the Almanac, go by the last page that did. The bar's Map and Second sight are that island's own */
+  const ISLES = { japan: ["map-japan.html", "visit-chigasaki.html"] };
+  const AT = (() => { let a = (window.ISLE || window.VISIT || {}).isle || (/^(map|veil)$/.test(document.body.dataset.page) ? "isles" : ""); try { if (a) localStorage.setItem("hi-at", a); else a = localStorage.getItem("hi-at"); } catch (e) { /* private window */ } return a || "isles"; })();
+  if (ISLES[AT]) { MAIN[0][2] = ISLES[AT][0]; MAIN[2][2] = ISLES[AT][1]; }
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
   /* somebody who already has an account needs to see the words "Sign in" (James, 29 December 2026). It goes once they're in */
@@ -31,7 +35,7 @@
   const inMore = MORE.some((p) => p[0] === here);
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
-  nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
+  nav.innerHTML = '<a class="sn-brand" href="' + MAIN[0][2] + '">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
     [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
     /* More. On a phone it's the lantern, at the top right */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";

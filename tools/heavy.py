@@ -14,7 +14,7 @@ OTHER = (12, 85)     # any other page
 EACH = .3            # places/ links to every place, and the lists of places grow with them: this much for each one
 PICTURE = 800        # one picture, at its largest
 CARD = 65            # the small copy of a picture, for a card (NAME_t.jpg)
-def kind(p): return p if p == 'places/index.html' else p.split('/')[0] + '/' if '/' in p else 'story' if p.startswith('story-') else 'visit' if p.startswith('visit-') else p
+def kind(p): return 'index.html' if p.startswith('map-') else p if p == 'places/index.html' else p.split('/')[0] + '/' if '/' in p else 'story' if p.startswith('story-') else 'visit' if p.startswith('visit-') else p
 def pages(): return [p for p in glob.glob('*.html') + glob.glob('places/*/index.html') + ['places/index.html'] + glob.glob('counties/*/index.html') + glob.glob('customs/*/index.html') + glob.glob('themes/*/index.html') + glob.glob('japan/*/index.html') + ['japan/index.html']]
 def sizes():
     kb = {}

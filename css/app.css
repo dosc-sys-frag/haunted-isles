@@ -284,3 +284,10 @@ p.whatis{margin:4px 2px 16px;color:#d9d2c0;line-height:1.5}details.whatis{margin
 @keyframes me-br{50%{opacity:.68;transform:scale(.92)}}@keyframes me-sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.melamp i,.melamp svg{animation:none}}
 #b-here{transition:color .3s}#b-here.on{color:#ffb45a}
+
+/* the way to another island: the pale green light with rings, and never a flame (ADDING.md, "The crossing") */
+.portal{margin:18px 0 6px}.portal a{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px 8px 10px;border:1px solid rgba(150,246,196,.38);border-radius:12px;background:rgba(150,246,196,.06);color:#c8fae0;text-decoration:none;font-family:"IM Fell English",Georgia,serif;font-size:1.12rem}
+.portal i{position:relative;flex:none;width:40px;height:40px}.portal i:before,.portal i:after{content:"";position:absolute;inset:0;margin:auto;border-radius:50%}
+.portal i:before{width:12px;height:12px;background:radial-gradient(circle,#f1fff8 0,#96f6c4 45%,rgba(150,246,196,0) 75%);box-shadow:0 0 14px 4px rgba(150,246,196,.45)}
+.portal i:after{width:12px;height:12px;border:1px solid rgba(190,255,225,.7);animation:portal 3.4s ease-out infinite}@keyframes portal{from{transform:scale(1);opacity:.8}to{transform:scale(3.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.portal i:after{animation:none;transform:scale(2.2);opacity:.35}}

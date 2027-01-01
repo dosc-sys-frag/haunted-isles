@@ -13,9 +13,10 @@
   /* the places. data/guide.json, with every story in it, was over 400 KB before anything could be drawn, and grew with every county. Now there's a light list, and the rest of a place comes when it's opened (tools/build.py, split()).
      Guide(): the list, once for each page. More(p): the rest of one place, put on to p itself. Words(G): every story and visiting note, for a search. A page that asks for the list with a mark on it (tools/stamp.py) uses the copy on the phone at once */
   let list = null, words = null, W = null, R = null, wave = null; const coming = {}, quick = async (u, ms, now) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, now ? { signal: c.signal, priority: "high" } : { signal: c.signal }); if (!r.ok) throw Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
-  window.Guide = () => list || (list = Get((document.querySelector('link[href*="data/list.json"]') || {}).href || "data/list.json").then((G) => { G.places.forEach((p) => { p.lite = 1; }); G.witches = []; return G; }, (e) => { list = null; throw e; }));
+  window.Guide = () => list || (list = Get((window.ISLE || {}).list || (document.querySelector('link[href*="data/list.json"]') || {}).href || "data/list.json").then((G) => { G.places.forEach((p) => { p.lite = 1; }); G.witches = []; return G; }, (e) => { list = null; throw e; }));
   const some = () => words || (words = quick("data/words.json", 60000).then((w) => (W = w)).catch((e) => { words = null; throw e; }));
-  More.early = (id) => coming[id] || (coming[id] = quick("data/more/" + id + ".json", 9000, 1).catch(() => quick("data/more/" + id + ".json", 20000)).catch((e) => { delete coming[id]; throw e; }));
+  const MORE = (window.ISLE || {}).more || "data/more/";
+  More.early = (id) => coming[id] || (coming[id] = quick(MORE + id + ".json", 9000, 1).catch(() => quick(MORE + id + ".json", 20000)).catch((e) => { delete coming[id]; throw e; }));
   /* the spirit guide in Second sight eats what's been read: each place opened leaves him one light of its own kind (James, 30 December 2026). Kept on this phone, the last dozen, and js/veil-pet.js takes them from there */
   window.Fed = (id) => { try { const L = JSON.parse(localStorage.getItem("hi-larder")) || []; if (id) localStorage.setItem("hi-larder", JSON.stringify([id, ...L.filter((x) => x !== id)].slice(0, 12))); } catch (e) { /* private window */ } };
   async function More(p) {
@@ -25,7 +26,7 @@
     return p;
   }
   /* Later(): the second wave. Every story, then everything else about every place, behind whatever the page is still doing. Not when the phone is saving data, or on a very slow line: there each one comes as it's opened. Whole(p): true if the rest of p is here, and puts it on */
-  window.Later = () => wave || (wave = (async () => { const n = navigator.connection || {}; if (n.saveData || /2g/.test(n.effectiveType || "")) return; await some(); R = await quick("data/rest.json", 60000); })().catch(() => { wave = null; }));
+  window.Later = () => wave || (wave = (async () => { const n = navigator.connection || {}; if (n.saveData || /2g/.test(n.effectiveType || "") || (window.ISLE || {}).list) return; /* an island abroad has its own few places, each fetched as it's opened */ await some(); R = await quick("data/rest.json", 60000); })().catch(() => { wave = null; }));
   function Whole(p) { if (!p.lite) return true; if (!W || !R || !W[p.id] || !R[p.id]) return false; [p.story, p.rec, p.visit] = W[p.id]; Object.assign(p, R[p.id]); p.near = p.near || []; p.src = p.src || []; delete p.lite; return true; }
   window.Wave = () => wave; window.Whole = Whole; window.More = More;
   window.Words = (G) => some().then((w) => { G.places.forEach((p) => { if (p.lite && w[p.id] && p.story == null) [p.story, p.rec, p.visit] = w[p.id]; }); });

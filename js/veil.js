@@ -895,7 +895,7 @@ const near_ = !!aim && x === aim && !!kind_(x) && !x.scan;
   $("#closest").onclick = () => (aim ? leave() : nearest()); $("#aim button").onclick = leave;
   function show_cam() { const b = $("#camb"); b.setAttribute("aria-pressed", !dark); b.setAttribute("aria-label", dark ? "Camera off. Turn it on" : "Camera on. Turn it off"); $("#camn").hidden = true; } { const n = document.createElement("button"); n.type = "button"; n.id = "camn"; n.hidden = true; $("#side").append(n); $("#camb").onclick = n.onclick = lens_cap; show_cam(); }
   { const b = $("#snd"), show = () => { const y = VeilSound.loud(); b.setAttribute("aria-pressed", y); b.setAttribute("aria-label", y ? "Sound on. Turn it off" : "Sound off. Turn it on"); }; b.onclick = () => { VeilSound.turn(); show(); }; show(); }
-  $("#stop").onclick = VIS ? () => Visit.leave() : end;
+  $("#stop").onclick = VIS ? () => Visit.back() : end;
   const far = () => { S.far = Math.pow(150, $("#far").value / 100); S.far = S.far < 10 ? Math.round(S.far * 2) / 2 : Math.round(S.far); $("#farn").textContent = S.far + (S.far === 1 ? " mile" : " miles"); lay_all(); };
   /* it starts at 2 miles. James, 1 January 2027, 12:48: "start the distance... at 5", and a minute later "or maybe even 3 kilometers, because at the moment there's too much information showing on screen when you first get there". Only names, lights and lines go by it. The land is always drawn for 10 miles */
   $("#far").oninput = far;
