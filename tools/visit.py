@@ -71,7 +71,6 @@ def second(v):
     s = s.replace('data/veil.json', f'data/visit/{i}.json').replace('data/veil-words.json', f'data/visit/{i}-words.json')
     keep = {k: v[k] for k in ('id', 'isle', 'map', 'name', 'to', 'toname', 'abroad', 'tz', 'decl', 'door', 'reach', 'stand', 'face', 'tilt', 'up', 'far', 'fine', 'fuji', 'stops') if k in v}
     libs = ''.join(f'<link rel="later" id="{a}" href="js/{b}.js">\n' for a, b in (('kitlib', 'ghosts-kit'), ('folklib', 'ghosts-folk'), ('japanlib', 'ghosts-japan'), ('serpentlib', 'ghosts-serpent'), ('cartisle', 'veil-cart-' + v['isle']))) if v.get('abroad') else ''
-    libs += f'<link rel="later" id="radarlib" href="js/veil-radar.js">\n<link rel="later" id="radarfile" href="data/visit/{i}-radar.json">\n'
     a = '<script src="js/veil.js"></script>'; assert a in s and '<section id="start">' in s; s = s.replace(a, '<script src="js/veil-visit.js"></script>\n' + a).replace('<link rel="later" id="desklib"', libs + '<link rel="later" id="desklib"').replace('<body class="veil"', '<body class="veil visiting"')
     s = s.replace('<section id="start">', f'<script>window.VISIT={json.dumps(keep, ensure_ascii=False, separators=(",", ":"))}</script>\n<div id="hold" role="status"><b>{e(v["name"])}</b></div>\n<section id="start" hidden>')
     open(f'visit-{i}.html', 'w', encoding='utf8').write(s)
