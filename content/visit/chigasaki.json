@@ -1,5 +1,5 @@
 {"id":"chigasaki","isle":"japan","doorat":"oldbridge","map":"map-japan.html","name":"Chigasaki, Japan","short":"Chigasaki","to":"dover","toname":"Dover, England","abroad":1,"tz":"Asia/Tokyo","decl":-7.8,
- "door":[35.33178,139.38372],"reach":260,"stand":[35.33189,139.38516],"face":277,"tilt":2,"up":25,"far":24,"fine":13,
+ "door":[35.33178,139.38372],"reach":260,"stand":[35.33189,139.38516],"face":277,"tilt":2,"up":25,"far":0.01,"fine":13,
  "fuji":1,
  "places":[
 ["nandoki","haunt",35.33289,139.37745,0,"The What-Time Bridge","なんどき橋","Imajuku, Chigasaki",["hand","","caller",0,""],["Towards the end of the Edo period","",4,2],6.5],
