@@ -12,8 +12,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .search{flex:1;min-width:0}
 .search input{width:100%;height:46px;border-radius:12px;border:1px solid var(--moss);background:rgba(13,16,15,.92);padding:0 14px;font-size:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 4px}
-/* the row fades out at whichever side has more buttons to come (James, 1 January 2027, 19:39: "fade out the nav on the right to show that there's something else still to come"). It was cut through the light on the fourth button, which looked like a stray light at the edge. --fl and --fr are set as it's scrolled (app.js), and the right one is there before any script runs */
-.chips{--m:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,52px)),transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
+/* the row fades out at whichever side has more buttons to come (James, 1 January 2027, 19:39: "fade out the nav on the right to show that there's something else still to come"). It was cut through the light on the fourth button, which looked like a stray light at the edge. --fl and --fr are set as it's scrolled (app.js), and the right one is there before any script runs. The first one, 52 pixels wide and fading to nothing, "fades it out a little bit too much" (20:00), so it is 30 wide and stops at about a third */
+.chips{--m:linear-gradient(90deg,rgba(0,0,0,.3),#000 var(--fl,0px),#000 calc(100% - var(--fr,30px)),rgba(0,0,0,.3));-webkit-mask-image:var(--m);mask-image:var(--m)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--moss);background:rgba(13,16,15,.92);color:var(--bone);cursor:pointer;white-space:nowrap;font-size:.92rem;display:inline-flex;align-items:center;gap:7px}
 .chip[aria-pressed="true"]{background:rgba(169,216,210,.16);color:#eaf6f3;border-color:var(--wisp)}
