@@ -274,4 +274,4 @@ p.whatis{margin:4px 2px 16px;color:#d9d2c0;line-height:1.5}details.whatis{margin
 /* no pictures are fetched for the list while it's shut */
 #sheet.shut #shbody img{display:none}
 /* what was in the tray, over what's there now, while it fades (js/app.js, ease) */
-.sh-was{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;overflow:hidden;pointer-events:none;contain:strict}.sh-was .sh-body{overflow:hidden}.sh-th{position:absolute;inset:0;z-index:-1;background:center/cover;filter:saturate(.85)}
+.sh-was{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;overflow:hidden;pointer-events:none;contain:strict}.sh-was .sh-body{overflow:hidden}
