@@ -63,17 +63,18 @@ window.GuideWorld = function (X, PET_) {
     if (A.sound && o.t > A.sound && on > 0.9 && fear < 0.3) { A.sound = o.t + wait(13 - 5 * A.jumpy, 16, 70); if (A.dark > 0.35) bit(other("dark", ["rumble", "gust", "creak", "none"]), 0.55 + 0.4 * A.dark); else if (A.light > 0.3) bit(other("light", ["bubbles", "drip", "bubbles2", "none"]).replace("2", ""), 0.5 + 0.4 * A.light); } else if (!A.sound) A.sound = o.t + wait(7, 6);
   }
   function behind(o) {
-    weather(o); if (A.dark + A.light < 0.03 || G.up < 0.05) return; const { c, haze, t, W, H } = o, [x, h, y] = X.bone(12), [hx, , hy] = X.bone(4), calm = o.calm ? 0 : 1, cy = hy - 0.5 * h;
+    weather(o); if (A.dark + A.light < 0.03 || G.up < 0.05) return; const { c, haze, t, W, H } = o, [x, h, y] = X.bone(12), [hx, , hy] = X.bone(4), calm = o.calm ? 0 : 1, seen_ = [x, h, y, hx, hy].every(Number.isFinite), cy = A.cy = seen_ ? clamp(hy - 0.5 * h, -0.3 * H, 1.3 * H) : A.cy == null ? 0.4 * H : A.cy, cx = A.cx = seen_ ? clamp(hx, -0.5 * W, 1.5 * W) : A.cx == null ? W / 2 : A.cx;   /* he may be behind them, and then he isn't anywhere in the picture */
     if (A.dark > 0.03) {
       /* the light goes out of the picture from the edges in, and where he's jumpy it gutters like a candle */
       if (t > A.hitAt) { A.hitAt = t + wait(0.25, 1.9 - 1.3 * A.jumpy, 6); A.hit = calm * A.jumpy * (0.35 + 0.65 * R()); } A.hit *= Math.exp(-o.dt * 7); const a = 0.78 * A.dark * (1 - 0.55 * A.hit) * (1 - 0.06 * drift(t * 0.5, 501));
-      if (!X.HOME) { c.globalCompositeOperation = "source-over"; const r = Math.max(W, H) * 0.86, g = c.createRadialGradient(hx, cy, r * 0.16, hx, cy, r); g.addColorStop(0, "rgba(1,5,7,0)"); g.addColorStop(0.5, "rgba(1,5,7," + (0.5 * a).toFixed(3) + ")"); g.addColorStop(1, "rgba(1,4,6," + a.toFixed(3) + ")"); c.fillStyle = g; c.fillRect(-60, -60, W + 120, H + 120); }
+      if (!X.HOME) { c.globalCompositeOperation = "source-over"; const r = Math.max(W, H) * 0.86, g = c.createRadialGradient(cx, cy, r * 0.16, cx, cy, r); g.addColorStop(0, "rgba(1,5,7,0)"); g.addColorStop(0.5, "rgba(1,5,7," + (0.5 * a).toFixed(3) + ")"); g.addColorStop(1, "rgba(1,4,6," + a.toFixed(3) + ")"); c.fillStyle = g; c.fillRect(-60, -60, W + 120, H + 120); }
+      if (!seen_) { c.globalCompositeOperation = "lighter"; return; }
       /* and something black lies along the ground round him */
       c.globalCompositeOperation = "source-over"; for (let i = 0; i < 12; i++) { const q = i / 12 * TAU + t * 0.05, w = (0.34 + 0.16 * drift(t * 0.22 + i, 510 + i)) * h; haze(x + Math.cos(q) * w * 1.25, y + Math.sin(q) * w * 0.2 - 0.02 * h, 0.2 * h, 0.07 * h, "3,14,14", 0.4 * A.dark); } c.globalCompositeOperation = "lighter";
       /* shadows that go by behind him, never at the same time or the same way */
       if (A.jumpy > 0.25 && calm) { const n = Math.floor(t / 2.7), v = (q) => { const z = Math.sin(n * 91.7 + q * 47.3) * 9631.7; return z - Math.floor(z); }; if (v(1) < 0.2 + 0.55 * A.jumpy) { const u = (t / 2.7 - n) / (0.24 + 0.2 * v(2)) - v(3); if (u > 0 && u < 1) { const w = v(4) < 0.5 ? 1 : -1, X_ = hx + w * (u - 0.5) * 2.3 * h, Y_ = cy + (v(5) - 0.5) * 0.7 * h; c.globalCompositeOperation = "source-over"; for (let i = 0; i < 6; i++) haze(X_ - w * i * 0.055 * h, Y_ + 0.02 * h * Math.sin(i + t * 9), 0.09 * h, 0.035 * h, "1,8,9", 0.5 * A.jumpy * Math.sin(u * Math.PI) * (1 - i / 7)); c.globalCompositeOperation = "lighter"; } } }
     }
-    if (A.light > 0.03) { const b = 1 + 0.07 * Math.sin(t * 1.1); haze(hx, cy, 0.62 * h * b, 0.72 * h * b, A.soft > 0.5 ? "214,226,176" : "170,236,214", 0.13 * A.light); haze(x, y, 0.6 * h, 0.1 * h, "190,244,214", 0.16 * A.light); }
+    if (A.light > 0.03 && seen_) { const b = 1 + 0.07 * Math.sin(t * 1.1); haze(hx, cy, 0.62 * h * b, 0.72 * h * b, A.soft > 0.5 ? "214,226,176" : "170,236,214", 0.13 * A.light); haze(x, y, 0.6 * h, 0.1 * h, "190,244,214", 0.16 * A.light); }
   }
   /* bubbles, for the lively ones, off the ground and up past him, and each goes with a pop. The gentle ones have slow motes of warm light instead */
   let spot_ = null, hop_ = -1;
