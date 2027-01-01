@@ -12,16 +12,21 @@ window.GuideWorld = function (X, PET_) {
   /* ---------- on a spring ---------- */
   const T = { on: false, x0: 0, y0: 0, x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0, t: 0, full: 0, said: 0 };
   const grip = (x, y) => { Object.assign(T, { on: true, x0: x, y0: y, x, y, t: X.now(), full: 0 }); }, move = (x, y) => { if (!T.on) return; T.x = x; T.y = y; };
+  /* where that many pixels across and up or down comes to on the ground: metres to the side, and how many times further off */
+  const there = (o, dx, dy) => { const d = Math.hypot(G.e, G.n) || 4, y = 1.6 * o.F / d, k = clamp(y / Math.max(y * 0.42, y + dy), 0.72, 2.3); return [dx * d / o.F, k]; };
+  /* let go, he stays about half of the way to where he was put, and the rest of it is the spring. Never off the edge */
+  function settle() { const o = X.last(); if (!o || X.HOME) return; const r = o.V.r, [go, k] = there(o, T.dx * 0.55, T.dy * 0.55), d = Math.hypot(G.e, G.n) || 4, edge = 0.72 * d * o.W / 2 / o.F, x0 = G.e * r[0] + G.n * r[1], go_ = clamp(x0 + go, -Math.max(edge, Math.abs(x0)), Math.max(edge, Math.abs(x0))) - x0, far = clamp(d * k, 2.9, 8) / d; G.e = (G.e + r[0] * go_) * far; G.n = (G.n + r[1] * go_) * far; if (go) T.dx *= 1 - 0.55 * go_ / go; T.dy *= 0.45; }
   function loose(torn) {
-    if (!T.on) return; T.on = false; const far = Math.hypot(T.dx, T.dy), s = shares(); if (far < 16) return; rustle(0.16 + 0.1 * R(), 420, 210, 0.05 + 0.0012 * far);
+    if (!T.on) return; T.on = false; const far = Math.hypot(T.dx, T.dy), s = shares(); if (far < 16) return; if (!torn) settle(); rustle(0.16 + 0.1 * R(), 420, 210, 0.05 + 0.0012 * far);
     if (X.now() - T.said > 5 && far > 30) { T.said = X.now(); if (torn || s.mean > 0.5) bit("huff", 0.8); else if (s.bouncy + s.friend > 0.5 && R() < 0.6) setTimeout(() => PET_.speak(0.6, "content"), 380); else bit("drip", 0.7); }
   }
   function spring(o) {
-    const s = shares(), slack = clamp(1 + 0.3 * s.bouncy + 0.2 * s.friend + 0.15 * s.cling - 0.45 * s.mean - 0.35 * s.brood - 0.3 * s.husk, 0.45, 1.35) * (X.HOME ? 0.55 : 1), mx = 74 * slack, my = 46 * slack; let tx = 0, ty = 0;
-    if (T.on) { const ease = (d, m) => m * Math.tanh(d / (m * 1.9)); tx = ease(T.x - T.x0, mx); ty = ease(T.y - T.y0, my); const hard = Math.hypot(T.x - T.x0, T.y - T.y0) > 150; T.full = hard ? T.full + o.dt : 0; if (T.full > 0.05 && T.full - o.dt <= 0.05 && R() < 0.5) bit("creak", 0.5); /* held out at the end of it, the mean ones won't have it for long */ if (T.full > (s.mean + s.brood + s.frantic > 0.5 ? 1 : 1e9)) { loose(true); MO.jt = 1.8 * (T.dx < 0 ? 1 : -1); } if (!G.want || X.playing()) T.on = false; }
+    const s = shares(), slack = clamp(1 + 0.3 * s.bouncy + 0.2 * s.friend + 0.15 * s.cling - 0.45 * s.mean - 0.35 * s.brood - 0.3 * s.husk, 0.45, 1.35) * (X.HOME ? 0.55 : 1), mx = 150 * slack, my = 78 * slack; let tx = 0, ty = 0;
+    if (T.on) { const ease = (d, m) => m * Math.tanh(d / (m * 1.25)); tx = ease(T.x - T.x0, mx); ty = ease(T.y - T.y0, my); const hard = Math.hypot(T.x - T.x0, T.y - T.y0) > 210; T.full = hard ? T.full + o.dt : 0; if (T.full > 0.05 && T.full - o.dt <= 0.05 && R() < 0.5) bit("creak", 0.5); /* held out at the end of it, the mean ones won't have it for long */ if (T.full > (s.mean + s.brood + s.frantic > 0.5 ? 1 : 1e9)) { loose(true); MO.jt = 1.8 * (T.dx < 0 ? 1 : -1); } if (!G.want || X.playing()) T.on = false; }
     for (let left = o.dt; left > 0; left -= 0.008) { const d = Math.min(0.008, left), k = T.on ? 95 : 62, c = T.on ? 15 : 4.6 + 3 * (s.brood + s.husk) - 1.2 * s.bouncy; T.vx += ((tx - T.dx) * k - T.vx * c) * d; T.vy += ((ty - T.dy) * k - T.vy * c) * d; T.dx += T.vx * d; T.dy += T.vy * d; }
-    const far = Math.hypot(T.dx, T.dy); if (far < 0.3 && !T.on) { T.dx = T.dy = T.vx = T.vy = 0; MO.go = 0; return; }
-    const m = (Math.hypot(G.e, G.n) || 4) / o.F, k = clamp(far / 60, 0, 1.3); MO.go = 0.62 * T.dx * m; MO.side += 0.016 * T.dx + 0.0006 * T.vx; MO.tilt += 0.011 * T.dx + 0.0009 * T.vx; MO.hop += clamp(-T.dy * 0.0042, -0.2, 0.17); MO.yaw += 0.006 * T.dx;
+    const far = Math.hypot(T.dx, T.dy); if (far < 0.3 && !T.on) { T.dx = T.dy = T.vx = T.vy = 0; MO.go = MO.fast = 0; MO.deep = 1; return; }
+    /* James, 1 January 2027, 08:21: "it shouldn't just stretch him, it should move him on screen in terms of location". So his feet go too. Across is across, and up the picture is further off, because it's a real piece of ground he's on. The lean is only how far the rest of him is behind */
+    const P = there(o, T.dx, T.dy), r = o.V.r, k = clamp(far / 70, 0, 1.3), d0 = Math.hypot(G.e, G.n) || 4; MO.go = P[0]; MO.deep = P[1]; MO.fast = clamp(0.35 + far / 60, 0, 1); MO.side += 0.0035 * T.dx + 0.0008 * T.vx; MO.tilt += 0.003 * T.dx + 0.0011 * T.vx; MO.yaw += 0.004 * T.dx;
     /* and he comes open as he's drawn out. The arm on the side he's being pulled from trails */
     if (k > 0.1) { M.la = Math.max(M.la, 0.42 * k * (T.dx > 0 ? 0.55 : 1)); M.ra = Math.max(M.ra, 0.42 * k * (T.dx > 0 ? 1 : 0.55)); M.quick = Math.max(M.quick, 0.5 * k); }
   }
@@ -31,9 +36,9 @@ window.GuideWorld = function (X, PET_) {
   const step = (n) => ((doing.g || 0) < n ? ((doing.g = n), true) : false), reach = (o, k) => 0.55 * (Math.hypot(G.e, G.n) || 4) * o.W / 2 / o.F * (k || 1) - 0;
   function deeper(o, u, s) {
     if (!doing.D) { const far = 2.4 + 3.4 * R(), two = R() < 0.55, w = reach(o), x0 = G.e * o.V.r[0] + G.n * o.V.r[1]; doing.D = [{ k: far, go: -s * w * (0.2 + 0.8 * R()) - x0 }, two ? { k: R() < 0.5 ? 0.78 : far * (1.5 + 0.8 * R()), go: s * w * 0.8 * R() - x0 } : null];   /* never half off the edge */ doing.two = two; }
-    const two = doing.two, a = 0.09, H = two ? [[0.13, 0.2, 0.38, 0.45], [0.49, 0.56, 0.74, 0.81]] : [[0.13, 0.21, 0.62, 0.72]], end = two ? 0.85 : 0.78; let show = 1 - up(u, 0, a), k = 1, go = 0;
-    H.forEach((h, i) => { if (u >= h[0] - 0.02) { const d = doing.D[i]; k = d.k; go = d.go; show = hump(u, ...h); if (step(i + 1)) { X.put(); rustle(0.3, 300, 200, 0.05); } } }); if (u >= end - 0.02) { k = 1; go = 0; show = up(u, end, end + 0.1); if (step(9)) X.put(); }
-    if (u < a && step(0.5)) rustle(0.5, 380, 150, 0.1); M.deep = k; M.go = go; M.dip = 1.14 * (1 - show);
+    const two = doing.two, a = 0.115, H = two ? [[0.17, 0.26, 0.4, 0.49], [0.55, 0.64, 0.73, 0.81]] : [[0.17, 0.27, 0.6, 0.7]], end = two ? 0.87 : 0.78; let show = 1 - up(u, 0.01, a), k = 1, go = 0;
+    H.forEach((h, i) => { if (u >= h[0] - 0.045) { const d = doing.D[i]; k = d.k; go = d.go; show = hump(u, ...h); if (step(i + 1)) { X.sunk(); rustle(0.3, 300, 200, 0.05); rustle(0.5, 240, 420, 0.05, 0.5); } } }); if (u >= end - 0.045) { k = 1; go = 0; show = up(u, end, end + 0.115); if (step(9)) X.sunk(); }
+    if (u < a && step(0.5)) rustle(0.5, 380, 150, 0.1); M.deep = k; M.go = go; M.dip = 1.14 * (1 - show); M.hop = 0.05 * Math.sin(clamp((show - 0.7) / 0.3, 0, 1) * Math.PI); M.tilt = 0.14 * Math.sin(o.t * 5.5) * (show > 0.02 && show < 0.98 ? 1 : 0);
     const i = H.findIndex((h) => u > h[1] && u < h[2]); if (i >= 0) { const q = (u - H[i][1]) / (H[i][2] - H[i][1]), sh = shares(), sly = sh.mean + sh.thief + sh.brood > 0.5; if (sly) { M.dip = Math.max(M.dip, 0.62); M.yaw = 0.5 * Math.sin(q * 5); } else if (k > 1.5) { M.ra = 0.85 * hump(q, 0.15, 0.3, 0.75, 0.9); M.tilt = 0.35 * Math.sin(q * 17) * hump(q, 0.2, 0.35, 0.7, 0.85); } else M.tilt = 0.5 * s * hump(q, 0.1, 0.3, 0.7, 0.9); }
   }
   /* off he goes. Down the nearest line if there is one in front of them, and otherwise straight out, till he's gone over the edge of the land. He's small long before that */
@@ -71,10 +76,12 @@ window.GuideWorld = function (X, PET_) {
     if (A.light > 0.03) { const b = 1 + 0.07 * Math.sin(t * 1.1); haze(hx, cy, 0.62 * h * b, 0.72 * h * b, A.soft > 0.5 ? "214,226,176" : "170,236,214", 0.13 * A.light); haze(x, y, 0.6 * h, 0.1 * h, "190,244,214", 0.16 * A.light); }
   }
   /* bubbles, for the lively ones, off the ground and up past him, and each goes with a pop. The gentle ones have slow motes of warm light instead */
+  let spot_ = null, hop_ = -1;
   function front(o) {
+    { const b_ = X.base(); if (b_ && b_.e != null && b_.x != null) { const n = X.hops ? X.hops() : 0; if (!spot_ || n !== hop_) { hop_ = n; spot_ = {}; } Object.assign(spot_, { e: b_.e, n: b_.n, h: X.bone(12)[1], d: Math.hypot(b_.e, b_.n) }); } }   /* the ones he leaves behind stay where he left them, and don't go with him */
     if (A.light < 0.06 && !B.length) return; const { c, haze, t, dt } = o, [x, h, y] = X.bone(12), bub = A.light * (1 - 0.75 * A.soft), mote = A.light * A.soft, calm = !o.calm;
-    if (calm && G.want && B.length < 26 && R() < dt * (5.5 * bub + 2.2 * mote)) { const m = R() * (bub + mote) > bub; B.push({ x: (R() - 0.5) * 1.15, y: m ? 0.1 + 0.8 * R() : 0, v: (m ? 0.03 : 0.16) + (m ? 0.05 : 0.2) * R(), r: m ? 0.008 + 0.008 * R() : 0.008 + 0.02 * R() * R(), q: R() * 99, t, long: m ? 5 + 4 * R() : 2 + 3 * R(), m }); }
-    for (let i = B.length - 1; i >= 0; i--) { const b = B[i], u = (t - b.t) / b.long; if (u > 1.12) { B.splice(i, 1); continue; } if (u < 1) b.y += b.v * dt * (1 + 0.4 * drift(t + b.q, 520)); const X_ = x + (b.x + 0.05 * drift(t * 0.8 + b.q, 521)) * h, Y_ = y - b.y * h, r = b.r * h, a = Math.max(0, A.light * up(u, 0, 0.12));
+    if (calm && G.want && B.length < 26 && R() < dt * (5.5 * bub + 2.2 * mote)) { const m = R() * (bub + mote) > bub; M.dip < 0.5 && B.push({ at: spot_, x: (R() - 0.5) * 1.15, y: m ? 0.1 + 0.8 * R() : 0, v: (m ? 0.03 : 0.16) + (m ? 0.05 : 0.2) * R(), r: m ? 0.008 + 0.008 * R() : 0.008 + 0.02 * R() * R(), q: R() * 99, t, long: m ? 5 + 4 * R() : 2 + 3 * R(), m }); }
+    for (let i = B.length - 1; i >= 0; i--) { const b = B[i], u = (t - b.t) / b.long; if (u > 1.12) { B.splice(i, 1); continue; } if (u < 1) b.y += b.v * dt * (1 + 0.4 * drift(t + b.q, 520)); const old = b.at && b.at !== spot_ ? spot(o, b.at.e, b.at.n, 0) : null; if (b.at && b.at !== spot_ && !old) { B.splice(i, 1); continue; } const h_ = old ? b.at.h : h, X_ = (old ? old[0] : x) + (b.x + 0.05 * drift(t * 0.8 + b.q, 521)) * h_, Y_ = (old ? old[1] : y) - b.y * h_, r = b.r * h_, a = Math.max(0, A.light * up(u, 0, 0.12));
       if (b.m) { haze(X_, Y_, r * 2.6, r * 2.6, "255,222,150", 0.3 * a * (1 - up(u, 0.7, 1))); haze(X_, Y_, r * 0.7, r * 0.7, "255,244,214", 0.75 * a * (1 - up(u, 0.7, 1))); continue; }
       const pop = u > 1 ? (u - 1) / 0.12 : 0; c.lineWidth = Math.max(0.6, r * 0.13) * (1 - pop); c.strokeStyle = "rgba(196,246,232," + (0.5 * a * (1 - pop)).toFixed(3) + ")"; c.beginPath(); c.arc(X_, Y_, r * (1 + 0.9 * pop), 0, TAU); c.stroke(); if (!pop) { haze(X_, Y_, r, r, "150,232,214", 0.14 * a); haze(X_ - 0.35 * r, Y_ - 0.38 * r, r * 0.34, r * 0.34, "240,255,250", 0.8 * a); } }
   }

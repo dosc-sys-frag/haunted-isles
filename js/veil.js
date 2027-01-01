@@ -318,9 +318,9 @@
   /* and once every few minutes, when nobody is looking for it, it dashes across in front of them and is gone (James, 28 December, 16:43). Not while they're with a ghost, reading, or scanning */
   const DASH = { next: 0, t0: 0 };
   function dash(to, px, V, t) {
-    if (!DASH.next) DASH.next = t + 60 + 70 * Math.random(); if (!DASH.t0) { if (t < DASH.next) return; if (scan || !$("#card").hidden || (aim && (aim.p0 || aim.d < 60))) { DASH.next = t + 15; return; } const f = Math.hypot(V.f[0], V.f[1]) || 1, d = 7 + 4 * Math.random(), s = Math.random() < 0.5 ? -1 : 1, half = Math.min(6, d * W / 2 / shot.F + 0.8), fx = V.f[0] / f, fy = V.f[1] / f; Object.assign(DASH, { t0: t, x: fx * d - fy * -s * half, y: fy * d + fx * -s * half, dx: -fy * s * -1, dy: fx * s * -1, long: half * (1.5 + 0.5 * Math.random()) }); { const k = DASH.x * DASH.dx + DASH.y * DASH.dy; if (k > 0) { DASH.dx *= -1; DASH.dy *= -1; } } DASH.on = [C_[0], C_[1]]; }
-    const u = t - DASH.t0, go = u * 3.6, left = DASH.long - go; if (left < -1.2 || u > 6) { DASH.t0 = 0; DASH.next = t + 170 + 150 * Math.random(); return; }
-    const e = DASH.x + DASH.dx * go - C_[0] + DASH.on[0], n = DASH.y + DASH.dy * go - C_[1] + DASH.on[1], hop = (u / 0.27) % 1, p = to(e, n, -1.6 + 0.26 * 4 * hop * (1 - hop)); if (p[2] < 1) return; const [x, y] = px(p); Ghosts.draw(c, "hare", x, y, shot.F * 1.85 / Math.hypot(e, n), t, 0.95 * Math.min(1, u * 5) * Math.max(0, Math.min(1, (left + 1.2) / 1.2)), { seed: 4, base: 0.75, flip: DASH.dx * V.r[0] + DASH.dy * V.r[1] < 0 });
+    if (!DASH.next) DASH.next = t + 60 + 70 * Math.random(); if (!DASH.t0) { if (t < DASH.next) return; if (scan || !$("#card").hidden || (aim && (aim.p0 || aim.d < 60))) { DASH.next = t + 15; return; } if (!window.HareRun) { DASH.next = t + 1; if (!DASH.got) { DASH.got = 1; Later.get("harelib").catch(() => { DASH.got = 0; DASH.next = t + 90; }); } return; } DASH.t0 = DASH.was = t; DASH.on = [C_[0], C_[1]]; DASH.run = HareRun({ V, W, F: shot.F }); }
+    const dt_ = Math.min(0.05, t - DASH.was); DASH.was = t; if (!DASH.run({ dt: dt_, haze, to, px, V, W, F: shot.F, moved: [C_[0] - DASH.on[0], C_[1] - DASH.on[1]] })) { DASH.t0 = 0; DASH.next = t + 170 + 150 * Math.random(); }
+
   }
   function where() {
     if (aim.test && !aim.p0) pin(aim.az0, tryd());
