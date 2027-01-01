@@ -318,6 +318,8 @@ html.ly-on{overflow:hidden}
   /* a heading at the very top of a page keeps clear of the two of them */
   main>.view:first-child>.wrap>h1:first-child{padding-right:104px}
 }
+/* an iPhone that hasn't put the page back after its keyboard (js/adrift.js). "translate" and not "transform", because most of these have a transform already */
+.adrift :is(.site-nav,.sn-more,.sn-menu,.sn-shade,#site-snd,#sheet,.dock,.listbtn,.toast,.al-try,.th-bar,.tp-undo,.coin-say){translate:0 var(--drop,0)}
 @media(max-width:374px){.sn-links>a.sn-veil span{font-size:.72rem;letter-spacing:.04em}}
 
 /* Sign in, by Your Haunted Isles in the menu, for anybody who isn't */
