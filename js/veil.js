@@ -594,6 +594,9 @@
     c.globalCompositeOperation = "lighter";
     /* mist lying along the skyline, and moving */
     for (let i = 0; i < 16; i++) { const a = (i * 22.5 + t * (0.25 + 0.11 * (i % 4)) * (i % 2 ? 1 : -1)) * RAD, p = to(1e4 * Math.sin(a), 1e4 * Math.cos(a), -110 - 130 * (i % 3)); if (p[2] < 3000) continue; const [x, y] = px(p), w = F * 0.62, h = F * 0.15; c.globalAlpha = 0.36 + 0.22 * Math.sin(t * 0.21 + i * 2); c.drawImage(FOG, x - w / 2, y - h / 2, w, h); } c.globalAlpha = 1;
+    /* and nearer, in the low ground, when the land is drawn in lights (js/veil-lights.js). S.plain is the trial page with the names put away: the land, the mist and the wisps, and nothing else */
+    if (bare && !RIDE && land.lights && land.lights.on()) land.lights.air(c, FOG, to, px, F, W, H, t, ez, land);
+    if (S.plain) { if (!calm) { sky(to, px, V, t); wisps(to, px, V, dt, t); } c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; return null; }
     if (!calm) sky(to, px, V, t);
     const taken = [], TAG = [], ARR = []; c.lineCap = "round";
     /* the lines, laid over the real ground. Light runs along them, away from you, and where a hill is in the way they show through it faintly */
