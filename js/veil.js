@@ -337,11 +337,11 @@
   const say_far = (d) => (d < 0.1 * MI ? Math.round(d / 0.9144 / 10) * 10 + " yards" : d < 0.5 * MI ? Math.round(d / 0.9144 / 50) * 50 + " yards" : (d / MI < 10 ? (d / MI).toFixed(1) : Math.round(d / MI)) + " miles").replace(/^1\.0 miles/, "1 mile");
   /* James, 28 December: "it's killing the processor... the whole thing's just juddering around everywhere". Everything that glows is soft, so it's drawn at about a third of the size of a phone's screen, and only the names are drawn sharp, on a sheet of their own.
      It's drawn thirty times a second, which is as often as the camera gives a picture. If the phone still can't keep up it goes down a step, and stays there */
-  const EASY = [1.2, 0.9, 0.7]; let easy = matchMedia("(pointer:coarse)").matches ? 1 : 0, D2 = 1, wrote = 0, drew = 0, slow = [];
+  const EASY = [1.2, 0.9, 0.7, 0.7]; let easy = matchMedia("(pointer:coarse)").matches ? 1 : 0, D2 = 1, wrote = 0, drew = 0, slow = [];
   /* while a photograph's being lined up there's nothing to draw but him, so he's drawn sharp, and less so only on a phone that can't keep up */
   const FINE = [2, 1.4, 1]; let shy = 0;
   function size() { const r = devicePixelRatio || 1; D = Math.min(SHOT ? FINE[shy] : EASY[easy], r); D2 = Math.min(2, r); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; wd.canvas.width = W * D2; wd.canvas.height = H * D2; wrote = 0; land.lite = easy; aimY = layY = 0; ROSE.box = null; }
-  function pace(now) { const g = now - drew; drew = now; if (g > 400) { slow = []; return; } slow.push(g); if (slow.length < 40) return; const m = slow.sort((a, b) => a - b)[26]; slow = []; if (SHOT) { if (m > 42 && shy < 2) { shy++; size(); } return; } if (m > 42 && easy < 2) { easy++; land.lite = 1; size(); } }
+  function pace(now) { const g = now - drew; drew = now; if (g > 400) { slow = []; return; } slow.push(g); if (slow.length < 40) return; const m = slow.sort((a, b) => a - b)[26]; slow = []; if (SHOT) { if (m > 42 && shy < 2) { shy++; size(); } return; } if (m > 42 && easy < (land.lights && land.lights.on() ? 3 : 2)) { easy++; size(); } }
   let aimY = 0; if (document.fonts) document.fonts.ready.then(() => { aimY = 0; });
   /* how many dots on the screen one unit of slope is. The figure for the camera's view is for the long side of its picture, and part of that picture is cut off to fill the screen */
   function lens() { let vw = cam.videoWidth, vh = cam.videoHeight; if (!vw || !document.body.classList.contains("on-cam")) { vw = W < H ? 9 : 16; vh = W < H ? 16 : 9; } return Math.max(W / vw, H / vh) * Math.max(vw, vh) / 2 / Math.tan(S.fov * RAD / 2) * S.zoom; }
