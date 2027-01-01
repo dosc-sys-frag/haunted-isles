@@ -4,7 +4,7 @@
   const li = (L) => "<ol class=\"ph-how\">" + L.map((x) => "<li>" + x + "</li>").join("") + "</ol>";
   /* where Share is depends on the version of Safari. From 27 it's behind the three lines beside the web address, in 26 behind the three dots, and before that it was on the bar (James, 31 December 2026, 17:31: "What share button?"). Somebody can also choose to have it on the bar */
   const V = +(U.match(/Version\/(\d+)/) || [])[1] || 0, sq = "a square with an arrow coming out of the top", low = /iPhone/.test(U) ? " at the bottom of the screen" : "";
-  const ADD = ["Tap <b>Add to Home Screen</b>. If it isn't there, tap <b>View More</b> or scroll down.", "Tap <b>Add</b>."];
+  const ADD = ["Tap <b>Add to Home Screen</b>. If you can't see it, tap <b>View More</b>, then scroll down.", "Tap <b>Add</b>."];
   const STEPS = other || V < 26 ? ["Tap the browser's Share button. It's " + sq + "."].concat(ADD) : [V > 26 ? "Tap the <b>three lines</b> beside the web address" + low + "." : "Tap the <b>three dots</b> beside the web address" + low + ".", "Tap <b>Share</b>. It's " + sq + ". If it's already on your screen, you can start here."].concat(ADD);
   const how = inside ? "<p>You're reading this inside another app, and it can't be done from here. Open thehauntedisles.co.uk in " + (ios ? "Safari" : "Chrome") + ", then open the menu there and tap Add this site to your phone.</p>"
     : ios ? "<p>The Haunted Isles will have an icon beside your apps, and it'll open like one.</p>" + li(STEPS) + "<p>An iPhone keeps it apart from Safari, so the first time you open it you'll have to give your town, and sign in if you've got an account.</p>"

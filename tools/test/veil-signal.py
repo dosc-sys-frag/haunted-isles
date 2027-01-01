@@ -19,7 +19,8 @@ with sync_playwright() as p:
         g.add_init_script("DeviceOrientationEvent.requestPermission = async () => 'granted'; setInterval(() => window.Veil && Veil.S.on && Veil.steady({ alpha: 269, beta: 84, gamma: 0, webkitCompassHeading: 89.6, webkitCompassAccuracy: 8 }), 50)")
         if geo: g.add_init_script(GEO)
         return x, g
-    def go(g): g.click('#go'); g.wait_for_function('Veil.S.me', timeout=20000)
+    # it starts at 2 miles now, where there may be no lights at all, so the test looks further out
+    def go(g): g.evaluate('Veil.S.far = 10'); g.click('#go'); g.wait_for_function('Veil.S.me', timeout=20000); g.evaluate('Veil.S.far = 10')
     level = 'Veil.land.level()'
     # only ever opened the veil, and then no signal
     x, g = page('allow'); g.goto(U); g.wait_for_selector('#go:not([disabled])'); g.wait_for_function('navigator.serviceWorker.controller', timeout=20000); g.wait_for_timeout(3000); go(g); g.wait_for_function(level + ' === 15', timeout=60000); g.wait_for_timeout(1500); x.set_offline(True)

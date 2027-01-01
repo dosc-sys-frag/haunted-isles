@@ -148,7 +148,9 @@ window.Light = function (map, opt) {
   }
 
   /* While the map is moving, the light is drawn in the same frame as the map so that nothing slides. At rest it runs by itself, and the map underneath doesn't have to redraw. */
-  function frame(n) { raf = 0; if (document.hidden || calm) return; raf = requestAnimationFrame(frame); if (moving || n - last < 30) return; if (opt.covered()) return; last = n; draw(n); }
+  /* under the title sheet it's blurred and mostly hidden, and every picture drawn there has the whole screen blurred again, just as the map is loading. So it's drawn a few times a second until the sheet goes (James, 1 January 2027, 14:47: opened from his home screen, "everything was lagging, sound, graphics") */
+  const sheet = document.getElementById("cover"), under = () => sheet && !window.HI_OPENED && sheet.isConnected;
+  function frame(n) { raf = 0; if (document.hidden || calm) return; raf = requestAnimationFrame(frame); if (moving || n - last < (under() ? 140 : 30)) return; if (opt.covered()) return; last = n; draw(n); }
   function kick() { if (calm) { requestAnimationFrame(() => draw(performance.now())); return; } if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
   map.on("movestart", () => { moving = true; }); map.on("moveend", () => { moving = false; kick(); }); map.on("render", () => { if (moving || calm) draw(performance.now()); });
   addEventListener("resize", size); document.addEventListener("visibilitychange", kick); size(); kick();
