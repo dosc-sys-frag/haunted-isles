@@ -129,23 +129,23 @@ body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-more,b
 @media (prefers-reduced-motion:reduce){#foot #find.hot{animation:none}}
 #foot #zero{display:block;min-height:40px;margin:0 auto 12px;padding:0 16px;border-radius:20px;background:rgba(8,12,14,.6);font-size:.92rem}
 /* ---------- what's on the screen goes by what they're doing ---------- James, 29 December 2026: "It's not contextual... Prioritize stories". The body has m-look, m-way, m-with, m-done or m-try (doing() in js/veil.js) */
-.m-try #closest,.m-try #dials,.m-try #dial{display:none}
+.m-try #closest,.m-try #dials{display:none}
 .m-look #say{top:calc(16px + env(safe-area-inset-top,0px))}#zm,body:not(.m-try) #aim button{display:none}
-#dials{display:grid;grid-template-columns:repeat(2,1fr)}
-#foot #dials button{min-height:48px;border:0;border-radius:0;background:none;padding:2px 0;line-height:1.25;font-size:.85rem;color:var(--ash);text-align:center}
-#dials b{display:block;font-weight:500;font-size:1rem;color:var(--bone);font-variant-numeric:tabular-nums;white-space:nowrap}
-#dials button:after{content:"";display:block;height:9px;margin:4px auto 0;width:84px;background:linear-gradient(#ffcf87,#ffcf87) 50% 50%/2px 9px no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.62) 0 1px,transparent 1px 6px) calc(50% + var(--w,0px)) 50%/6px 5px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 34%,#000 66%,transparent);mask:linear-gradient(90deg,transparent,#000 34%,#000 66%,transparent)}
-#foot #dials button[aria-pressed=true]{color:var(--wisp)}#dials button[aria-pressed=true]:after{opacity:0}#dials button[aria-pressed=true] b{color:#ffcf87;text-shadow:0 0 12px rgba(255,190,110,.55)}
-/* James, 30 December, 17:39: "the one that you tapped should be a bit brighter and the other's a bit darker... the difference needs to be heightened" */
-#foot #dials button{transition:opacity .25s,color .25s}#foot #dials button[aria-pressed=true]{color:#fff}#dials:has(button[aria-pressed=true]) button[aria-pressed=false]{opacity:.42}
-/* the scale is the only thing that moves. The second copy is the same scale in amber, seen only in the middle, so the part that's set is lit and there's no marker on it */
-#dial{position:relative;height:48px;margin-top:2px;overflow:hidden;cursor:grab;touch-action:none;pointer-events:auto;outline-offset:-2px;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}
-#dial:active{cursor:grabbing}
-#dial i{position:absolute;inset:0;pointer-events:none}
-#dial i:before{content:"";position:absolute;left:50%;top:0;width:502px;height:100%;margin-left:-1px;transform:translate3d(var(--x,0),0,0);will-change:transform;background:repeating-linear-gradient(90deg,rgba(214,234,230,.8) 0 2px,transparent 2px 50px) 0 50%/100% 22px no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.5) 0 1.5px,transparent 1.5px 10px) 0 50%/100% 12px no-repeat}
-#dial i+i{-webkit-mask:radial-gradient(34px 40px at 50% 50%,#000 20%,transparent);mask:radial-gradient(34px 40px at 50% 50%,#000 20%,transparent)}
-#dial i+i:before{background:repeating-linear-gradient(90deg,#ffcf87 0 2px,transparent 2px 50px) 0 50%/100% 34px no-repeat,repeating-linear-gradient(90deg,#ffcf87 0 2px,transparent 2px 10px) 0 50%/100% 22px no-repeat;filter:drop-shadow(0 0 5px rgba(255,180,90,.8))}
-#foot .v-bar{margin-top:8px}body:not(.m-try) #foot .v-bar{gap:6px}#foot .v-bar #stop{min-height:48px;font-size:1rem;text-shadow:0 0 8px #04070a,0 0 3px #04070a}
+/* the two wheels (js/veil.js). Small, and the one that's held has the whole width and grows upwards. #dials is always the same height */
+#dials{position:relative;height:44px}
+.dl{position:absolute;bottom:0;left:calc(25% - 70px);width:140px;height:44px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;touch-action:none;pointer-events:auto;cursor:grab;outline-offset:-2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:left .26s cubic-bezier(.2,.8,.3,1),width .26s cubic-bezier(.2,.8,.3,1),height .26s cubic-bezier(.2,.8,.3,1),opacity .2s}.dl+.dl{left:calc(75% - 70px)}
+.dl p{margin:0;font-size:.82rem;line-height:1.3;color:var(--ash);white-space:nowrap;text-shadow:0 0 6px #04070a,0 0 3px #04070a}.dl b{font-weight:500;font-size:.92rem;color:var(--bone);font-variant-numeric:tabular-nums;transition:color .2s}
+.dl>div{position:relative;height:10px;margin:2px 26px 3px;overflow:hidden;transition:height .26s cubic-bezier(.2,.8,.3,1);-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.dl.on{left:calc(50% - 125px);width:250px;height:48px;z-index:1;cursor:grabbing}.dl.on>div{height:20px}.dl.on b{color:#ffcf87;text-shadow:0 0 12px rgba(255,190,110,.55)}#dials:has(.on) .dl:not(.on){opacity:0;pointer-events:none}
+/* the scale is the only thing that moves. The second copy is the same scale in amber, seen only in the middle */
+.dl i{position:absolute;inset:0;pointer-events:none}
+.dl i:before{content:"";position:absolute;left:50%;top:0;width:502px;height:100%;margin-left:-1px;transform:translate3d(var(--x,0),0,0);will-change:transform;background:repeating-linear-gradient(90deg,rgba(214,234,230,.8) 0 2px,transparent 2px 50px) 0 50%/100% 62% no-repeat,repeating-linear-gradient(90deg,rgba(200,224,220,.5) 0 1.5px,transparent 1.5px 10px) 0 50%/100% 36% no-repeat}
+.dl i+i{-webkit-mask:radial-gradient(30px 40px at 50% 50%,#000 20%,transparent);mask:radial-gradient(30px 40px at 50% 50%,#000 20%,transparent)}
+.dl i+i:before{background:repeating-linear-gradient(90deg,#ffcf87 0 2px,transparent 2px 50px) 0 50%/100% 100% no-repeat,repeating-linear-gradient(90deg,#ffcf87 0 2px,transparent 2px 10px) 0 50%/100% 64% no-repeat}
+/* the arrows that say it slides. One goes faint at its end */
+.dl:before,.dl:after{content:"";position:absolute;bottom:5px;left:17px;width:6px;height:6px;border:solid #ffcf87;border-width:0 0 1.5px 1.5px;transform:rotate(45deg);opacity:.7;transition:opacity .2s,bottom .26s cubic-bezier(.2,.8,.3,1)}.dl:after{left:auto;right:17px;transform:rotate(225deg)}.dl.on:before,.dl.on:after{bottom:10px;opacity:1}.dl.lo:before,.dl.hi:after{opacity:.2}
+@media(prefers-reduced-motion:reduce){.dl,.dl *,.dl:before,.dl:after{transition:none}}
+#foot .v-bar{margin-top:16px}body:not(.m-try) #foot .v-bar{gap:6px}#foot .v-bar #stop{min-height:48px;font-size:1rem;text-shadow:0 0 8px #04070a,0 0 3px #04070a}
 #mid{display:flex;gap:14px;justify-content:center}
 body:not(.m-try) #foot #find,#foot #closest{width:82px;height:82px;padding:0 6px;border-radius:50%;border:1.5px solid rgba(169,216,210,.65);background:rgba(10,18,22,.62);color:var(--wisp);font-size:.98rem;line-height:1.15;box-shadow:0 0 0 5px rgba(169,216,210,.08)}
 #side{justify-self:end;display:flex;gap:4px}#foot .v-bar #side button{min-width:44px;min-height:48px}#side svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
@@ -186,12 +186,10 @@ body:has(#card:not([hidden],[data-h=low])) #zm{display:none}
 #foot #find.out,#foot #find.busy.out{opacity:0;visibility:hidden}
 #aim,#say,#gd-call,#gd-do{transition:opacity .42s ease,display .42s allow-discrete}#tag{transition:opacity .24s ease,display .24s allow-discrete}#card{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .3s ease,display .32s allow-discrete}
 #foot #zero{transition:opacity .35s ease,display .35s allow-discrete}
-:is(#aim,#say,#tag,#card,#dial,#gd-do)[hidden],#foot #zero[hidden],.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#card:not([hidden],[data-h=low])) #gd-call,body:not(.v-low):has(#tag:not([hidden])) #gd-call{opacity:0;pointer-events:none}
+:is(#aim,#say,#tag,#card,#gd-do)[hidden],#foot #zero[hidden],.scanning #gd-call,.trying #gd-call,.gd-cross #gd-call,body:has(#card:not([hidden],[data-h=low])) #gd-call,body:not(.v-low):has(#tag:not([hidden])) #gd-call{opacity:0;pointer-events:none}
 :is(#aim,#card,#tag,#gd-do)[hidden] *{pointer-events:none!important}
-@starting-style{#aim,#say,#tag,#card,#dial,#gd-call,#gd-do,#foot #zero{opacity:0}}
+@starting-style{#aim,#say,#tag,#card,#gd-call,#gd-do,#foot #zero{opacity:0}}
 #foot button,#lay button,#aim button,#gd-do button{-webkit-tap-highlight-color:transparent}
-/* James, 30 December, 20:43: "there's a significant pause where the bottom line disappears and then it drops down". So the line under a dial goes and gives up its room in one movement */
-#dial{transition:opacity .22s ease,height .3s cubic-bezier(.3,.1,.2,1),margin-top .3s,display .3s allow-discrete}#dial[hidden]{height:0;margin-top:0}@starting-style{#dial{height:0;margin-top:0}}
 /* ---------- the compass opens ---------- James, 30 December, 20:46. ring_ in js/veil.js puts everything where it goes. The scene is only dimmed, so that a layer can be seen going on and off behind it */
 #shade{position:fixed;inset:0;z-index:4;width:100%;border:0;padding:0;background:radial-gradient(circle at 50% 40%,rgba(4,9,13,.84),rgba(4,9,13,.58) 58%,rgba(4,9,13,.36));opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;-webkit-tap-highlight-color:transparent}
 .ringed #shade{opacity:1;visibility:visible}.ringed #say{z-index:7}
