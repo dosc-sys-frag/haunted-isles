@@ -322,6 +322,14 @@ The four sets of lettering are our own files, in `fonts/`, since 29 December 202
 
 `tools/heavy.py` has a limit for each kind of page: how big it is, and how much script and style it fetches. `check.py` stops when one is over, and says which. `python3 tools/heavy.py` shows them all. It also stops a picture of more than 800 KB, or a small copy for a card of more than 65. When something is over, look first for what can wait until the page is on the screen. Raise a limit only when it's worth the wait, and tell James what it costs.
 
+## Stops that a page doesn't know
+
+James, 1 January 2027, 22:53. The planner used to drop any stop that it couldn't find, and save the trip without it. The two sites share their accounts, so a trip in Japan made on the test site would have come back empty from the live one. It could also happen here if the list of old stones didn't load. **Now every stop is kept,** and the trip says "2 of the stops aren't on this map." Anything that changes a trip's stops goes through `Trips.knit`, so never save a list of only the ones that were found. `python3 tools/test/trips.py` tries all of it.
+
+## Places that are private
+
+The label "Private. Leave it be" on trips shows where the gradings say private (`place` is 0) and the place is graded. A place with no gradings has a 0 there as well, and that means nothing: until 1 January 2027, 281 of them said private by mistake, Pendle Hill among them. **If a place with no gradings can't be gone into, put `"private": 1` in its file.** Nineteen have it. A place that's on private land but is fine to look at from a path or a road is told about in its visiting note, and doesn't need it unless there's nowhere else to stand. In the scripts, ask `Trips.shut(p)`.
+
 ## How a trip loads
 
 29 December 2026. A trip was blank for four seconds on a slow phone, and its route wasn't drawn for twelve. Now its name and how many stops, which are in the address, are there straight away. Its places, its nights and its stops are asked for together. Then the map's own software, which is bigger than all the rest. The route is drawn as soon as the map has a shape, and the land comes in under it. Names on every map are in our own letters only, and no icon sheet is fetched (`ground()` in `js/tripmap.js`, `Ground()` in `js/light.js`).
@@ -1279,6 +1287,15 @@ James, 1 January 2027, 14:53: "Wherever you are in the country, you need to be a
 - **Touched at either end,** it does what the portal's own light does there.
 - To try it: `veil.html?portal=1&at=51.1443,-2.6987&face=92&tilt=6` (Glastonbury) and `veil.html?portal=1&at=56.6665,-4.985&face=152&tilt=10` (Glen Coe).
 - **When James has said yes,** load it without `?portal`, and add a line to Second sight's menu for anybody who doesn't see it or uses a screen reader.
+
+## Lists that grow, on Your Haunted Isles
+
+James, 1 January 2027, 22:56: "some things could get out of hand at scale (like ghosts scanned)". The newest few of each show, and the rest are in a fold under them (`.fh-fold`), so that no section is ever only a closed heading. Road trips (6) and favourites here (8) link to their own pages, which have the rest.
+
+- **Ghosts:** six, then "Show all 47", which opens into the counties, each with its number and shut until it's touched. Those from Chigasaki are a list of their own, six and the rest. What's in a fold isn't on the page until it's opened, and goes when it's shut (`fold` and `folds` in `js/veil-reading.js`), because every ghost is a drawing that moves.
+- **Best scores:** five, and **favourites in Chigasaki:** eight (`some_` in `js/ferry.js`).
+- **What's open stays open** when the page is drawn again, which it is whenever something is synced.
+- The test, with three hundred ghosts, is `python3 tools/test/folds.py`.
 
 ## Your portal: on the test site only
 

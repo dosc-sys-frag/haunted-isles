@@ -32,33 +32,53 @@ window.Reading = (function () {
   const all = () => { const f = read(); return Object.keys(f).filter((k) => /^scan/.test(k) && f[k][1]).sort((a, b) => f[b][0] - f[a][0]).map((k) => ({ id: k.slice(4), at: f[k][0] })); };
   /* every ghost by what it's kept as: its name, where it is, what a scan says and its page. For Your Haunted Isles and the diary. G: data/guide.json. w: data/ghosts.json */
   function book(G, w) {
-    const by = {}; G.places.forEach((p) => { if (!w[p.id]) return; (p.sp || []).forEach((s) => { by[p.id + s.id] = { n: s.n, pl: p.n, r: of([s.gk, "", s.cl, 0, ""]), w: [s.gk, ""], u: "index.html#k-" + p.id + "-" + s.id }; }); by[p.id] = by[p.id] || { n: p.n, pl: p.pl, r: of(w[p.id], p.g), w: w[p.id], u: "places/" + p.u + "/" }; });
+    const by = {}; G.places.forEach((p) => { if (!w[p.id]) return; (p.sp || []).forEach((s) => { by[p.id + s.id] = { n: s.n, pl: p.n, r: of([s.gk, "", s.cl, 0, ""]), w: [s.gk, ""], u: "index.html#k-" + p.id + "-" + s.id, co: p.pl }; }); by[p.id] = by[p.id] || { n: p.n, pl: p.pl, r: of(w[p.id], p.g), w: w[p.id], u: "places/" + p.u + "/" }; });
     G.haunts.forEach((h) => { if (w[h[6]]) by[h[6]] = { n: h[2], pl: h[7], r: of(w[h[6]]), w: w[h[6]], u: "index.html#s-" + h[6] }; }); return by;
   }
   /* what the scan said, a line to each, for a page of the diary */
   const lines = (r) => [r.name && "Name: " + (r.name === "Nobody knows" ? "nobody knows" : r.name), r.top, r.low, r.ecto && "Ecto: " + r.ecto, r.means].filter(Boolean);
+  /* Somebody may scan hundreds (James, 1 January 2027, 22:56: "some things could get out of hand at scale (like ghosts scanned)"). So the newest few show, and all of them are in folds under those, by county. What's in a fold stays in its template until it's opened, and goes again when it's shut, because every ghost is a moving drawing. ADDING.md, "Lists that grow" */
+  const FEW = 6, safe = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]);
+  const list = (R, one) => '<ul class="fh-ghosts">' + R.map(one).join("") + "</ul>";
+  const fold = (id, n, k, inside) => '<details class="fh-fold" data-fold="' + safe(id) + '"><summary><b>' + safe(n) + "</b>" + (k ? "<span>" + k + "</span>" : "") + "</summary><template>" + inside + "</template><div></div></details>";
   /* the ones from the other end, under the town's name. J: its places. v: who's at each */
   function away(J, v) {
-    const L = all().map((x) => [J.places.find((p) => p.id === x.id), v[x.id]]).filter((x) => x[0] && x[1]), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return "";
-    return '<h3 class="fh-town">Chigasaki</h3><p>' + L.length + " of " + Object.keys(v).length + '.</p><ul class="fh-ghosts">' + L.map(([p, w]) => { const r = of(w, p.g); return '<li><a href="map-japan.html#p-' + esc(p.id) + '">' + (p.im ? '<img loading="lazy" src="img/' + esc(p.im.f) + '_t.jpg" alt="">' : "") + "<span><b>" + esc(p.n) + "</b><small>" + esc(p.pl) + "</small><i>" + esc(r.top) + "</i><i>" + esc(r.low) + "</i></span></a></li>"; }).join("") + "</ul>";
+    const L = all().map((x) => [J.places.find((p) => p.id === x.id), v[x.id]]).filter((x) => x[0] && x[1]); if (!L.length) return "";
+    const one = ([p, w]) => { const r = of(w, p.g); return '<li><a href="map-japan.html#p-' + safe(p.id) + '">' + (p.im ? '<img loading="lazy" src="img/' + safe(p.im.f) + '_t.jpg" alt="">' : "<div></div>") + "<span><b>" + safe(p.n) + "</b><small>" + safe(p.pl) + "</small><i>" + safe(r.top) + "</i><i>" + safe(r.low) + "</i></span></a></li>"; };
+    return '<h3 class="fh-town">Chigasaki</h3><p>' + L.length + " of " + Object.keys(v).length + ".</p>" + list(L.slice(0, FEW), one) + (L.length > FEW ? fold("g-chigasaki", "Show the other " + (L.length - FEW), "", list(L.slice(FEW), one)) : "");
   }
   function mine(G, w, over) {
-    const L = all(), esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]); if (!L.length) return ""; const by = book(G, w); let n = 0;
+    const L = all(); if (!L.length) return ""; const by = book(G, w), gone = (x) => (over || []).includes(x.id); let n = 0;
     G.places.forEach((p) => { if (!w[p.id]) return; if (p.led) n += (p.sp && p.sp.length) || 1; });
     const R = L.map((x) => by[x.id] && Object.assign({ at: x.at, id: x.id }, by[x.id])).filter(Boolean); if (!R.length) return "";
-    return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for " + (R.some((x) => (over || []).includes(x.id)) ? "the rest" : "all of them") + ".</p><ul class=\"fh-ghosts\">" + R.map((x) => '<li><a href="' + esc(x.u) + '"' + (/^places/.test(x.u) ? ' data-p="' + esc(x.id) + '"' : "") + '><canvas width="208" height="248" aria-hidden="true" data-gk="' + esc(x.w[0]) + '" data-tint="' + esc(x.w[1] || "") + '"' + ((over || []).includes(x.id) ? " data-over" : "") + "></canvas><span><b>" + esc(x.n) + "</b><small>" + esc(x.pl) + "</small><i>" + esc(x.r.top) + "</i><i>" + esc(x.r.low) + "</i>" + ((over || []).includes(x.id) ? "<em>You gave it a coin, and it crossed over</em>" : "") + "</span></a></li>").join("") + "</ul></section>";
+    const one = (x) => '<li><a href="' + safe(x.u) + '"' + (/^places/.test(x.u) ? ' data-p="' + safe(x.id) + '"' : "") + '><canvas width="208" height="248" aria-hidden="true" data-gk="' + safe(x.w[0]) + '" data-tint="' + safe(x.w[1] || "") + '"' + (gone(x) ? " data-over" : "") + "></canvas><span><b>" + safe(x.n) + "</b><small>" + safe(x.pl) + "</small><i>" + safe(x.r.top) + "</i><i>" + safe(x.r.low) + "</i>" + (gone(x) ? "<em>You gave it a coin, and it crossed over</em>" : "") + "</span></a></li>";
+    let more = ""; if (R.length > FEW) {
+      const C = {}; R.forEach((x) => { const t = (x.co || x.pl || "").split(",").pop().trim(), c = ((G.co || {})[t] || [t.charAt(0).toUpperCase() + t.slice(1)])[0] || "Elsewhere"; (C[c] = C[c] || []).push(x); }); const K = Object.keys(C).sort((a, b) => a.replace(/^County /, "").localeCompare(b.replace(/^County /, "")));
+      more = fold("g-all", "Show all " + R.length, "", K.length > 1 ? K.map((c) => fold("g-" + c, c, C[c].length, list(C[c], one))).join("") : list(R, one));
+    }
+    return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for " + (R.some(gone) ? "the rest" : "all of them") + ".</p>" + list(R.slice(0, FEW), one) + more + "</section>";
   }
+  /* opening and shutting them. Which are open is remembered, because the page is drawn again whenever something is synced */
+  const OPEN = new Set();
+  function folds(root) {
+    root.querySelectorAll("details[data-fold]").forEach((d) => {
+      if (d.fold_) return; d.fold_ = 1; const id = d.dataset.fold, t = d.querySelector(":scope > template"), box = d.querySelector(":scope > div"), fill = () => { if (!t || box.firstChild) return; box.append(t.content.cloneNode(true)); folds(box); draw_(box); };
+      d.addEventListener("toggle", () => { if (!d.isConnected) return; if (d.open) { OPEN.add(id); fill(); } else { OPEN.delete(id); if (t) box.textContent = ""; } });
+      if (OPEN.has(id)) { d.open = true; fill(); }
+    });
+  }
+  const show = (root) => { folds(root); draw_(root); };
   /* what each of them looks like. James, 31 December, 15:38: "Ghosts we've scanned in the account haunted isle page should really have an image of them". It's the same drawing as in Second sight (js/veil-ghosts.js), fetched only if there's a ghost to show, and only the ones on the screen are moving. One that's crossed over is hardly there */
-  function show(root) {
-    const L = [...root.querySelectorAll("canvas[data-gk]")], lib = document.getElementById("ghostlib"); if (!L.length || !lib) return; const seen = new Set(), calm = matchMedia("(prefers-reduced-motion:reduce)").matches; let last = 0;
+  function draw_(root) {
+    const L = [...root.querySelectorAll("canvas[data-gk]")].filter((v) => !v.on_ && (v.on_ = 1)), lib = document.getElementById("ghostlib"); if (!L.length || !lib) return; const seen = new Set(), calm = matchMedia("(prefers-reduced-motion:reduce)").matches; let last = 0;
     /* how tall it's drawn, against the picture, where its feet are, and how far to the left. The ones that rush past in Second sight stay in the middle here */
     const FIT = { rider: [0.42, 0.8, 0], coach: [0.21, 0.66, 0.1], hound: [0.55, 0.8, 0], hare: [1.35, 0.76, 0], army: [0.62, 0.86, 0], child: [1, 0.94, 0], light: [0.46, 0.8, 0], unseen: [1.5, 0.98, 0], thing: [0.7, 0.96, 0], clown: [0.66, 0.96, 0], devil: [0.66, 0.96, 0], half: [0.92, 1, 0] }, STILL = /^(rider|coach|hound|clown|devil|greylady)$/, DARK = /^(hound|thing)$/;
     const paint = (v, t) => { const k = v.dataset.gk, c = v.getContext("2d"), W = v.width, H = v.height, [z, foot, left] = FIT[k] || [0.84, 0.94, 0], n = L.indexOf(v), s = n * 1.7 + 0.4; c.clearRect(0, 0, W, H);
       if (DARK.test(k)) { const g = c.createRadialGradient(W / 2, H * 0.56, 8, W / 2, H * 0.56, H * 0.52); g.addColorStop(0, "rgba(140,176,180,.8)"); g.addColorStop(0.55, "rgba(84,116,122,.3)"); g.addColorStop(1, "rgba(60,90,96,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
       if (k === "unseen") t = 9 - s * 3; for (let i = /^(light|clown|devil|hound|thing|greylady|coach)$/.test(k) ? 1 : 0; i < 2; i++) { c.save(); c.globalCompositeOperation = "lighter"; Ghosts.draw(c, k, W * (0.5 - left), H * foot, H * z, t, "over" in v.dataset ? 0.28 : i || k === "light" ? 1 : 0.8, { most: 1, base: 1, deaf: true, tint: v.dataset.tint, seed: s, calm: calm || STILL.test(k) }); c.restore(); c.globalAlpha = 1; } };
-    const step = (now) => { if (!L[0].isConnected) return; if (seen.size && now - last > 48 && Ghosts.ready()) { last = now; for (const v of seen) { if (calm && v.done) continue; paint(v, now / 1000 + 9); v.done = true; } } requestAnimationFrame(step); };
-    const go = () => { const w = new IntersectionObserver((E) => E.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" }); L.forEach((v) => w.observe(v)); requestAnimationFrame(step); };
+    const step = (now) => { if (!L[0].isConnected) return w.disconnect(); if (seen.size && now - last > 48 && Ghosts.ready()) { last = now; for (const v of seen) { if (calm && v.done) continue; paint(v, now / 1000 + 9); v.done = true; } } requestAnimationFrame(step); };
+    let w; const go = () => { w = new IntersectionObserver((E) => E.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" }); L.forEach((v) => w.observe(v)); requestAnimationFrame(step); };
     if (window.Ghosts) return go(); const s = document.createElement("script"); s.src = lib.href; s.onload = go; document.head.append(s);
   }
-  return { show, of, book, lines, has, keep, all, mine, away, CLASS };
+  return { show, folds, of, book, lines, has, keep, all, mine, away, CLASS };
 })();
