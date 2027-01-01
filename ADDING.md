@@ -1100,3 +1100,13 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 - **His companion's calls** are in `OWNS` in `js/veil-pal.js`, four for each sort.
 - **What kind of ghost it is, by ear.** `js/veil-haunt.js`, fetched when somebody's being led to a haunting. **The deep notes and the long breath in `feel()` (`js/veil-sound.js`) are James's favourites and aren't to be changed.** This comes in the quiet between the breaths, from about 250 yards. No voices, and nothing with a beat.
 - **No run of quick breaths, anywhere.** He heard it as panting, and "too repetitive and higher" (07:13).
+
+## The crossing: a pilot, on the test site only
+
+James, 1 January 2027. `crossing.html`, `js/crossing.js`, `data/doors/` and `img/doors/`. Somebody touches a light and is carried from one place to another, in about thirteen seconds: to the door, which builds itself out of sparks, out over black water, and in to the other shore. The first two places are Dover, where the door is the Bredenstone, and Chigasaki in Japan, where it's the old Sagami River bridge. **The page isn't linked from anywhere and isn't for search engines. Nothing about it goes live, or is mentioned on the site, until James says so.**
+
+- **The script knows nothing about any one place.** Each is a file in `data/doors/`: its ground, its door, where somebody stands, and the way in from the sea, in metres east and north of the door. `to` says which place its light leads to. A new place is a new file, and a new shape in `FORM` if its door is of a new kind.
+- **The ground** is from the Terrain Tiles on AWS, as Second sight's is, saved small as a grey picture (white is `top` metres). Near the old bridge it's levelled, because the heights there have road banks in them. Mount Fuji is drawn 2.7 times its height.
+- **The lost lighthouse has the shape of the one that's still standing.** Nobody has a plan of it, so it never has a hard edge. Where the ten posts of the bridge stand is near enough and not measured.
+- **If the far side hasn't come,** the water goes on, and after fourteen seconds they're put back where they were with a line saying so. The second time, a tap skips to the end. With less movement asked for, it fades across.
+- `crossing.html?from=chigasaki` starts at the other end. `Crossing.at(6)` in the console goes to six seconds.
