@@ -697,7 +697,7 @@
     const to = [pos.coords.longitude, pos.coords.latitude]; if (!onMap(to)) { toast("You\u2019re too far away to show on this map. It only covers Britain and Ireland.", 6000); return false; }
     const was = st.me && lamp ? lamp.at : null; st.me = to; meAt = Date.now(); meAcc = pos.coords.accuracy || 0;
     if (!lamp) {
-      const e = el("div", "melamp", '<u></u><i></i><svg viewBox="0 0 34 46" aria-hidden="true"><path d="M11 9a6 6 0 0 1 12 0"/><path class="d" d="M10 10h14l2 5H8z"/><path class="g" d="M9 15h16l2 22H7z"/><path class="d" d="M5 37h24v4H5z"/><path class="f" d="M17 20c4 4.500 5 7.500 5 10a5 5 0 0 1-10 0c0-2.500 1-5.500 5-10z"/></svg>');
+      const e = el("div", "melamp", '<u></u><b><i></i><svg viewBox="0 0 34 46" aria-hidden="true"><path d="M11 9a6 6 0 0 1 12 0"/><path class="d" d="M10 10h14l2 5H8z"/><path class="g" d="M9 15h16l2 22H7z"/><path class="d" d="M5 37h24v4H5z"/><path class="f" d="M17 20c4 4.500 5 7.500 5 10a5 5 0 0 1-10 0c0-2.500 1-5.500 5-10z"/></svg></b>');
       /* it's in a layer of its own above the lights, and not a marker in the map: everything in the map is under the lights, which washed its colour out from far off (James, 1 January 2027, 14:00) */
       const box = el("div", "melayer"); box.appendChild(e); $("#light").after(box); lamp = { e, box, at: to }; e.setAttribute("aria-label", "You are here"); e.setAttribute("role", "img"); map.on("move", stand); map.on("resize", stand); stand();
     } else {
@@ -706,7 +706,7 @@
     }
     unsure(); $("#b-here").classList.add("on"); $("#b-here").setAttribute("aria-label", "Take the lantern away"); return true;
   }
-  function stand() { const q = map.project(lamp.at); lamp.e.style.transform = "translate(" + q.x + "px," + q.y + "px)"; unsure(); }
+  function stand() { const q = map.project(lamp.at); lamp.e.style.transform = "translate(" + q.x + "px," + q.y + "px)"; /* 30% smaller with the whole of the isles on the screen, and full size from about a county in (James, 1 January 2027, 14:24) */ lamp.e.lastChild.style.transform = "scale(" + (0.7 + 0.3 * Math.max(0, Math.min(1, (map.getZoom() - 5.4) / 3.6))).toFixed(3) + ")"; unsure(); }
   /* pressed again, it goes, and the phone stops looking (James, 1 January 2027, 14:00) */
   function dark() { wants = false; unwatch(); cancelAnimationFrame(going); if (lamp) { map.off("move", stand); map.off("resize", stand); lamp.box.remove(); } lamp = st.me = null; const b = $("#b-here"); b.classList.remove("on"); b.setAttribute("aria-label", "Where am I"); if (st.where === "me") { st.where = "map"; if (st.view === "list") renderList(); } }
   /* a faint ring for how far out the phone may be, when that's big enough to see: somebody who only shares a rough position can be miles off */
