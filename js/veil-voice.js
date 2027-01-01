@@ -35,7 +35,8 @@ window.GuideVoice = function (ac, out) {
 
   /* ---------- his mood ---------- each is a few pieces: when, how long, where it starts and gets to, how loud. Content sinks. Wanting something goes up at the end. Cross is short and hard. Frightened comes in bits, and shakes */
   const PHRASE = {
-    content: () => [[0, about(0.95), 1, 0.8, 1], ...(R() < 0.45 ? [[about(1.35), about(0.5), 0.86, 0.72, 0.6]] : [])],
+    /* five ways of being content, because it's the one that's heard most */
+    content: () => { const r = R(); return r < 0.3 ? [[0, about(0.95), 1, 0.8, 1]] : r < 0.5 ? [[0, about(0.95), 1, 0.8, 1], [about(1.35), about(0.5), 0.86, 0.72, 0.6]] : r < 0.68 ? [[0, about(0.32, 0.25), 0.94, 0.88, 0.8]] : r < 0.86 ? [[0, about(0.3), 0.86, 0.95, 0.7], [about(0.44), about(0.75), 1.04, 0.78, 0.95]] : [[0, about(1.5), 0.84, about(0.76), 0.75]]; },
     want: () => [[0, about(0.3), 0.9, 0.98, 0.8], [about(0.52), about(0.58), 0.95, 1.42, 1.05]],
     cross: () => [[0, about(0.26), 1.2, 0.78, 1.5, 1], ...(R() < 0.65 ? [[about(0.42, 0.2), about(0.2), 1.1, 0.72, 1.25, 1]] : [])],
     afraid: () => { let at = 0; return Array.from({ length: 3 + (R() * 3 | 0) }, () => { const long = 0.1 + 0.11 * R(), x = [at, long, 1.22 + 0.2 * R(), 1.12 + 0.24 * R(), 0.85, 0, 1]; at += long + 0.09 + 0.24 * R(); return x; }); } };
@@ -76,8 +77,27 @@ window.GuideVoice = function (ac, out) {
     cling: (p, L) => { throat(0, 0.7, 208 * p, 142 * p, 0.7 * L, { gravel: 0.35, wet: 0.5, mouth: [440, 960], shake: 0.06, top: 1400 }); for (const t of [0.95, 1.3]) throat(t, 0.2, 205 * p, 165 * p, 0.28 * L, { wet: 0.55, mouth: [420, 880], shake: 0.05 }); },     /* cries out, hoarse, and then two sobs */
     thief: (p, L) => { breath(0, 0.45, 640, 1150, 0.85 * L, 1.3, 1700); throat(0.05, 0.24, 188 * p, 150 * p, 0.55 * L, { gravel: 0.8, wet: 0.55, mouth: [480, 1100], hard: true, top: 1700 }); },     /* a hiss, and he's gone */
     husk: (p, L) => { breath(0, 1.1, 520, 940, 0.75 * L, 2.6, 2000); throat(0.08, 0.95, 128 * p, 92 * p, 0.55 * L, { gravel: 1, wet: 0.85, mouth: [430, 900], top: 1500 }); for (let i = 0, t = 0.1; i < 8; i++) { const f = about(340, 0.25); knock(t, f, f * 0.55, 0.04, 0.32 * L); t += 0.06 + 0.13 * R(); } } };     /* no voice left. A dry gasp, and everything in him cracking */
+  /* ---------- noises that aren't his voice ---------- James, 31 December, 23:34: "I love the new sounds but I also think it needs to be more organic and randomised... it's the same few sounds over and over". These are his body and not his voice: breath, teeth, throat, joints and wet. js/veil-life.js says when, and never the same one twice running. n: how many, d: how far apart, both different every time */
+  const some = (a, b) => a + (R() * (b - a + 1) | 0), BIT = {
+    gasp: (p, l) => { breath(0, about(0.3), 380 * p, 980 * p, 0.34 * l, 1.5); if (R() < 0.4) throat(0.04, 0.16, 190 * p, 240 * p, 0.05 * l, { wet: 0.75, mouth: [420, 900] }); },
+    chatter: (p, l) => { const n = some(6, 17); let t = 0; for (let i = 0; i < n; i++) { const f = about(430 * p, 0.12); knock(t, f, f * 0.7, 0.024, 0.13 * l * (0.6 + 0.6 * R()) * (1 - 0.5 * i / n)); t += about(0.062, 0.3) + (R() < 0.13 ? 0.12 + 0.3 * R() : 0); } },
+    swallow: (p, l) => { breath(0, 0.1, 300 * p, 200 * p, 0.12 * l); knock(0.1, about(170 * p), 105 * p, 0.09, 0.2 * l); knock(about(0.24), about(280 * p), 170 * p, 0.06, 0.1 * l); },
+    creak: (p, l) => throat(0, about(0.6, 0.4), about(66 * p), about(52 * p), 0.13 * l, { gravel: 1, wet: 0.08, mouth: [about(360), about(640)] }),
+    shallow: (p, l) => { const n = some(3, 7); let t = 0; for (let i = 0; i < n; i++) { const inn = i % 2 === 0, d = about(0.17, 0.25); breath(t, d, (inn ? 420 : 640) * p, (inn ? 700 : 380) * p, 0.22 * l * (0.7 + 0.5 * R()), 1.8); t += d + 0.05 + 0.14 * R(); } },
+    whimper: (p, l) => { const a = about(188 * p, 0.1); throat(0, about(0.26), a, a * about(1.2, 0.08), 0.12 * l, { wet: 0.5, mouth: [400, 860], shake: 0.05 }); if (R() < 0.5) throat(about(0.46), 0.09, a * 1.1, a * 1.16, 0.07 * l, { wet: 0.6, mouth: [400, 860] }); },
+    relief: (p, l) => { breath(0, about(1.7), 760 * p, 230 * p, 0.3 * l, 1.1); if (R() < 0.6) throat(0.25, about(1.1), 112 * p, 78 * p, 0.09 * l, { wet: 0.7, mouth: [300, 620] }); },
+    sniff: (p, l) => { const n = some(1, 3); let t = 0; for (let i = 0; i < n; i++) { breath(t, about(0.1, 0.25), 460 * p, about(780 * p), 0.33 * l, 2.2); t += about(0.2, 0.3); } },
+    sigh: (p, l) => { breath(0, about(1.1, 0.25), 560 * p, 260 * p, 0.22 * l, 1.2); if (R() < 0.5) throat(0.1, about(0.7), 120 * p, 90 * p, 0.07 * l, { wet: 0.65 }); },
+    drip: (p, l) => { const n = some(1, 4); let t = 0; for (let i = 0; i < n; i++) { const f = about(470, 0.25); knock(t, f, f * (R() < 0.3 ? 1.5 : 0.62), 0.11, 0.08 * l * (0.6 + 0.7 * R())); t += 0.18 + 0.75 * R(); } },
+    hum: (p, l) => { const a = about(104 * p, 0.1); throat(0, about(0.8, 0.3), a, a * about(1.08, 0.12), 0.13 * l, { wet: 0.1, mouth: [260, 520] }); if (R() < 0.35) throat(about(1.15), about(0.45), a * 1.12, a * 0.94, 0.09 * l, { wet: 0.1, mouth: [260, 520] }); },
+    huff: (p, l) => { breath(0, about(0.24, 0.25), 480 * p, 240 * p, 0.34 * l, 1.1); if (R() < 0.4) breath(about(0.42), 0.16, 420 * p, 230 * p, 0.18 * l, 1.1); },
+    pant: (p, l) => breath(0, about(0.24, 0.2), about(600 * p), about(330 * p), 0.24 * l, 1.4),
+    yawn: (p, l) => { breath(0, about(0.95), 280 * p, 640 * p, 0.18 * l, 1.3); throat(about(0.95), about(1.05), about(168 * p), about(82 * p), 0.13 * l, { wet: 0.5, mouth: [about(520), about(900)] }); if (R() < 0.6) { const f = about(330); knock(about(2.4), f, f * 0.6, 0.05, 0.07 * l); } },
+    itch: (p, l) => { const n = some(3, 8); let t = 0; for (let i = 0; i < n; i++) { breath(t, 0.055, about(660, 0.2), 480, 0.12 * l * (0.6 + 0.7 * R()), 1.6); t += about(0.125, 0.25); } },
+    swipe: (p, l) => breath(0, about(0.24), 260, 900, 0.3 * l, 1.1),
+    oops: (p, l) => { throat(0, about(0.16), about(150 * p), about(210 * p), 0.14 * l, { wet: 0.3, mouth: [340, 740] }); knock(0.1, 150, 74, 0.18, 0.16 * l); } };
   const HOW = { content: [1, 0.72], want: [0.97, 0.95], cross: [1, 1], afraid: [1.16, 0.72] };
-  return { sorts: Object.keys(THROAT), moods: Object.keys(PHRASE), kinds: Object.keys(ROUND),
+  return { bits: Object.keys(BIT), bit: (k, { p = 1, l = 1 } = {}) => BIT[k] && BIT[k](about(p, 0.06), l), sorts: Object.keys(THROAT), moods: Object.keys(PHRASE), kinds: Object.keys(ROUND),
     /* like: what he's like. mood: how he is. round: what he's fed on, if it's to be heard this time */
     say(like, mood, { p = 1, l = 1, round = "" } = {}) { const F = (PHRASE[mood] || PHRASE.content)(); for (const f of F) (THROAT[like] || THROAT.friend)(f, p, l); if (round && ROUND[round]) { const last = F[F.length - 1], go = () => ROUND[round](l); setTimeout(go, 1000 * (last[0] + last[1]) + 150); } },
     /* what he's fed on is in it as well, all at once and louder than when he's only talking */

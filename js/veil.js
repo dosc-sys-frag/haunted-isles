@@ -935,7 +935,7 @@ const near_ = !!aim && x === aim && !!kind_(x) && !x.scan;
   const met_ = () => { try { const k = JSON.parse(localStorage.getItem("hi-swimmer")); return k && (k.met || k.pet) ? k : null; } catch (e) { return null; } };
   const landed = () => !!S.me && (land.level() === 15 || performance.now() - began > 12000);   /* the ground's at their feet, or it isn't coming */
   function coming_() {
-    const k = met_(), him = ["wightlib", "petlib"], pet = window.Guide && Guide.pet(); if (!S.on) return k && !$("#go").disabled && words_in ? Later.first(Later.weak() ? him : [...him, "voicelib", "sheetlib", k.pet && k.pet.pal && "pallib"]) : null;
+    const k = met_(), him = ["wightlib", "petlib"], pet = window.Guide && Guide.pet(); if (!S.on) return k && !$("#go").disabled && words_in ? Later.first(Later.weak() ? him : [...him, "lifelib", "voicelib", "sheetlib", k.pet && k.pet.pal && "pallib"]) : null;
     if (S.fast || (!landed() && !(k && !pet && !Later.weak()))) return null; return Later.first([...(pet ? [] : him), ...(landed() && !Later.weak() ? ["scanlib", "eyelib"] : []), ...(pet ? pet.next() : [])]);
   }
   const wight = () => { if (wight.on) return; wight.on = true; Later.get("wightlib").catch(() => { wight.on = false; const b = $("#gd-call"); if (b && b.dataset.asked) { delete b.dataset.asked; b.classList.remove("wait"); hush("Your spirit guide hasn\u2019t loaded. Try again when you\u2019ve got a better signal."); } }); };
