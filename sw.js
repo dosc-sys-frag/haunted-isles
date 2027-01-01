@@ -26,5 +26,7 @@ self.addEventListener("fetch", (e) => {
     })); return;
   }
   const key = u.origin + u.pathname;
-  e.respondWith(caches.open(KEEP).then(async (c) => { const hit = await c.match(key); if (hit) return hit; const r = await fetch(e.request); if (r.status === 200 && r.type === "basic") c.put(key, r.clone()).catch(() => {}); return r; }));
+  e.respondWith(caches.open(KEEP).then(async (c) => { const hit = await c.match(key); if (hit) return hit; const net = fetch(e.request); net.catch(() => {});
+    /* a picture that hasn't begun to come after five seconds is asked for again, as a page is, and whichever comes first is used */
+    const r = await (/\/img\//.test(u.pathname) ? Promise.any([net, new Promise((ok) => setTimeout(ok, 5000)).then(() => fetch(new Request(key, { cache: "reload" })))]).catch(() => net) : net); if (r.status === 200 && r.type === "basic") c.put(key, r.clone()).catch(() => {}); return r; }));
 });

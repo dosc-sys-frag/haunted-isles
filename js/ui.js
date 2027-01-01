@@ -97,4 +97,7 @@
     });
   };
   Reels();
+  /* a row that is on the screen keeps four pictures ahead of the thumb, instead of starting each one when it is already in view */
+  const io = window.IntersectionObserver && new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const r = e.target, im = [...r.querySelectorAll("img")]; io.unobserve(r); const go = () => { const n = Math.ceil((r.scrollLeft + r.clientWidth) / ((r.firstElementChild || r).offsetWidth + 12)) + 3; im.slice(0, n).forEach((i) => { i.loading = "eager"; }); }; go(); r.addEventListener("scroll", go, { passive: true }); }), { rootMargin: "250px 0px" });
+  if (io) document.querySelectorAll(".reel").forEach((r) => io.observe(r));
 })();

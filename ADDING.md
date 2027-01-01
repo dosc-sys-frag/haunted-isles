@@ -631,6 +631,8 @@ James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible
 - **`places/` is a plain page with a link to every place, by county** (`every()` in `tools/places.py`). A place whose last words aren't a county, such as "near Perth", needs its county in `content/county-of.json`, and the build stops until it has one. It's what search engines follow, because most places aren't linked from anywhere else but the map. "See all" points to it, and opens the list instead when scripts run.
 - `tools/heavy.py` holds the page to 60 KB. If a new county breaks that, look at what the front of the page sends for it.
 
+The counties under the map are a plain list in two columns, four on a computer, in the blue of anything that can be tapped, each with its number beside it and no lines (James, 1 January 2027, 17:35). When there are about 50, think about letting each country fold up.
+
 ## A phone's bar, the lantern and the map
 
 Live since 28 December 2026, 20:35. Built that day, after two rounds of mock-ups (https://claude.ai/artifact/Y1h5QPRG5bd9qUYfcesGpg). James's screen had sixteen things to tap and no first one, and the new button for the camera page had "broken it". A computer is as it was.
@@ -816,7 +818,7 @@ In `content/counties/<id>.json` that is id, n, ends, nat, title, desc, img and `
 
 A county with its two files turns up by itself on the map at the top of Places (`tools/isles.py`, with the outline of the isles in `content/isles.json`), in the names under it, and first in the search there.
 
-A county page shows a still of its map until the live one has loaded. Take it again with `tools/still.py` when a county gets new places.
+A county page shows a still of its map until the live one has loaded. The live one waits until its box is on the screen and the pictures have come, so never start it on a scroll. Every row of cards (`.reel`) on every page keeps its pictures a few ahead of the thumb (`js/ui.js`), and picking a county on Places fetches its page (`ahead()` in `js/places.js`). Take it again with `tools/still.py` when a county gets new places.
 
 ## Old customs with a page of their own
 
