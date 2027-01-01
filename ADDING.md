@@ -1171,6 +1171,13 @@ The two ends of the crossing are places to go round in Second sight since 1 Janu
 - **A strip for finding what a phone struggles with** (`js/veil-try.js`, 1 January 2027): `visit-chigasaki.html?try=1`. It shows how many pictures a second the phone manages, and switches the sound, the land in lights and the drawing of ghosts and the spirit guide off and on. It's only fetched with `?try` on the address and is never linked to. Take it away once the fault with the spirit guide and "Take me there" is found.
 - **Every breath sound shares one echo** (`echo_` in `js/veil-sound.js`). Each used to make its own, and two or three were running at once whenever somebody was near a ghost with the guide out.
 
+- **The minecart goes past what's there** (James, 1 January 2027, 19:35: "the roller coaster game in Japan is to change based on the scenery that's about it"). `js/veil-cart-japan.js` has everything that stands beside the rails in Japan, and only a visit abroad fetches it (`#cartisle`, put in by `tools/visit.py` as `veil-cart-` and the island's name). `js/veil-cart.js` reads it as `ISLE`. The ride, the tracks and the one thing to do on each are the same as here.
+  - **By the country:** the sea has black pines and two rocks tied with a straw rope; a river has willows, reeds and a red bridge's posts; woods have bamboo and cedars; hills have Jizo, grave towers and pines; a town has town houses and paper lanterns; and where these islands have a stone circle there's a row of red shrine gates (`lands`, `row`, `gate`). Some roads have their own as well (`along`): the avenue has its pines.
+  - **The start and finish** is a shrine gate: stone, red or bare wood by the kind of track. The ghosts waiting, and the one beside the track, are Chigasaki's own. Okiku is never on the platform, and nobody who was really killed is ever beside the track.
+  - **Names:** a ley line is a "Spirit road" there and a hollow way a "Bamboo path". Claude's words, which James hasn't commented on.
+  - **Where they are:** in a visit nobody's really standing there, so the ride asks for itself (`scout` in `js/veil-cart.js`), at Dover too. The sea counts from 450 metres, because nobody from a chair is ever put right at the edge.
+  - **Another island** needs a file of its own in the same form, `js/veil-cart-ISLE.js`, and nothing else.
+
 ## Land and sea in Second sight: on the test site only
 
 James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.

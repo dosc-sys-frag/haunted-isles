@@ -114,5 +114,5 @@ window.Visit = (function () {
   }
   /* back from the other page with the browser’s own button: it’s still here, and dark */
   addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; document.body.classList.add("here"); } });
-  return { wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, to, halt, face, drive, K: () => K, far, near, G, been: BEEN };
+  return { can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, to, halt, face, drive, K: () => K, far, near, G, been: BEEN };
 })();
