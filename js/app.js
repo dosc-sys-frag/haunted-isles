@@ -658,6 +658,8 @@
   });
 
   /* ---------- controls ---------- */
+  /* the row of kinds fades at the side that has more to come, and not at an end (css/app.css) */
+  { const row = $("#kinds"), fade = () => { const left = row.scrollLeft, more = row.scrollWidth - row.clientWidth - left; row.style.setProperty("--fl", Math.max(0, Math.min(52, left)) + "px"); row.style.setProperty("--fr", Math.max(0, Math.min(52, more)) + "px"); }; if (row) { row.addEventListener("scroll", fade, { passive: true }); addEventListener("resize", fade); fade(); } }
   document.querySelectorAll("#kinds .chip").forEach((c) => c.addEventListener("click", () => {
     /* One tap shows just that kind. Another kind can be added to it, and tapping a lit one takes it off again. */
     const k = c.dataset.k; if (st.heat) setHeat(false); c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); setKinds(k === "all" ? [] : st.on.has(k) ? [...st.on].filter((x) => x !== k) : [...st.on, k]); if (st.view !== "list") closeSheet(); renderList(); if (k === "hollow" && only("hollow")) setSnap("half");   /* it opens on what one is */
