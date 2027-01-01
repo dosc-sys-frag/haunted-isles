@@ -39,11 +39,20 @@
   }
  ],
  "im": {
-  "f": "wood_charing",
+  "f": "wood_charingjar",
   "w": 960,
   "h": 720,
   "own": 1,
-  "cap": "The nail in the chimney at Charing, wrapped in paper and tied with string"
+  "cap": "The two jars under the hearth at Charing, with one of them cut open to show the bent pins",
+  "x": [
+   {
+    "f": "wood_charing",
+    "w": 960,
+    "h": 720,
+    "own": 1,
+    "cap": "The nail in the chimney at Charing, wrapped in paper and tied with string"
+   }
+  ]
  },
  "ex": null,
  "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"

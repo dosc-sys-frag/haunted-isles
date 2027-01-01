@@ -30,7 +30,7 @@ def cut(S,name,seed,V=0,moon=None):
     dark=np.where(M==1,dark*.9+.06,dark)
     if S==4: dark=np.where(M==2,dark*.86,dark)
     if S==5: dark=np.where(M==2,np.minimum(dark*.72,.62),dark)
-    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84),24:(420,215,86),25:(800,215,84),26:(-900,-900,10),27:(330,235,86),28:(800,215,80),29:(-900,-900,10),30:(-900,-900,10),31:(-900,-900,10),32:(-900,-900,10),33:(-900,-900,10),34:(-900,-900,10),35:(-900,-900,10),36:(-900,-900,10),37:(-900,-900,10),38:(-900,-900,10),39:(-900,-900,10),40:(-900,-900,10),41:(-900,-900,10)}[S] if moon is None else moon
+    mx,my,mr={0:(1130,265,88),1:(330,235,84),2:(1225,205,84),3:(1290,190,76),4:(1230,300,96),5:(1290,205,82),6:(1310,225,84),7:(1290,265,92),8:(860,330,88),9:(1230,215,84),10:(1330,190,78),11:(300,230,84),12:(-900,-900,10),13:(-900,-900,10),14:(1180,270,92),15:(800,250,104),16:(1290,250,88),17:(800,250,92),18:(430,250,88),19:(1010,235,86),20:(-900,-900,10),21:(1265,225,84),22:(-900,-900,10),23:(330,235,84),24:(420,215,86),25:(800,215,84),26:(-900,-900,10),27:(330,235,86),28:(800,215,80),29:(-900,-900,10),30:(-900,-900,10),31:(-900,-900,10),32:(-900,-900,10),33:(-900,-900,10),34:(-900,-900,10),35:(-900,-900,10),36:(-900,-900,10),37:(-900,-900,10),38:(-900,-900,10),39:(-900,-900,10),40:(-900,-900,10),41:(-900,-900,10),42:(-900,-900,10),43:(-900,-900,10)}[S] if moon is None else moon
     dm=np.hypot(xx-mx,yy-my)
     cl=noise(R,330,3);band=np.exp(-((cl-.5)/.1)**2)
     top=1-yy/H
@@ -585,6 +585,68 @@ def cut(S,name,seed,V=0,moon=None):
     if S in(39,40):
         # a clean edge of light round whatever is black and near, so that it can be told from the dark behind it
         nr=(M==7)&(Z<10.2) if S==40 else (M==7)&(Z<8.0);nr|=(S==40)&(M==5)&(Z<10.2);ink=np.where(binary_dilation(nr,iterations=6)&~nr,False,ink)
+    if S==42:
+        # the ground under the hearth, with one jar whole and the other shown open: seventeen pins, each bent double, a hair and two bits of wood with holes in
+        F=Image.new('L',(W,H));df=ImageDraw.Draw(F);Wh=Image.new('L',(W,H));dh=ImageDraw.Draw(Wh);Bk=Image.new('L',(W,H));db=ImageDraw.Draw(Bk);Pn=Image.new('L',(W,H));dn=ImageDraw.Draw(Pn)
+        far=np.clip((np.hypot((xx-800)*.85,yy-430)-170)/620,0,1);ink=np.where((M==2)&(yy<470),(tri(xx*.25+yy*.97+w,11)<np.clip(.30+.62*far+.35*(dark-.4),.12,.95))|((cr<(dark-.62)*1.8)&(dark>.62)),ink);ink=np.where((M==2)&(yy>=455),(tri(yy+w*.7,12)<np.clip(.10+.35*far+.45*(dark-.3),.05,.8))|(dark>.86),ink)
+        for i in range(330):
+            x,y=rr.uniform(60,1540),rr.uniform(590,1140);k=rr.uniform(3,11);dh.line([x,y,x+k*rr.uniform(1,2.4),y+rr.uniform(-3,3)],fill=255,width=rr.choice([3,4,5]))
+        for i in range(34):
+            x,y=rr.uniform(70,1530),rr.uniform(600,1130);k=rr.uniform(8,17);P=[(x+k*math.cos(a*1.047)*rr.uniform(.8,1.3),y+k*.65*math.sin(a*1.047)) for a in range(6)];dh.polygon(P,fill=255);db.line([P[0],P[1],P[2]],fill=255,width=3)
+        pr=[(0,82),(.05,96),(.10,78),(.17,76),(.27,128),(.42,168),(.58,172),(.76,146),(.93,112),(1,108)]
+        J=lambda cx,y0,h,g=0:[(cx+x-(g if x>g else 0),y0+t*h) for t,x in pr]+[(cx-x+g,y0+t*h) for t,x in reversed(pr)]
+        for cx in(650,1075): dh.polygon([(a+(18 if a>cx else -18),b+(14 if b>850 else -14)) for a,b in J(cx,640,440)],fill=0);db.polygon([(a+(18 if a>cx else -18),b+(14 if b>850 else -14)) for a,b in J(cx,640,440)],fill=255)
+        for cx in(650,1075): dh.polygon(J(cx,640,440),fill=255);db.polygon(J(cx,640,440),fill=0)
+        db.polygon(J(650,664,396,20),fill=255);dh.polygon(J(650,664,396,20),fill=0)
+        def pin(x,y,a,l,o):
+            c,s0=math.cos(a),math.sin(a);T=lambda u,v:(x+u*c-v*s0,y+u*s0+v*c)
+            P=[T(0,0),T(l*.55,-2),T(l*.90,o*.10),T(l,o*.5),T(l*.88,o*.92),T(l*.5,o),T(l*.12,o*1.02)];dn.line(P,fill=255,width=7,joint='curve');h=T(0,0);dn.ellipse([h[0]-11,h[1]-11,h[0]+11,h[1]+11],fill=255)
+        pins=[]
+        for n,(y,xs) in enumerate(((1034,(600,700)),(984,(572,655,738)),(930,(552,742)),(880,(536,650,764)),(828,(530,645,760)),(778,(556,660,752)),(732,(648,)))):
+            for m2,x in enumerate(xs): a=rr.uniform(-.42,.42)+(3.1416 if (n+m2)%2 else 0);pins.append((x-34*math.cos(a)+10*math.sin(a),y-34*math.sin(a)-10*math.cos(a),a,68,20))
+        for q0 in pins: pin(*q0)
+        for x,y,a in((648,932,.25),(0,0,0)):
+            c,s0=math.cos(a),math.sin(a);T=lambda u,v:(x+u*c-v*s0,y+u*s0+v*c);dn.polygon([T(-36,-15),T(34,-17),T(38,14),T(-34,16)],fill=255);h=T(0,0);dn.ellipse([h[0]-7,h[1]-7,h[0]+7,h[1]+7],fill=0)
+        dn.line([(646+26*math.sin(i*.42)*(1-i/60),664+i*1.75) for i in range(30)],fill=255,width=4,joint='curve')
+        for i in range(30):
+            y=742+i*10.6;t=(y-640)/440;r0=np.interp(t,[a for a,b in pr],[b for a,b in pr]);x1=1075+r0-5;n=r0*(.62+.16*math.sin(i*1.3));df.line([x1-n,y+rr.uniform(-2,2)+4,x1-n*.45,y+6,x1,y],fill=255,width=4)
+        for y,k in((668,84),(716,76),(790,148)): df.line([(1075-k,y),(1075,y+9),(1075+k,y)],fill=255,width=5,joint='curve')
+        for x0,h,k in((-128,92,26),(-74,150,34),(-14,205,40),(52,158,34),(104,96,26)):
+            x=800+x0;b0=398;L=[(x-k,b0),(x-k*.9,b0-h*.35),(x-k*.15,b0-h*.68),(x+k*.25,b0-h),(x+k*.55,b0-h*.55),(x+k,b0-h*.28),(x+k*.8,b0)];dh.polygon(L,fill=255);df.polygon([(x-k*.25,b0),(x-k*.05,b0-h*.34),(x+k*.12,b0-h*.5),(x+k*.36,b0-h*.22),(x+k*.3,b0)],fill=255)
+        ink&=~(np.asarray(Wh)>0);ink|=np.asarray(Bk)>0;ink&=~((np.asarray(Wh)>0)&(np.asarray(Bk)==0));ink|=np.asarray(F)>0;ink&=~(np.asarray(Pn)>0);lg=(M==7)&(yy<470);ink|=lg&(np.asarray(Wh)==0);ink&=~(binary_dilation(lg,iterations=5)&~lg&(yy<462));ink&=~(lg&(np.asarray(Wh)==0)&(tri(yy*1.0-xx*.06+4*j2,17)<.20)&(noise(R,60,2)>.42))
+    if S==43:
+        # dusk: light only low down in the sky, no shadow under him, and his beard cut by hand
+        F=Image.new('L',(W,H));df=ImageDraw.Draw(F);Wh=Image.new('L',(W,H));dh=ImageDraw.Draw(Wh);bl=lambda P,k=5: df.line(P,fill=255,width=k,joint='curve')
+        low=np.clip((640-yy)/600,0,1);ink=np.where(sky,tri(yy+11*j1+26*(cl-.5)+5*np.sin(xx/170.+cl*7),14)<np.clip(.02+1.02*low**.75+.22*(cl-.5)*(low>.15),0,.88),ink)
+        ink=np.where(M==1,tri(ground,16)<np.clip(.26+.34*np.clip((yy-900)/260,0,1)+.20*j1,.08,.75),ink)
+        ink=np.where(M==2,(tri(rock,11)<np.clip(.80+.2*dark,0,.95)),ink);ink=np.where(M==4,tri(xx*.30+yy*.95+w*.5,13)<np.clip(.62+.4*dark,0,.9),ink)
+        hdz=np.hypot(xx-738,yy-560)<92;ink=np.where(M==8,~hdz&(dark>.56)&(tri(xx*.94+yy*.25+w*.5,13)<np.clip((dark-.54)*1.0,0,.40)),ink);ink|=(M==3)|(M==7)
+        man=M==8;ink&=~(binary_dilation(man,iterations=5)&~man&(M!=1)&~sky)
+        # the clump of trees on the top of the hill, as it was then
+        for i in range(34):
+            t=i/33;x=112+t*150;y=462-30*math.sin(t*3.14)-rr.uniform(0,16);k=rr.uniform(11,19);df.ellipse([x-k,y-k*.9,x+k,y+k*.9],fill=255)
+        df.polygon([(106,476),(118,440),(252,440),(268,476)],fill=255)
+        for i in range(17):
+            x=856+i*41
+            if 1085<x<1265: continue
+            dh.line([(x+rr.uniform(-3,3),548+rr.uniform(0,60)),(x,690),(x+rr.uniform(-3,3),800-rr.uniform(0,70))],fill=255,width=3)
+        dh.line([(1092,815),(1092,570),(1262,570),(1262,815)],fill=255,width=5)
+        X,Y=738,560
+        nose=[(X+44,Y+6),(X+66,Y+34),(X+70,Y+48),(X+52,Y+50),(X+34,Y+52),(X+20,Y+20)];dh.polygon(nose,fill=255)
+        B=[(X+48,Y+48),(X+60,Y+74),(X+70,Y+130),(X+68,Y+200),(X+56,Y+262),(X+44,Y+300),(X+32,Y+258),(X+10,Y+190),(X-10,Y+110),(X-26,Y+58),(X-20,Y+34),(X+12,Y+46)];dh.polygon(B,fill=255)
+        hb=binary_dilation(np.asarray(Wh)>0,iterations=5)&~(np.asarray(Wh)>0)&(M!=8)&~sky&(xx<822)
+        bl(nose[:5]);bl(B[1:10],5)
+        for i,(a,b0,c0) in enumerate(((-14,70,.55),(0,66,.72),(13,64,.9),(26,66,.95),(38,70,.9),(50,82,.7))): bl([(X+a,Y+b0),(X+a+9,Y+b0+62*c0),(X+a*.75+17,Y+b0+130*c0),(X+a*.35+30,Y+b0+205*c0)],4)
+        bl([(X+28,Y+54),(X+44,Y+62),(X+54,Y+58)],4);bl([(X+22,Y+14),(X+34,Y+22),(X+45,Y+20)],5);bl([(X+20,Y-2),(X+36,Y+4),(X+50,Y+2)],6)
+        for i in range(8): bl([(X-52+i*6,Y+6-i*7),(X-62+i*5,Y+34-i*4),(X-58+i*7,Y+66-i*3)],4)
+        for a in range(6): bl([(338+a*34,730+abs(a-3)*3),(324+a*38,860),(296+a*46,1010-abs(a-3)*4)],4)
+        bl([(300,690),(400,708),(520,690)],8)
+        for a,b0 in((-22,18),(-6,26),(10,24)): bl([(740+a,856+b0-22),(744+a*1.3,856+b0)],4)
+        for i in range(85):
+            x,y=rr.uniform(70,1530),rr.uniform(880,1130);
+            if 220<x<580 and y<1085: continue
+            for a in(-.5,-.1,.35): df.line([x,y,x+a*16,y-rr.uniform(12,24)],fill=255,width=3)
+        ink&=~(np.asarray(Wh)>0);ink|=np.asarray(F)>0;arm=man&(yy>650)&(xx>672);ink=np.where(arm,(dark>.55)&(tri(yy+w,11)<.3),ink);ae=binary_dilation(arm,iterations=4)&~arm;ink|=ae&((np.asarray(Wh)>0)|sky|(M==1));ink&=~hb
     # cut by hand: soften, warp, and sharpen again
     I=G(ink.astype(float),1.7);I=mc(I,[yy+2.4*j2+1.2*j3,xx+2.4*np.roll(j2,300,1)+1.2*np.roll(j3,90,0)],order=1,mode='nearest')
     I=np.clip((I-.44+.05*j3)/.12,0,1)
@@ -601,7 +663,7 @@ def cut(S,name,seed,V=0,moon=None):
         nl=np.hypot(ex-ax,ey-ay);q=((ex-ax)*(yy-ay)-(ey-ay)*(xx-ax))/nl+2.2*j2;p*=(1-.15*np.exp(-(q/2.2)**2)+.08*np.exp(-((q-5)/3)**2))[...,None]
     inkc=np.array([38.,27.,19.]);al=(I*(.93-.10*c))[...,None];o=p*(1-al)+inkc*al*(.9+.2*b[...,None]);o+=R.normal(0,2.2,(H,W,1))
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im.save(f'w_{name}.png');print(name)
-K=dict(zip(range(42),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote kilchreest benmore renvyle navanroad westland organ tlachtga ross manmonkey keelebank elspeth clamps bellamour coombes prestonmoore broadhaven todmorden gloddaeth'.split()))
+K=dict(zip(range(44),'stones mound fort well tower inn house church wood bridge combwell burton charing eastry thorn oak sixhills woewater calverton gapdog hoebenham wellhouse bradfield southcote kilchreest benmore renvyle navanroad westland organ tlachtga ross manmonkey keelebank elspeth clamps bellamour coombes prestonmoore broadhaven todmorden gloddaeth charingjar chancton'.split()))
 MOON={(0,1):(1180,250,82),(0,2):(1240,330,90),(0,3):(480,300,96),(1,1):(1270,215,80),(1,2):(1330,250,70),(1,3):(1210,280,96),(2,1):(360,230,82),(2,2):(800,190,74),(2,3):(1300,180,70),(3,1):(330,250,82),(3,2):(1290,260,86),(3,3):(400,330,88),(4,1):(340,300,92),(4,2):(1330,230,78),(4,3):(800,230,84),(5,1):(1370,240,76),(5,2):(760,190,68),(5,3):(330,190,64),(6,1):(360,300,98),(6,2):(330,250,80),(6,3):(1390,280,80),(7,1):(420,260,90),(7,2):(1080,260,88),(7,3):(780,280,92),(8,1):(560,290,88),(8,2):(800,250,100),(8,3):(1080,330,84),(8,4):(640,250,92),(9,1):(420,220,86),(9,2):(1180,260,100),(9,3):(820,215,80)}
 # x, foot, lean, length, width, bend: the bent trees that belong in each one
 TREES={0:{2:[(1330,905,1.8,210,26,.03)],3:[(300,900,1.3,170,22,-.04)]},1:{2:[(1440,900,1.9,200,26,.03)],3:[(180,950,1.2,200,28,-.03)]},2:{1:[(1380,1060,1.9,170,24,.04)],2:[(210,1010,1.3,150,22,-.04),(1400,1080,1.8,170,24,.04)],3:[(260,1080,1.2,190,26,-.04)]},3:{1:[(1330,640,2.0,190,24,.04)],2:[(230,820,1.2,230,30,-.03)],3:[(1370,860,1.9,240,32,.03)]},4:{1:[(1420,960,1.9,190,26,.04)],3:[(180,980,1.2,190,26,-.04)]},5:{1:[(150,950,1.3,220,30,-.02)],2:[(1440,960,1.8,260,34,.03)],3:[(190,960,1.25,230,30,-.03)]},6:{1:[(1370,960,1.85,260,34,.03)],2:[(190,900,1.25,240,32,-.03)],3:[(230,930,1.3,250,32,-.03)]},7:{1:[(210,900,1.3,240,32,-.03)],2:[(250,840,1.2,220,30,-.03)],3:[(1400,900,1.85,250,34,.03)]},9:{1:[(1400,700,2.0,170,22,.04)],2:[(1330,640,1.9,170,22,.04)],3:[(230,720,1.2,190,24,-.04)]}}

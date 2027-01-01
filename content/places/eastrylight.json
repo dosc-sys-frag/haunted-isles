@@ -56,8 +56,33 @@
   "w": 960,
   "h": 720,
   "own": 1,
-  "cap": "The pillar of light standing over the throne at Eastry"
+  "cap": "The pillar of light standing over the throne at Eastry",
+  "x": [
+   {
+    "f": "thunors-pit-on-a-monks-map-of-thanet",
+    "w": 1100,
+    "h": 1100,
+    "c": {
+     "a": "Thomas Elmham, copied in his Historia Monasterii S. Augustini, 1858",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historiamonaster00thom_0/page/n9"
+    },
+    "cap": "The hole that Thunor went down, on a map of Thanet made by a Canterbury monk in the early 1400s. The green line is the way the deer ran"
+   },
+   {
+    "f": "monks-map-of-thanet-early-1400s",
+    "w": 1250,
+    "h": 1400,
+    "c": {
+     "a": "Thomas Elmham, copied in his Historia Monasterii S. Augustini, 1858",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/historiamonaster00thom_0/page/n9"
+    },
+    "whole": 1,
+    "cap": "The whole of the monk's map. The deer starts at Westgate, on the left, and runs right across the island"
+   }
+  ]
  },
  "ex": null,
- "looked": "No photograph that could be used was found on Geograph, Wikimedia Commons or in the old books, 26 December 2026"
+ "looked": "The old map of Thanet was found on 1 January 2027, in the Historia of 1858 on archive.org. No photograph of Eastry Court or the church that could be used"
 }
