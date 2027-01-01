@@ -15,7 +15,7 @@ window.Visit = (function () {
     if (p) { const a = 200 * RAD, m = (p.near || 12) + 150; at = { lat: p.lat + m * Math.cos(a) / 111195, lon: p.lon + m * Math.sin(a) / (111195 * Math.cos(p.lat * RAD)), face: 20, tilt: -2 }; }
     $("#far").value = V.far || 14; $("#up").value = V.up || 30; $("#up").oninput(); K.far(); S.nocam = true; K.begin(at); if (p) setTimeout(() => S.on && K.lead(K.goal(p)), 1800);
     setTimeout(() => document.body.classList.add("here"), 500); setTimeout(ghosts, 3500);
-    if (Q.has("move")) document.head.append(Object.assign(document.createElement("script"), { src: "js/veil-move.js?v=" + Date.now() /* always the newest */ }));   /* three ways of moving, for James to choose from: test site only */
+    setTimeout(() => Later.get("radarlib").catch(() => {}), 900);   /* how they get about: js/veil-radar.js */
     if (Q.has("try")) document.head.append(Object.assign(document.createElement("script"), { src: "js/veil-try.js" }));   /* a strip for finding what a phone struggles with: test site only */
   }
   /* the ghosts that are only in Japan come once the land is up, and sooner if they're wanted */
@@ -72,14 +72,15 @@ window.Visit = (function () {
   }
   /* how high they are. It follows the land softly, looks ahead for what's coming, and comes down to somebody's own height beside a ghost. up is kept from the land's own zero, which changes when it's laid out again */
   let was = 0; function eye() {
-    const S = K.S, now = performance.now(), dt = Math.min(0.1, (now - was) / 1000 || 0.016); was = now; const a = K.aim(), g0 = K.soil(0, 0); let want, g = g0;
+    off = 0;    const S = K.S, now = performance.now(), dt = Math.min(0.1, (now - was) / 1000 || 0.016); was = now; const a = K.aim(), g0 = K.soil(0, 0); let want, g = g0;
     if (G.drive || G.quick && G.free) { const t = G.drive ? null : target(), q = (t ? t.az : S.look.az + G.way) * RAD; for (const s of [0.4, 0.9, 1.6]) g = Math.max(g, K.soil(Math.sin(q) * G.v * s, Math.cos(q) * G.v * s)); want = g + 1.7 + S.up; }
     else if (G.on) { const t = target(), d = t ? t.d : 0, u = t && t.d ? [t.e / t.d, t.n / t.d] : [0, 0]; for (const q of [0.5, 1, 1.8]) { const m = Math.min(d, G.v * q); g = Math.max(g, K.soil(u[0] * m, u[1] * m)); } want = g + 1.7 + Math.min(G.long * 0.045, 95, Math.max((K.aim() && K.aim().hi) || 0, (d - 26) * 0.16)) + (G.free ? Math.min(S.up, 14) * 0.5 : 0); }
     else want = g0 + 1.7 + (a && a.d < 200 ? (a.hi || 0) : S.up);
     if (up == null) up = g0 + 2.6; up += (want - up) * (1 - Math.exp(-dt * (G.on ? 2.6 : 1.1))); return (up = Math.max(up, g0 + 1.3));
   }
-  const moved = (h) => { if (up != null) up -= h; if (K.S.fast) G.rough = true; /* going fast, only the shape of the hills is fetched */ };
-  /* for the ways of moving that are on trial (js/veil-move.js): so far east and north of where they are, no faster than cap metres a second, and stopping when they let go */
+  /* slip: how much the land's own zero moved in the middle of a picture. That picture has worked out its height already, and was drawn from tens of yards too low or too high (James, 1 January 2027, 20:30: "it keeps glitching out") */
+  let off = 0; const slip = () => off, moved = (h) => { off += h; if (up != null) up -= h; if (K.S.fast) G.rough = true; /* going fast, only the shape of the hills is fetched */ };
+  /* for the radar: so far east and north of where they are, no faster than cap metres a second, and stopping when they let go */
   const to = (e, n, cap, same) => { if (K.aim()) K.leave(); set(true, e, n); if (cap) { G.cap = cap; G.long = Math.min(G.long, cap * 6); } if (same) G.turn = false; }, halt = () => { if (G.on) end_(); };
   /* the radar's touch: off at once. p is a light to be led to */
   const quick = (e, n, p) => { const v = G.on ? G.v : 0, q = p && K.data().g.places.find((x) => x.id === p.gid); if (q) { if (K.aim()) K.leave(); K.lead(K.goal(q)); } else { const d = Math.hypot(e, n), k = p && d > 15 ? (d - 15) / d : 1; to(e * k, n * k); } if (G.on) { G.quick = true; G.v = v; } };
@@ -117,5 +118,5 @@ window.Visit = (function () {
   }
   /* back from the other page with the browser’s own button: it’s still here, and dark */
   addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; document.body.classList.add("here"); } });
-  return { can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, to, halt, face, drive, quick, K: () => K, far, near, G, been: BEEN };
+  return { can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, to, halt, face, drive, quick, slip, K: () => K, far, near, G, been: BEEN };
 })();
