@@ -6,14 +6,16 @@ window.Visit = (function () {
   const V = window.VISIT, RAD = Math.PI / 180, Q = new URLSearchParams(location.search), $ = (s) => document.querySelector(s), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
   let K = null, up = null, rise = 0, calmed = false; const BEEN = new Set();
   /* G: the way they're going. on, how fast, which way and how far it was to begin with */
-  const G = { on: false, v: 0, long: 1, to: null, free: false, el: null, az: null, drive: 0, way: 0, quick: false, rest: 0, rough: false };
+  const G = { on: false, v: 0, long: 1, to: null, free: false, el: null, az: null, drive: 0, way: 0, rest: 0, rough: false };
   const wire = (k) => { K = k; K.land.most = V.fine || 15; K.land.strip = !!V.abroad; };
 
   /* ---------- arriving ---------- */
   function begin() {
     const S = K.S, P = K.data().g.places, p = Q.get("go") && P.find((x) => x.id === Q.get("go")); let at = { lat: V.stand[0], lon: V.stand[1], face: V.face, tilt: V.tilt };
     if (p) { const a = 200 * RAD, m = (p.near || 12) + 150; at = { lat: p.lat + m * Math.cos(a) / 111195, lon: p.lon + m * Math.sin(a) / (111195 * Math.cos(p.lat * RAD)), face: 20, tilt: -2 }; }
-    $("#far").value = V.far || 14; $("#up").value = V.up || 30; $("#up").oninput(); K.far(); S.nocam = true; K.begin(at); if (p) setTimeout(() => S.on && K.lead(K.goal(p)), 1800);
+    /* back from the portal's page without having crossed: where they were, facing the way they were */
+    let was_ = null; if (Q.has("back")) try { was_ = JSON.parse(sessionStorage.getItem("hi-was")); if (was_ && was_.id === V.id) at = was_; else was_ = null; } catch (e) { was_ = null; }
+    $("#far").value = V.far || 14; $("#up").value = V.up || 30; if (was_) { $("#far").value = was_.far; $("#up").value = was_.up; } $("#up").oninput(); K.far(); S.nocam = true; K.begin(at); if (p) setTimeout(() => S.on && K.lead(K.goal(p)), 1800);
     setTimeout(() => document.body.classList.add("here"), 500); setTimeout(ghosts, 3500);
     setTimeout(() => Later.get("radarlib").catch(() => {}), 900);   /* how they get about: js/veil-radar.js */
     if (Q.has("try")) document.head.append(Object.assign(document.createElement("script"), { src: "js/veil-try.js" }));   /* a strip for finding what a phone struggles with: test site only */
@@ -37,7 +39,7 @@ window.Visit = (function () {
   const stop_ = (a) => a.near || (K.kind(a) ? 9 : 15);
   /* to whatever js/veil.js has just been told to lead them to */
   function go() { const a = K.aim(); if (!a || a.test) return; a.nopath = false; BEEN.add(a.gid || a.name); const k = (K.kind(a) || [])[0]; if (SIZE[k]) bring(k); set(false); }
-  function set(free, e, n) { const S = K.S; G.free = free; G.cap = 0; G.drive = 0; G.quick = false; /* kept as a place on the earth, because the land is laid out again round them every couple of hundred yards and a spot measured from the old middle was then somewhere else: they never got there */ G.to = free ? { lat: S.me.lat + (n + K.C_[1]) / 111195, lon: S.me.lon + (e + K.C_[0]) / (111195 * Math.cos(S.me.lat * RAD)) } : null; const t = target(); if (!t || (!free && t.d <= stop_(K.aim()) + 2)) { if (t && !free) face(t.az); return; } G.on = true; G.v = 0; G.long = t.d; G.az = S.look.az; G.el = S.look.el; G.turn = true; G.at = S.look.az; G.hold = 0; if (K.calm) { jump(t); } }
+  function set(free, e, n) { const S = K.S; G.free = free; G.cap = 0; G.drive = 0; /* kept as a place on the earth, because the land is laid out again round them every couple of hundred yards and a spot measured from the old middle was then somewhere else: they never got there */ G.to = free ? { lat: S.me.lat + (n + K.C_[1]) / 111195, lon: S.me.lon + (e + K.C_[0]) / (111195 * Math.cos(S.me.lat * RAD)) } : null; const t = target(); if (!t || (!free && t.d <= stop_(K.aim()) + 2)) { if (t && !free) face(t.az); return; } G.on = true; G.v = 0; G.long = t.d; G.az = S.look.az; G.el = S.look.el; G.turn = true; G.at = S.look.az; G.hold = 0; if (K.calm) { jump(t); } }
   function target() { if (G.free) { const l = K.lay(G.to.lon, G.to.lat), e = l.e - K.C_[0], n = l.n - K.C_[1]; return { e, n, d: Math.hypot(e, n), az: Math.atan2(e, n) / RAD }; } const a = K.aim(); if (!a) return null; const l = K.lay(a.lon, a.lat), e = l.e - K.C_[0], n = l.n - K.C_[1]; return { e, n, d: Math.hypot(e, n), az: Math.atan2(e, n) / RAD }; }
   const face = (az) => { G.only = az; };
   /* for somebody whose phone is set to less movement: it goes dark and they're there */
@@ -65,15 +67,15 @@ window.Visit = (function () {
     if (G.rest > 0 && !G.on && (G.rest -= dt) <= 0) { if (G.rough || Math.hypot(K.C_[0], K.C_[1]) > 25) K.relay(); G.rough = false; }
     const S = K.S; if (G.only != null && !G.on) { const d = K.wrap(G.only - S.look.az); S.look.az += d * Math.min(1, dt * 2.2); if (Math.abs(d) < 1) G.only = null; } if (!G.on) { /* they've just got there, and are still coming down to their own height */ if (G.still > 0) { G.still -= dt; const t = target(); if (!t || Math.abs(S.look.el - G.el) > 0.3 || Math.abs(K.wrap(S.look.az - G.at)) > 0.3) G.still = 0; else S.look.el += (tilt(t) - S.look.el) * Math.min(1, dt * 1.6); G.el = S.look.el; G.at = S.look.az; } return; } const t = target(); if (!t) return end_();
     /* the view comes round to the way they're going, unless they've turned it themselves since */
-    if (Math.abs(K.wrap(S.look.az - G.at)) > 0.6) G.turn = false; const off = K.wrap(t.az - S.look.az); if (G.turn && t.d > 3) { S.look.az = (S.look.az + clamp(off * (G.quick ? 4.5 : 1.9), ...(G.quick ? [-220, 220] : [-75, 75])) * dt + 360) % 360; if (!G.quick || !G.free) S.look.el += ((t.d < 90 || (K.aim() || {}).near > 90 && t.d < 300 ? tilt(t) : -3.5) - S.look.el) * Math.min(1, dt * 1.2); } G.at = S.look.az;
+    if (Math.abs(K.wrap(S.look.az - G.at)) > 0.6) G.turn = false; const off = K.wrap(t.az - S.look.az); if (G.turn && t.d > 3) { S.look.az = (S.look.az + clamp(off * 1.9, -75, 75) * dt + 360) % 360; S.look.el += ((t.d < 90 || (K.aim() || {}).near > 90 && t.d < 300 ? tilt(t) : -3.5) - S.look.el) * Math.min(1, dt * 1.2); } G.at = S.look.az;
     const s = G.free ? 0 : stop_(K.aim()), left = t.d - s; if (left < 0.35) return end_(); G.hold += dt;
     /* quicker the further it is: four seconds or so for next door and about twelve for the next town. It starts once they're nearly facing it, and runs out softly */
-    const most = G.quick ? clamp(G.long / 1.8, 60, 420) : Math.min(G.cap || 1e9, clamp(G.long / 5.2, 7, 430)), want = G.quick ? Math.min(most, 3 * left + 1) : Math.min(most, 1.15 * left + 0.5) * (G.turn ? ss(75, 18, Math.abs(off)) : 1) * ss(0, 1.1, G.hold); G.v += clamp(want - G.v, -most * (G.quick ? 6 : 2.2) * dt, most * (G.quick ? 8 : 0.75) * dt); G.v = Math.min(G.v, left / Math.max(dt, 0.02)); S.fast = G.v > 26; const m = G.v * dt; for (const [i, x] of [[0, t.e], [1, t.n]]) { K.C_[i] += x / t.d * m; K.T_[i] = K.C_[i]; }
+    const most = Math.min(G.cap || 1e9, clamp(G.long / 5.2, 7, 430)), want = Math.min(most, 1.15 * left + 0.5) * (G.turn ? ss(75, 18, Math.abs(off)) : 1) * ss(0, 1.1, G.hold); G.v += clamp(want - G.v, -most * 2.2 * dt, most * 0.75 * dt); G.v = Math.min(G.v, left / Math.max(dt, 0.02)); S.fast = G.v > 26; const m = G.v * dt; for (const [i, x] of [[0, t.e], [1, t.n]]) { K.C_[i] += x / t.d * m; K.T_[i] = K.C_[i]; }
   }
   /* how high they are. It follows the land softly, looks ahead for what's coming, and comes down to somebody's own height beside a ghost. up is kept from the land's own zero, which changes when it's laid out again */
   let was = 0; function eye() {
     off = 0;    const S = K.S, now = performance.now(), dt = Math.min(0.1, (now - was) / 1000 || 0.016); was = now; const a = K.aim(), g0 = K.soil(0, 0); let want, g = g0;
-    if (G.drive || G.quick && G.free) { const t = G.drive ? null : target(), q = (t ? t.az : S.look.az + G.way) * RAD; for (const s of [0.4, 0.9, 1.6]) g = Math.max(g, K.soil(Math.sin(q) * G.v * s, Math.cos(q) * G.v * s)); want = g + 1.7 + S.up; }
+    if (G.drive) { const q = (S.look.az + G.way) * RAD; for (const s of [0.4, 0.9, 1.6]) g = Math.max(g, K.soil(Math.sin(q) * G.v * s, Math.cos(q) * G.v * s)); want = g + 1.7 + S.up; }
     else if (G.on) { const t = target(), d = t ? t.d : 0, u = t && t.d ? [t.e / t.d, t.n / t.d] : [0, 0]; for (const q of [0.5, 1, 1.8]) { const m = Math.min(d, G.v * q); g = Math.max(g, K.soil(u[0] * m, u[1] * m)); } want = g + 1.7 + Math.min(G.long * 0.045, 95, Math.max((K.aim() && K.aim().hi) || 0, (d - 26) * 0.16)) + (G.free ? Math.min(S.up, 14) * 0.5 : 0); }
     else want = g0 + 1.7 + (a && a.d < 200 ? (a.hi || 0) : S.up);
     if (up == null) up = g0 + 2.6; up += (want - up) * (1 - Math.exp(-dt * (G.on ? 2.6 : 1.1))); return (up = Math.max(up, g0 + 1.3));
@@ -82,8 +84,8 @@ window.Visit = (function () {
   let off = 0; const slip = () => off, moved = (h) => { off += h; if (up != null) up -= h; if (K.S.fast) G.rough = true; /* going fast, only the shape of the hills is fetched */ };
   /* for the radar: so far east and north of where they are, no faster than cap metres a second, and stopping when they let go */
   const to = (e, n, cap, same) => { if (K.aim()) K.leave(); set(true, e, n); if (cap) { G.cap = cap; G.long = Math.min(G.long, cap * 6); } if (same) G.turn = false; }, halt = () => { if (G.on) end_(); };
-  /* the radar's touch: off at once. p is a light to be led to */
-  const quick = (e, n, p) => { const v = G.on ? G.v : 0, q = p && K.data().g.places.find((x) => x.id === p.gid); if (q) { if (K.aim()) K.leave(); K.lead(K.goal(q)); } else { const d = Math.hypot(e, n), k = p && d > 15 ? (d - 15) / d : 1; to(e * k, n * k); } if (G.on) { G.quick = true; G.v = v; } };
+  /* turned by hand on the radar. On the way somewhere they keep going there, and can look about */
+  const spin = (d) => { const L = K.S.look; G.only = null; G.still = 0; if (!G.drive) G.turn = false; L.az = (L.az + d + 360) % 360; };
   /* a touch on the ground takes them there, as far as about a third of a mile */
   function walk(x, y) { const s = K.shot(), S = K.S, v = s.V, W = K.W(), H = K.H(); if (!v || !S.me || K.aim() && K.aim().d < 40 && y < H * 0.5) return false; const a = (x - W / 2) / s.F, b = (H / 2 - y) / s.F, d = v.f.map((q, i) => q + a * v.r[i] + b * v.u[i]), flat = Math.hypot(d[0], d[1]); if (d[2] / flat > -0.012) return false; const high = s.z - K.soil(0, 0), m = Math.min(550, Math.max(4, high / (-d[2] / flat))); if (K.aim()) K.leave(); set(true, d[0] / flat * m, d[1] / flat * m); return true; }
   /* the nearest one they haven't been to. At Dover it goes round its own five first. A ghost before anything else that's about as near */
@@ -99,7 +101,7 @@ window.Visit = (function () {
   let gone = false; function cross(p) { if (gone) return; if (p.d > V.reach) { const a = { lon: p.lon, lat: p.lat, name: PORTAL, ink: INK, k: "door", rank: 0, d: p.d, az: p.az, id: "doorway", h: 0.5, near: V.abroad ? 60 : 1400, text: () => "" }; K.lead(a); return; } leave(); }
   /* Back goes to this island's map, which has the bar at its foot, as Back does in Second sight here (James, 1 January 2027, 15:20: "There's no way for me to get to the map or anything else") */
   const back = () => { location.href = V.map || "index.html"; };
-  function leave() { gone = true; document.body.classList.remove("here"); K.S.on && setTimeout(() => { location.href = "crossing.html?from=" + V.id; }, 650); }
+  function leave() { gone = true; try { const S = K.S, c = Math.cos(S.me.lat * RAD); sessionStorage.setItem("hi-was", JSON.stringify({ id: V.id, lat: S.me.lat + K.C_[1] / 111195, lon: S.me.lon + K.C_[0] / (111195 * c), face: S.look.az, tilt: S.look.el, up: $("#up").value, far: $("#far").value })); } catch (e) { /* no storage */ } document.body.classList.remove("here"); K.S.on && setTimeout(() => { location.href = "crossing.html?from=" + V.id + "&by=sight"; }, 650); }
 
   /* ---------- what only this place has ---------- */
   /* Mount Fuji is further off than the ground goes, so it's a picture of the real mountain in lights, made by tools/fuji.py. It's drawn in strips, each cut off where the hills in front of it stand */
@@ -118,5 +120,5 @@ window.Visit = (function () {
   }
   /* back from the other page with the browser’s own button: it’s still here, and dark */
   addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; document.body.classList.add("here"); } });
-  return { can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, to, halt, face, drive, quick, slip, K: () => K, far, near, G, been: BEEN };
+  return { can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, to, halt, face, drive, spin, slip, K: () => K, far, near, G, been: BEEN };
 })();
