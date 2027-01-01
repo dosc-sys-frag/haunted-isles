@@ -428,7 +428,7 @@ body[data-page="places"] .toast a{color:var(--wisp);text-underline-offset:4px}
 .byco .isl-names{display:block;columns:2;column-gap:20px}.byco .isl-names li{break-inside:avoid}
 .byco .isl-names a{display:flex;justify-content:flex-start;align-items:baseline;gap:7px;min-height:0;padding:7px 0;border:0;color:var(--wisp);font-size:1.12rem;line-height:22px}.byco .isl-names small{font-size:.86rem;line-height:22px}.byco .isl-names a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .sect.byco h3.isl-nat{margin:30px 0 5px;font-size:1.45rem;color:var(--bone)}
-@media(max-width:374px){.byco .isl-names{column-gap:12px}.byco .isl-names a{font-size:1rem;gap:5px}.byco .isl-names span{white-space:nowrap}}
+@media(max-width:374px){.byco .isl-names{column-gap:12px}.byco .isl-names a{font-size:1rem;gap:5px}}
 @media(min-width:700px){.byco .isl-names{columns:4}}
 .co-list{margin-top:10px}.co-list[hidden]{display:none}.co-side{display:none}
 .co-s{padding-bottom:30px;scroll-margin-top:63px}.co-s .cards{margin-top:14px;content-visibility:auto;contain-intrinsic-height:auto calc(var(--n)*140px)}
