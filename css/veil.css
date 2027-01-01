@@ -244,3 +244,9 @@ body.veil #say{top:auto!important;left:50%!important;right:auto!important;bottom
 #find:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcf87' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23ffcf87'/%3E%3C/svg%3E")}
 #closest[data-sign=ok]:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6ffd6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l5 5L19.500 7'/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:reduce){#foot #closest.led,#closest:after,#find:after{transition:none}}
+
+/* going round a place from a chair (js/veil-visit.js): its name in the dark until the land's there, and dark again on the way out */
+.visiting #hold{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#04070a;opacity:1;transition:opacity .65s;pointer-events:none}
+.visiting #hold b{font:400 2rem/1.2 var(--display);color:#f0eadb;transition:opacity .4s}
+.visiting.here #hold{opacity:0;transition-duration:1.6s}
+.visiting #camb,.visiting .site-nav{display:none}

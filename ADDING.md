@@ -1137,6 +1137,21 @@ James, 1 January 2027. `crossing.html`, `js/crossing.js`, `data/doors/` and `img
 - **Its words have to be right for somebody from either end** (James, 1 January 2027). So a light says where it goes, and never "home", and both names have their country: "Dover, England" and "Chigasaki, Japan".
 - `crossing.html?from=chigasaki` starts at the other end. `Crossing.at(6)` in the console goes to six seconds.
 
+## Going round from a chair: a pilot, on the test site only
+
+The two ends of the crossing are places to go round in Second sight since 1 January 2027: `visit-chigasaki.html` and `visit-dover.html`, with the stories of Chigasaki at `japan/`. Only the crossing leads to them ("Look around Dover"), and every page tells search engines to stay away. **None of it goes live, or is linked from the rest of the site, until James says so.**
+
+- **Each end is one file,** `content/visit/ID.json`, and `tools/visit.py` makes everything from it, as part of the build. Never edit a `visit-*.html` or anything in `japan/` by hand. One in the isles names the place, its door and its own few stops, and takes the rest from what's on the map already, for so many miles round. One abroad brings its own places, lines, words (`ID-1.md`, `ID-2.md`: the line under the name between stars, what's seen there after `~`, then the story) and pictures (`ID-pictures.json`). **They never go in `data/guide.json` or `data/veil.json`,** so they aren't counted, listed or searched.
+- **How they get about** (`js/veil-visit.js`). Touch a light and press "Take me there", or press Nearest ghost, and they glide there low over the land. Touch the ground and they go that far. Dragging turns the view, on the way as well. It takes about four seconds to next door and twelve to the next town. Nothing asks where they are. This is a first go, for James to try: he hasn't chosen how it should work.
+- **The pale green light with rings** is the way to the other end, as in the crossing. Touched from far off it takes them to it, and from close by it crosses.
+- **Nothing here costs the ordinary Second sight anything** but the hooks in `js/veil.js`, all of them behind `VIS`. James, 1 January 2027, 14:07: "Make sure you stick to our optimisation and loading rules". So each visit has its own short list of names first (2 to 4 KB, in place of 65) and its words after. The ghosts of Japan (`js/ghosts-*.js`) are only fetched there, once the land is up. The crossing brings the next page to the phone while somebody looks at the view.
+- **In Japan the heights were taken from space,** and a big building is a hill 25 metres high. `strip()` in `js/veil-ground.js` takes those off on low ground. Nothing finer than squares of 13 is fetched there, because there's nothing finer to see.
+- **Mount Fuji** is a picture made once from the real heights (`tools/fuji.py`), 2.7 times as tall as it is, as in the crossing.
+- **No hollow ways, listed sites, crop circles, old beliefs about the sun, coins for the ferryman or ghost diary abroad.** They're all about these islands.
+- **A scan in a visit isn't kept** with the ghosts somebody has found, because they haven't been there.
+- **Never give the exact spot** of the tanuki's grave, the Jizo that cried or the one that got thin: they're at people's homes. The pins are rough on purpose.
+- **Checks:** `python3 tools/test/visit.py`.
+
 ## The land in lights: on the test site only
 
 James, 1 January 2027: "I love the way the landscape is 3d and has hills and the way the lights describe it", and of the Chigasaki end, "the mountains and the lights and the dots and the definition around things. It's gorgeous." `landscape.html` shows Second sight's own hills drawn that way, with and without the colour and air, beside how they are now, at six places. **Since 1 January 2027, 11:47 ("Try it on the test site now"), `3`, with colour and air, is how Second sight itself is drawn on the test site.** `landscape.html` isn't linked from anywhere. None of it goes live until he says so.

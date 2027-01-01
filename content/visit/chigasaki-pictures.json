@@ -1,0 +1,594 @@
+{
+ "nandoki": [
+  {
+   "f": "jp_l77",
+   "w": 1000,
+   "h": 639,
+   "cap": "An old wooden bridge over the reeds near Nango, on the same road and about a mile from the What-Time Bridge",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=77"
+   }
+  },
+  {
+   "f": "jp_l590",
+   "w": 788,
+   "h": 1200,
+   "cap": "The moon at Yanagishima, where the old river reached the sea",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=590"
+   }
+  }
+ ],
+ "oldbridge": [
+  {
+   "f": "jp_l25",
+   "w": 1000,
+   "h": 643,
+   "cap": "The timbers of the old bridge, standing in a rice field after the earthquake of 1923",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=25"
+   }
+  },
+  {
+   "f": "jp_m1421",
+   "w": 813,
+   "h": 1200,
+   "cap": "Hiroshige’s print of about 1845, with the storm coming down over the river behind the lord who built the bridge",
+   "c": {
+    "a": "Chigasaki City Museum, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_museum/det.html?data_id=1421"
+   }
+  },
+  {
+   "f": "jp_l575",
+   "w": 1000,
+   "h": 632,
+   "cap": "The timbers of the old bridge in their pond, before the war",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=575"
+   }
+  }
+ ],
+ "benkei": [
+  {
+   "f": "jp_h1128",
+   "w": 1000,
+   "h": 597,
+   "cap": "The avenue of pines beside Benkei’s mound, in snow",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=1128"
+   }
+  },
+  {
+   "f": "jp_l30",
+   "w": 1000,
+   "h": 641,
+   "cap": "People standing under the old pines beside Benkei’s mound",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=30"
+   }
+  }
+ ],
+ "yoshitsuneshrine": [
+  {
+   "f": "jp_dshrine",
+   "w": 775,
+   "h": 1200,
+   "cap": "Yoshitsune in his armour, inside the shrine that was built to keep him quiet",
+   "own": 1
+  }
+ ],
+ "oine": [
+  {
+   "f": "jp_h42",
+   "w": 1000,
+   "h": 561,
+   "cap": "Kaizen-ji in its trees, across the rice fields",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=42"
+   }
+  },
+  {
+   "f": "jp_h482",
+   "w": 1000,
+   "h": 686,
+   "cap": "The Wheel Jizo’s shelter at Kaizen-ji, with the dolls that people leave",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=482"
+   }
+  }
+ ],
+ "okiku": [
+  {
+   "f": "jp_a47407",
+   "w": 600,
+   "h": 818,
+   "cap": "Hokusai’s Okiku coming up out of the well, with a neck made of plates, about 1831",
+   "c": {
+    "a": "Katsushika Hokusai, Art Institute of Chicago",
+    "l": "public domain",
+    "u": "https://www.artic.edu/artworks/47407"
+   }
+  }
+ ],
+ "yabataserpent": [
+  {
+   "f": "jp_h670",
+   "w": 831,
+   "h": 1176,
+   "cap": "The rice fields at Yabata, with Mount Fuji behind",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=670"
+   }
+  }
+ ],
+ "kappaflask": [
+  {
+   "f": "jp_h1040",
+   "w": 694,
+   "h": 804,
+   "cap": "A flask that is said to be the one the kappa gave away",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=1040"
+   }
+  }
+ ],
+ "tonebo": [
+  {
+   "f": "jp_h692",
+   "w": 1000,
+   "h": 609,
+   "cap": "Water going over the weir on the Koide river at Hagisono",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=692"
+   }
+  }
+ ],
+ "akabanefoxes": [
+  {
+   "f": "jp_n1303324",
+   "w": 581,
+   "h": 900,
+   "cap": "Hiroshige’s foxes gathering with their own fires on New Year’s Eve, at Oji in Edo, 1857",
+   "c": {
+    "a": "Utagawa Hiroshige, National Diet Library",
+    "l": "public domain",
+    "u": "https://dl.ndl.go.jp/pid/1303324"
+   }
+  },
+  {
+   "f": "jp_h654",
+   "w": 1000,
+   "h": 658,
+   "cap": "Akabane hill at harvest time",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=654"
+   }
+  }
+ ],
+ "osen": [
+  {
+   "f": "jp_h26",
+   "w": 1000,
+   "h": 693,
+   "cap": "The shrine at Yabata, the village that Osen was going to",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=26"
+   }
+  },
+  {
+   "f": "jp_a7576",
+   "w": 587,
+   "h": 319,
+   "cap": "The fox’s wedding, printed in 1765, with foxes carrying the bride’s chair",
+   "c": {
+    "a": "Tachibana Minko, Art Institute of Chicago",
+    "l": "public domain",
+    "u": "https://www.artic.edu/artworks/7576"
+   }
+  }
+ ],
+ "murotaditch": [
+  {
+   "f": "jp_dditch",
+   "w": 775,
+   "h": 1200,
+   "cap": "The firework maker lost in the ditch, the fox that did it, and what he taught the village afterwards",
+   "own": 1
+  }
+ ],
+ "dragonkings": [
+  {
+   "f": "jp_l587",
+   "w": 1000,
+   "h": 644,
+   "cap": "The old woman’s rock in a rough sea, off the beach where Genzo fished",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=587"
+   }
+  },
+  {
+   "f": "jp_h483",
+   "w": 726,
+   "h": 997,
+   "cap": "A stone to the eight dragon kings",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=483"
+   }
+  }
+ ],
+ "fiveheads": [
+  {
+   "f": "jp_n1303408",
+   "w": 608,
+   "h": 900,
+   "cap": "Hiroshige’s view of Mount Fuji through the gate to Enoshima, the goddess’s island",
+   "c": {
+    "a": "Utagawa Hiroshige, National Diet Library",
+    "l": "public domain",
+    "u": "https://dl.ndl.go.jp/pid/1303408"
+   }
+  }
+ ],
+ "headlessbride": [
+  {
+   "f": "jp_h38",
+   "w": 1000,
+   "h": 617,
+   "cap": "The woods round the shrine at Hagisono, the village that the wedding party came from",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=38"
+   }
+  }
+ ],
+ "headwell": [
+  {
+   "f": "jp_dheadwell",
+   "w": 775,
+   "h": 1200,
+   "cap": "Yoshitsune’s head coming up the river from the sea, towards the well where it was washed",
+   "own": 1
+  }
+ ],
+ "ubajima": [
+  {
+   "f": "jp_l33",
+   "w": 1000,
+   "h": 647,
+   "cap": "The old woman’s rock in heavy surf",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=33"
+   }
+  },
+  {
+   "f": "jp_l112",
+   "w": 1000,
+   "h": 642,
+   "cap": "The old woman’s rock by itself at dusk",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=112"
+   }
+  },
+  {
+   "f": "jp_l36",
+   "w": 1000,
+   "h": 647,
+   "cap": "The old woman’s rock in blue, with a boat under it",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=36"
+   }
+  }
+ ],
+ "seimei": [
+  {
+   "f": "jp_n1306527",
+   "w": 639,
+   "h": 900,
+   "cap": "Yoshitoshi’s print of the magician’s mother leaving her little boy, with the shadow of a fox",
+   "c": {
+    "a": "Tsukioka Yoshitoshi, National Diet Library",
+    "l": "public domain",
+    "u": "https://dl.ndl.go.jp/pid/1306527"
+   }
+  }
+ ],
+ "burningtemple": [
+  {
+   "f": "jp_h466",
+   "w": 775,
+   "h": 1130,
+   "cap": "The stone that marks where the burning temple stood",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=466"
+   }
+  },
+  {
+   "f": "jp_m1499",
+   "w": 1000,
+   "h": 663,
+   "cap": "Part of a pot with a face drawn on it in ink, found near the burning temple",
+   "c": {
+    "a": "Chigasaki City Museum, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_museum/det.html?data_id=1499"
+   }
+  }
+ ],
+ "omoyo": [
+  {
+   "f": "jp_domoyo",
+   "w": 775,
+   "h": 1200,
+   "cap": "Omoyo’s well in the thicket, with the straw bundles of salt that people hung up when their toothache had gone",
+   "own": 1
+  }
+ ],
+ "cryingjizo": [
+  {
+   "f": "jp_h480",
+   "w": 841,
+   "h": 1200,
+   "cap": "A stone Jizo at Nishikubo in the snow. He isn’t the one that cried",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=480"
+   }
+  }
+ ],
+ "reedgod": [
+  {
+   "f": "jp_l42",
+   "w": 767,
+   "h": 1200,
+   "cap": "Evening light on the reeds at Yanagishima",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=42"
+   }
+  }
+ ],
+ "enazuka": [
+  {
+   "f": "jp_denazuka",
+   "w": 775,
+   "h": 1200,
+   "cap": "Lady Tango at the placenta mound, and the pine that isn’t there any more",
+   "own": 1
+  }
+ ],
+ "warmstone": [
+  {
+   "f": "jp_l577",
+   "w": 1000,
+   "h": 629,
+   "cap": "Tsurumine shrine under its trees, before the war",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=577"
+   }
+  }
+ ],
+ "ochiyo": [
+  {
+   "f": "jp_dochiyo",
+   "w": 775,
+   "h": 1200,
+   "cap": "Ochiyo’s visitor, seen through the paper screen by moonlight",
+   "own": 1
+  }
+ ],
+ "gyagi": [
+  {
+   "f": "jp_dgyagi",
+   "w": 775,
+   "h": 1200,
+   "cap": "The stone doctor of Imajuku in the snow, and the pickled plum that somebody has left her",
+   "own": 1
+  }
+ ],
+ "wartjizo": [
+  {
+   "f": "jp_h481",
+   "w": 1000,
+   "h": 692,
+   "cap": "Six small Jizo in red bibs, along the road at Hamanogo",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=481"
+   }
+  }
+ ],
+ "rikimaru": [
+  {
+   "f": "jp_n1310849",
+   "w": 647,
+   "h": 900,
+   "cap": "The actor Shikan as Nango Rikimaru, in a leopard skin",
+   "c": {
+    "a": "Utagawa Kunisada, National Diet Library",
+    "l": "public domain",
+    "u": "https://dl.ndl.go.jp/pid/1310849"
+   }
+  }
+ ],
+ "hamaori": [
+  {
+   "f": "jp_h280",
+   "w": 1000,
+   "h": 699,
+   "cap": "The dawn festival at Nango in 1977, at first light",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=280"
+   }
+  },
+  {
+   "f": "jp_h300",
+   "w": 1000,
+   "h": 664,
+   "cap": "The shrines in the sea at the dawn festival",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=300"
+   }
+  }
+ ],
+ "topknots": [
+  {
+   "f": "jp_dtopknots",
+   "w": 775,
+   "h": 1200,
+   "cap": "Sixteen men at the funeral of their own hair",
+   "own": 1
+  }
+ ],
+ "tigerstone": [
+  {
+   "f": "jp_n1309893",
+   "w": 900,
+   "h": 617,
+   "cap": "Hiroshige’s Oiso, in the rain that people call Tora’s tears",
+   "c": {
+    "a": "Utagawa Hiroshige, National Diet Library",
+    "l": "public domain",
+    "u": "https://dl.ndl.go.jp/pid/1309893"
+   }
+  }
+ ],
+ "oguri": [
+  {
+   "f": "jp_n1309892",
+   "w": 900,
+   "h": 589,
+   "cap": "Hiroshige’s Fujisawa, with the hill of the temple where Oguri is buried",
+   "c": {
+    "a": "Utagawa Hiroshige, National Diet Library",
+    "l": "public domain",
+    "u": "https://dl.ndl.go.jp/pid/1309892"
+   }
+  }
+ ],
+ "tenguards": [
+  {
+   "f": "jp_h473",
+   "w": 788,
+   "h": 1139,
+   "cap": "The ten stone towers in a row at Ryuzen-in",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=473"
+   }
+  }
+ ],
+ "boatjizo": [
+  {
+   "f": "jp_h465",
+   "w": 1000,
+   "h": 679,
+   "cap": "The hill of Oba castle, across the fields",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=465"
+   }
+  }
+ ],
+ "r-tokaido": [
+  {
+   "f": "jp_l52",
+   "w": 1000,
+   "h": 645,
+   "cap": "The great road under its pines",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=52"
+   }
+  },
+  {
+   "f": "jp_l411",
+   "w": 747,
+   "h": 1151,
+   "cap": "Hiroshige’s pines at Nango, with Mount Fuji on the left of the road",
+   "c": {
+    "a": "Chigasaki City Library, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_library/det.html?data_id=411"
+   }
+  }
+ ],
+ "r-pines": [
+  {
+   "f": "jp_h12",
+   "w": 1000,
+   "h": 662,
+   "cap": "Two of the old pines in the avenue at Tsurumine",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=12"
+   }
+  }
+ ],
+ "r-foxes": [
+  {
+   "f": "jp_h666",
+   "w": 1000,
+   "h": 613,
+   "cap": "The spring pond under Akabane hill",
+   "c": {
+    "a": "Chigasaki City History, Chigadabe",
+    "l": "CC BY",
+    "u": "https://jmapps.ne.jp/chigasaki_history/det.html?data_id=666"
+   }
+  }
+ ]
+}

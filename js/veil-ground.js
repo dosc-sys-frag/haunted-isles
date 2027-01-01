@@ -31,10 +31,18 @@ window.Ground = function (cv) {
     await Promise.all(L.map(async ([i, j]) => { const d = await dots(await piece("img/hills/" + (x0 + i) + "_" + (y0 + j) + ".webp"), 128); for (let r = 0; r < 128; r++) for (let c = 0, q = r * 512; c < 128; c++, q += 4) a[(j * 128 + r) * S + i * 128 + c] = d[q] * 256 + d[q + 1] - 32768; }));
     if (id === turnN) come({ z: SKY, a, rel: null, S, x0: x0 * 128, y0: y0 * 128 });
   }
+  /* in some countries the heights were taken from space, and a big building is a hill 25 metres high. On low ground whatever is narrower than about 120 metres is taken off and the rest smoothed. Real hills are left alone */
+  function strip(a, S) {
+    const b = new Float32Array(a), R = 4, run = (f, step, far) => { const L = new Float32Array(S); for (let i = 0; i < S; i++) { const o = i * far; for (let k = 0; k < S; k++) { let m = b[o + k * step]; for (let j = Math.max(0, k - R); j <= Math.min(S - 1, k + R); j++) { const v = b[o + j * step]; if (f > 0 ? v > m : v < m) m = v; } L[k] = m; } for (let k = 0; k < S; k++) b[o + k * step] = L[k]; } };
+    run(-1, 1, S); run(-1, S, 1); run(1, 1, S); run(1, S, 1);
+    const soft = (step, far) => { const L = new Float32Array(S); for (let i = 0; i < S; i++) { const o = i * far; let t = 0, n = 0; for (let j = 0; j < R; j++) { t += b[o + j * step]; n++; } for (let k = 0; k < S; k++) { if (k + R < S) { t += b[o + (k + R) * step]; n++; } if (k - R - 1 >= 0) { t -= b[o + (k - R - 1) * step]; n--; } L[k] = t / n; } for (let k = 0; k < S; k++) b[o + k * step] = L[k]; } };
+    soft(1, S); soft(S, 1); soft(1, S); soft(S, 1); for (let i = 0; i < a.length; i++) { const k = Math.max(0, Math.min(1, (b[i] - 25) / 25)); a[i] = b[i] + (a[i] - b[i]) * k; }
+  }
   async function level(z, id) {
     const S = 768, [x0, y0] = corner(z, me), a = new Float32Array(S * S);
     await Promise.all(Array.from({ length: 9 }, async (_, k) => { const i = k % 3, j = (k - i) / 3, d = await tile(z, x0 + i, y0 + j); for (let r = 0; r < 256; r++) for (let c = 0, q = r * 1024; c < 256; c++, q += 4) a[(j * 256 + r) * S + i * 256 + c] = d[q] * 256 + d[q + 1] + d[q + 2] / 256 - 32768; }));
     if (id !== turnN) return; let rel = null;
+    if (api.strip && z > 11) strip(a, S);
     if (z > 13) { /* what stands up from, or sinks below, the ground just round it. A sudden step is where one survey meets another, and is left out */
       const I = new Float64Array((S + 1) * (S + 1)), w = z === 15 ? 8 : 5, jump = z === 15 ? 2.6 : 5; rel = new Float32Array(S * S);
       for (let r = 0; r < S; r++) for (let c = 0, s = 0; c < S; c++) { s += a[r * S + c]; I[(r + 1) * (S + 1) + c + 1] = I[r * (S + 1) + c + 1] + s; }
@@ -76,12 +84,15 @@ window.Ground = function (cv) {
   let LIGHTS = null; const ring = (e, no, d) => { const x = ((Math.atan2(e, no) / TAU + 1) % 1) * AZ, y = Math.max(0, Math.min(RG - 2, Math.log(Math.max(d, R0) / R0) / STEP)), i = x | 0, j = y | 0, u = x - i, v = y - j, a = i % AZ * RG + j, b = (i + 1) % AZ * RG + j, f = (A, m, o) => (A[a * m + o] * (1 - v) + A[(a + 1) * m + o] * v) * (1 - u) + (A[b * m + o] * (1 - v) + A[(b + 1) * m + o] * v) * u; return [f(H, 1, 0), f(WAS, 2, 0)]; };
   /* sky: only a rough idea of where they are has come, so only the skyline is worth fetching */
   const nap = (ms) => new Promise((ok) => setTimeout(ok, ms)), thin = () => { const c = navigator.connection; return !!c && (c.saveData || /2g/.test(c.effectiveType || "")); };
-  function here(p, sky) {
+  /* snap: they've glided on over land that's already here (js/veil-visit.js), so it's put down where it is and doesn't come up again */
+  const settle = () => { for (let i = 0; i < n; i++) { WAS[i * 2] = H[i]; WAS[i * 2 + 1] = LIT[i]; } rose = -9e9; };
+  function here(p, sky, snap) { here_(p, sky); if (snap && lv.length) settle(); }
+  function here_(p, sky) {
     me = p; OX = OY = 0; if (from && lv.length > 2 && Math.hypot((p.lat - from.lat) * M, (p.lon - from.lon) * M * Math.cos(p.lat * RAD)) < 450) { spread(); return; }   /* the heights they have still cover it: walking on a bit mustn't fetch and work out everything again */
     from = p; lv = lv.filter((l) => { const [x, y] = corner(l.z, p), k = l.z === SKY ? 128 : 256; return l.x0 === x * k && l.y0 === y * k; }); const id = ++turnN; spread(); load(id, sky);
   }
   async function load(id, sky) {
-    const got = (z) => lv.some((l) => l.z === z || (z === SKY && l.z === 10)), want = sky ? [SKY] : thin() ? [SKY, 15] : [SKY, 15, 13, 14];
+    const got = (z) => lv.some((l) => l.z === z || (z === SKY && l.z === 10)), want = sky ? [SKY] : (thin() ? [SKY, api.most] : [SKY, 15, 13, 14]).filter((z) => z <= api.most);
     for (let go = 0; go < 40; go++) {
       for (const z of want) { if (id !== turnN) return; if (got(z)) continue; const job = (z === SKY ? skyline_(id) : level(z, id)).catch(() => { if (id === turnN) api.failed = true; }); await Promise.race([job, nap(9000)]); }   /* one that is slow to answer carries on by itself, and the next is begun */
       if (id !== turnN) return; if (want.every(got)) { api.failed = false; return; }
@@ -102,7 +113,7 @@ window.Ground = function (cv) {
 
   /* ---------- drawing ---------- */
   const rim = (az) => { const i = Math.round(((az / 360 + 1) % 1) * AZ) % AZ; return lv.length && eyeAt !== null ? slope[i * RG + RG - 1] : 0; };   /* the top of the land that way as it is being drawn */
-  const api = { from: (e, n) => { CX = e; CY = n; }, flat, rising: () => part() < 1, shift, lite: 0, sharp: false, shown: 1, grown: 1, /* how much of a building there is to see, and how far up it has come */ rim, skyline, fine, here, at, seen, lift, over, eye, hidden, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false, behind: () => false }; if (!gl) return api;
+  const api = { from: (e, n) => { CX = e; CY = n; }, flat, rising: () => part() < 1, shift, lite: 0, most: 15 /* the finest squares worth fetching */, strip: false, sharp: false, shown: 1, grown: 1, /* how much of a building there is to see, and how far up it has come */ rim, skyline, fine, here, at, seen, lift, over, eye, hidden, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false, behind: () => false }; if (!gl) return api;
   const HEAD = "#version 300 es\nprecision highp float;", CAM = "uniform vec3 R,U,F;uniform vec2 K,O;uniform float E;vec4 cam(vec3 p){p.z-=E;float w=dot(F,p);return vec4(dot(R,p)*K.x,dot(U,p)*K.y,w*1.00004-3.0,w);}";
   const make = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, HEAD + s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); } gl.bindAttribLocation(p, 0, "a"); gl.bindAttribLocation(p, 1, "b"); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const m = gl.getActiveUniform(p, i).name; u[m] = gl.getUniformLocation(p, m); } return { p, u }; };
   const RISE = "layout(location=3) in vec2 w;uniform float Q;float up(vec2 p){float k=clamp(Q*1.6-log(max(length(p),2.5)/2.5)/9.74*.6,0.,1.);return k*k*(3.-2.*k);}";

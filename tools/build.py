@@ -186,6 +186,7 @@ def build():
     import places; places.write()
     import themes; themes.write()
     import counties; counties.write()
+    import visit; visit.write()   # the two ends of the crossing, to go round in Second sight
     import head; head.fixed(); head.sitemap()
     import stamp; stamp.stamp()
     return dict(places=len(P), haunts=len(H), glow=len(glow), on=ON)
