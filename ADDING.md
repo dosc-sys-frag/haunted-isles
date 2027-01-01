@@ -1206,6 +1206,10 @@ James, 1 January 2027: "One site and one way of doing things, for people at both
 - **The portal is on the door's own card** on the map, and no other: the Bredenstone's here and the old bridge's there (`DOOR` in `js/app.js`, `.portal` in `css/app.css`). It's left off on the live site's address.
 - **The pages in `japan/`** are still made, and nothing leads to them now but each other.
 
+## How heavy Second sight may be
+
+James, 1 January 2027, 20:32, when it was 3 KB over: "let's not get overly precious on second sight until the memory starts getting too heavy, and then you can tell me". So `veil.html` may fetch 250 KB and the two ends 260 (`tools/heavy.py`), which leaves room. Don't hold up work or trim for a few KB. **When it gets near those, or a phone starts to struggle, tell him** and don't just raise them again. This replaces any smaller figure given elsewhere on this page.
+
 ## Your portal: on the test site only
 
 James, 1 January 2027, 14:59: "if you've discovered it, maybe it goes onto your account page as well, so you can always shortcut to it like a bookmark", and 15:12: "It would be the Chigasaki portal they would want to save on their account... We have to think about both journeys."
