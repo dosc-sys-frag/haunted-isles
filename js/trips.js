@@ -9,7 +9,13 @@ window.Trips = (function () {
   const favs = () => read("hi-favs", {});
   const isFav = (id) => { const f = favs()[id]; return !!(f && f[1]); };
   const setFav = (id, on) => { const f = favs(); f[id] = [now(), on ? 1 : 0]; write("hi-favs", f); tell(); return on; };
-  const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1] && !/^(coin(star|knucker|brigidwell|scarborough|shovell|carabrownie)$|scan)/.test(id))   /* what js/coins.js and js/veil-reading.js keep beside them */.sort((a, b) => f[b][0] - f[a][0]); };
+  const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1] && !/^(coin(star|knucker|brigidwell|scarborough|shovell|carabrownie)$|scan|door)/.test(id))   /* what js/coins.js and js/veil-reading.js keep beside them */.sort((a, b) => f[b][0] - f[a][0]); };
+
+  /* their portal: ADDING.md, "Your portal" */
+  const door = () => { const f = favs(), K = Object.keys(f).filter((k) => /^door/.test(k)), on = K.filter((k) => f[k][1]).sort((a, b) => f[b][0] - f[a][0])[0]; if (on) return on.slice(4); if (K.length) return ""; try { if (!localStorage.getItem("hi-crossed")) return ""; return Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo" ? "dover" : "chigasaki"; } catch (e) { return ""; } };
+  const setDoor = (to) => { const f = favs(), t = now(); Object.keys(f).forEach((k) => { if (/^door/.test(k)) f[k] = [t, 0]; }); f["door" + to] = [t, 1]; write("hi-favs", f); tell(); };
+  /* places kept at the other end. Their list is only fetched for somebody who has kept something that isn't on the map here */
+  const away = async () => { const G = await Get("data/visit/japan-list.json"), m = "map-japan.html#"; return G.places.map((p) => Object.assign(p, { href: m + "p-" + p.id })).concat(G.leys.map((l) => ({ id: lineId(l.id), n: l.n, pl: "Old road or line", k: "line", tag: l.note, href: m + "l-" + l.id }))); };
 
   /* trips: [{ k, n, d, w, s: [ids], t, gone }] */
   const all = () => { const v = read("hi-trips", []); return Array.isArray(v) ? v : []; };
@@ -161,5 +167,5 @@ window.Trips = (function () {
   const lose = (what, it) => "You haven't got an account yet, so " + what + ' could disappear. <a href="account.html">Get a free one</a> to keep ' + (it || "it") + ".";
   const lone = () => { if (window.Account && Account.has()) return false; try { if (sessionStorage.getItem("hi-said")) return false; sessionStorage.setItem("hi-said", "1"); } catch (e) {} return true; };
   const kept = () => (lone() ? ["Saved, but it could disappear.", " " + JOIN + " to keep it", 5000] : ["Saved in", ' <a href="account.html">Your Haunted Isles</a>', 5000]);
-  return { world, extras, DEV, JOIN, lose, kept, lineId, onMap, isFav, setFav, favIds, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
+  return { world, extras, DEV, JOIN, lose, kept, lineId, onMap, isFav, setFav, favIds, door, setDoor, away, list, get, save, remove, draft, setDraft, choose, card, at, link, parse, title, miles, total, ROAD, round, say, shortest, legs, sunset, moon, moonSvg, longDate, clock, MARK };
 })();

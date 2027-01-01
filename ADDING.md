@@ -1205,6 +1205,18 @@ James, 1 January 2027: "One site and one way of doing things, for people at both
 - **The portal is on the door's own card** on the map, and no other: the Bredenstone's here and the old bridge's there (`DOOR` in `js/app.js`, `.portal` in `css/app.css`). It's left off on the live site's address.
 - **The pages in `japan/`** are still made, and nothing leads to them now but each other.
 
+## Your portal: on the test site only
+
+James, 1 January 2027, 14:59: "if you've discovered it, maybe it goes onto your account page as well, so you can always shortcut to it like a bookmark", and 15:12: "It would be the Chigasaki portal they would want to save on their account... We have to think about both journeys."
+
+- **It's kept the first time somebody crosses** (`arrive` in `js/crossing.js`), beside the favourites as the ferryman's coins are: `door` and the place that it goes to, so `doorchigasaki` or `doordover`. So it works without an account and follows somebody who has one. Anything that lists or counts `hi-favs` has to leave out `door`, as it does `coin` and `scan`. Signing in as somebody else, or deleting an account, clears it.
+- **Only one is kept: the one on their own side,** which is the side they first crossed from. Nobody is asked. "Start from Chigasaki instead" on Your Haunted Isles changes it. If two phones disagree, the newest wins. Somebody who crossed before this was kept goes by their phone's time zone (`door` in `js/trips.js`).
+- **Nothing hints at it until they've crossed,** and it's left off on the live site's address (`D_` in `js/ferry.js`). Its name and where it starts come from `data/doors/`, so a new portal needs no new code there. `.portal` is in `css/app.css` and `css/ferry.css`: change both together.
+- **Their own end also settles the bar.** Somebody whose own end is Japan goes round Dover from a chair, so at this end their Second sight is `visit-dover.html`, which never asks where they are. `window.Island` says which island a page is being looked at from, and which map is theirs.
+- **Places kept in Chigasaki are listed on Your Haunted Isles under the town's name** (`away` in `js/trips.js`). Japan's list is only fetched for somebody who has kept something that isn't on the map here. They aren't on Places, and can't go on a road trip yet.
+- **The Almanac is dulled at the Japan end** (James, 20:03: "you just dull it back as a button and don't let it work, and then bring it back on when you're in the UK"): `OFF` in `js/nav.js`. It stays dulled on pages that belong to neither end, until they're back on this side.
+- **Not done:** carrying on from the last place they stood over there. That's in `js/veil-visit.js`.
+
 ## The land in lights
 
 James, 1 January 2027: "I love the way the landscape is 3d and has hills and the way the lights describe it", and of the Chigasaki end, "the mountains and the lights and the dots and the definition around things. It's gorgeous." `landscape.html` shows Second sight's own hills drawn that way, with and without the colour and air, beside how they are now, at six places. **Since 1 January 2027, 11:47 ("Try it on the test site now"), `3`, with colour and air, is how Second sight itself is drawn on the test site.** `landscape.html` isn't linked from anywhere. Live since 1 January 2027, 13:48.

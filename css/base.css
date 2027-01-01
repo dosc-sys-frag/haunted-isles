@@ -324,3 +324,4 @@ html.ly-on{overflow:hidden}
 
 /* Sign in, by Your Haunted Isles in the menu, for anybody who isn't */
 .sn-in[hidden]{display:none!important}.sn-menu a.sn-in,.sn-links a.sn-in{color:#f3c9a0}
+.sn-links>a.sn-off{opacity:.35;cursor:default;pointer-events:none}
