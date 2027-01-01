@@ -128,7 +128,7 @@ def build():
         if p.get('im'): at(p['im']); p['im'].update({'a': ALT[p['im']['f']]} if p['im']['f'] in ALT else {})   # what is in the picture, for search engines and for anybody who can't see it: content/alt.json
         for x in (p.get('im') or {}).get('x') or []: at(x)
     for im in ph.values(): at(im)
-    middle([p['im']['f'] for p in P if p.get('im')] + re.findall(r'"([a-z0-9_]+)"\]', open('js/featured.js', encoding='utf8').read()))
+    middle([p['im']['f'] for p in P if p.get('im')] + [im['f'] for im in ph.values()] + [os.path.basename(f)[:-4] for f in glob.glob('img/wood_*.jpg') if not f.endswith('_t.jpg')] + re.findall(r'"([a-z0-9_]+)"\]', open('js/featured.js', encoding='utf8').read()))
     P.sort(key=lambda p: (order.get(p['id'], 1e9), p['id']))
     for p in P: p['near'] = [[q['id'], round(km(p, q))] for q in sorted((q for q in P if q is not p), key=lambda q: km(p, q))[:6]]
     towns = J('data/towns.json')

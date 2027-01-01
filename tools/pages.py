@@ -155,7 +155,7 @@ legal=sec('','Privacy and terms','Last changed on 30 December 2026.','''
 <p><b>Invitations.</b> A friend's email address is used once, to send your invitation. They'll see your name and your note, and their reply goes to your email address.</p>
 <p><b>Limits on emails.</b> To prevent misuse, the site keeps a scrambled copy of each address it sends a code or an invitation to, and of the internet address of a device that asks for a code. The legal basis is legitimate interests. The scrambled copies are deleted after about 90 days, except that if somebody asks for no more invitations, their scrambled address is kept so that none are sent.</p></div>
 <div class="sect"><h3>What stays on your device</h3>
-<p>Your settings, favourites, trips, spirit guide, roughly where it's been fed (to about half a mile) and the times you usually visit it (neither ever leaves your phone), and diary, including its pictures, and copies of pages and maps so that the site works without a signal. Clearing your browser's data for the site removes them.</p>
+<p>Your settings, favourites, trips, spirit guide, roughly where it's been fed (to about half a mile), the area your minecart tracks are for (about seven miles across) and the times you usually visit it (none of these ever leaves your phone), and diary, including its pictures, and copies of pages and maps so that the site works without a signal. Clearing your browser's data for the site removes them.</p>
 <p>When you share a trip, its name, date, stops and who's going are in the link, so anybody with the link can see them.</p></div>
 <div class="sect"><h3>Your location and camera</h3>
 <p><b>Near me</b> uses your location on your device only. It isn't sent or kept.</p>

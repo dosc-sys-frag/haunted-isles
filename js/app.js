@@ -114,6 +114,57 @@
     new ResizeObserver(() => { if (isLow() && !on) setSnap("slim"); }).observe(head);   /* a longer name, or a shorter one */
   })();
 
+  /* WHAT'S IN THE TRAY CHANGES GENTLY (James, 31 December 2026, 23:14: "when you flick them up, they kind of snap and instantly display the new information"). It watches the tray, so nothing that fills it has to know about this. What was there is laid over the new for a moment and fades. The name stays, the picture goes from its old place and size to its new one, and the new words come up. To something else, by an arrow, it's only a crossfade. The new entry can be touched from the first moment */
+  (function ease() {
+    if (!window.MutationObserver || !sheet.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    let last = null, old = null, run = [], top = 0, cls = head.className;
+    body.addEventListener("scroll", () => { top = body.scrollTop; }, { passive: true });
+    const play = (e, f, ms, wait) => { if (!e || !e.animate) return; const a = e.animate(f, { duration: ms, delay: wait || 0, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); run.push(a); return a; };
+    const pic = (r) => r.querySelector(".cd-row .ph,.pics-f,.d-img.small>img") || r.querySelector(".d-img"), shot = (e) => (e.matches("img") ? e : e.querySelector("img"));
+    const spot1 = (i) => { const q = /([\d.]+)% ([\d.]+)%/.exec(i.style.objectPosition); return q ? [q[1] / 100, q[2] / 100] : [0.5, 0.5]; };
+    /* everything but the picture and what it's in, and only as much of it as fits on a screen */
+    const words = (r, p, out) => { for (const e of r.children) { if (out.length > 11) break; if (p && e === p) continue; if (p && e.contains(p)) words(e, p, out); else out.push(e); } return out; };
+    const shown = (r, b) => r.width && r.height && r.bottom > b.top + 20 && r.top < Math.min(b.bottom, innerHeight);
+    const seen = new MutationObserver((recs) => {
+      const b = head.querySelector("b"), now = { v: st.view, c: st.cur, n: b ? b.textContent : "" }, was = last, wasTop = top, wasCls = cls; last = now; top = body.scrollTop; cls = head.className;
+      if (!was || (was.v === now.v && was.c === now.c && was.n === now.n) || (was.v === "list" && now.v === "list")) return;
+      run.forEach((a) => a.cancel()); run = []; if (old) { old.remove(); old = null; }
+      const at = new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42; if (!wide() && at > sheet.offsetHeight - 4) return;   /* it was shut: it only has to come up */
+      const same = was.v !== now.v && was.n === now.n, away = !wide() && snap === "peek", geo = /geo/.test(head.className + wasCls);
+      /* what was there. Not a whole list, which is long, and is going behind something else anyway */
+      const mine = new Set(); recs.forEach((r) => r.addedNodes.forEach((n) => mine.add(n)));
+      const gone = (t) => { const out = []; recs.forEach((r) => { if (r.target === t) r.removedNodes.forEach((n) => { if (!mine.has(n)) out.push(n); }); }); return out; };
+      let op = null, ob = null;
+      if (was.v !== "list") {
+        old = el("div", "sh-was"); old.setAttribute("aria-hidden", "true"); old.inert = true; old.style.top = head.offsetTop + "px";
+        const oh = el("div", wasCls); ob = el("div", "sh-body"); oh.append(...gone(head)); ob.append(...gone(body)); old.append(oh, ob); sheet.appendChild(old); ob.scrollTop = wasTop;
+        const mineOld = old, bye = play(old, away ? [{ opacity: 1 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], away ? 360 : 130); if (!away) old.style.opacity = 0; bye.onfinish = () => { mineOld.remove(); if (old === mineOld) old = null; };
+        if (away) { play(head, [{ opacity: 0 }, { opacity: 0 }], 360); play(body, [{ opacity: 0 }, { opacity: 0 }], 360); return; }
+        const t = oh.querySelector("b"); if (same && t && !geo) t.style.visibility = "hidden";
+        const steps = oh.querySelector(".cd-step"); if (steps && head.querySelector(".cd-step")) steps.style.visibility = "hidden"; op = pic(ob);
+      } else if (away) return;
+      if (!geo) { const t = head.querySelector("b"); if (!same) play(t && t.parentNode, [{ opacity: 0 }, { opacity: 1 }], 200, 40); else play(head.querySelector("small"), [{ opacity: 0 }, { opacity: 1 }], 200, 40); }
+      if (isLow()) return;   /* only its name shows */
+      const np = pic(body), box = body.getBoundingClientRect(); let glide = false;
+      /* which of several pictures they'd got to. Only the first is on the card */
+      const on1 = ob && [...ob.querySelectorAll(".pics-d button")].findIndex((q) => q.classList.contains("on")); if (on1 > 0) { const q = ob.querySelector(".pics-t"); q.scrollLeft = on1 * q.clientWidth; }
+      if (same && op && np && !(on1 > 0) && !body.querySelector(".pics-s.whole:first-child") && !ob.querySelector(".pics-s.whole:first-child")) {
+        /* it's the same picture all the way. The new frame takes the one that's already there, and changes it for its own once that has come and it has stopped moving. They're cut alike, so nothing in it shifts */
+        const oi = shot(op), ni = shot(np), own = ni.getAttribute("src"), had = oi.complete && oi.naturalWidth && (oi.currentSrc || oi.src), at_ = spot1(oi.style.objectPosition ? oi : ni);
+        if (had) { ni.decoding = "sync"; ni.src = had; ni.style.transition = "none"; ni.classList.remove("in"); if (/^img\/.*(?<!_m)\.webp$/.test(own)) { const big = new Image(); big.onload = () => setTimeout(() => { if (ni.isConnected) ni.src = own; }, Math.max(0, 420 - (performance.now() - t0))); const t0 = performance.now(); big.src = own; } }
+        const f = op.getBoundingClientRect(), t = np.getBoundingClientRect();
+        if (had && shown(f, ob.getBoundingClientRect()) && shown(t, box)) {
+          /* the same shape all the way: it's made big enough to cover the old frame, and trimmed to it, round the same point as the small one is */
+          const k = Math.max(f.width / t.width, f.height / t.height), ex = Math.max(0, t.width - f.width / k), ey = Math.max(0, t.height - f.height / k), l = ex * at_[0], u = ey * at_[1], x = f.left - t.left - l * k, y = f.top - t.top - u * k;
+          glide = true; op.style.visibility = "hidden"; const a = [{ transformOrigin: "0 0", transform: "translate(" + x + "px," + y + "px) scale(" + k + ")", clipPath: "inset(" + u + "px " + (ex - l) + "px " + (ey - u) + "px " + l + "px round " + 8 / k + "px)" }, { transformOrigin: "0 0", transform: "none", clipPath: "inset(0px 0px 0px 0px round " + (np === ni ? 0 : 12) + "px)" }]; play(np, a, 350);
+          if (np === ni) try { run.push(np.parentNode.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, pseudoElement: "::before" })); } catch (e) {}
+        }
+      }
+      const up = same ? [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }] : [{ opacity: 0 }, { opacity: 1 }];
+      words(body, glide ? np : null, []).forEach((e) => play(e, up, same ? 260 : 200, same ? 80 : 40));
+    }); [head, body].forEach((t) => seen.observe(t, { childList: true }));
+  })();
+
   /* ---------- filters ---------- */
   /* A search word has to begin a word: "Dover" finds Dover and not Windover or Andover. Accents and apostrophes don't matter. */
   const plainText = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f'\u2019]/g, "").toLowerCase();
@@ -276,7 +327,8 @@
     const kind = o.t === "p" ? KIND[x.k][0] : o.t === "h" ? "Haunting" : ANC[x.g], pc = x.im ? x.im.f + "_t" : x.et ? x.et.f : "", tag = o.t === "p" ? x.tag : o.t === "h" ? x.t : x.s;
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + esc(x.pl || "") + '</small></span><span class="cd-step"><button type="button" data-by="-1" aria-label="The place before"' + (i ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" data-by="1" aria-label="The next nearest place"' + (i < cardList.length - 1 ? "" : " disabled") + ">" + ARROW[1] + "</button></span>";
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openCard(q); }));
-    const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + pc + '.jpg"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + "</div>");
+    /* the middle size and not the small one (_t), which is cut to another shape: the big picture carries on from this one when the card's pulled up, and the two have to be the same picture (James, 1 January 2027: it "moves the image slightly") */
+    const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + (x.im ? x.im.f + "_m.webp" : pc + ".jpg") + '"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + "</div>");
     c.querySelectorAll('[data-a="read"]').forEach((b) => b.addEventListener("click", readCard));
     body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap(keep ? "slim" : "card");
     if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
