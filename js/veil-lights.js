@@ -1,7 +1,7 @@
 /* The Haunted Isles: the land drawn in lights, as it is in the crossing. A trial, on the test site only, and only when it's asked for: veil.html?land=1, 2 or 3, or landscape.html.
    James, 1 January 2027, 08:38: "I love the way the landscape is 3d and has hills and the way the lights describe it... redo the landscape in the uk in a similar fashion."
    The ground, its heights and what hides behind what are all js/veil-ground.js's, and none of them change. This only says where the dots go and how bright each one is.
-   1, the low light: the dots where they've always been, lit by the slope. 2, the even grid: the dots laid evenly over the land, so that they gather along a ridge. 3, the same, with gold banks and violet ditches close to. */
+   1, the low light: the dots where they've always been, lit by the slope. 2, the even grid: the dots laid evenly over the land, so that they gather along a ridge. 3, the same, with a little colour in the half shadows. */
 window.VeilLights = function (gl, CAM, make, G) {
   "use strict";
   const TAU = Math.PI * 2, F = 12, S0 = 1.5, N = 96, LEV = 9;
@@ -42,7 +42,7 @@ window.VeilLights = function (gl, CAM, make, G) {
   /* every so often a wave goes out over the land from their feet, with two or three smaller ones behind it, and lifts the hills themselves a little as it passes (James, 1 January 2027, 09:56: "little waves and ripples come out and shift the land slightly every now and then") */
   const RISE = "uniform float Q,T;float rip(float d){float q=log(max(d,2.5)/2.5)-mod(T*1.1,15.);return exp(-q*q*(q>0.?16.:1.1))*(.62+.38*cos(q*8.5));}float up(vec2 p){float k=clamp(Q*1.6-log(max(length(p),2.5)/2.5)/9.74*.6,0.,1.);return k*k*(3.-2.*k);}";
   /* the solid land, nearly black, so that each ridge cuts across the one behind */
-  const hills = make(CAM + RISE + "layout(location=0) in vec3 a;layout(location=3) in vec2 w;out float d;void main(){vec3 p=vec3(a.xy-O,mix(w.x,a.z,up(a.xy)));d=length(p.xy);p.z+=d*.009*rip(d);gl_Position=cam(p);}", "in float d;out vec4 o;void main(){float f=1.-exp(-d*.000034);o=vec4(mix(vec3(.006,.010,.016),vec3(.062,.075,.135),f),1.);}");
+  const hills = make(CAM + RISE + "layout(location=0) in vec3 a;layout(location=2) in float l_;layout(location=3) in vec2 w;out float d,l;void main(){l=mix(w.y,l_,up(a.xy));vec3 p=vec3(a.xy-O,mix(w.x,a.z,up(a.xy)));d=length(p.xy);p.z+=d*.009*rip(d);gl_Position=cam(p);}", "in float d,l;uniform float M;out vec4 o;void main(){float f=1.-exp(-d*.000034);o=vec4(mix(vec3(.006,.010,.016),vec3(.062,.075,.135),f)+M*vec3(.022,.082,.096)*mix(.3,1.,smoothstep(-.8,.9,l))*mix(.28,1.,smoothstep(60.,700.,d))*(1.-.6*f),1.);}");
   const dots = make(CAM + RISE + `layout(location=0) in vec4 a;layout(location=1) in vec4 b;layout(location=2) in vec4 c_;uniform float S,D,L,G,M,Y;uniform vec3 X;uniform vec3 Z;out vec4 c;
     float h1(float x){return fract(sin(x*12.9898)*43758.5453);}
     float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float q=dot(i,vec2(1.,57.));return mix(mix(h1(q),h1(q+1.),f.x),mix(h1(q+57.),h1(q+58.),f.x),f.y);}
@@ -58,7 +58,8 @@ window.VeilLights = function (gl, CAM, make, G) {
     vec3 col=mix(vec3(.24,.52,.76),vec3(.76,.90,.84),clamp(sl*2.2+lit*lit*.15+lie*.3,0.,1.));
     col=mix(col,vec3(.90,.94,1.),clamp(crest*.75+rim*.5+max(0.,lie-.6)*.35,0.,1.));
     float bk=clamp(abs(b.x)*1.3-.14,0.,1.3)*r_;g+=bk*.42*(1.-smoothstep(700.,2200.,d));
-    float cl=M*(1.-smoothstep(75.,125.,d));col=mix(col,b.x>0.?vec3(1.,.78,.36):vec3(.64,.45,1.),clamp(bk*1.6,0.,1.)*cl);g+=bk*.5*cl;
+    /* a dusky blue-green where the land is in half shadow, and never in the deepest (James, 1 January 2027, 10:38: "a little bit of texture, colour built in the darker spaces, not the deepest shadows... don't overwork it"). He found gold banks and violet ditches crude */
+    float half_=M*smoothstep(-1.7,-.7,lie)*(1.-smoothstep(.1,.9,lie))*(1.-sea);col=mix(col,vec3(.17,.62,.66),half_*.6);g+=half_*(.075+.24*smoothstep(.01,.12,sl))*tw*smoothstep(40.,300.,d);
     /* flat country has nothing for the light to catch, so a low mist lies on it, and moves */
     float m_=no(p.xy/90.+vec2(T*.045,-T*.02))*.6+no(p.xy/31.+vec2(-T*.06,T*.05))*.4;m_=smoothstep(.5,.78,m_)*Y*(1.-smoothstep(.02,.07,length(b.zw)))*(1.-sea)*smoothstep(20.,90.,d)*(1.-smoothstep(2500.,7000.,d));p.z+=m_*(.4+3.2*rn*rn);g+=m_*.5*(1.-.6*rn);col=mix(col,vec3(.62,.80,.86),m_*.6);
     float gs=pow(.5+.5*sin(T*(.9+1.7*h1(rn*31.))+s*5.),6.);g=mix(g,.05+.62*gs,sea);col=mix(col,vec3(.55,.78,.88),sea);
@@ -73,7 +74,7 @@ window.VeilLights = function (gl, CAM, make, G) {
   const sky = document.createElement("style"); sky.textContent = "#dials [data-d=gr]{display:none!important}#dials{grid-template-columns:repeat(2,1fr)!important}.hills #land{background:linear-gradient(#04070c 0,#090d18 20%,#12172b 36%,#1d2443 50%,#171d36 54%,#05070d 60%)}"; sky.media = "not all"; document.head.append(sky);
   const va = gl.createVertexArray(), vb = gl.createBuffer(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); [[0, 4, 0], [1, 4, 4], [2, 4, 8]].forEach(([i, c, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, c, gl.FLOAT, false, F * 4, o * 4); }); gl.bindVertexArray(null);
   return {
-    hills, lay, on: () => look > 0, count: () => n, info: () => ({ look, n, drawn, gain, flat }),
+    hills, tint: () => (look === 3 ? 1 : 0), lay, on: () => look > 0, count: () => n, info: () => ({ look, n, drawn, gain, flat }),
     set(k) { look = k; lay(); sky.media = k ? "all" : "not all"; },
     draw(put, t, scan, far, L, solid, soft, lite, V, f, wide, moved) {
       if (!n) return; gl.bindVertexArray(va); if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); if (had !== A.length) { gl.bufferData(gl.ARRAY_BUFFER, A.byteLength, gl.DYNAMIC_DRAW); had = A.length; } gl.bufferSubData(gl.ARRAY_BUFFER, 0, A, 0, n * F); dirty = false; }
