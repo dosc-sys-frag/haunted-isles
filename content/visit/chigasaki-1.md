@@ -41,7 +41,7 @@ Once the shogun was dead they raised a mound to Benkei, at the place where Haman
 ~A general in full armour. His eyes are open.
 Nobody in the village of Toriido had ever done Yoshitsune any harm. He had been the best general in Japan, and it was his own brother, the shogun Yoritomo, who turned on him and had him hunted to his death. But it was on their road that he came back, in a thunderstorm, with his dead men round him, and the shogun, who'd been riding underneath, was dead himself within a few weeks.
 
-Yoritomo's lords could go home to the city, but the villagers still had to walk along that road at night. In Japan nobody tries to drive out the dead who have been badly wronged, because it can't be done. They're given a shrine and prayed to as gods, in the hope that they'll turn all that anger into protecting the people who look after them, and that's what Toriido did for Yoshitsune and the men who had appeared with him.
+Yoritomo's lords could go home to the city, but the villagers still had to walk along that road at night. In Japan nobody tries to drive out the dead who have been badly wronged, because it can't be done. They're prayed to as gods, in the hope that they'll turn all that anger into protecting the people who look after them. Toriido had a shrine already, to an ancestor of the local lord, and the villagers brought Yoshitsune into it, along with the men who had appeared beside him.
 
 The shrine is in a back street, a few minutes from the main road, and it's still in use. That's eight hundred years of prayers, and in all that time nobody has cared to find out what would happen if they stopped.
 
