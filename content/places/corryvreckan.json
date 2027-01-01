@@ -29,14 +29,28 @@
  "checked": null,
  "claims": [],
  "im": {
-  "f": "corryvreckan",
-  "w": 900,
-  "h": 675,
+  "f": "wild-side-scarba-book-1909-whirlpool",
+  "w": 1100,
+  "h": 749,
   "c": {
-   "a": "Oliver Dixon",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Corryvreckan_whirlpool_-_geograph.org.uk_-_4160212.jpg"
-  }
+   "a": "A. Scott Rankin, in Netherlorn, by Patrick Gillies, 1909",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/netherlornargyll00gilluoft/page/n216"
+  },
+  "cap": "The wild side of Scarba, in a book of 1909. The whirlpool is off the south end of the island",
+  "x": [
+   {
+    "f": "corryvreckan",
+    "w": 900,
+    "h": 675,
+    "c": {
+     "a": "Oliver Dixon",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Corryvreckan_whirlpool_-_geograph.org.uk_-_4160212.jpg"
+    },
+    "cap": "The water starting to move"
+   }
+  ]
  },
  "ex": null
 }

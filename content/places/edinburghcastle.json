@@ -59,14 +59,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "edinburghcastle",
-  "w": 900,
-  "h": 676,
+  "f": "castle-vennel-1830",
+  "w": 1100,
+  "h": 834,
   "c": {
-   "a": "Unknown",
-   "l": "",
-   "u": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_-_aerial_-_2025-04-19_01_(cropped).jpg"
-  }
+   "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/edinburghitsneig00gowa/page/n24"
+  },
+  "cap": "The Castle from the Vennel in about 1830",
+  "x": [
+   {
+    "f": "dungeons-under-queen-marys-room-1880",
+    "w": 1100,
+    "h": 859,
+    "c": {
+     "a": "James Grant, Cassell's Old and New Edinburgh, about 1881",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cassellsoldnewed01gran/page/n42"
+    },
+    "cap": "The dungeons under Queen Mary's room, in about 1880"
+   },
+   {
+    "f": "edinburghcastle",
+    "w": 900,
+    "h": 676,
+    "c": {
+     "a": "Unknown",
+     "l": "",
+     "u": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_-_aerial_-_2025-04-19_01_(cropped).jpg"
+    },
+    "cap": "The Castle from above"
+   }
+  ]
  },
  "ex": null
 }

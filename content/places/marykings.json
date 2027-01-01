@@ -36,7 +36,32 @@
    "a": "The Real Mary King's Close",
    "l": "Public domain",
    "u": "https://commons.wikimedia.org/wiki/File:Marykingsclose006.jpg"
-  }
+  },
+  "cap": "Down in the close today",
+  "x": [
+   {
+    "f": "advocates-close-few-doors-away-1880",
+    "w": 606,
+    "h": 1100,
+    "c": {
+     "a": "James Grant, Cassell's Old and New Edinburgh, about 1881",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cassellsoldnewed01gran/page/n258"
+    },
+    "cap": "Advocates' Close, a few doors away, in about 1880. Mary King's Close would have been like this before they built over it"
+   },
+   {
+    "f": "fleshmarket-close-another-old-closes-off",
+    "w": 703,
+    "h": 1100,
+    "c": {
+     "a": "G. Cattermole, in J. P. Lawson's Scotland, about 1870",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scotland00laws/page/n160"
+    },
+    "cap": "Fleshmarket Close, another of the old closes off the High Street, in the 1800s"
+   }
+  ]
  },
  "ex": null
 }

@@ -1,0 +1,80 @@
+{
+ "id": "coffins",
+ "nat": "Scotland",
+ "n": "The little coffins of Arthur's Seat",
+ "pl": "Arthur's Seat, Edinburgh",
+ "k": "strange",
+ "era": "1836 to 1840",
+ "lat": 55.9455,
+ "lon": -3.157,
+ "tag": "A beggar in Edinburgh drew a picture of three coffins, and under each one he put the year that it would be needed",
+ "text": [
+  "There was a businessman in Edinburgh who is only known as Mr B, and every so often a man who could neither hear nor speak used to come into his office to beg for coppers. One day in 1837 he made signs that he wanted paper and a pencil. He drew three small coffins, wrote a date under each of them, 1837, 1838 and 1840, and went away.",
+  "The summer before, some boys had been out looking for rabbit burrows on the north-east side of Arthur's Seat, and one of them had noticed a small opening in the rocks, closed up with thin pieces of slate. In the hole behind it were seventeen little coffins, each only three or four inches long. Every one had a carved wooden figure inside, dressed in cotton clothes, with its eyes open. The boys pelted each other with them and broke quite a few, and nobody ever found out who had made them.",
+  "A near relative of Mr B's died in the autumn of 1837, and a cousin died the year after. The last of the three dates was 1840. In that year Mr B's own brother died.",
+  "After the funeral the beggar walked into Mr B's office again. He glowered at him and walked out, and he was never seen after that.",
+  "Mr B's daughter told the story to The Scotsman in 1906, and people have wondered ever since whether it was the beggar who put the coffins on the hill. Eight of them are left, and you can see them in the National Museum of Scotland in Chambers Street. When the boys found them they were laid out in two rows of eight, and whoever had put them there had just begun a third row, with one."
+ ],
+ "visit": "Holyrood Park is always open, and nobody knows where the hole was. The eight coffins that are left belong to the National Museum of Scotland in Chambers Street, which is free.",
+ "grade": {
+  "last": "",
+  "by": "",
+  "temper": 0,
+  "place": 0
+ },
+ "src": [
+  [
+   "The coffins found on Arthur's Seat, National Museums Scotland",
+   "https://www.nms.ac.uk/discover-catalogue/the-coffins-found-on-arthurs-seat"
+  ],
+  [
+   "Icy Sedgwick, with The Scotsman of 1906",
+   "https://www.icysedgwick.com/edinburgh-miniature-coffins/"
+  ],
+  [
+   "Mike Dash, 2010, with The Scotsman of 16 July 1836",
+   "https://mikedashhistory.com/2010/08/31/the-miniature-coffins-found-on-arthurs-seat/"
+  ]
+ ],
+ "checked": "2027-01-01",
+ "claims": [
+  {
+   "says": "Mr B, the man who could neither hear nor speak, the three coffins and the dates, the three deaths, and the last visit, from his daughter in The Scotsman, 1906",
+   "src": "https://www.nms.ac.uk/discover-catalogue/the-coffins-found-on-arthurs-seat"
+  },
+  {
+   "says": "He came to beg for coppers, and asked for the paper and pencil in 1837",
+   "src": "https://www.icysedgwick.com/edinburgh-miniature-coffins/"
+  },
+  {
+   "says": "The boys, the slates, the seventeen in rows, the open eyes, and the boys pelting each other",
+   "src": "https://mikedashhistory.com/2010/08/31/the-miniature-coffins-found-on-arthurs-seat/"
+  }
+ ],
+ "im": {
+  "f": "three-little-coffins-men-still-them",
+  "w": 699,
+  "h": 1100,
+  "c": {
+   "a": "Proceedings of the Society of Antiquaries of Scotland, 1902",
+   "l": "Out of copyright",
+   "u": "https://journals.socantscot.org/index.php/psas/article/view/6860"
+  },
+  "cap": "Three of the little coffins with the men still in them, and one of the lids, as the museum showed them in 1902",
+  "whole": 1,
+  "x": [
+   {
+    "f": "st-anthonys-chapel-side-arthurs-seat",
+    "w": 1100,
+    "h": 760,
+    "c": {
+     "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/edinburghitsneig00gowa/page/n122"
+    },
+    "cap": "St Anthony's Chapel on the side of Arthur's Seat, in about 1830"
+   }
+  ]
+ },
+ "ex": null
+}

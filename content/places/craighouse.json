@@ -43,14 +43,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "craighouse",
-  "w": 640,
-  "h": 480,
+  "f": "old-craig-house-1880-end-trees",
+  "w": 1100,
+  "h": 487,
   "c": {
-   "a": "Richard Webb",
-   "l": "CC BY-SA 2.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Craighouse_Campus_-_geograph.org.uk_-_12528.jpg"
-  }
+   "a": "James Grant, Cassell's Old and New Edinburgh, about 1881",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/cassellsoldnewed03gran/page/n65"
+  },
+  "cap": "The old Craig House in about 1880, at the end of its trees",
+  "x": [
+   {
+    "f": "old-house-one-big-bare-trees",
+    "w": 1100,
+    "h": 738,
+    "c": {
+     "a": "MacGibbon and Ross, Castellated and Domestic Architecture of Scotland, 1892",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/castellateddomes04macg/page/n120"
+    },
+    "cap": "The old house and one of its big bare trees, drawn in about 1890"
+   },
+   {
+    "f": "craighouse",
+    "w": 640,
+    "h": 480,
+    "c": {
+     "a": "Richard Webb",
+     "l": "CC BY-SA 2.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Craighouse_Campus_-_geograph.org.uk_-_12528.jpg"
+    },
+    "cap": "Craighouse on its hill"
+   }
+  ]
  },
  "ex": null
 }

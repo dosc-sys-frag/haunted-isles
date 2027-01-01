@@ -38,14 +38,39 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "burfordpriory",
-  "w": 900,
-  "h": 606,
+  "f": "burford-priory-1920",
+  "w": 1100,
+  "h": 801,
   "c": {
-   "a": "User:Angr",
-   "l": "Public domain",
-   "u": "https://commons.wikimedia.org/wiki/File:Burford_Priory.jpg"
-  }
+   "a": "R. H. Gretton, The Burford Records, 1920",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/burfordrecordsst00gretiala/page/n347"
+  },
+  "cap": "Burford Priory, about 1920",
+  "x": [
+   {
+    "f": "old-stone-arches-inside-burford-priory",
+    "w": 1100,
+    "h": 771,
+    "c": {
+     "a": "R. H. Gretton, The Burford Records, 1920",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/burfordrecordsst00gretiala/page/n316"
+    },
+    "cap": "Old stone arches inside Burford Priory, about 1920"
+   },
+   {
+    "f": "burfordpriory",
+    "w": 900,
+    "h": 606,
+    "c": {
+     "a": "User:Angr",
+     "l": "Public domain",
+     "u": "https://commons.wikimedia.org/wiki/File:Burford_Priory.jpg"
+    },
+    "cap": "The priory across its lawn"
+   }
+  ]
  },
  "ex": null
 }

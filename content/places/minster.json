@@ -40,7 +40,32 @@
    "a": "John Salmon",
    "l": "CC BY-SA 2.0",
    "u": "https://commons.wikimedia.org/wiki/File:Minster_Lovell_Hall%2C_Oxon_-_Ruins_-_geograph.org.uk_-_1630370.jpg"
-  }
+  },
+  "cap": "What is left of the hall",
+  "x": [
+   {
+    "f": "minster-lovell-1700s-farm-ruins",
+    "w": 1100,
+    "h": 735,
+    "c": {
+     "a": "Francis Grose, The Antiquities of England and Wales, 1783",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/gri_33125014432773/page/n338"
+    },
+    "cap": "Minster Lovell in the 1700s, with a farm in the ruins"
+   },
+   {
+    "f": "old-dovecote-minster-lovell",
+    "w": 713,
+    "h": 1100,
+    "c": {
+     "a": "Frederick L. Griggs, in Highways and Byways in Oxford and the Cotswolds, 1905",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/highwaysbywaysin00evan/page/n392"
+    },
+    "cap": "The old dovecote at Minster Lovell"
+   }
+  ]
  },
  "ex": null
 }

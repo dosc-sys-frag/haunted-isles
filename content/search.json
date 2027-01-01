@@ -1528,8 +1528,8 @@
   "desc": "The Admiral hanged a sailor for telling him that they were lost. The man asked for a psalm first, and he chose the one that's a curse."
  },
  "carabrownie": {
-  "title": "The Brownie of Cara, off Gigha: say good morning",
-  "desc": "Nobody lives on Cara now but the Brownie. You take off your hat to him when you land, and you don't tell him if you're a Campbell."
+  "title": "The Brownie of Cara, off Gigha: say good evening",
+  "desc": "Nobody lives on the Isle of Cara now but the Brownie. Kayakers who land there take their hats off to him, and anybody called Campbell keeps quiet about it."
  },
  "ghosthill": {
   "title": "Ghost Hill, Temple Ewell: the lovers on one horse",
@@ -1586,5 +1586,45 @@
  "llangynwydmari": {
   "title": "Llangynwyd, near Maesteg: the Mari Lwyd",
   "desc": "A horse's skull in a white sheet knocks at the door at Llangynwyd in the middle of the winter. You have to beat her in verse, or let her in."
+ },
+ "woodstockdevil": {
+  "title": "The Just Devil of Woodstock, Oxfordshire, 1649",
+  "desc": "In October 1649 Parliament's men moved into the dead King's house at Woodstock. Something came almost every night, and within weeks it had driven them out."
+ },
+ "oldmansgrave": {
+  "title": "Old Man's Grave, Crowell, Oxfordshire: dug up again",
+  "desc": "There's one headstone by itself in the beech wood above Crowell. The man under it was buried in the churchyard first, and he couldn't rest there."
+ },
+ "ewenlittlehead": {
+  "title": "Ewen of the Little Head, headless horseman of Mull",
+  "desc": "A fairy told Ewen Maclaine that he'd win his battle if there was butter at breakfast. He still rides past the house when one of his family is dying."
+ },
+ "majorweir": {
+  "title": "Major Weir's house, Edinburgh: the ghost of the West Bow",
+  "desc": "Nobody in Edinburgh would live in Major Weir's house for a hundred years after he was burnt. Then a poor soldier and his wife took it, because it was cheap."
+ },
+ "coffins": {
+  "title": "The little coffins of Arthur's Seat, Edinburgh",
+  "desc": "A year after seventeen tiny coffins were found on Arthur's Seat, a beggar drew three more for an Edinburgh businessman, with a year under each."
+ },
+ "burryman": {
+  "title": "The Burry Man of South Queensferry: who is he?",
+  "desc": "On the second Friday in August something covered in burrs comes out of a hotel door in South Queensferry, and the whole town gives it whisky."
+ },
+ "brazenhead": {
+  "title": "Folly Bridge, Oxford: Friar Bacon's brass head",
+  "desc": "Friar Bacon made a brass head that could speak, and sat up with it for three weeks. Then he went to bed and left his servant Miles to listen for it."
+ },
+ "blackassize": {
+  "title": "Oxford Castle, 1577: the bookseller's candle",
+  "desc": "A bookseller was sentenced to lose his ears at Oxford Castle in 1577, and he lit a candle in the court. Within weeks both of the judges were dead."
+ },
+ "pennygown": {
+  "title": "Pennygown, Isle of Mull: how to call up the Devil",
+  "desc": "Two men shut themselves in a barn on Mull to make the Devil come, and he gave them what they asked for. Years later one of them was told what it would cost."
+ },
+ "fairyboy": {
+  "title": "Calton Hill, Edinburgh: the Fairy Boy of Leith",
+  "desc": "In about 1669 a boy told Captain Burton that he drummed inside Calton Hill every Thursday night. Burton decided to keep him in, to see what happened."
  }
 }

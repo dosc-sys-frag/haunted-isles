@@ -4,12 +4,12 @@
 "2026-12-29"
 ],
 "almanac.html": [
-"13216c39b0",
-"2026-12-30"
+"a3a960d449",
+"2027-01-01"
 ],
 "counties/argyll/index.html": [
-"78ceea3bc6",
-"2026-12-28"
+"0b7d59ad03",
+"2027-01-01"
 ],
 "counties/berkshire/index.html": [
 "82f84fcd05",
@@ -32,8 +32,8 @@
 "2026-12-28"
 ],
 "counties/edinburgh/index.html": [
-"3b50b22f12",
-"2026-12-26"
+"6edaf15a9a",
+"2027-01-01"
 ],
 "counties/galway/index.html": [
 "b842c99569",
@@ -60,8 +60,8 @@
 "2026-12-26"
 ],
 "counties/oxfordshire/index.html": [
-"5c61673d39",
-"2026-12-26"
+"eed03b9234",
+"2027-01-01"
 ],
 "counties/somerset/index.html": [
 "2eb2495046",
@@ -251,6 +251,10 @@
 "9c8e3839fb",
 "2026-12-27"
 ],
+"place:blackassize": [
+"e3910d1f10",
+"2027-01-01"
+],
 "place:blaskets": [
 "f728aa603d",
 "2026-12-26"
@@ -311,6 +315,10 @@
 "5371121a24",
 "2026-12-26"
 ],
+"place:brazenhead": [
+"aa81463a79",
+"2027-01-01"
+],
 "place:bredenstone": [
 "a43bb4d921",
 "2027-01-01"
@@ -359,6 +367,10 @@
 "8f6f77b28f",
 "2026-12-26"
 ],
+"place:burryman": [
+"dc936c46bb",
+"2027-01-01"
+],
 "place:burtonagnes": [
 "6b69e92a52",
 "2026-12-26"
@@ -392,8 +404,8 @@
 "2026-12-26"
 ],
 "place:carabrownie": [
-"4e9de9ed4c",
-"2026-12-28"
+"6de2492a41",
+"2027-01-01"
 ],
 "place:carhampton": [
 "09affef358",
@@ -490,6 +502,10 @@
 "place:coeffin": [
 "7ff050f227",
 "2026-12-26"
+],
+"place:coffins": [
+"2c1508330e",
+"2027-01-01"
 ],
 "place:coininghouse": [
 "f1af0133d5",
@@ -719,6 +735,10 @@
 "3988e8e8eb",
 "2026-12-26"
 ],
+"place:ewenlittlehead": [
+"30e5860340",
+"2027-01-01"
+],
 "place:exmoorbeast": [
 "93c026fe6f",
 "2026-12-26"
@@ -726,6 +746,10 @@
 "place:eynhallow": [
 "fe36043918",
 "2026-12-26"
+],
+"place:fairyboy": [
+"85acc46daf",
+"2027-01-01"
 ],
 "place:farthingloe": [
 "fb67d41e9b",
@@ -1115,6 +1139,10 @@
 "22fd519584",
 "2026-12-26"
 ],
+"place:majorweir": [
+"3d6aa1a1b8",
+"2027-01-01"
+],
 "place:manmonkey": [
 "3e16a42a6d",
 "2026-12-28"
@@ -1247,6 +1275,10 @@
 "376124bfa3",
 "2026-12-26"
 ],
+"place:oldmansgrave": [
+"81202039a6",
+"2027-01-01"
+],
 "place:ordsall": [
 "e641f37c95",
 "2026-12-26"
@@ -1274,6 +1306,10 @@
 "place:pendle": [
 "8f2fa7700f",
 "2026-12-26"
+],
+"place:pennygown": [
+"6df1d6e531",
+"2027-01-01"
 ],
 "place:pentreifan": [
 "2a94e0cd99",
@@ -1675,6 +1711,10 @@
 "5acf33bf60",
 "2026-12-26"
 ],
+"place:woodstockdevil": [
+"1d4169edfe",
+"2027-01-01"
+],
 "place:woolpit": [
 "7836953ca3",
 "2026-12-22"
@@ -1688,16 +1728,16 @@
 "2026-12-26"
 ],
 "places.html": [
-"a0fb57d4ab",
-"2026-12-30"
+"89aea488a4",
+"2027-01-01"
 ],
 "places/index.html": [
-"688a0f783e",
-"2026-12-30"
+"0aad4da7a1",
+"2027-01-01"
 ],
 "plan.html": [
-"1c5803ae95",
-"2026-12-29"
+"54a328daef",
+"2027-01-01"
 ],
 "privacy.html": [
 "3d7daef259",
@@ -1748,8 +1788,8 @@
 "2026-12-28"
 ],
 "themes.html": [
-"3b6b059014",
-"2026-12-28"
+"b8cf079557",
+"2027-01-01"
 ],
 "themes/antrim/index.html": [
 "dc7de8eb10",
@@ -1776,12 +1816,12 @@
 "2026-12-27"
 ],
 "themes/edinburgh/index.html": [
-"8663803754",
-"2026-12-27"
+"56ff2ec1da",
+"2027-01-01"
 ],
 "themes/fairies/index.html": [
-"9ef1528213",
-"2026-12-27"
+"17fc5bde4d",
+"2027-01-01"
 ],
 "themes/famous/index.html": [
 "d25a44f6a0",
@@ -1848,8 +1888,8 @@
 "2026-12-27"
 ],
 "themes/the-devil/index.html": [
-"4aeea50b7d",
-"2026-12-28"
+"e3e31c1785",
+"2027-01-01"
 ],
 "themes/water/index.html": [
 "d4667385b4",

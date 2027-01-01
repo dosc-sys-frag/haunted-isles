@@ -54,7 +54,21 @@
    "a": "Chabe01",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Maison_Queensberry_Parlement_%C3%89cosse_%C3%89dimbourg_4.jpg"
-  }
+  },
+  "cap": "Queensberry House today",
+  "x": [
+   {
+    "f": "canongate-1830-queensberry-house-this-street",
+    "w": 1100,
+    "h": 692,
+    "c": {
+     "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/edinburghitsneig00gowa/page/n104"
+    },
+    "cap": "The Canongate in about 1830. Queensberry House is in this street"
+   }
+  ]
  },
  "ex": null
 }

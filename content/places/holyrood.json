@@ -45,14 +45,50 @@
  "k": "haunt",
  "checked": "2026-12-24",
  "im": {
-  "f": "holyrood",
-  "w": 900,
-  "h": 563,
+  "f": "ruined-chapel-holyrood-1836",
+  "w": 1100,
+  "h": 704,
   "c": {
-   "a": "瑞丽江的河水",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Holyrood_Palace_-_aerial_-_2025-04-19_01_(cropped).jpg"
-  }
+   "a": "T. Allom, in William Beattie's Scotland Illustrated, 1838",
+   "l": "Out of copyright",
+   "u": "https://archive.org/details/scotlandillustr01beat/page/n159"
+  },
+  "cap": "The ruined chapel at Holyrood in 1836",
+  "x": [
+   {
+    "f": "queen-marys-bedroom-1840s",
+    "w": 1100,
+    "h": 861,
+    "c": {
+     "a": "R. W. Billings, Baronial and Ecclesiastical Antiquities of Scotland, 1845-52",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/baronialecclesia03billiala/page/n72"
+    },
+    "cap": "Queen Mary's bedroom in the 1840s"
+   },
+   {
+    "f": "armed-men-queen-marys-bedroom-george",
+    "w": 1100,
+    "h": 789,
+    "c": {
+     "a": "G. Cattermole, in J. P. Lawson's Scotland, about 1870",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/scotland00laws/page/n88"
+    },
+    "cap": "Armed men in Queen Mary's bedroom, as George Cattermole imagined it"
+   },
+   {
+    "f": "holyrood",
+    "w": 900,
+    "h": 563,
+    "c": {
+     "a": "瑞丽江的河水",
+     "l": "CC BY-SA 4.0",
+     "u": "https://commons.wikimedia.org/wiki/File:Holyrood_Palace_-_aerial_-_2025-04-19_01_(cropped).jpg"
+    },
+    "cap": "Holyrood from above"
+   }
+  ]
  },
  "ex": null
 }

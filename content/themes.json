@@ -95,12 +95,15 @@
   "img": "greyfriars",
   "places": [
    "edinburghcastle",
+   "majorweir",
    "greyfriars",
    "vaults",
    "marykings",
    "playhouse",
+   "fairyboy",
    "queensberry",
    "holyrood",
+   "coffins",
    "craighouse"
   ],
   "near": 1,
@@ -352,7 +355,8 @@
    "pentreifan",
    "haltadans",
    "blaskets",
-   "beetlebattle"
+   "beetlebattle",
+   "fairyboy"
   ]
  },
  {
@@ -392,7 +396,9 @@
    "blythburgh",
    "northberwick",
    "dieulacres",
-   "bawdstone"
+   "bawdstone",
+   "pennygown",
+   "brazenhead"
   ],
   "front": 3
  },

@@ -40,7 +40,32 @@
    "a": "Kjetil Bjørnsrud",
    "l": "GFDL",
    "u": "https://commons.wikimedia.org/wiki/File:Edinburgh_valuts_1.jpg"
-  }
+  },
+  "cap": "A lamp in the vaults",
+  "x": [
+   {
+    "f": "south-bridge-underneath-cowgate-1830-vaults",
+    "w": 784,
+    "h": 1100,
+    "c": {
+     "a": "T. H. Shepherd, about 1830, in Edinburgh and its Neighbourhood, 1886",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/edinburghitsneig00gowa/page/n134"
+    },
+    "cap": "The South Bridge from underneath, in the Cowgate, in about 1830. The vaults are inside it"
+   },
+   {
+    "f": "old-houses-cowgate-close-south-bridge",
+    "w": 807,
+    "h": 1100,
+    "c": {
+     "a": "James Grant, Cassell's Old and New Edinburgh, about 1881",
+     "l": "Out of copyright",
+     "u": "https://archive.org/details/cassellsoldnewed02granuoft/page/n273"
+    },
+    "cap": "Old houses in the Cowgate, close to the South Bridge, in 1850"
+   }
+  ]
  },
  "ex": null
 }

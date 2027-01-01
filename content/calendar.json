@@ -1080,5 +1080,32 @@
   "where": "Llangynwyd, near Maesteg",
   "link": "llangynwydmari",
   "text": "A horse's skull in a white sheet comes to the door, and you have to beat her at making up verses, or let her in."
+ },
+ {
+  "month": 10,
+  "day": 16,
+  "label": "16 October 1649",
+  "kind": "was",
+  "where": "Blenheim Park, Woodstock",
+  "link": "woodstockdevil",
+  "text": "Something like a dog got under the beds of Parliament's men and gnawed at the ropes, and that was only the first night."
+ },
+ {
+  "month": 7,
+  "day": 5,
+  "label": "5 July 1577",
+  "kind": "was",
+  "where": "Oxford Castle",
+  "link": "blackassize",
+  "text": "Rowland Jenkes was sentenced to lose his ears, and he lit a candle."
+ },
+ {
+  "month": 8,
+  "day": 0,
+  "label": "The second Friday in August",
+  "kind": "sun",
+  "where": "South Queensferry",
+  "link": "burryman",
+  "text": "The Burry Man walks round the town, covered in burrs from head to foot."
  }
 ]
