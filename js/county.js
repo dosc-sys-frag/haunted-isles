@@ -9,7 +9,7 @@
 /* The live map is over 300 KB and hard work for a phone. Scrolling used to start it, so it held up the very pictures that they were scrolling to (James, 1 January 2027, 17:33: "what comes up is often lacking images"). Now it waits until the page is in, the map is on the screen and the pictures asked for so far have come, or until somebody touches it. Something pressed meanwhile is done when it's ready */
   let asked = null; const early = (e) => { const b = e.target.closest && e.target.closest(".co-on,#cokinds button"); if (b) { asked = b; if (b.matches(".co-on")) box.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); } }; document.addEventListener("click", early);
   await new Promise((ok) => {
-    const busy = () => [...document.images].some((i) => !i.complete && (i.loading !== "lazy" || i.getBoundingClientRect().top < innerHeight * 1.5)), quiet = (n) => (n && busy() ? setTimeout(() => quiet(n - 1), 250) : ok());
+    const busy = () => [...document.images].some((i) => !i.complete && i.loading !== "lazy"), quiet = (n) => (n && busy() ? setTimeout(() => quiet(n - 1), 250) : ok());
     const ready = () => setTimeout(() => { if (!window.IntersectionObserver) return ok(); const o = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { o.disconnect(); quiet(24); } }); o.observe(box); }, 1800);
     if (document.readyState === "complete") ready(); else addEventListener("load", ready); document.addEventListener("pointerdown", (e) => { if (e.target.closest && e.target.closest("#comap,#cokinds,.co-on")) ok(); }); addEventListener("keydown", (e) => { if (e.target.closest && e.target.closest("#comap,#cokinds,.co-on")) ok(); });
   });
