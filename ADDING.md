@@ -942,6 +942,8 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 
 **The jar is part of Feed, and only shows when it's some use** (James, 31 December, 14:25: "what does the jar actually even do?", and 14:30: "make the amendments"). It keeps lights for later, six at most. It's on the picture when they're out where there's food of its own, when he's full, or when there's something in it and Feed has been pressed (`menu_`). Drag a light to it to save it, tap it to take one out (`takeOut`). A light keeps the place it came from, so it still counts towards a new part when it's eaten at home. One that's been taken out and not eaten goes back by itself (`kept`, `left_`). It isn't in Collection any more, which is only the eight types. **In the minecart, "Tip the phone down"** comes up in the sky at a drop, water or a branch (`hint`; 12:16) until they've done it in time three times (`p().dips`).
 
+**His tray goes right to the bottom of the screen when it's low** (James, 1 January 2027, 00:18: "Look at the visual issues at the bottom of the tray"). It used to be cut off under his name, and the dots on the ground showed between it and the controls. Now it carries on down behind them, and they fade while it's up or being pulled, as with the card for other ghosts.
+
 **The way back in the collection** (James, 10:26). Set `wayback = [words, what to do]` just before `fill` and the tray gets a back button at the top. The cross still closes it all.
 
 **Presses in his tray** (James, 08:09, of the collection buttons not always working). A finger has to move 13 pixels before it's a pull on the tray, and presses are taken in `trays()` where the finger lifts. The collection shows every type without pulling it up.
