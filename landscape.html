@@ -33,7 +33,7 @@ button:focus-visible{outline:2px solid #f2c879;outline-offset:2px}
 <script>
 /* A trial of the land drawn in lights (js/veil-lights.js), for James to choose from. Test site only, not linked from anywhere. Each phone is the real Second sight, with its names and buttons put away. */
 (() => {
-  const LOOKS = [["Now", "How Second sight is today.", 0], ["Even grid", "The one from this morning, turned down.", 2], ["With air", "With colour, drifting light, mist, wisps, and somebody walking.", 3]];
+  const LOOKS = [["Now", "How Second sight is today.", 0], ["Even grid", "The one from this morning, turned down.", 2], ["With air", "With colour, drifting light, mist and wisps.", 3]];
   const PLACES = [["Glen Coe", "56.6645,-4.985", 250, 8, 40], ["Glastonbury", "51.1405,-2.706", 40, 7, 54], ["Dover", "51.1278,1.3243", 240, -2, 62], ["Avebury", "51.4262,-1.8528", 352, -8, 54], ["Benbulben", "54.351,-8.514", 52, 11, 40], ["Romney Marsh", "51.01,0.88", 330, 2, 54]];
   const wide = matchMedia("(min-width:1000px)").matches, Q = new URLSearchParams(location.search), $ = (q) => document.querySelector(q);
   let look = +(Q.get("look") || 2), place = +(Q.get("place") || 0), all = false; const F = (wide ? [0, 1, 2] : [0]).map((k) => { const f = document.createElement("figure"), i = document.createElement("iframe"), w = document.createElement("div"); i.title = wide ? LOOKS[k][0] : "The land"; w.id = "wait"; w.textContent = "The land is coming"; f.append(i, w); if (wide) { const c = document.createElement("figcaption"); c.textContent = LOOKS[k][0]; f.append(c); } $("#phones").append(f); return { i, w, k }; });

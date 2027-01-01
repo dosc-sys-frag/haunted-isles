@@ -225,7 +225,8 @@
 
   /* ---------- list view ---------- */
   function renderList() {
-    sentBy = null; cardBack = false; stay = null; if (snap === "card" || isLow()) setSnap("half");
+    /* hollow ways, old stones, crop circles and shapes come a moment after the map, and until then the list stands in for the one they've come to read. So where they came from isn't forgotten yet (James, 1 January 2027, 14:36: Old Charlton Road, opened from Second sight, had "List" at the top) */
+    if (st.cur || !location.hash || location.hash !== LANDED) sentBy = null; cardBack = false; stay = null; if (snap === "card" || isLow()) setSnap("half");
     spot(null); st.view = "list"; st.cur = null; nameButton();
     let leys = currentLeys(), near = [], said = [], nearName = ""; const sch = !!st.q, plain = !sch && !lined() && !only("witch") && !only("hollow");
     const geo = shapes && ((sch && shapes.rows(townQ() ? matchWhole : matchQ)) || (!sch && st.on.has("geo") && lined() && shapes.rows()));
@@ -282,7 +283,7 @@
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=" + x.lat + "," + x.lon);
   /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
   /* the page that sent them here, if one did just now: its name, and its address with everything that was chosen on it. Forgotten as soon as the map's own list is opened */
-  let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
+  const LANDED = location.hash; let sentBy = null; try { const b = JSON.parse(sessionStorage.getItem("hi-back")); sessionStorage.removeItem("hi-back"); if (b && Date.now() - b[2] < 60000 && location.hash.length > 3) sentBy = b; } catch (e) { /* no storage */ }
   /* opened from the camera page, on top of it: the way back shuts this, and the camera is still going underneath */
   if (!sentBy && window.opener && /\/veil(\.html)?$/.test((document.referrer || "").split(/[?#]/)[0]) && location.hash.length > 3) sentBy = ["Second sight", "veil.html", 0];
   const goBack = () => { if (window.opener && sentBy[1] === "veil.html") { window.close(); setTimeout(() => (location.href = sentBy[1]), 400); return; } const from = document.referrer && new URL(document.referrer).pathname === new URL(sentBy[1], location.href).pathname; if (from && history.length > 1) history.back(); else location.href = sentBy[1]; };
@@ -639,7 +640,8 @@
     map.on("idle", () => { if (snap === "peek" && !wide()) nameButton(); else if (st.view === "list" && /Around here/.test(head.textContent) && town(clearView().mid)) renderList(); });
     /* Secret geometry: js/shapes.js, with what it needs from here */
     shapes = Shapes({ el, esc, map, head, body, light: () => lights.refresh(), padding, snap: setSnap, snapped: () => snap, low: isLow, lower, inView, close: closeSheet, crop: (im) => (window.Trips ? Trips.at(im) : ""), ley: (id) => leyById[id], place: (id) => byId[id], find: (t, id) => (t === "p" ? byId[id] : t === "a" ? A.find((x) => x.id === id) : H.find((x) => x.id === id)),
-      view: (id) => { if (st.heat) setHeat(false); if (!want("geo")) setKinds([...st.on, "geo"]); spot(null); st.view = "shape"; st.cur = id; sentBy = null; viaLine = null; highlight(null, "-"); document.body.classList.add("geo-on"); layerVis(); },
+      sent: () => sentBy && { n: sentBy[0], go: goBack },   /* opened from Second sight, and not from the list of shapes */
+      view: (id) => { if (st.heat) setHeat(false); if (!want("geo")) setKinds([...st.on, "geo"]); spot(null); if (st.cur || location.hash !== LANDED) sentBy = null; st.view = "shape"; st.cur = id; viaLine = null; highlight(null, "-"); document.body.classList.add("geo-on"); layerVis(); },
       read: (to, at, order) => { const x = to[0] === "p" ? null : (to[0] === "a" ? A : H).find((y) => y.id === to[1]); if (to[0] !== "p" && !x) return; history.pushState(null, "", "#" + (to[0] === "p" ? "p-" : to[0] === "a" ? "a-" : "s-") + to[1]); viaLine = at; st.order = order; if (to[0] === "p") openPlace(to[1], true); else if (to[0] === "a") openAncient(x.i); else openHaunt(x.i); setSnap(wide() ? "half" : "full"); } });
     Get("data/shapes.json").then((d) => { shapes.load(d); if (location.hash.startsWith("#g-")) route(); else if (st.view === "list" && (snap !== "peek" || wide())) renderList(); }).catch(() => {});
     layerVis(); placeFilter();
@@ -695,29 +697,33 @@
   let lamp = null, meAt = 0, meAcc = 0, looking = 0, wants = false, going = 0;
   function lantern(pos) {
     const to = [pos.coords.longitude, pos.coords.latitude]; if (!onMap(to)) { toast("You\u2019re too far away to show on this map. It only covers Britain and Ireland.", 6000); return false; }
-    const was = st.me && lamp ? lamp.getLngLat() : null; st.me = to; meAt = Date.now(); meAcc = pos.coords.accuracy || 0;
+    const was = st.me && lamp ? lamp.at : null; st.me = to; meAt = Date.now(); meAcc = pos.coords.accuracy || 0;
     if (!lamp) {
-      const e = el("div", "melamp", '<u></u><i></i><svg viewBox="0 0 34 46" aria-hidden="true"><path d="M11 9a6 6 0 0 1 12 0"/><path class="d" d="M10 10h14l2 5H8z"/><path class="g" d="M9 15h16l2 22H7z"/><path class="d" d="M5 37h24v4H5z"/><path class="f" d="M17 20c4 4.500 5 7.500 5 10a5 5 0 0 1-10 0c0-2.500 1-5.500 5-10z"/></svg>');
-      lamp = new maplibregl.Marker({ element: e, anchor: "center" }).setLngLat(to).addTo(map); e.setAttribute("aria-label", "You are here"); e.setAttribute("role", "img"); map.on("zoom", unsure);
+      const e = el("div", "melamp", '<u></u><b><i></i><svg viewBox="0 0 34 46" aria-hidden="true"><path d="M11 9a6 6 0 0 1 12 0"/><path class="d" d="M10 10h14l2 5H8z"/><path class="g" d="M9 15h16l2 22H7z"/><path class="d" d="M5 37h24v4H5z"/><path class="f" d="M17 20c4 4.500 5 7.500 5 10a5 5 0 0 1-10 0c0-2.500 1-5.500 5-10z"/></svg></b>');
+      /* it's in a layer of its own above the lights, and not a marker in the map: everything in the map is under the lights, which washed its colour out from far off (James, 1 January 2027, 14:00) */
+      const box = el("div", "melayer"); box.appendChild(e); $("#light").after(box); lamp = { e, box, at: to }; e.setAttribute("aria-label", "You are here"); e.setAttribute("role", "img"); map.on("move", stand); map.on("resize", stand); stand();
     } else {
       /* it walks from the last place to this one, and doesn't jump */
-      cancelAnimationFrame(going); const t0 = performance.now(), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, a = [was.lng, was.lat], step = (n) => { const k = calm ? 1 : Math.min(1, (n - t0) / 1100), q = k * k * (3 - 2 * k); lamp.setLngLat([a[0] + (to[0] - a[0]) * q, a[1] + (to[1] - a[1]) * q]); if (k < 1) going = requestAnimationFrame(step); }; step(t0); going = requestAnimationFrame(step);
+      cancelAnimationFrame(going); const t0 = performance.now(), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, a = was, step = (n) => { const k = calm ? 1 : Math.min(1, (n - t0) / 1100), q = k * k * (3 - 2 * k); if (!lamp) return; lamp.at = [a[0] + (to[0] - a[0]) * q, a[1] + (to[1] - a[1]) * q]; stand(); if (k < 1) going = requestAnimationFrame(step); }; step(t0); going = requestAnimationFrame(step);
     }
-    unsure(); return true;
+    unsure(); $("#b-here").classList.add("on"); $("#b-here").setAttribute("aria-label", "Take the lantern away"); return true;
   }
+  function stand() { const q = map.project(lamp.at); lamp.e.style.transform = "translate(" + q.x + "px," + q.y + "px)"; /* 30% smaller with the whole of the isles on the screen, and full size from about a county in (James, 1 January 2027, 14:24) */ lamp.e.lastChild.style.transform = "scale(" + (0.7 + 0.3 * Math.max(0, Math.min(1, (map.getZoom() - 5.4) / 3.6))).toFixed(3) + ")"; unsure(); }
+  /* pressed again, it goes, and the phone stops looking (James, 1 January 2027, 14:00) */
+  function dark() { wants = false; unwatch(); cancelAnimationFrame(going); if (lamp) { map.off("move", stand); map.off("resize", stand); lamp.box.remove(); } lamp = st.me = null; const b = $("#b-here"); b.classList.remove("on"); b.setAttribute("aria-label", "Where am I"); if (st.where === "me") { st.where = "map"; if (st.view === "list") renderList(); } }
   /* a faint ring for how far out the phone may be, when that's big enough to see: somebody who only shares a rough position can be miles off */
-  function unsure() { const r = meAcc / (78271.5 * Math.cos(st.me[1] * Math.PI / 180) / Math.pow(2, map.getZoom())), u = lamp.getElement().firstChild; u.style.width = u.style.height = 2 * r + "px"; u.style.opacity = r > 46 ? 1 : 0; }
+  function unsure() { const r = meAcc / (78271.5 * Math.cos(st.me[1] * Math.PI / 180) / Math.pow(2, map.getZoom())), u = lamp.e.firstChild; u.style.width = u.style.height = 2 * r + "px"; u.style.opacity = r > 46 ? 1 : 0; }
   const unwatch = () => { if (looking) navigator.geolocation.clearWatch(looking); looking = 0; };
   function watch(first) {
     unwatch(); let done = false;
-    looking = navigator.geolocation.watchPosition((pos) => { if (!wants) return; if (!lantern(pos)) { wants = false; unwatch(); $("#b-here").classList.remove("on"); return; } $("#b-here").classList.add("on"); if (!done) { done = true; if (first) first(); } },
-      (err) => { if (err.code !== 1 && (done || st.me)) return; wants = false; unwatch(); $("#b-here").classList.remove("on"); noFix(err); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 15000 });
+    looking = navigator.geolocation.watchPosition((pos) => { if (!wants) return; if (!lantern(pos)) return dark(); if (!done) { done = true; if (first) first(); } },
+      (err) => { if (err.code !== 1 && (done || st.me)) return; dark(); noFix(err); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 15000 });
   }
   $("#b-here").addEventListener("click", () => {
     const show = () => { st.where = "map"; if (!wide() && snap !== "peek" && snap !== "slim") { if (chosen()) setSnap("slim"); else closeSheet(); } const z = map.getZoom(); map.easeTo({ center: st.me, zoom: Math.max(z, 11), offset: offs(), duration: z < 8 ? 2400 : 900 }); };
     if (!navigator.geolocation) return toast("This browser can't share where you are");
     if (!map) return toast("The map is still loading. Try again in a moment");
-    if (looking && st.me) return show(); if (st.me) show(); else toast("Finding you", 2500); const had = !!st.me; wants = true; watch(had ? null : show);
+    if (lamp) return dark(); toast("Finding you", 2500); wants = true; watch(show);
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) unwatch(); else if (wants && !looking) watch(null); });
   /* going on to Second sight, it's told where they are, so the land can begin to draw while the phone is still asking (js/veil.js reads it once and throws it away). Nothing is kept at any other time */
