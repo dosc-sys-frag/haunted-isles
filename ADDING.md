@@ -1251,6 +1251,15 @@ James, 1 January 2027, 14:53: "Wherever you are in the country, you need to be a
 - To try it: `veil.html?portal=1&at=51.1443,-2.6987&face=92&tilt=6` (Glastonbury) and `veil.html?portal=1&at=56.6665,-4.985&face=152&tilt=10` (Glen Coe).
 - **When James has said yes,** load it without `?portal`, and add a line to Second sight's menu for anybody who doesn't see it or uses a screen reader.
 
+## Lists that grow, on Your Haunted Isles
+
+James, 1 January 2027, 22:56: "some things could get out of hand at scale (like ghosts scanned)". The newest few of each show, and the rest are in a fold under them (`.fh-fold`), so that no section is ever only a closed heading. Road trips (6) and favourites here (8) link to their own pages, which have the rest.
+
+- **Ghosts:** six, then "Show all 47", which opens into the counties, each with its number and shut until it's touched. Those from Chigasaki are a list of their own, six and the rest. What's in a fold isn't on the page until it's opened, and goes when it's shut (`fold` and `folds` in `js/veil-reading.js`), because every ghost is a drawing that moves.
+- **Best scores:** five, and **favourites in Chigasaki:** eight (`some_` in `js/ferry.js`).
+- **What's open stays open** when the page is drawn again, which it is whenever something is synced.
+- The test, with three hundred ghosts, is `python3 tools/test/folds.py`.
+
 ## Your portal: on the test site only
 
 James, 1 January 2027, 14:59: "if you've discovered it, maybe it goes onto your account page as well, so you can always shortcut to it like a bookmark", and 15:12: "It would be the Chigasaki portal they would want to save on their account... We have to think about both journeys."
