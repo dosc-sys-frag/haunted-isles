@@ -26,8 +26,8 @@
   const ISLE = window.ISLE || null;
   /* the way to the other island, on the card of the place where the door is and no other, so that it stays something to find. Test site only, until James says */
   const DOOR = /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname) ? null : ISLE ? ISLE.door : ["bredenstone", "crossing.html", "Cross to Chigasaki, Japan"];
-  /* where the portal goes is the other end from where they are, whichever map they happen to be looking at. It used to be left off the other map, and James, who was still in Chigasaki, looked for it on this one: "the portal on the map isn't showing up" (1 January 2027, 22:03) */
-  const OVER = (window.Island || {}).at === "japan" ? ["crossing.html?from=chigasaki", "Dover, England"] : ["crossing.html?from=dover", "Chigasaki, Japan"];
+  /* the portal goes from the end that this is the map of, to the other. So the map of Chigasaki never says "Portal to Chigasaki" (James, 1 January 2027, 22:31), whoever is looking at it and wherever they last were */
+  const OVER = ISLE ? ["crossing.html?from=chigasaki", "Dover, England"] : ["crossing.html?from=dover", "Chigasaki, Japan"];
   const styleOn = J("https://tiles.openfreemap.org/styles/dark"); styleOn.catch(() => {});
   const libOn = new Promise((ok) => { const wait = (s, n) => { if (window.maplibregl) return ok(); s.addEventListener("load", ok); s.addEventListener("error", () => setTimeout(() => { const t = document.createElement("script"); t.src = s.src; wait(t, n + 1); document.head.appendChild(t); }, Math.min(8000, 700 * 2 ** n))); }; wait(document.getElementById("maplib"), 0); });
   { const m = /(?:^#|\/)p-([a-z0-9]+)$/.exec(location.hash); if (m) More.early(m[1]).catch(() => {}); }   /* a link to one place: the rest of it is asked for at once */
@@ -765,7 +765,7 @@
   if (early) await new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 200); });   /* the place is on the screen before the phone is given the map to draw */
   Ground(style); if (ISLE) for (const l of style.layers) if (l.id === ISLE.parts) { l.layout.visibility = "visible"; l.paint = { "line-color": "#6f9ea4", "line-opacity": 0.32, "line-width": 0.8, "line-dasharray": [3, 2] }; }   /* its prefectures, faintly, as the counties are the parts of the map here */
   TOWNS = style.layers.filter((l) => l.type === "symbol" || (l.type === "line" && !/waterway|boundary|coast/.test(l.id))).map((l) => l.id);
-  map = makeMap(style); Arrow(map); map.touchZoomRotate.disableRotation(); window.__map = map;
+  map = makeMap(style); Arrow(map); map.touchZoomRotate.disableRotation(); /* and the same for an iPhone that doesn't go by touch-action */ document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false }); window.__map = map;
   /* the map's credit starts folded into its "i", so that it doesn't lie across the south coast (James's screen, 28 December) */
   { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 
