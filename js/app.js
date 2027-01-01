@@ -768,5 +768,5 @@
   { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 
   /* once the map has settled: every story, and then what people open next from here, which is the Almanac (the first button on the title screen) and Places */
-  map.once("idle", () => { Later().then(() => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 2).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : []; Ahead((ISLE ? ["almanac.html"] : ["almanac.html", "places.html"]).concat(row.map((f) => "img/" + f + "_m.webp"))); }); });
+  map.once("idle", () => { Later().then(() => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 2).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : []; Ahead((ISLE ? [] : ["almanac.html", "places.html"]).concat(row.map((f) => "img/" + f + "_m.webp"))); }); });
 })();

@@ -1148,6 +1148,7 @@ James, 1 January 2027. `crossing.html`, `js/crossing.js`, `data/doors/` and `img
 - **The view turns towards one light and then the next,** always the same way round, and never starts to turn suddenly.
 - **If the far side hasn't come,** the water goes on, and after fourteen seconds they're put back where they were with a line saying so. The second time, a tap skips to the end. With less movement asked for, it fades across.
 - **Its words have to be right for somebody from either end** (James, 1 January 2027). So a light says where it goes, and never "home", and both names have their country: "Dover, England" and "Chigasaki, Japan".
+- **The pale light has its own label** (James, 1 January 2027, 20:15: "like a diagonal line and then a box to the right, the same way we've labelled things, saying to Dover effectively, and one back to Chigasaki. That way you don't need an extra button to label it down at the bottom"). `#to` and `whereto()`: "To Dover" or "To Chigasaki", from `to` in the place's file, and it can be touched as the light can. It goes to the left if there's no room. The line of text at the foot is gone, and `ask` in `data/doors/` isn't used. **Somebody who has come from looking round one end (`?from=`) isn't shown the name of the place they're leaving, or its "Look around" button,** until they've crossed (`out()`). On arriving, both come up for the place they've come to.
 - `crossing.html?from=chigasaki` starts at the other end. `Crossing.at(6)` in the console goes to six seconds.
 
 ## Going round from a chair: a pilot, on the test site only
@@ -1204,6 +1205,22 @@ James, 1 January 2027: "One site and one way of doing things, for people at both
 - **A scan reads the same things at both ends.** The gradings come with the words (`g` in `data/visit/ID-words.json`), as they do in `data/veil-words.json`. Without them a scan had no "Last seen".
 - **The portal is on the door's own card** on the map, and no other: the Bredenstone's here and the old bridge's there (`DOOR` in `js/app.js`, `.portal` in `css/app.css`). It's left off on the live site's address.
 - **The pages in `japan/`** are still made, and nothing leads to them now but each other.
+
+## How heavy Second sight may be
+
+James, 1 January 2027, 20:32, when it was 3 KB over: "let's not get overly precious on second sight until the memory starts getting too heavy, and then you can tell me". So `veil.html` may fetch 250 KB and the two ends 260 (`tools/heavy.py`), which leaves room. Don't hold up work or trim for a few KB. **When it gets near those, or a phone starts to struggle, tell him** and don't just raise them again. This replaces any smaller figure given elsewhere on this page.
+
+## Your portal: on the test site only
+
+James, 1 January 2027, 14:59: "if you've discovered it, maybe it goes onto your account page as well, so you can always shortcut to it like a bookmark", and 15:12: "It would be the Chigasaki portal they would want to save on their account... We have to think about both journeys."
+
+- **It's kept the first time somebody crosses** (`arrive` in `js/crossing.js`), beside the favourites as the ferryman's coins are: `door` and the place that it goes to, so `doorchigasaki` or `doordover`. So it works without an account and follows somebody who has one. Anything that lists or counts `hi-favs` has to leave out `door`, as it does `coin` and `scan`. Signing in as somebody else, or deleting an account, clears it.
+- **Only one is kept: the one on their own side,** which is the side they first crossed from. Nobody is asked. "Start from Chigasaki instead" on Your Haunted Isles changes it. If two phones disagree, the newest wins. Somebody who crossed before this was kept goes by their phone's time zone (`door` in `js/trips.js`).
+- **Nothing hints at it until they've crossed,** and it's left off on the live site's address (`D_` in `js/ferry.js`). Its name and where it starts come from `data/doors/`, so a new portal needs no new code there. `.portal` is in `css/app.css` and `css/ferry.css`: change both together.
+- **Their own end also settles the bar.** Somebody whose own end is Japan goes round Dover from a chair, so at this end their Second sight is `visit-dover.html`, which never asks where they are. `window.Island` says which island a page is being looked at from, and which map is theirs.
+- **Places kept in Chigasaki are listed on Your Haunted Isles under the town's name** (`away` in `js/trips.js`). Japan's list is only fetched for somebody who has kept something that isn't on the map here. They aren't on Places, and can't go on a road trip yet.
+- **The Almanac is dulled at the Japan end** (James, 20:03: "you just dull it back as a button and don't let it work, and then bring it back on when you're in the UK"): `OFF` in `js/nav.js`. It stays dulled on pages that belong to neither end, until they're back on this side.
+- **Not done:** carrying on from the last place they stood over there. That's in `js/veil-visit.js`.
 
 ## The land in lights
 
