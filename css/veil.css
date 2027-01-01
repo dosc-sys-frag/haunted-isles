@@ -248,3 +248,6 @@ body.veil #say{top:auto!important;left:50%!important;right:auto!important;bottom
 .visiting #hold b{font:400 2rem/1.2 var(--display);color:#f0eadb;transition:opacity .4s}
 .visiting.here #hold{opacity:0;transition-duration:1.6s}
 .visiting #camb,.visiting .site-nav{display:none}
+
+/* the way through the portal, on the card of the place it stands at */
+.v-end .v-door{display:inline-flex;align-items:center;gap:9px;color:#aef7d2;border-color:rgba(140,236,190,.5);background:rgba(18,64,48,.5)}.v-door i{width:16px;height:16px;border-radius:50%;background:radial-gradient(#f0fff8 0,#aef7d2 28%,rgba(100,220,170,.35) 55%,transparent 72%);flex:none}

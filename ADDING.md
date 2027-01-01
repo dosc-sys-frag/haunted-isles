@@ -1184,6 +1184,43 @@ The two ends of the crossing are places to go round in Second sight since 1 Janu
   - **Tilting in a visit** (1 January 2027, 20:27: James asked whether the leaning was right). The way round always was: lean right for a right-hand corner. But nothing in a visit listened to how the phone was held, so there tilting did nothing. The ride listens for itself there now (`sense`, `feel`), and an iPhone asks about motion when Minecart is pressed.
   - **Another island** needs a file of its own in the same form, `js/veil-cart-ISLE.js`, and nothing else.
 
+### The phone looks, a finger moves
+
+James, 1 January 2027, 22:40: "We need to make a call in how we decide how we deal with height... From a ux pov and following usability principles we should agree how we handle this". The rule, at both ends and out there, is that **the phone is somebody's head and a finger moves them.** It's built for him to try. He hasn't agreed it yet.
+
+| | Out there on foot | From a chair | No motion (a computer, or they said no) |
+|---|---|---|---|
+| Look round, up and down | Turn or tip the phone | The same | One finger |
+| Turn right round | Turn round, or one finger sideways | The same | One finger sideways |
+| Height | One finger up or down, or the dial | The same | Two fingers up or down, or the dial |
+| Go somewhere | Walk | Touch the ground, or a light | The same |
+
+- **"Level" and "ahead" are however the phone was being held** (`feel`, `look` in `js/veil-visit.js`), so it works in a lap, or overhead in bed. Only the change from one moment to the next counts. Out there they're the real ones (`live()` in `js/veil.js`), and nothing about that has changed.
+- **An iPhone asks about motion at the first touch,** because it only answers from one.
+- **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
+
+### The small map
+
+`js/veil-chart.js` (James, 22:40: "a mini map that shows where you are"). Only to look at. A mile round them, with the way they're looking at the top. A touch makes it bigger, three miles with the towns' names. The coast, rivers and roads come from `tools/radar.py`, which is run by hand when an end is added.
+
+### The edge
+
+James, 22:49: "a wall of mist, swirling and transparent in places and not just a grey solid wall". `edge()` in `js/veil-visit.js` says how far they can go in each direction: 0.6 of a mile past whatever's furthest that way, and at least `rim` miles (`content/visit/ID.json`) where there's nothing. So nothing is out of reach. `js/veil-edge.js` draws the mist from about three quarters of a mile off, and only a touch on the ground is stopped by it.
+
+### Nothing black underfoot
+
+On 1 January 2027 at 22:40 James still had "plenty of black parts and glitches". At 600 metres from where the land was laid out, 95% of the ground in front of him at Dover was black. What was wrong, all in `js/veil-ground.js` and `js/veil-lights.js`, which ordinary Second sight shares:
+
+- The lights are laid thickly only round where somebody was. Now the slices they're over get more to each dot, and the land is laid out again every 200 to 380 metres, not 900.
+- Ground that came back from the worker late was thrown away. Now it's shown until the newest comes.
+- The heights that were here were dropped before the new ones came. Now they stay until they do.
+- Only every other point of the solid land was joined up, so it stood over its own lights in places and hid them. All of it is drawn now, except on a phone that's struggling.
+- The points of the solid land were scattered at random, which tore the top of a cliff into teeth.
+- From high up, the ground close by isn't dimmed any more, and nor is flat country.
+- Whoever's travelling is kept above the land as it's drawn in that picture (`drawn`), and not above what it's about to be.
+
+**What may come up on a tap:** only something with words, a picture or somewhere to go (`says` in `js/veil.js`). Japan's sun has its own sayings in `data/sunlore-japan.json`. **Nearest ghost** goes to hauntings and nothing else (`ghostly`), on the map here as well.
+
 ## Land and sea in Second sight: on the test site only
 
 James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.

@@ -1,3 +1,3 @@
 {"id":"dover","isle":"isles","map":"index.html","name":"Dover, England","short":"Dover","to":"chigasaki","toname":"Chigasaki, Japan","tz":"Europe/London","from":"veil","miles":14,
- "door":[51.1223,1.3081],"reach":2600,"stand":[51.12796,1.32430],"face":244,"tilt":-1,"up":25,"far":0.01,"fine":15,
+ "rim": 2.2, "doorat": "bredenstone", "door":[51.1223,1.3081],"reach":2600,"stand":[51.12796,1.32430],"face":244,"tilt":-1,"up":25,"far":0.01,"fine":15,
  "stops":["dover","bredenstone","templarchurch","coininghouse","farthingloe"]}

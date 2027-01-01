@@ -372,13 +372,14 @@
     const w = el("div", "detail");
     const step = (d) => { if (from && from[0] === "#") viaLine = from; openPlace(order[(i + d + order.length) % order.length]); };
     w.appendChild(detailTop(() => step(-1), () => step(1), () => share(p.n, p.tag), p.id, from));
-    let h = Entry.photo(p);
+    let h = "";
+    if (DOOR && DOOR[0] === p.id) h += '<p class="portal"><a href="' + OVER[0] + '"><i aria-hidden="true"></i><span>Cross to ' + OVER[1] + "</span></a></p>";   /* the door's own card has its light on it, alive, and a touch starts the crossing (James, 1 January 2027, 14:59). It's above the picture, because after the story nobody came to it (22:40: "I thought that the bredenstone info card and an info card in chigasaki would also have a portal CTA?") */
+    h += Entry.photo(p);
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += Entry.story(p);
     if (window.Grades) h += Grades.facts(p.g, esc);
-    if (DOOR && DOOR[0] === p.id) h += '<p class="portal"><a href="' + OVER[0] + '"><i aria-hidden="true"></i><span>Cross to ' + OVER[1] + "</span></a></p>";   /* the door's own card has its light on it, alive, and a touch starts the crossing (James, 1 January 2027, 14:59) */
     h += Entry.visit(p) + gos((window.Trips && !ISLE && !(window.Island || {}).far ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + ((window.Island || {}).far ? "" : goTo(p)));
     h += onLines(p.id);
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>" + Entry.src(p);
