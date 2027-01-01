@@ -7,12 +7,16 @@
  "era": "1200s",
  "lat": 51.7461,
  "lon": -1.2563,
- "tag": "Two friars made a head out of brass, and sat up for three weeks waiting for it to speak",
+ "tag": "Two friars made a brass head that could speak, and left their servant to listen while they slept",
  "text": [
-  "Friar Bacon wanted to build a wall of brass all the way round England, so that nobody could ever conquer it again. To find out how, he made a head, which was brass as well, and he and Friar Bungay put everything inside it that a man has in his. But it wouldn't talk. So they went out to a wood one evening and called up the Devil. He told them what to burn underneath it, and said that it would speak within a month, though he couldn't tell them which day. If they didn't hear it, he said, then all their work was for nothing.",
-  "They sat in front of it for three weeks, day and night, until they couldn't keep their eyes open any more. Then Bacon called his servant, who was called Miles, and told him to watch it while they slept, and to wake them if it said a single word. Miles got out his pipe and drum to keep himself awake. After a while there was a noise, and the head said, \"Time is.\"",
-  "It didn't seem worth waking anybody for that. Miles told the head what he thought of it, and sang it a song. Half an hour went by, and it spoke again. \"Time was,\" it said. He laughed at it. Another half an hour went by, and it said, \"Time is past,\" and there was a terrible crash and a flash of fire, and the head was lying in pieces on the floor. The friars woke up. When Bacon heard what it had said he struck Miles dumb for a month.",
-  "People in Oxford used to show you where Friar Bacon had worked. There was a tall old tower that stood right over the road on Folly Bridge, and it was called Friar Bacon's Study. It was pulled down in the 1700s. England never got its wall."
+  "Miles had been left to sit up with a head made of brass, and to wake his master if it spoke. His master was Friar Bacon, who had his study in a tower over the road at Folly Bridge. He and another friar, called Bungay, had built the head between them, and they'd had to raise the Devil to find out how to make it talk. It would speak within the month, the Devil told them, but if they didn't hear it before it had finished, all their work would be lost. If they did hear it, Bacon would be able to put a wall of brass around the whole of England.",
+  "They had watched it for three weeks without any rest, and they couldn't stay awake any longer. So they went to bed, and Miles played his pipe and drum and sang to keep himself from nodding off.",
+  "After a while there was a noise, and the head said, \"Time is.\"",
+  "Miles waited, but that was all. He thought his master would be angry if he was woken up for that, so he let him sleep, and made up a rude song about the head instead.",
+  "Half an hour later it said, \"Time was.\" Miles told it that he knew that already, and sang it another one.",
+  "Half an hour after that it said, \"Time is past.\" Then it fell down, with a terrible noise and flashes of fire, and the friars woke up in a room full of smoke. When it cleared they saw the head lying broken on the floor.",
+  "Bacon asked if it had spoken. Yes, said Miles, but it hadn't said anything much, and he could have taught a parrot to speak better in the time. He'd been waiting for it to tell him some long tale, and then he was going to call them.",
+  "If he had called them at the first two words, Bacon said, they would have been made for ever. He was so angry that he would have beaten Miles if Bungay hadn't held him back. He used his magic on him instead, and Miles couldn't speak a word for a whole month."
  ],
  "visit": "Folly Bridge is a public road over the Thames at the south end of St Aldate's, and the river path starts there. There's nothing left of the tower.",
  "grade": {
@@ -31,10 +35,10 @@
    "https://archive.org/details/b28034260_0002"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
-   "says": "The wall of brass, the head, Friar Bungay, the wood and the Devil, three weeks, Miles with his tabor and pipe, the three sayings, the fire, and struck dumb for a month",
+   "says": "The wall of brass, the Devil, three weeks, Miles with his pipe and drum, the three sayings, the smoke, and struck dumb for a month",
    "src": "https://archive.org/details/earlyenglishpro09thomgoog"
   },
   {

@@ -7,12 +7,15 @@
  "era": "October 1649",
  "lat": 51.8455,
  "lon": -1.36,
- "tag": "They cut up the King's oak for firewood, and something in the house threw it back at them",
+ "tag": "King Charles was dead, but something in his house wouldn't let Parliament's men sleep",
  "text": [
-  "King Charles had been dead for nine months when Parliament sent its commissioners to Woodstock to see what his house was worth. They slept in the King's bedroom and cooked in it, and they brewed beer in the council chamber. There was an old tree in the park that everybody called the King's Oak. They dug that up by the roots, so that there would be nothing left with the King's name on it, and stacked the wood in the dining room.",
-  "On the third night, 16 October 1649, something like a dog got under the beds and gnawed at the ropes. The next night all the wood of the King's Oak was moved out of the dining room and hurled about. The beds were lifted up at one end and dropped. After that it came every night, or nearly. It threw plates at their heads, and stones, and the bones of horses, and glass came down like rain when none of the windows was broken. The servants had a tub of green ditchwater tipped over them in bed. A hoof came out of nowhere and kicked a candle across the room. The man who'd seen it drew his sword, and something took it out of his hand and knocked him down with it. Some poachers who were out in the park that night ran away and left their ferret down a hole.",
-  "By the first week of November they had all gone. Other people slept in the King's rooms after that and weren't disturbed at all, and so in Woodstock they called it the Just Devil. The house was pulled down when Blenheim Palace was built.",
-  "There was a pamphlet, a hundred years later, that said it had been a man called Joseph Collins, or Funny Joe. He'd got himself taken on as a servant, it said, and two friends of his had come and gone by a trap door in the ceiling, and dropped the stones and the glass and the ditchwater through it. The bangs were gunpowder, and the part about the hoof wasn't true. But nobody has ever been able to show that there was a Funny Joe. And long before that Dr Plot, who wrote the history of Oxfordshire, had asked one of the commissioners about it. He didn't want to talk about it, but he said that he couldn't deny it, and that it had all happened."
+  "Giles Sharp got down on the floor and looked under the bed for the dog. It was 16 October 1649, and he was a servant to the commissioners who had come to survey the royal manor house at Woodstock. King Charles had been executed that January, and they had moved into his own rooms. They'd even dug up the old tree in the park called the King's Oak and split it for firewood.",
+  "They had been sitting down to business when a big black dog came in howling, knocked over some chairs and went under the bed, where they could hear it gnawing at the cords. The door stayed shut for the next two or three hours. But when Giles looked there was no dog, only a plate of meat that one of the servants had hidden there, and it hadn't been touched. He swore on oath that it couldn't have been a real dog.",
+  "After that something came almost every night. The candles went out by themselves, and stones and broken glass and logs from the King's Oak were thrown around the rooms. Giles was tipped up in his bed with his feet above his head and then dropped, until he said he was sore to the bones.",
+  "On the first night of November there were bangs like cannon fire, and stinking green water came down on the commissioners in their beds. Giles lit a large candle, stood it in the doorway between the two bedrooms and sat watching it. He saw a hoof kick the candlestick into the middle of the room and scrape three times at the wick to put it out. He drew a sword, but an invisible hand pulled it away from him and hit him on the head with the handle, and he fell down as if he were dead.",
+  "Within a few days the commissioners had packed up and gone, and people called it the Just Devil of Woodstock.",
+  "About a hundred years later a pamphlet came out that said who the devil was. His real name was Joseph Collins, known in Oxford as Funny Joe, and he had taken the job under the name of Giles Sharp. He had gunpowder, two friends and a trapdoor in the bedroom ceiling that the commissioners never knew about. Nobody but him had seen the hoof, and he'd made it up.",
+  "The dog was real, though. She'd had puppies in that room the day before, and she had come back to look for them. Giles quietly let her out, and then he got down on the floor and looked under the bed."
  ],
  "visit": "The old house was in what is now the park of Blenheim Palace, near the big bridge over the lake. There's a charge to go in. Look up the opening times before you travel.",
  "grade": {
@@ -31,21 +34,21 @@
    "https://archive.org/details/b22022338"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
    "says": "13 October to the first days of November 1649; the King's rooms; the King's Oak dug up by the roots; the dog; the beds; trenchers, stones, glass and horse bones; the ditchwater; the hoof and the sword; the poachers' ferret; the just devil; every word true, said a commissioner",
    "src": "https://archive.org/details/naturalhistoryof00plotuoft"
   },
   {
-   "says": "Joseph Collins, Funny Joe, two friends, the trap door and the gunpowder; the hoof made up",
+   "says": "Giles Sharp under the bed, the plate of meat, the candle and the hoof, Joseph Collins or Funny Joe, two friends, the trapdoor and the gunpowder, and the dog that had puppies in the room",
    "src": "https://archive.org/details/b22022338"
   }
  ],
  "im": {
   "f": "what-left-old-palace-woodstock-1714",
-  "w": 1100,
-  "h": 692,
+  "w": 1009,
+  "h": 683,
   "c": {
    "a": "F. L. Griggs after an old print, in Highways and Byways in Oxford and the Cotswolds, 1905",
    "l": "Out of copyright",

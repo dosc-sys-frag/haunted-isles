@@ -1,25 +1,27 @@
 {
  "id": "majorweir",
  "nat": "Scotland",
- "n": "Major Weir's stick",
+ "n": "Major Weir's house",
  "pl": "West Bow, Edinburgh",
- "k": "folk",
- "era": "1670 to about 1780",
+ "k": "haunt",
+ "era": "1670 to the 1770s",
  "lat": 55.9489,
  "lon": -3.1936,
- "tag": "It answered the door for him, and it walked in front of him down the street with a lantern",
+ "tag": "Nobody dared to live in Major Weir's house for a hundred years after they'd burnt him",
  "text": [
-  "Major Weir was the holiest man in Edinburgh. He was very tall, and he had a big nose and a black cloak, and looked at the ground when he walked. People crowded into his house in the West Bow to hear him pray. But he could only do it if he was leaning on his stick. Afterwards everybody remembered things about that stick. He could send it to the shop by itself. It answered the door. On dark nights they had seen it going down the Lawnmarket in front of him with a lantern.",
-  "In 1670, when he was old, he stood up and said that he'd done terrible things all his life. It was all true, and some of it was about his own sister. Nobody believed him at first, and it was some time before he could get anybody to arrest him. When they asked him to pray he only screamed. They burnt him, and they threw the stick on the fire after him, and people who were there said that it twisted about, and it was a long time burning. His sister had lived with him all that time. She said that the power was all in the stick. She was out of her mind by then, and they hanged her.",
-  "The house stood empty for more than a hundred years, because nobody would live in it. It was all lit up at midnight, and you could hear dancing, and somebody spinning. The Major used to come out of the alley on a black horse, and the horse had no head. Now and then a coach and six came down the Bow in the small hours and stopped outside, and after a few minutes it went away again.",
-  "In about 1780 an old soldier and his wife took it, because it was cheap. They were lying in bed on the first night, with a little light still coming from the fire. A calf came in. It put its front feet up on the end of the bed and looked at them for some time. Then it went away. So did they, in the morning. People thought that the house had been pulled down a long time ago, but in 2014 it was reported that a bit of it is still there, inside the Quaker Meeting House. They use it for the lavatories."
+  "William Patullo was poor and fond of a wild life, and he was glad to get a house in Edinburgh at a very low rent. It was cheap because nobody had dared to live in it for a hundred years. William had been a soldier and had travelled, and he didn't take much notice any more of the stories that people told about it.",
+  "Everybody else in the city had grown up with them. The house had belonged to Major Weir, who was so famous for his praying that people came to his home to hear him, and who always leaned on a black staff while he did it. Then he fell ill and confessed to terrible things, and in 1670 he was strangled and burnt, and his staff was thrown into the fire after him. Nobody would live in the house after that, but people saw it full of lights at midnight, and heard dancing and howling inside, and the sound of somebody spinning. Some nights the Major himself came out of the alley beside it and galloped off up the street, and the black horse that he was riding had no head.",
+  "So when word got round in the 1770s that William and his wife were moving in, all of Edinburgh wanted to know how they would get on.",
+  "On their first night they lay awake in bed, both a little afraid. The fire had burned down to its embers, which gave only a dim light, and there wasn't a sound. Then they saw something coming towards them, and it had the shape of a calf. It came right up to the bed, put its front feet on the frame and looked at them.",
+  "It went on looking at them for several minutes. Then it got down and went slowly away, fading until they couldn't see it any more.",
+  "William and his wife left in the morning, and for another fifty years nobody else tried to live there."
  ],
  "visit": "The Quaker Meeting House on Victoria Terrace is where part of the house is said to be. It's a place of worship, so look from outside.",
  "grade": {
-  "last": "About 1780",
-  "by": "William Patullo and his wife",
+  "last": "In the 1770s, on William Patullo's first night there",
+  "by": "William Patullo, who had been a soldier, and his wife, lying awake in bed",
   "temper": 1,
-  "place": 1
+  "place": 0
  },
  "src": [
   [
@@ -31,10 +33,10 @@
    "https://www.mercattours.com/blog-post/the-wizard-and-the-water-closet"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
-   "says": "The stick, the lantern, the burning, the lights and the coach, and the night that somebody moved in",
+   "says": "The staff, the burning in 1670, the lights, the dancing and the spinning, the horse with no head, the hundred years empty, and the first night of William Patullo and his wife in the 1770s",
    "src": "https://archive.org/details/traditionsofedin00chamuoft"
   },
   {

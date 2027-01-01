@@ -433,5 +433,35 @@
   "kind": "place",
   "try": [],
   "note": "The wood above Gloddaeth Hall, bare trees or mist"
+ },
+ {
+  "place": "burryman",
+  "kind": "place",
+  "try": [],
+  "note": "The Burry Man himself, in the street with his helpers. Wikimedia Commons has two or three (Oliver Benton, 2013, and Michael Mabbott), and it refused every search on 1 January 2027"
+ },
+ {
+  "place": "carabrownie",
+  "kind": "place",
+  "try": [],
+  "note": "Cara House or the beach on Cara, at dusk or in mist"
+ },
+ {
+  "place": "ewenlittlehead",
+  "kind": "place",
+  "try": [],
+  "note": "Loch Sguabain and its little island in Glen More, in bad weather"
+ },
+ {
+  "place": "pennygown",
+  "kind": "place",
+  "try": [],
+  "note": "The ruined chapel at Pennygown, with no roof"
+ },
+ {
+  "place": "oldmansgrave",
+  "kind": "place",
+  "try": [],
+  "note": "The headstone in the beech wood above Crowell, or the wood in winter"
  }
 ]

@@ -7,18 +7,19 @@
  "era": "The 1500s",
  "lat": 56.4089,
  "lon": -5.8417,
- "tag": "He'd win the battle if there was butter for breakfast, but he wasn't allowed to ask for it",
+ "tag": "Ewen Maclaine would win his battle if there was butter on the table at breakfast, but he wasn't allowed to ask for it",
  "text": [
-  "Ewen Maclaine lived on an island in Loch Sguabain with a wife who couldn't stand him. He'd quarrelled with his father about the land, and there was going to be a battle about it in the morning. That evening he went for a walk. There was a fairy woman at the stream, washing shirts and singing, and he crept up behind her and asked her whose they were. She said that they belonged to his men, the ones who were going to be killed.",
-  "He asked if he was going to win. She told him that he would, as long as there was butter on the table at breakfast without anybody asking for it. If there wasn't, he'd lose. She said that even after he was dead he'd have to come and warn his family, every time that one of them was going to die.",
-  "In the morning his wife sent in curds and milk. She didn't send any spoons. She said that they could put on hens' beaks and peck it up. Ewen sat there and waited. He rubbed his shoes together. He said that it was getting late, and that they ought to be off, and that it was a pity to go without a proper breakfast. In the end he threw one of his shoes at the wall and shouted for the butter. When it came he said that it was no use now, and he opened the dairy door and let the dogs in to eat everything, and went off to fight with nothing inside him. They lost.",
-  "Somebody took the top of his head off with one swing of a sword. He didn't fall. He jumped on his horse, a small black one with a white spot on its forehead, and it ran for miles with him sitting up on its back.",
-  "He's still on it. When a Maclaine of Lochbuie is dying you can hear him go past the house. He sits a bit to one side, and the horse leaves round holes in the ground, as if it had wooden legs. A strong man called Maclean met him one night on the road to Salen. Ewen didn't say anything. He got hold of him to take him away, and Maclean hung on to a young birch tree, and they pulled each other round and round, and the roots came up one after another. There was only one root left when the cock crew, and Ewen had to let go and leave him there. People used to go and look at the tree. It was twisted like a rope."
+  "Early on the morning of the battle, Ewen Maclaine went out walking and found a fairy woman at the boundary stream, washing shirts and singing. He asked her whose they were, and she said they belonged to his men who were going to be mortally wounded. So he asked if he would win. She told him he would, if he and his men were given butter at breakfast without asking for it. If they had to ask, he'd lose.",
+  "Ewen lived on a little island in Loch Sguabain with a wife he didn't get on with. She'd pushed him into asking his father for more land, and it had ended with Ewen hitting the old man on the side of the head. Now his uncle, the chief of Duart, was marching through Mull with his men to capture him or kill him.",
+  "Breakfast came in, and it was curds and milk in broad dishes. Ewen waited. He rubbed his shoes together and said it was about time to be going, and he dropped every hint he could think of without saying the word. Still no butter came. In the end he threw his shoe down the length of the house and shouted for it, and then of course his wife sent it in. It was no use to him by then. He kicked open the door of the milk house, let the dogs in, and went off to fight with his breakfast untouched.",
+  "His men hadn't eaten either, and they lost. They fought in Glen More, not far from the loch, and a broadsword took off the top of Ewen's head. He should have dropped down dead, but he jumped on his horse, a small black one with a white spot on its forehead, and rode away.",
+  "The woman at the stream had told him one more thing before she left. He had asked her whether he'd come back alive, and she wouldn't give him a straight answer, but she said that he would go about warning his family whenever one of them was near death. He has been doing it ever since. When a Maclaine of Lochbuie is dying they hear him ride past the house, and sometimes he comes to the door. He sits lopsided on the horse, and it leaves round hoofprints, as if it had wooden legs.",
+  "He even goes over the sea to do it. In the nineteenth century a woman who lived on the Mull coast said that when she was young she'd often heard him gallop past in the evening, and had seen the sparks from the hooves as he rode down to the shore. There were a few Maclaines living out on Tiree, and he was on his way to tell them."
  ],
  "visit": "You can see the loch, and the island that he lived on, from the road through Glen More. It's a narrow road, so only stop where there's a place to pull off.",
  "grade": {
-  "last": "The 1800s",
-  "by": "A strong man called Maclean",
+  "last": "In the 1800s, by a woman on the coast of Mull",
+  "by": "A woman on the coast of Mull, who heard him gallop past her house and saw the sparks",
   "temper": 2,
   "place": 1
  },
@@ -36,15 +37,11 @@
    "https://mull-historical-society.co.uk/daily-life/castles-fortifications/crannogs/caisteal-eoghainn-a-chinn-bhig/"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
-   "says": "The fairy woman, the butter, the curds, the shoe, the horse, the hoof marks and the birch tree; people had heard him in the 1800s",
+   "says": "The fairy woman, the butter, the uncle, the shoe, the horse, the hoof marks, and the woman who heard him riding down to the shore on his way to Tiree",
    "src": "https://archive.org/details/witchcraftsecon00campgoog"
-  },
-  {
-   "says": "The 1500s, and the horse that ran on",
-   "src": "https://thehazeltree.co.uk/2015/05/16/glen-more-and-the-headless-horseman"
   }
  ],
  "im": {

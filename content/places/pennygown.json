@@ -7,15 +7,18 @@
  "era": "Told by the 1800s",
  "lat": 56.5195,
  "lon": -5.8925,
- "tag": "Two men shut themselves in with a fire, and wouldn't stop until the Devil came",
+ "tag": "Two men shut themselves in this barn to make the Devil come to them",
  "text": [
-  "There used to be a thing that you could do in the Highlands if you wanted to be rich, and hardly anybody ever dared. You shut yourself in somewhere with a big fire and roasted cats, alive, one after another, and you never stopped, whatever happened. In the end the Devil would come himself to make you leave off. People only knew of three times that it had been done. One of them was in the big barn at Pennygown.",
-  "It was a man called Lachlan who did it, and his friend Allan was with him. Other cats came in when they heard the noise. They sat along the beams until there was no more room, all of them howling. The biggest one spoke. It said that its brother was on his way, and Lachlan very nearly lost his nerve. \"Whatever you see or hear,\" said Allan, \"keep the cat turning.\" People in Mull still said that to each other hundreds of years later, when somebody was thinking of giving up.",
-  "Then the brother came, and all the others stopped to let him talk. He was called the Ear of Melting. He knew Lachlan's name, and his father's, and his grandfather's. \"That is bad treatment of a cat,\" he said. He jumped down on to the floor, and Lachlan hit him on the head with the hilt of his sword, and he turned into the Devil. He asked them what they wanted. They told him. He went out through the door shouting it, \"Prosperity! Prosperity! Prosperity!\"",
-  "They got it. Lachlan was a rich man, and he lived to be old. When he was dying his nephew came to see him with his shoes full of water. He'd met Allan on the road, he said, and Allan had been dead for years. He'd had to keep crossing the stream to get away from him. Allan was in hell, and he was waiting for his friend. Lachlan thought about it. If they had three good swords between them down there, he said, there wasn't a devil in the place that they couldn't take prisoner.",
-  "The chapel at Pennygown is on the shore, with no roof. Three lairds in turn tried to put one on it, and every one of them died before it was finished."
+  "Lachlan and his friend Allan once shut themselves up in the big barn at Pennygown to raise the Devil. The way to do it was to roast cats alive on spits over a blazing fire, and that's what they did.",
+  "Other cats began to come in and join in the howling, until the beams over their heads were crowded with them. The noise was nearly too much for Lachlan. \"Whatever you see or hear,\" Allan told him, \"keep the cat turning.\"",
+  "At last a huge cat called the Ear of Melting came in along the beams, and all the others went quiet. \"Dun Lachlan, son of Donald, son of Neil,\" it said, \"that is bad treatment of a cat.\"",
+  "They carried on. The Ear of Melting sprang down to the floor, and Lachlan hit it on the head with the hilt of his sword. At once it turned into the Devil, who asked them what they wanted. Lachlan asked for riches, and a long life to enjoy them. The Devil rushed out through the door shouting, \"Prosperity! Prosperity! Prosperity!\" and Lachlan got everything he'd asked for.",
+  "He was an old man on his deathbed, and Allan was long dead, when his nephew decided to frighten him into repenting. The nephew walked through a stream near the house and came in with his shoes full of water, and Lachlan asked him why they were wet.",
+  "He said that he'd met Allan outside, and that he'd had to keep crossing the stream to get away from him, because the dead can't cross running water. Allan was in hell, he said, and was waiting there for Lachlan, who would have to join him if he didn't repent.",
+  "Lachlan thought about the two of them being down there together. If they had good swords that wouldn't bend or break, he said, they'd take every devil in the place prisoner.",
+  "His nephew gave up after that."
  ],
- "visit": "The chapel is beside the main road, about two miles from Salen, in a burial ground that's still used. It's always open.",
+ "visit": "Look for the old chapel at Pennygown, which is beside the main road about two miles from Salen, in a burial ground that's still used. It's always open.",
  "grade": {
   "last": "",
   "by": "",
@@ -26,25 +29,13 @@
   [
    "J. G. Campbell, Superstitions of the Highlands and Islands, 1900",
    "https://www.gutenberg.org/ebooks/61730"
-  ],
-  [
-   "J. G. Campbell, Witchcraft and Second Sight, 1902",
-   "https://archive.org/details/witchcraftsecon00campgoog"
-  ],
-  [
-   "Mull Historical and Archaeological Society",
-   "https://mull-historical-society.co.uk/churches/churches-2/pennygown/"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
-   "says": "The cats, the Ear of Melting, what they asked for, the nephew and the three swords",
+   "says": "Lachlan and Allan, the cats, the Ear of Melting, what Lachlan asked for, the nephew's wet shoes and the swords",
    "src": "https://www.gutenberg.org/ebooks/61730"
-  },
-  {
-   "says": "The three lairds who tried to roof the chapel",
-   "src": "https://mull-historical-society.co.uk/churches/churches-2/pennygown/"
   }
  ],
  "im": {

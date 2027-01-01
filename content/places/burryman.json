@@ -7,12 +7,13 @@
  "era": "Every August",
  "lat": 55.9901,
  "lon": -3.3985,
- "tag": "He's covered in burrs from head to foot, and he has to walk round the whole town",
+ "tag": "Once a year a man covered from head to foot in burrs walks round this town, and nobody knows why",
  "text": [
-  "On the second Friday in August a man goes into the pub at South Queensferry early in the morning, and they stick eleven thousand burrs on him. They're the kind that catch on your coat. They don't need any glue. They cover his arms and his legs and the whole of his face, and leave two holes for his eyes and a small one for his mouth, and he has a hat made of flowers. He can't sit down, and he can't put his arms by his sides. He holds on to two poles with flowers on them, and somebody walks on each side of him to help him keep them up.",
-  "He goes round the whole town like that, about nine miles, until six in the evening. Everybody has to give him whisky, and he drinks it through a straw. There are about thirty stops. Small children scream when they see him. It has to be a man who was born there. If one of his burrs falls off, people pick it up and keep it.",
-  "An old man in 1851 said that his mother had seen it when she was a girl, in 1746, and that it was just the same. Walter Scott tried to find out what it was for, and he couldn't. Some people in the town will tell you that he came up out of the sea. Some say that he takes all the town's bad luck away with him.",
-  "They had one at Buckie as well, up on the Moray coast, and there they knew exactly what it was for. When there weren't any herring the fishermen got hold of the man who made the barrels, and put him in a flannel shirt with burrs all over it, and wheeled him through the streets in a barrow, to make the fish come."
+  "If you're standing on the High Street at South Queensferry on the second Friday in August, you'll hear a bell, and a shout of \"Hip hip hooray, it's the Burryman's day!\" Then the door of the Staghead Hotel opens and something comes out that looks like a bush walking about.",
+  "It's the size of a big man, and it's covered from head to foot in thousands of prickly burrs. Where its face should be there are only small holes for the eyes and mouth. It has flowers on its head, and it holds its arms straight out to the sides, gripping a pole in each hand. It can't walk properly, so two helpers bring it stiffly along the street towards you.",
+  "Small children are terrified of it, but everybody else is pleased to see it, because it's supposed to bring good luck. Within a few minutes somebody is holding up a glass of whisky, and it drinks through a straw. It isn't allowed to refuse one, and there are about thirty stops to go, including every pub in the town.",
+  "Ask people in the town what it is and they'll tell you that nobody knows. They didn't know in 1851 either, when a book was written about the place, and by then it had been coming out once a year for more than a century. Sir Walter Scott had already tried to find out and got nowhere. There's a man in the town now who'll tell you that it's something that came up out of the sea, holding on to its two poles.",
+  "It walks for nine hours and seven miles, and in the evening a piper plays it back to the Staghead, where they cut the burrs off. Only somebody born in South Queensferry can be the Burry Man. In August 2024 it was a man called Andrew Taylor, who was hot and sore by then, and made a speech to thank everybody. He was born in the Staghead Hotel, behind the same door that he'd come out of that day."
  ],
  "visit": "It's on the second Friday in August, from about nine in the morning, in the streets of the town. The Ferry Fair puts his route on its website. If you meet him, give him some money for luck.",
  "grade": {
@@ -27,6 +28,10 @@
    "https://www.ferryfair.co.uk/the-burry-man"
   ],
   [
+   "STV News, on the Burryman",
+   "https://news.stv.tv/east-central/locals-turn-out-to-celebrate-annual-tradition-of-the-burryman-parade"
+  ],
+  [
    "Thomas Orrock, a man of the town, 1880",
    "https://archive.org/details/forthaslyricsan00orrogoog"
   ],
@@ -35,7 +40,7 @@
    "https://unherd.com/2024/08/my-day-with-the-burryman/"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
    "says": "The burrs, the flowers and the walk",
@@ -72,5 +77,13 @@
    }
   ]
  },
- "ex": null
+ "ex": null,
+ "hear": {
+  "by": "something comes out that looks like a bush",
+  "cap": "The Burry Man resting in a pub with his helpers, photographed by Homer Sykes in 1971",
+  "to": [
+   "See the photograph",
+   "https://artcollection.culture.gov.uk/?p=10468"
+  ]
+ }
 }
