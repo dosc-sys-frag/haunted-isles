@@ -1,18 +1,19 @@
 {
  "id": "brightling",
  "nat": "England",
- "n": "The Cruttendens' fires",
+ "n": "The fires at Brightling",
  "pl": "Brightling, East Sussex",
  "k": "haunt",
  "era": "About 1660",
  "lat": 50.9639,
  "lon": 0.3984,
- "tag": "An old woman told the servant girl that the house would burn, and what would happen to her if she told anybody",
+ "tag": "An old woman told the servant girl that the house would burn, and that the Devil would tear her to pieces if she told anybody",
  "text": [
-  "Some time around 1660, at about noon on a Monday, an old woman came to Joseph Cruttenden's house at Brightling and spoke to the servant girl. Terrible things were going to happen to her master and mistress, she said, and their house would be burned. If the girl told them, the Devil would tear her to pieces. So she kept quiet.",
-  "That night somebody threw dirt at the Cruttendens as they lay in bed. They couldn't see who it was. It stopped while they got up and prayed, and as soon as they lay down again it went on. The next day one end of the house caught fire. They raked it out and it started in another place, and then in another, and it burned the whole house to the ground without ever making a flame. The man who owned it let them have a different house, and when they carried their things in, that began to burn as well, and nobody could put it out until everything had been thrown out again.",
-  "After that nobody would take them in, and they lived in a sort of hut. People came from all round to see them. Dishes and knives and pieces of brick flew at them, and two ministers who came to pray had a knife and a bowl thrown at them too. A horseshoe hit Cruttenden, and somebody picked it up and put it out of the way. In front of about a hundred people the horseshoe got up by itself and went back and hit him again. Mrs Cruttenden sent some flour to a neighbour to be made into bread, and the dough came out of the oven just as it had gone in, as soft as butter.",
-  "People asked Cruttenden what he'd done, and he owned up that he had been a thief, and had used his religion to hide it. Four ministers kept a fast for him, and after that it stopped. By then the girl had told them about her visitor. They sent for an old woman from near by, and watched her for a day and a night, and asked the girl if it was the same one. She said that it was like her, but she wouldn't swear to it."
+  "One Monday in about 1660, around noon, an old woman came to the servant girl at Joseph Cruttenden's house in Brightling and told her what was going to happen there. Her master and mistress were in for a terrible time, she said, and their house would be set on fire. No harm would come to the girl as long as she kept it to herself, but if she said a word, the Devil would tear her to pieces. The girl didn't tell anyone.",
+  "That same night, when the Cruttendens were in bed, dirt and dust came flying at them, and they couldn't tell where it was coming from. It stopped while they got up and prayed. At noon on Tuesday it started again, and before dark one end of the house had caught fire. They put it out there and it began in another place, and then in another, until the whole house had burned to the ground. People who were there said that it had burned without any flames.",
+  "On the Thursday their landlord, Colonel Busbridge, let them have another of his houses in the parish. As soon as their belongings were carried in, the trouble began there too, and then that house caught fire. Plenty of people tried to put it out and couldn't, until the Cruttendens' things were thrown outside, and then it went out almost by itself.",
+  "After that nobody dared let them through the door, and they had to live in the open under a sort of hut. Pewter dishes, knives and bits of brick came flying at them there. Two ministers went to pray with them, and a knife glanced past the chest of one of them. Then a horseshoe struck Joseph Cruttenden, and somebody picked it up and put it to one side. It rose again on its own, with a hundred people standing there, and flew straight back and hit him a second time.",
+  "It was only after all this that the girl told her mistress about the old woman, and what she'd said would happen to her if she ever told."
  ],
  "visit": "Nobody knows now where the Cruttendens' house was. The pin is on the village.",
  "grade": {
@@ -31,7 +32,7 @@
    "https://archive.org/details/glimpsesofouranc00flee"
   ]
  ],
- "checked": "2026-12-26",
+ "checked": "2027-01-01",
  "claims": [
   {
    "says": "The Monday, the old woman, the dirt and dust, the fires that did not flame, Colonel Busbridge's other house, the hut, the ministers, the knife and the bowl, the horseshoe before a hundred people, the thief, the woman watched for twenty-four hours, the fast, the meal; before 1662, when Mr Bennett lost the living",
@@ -47,14 +48,28 @@
   }
  ],
  "im": {
-  "f": "brightling-stile",
-  "w": 640,
-  "h": 480,
+  "f": "village-burning-at-night-1600s-painting",
+  "w": 1400,
+  "h": 982,
   "c": {
-   "a": "nick macneill",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/2788951"
-  }
+   "a": "Painter not known, 1600s, from Wikimedia Commons",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/62216284-c8ae-5801-8321-9c31a5d57ad1.jpeg"
+  },
+  "cap": "Houses burning at night, in a painting from the 1600s. It isn't Brightling",
+  "x": [
+   {
+    "f": "brightling-stile",
+    "w": 640,
+    "h": 480,
+    "c": {
+     "a": "nick macneill",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/2788951"
+    },
+    "cap": "A stile on a footpath at Brightling"
+   }
+  ]
  },
  "ex": null
 }

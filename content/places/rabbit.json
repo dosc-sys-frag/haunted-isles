@@ -7,13 +7,15 @@
  "era": "Told in 1897",
  "lat": 50.51276,
  "lon": -4.82117,
- "tag": "It looks like somebody's pet, and when the moon's bright it follows people home",
+ "tag": "A stranger in the pub said that he'd shoot the white rabbit that came out by the churchyard, so they lent him a gun",
  "text": [
-  "If there's a bright moon you might see a white rabbit beside the churchyard wall at Egloshayle, playing in the grass where the lane meets the main road. It has long ears and pink eyes, and it isn't afraid of anybody. It sits up and looks at you. Nobody who lives there would ever touch it. If it comes hopping along behind them they walk a bit faster.",
-  "A postman was late one night, and it followed him, and he couldn't make it go away. He was so frightened that he hit it as hard as he could with his stick. He felt the stick come down on its back. It was the stick that broke. It went into splinters, as if he'd hit a rock, and the rabbit was still there.",
-  "Some young men were drinking at the inn in Wadebridge, and somebody told a stranger about the rabbit. He thought that it was the silliest thing he'd ever heard, and he said that he'd go and shoot it. There was a gun on the wall, and they loaded it for him, and stood at the door and watched him go off over the bridge in the moonlight, whistling. Then they went in and sat down, and none of them felt like drinking. After a while they went after him.",
-  "They were nearly at the church when they heard a shot and a scream. There was nobody in the road, and nobody in the lane. They called him. Then one of them climbed over the churchyard wall, and he was lying on the other side of it, dead. The gun was beside him, and he'd been shot with it.",
-  "He's been seen there since, leaning on the wall and taking aim at something in the long grass."
+  "The stranger had been drinking all evening with a crowd of young men at the biggest inn in Wadebridge, and they'd all had plenty by the time somebody mentioned the white rabbit. It came out by the churchyard wall at Egloshayle, just over the bridge, on nights when the moon was bright. It was a pretty thing with long ears and pink eyes, like a child's pet that had got out of its hutch, and if you walked past, it would sit and look at you without any fear at all. Nobody who lived there would have dreamed of touching it.",
+  "The stranger thought this was the silliest story he'd ever heard. What harm could a rabbit do anybody? He'd like nothing better, he said, than to shoot it.",
+  "He might have thought again if he'd known about the postman. That poor man was out late when he found the rabbit lolloping along at his heels, and he couldn't shake it off. In the end he lost his head, turned round and hit it with his oak stick, as hard as he could. He felt the blow land on its soft back. The rabbit lolloped on as if nothing had happened, and the stick was in splinters.",
+  "One of the young men pulled back the shutter. The moon was full and the street was as bright as day. \"You'd best go now,\" he said. \"When the moon shines like this, you'll find the rabbit by the church.\" There was a gun hanging on the wall, so they took it down and loaded it for him, and crowded to the door to watch him go. He went off down the street whistling, and over the bridge.",
+  "The others went back to their bottles, but none of them could settle. It didn't seem right to have let him go alone when he had no idea of the danger, and before long they all set off after him, without a word. They were nearly at the church when they heard a shot and a loud cry.",
+  "They ran, but there was no sign of the man or the rabbit. They called his name up and down the lane and looked out over the marsh, where the moon was so bright that they'd have seen a moorhen move. Then one of them jumped over the churchyard wall, and shouted for the rest to follow. The stranger was lying on the other side, dead. One barrel of the gun had been fired, and the shot was in his own body.",
+  "That was a very long time ago, but people have seen him since. He leans over the low wall with the old gun in his hands, and he's aiming at something that moves quickly through the long grass."
  ],
  "visit": "The church is beside the road, a mile up the river from Wadebridge. If you see a rabbit, leave it alone.",
  "grade": {
@@ -32,7 +34,7 @@
    "https://archive.org/details/alongcamel0000unse"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
    "says": "All of it, as it was told in 1897",

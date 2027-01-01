@@ -7,17 +7,18 @@
  "era": "Roman to 1904",
  "lat": 51.0793,
  "lon": 0.955,
- "tag": "A man dug into the hill for treasure, and drowned sailors have guarded it ever since",
+ "tag": "Nobody from the marsh would dig into the hill, so the farmer paid a stranger double to do it",
  "text": [
-  "Romney Marsh used to be open sea, and Aldington Knoll stands above it on the edge of the old cliffs, a steep little hill with trees up its sides and a bare top. In 1755 some people dug into it. They found burnt human bones, and pieces of copper in strange shapes, some of them like horns. They knocked over some large stones as they went, which people said had been standing there like the ones at Stonehenge.",
-  "It was probably the grave of a Roman, and the copper may have come from a folding stool that was put in with him. In about 1904 the old people of Aldington told a writer called Charles Harper that a man had once gone up there after treasure, and that what he uncovered was the skeleton of a giant with a great sword.",
-  "Something very terrible happened to the man who found it. Harper doesn't say what it was. Ever since then the hill has been guarded by drowned sailors, who keep watch over the giant and his sword, and the people who live near the Knoll have agreed to leave it alone."
+  "The man with the shovel had come down from the Shires, and he was being paid double. Farmer Finn wanted the mound on top of Aldington Knoll levelled, and he hadn't been able to find anybody between Lydd and Lympne who would do it. They all knew that the Knoll was guarded by drowned sailors, let out of Hell to keep watch over it. Ships steered by that hill, and the drowned men meant to see that it stayed as it was.",
+  "The man from the Shires was a devil-may-care sort, and he took the job. He had a pick and a spade as well as the shovel, and he dug until ten and then muddled on a bit longer, until he turned up a sword. It was as long as a man. There was a skeleton with it, and the bones were enormous.",
+  "He could have stopped there, but he'd been hired to level the mound, and he went on digging all day, until the sun went down over Fairlight Bay. Behind his back the lamps were coming on and the marsh was going black. He kept digging. The red went out of the sky in the west, and then the wood went black too, and by then he was dead.",
+  "Nobody says what the drowned men did to him, only that it was something terrible. After that people left the Knoll alone. But where he'd dug, the white chalk was showing, and it shone so brightly in the dark that they could see it from ships out at sea, like the light at Calais."
  ],
  "visit": "The Saxon Shore Way passes close by, off the B2067 south of Aldington. We couldn't find out whether you can go up to the top, so keep to the path. It's a protected monument, and digging or using a metal detector there is against the law.",
  "grade": {
-  "last": "Some time before 1904",
-  "by": "The old people of Aldington, who told a visitor",
-  "temper": 4,
+  "last": "Only in the story",
+  "by": "The man who was digging into the hill, and nobody else was there",
+  "temper": 5,
   "place": 1
  },
  "src": [
@@ -28,9 +29,13 @@
   [
    "Kent Historic Environment Record, on the mound and the dig of 1755",
    "https://heritage.kent.gov.uk/Monument/MKE3801"
+  ],
+  [
+   "Ford Madox Hueffer, Aldington Knoll: the old smuggler speaks, in his Collected Poems",
+   "https://archive.org/details/collectedpoemsof00forduoft"
   ]
  ],
- "checked": "2026-12-26",
+ "checked": "2027-01-01",
  "claims": [
   {
    "says": "The Knoll guarded by drowned sailors, the gigantic skeleton with a great sword, the reckless digger, something very terrible; published 1904",
@@ -43,6 +48,10 @@
   {
    "says": "A Roman barrow and later beacon; perhaps a folding stool; scheduled monument",
    "src": "https://heritage.kent.gov.uk/Designation/DKE19017"
+  },
+  {
+   "says": "Farmer Finn, the man from the Shires on double pay, drowned men let out of Hell to watch the Knoll, the sword as long as a man, the great bones, dead at dark, and the chalk shining out to sea like Calais light",
+   "src": "https://archive.org/details/collectedpoemsof00forduoft"
   }
  ],
  "im": {

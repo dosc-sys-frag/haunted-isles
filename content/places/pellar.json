@@ -7,13 +7,12 @@
  "era": "Until 1856",
  "lat": 50.10066,
  "lon": -5.27578,
- "tag": "People came to her every spring to be made safe from witches, and she'd learnt it from her family, who'd learnt it from a mermaid",
+ "tag": "A pellar could take a witch's spell off you, and every spring Tammy Blee rode round Cornwall keeping people safe",
  "text": [
-  "A pellar was somebody who could take a spell off you, and in the first half of the 1800s the most famous one in Cornwall was a woman at Helston called Tammy Blee. People went to see her at the end of March. The sun was coming back then, and there were twelve hours of daylight, and that was when a pellar was strongest. You paid her, and she made you safe from witches for a year.",
-  "What you took home was a piece of parchment, two or three inches long, folded up in a little bag. You wore it on your chest. An old lady who had one died, and somebody looked inside. There was a drawing of a thing like a bird with four wings. It was sitting on a big egg, and it was holding out a smaller one with its foot. Underneath was one of the names of God. Others had five words on them, SATOR AREPO TENET OPERA ROTAS, written in a square, so that you can read them forwards or backwards or up or down. The pellars couldn't have told you what any of it meant.",
-  "If you were too ill to come, Tammy got on her horse and brought you your parchment, and it was put in your pillow. She found thieves as well. If you'd had something stolen, you only had to tell people that you were going to the pellar, and quite often it was given back.",
-  "She had a husband who did it too, called James Thomas. He had to leave that part of Cornwall in a hurry when the magistrates were after him. She said that he'd never been any good without her, because she was the one with the real pellar blood.",
-  "She said that she came from an old family of pellars, and the first of them was a man from Cury, near the Lizard. He found a mermaid in a pool with the tide going out, and he carried her down to the sea on his back, and she gave him three wishes. He didn't ask for money. He wanted to be able to break spells, and cure people, and catch thieves. She gave him her comb, so that he could call her if he needed to know anything else. In the 1860s the family still had it, and they'd show it to you. Some people said that it was a bit of a shark's jaw."
+  "Every spring, when the sun was getting strong again, old Tammy Blee of Helston got on her horse and rode round the far west of Cornwall to keep people safe from witches. She was a pellar, which meant that she could take a spell off you, and she said that the power was in her blood. The sun made a pellar stronger, people said, so the time to go was the end of March, when the days were getting longer. You had your protection renewed then, and it lasted you a year. People who could travel went a score of miles or more to the pellar and paid well for it. Tammy rode out afterwards to the ones who couldn't.",
+  "The protection was a little bag with charms folded up inside it. You wore it on the breast, or if you were bedridden it was put into your pillow. The paper round the charms usually said, \"By the help of the Lord these will do thee good.\" The pellars didn't know what the words and signs on the charms meant. They had been handed down from wise men a very long time ago, and the pellars were sure that they were powerful, and that was enough.",
+  "One old lady in the west of Cornwall wore hers until she died, and it was found on her breast, a small silk bag with several charms in it. One of them was a piece of parchment about three inches square. At the top was the word NALGAH, and under that was a drawing in pen and ink of a thing with four wings. It was something like a bird, but its head wasn't a bird's head at all. It was sitting on a large egg, and it was holding a smaller one in its foot. A well-known pellar who was told about it said that Nalgah was the name of the creature.",
+  "On the back, in large letters, were the names of God, Jehovah and Elohim and Adonay, one under another. The last line was in plain English. It said, \"Have mercy on a poor woman.\""
  ],
  "visit": "Helston is an ordinary market town, and nobody knows which house was hers. A portrait of her belongs to the Royal Cornwall Museum in Truro.",
  "grade": {
@@ -28,23 +27,15 @@
    "https://www.gutenberg.org/ebooks/75799"
   ],
   [
-   "Robert Hunt, Popular Romances of the West of England, 1865",
-   "https://archive.org/details/popularromanceso00huntuoft"
-  ],
-  [
    "Robert Hunt, the second series, 1865",
    "https://www.gutenberg.org/ebooks/59033"
   ]
  ],
- "checked": "2026-12-27",
+ "checked": "2027-01-01",
  "claims": [
   {
    "says": "The end of March, the parchment, the bird, the five words and the pillow",
    "src": "https://www.gutenberg.org/ebooks/75799"
-  },
-  {
-   "says": "The mermaid, the comb and the shark's jaw",
-   "src": "https://archive.org/details/popularromanceso00huntuoft"
   },
   {
    "says": "Her husband, and the real pellar blood",
@@ -63,9 +54,9 @@
   "cap": "A charm like the ones the pellars gave out. The magic word gets shorter until there's only one letter left",
   "x": [
    {
-    "f": "witches-their-way-through-night-book",
-    "w": 693,
-    "h": 1100,
+    "f": "witches-riding-through-the-night",
+    "w": 673,
+    "h": 1075,
     "c": {
      "a": "George Cruikshank, in Robert Hunt, Popular Romances of the West of England",
      "l": "Out of copyright",

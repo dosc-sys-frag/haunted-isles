@@ -9,10 +9,11 @@
  "lon": 0.5244,
  "tag": "The statue in the church got up one night and walked into town to wake the parish clerk",
  "text": [
-  "A drowned man was washed up by the river at Chatham, and some kind people buried him in the churchyard. That night the statue of Our Lady that stood in the church got down from her place and walked into the town, which was a good way off, to the house of the parish clerk, and made a noise at his window until he woke up. He asked who was there, and he wasn't very polite about it. She said that she was Our Lady of Chatham, and he had to get up.",
-  "She said that they'd buried a sinner close to her, and that he was grinning at her. She couldn't bear it. If he stayed where he was she'd have to go, and there'd be no more miracles. So the clerk got up and went with her. She wasn't used to walking, and on the way back she got so out of breath that she had to sit down in a bush. There was a green path afterwards the whole way from his house to the church, where the two of them had been, and people in the town used to take visitors to see it.",
-  "They dug the man up, and carried him down to the river, and threw him back in. She went back to her place in the church, and the clerk went home to bed.",
-  "But the body didn't go out to sea. It floated up and down until the people of Gillingham, which is the next parish, saw it and took it out, and buried it in their own churchyard. They had a cross there that had been working miracles too, and it never worked another. The old people who told all this to William Lambarde, in about 1570, said that the earth where they had put him began to sink, and that it never stopped sinking."
+  "The parish clerk of Chatham lived in the town, a good distance from St Mary's church, and he was asleep in bed when a noise at his window woke him. He shouted out, rather roughly, to ask who was there. The answer came back that it was Our Lady of Chatham, whose statue stood in the church and was famous for its miracles. The clerk changed his tone at once, and asked her very mildly what had brought her.",
+  "She had come about a dead man. His body had been washed ashore in the parish, probably from a shipwreck, and some kind people had buried him in the churchyard, close to her shrine. She told the clerk that he was a sinful person, and that she couldn't bear to look at his ghastly grin. If he wasn't moved she would leave Chatham, and there would be no more miracles. She wanted the clerk to come with her now, and help her to dig him up and throw him back in the river.",
+  "The clerk got up and went with her. But Our Lady wasn't used to walking, and before they reached the church she was so out of breath that she had to sit down in a bush and rest. The way they went that night stayed green ever afterwards, and the people of the town used to point out the path, and the place where she'd sat.",
+  "When she had got her breath back they went on to the churchyard. They dug the man up and carried him down to the water where he'd first been found, and in he went. Our Lady went back into her shrine, and the clerk crept home to get what was left of his night's sleep.",
+  "The dead man floated up and down the river, as he had before, until the people of Gillingham caught sight of him. Gillingham is the next parish, and the church there had a cross in it that worked miracles as well. They took him out of the water and buried him in their own churchyard, and from that day the cross never worked another. The ground where they'd laid him began to sink, and it went on sinking for ever after."
  ],
  "visit": "The old church of St Mary stands above the river on Dock Road. It isn't used as a church any more. The statue was destroyed long ago.",
  "grade": {
@@ -31,7 +32,7 @@
    "https://www.british-history.ac.uk/survey-kent/vol4/pp191-226"
   ]
  ],
- "checked": "2026-12-26",
+ "checked": "2027-01-01",
  "claims": [
   {
    "says": "The whole story, received by tradition from the elders: the drowned man, the clerk's window, the ghastly grinning, the bush, the green path, the river, Gillingham's rood, the ground that sank for ever after; 1570",
@@ -43,14 +44,28 @@
   }
  ],
  "im": {
-  "f": "chatham-old-church",
-  "w": 640,
-  "h": 458,
+  "f": "stangate-creek-medway-turner-1827",
+  "w": 1400,
+  "h": 926,
   "c": {
-   "a": "Stephen Craven",
-   "l": "CC BY-SA 2.0",
-   "u": "https://www.geograph.org.uk/photo/1469289"
-  }
+   "a": "J. M. W. Turner, engraved by Thomas Lupton, 1827",
+   "l": "Out of copyright",
+   "u": "https://pd12m.s3.us-west-2.amazonaws.com/images/ef75fb5f-e153-5ebf-9497-e834a44eee75.jpeg"
+  },
+  "cap": "The moon over the River Medway at Stangate Creek, down the river from Chatham, in 1827",
+  "x": [
+   {
+    "f": "chatham-old-church",
+    "w": 640,
+    "h": 458,
+    "c": {
+     "a": "Stephen Craven",
+     "l": "CC BY-SA 2.0",
+     "u": "https://www.geograph.org.uk/photo/1469289"
+    },
+    "cap": "The old church of St Mary at Chatham, above the river"
+   }
+  ]
  },
  "ex": null
 }
