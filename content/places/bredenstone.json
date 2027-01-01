@@ -10,7 +10,7 @@
  "tag": "Dover had two Roman lighthouses, and people called the ruins of the lost one the Devil's Drop",
  "text": [
   "The Romans built two lighthouses at Dover, one on each side of the harbour. The one in the castle is still standing. The other was on the Western Heights, and four hundred years ago it was the better known of the two. John Leland and William Camden, who travelled round England writing down what they saw, both wrote about it and left out the one in the castle. A Canterbury man called Thomas Twyne told Camden that he'd seen it nearly whole when he was young.",
-  "It came down a bit at a time, and people called what was left the Bredenstone, or Caesar's Altar, and after that the Devil's Drop. From the middle of the 1600s every new Lord Warden of the Cinque Ports went up the hill to be sworn in beside it.",
+  "It came down a bit at a time, until all that stood on the hill was a lump of stone and mortar. People called it the Bredenstone, or Caesar's Altar, and later on the Devil's Drop. It was a drop of mortar, and it got the name because the mortar had set so hard. From the middle of the 1600s every new Lord Warden of the Cinque Ports went up the hill to be sworn in beside it.",
   "Then the army built a fort over the top. In 1861 the men who were putting up new barracks inside the fort came down on the foundations of the lighthouse, a solid platform of flint and stone with a course of Roman tile, and part of that was taken away as the work went on. Two pieces of flint walling are left, each about a yard across and still held together with pink Roman mortar. They've been set up together inside the fort, with a plaque. The fort is called the Drop Redoubt, after the Devil's Drop."
  ],
  "visit": "English Heritage looks after the Drop Redoubt. You can walk round the outside at any time for nothing. The inside, where the stones are, is only open on the days when the Western Heights Preservation Society runs tours.",
@@ -35,7 +35,7 @@
   ]
  ],
  "checked": "2026-12-25",
- "looked": "Written from the Kent Historic Environment Record entry TR 34 SW 16 and the Victoria County History of Kent, volume 3 (1932), page 50. Wheeler's full account in the Archaeological Journal 86 was not opened. No story was found behind the name Devil's Drop.",
+ "looked": "Written from the Kent Historic Environment Record entry TR 34 SW 16 and the Victoria County History of Kent, volume 3 (1932), page 50. Wheeler's full account in the Archaeological Journal 86 was not opened. The reason for the name Devil's Drop is from the caption to the engraving in Darell's History of Dover Castle (1786, drawn 1760), as quoted in Dover District Council's conservation framework for the Western Heights. Added 2027-01-01. No tale about the Devil was found.",
  "claims": [
   {
    "says": "Leland, Lambarde and Camden mention the western pharos and ignore the castle one; Thomas Twyne told Camden he had seen it nearly perfect in his youth; stood high until the end of the 17th century; Bredenstone or Devil's Drop; Lords Warden sworn in there from the middle of the 17th century; foundation buried in the redoubt in 1861",
@@ -48,6 +48,10 @@
   {
    "says": "Exterior any reasonable time; tours of the Drop Redoubt by the Western Heights Preservation Society on selected dates",
    "src": "https://www.english-heritage.org.uk/visit/places/western-heights-dover/"
+  },
+  {
+   "says": "Devil's Drop, from the hardness of the mortar: caption of 1786; the fuller name was the Devil's Drop of Mortar",
+   "src": "https://www.dover.gov.uk/Planning/Heritage/Conservation-Areas/Dover-Western-Heights-Conservation-Framework.pdf"
   }
  ],
  "im": {
