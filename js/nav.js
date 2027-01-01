@@ -74,6 +74,8 @@
     document.querySelectorAll('.site-nav a[href="almanac.html"],.sn-menu a[href="almanac.html"]').forEach((a) => { const w = a.querySelector(".vh"); if (w) w.remove(); if (yes) { a.dataset.moon = "1"; a.insertAdjacentHTML("beforeend", '<b class="vh">, there is something on this date</b>'); } else delete a.dataset.moon; });
     delete btn.dataset.moon;
   };
+  /* a page that comes back just as it was left has the glow behind Second sight on it still, and it stayed there for good (James, 1 January 2027, 14:47: "stuck on a highlighted state") */
+  addEventListener("pageshow", () => { try { if (localStorage.getItem("hi-veiled")) document.querySelectorAll(".sn-veil.fresh").forEach((a) => a.classList.remove("fresh")); } catch (e) { /* no storage */ } });
   moon(); addEventListener("pageshow", (e) => { if (e.persisted) moon(); });
   shade.addEventListener("click", () => set(false));
   menu.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { e.preventDefault(); location.href = a.href; } });

@@ -931,7 +931,7 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 
 **He throws a ball for his companion** (12:55), every minute or two, and sometimes again straight after: `throwing`, `ball` and `after` in `js/veil-pet.js`. Whatever companion he has goes after it, carries it back its own way (`MOUTH`) and gives it to him. `THROW` is how far. To see it: `Guide.habit("throw")` in the console, once the companion has turned up.
 
-**Zoom lets itself go** (James, 31 December, 14:23: "you can get a bit lost there... it shouldn't be too long before it elastically pulls back out"). It stays while a finger's on the screen, and 1.25 seconds after the last one lifts it springs back in about three quarters of a second (`ease_`, `BACK` in js/veil.js). Not while a photo's being lined up.
+**Zoom lets itself go** (James, 31 December, 14:23: "you can get a bit lost there... it shouldn't be too long before it elastically pulls back out"). It stays while a finger's on the screen, and 1.7 seconds after the last one lifts (it was 1.25 until 1 January 2027, 14:47: "stay zoomed in for about another 30 or 40%") it springs back in about three quarters of a second (`ease_`, `BACK` in js/veil.js). Not while a photo's being lined up.
 
 **The first page of Second sight** has Start straight under the opening, and what else there is to do under it, a small heading to each (`#more` in veil.html, James, 14:32). A new thing to do gets a line there.
 

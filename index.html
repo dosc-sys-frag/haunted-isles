@@ -76,7 +76,7 @@ try { if (location.hash.length > 1 || sessionStorage.getItem("hi-cover") === "1"
   var c = document.getElementById("cover"), seen = false; try { seen = sessionStorage.getItem("hi-cover") === "1"; } catch (e) {}
   if (seen || location.hash.length > 1) { c.remove(); return; }
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, y0 = null, dy = 0, t0 = 0, gone = false;
-  function leave() { if (gone) return; gone = true; try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} window.HI_OPENED = true; if (window.MapSound) MapSound.start(); c.style.transition = calm ? "opacity .2s" : "transform .55s cubic-bezier(.3,.7,.2,1)"; if (calm) c.style.opacity = "0"; else c.style.transform = "translateY(-102%)"; setTimeout(function () { c.remove(); }, 600); removeEventListener("keydown", key); }
+  function leave() { if (gone) return; gone = true; try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} window.HI_OPENED = true; c.style.webkitBackdropFilter = c.style.backdropFilter = "none"; if (window.MapSound) MapSound.start(); c.style.transition = calm ? "opacity .2s" : "transform .55s cubic-bezier(.3,.7,.2,1)"; if (calm) c.style.opacity = "0"; else c.style.transform = "translateY(-102%)"; setTimeout(function () { c.remove(); }, 600); removeEventListener("keydown", key); }
   function feat(e) { return e.target.closest && e.target.closest(".cv-feat,.cv-more"); } /* the featured ghost: a tap on it opens the story, a push still opens the map */
   function key(e) { if (e.key === "Enter" && feat(e)) return; if (["Enter", " ", "ArrowDown", "PageDown", "Escape"].indexOf(e.key) > -1) { e.preventDefault(); leave(); } }
   c.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); c.style.transition = "none"; }, { passive: true });
@@ -143,12 +143,12 @@ try { if (location.hash.length > 1 || sessionStorage.getItem("hi-cover") === "1"
 <noscript><p style="padding:20px">This map needs JavaScript. The list of places is at <a href="places.html">places.html</a>.</p><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="themes.html">Suggested trips</a> <a href="sightings.html">Seen a ghost?</a> <a href="almanac.html">Almanac</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
 <script id="maplib" async src="js/maplibre-4.7.1.js"></script>
 <script src="js/pics.js?v=bfac99d5"></script>
-<script src="js/nav.js?v=b50e3265"></script>
+<script src="js/nav.js?v=ad764154"></script>
 <script src="js/grades.js?v=1a5fd9a0"></script>
 <script src="js/ui.js?v=aad9f97e"></script>
 <script src="js/entry.js?v=9e674224"></script>
 <script src="js/mist.js?v=1eabb9de"></script>
-<script src="js/light.js?v=45a4c42d"></script>
+<script src="js/light.js?v=7613dc7e"></script>
 <script src="js/sounds.js?v=943ca428" defer></script>
 <script src="js/mapsound.js?v=521d9d25" defer></script>
 <script src="js/trips.js?v=c1b309c9"></script>
