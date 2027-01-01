@@ -25,7 +25,7 @@ window.VeilSound = (function () {
   /* the part that leads somebody is only made when it's wanted.
      James, 1 January 2027, 19:36: "I love the sound of when you take the ghost path and it takes you to the thing, the bass and the throbbing, the noise in the background. But I think we need different sounds for different types of location. So folklore and strange places should have a different noise." He heard five recordings and passed them at 19:45 ("Those sounds are perfect"). So each kind of place keeps the same shape, a low pair of notes that throb and something that comes and goes at uneven gaps, and has its own notes and its own thing. Hauntings are as they were.
      Each row of notes: the note, how loud, how near it begins, the most it gets to, and for strange places its own copies and which way it drifts. r: the copies of each note (the one a little sharp is the throb). g: how loud each copy is */
-  const KIND = { folk: "folk", strange: "strange", stones: "stones", old: "stones", ley: "lines", road: "lines", shape: "lines", trail: "lines" };
+  const KIND = { folk: "folk", strange: "strange", crop: "strange" /* James, 1 January 2027, 19:57: crop circles "shouldn't be the haunting one. They're a slightly stranger one" */, stones: "stones", old: "stones", ley: "lines", road: "lines", shape: "lines", trail: "lines" };
   const PATH = {
     haunt: { notes: FEEL, r: [1, 1.011, 1.502], g: [1, 0.9, 0.35] },
     /* folklore: warmer and reedier, like an old pipe held on one note, a fourth apart */
