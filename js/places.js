@@ -36,12 +36,12 @@
   const star = (p) => (window.Trips && p.id ? '<button type="button" class="pc-star fav" data-fav="' + esc(p.id) + '" aria-pressed="' + Trips.isFav(p.id) + '" aria-label="' + (Trips.isFav(p.id) ? "Take " + esc(p.n) + " out of your favourites" : "Keep " + esc(p.n) + " in your favourites") + '">' + Trips.MARK + "</button>" : "");
   const line = (p) => '<li><a href="' + (p.u ? "places/" + p.u + '/" data-p="' + p.id : p.href || Trips.onMap(p)) + '"><span class="ph">' + (p.im || p.et || p.pic ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et ? p.et.f : p.pic) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>') + '</span><span><b>' + esc(p.n) + '</b><span class="pl">' + esc(p.pl) + '</span><span class="tg">' + esc(p.tag) + "</span></span></a></li>";
   /* The page has two faces: the front of it, and the list, which is there for #every, for a search and for a filter. Each has an address, so Back works. */
-  const H1 = $(".view h1"); H1.before($("#pback")); let homeY = 0, inside = false, drawn = "";
+  const H1 = $(".view h1"), NAME = H1.textContent; H1.before($("#pback")); let homeY = 0, inside = false, drawn = "";
   const finding = () => !!(st.q || st.nat || st.k !== "all");
   function face() {
     const h = location.hash.slice(1), list = finding() || h === "every" || h === "fav";
     $("#themes").hidden = list; $("#plist").hidden = !list; $("#pf").classList.toggle("stuck", list); { const c = !inside && window.Came && Came(), a = $("#pback a"); $("#pback").hidden = !(list && (!finding() || (c && h === "fav")));   /* favourites count as a filter, and somebody sent here from their own page still needs the way back */ a.textContent = "\u2190 " + (c ? c[0] : "Places"); a.href = c ? c[1] : "places.html"; if (c) a.dataset.came = "1"; else delete a.dataset.came; }
-    H1.textContent = list && !finding() ? "Every place" : "Places"; 
+    H1.textContent = list && !finding() ? "Every place" : NAME;
     const n = (st.k !== "all") + !!st.nat; $("#pfb span").textContent = n ? "Filter (" + n + ")" : "Filter"; $("#pfb").classList.toggle("on", !!n);
     if (list) draw(); else $("#cohit").hidden = true; return list;
   }
