@@ -631,7 +631,7 @@ James, 26 December 2026: "the ux patterns and hierarchy on this page is horrible
 - **`places/` is a plain page with a link to every place, by county** (`every()` in `tools/places.py`). A place whose last words aren't a county, such as "near Perth", needs its county in `content/county-of.json`, and the build stops until it has one. It's what search engines follow, because most places aren't linked from anywhere else but the map. "See all" points to it, and opens the list instead when scripts run.
 - `tools/heavy.py` holds the page to 60 KB. If a new county breaks that, look at what the front of the page sends for it.
 
-The counties under the map are a plain list in two columns, four on a computer, in the blue of anything that can be tapped, each with its number beside it and no lines (James, 1 January 2027, 17:35). When there are about 50, think about letting each country fold up.
+The counties under the map are a plain list in two columns, four on a computer, in the blue of anything that can be tapped, each with its number beside it and no lines (James, 1 January 2027, 17:35). Each country folds up, closed to begin with, and stays open when somebody comes back from a county (James, 1 January 2027, 18:04).
 
 ## A phone's bar, the lantern and the map
 

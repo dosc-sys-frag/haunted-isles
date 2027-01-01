@@ -10,6 +10,8 @@
   const pic = (f, at) => '<img loading="lazy" src="img/' + f + '_m.webp" srcset="img/' + f + '_m.webp 640w, img/' + f + '.webp 1000w" sizes="(min-width:900px) 480px, 200px" style="background:#0f1614' + (at ? ";object-position:" + at : "") + '" alt="">';
   if (window.Reels) Reels();
   /* the map of the isles: a tap picks the county nearest to it, and a second tap on the same one goes to its page. With a mouse, going over it is enough to pick */
+  /* the countries that were open stay open when they come back from a county (James, 1 January 2027, 18:04) */
+  { const K = "hi-lands", D = [...document.querySelectorAll(".isl-acc details")]; let on = []; try { on = JSON.parse(sessionStorage.getItem(K)) || []; } catch (e) { /* no storage */ } D.forEach((d) => { if (on.includes(d.dataset.t)) d.open = true; d.addEventListener("toggle", () => { try { sessionStorage.setItem(K, JSON.stringify(D.filter((x) => x.open).map((x) => x.dataset.t))); } catch (e) { /* no storage */ } }); }); }
   const isl = $("#isl"), CO = [...document.querySelectorAll(".isl-card")];
   if (isl) {
     /* the shape on each card comes after the page (data/isles.json, from tools/isles.py). Until it does, the card has its name, how many places there are and the way in */
