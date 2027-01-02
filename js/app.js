@@ -373,7 +373,7 @@
     const step = (d) => { if (from && from[0] === "#") viaLine = from; openPlace(order[(i + d + order.length) % order.length]); };
     w.appendChild(detailTop(() => step(-1), () => step(1), () => share(p.n, p.tag), p.id, from));
     let h = "";
-    if (DOOR && DOOR[0] === p.id) h += '<p class="portal"><a href="' + OVER[0] + '"><i aria-hidden="true"></i><span>Cross to ' + OVER[1] + "</span></a></p>";   /* the door's own card has its light on it, alive, and a touch starts the crossing (James, 1 January 2027, 14:59). It's above the picture, because after the story nobody came to it (22:40: "I thought that the bredenstone info card and an info card in chigasaki would also have a portal CTA?") */
+    if (DOOR && DOOR[0] === p.id) h += '<p class="portal"><a href="' + OVER[0] + '"><i aria-hidden="true"></i><span>Go to the portal</span></a></p>';   /* the door's own card has its light on it, alive, and a touch starts the crossing (James, 1 January 2027, 14:59). It's above the picture, because after the story nobody came to it (22:40: "I thought that the bredenstone info card and an info card in chigasaki would also have a portal CTA?") */
     h += Entry.photo(p);
     h += '<div class="eyebrow">' + KIND[p.k][0] + (p.era ? " &middot; " + esc(p.era) : "") + '</div><p class="tag">' + esc(p.tag) + "</p>";
 

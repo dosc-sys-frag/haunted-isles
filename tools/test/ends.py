@@ -24,7 +24,7 @@ with sync_playwright() as p:
     go(g,'story-oxney.html'); ok('the tale has no way out to the map',not vis(g,'a.go[href*="index.html#p-"]'))
     go(g,'places/oxney-bottom/'); ok("nor has a place's page",not vis(g,'.pp-go a[href*="index.html#p-"]'))
     go(g,'scariest.html'); h=g.evaluate("(document.querySelector('main a[data-p]')||{}).href"); g.evaluate("document.querySelector('main a[data-p]').click()"); g.wait_for_timeout(2000); ok('a place here opens its own page','/places/' in g.url,(h,g.url))
-    go(g,'account.html',5000); t=g.evaluate("document.querySelector('#fyin').innerText"); ok('the account page offers the way back','Cross to Dover' in t and 'instead' not in t); ok("the ghost from a chair is listed",'1 of 19' in t and 'What-Time' in t,t[-700:]); g.evaluate("document.querySelector('#fhg').scrollIntoView()"); g.wait_for_timeout(600); g.screenshot(path='/tmp/acc2.png')
+    go(g,'account.html',5000); t=g.evaluate("document.querySelector('#fyin').innerText"); ok('the account page offers the way back','Portal to Dover' in t and 'instead' not in t); ok("the ghost from a chair is listed",'1 of 19' in t and 'What-Time' in t,t[-700:]); g.evaluate("document.querySelector('#fhg').scrollIntoView()"); g.wait_for_timeout(600); g.screenshot(path='/tmp/acc2.png')
     g.evaluate("[...document.querySelectorAll('.fh-favs a')].find(a=>/Oxney/.test(a.textContent)).click()"); g.wait_for_timeout(2500); ok('a favourite from here opens its page','/places/oxney' in g.url,g.url)
     go(g,'plan.html'); ok('no Near me on Trips',not vis(g,'[data-s="near"]')); ok('no errors',not g.E,g.E)
     # next day

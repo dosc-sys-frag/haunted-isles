@@ -1224,6 +1224,8 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 
 ### One portal, the same everywhere
 
+**What it says.** "Portal to Dover" is its name. "Go to the portal" is on anything that takes somebody to stand in front of it: the cards, and under its name in Second sight. "Cross to Dover" is only on the crossing's own screen, where a touch really does set off. Back is there as well, so a tap by accident doesn't send anybody to Japan. James, 2 January 2027, 07:43: "is it not just go to portal or something simple like that?", and yes at 07:45.
+
 James, 2 January 2027, 06:48: "I meant the top down one from the map (roughly) to replace the pulsing dot", and 06:49: "the portal doesn't display properly on either map. We need to review the journeys around this from both ends and how it visually works and joins up for the user". So there's one whirl, `Whirl` in `js/portal.js`, and all four places draw from it:
 
 - **On both maps** it's seen from above, as it was. No name is written underneath it now (`portal-room-at`).
@@ -1232,7 +1234,7 @@ James, 2 January 2027, 06:48: "I meant the top down one from the map (roughly) t
 
 What was wrong: at Dover, over 700 metres away, it was always drawn on the skyline, even from 300 metres up with the stone far below. Close to, its height was worked out a different way from its own rings, so the wisps stood under the buttons and the rings were somewhere else. At the Bredenstone it was 6 metres up in the air.
 
-At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl crosses, and a touch on "The Bredenstone" or "The old bridge" opens its card.
+At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl goes to the crossing's screen from however far off. Over 260 metres it used to set off on a journey to it as if it were a ghost, with the sound, Stop and a second, flat portal, and after Stop a touch anywhere near the middle set off again (James, 2 January 2027, 08:05). So nobody is ever led to the portal. It's drawn from their real height, unlike the other lights, or it slid along in front of anybody going up to it. A touch on "The Bredenstone" or "The old bridge" opens its card.
 
 ### The small map
 
