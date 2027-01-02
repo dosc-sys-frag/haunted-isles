@@ -12,10 +12,10 @@ window.Visit = (function () {
   /* ---------- arriving ---------- */
   function begin() {
     const S = K.S, P = K.data().g.places, p = Q.get("go") && P.find((x) => x.id === Q.get("go")); let at = { lat: V.stand[0], lon: V.stand[1], face: V.face, tilt: V.tilt };
-    if (p) { const a = 200 * RAD, m = (p.near || 12) + 150; at = { lat: p.lat + m * Math.cos(a) / 111195, lon: p.lon + m * Math.sin(a) / (111195 * Math.cos(p.lat * RAD)), face: 20, tilt: -2 }; }
+    if (p) { const a = 200 * RAD, m = (p.near || 12) + 150; at = { lat: p.lat + m * Math.cos(a) / 111195, lon: p.lon + m * Math.sin(a) / (111195 * Math.cos(p.lat * RAD)), face: Q.get("face") == null ? 20 : +Q.get("face"), tilt: -2 }; }
     /* back from the portal's page without having crossed: where they were, facing the way they were */
     let was_ = null; if (Q.has("back")) try { was_ = JSON.parse(sessionStorage.getItem("hi-was")); if (was_ && was_.id === V.id) at = was_; else was_ = null; } catch (e) { was_ = null; }
-    $("#far").value = V.far || 14; $("#up").value = V.up || 30; if (was_) { $("#far").value = was_.far; $("#up").value = was_.up; } $("#up").oninput(); K.far(); S.nocam = true; ask(); K.begin(at); if (p) setTimeout(() => S.on && K.lead(K.goal(p)), 1800);
+    $("#far").value = V.far || 14; $("#up").value = V.up || 30; if (was_) { $("#far").value = was_.far; $("#up").value = was_.up; } $("#up").oninput(); K.far(); S.nocam = true; ask(); K.begin(at); if (p) if (!Q.has("face")) setTimeout(() => S.on && K.lead(K.goal(p)), 1800);
     setTimeout(() => document.body.classList.add("here"), 500); setTimeout(() => { for (const k of ["chartlib", "edgelib"]) Later.get(k).catch(() => {}); }, 900); setTimeout(ghosts, 3500);
     if (Q.has("try")) document.head.append(Object.assign(document.createElement("script"), { src: "js/veil-try.js" }));   /* a strip for finding what a phone struggles with: test site only */
   }

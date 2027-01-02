@@ -1233,10 +1233,17 @@ On 1 January 2027 at 22:40 James still had "plenty of black parts and glitches".
 
 James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.
 
-- **`js/veil-sea.js`** is fetched three seconds after the page is up, after `js/veil-land.js`, whose reader of the map's own files it uses (`GuideLand.tile`). It asks OpenFreeMap for the sea within about seven miles, one to four files, and paints it into one small picture. It's made again when somebody has gone three miles. Inland the picture is empty and nothing changes.
-- **The land's dots read the picture** (`sea()`, `W` and `B` in `js/veil-lights.js`): on the sea they're dark, with a slow glint on a few of them, and where land meets sea they're a thin pale line. The heights alone can't say where the sea is: off Chigasaki they were taken from space and the water isn't level.
+James said three more times that he couldn't see the sea at Chigasaki (18:58, 21:50, and "Do sea", 2 January, 00:07). The first version was only a glint here and there, which nobody could make out on a phone. This one was made on 2 January 2027:
+
+- **Where it is:** `js/veil-sea.js`, fetched three seconds after the page is up, asks OpenFreeMap for the sea about six miles each way, and works out how far every spot is from the shore. Made again when somebody has gone two miles or so. Inland it's empty and nothing changes.
+- **It's level** (`sea()` in `js/veil-ground.js`). The heights there are rough near the shore and then the bottom of the sea, so the water used to be a pit.
+- **The water** is painted on the solid land where the sea is (`SWELL` in `js/veil-lights.js`): a dark blue swell, broken and uneven. Straight rows of waves that cross look like a net, so none of them are. Over it are loose points that glint, as the water in the crossing has (`water`).
+- **The surf** follows the real coast, comes in, breaks, and runs up the sand. The painted lines and the loose points work out the same lines from the same sums, so change both together.
+- **The sound** (`surf` in `js/veil-sound.js`) begins about half a mile off and grows. Each wave is its own, at uneven gaps, over a low murmur, and it's fainter from high up.
+- **A phone that's struggling** has fewer points and no small ripples.
+- `&face=190` after `?go=ID` opens an end at that place, looking that way, and leads nobody: `visit-chigasaki.html?go=hamaori&face=190` is the beach.
+- **Checks:** `python3 tools/test/sea.py`.
 - **Rivers and lakes are left as land.**
-- **`veil.html` may fetch 227 KB now, where it was 225** (`tools/heavy.py`), for the dozen lines that read the picture. James has been told.
 - It's in ordinary Second sight as well as the two ends, so **it needs James's word before it goes live,** with the rest of `js/veil-lights.js`.
 
 ## One site at both ends: a pilot, on the test site only
