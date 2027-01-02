@@ -812,6 +812,17 @@ The ghost face and the picture of the place on a place page are information, not
 - **The weather** is MET Norway's, asked for only once a town is given, and kept for half an hour at least. Its credit has to stay. A place that belongs to a kind of weather goes in `WX` in `tools/almanac.py`, once its story has been read, and only if it wouldn't have happened without that weather.
 - **A ghost with a night of its own** is left out of "Nearest" on every other night. That comes from the calendar.
 
+## Counting visits
+
+James, 2 January 2027, asked for Google Analytics. It's `js/stats.js`, fetched last by `js/nav.js` on every page with the menu.
+
+- **The measurement ID goes in one place,** `ID` at the top of `js/stats.js`. While it's empty the live site does nothing. The test site shows the question and never counts anybody.
+- **Nothing is asked of Google until somebody says yes.** The two buttons look the same. The answer is kept for six months (`hi-stats` in the browser), and the privacy page shows it and lets them change it.
+- **Only a page's address and title are sent,** never what comes after `#` or `?`, because a trip's link holds its name, its date and who's going. A page whose title has something of the visitor's in it needs a plain title in `TITLE`.
+- **"Enhanced measurement" stays off in Google Analytics.** It sends whole addresses and what's typed in search boxes by itself.
+- It isn't asked over the title screen, Second sight or a Fireside tale.
+- **The script, the ID and the privacy page go live together.**
+
 ## Files and their marks
 
 `tools/build.py` ends by marking every script and style sheet a page asks for with what is in it (`js/nav.js?v=1a2b3c4d`, from `tools/stamp.py`). The mark keeps a page and its scripts together on phones that have an older copy. So: change a script, then run `python3 tools/build.py` before publishing, even if nothing else changed. Never write a `?v=` by hand. `tools/check.py` says if a page is out of step. **The map's software is our own copy** (`js/maplibre-4.7.1.js`, `css/maplibre-4.7.1.css`; James, 27 December), so that the map doesn't wait on another company's server. It has its version in its name and no mark, and phones keep it. To change the version, add the new files under a new name and change the name everywhere it's asked for: `index.html`, `js/`, `tools/`.

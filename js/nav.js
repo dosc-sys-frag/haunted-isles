@@ -187,6 +187,9 @@
     window.SiteSound = { on: () => going, wind: (v) => { blow = v; if (going && windy) windy.gain.setTargetAtTime(v, ac.currentTime, 1.2); } };
   })();
 
+  /* counting visits, for those who say yes (js/stats.js). Last, so that nothing waits for it */
+  { const go = () => { const s = document.createElement("script"); s.src = "js/stats.js"; document.head.appendChild(s); }; if (document.readyState === "complete") go(); else addEventListener("load", go); }
+
   /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */
   /* a place's own page, or a Fireside tale, feeds the spirit guide as well (js/pics.js) */
   { const m = location.pathname.match(/\/places\/([\w-]+)\/(?:index\.html)?$/), tale = /\/story-[\w-]+(\.html)?$/.test(location.pathname); if (window.Fed && (m || tale)) Fed(m ? m[1] : "tale"); }
