@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="description" content="スマートフォンをかざすと、まわりの丘に重なって、レイラインと古道と幽霊が見えてくる。">
+<link rel="canonical" href="https://thehauntedisles.co.uk/ja/veil.html">
+<link rel="alternate" hreflang="ja" href="https://thehauntedisles.co.uk/ja/veil.html">
+<link rel="alternate" hreflang="en" href="https://thehauntedisles.co.uk/veil.html">
+<meta property="og:site_name" content="The Haunted Isles">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://thehauntedisles.co.uk/ja/veil.html">
+<meta property="og:title" content="霊視：スマートフォンで見る幽霊とレイライン">
+<meta property="og:description" content="スマートフォンをかざすと、まわりの丘に重なって、レイラインと古道と幽霊が見えてくる。">
+<meta property="og:image" content="https://thehauntedisles.co.uk/img/share_veil.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>霊視：スマートフォンで見る幽霊とレイライン</title>
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="favicon.ico?v=70f2392e" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=7d8eb73b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d2b038fe">
+<link rel="manifest" href="site.webmanifest?v=3ef9d5fb">
+<link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
+<link rel="preload" as="fetch" href="/ja/data/veil.json?v=58ed7000" crossorigin>
+<link rel="later" id="wallslib" href="js/veil-walls.js?v=39cea51e">
+<link rel="later" id="wordsfile" href="data/veil-words.json?v=aec481fa">
+<link href="css/base.css?v=91ad3626" rel="stylesheet">
+<link href="css/veil.css?v=f71e915a" rel="stylesheet">
+<script src="ja/words.js?v=e4aff1d5"></script>
+<script src="ja/words-veil.js?v=0b0c3426"></script>
+<script src="js/ja.js?v=0675626a"></script>
+<link href="css/ja.css?v=63a10821" rel="stylesheet">
+</head>
+<body class="veil" data-page="veil">
+<div id="land" aria-hidden="true"></div>
+<video id="cam" playsinline muted autoplay aria-hidden="true"></video>
+<div id="tint" aria-hidden="true"></div>
+<canvas id="ground" aria-hidden="true"></canvas>
+<canvas id="see" role="img" aria-label="カメラの景色に重ねて描かれた、レイライン、古道、場所"></canvas>
+<canvas id="words" aria-hidden="true"></canvas>
+
+<script>if (/[?&]wander=/.test(location.search)) document.body.classList.add("going");</script>
+<section id="start">
+  <a class="v-home" id="back" href="index.html">← 地図</a>
+  <h1>霊視</h1>
+  <p id="to">ベールの向こうを見る</p>
+  <p id="intro">スマートフォンをかざして、あたりを見まわしてください。暗闇の中に、まわりの丘と、幽霊の出る場所、レイライン、古道が見えてきます。場所をタップすると、幽霊の道が導いてくれます。幽霊に近づけば、人々が見てきたものが見えます。</p>
+  <p id="desk" hidden>立つ場所を選んで、暗闇の中を見まわしてください。スマートフォンなら、いまいる場所のまわりを見ることができます。</p>
+  <div class="v-go2"><button type="button" id="go" disabled>ベールを開いています…</button><span id="omen" aria-hidden="true"></span><a id="get" class="v-get" target="_blank" rel="noopener" hidden>道順</a></div>
+  <script>/* what's happening on the other side while the button is waiting (James, 31 December 2026). It's here and not in js/veil.js because it has to start before the scripts have come. One of each to begin with, in this order, then whatever's left. They're a status line, small and grey, that only shows something's going on. James, 31 December, 09:00: "not that it's an overt piece of information, because otherwise it prioritizes it". So each says what's being done, none is news, and it just goes when Start is ready */
+  (function () { var L = [["Lighting the candles", "Trimming the lanterns", "Stopping the clocks", "Quieting the dogs"], ["Waking the old roads", "Stirring the stones", "Finding the ley lines", "Calling the ferryman"], ["Thinning the mist", "Raising the hills", "Listening for the dead", "Counting the ghosts"]], go = document.getElementById("go"), box = document.getElementById("omen"), Q = [], clock = 0;
+    var mix = function (a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); };
+    var fill = function () { var M = L.map(mix); for (var i = 0; i < 4; i++) M.forEach(function (m) { Q.push(m[i]); }); };
+    var say = function (t) { var old = box.querySelector("b:not(.off)"); if (old) { old.className = "off"; setTimeout(function () { old.remove(); }, 700); } if (t) { var b = document.createElement("b"); b.textContent = t + "\u2026"; box.append(b); } };
+    var next = function () { if (!Q.length) fill(); say(Q.shift()); clock = setTimeout(next, 1400); };
+    var look = function () { clearTimeout(clock); if (go.disabled) next(); else say(); };
+    next(); new MutationObserver(function () { setTimeout(look); }).observe(go, { attributes: true, attributeFilter: ["disabled"] }); })();</script>
+  <p class="v-sm" id="asks">始めるときに、動きのセンサー、位置情報、カメラの許可を求められます。カメラは、ご自分でつけるまでオフのままです。安全な場所に立ち止まって見てください。</p>
+  <!-- under Start, so that nobody has to scroll to it (James, 31 December 2026, 14:32: "a couple of small subheadings so it separates out some of the different things that you can do") -->
+  <div id="more">
+  <h2>霊を調べる</h2>
+  <p>霊のところに着いたら「霊を調べる」を押してください。どんな霊で、そこで何をしているのかがわかり、見つけた霊の一覧に加わります。</p>
+  <h2>古い図形を探す</h2>
+  <p>外で「神聖図形を探す」を押すと、目の前の土地や建物の中に、円、三角、アーチなどの古い図形を見つけて描きます。</p>
+  <h2>案内霊の世話をする</h2>
+  <p>上の緑の幽霊を押すと、地面から案内霊が上がってきます。えさをやって世話をしてください。食べたものと、あなたの接し方で変わっていきます。銭を探しに行かせることもできます。銭があれば、幽霊は渡し守に渡し賃を払い、向こう岸へ渡れます。</p>
+  <h2>案内霊と遊ぶ</h2>
+  <p>かくれんぼ、光の取ってこい、的当て。トロッコに乗せて、近くのレイラインや古道や窪み道を走ることもできます。</p>
+  <h2>一緒に写真を撮る</h2>
+  <p>案内霊と並んで自撮りをしたり、景色の前に立たせたりできます。</p>
+  <h2>見えるものを変える</h2>
+  <p>方位盤をタップすると、幽霊、レイライン、古道の表示を切り替えられます。指を上へすべらせると丘の上へ昇り、二本の指で広げると大きく見えます。</p>
+  </div>
+  <h2 id="elsewhere" hidden>まだ外に出ていませんか</h2>
+  <button type="button" id="lend" hidden>目の前に幽霊を出して調べる</button>
+  <button type="button" id="ex" hidden>幽霊に一人ずつ会う</button>
+  <p class="v-sm" id="fromp" hidden>立つ場所を選んで見まわす：</p>
+  <div class="v-from" id="from" hidden></div>
+  <p class="v-sm" id="hwp" hidden>窪み道と、そこを歩いた人たちを見る：</p>
+  <div class="v-from" id="hollows" hidden></div>
+  <div class="v-more">
+  <details><summary>プライバシー</summary>
+  <p>こちらから、あなたのカメラの映像を見ることはできません。映像はスマートフォンの中だけにあり、記録も保存もされません。写真を保存すると、あなたの手もとにだけ残ります。</p>
+  <p>あなたのいる場所が、こちらに知らされることもありません。まわりの丘を描くために、スマートフォンはAmazonから標高の地図を、OpenFreeMapから道の地図を取り寄せるので、その二つには、おおよその地域がわかります。「史跡」を表示すると、Historic Englandにもわかります。</p>
+  <p><a href="privacy.html">プライバシーポリシー（英語）</a></p></details>
+  <details id="every" hidden><summary>毎回許可を求められるとき</summary>
+  <p>iPhoneが慎重なためで、止められるのはご自身だけです。「始める」を押して一度許可してから、Safariのアドレスの左のボタンをタップし、Webサイトの設定で、カメラと位置情報を「許可」にしてください。三つの点の奥にあることもあります。</p></details>
+  <details><summary>安全のために</summary>
+  <p>明るいうちに出かけ、道路、線路、水辺、崖に近づかないでください。導きの光は、あいだに何があるかを知らず、まっすぐ目的地を指します。道から外れず、歩くときは顔を上げてください。川や海のそばでは、道や橋や防潮堤の上にいてください。子どもには大人が付き添ってください。水に近づいても、えさが増えることはありません。</p></details>
+  <details><summary>絵と地図の出典</summary><p class="v-sm">馬と乗り手と黒い犬の動きは、1887年にエドワード・マイブリッジが撮影した連続写真によるものです。<a href="https://wellcomecollection.org/works?query=muybridge%20galloping" rel="noopener">Wellcome Collection</a>、著作権の保護期間は終了。</p>
+  <p class="v-sm">土地の高さ：<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" rel="noopener">Terrain Tilesとその出典</a>、イングランド環境庁のレーザー測量。史跡：Historic England。道とドーバー城の輪郭：<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMapの協力者</a>.</p></details>
+  </div>
+</section>
+
+<div id="say" role="status" hidden></div>
+
+<div id="aim" hidden><div><b></b><small></small></div><button type="button">止まる</button></div>
+<button type="button" id="as" hidden>いまはコールドラムの線を見る</button>
+<button type="button" id="put" hidden>ここに幽霊を出す</button>
+<button type="button" id="rose" hidden aria-label="表示：幽霊、レイライン、古道の切り替え" aria-expanded="false"><canvas width="240" height="240"></canvas><i hidden></i><u></u><em aria-hidden="true"><span>表示</span></em></button>
+<button type="button" id="zm" hidden aria-label="もとの大きさに戻す"></button>
+<section id="try" hidden aria-label="試してみる"><label>近さ<input id="near" type="range" min="0" max="100" value="80"></label><div></div></section>
+<button type="button" id="tag" hidden></button>
+<section id="card" hidden aria-live="polite"></section>
+<button type="button" id="shade" tabindex="-1" aria-label="閉じる"></button>
+<div id="lay" role="group" aria-label="表示の切り替え"></div>
+<div hidden><input id="far" type="range" min="0" max="100" value="14"><b id="farn"></b><input id="up" type="range" min="0" max="100" step="any" value="54"><b id="upn"></b><input id="gr" type="range" min="0" max="100" value="22"><b id="grn"></b></div>
+
+<section id="foot" hidden>
+  <dl id="nums"></dl>
+  <button type="button" id="zero" hidden aria-label="もう一度スマートフォンの向きに合わせる">向きに合わせる</button>
+  <div id="dials" role="group" aria-label="見え方を変える"><button type="button" id="wan" aria-pressed="false" aria-label="ここから国じゅうをさすらう" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-1 4-4 3-6.500S8 6 11 7s2 5 4.500 5.500S20 10 20 6"/><circle cx="20" cy="4.500" r="1.400"/></svg></i><span>さすらう</span></button><div class="dl" data-d="up" role="slider" tabindex="0" aria-label="高さ" aria-valuemin="0" aria-valuemax="100"><p>高さ<b></b></p><div><i></i><i></i></div></div><div class="dl" data-d="far" role="slider" tabindex="0" aria-label="見える距離" aria-valuemin="0" aria-valuemax="100"><p>見える距離<b></b></p><div><i></i><i></i></div></div></div>
+  <div class="v-bar"><button type="button" id="stop">← 戻る</button><div id="mid"><button type="button" id="closest">近くの霊</button><button type="button" id="find" class="long">神聖図形を探す</button></div><div id="side"><button type="button" id="camb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button></div></div>
+</section>
+<link rel="later" id="desklib" href="js/veil-desk.js?v=9cbdc6a4">
+<link rel="later" id="acclib" href="js/account.js?v=619b8dfc">
+<link rel="later" id="petlib" href="js/veil-pet.js?v=529d3292">
+<link rel="later" id="sheetlib" href="js/veil-sheet.js?v=e066fbf3">
+<link rel="later" id="worldlib" href="js/veil-world.js?v=725741a9">
+<link rel="later" id="hauntlib" href="js/veil-haunt.js?v=7d77df08">
+<link rel="later" id="pathlib" href="js/veil-paths.js?v=bf3146d9">
+<link rel="later" id="roamlib" href="js/veil-roam.js?v=bd59c6b3">
+<link rel="later" id="harelib" href="js/veil-hare.js?v=a2edad61">
+<link rel="later" id="pallib" href="js/veil-pal.js?v=485b01b1">
+<link rel="later" id="lifelib" href="js/veil-life.js?v=ab51aad7">
+<link rel="later" id="rangelib" href="js/veil-range.js?v=da738b18">
+<link rel="later" id="hurllib" href="js/veil-hurl.js?v=450085ea">
+<link rel="later" id="namelib" href="js/veil-name.js?v=17c70be6">
+<link rel="later" id="scanlib" href="js/veil-scan.js?v=43ace790">
+<link rel="later" id="eyelib" href="js/veil-eye.js?v=26d22a68">
+<link rel="later" id="voicelib" href="js/veil-voice.js?v=ffbad8f6">
+<link rel="later" id="landlib" href="js/veil-land.js?v=5a0bcbd6">
+<link rel="later" id="sealib" href="js/veil-sea.js?v=d635b2c8">
+<link rel="later" id="cartlib" href="js/veil-cart.js?v=8d9562f6">
+<link rel="later" id="photolib" href="js/veil-photo.js?v=56f6ef8a">
+<link rel="later" id="wanderlib" href="js/veil-wander.js?v=661b2b75">
+<link rel="later" id="flightlib" href="js/veil-flight.js?v=dc2ed3a8">
+<link rel="later" id="roundlib" href="js/veil-visit.js?v=11bb816b">
+<link rel="later" id="minilib" href="js/veil-chart.js?v=09411cc6">
+<link rel="later" id="wightlib" href="js/veil-guide.js?v=b02ece3b">
+<script src="js/veil-later.js?v=349b5e04"></script>
+<script src="js/guide-out.js?v=156a3e3d"></script>
+<script src="js/sounds.js?v=25d0d3b6"></script>
+<script src="js/veil-sound.js?v=5df489dd"></script>
+<script src="js/veil-layers.js?v=db175596"></script>
+<script src="js/veil-lanes.js?v=543e1ac8"></script>
+<script src="js/veil-reading.js?v=743aebd2"></script>
+<script src="js/veil-walk.js?v=8919b029"></script>
+<script src="js/veil-lights.js?v=dffc3481"></script>
+<script src="js/veil-ground.js?v=af9bb631"></script>
+<script src="js/veil-ghosts.js?v=f2fe0844"></script>
+<script src="js/veil-tray.js?v=72e97af1"></script>
+<script src="js/veil-near.js?v=ac15542a"></script>
+<script src="js/veil-sky.js?v=5c39d99a"></script>
+<script src="js/nav.js?v=d4ab3997"></script>
+<script src="js/veil.js?v=83e9c5f0"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="description" content="イングランド、スコットランド、ウェールズ、アイルランドの幽霊、言い伝え、奇談、古い石を地図でたどる。">
+<link rel="canonical" href="https://thehauntedisles.co.uk/ja/">
+<link rel="alternate" hreflang="ja" href="https://thehauntedisles.co.uk/ja/">
+<link rel="alternate" hreflang="en" href="https://thehauntedisles.co.uk/">
+<meta property="og:site_name" content="The Haunted Isles">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://thehauntedisles.co.uk/ja/">
+<meta property="og:title" content="The Haunted Isles：イギリスとアイルランドの幽霊地図">
+<meta property="og:description" content="イングランド、スコットランド、ウェールズ、アイルランドの幽霊、言い伝え、奇談、古い石を地図でたどる。">
+<meta property="og:image" content="https://thehauntedisles.co.uk/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Haunted Isles：イギリスとアイルランドの幽霊地図</title>
+<meta name="theme-color" content="#0d100f">
+<link rel="icon" href="favicon.ico?v=70f2392e" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=7d8eb73b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d2b038fe">
+<link rel="manifest" href="site.webmanifest?v=3ef9d5fb">
+<script>
+/* the isles with their lights on, as a picture (tools/still.py isles), asked for before anything else so that there's no black map to look at. Not when the link is to one particular place */
+if (location.hash.length < 2 || location.hash === "#map") { HI_STILL = new Image(); HI_STILL.fetchPriority = "high"; HI_STILL.src = matchMedia("(min-width:900px)").matches ? "img/isles_w.webp" : "img/isles.webp"; }
+/* and no flash of the title screen for somebody who has seen it */
+try { if (location.hash.length > 1 || sessionStorage.getItem("hi-cover") === "1") document.documentElement.classList.add("seen"); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preload" as="fetch" fetchpriority="low" href="/ja/data/list.json?v=03b57609" crossorigin>
+<link rel="preload" as="fetch" href="https://tiles.openfreemap.org/styles/dark" crossorigin>
+<link rel="preload" as="script" fetchpriority="low" href="js/maplibre-4.7.1.js">
+<link rel="preload" as="script" href="js/app.js?v=ac15bf6c">
+<link href="css/maplibre-4.7.1.css" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="css/base.css?v=91ad3626" rel="stylesheet">
+<link href="css/app.css?v=5438ec22" rel="stylesheet">
+<link rel="stylesheet" href="css/shapes.css?v=081983bf">
+<link rel="stylesheet" href="css/coins.css?v=17d752dd">
+<link rel="later" id="portallib" href="js/portal.js?v=86f27ee9">
+<script src="ja/words.js?v=e4aff1d5"></script>
+<script src="js/ja.js?v=0675626a"></script>
+<link href="css/ja.css?v=63a10821" rel="stylesheet">
+</head>
+<body data-page="map">
+<div id="map" role="application" aria-label="幽霊の出る場所、環状列石、レイラインの地図"></div>
+<script>
+/* where the picture of the isles goes: exactly over where the live map is going to be, which comes in underneath, and js/app.js lets go of it. The sum is the same one as fitBounds() there */
+(function () {
+  var i = window.HI_STILL, H = document.documentElement, R = Math.PI / 180; if (!i) return;
+  function X(l) { return (l + 180) / 360; } function Y(l) { return (1 - Math.log(Math.tan(Math.PI / 4 + l * R / 2)) / Math.PI) / 2; }
+  function put() {
+    var w = innerWidth, h = innerHeight, p = matchMedia("(min-width:900px)").matches ? [170, 70, 60, 440] : [120, 10, 76, 10], x0 = X(-10.6), x1 = X(1.9), y0 = Y(59.2), y1 = Y(49.9), s = Math.max(512 * 16, Math.min((w - p[1] - p[3]) / (x1 - x0), (h - p[0] - p[2]) / (y1 - y0)));
+    var ox = p[3] + (w - p[1] - p[3]) / 2 - s * (x0 + x1) / 2, oy = p[0] + (h - p[0] - p[2]) / 2 - s * (y0 + y1) / 2;
+    i.style.cssText = "left:" + (ox + s * X(-16)) + "px;top:" + (oy + s * Y(63)) + "px;width:" + s * (X(7) - X(-16)) + "px;height:" + s * (Y(46.5) - Y(63)) + "px";
+  }
+  i.id = "still"; i.alt = ""; i.onerror = function () { i.remove(); H.classList.remove("still"); }; H.classList.add("still"); put(); addEventListener("resize", put); document.getElementById("map").after(i);
+  /* it comes up out of the dark once all of it is here (James, 29 December 2026: "fade in... rather than just ping on") */
+  i.decode().then(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { i.classList.add("in"); }); }); }).catch(function () {});
+})();
+</script>
+
+<div id="cover" role="dialog" aria-label="The Haunted Isles">
+  <div class="cv-frame">
+    <h1>The Haunted<em>Isles</em></h1>
+    <p class="cv-by">James Easley</p>
+    <i class="cv-rule"></i>
+    <div class="cv-tease"><p>この島々を、何百もの<b>幽霊</b>が歩いています。古い石のあいだを、<b>レイライン</b>に沿って。</p><p>地図の明かりに触れると、その場所の話が読めます。</p><p><b>霊視</b>をかざせば、暗闇の中に、その姿が見えてきます。</p></div>
+  </div>
+  <button type="button" class="cv-go" id="cv-go" aria-label="地図へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<script src="js/featured.js?v=50a98421"></script>
+<script>
+/* The cover: once a visit, and not when the link is to a particular place, trail or line. It is pushed up off the screen like a page and does not come back. */
+(function () {
+  var c = document.getElementById("cover"), seen = false; try { seen = sessionStorage.getItem("hi-cover") === "1"; } catch (e) {}
+  if (seen || location.hash.length > 1) { c.remove(); return; }
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, y0 = null, dy = 0, t0 = 0, gone = false;
+  function leave() { if (gone) return; gone = true; try { sessionStorage.setItem("hi-cover", "1"); } catch (e) {} window.HI_OPENED = true; c.style.webkitBackdropFilter = c.style.backdropFilter = "none"; if (window.MapSound) MapSound.start(); c.style.transition = calm ? "opacity .2s" : "transform .55s cubic-bezier(.3,.7,.2,1)"; if (calm) c.style.opacity = "0"; else c.style.transform = "translateY(-102%)"; setTimeout(function () { c.remove(); }, 600); removeEventListener("keydown", key); }
+  function feat(e) { return e.target.closest && e.target.closest(".cv-feat,.cv-more"); } /* the featured ghost: a tap on it opens the story, a push still opens the map */
+  function key(e) { if (e.key === "Enter" && feat(e)) return; if (["Enter", " ", "ArrowDown", "PageDown", "Escape"].indexOf(e.key) > -1) { e.preventDefault(); leave(); } }
+  c.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); c.style.transition = "none"; }, { passive: true });
+  c.addEventListener("touchmove", function (e) { if (y0 == null) return; dy = Math.min(0, e.touches[0].clientY - y0); c.style.transform = "translateY(" + dy + "px)"; e.preventDefault(); }, { passive: false });
+  c.addEventListener("touchend", function (e) { if (y0 == null) return; if (-dy < 6 && feat(e)) { y0 = null; c.style.transform = ""; return; } var fast = -dy / Math.max(1, Date.now() - t0) > 0.45; y0 = null; if (-dy > innerHeight * 0.16 || (fast && -dy > 24) || -dy < 6) leave(); else { c.style.transition = "transform .3s ease"; c.style.transform = ""; } });
+  c.addEventListener("wheel", function (e) { e.preventDefault(); if (e.deltaY > 4) leave(); }, { passive: false });
+  c.addEventListener("click", function (e) { if (!feat(e)) leave(); }); addEventListener("keydown", key);
+})();
+</script>
+<script src="js/coins.js?v=8af3f582"></script>
+
+<header class="top">
+  <div class="bar">
+    <div class="search"><label class="vh" for="q">場所とレイラインを探す</label><input id="q" type="search" placeholder="場所や幽霊を探す" autocomplete="off"><button type="button" id="q-x" aria-label="閉じる" hidden>&#x2715;</button></div>
+  </div>
+  <div class="chips" id="kinds" role="group" aria-label="地図に出すもの">
+    <button type="button" class="chip" data-k="all" aria-pressed="true">すべて</button>
+    <button type="button" class="chip" data-k="haunt" aria-pressed="false" style="--c:#a9d8d2"><i class="lt haunt"></i>幽霊</button>
+    <button type="button" class="chip" data-k="folk" aria-pressed="false" style="--c:#7fa9ee"><i class="lt folk"></i>言い伝え</button>
+    <button type="button" class="chip" data-k="strange" aria-pressed="false" style="--c:#ff9a62"><i class="lt strange"></i>奇談</button>
+    <button type="button" class="chip" data-k="stones" aria-pressed="false" style="--c:#e8c868"><i class="lt stones"></i>古い石と墓</button>
+    <button type="button" class="chip" data-k="ley" aria-pressed="false" style="--c:#cfba5c"><i class="lt ley"></i>レイライン</button>
+    <button type="button" class="chip" data-k="road" aria-pressed="false" style="--c:#b99bd8"><i class="lt ley"></i>古道</button>
+    <button type="button" class="chip" data-k="hollow" aria-pressed="false" style="--c:#b2e8ce"><i class="lt ley"></i>窪み道</button>
+    <button type="button" class="chip" data-k="geo" aria-pressed="false" style="--c:#dfe8f4"><i class="lt geo"></i>秘密の図形</button>
+    <button type="button" class="chip" data-k="crop" aria-pressed="false" style="--c:#f0d27a"><i class="lt crop"></i>ミステリーサークル</button>
+  </div>
+  <div class="hkey" role="status"><span>少なく</span><i></i><span>もっと見る</span></div>
+</header>
+
+<!-- the search box, opened on a phone: the ways of finding a place that need no word typed. js/app.js fills in the first line and the counties -->
+<nav id="finder" aria-label="場所を探す" hidden>
+  <button type="button" id="fd-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span><b>すべての場所</b><small>名前順</small></span></button>
+  <button type="button" id="fd-near"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span><b>近くを探す</b><small>近い三十か所</small></span></button>
+  <h2 id="fd-h" hidden>地域</h2>
+  <ul id="fd-cty"></ul>
+</nav>
+
+<div class="fabs">
+  <button type="button" class="fab" id="b-layers" aria-label="地図の表示" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button type="button" class="fab" id="b-sound" aria-label="音あり" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.500v-11L7 10z"/><path class="wv" d="M14.500 9.500a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg></button>
+  <button type="button" class="fab" id="b-here" aria-label="現在地" title="現在地"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+</div>
+
+<div class="panel" id="layers" hidden>
+  <h2>地図の表示<button type="button" class="x" id="layers-x" aria-label="閉じる">&#x2715;</button></h2>
+  <div class="looks" role="radiogroup" aria-label="地図の表示">
+    <label><input type="radio" name="look" value="lights" checked><i class="pv lights"></i><span>明かり</span></label>
+    <label><input type="radio" name="look" value="heat"><i class="pv heat"></i><span>分布図</span></label>
+  </div>
+  <label><input type="checkbox" id="v-towns" checked> <span>町と道路</span></label>
+  <label><input type="checkbox" id="v-mist" checked> <span>霧</span></label>
+</div>
+
+<div class="dock"><button type="button" class="listbtn" id="b-locate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>近くを探す</span></button><button type="button" class="listbtn" id="b-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>一覧</span></button></div>
+
+<section id="sheet" aria-label="場所">
+  <button type="button" class="grab" id="grab" aria-label="一覧の大きさを変える"></button>
+  <button type="button" class="sh-x" id="sh-x" aria-label="閉じる">&#x2715;</button>
+  <div class="sh-head" id="shhead"></div>
+  <div class="sh-body" id="shbody"><p class="empty">読み込み中</p></div>
+</section>
+
+<noscript><p style="padding:20px">This map needs JavaScript. The list of places is at <a href="places.html">places.html</a>.</p><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="themes.html">Suggested trips</a> <a href="sightings.html">Seen a ghost?</a> <a href="almanac.html">Almanac</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
+<script id="maplib" async src="js/maplibre-4.7.1.js"></script>
+<script src="js/pics.js?v=6a7ea0fd"></script>
+<script src="js/nav.js?v=d4ab3997"></script>
+<script src="js/grades.js?v=1a5fd9a0"></script>
+<script src="js/ui.js?v=4ddee4a0"></script>
+<script src="js/entry.js?v=a00013f8"></script>
+<script src="js/mist.js?v=e64fef7f"></script>
+<script src="js/light.js?v=58f4ccf3"></script>
+<script src="js/sounds.js?v=25d0d3b6" defer></script>
+<script src="js/mapsound.js?v=0c873194" defer></script>
+<script src="js/trips.js?v=9ed11fc5"></script>
+<script src="js/account.js?v=619b8dfc"></script>
+<link rel="later" id="drawnlib" href="js/drawn.js?v=30d2c439">
+<script src="js/night.js?v=b786ed7f"></script>
+<script src="js/shapes.js?v=a023677a"></script>
+<script src="js/app.js?v=ac15bf6c"></script>
+</body>
+</html>
