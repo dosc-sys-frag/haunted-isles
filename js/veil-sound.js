@@ -96,7 +96,7 @@ window.VeilSound = (function () {
   function surf(k) {
     if (!on || !out) { shore = null; return; } if (shore && shore.to !== out) shore = null; if (k <= 0.01) { if (shore) { const S = shore; shore = null; S.g.gain.setTargetAtTime(0, ac.currentTime, 1.2); setTimeout(() => { try { S.now.s.stop(); } catch (e) { /* it had ended */ } S.g.disconnect(); }, 6000); } return; }
     reel(); if (!tape) return; if (!shore) { const g = ac.createGain(); g.gain.value = 0; g.connect(out); shore = { to: out, g, now: null, next: 0 }; }
-    shore.g.gain.setTargetAtTime(3.2 * Math.pow(k, 1.1), ac.currentTime, 1.8); if (ac.currentTime >= shore.next) turn(shore);
+    shore.g.gain.setTargetAtTime(1.9 * Math.pow(k, 1.1), ac.currentTime, 1.8); if (ac.currentTime >= shore.next) turn(shore);
   }
   function quiet() { if (!near) return; const n = near, p = pan; near = pan = null; n.L.forEach((L) => L.set("vol", 0)); if (n.x) n.x.off(); setTimeout(() => { n.L.forEach((L) => L.remove()); if (n.x) n.x.remove(); p.disconnect(); }, 2500); }
   function tap(kind) {
