@@ -1390,6 +1390,10 @@ James, 2 January 2027, 09:46, on Wander: "It doesn't appear like it's something 
 - **Two fingers on a phone that's being followed only zoom.** If the hand slid while it pinched, it took them up into the air.
 - **Lights and roads are measured from where they are** (`from_me`). More ground coming while they were on the way put them all back by as far as they'd gone.
 
+### A place with no ghost stays where it is as well
+
+James, 2 January 2027, 14:46: fly to a strange place from the map, close its card, touch it, and "it will disappear completely". The mend at 09:46 was only for ghosts (`stood` goes by `kind_`). Strange places, folklore and old stones with no figure had two faults left, at both ends. While somebody was at one, there was nothing there to touch, so it counted as the ground and `walk` carried them off. Then, within 25 yards and no longer being led to it, it had no light (`BY`), which is right for somebody standing there on foot and wrong from a chair (`at_`). Check: `python3 tools/test/places.py`, one of each kind at each end.
+
 ### A castle is seen before its ghosts are
 
 James, 2 January 2027, 10:18: "I now can't see the Dover Castle at all, and we need to make sure that there's the two ghosts in it and that the sound's working around it". It was drawn, but they were taken straight to the man in the tunnels with their backs to it, and the next press went to Farthingloe. Now the first time they stop 250 metres south of the keep, facing it, until it has built, and then go on (`vista` and `gaze` in `js/veil-visit.js`; `from` in its file in `content/walls/` would change the side). The second of its ghosts comes before anywhere else. The drummer is seen from outside the wall, from his own height, with the castle behind him.
