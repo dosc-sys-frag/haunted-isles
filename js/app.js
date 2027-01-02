@@ -773,8 +773,10 @@
   /* the map's credit starts folded into its "i", so that it doesn't lie across the south coast (James's screen, 28 December) */
   { const cr = document.querySelector("#map .maplibregl-ctrl-attrib"); if (cr) { cr.classList.add("maplibregl-compact"); /* it only opens itself if it isn't marked as folded already */ cr.classList.remove("maplibregl-compact-show"); cr.removeAttribute("open"); } } later.forEach(([k, a]) => map[k](...a));
 
-  /* once the map has settled: every story, and then what people open next from here, which is the Almanac (the first button on the title screen) and Places */
+  /* once the map has settled: their favourites, and then what people open next from here, which is the Almanac (the first button on the title screen) and Places */
   /* the portal, turning on both maps */
   if (DOOR && window.Island) map.once("idle", () => { const l = document.getElementById("portallib"), p = byId[DOOR[0]]; if (!l || !p) return; const x = document.createElement("script"); x.src = l.href; x.onload = () => Portal(map, [p.lon, p.lat], OVER[0], "Portal to " + OVER[1].split(",")[0]); document.head.append(x); });
+  /* the stories of where they're looking, once the map has been still for a moment: Around() in js/pics.js. Half a screen more on every side, so that a small move finds them there */
+  { let wait = 0; const look = () => { clearTimeout(wait); wait = setTimeout(() => { if (map.isMoving() || map.getZoom() < 6.5) return; const b = map.getBounds(), c = map.getCenter(), w = (b.getEast() - b.getWest()) / 2, h = (b.getNorth() - b.getSouth()) / 2, L = P.filter((p) => Math.abs(p.lon - c.lng) < w * 2 && Math.abs(p.lat - c.lat) < h * 2); L.sort((a, q) => Math.hypot((a.lon - c.lng) * 0.6, a.lat - c.lat) - Math.hypot((q.lon - c.lng) * 0.6, q.lat - c.lat)); Around(L); }, 700); }; map.on("moveend", look); map.once("idle", look); }
   map.once("idle", () => { Later().then(() => { const F = window.HI_FEATURED, row = F && F.row ? F.row.list.slice(0, 2).map((x) => x[3] || (byId[x[0]] && byId[x[0]].im && byId[x[0]].im.f)).filter(Boolean) : []; Ahead((ISLE ? [] : ["almanac.html", "places.html"]).concat(row.map((f) => "img/" + f + "_m.webp"))); }); });
 })();

@@ -16,7 +16,9 @@ window.Ground = function (cv) {
   const has = (x, y) => { x -= HAVE.x; y -= HAVE.y; if (x < 0 || y < 0 || x >= HAVE.w || y >= HAVE.h) return false; const i = y * HAVE.w + x; return !!(parseInt(HAVE.b[i >> 2], 16) >> (3 - i % 4) & 1); };
   /* a piece of ground, from the phone if it's been here before */
   const KEEP = "hi-ground-1", MOST = 420; let shelf = null, put_ = 0; const open_ = () => shelf || (shelf = "caches" in window ? caches.open(KEEP).catch(() => null) : Promise.resolve(null));
-  async function piece(u) {
+  /* asked for twice at once, it's fetched once: it may be on its way already, from ahead() */
+  const COMING = new Map(), piece = (u) => { if (!COMING.has(u)) COMING.set(u, piece_(u).finally(() => COMING.delete(u))); return COMING.get(u); };
+  async function piece_(u) {
     const c = await open_(), had = (c && await c.match(u).catch(() => null)) || ("caches" in window && await caches.match(u).catch(() => null)); /* or from a trip that was kept for when there's no signal: js/keep.js */ if (had) return had.blob();
     const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
     try { const r = await fetch(u, { signal: stop.signal }); if (!r.ok) throw Error(r.status); const b = await r.blob(); if (c) c.put(u, new Response(b)).then(async () => { if (++put_ % 20) return; const k = await c.keys(); for (const q of k.slice(0, Math.max(0, k.length - MOST))) c.delete(q); }).catch(() => {}); return b; } finally { clearTimeout(t); }
@@ -24,7 +26,7 @@ window.Ground = function (cv) {
   const dots = (b, S) => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(b); i.onload = () => { const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(i, 0, 0); URL.revokeObjectURL(u); ok(g.getImageData(0, 0, S, S).data); }; i.onerror = () => { URL.revokeObjectURL(u); no(Error("picture")); }; i.src = u; });
   /* the ground at both ends of the portal is on our own site, in the same dots: zoom, the first square across and down, and how many each way. Written here by tools/ground.py. If one doesn't answer, it comes from the far-off server like the rest */
   const OURS = [[15, 16502, 10949, 5], [13, 4125, 2736, 3], [14, 8250, 5473, 5], [10, 907, 403, 3], [13, 7265, 3233, 5]];
-  const tile = (z, x, y) => { const far = () => piece(URL_ + z + "/" + x + "/" + y + ".png"); return (OURS.some((q) => q[0] === z && x >= q[1] && y >= q[2] && x < q[1] + q[3] && y < q[2] + q[3]) ? piece("img/ground/" + z + "_" + x + "_" + y + ".webp").catch(far) : far()).then((b) => dots(b, 256)); };
+  const raw = (z, x, y) => { const far = () => piece(URL_ + z + "/" + x + "/" + y + ".png"); return OURS.some((q) => q[0] === z && x >= q[1] && y >= q[2] && x < q[1] + q[3] && y < q[2] + q[3]) ? piece("img/ground/" + z + "_" + x + "_" + y + ".webp").catch(far) : far(); }, tile = (z, x, y) => raw(z, x, y).then((b) => dots(b, 256));
   /* where the nine squares round somebody start. The skyline goes by the squares of zoom 10, at half the detail, so it's zoom 9 in smaller pieces */
   const SKY = 9, corner = (z, p) => { const q = z === SKY ? 10 : z; return [Math.round(X(p.lon, q) / 256 - 1.5), Math.round(Y(p.lat, q) / 256 - 1.5)]; };
   async function skyline_(id) {
@@ -32,6 +34,11 @@ window.Ground = function (cv) {
     if (!L.length) return level(10, id);   /* somewhere else in the world, so from the far-off server */
     await Promise.all(L.map(async ([i, j]) => { const d = await dots(await piece("img/hills/" + (x0 + i) + "_" + (y0 + j) + ".webp"), 128); for (let r = 0; r < 128; r++) for (let c = 0, q = r * 512; c < 128; c++, q += 4) a[(j * 128 + r) * S + i * 128 + c] = d[q] * 256 + d[q + 1] - 32768; }));
     if (id === turnN) come({ z: SKY, a, rel: null, S, x0: x0 * 128, y0: y0 * 128 });
+  }
+  /* the land somewhere they might be about to go, brought to the phone and not laid out: the skyline, and then the ground at their feet. Two at a time, and the rest is dropped if it's asked about somewhere else. Nothing when the phone is saving data or on a very slow line */
+  let next_ = 0; async function ahead(p) {
+    const id = ++next_; if (!p || thin()) return; const L = []; for (const z of [SKY, api.most]) { const [x0, y0] = corner(z, p); for (let k = 0; k < 9; k++) { const x = x0 + k % 3, y = y0 + (k / 3 | 0); if (z !== SKY) L.push(() => raw(z, x, y)); else if (has(x, y)) L.push(() => piece("img/hills/" + x + "_" + y + ".webp")); } }
+    let n = 0; await Promise.all([0, 1].map(async () => { while (n < L.length && id === next_) await L[n++]().catch(() => {}); }));
   }
   /* in some countries the heights were taken from space, and a big building is a hill 25 metres high. On low ground whatever is narrower than about 120 metres is taken off and the rest smoothed. Real hills are left alone */
   function strip(a, S) {
@@ -138,7 +145,7 @@ window.Ground = function (cv) {
 
   /* ---------- drawing ---------- */
   const rim = (az) => { const i = Math.round(((az / 360 + 1) % 1) * AZ) % AZ; return lv.length && eyeAt !== null ? slope[i * RG + RG - 1] : 0; };   /* the top of the land that way as it is being drawn */
-  const api = { from: (e, n) => { CX = e; CY = n; }, flat, rising: () => !(LIGHTS && LIGHTS.waits()) && part() < 1, shift, lite: 0, most: 15 /* the finest squares worth fetching */, strip: false, sharp: false, shown: 1, grown: 1, /* how much of a building there is to see, and how far up it has come */ rim, skyline, fine, here, at, height, mid, middle: () => lv.find((q) => q.z <= 13 && q.z > 10), me_: () => me, tall: (e, no) => { const k = pick(e, no); return k ? mix(k[0].a, k[1], k[2], k[0].S) : 0; }, /* the finest there is, above the sea, from where the land was laid out */ seen, drawn, sea, settled, lift, over: above, eye, hidden: hides, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false, behind: () => false }; if (!gl) return api;
+  const api = { from: (e, n) => { CX = e; CY = n; }, flat, rising: () => !(LIGHTS && LIGHTS.waits()) && part() < 1, shift, lite: 0, most: 15 /* the finest squares worth fetching */, strip: false, sharp: false, shown: 1, grown: 1, /* how much of a building there is to see, and how far up it has come */ rim, skyline, fine, here, ahead, at, height, mid, middle: () => lv.find((q) => q.z <= 13 && q.z > 10), me_: () => me, tall: (e, no) => { const k = pick(e, no); return k ? mix(k[0].a, k[1], k[2], k[0].S) : 0; }, /* the finest there is, above the sea, from where the land was laid out */ seen, drawn, sea, settled, lift, over: above, eye, hidden: hides, marks, draw() {}, level: () => (lv.length ? lv[0].z : 0), on: null, failed: false, behind: () => false }; if (!gl) return api;
   const HEAD = "#version 300 es\nprecision highp float;", CAM = "uniform vec3 R,U,F;uniform vec2 K,O;uniform float E;vec4 cam(vec3 p){p.z-=E;float w=dot(F,p);return vec4(dot(R,p)*K.x,dot(U,p)*K.y,w*1.00004-3.0,w);}";
   const make = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, HEAD + s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); } gl.bindAttribLocation(p, 0, "a"); gl.bindAttribLocation(p, 1, "b"); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const m = gl.getActiveUniform(p, i).name; u[m] = gl.getUniformLocation(p, m); } return { p, u }; };
   const RISE = "layout(location=3) in vec2 w;uniform float Q;float up(vec2 p){float k=clamp(Q*1.6-log(max(length(p),2.5)/2.5)/9.74*.6,0.,1.);return k*k*(3.-2.*k);}";

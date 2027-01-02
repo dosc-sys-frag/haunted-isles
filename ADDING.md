@@ -272,7 +272,8 @@ James, 28 December 2026: it "loads really slowly when you first go there". It fe
 
 - **`Guide()`** gives the light list, `data/list.json`: names, positions, kinds, top lines, gradings and the card's picture. Every place in it has `lite` until the rest has come.
 - **`await More(p)`** puts the rest of a place on to it (`data/more/<id>.json`): story, visiting note, sources, nearby, credits. Do this before showing anything from it. `Entry.open` and the map do it by themselves.
-- **`Later()`** is the second wave (James, 29 December, 13:36): every story (`data/words.json`), then the rest of every place (`data/rest.json`), in the background once the map, Places or Trips is up. After that any place opens at once, with or without a signal. One that's opened before then is fetched by itself, ahead of the rest.
+- **`Around(places)`** brings the stories of where somebody's looking (James, 2 January 2027, 10:21: "loading stories by area"). The country is in squares, `data/near/<square>.json`, a degree by a degree and a half, each with everything about its places. The map calls it once it's been still for a moment, closer in than zoom 6.5, with half a screen more on every side. It used to fetch every story in the country, 630 KB with half the counties in. A place outside the squares that have come is fetched by itself when it's touched, about a KB. Squares stay on the phone, so a place somebody has looked near opens without a signal. `heavy.py` stops at 130 KB for a square.
+- **`Later()`** is the second wave: now only their favourites. Places and Trips fetch no stories until a place is touched or a search begins.
 - **`Words(G)`** puts the stories on to the places, for a search.
 - **A new field on a place** goes in the list by itself. If it's long and only shows when the place is open, put it in `LONG` in `split()`.
 - `check.py` stops if a script fetches the big file.
