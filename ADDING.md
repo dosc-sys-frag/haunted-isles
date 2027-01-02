@@ -1240,7 +1240,7 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 - **"Level" and "ahead" are however the phone was being held** (`feel`, `look` in `js/veil-visit.js`), so it works in a lap, or overhead in bed. Only the change from one moment to the next counts. Out there they're the real ones (`live()` in `js/veil.js`), and nothing about that has changed.
 - **Sitting up** (`level`, same file): held upright and still for a second with the view well off, the view eases round to where the phone really points, and from then on the two agree. James, 2 January 2027, 09:12, chose this over a "Look level" button. Lowering it to a lap again isn't corrected, because that's also how somebody looks down.
 - **An iPhone asks about motion at the first touch,** because it only answers from one.
-- **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
+- **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower` and `lift`). Setting off over the land again puts them back up to where they were.
 
 ### The drummer boy
 
@@ -1319,6 +1319,31 @@ James, 2 January 2027, 08:16: "I wonder if we should be able to have this univer
 **Names in Second sight get smaller and duller with distance** (James, 2 January 2027, 10:24: "we need more gradation between them, eg. making ones further away a bit duller and smaller"; and 1 January, 15:34: "the lights stay as they are"). `off_` in `js/veil.js` gives 0 at half a mile or nearer and 1 at the edge of the dial, in equal steps each time the distance doubles. A place goes from 19 down to 11 pixels and from full white to under half; a road or a line from 16 down to 12. It goes by how far the place really is: before, 26 miles was written bigger than 5 if the dial was turned right up. A place somebody has chosen, or is being led to, stays full size. The sun's and moon's names stand in the middle. The portal's name keeps its own rule.
 
 **The flight between places** (`js/veil-flight.js`; James, 2 January 2027, 09:47: "it feels a little bit like hyperspace, doesn't it? Just a little bit to show travel", and yes at 10:14). Anything more than about three miles off is flown to, where it used to be a dark screen with its name. It goes the true way, over the real coast and towns (`data/doors/coast.json`, the same as the flight to the portal) and past the map's own lights, which run into streaks. Two seconds for somewhere near and three and a half for the far end of the country, and longer only if the land there hasn't come yet. The land is laid out underneath while it's going. A touch hurries it. With less movement asked for, or if it can't be fetched, it's the dark and the name as before (`dark` in `js/veil-wander.js`). Coming back with Return is still a moment in the dark. Keep it faint: the first one had twice the dots and glared. `tools/test/wander.py` has it.
+
+### A ghost stays where it is
+
+James, 2 January 2027, 09:46, on Wander: "It doesn't appear like it's something that's still in that landscape in the same way... the sounds, how you click on it, what you visually see". The same at both ends of the portal. Out there on foot nothing has changed but the sizes and the sound under "what kind", below.
+
+- **Within 300 metres a ghost is standing there, led to or not** (`stood` and `standing` in `js/veil.js`, only from a chair). It's drawn with the same size, pose, footprints and fading as when they're being led to it, its name is over its head, and it's heard (`hear`). It used to be drawn a second way after Stop, with no name, sound or story, and only the last one visited was there at all. `seed_`, `tall_` and `floor_` are for both, so the two can't drift apart.
+- **Its size** goes by how far off it really is, from above as well, and by the zoom (`tall_`). It had a smallest size that took no notice of the zoom, so the land grew and it didn't.
+- **A touch on it** opens its card with Take me there, and its story if it's been scanned. One within 60 metres that hasn't been scanned is gone up to, ready to scan. A rider, a dog or a coach can be touched where its place is as well, for when it has just gone by.
+- **Nearest ghost is the nearest, been to or not.** Beside one they've been to, the button says Next ghost and goes on to one they haven't (`with_`, and `nearest` and `next` in `js/veil-visit.js`). A ghost counts as been to when they get there, not when they set off.
+- **What kind, by ear** (`js/veil-haunt.js`) was only ever heard at a castle's own ghosts. It asked for something that no other ghost has.
+- **Two fingers on a phone that's being followed only zoom.** If the hand slid while it pinched, it took them up into the air.
+- **Lights and roads are measured from where they are** (`from_me`). More ground coming while they were on the way put them all back by as far as they'd gone.
+
+### A castle is seen before its ghosts are
+
+James, 2 January 2027, 10:18: "I now can't see the Dover Castle at all, and we need to make sure that there's the two ghosts in it and that the sound's working around it". It was drawn, but they were taken straight to the man in the tunnels with their backs to it, and the next press went to Farthingloe. Now the first time they stop 250 metres south of the keep, facing it, until it has built, and then go on (`vista` and `gaze` in `js/veil-visit.js`; `from` in its file in `content/walls/` would change the side). The second of its ghosts comes before anywhere else. The drummer is seen from outside the wall, from his own height, with the castle behind him.
+
+### The ground at speed
+
+James, 2 January 2027, 10:19: "when you shoot across the landscape, there are far too many patches where it glitches black and repaints". Check: `python3 tools/test/fly.py`, which counts the black pieces in front of them all the way along.
+
+- **The black patches** were new dots that started at the heights of the spot before, under the hills, and came up through them over two seconds. `spread(..., snap)` in `js/veil-ground.js` settles the shape of the land before the dots are asked for. Keep it in that order.
+- **At speed the land is laid out in front of them** (`lead_` in `js/veil.js`), up to 180 metres, and they go through the middle of it. So `C_` isn't nought after `relay()`.
+- **While they're travelling the closest squares are twice as big and reach twice as far** (`quick`).
+- **New dots fade in over the old ones** (`NOW_` and `OLD_` in `js/veil-lights.js`), and light and dark change slowly (`SOFT`). The low mist stays where it is on the land.
 
 ## Land and sea in Second sight
 
