@@ -18,8 +18,10 @@
      On a phone the bar is Almanac, Map, Veil, Tales, Trips, and everything else is behind the lantern at the top right of every page (James, 28 December, 17:48: "Build on the test site now", after mock-ups).
      Second sight is the page that's held up to look through (veil.html). It was Veil until 29 December 2026, 17:24, when James chose this: it's an old belief of these islands, and it says what the button does. It's amber, in the middle, the same size as the rest ("I think we should do the level one"). A computer's bar has it as well since 30 December, when its page there was made for looking round from a chair */
   const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Second sight", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
+  /* the one switch for the portal, Japan and Wander. false shuts all of them on the live site, and only there (James, 2 January 2027, 10:39: "push all of these updates to live"). ADDING.md, "The portal's switch" */
+  window.HI_OPEN = true;
   /* Which end they're at (AT) and which is their own (OWN). Only the portal moves anybody: opening the other island's map doesn't. ADDING.md, "Who's where" */
-  const ISLES = { japan: ["map-japan.html", "visit-chigasaki.html"] }, MINE = { doordover: "japan", doorchigasaki: "isles" }, LIVE = /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname);
+  const ISLES = { japan: ["map-japan.html", "visit-chigasaki.html"] }, MINE = { doordover: "japan", doorchigasaki: "isles" }, LIVE = !window.HI_OPEN && /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname);
   let AT = "isles", OWN = "isles"; if (!LIVE) try {
     const L = localStorage, f = JSON.parse(L.getItem("hi-favs") || "{}"), d = Object.keys(MINE).filter((k) => f[k] && f[k][1]).sort((x, y) => f[y][0] - f[x][0])[0];
     OWN = d ? MINE[d] : Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo" ? "japan" : "isles"; AT = (window.VISIT || {}).isle || (Date.now() - (+L.getItem("hi-on") || 0) < 216e5 && L.getItem("hi-at")) || OWN;   /* six hours away, and they're back at their own end */
