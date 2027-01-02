@@ -42,6 +42,7 @@ James, 27 December 2026: "A god or a dragon isn't the same as a haunting, even i
 - **Where two fit, go by what the piece is mostly about.** Herne was a dead keeper once, but people mean the horned hunter, so he's folklore. A house where the Devil came to play cards and a girl has walked ever since is a haunting.
 - **A county with no hauntings doesn't get one by calling something else a haunting.** Look for the ones that are missing.
 - Folklore is only graded if something is said to be met there, the same as everything else.
+- **Only a haunting has a figure in Second sight.** Folklore, strange places and old stones have their light and their story. James, 2 January 2027, 07:41: "the rules need to apply consistently from now on for the UK. Chigasaki is an exception at the moment." `check.py` refuses a new one here. Two were there already and stay as they are for now: Sandling Road (a strange place with a headless figure) and the Theatre, Shoreditch (folklore, with the Devil). Chigasaki has figures at twelve places that aren't hauntings, the fox at the magician's well among them. Don't take them off, and don't copy it here. He may want figures for dragons and water-horses here one day, and isn't worried about it now (07:42).
 - The map, its key, Places, the county pages and every count come from this one word. Nothing is listed by hand. The stills of the county maps are the one thing to take again (`tools/still.py`).
 
 ### Putting something live
@@ -811,6 +812,17 @@ The ghost face and the picture of the place on a place page are information, not
 - **The weather** is MET Norway's, asked for only once a town is given, and kept for half an hour at least. Its credit has to stay. A place that belongs to a kind of weather goes in `WX` in `tools/almanac.py`, once its story has been read, and only if it wouldn't have happened without that weather.
 - **A ghost with a night of its own** is left out of "Nearest" on every other night. That comes from the calendar.
 
+## Counting visits
+
+James, 2 January 2027, asked for Google Analytics. It's `js/stats.js`, fetched last by `js/nav.js` on every page with the menu.
+
+- **The measurement ID goes in one place,** `ID` at the top of `js/stats.js`. While it's empty the live site does nothing. The test site shows the question and never counts anybody.
+- **Nothing is asked of Google until somebody says yes.** The two buttons look the same. The answer is kept for six months (`hi-stats` in the browser), and the privacy page shows it and lets them change it.
+- **Only a page's address and title are sent,** never what comes after `#` or `?`, because a trip's link holds its name, its date and who's going. A page whose title has something of the visitor's in it needs a plain title in `TITLE`.
+- **"Enhanced measurement" stays off in Google Analytics.** It sends whole addresses and what's typed in search boxes by itself.
+- It isn't asked over the title screen, Second sight or a Fireside tale.
+- **The script, the ID and the privacy page go live together.**
+
 ## Files and their marks
 
 `tools/build.py` ends by marking every script and style sheet a page asks for with what is in it (`js/nav.js?v=1a2b3c4d`, from `tools/stamp.py`). The mark keeps a page and its scripts together on phones that have an older copy. So: change a script, then run `python3 tools/build.py` before publishing, even if nothing else changed. Never write a `?v=` by hand. `tools/check.py` says if a page is out of step. **The map's software is our own copy** (`js/maplibre-4.7.1.js`, `css/maplibre-4.7.1.css`; James, 27 December), so that the map doesn't wait on another company's server. It has its version in its name and no mark, and phones keep it. To change the version, add the new files under a new name and change the name everywhere it's asked for: `index.html`, `js/`, `tools/`.
@@ -1234,7 +1246,7 @@ James, 2 January 2027, 06:48: "I meant the top down one from the map (roughly) t
 
 What was wrong: at Dover, over 700 metres away, it was always drawn on the skyline, even from 300 metres up with the stone far below. Close to, its height was worked out a different way from its own rings, so the wisps stood under the buttons and the rings were somewhere else. At the Bredenstone it was 6 metres up in the air.
 
-At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl goes to the crossing's screen from however far off. Over 260 metres it used to set off on a journey to it as if it were a ghost, with the sound, Stop and a second, flat portal, and after Stop a touch anywhere near the middle set off again (James, 2 January 2027, 08:05). So nobody is ever led to the portal. It's drawn from their real height, unlike the other lights, or it slid along in front of anybody going up to it. A touch on "The Bredenstone" or "The old bridge" opens its card.
+At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl goes to the crossing's screen from however far off. Over 260 metres it used to set off on a journey to it as if it were a ghost, with the sound, Stop and a second, flat portal, and after Stop a touch anywhere near the middle set off again (James, 2 January 2027, 08:05). So nobody is ever led to the portal. One bad picture is skipped now (`tick` in `js/veil.js`), where it used to stop Second sight until the page was opened again: the water asked where somebody was before it was known (`place` in `js/veil-ground.js`). It's drawn from their real height, unlike the other lights, or it slid along in front of anybody going up to it. A touch on "The Bredenstone" or "The old bridge" opens its card.
 
 ### The small map
 
@@ -1315,9 +1327,16 @@ James, 1 January 2027, 20:42: "what it stops and what it starts and what it allo
 - **A ghost scanned from a chair counts in the other country** (20:58: "it's unlikely that you're ever going to go there"), and is listed on Your Haunted Isles under the town's name (`away` in `js/veil-reading.js`). In their own country they still have to go there.
 - None of this does anything on the live site's address.
 
-## The fox goes somewhere: on the test site only
+## Ghosts that go somewhere: on the test site only
 
-James, 2 January 2027, 06:50: "Ghosts that go through a looped animation where they move laterally just look fake as they repeat the motion over and over, like the fox". It used to trot in, stop, look and fade inside a small box, and start again from the other side. Now it goes over the real land (`roam` in `js/veil-visit.js`). It's standing at its place when somebody gets there. After about a quarter of a minute it goes off into the dark, and it's back later by another way, chosen at random each time. It stands still while it's scanned and while its tag is up, and Scan brings it back at once if it's away. `js/ghosts-folk.js` only draws it, from how fast it's going and which way (`S.road`). Anywhere without land, as in a picture or by the minecart, it stands and looks about. To give another beast the same, add its speed in metres a second to `ROAM`, and have its `act` read `S.road`. `python3 tools/test/fox.py`.
+James, 2 January 2027, 06:50: "Ghosts that go through a looped animation where they move laterally just look fake as they repeat the motion over and over, like the fox". 07:41: "make sure the other moving ghosts are updated next." The fox used to trot in, stop, look and fade inside a small box, and start again from the other side. Now it goes over the real land (`js/veil-roam.js`, which every page with Second sight fetches when there's somebody to be led to who travels). It's standing at its place when somebody gets there. After about a quarter of a minute it goes off into the dark, and it's back later by another way, chosen at random each time. It stands still while it's scanned and while its tag is up, and Scan brings it back at once if it's away. `js/ghosts-folk.js` only draws it, from how fast it's going and which way (`S.road`). Anywhere without land, as in a picture or by the minecart, it stands and looks about. `python3 tools/test/roam.py`.
+
+- **The same engine has the black dogs, the riders, the coaches and the Grey Lady** (`KIND` in `js/veil-roam.js`), here as well as in Japan, so it needs James's word before it's live. They went from left to right on one spot every ten seconds or so. Horses pull up, stand, and ride on the way they were going, because they can't turn on the spot. The photographs they're made from are all of a gallop, so how they stand is worked out from one of them (`stood` in `js/veil-ghosts.js`).
+- **The line of lanterns** has its own way over the land, each lantern on its own ground (`lanterns` in `js/ghosts-folk.js`). From further off they're bigger and go faster than life.
+- **Oine's wheels** go by from either side, by a slightly different way each time, with a longer wait (`wheels` in `js/veil-visit.js`). **The kappa** comes up somewhere else each time and not always as far. **The serpent** only has a longer wait and a side chosen at random, because it's going to be drawn again.
+- **Left alone:** the white hare and the clown, which already chose at random; the drummer boy, who walks a real wall and is on another list; the will-o'-the-wisps, which wander and never repeat; and everybody who stands still.
+- **To go straight to one:** `veil.html?meet=leeds` here, on the test site only, and `visit-chigasaki.html?go=seimei` there. James, 08:13, of the ones here: "actually I like what you've done". He's still to say if they go live.
+- **To add another:** a line in `KIND`, its name in `going` in `js/veil.js`, and a drawing that reads `o.road` (how fast, `sx` for which way across the picture, and `stand`). Nothing should ever be drawn sliding from side to side by the clock.
 
 ## The portal on the map: on the test site only
 
