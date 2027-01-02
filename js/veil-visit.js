@@ -23,6 +23,8 @@ window.Visit = (function () {
   function start(v, z) { V = v; Object.assign(G, { on: false, v: 0, to: null, back: null, free: false, el: null, az: null, at: null, only: null, still: 0 }); BEEN.clear(); high = null; RIM = null; up = z; T.h = null; T.dh = T.dp = 0; ask(); }
   function stop() { G.on = false; G.only = null; up = null; removeEventListener("deviceorientation", feel); K.land.slid = null; }
   /* a ghost many miles off. Gliding all that way would be minutes of dark country, so it goes dark, and they come out of it less than a mile short */
+  /* in Wander, the card of somewhere a long way off is open: the land there starts to come while they read it, so that it's down when they arrive (James, 2 January 2027, 10:58). It's the spot that hop() sets them down on, a kilometre short. Not for a card that's shut again at once */
+  let soon_ = 0; function soon(x) { clearTimeout(soon_); K.land.ahead(null); if (!V.wander || !x || x.lat == null || x.line) return; soon_ = setTimeout(() => { if (document.querySelector("#card").hidden || !K.S.me) return; const l = K.lay(x.lon, x.lat), e = l.e - K.C_[0], n = l.n - K.C_[1], d = Math.hypot(e, n); if (d > LONG) K.land.ahead({ lat: x.lat - 1000 * n / d / 111195, lon: x.lon - 1000 * e / d / (111195 * Math.cos(x.lat * RAD)) }); }, 900); }
   const LONG = 5200; function hop(t) { const a = K.aim(), b = t.az * RAD, m = 1000, k = Math.cos(a.lat * RAD); G.on = false; V.dark("On the way to " + (a.who || a.name), () => { if (K.aim() !== a) return; K.stand({ lat: a.lat - m * Math.cos(b) / 111195, lon: a.lon - m * Math.sin(b) / (111195 * k), az: t.az, el: -3 }); if (K.S.back != null) { $("#far").value = K.S.back; K.S.back = null; K.far(); K.dials(); } /* it had been turned right up to show something that far off */ up = null; G.v = 0; }, () => { if (K.aim() === a) set(false); }, K.S.me && { me: { lat: K.S.me.lat + K.C_[1] / 111195, lon: K.S.me.lon + K.C_[0] / (111195 * Math.cos(K.S.me.lat * RAD)) }, to: { lat: a.lat, lon: a.lon }, face: K.S.look.az }); }
 
   /* ---------- the phone is their head, and a finger moves them ----------
@@ -154,5 +156,5 @@ window.Visit = (function () {
   }
   /* back from the other page with the browser’s own button: it’s still here, and dark */
   addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; document.body.classList.add("here"); } });
-  return { start, stop, target, edge, out, room, deep, sensing, feel, lower, can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, face, slip, K: () => K, far, near, G, been: BEEN };
+  return { soon, start, stop, target, edge, out, room, deep, sensing, feel, lower, can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, face, slip, K: () => K, far, near, G, been: BEEN };
 })();
