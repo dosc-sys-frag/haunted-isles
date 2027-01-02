@@ -8,7 +8,7 @@ window.GhostSerpent = (function () {
   /* ground at a distance: z 0 is at your feet and 1 is a long way off. How high up the picture, and how small */
   const far = (z) => [0.62 * (1 - Math.pow(1 - z, 1.7)), 1 - 0.78 * z], path = (x, S) => 0.4 + 0.15 * sin(x * 2.3 + S.off) + 0.05 * sin(x * 5.1 + S.off * 2);
   function draw(c, x, y, h, t, a, o = {}) { const key = o.key || o.ground || "rice", S = who[key] || (who[key] = Object.assign(born(t), { off: 0 })), dt = o.fixed ? 0 : clamp(t - S.t, 0, 0.05), sea = o.ground === "water", most = o.most == null ? 1 : o.most; S.t = t; if (o.fixed) S.x = 0.5;
-    /* along it goes, in long easy pushes */ if (S.wait > 0) { S.wait -= dt; } else { S.x += dt * (0.3 + 0.07 * sin(t * 0.9)); if (S.x > 1.25 + LONG) { S.x = -1.35; S.d = -S.d; S.off = Math.random() * 6; S.wait = rnd(0.5, 2); } }
+    /* along it goes, in long easy pushes */ if (S.wait > 0) { S.wait -= dt; } else { S.x += dt * (0.3 + 0.07 * sin(t * 0.9)); if (S.x > 1.25 + LONG) { S.x = -1.35; S.d = Math.random() < 0.5 ? -1 : 1; S.off = Math.random() * 6; S.wait = o.free ? rnd(6, 16) : rnd(1, 5); } }
     const D = sheet(c, x, y, h, a, t, most), head = S.x, X = (u) => S.d * u;
     /* how much of its back can be seen at each place along it: a slow swell that goes down it, and the head and the end of the tail stay hidden */
     const show = (s, u) => smooth(1.5 * sin(s * 7.5 - t * 0.85 + S.off) - (sea ? 0.15 : 0.35)) * smooth(s * 9) * smooth((1 - s) * 7) * most, girth = (s) => 0.27 * Math.pow(sin(clamp(0.1 + s * 0.9, 0, 1) * Math.PI), 0.55);
