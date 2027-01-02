@@ -812,12 +812,12 @@ The ghost face and the picture of the place on a place page are information, not
 - **The weather** is MET Norway's, asked for only once a town is given, and kept for half an hour at least. Its credit has to stay. A place that belongs to a kind of weather goes in `WX` in `tools/almanac.py`, once its story has been read, and only if it wouldn't have happened without that weather.
 - **A ghost with a night of its own** is left out of "Nearest" on every other night. That comes from the calendar.
 
-## Counting visits
+## Google Analytics
 
 James, 2 January 2027, asked for Google Analytics. It's `js/stats.js`, fetched last by `js/nav.js` on every page with the menu.
 
-- **The measurement ID goes in one place,** `ID` at the top of `js/stats.js`. While it's empty the live site does nothing. The test site shows the question and never counts anybody.
-- **Nothing is asked of Google until somebody says yes.** The two buttons look the same. The answer is kept for six months (`hi-stats` in the browser), and the privacy page shows it and lets them change it.
+- **The measurement ID goes in one place,** `ID` at the top of `js/stats.js`. While it's empty the live site does nothing, and the privacy page keeps saying that there are no cookies (`_GA` in `tools/pages.py`), so none of it can go live early. The test site shows the box and never counts anybody. After putting the ID in, run `tools/build.py` and change the date at the top of the privacy page.
+- **Nothing is asked of Google until somebody says yes.** The two buttons look the same. The box is worded like any other site's (James, 2 January 2027, 09:20: "We're making people think more about the page views than we actually need to"). The answer is kept for six months (`hi-stats` in the browser), and the privacy page shows it and lets them change it.
 - **Only a page's address and title are sent,** never what comes after `#` or `?`, because a trip's link holds its name, its date and who's going. A page whose title has something of the visitor's in it needs a plain title in `TITLE`.
 - **"Enhanced measurement" stays off in Google Analytics.** It sends whole addresses and what's typed in search boxes by itself.
 - It isn't asked over the title screen, Second sight or a Fireside tale.
