@@ -374,6 +374,10 @@ James, 29 December 2026, 13:49: "if someone is on the same page as a likely link
 3. **The one page that's most likely next,** six seconds after everything has gone quiet. It's the map, unless the page says otherwise (`js/nav.js`).
 4. **Whatever a finger or a mouse is on goes ahead of all of it,** for any link inside the site. A card that opens on the map brings that place's story.
 
+**What a page marks `rel="later"` isn't fetched ahead** (2 January 2027). A finger on Second sight used to bring the spirit guide and the minecart as well, 717 KB where it's 404 now, and every look at Places brought the almanac's drawings. The one exception is `wordsfile`, which Second sight wants straight away.
+
+**The portal is made ready in three steps** (James, 2 January 2027, 08:30: "loading things intelligently"). `Doorway()` in `js/portal.js` brings the crossing when somebody is near enough to touch the portal: close in on the map, its card open in Second sight, on the flight to Dover, or once the land is down at either end. `bring()` in `js/crossing.js` brings the far end while they're on the way there. And the ground at both ends is ours (`img/ground/`, made by `tools/ground.py`), with the same dots as the far-off server's, which is still asked if ours doesn't answer. **Run `tools/ground.py` again for a new end, or if where somebody arrives moves by more than a mile,** and then build.
+
 Nothing is fetched ahead when the phone is saving data, or on a very slow line. Don't add lists of pages to fetch just in case: people pay for them, and what they want ends up waiting behind them.
 
 ## How the veil loads

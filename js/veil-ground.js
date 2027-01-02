@@ -22,7 +22,9 @@ window.Ground = function (cv) {
     try { const r = await fetch(u, { signal: stop.signal }); if (!r.ok) throw Error(r.status); const b = await r.blob(); if (c) c.put(u, new Response(b)).then(async () => { if (++put_ % 20) return; const k = await c.keys(); for (const q of k.slice(0, Math.max(0, k.length - MOST))) c.delete(q); }).catch(() => {}); return b; } finally { clearTimeout(t); }
   }
   const dots = (b, S) => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(b); i.onload = () => { const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(i, 0, 0); URL.revokeObjectURL(u); ok(g.getImageData(0, 0, S, S).data); }; i.onerror = () => { URL.revokeObjectURL(u); no(Error("picture")); }; i.src = u; });
-  const tile = (z, x, y) => piece(URL_ + z + "/" + x + "/" + y + ".png").then((b) => dots(b, 256));
+  /* the ground at both ends of the portal is on our own site, in the same dots: zoom, the first square across and down, and how many each way. Written here by tools/ground.py. If one doesn't answer, it comes from the far-off server like the rest */
+  const OURS = [[15, 16502, 10949, 5], [13, 4125, 2736, 3], [14, 8250, 5473, 5], [10, 907, 403, 3], [13, 7265, 3233, 5]];
+  const tile = (z, x, y) => { const far = () => piece(URL_ + z + "/" + x + "/" + y + ".png"); return (OURS.some((q) => q[0] === z && x >= q[1] && y >= q[2] && x < q[1] + q[3] && y < q[2] + q[3]) ? piece("img/ground/" + z + "_" + x + "_" + y + ".webp").catch(far) : far()).then((b) => dots(b, 256)); };
   /* where the nine squares round somebody start. The skyline goes by the squares of zoom 10, at half the detail, so it's zoom 9 in smaller pieces */
   const SKY = 9, corner = (z, p) => { const q = z === SKY ? 10 : z; return [Math.round(X(p.lon, q) / 256 - 1.5), Math.round(Y(p.lat, q) / 256 - 1.5)]; };
   async function skyline_(id) {

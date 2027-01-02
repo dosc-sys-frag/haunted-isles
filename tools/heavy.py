@@ -35,7 +35,7 @@ def check():
         if re.search(r'fonts\.(googleapis|gstatic)\.com', s): E.append(f'{p} fetches lettering from Google. It comes from fonts/ now: run tools/build.py, or see "The lettering" in ADDING.md')
     for f, k in (('data/list.json', EACH), ('data/veil.json', EACH + .1)):
         if os.path.exists(f) and (z := len(gzip.compress(open(f, 'rb').read(), 6)) / 1024) > 20 + k * n: E.append(f'{f} is {z:.0f} KB, which is too much for {n} places: something has been added to it that could wait')
-    for f in glob.glob('img/*.*') + glob.glob('img/visit/*.*'):
+    for f in glob.glob('img/*.*') + glob.glob('img/visit/*.*') + glob.glob('img/ground/*.*'):
         z = os.path.getsize(f) / 1024; most = CARD if re.search(r'_t\.\w+$', f) else PICTURE
         if z > most: E.append(f'{f} is {z:.0f} KB, and {most} is the most: save it smaller')
     return sorted(set(E)), worst
