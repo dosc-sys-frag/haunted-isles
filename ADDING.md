@@ -1263,6 +1263,10 @@ James said three more times that he couldn't see the sea at Chigasaki (18:58, 21
 - `&face=190` after `?go=ID` opens an end at that place, looking that way, and leads nobody: `visit-chigasaki.html?go=hamaori&face=190` is the beach.
 - **Checks:** `python3 tools/test/sea.py`.
 - **Rivers and lakes are left as land.**
+- **The white cliffs** (James, 2 January 2027, 07:05: "Try it"; on the test site only). Steep faces by the sea are a pale, cold white where the cliff is chalk. `CHALK` in `js/veil-sea.js` is a list of stretches of coast, and **Dover, from Folkestone Warren to Kingsdown, is the only one so far.** Another is one more line: west, south, east, north. Only put a line round cliffs that really are chalk.
+  - `white()` there finds the cliffs from the survey of heights (about 25 metres to a dot), and the height of each one's top edge, so that the turf above stays dark. **Don't take the steepness from the land as it's drawn:** that's made of big flat pieces, and the cliffs came out as shards.
+  - `chalk()` in `js/veil-lights.js` paints it: upright stains, thin broken seams of flint, a dark foot. A little of the white shows in the water in front.
+  - It knows about cliffs three or four miles off at most, which is as far as that survey is fetched, and it looks again when more ground comes.
 - It's in ordinary Second sight as well as the two ends, so **it needs James's word before it goes live,** with the rest of `js/veil-lights.js`.
 
 ## One site at both ends: a pilot, on the test site only
