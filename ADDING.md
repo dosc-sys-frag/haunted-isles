@@ -1346,7 +1346,19 @@ On 1 January 2027 at 22:40 James still had "plenty of black parts and glitches".
 
 **What may come up on a tap:** only something with words, a picture or somewhere to go (`says` in `js/veil.js`). Japan's sun has its own sayings in `data/sunlore-japan.json`. **Nearest ghost** goes to hauntings and nothing else (`ghostly`), on the map here as well.
 
-## Wander: on the test site only
+## Spirit flight (Wander, in the code)
+
+James, 2 January 2027, 13:42 and 13:43: "Wander doesn't say what it is to people", and "replace with Spirit Flight... make sure we've got a Japanese version and that it updates across both UK and Japan". The words everybody sees changed, and the names in the code, the files and the addresses (`?wander=`) didn't.
+
+- **The Japanese** is in `content/ja/words.json` with everything else, by the English. The name is 幽体離脱, the everyday word for the spirit leaving the body. It replaces さすらう.
+- **The switch is two words on two lines,** so its ring stands higher than it did, and what's said and Follow phone are moved up to clear it. Return keeps the same room, so the ring doesn't jump. The Japanese is one line.
+- **Back says where it goes** (13:48): "Back to map" in Spirit flight and at both ends of the portal, and "Back to trip" for somebody who came from a trip. It's the map of whichever country they're flying over. Ordinary Second sight still says Back.
+- **Small wisps glimmer in the mist** (13:48: "just small little ones that add perspective"). `glints` in `js/veil-lights.js` for the mist on low ground, everywhere in Second sight, and the same in the mist at the edge (`js/veil-edge.js`). Each has its own place in the land, so near ones go by faster. Pale, few and slow: lights like these were once "a disco". A phone that's struggling draws half as many.
+- **Archcliffe Fort, the Fairbairn crane and others at Dover** that aren't on the map are the Ancient sites layer under the compass: Historic England's list of protected sites, asked for as they go. It's off until somebody turns it on, and then it's remembered.
+
+What follows was written while it was called Wander.
+
+## Wander
 
 James, 2 January 2027, 08:16: "I wonder if we should be able to have this universal across the entire country for people that just want to explore normally. I just don't think they'd be able to capture ghosts". **None of it goes live until he says so:** the switch, the links and the words are left off on the live site's address (`TRIAL` in `js/veil.js`, `DOOR` in `js/app.js`).
 

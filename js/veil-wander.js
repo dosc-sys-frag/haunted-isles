@@ -21,13 +21,15 @@ window.Wander = (function () {
     was = { fake: S.fake, me: at ? null : here, az: Math.atan2(f[0], f[1]) / W, el: Math.asin(f[2]) / W, up: $("#up").value, far: $("#far").value, tell: Object.assign({}, K.TELL) }; for (const k in K.TELL) delete K.TELL[k];
     K.dark(); K.shut(); K.drop(); if (K.aim()) K.leave(); S.hand = 0; S.held = false; $("#zero").hidden = true; S.look = { az: (was.az + 360) % 360, el: Math.max(-12, Math.min(8, was.el)) }; S.fake = true; K.set(V); Visit.wire(K); Visit.start(V, z); K.land.slid = (h) => Visit.moved(-h); B.add("wandering"); face();
     if (here) { dial("#up", Math.max(+was.up, 62)); /* up off the ground, softly: eye() in js/veil-visit.js */ } else { const L = Veil.places(), p = BEGIN.map((i) => L.find((q) => q.id === i)).filter(Boolean)[Math.random() * 4 | 0] || L[0]; was.lost = true; await dark("", () => stand_(p)); K.hush("Your phone isn\u2019t saying where you are, so you\u2019ve started at " + p.n + "."); }
-    Later.get("minilib").catch(() => {}); clearInterval(clock); clock = setInterval(near, 900); if (!was.lost && !place && once()) K.hush("Tap the ground to go there, or press Nearest ghost.");
+    Later.get("minilib").catch(() => {}); clearInterval(clock); clock = setInterval(near, 900); if (!was.lost && !place && once()) K.hush("Your body stays where it is, and your spirit flies. Tap the ground to go there, or press Nearest ghost.");
   }
   const once = () => { try { const n = +localStorage.getItem("hi-wandered") || 0; localStorage.setItem("hi-wandered", n + 1); return n < 3; } catch (e) { return true; } };
   const stand_ = (p, m) => { m = m || (p.near || 12) + 170; const a = 200 * W; K.stand({ lat: p.lat + m * Math.cos(a) / 111195, lon: p.lon + m * Math.sin(a) / (111195 * Math.cos(p.lat * W)), az: 20, el: -3 }); dial("#up", 50); };
   /* where they are, under the small map */
-  function near() { const t = (Visit.near_ && Visit.near_()) || ""; if (t === said && $("#wanat")) return; if (!t && said) return; said = t; const d = box("wanat"); d.textContent = t ? "Wandering near " + t : "Wandering"; }
-  function face() { const y = B.contains("wandering"); b.setAttribute("aria-pressed", y); b.querySelector("span").textContent = y ? "Return" : "Wander"; b.setAttribute("aria-label", y ? "Return to where you\u2019re really standing" : "Wander off round the country from here"); }
+  function near() { const t = (Visit.near_ && Visit.near_()) || ""; if (t === said && $("#wanat")) return; if (!t && said) return; said = t; const d = box("wanat"); d.textContent = t ? "Flying near " + t : "Spirit flight"; }
+  function face() { const y = B.contains("wandering"); b.setAttribute("aria-pressed", y); b.querySelector("span").textContent = y ? "Return" : "Spirit flight"; b.setAttribute("aria-label", y ? "Return to where you\u2019re really standing" : "Spirit flight: fly round the country from here");
+    /* and Back says where it goes: the map, or the trip they came from (James, 2 January 2027, 13:48). Ordinary Second sight has plain Back again */ const q = $("#stop"); q.textContent = "\u2190 " + (!y ? "Back" : tripped() ? "Back to trip" : "Back to map"); }
+  const tripped = () => !!place && /\/trip\.html/.test(document.referrer);
 
   function put_back() {
     const w = was, V = window.WANDER, real = (V && V.real) || w.me; was = null; clearInterval(clock); said = ""; if ($("#wanat")) $("#wanat").remove(); if (K.aim()) K.leave(); K.shut(); K.drop(); Visit.stop(); K.set(null); window.WANDER = null; S.fake = w.fake; B.remove("wandering"); if (!real) Object.assign(K.TELL, w.tell);
@@ -39,8 +41,7 @@ window.Wander = (function () {
   function real() { place = null; end(); K.afresh(); }
   async function press() { if (!Veil.wandering()) return on(); if (place) return real(); await dark("", () => was && put_back()); K.hush("You\u2019re back where you\u2019re standing."); }
   /* Back at the foot of the screen */
-  const back = () => (place ? home() : $("#stop").dataset.end ? 0 : end_());
-  const end_ = () => { end(); const q = $("#stop"); q.click(); };
+  const back = () => { if (place) home(); else location.href = "index.html"; };
   /* Second sight itself is stopping */
   function end() { if (was) { turns++; if (window.Flight) Flight.stop(); const d = $("#waft"); if (d) d.classList.remove("on"); put_back(); } }
   /* straight here from a place's card: nobody's asked where they are, and it begins a little way off, looking at it */

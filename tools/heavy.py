@@ -7,7 +7,7 @@ import glob, gzip, json, os, re, sys
 LATER = ('js/drawn.js', 'js/veil-roam.js', 'js/veil-walls.js', 'js/veil-guide.js', 'js/veil-pet.js', 'js/veil-voice.js', 'js/veil-life.js', 'js/veil-world.js', 'js/veil-haunt.js', 'js/veil-paths.js', 'js/veil-hare.js', 'js/veil-scan.js', 'js/veil-eye.js', 'js/veil-sheet.js', 'js/veil-pal.js', 'js/veil-range.js', 'js/veil-hurl.js', 'js/veil-name.js', 'js/veil-cart.js', 'js/veil-cart-japan.js', 'js/veil-photo.js', 'js/guide-home.js', 'js/veil-land.js', 'js/veil-sea.js', 'js/veil-edge.js', 'js/veil-desk.js', 'js/ghosts-kit.js', 'js/ghosts-folk.js', 'js/ghosts-japan.js', 'js/ghosts-serpent.js')
 #        page, code
 LIMIT = {
-    'index.html': (8, 180), 'almanac.html': (50, 138), 'veil.html': (8, 250), 'visit': (8, 274), 'japan/': (10, 50), 'places.html': (60, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
+    'index.html': (8, 180), 'almanac.html': (50, 138), 'veil.html': (8, 250), 'visit': (8, 277), 'japan/': (10, 50), 'places.html': (60, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
     'story': (12, 150), 'stories.html': (8, 105), 'patterns.html': (20, 65), 'account.html': (8, 98),
     'places/index.html': (None, 60), 'places/': (10, 50), 'counties/': (35, 115), 'customs/': (12, 155), 'themes/': (10, 130)}
 OTHER = (12, 85)     # any other page
