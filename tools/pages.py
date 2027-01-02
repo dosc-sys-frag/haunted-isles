@@ -101,6 +101,7 @@ def _patmap():
     return json.dumps(dict(all=[f(x['lon'],x['lat']) for x in list(P.values())+json.load(open('content/ancient.json',encoding='utf8'))],green=[f(P[i]['lon'],P[i]['lat'])+[P[i]['n'],i] for i in green],crops=[f(x[0],x[1])+[len(x[5])] for x in _c['c']],av=f(-1.854,51.4286)),separators=(',',':')).replace('<','\\u003c')
 page('patterns.html','patterns','Patterns','The ghosts of England, Scotland, Wales and Ireland, and what they have in common: some are waiting for somebody, some are still at work, and some of them know that you are there. Then strange lights, green ladies and crop circles.',open('content/patterns.html',encoding='utf8').read().replace('@MAPD@',_patmap())+more(('index.html','Open the map'),('plan.html','Plan a road trip')),('js/coach.js','js/patterns.js',),extra='<link href="css/patterns.css" rel="stylesheet">\n')
 
+<<<<<<< HEAD
 # The hidden land: the way in to every subject that isn't one place (James, 29 December 2026). Everything on it is in content/hidden-land.json, so a new subject is one more entry under "on" (ADDING.md, "The hidden land")
 def hidden():
     d=json.load(open('content/hidden-land.json',encoding='utf8')); e=lambda t: html.escape(t,quote=True); P=lambda L: ''.join(f'<p>{e(x)}</p>' for x in L)
@@ -151,6 +152,9 @@ about='''<section class="ab ab-top"><div class="wrap ab-in">
 <p class="legal"><a href="privacy.html">Privacy and terms</a></p></div></div></section>'''
 page('about.html','about','About','Ghosts, strange lights and old stones in England, Scotland, Wales and Ireland.',about)
 _GA=bool(re.search(r'const ID = "G-\w+"',open('js/stats.js',encoding='utf8').read()))  # the words on Google Analytics are only on the page once it has its ID (ADDING.md, "Google Analytics")
+=======
+_GA=False  # the words on Google Analytics come with it, and it isn't live yet
+>>>>>>> origin/main
 legal=sec('','Privacy and terms','Last changed on 2 January 2027.','''
 <div class="sect"><h3>In short</h3>
 <ul><li>You can use the site without an account. '''+('It has no adverts. Analytics cookies are only used if you accept them.' if _GA else 'It has no cookies, analytics or tracking.')+'''</li>

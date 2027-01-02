@@ -336,6 +336,22 @@ James, 2 January 2027, 13:24. They used to stay on the phone they were added on.
 
 **Invitations by email to a trip in Japan** go out like the others. The ferryman reads the places from `data/visit/japan-list.json` on the live site.
 
+## Pictures in the diary
+
+James, 2 January 2027, 13:24. They used to stay on the phone they were added on. Now each goes to the account as a file of its own, in the private bucket `diary` in Supabase, at `<person>/<trip or sighting>/<place>/<what's in it>.jpg`, and `pics` on the diary's row lists them. `js/pictures.js` does it, last, so that a picture that won't go never stops the words or the trips.
+
+- **`js/pictures.js` is fetched with `js/account.js`'s mark on its address,** so a change to it needs something changed in `js/account.js` as well, or phones keep the old one.
+- **`pics_` and `left` in `js/account.js`** are the way in to it.
+- **`hi-pics` is what this device and the account agreed on last time.** It's how a new picture is told from one that was deleted on another phone. Don't clear it by itself.
+- **The list only changes if it's still what was read,** so two phones at once can't lose each other's. `put()` in `js/diary.js` does the same for a page that was open while one arrived.
+- **Limits:** 2 MB each and 300 for each person, and the free plan holds a gigabyte in all, about 3,000 pictures. Past that the diary says that some haven't been saved, and they stay on the phone.
+- **Deleting an account** deletes the files first (`burn`), because the database can't take them with it. If that fails, the account stays and it says so.
+- **Anything new that's kept beside the favourites** can have up to 40 letters in its name. One that the database refuses is left behind by itself now, and everything else still goes.
+
+**Taking a scanned or glimpsed ghost off:** the cross on it on Your Haunted Isles (`off` in `js/veil-reading.js`). It can be put back, or scanned again.
+
+**Invitations by email to a trip in Japan** go out like the others. The ferryman reads the places from `data/visit/japan-list.json` on the live site.
+
 ## How heavy a page can be
 
 `tools/heavy.py` has a limit for each kind of page: how big it is, and how much script and style it fetches. `check.py` stops when one is over, and says which. `python3 tools/heavy.py` shows them all. It also stops a picture of more than 800 KB, or a small copy for a card of more than 65. When something is over, look first for what can wait until the page is on the screen. Raise a limit only when it's worth the wait, and tell James what it costs.
