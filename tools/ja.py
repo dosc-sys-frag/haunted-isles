@@ -134,9 +134,8 @@ def write():
     # ---- the suggested trips that are in Japanese all the way through
     TH = J('content/ja/themes.json'); mine = []
     for f in ('data/themes.json', 'data/visit/japan-themes.json'):
-        d = [t for t in J(f) if t['id'] in TH]
+        d = [t for t in J(f) if t['id'] in TH and not set(t['ids']) - set(A)]   # one with a place that isn't in Japanese yet is left out until it is
         for t in d:
-            assert not set(t['ids']) - set(A), f'the suggested trip {t["id"]} has places that are not in Japanese: {set(t["ids"]) - set(A)}'
             for k in ('n', 'line'): assert t[k] in W, f'the suggested trip {t["id"]} has no Japanese for: {t[k]}'; t[k] = W[t[k]]
             t['time'] = W.get(t.get('time'), t.get('time'))
         mine += d; out(f, d)
