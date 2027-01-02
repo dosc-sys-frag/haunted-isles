@@ -194,5 +194,6 @@ def build():
     import visit; visit.write()   # the two ends of the crossing, to go round in Second sight
     import head; head.fixed(); head.sitemap()
     import stamp; stamp.stamp()
+    import ja; ja.write()   # the Japanese pages, made from the finished English ones
     return dict(places=len(P), haunts=len(H), glow=len(glow), on=ON)
 if __name__ == '__main__': print(build())

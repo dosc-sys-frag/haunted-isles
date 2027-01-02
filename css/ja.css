@@ -1,0 +1,24 @@
+/* The Japanese pages (tools/ja.py), after every other style sheet. The phone's own lettering for everything, headings too, and nothing fetched (James, 1 January 2027: "the cleaner headings") */
+:root{--jp:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;--display:var(--jp);--body:var(--jp);--caps:var(--jp)}
+html{line-break:strict}
+h1,h2,h3,button,.btn,.tag,.cv-tease,.sh-head,.lede{word-break:auto-phrase}
+body{font-family:var(--jp);font-size:16px;line-height:1.8}
+/* no small capitals, no slant and no extra space between letters: none of them belong in Japanese */
+*,*::before,*::after{font-style:normal!important;text-transform:none!important;font-variant:normal!important;letter-spacing:0!important}
+h1,h2,h3{line-height:1.35;font-weight:600}
+main p,.sh-body p,.detail p,.ly p{line-height:1.95}
+b,strong{font-weight:600}
+.pp header .pl{line-height:1.7}.pp header .tag,.ly.entry .tag{line-height:1.7}
+.ja-lang{text-align:center;margin:34px 0 10px;font-size:.95rem}
+.ev-all.jp li small{display:block}.ev-all.jp li .tg{color:var(--bone);opacity:.8;line-height:1.6}
+/* what's on the map, as far as it's in Japanese: the four kinds */
+#kinds .chip:not([data-k="all"]):not([data-k="haunt"]):not([data-k="folk"]):not([data-k="strange"]):not([data-k="stones"]){display:none}
+#fd-h,#fd-cty{display:none!important}
+.cv-frame h1{font-family:"IM Fell English",var(--jp);font-weight:400}.cv-tease p{line-height:1.9}
+.sn-brand{font-family:"IM Fell English",var(--jp)}
+@media(max-width:899px){.sn-links,.abroad .sn-links{grid-template-columns:1fr 1.35fr 1fr}}
+/* trips and favourites are still only in English, so nothing here leads to them yet */
+.golink:has([data-a="trip"]),[data-a="trip"],.ic.fav,[data-a="fav"]{display:none!important}
+body>#site-snd[data-now="wait"]::after{font-size:.62rem!important}
+@media(max-width:899.98px){body>#site-snd[data-now="wait"]::after,#b-sound.hs[data-now="wait"]::after,.v-bar .hs[data-now="wait"]::after{content:"タップ"!important;font-size:.62rem!important}}
+#hwp,#hollows{display:none!important}

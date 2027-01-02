@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>渡し場</title>
+<meta name="theme-color" content="#04070a">
+<link href="css/base.css?v=91ad3626" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#04070a;overflow:hidden;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity 1.4s}.up #c{opacity:1}
+#where,#say{position:fixed;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s;text-shadow:0 0 18px #04070a,0 0 6px #04070a}
+#where{top:calc(env(safe-area-inset-top) + 64px)}#say{bottom:calc(env(safe-area-inset-bottom) + 130px);padding:0 24px;font-size:1.1rem;color:#dfe7e2}
+#where.on,#say.on{opacity:1}#name{display:block;font:400 2rem/1.2 var(--display);color:#f0eadb}#time{display:block;margin-top:4px;color:#a9b9b9;font-size:1.05rem}
+#marks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}#marks circle{fill:#d5e0dc}#marks line{stroke:#c3d0cf;stroke-width:.8;opacity:.75}#marks text{font:400 12px/1 var(--body,Spectral,Georgia,serif);fill:#cfdad8;letter-spacing:.02em;paint-order:stroke;stroke:#04070a;stroke-opacity:.55;stroke-width:3px}
+#to{position:fixed;left:0;top:0;min-height:44px;padding:0 11px;border:1px solid rgba(174,247,210,.6);border-radius:6px;background:rgba(4,14,14,.72);color:#aef7d2;font:400 1.05rem/1 var(--display);white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden}#to::before{content:"";position:absolute;left:-1px;top:21px;width:25px;height:1px;background:rgba(174,247,210,.75);transform-origin:0 50%;transform:rotate(135deg)}#to.up::before{left:auto;right:34px;top:100%;width:28px;transform-origin:0 0;transform:translateX(28px) rotate(45deg)}#to.over::before{left:50%;top:100%;width:1px;height:20px;transform:none}
+#back{position:fixed;left:calc(env(safe-area-inset-left) + 8px);bottom:calc(env(safe-area-inset-bottom) + 12px);min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:0;background:none;color:#a9d8d2;font:inherit;font-size:1rem;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}#back.on{opacity:1;visibility:visible}
+#snd{position:fixed;right:calc(env(safe-area-inset-right) + 8px);bottom:calc(env(safe-area-inset-bottom) + 12px);min-height:44px;padding:0 14px;border:0;background:none;color:#a9b9b9;font:inherit;font-size:1rem;cursor:pointer}
+#round{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 162px);transform:translateX(-50%);min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border:1px solid rgba(233,162,74,.75);border-radius:99px;background:rgba(40,22,10,.6);color:#f3c9a0;text-decoration:none;white-space:nowrap;font-size:1.05rem;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .9s,visibility .9s}#round.on{opacity:1;pointer-events:auto;visibility:visible}#marks{transition:opacity .4s}body.quit #marks,body.quit #to{opacity:0!important}body.quit #to{transition:opacity .4s;pointer-events:none}body.quit #where,body.quit #round,body.quit #say,body.quit #back,body.quit #snd{opacity:0;transition-duration:.4s}body.go #c{opacity:0;transition-duration:.6s}
+#door{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);opacity:0;pointer-events:none}#door:focus-visible{opacity:1;pointer-events:auto}
+#fare{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(2,4,6,.66)}#fare[hidden]{display:none}#fare>div{max-width:340px;padding:26px 24px 16px;border:1px solid rgba(233,162,74,.4);border-radius:16px;background:#0b0f12;text-align:center}#fare h2{margin:0 0 10px;font:400 1.7rem/1.2 var(--display);color:#f0eadb}#fare p{margin:0 0 18px;color:#dfe7e2}#fare .btn{border-color:rgba(233,162,74,.75);background:rgba(40,22,10,.6);color:#f3c9a0;text-decoration:none}#later{display:block;margin:8px auto 0;min-height:44px;padding:0 16px;border:0;background:none;color:#a9d8d2;font:inherit;cursor:pointer}
+</style>
+<script src="ja/words.js?v=e4aff1d5"></script>
+<script src="js/ja.js?v=0675626a"></script>
+<link href="css/ja.css?v=63a10821" rel="stylesheet">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="小さな光でできた暗い景色。触れられる、ひときわ明るい光が一つある"></canvas>
+<svg id="marks" aria-hidden="true"></svg>
+<p id="where" aria-live="polite"><span id="name"></span><span id="time"></span></p>
+<p id="say" role="status"></p>
+<button type="button" id="to" tabindex="-1" aria-hidden="true"></button>
+<a id="round"></a>
+<div id="fare" role="dialog" aria-modal="true" aria-labelledby="fare-h" hidden><div><h2 id="fare-h">渡し守が、渡し賃を求めています</h2><p>一度だけ、ただで渡してくれました。もう一度渡るには、アカウントが必要です。登録は無料です。</p><a class="btn" id="pay" href="account.html#in">無料で登録する</a><button type="button" id="later">今はやめておく</button></div></div>
+<button type="button" id="door">向こう岸へ渡る</button>
+<button type="button" id="back"><span aria-hidden="true">←&nbsp;</span>戻る</button>
+<button type="button" id="snd" aria-pressed="true">音あり</button>
+<script src="js/portal.js?v=86f27ee9"></script>
+<script src="js/crossing.js?v=4010888e" data-v="?v=f1efad91"></script>
+</body>
+</html>
