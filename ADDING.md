@@ -1209,7 +1209,7 @@ The two ends of the crossing are places to go round in Second sight since 1 Janu
 
 ### The phone looks, a finger moves
 
-James, 1 January 2027, 22:40: "We need to make a call in how we decide how we deal with height... From a ux pov and following usability principles we should agree how we handle this". The rule, at both ends and out there, is that **the phone is somebody's head and a finger moves them.** It's built for him to try. He hasn't agreed it yet.
+James, 1 January 2027, 22:40: "We need to make a call in how we decide how we deal with height... From a ux pov and following usability principles we should agree how we handle this". The rule, at both ends and out there, is that **the phone is somebody's head and a finger moves them.** **He agreed it on 2 January 2027, 06:37.**
 
 | | Out there on foot | From a chair | No motion (a computer, or they said no) |
 |---|---|---|---|
@@ -1221,6 +1221,10 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 - **"Level" and "ahead" are however the phone was being held** (`feel`, `look` in `js/veil-visit.js`), so it works in a lap, or overhead in bed. Only the change from one moment to the next counts. Out there they're the real ones (`live()` in `js/veil.js`), and nothing about that has changed.
 - **An iPhone asks about motion at the first touch,** because it only answers from one.
 - **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
+
+### The swirl in the crossing: a trial
+
+`crossing.html?swirl=1` has the portal's swirl where the pulsing light is, with a switch at the top to go between the two (James, 1 January 2027, 23:09: "So we keep a consistent language", and yes at 06:37). Without `?swirl` the crossing is as it was. `TWIST` and `twist()` in `js/crossing.js`, the same sums as `twist` in `js/veil-beacon.js`. Its foot is on the ground under the light, and when it's touched at Dover it's drawn down into the flame. Keep it thin: the first one was brighter and looked like a green fire, and a flame is only ever a fire. When he's chosen, take the switch and the other light out.
 
 ### The small map
 
