@@ -306,6 +306,27 @@ The four sets of lettering are our own files, in `fonts/`, since 29 December 202
 - The version is in the file's name. If a file changes, give it a new name, because phones keep them (`sw.js`).
 - A new weight or a new face is another 20 to 50 KB on every page that uses it. Try to do without.
 
+## Land and sea in Second sight
+
+James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.
+
+James said three more times that he couldn't see the sea at Chigasaki (18:58, 21:50, and "Do sea", 2 January, 00:07). The first version was only a glint here and there, which nobody could make out on a phone. This one was made on 2 January 2027:
+
+- **Where it is:** `js/veil-sea.js`, fetched three seconds after the page is up, asks OpenFreeMap for the sea about six miles each way, and works out how far every spot is from the shore. Made again when somebody has gone two miles or so. Inland it's empty and nothing changes.
+- **It's level** (`sea()` in `js/veil-ground.js`). The heights there are rough near the shore and then the bottom of the sea, so the water used to be a pit.
+- **The water** is painted on the solid land where the sea is (`SWELL` in `js/veil-lights.js`): a dark blue swell, broken and uneven. Straight rows of waves that cross look like a net, so none of them are. Over it are loose points that glint, as the water in the crossing has (`water`).
+- **The surf** follows the real coast, comes in, breaks, and runs up the sand. The painted lines and the loose points work out the same lines from the same sums, so change both together.
+- **The sound** is James's own "Mixed Sea" from his Sound Studio (James, 2 January 2027, 07:21, on the one Claude made: "too harsh"; his is "a lot more layered and textural and not as repetitive"). It's a recording of his mix with nothing added, `audio/sea_mixed.mp3`, made by `tools/sea_bed.py`. `surf` in `js/veil-sound.js` plays it, and slips to another part of it every minute or so, so that it never goes round the same way. It begins about half a mile off and grows, and it's fainter from high up. **Don't make a sea of our own again.**
+- **A phone that's struggling** has fewer points and no small ripples.
+- `&face=190` after `?go=ID` opens an end at that place, looking that way, and leads nobody: `visit-chigasaki.html?go=hamaori&face=190` is the beach.
+- **Checks:** `python3 tools/test/sea.py`.
+- **Rivers, lakes and lochs** have the same water, with a thin pale line along the bank, no surf and **no sound** (James, 2 January 2027, 07:21: "just visually"). `inland()` in `js/veil-sea.js` draws them from the same pieces of map as the sea, so nothing more is fetched. They lie on the real ground and aren't made level. Streams are left out.
+- **The white cliffs** (James, 2 January 2027, 07:05: "Try it"). Steep faces by the sea are a pale grey-white, as chalk is by moonlight, where the cliff is chalk. **Not bright:** James asked for them to be turned down at 07:21. `CHALK` in `js/veil-sea.js` is a list of stretches of coast, and **Dover, Thanet, Brighton to Beachy Head with the Seven Sisters, the Needles and Tennyson Down, Old Harry, and Flamborough with Bempton** are in (James, 07:34). Another is one more line: west, south, east, north. Only put a line round cliffs that really are chalk.
+  - `white()` there finds the cliffs from the survey of heights (about 25 metres to a dot), and the height of each one's top edge, so that the turf above stays dark. **Don't take the steepness from the land as it's drawn:** that's made of big flat pieces, and the cliffs came out as shards.
+  - `chalk()` in `js/veil-lights.js` paints it: upright stains, thin broken seams of flint, a dark foot. A little of the white shows in the water in front.
+  - It knows about cliffs three or four miles off at most, which is as far as that survey is fetched, and it looks again when more ground comes.
+- **Live since 2 January 2027** (James, 07:47: "apply all of this to the live site, all of the coastal pieces, rivers, and cliffs"). Only this went: the rest of what's new in `js/veil-lights.js` and `js/veil-ground.js` on `draft` is still waiting.
+
 ## How heavy a page can be
 
 `tools/heavy.py` has a limit for each kind of page: how big it is, and how much script and style it fetches. `check.py` stops when one is over, and says which. `python3 tools/heavy.py` shows them all. It also stops a picture of more than 800 KB, or a small copy for a card of more than 65. When something is over, look first for what can wait until the page is on the screen. Raise a limit only when it's worth the wait, and tell James what it costs.
