@@ -1138,6 +1138,8 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 
 **Nothing goes on when nobody's here** (James, 2 January 2027, 13:41: "I keep hearing overlaying sounds... stuff is running in the background or layering over the top of each other and not clearing out"). When the page is hidden or has been left, `js/sounds.js` stops the silent track, stops its engine, and won't let anything start either again until somebody's back. The silent track used to play on, so an iPhone took the page for a music player and kept it running behind every other app. Anything that lines up sounds on a timer has to use `SACore.timer`, or ask `document.hidden` first: a paused engine's clock stands still, so everything lined up while it was paused went off together at the end. A page with an engine of its own (the crossing) has to stop it on `visibilitychange` and `pagehide`.
 
+**It fades before it stops** (James, 2 January 2027, 17:32: "it makes a noise, a sharp noise every single time"). Stopping an engine in the middle of a sound snaps. So everything from `SACore.ctx()` goes through one last gain (`soft` in `js/sounds.js`), and when the page is hidden or left it's taken down to nothing in a twentieth of a second, and the page waits that long, before the engine stops. It comes up softly as well. The crossing has an engine of its own, with the same (`rest`, `wake`). Check: `python3 tools/test/snap.py`.
+
 **If the phone throws away the graphics** in Second sight, the page opens again by itself at the same spot, or at the nearest place in Wander (`revive()` in `js/veil.js`).
 
 **Add this site to your phone** (James, 30 December 2026, 17:55: "creating an icon on someone's desktop on their phone"). It's last in the More menu, and at the foot of the almanac. It's only there on a phone, and not once the site has been opened from its icon. `js/nav.js` shows it, and `js/phone.js` says how, one way for an iPhone and another for Android. If Apple or Google moves a button, change the steps there. The icon itself is `site.webmanifest`.
@@ -1164,6 +1166,8 @@ The spirit guide, on a phone's home screen and in a browser tab (James, 31 Decem
 **The lantern at the top right of a phone** (`.sn-more`) is a child of the page and not of the bar, because an iPhone shakes a fixed thing inside a fixed thing. Whatever hides `.site-nav` has to hide `.sn-more` too.
 
 **Adding the site to a phone** (`js/phone.js`) says where Share is for the version of Safari: three lines from 27, three dots in 26, on the bar before that. It's fetched soon after a page opens. Only one box can be open.
+
+**Food in Spirit flight never changes him** (James, 2 January 2027, 17:28: "You have to visit them for that to work"). In Spirit flight, and at either end of the portal, he can eat and it can go in the jar, but it has no place against it, so it counts towards no type (`chair_` in `js/veil-pet.js`). The same goes for a place read about from there (`~` in `hi-larder`, put there by `Fed`). A light saved on a real visit still counts, wherever it's fed to him. Reading about places on the rest of the site still gives one part of each type.
 
 **Saved food** (James, 31 December, 17:34: "there's something there that doesn't quite make sense from a user", and 18:11: "Build the jar that way"). In Your Haunted Isles the jar is beside when the guide was last fed, and not under Collection, which is only what the guide has become. `larder` in `js/ferry.js` puts lights of one kind from one place together and says what feeding them will do. If the rules for growing change in `gain` or `same` (`js/veil-pet.js`), change them there too. Its button goes to `veil.html#feed`: after Start, the guide comes by itself and the jar is out (`sentFor`).
 
@@ -1399,6 +1403,8 @@ James, 2 January 2027, 09:46, on Wander: "It doesn't appear like it's something 
 ### A place with no ghost stays where it is as well
 
 James, 2 January 2027, 14:46: fly to a strange place from the map, close its card, touch it, and "it will disappear completely". The mend at 09:46 was only for ghosts (`stood` goes by `kind_`). Strange places, folklore and old stones with no figure had two faults left, at both ends. While somebody was at one, there was nothing there to touch, so it counted as the ground and `walk` carried them off. Then, within 25 yards and no longer being led to it, it had no light (`BY`), which is right for somebody standing there on foot and wrong from a chair (`at_`). Check: `python3 tools/test/places.py`, one of each kind at each end.
+
+**It still went after that** (James, 2 January 2027, 17:28: "it shouldn't disappear still"). Only the middle of the light answered a touch, so one on the rest of its glow, or on the ground beside it, was a touch on the ground, and they were set down on the very spot, with the light under their feet. Then its light stayed off until they'd gone some way. Now, from a chair: the whole glow answers; the ground within a few yards of a place is the place (`by_` in `js/veil-visit.js`), so they stop in front of it; its light never goes off for being close; and if they do end up on top of one, being led to it backs them off until it's in front of them (`close_`).
 
 ### A castle is seen before its ghosts are
 

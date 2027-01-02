@@ -19,7 +19,7 @@
   /* from: where the rest of it is, for a place in another country (ABROAD in js/trips.js) */
   More.early = (id, from) => { const u = (from || MORE) + id + ".json"; return coming[u] || (coming[u] = quick(u, 9000, 1).catch(() => quick(u, 20000)).catch((e) => { delete coming[u]; throw e; })); };
   /* the spirit guide in Second sight eats what's been read: each place opened leaves him one light of its own kind (James, 30 December 2026). Kept on this phone, the last dozen, and js/veil-pet.js takes them from there */
-  window.Fed = (id) => { try { const L = JSON.parse(localStorage.getItem("hi-larder")) || []; if (id) localStorage.setItem("hi-larder", JSON.stringify([id, ...L.filter((x) => x !== id)].slice(0, 12))); } catch (e) { /* private window */ } };
+  window.Fed = (id) => { try { const L = JSON.parse(localStorage.getItem("hi-larder")) || []; let far = false; try { far = !!(window.opener && (opener.VISIT || opener.WANDER)); } catch (e) { /* somebody else's page */ } /* opened from Spirit flight or an end of the portal, it still feeds the guide and doesn't count towards a type: ~ says so (js/veil-pet.js) */ const k = far ? "~" + id : id; if (id) localStorage.setItem("hi-larder", JSON.stringify([k, ...L.filter((x) => x.replace("~", "") !== id)].slice(0, 12))); } catch (e) { /* private window */ } };
   async function More(p) {
     if (!p || !p.lite || Whole(p)) return p;
     try { const m = await More.early(p.id, p.from); if (p.lite) { Object.assign(p, m); p.near = p.near || []; p.src = p.src || []; delete p.lite; } }

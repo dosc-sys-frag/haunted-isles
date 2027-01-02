@@ -21,6 +21,16 @@ with sync_playwright() as p:
                 h = s['hit'] and s['hit'][0]
                 if not h: break
                 g.evaluate('([a,b,c,d])=>Veil.tap((a+c)/2,(b+d)/2)', h); g.wait_for_timeout(1200); s = g.evaluate(ST, id); c = g.evaluate('Veil.C_.slice()'); ok(n + f'touch {turn} leaves them where they are, still at it' + ('' if ghost else ', with its card open'), s['aim'] == id and not s['going'] and abs(c[0] - at[0]) + abs(c[1] - at[1]) < 4 and (ghost or bool(s['card'])), s); g.evaluate('Veil.shut()'); g.wait_for_timeout(700); s = g.evaluate(ST, id)
+            # James, 2 January 2027, 17:28: gone again after going back to it and touching it. The edge of its glow, the ground right by it, and being led to it from on top of it
+            if not ghost and id != 'bredenstone':
+                GAP = "id=>{const P=Veil.place(id),l=Veil.lay(P.lon,P.lat);return Math.hypot(l.e-Veil.C_[0],l.n-Veil.C_[1])}"
+                for what in ('the edge of its glow', 'the ground right by it', 'on top of it'):
+                    g.evaluate('id=>{Veil.shut();Veil.KIT.lead(Veil.KIT.goal(Veil.place(id)))}', id); g.wait_for_timeout(300); g.wait_for_function('!Visit.G.on', timeout=60000); g.wait_for_timeout(2400); g.evaluate('Veil.shut();Veil.leave()'); g.wait_for_timeout(900)
+                    if what == 'on top of it':
+                        g.evaluate("id=>{const P=Veil.place(id),l=Veil.lay(P.lon,P.lat),T=Veil.KIT.T_;Veil.C_[0]=T[0]=l.e+.6;Veil.C_[1]=T[1]=l.n+.4}", id); g.wait_for_timeout(900); ok(n + 'its light is still on from on top of it', g.evaluate(ST, id)['light']); g.evaluate('id=>Veil.KIT.lead(Veil.KIT.goal(Veil.place(id)))', id)
+                    elif what == 'the ground right by it': g.evaluate("id=>{const P=Veil.place(id),l=Veil.lay(P.lon,P.lat),s=Veil.KIT.shot(),e=l.e-Veil.C_[0],n=l.n-Veil.C_[1],z=Veil.land.seen(e,n)-s.z,v=s.V,d=(u)=>u[0]*e+u[1]*n+u[2]*z;Visit.walk(Veil.KIT.W()/2+s.F*d(v.r)/d(v.f),Veil.KIT.H()/2-s.F*d(v.u)/d(v.f)+4)}", id)
+                    else: h = g.evaluate(ST, id)['hit']; h and g.evaluate('([x,y])=>Veil.tap(x,y)', [h[0][0] + 12, h[0][3] - 12])
+                    g.wait_for_timeout(500); g.wait_for_function('!Visit.G.on', timeout=60000); g.wait_for_timeout(1500); s, d = g.evaluate(ST, id), g.evaluate(GAP, id); ok(n + f'{what}: still in front of them', bool(s['hit']) and d > 6, (s, d)); g.evaluate('Veil.shut()')
             g.evaluate('Veil.leave()'); g.wait_for_timeout(1500); s = g.evaluate(ST, id); ok(n + 'after Stop it is still there, and can be touched', bool(s['hit']), s)
             if s['hit'] and not ghost:
                 h = s['hit'][-1 if id == 'bredenstone' else 0]; g.evaluate('([a,b,c,d])=>Veil.tap((a+c)/2,(b+d)/2)', h); g.wait_for_timeout(900); s = g.evaluate(ST, id); ok(n + 'and that opens its card', bool(s['card']) and not s['going'], s)   # a touch on the portal's swirl goes to the portal, so at the Bredenstone it's the name under it

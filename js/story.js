@@ -262,7 +262,7 @@
       level() { const d = new Float32Array(bus.meter.fftSize); bus.meter.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
       bedLevel() { const d = new Float32Array(bed.meter.fftSize); bed.meter.getFloatTimeDomainData(d); return bedNow * Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); },
       poke(n) { if (n === "wolf") { const w = live.bedwolf; if (on && w && w.gen.poke) w.gen.poke(); return; } if (on && live[n] && live[n].poke) live[n].poke(); }, pop() { if (live.hearth) live.hearth.pop(true); },
-      hide(h) { if (!ac || !on) return; if (h && tapeEl) tapeEl.pause(); h ? ac.suspend() : ac.resume(); },
+      hide(h) { if (!ac || !on) return; if (h && tapeEl) setTimeout(() => { if (document.hidden) tapeEl.pause(); }, 120); /* once it has faded */ h ? ac.suspend() : ac.resume(); },
       /* when the reader presses play on the tape itself, the one underneath stops for good */
       tapeDone() { tapeOff = true; if (tapeEl) tapeEl.pause(); },
     };
