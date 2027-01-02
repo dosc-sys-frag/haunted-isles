@@ -1324,6 +1324,7 @@ James, 2 January 2027, 06:50: "Ghosts that go through a looped animation where t
 - **The line of lanterns** has its own way over the land, each lantern on its own ground (`lanterns` in `js/ghosts-folk.js`). From further off they're bigger and go faster than life.
 - **Oine's wheels** go by from either side, by a slightly different way each time, with a longer wait (`wheels` in `js/veil-visit.js`). **The kappa** comes up somewhere else each time and not always as far. **The serpent** only has a longer wait and a side chosen at random, because it's going to be drawn again.
 - **Left alone:** the white hare and the clown, which already chose at random; the drummer boy, who walks a real wall and is on another list; the will-o'-the-wisps, which wander and never repeat; and everybody who stands still.
+- **To go straight to one:** `veil.html?meet=leeds` here, on the test site only, and `visit-chigasaki.html?go=seimei` there. James, 08:13, of the ones here: "actually I like what you've done". He's still to say if they go live.
 - **To add another:** a line in `KIND`, its name in `going` in `js/veil.js`, and a drawing that reads `o.road` (how fast, `sx` for which way across the picture, and `stand`). Nothing should ever be drawn sliding from side to side by the clock.
 
 ## The portal on the map: on the test site only
