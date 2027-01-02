@@ -29,7 +29,7 @@
     svg.addEventListener("click", (e) => { const n = near(e); if (n[0] > 40) return; if (n[1] === was && n[0] < 14) location.href = $("#isl-" + n[1]).getAttribute("href"); else pick(n[1]); });
   }
   /* every card here opens on the map, so the map is fetched while the page is being looked at */
-  { const go = () => { Later(); setTimeout(() => Ahead(MAPPARTS), 1200); }; if (document.readyState === "complete") go(); else addEventListener("load", go); }   /* the stories first */
+  { const go = () => { Later(); setTimeout(() => Ahead(MAPPARTS), 1200); }; if (document.readyState === "complete") go(); else addEventListener("load", go); }   /* their favourites first */
   const st = { k: "all", q: "", nat: "", sort: "co" };
   const sorters = { co: (a, b) => sorters.az(a, b), az: (a, b) => a.n.replace(/^The /, "").localeCompare(b.n.replace(/^The /, "")), north: (a, b) => b.lat - a.lat };
   /* the old stones and mounds with only a few lines each: found by a search, and under Stones */
