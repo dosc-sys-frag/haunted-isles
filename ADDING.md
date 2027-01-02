@@ -1020,3 +1020,7 @@ James, 1 January 2027: "I love the way the landscape is 3d and has hills and the
 - **Scan distance starts at 2 miles,** which is about 3 km, where it was 10 (James, 1 January 2027, 12:49: "there's too much information showing on screen when you first get there"). Only names, lights and lines go by it: the land is always drawn for 10 miles. Being led to something further off widens it, and it goes back when they stop (`S.back`). The guide still knows the nearest ghost beyond it (`SOON`).
 - **There's no Landscape dial** (James, 09:57: "the landscape be perfect, and remove that as a dial"). Its strength is fixed. Height and Scan distance stay.
 - **Every phone starts at `lite` 1,** so that isn't a sign that it's struggling. Only 2 is, and only then are there fewer dots. The first version got this wrong, and James's iPhone had a sixth of them.
+
+## Pinching, everywhere in Second sight
+
+James, 2 January 2027, 08:12: "it doesn't pinch back out when you reverse the motion", and that it should be the same here and at Chigasaki. `zoom()` and the two fingers in `js/veil.js`. It goes from 0.55 of the ordinary view (`WIDE`) to 6 times. Turning the fingers round does something at once, even at either end. Zoomed in, it springs back by itself. Zoomed out, it stays. With the camera on, or lining up a photo, it stops at the ordinary view.
