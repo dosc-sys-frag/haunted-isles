@@ -1045,3 +1045,17 @@ James, 1 January 2027: "I love the way the landscape is 3d and has hills and the
 ## Pinching, everywhere in Second sight
 
 James, 2 January 2027, 08:12: "it doesn't pinch back out when you reverse the motion", and that it should be the same here and at Chigasaki. `zoom()` and the two fingers in `js/veil.js`. It goes from 0.55 of the ordinary view (`WIDE`) to 6 times. Turning the fingers round does something at once, even at either end. Zoomed in, it springs back by itself. Zoomed out, it stays. With the camera on, or lining up a photo, it stops at the ordinary view.
+
+## Spirit flight (Wander, in the code)
+
+James, 2 January 2027, 13:42 and 13:43: "Wander doesn't say what it is to people", and "replace with Spirit Flight... make sure we've got a Japanese version and that it updates across both UK and Japan". The words everybody sees changed, and the names in the code, the files and the addresses (`?wander=`) didn't.
+
+- **The Japanese** is in `content/ja/words.json` with everything else, by the English. The name is 幽体離脱, the everyday word for the spirit leaving the body. It replaces さすらう.
+- **The switch is two words on two lines,** so its ring stands higher than it did, and what's said and Follow phone are moved up to clear it. Return keeps the same room, so the ring doesn't jump. The Japanese is one line.
+- **Back says where it goes** (13:48): "Back to map" in Spirit flight and at both ends of the portal, and "Back to trip" for somebody who came from a trip. It's the map of whichever country they're flying over. Ordinary Second sight still says Back.
+- **Small wisps glimmer in the mist** (13:48: "just small little ones that add perspective"). `glints` in `js/veil-lights.js` for the mist on low ground, everywhere in Second sight, and the same in the mist at the edge (`js/veil-edge.js`). Each has its own place in the land, so near ones go by faster. Pale, few and slow: lights like these were once "a disco". A phone that's struggling draws half as many.
+- **Archcliffe Fort, the Fairbairn crane and others at Dover** that aren't on the map are the Ancient sites layer under the compass: Historic England's list of protected sites, asked for as they go. It's off until somebody turns it on, and then it's remembered.
+
+### A place with no ghost stays where it is as well
+
+James, 2 January 2027, 14:46: fly to a strange place from the map, close its card, touch it, and "it will disappear completely". The mend at 09:46 was only for ghosts (`stood` goes by `kind_`). Strange places, folklore and old stones with no figure had two faults left, at both ends. While somebody was at one, there was nothing there to touch, so it counted as the ground and `walk` carried them off. Then, within 25 yards and no longer being led to it, it had no light (`BY`), which is right for somebody standing there on foot and wrong from a chair (`at_`). Check: `python3 tools/test/places.py`, one of each kind at each end.
