@@ -10,7 +10,7 @@
   const opened = () => { try { return sessionStorage.getItem("hi-cover") === "1"; } catch (e) { return false; } };
   const show = () => { b.setAttribute("aria-pressed", loud); b.setAttribute("aria-label", loud ? "Sound on" : "Sound off"); };
   function start() {
-    want = true; if (!loud || !window.SACore) return; if (going) { if (ac.state !== "running") ac.resume(); return; }
+    want = true; if (!loud || !window.SACore) return; if (going) { if (ac.state !== "running") { SACore.ctx(); ac.resume(); } return; }
     ac = SACore.ctx(); if (!ac) return; going = true; ac.resume();
     /* the room it plays in takes a moment to build, so it waits until the cover is out of the way */
     timers.push(setTimeout(() => {
@@ -31,7 +31,7 @@
   let quick = false; const again = () => { try { if (sessionStorage.getItem("hi-veil-sound") !== "1") return; sessionStorage.removeItem("hi-veil-sound"); } catch (e) { return; } quick = true; start(); };
   const touch = (e) => { if (e.target.closest && e.target.closest("#b-sound,#cover,.site-nav a")) return; if (want || opened()) start(); };
   ["click", "touchend", "keydown"].forEach((n) => addEventListener(n, touch, { passive: true }));
-  b.addEventListener("click", () => { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) {} show(); if (loud) start(); else stop(); }); show(); { const sign = () => SoundSign(b, () => loud, () => going && !!ac && ac.state === "running", start); window.SoundSign ? sign() : addEventListener("DOMContentLoaded", sign); }
+  b.addEventListener("click", () => { loud = !loud; try { localStorage.setItem("hi-sound", loud ? "on" : "off"); } catch (e) {} show(); if (loud) { if (!going && window.SACore && SACore.renew) SACore.renew(); start(); } else stop(); }); show(); { const sign = () => SoundSign(b, () => loud, () => going && !!ac && ac.state === "running", start); window.SoundSign ? sign() : addEventListener("DOMContentLoaded", sign); }
   document.addEventListener("visibilitychange", () => { if (going) document.hidden ? ac.suspend() : ac.resume(); });
   addEventListener("pagehide", () => stop(true)); addEventListener("pageshow", (e) => { if (e.persisted) { try { loud = localStorage.getItem("hi-sound") !== "off"; } catch (x) {} show(); } again(); });
   window.MapSound = { start, stop, on: () => going, rows: () => rows, out: () => out, ac: () => ac };

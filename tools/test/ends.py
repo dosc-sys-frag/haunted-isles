@@ -36,6 +36,7 @@ with sync_playwright() as p:
     g=who('Asia/Tokyo'); go(g,'map-japan.html',7000); ok('at home in Japan: the lantern works',vis(g,'#b-here')); ok('and directions',g.evaluate("Island.far")==False)
     g=who('Asia/Tokyo',**{'hi-favs':D('doordover'),'hi-crossed':'1','hi-at':'isles','hi-on':now()}); go(g,'index.html',6000); ok('from Japan, here: all five',len(bar(g))==5 and bar(g)[2]=='visit-dover.html',bar(g)); ok('and no lantern',not vis(g,'#b-here'))
     # the fare
+    for c in list(b.contexts): c.close()   # all of those maps are still drawing, and the crossing can't load beside them
     def light(g,f): g.goto(U+'crossing.html?from='+f); g.wait_for_timeout(5500); g.evaluate("document.querySelector('#door').click()"); g.wait_for_timeout(600); return vis(g,'#fare')
     ok('the first crossing is free',not light(who(),'dover')); g=who(**K); ok('the way back is free',not light(g,'chigasaki')); g=who(**{**K,'hi-at':'isles'}); ok('the second time he wants his fare',light(g,'dover')); g.screenshot(path='/tmp/fare.png'); g.click('#pay'); g.wait_for_timeout(3000); ok('and it goes to joining',vis(g,'#fe') and 'once for nothing' in g.evaluate('document.body.innerText'),g.evaluate('document.body.innerText')[:300]); ok('and remembers to come back',g.evaluate("sessionStorage.getItem('hi-back')")==U+'crossing.html?from=dover')
     ok('with an account it just goes',not light(who(**{**K,'hi-auth':'{}'}),'dover')); ok('from Chigasaki too',light(who('Asia/Tokyo',**{'hi-favs':D('doordover'),'hi-crossed':'1'}),'chigasaki'))
