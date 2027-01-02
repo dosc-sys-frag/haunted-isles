@@ -1318,6 +1318,7 @@ James, 1 January 2027, 22:56: "some things could get out of hand at scale (like 
 
 - **Ghosts:** six, then "Show all 47", which opens into the counties, each with its number and shut until it's touched. Those from Chigasaki are a list of their own, six and the rest. What's in a fold isn't on the page until it's opened, and goes when it's shut (`fold` and `folds` in `js/veil-reading.js`), because every ghost is a drawing that moves.
 - **Best scores:** five, and **favourites in Chigasaki:** eight (`some_` in `js/ferry.js`).
+- **Japan's ghosts are drawn as well** (James, 2 January 2027, 06:32), by their own files, which are only fetched when one is in the list (`FAR` in `js/veil-reading.js`, where the size and place of each is). They were a photograph, or nothing. Their class is the one the scan gave, because both go by `TYPE` now.
 - **What's open stays open** when the page is drawn again, which it is whenever something is synced.
 - The test, with three hundred ghosts, is `python3 tools/test/folds.py`.
 

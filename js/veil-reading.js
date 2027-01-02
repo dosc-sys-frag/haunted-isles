@@ -3,7 +3,7 @@
    The number is what there is to see of it, and comes from how it's drawn. What kind it is (a walker, a seeker) is what it does, and comes from its own story: the third word in content/ghosts.json. */
 window.Reading = (function () {
   "use strict";
-  const TYPE = { unseen: 1, light: 2, half: 3, legs: 3, headless: 3, drummer: 3, rider: 5, coach: 5, army: 5, hound: 6, hare: 6, thing: 7, devil: 7 };
+  const TYPE = { unseen: 1, light: 2, half: 3, legs: 3, headless: 3, drummer: 3, rider: 5, coach: 5, army: 5, hound: 6, hare: 6, thing: 7, devil: 7, /* Japan's */ fox: 6, whitefox: 6, serpent: 6, kappa: 7, fiveheads: 7, lanterns: 5, warriors: 5, guards: 5, wheels: 1 };
   const FORM = [, "Formless", "Vapour", "Partial form", "Full form", "Mass form", "Beast", "Elemental"];
   /* what it's like, by its temper. How dried out it was went as well for a quarter of an hour, and James said "I don't like aged ecto suggestions. They sound odd" (29 December, 11:04). And at 11:05: "I like the ghostbusters mythology of classes and modifiers", so the number is its class, and how it moves and how it behaves are the modifiers */
   const AS = [, "formless", "vaporous", "partial-form", "full-form", "mass-form", "bestial", "elemental"], MOOD = ["", "solitary", "sociable", "disruptive", "pursuing", "hostile"], ECTO = ["faint", "cold", "clinging", "spitting", "creeping", "boiling"];
@@ -40,11 +40,12 @@ window.Reading = (function () {
   /* Somebody may scan hundreds (James, 1 January 2027, 22:56: "some things could get out of hand at scale (like ghosts scanned)"). So the newest few show, and all of them are in folds under those, by county. What's in a fold stays in its template until it's opened, and goes again when it's shut, because every ghost is a moving drawing. ADDING.md, "Lists that grow" */
   const FEW = 6, safe = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]);
   const list = (R, one) => '<ul class="fh-ghosts">' + R.map(one).join("") + "</ul>";
+  const picture = (w, id) => '<canvas width="208" height="248" aria-hidden="true" data-gk="' + safe(w[0]) + '" data-tint="' + safe(w[1] || "") + '" data-id="' + safe(id) + '"></canvas>';
   const fold = (id, n, k, inside) => '<details class="fh-fold" data-fold="' + safe(id) + '"><summary><b>' + safe(n) + "</b>" + (k ? "<span>" + k + "</span>" : "") + "</summary><template>" + inside + "</template><div></div></details>";
   /* the ones from the other end, under the town's name. J: its places. v: who's at each */
   function away(J, v) {
     const L = all().map((x) => [J.places.find((p) => p.id === x.id), v[x.id]]).filter((x) => x[0] && x[1]); if (!L.length) return "";
-    const one = ([p, w]) => { const r = of(w, p.g); return '<li><a href="map-japan.html#p-' + safe(p.id) + '">' + (p.im ? '<img loading="lazy" src="img/' + safe(p.im.f) + '_t.jpg" alt="">' : "<div></div>") + "<span><b>" + safe(p.n) + "</b><small>" + safe(p.pl) + "</small><i>" + safe(r.top) + "</i><i>" + safe(r.low) + "</i></span></a></li>"; };
+    const one = ([p, w]) => { const r = of(w, p.g); return '<li><a href="map-japan.html#p-' + safe(p.id) + '">' + picture(w, p.id) + "<span><b>" + safe(p.n) + "</b><small>" + safe(p.pl) + "</small><i>" + safe(r.top) + "</i><i>" + safe(r.low) + "</i></span></a></li>"; };
     return '<h3 class="fh-town">Chigasaki</h3><p>' + L.length + " of " + Object.keys(v).length + ".</p>" + list(L.slice(0, FEW), one) + (L.length > FEW ? fold("g-chigasaki", "Show the other " + (L.length - FEW), "", list(L.slice(FEW), one)) : "");
   }
   function mine(G, w, over) {
@@ -69,14 +70,22 @@ window.Reading = (function () {
   }
   const show = (root) => { folds(root); draw_(root); };
   /* what each of them looks like. James, 31 December, 15:38: "Ghosts we've scanned in the account haunted isle page should really have an image of them". It's the same drawing as in Second sight (js/veil-ghosts.js), fetched only if there's a ghost to show, and only the ones on the screen are moving. One that's crossed over is hardly there */
+  /* The ones that are only in Japan are drawn by files of their own, which are fetched when one of them is in the list (James, 2 January 2027, 06:32: "The scanned Japanese ghosts weren't showing properly in account"). How tall each is against the picture, where its feet are, and how far to the left. A file that's late or lost only leaves that picture empty */
+  const FAR = { hand: ["japan", 0.86, 0.95, 0], print: ["japan", 0.84, 0.97, 0.04], bride: ["japan", 0.84, 0.97, 0], nobride: ["japan", 0.84, 0.97, 0], fox: ["folk", 0.6, 0.8, 0.17], whitefox: ["folk", 0.6, 0.8, 0.17], lanterns: ["folk", 0.72, 0.9, 0], kappa: ["folk", 1.5, 0.9, 0], warriors: ["folk", 0.52, 0.82, 0], guards: ["folk", 0.56, 0.86, 0], fiveheads: ["folk", 0.56, 0.84, 0], giant: ["folk", 0.84, 0.95, 0], serpent: ["serpent", 1, 0.76, 0] }, ENGINE = { japan: "GhostsJapan", folk: "GhostsFolk", serpent: "GhostSerpent" }, had = {};
+  const fetch_ = (id) => had[id] || (had[id] = new Promise((ok) => { const l = document.getElementById(id + "lib"); if (!l) return; const s = document.createElement("script"); s.src = l.href; s.onload = ok; s.onerror = () => { delete had[id]; }; document.head.append(s); }));
+  function far(v, c, k, W, H, t, calm) {
+    if (k === "wheels") { /* only ever heard, so it's the two ruts that it leaves, coming nearer */ const T = calm ? 7 : (t * 0.5) % 15, on = Math.min(1, T / 2, (15 - T) / 3); for (const side of [-1, 1]) for (let i = 0; i < 60; i++) { const u = i / 60; if (u > T / 6) break; const z = Math.pow(u, 1.7), x = W * (0.5 + side * (0.035 + 0.27 * z)) + 2 * Math.sin(u * 19 + side), y = H * (0.3 + 0.64 * z), r = 1.4 + 6.5 * z; c.globalAlpha = on * (0.18 + 0.4 * u); c.fillStyle = "rgb(196,224,226)"; c.beginPath(); c.ellipse(x, y, r * 1.1, r * 0.7, 0, 0, 7); c.fill(); } return true; }
+    const f = FAR[k]; if (!f) return false; const E = window[ENGINE[f[0]]]; if (!E) { fetch_("kit").then(() => fetch_(f[0])); return true; }
+    const o = { most: 1, fixed: calm, key: v.dataset.id, ground: v.dataset.tint || "rice" }, x = W * (0.5 - f[3]), y = H * f[2], h = H * f[1]; if (k === "serpent") for (let i = 0; i < 3; i++) E.draw(c, x, y, h, t, 1, o); /* it only shows parts of itself, and faintly, which is lost at this size */ else E.draw(c, k, x, y, h, t, 1, o); v.drawn_ = 1; return true;
+  }
   function draw_(root) {
     const L = [...root.querySelectorAll("canvas[data-gk]")].filter((v) => !v.on_ && (v.on_ = 1)), lib = document.getElementById("ghostlib"); if (!L.length || !lib) return; const seen = new Set(), calm = matchMedia("(prefers-reduced-motion:reduce)").matches; let last = 0;
     /* how tall it's drawn, against the picture, where its feet are, and how far to the left. The ones that rush past in Second sight stay in the middle here */
     const FIT = { rider: [0.42, 0.8, 0], coach: [0.21, 0.66, 0.1], hound: [0.55, 0.8, 0], hare: [1.35, 0.76, 0], army: [0.62, 0.86, 0], child: [1, 0.94, 0], light: [0.46, 0.8, 0], unseen: [1.5, 0.98, 0], thing: [0.7, 0.96, 0], clown: [0.66, 0.96, 0], devil: [0.66, 0.96, 0], half: [0.92, 1, 0] }, STILL = /^(rider|coach|hound|clown|devil|greylady)$/, DARK = /^(hound|thing)$/;
-    const paint = (v, t) => { const k = v.dataset.gk, c = v.getContext("2d"), W = v.width, H = v.height, [z, foot, left] = FIT[k] || [0.84, 0.94, 0], n = L.indexOf(v), s = n * 1.7 + 0.4; c.clearRect(0, 0, W, H);
+    const paint = (v, t) => { const k = v.dataset.gk, c = v.getContext("2d"), W = v.width, H = v.height, [z, foot, left] = FIT[k] || [0.84, 0.94, 0], n = L.indexOf(v), s = n * 1.7 + 0.4; c.clearRect(0, 0, W, H); if (k === "wheels" || FAR[k]) { c.save(); far(v, c, k, W, H, t, calm); c.restore(); c.globalAlpha = 1; return; }
       if (DARK.test(k)) { const g = c.createRadialGradient(W / 2, H * 0.56, 8, W / 2, H * 0.56, H * 0.52); g.addColorStop(0, "rgba(140,176,180,.8)"); g.addColorStop(0.55, "rgba(84,116,122,.3)"); g.addColorStop(1, "rgba(60,90,96,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
       if (k === "unseen") t = 9 - s * 3; for (let i = /^(light|clown|devil|hound|thing|greylady|coach)$/.test(k) ? 1 : 0; i < 2; i++) { c.save(); c.globalCompositeOperation = "lighter"; Ghosts.draw(c, k, W * (0.5 - left), H * foot, H * z, t, "over" in v.dataset ? 0.28 : i || k === "light" ? 1 : 0.8, { most: 1, base: 1, deaf: true, tint: v.dataset.tint, seed: s, calm: calm || STILL.test(k) }); c.restore(); c.globalAlpha = 1; } };
-    const step = (now) => { if (!L[0].isConnected) return w.disconnect(); if (seen.size && now - last > 48 && Ghosts.ready()) { last = now; for (const v of seen) { if (calm && v.done) continue; paint(v, now / 1000 + 9); v.done = true; } } requestAnimationFrame(step); };
+    const step = (now) => { if (!L[0].isConnected) return w.disconnect(); if (seen.size && now - last > 48 && Ghosts.ready()) { last = now; for (const v of seen) { if (calm && v.done) continue; paint(v, now / 1000 + 9); v.done = !FAR[v.dataset.gk] || v.drawn_; } } requestAnimationFrame(step); };
     let w; const go = () => { w = new IntersectionObserver((E) => E.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" }); L.forEach((v) => w.observe(v)); requestAnimationFrame(step); };
     if (window.Ghosts) return go(); const s = document.createElement("script"); s.src = lib.href; s.onload = go; document.head.append(s);
   }

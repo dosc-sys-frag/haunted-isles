@@ -172,7 +172,7 @@ window.Trips = (function () {
   /* every place a trip could have: the ones here, and the ones abroad if any of these ids isn't here */
   async function everywhere(G, ids) { const W = await world(G); if (!ABROAD) return W; const has = new Set(W.map((p) => p.id)); if (ids.every((x) => has.has(x))) return W; let A = []; for (const k in LANDS) { try { A = A.concat(await abroad(k)); } catch (e) { /* the trip says which stops it hasn't got */ } } return W.concat(A); }
   /* how far, as it's said there */
-  const way = (m, p) => say(m) + (p && (LANDS[landOf(p)] || {}).km ? " (" + Math.max(1, Math.round(m * 1.609)) + " km)" : ""), route_ = (S) => way(total(S) * ROAD, S[0]);
+  const fine = (x) => String(x < 9.95 ? Math.round(x * 10) / 10 : Math.round(x)), way = (m, p) => { if (!p || !(LANDS[landOf(p)] || {}).km) return say(m); const q = fine(Math.max(0.1, m)); return q + (q === "1" ? " mile" : " miles") + " (" + fine(Math.max(0.1, m * 1.609)) + " km)"; }, route_ = (S) => way(total(S) * ROAD, S[0]);
 
   /* the short hauntings: a line each, and the spot on the map */
   const short = (h) => { const cut = h[3].search(/[.!?] (?=[A-Z])/), tag = cut < 0 ? h[3] : h[3].slice(0, cut + 1); return { id: h[6], n: h[2], pl: h[7], nat: h[10] || "", k: "haunt", short: 1, tag: tag.replace(/\.$/, ""), story: h[3], more: h[3].slice(tag.length).trim(), ask: h[11] || "", visit: "Check before you set off. It may be private, or shut.", lon: h[0], lat: h[1], im: h[9] || null, et: h[8] || null, src: h[4] ? [["Read about it", h[4]]] : [], near: [] }; };
