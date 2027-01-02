@@ -16,12 +16,12 @@ window.PickMap = async function (o) {
   "use strict";
   const box = o.box, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width:900px)"), FONT = ["Noto Sans Regular"], fc = (f) => ({ type: "FeatureCollection", features: f });
   const [style] = await Promise.all([TripMap.style(), TripMap.load()]);
-  const map = new maplibregl.Map({ container: "map", style, bounds: [[-10.6, 49.9], [1.9, 59.2]], fitBoundsOptions: { padding: 20 }, minZoom: 4, maxZoom: 16, fadeDuration: 150, dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: { compact: true } }); map.touchZoomRotate.disableRotation();
+  const map = new maplibregl.Map({ container: o.el || "map", style, bounds: o.open || [[-10.6, 49.9], [1.9, 59.2]], fitBoundsOptions: { padding: 20 }, minZoom: 4, maxZoom: 16, fadeDuration: 150, dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: { compact: true } }); map.touchZoomRotate.disableRotation();
   await new Promise((ok) => map.once("style.load", ok));
   const S = (f) => o.P.filter(f), place = S((p) => !p.anc && !p.short), anc = S((p) => p.anc), pin = S((p) => p.short), kind = (p) => (p.anc ? 6 : p.short ? 3 : 0);
   const names = (id, L, min, col) => { map.addSource(id, { type: "geojson", data: fc(L.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { n: p.n } }))) }); map.addLayer({ id, type: "symbol", source: id, minzoom: min, layout: { "text-field": ["get", "n"], "text-font": FONT, "text-size": min > 8 ? 11 : 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": col, "text-halo-color": "#0d100f", "text-halo-width": 1.6 } }); };
   names("anc-n", anc, 10, "#a89c62"); names("pin-n", pin, 9.4, "#b9d3cf"); names("place-n", place, 7.4, "#e9e2d0");
-  const lights = Light(map, { box, covered: () => !o.shown(), see: () => ({ place: true, haunt: true, stones: true, strange: true, folk: true, pin: true, anc: map.getZoom() > 7, crop: false, cropf: false, witch: false, ley: false, road: false, leyOnly: false, glow: true, cropOnly: false, witchOnly: false }) });
+  const lights = Light(map, { box, crowd: o.crowd, covered: () => !o.shown(), see: () => ({ place: true, haunt: true, stones: true, strange: true, folk: true, pin: true, anc: map.getZoom() > 7, crop: false, cropf: false, witch: false, ley: false, road: false, leyOnly: false, glow: true, cropOnly: false, witchOnly: false }) });
   lights.add("place", null, place); lights.add("anc", "stones", anc); lights.add("pin", "haunt", pin); lights.ready();
   const thread = Threads(box, () => o.panel.stops().map((p) => map.project([p.lon, p.lat])), map);
   const card = PickCard(o.card, { panel: o.panel, closed: () => { lights.select(null); lights.spot(null); } });

@@ -69,7 +69,7 @@ body.page{padding-bottom:calc(var(--navh) + 24px)}
   body.page{padding-top:var(--navh);padding-bottom:40px}
 }
 /* room for every link in the bar. Narrower than this, the rest are under More, as they are on a phone */
-@media(min-width:1400px){.sn-more{display:none}.sn-wide{display:flex!important}.sn-links>a{padding:0 12px}.sn-menu,.sn-shade{display:none!important}}
+@media(min-width:1560px){.sn-more{display:none}.sn-wide{display:flex!important}.sn-links>a{padding:0 12px}.sn-menu,.sn-shade{display:none!important}}
 .glyph{display:block;width:100%;height:100%;background:radial-gradient(60% 50% at 50% 62%,rgba(169,216,210,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.stones{background:radial-gradient(60% 50% at 50% 62%,rgba(207,186,92,.25),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
 .glyph.strange{background:radial-gradient(60% 50% at 50% 62%,rgba(212,143,102,.28),transparent 70%),linear-gradient(180deg,#0b0f0e,#151d1a)}
@@ -293,7 +293,7 @@ html.ly-on{overflow:hidden}
   /* no blur on the bar here: with it, the lantern inside the bar couldn't be fixed to the top of the screen */
   .site-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,16,15,.98)}
   .sn-links>a{position:relative}
-  .sn-links{grid-template-columns:1fr 1fr 1.35fr 1fr 1fr}.sn-links>a.sn-veil span{white-space:nowrap}   /* Second sight is on one line, so the middle is wider */
+  .sn-links{grid-template-columns:1fr 1fr 1.35fr 1fr 1fr}.abroad .sn-links{grid-template-columns:1fr 1.35fr 1fr}.sn-links>a.sn-veil span{white-space:nowrap}   /* Second sight is on one line, so the middle is wider */
   .sn-links>a.sn-veil{display:flex!important;color:#f3c9a0}
   /* Veil stands a little above the bar with a ring round it (James, 29 December 2026: "with a circle around it and raised slightly") */
   .sn-links>a.sn-veil svg{stroke:#e9a24a;box-sizing:border-box;width:54px;height:54px;padding:13px;margin:-30px 0 0;border-radius:50%;border:1.5px solid rgba(233,162,74,.75);background:#17130d;box-shadow:0 0 0 5px rgba(13,16,15,.98),0 0 20px rgba(233,162,74,.22)}
@@ -324,3 +324,8 @@ html.ly-on{overflow:hidden}
 
 /* Sign in, by Your Haunted Isles in the menu, for anybody who isn't */
 .sn-in[hidden]{display:none!important}.sn-menu a.sn-in,.sn-links a.sn-in{color:#f3c9a0}
+/* across from their own end: nothing that goes by where the phone is. At the Japan end: no way out to the map here from a tale or a place's page (js/nav.js) */
+.far #b-here,.far #b-locate,.far [data-w="me"],.far [data-s="near"],.far #thnear,.abroad .pp-go a[href*="index.html#p-"],.abroad a.go[href*="index.html#p-"]{display:none!important}
+/* what a sound's button says while it waits for a touch (SoundSign in js/nav.js): the word under its sign, as on #site-snd, wherever it has no words of its own */
+.hs{position:relative}.hs[data-now="play"] .wv{animation:snd 2.6s ease-in-out infinite}.hs[data-now="wait"] .wv{opacity:.45}#b-sound.hs[data-now="wait"]::after,.v-bar .hs[data-now="wait"]::after{content:"tap";position:absolute;left:0;right:0;bottom:3px;text-align:center;font:400 .72rem/1 var(--caps);letter-spacing:.08em;color:var(--bone);pointer-events:none}#b-sound.hs[data-now="wait"] svg{transform:translateY(-6px)}.v-bar .hs[data-now="wait"]::after{bottom:-11px}
+@media(max-width:899.98px){.st-top .hs[data-now="wait"]::after{content:"tap";position:absolute;left:0;right:0;bottom:4px;text-align:center;font:400 .72rem/1 var(--caps);letter-spacing:.08em;pointer-events:none}.st-top .hs[data-now="wait"] svg{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.hs .wv{animation:none!important}}

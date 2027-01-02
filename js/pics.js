@@ -13,19 +13,21 @@
   /* the places. data/guide.json, with every story in it, was over 400 KB before anything could be drawn, and grew with every county. Now there's a light list, and the rest of a place comes when it's opened (tools/build.py, split()).
      Guide(): the list, once for each page. More(p): the rest of one place, put on to p itself. Words(G): every story and visiting note, for a search. A page that asks for the list with a mark on it (tools/stamp.py) uses the copy on the phone at once */
   let list = null, words = null, W = null, R = null, wave = null; const coming = {}, quick = async (u, ms, now) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, now ? { signal: c.signal, priority: "high" } : { signal: c.signal }); if (!r.ok) throw Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
-  window.Guide = () => list || (list = Get((document.querySelector('link[href*="data/list.json"]') || {}).href || "data/list.json").then((G) => { G.places.forEach((p) => { p.lite = 1; }); G.witches = []; return G; }, (e) => { list = null; throw e; }));
+  window.Guide = () => list || (list = Get((window.ISLE || {}).list || (document.querySelector('link[href*="data/list.json"]') || {}).href || "data/list.json").then((G) => { G.places.forEach((p) => { p.lite = 1; }); G.witches = []; return G; }, (e) => { list = null; throw e; }));
   const some = () => words || (words = quick("data/words.json", 60000).then((w) => (W = w)).catch((e) => { words = null; throw e; }));
-  More.early = (id) => coming[id] || (coming[id] = quick("data/more/" + id + ".json", 9000, 1).catch(() => quick("data/more/" + id + ".json", 20000)).catch((e) => { delete coming[id]; throw e; }));
+  const MORE = (window.ISLE || {}).more || "data/more/";
+  /* from: where the rest of it is, for a place in another country (ABROAD in js/trips.js) */
+  More.early = (id, from) => { const u = (from || MORE) + id + ".json"; return coming[u] || (coming[u] = quick(u, 9000, 1).catch(() => quick(u, 20000)).catch((e) => { delete coming[u]; throw e; })); };
   /* the spirit guide in Second sight eats what's been read: each place opened leaves him one light of its own kind (James, 30 December 2026). Kept on this phone, the last dozen, and js/veil-pet.js takes them from there */
   window.Fed = (id) => { try { const L = JSON.parse(localStorage.getItem("hi-larder")) || []; if (id) localStorage.setItem("hi-larder", JSON.stringify([id, ...L.filter((x) => x !== id)].slice(0, 12))); } catch (e) { /* private window */ } };
   async function More(p) {
     if (!p || !p.lite || Whole(p)) return p;
-    try { const m = await More.early(p.id); if (p.lite) { Object.assign(p, m); p.near = p.near || []; p.src = p.src || []; delete p.lite; } }
-    catch (e) { const w = (await some())[p.id]; if (!w) throw e; [p.story, p.rec, p.visit] = w; p.near = p.near || []; p.src = p.src || []; }   /* no signal: its story and its visiting note are there if they were fetched before. It's asked for again the next time it's opened */
+    try { const m = await More.early(p.id, p.from); if (p.lite) { Object.assign(p, m); p.near = p.near || []; p.src = p.src || []; delete p.lite; } }
+    catch (e) { if (p.from) throw e; const w = (await some())[p.id]; if (!w) throw e; [p.story, p.rec, p.visit] = w; p.near = p.near || []; p.src = p.src || []; }   /* no signal: its story and its visiting note are there if they were fetched before. It's asked for again the next time it's opened */
     return p;
   }
   /* Later(): the second wave. Every story, then everything else about every place, behind whatever the page is still doing. Not when the phone is saving data, or on a very slow line: there each one comes as it's opened. Whole(p): true if the rest of p is here, and puts it on */
-  window.Later = () => wave || (wave = (async () => { const n = navigator.connection || {}; if (n.saveData || /2g/.test(n.effectiveType || "")) return; await some(); R = await quick("data/rest.json", 60000); })().catch(() => { wave = null; }));
+  window.Later = () => wave || (wave = (async () => { const n = navigator.connection || {}; if (n.saveData || /2g/.test(n.effectiveType || "") || (window.ISLE || {}).list) return; /* an island abroad has its own few places, each fetched as it's opened */ await some(); R = await quick("data/rest.json", 60000); })().catch(() => { wave = null; }));
   function Whole(p) { if (!p.lite) return true; if (!W || !R || !W[p.id] || !R[p.id]) return false; [p.story, p.rec, p.visit] = W[p.id]; Object.assign(p, R[p.id]); p.near = p.near || []; p.src = p.src || []; delete p.lite; return true; }
   window.Wave = () => wave; window.Whole = Whole; window.More = More;
   window.Words = (G) => some().then((w) => { G.places.forEach((p) => { if (p.lite && w[p.id] && p.story == null) [p.story, p.rec, p.visit] = w[p.id]; }); });
@@ -50,7 +52,7 @@
   window.MAPPARTS = ["index.html", "js/maplibre-4.7.1.js", "css/maplibre-4.7.1.css", "https://tiles.openfreemap.org/styles/dark", "data/ancient.json"];
   const thrift = () => net.saveData || /2g/.test(net.effectiveType || ""), loud = () => { try { return localStorage.getItem("hi-sound") !== "off"; } catch (e) { return false; } };
   /* what a page brings with it: its scripts, styles and list of places. whole: its first picture as well, and its sound, if theirs is on. A tale has both named in the page (tools/stories.py, tools/customs.py) */
-  const with_ = (t, whole) => { const L = t.match(/(?:js|css|data)\/[\w.-]+\?v=\w+/g) || []; if (whole) { const i = /fetchpriority="low"[^>]*? src="(img\/[^"]+)"/.exec(t), s = loud() && /audio\/bed_\w+\.mp3/.exec(t); if (i) L.push(i[1]); if (s) L.push(s[0]); } return L; }, page = (u) => /(\.html|\/)$/.test(u);
+  const with_ = (t, whole) => { /* not what the page itself leaves until later, or a finger on Second sight brought the spirit guide and the minecart too. Its words are the one thing it wants straight away */ t = t.replace(/<link rel="later"(?! id="wordsfile")[^>]*>/g, ""); const L = t.match(/(?:js|css|data)\/[\w.-]+\?v=\w+/g) || []; if (whole) { const i = /fetchpriority="low"[^>]*? src="(img\/[^"]+)"/.exec(t), s = loud() && /audio\/bed_\w+\.mp3/.exec(t); if (i) L.push(i[1]); if (s) L.push(s[0]); } return L; }, page = (u) => /(\.html|\/)$/.test(u);
   /* one at a time, and a card that's on the screen (whole) goes in front of the rest, with everything it brings */
   const step = () => { if (busy || off.signal.aborted || !line.length) return; const [u, whole] = line.shift(); busy = 1; fetch(u, { priority: "low", signal: off.signal }).then((r) => (page(u) ? r.text().then((t) => add(with_(t, whole), 0, 1)) : r.arrayBuffer())).catch(() => {}).then(() => { busy = 0; step(); }); };
   const add = (list, whole, front) => { const L = []; for (const u of list) { const k = u + (whole ? "+" : ""); if (u && !had.has(k)) { had.add(k); L.push([u, whole]); } } line[front ? "unshift" : "push"](...L); step(); };

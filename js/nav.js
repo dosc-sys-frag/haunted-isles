@@ -18,6 +18,23 @@
      On a phone the bar is Almanac, Map, Veil, Tales, Trips, and everything else is behind the lantern at the top right of every page (James, 28 December, 17:48: "Build on the test site now", after mock-ups).
      Second sight is the page that's held up to look through (veil.html). It was Veil until 29 December 2026, 17:24, when James chose this: it's an old belief of these islands, and it says what the button does. It's amber, in the middle, the same size as the rest ("I think we should do the level one"). A computer's bar has it as well since 30 December, when its page there was made for looking round from a chair */
   const MAIN = [["map", "Map", "index.html"], ["almanac", "Almanac", "almanac.html"], ["veil", "Second sight", "veil.html"], ["stories", '<i class="sn-long">Fireside tales</i><i class="sn-short">Tales</i>', "stories.html"], ["trips", "Trips", "plan.html"]];
+  /* the one switch for the portal, Japan and Wander. false shuts all of them on the live site, and only there (James, 2 January 2027, 10:39: "push all of these updates to live"). ADDING.md, "The portal's switch" */
+  window.HI_OPEN = true;
+  /* Which end they're at (AT) and which is their own (OWN). Only the portal moves anybody: opening the other island's map doesn't. ADDING.md, "Who's where" */
+  const ISLES = { japan: ["map-japan.html", "visit-chigasaki.html"] }, MINE = { doordover: "japan", doorchigasaki: "isles" }, LIVE = !window.HI_OPEN && /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname);
+  let AT = "isles", OWN = "isles"; if (!LIVE) try {
+    const L = localStorage, f = JSON.parse(L.getItem("hi-favs") || "{}"), d = Object.keys(MINE).filter((k) => f[k] && f[k][1]).sort((x, y) => f[y][0] - f[x][0])[0];
+    OWN = d ? MINE[d] : Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo" ? "japan" : "isles"; AT = (window.VISIT || {}).isle || (Date.now() - (+L.getItem("hi-on") || 0) < 216e5 && L.getItem("hi-at")) || OWN;   /* six hours away, and they're back at their own end */
+    L.setItem("hi-at", AT); L.setItem("hi-on", Date.now());
+  } catch (e) { /* private window */ }
+  if (ISLES[AT]) { MAIN[0][2] = ISLES[AT][0]; MAIN[2][2] = ISLES[AT][1]; } else if (OWN !== "isles") MAIN[2][2] = "visit-dover.html";
+  const SHOWN = (window.ISLE || {}).isle || (document.body.dataset.page === "map" ? "isles" : AT);
+  window.Island = { at: AT, own: OWN, map: MAIN[0][2], far: SHOWN !== OWN }; document.body.classList.toggle("far", SHOWN !== OWN); document.body.classList.toggle("abroad", AT !== "isles");
+  addEventListener("pageshow", (e) => { try { if (e.persisted && !window.VISIT && !LIVE && localStorage.getItem("hi-at") !== AT) location.reload(); } catch (x) { /* no storage */ } });
+  /* from the Japan end a place in these islands opens its own page to read, and not the map here */
+  if (AT !== "isles" && document.body.dataset.page !== "map") document.addEventListener("click", (e) => { const x = e.target.closest && e.target.closest('a[href*="index.html"]'), m = x && /index\.html(?:#[pk]-([a-z0-9]+).*)?$/.exec(x.getAttribute("href")); if (!m || x.dataset.p || x.dataset.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopImmediatePropagation(); if (!m[1]) { location.href = MAIN[0][2]; return; } fetch("data/list.json").then((r) => r.json()).then((G) => { const p = G.places.find((y) => y.id === m[1]); location.href = p ? "places/" + p.u + "/" : x.href; }).catch(() => { location.href = x.href; }); }, true);
+  /* At the Japan end the bar is Map, Second sight and Trips: the Almanac and the tales are about these islands (James, 1 January 2027, 21:01: "removes them and they will move along so it fits either side of the veil nicely"). Anybody who's here has all five, wherever they've come from */
+  const BAR = ISLES[AT] ? MAIN.filter((p) => !/^(almanac|stories)$/.test(p[0])) : MAIN;
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
   /* somebody who already has an account needs to see the words "Sign in" (James, 29 December 2026). It goes once they're in */
@@ -31,8 +48,8 @@
   const inMore = MORE.some((p) => p[0] === here);
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
-  nav.innerHTML = '<a class="sn-brand" href="index.html">Haunted <em>Isles</em></a><div class="sn-links">' + MAIN.map((p) => link(p, true)).join("") +
-    [MORE[1], MORE[0]].concat(MORE.slice(2)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
+  nav.innerHTML = '<a class="sn-brand" href="' + MAIN[0][2] + '">Haunted <em>Isles</em></a><div class="sn-links">' + BAR.map((p) => link(p, true)).join("") +
+    [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
     /* More. On a phone it's the lantern, at the top right */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
@@ -61,7 +78,7 @@
   /* a small light on More once anything has been kept, so that people who missed the message can find it (James, 25 December) */
   /* a trip counts as well as a favourite. Under "Your Haunted Isles" the menu counts what they have, so that anybody can see what the page is, and somebody with nothing yet is told what it is for (James, 29 December 2026: "Only on this phone" was "inhuman AI speak"). The number of diary notes is left by js/diary.js */
   const kept = () => {
-    let on = false, lone = false, says = ""; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"), n = [[Object.keys(f).filter((k) => f[k] && f[k][1] && !/^(scan|coin|star$)/.test(k)).length, "favourite"], [Object.keys(f).filter((k) => f[k] && f[k][1] && /^scan/.test(k)).length, "scanned ghost"], [(JSON.parse(localStorage.getItem("hi-trips") || "[]") || []).filter((t) => t && !t.gone && (t.s || []).length).length, "trip"], [+localStorage.getItem("hi-notes") || 0, "diary note"]].filter((x) => x[0]), pet = JSON.parse(localStorage.getItem("hi-swimmer")) || {}; if (pet.at) n.push([1 + (pet.rest || []).length, "spirit guide"]); on = n.length > 0; says = n.map((x) => x[0] + " " + x[1] + (x[0] > 1 ? "s" : "")).join(", "); lone = on && !localStorage.getItem("hi-auth"); } catch (e) {}
+    let on = false, lone = false, says = ""; try { const f = JSON.parse(localStorage.getItem("hi-favs") || "{}"), n = [[Object.keys(f).filter((k) => f[k] && f[k][1] && !/^(scan|glimpse|coin|door|star$)/.test(k)).length, "favourite"], [Object.keys(f).filter((k) => f[k] && f[k][1] && /^scan/.test(k)).length, "scanned ghost"], [(JSON.parse(localStorage.getItem("hi-trips") || "[]") || []).filter((t) => t && !t.gone && (t.s || []).length).length, "trip"], [+localStorage.getItem("hi-notes") || 0, "diary note"], [Object.keys(f).some((k) => /^door/.test(k) && f[k] && f[k][1]) ? 1 : 0, "portal"]].filter((x) => x[0]), pet = JSON.parse(localStorage.getItem("hi-swimmer")) || {}; if (pet.at) n.push([1 + (pet.rest || []).length, "spirit guide"]); on = n.length > 0; says = n.map((x) => x[0] + " " + x[1] + (x[0] > 1 ? "s" : "")).join(", "); lone = on && !localStorage.getItem("hi-auth"); } catch (e) {}
     try { const inn = !!localStorage.getItem("hi-auth"); document.querySelectorAll(".sn-in").forEach((a) => { a.hidden = inn; }); } catch (e) { /* no storage: it stays */ }
     if (on) btn.dataset.yours = "1"; else delete btn.dataset.yours;
     document.querySelectorAll("a[data-you]").forEach((a) => { let s = a.querySelector(".sn-has"); if (!s) { s = document.createElement("small"); s.className = "sn-has"; a.querySelector("span").append(s); } s.textContent = says || "Save favourites and plan trips"; if (lone) a.dataset.lone = "1"; else delete a.dataset.lone; });
@@ -93,14 +110,14 @@
   addEventListener("load", () => setTimeout(() => { if (!window.LATER && window.Ahead && !/^(map|places|stories|veil)$/.test(here)) Ahead(MAPPARTS); }, 6000));
 
   /* which page somebody was on when they opened a place on the map, so that the button at the top takes them back to it and not to the map's own list */
-  const NAMED = { almanac: "Almanac", places: "Places", scariest: "Scariest", themes: "Suggestions", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
+  const NAMED = { almanac: "Almanac", hidden: "The hidden land", places: "Places", scariest: "Scariest", themes: "Suggestions", patterns: "Patterns", pictures: "Pictures", diary: "Ghost diary", stories: "Fireside tales", account: "Your Haunted Isles", about: "About" };
   /* where somebody is now, by the name that the way back will have, and its address. A page about one thing (a place, a tale, a custom) goes by its own heading, so that "Back to" never names one page and opens another. On the map it's whatever is open in the panel */
   const whence = () => {
     const D = document.body.dataset, p = location.pathname, h = document.querySelector(D.page === "map" ? "#shhead b" : "h1"), own = D.page === "map" || /\/(places\/[^/]+|customs\/[^/]+|story-\w+\.html|sightings\.html|ghost-guide\.html)/.test(p);
     const n = D.back || (own ? h && h.textContent.trim() : { trip: "The trip", trips: "Trips" }[D.page] || NAMED[D.page]);
     return n ? [n, p + location.search + (/^(map|trips?)$/.test(D.page) || /\/places\.html$/.test(p) ? location.hash : "")] : null;
   };
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), w = a && !a.dataset.open && document.body.dataset.page !== "map" && whence(); if (!w) return; try { sessionStorage.setItem("hi-back", JSON.stringify(w.concat(Date.now()))); } catch (x) { /* no storage */ } }, true);
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[data-p],a[href*="index.html#"]'), w = a && AT === "isles" && !a.dataset.open && document.body.dataset.page !== "map" && whence(); if (!w) return; try { sessionStorage.setItem("hi-back", JSON.stringify(w.concat(Date.now()))); } catch (x) { /* no storage */ } }, true);
   /* The same for every other page with an arrow at the top: a suggested trip or a theme (James, 28 December 2026: "\u2190 County Meath"), a place's own page, a trip, a tale, and Places when it opens on favourites (James, 30 December: he opened a ghost from Your Haunted Isles, and the arrow only said Places). From outside, or from the page that the arrow names anyway, it stays as it's written.
      Came() is [name, address] or null. It's kept with this page's place in the browser's history, so that going back and forward never mixes two of them up. A link with data-came goes straight back, so that the page before is where they left it */
   const HERE = document.body.dataset.page;
@@ -117,7 +134,7 @@
   { const a = document.querySelector(".th-back a:not(#chback),.pp-back a,body.st:not(.secret) .st-top a"), c = Came(); if (a && c) { a.textContent = "\u2190 " + c[0]; a.href = c[1]; a.dataset.came = "1"; } }
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-came]"), c = a && Came(); if (!c || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !document.referrer) return; const r = new URL(document.referrer), t = new URL(c[1], location.href); if (r.origin === location.origin && r.pathname + r.search === t.pathname + t.search && history.length > 1) { e.preventDefault(); history.back(); } });
   /* A place in a list opens on the map when it is tapped. The link itself is to the place's own page, for search engines and for opening in a new tab. */
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-p]"); if (!a || AT !== "isles" || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.href = "index.html#p-" + a.dataset.p; });
 
   /* a steady sound (the wind, the almanac's rain) from its file, going round for ever. Made live, the wind alone was two thirds of what the whole mix cost, and rain more than that (28 December 2026). `live` is what to do if the file can't be had */
   const heardOf = {}; window.NightLoop = (ac, to, file, live) => {
@@ -133,6 +150,15 @@
     const wait = {}; let t = R() * 5000; for (const k of mix) { wait[k] = t; t += 9000 + R() * 17000; } return wait;
   };
 
+  /* What a sound's button says, the same everywhere (James, 1 January 2027, 22:04). It's on and heard, it's off, or it's on and the phone is waiting to be touched, when it says so and a touch on it starts the sound and doesn't turn it off. on and live say how things are, and start makes a sound. any: a touch anywhere will do. ADDING.md, "What the sound's button says" */
+  window.SoundSign = (b, on, live, start, any) => {
+    b.classList.add("hs"); const word = b.querySelector("span"), SAYS = { wait: ["Tap for sound", "Tap for sound"], play: ["Sound on", "Turn the sound off"], off: ["Sound off", "Turn the sound on"] };
+    const look = () => { const s = !on() ? "off" : live() ? "play" : "wait"; if (b.dataset.now !== s) { b.dataset.now = s; b.setAttribute("aria-label", SAYS[s][1]); } if (word && word.textContent !== SAYS[s][0]) word.textContent = SAYS[s][0]; }, soon = () => setTimeout(look, 60);
+    addEventListener("click", (e) => { if (!(e.target.closest && e.target.closest("#" + b.id)) || b.dataset.now !== "wait") return soon(); e.stopImmediatePropagation(); e.preventDefault(); start(); soon(); }, true);
+    if (any) for (const n of ["touchend", "click", "keydown"]) addEventListener(n, (e) => { if (b.dataset.now === "wait" && !(e.target.closest && e.target.closest("a,#" + b.id))) { start(); soon(); } }, { passive: true });
+    look(); setInterval(look, 350);
+  };
+
   /* ---------- one sound for the whole site, and one switch (James, 28 December 2026: "it just literally plays, not based on page, but across the entire thing") ----------
      The night from the Far Shore, the same as on the map. The map, the Fireside tales, the stories and the camera page have a sound of their own with this in it, and share the switch (hi-sound in localStorage).
      It plays once somebody has opened the title screen or pressed the button on this visit, so nobody who comes in from a search is startled. A computer carries straight on from page to page. An iPhone won't let a new page play anything until it's been tapped, so there it comes back with the first tap */
@@ -144,7 +170,7 @@
     const wide = matchMedia("(min-width:900px)") /* where the bar goes to the top of the screen */, seat = () => (wide.matches ? nav.querySelector(".sn-links") : document.body).appendChild(b); seat(); wide.addEventListener("change", seat);
     const row = document.createElement("button"); row.type = "button"; row.className = "sn-snd"; menu.appendChild(row);   /* and in the menu, for somebody who's a long way down a page */
     let ac = null, out = null, rows = [], going = false, windy = null, blow = 1;
-    const show = () => { const on = want(); b.setAttribute("aria-pressed", on); b.dataset.now = on ? (going ? "play" : "wait") : "off"; /* wait: it's on, but the phone won't start it until it's touched */ b.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); row.textContent = on ? "Turn the sound off" : "Turn the sound on"; };
+    const show = () => { const on = want(); b.setAttribute("aria-pressed", on); b.dataset.now = on ? (going ? "play" : "wait") : "off"; /* wait: it's on, but the phone won't start it until it's touched */ b.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); row.textContent = on && going ? "Turn the sound off" : "Turn the sound on"; b.setAttribute("aria-label", on && !going ? "Tap for sound" : on ? "Turn the sound off" : "Turn the sound on"); };
     let busy = null; const tell = () => dispatchEvent(new CustomEvent("hi-sound", { detail: going }));
     const engine = () => busy || (busy = window.SACore ? Promise.resolve() : document.querySelector('script[src*="js/sounds.js"]') ? new Promise((ok) => { const n = setInterval(() => { if (window.SACore) { clearInterval(n); ok(); } }, 60); }) /* it's on its way already: never two of them */ : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/sounds.js"; s.onload = ok; s.onerror = () => { busy = null; no(); }; document.head.appendChild(s); }));
     function begin() {
@@ -153,7 +179,7 @@
       if (ac.state === "running") go(); else ac.resume().then(go, () => {});
     }
     function end(now) { if (!going) return; going = false; tell(); show(); const o = out, R = rows, x = ac; rows = []; o.gain.cancelScheduledValues(x.currentTime); o.gain.setTargetAtTime(0, x.currentTime, now ? 0.03 : 0.25); setTimeout(() => { R.forEach((l) => l.remove()); o.disconnect(); if (!going) x.suspend(); }, now ? 120 : 1300); }
-    const turn = () => { if (want()) { put(L, "hi-sound", "off"); end(); } else { put(L, "hi-sound", "on"); put(V, "hi-heard", "1"); if (window.SACore) begin(); else engine().then(begin, () => {}); } show(); };
+    const turn = () => { if (want() && going) { put(L, "hi-sound", "off"); end(); } else { put(L, "hi-sound", "on"); put(V, "hi-heard", "1"); if (window.SACore) begin(); else engine().then(begin, () => {}); } show(); };
     b.addEventListener("click", turn); row.addEventListener("click", turn); show();
     const touch = (e) => { if (going || !want() || (e.target.closest && e.target.closest("a,#site-snd,.sn-snd"))) return; begin(); }; ["pointerup", "touchend", "click", "keydown"].forEach((n) => addEventListener(n, touch, { passive: true }));
     if (want()) engine().then(begin, () => {});
@@ -162,6 +188,7 @@
     /* there is one wind, and the almanac's weather turns it up. A second one on top of it sounded wrong (James, 30 December 2026) */
     window.SiteSound = { on: () => going, wind: (v) => { blow = v; if (going && windy) windy.gain.setTargetAtTime(v, ac.currentTime, 1.2); } };
   })();
+
 
   /* a page read from the camera (Beyond the veil) is open on top of it, so its way back is the camera, and shuts this. On the map it's js/app.js that does it (James, 28 December 2026: he came back to "List") */
   /* a place's own page, or a Fireside tale, feeds the spirit guide as well (js/pics.js) */

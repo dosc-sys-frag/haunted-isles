@@ -16,7 +16,7 @@
   let G, N = {};
   try { G = await GP; } catch (e) { return; }
   try { N = await NP; } catch (e) { /* the calendar notes are extra */ }
-  const by = Object.fromEntries((await Trips.world(G)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean);
+  const by = Object.fromEntries((await Trips.everywhere(G, T.s)).map((p) => [p.id, p])), gone = T.s.filter((x) => !by[x]).length; let S = T.s.map((x) => by[x]).filter(Boolean); const LAND = (S[0] && S[0].isle) || "isles", HOME = Trips.mine(LAND);   /* the country it's in, and whether that's their own */
   await Promise.all(S.map((p) => More(p).catch(() => { p.visit = p.visit || "Check that you can get to it before you set off."; p.near = []; p.src = []; })));
   if (!S.length) { box.innerHTML = '<div class="wrap"><h2>Haunted road trips</h2><p class="lede">None of the places on this trip are on this map.</p><p><a class="btn" href="plan.html#new">Plan another</a></p></div>'; return; }
 
@@ -47,7 +47,7 @@
     /* beside it, the most useful thing to know about getting in: dangerous ground, a long walk or a private place, and if there is none of those, tickets, or a room for the night. With nothing to say, the one box goes right across (James, 26 December: "Shouldn't there be something to the right of the ghost?") */
     if (two && !one) h += '<div class="gr-tile">' + Grades.pic(two.g[3]) + "<div><b>" + esc(Grades.PLACE[two.g[3]]) + "</b><small>" + (two.g[3] === 2 ? "Check the opening times for " + esc(two.n) + (tick.length === 1 ? "" : tick.length === 2 ? " and " + esc(tick[1].n) : " and " + (tick.length - 1) + " other stops") + " before you go." : two.g[3] === 3 ? "You may be able to get a room at " + esc(two.n) + ". Check before you travel." : esc(two.n) + (two.g[3] === 5 ? ". Read what it says about visiting before you go." : two.g[3] === 4 ? ". Leave enough time to get there and back." : ". You can see it, but you can't go in.")) + "</small></div></div>";
     if (!one && (worst || two)) h += "</div>";
-    if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
+    if (sun || moon) h += '<dl class="gr-dl">' + (sun ? "<div><dt>Sunset</dt><dd>" + Trips.clock(sun, last) + " at " + esc(last.n) + "</dd></div>" : "") + (moon ? '<div><dt>Moon</dt><dd class="tp-moon">' + Trips.moonSvg(moon.p) + moon.name + "</dd></div>" : "") + "</dl>";
     return h + "</section>";
   }
   function stop(p, i) {
@@ -59,15 +59,16 @@
       (p.g && p.g[0] ? Grades.strip(p.g, esc) + Grades.facts(p.g, esc) : "") +
       (Trips.shut(p) ? '<p class="tp-private">Private. Leave it be.</p>' : "") +
       nights.map((n) => '<p class="tp-cal"><b>' + esc(n[2]) + ".</b> " + esc(n[3]) + "</p>").join("") +
-      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read about it') + "</a></p></div>" + (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") + "</li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.say(Trips.miles(p, S[i + 1]) * Trips.ROAD) + "</li>" : "");
+      '<p class="tp-visit"><b>Visiting.</b> ' + esc(p.visit) + '</p><p class="tp-more"><a href="' + Trips.onMap(p) + '"' + (brief ? ">See it on the map" : ' data-open="' + p.id + '">Read about it') + "</a>" + (!brief && !p.isle && (window.HI_OPEN || !/(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname)) && !(window.Island || {}).far ? '<a class="wander" href="veil.html?wander=' + p.id + '">Wander here first</a>' : "") + "</p></div>" + (p.et ? '<figure class="tp-et"><img loading="lazy" src="img/' + p.et.f + '.jpg" width="' + p.et.w + '" height="' + p.et.h + '" alt="' + esc(p.et.cap) + '"><figcaption>' + esc(p.et.cap) + ". " + esc(p.et.by.charAt(0).toUpperCase() + p.et.by.slice(1)) + (p.et.when ? ", " + esc(p.et.when) : "") + "</figcaption></figure>" : "") + "</li>" + (S[i + 1] ? '<li class="tp-gap" aria-hidden="true">' + Trips.way(Trips.miles(p, S[i + 1]) * Trips.ROAD, p) + "</li>" : "");
   }
   const SAVED = '<li class="sv">' + "Saved" + "</li>";   /* it is kept from the first stop, and this is where it says so */
   function paint() {
     name = Trips.title(T, S); document.title = name + " | The Haunted Isles"; box.querySelector("h1").textContent = name;
-    $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.say(Trips.total(S) * Trips.ROAD) + "</li>" : "") + (mine ? SAVED : ""); $("#tjoin").hidden = !mine || Account.has();
+    $("#tfacts").innerHTML = "<li>" + S.length + (S.length === 1 ? " stop" : " stops") + "</li>" + (S.length > 1 ? "<li>About " + Trips.route_(S) + "</li>" : "") + (mine ? SAVED : ""); $("#tjoin").hidden = !mine || Account.has();
     $("#tnight").innerHTML = night(); $("#tlist").innerHTML = S.map(stop).join("");
-    const legs = Trips.legs(S); $("#tlegs").innerHTML = legs.map((l) => '<a class="btn' + (mine ? " go" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">Directions' + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") + (S.some((p) => p.led) ? '<a class="btn byv" href="veil.html?to=' + S.filter((p) => p.led).map((p) => p.id).join(",") + '">Use your second sight</a>' : "");
-    $("#tshort").hidden = S.length < 3; Keep.line($("#tkept"), { k: mine && mine.k, stops: S });
+    /* in another country they're planning and not setting off, so the way round is a quiet link. With one stop there's no way round, and Google would start from where they are */
+    const legs = HOME ? Trips.legs(S) : Trips.legs(S).filter((l) => l.to > l.from); $("#tlegs").innerHTML = legs.map((l) => '<a class="' + (HOME ? "btn" + (mine ? " go" : "") : "tp-way") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + (HOME ? "Directions" : "See the route on Google Maps") + (legs.length > 1 ? ", stops " + l.from + " to " + l.to : "") + "</a>").join("") + (HOME && LAND === "isles" && S.some((p) => p.led) ? '<a class="btn byv" href="veil.html?to=' + S.filter((p) => p.led).map((p) => p.id).join(",") + '">Use your second sight</a>' : "");
+    $("#tshort").hidden = S.length < 3; Keep.line($("#tkept"), { k: LAND === "isles" && mine && mine.k, stops: S });
   }
 
   h += '<section class="tp-diary"><h2>Notes for this trip</h2><div class="tp-book"><a href="diary.html" id="tbook" aria-label="Open your ghost diary"></a><p>Your notes and pictures are saved in your ghost diary.<br><a href="diary.html">Open your ghost diary</a></p></div><ol id="diary"></ol><p class="tp-join" id="dsign" hidden>' + Trips.lose("these notes", "them") + '</p></section>';
@@ -103,7 +104,7 @@
      One that was sent by somebody else can be kept, and until then it has no handles */
   const QUIET = '<button type="button" id="tshare">Send it to a friend</button><button type="button" id="tprint">Print</button>';
   const ending = () => { if (mine) history.replaceState(Object.assign({}, history.state, { trip: mine.k }), ""); const f = $("#tfacts"); if (mine && !f.querySelector(".sv")) f.insertAdjacentHTML("beforeend", SAVED);
-    $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add places</a><a href="plan.html#k=' + mine.k + '&amp;name">Name and date</a>' + QUIET : '<button type="button" data-keep>Keep this trip to change it</button>' + QUIET; list(); Keep.line($("#tkept"), { k: mine && mine.k, stops: S });
+    $("#tedit").innerHTML = mine ? '<a href="plan.html#k=' + mine.k + '&amp;add">Add places</a><a href="plan.html#k=' + mine.k + '&amp;name">Name and date</a>' + QUIET : '<button type="button" data-keep>Keep this trip to change it</button>' + QUIET; list(); Keep.line($("#tkept"), { k: LAND === "isles" && mine && mine.k, stops: S });
     $("#tend").innerHTML = mine ? '<a class="btn" href="plan.html#new">Start another trip</a><span class="tp-quiet"><a href="plan.html">All your trips</a><a href="diary.html">Your ghost diary</a><button type="button" id="tdel">Delete this trip</button></span>' : '<button type="button" class="btn go" id="tkeep">Keep this trip</button><span class="tp-quiet"><a href="plan.html#new">Plan one of your own</a></span>'; };
   const keepIt = () => { if (!mine) mine = find(); if (!mine) { mine = Trips.save({ n: T.n, d: T.d, w: T.w, s: T.s }); ending(); } return mine.k; };
   ending();
@@ -119,6 +120,7 @@
   /* the ferryman takes an invitation to a friend */
   const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; };
   const share = () => {
+    if (LAND !== "isles") return sendLink();   /* the ferryman doesn't know the places there yet (supabase/functions/ferryman) */
     const f = $("#tsend"); if (!f.hidden) { f.hidden = true; return; } f.hidden = false;
     f.innerHTML = Account.has() ? '<h3>Send an invitation</h3><form id="tform"><label for="si">Your friend\'s email</label><input id="si" type="email" autocomplete="off" required><label for="sf">Your name</label><input id="sf" type="text" maxlength="40" autocomplete="given-name" required><label for="sn">A note, if you like</label><textarea id="sn" rows="2" maxlength="240"></textarea><div class="tp-acts"><button type="submit" class="btn">Send it</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Copy a link instead</button></span></div><p class="count" id="smsg" role="status"></p></form>'
       : '<h3>Send an invitation</h3><p>With a free account, the ferryman will take it to them.</p><div class="tp-acts"><button type="button" class="btn" id="sgo">Get a free account</button><span class="tp-quiet" style="flex-basis:auto"><button type="button" id="slink">Send a link instead</button></span></div>';

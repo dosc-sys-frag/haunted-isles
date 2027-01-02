@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dover, England, in Second sight</title>
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="favicon.ico?v=70f2392e" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=7d8eb73b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d2b038fe">
+<link rel="manifest" href="site.webmanifest?v=3ef9d5fb">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
+<link rel="preload" as="fetch" href="data/visit/dover.json?v=75b5318c" crossorigin>
+<link rel="later" id="wallslib" href="js/veil-walls.js?v=39cea51e">
+<link rel="later" id="wordsfile" href="data/visit/dover-words.json?v=d37596b1">
+<link href="css/base.css?v=91ad3626" rel="stylesheet">
+<link href="css/veil.css?v=bcab3e6b" rel="stylesheet">
+</head>
+<body class="veil visiting" data-page="veil">
+<div id="land" aria-hidden="true"></div>
+<video id="cam" playsinline muted autoplay aria-hidden="true"></video>
+<div id="tint" aria-hidden="true"></div>
+<canvas id="ground" aria-hidden="true"></canvas>
+<canvas id="see" role="img" aria-label="Ley lines, old roads and places drawn over what the camera sees"></canvas>
+<canvas id="words" aria-hidden="true"></canvas>
+
+<script>if (/[?&]wander=/.test(location.search)) document.body.classList.add("going");</script>
+<script>window.VISIT={"id":"dover","isle":"isles","map":"index.html","name":"Dover, England","to":"chigasaki","toname":"Chigasaki, Japan","tz":"Europe/London","door":[51.1223,1.3081],"reach":2600,"stand":[51.12796,1.3243],"face":244,"tilt":-1,"up":25,"far":0.01,"fine":15,"stops":["dover","bredenstone","templarchurch","coininghouse","farthingloe"],"rim":2.2,"doorat":"bredenstone"}</script>
+<div id="hold" role="status"><b>Dover, England</b></div>
+<section id="start" hidden>
+  <a class="v-home" id="back" href="index.html">&larr; The map</a>
+  <h1>Second sight</h1>
+  <p id="to">See beyond the veil</p>
+  <p id="intro">Hold up your phone and look round. You'll see the hills around you in the dark, with the haunted places, ley lines and old roads on them. Tap a place and a ghost path will lead you there. Get close to a haunting and you'll see what people have seen there.</p>
+  <p id="desk" hidden>Pick somewhere to stand, and look round it in the dark. On a phone, Second sight shows you what's around you, wherever you are.</p>
+  <div class="v-go2"><button type="button" id="go" disabled>Parting the veil&hellip;</button><span id="omen" aria-hidden="true"></span><a id="get" class="v-get" target="_blank" rel="noopener" hidden>Directions</a></div>
+  <script>/* what's happening on the other side while the button is waiting (James, 31 December 2026). It's here and not in js/veil.js because it has to start before the scripts have come. One of each to begin with, in this order, then whatever's left. They're a status line, small and grey, that only shows something's going on. James, 31 December, 09:00: "not that it's an overt piece of information, because otherwise it prioritizes it". So each says what's being done, none is news, and it just goes when Start is ready */
+  (function () { var L = [["Lighting the candles", "Trimming the lanterns", "Stopping the clocks", "Quieting the dogs"], ["Waking the old roads", "Stirring the stones", "Finding the ley lines", "Calling the ferryman"], ["Thinning the mist", "Raising the hills", "Listening for the dead", "Counting the ghosts"]], go = document.getElementById("go"), box = document.getElementById("omen"), Q = [], clock = 0;
+    var mix = function (a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); };
+    var fill = function () { var M = L.map(mix); for (var i = 0; i < 4; i++) M.forEach(function (m) { Q.push(m[i]); }); };
+    var say = function (t) { var old = box.querySelector("b:not(.off)"); if (old) { old.className = "off"; setTimeout(function () { old.remove(); }, 700); } if (t) { var b = document.createElement("b"); b.textContent = t + "\u2026"; box.append(b); } };
+    var next = function () { if (!Q.length) fill(); say(Q.shift()); clock = setTimeout(next, 1400); };
+    var look = function () { clearTimeout(clock); if (go.disabled) next(); else say(); };
+    next(); new MutationObserver(function () { setTimeout(look); }).observe(go, { attributes: true, attributeFilter: ["disabled"] }); })();</script>
+  <p class="v-sm" id="asks">Your phone will ask about motion, your location and the camera, all at the start. The camera stays off until you turn it on. Stand still somewhere safe while you look.</p>
+  <!-- under Start, so that nobody has to scroll to it (James, 31 December 2026, 14:32: "a couple of small subheadings so it separates out some of the different things that you can do") -->
+  <div id="more">
+  <h2>Scan a ghost</h2>
+  <p>When you reach a ghost, press Scan. It tells you what type of ghost it is and what it does there, and adds it to the ghosts you've found.</p>
+  <h2>Look for old shapes</h2>
+  <p>Out in the open, press Sacred geometry scan. It finds old shapes, such as circles, triangles and arches, in the land and buildings in front of you, and draws them.</p>
+  <h2>Look after a spirit guide</h2>
+  <p>Press the green ghost at the top and a spirit guide comes up out of the ground. It's yours to feed and look after, and it changes with what it eats and how you treat it. Send it to look for a coin as well. A ghost with a coin can pay the ferryman, and he'll row it over to the other side.</p>
+  <h2>Play with your spirit guide</h2>
+  <p>Play hide and seek or fetch, throw lights at targets, or put it in a minecart and ride the ley lines, old roads and hollow ways near you.</p>
+  <h2>Take a photo together</h2>
+  <p>Your spirit guide will pose with you for a selfie, or stand in front of the view.</p>
+  <h2>Change what you can see</h2>
+  <p>Tap the compass to turn the ghosts, ley lines and old roads on or off. Slide a finger up to rise over the hills, and pinch to look closer.</p>
+  </div>
+  <h2 id="elsewhere" hidden>Not out there yet?</h2>
+  <button type="button" id="lend" hidden>Put a ghost in front of me to scan</button>
+  <button type="button" id="ex" hidden>Meet the ghosts one by one</button>
+  <p class="v-sm" id="fromp" hidden>Look round as if you were standing at:</p>
+  <div class="v-from" id="from" hidden></div>
+  <p class="v-sm" id="hwp" hidden>See a hollow way, with the people who used it:</p>
+  <div class="v-from" id="hollows" hidden></div>
+  <div class="v-more">
+  <details><summary>Your privacy</summary>
+  <p>We can't see through your camera. The picture stays on your phone, and nobody records it or keeps it. If you save a picture, it goes to you and nobody else.</p>
+  <p>We aren't told where you are, either. To draw the hills around you, your phone fetches a map of heights from Amazon and one of the lanes from OpenFreeMap, so they can tell roughly which area you're in. If you turn on Ancient sites, Historic England can too.</p>
+  <p><a href="privacy.html">Our whole privacy policy</a></p></details>
+  <details id="every" hidden><summary>If it asks you every time</summary>
+  <p>That's the iPhone being careful, and only you can tell it to stop. Press Start and say yes once. Then tap the button at the left of Safari's address bar, find Website Settings, and set Camera and Location to Allow. It may be behind the three dots.</p></details>
+  <details><summary>Staying safe</summary>
+  <p>Go in daylight, and keep away from roads, railways, water and steep edges. If it leads you somewhere, it points straight there and doesn't know what's in between, so keep to the paths and look up while you walk. By a river or the sea, stay on the path, the bridge or the sea wall, and children need an adult with them. Going closer to the water never finds any more food.</p></details>
+  <details><summary>Who made the pictures and maps</summary><p class="v-sm">The horse, its rider and the black dog move as Eadweard Muybridge photographed them in 1887. <a href="https://wellcomecollection.org/works?query=muybridge%20galloping" rel="noopener">Wellcome Collection</a>, out of copyright.</p>
+  <p class="v-sm">Heights of the ground: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" rel="noopener">Terrain Tiles and their sources</a>, with laser surveys by the Environment Agency. Ancient sites: Historic England. Lanes, paths and the outlines of Dover Castle: <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.</p></details>
+  </div>
+</section>
+
+<div id="say" role="status" hidden></div>
+
+<div id="aim" hidden><div><b></b><small></small></div><button type="button">Stop</button></div>
+<button type="button" id="as" hidden>Show me Coldrum's lines for now</button>
+<button type="button" id="put" hidden>Put a ghost there</button>
+<button type="button" id="rose" hidden aria-label="Layers: turn ghosts, ley lines and old roads on or off" aria-expanded="false"><canvas width="240" height="240"></canvas><i hidden></i><u></u><em aria-hidden="true"><span>Layers</span></em></button>
+<button type="button" id="zm" hidden aria-label="Back to normal size"></button>
+<section id="try" hidden aria-label="Try them out"><label>How near<input id="near" type="range" min="0" max="100" value="80"></label><div></div></section>
+<button type="button" id="tag" hidden></button>
+<section id="card" hidden aria-live="polite"></section>
+<button type="button" id="shade" tabindex="-1" aria-label="Close"></button>
+<div id="lay" role="group" aria-label="Turn these on or off"></div>
+<div hidden><input id="far" type="range" min="0" max="100" value="14"><b id="farn"></b><input id="up" type="range" min="0" max="100" step="any" value="54"><b id="upn"></b><input id="gr" type="range" min="0" max="100" value="22"><b id="grn"></b></div>
+
+<section id="foot" hidden>
+  <dl id="nums"></dl>
+  <button type="button" id="zero" hidden aria-label="Follow my phone again">Follow phone</button>
+  <div id="dials" role="group" aria-label="Change the view"><div class="dl" data-d="up" role="slider" tabindex="0" aria-label="Height" aria-valuemin="0" aria-valuemax="100"><p>Height <b></b></p><div><i></i><i></i></div></div><div class="dl" data-d="far" role="slider" tabindex="0" aria-label="Scan distance" aria-valuemin="0" aria-valuemax="100"><p>Scan distance <b></b></p><div><i></i><i></i></div></div></div>
+  <div class="v-bar"><button type="button" id="stop">&larr; Back</button><div id="mid"><button type="button" id="closest">Nearest ghost</button><button type="button" id="find" class="long">Sacred geometry scan</button></div><div id="side"><button type="button" id="camb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button></div></div>
+</section>
+<link rel="later" id="chartlib" href="js/veil-chart.js?v=09411cc6">
+<link rel="later" id="chartfile" href="data/visit/dover-radar.json?v=3d54b37f">
+<link rel="later" id="edgelib" href="js/veil-edge.js?v=57163809">
+<link rel="later" id="desklib" href="js/veil-desk.js?v=9cbdc6a4">
+<link rel="later" id="acclib" href="js/account.js?v=619b8dfc">
+<link rel="later" id="petlib" href="js/veil-pet.js?v=529d3292">
+<link rel="later" id="sheetlib" href="js/veil-sheet.js?v=e066fbf3">
+<link rel="later" id="worldlib" href="js/veil-world.js?v=725741a9">
+<link rel="later" id="hauntlib" href="js/veil-haunt.js?v=7d77df08">
+<link rel="later" id="pathlib" href="js/veil-paths.js?v=bf3146d9">
+<link rel="later" id="roamlib" href="js/veil-roam.js?v=bd59c6b3">
+<link rel="later" id="harelib" href="js/veil-hare.js?v=a2edad61">
+<link rel="later" id="pallib" href="js/veil-pal.js?v=485b01b1">
+<link rel="later" id="lifelib" href="js/veil-life.js?v=ab51aad7">
+<link rel="later" id="rangelib" href="js/veil-range.js?v=da738b18">
+<link rel="later" id="hurllib" href="js/veil-hurl.js?v=450085ea">
+<link rel="later" id="namelib" href="js/veil-name.js?v=17c70be6">
+<link rel="later" id="scanlib" href="js/veil-scan.js?v=43ace790">
+<link rel="later" id="eyelib" href="js/veil-eye.js?v=26d22a68">
+<link rel="later" id="voicelib" href="js/veil-voice.js?v=ffbad8f6">
+<link rel="later" id="landlib" href="js/veil-land.js?v=284276c4">
+<link rel="later" id="sealib" href="js/veil-sea.js?v=5111135c">
+<link rel="later" id="cartlib" href="js/veil-cart.js?v=8d9562f6">
+<link rel="later" id="photolib" href="js/veil-photo.js?v=56f6ef8a">
+<link rel="later" id="wightlib" href="js/veil-guide.js?v=b02ece3b">
+<script src="js/veil-later.js?v=349b5e04"></script>
+<script src="js/guide-out.js?v=156a3e3d"></script>
+<script src="js/sounds.js?v=943ca428"></script>
+<script src="js/veil-sound.js?v=e1a51183"></script>
+<script src="js/veil-layers.js?v=db175596"></script>
+<script src="js/veil-lanes.js?v=543e1ac8"></script>
+<script src="js/veil-reading.js?v=743aebd2"></script>
+<script src="js/veil-walk.js?v=8919b029"></script>
+<script src="js/veil-lights.js?v=eb4ab470"></script>
+<script src="js/veil-ground.js?v=1756717d"></script>
+<script src="js/veil-ghosts.js?v=f2fe0844"></script>
+<script src="js/veil-tray.js?v=72e97af1"></script>
+<script src="js/veil-near.js?v=ac15542a"></script>
+<script src="js/veil-sky.js?v=5c39d99a"></script>
+<script src="js/nav.js?v=709bd76f"></script>
+<script src="js/veil-visit.js?v=a6f00c06"></script>
+<script src="js/veil.js?v=e945f297"></script>
+</body>
+</html>

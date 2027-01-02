@@ -251,7 +251,7 @@
       const next = () => { const j = jobs.shift(); if (!j || on) return; try { j(); } catch (e) {} wait(next); }; wait(next);
     }
     return {
-      warm, get on() { return on; },
+      warm, get on() { return on; }, get live() { return on && !!ac && ac.state === "running"; }, wake() { if (ac) ac.resume(); },
       start() { ac = SACore.ctx(); if (!ac) return false; prep(); tapePrime(); on = true; setTimeout(fill, 30); ac.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(1, ac.currentTime, 1); clearInterval(tick); tick = setInterval(step, 120); step(); return true; },
       /* the reader's own pan, near to, and then everybody else's */
       strike() { if (!on || !bus) return; if (!PAN.g) { PAN.g = ac.createGain(); PAN.g.gain.value = 0.9; PAN.g.connect(bus.input); const w = ac.createGain(); w.gain.value = 0.3; PAN.g.connect(w); w.connect(bus.send); } clang(PAN.g, 0.145, "near"); const t = ac.currentTime; PAN.hits = (PAN.hits || 0) + 1; if (PAN.hits > 1 && t > (PAN.odder || 0) && rand() < 0.6) { const L = odds(); let i = rand() * L.length | 0; if (i === PAN.was) i = (i + 1) % L.length; PAN.was = i; PAN.odder = t + 0.45; setTimeout(() => { if (on) clang(PAN.g, L[i][0], [L[i][1]]); }, 60 + rand() * 170); } if (t < (PAN.next || 0)) return; PAN.next = t + 1.6; for (let i = 0; i < 9; i++) setTimeout(() => { if (on) clang(PAN.g, 0.05 + rand() * 0.07, "far"); }, 150 + Math.pow(rand(), 0.8) * 1900); },
@@ -273,7 +273,7 @@
   function showSound() { sb.setAttribute("aria-pressed", loud); sb.querySelector("span").textContent = loud ? "Sound on" : "Sound off"; }
   function play() { if (loud && begun && !Snd.on) { Snd.start(); Snd.room((beats[Math.max(0, cur)] || {}).room); } }
   function setLoud(v) { loud = v; try { localStorage.setItem("hi-sound", v ? "on" : "off"); } catch (e) {} if (v) play(); else if (Snd.on) Snd.stop(); showSound(); }
-  sb.addEventListener("click", () => setLoud(!loud)); showSound();
+  sb.addEventListener("click", () => setLoud(!loud)); showSound(); { const sign = () => SoundSign(sb, () => loud, () => !begun || Snd.live, () => { if (Snd.on) Snd.wake(); else play(); }); window.SoundSign ? sign() : addEventListener("DOMContentLoaded", sign); }
   ["click", "touchend", "keydown"].forEach((n) => addEventListener(n, (e) => { if (!(e.target.closest && e.target.closest("#snd"))) play(); }, { passive: true }));
   document.addEventListener("visibilitychange", () => { Snd.hide(document.hidden); if (!document.hidden) kick(); });
 

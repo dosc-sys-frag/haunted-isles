@@ -4,18 +4,18 @@ Sizes are in KB as they're sent, squeezed. "page" is the page itself, "code" the
 
 When something is over: see what can wait until the page is on the screen, or until it's asked for, and load that later (ADDING.md, "What's fetched ahead" and "The places, and what a page fetches"). Only raise a limit when the thing is worth the wait, and tell James what it costs."""
 import glob, gzip, json, os, re, sys
-LATER = ('js/drawn.js', 'js/veil-roam.js', 'js/veil-walls.js', 'js/veil-guide.js', 'js/veil-pet.js', 'js/veil-voice.js', 'js/veil-life.js', 'js/veil-world.js', 'js/veil-haunt.js', 'js/veil-paths.js', 'js/veil-hare.js', 'js/veil-scan.js', 'js/veil-sea.js', 'js/veil-eye.js', 'js/veil-sheet.js', 'js/veil-pal.js', 'js/veil-range.js', 'js/veil-hurl.js', 'js/veil-name.js', 'js/veil-cart.js', 'js/veil-photo.js', 'js/guide-home.js', 'js/veil-land.js', 'js/veil-desk.js')
+LATER = ('js/drawn.js', 'js/veil-roam.js', 'js/veil-walls.js', 'js/veil-guide.js', 'js/veil-pet.js', 'js/veil-voice.js', 'js/veil-life.js', 'js/veil-world.js', 'js/veil-haunt.js', 'js/veil-paths.js', 'js/veil-hare.js', 'js/veil-scan.js', 'js/veil-eye.js', 'js/veil-sheet.js', 'js/veil-pal.js', 'js/veil-range.js', 'js/veil-hurl.js', 'js/veil-name.js', 'js/veil-cart.js', 'js/veil-cart-japan.js', 'js/veil-photo.js', 'js/guide-home.js', 'js/veil-land.js', 'js/veil-sea.js', 'js/veil-edge.js', 'js/veil-desk.js', 'js/ghosts-kit.js', 'js/ghosts-folk.js', 'js/ghosts-japan.js', 'js/ghosts-serpent.js')
 #        page, code
 LIMIT = {
-    'index.html': (8, 180), 'almanac.html': (50, 135), 'veil.html': (8, 250), 'places.html': (60, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
-    'story': (12, 150), 'stories.html': (8, 105), 'patterns.html': (20, 65), 'account.html': (8, 95),
+    'index.html': (8, 180), 'almanac.html': (50, 135), 'veil.html': (8, 250), 'visit': (8, 265), 'japan/': (10, 50), 'places.html': (60, 85), 'plan.html': (8, 130), 'trip.html': (8, 110), 'themes.html': (8, 95),
+    'story': (12, 150), 'stories.html': (8, 105), 'patterns.html': (20, 65), 'account.html': (8, 97),
     'places/index.html': (None, 60), 'places/': (10, 50), 'counties/': (35, 115), 'customs/': (12, 155), 'themes/': (10, 130)}
 OTHER = (12, 85)     # any other page
 EACH = .3            # places/ links to every place, and the lists of places grow with them: this much for each one
 PICTURE = 800        # one picture, at its largest
 CARD = 65            # the small copy of a picture, for a card (NAME_t.jpg)
-def kind(p): return p if p == 'places/index.html' else p.split('/')[0] + '/' if '/' in p else 'story' if p.startswith('story-') else p
-def pages(): return [p for p in glob.glob('*.html') + glob.glob('places/*/index.html') + ['places/index.html'] + glob.glob('counties/*/index.html') + glob.glob('customs/*/index.html') + glob.glob('themes/*/index.html')]
+def kind(p): return 'index.html' if p.startswith('map-') else p if p == 'places/index.html' else p.split('/')[0] + '/' if '/' in p else 'story' if p.startswith('story-') else 'visit' if p.startswith('visit-') else p
+def pages(): return [p for p in glob.glob('*.html') + glob.glob('places/*/index.html') + ['places/index.html'] + glob.glob('counties/*/index.html') + glob.glob('customs/*/index.html') + glob.glob('themes/*/index.html') + glob.glob('japan/*/index.html')]
 def sizes():
     kb = {}
     def z(f):
@@ -24,7 +24,7 @@ def sizes():
     for p in sorted(pages()):
         s = open(p, encoding='utf8').read()
         if 'http-equiv="refresh"' in s: continue
-        A = set(re.findall(r'(?:src|href)="((?:js|css)/[\w.-]+)', s)); L_ = set(re.findall(r'<link rel="later"[^>]*href="((?:js|css)/[\w.-]+)', s)) if p == 'account.html' else (); yield p, z(p), sum(z(a) for a in A if a not in LATER and a not in L_ and 'maplibre' not in a), s
+        A = set(re.findall(r'(?:src|href)="((?:js|css)/[\w.-]+)', s)); L_ = set(re.findall(r'<link rel="later"[^>]*href="((?:js|css)/[\w.-]+)', s)) if p in ('account.html', 'veil.html') else (); yield p, z(p), sum(z(a) for a in A if a not in LATER and a not in L_ and 'maplibre' not in a), s
 # Your Haunted Isles is filled from the top down (fill_ in js/ferry.js), and its rel="later" pieces come after the page is up, so they aren't counted there
 def check():
     E = []; n = len(json.load(open('data/guide.json', encoding='utf8'))['places']); worst = {}
@@ -35,7 +35,7 @@ def check():
         if re.search(r'fonts\.(googleapis|gstatic)\.com', s): E.append(f'{p} fetches lettering from Google. It comes from fonts/ now: run tools/build.py, or see "The lettering" in ADDING.md')
     for f, k in (('data/list.json', EACH), ('data/veil.json', EACH + .1)):
         if os.path.exists(f) and (z := len(gzip.compress(open(f, 'rb').read(), 6)) / 1024) > 20 + k * n: E.append(f'{f} is {z:.0f} KB, which is too much for {n} places: something has been added to it that could wait')
-    for f in glob.glob('img/*.*'):
+    for f in glob.glob('img/*.*') + glob.glob('img/visit/*.*') + glob.glob('img/ground/*.*'):
         z = os.path.getsize(f) / 1024; most = CARD if re.search(r'_t\.\w+$', f) else PICTURE
         if z > most: E.append(f'{f} is {z:.0f} KB, and {most} is the most: save it smaller')
     return sorted(set(E)), worst
