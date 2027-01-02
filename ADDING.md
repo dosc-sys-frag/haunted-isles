@@ -1235,7 +1235,7 @@ James, 2 January 2027, 06:48: "I meant the top down one from the map (roughly) t
 
 What was wrong: at Dover, over 700 metres away, it was always drawn on the skyline, even from 300 metres up with the stone far below. Close to, its height was worked out a different way from its own rings, so the wisps stood under the buttons and the rings were somewhere else. At the Bredenstone it was 6 metres up in the air.
 
-At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl crosses, and a touch on "The Bredenstone" or "The old bridge" opens its card.
+At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl goes to the crossing's screen from however far off. Over 260 metres it used to set off on a journey to it as if it were a ghost, with the sound, Stop and a second, flat portal, and after Stop a touch anywhere near the middle set off again (James, 2 January 2027, 08:05). So nobody is ever led to the portal. It's drawn from their real height, unlike the other lights, or it slid along in front of anybody going up to it. A touch on "The Bredenstone" or "The old bridge" opens its card.
 
 ### The small map
 
