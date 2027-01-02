@@ -1231,6 +1231,7 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 | Go somewhere | Walk | Touch the ground, or a light | The same |
 
 - **"Level" and "ahead" are however the phone was being held** (`feel`, `look` in `js/veil-visit.js`), so it works in a lap, or overhead in bed. Only the change from one moment to the next counts. Out there they're the real ones (`live()` in `js/veil.js`), and nothing about that has changed.
+- **Sitting up** (`level`, same file): held upright and still for a second with the view well off, the view eases round to where the phone really points, and from then on the two agree. James, 2 January 2027, 09:12, chose this over a "Look level" button. Lowering it to a lap again isn't corrected, because that's also how somebody looks down.
 - **An iPhone asks about motion at the first touch,** because it only answers from one.
 - **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
 

@@ -33,8 +33,15 @@ window.Visit = (function () {
   /* an iPhone only answers from a touch, so it's asked at the first one. If it has said yes already on this visit to the site, it says so at once and nobody's asked again. After a no, it isn't asked again */
   function ask() { const D = window.DeviceOrientationEvent; removeEventListener("deviceorientation", feel); addEventListener("deviceorientation", feel); if (!D || !D.requestPermission) return; const go = () => D.requestPermission(); go().then((r) => { if (r === "granted") T.asked = true; }).catch(() => {}); const tap_ = () => { if (T.asked || T.no) return off_(); go().then((r) => { T.asked = r === "granted"; T.no = !T.asked; }).catch(() => {}); off_(); }, off_ = () => ["touchend", "click"].forEach((k) => removeEventListener(k, tap_, true)); ["touchend", "click"].forEach((k) => addEventListener(k, tap_, true)); }
   const hold = () => { document.addEventListener("visibilitychange", () => { T.h = null; T.dh = T.dp = 0; }); };
+  /* sitting up. Level is however the phone was first held, so somebody who began with it low and then sat up was left looking at the sky, with no way back (James, 2 January 2027, 08:28, and 09:12: "the fix it by itself one is best"). Once it's been held upright and still for a second, with the view more than 25 degrees off where the phone points, the view eases round to match it. It only minds about upright, so nobody lying down or with it in their lap is touched, and nor is anybody on the way somewhere. Near a ghost it comes to the ghost */
+  const UP = { h: 0, p: 99, t: 0, on: 0 }; function level(dt) {
+    const S = K.S, now = performance.now(); if (T.p == null || K.riding() || G.on || G.still > 0) { UP.on = 0; UP.t = now; return; }
+    if (Math.abs(T.p - UP.p) > 4 || Math.abs(K.wrap(T.h - UP.h)) > 7) { UP.p = T.p; UP.h = T.h; UP.t = now; } const a = K.aim(), t = a && !a.test && target(), want = t && t.d < 90 ? tilt(t) : T.p, off_ = want - S.look.el;
+    if (Math.abs(T.p) > 32) { UP.on = 0; return; } if (!UP.on) { if (Math.abs(T.p) < 22 && sensing() && now - UP.t > 1000 && Math.abs(off_) > 25) UP.on = 0.01; else return; }
+    UP.on = Math.min(1, UP.on + dt * 1.6); const b = off_ * (1 - Math.exp(-dt * 2.6 * UP.on)); S.look.el += b; if (G.el != null) G.el += b; if (Math.abs(off_) < 0.6) UP.on = 0;
+  }
   function look(dt) {
-    if (!T.dh && !T.dp) return; if (K.riding()) { T.dh = T.dp = 0; return; } const S = K.S, k = 1 - Math.exp(-dt / 0.05), a = T.dh * k, b = T.dp * k; T.dh -= a; T.dp -= b; S.look.az = (S.look.az + a + 360) % 360; S.look.el = clamp(S.look.el + b, -80, 80);
+    level(dt); if (!T.dh && !T.dp) return; if (K.riding()) { T.dh = T.dp = 0; return; } const S = K.S, k = 1 - Math.exp(-dt / 0.05), a = T.dh * k, b = T.dp * k; T.dh -= a; T.dp -= b; S.look.az = (S.look.az + a + 360) % 360; S.look.el = clamp(S.look.el + b, -80, 80);
     /* on the way somewhere the view comes round by itself, and a hand that isn't quite still mustn't stop it. Turning away on purpose does */
     if (G.at != null) G.at = (G.at + a + 360) % 360; if (G.el != null) G.el += b; if (G.on) { T.by += a; if (Math.abs(T.by) > 24) G.turn = false; } else T.by = 0;
   }
