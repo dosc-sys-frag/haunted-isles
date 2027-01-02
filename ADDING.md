@@ -1281,6 +1281,22 @@ On 1 January 2027 at 22:40 James still had "plenty of black parts and glitches".
 
 **What may come up on a tap:** only something with words, a picture or somewhere to go (`says` in `js/veil.js`). Japan's sun has its own sayings in `data/sunlore-japan.json`. **Nearest ghost** goes to hauntings and nothing else (`ghostly`), on the map here as well.
 
+## Wander: on the test site only
+
+James, 2 January 2027, 08:16: "I wonder if we should be able to have this universal across the entire country for people that just want to explore normally. I just don't think they'd be able to capture ghosts". **None of it goes live until he says so:** the switch, the links and the words are left off on the live site's address (`TRIAL` in `js/veil.js`, `DOOR` in `js/app.js`).
+
+- **The switch** is in ordinary Second sight, between the two dials and above the two round buttons (08:54: "build 2 above the big 2 buttons"). Wander goes off from where they are, and the same switch says Return while they're away. `js/veil-wander.js` turns it on and off. Getting about is `js/veil-visit.js`, the same as at the two ends of the portal, so what's under "Going round from a chair" goes for this too.
+- **`VIS` in `js/veil.js` comes and goes now.** It was set once, for a page that was always a visit. `window.VISIT` is still only for those two pages, and `window.WANDER` is for this. Anything that means "not where the phone is" asks `Veil.wandering()` as well.
+- **The phone's own position is kept and not used** while they're away (`here` in `js/veil.js`), and Return puts them wherever it says by then. Steps don't move them either.
+- **No edge and no mist:** the whole country is there. A ghost more than about three miles off is a moment in the dark and not a long glide (`hop`).
+- **Somebody whose phone won't say where it is** starts at one of a few well-known places (`BEGIN`).
+- **Glimpsed and caught** (08:18: "happy with glimpsed and caught"). A ghost scanned while wandering is kept as glimpsed: `glimpse` and its id, in `hi-favs` beside the scanned ones, so it goes with an account. Its story opens. Scanned in person it's caught, and `saw()` in `js/veil-reading.js` stops counting it as glimpsed. The card says where to go to catch it, and for somewhere private or unsafe it says that and sends nobody. Across the portal still counts as caught.
+- **Only in person:** the guide's food, coins for the ferryman, the camera, Near me.
+- **Wander here** is on a place's small card in the amber, as words with an eye and no outline (08:54: "it's just really the orange rather than the capsule around it"). On the full entry and a trip's stops it's a plain blue link, because those have an amber button already. It opens `veil.html?wander=ID`, which asks nobody where they are, and Return goes back to the card.
+- **The small map** has the coast, water and towns from the pieces of map that the sea is made from, so it works anywhere. It has no roads on it here.
+- **The foot of the screen is smaller** everywhere in Second sight, the two ends included (08:54: "can we slim down the bottom part of the UI at all?"): the round buttons are 64 across where they were 82.
+- **Checks:** `python3 tools/test/wander.py`.
+
 ## Land and sea in Second sight
 
 James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.
