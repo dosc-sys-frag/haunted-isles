@@ -14,7 +14,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for wide in (False, True):
         for tokyo in (False, True):
-            print(f'{"computer" if wide else "phone"}, {"Chigasaki" if tokyo else "here"}'); c = b.new_context(viewport=dict(width=1280 if wide else 390, height=800), service_workers='block', timezone_id='Asia/Tokyo' if tokyo else 'Europe/London'); g = c.new_page(); errs = []; g.on('pageerror', lambda e: errs.append(str(e))); W = lambda q: ' '.join(g.inner_text(q).split()); shot = lambda n: g.screenshot(path=f'/tmp/su_{wide}_{tokyo}_{n}.png')
+            print(f'{"computer" if wide else "phone"}, {"Chigasaki" if tokyo else "here"}'); c = b.new_context(viewport=dict(width=1280 if wide else 390, height=800), service_workers='block', timezone_id='Asia/Tokyo' if tokyo else 'Europe/London'); c.add_init_script("localStorage.setItem('hi-stats', JSON.stringify({a: 'no', t: Date.now()}))"); g = c.new_page(); errs = []; g.on('pageerror', lambda e: errs.append(str(e))); W = lambda q: ' '.join(g.inner_text(q).split()); shot = lambda n: g.screenshot(path=f'/tmp/su_{wide}_{tokyo}_{n}.png')
             g.goto(B + 'plan.html'); g.wait_for_timeout(2500); ok('the front has them for somebody there, and only there', ('foxes of Chigasaki' in W('#home')) == tokyo)
             if tokyo: ok('and Dover is the second of the ones here', g.get_attribute('.th-tiles li:nth-child(2) a', 'href') == 'themes/dover/')
             shot(1); g.click('.own-go'); g.wait_for_timeout(1200)

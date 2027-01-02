@@ -1017,7 +1017,7 @@
 "← Your Haunted Isles": "← あなたの Haunted Isles",
 "There's nothing in it yet. Write about something you've seen, or make notes on a road trip, and you'll find them here.": "まだ何も書かれていません。見たものを書いたり、旅でメモをとったりすると、ここに並びます。",
 "Write in the diary": "日記に書く",
-"What to do if you see a ghost": "幽霊を見たときは（英語）",
+"What to do if you see a ghost": "幽霊を見たときは",
 "It's kept in your ghost diary as you write. When it's all down, send it to the ferryman.": "書いたものは、そのまま幽霊日記に残ります。書き終えたら、渡し守に送ってください。",
 "Where were you?": "どこにいましたか",
 "Add more details": "もっと詳しく書く",
@@ -1408,7 +1408,13 @@
 "{} of {}. The ferryman is coming back for all of them.": "{2}のうち{1}。全員を、渡し守が迎えに来ます。",
 "You haven't written anything yet.": "まだ何も書いていません。",
 "{} entry": "{1}件",
-"{} entries": "{1}件"
+"{} entries": "{1}件",
+"The god that went overboard": "舟から落ちた神さま",
+"A fisherman was told in the night where to find a god that had been lost in the river": "川に流された神さまの居どころを、ある夜、漁師に告げる声があった",
+", Out of copyright": "、著作権は消滅",
+"Out of copyright": "著作権は消滅",
+"Our whole privacy policy": "プライバシーポリシー",
+"write to": "こちらへ："
 },
 "veil": {
 "Trying again…": "もう一度試しています…",
