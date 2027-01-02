@@ -1224,6 +1224,8 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 
 ### One portal, the same everywhere
 
+**What it says.** "Portal to Dover" is its name. "Go to the portal" is on anything that takes somebody to stand in front of it: the cards, and under its name in Second sight. "Cross to Dover" is only on the crossing's own screen, where a touch really does set off. Back is there as well, so a tap by accident doesn't send anybody to Japan. James, 2 January 2027, 07:43: "is it not just go to portal or something simple like that?", and yes at 07:45.
+
 James, 2 January 2027, 06:48: "I meant the top down one from the map (roughly) to replace the pulsing dot", and 06:49: "the portal doesn't display properly on either map. We need to review the journeys around this from both ends and how it visually works and joins up for the user". So there's one whirl, `Whirl` in `js/portal.js`, and all four places draw from it:
 
 - **On both maps** it's seen from above, as it was. No name is written underneath it now (`portal-room-at`).
