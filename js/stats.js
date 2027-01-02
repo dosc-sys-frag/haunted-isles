@@ -1,4 +1,4 @@
-/* Google Analytics, and the question that comes before it (James, 2 January 2027). Nothing is asked of Google, and no cookie is set, until somebody has said yes. How it works is in ADDING.md, "Counting visits".
+/* Google Analytics, and the question that comes before it (James, 2 January 2027). Nothing is asked of Google, and no cookie is set, until somebody has said yes. How it works is in ADDING.md, "Google Analytics".
    ID is the measurement ID from Google Analytics (G-...). While it's empty nothing happens on the live site, and the test site shows the question but counts nobody. */
 (function () {
   "use strict";
@@ -33,8 +33,8 @@
   function shut() { if (box) { box.remove(); box = null; } }
   function choose(a) { keep(a); shut(); if (a === "yes") count(); else stop(); show(); }
   function ask() {
-    if (box) return; box = document.createElement("section"); box.className = "st-ask"; box.setAttribute("aria-label", "Counting visits");
-    box.innerHTML = '<p>Can we use Google Analytics cookies to count visits and see which pages people read? <a href="privacy.html#visits">More about this</a></p><div><button type="button" class="btn" data-a="no">No</button><button type="button" class="btn" data-a="yes">Yes</button></div>';
+    if (box) return; box = document.createElement("section"); box.className = "st-ask"; box.setAttribute("aria-label", "Cookies");
+    box.innerHTML = '<p>We use analytics cookies to help us improve the site. <a href="privacy.html#cookies">Privacy policy</a></p><div><button type="button" class="btn" data-a="no">Decline</button><button type="button" class="btn" data-a="yes">Accept</button></div>';
     box.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b) choose(b.dataset.a); }); document.body.appendChild(box);
   }
 
@@ -43,8 +43,8 @@
   function show() {
     if (!row) return; const a = read(); row.textContent = "";
     const s = document.createElement("span"), b = document.createElement("button"); b.type = "button";
-    s.textContent = a === "yes" ? "Your visits are being counted. " : a === "no" ? "Your visits aren't being counted. " : "You haven't chosen yet, so your visits aren't being counted. ";
-    b.textContent = a === "yes" ? "Stop counting my visits" : "Count my visits"; b.addEventListener("click", () => choose(a === "yes" ? "no" : "yes")); row.append(s, b);
+    s.textContent = a === "yes" ? "Analytics cookies are on. " : "Analytics cookies are off. ";
+    b.textContent = a === "yes" ? "Turn them off" : "Turn them on"; b.addEventListener("click", () => choose(a === "yes" ? "no" : "yes")); row.append(s, b);
   }
   show();
 
