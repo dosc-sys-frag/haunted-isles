@@ -14,7 +14,7 @@
   let src = "find", q = "", at = null, asked = null, most = 14, note = "", towns = 0, choosing = false, all = false, homeY = 0;
   /* the stories, to look inside them. What matches by name is there straight away, and the rest when they've come */
   let told = null; const searching = () => told || (told = PG.then(Words).then(() => { if (q) drawAdd(); }).catch(() => { told = null; }));
-  let T = null, pick = null, mini = null;
+  const T = {}; let pick = null, mini = null;
 
   /* ---------- arriving. A link can bring a trip with it (#k=), ask for a new one (#new) or for the ones already kept (#mine) */
   let name = false; { const h = location.hash.slice(1);
@@ -24,7 +24,7 @@
   /* a trip in the other country has been chosen, so this goes there with it */
   function follow() { const S = panel && panel.stops(), k = S && S.length ? S[0].isle || "isles" : ""; if (k && k !== land) { land = k; landed(); } }
   let moved = 0;   /* choosing a trip shuts a sheet, and that goes back to an address with the last search in it */
-  function landed() { moved = Date.now(); try { sessionStorage.setItem(LAND, land); } catch (e) {} q = ""; at = null; asked = null; most = 14; if (src === "near" || (src === "themes" && land !== "isles")) src = "find"; if (pick) pick.hide(); if (choosing) { here(); face(); } }
+  function landed() { moved = Date.now(); try { sessionStorage.setItem(LAND, land); } catch (e) {} q = ""; at = null; asked = null; most = 14; if (src === "near") src = "find"; if (pick) pick.hide(); if (choosing) { here(); face(); } }
   async function goLand(k) { if (k === land) return; if (k === "japan") { try { await japan(); } catch (e) { return; } } held[land] = panel.key(); land = k; landed(); const t = held[k] && Trips.get(held[k]); if (t && t.s.length) panel.use(t); else panel.clear(); }
   $("#land").addEventListener("click", (e) => { const b = e.target.closest("[data-land]"); if (b) goLand(b.dataset.land); });
   /* under the heading, which trip these are going on. It's there the whole time */
@@ -41,6 +41,8 @@
     $("#oth").innerHTML = L.slice(1, all ? L.length : 3).map((x) => { const a = st(x), p = a.find((y) => y.im) || a[0]; return '<li><a href="' + esc(Trips.link(x)) + '"><span class="ph">' + (p ? thumb(p) : "") + "</span><span><b>" + esc(Trips.title(x, a)) + "</b><small>" + line(x) + '</small></span><span class="o">Open</span></a></li>'; }).join("");
     $("#allmine").hidden = L.length <= 3; $("#allmine").textContent = all ? "Show fewer" : "All " + L.length + " trips"; $("#signup").hidden = !!(window.Account && Account.has());
   }
+  /* at the Japan end the trips there come first, and Dover before the rest of the ones here */
+  if (AT === "japan" && Trips.ABROAD) try { await japan(); const t = (T.japan = await Themes(M, "data/visit/japan-themes.json")), u = $("#home .th-tiles"), d = u.querySelector('a[href="themes/dover/"]'), far = document.createElement("div"); far.innerHTML = '<h3 class="gh">In Japan</h3><ul class="th-rows">' + t.T.map((x) => t.row(x)).join("") + '</ul><h3 class="gh">In Britain and Ireland</h3>'; u.before(far); if (d) { const w = u.querySelector("li.w"), l = d.closest("li"); (w || u.firstElementChild).after(l); } } catch (e) { /* the ones here are still there */ }
   $("#allmine").addEventListener("click", () => { all = !all; drawMine(); });
   $("#signup a").addEventListener("click", () => { try { sessionStorage.setItem("hi-back", location.href.replace(/#.*/, "")); } catch (e) {} });
   /* starting: always a new trip. The ones already kept are above it */
@@ -55,7 +57,7 @@
   function go() { if (!choosing) { homeY = scrollY; choosing = true; history.pushState({ in: 1 }, "", address()); } else here(); face(); scrollTo({ top: 0, behavior: "instant" }); const f = $("#pq"); if (src === "find" && !q) f.focus({ preventScroll: true }); }
   function face() {
     $("#home").hidden = choosing; $("#choose").hidden = !choosing; document.body.classList.toggle("at-home", !choosing); onto(); document.body.classList.toggle("choosing", choosing); document.body.classList.toggle("mapping", choosing && src === "map"); $("#pmapbox").hidden = !(choosing && src === "map");
-    { const abroad = land !== "isles"; $("#land").hidden = !Trips.ABROAD; $("#land").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.land === land)); $("#pq").placeholder = abroad ? "A town or a ghost" : "A town, a county or a ghost"; $('#src [data-s="themes"]').hidden = abroad; $('#src [data-s="near"]').hidden = !(land === AT && Trips.mine(land)); }   /* what goes by where the phone is only works in their own country */
+    { const abroad = land !== "isles"; $("#land").hidden = !Trips.ABROAD; $("#land").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.land === land)); $("#pq").placeholder = abroad ? "A town or a ghost" : "A town, a county or a ghost"; $('#src [data-s="near"]').hidden = !(land === AT && Trips.mine(land)); }   /* what goes by where the phone is only works in their own country */
     if (choosing) { $("#pq").value = q; drawAdd(); panel.plot(); if (src === "map") { scrollTo({ top: 0, behavior: "instant" }); theMap(); } } else { drawMine(); if (mini) mini.fit(); }
   }
   function turned() { const h = location.hash; const was = choosing, s = src; choosing = /^#choose/.test(h); if (choosing) { const v = decodeURIComponent((h.match(/^#choose=(.*)$/) || [])[1] || ""); src = v.startsWith("find:") || !v ? "find" : /^(near|map|themes|fav)$/.test(v) ? v : "find"; q = v.startsWith("find:") ? v.slice(5) : ""; if (src === "near" && !at) me(); } if (was === choosing && s === src && was) return; face(); if (was && !choosing) scrollTo({ top: homeY, behavior: "instant" }); }
@@ -82,8 +84,8 @@
         if (!L.length && Trips.ABROAD && q.length > 2) { const k = land === "isles" ? "japan" : "isles"; try { if (k === "japan") await japan(); } catch (e) {} const O = k === "japan" ? J || [] : P_, n = hits(O, W).length, b = n ? null : await Panel.town(q, false, k).catch(() => null); if (no !== towns) return; if (n || b) h = '<li class="over"><button type="button" class="btn" data-over="' + k + '">Look for it in ' + (k === "japan" ? "Japan" : "Britain and Ireland") + "</button></li>"; } }
     } else if (src === "near") { if (at) { h = round(at, P); say = "Nearest to " + at.n + "."; } else say = note || "Looking for where you are."; }
     else if (src === "fav") { const F = Trips.favIds().map(by).filter((p) => p && (p.isle || "isles") === land); h = F.map((p) => card(p)).join(""); if (!F.length) say = (Trips.favIds().some(by) ? "No favourites in " + (land === "japan" ? "Japan" : "Britain or Ireland") + " yet." : "No favourites yet.") + " Open anything on the map and tap the star at the top to keep it."; }
-    else if (src === "themes") { T = T || (await Themes(M)); if (no !== towns) return; const a = panel.last() || at, s = T.sort(T.T, a); t = s.near.concat(s.wide, s.far).map((x) => T.row(x, a && s.D.get(x), a)).join(""); if (a) say = "Nearest to " + a.n + " first."; }
-    $("#add").innerHTML = h; $("#thlist").innerHTML = t; $("#addnote").textContent = say; $("#addnote").hidden = !say; $("#moreb").hidden = !more; $("#thmore").hidden = src !== "themes";
+    else if (src === "themes") { if (!T[land]) { T[land] = land === "japan" ? await Themes(M, "data/visit/japan-themes.json") : await Themes(M); if (AT === "japan") T[land].T.sort((x, y) => (y.id === "dover") - (x.id === "dover")); } if (no !== towns) return; const T_ = T[land];   /* Dover is the other end of the portal, so it is first for anybody in Japan */ const a = panel.last() || at, s = T_.sort(T_.T, a); t = s.near.concat(s.wide, s.far).map((x) => T_.row(x, a && s.D.get(x), a)).join(""); if (a) say = "Nearest to " + a.n + " first."; }
+    $("#add").innerHTML = h; $("#thlist").innerHTML = t; $("#addnote").textContent = say; $("#addnote").hidden = !say; $("#moreb").hidden = !more; $("#thmore").hidden = src !== "themes" || land !== "isles";
   }
   async function me() { note = ""; at = null; try { at = await Panel.me(); } catch (m) { note = m; } if (choosing && src === "near") drawAdd(); if (choosing && src === "map" && at && pick) pick.to(at); }
   async function theMap() {

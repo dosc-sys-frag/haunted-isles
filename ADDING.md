@@ -332,7 +332,9 @@ James, 1 January 2027, 22:47: "We should be able to plan them from our normal uk
 - **Towns for the search** are the stations (`towns` in `content/visit/chigasaki.json`, from Japan's own address search) and the districts that the places are in. Japanese works as well, and so do the places' own names.
 - **On the trip,** distances are in miles and kilometres, and sunset is by the clock there. In their own country the button is Directions. In the other it's a quiet link, "See the route on Google Maps" (22:53), until "Go in second sight" is built.
 - **Places with no directions** (`noway` in `content/visit/chigasaki.json`, with what its Visiting says, and a 1 if it's private): the tanuki's grave, the two Jizo at people's homes, Omoyo's well and the old woman's rock. They can be stops, but Google's link leaves them out, and so does every tray.
-- **Not done:** real visiting notes, "Go in second sight", invitations by email and a kept copy for when there's no signal (a link can be sent), and suggested trips.
+- **Visiting notes** are `visit` in `content/visit/chigasaki.json`, one for each place, from the town's own walking maps, the temples' pages and visitors' accounts (2 January 2027). A place in `noway` has its note there instead. The build stops if a place has neither. Where a spot is only roughly known, or there's nothing left to see, the note says so.
+- **Suggested trips in Japan** are `trips` in the same file, in the form of `content/themes.json`, and each one's id begins `japan-`. Their pages are in `themes/` with the rest and are kept away from search engines and the sitemap (`japan()` in `tools/themes.py`). They're under Suggestions once Japan is chosen, and for somebody at that end they're first on Trips, with Dover next among the ones here. They're never in `data/themes.json`. The test is `python3 tools/test/suggest.py`.
+- **Not done:** "Go in second sight", invitations by email and a kept copy for when there's no signal (a link can be sent).
 - The test is `python3 tools/test/abroad.py`, as somebody here and somebody in Chigasaki.
 
 ## Stops that a page doesn't know

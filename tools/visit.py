@@ -30,7 +30,7 @@ def japan(v):
     assert not set(W) - {'open'} - set(Q) - set(QL), 'words for a place that isn\u2019t in the file'
     first = [dict({k: x for k, x in q.items() if k not in ('tag', 'jp', 'noway', 'shut')}, g=['', 0, q['g'][2]]) for q in P]   # as veil() in build.py leaves them: the gradings come with the words, and a scan reads them from there
     out(f'data/visit/{v["id"]}.json', dict(g=dict(places=first, haunts=[], leys=[{k: x for k, x in l.items() if k != 'jp'} for l in L]), a=[], s=[], w=G, no=[])); out(f'data/visit/{v["id"]}-words.json', dict(p=Q, l=QL, s={}, h={}, a={}))
-    chart(v, W, I, P, L); shutil.rmtree('japan', ignore_errors=True); pages(v, W, I)
+    chart(v, W, I, P, L); shutil.rmtree('japan', ignore_errors=True); pages(v, W, I); import themes; themes.japan(v)
 MAP = 'map-japan.html'
 def chart(v, W, I, P, L):
     """The map of Japan: index.html itself, with Japan's places in place of the ones here (window.ISLE, which js/pics.js, js/app.js and js/nav.js read). The same engine, lights, trays and bar. Its list is data/visit/japan-list.json, in the form of data/list.json, and each place's own file is in data/visit/more/, in the form of data/more/, so the tray needs nothing new. Never edited by hand."""
