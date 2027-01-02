@@ -1254,7 +1254,17 @@ At Chigasaki the portal is at the end of the old bridge, as the crossing has it.
 
 ### The edge
 
-James, 22:49: "a wall of mist, swirling and transparent in places and not just a grey solid wall". `edge()` in `js/veil-visit.js` says how far they can go in each direction: 0.6 of a mile past whatever's furthest that way, and at least `rim` miles (`content/visit/ID.json`) where there's nothing. So nothing is out of reach. `js/veil-edge.js` draws the mist from about three quarters of a mile off, and only a touch on the ground is stopped by it.
+James, 1 January 2027, 22:49: "a wall of mist, swirling and transparent in places and not just a grey solid wall". 2 January, 08:11: "It jumps when you get closer to it... have a little bit more depth and slow you down and get thicker as you go through it".
+
+- **Where:** `edge()` in `js/veil-visit.js` is how far they can go in each direction, about half a mile past whatever's furthest that way, and at least `rim` miles (`content/visit/ID.json`) where there's nothing. Nothing there is to see stands in the mist. Only a touch on the ground is stopped by it.
+- **What's seen** (`js/veil-edge.js`): a pale bank on the skyline from about a mile and a half, then six rows, one behind another, the first of them 470 metres before the edge. In the last 560 metres (`DEEP`) they're in it: everything dims, most the way that's out (`inside`), and the sound drops (`VeilSound.dull`).
+- **Nothing in it may switch on or off.** It jumped because half of the dark came on at once at 600 metres, a hill turned a piece off in one picture, and they stopped dead at about 90 miles an hour. Everything goes by distance now, and what a hill hides fades (`KEEP`).
+- **How fast** (`most_`): slower the deeper they are, from a run to a drift. At the edge they stop softly and are carried back about fifteen yards (`drift`).
+- **The words:** "Your spirit energy is running low." on the way in, and "Your spirit energy won't carry you any further. Turn back towards the portal." at the edge. They're his (1 January, 15:22), and they never mention the mist.
+
+### Pinching, everywhere in Second sight
+
+James, 2 January 2027, 08:12: "it doesn't pinch back out when you reverse the motion", and that it should be the same here and at Chigasaki. `zoom()` and the two fingers in `js/veil.js`. It goes from 0.55 of the ordinary view (`WIDE`) to 6 times. Turning the fingers round does something at once, even at either end. Zoomed in, it springs back by itself. Zoomed out, it stays. With the camera on, or lining up a photo, it stops at the ordinary view.
 
 ### Nothing black underfoot
 
