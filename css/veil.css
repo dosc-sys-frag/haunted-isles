@@ -251,3 +251,15 @@ body.veil #say{top:auto!important;left:50%!important;right:auto!important;bottom
 
 /* the way through the portal, on the card of the place it stands at */
 .v-end .v-door{display:inline-flex;align-items:center;gap:9px;color:#aef7d2;border-color:rgba(140,236,190,.5);background:rgba(18,64,48,.5)}.v-door i{width:16px;height:16px;border-radius:50%;background:radial-gradient(#f0fff8 0,#aef7d2 28%,rgba(100,220,170,.35) 55%,transparent 72%);flex:none}
+
+/* ---------- Wander, and less at the foot ---------- James, 2 January 2027, 08:54: "build 2 above the big 2 buttons", and "can we slim down the bottom part of the UI at all? ... particularly with the scan ghost button and the other one". So the switch is between the two dials, where there was nothing, and takes no height of its own, and the two round ones are 64 where they were 82. js/veil-wander.js */
+.dl{left:0;width:min(39%,140px)}.dl+.dl{left:auto;right:0}
+#foot #wan{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);z-index:1;display:grid;justify-items:center;gap:1px;width:64px;min-height:56px;padding:2px 0 0;border:0;background:none;color:var(--wisp);font-size:.84rem;line-height:1.2;text-shadow:0 0 6px #04070a,0 0 3px #04070a}#foot #wan[hidden]{display:none}
+#wan i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.3px solid rgba(169,216,210,.55);background:rgba(8,16,20,.62);transition:border-color .5s,background .5s,box-shadow .5s}#wan svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#wan[aria-pressed=true] i{border-color:#8ff0b8;background:rgba(20,62,46,.8);box-shadow:0 0 16px rgba(130,240,180,.35)}#wan[aria-pressed=true]{color:#c9f3da}#wan.wait i{animation:gd-wait 1s ease-in-out infinite alternate}
+body:not(.m-try) #foot #find,#foot #closest{width:64px;height:64px;padding:0 3px;font-size:.84rem;line-height:1.12;box-shadow:0 0 0 4px rgba(169,216,210,.07)}body:not(.m-try) #foot #find.long{font-size:.71rem;line-height:1.1;padding:0}body:not(.m-try) #foot #find.busy{font-size:.8rem}#closest:before{inset:-6px;padding:3.5px}#closest:after,#find:after{top:-14px;width:24px;height:24px;margin-left:-12px}
+#mid{gap:16px}#foot{padding-top:20px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#foot .v-bar{margin-top:13px}
+.m-try #wan,.trying #wan,.riding #wan{display:none!important}
+.going #start{display:none}
+#card .v-gl{margin-top:12px;padding:9px 12px;border:1px solid rgba(169,216,210,.28);border-radius:10px;background:rgba(169,216,210,.05)}#card .v-gl b{display:block;font:400 1.05rem/1.25 var(--caps);letter-spacing:.05em;color:var(--wisp)}
+@media (max-width:350px){#foot #wan{width:56px}.dl p{font-size:.76rem}}@media (prefers-reduced-motion:reduce){#wan i{transition:none!important;animation:none!important}}

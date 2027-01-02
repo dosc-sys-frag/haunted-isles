@@ -29,6 +29,10 @@ window.Reading = (function () {
   /* the ones that have been scanned. Kept beside the favourites, as the coins are (js/coins.js), so that they follow somebody's account. The database only takes small letters and numbers there, and no more than 24 of them, and one that it won't take stops all the others: so "scan" and the id, and nothing between */
   const read = () => { try { return JSON.parse(localStorage.getItem("hi-favs")) || {}; } catch (e) { return {}; } }, has = (id) => { const f = read()["scan" + id]; return !!(f && f[1]); };
   function keep(id) { if (has(id)) return false; const f = read(); f["scan" + id] = [Date.now(), 1]; try { localStorage.setItem("hi-favs", JSON.stringify(f)); } catch (e) { return false; } if (window.Account && Account.nudge) Account.nudge(); return true; }
+  /* seen from a chair, in their own country. It's kept as glimpsed, and goes for good once they've been there and caught it (James, 2 January 2027). Its name beside the favourites is "glimpse" and the ghost's own, and js/trips.js and js/nav.js leave those out of theirs */
+  const saw = (id) => { const f = read()["glimpse" + id]; return !!(f && f[1]) && !has(id); };
+  function glimpse(id) { if (has(id) || saw(id)) return false; const f = read(); f["glimpse" + id] = [Date.now(), 1]; try { localStorage.setItem("hi-favs", JSON.stringify(f)); } catch (e) { return false; } if (window.Account && Account.nudge) Account.nudge(); return true; }
+  const far_off = () => { const f = read(); return Object.keys(f).filter((k) => /^glimpse/.test(k) && f[k][1] && !has(k.slice(7))).sort((a, b) => f[b][0] - f[a][0]).map((k) => ({ id: k.slice(7), at: f[k][0] })); };
   const all = () => { const f = read(); return Object.keys(f).filter((k) => /^scan/.test(k) && f[k][1]).sort((a, b) => f[b][0] - f[a][0]).map((k) => ({ id: k.slice(4), at: f[k][0] })); };
   /* every ghost by what it's kept as: its name, where it is, what a scan says and its page. For Your Haunted Isles and the diary. G: data/guide.json. w: data/ghosts.json */
   function book(G, w) {
@@ -48,8 +52,14 @@ window.Reading = (function () {
     const one = ([p, w]) => { const r = of(w, p.g); return '<li><a href="map-japan.html#p-' + safe(p.id) + '">' + picture(w, p.id) + "<span><b>" + safe(p.n) + "</b><small>" + safe(p.pl) + "</small><i>" + safe(r.top) + "</i><i>" + safe(r.low) + "</i></span></a></li>"; };
     return '<h3 class="fh-town">Chigasaki</h3><p>' + L.length + " of " + Object.keys(v).length + ".</p>" + list(L.slice(0, FEW), one) + (L.length > FEW ? fold("g-chigasaki", "Show the other " + (L.length - FEW), "", list(L.slice(FEW), one)) : "");
   }
+  /* the ones they've only glimpsed, as faint as they were, and where to go to catch them */
+  function dim_(G, w) {
+    const by = book(G, w), R = far_off().map((x) => by[x.id] && Object.assign({ id: x.id }, by[x.id])).filter(Boolean); if (!R.length) return ""; const led = new Set(G.places.filter((p) => p.led).map((p) => p.id)), to = (x) => { const p = G.places.find((q) => x.id === q.id || (x.id.startsWith(q.id) && (q.sp || []).some((s) => q.id + s.id === x.id))); return p && led.has(p.id) ? "Go to " + safe(p.n) + " to catch it" : ""; };
+    const one = (x) => '<li><a href="' + safe(x.u) + '"><canvas width="208" height="248" aria-hidden="true" data-gk="' + safe(x.w[0]) + '" data-tint="' + safe(x.w[1] || "") + '" data-over></canvas><span><b>' + safe(x.n) + "</b><small>" + safe(x.pl) + "</small>" + (to(x) ? "<em>" + to(x) + "</em>" : "") + "</span></a></li>";
+    return '<h3 class="fh-town">Glimpsed</h3><p>You\u2019ve seen ' + (R.length === 1 ? "this one" : "these") + " from afar. To catch " + (R.length === 1 ? "it" : "them") + ", you\u2019ll have to go there yourself.</p>" + list(R.slice(0, FEW), one) + (R.length > FEW ? fold("g-far", "Show the other " + (R.length - FEW), "", list(R.slice(FEW), one)) : "");
+  }
   function mine(G, w, over) {
-    const L = all(); if (!L.length) return ""; const by = book(G, w), gone = (x) => (over || []).includes(x.id); let n = 0;
+    const D_ = dim_(G, w), L = all(); if (!L.length) return D_ && '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve found</h2><a class="byv" href="veil.html">Find another</a></div>' + D_ + "</section>"; const by = book(G, w), gone = (x) => (over || []).includes(x.id); let n = 0;
     G.places.forEach((p) => { if (!w[p.id]) return; if (p.led) n += (p.sp && p.sp.length) || 1; });
     const R = L.map((x) => by[x.id] && Object.assign({ at: x.at, id: x.id }, by[x.id])).filter(Boolean); if (!R.length) return "";
     const one = (x) => '<li><a href="' + safe(x.u) + '"' + (/^places/.test(x.u) ? ' data-p="' + safe(x.id) + '"' : "") + '><canvas width="208" height="248" aria-hidden="true" data-gk="' + safe(x.w[0]) + '" data-tint="' + safe(x.w[1] || "") + '"' + (gone(x) ? " data-over" : "") + "></canvas><span><b>" + safe(x.n) + "</b><small>" + safe(x.pl) + "</small><i>" + safe(x.r.top) + "</i><i>" + safe(x.r.low) + "</i>" + (gone(x) ? "<em>You gave it a coin, and it crossed over</em>" : "") + "</span></a></li>";
@@ -57,7 +67,7 @@ window.Reading = (function () {
       const C = {}; R.forEach((x) => { const t = (x.co || x.pl || "").split(",").pop().trim(), c = ((G.co || {})[t] || [t.charAt(0).toUpperCase() + t.slice(1)])[0] || "Elsewhere"; (C[c] = C[c] || []).push(x); }); const K = Object.keys(C).sort((a, b) => a.replace(/^County /, "").localeCompare(b.replace(/^County /, "")));
       more = fold("g-all", "Show all " + R.length, "", K.length > 1 ? K.map((c) => fold("g-" + c, c, C[c].length, list(C[c], one))).join("") : list(R, one));
     }
-    return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for " + (R.some(gone) ? "the rest" : "all of them") + ".</p>" + list(R.slice(0, FEW), one) + more + "</section>";
+    return '<section id="fhg"><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2><a class="byv" href="veil.html">Find another</a></div><p>' + R.length + " of " + n + ". The ferryman is coming back for " + (R.some(gone) ? "the rest" : "all of them") + ".</p>" + list(R.slice(0, FEW), one) + more + D_ + "</section>";
   }
   /* opening and shutting them. Which are open is remembered, because the page is drawn again whenever something is synced */
   const OPEN = new Set();
@@ -89,5 +99,5 @@ window.Reading = (function () {
     let w; const go = () => { w = new IntersectionObserver((E) => E.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" }); L.forEach((v) => w.observe(v)); requestAnimationFrame(step); };
     if (window.Ghosts) return go(); const s = document.createElement("script"); s.src = lib.href; s.onload = go; document.head.append(s);
   }
-  return { show, folds, of, book, lines, has, keep, all, mine, away, CLASS };
+  return { show, folds, of, book, lines, has, keep, saw, glimpse, glimpsed: far_off, all, mine, away, CLASS };
 })();

@@ -15,7 +15,7 @@
 <link rel="later" id="wallslib" href="js/veil-walls.js?v=64c73978">
 <link rel="later" id="wordsfile" href="data/visit/dover-words.json?v=8ccbe884">
 <link href="css/base.css?v=4fa980a3" rel="stylesheet">
-<link href="css/veil.css?v=1a6d3e7e" rel="stylesheet">
+<link href="css/veil.css?v=1988eccf" rel="stylesheet">
 </head>
 <body class="veil visiting" data-page="veil">
 <div id="land" aria-hidden="true"></div>
@@ -25,6 +25,7 @@
 <canvas id="see" role="img" aria-label="Ley lines, old roads and places drawn over what the camera sees"></canvas>
 <canvas id="words" aria-hidden="true"></canvas>
 
+<script>if (/[?&]wander=/.test(location.search) && !/(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname)) document.body.classList.add("going");</script>
 <script>window.VISIT={"id":"dover","isle":"isles","map":"index.html","name":"Dover, England","to":"chigasaki","toname":"Chigasaki, Japan","tz":"Europe/London","door":[51.1223,1.3081],"reach":2600,"stand":[51.12796,1.3243],"face":244,"tilt":-1,"up":25,"far":0.01,"fine":15,"stops":["dover","bredenstone","templarchurch","coininghouse","farthingloe"],"rim":2.2,"doorat":"bredenstone"}</script>
 <div id="hold" role="status"><b>Dover, England</b></div>
 <section id="start" hidden>
@@ -99,12 +100,12 @@
   <div id="dials" role="group" aria-label="Change the view"><div class="dl" data-d="up" role="slider" tabindex="0" aria-label="Height" aria-valuemin="0" aria-valuemax="100"><p>Height <b></b></p><div><i></i><i></i></div></div><div class="dl" data-d="far" role="slider" tabindex="0" aria-label="Scan distance" aria-valuemin="0" aria-valuemax="100"><p>Scan distance <b></b></p><div><i></i><i></i></div></div></div>
   <div class="v-bar"><button type="button" id="stop">&larr; Back</button><div id="mid"><button type="button" id="closest">Nearest ghost</button><button type="button" id="find" class="long">Sacred geometry scan</button></div><div id="side"><button type="button" id="camb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button></div></div>
 </section>
-<link rel="later" id="chartlib" href="js/veil-chart.js?v=eb0049d4">
+<link rel="later" id="chartlib" href="js/veil-chart.js?v=09411cc6">
 <link rel="later" id="chartfile" href="data/visit/dover-radar.json?v=3d54b37f">
 <link rel="later" id="edgelib" href="js/veil-edge.js?v=57163809">
 <link rel="later" id="desklib" href="js/veil-desk.js?v=9cbdc6a4">
 <link rel="later" id="acclib" href="js/account.js?v=619b8dfc">
-<link rel="later" id="petlib" href="js/veil-pet.js?v=8b8e3249">
+<link rel="later" id="petlib" href="js/veil-pet.js?v=529d3292">
 <link rel="later" id="sheetlib" href="js/veil-sheet.js?v=e066fbf3">
 <link rel="later" id="worldlib" href="js/veil-world.js?v=725741a9">
 <link rel="later" id="hauntlib" href="js/veil-haunt.js?v=7d77df08">
@@ -120,17 +121,17 @@
 <link rel="later" id="eyelib" href="js/veil-eye.js?v=26d22a68">
 <link rel="later" id="voicelib" href="js/veil-voice.js?v=ffbad8f6">
 <link rel="later" id="landlib" href="js/veil-land.js?v=284276c4">
-<link rel="later" id="sealib" href="js/veil-sea.js?v=cec84416">
-<link rel="later" id="cartlib" href="js/veil-cart.js?v=34542d82">
+<link rel="later" id="sealib" href="js/veil-sea.js?v=d86437ed">
+<link rel="later" id="cartlib" href="js/veil-cart.js?v=8d9562f6">
 <link rel="later" id="photolib" href="js/veil-photo.js?v=56f6ef8a">
-<link rel="later" id="wightlib" href="js/veil-guide.js?v=3496f2e7">
+<link rel="later" id="wightlib" href="js/veil-guide.js?v=b02ece3b">
 <script src="js/veil-later.js?v=349b5e04"></script>
 <script src="js/guide-out.js?v=156a3e3d"></script>
 <script src="js/sounds.js?v=943ca428"></script>
 <script src="js/veil-sound.js?v=68cb3f6f"></script>
 <script src="js/veil-layers.js?v=db175596"></script>
 <script src="js/veil-lanes.js?v=543e1ac8"></script>
-<script src="js/veil-reading.js?v=f673e9e6"></script>
+<script src="js/veil-reading.js?v=743aebd2"></script>
 <script src="js/veil-walk.js?v=8919b029"></script>
 <script src="js/veil-lights.js?v=c7f7e6fd"></script>
 <script src="js/veil-ground.js?v=58895b48"></script>
@@ -138,8 +139,8 @@
 <script src="js/veil-tray.js?v=72e97af1"></script>
 <script src="js/veil-near.js?v=ac15542a"></script>
 <script src="js/veil-sky.js?v=5c39d99a"></script>
-<script src="js/nav.js?v=cff01a80"></script>
-<script src="js/veil-visit.js?v=dcb652c1"></script>
-<script src="js/veil.js?v=23746650"></script>
+<script src="js/nav.js?v=1fcae991"></script>
+<script src="js/veil-visit.js?v=5e37319d"></script>
+<script src="js/veil.js?v=8abd60cf"></script>
 </body>
 </html>
