@@ -58,10 +58,33 @@ window.Visit = (function () {
     if (!o.floor) return; const T = (t * 0.9) % 15, go = T - 4; c.save(); c.globalCompositeOperation = "lighter"; for (const side of [-0.55, 0.55]) for (let i = 0; i < 46; i++) { const s = go - i * 0.16, q = o.floor(s, side + 0.03 * Math.sin(s * 9)); if (!q || Math.abs(s) > 6) continue; const k = (1 - i / 46) * ss(6, 4, Math.abs(s)) * ss(15, 12.5, T) * ss(0, 1, T), r = Math.max(1.3, h * 0.014); c.globalAlpha = 0.6 * a * k; c.fillStyle = "rgb(196,224,226)"; c.beginPath(); c.ellipse(q[0], q[1], r * 1.5, r * 0.55, 0, 0, 7); c.fill(); } c.restore();
   }
   { const G0 = window.Ghosts, old = G0.draw, wake = G0.wake, wide = G0.wide; let last = null;
-    G0.draw = (c, k, x, y, h, t, a, o) => { if (k === "wheels") return wheels(c, x, y, h, t, a, o || {}); if (!SIZE[k]) return old(c, k, x, y, h, t, a, o); last = k; bring(k); const H = h * SIZE[k], q = { most: (o || {}).most, fixed: (o || {}).calm, ground: (o || {}).tint || "rice" }; const E = k === "serpent" ? window.GhostSerpent : window[LIBS[k] ? "GhostsJapan" : "GhostsFolk"]; if (!E) return 0; c.save(); k === "serpent" ? E.draw(c, x, y, H, t, a, q) : E.draw(c, k, x, y, H, t, a, q); c.restore(); return 0; };
-    G0.wake = () => { const E = last && window[LIBS[last] ? "GhostsJapan" : "GhostsFolk"]; if (last && last !== "serpent" && E && E.call) E.call(last); return wake(); };
+    G0.draw = (c, k, x, y, h, t, a, o) => { if (k === "wheels") return wheels(c, x, y, h, t, a, o || {}); if (!SIZE[k]) return old(c, k, x, y, h, t, a, o); last = k; bring(k); const H = h * SIZE[k], q = { most: (o || {}).most, fixed: (o || {}).calm, ground: (o || {}).tint || "rice", ...(o && o.road ? { road: o.road, key: k + "-road" } : {}) }; const E = k === "serpent" ? window.GhostSerpent : window[LIBS[k] ? "GhostsJapan" : "GhostsFolk"]; if (!E) return 0; c.save(); k === "serpent" ? E.draw(c, x, y, H, t, a, q) : E.draw(c, k, x, y, H, t, a, q); c.restore(); return 0; };
+    G0.wake = () => { if (RM) RM.call = true; const E = last && window[LIBS[last] ? "GhostsJapan" : "GhostsFolk"]; if (last && last !== "serpent" && E && E.call) E.call(last); return wake(); };
     G0.wide = (k) => (SIZE[k] ? (WIDE[k] || 0.4) * SIZE[k] : wide(k)); const R = window.Reading, of = R.of, FORM = { fox: ["Beast", 6, "bestial"], whitefox: ["Beast", 6, "bestial"], serpent: ["Beast", 6, "bestial"], kappa: ["Elemental", 7, "elemental"], fiveheads: ["Elemental", 7, "elemental"], lanterns: ["Mass form", 5, "mass-form"], warriors: ["Mass form", 5, "mass-form"], guards: ["Mass form", 5, "mass-form"], wheels: ["Formless", 1, "formless"] };
     R.of = (w, g) => { const r = of(w, g), f = w && FORM[w[0]]; if (r && f) { r.form = f[0]; if (r.type) { r.top = r.top.replace(/^Class \d \S+/, "Class " + f[1] + " " + f[2]); r.type = r.type && f[1]; } else r.top = f[0]; } return r; }; }
+
+  /* ---------- a beast that goes somewhere ---------- The fox comes in over the real land from one side or the other, stops somewhere near its place, looks, and goes off into the dark, and it's a while before it's back, by another way. It's a spot on the ground in metres from the place, so its size and where it stands come by themselves. It waits while it's being scanned and while its tag is up, and if somebody presses Scan when it's away it comes at once.
+     x is to the right of the line from them to the place, and y is beyond it */
+  const ROAM = { fox: 2, whitefox: 1.7 }, UNIT = 1.85; let RM = null; const any = (a, b) => a + (b - a) * Math.random();
+  function roam(a, l, busy) {
+    const k = (K.kind(a) || [])[0]; if (!ROAM[k] || K.calm || a.test || a.p0) { RM = null; return null; } const now = performance.now() / 1000, v = K.shot().V; if (!v) return null;
+    const u = [l.e / l.d, l.n / l.d], at = (x, y, more) => ({ e: u[1] * x + u[0] * y, n: -u[0] * x + u[1] * y, ...more }), side = () => (Math.random() < 0.5 ? -1 : 1);
+    if (!RM || RM.id !== a.gid) { const s = side(); RM = { id: a.gid, e: 0, n: 0, th: Math.atan2(u[1] * s, -u[0] * s), v: 0, W: [], till: 0, on: 1, a: 1, was: now, look: 1.2, nod: 0, turn: 0, away: 0 }; }
+    const g = RM, dt = Math.min(0.1, now - g.was); g.was = now; const white = k === "whitefox", come = (near) => { const s = side(), p = near ? at(s * 2.6, any(0, 1)) : Math.random() < 0.7 ? at(s * any(2, 6.5), any(13, 22)) : at(s * any(7, 11), any(0, 6)), to = at(near ? 0 : any(-0.9, 0.9), any(-1, near ? 0.5 : 2.5), { stop: any(7, 15) }); Object.assign(g, { e: p.e, n: p.n, th: Math.atan2(to.e - p.e, to.n - p.n), v: 0.8, on: 1, a: 0, quick: near, away: 0, till: 0, W: !near && Math.random() < 0.35 ? [{ e: p.e + (to.e - p.e) * 0.45, n: p.n + (to.n - p.n) * 0.45 + any(-0.8, 0.8), stop: any(1.2, 3) }, to] : [to] }); };
+    if (l.d > 60) { g.till = 0; return Object.assign(g, { road: { on: 1, v: 0, sx: Math.sin(g.th) * v.r[0] + Math.cos(g.th) * v.r[1], look: 1.2, nod: 0 } }); }   /* from far off it's standing there */
+    if (g.call) { g.call = false; if (g.away || !g.on) come(true); else if (Math.hypot(g.e, g.n) > 4) { const q = at(any(-1, 1), any(-0.5, 1), { stop: 9 }); g.W = [q]; g.till = 0; } }
+    if (g.away) { if (now > g.away) come(false); else return g; }
+    const P = g.W[0];
+    if (!P) { if (!g.till) g.till = now + (l.d < 14 ? any(15, 22) : 9); if (busy) g.till = Math.max(g.till, now + 7); }
+    if (g.till && now > g.till) { g.till = 0; if (P) g.W.shift(); if (!g.W.length) { /* and away. Mostly on the way it was facing already */ const s = (Math.sin(g.th) * u[1] - Math.cos(g.th) * u[0] < 0 ? -1 : 1) * (Math.random() < 0.85 ? 1 : -1), off = Math.random() < 0.75 ? at(s * any(2.5, 7), any(15, 26), { off: 1 }) : at(s * any(12, 18), any(3, 10), { off: 1 }); g.W = Math.random() < 0.4 ? [at(s * any(1, 2.2), any(3, 6), { stop: any(1.5, 3) }), off] : [off]; } }
+    const Q = g.W[0], x = Q ? Q.e - g.e : 0, y = Q ? Q.n - g.n : 0, m = Math.hypot(x, y); let want = 0;
+    if (Q && !g.till && !busy) { want = Q.off ? 2.5 : Q.stop ? Math.min(ROAM[k], 0.3 + m * 0.8) : ROAM[k]; if (m < 0.35) { if (Q.off) { g.away = now + any(8, 18); g.v = 0; return g; } if (Q.stop) g.till = now + Q.stop; else g.W.shift(); want = 0; } if (Q.off && m < 8) g.on = 0; }
+    g.v += clamp(want - g.v, -3.2 * dt, 1.7 * dt); if (g.v < 0.03) g.v = 0; if (Q && g.v > 0.05) g.th += clamp(K.wrap((Math.atan2(x, y) - g.th) / RAD) * RAD * 3.5, -2.6, 2.6) * dt;
+    g.e += Math.sin(g.th) * g.v * dt; g.n += Math.cos(g.th) * g.v * dt; g.a += ((Q && Q.off && m < 2.5 ? 0 : 1) - g.a) * Math.min(1, dt * 1.6);
+    /* where it's looking. Standing, it looks at you more than anywhere, and the white one never puts its nose down */
+    if (now > g.turn) { g.turn = now + any(2, 5.5); const r = Math.random(); g.look = r < (white ? 0.85 : 0.5) ? any(1.1, 1.35) : r < 0.75 ? any(-0.1, 0.5) : 0.1; g.nod = !white && r > 0.75 ? -1.05 : any(-0.04, 0.08); }
+    const go = g.v > 0.35; g.road = { on: g.on, quick: g.quick, v: g.v / (UNIT * SIZE[k]), sx: Math.sin(g.th) * v.r[0] + Math.cos(g.th) * v.r[1], look: busy ? 1.25 : go ? (g.turn - now < 1.1 ? 0.7 : 0.06) : g.look, nod: busy || go ? 0.03 : g.nod }; return g;
+  }
 
   /* ---------- travelling ---------- */
   const stop_ = (a) => a.near || (K.kind(a) ? 9 : 15);
@@ -110,7 +133,7 @@ window.Visit = (function () {
   /* ---------- the light that goes to the other end ---------- */
   /* its name is in the colour of its own light, so that it's never taken for a place (James, 1 January 2027, 15:22 and 16:57) */
   const PORTAL = "Portal to " + V.toname.split(", ")[0], INK = "#aef7d2";
-  const door = () => { const l = K.lay(V.door[1], V.door[0]); return Object.assign(l, { e: l.e, n: l.n, lon: V.door[1], lat: V.door[0], name: PORTAL, sub: "Touch the light to cross to " + V.toname.split(", ")[1], ink: INK, k: "door", rank: 0, z: K.land.seen(l.e, l.n) + (V.abroad ? 1.5 : 6), h: 0.5, id: "door" }); };
+  const door = () => { const l = K.lay(V.door[1], V.door[0]); return Object.assign(l, { e: l.e, n: l.n, lon: V.door[1], lat: V.door[0], name: PORTAL, sub: "Touch the light to cross to " + V.toname.split(", ")[1], ink: INK, k: "door", rank: 0, z: K.land.seen(l.e, l.n) + 0.3 /* on the ground. It was 6 metres up at Dover, and hung in the sky over anybody at the stone */, h: 0.5, id: "door" }); };
   let gone = false; function cross(p) { if (gone) return; if (p.d > V.reach) { const a = { lon: p.lon, lat: p.lat, name: PORTAL, ink: INK, k: "door", rank: 0, d: p.d, az: p.az, id: "doorway", h: 0.5, near: V.abroad ? 60 : 1400, text: () => "" }; K.lead(a); return; } leave(); }
   /* Back goes to this island's map, which has the bar at its foot, as Back does in Second sight here (James, 1 January 2027, 15:20: "There's no way for me to get to the map or anything else") */
   const back = () => { location.href = V.map || "index.html"; };
@@ -136,5 +159,5 @@ window.Visit = (function () {
   }
   /* back from the other page with the browser’s own button: it’s still here, and dark */
   addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; document.body.classList.add("here"); } });
-  return { target, edge, out, room, sensing, feel, lower, can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, face, slip, K: () => K, far, near, G, been: BEEN };
+  return { roam, target, edge, out, room, sensing, feel, lower, can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, face, slip, K: () => K, far, near, G, been: BEEN };
 })();

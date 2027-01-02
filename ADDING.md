@@ -1222,9 +1222,17 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 - **An iPhone asks about motion at the first touch,** because it only answers from one.
 - **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
 
-### The swirl in the crossing: a trial
+### One portal, the same everywhere
 
-`crossing.html?swirl=1` has the portal's swirl where the pulsing light is, with a switch at the top to go between the two (James, 1 January 2027, 23:09: "So we keep a consistent language", and yes at 06:37). Without `?swirl` the crossing is as it was. `TWIST` and `twist()` in `js/crossing.js`, the same sums as `twist` in `js/veil-beacon.js`. Its foot is on the ground under the light, and when it's touched at Dover it's drawn down into the flame. Keep it thin: the first one was brighter and looked like a green fire, and a flame is only ever a fire. When he's chosen, take the switch and the other light out.
+James, 2 January 2027, 06:48: "I meant the top down one from the map (roughly) to replace the pulsing dot", and 06:49: "the portal doesn't display properly on either map. We need to review the journeys around this from both ends and how it visually works and joins up for the user". So there's one whirl, `Whirl` in `js/portal.js`, and all four places draw from it:
+
+- **On both maps** it's seen from above, as it was. No name is written underneath it now (`portal-room-at`).
+- **In the crossing** it's where the pulsing light was (`ROUND` and `round()` in `js/crossing.js`). Touched, it goes round faster and in on itself. `crossing.html?dot=1` has the pulsing light, to compare.
+- **In Second sight** it lies on the ground, with the wisps standing up out of it (`pool` and `twist` in `js/veil-beacon.js`). `stands()` in `js/veil.js` says where, for it and for every other light, so it can't be in two places. Over six kilometres off, it's the wisps alone on the skyline. `tall()` is its size at every distance, and it only ever grows on the way to it.
+
+What was wrong: at Dover, over 700 metres away, it was always drawn on the skyline, even from 300 metres up with the stone far below. Close to, its height was worked out a different way from its own rings, so the wisps stood under the buttons and the rings were somewhere else. At the Bredenstone it was 6 metres up in the air.
+
+At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl crosses, and a touch on "The Bredenstone" or "The old bridge" opens its card.
 
 ### The small map
 
@@ -1304,6 +1312,10 @@ James, 1 January 2027, 20:42: "what it stops and what it starts and what it allo
 - **The first crossing is free, there and back. After that it takes an account to set off from their own side** (20:57). Coming back never does (`owes` in `js/crossing.js`).
 - **A ghost scanned from a chair counts in the other country** (20:58: "it's unlikely that you're ever going to go there"), and is listed on Your Haunted Isles under the town's name (`away` in `js/veil-reading.js`). In their own country they still have to go there.
 - None of this does anything on the live site's address.
+
+## The fox goes somewhere: on the test site only
+
+James, 2 January 2027, 06:50: "Ghosts that go through a looped animation where they move laterally just look fake as they repeat the motion over and over, like the fox". It used to trot in, stop, look and fade inside a small box, and start again from the other side. Now it goes over the real land (`roam` in `js/veil-visit.js`). It's standing at its place when somebody gets there. After about a quarter of a minute it goes off into the dark, and it's back later by another way, chosen at random each time. It stands still while it's scanned and while its tag is up, and Scan brings it back at once if it's away. `js/ghosts-folk.js` only draws it, from how fast it's going and which way (`S.road`). Anywhere without land, as in a picture or by the minecart, it stands and looks about. To give another beast the same, add its speed in metres a second to `ROAM`, and have its `act` read `S.road`. `python3 tools/test/fox.py`.
 
 ## The portal on the map: on the test site only
 
