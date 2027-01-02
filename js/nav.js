@@ -37,12 +37,15 @@
   /* from the Japan end a place in these islands opens its own page to read, and not the map here */
   if (AT !== "isles" && document.body.dataset.page !== "map") document.addEventListener("click", (e) => { const x = e.target.closest && e.target.closest('a[href*="index.html"]'), m = x && /index\.html(?:#[pk]-([a-z0-9]+).*)?$/.exec(x.getAttribute("href")); if (!m || x.dataset.p || x.dataset.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopImmediatePropagation(); if (!m[1]) { location.href = MAIN[0][2]; return; } fetch("data/list.json").then((r) => r.json()).then((G) => { const p = G.places.find((y) => y.id === m[1]); location.href = p ? "places/" + p.u + "/" : x.href; }).catch(() => { location.href = x.href; }); }, true);
   /* At the Japan end the bar is Map, Second sight and Trips: the Almanac and the tales are about these islands (James, 1 January 2027, 21:01: "removes them and they will move along so it fits either side of the veil nicely"). Anybody who's here has all five, wherever they've come from */
-  const BAR = ISLES[AT] ? MAIN.filter((p) => !/^(almanac|stories)$/.test(p[0])) : MAIN;
+  /* Japanese (James, 2 January 2027, 13:14). On a page that's in Japanese the bar and the menu have only what there is in Japanese: the map, Second sight and the places. ADDING.md, "The Japanese pages" */
+  const JP = document.documentElement.lang === "ja";
+  const BAR = JP ? [MAIN[0], MAIN[2], ["places", "Places", "ja/places/"]] : ISLES[AT] ? MAIN.filter((p) => !/^(almanac|stories)$/.test(p[0])) : MAIN;
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
   /* the visitor's own page comes first behind the lantern, lit. The ghost diary is reached from it (James, 25 December). Along a computer's bar, Places still comes first */
   /* somebody who already has an account needs to see the words "Sign in" (James, 29 December 2026). It goes once they're in */
   const SIGNIN = '<a class="sn-in" href="account.html#signin"' + (signed ? " hidden" : "") + "><span>Sign in</span></a>";
   const MORE = [["account", "Your Haunted Isles", "account.html"], ["hidden", "The hidden land", "hidden-land.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
+  if (JP) MORE.length = 0;
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil' + (fresh ? " fresh" : "") + '"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
@@ -52,7 +55,7 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="' + MAIN[0][2] + '">Haunted <em>Isles</em></a><div class="sn-links">' + BAR.map((p) => link(p, true)).join("") +
-    [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3)).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
+    (JP ? [] : [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3))).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
     /* More. On a phone it's the lantern, at the top right */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
   document.body.appendChild(nav);
@@ -70,6 +73,15 @@
       menu.insertAdjacentHTML("beforeend", '<button type="button" class="sn-put"><span>Add this site to your phone</span></button>'); document.querySelectorAll("[data-put]").forEach((x) => { x.hidden = false; }); document.querySelectorAll(".sn-put").forEach((b) => b.addEventListener("click", () => go(b)));
     } }
   const btn = nav.querySelector(".sn-more");
+  /* the switch between the two languages: one small link, in the menu and at the foot of every page that has a foot. It goes to the same page in the other language, or to the front of the Japanese pages if this one isn't in Japanese, and the phone remembers it. What the phone itself is set to only decides for somebody who's never touched it (the lines at the head of each page, tools/ja.py) */
+  { const turn = () => { const a = document.createElement("a"); a.className = "sn-lang"; a.dataset.lang = "1"; a.lang = JP ? "en" : "ja"; a.hreflang = a.lang; a.innerHTML = "<span>" + (JP ? "English" : "\u65e5\u672c\u8a9e") + "</span>"; const to = () => (JP ? (/^\/ja\/places\/(index\.html)?$/.test(location.pathname) ? "/places.html" : location.pathname.replace(/^\/ja\//, "/")) : window.HI_JA || "/ja/") + (JP || window.HI_JA ? location.search + location.hash : ""); a.href = to();
+      a.addEventListener("click", () => { a.href = to(); try { localStorage.setItem("hi-lang", JP ? "en" : "ja"); sessionStorage.removeItem("hi-ja"); } catch (e) { /* no storage */ } }); return a; };
+    const row = turn(); menu.append(row); const wide_ = turn(); wide_.classList.add("sn-wide"); nav.querySelector(".sn-links").insertBefore(wide_, btn); const main = document.querySelector("main");
+    if (main && !/^(map|veil)$/.test(here)) { const p = document.createElement("p"); p.className = "legal"; p.append(turn()); main.append(p); }
+    /* and somebody reading in Japanese who comes to a page that's only in English is told so */
+    let ja = false; try { ja = (localStorage.getItem("hi-lang") || (sessionStorage.getItem("hi-ja") ? "ja" : (navigator.languages || [navigator.language])[0] || "").slice(0, 2)) === "ja"; } catch (e) { /* no storage */ }
+    if (ja && !JP && !window.HI_JA && main) { const p = document.createElement("p"); p.lang = "ja"; p.style.cssText = "margin:0;padding:12px 128px 12px 18px;font-size:.95rem;line-height:1.7;color:var(--ash)"; p.textContent = "\u3053\u306e\u30da\u30fc\u30b8\u306f\u3001\u307e\u3060\u82f1\u8a9e\u3060\u3051\u3067\u3059\u3002"; const a = document.createElement("a"); a.href = "/ja/"; a.textContent = "\u65e5\u672c\u8a9e\u306e\u30da\u30fc\u30b8\u3078"; p.append(a); main.prepend(p); }
+  }
   /* on a phone the lantern stands by itself and not inside the bar. It was a fixed thing inside a fixed thing, and an iPhone shook it about whenever Safari's own bar grew or shrank (James, 31 December 2026, 17:34: "juddering all over the show"). Whatever hides the bar has to hide .sn-more as well */
   { const wide = matchMedia("(min-width:900px)"), home = () => (wide.matches ? nav.querySelector(".sn-links") : document.body).append(btn); home(); wide.addEventListener("change", home); }
   /* an iPhone can leave the bar halfway up the screen after its keyboard has gone. js/adrift.js puts it back, and only an iPhone or an iPad fetches it */

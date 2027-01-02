@@ -318,6 +318,8 @@ def main():
     if not brief:
         for w in W: print('look at', w)
     print(f'\n{len(P)} places, {ne} errors.')
+    import ja; J_ = ja.stale()   # Japanese that was made from English which has changed since: content/ja/
+    if J_: print(f'  {len(J_):3} in Japanese whose English has changed since: ' + ', '.join(J_) + '. Look at the Japanese, take its line out of content/ja/from.json, and build')
     for k, v in sorted(kinds.items(), key=lambda x: -len(x[1])): print(f'  {len(v):3} {k}')
     if due(P): print('  ready for a county page: ' + ', '.join(f'{n} ({k})' for n, k in due(P)))
     import counties; long = [c['id'] for c in counties.all_() if len(c['open'][0].split()) > 150]
