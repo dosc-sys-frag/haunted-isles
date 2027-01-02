@@ -1220,9 +1220,17 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 - **An iPhone asks about motion at the first touch,** because it only answers from one.
 - **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
 
-### The swirl in the crossing: a trial
+### One portal, the same everywhere
 
-`crossing.html?swirl=1` has the portal's swirl where the pulsing light is, with a switch at the top to go between the two (James, 1 January 2027, 23:09: "So we keep a consistent language", and yes at 06:37). Without `?swirl` the crossing is as it was. `TWIST` and `twist()` in `js/crossing.js`, the same sums as `twist` in `js/veil-beacon.js`. Its foot is on the ground under the light, and when it's touched at Dover it's drawn down into the flame. Keep it thin: the first one was brighter and looked like a green fire, and a flame is only ever a fire. When he's chosen, take the switch and the other light out.
+James, 2 January 2027, 06:48: "I meant the top down one from the map (roughly) to replace the pulsing dot", and 06:49: "the portal doesn't display properly on either map. We need to review the journeys around this from both ends and how it visually works and joins up for the user". So there's one whirl, `Whirl` in `js/portal.js`, and all four places draw from it:
+
+- **On both maps** it's seen from above, as it was. No name is written underneath it now (`portal-room-at`).
+- **In the crossing** it's where the pulsing light was (`ROUND` and `round()` in `js/crossing.js`). Touched, it goes round faster and in on itself. `crossing.html?dot=1` has the pulsing light, to compare.
+- **In Second sight** it lies on the ground, with the wisps standing up out of it (`pool` and `twist` in `js/veil-beacon.js`). `stands()` in `js/veil.js` says where, for it and for every other light, so it can't be in two places. Over six kilometres off, it's the wisps alone on the skyline. `tall()` is its size at every distance, and it only ever grows on the way to it.
+
+What was wrong: at Dover, over 700 metres away, it was always drawn on the skyline, even from 300 metres up with the stone far below. Close to, its height was worked out a different way from its own rings, so the wisps stood under the buttons and the rings were somewhere else. At the Bredenstone it was 6 metres up in the air.
+
+At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl crosses, and a touch on "The Bredenstone" or "The old bridge" opens its card.
 
 ### The small map
 

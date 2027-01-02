@@ -110,7 +110,7 @@ window.Visit = (function () {
   /* ---------- the light that goes to the other end ---------- */
   /* its name is in the colour of its own light, so that it's never taken for a place (James, 1 January 2027, 15:22 and 16:57) */
   const PORTAL = "Portal to " + V.toname.split(", ")[0], INK = "#aef7d2";
-  const door = () => { const l = K.lay(V.door[1], V.door[0]); return Object.assign(l, { e: l.e, n: l.n, lon: V.door[1], lat: V.door[0], name: PORTAL, sub: "Touch the light to cross to " + V.toname.split(", ")[1], ink: INK, k: "door", rank: 0, z: K.land.seen(l.e, l.n) + (V.abroad ? 1.5 : 6), h: 0.5, id: "door" }); };
+  const door = () => { const l = K.lay(V.door[1], V.door[0]); return Object.assign(l, { e: l.e, n: l.n, lon: V.door[1], lat: V.door[0], name: PORTAL, sub: "Touch the light to cross to " + V.toname.split(", ")[1], ink: INK, k: "door", rank: 0, z: K.land.seen(l.e, l.n) + 0.3 /* on the ground. It was 6 metres up at Dover, and hung in the sky over anybody at the stone */, h: 0.5, id: "door" }); };
   let gone = false; function cross(p) { if (gone) return; if (p.d > V.reach) { const a = { lon: p.lon, lat: p.lat, name: PORTAL, ink: INK, k: "door", rank: 0, d: p.d, az: p.az, id: "doorway", h: 0.5, near: V.abroad ? 60 : 1400, text: () => "" }; K.lead(a); return; } leave(); }
   /* Back goes to this island's map, which has the bar at its foot, as Back does in Second sight here (James, 1 January 2027, 15:20: "There's no way for me to get to the map or anything else") */
   const back = () => { location.href = V.map || "index.html"; };
