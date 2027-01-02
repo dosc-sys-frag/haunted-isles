@@ -37,7 +37,7 @@
   /* from the Japan end a place in these islands opens its own page to read, and not the map here */
   if (AT !== "isles" && document.body.dataset.page !== "map") document.addEventListener("click", (e) => { const x = e.target.closest && e.target.closest('a[href*="index.html"]'), m = x && /index\.html(?:#[pk]-([a-z0-9]+).*)?$/.exec(x.getAttribute("href")); if (!m || x.dataset.p || x.dataset.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopImmediatePropagation(); if (!m[1]) { location.href = MAIN[0][2]; return; } fetch("data/list.json").then((r) => r.json()).then((G) => { const p = G.places.find((y) => y.id === m[1]); location.href = p ? "places/" + p.u + "/" : x.href; }).catch(() => { location.href = x.href; }); }, true);
   /* At the Japan end the bar is Map, Second sight and Trips: the Almanac and the tales are about these islands (James, 1 January 2027, 21:01: "removes them and they will move along so it fits either side of the veil nicely"). Anybody who's here has all five, wherever they've come from */
-  /* Japanese (James, 2 January 2027, 13:14). A page that's in Japanese has the same bar and menu, without what's only in English: the almanac, the tales, Scariest, Patterns, Pictures and About. ADDING.md, "The Japanese pages" */
+  /* Japanese (James, 2 January 2027, 13:14). A page that's in Japanese has the same bar and menu, without what's only in English: the almanac, the tales and the hidden land. ADDING.md, "The Japanese pages" */
   const JP = document.documentElement.lang === "ja";
   const BAR = ISLES[AT] || JP ? MAIN.filter((p) => !/^(almanac|stories)$/.test(p[0])) : MAIN;
   let signed = false; try { signed = !!localStorage.getItem("hi-auth"); } catch (e) {}
@@ -45,7 +45,7 @@
   /* somebody who already has an account needs to see the words "Sign in" (James, 29 December 2026). It goes once they're in */
   const SIGNIN = '<a class="sn-in" href="account.html#signin"' + (signed ? " hidden" : "") + "><span>Sign in</span></a>";
   const MORE = [["account", "Your Haunted Isles", "account.html"], ["hidden", "The hidden land", "hidden-land.html"], ["places", "Places", "places.html"], ["scariest", "Scariest", "scariest.html"], ["patterns", "Patterns", "patterns.html"], ["pictures", "Pictures", "pictures.html"], ["about", "About", "about.html"]];
-  if (JP) MORE.splice(0, 9, ["account", "Your Haunted Isles", "ja/account.html"], ["places", "Places", "ja/places/"]);
+  if (JP) { MORE.splice(1, 1); MORE.forEach((p) => { p[2] = "ja/" + (p[0] === "places" ? "places/" : p[2]); }); }
   const here = (document.body.dataset.page || "").replace(/^trip$/, "trips").replace(/^themes?$/, "trips").replace(/^diary$/, "account");
   const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>";
   const link = (p, withIcon) => '<a href="' + p[2] + '"' + (p[0] === "account" ? ' data-you="1"' : p[0] === "veil" ? ' class="sn-veil' + (fresh ? " fresh" : "") + '"' : "") + (p[0] === here ? ' aria-current="page"' : "") + ">" + (withIcon || p[0] === "account" ? icon(p[0]) : "") + "<span>" + p[1] + "</span></a>";
@@ -55,7 +55,7 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = '<a class="sn-brand" href="' + MAIN[0][2] + '">Haunted <em>Isles</em></a><div class="sn-links">' + BAR.map((p) => link(p, true)).join("") +
-    (JP ? [MORE[1], MORE[0]] : [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3))).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
+    (JP ? [MORE[1], MORE[0]].concat(MORE.slice(2)) : [MORE[1], MORE[2], MORE[0]].concat(MORE.slice(3))).map((p) => link(p, false).replace("<a ", '<a class="sn-wide" ') + (p[0] === "account" ? SIGNIN.replace("sn-in", "sn-wide sn-in") : "")).join("") +
     /* More. On a phone it's the lantern, at the top right */
     '<button type="button" class="sn-more" aria-expanded="false" aria-controls="sn-menu" aria-label="Your Haunted Isles, and more"' + (inMore ? ' data-on="1"' : "") + ">" + icon("account") + "<span>More</span></button></div>";
   document.body.appendChild(nav);

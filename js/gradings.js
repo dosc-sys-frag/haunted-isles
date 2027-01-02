@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s), G = Grades;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const P = (await Guide()).places.filter((p) => p.g[0]);
+  const P = (await Guide()).places.filter((p) => p.g[0] && (!window.Ja || /[\u3040-\u30ff\u4e00-\u9fff]/.test(p.n)));   /* on the Japanese page, the ones that can be read in Japanese */
   const tname = (t) => G.TEMPER[t] || "No temper", bare = (n) => n.replace(/^The /, "");
   const u = new URLSearchParams(location.search), st = { t: u.get("temper") || "", n: u.get("place") || "", s: u.get("sort") || "worst", q: u.get("q") || "" };
   const az = (a, b) => bare(a.n).localeCompare(bare(b.n));
@@ -15,7 +15,7 @@
   $("#gq").value = st.q;
   function pool() {
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
-    return P.filter((p) => (st.n === "" || p.g[3] === +st.n) && words.every((w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?")).test((p.n + " " + p.pl + " " + p.g[0] + " " + p.g[1]).toLowerCase())));
+    return P.filter((p) => (st.n === "" || p.g[3] === +st.n) && words.every((w) => /[^\x00-\x7f]/.test(w) ? (p.n + " " + p.pl + " " + p.g[0] + " " + p.g[1]).includes(w) : new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, ".?")).test((p.n + " " + p.pl + " " + p.g[0] + " " + p.g[1]).toLowerCase())));
   }
   function draw() {
     const A = pool(), L = A.filter((p) => st.t === "" || p.g[2] === +st.t).sort(sorters[st.s]);

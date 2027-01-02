@@ -5,6 +5,7 @@ What's in Japanese is in content/ja/:
   words.json        the buttons and messages, by the English: "map" for everywhere, "veil" for Second sight as well
   captions.json     what's under the pictures, by the English caption
   themes.json       the opening of each suggested trip that's in Japanese. One goes in when all of its places are
+  pages.json        Seen a ghost?, What to do if you see a ghost, About, Pictures, Patterns and Scariest: what's written on the page, by the English, and the words that its scripts write
   privacy.json      the privacy page, paragraph by paragraph, by the English. When the English changes, the build stops and says which
   roads.json, spots.json, sunlore-japan.json   the short notes on the roads round Dover, the two ghosts in Dover Castle, and what's said about the sun in Japan
   from.json         a mark of the English that each place was made from, so that check.py can say when it has changed since
@@ -15,13 +16,16 @@ import glob, hashlib, html, json, os, re, shutil
 SITE = 'https://thehauntedisles.co.uk/'
 J = lambda f: json.load(open(f, encoding='utf8')); e = lambda s: html.escape(str(s), quote=True)
 ONLY = 'この話は、いまのところ英語だけです。'
-PAGES = ['index.html', 'map-japan.html', 'veil.html', 'visit-dover.html', 'visit-chigasaki.html', 'crossing.html', 'plan.html', 'trip.html', 'account.html', 'diary.html', 'no-more.html', 'privacy.html']
+PAGES = ['index.html', 'map-japan.html', 'veil.html', 'visit-dover.html', 'visit-chigasaki.html', 'crossing.html', 'plan.html', 'trip.html', 'account.html', 'diary.html', 'no-more.html', 'privacy.html', 'sightings.html', 'ghost-guide.html', 'about.html', 'pictures.html', 'patterns.html', 'scariest.html']
 KIND = dict(haunt='幽霊', stones='古い石', strange='奇談', folk='言い伝え')
 HIDDEN = re.compile(r'^(No single date|Only in the story|Never|Nobody )')   # what js/grades.js leaves out, so it has to go on seeing the English
 TITLE = {'index.html': ('The Haunted Isles：イギリスとアイルランドの幽霊地図', 'イングランド、スコットランド、ウェールズ、アイルランドの幽霊、言い伝え、奇談、古い石を地図でたどる。'), 'map-japan.html': ('日本の地図 | The Haunted Isles', ''),
          'veil.html': ('霊視：スマートフォンで見る幽霊とレイライン', 'スマートフォンをかざすと、まわりの丘に重なって、レイラインと古道と幽霊が見えてくる。'), 'visit-dover.html': ('霊視：イングランド、ドーバー', ''), 'visit-chigasaki.html': ('霊視：日本、茅ヶ崎', ''), 'crossing.html': ('渡し場', ''),
          'plan.html': ('幽霊めぐりの旅 | The Haunted Isles', '幽霊の出る場所をめぐる旅を計画する。日本と、イギリスとアイルランドのおすすめの旅も。'), 'trip.html': ('幽霊めぐりの旅 | The Haunted Isles', '幽霊の出る場所をめぐる旅。訪ねる場所と、地図と、その夜の月。'), 'account.html': ('あなたの Haunted Isles | The Haunted Isles', 'お気に入り、旅、幽霊日記、調べた幽霊、案内霊。'), 'diary.html': ('幽霊日記 | The Haunted Isles', '見たものを書きとめて、渡し守に送る。'),
-         'no-more.html': ('招待を止める | The Haunted Isles', ''), 'privacy.html': ('プライバシーと利用規約 | The Haunted Isles', 'The Haunted Isles のプライバシーの扱いと、利用規約。')}
+         'no-more.html': ('招待を止める | The Haunted Isles', ''), 'privacy.html': ('プライバシーと利用規約 | The Haunted Isles', 'The Haunted Isles のプライバシーの扱いと、利用規約。'),
+         'sightings.html': ('幽霊を見ましたか | The Haunted Isles', '幽霊を見たなら、どこで見たのか、渡し守が知りたがっています。'), 'ghost-guide.html': ('幽霊を見たときは | The Haunted Isles', '幽霊がまだ目の前にいるうちに、しておくとよいこと。正体をめぐるいろいろな説と、話せる相手。'),
+         'about.html': ('このサイトについて | The Haunted Isles', 'The Haunted Isles は、この島々の不思議な一面をたどる地図です。'), 'pictures.html': ('絵と写真に残る幽霊 | The Haunted Isles', '幽霊、魔女、悪魔、妖精を描いた古い版画と、心霊写真。'),
+         'patterns.html': ('怪異の傾向 | The Haunted Isles', 'なぜ、幽霊はまだここにいるのか。この島々の話を並べてみると、見えてくること。'), 'scariest.html': ('どれくらい怖いか | The Haunted Isles', '幽霊の出る場所を、怖い順に。')}
 # the front page says what's there, in an order that Japanese can be read in, and names only what is in Japanese
 TEASE = '<div class="cv-tease"><p>この島々を、何百もの<b>幽霊</b>が歩いています。古い石のあいだを、<b>レイライン</b>に沿って。</p><p>地図の明かりに触れると、その場所の話が読めます。</p><p><b>霊視</b>をかざせば、暗闇の中に、その姿が見えてきます。</p></div>'
 
@@ -40,6 +44,12 @@ def few(t, most=115):
         o += z
     return o
 def english(p): return hashlib.sha1(json.dumps([p.get('story'), p.get('rec'), p.get('tag')], ensure_ascii=False).encode()).hexdigest()[:10]
+def changed():
+    """The paragraphs of the pages in content/ja/pages.json whose English has changed, so that they're in English on the Japanese page."""
+    L = []
+    for p, q in J('content/ja/pages.json').items():
+        s = open(p + '.html', encoding='utf8').read(); L += [f'{p}: {re.sub("<[^>]+>", "", k)[:60]}' for k in q['blocks'] if not re.search('>' + re.sub(r'\d+', r'\\d+', re.escape(k)).replace(r'\{\}', '[a-z-]+') + '<', s)]
+    return L
 def stale():
     """The places whose English has changed since the Japanese was made."""
     O = J('content/ja/from.json') if os.path.exists('content/ja/from.json') else {}; E = sources(); return sorted(i for i in places() if i in E and O.get(i) not in (None, english(E[i])))
@@ -49,7 +59,7 @@ def sources():
     return E
 
 def write():
-    A = places(); CAP = J('content/ja/captions.json'); WORDS = J('content/ja/words.json'); ROAD = J('content/ja/roads.json'); SPOT = J('content/ja/spots.json'); GUIDE = {p['id']: p for p in J('data/guide.json')['places']}
+    A = places(); CAP = J('content/ja/captions.json'); WORDS = J('content/ja/words.json'); ROAD = J('content/ja/roads.json'); SPOT = J('content/ja/spots.json'); PG = J('content/ja/pages.json'); GUIDE = {p['id']: p for p in J('data/guide.json')['places']}
     shutil.rmtree('ja', ignore_errors=True); os.makedirs('ja/data', exist_ok=True); F = {}
     def out(f, d):
         t = json.dumps(d, ensure_ascii=False, separators=(',', ':')); os.makedirs(os.path.dirname('ja/' + f), exist_ok=True); open('ja/' + f, 'w', encoding='utf8').write(t); F[f] = hashlib.sha1(t.encode()).hexdigest()[:8]
@@ -153,7 +163,7 @@ def write():
         """What's written on a page, outside its scripts."""
         B = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<noscript>.*?</noscript>|<!--.*?-->)', s, flags=re.S)
         for n in range(0, len(B), 2):
-            B[n] = re.sub(r'(data-en)?>([^<>]*[A-Za-z][^<>]*)<', lambda m: m[0] if m[1] or find(m[2]) is None else '>' + html.escape(find(m[2]), quote=False) + '<', B[n])
+            B[n] = re.sub(r'(data-en)?>([^<>]*[A-Za-z][^<>]*)<', lambda m: m[0] if m[1] or find(m[2]) is None else '>' + html.escape(find(m[2]), quote=False) + (' ' if re.search(r'[A-Za-z] $', m[2]) and re.search(r'[A-Za-z]$', find(m[2])) else '') + '<', B[n])
             B[n] = re.sub(r'\b(aria-label|title|placeholder|alt)="([^"]*[A-Za-z][^"]*)"', lambda m: f'{m[1]}="{e(find(m[2]))}"' if find(m[2]) is not None else m[0], B[n])
         return ''.join(B)
     def page(p, url, title, desc, veil=0):
@@ -177,6 +187,16 @@ def write():
             def put(m): lost.extend([] if m[2] in B_ else [m[2][:70]]); return m[1] + B_.get(m[2], m[2]) + m[3]
             body = re.sub(r'(<(?:h1|h3|p class="lede"|p|li)>)(.*?)(</(?:h1|h3|p|li)>)', put, s[a:z], flags=re.S); assert not lost, f'the privacy page has changed, and content/ja/privacy.json has no Japanese for: {lost}'
             s = s[:a] + body.replace('<p class="lede">', f'<p class="cred">{P_["note"]}</p>\n<p class="lede">', 1) + s[z:]
+        if (q := PG.get(p[:-5])):
+            a = s.index('<main'); z = s.index('</main>'); body = s[a:z]
+            for en_, ja_ in q['blocks'].items():
+                # a count in the English can change when a place is added, and the Japanese changes with it. Anything else that's changed stays in English until it's been looked at, and check.py says so
+                m = re.search('>' + re.sub(r'\d+', r'(\\d+)', re.escape(en_)).replace(r'\{\}', '[a-z-]+') + '<', body)
+                if not m: continue
+                for was, now in zip(re.findall(r'\d+', en_), m.groups()): ja_ = ja_ if was == now else ja_.replace(was, now)
+                body = body.replace(m[0], '>' + ja_ + '<')
+            s = s[:a] + body + s[z:]; w = q['words']; old = {k: W.get(k) for k in w}; W.update(w); s = text(s); W.update({k: v for k, v in old.items() if v is not None}); [W.pop(k, None) for k, v in old.items() if v is None]
+            s = s.replace('<script src="js/ja.js', '<script>Object.assign(JA.w,' + json.dumps(w, ensure_ascii=False, separators=(',', ':')) + ')</script>\n<script src="js/ja.js', 1) if w else s
         save('ja/' + p, text(s))
     for t in mine:
         p = f'themes/{t["id"]}/index.html'; s = page(p, f'ja/themes/{t["id"]}/', f'{t["n"]} | The Haunted Isles', t['line'] + '。'); s, n = re.subn(r'<p class="th-open">.*?</p>', lambda m: f'<p class="th-open">{e(TH[t["id"]])}</p>', s, count=1, flags=re.S); assert n, p
@@ -211,7 +231,7 @@ def write():
     head('places/index.html', 'ja/places/')
     if os.path.exists('places.html'): head('places.html', 'ja/places/')
     # ---- the map for search engines
-    s = open('sitemap.xml', encoding='utf8').read(); U = ['ja/', 'ja/veil.html', 'ja/plan.html', 'ja/privacy.html', 'ja/places/'] + [f'ja/themes/{t["id"]}/' for t in mine if not t['id'].startswith('japan-')] + [f'ja/places/{GUIDE[i]["u"]}/' for i in A if i in GUIDE]; open('sitemap.xml', 'w', encoding='utf8').write(re.sub(r'<url><loc>[^<]*/ja/.*?</url>\n', '', s).replace('</urlset>', ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in U) + '</urlset>'))
+    s = open('sitemap.xml', encoding='utf8').read(); U = ['ja/', 'ja/veil.html', 'ja/plan.html', 'ja/privacy.html', 'ja/places/', 'ja/about.html', 'ja/pictures.html', 'ja/patterns.html', 'ja/scariest.html', 'ja/sightings.html', 'ja/ghost-guide.html'] + [f'ja/themes/{t["id"]}/' for t in mine if not t['id'].startswith('japan-')] + [f'ja/places/{GUIDE[i]["u"]}/' for i in A if i in GUIDE]; open('sitemap.xml', 'w', encoding='utf8').write(re.sub(r'<url><loc>[^<]*/ja/.*?</url>\n', '', s).replace('</urlset>', ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in U) + '</urlset>'))
     f = 'content/ja/from.json'; old = J(f) if os.path.exists(f) else {}; E = sources(); json.dump({i: old.get(i) or english(E[i]) for i in sorted(A) if i in E}, open(f, 'w', encoding='utf8'), indent=0)   # to say that one's been looked at again, take its line out and build
     return len(A)
 if __name__ == '__main__': os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); print(write(), 'places in Japanese')

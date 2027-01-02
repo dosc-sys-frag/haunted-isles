@@ -43,7 +43,7 @@
   const fill = (t, a) => t.replace(/\{(\d)(?::([\d.]+))?\}/g, (_, n, by) => (by ? num(a[n], +by) : tr(a[n])));
   function tr(v) {
     if (typeof v !== "string" || !LAT.test(v)) return v; let t = seen.get(v); if (t !== undefined) return t;
-    const s = v.replace(/\s+/g, " ").trim(); t = find(s);
+    const s = v.replace(/\s+/g, " ").trim(); t = find(s); if (t === s) t = v;
     if (t === null) { if (/[a-z]{2}/.test(s) && s.length > 2) miss.add(s); t = v; } else if (/^\s/.test(v) && !/^[\u3000-\u9fff]/.test(t)) t = " " + t;
     if (seen.size > 6000) seen.clear(); seen.set(v, t); return t;
   }

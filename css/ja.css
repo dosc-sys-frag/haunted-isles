@@ -23,3 +23,5 @@ body>#site-snd[data-now="wait"]::after{font-size:.62rem!important}
 /* what's still only in English: Japanese has no he, she or it to choose, and these lists lead to English pages */
 .fg-s,#thmore,.soon{display:none!important}
 html body p.cu-l{font-style:normal!important;line-height:1.75!important}
+/* the five faces on Scariest: their Japanese is longer than the English */
+.gfaces button{min-width:0}@media(max-width:699.98px){.gfaces b{font-size:.72rem!important;line-height:1.35;white-space:normal;word-break:normal;overflow-wrap:anywhere}}
