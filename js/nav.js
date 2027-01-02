@@ -22,14 +22,17 @@
   window.HI_OPEN = true;
   /* Which end they're at (AT) and which is their own (OWN). Only the portal moves anybody: opening the other island's map doesn't. ADDING.md, "Who's where" */
   const ISLES = { japan: ["map-japan.html", "visit-chigasaki.html"] }, MINE = { doordover: "japan", doorchigasaki: "isles" }, LIVE = !window.HI_OPEN && /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname);
-  let AT = "isles", OWN = "isles"; if (!LIVE) try {
+  /* Where the phone's clock is set says which end is theirs, in these islands and in Japan. The portal on their account only settles it for anybody else. It used to come first, so somebody here who had once started from Chigasaki had this map with Japan's bar on it, no Where am I, and Second sight opening over there (James, 2 January 2027, 11:32) */
+  const CLOCK = { "Asia/Tokyo": "japan", "Europe/London": "isles", "Europe/Dublin": "isles", "Europe/Belfast": "isles", "Europe/Jersey": "isles", "Europe/Guernsey": "isles", "Europe/Isle_of_Man": "isles" };
+  let AT = "isles", OWN = "isles", SURE = ""; if (!LIVE) try {
     const L = localStorage, f = JSON.parse(L.getItem("hi-favs") || "{}"), d = Object.keys(MINE).filter((k) => f[k] && f[k][1]).sort((x, y) => f[y][0] - f[x][0])[0];
-    OWN = d ? MINE[d] : Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo" ? "japan" : "isles"; AT = (window.VISIT || {}).isle || (Date.now() - (+L.getItem("hi-on") || 0) < 216e5 && L.getItem("hi-at")) || OWN;   /* six hours away, and they're back at their own end */
+    SURE = CLOCK[Intl.DateTimeFormat().resolvedOptions().timeZone] || ""; OWN = SURE || (d ? MINE[d] : "isles"); AT = (window.VISIT || {}).isle || (Date.now() - (+L.getItem("hi-on") || 0) < 216e5 && L.getItem("hi-at")) || OWN;   /* six hours away, and they're back at their own end */
+    if (OWN === "isles" && document.body.dataset.page === "map" && !window.ISLE) AT = "isles";   /* the map here is home for anybody from here. Opening it brings them back, whatever they were doing before, so it never has the other end's bar */
     L.setItem("hi-at", AT); L.setItem("hi-on", Date.now());
   } catch (e) { /* private window */ }
   if (ISLES[AT]) { MAIN[0][2] = ISLES[AT][0]; MAIN[2][2] = ISLES[AT][1]; } else if (OWN !== "isles") MAIN[2][2] = "visit-dover.html";
   const SHOWN = (window.ISLE || {}).isle || (document.body.dataset.page === "map" ? "isles" : AT);
-  window.Island = { at: AT, own: OWN, map: MAIN[0][2], far: SHOWN !== OWN }; document.body.classList.toggle("far", SHOWN !== OWN); document.body.classList.toggle("abroad", AT !== "isles");
+  window.Island = { at: AT, own: OWN, sure: !!SURE, map: MAIN[0][2], far: SHOWN !== OWN }; document.body.classList.toggle("far", SHOWN !== OWN); document.body.classList.toggle("abroad", AT !== "isles");
   addEventListener("pageshow", (e) => { try { if (e.persisted && !window.VISIT && !LIVE && localStorage.getItem("hi-at") !== AT) location.reload(); } catch (x) { /* no storage */ } });
   /* from the Japan end a place in these islands opens its own page to read, and not the map here */
   if (AT !== "isles" && document.body.dataset.page !== "map") document.addEventListener("click", (e) => { const x = e.target.closest && e.target.closest('a[href*="index.html"]'), m = x && /index\.html(?:#[pk]-([a-z0-9]+).*)?$/.exec(x.getAttribute("href")); if (!m || x.dataset.p || x.dataset.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopImmediatePropagation(); if (!m[1]) { location.href = MAIN[0][2]; return; } fetch("data/list.json").then((r) => r.json()).then((G) => { const p = G.places.find((y) => y.id === m[1]); location.href = p ? "places/" + p.u + "/" : x.href; }).catch(() => { location.href = x.href; }); }, true);

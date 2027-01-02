@@ -287,7 +287,7 @@
   /* what can be done with a place, side by side (James, 28 December) */
   const gos = (h) => '<div class="gos">' + h + "</div>";
   /* going to look at a place in Second sight without being there. Only words, in the amber, with the eye (James, 2 January 2027, 08:54: "where it's just really the orange rather than the capsule around it"). It was wrong to send anybody to Second sight from a place while it only showed what was round them (28 December). Test site only, until he says so. ADDING.md, "Wander" */
-  const wander_ = (p, quiet) => (DOOR && !ISLE && !(window.Island || {}).far ? '<a class="wander' + (quiet ? " quiet" : "") + '" href="veil.html?wander=' + p.id + '">' + ICON.veil + "<span>Wander here</span></a>" : "");
+  const wander_ = (p, quiet) => (DOOR && (ISLE ? (window.Island || {}).at === ISLE.isle : !(window.Island || {}).far) ? '<a class="wander' + (quiet ? " quiet" : "") + '" href="' + (ISLE ? ISLE.veil + "?go=" : "veil.html?wander=") + p.id + '">' + ICON.veil + "<span>Wander here</span></a>" : "");
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=" + x.lat + "," + x.lon);
   /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
   /* the page that sent them here, if one did just now: its name, and its address with everything that was chosen on it. Forgotten as soon as the map's own list is opened */
