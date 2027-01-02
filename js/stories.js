@@ -18,7 +18,7 @@
   const near = () => { if (going) out.gain.setTargetAtTime(1 - 0.72 * Math.min(1, scrollY / (innerHeight * 0.9)), ac.currentTime, 0.5); };
   /* a few stalks pushed aside, a stop, and perhaps another step or two; from the left or the right, never the middle */
   const rustle = () => {
-    if (!going) return; const side = rand() < 0.5 ? -0.75 : 0.75, steps = 1 + (rand() * 3 | 0); let t = ac.currentTime + 0.1; const nz = SACore.noise(ac, "pink", 7);
+    if (!going) return; if (document.hidden) { grass = setTimeout(rustle, 9000); return; } /* nobody's here to hear it */ const side = rand() < 0.5 ? -0.75 : 0.75, steps = 1 + (rand() * 3 | 0); let t = ac.currentTime + 0.1; const nz = SACore.noise(ac, "pink", 7);
     for (let k = 0; k < steps; k++) { const bits = 4 + (rand() * 7 | 0), v = 0.5 + rand() * 0.5; for (let j = 0; j < bits; j++) { const n = ac.createBufferSource(), b = ac.createBiquadFilter(), l = ac.createBiquadFilter(), e = ac.createGain(), d = 0.05 + rand() * 0.16; n.buffer = nz; b.type = "bandpass"; b.frequency.value = 1500 + rand() * 1900; b.Q.value = 0.7; l.type = "lowpass"; l.frequency.value = 3800; e.gain.setValueAtTime(0.0001, t); e.gain.linearRampToValueAtTime(0.2 * v * (0.4 + rand() * 0.6), t + d * 0.45); e.gain.linearRampToValueAtTime(0.0001, t + d); n.connect(b); b.connect(l); l.connect(e); if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = side + (rand() - 0.5) * 0.2; e.connect(p); p.connect(out); } else e.connect(out); n.start(t, rand() * 5); n.stop(t + d + 0.02); t += 0.03 + rand() * 0.09; } t += 0.35 + rand() * 1.1; }
     grass = setTimeout(rustle, 16000 + rand() * 34000);
   };
