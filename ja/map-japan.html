@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日本の地図 | The Haunted Isles</title>
+<meta name="theme-color" content="#0d100f">
+<link rel="icon" href="favicon.ico?v=70f2392e" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=7d8eb73b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d2b038fe">
+<link rel="manifest" href="site.webmanifest?v=3ef9d5fb">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preload" as="fetch" fetchpriority="low" href="/ja/data/visit/japan-list.json?v=4c0eeafe" crossorigin>
+<link rel="preload" as="fetch" href="https://tiles.openfreemap.org/styles/dark" crossorigin>
+<link rel="preload" as="script" fetchpriority="low" href="js/maplibre-4.7.1.js">
+<link rel="preload" as="script" href="js/app.js?v=ac15bf6c">
+<link href="css/maplibre-4.7.1.css" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="css/base.css?v=4fa980a3" rel="stylesheet">
+<link href="css/app.css?v=5438ec22" rel="stylesheet">
+<link rel="stylesheet" href="css/shapes.css?v=081983bf">
+<link rel="stylesheet" href="css/coins.css?v=17d752dd">
+<link rel="later" id="portallib" href="js/portal.js?v=86f27ee9">
+<script src="ja/words.js?v=808ea1fe"></script>
+<script src="js/ja.js?v=0675626a"></script>
+<link href="css/ja.css?v=63a10821" rel="stylesheet">
+</head>
+<body data-page="map">
+<div id="map" role="application" aria-label="幽霊の出る場所、環状列石、レイラインの地図"></div>
+
+<script>window.ISLE={"hole":[[122.6,23.9],[124.5,23.7],[128.5,25.0],[131.6,26.5],[131.6,30.2],[136.0,32.4],[140.6,32.2],[141.5,34.8],[142.6,38.5],[144.5,41.2],[146.3,42.9],[145.9,43.42],[145.42,43.62],[145.37,43.95],[145.42,44.1],[145.45,44.5],[143.8,45.0],[141.9,45.75],[140.7,45.4],[139.0,42.0],[138.7,39.5],[136.2,38.0],[134.0,36.9],[131.2,36.0],[130.0,35.0],[129.45,34.95],[129.0,34.6],[128.9,34.1],[128.3,32.5],[128.8,31.0],[129.2,29.5],[127.0,27.5],[126.0,26.0],[123.3,25.2],[122.6,24.6],[122.6,23.9]],"parts":"boundary_state","crowd":[10.6,12.8,8e-05,5,0.35],"fog":[0.878892,0.895559,0.381929,0.40797],"door":["oldbridge","crossing.html?from=chigasaki","Cross to Dover, England"],"isle":"japan","name":"Japan","town":"Chigasaki","list":"data/visit/japan-list.json","more":"data/visit/more/","open":[[139.35305,35.30693],[139.416,35.36147]],"max":[[118,20],[156,50]],"veil":"visit-chigasaki.html"};try{sessionStorage.setItem("hi-cover","1")}catch(e){}</script>
+<script src="js/featured.js?v=50a98421"></script>
+
+<script src="js/coins.js?v=8af3f582"></script>
+
+<header class="top">
+  <div class="bar">
+    <div class="search"><label class="vh" for="q">場所とレイラインを探す</label><input id="q" type="search" placeholder="場所や幽霊を探す" autocomplete="off"><button type="button" id="q-x" aria-label="閉じる" hidden>&#x2715;</button></div>
+  </div>
+  <div class="chips" id="kinds" role="group" aria-label="地図に出すもの">
+    <button type="button" class="chip" data-k="all" aria-pressed="true">すべて</button>
+    <button type="button" class="chip" data-k="haunt" aria-pressed="false" style="--c:#a9d8d2"><i class="lt haunt"></i>幽霊</button>
+    <button type="button" class="chip" data-k="folk" aria-pressed="false" style="--c:#7fa9ee"><i class="lt folk"></i>言い伝え</button>
+    <button type="button" class="chip" data-k="strange" aria-pressed="false" style="--c:#ff9a62"><i class="lt strange"></i>奇談</button>
+    <button type="button" class="chip" data-k="stones" aria-pressed="false" style="--c:#e8c868"><i class="lt stones"></i>古い石と墓</button>
+    <button type="button" class="chip" data-k="ley" aria-pressed="false" style="--c:#cfba5c"><i class="lt ley"></i>レイライン</button>
+    <button type="button" class="chip" data-k="road" aria-pressed="false" style="--c:#b99bd8"><i class="lt ley"></i>古道</button>
+    <button type="button" class="chip" data-k="hollow" aria-pressed="false" style="--c:#b2e8ce"><i class="lt ley"></i>窪み道</button>
+    <button type="button" class="chip" data-k="geo" aria-pressed="false" style="--c:#dfe8f4"><i class="lt geo"></i>秘密の図形</button>
+    <button type="button" class="chip" data-k="crop" aria-pressed="false" style="--c:#f0d27a"><i class="lt crop"></i>ミステリーサークル</button>
+  </div>
+  <div class="hkey" role="status"><span>少なく</span><i></i><span>もっと見る</span></div>
+</header>
+
+<!-- the search box, opened on a phone: the ways of finding a place that need no word typed. js/app.js fills in the first line and the counties -->
+<nav id="finder" aria-label="場所を探す" hidden>
+  <button type="button" id="fd-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span><b>すべての場所</b><small>名前順</small></span></button>
+  <button type="button" id="fd-near"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span><b>近くを探す</b><small>近い三十か所</small></span></button>
+  <h2 id="fd-h" hidden>地域</h2>
+  <ul id="fd-cty"></ul>
+</nav>
+
+<div class="fabs">
+  <button type="button" class="fab" id="b-layers" aria-label="地図の表示" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button type="button" class="fab" id="b-sound" aria-label="音あり" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.500v-11L7 10z"/><path class="wv" d="M14.500 9.500a4 4 0 0 1 0 5M17 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M15 10l4 4M19 10l-4 4"/></svg></button>
+  <button type="button" class="fab" id="b-here" aria-label="現在地" title="現在地"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+</div>
+
+<div class="panel" id="layers" hidden>
+  <h2>地図の表示<button type="button" class="x" id="layers-x" aria-label="閉じる">&#x2715;</button></h2>
+  <div class="looks" role="radiogroup" aria-label="地図の表示">
+    <label><input type="radio" name="look" value="lights" checked><i class="pv lights"></i><span>明かり</span></label>
+    <label><input type="radio" name="look" value="heat"><i class="pv heat"></i><span>分布図</span></label>
+  </div>
+  <label><input type="checkbox" id="v-towns" checked> <span>町と道路</span></label>
+  <label><input type="checkbox" id="v-mist" checked> <span>霧</span></label>
+</div>
+
+<div class="dock"><button type="button" class="listbtn" id="b-locate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>近くを探す</span></button><button type="button" class="listbtn" id="b-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>一覧</span></button></div>
+
+<section id="sheet" aria-label="場所">
+  <button type="button" class="grab" id="grab" aria-label="一覧の大きさを変える"></button>
+  <button type="button" class="sh-x" id="sh-x" aria-label="閉じる">&#x2715;</button>
+  <div class="sh-head" id="shhead"></div>
+  <div class="sh-body" id="shbody"><p class="empty">読み込み中</p></div>
+</section>
+
+<noscript><p style="padding:20px">This map needs JavaScript. The list of places is at <a href="places.html">places.html</a>.</p><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="themes.html">Suggested trips</a> <a href="sightings.html">Seen a ghost?</a> <a href="almanac.html">Almanac</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
+<script id="maplib" async src="js/maplibre-4.7.1.js"></script>
+<script src="js/pics.js?v=6a7ea0fd"></script>
+<script src="js/nav.js?v=73bdab4b"></script>
+<script src="js/grades.js?v=1a5fd9a0"></script>
+<script src="js/ui.js?v=4ddee4a0"></script>
+<script src="js/entry.js?v=a00013f8"></script>
+<script src="js/mist.js?v=e64fef7f"></script>
+<script src="js/light.js?v=58f4ccf3"></script>
+<script src="js/sounds.js?v=25d0d3b6" defer></script>
+<script src="js/mapsound.js?v=0c873194" defer></script>
+<script src="js/trips.js?v=9ed11fc5"></script>
+<script src="js/account.js?v=d9601484"></script>
+<link rel="later" id="drawnlib" href="js/drawn.js?v=0e0a8ed4">
+<script src="js/night.js?v=b786ed7f"></script>
+<script src="js/shapes.js?v=a023677a"></script>
+<script src="js/app.js?v=ac15bf6c"></script>
+</body>
+</html>

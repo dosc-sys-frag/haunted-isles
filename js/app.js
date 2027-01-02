@@ -205,7 +205,7 @@
   const far = () => map.getZoom() < 6.5;
   function town(q) {
     let best = null, bd = 1e9; const z = map.getZoom(), rank = z > 11 ? ["city", "town", "village", "suburb"] : z > 9 ? ["city", "town", "village"] : ["city", "town"];
-    try { for (const f of map.querySourceFeatures("openmaptiles", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", rank]] })) { const c = f.geometry.coordinates, d = kmBetween([q.lng, q.lat], c) * (f.properties.class === "village" || f.properties.class === "suburb" ? 1.7 : 1); if (d < bd) { bd = d; best = { n: f.properties["name:en"] || f.properties.name, at: c }; } } } catch (e) {}
+    try { for (const f of map.querySourceFeatures("openmaptiles", { sourceLayer: "place", filter: ["in", ["get", "class"], ["literal", rank]] })) { const c = f.geometry.coordinates, d = kmBetween([q.lng, q.lat], c) * (f.properties.class === "village" || f.properties.class === "suburb" ? 1.7 : 1); if (d < bd) { bd = d; best = { n: (document.documentElement.lang === "ja" && f.properties["name:ja"]) || f.properties["name:en"] || f.properties.name, at: c }; } } } catch (e) {}
     return best && bd < (z > 9 ? 26 : 45) ? best : null;
   }
   /* Near me holds while they look round it: zooming in, or moving about among what's near them, is still near them (James, 28 December 2026). It gives way to "This area" only when the middle of the map is further off than the furthest of their thirty, or they've gone right out to the whole country */
