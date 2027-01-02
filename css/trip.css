@@ -237,3 +237,4 @@ body[data-page=trips]{overflow-anchor:none}#yname{font-size:clamp(2rem,7vw,2.8re
 .tp-join{margin:14px 0 0;max-width:34em;font-size:1rem;line-height:1.45;color:#d6cfbd}.tp-join[hidden]{display:none}.tp-join a{color:var(--wisp);text-underline-offset:4px}
 /* the line that keeps a trip for when there's no signal: js/keep.js */
 .tp-kept{display:block;margin:10px 0 0;color:var(--ash);font-size:.95rem;line-height:1.45}.tp-kept button{display:inline;min-height:44px;text-align:left}.tp-kept[hidden]{display:none!important}@media print{.tp-kept{display:none!important}}
+.tp-way{display:inline-flex;align-items:center;min-height:44px;color:var(--wisp);text-decoration:underline;text-underline-offset:4px}

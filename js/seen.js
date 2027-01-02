@@ -115,6 +115,6 @@
     if (!e) { try { const v = JSON.parse(sessionStorage.getItem("hi-tell")); if (v && v.id === id) { e = { k: K, id, t: v.t, p: [] }; await Diary.put(e); } } catch (x) {} }   /* a device that was somebody else's is cleared when a new person signs in */
     if (e) { write(e); mode(true); if (Account.has()) sheet(true); }
   }; asked(); addEventListener("hashchange", asked);
-  try { by = Object.fromEntries((await Trips.world(await Guide())).map((p) => [p.id, p])); } catch (e) { /* the names of places are extra */ }
+  try { by = Object.fromEntries((await Trips.everywhere(await Guide(), Trips.list().flatMap((t) => t.s))).map((p) => [p.id, p])); } catch (e) { /* the names of places are extra */ }
   await draw();
 })();

@@ -19,7 +19,7 @@ with sync_playwright() as p:
     # somebody from here, across
     K={'hi-favs':D('doorchigasaki',nandoki=1,oxney=1,scannandoki=1),'hi-crossed':'1','hi-at':'japan','hi-on':now()}
     g=who(**K); go(g,'map-japan.html',8000); ok('three in the bar there',bar(g)==['map-japan.html','visit-chigasaki.html','plan.html'],bar(g)); ok('no lantern across',not vis(g,'#b-here')); ok('the portal turns there',vis(g,'.portal-go')); ok('and goes to Dover',g.evaluate("document.querySelector('.portal-go').getAttribute('href')")=='crossing.html?from=chigasaki'); g.screenshot(path='/tmp/jp.png')
-    go(g,'map-japan.html#p-nandoki',7000); ok('no trips or directions in the tray',not vis(g,'[data-a="trip"]') and not vis(g,'a[href*="maps/dir"]')); ok('no errors on the map',not g.E,g.E)
+    go(g,'map-japan.html#p-nandoki',7000); ok('a road trip in the tray, and no directions',vis(g,'[data-a="trip"]') and not vis(g,'a[href*="maps/dir"]')); ok('no errors on the map',not g.E,g.E)
     go(g,'index.html#p-oxney',7000); ok("the map here doesn't bring them back",g.evaluate('Island.at')=='japan'); ok('the portal is on the map here, and goes to Chigasaki',g.evaluate("document.querySelector('.portal-go').getAttribute('href')")=='crossing.html?from=dover')
     go(g,'story-oxney.html'); ok('the tale has no way out to the map',not vis(g,'a.go[href*="index.html#p-"]'))
     go(g,'places/oxney-bottom/'); ok("nor has a place's page",not vis(g,'.pp-go a[href*="index.html#p-"]'))

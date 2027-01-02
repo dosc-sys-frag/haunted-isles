@@ -1,6 +1,8 @@
 {"id":"chigasaki","isle":"japan","doorat":"oldbridge","map":"map-japan.html","name":"Chigasaki, Japan","short":"Chigasaki","to":"dover","toname":"Dover, England","abroad":1,"tz":"Asia/Tokyo","decl":-7.8,
  "rim": 1.7, "door":[35.33178,139.38372],"reach":260,"stand":[35.33189,139.38516],"face":277,"tilt":2,"up":25,"far":0.01,"fine":13,
  "fuji":1,
+ "towns":[["Chigasaki","茅ヶ崎",35.3303,139.4065],["Kita-Chigasaki","北茅ヶ崎",35.33972,139.40767],["Kagawa","香川",35.35659,139.39793],["Samukawa","寒川",35.36831,139.38768],["Hiratsuka","平塚",35.32929,139.35067],["Oiso","大磯",35.31135,139.31401],["Tsujido","辻堂",35.33845,139.44595],["Fujisawa","藤沢",35.33911,139.48796],["Shonandai","湘南台",35.3959,139.46585],["Enoshima","江ノ島",35.30924,139.47906],["Koshigoe","腰越",35.31005,139.49335]],
+ "noway":{"tanuki":["The grave is in a private garden, so we don't give directions to it.",1],"cryingjizo":["He stands at somebody's home, so we don't give directions to him.",1],"thinjizo":["He stands at somebody's home, so we don't give directions to him.",1],"omoyo":["We don't know whether the well is on private land, so we don't give directions to it."],"ubajima":["It's a rock out at sea. You can see it from the beach."]},
  "places":[
 ["nandoki","haunt",35.33289,139.37745,0,"The What-Time Bridge","なんどき橋","Imajuku, Chigasaki",["hand","","caller",0,""],["Towards the end of the Edo period","",4,2],6.5],
 ["oldbridge","haunt",35.33211,139.38428,1,"The old bridge","旧相模川橋脚","Shimomachiya, Chigasaki",["warriors","","seeker",0,"Yoshitsune"],["The end of 1198","",5,1],42,5],

@@ -322,6 +322,19 @@ The four sets of lettering are our own files, in `fonts/`, since 29 December 202
 
 `tools/heavy.py` has a limit for each kind of page: how big it is, and how much script and style it fetches. `check.py` stops when one is over, and says which. `python3 tools/heavy.py` shows them all. It also stops a picture of more than 800 KB, or a small copy for a card of more than 65. When something is over, look first for what can wait until the page is on the screen. Raise a limit only when it's worth the wait, and tell James what it costs.
 
+## Trips in Japan: on the test site only
+
+James, 1 January 2027, 22:47: "We should be able to plan them from our normal uk account and also from the Japanese side. They should also be able to plan uk ones from the Japan side." The same planner does both. The plan is in `claude/BRIEF-trips-both-ends.md`.
+
+- **"Britain and Ireland" and "Japan" at the top of "Choose your places"** (`land` in `js/plan.js`). It opens on the country that somebody's at, and touching the other doesn't move them through the portal. Each has its own search, map and favourites. Near me is only there in their own country. A search that finds nothing says so, and offers the other country if it's there.
+- **A trip stays in one country** (22:52). Which one is worked out from its stops (`Trips.isle`) and isn't kept anywhere. Wherever a place is added, only trips in its own country are offered (`Trips.same`), and the one in hand is put down if it's in the other.
+- **Japan's places are only fetched when they're wanted:** when somebody touches Japan, is there, or has a trip there (`Trips.everywhere`). They never go in `data/list.json`. None of it does anything on the live site's address (`ABROAD` in `js/trips.js`). Another country is a line in `LANDS`, and a few places that say "japan" by name.
+- **Towns for the search** are the stations (`towns` in `content/visit/chigasaki.json`, from Japan's own address search) and the districts that the places are in. Japanese works as well, and so do the places' own names.
+- **On the trip,** distances are in miles and kilometres, and sunset is by the clock there. In their own country the button is Directions. In the other it's a quiet link, "See the route on Google Maps" (22:53), until "Go in second sight" is built.
+- **Places with no directions** (`noway` in `content/visit/chigasaki.json`, with what its Visiting says, and a 1 if it's private): the tanuki's grave, the two Jizo at people's homes, Omoyo's well and the old woman's rock. They can be stops, but Google's link leaves them out, and so does every tray.
+- **Not done:** real visiting notes, "Go in second sight", invitations by email and a kept copy for when there's no signal (a link can be sent), and suggested trips.
+- The test is `python3 tools/test/abroad.py`, as somebody here and somebody in Chigasaki.
+
 ## Stops that a page doesn't know
 
 James, 1 January 2027, 22:53. The planner used to drop any stop that it couldn't find, and save the trip without it. The two sites share their accounts, so a trip in Japan made on the test site would have come back empty from the live one. It could also happen here if the list of old stones didn't load. **Now every stop is kept,** and the trip says "2 of the stops aren't on this map." Anything that changes a trip's stops goes through `Trips.knit`, so never save a list of only the ones that were found. `python3 tools/test/trips.py` tries all of it.
@@ -1270,7 +1283,7 @@ James, 1 January 2027, 20:42: "what it stops and what it starts and what it allo
 - **Only the portal moves anybody** (`hi-at`, set when a crossing ends and by Second sight at either end). Opening the other island's map shows it and doesn't move them. After six hours away they're back at their own end (20:58).
 - **Their own end** is the side they first crossed from, and before that the phone's time zone. Nobody is asked.
 - **Nothing that goes by where the phone is, while they're across** (20:56: "I shouldn't be allowed to do that"): the lantern, Near me and Directions. `body.far` in `css/base.css`. At their own end it all works, anywhere in Japan included.
-- **At the Japan end** (`body.abroad`): the Almanac and the Fireside tales are out of the bar, which closes up to Map, Second sight and Trips (21:01); a tale opened some other way, and a place's own page, lose "See it on the map" (20:57: "are there any links out to the UK site from there that might confuse things?"); and any other link to a place here opens its own page to read. No road trips to places in Japan.
+- **At the Japan end** (`body.abroad`): the Almanac and the Fireside tales are out of the bar, which closes up to Map, Second sight and Trips (21:01); a tale opened some other way, and a place's own page, lose "See it on the map" (20:57: "are there any links out to the UK site from there that might confuse things?"); and any other link to a place here opens its own page to read. Road trips can be planned in either country from either end: "Trips in Japan".
 - **The first crossing is free, there and back. After that it takes an account to set off from their own side** (20:57). Coming back never does (`owes` in `js/crossing.js`).
 - **A ghost scanned from a chair counts in the other country** (20:58: "it's unlikely that you're ever going to go there"), and is listed on Your Haunted Isles under the town's name (`away` in `js/veil-reading.js`). In their own country they still have to go there.
 - None of this does anything on the live site's address.
@@ -1305,7 +1318,7 @@ James, 1 January 2027, 14:59: "if you've discovered it, maybe it goes onto your 
 - **Only one is kept: the one on their own side,** which is the side they first crossed from. Nobody is asked. "Start from Chigasaki instead" on Your Haunted Isles changes it. If two phones disagree, the newest wins. Somebody who crossed before this was kept goes by their phone's time zone (`door` in `js/trips.js`).
 - **Nothing hints at it until they've crossed,** and it's left off on the live site's address (`D_` in `js/ferry.js`). Its name and where it starts come from `data/doors/`, so a new portal needs no new code there. `.portal` is in `css/app.css` and `css/ferry.css`: change both together.
 - **Their own end also settles the bar.** Somebody whose own end is Japan goes round Dover from a chair, so at this end their Second sight is `visit-dover.html`, which never asks where they are. `window.Island` says which island a page is being looked at from, and which map is theirs.
-- **Places kept in Chigasaki are listed on Your Haunted Isles under the town's name** (`away` in `js/trips.js`). Japan's list is only fetched for somebody who has kept something that isn't on the map here. They aren't on Places, and can't go on a road trip yet.
+- **Places kept in Chigasaki are listed on Your Haunted Isles under the town's name** (`away` in `js/trips.js`). Japan's list is only fetched for somebody who has kept something that isn't on the map here. They aren't on Places.
 - **Not done:** carrying on from the last place they stood over there. That's in `js/veil-visit.js`.
 
 ## The land in lights
