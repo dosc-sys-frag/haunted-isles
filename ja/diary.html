@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>幽霊日記 | The Haunted Isles</title>
+<meta name="theme-color" content="#0d100f">
+<link rel="icon" href="favicon.ico?v=70f2392e" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=7d8eb73b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d2b038fe">
+<link rel="manifest" href="site.webmanifest?v=3ef9d5fb">
+<link href="css/base.css?v=4fa980a3" rel="stylesheet">
+<link href="css/read.css?v=8b64d744" rel="stylesheet">
+<meta name="robots" content="noindex">
+<script src="ja/words.js?v=e35f2412"></script>
+<script src="ja/words-veil.js?v=0b0c3426"></script>
+<script src="js/ja.js?v=3379e2cf"></script>
+<link href="css/ja.css?v=77e9fbe3" rel="stylesheet">
+</head>
+<body class="page" data-page="diary">
+<main>
+<section class="view"><div class="wrap"><h1>幽霊日記</h1><section id="diary"><p class="dy-back"><a href="account.html">← あなたの Haunted Isles</a></p><div class="dy-head"><div id="dybook"></div><div class="dy-do"><p id="dynone" hidden>まだ何も書かれていません。見たものを書いたり、旅でメモをとったりすると、ここに並びます。</p><p class="dy-q" id="dyform"><button type="button" class="dbtn" id="dynew">日記に書く</button><a href="ghost-guide.html">幽霊を見たときは（英語）</a></p></div></div>
+<form class="dy-page dy-write" id="notes" autocomplete="off" hidden>
+<h3 id="n-date"></h3>
+<p class="dy-line" id="n-line" hidden>書いたものは、そのまま幽霊日記に残ります。書き終えたら、渡し守に送ってください。</p>
+<div id="n-scan"></div>
+<label for="n-what">何がありましたか</label><textarea id="n-what" rows="7"></textarea>
+<label for="n-where">どこにいましたか</label><input id="n-where" type="text">
+<div class="ph" id="n-pics"></div>
+<label class="dy-add" id="n-add">写真を加える<input type="file" accept="image/*" multiple></label>
+<details id="n-more"><summary>もっと詳しく書く</summary>
+<label for="n-when">日にちと時刻は</label><input id="n-when" type="text">
+<label for="n-who">ほかに誰がいて、何に気づきましたか</label><textarea id="n-who" rows="2"></textarea>
+<label for="n-like">何が見え、聞こえ、におい、感じましたか</label><textarea id="n-like" rows="2"></textarea>
+<label for="n-story">その場所の話を、前に聞いたことがありましたか</label><textarea id="n-story" rows="2"></textarea></details>
+<div class="dy-sent" id="n-sent" hidden role="status"><img class="coin" src="img/coin.svg" width="120" height="120" alt=""><div><h4>渡し守が受け取りました。</h4><p>あなたの幽霊日記にも残っています。</p></div></div>
+<p class="dy-done"><button type="submit" class="ok">完了</button><button type="button" id="n-tell">渡し守に送る</button><button type="button" id="n-share">誰かに送る</button><span id="n-msg" role="status"></span></p>
+<div class="dy-tell" id="n-send" hidden><h4>渡し守に送る</h4><label for="t-name">載せてもよいお名前（なくてもかまいません）</label><input id="t-name" type="text" maxlength="80" autocomplete="given-name"><label class="dy-tick"><input type="checkbox" id="t-show"><span>選ばれたら、サイトに載せてもかまいません</span></label><p class="dy-done"><button type="button" class="ok" id="t-go">送る</button><button type="button" id="t-no">今はやめておく</button><span id="t-msg" role="status"></span></p></div>
+</form>
+<div id="dylist"></div></section></div></section>
+</main>
+<noscript><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="almanac.html">Almanac</a> <a href="hidden-land.html">The hidden land</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="themes.html">Suggested trips</a> <a href="veil.html">Second sight</a> <a href="sightings.html">Seen a ghost?</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
+<script src="js/pics.js?v=6a7ea0fd"></script>
+<script src="js/ui.js?v=4ddee4a0"></script>
+<script src="js/nav.js?v=9aacb50d"></script>
+<script src="js/trips.js?v=9ed11fc5"></script>
+<script src="js/diary.js?v=4ec2bce5"></script>
+<script src="js/account.js?v=2ce9c0b3"></script>
+<script src="js/veil-reading.js?v=8d2c17af"></script>
+<script src="js/seen.js?v=6ac366e3"></script>
+</body>
+</html>
