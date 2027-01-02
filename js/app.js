@@ -286,6 +286,8 @@
   const veilLink = () => '<p class="golink byv"><a href="' + (ISLE ? ISLE.veil : "veil.html") + '">' + ICON.veil + "Use your second sight</a></p>";
   /* what can be done with a place, side by side (James, 28 December) */
   const gos = (h) => '<div class="gos">' + h + "</div>";
+  /* going to look at a place in Second sight without being there. Only words, in the amber, with the eye (James, 2 January 2027, 08:54: "where it's just really the orange rather than the capsule around it"). It was wrong to send anybody to Second sight from a place while it only showed what was round them (28 December). Test site only, until he says so. ADDING.md, "Wander" */
+  const wander_ = (p, quiet) => (DOOR && !ISLE && !(window.Island || {}).far ? '<a class="wander' + (quiet ? " quiet" : "") + '" href="veil.html?wander=' + p.id + '">' + ICON.veil + "<span>Wander here</span></a>" : "");
   const goLink = (url) => '<p class="golink"><a href="' + url + '" target="_blank" rel="noopener">' + ICON.go + "Directions</a></p>", goTo = (x) => goLink("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=" + x.lat + "," + x.lon);
   /* a place opened from a ley or an old road goes back to it; set just before the place is opened, and used once */
   /* the page that sent them here, if one did just now: its name, and its address with everything that was chosen on it. Forgotten as soon as the map's own list is opened */
@@ -335,7 +337,7 @@
     head.innerHTML = "<span><b>" + esc(x.n) + "</b><small>" + esc(x.pl || "") + '</small></span><span class="cd-step"><button type="button" data-by="-1" aria-label="The place before"' + (i ? "" : " disabled") + ">" + ARROW[0] + '</button><button type="button" data-by="1" aria-label="The next nearest place"' + (i < cardList.length - 1 ? "" : " disabled") + ">" + ARROW[1] + "</button></span>";
     head.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { const q = cardList[cardAt + +b.dataset.by]; if (q) openCard(q); }));
     /* the middle size and not the small one (_t), which is cut to another shape: the big picture carries on from this one when the card's pulled up, and the two have to be the same picture (James, 1 January 2027: it "moves the image slightly") */
-    const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + (x.im ? x.im.f + "_m.webp" : pc + ".jpg") + '"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go"><button type="button" class="cd-read" data-a="read">Read about it</button>' + "</div>");
+    const c = el("div", "card", '<button type="button" class="cd-row" data-a="read">' + (pc ? '<span class="ph"><img src="img/' + (x.im ? x.im.f + "_m.webp" : pc + ".jpg") + '"' + (window.Trips && x.im ? Trips.at(x.im) : "") + ' alt=""></span>' : "") + '<span><span class="eyebrow">' + kind + '</span><span class="cd-tag">' + esc(tag || "") + '</span></span></button><div class="cd-go">' + (o.t === "p" && wander_(x) ? wander_(x) + '<button type="button" class="cd-link" data-a="read">Read about it</button>' : '<button type="button" class="cd-read" data-a="read">Read about it</button>') + "</div>");
     c.querySelectorAll('[data-a="read"]').forEach((b) => b.addEventListener("click", readCard));
     body.textContent = ""; body.appendChild(c); body.scrollTop = 0; setSnap(keep ? "slim" : "card");
     if (o.t === "p") { spot(null); highlight(x.id, null); } else { highlight(null, null); spot(x); }
@@ -380,7 +382,7 @@
     if (window.Grades) h += Grades.strip(p.g, esc);
     h += Entry.story(p);
     if (window.Grades) h += Grades.facts(p.g, esc);
-    h += Entry.visit(p) + gos((window.Trips ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + ((window.Island || {}).far || p.noway ? "" : goTo(p)));
+    h += Entry.visit(p) + gos((wander_(p) ? '<p class="golink">' + wander_(p, true) + "</p>" : "") + (window.Trips ? '<p class="golink"><button type="button" data-a="trip"' + (p.tale ? "" : ' class="warm"') + ">" + ICON.trip + "Add to a road trip</button></p>" : "") + ((window.Island || {}).far || p.noway ? "" : goTo(p)));
     h += onLines(p.id);
     h += '<h3>Nearby</h3><div class="near">' + p.near.map((n) => { const o = byId[n[0]]; return '<button type="button" data-go="' + o.id + '"><span>' + esc(o.n) + "</span><small>" + miles(n[1]) + "</small></button>"; }).join("") + "</div>" + Entry.src(p);
     const c = el("div", null, h); w.appendChild(c);
@@ -404,6 +406,7 @@
   const TRIPLINK = '<p class="golink"><button type="button" class="warm" data-a="trip">';
   function tripButton(c, id) {
     const tb = c.querySelector('[data-a="trip"]'); if (tb) tb.addEventListener("click", () => Trips.choose({ ids: [id], by: anyPlace }));
+    try { if (tb && sessionStorage.getItem("hi-add") === id) { sessionStorage.removeItem("hi-add"); setTimeout(() => tb.isConnected && tb.click(), 600); } } catch (e) { /* private window */ }   /* sent here from Second sight to put it on a trip (js/veil.js) */
   }
   /* arrows for the lowered card of what has no card of its own (James, 30 December 2026: "there should be arrows, even on the collapse state"). A ley has its own beside the way back, so these show only while it's low. Everything else has them at every height ("hollow ways don't seem to have arrows on, and they should do") */
   function lowArrows(prev, next, always) {
