@@ -11,14 +11,12 @@ window.Diary = (function () {
   const run = (mode, f) => db().then((d) => new Promise((ok, no) => { const t = d.transaction("e", mode), q = f(t.objectStore("e")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }));
   /* one entry: { key: "trip/place", k: trip, id: place, t: words, p: [pictures], at } */
   const range = (k) => IDBKeyRange.bound(k + "/", k + "/\uffff");
-  /* p0: its pictures when it was read, for put() */
   const as_ = (a) => a.map((e) => Object.assign(e, { p0: (e.p || []).slice() }));
   const all = (k) => run("readonly", (s) => s.getAll(range(k))).then(as_).catch(() => []);
   /* how many notes there are, for the count in the menu (js/nav.js), which can't open the diary itself */
   const tally = (x) => run("readonly", (s) => s.getAll()).then((a) => { localStorage.setItem("hi-notes", a.filter((e) => (e.t || "").trim() || (e.p || []).length).length); dispatchEvent(new Event("hi-kept")); }).catch(() => {}).then(() => x);
   const turn = (key, f) => db().then((d) => new Promise((ok, no) => { const t = d.transaction("e", "readwrite"), s = t.objectStore("e"), q = s.get(key); q.onsuccess = () => { const x = f(q.result); if (x) s.put(x); else s.delete(key); }; t.oncomplete = () => ok(); t.onerror = t.onabort = () => no(t.error); }));
-  /* one that came from another device while this page was open isn't lost */
-  const put = (e) => { e.key = e.k + "/" + e.id; e.at = Date.now(); return turn(e.key, (m) => { const had = e.p0 || []; for (const x of (m && m.p) || []) if (!had.includes(x) && !e.p.includes(x)) e.p.push(x); const { p0, ...x } = e; return e.t || e.p.length || (window.Account && Account.has()) ? x : null; }).then(() => { e.p0 = e.p.slice(); if (window.Account) Account.nudge(); return tally(); }); };
+  const put = (e) => { e.key = e.k + "/" + e.id; e.at = Date.now(); return turn(e.key, (m) => { for (const x of (m && m.p) || []) if (!(e.p0 || []).concat(e.p).includes(x)) e.p.push(x); const { p0, ...x } = e; return e.t || e.p.length || (window.Account && Account.has()) ? x : null; }).then(() => { e.p0 = e.p.slice(); if (window.Account) Account.nudge(); return tally(); }); };
   const every = () => run("readonly", (s) => s.getAll()).then(as_).catch(() => []);
   /* words that came from another device. The pictures added on this one stay. */
   const set = (k, id, t, at) => run("readonly", (s) => s.get(k + "/" + id)).then((m) => run("readwrite", (s) => s.put({ key: k + "/" + id, k, id, t, p: (m && m.p) || [], at }))).then(tally);

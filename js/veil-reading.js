@@ -109,5 +109,5 @@ window.Reading = (function () {
     let w; const go = () => { w = new IntersectionObserver((E) => E.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" }); L.forEach((v) => w.observe(v)); requestAnimationFrame(step); };
     if (window.Ghosts) return go(); const s = document.createElement("script"); s.src = lib.href; s.onload = go; document.head.append(s);
   }
-  return { show, folds, of, book, lines, has, keep, saw, glimpse, glimpsed: far_off, waiting: () => !!took, all, mine, away, CLASS };
+  return { show, folds, of, book, lines, has, keep, saw, glimpse, glimpsed: far_off, none: () => (took ? '<section><div class="fh-h"><h2>Ghosts you\u2019ve scanned</h2></div></section>' : ""), all, mine, away, CLASS };
 })();

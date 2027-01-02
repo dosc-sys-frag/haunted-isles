@@ -21,42 +21,39 @@ window.Account = (function () {
   /* signing out leaves everything where it is. If somebody else then signs in here, they start with a clean page. */
   async function own(id) { let was = ""; try { was = localStorage.getItem("hi-owner") || ""; } catch (e) {} if (was && was !== id) await wipe(); try { localStorage.setItem("hi-owner", id); } catch (e) {} }
   async function out() { const c = await client(); await sync(); try { await c.auth.signOut({ scope: "local" }); } catch (e) {} try { localStorage.removeItem(AUTH); } catch (e) {} user = null; }
-  async function gone() { const c = await client(); if (!(await who()) || !(await pics_().then((x) => x.burn()).catch(() => false))) return false; const { error } = await c.rpc("delete_me"); if (error) return false; try { await c.auth.signOut({ scope: "local" }); localStorage.removeItem(AUTH); localStorage.removeItem("hi-owner"); } catch (e) {} user = null; await wipe(); return true; }
+  async function gone() { const c = await client(); if (!(await who()) || !(await (await pics_()).burn())) return false; const { error } = await c.rpc("delete_me"); if (error) return false; try { await c.auth.signOut({ scope: "local" }); localStorage.removeItem(AUTH); localStorage.removeItem("hi-owner"); } catch (e) {} user = null; await wipe(); return true; }
 
   const ms = (s) => new Date(s).getTime(), iso = (n) => new Date(n).toISOString();
   async function sync() {
     if (busy) return busy; if (!(await who())) return false;
     return (busy = (async () => {
-      let changed = false, fine = true; const uid = user.id, gave = (r) => { if (r.error) { fine = false; console.warn("sync", r.error.message); } };   /* one refusal doesn't stop the rest */
+      let changed = false, fine = true; const uid = user.id, gave = (r) => { if (r.error) fine = false; };
       const [F, T, D] = await Promise.all([sb.from("favourites").select("place_id,kept,updated_at"), sb.from("trips").select("k,name,trip_date,who,stops,gone,updated_at"), sb.from("diary").select("k,place_id,words,pics,updated_at")]);
       for (const r of [F, T, D]) if (r.error) throw r.error;
       /* favourites */
       const f = read("hi-favs", {}), up = [], seen = new Set();
       F.data.forEach((r) => { seen.add(r.place_id); const m = f[r.place_id], t = ms(r.updated_at); if (!m || t > m[0]) { if (!m || !!m[1] !== r.kept) changed = true; f[r.place_id] = [t, r.kept ? 1 : 0]; } else if (m[0] > t) up.push(r.place_id); });
       Object.keys(f).forEach((id) => { if (!seen.has(id)) up.push(id); }); write("hi-favs", f);
-      if (up.length) gave(await sb.from("favourites").upsert(up.filter((id) => /^[a-z0-9]{1,40}$/.test(id)).map((id) => ({ user_id: uid, place_id: id, kept: !!f[id][1], updated_at: iso(f[id][0]) }))));
+      if (up.length) gave(await sb.from("favourites").upsert(up.filter((id) => id.length < 41).map((id) => ({ user_id: uid, place_id: id, kept: !!f[id][1], updated_at: iso(f[id][0]) }))));
       /* trips */
       let t = read("hi-trips", []); if (!Array.isArray(t)) t = []; const by = Object.fromEntries(t.map((x) => [x.k, x])), tu = [], ts = new Set();
       T.data.forEach((r) => { ts.add(r.k); const m = by[r.k], at = ms(r.updated_at); if (!m || at > m.t) { by[r.k] = { k: r.k, n: r.name, d: r.trip_date || "", w: r.who, s: r.stops, t: at }; if (r.gone) by[r.k].gone = 1; changed = true; } else if (m.t > at) tu.push(r.k); });
       Object.keys(by).forEach((k) => { if (!ts.has(k)) tu.push(k); }); write("hi-trips", Object.values(by));
       if (tu.length) gave(await sb.from("trips").upsert(tu.map((k) => { const x = by[k]; return { user_id: uid, k, name: x.n || "", trip_date: x.d || null, who: x.w || "", stops: x.s || [], gone: !!x.gone, updated_at: iso(x.t) }; })));
-      /* the diary: its words, and then its pictures */
       if (window.Diary) {
         const mine = Object.fromEntries((await Diary.every()).map((e) => [e.k + "/" + e.id, e])), du = [], ds = new Set();
         for (const r of D.data) { const key = r.k + "/" + r.place_id, m = mine[key], at = ms(r.updated_at); ds.add(key); if (by[r.k] && by[r.k].gone) continue; if (!m || at > m.at) { if ((m ? m.t : "") !== r.words) { await Diary.set(r.k, r.place_id, r.words, at); changed = true; } } else if (m.at > at && m.t !== r.words) du.push(m); }
         Object.keys(mine).forEach((key) => { if (!ds.has(key) && mine[key].t) du.push(mine[key]); });
         if (du.length) gave(await sb.from("diary").upsert(du.map((e) => ({ user_id: uid, k: e.k, place_id: e.id, words: e.t.slice(0, 20000), updated_at: iso(e.at) }))));
-        try { const L = await Diary.every(); if (L.some((e) => (e.p || []).length) || D.data.some((r) => r.pics && r.pics.length) || localStorage.getItem("hi-pics")) { if (await (await pics_()).sync(D.data, by, L)) changed = true; } } catch (e) { fine = false; console.warn("pictures", e && e.message); }
-        const dead = Object.values(by).filter((x) => x.gone && D.data.some((r) => r.k === x.k)).map((x) => x.k); if (dead.length) { const old = D.data.filter((r) => dead.includes(r.k) && r.pics && r.pics.length); if (old.length) await (await pics_()).lose(old); await sb.from("diary").delete().in("k", dead); }
+        try { const L = await Diary.every(); if ((L.some((e) => e.p0.length) || D.data.some((r) => r.pics)) && (await (await pics_()).sync(D.data, by, L))) changed = true; } catch (e) { fine = false; }
+        const dead = Object.values(by).filter((x) => x.gone && D.data.some((r) => r.k === x.k)).map((x) => x.k); if (dead.length) { const old = D.data.filter((r) => dead.includes(r.k) && r.pics); if (old.length) await (await pics_()).lose(old); await sb.from("diary").delete().in("k", dead); }
       }
       await guide();
       if (changed) dispatchEvent(new Event("hi-synced")); return fine;
     })().catch((e) => { console.warn("sync", e && e.message); return false; }).finally(() => { busy = null; }));
   }
-  /* ADDING.md, "Pictures in the diary" */
-  const ME = document.currentScript ? document.currentScript.src : "js/account.js"; let album = null;
-  const pics_ = () => album || (album = new Promise((ok, no) => { const x = document.createElement("script"); x.src = ME.replace("account.js", "pictures.js"); x.onload = () => ok(Pictures(sb, () => user)); x.onerror = () => { album = null; no(new Error("offline")); }; document.head.append(x); }));
-  /* how many pictures haven't got to the account yet */
+  const ME = document.currentScript.src; let album = null;
+  const pics_ = () => album || (album = new Promise((ok, no) => { const x = document.createElement("script"); x.src = ME.replace("account.js", "pictures.js"); x.onload = () => ok(Pictures(sb, () => user)); x.onerror = () => { album = null; no(Error()); }; document.head.append(x); }));
   const left = () => +read("hi-pics-left", 0) || 0;
   /* The spirit guide (js/veil-pet.js keeps him in hi-swimmer). K.at is when somebody last did something with him. Without it he's only just been made and nobody has touched him, so he's never sent, and never put over one that has.
      The same guide on two devices: newest wins. Two different ones, because he was looked after here before they signed in: the one that's been fed more stays out, and the other is put away with the saved ones */

@@ -33,6 +33,6 @@ window.Pictures = function (sb, me) {
   async function burn() {
     try { const look = async (at) => { const { data, error } = await box_().list(at, { limit: 1000 }); if (error) throw error; return data; }; for (const a of await look(me().id)) for (const b of await look(me().id + "/" + a.name)) { const at = me().id + "/" + a.name + "/" + b.name, L = (await look(at)).map((x) => at + "/" + x.name); if (L.length && !(await shed(L))) return false; } return true; } catch (e) { return false; }
   }
-  const lose = (rows) => shed(rows.flatMap((r) => r.pics.map((h) => spot_(r.k, r.place_id, h))));
+  const lose = (rows) => { const L = rows.flatMap((r) => r.pics.map((h) => spot_(r.k, r.place_id, h))); return L.length ? shed(L) : true; };
   return { sync, burn, lose };
 };

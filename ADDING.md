@@ -337,6 +337,7 @@ James said three more times that he couldn't see the sea at Chigasaki (18:58, 21
 James, 2 January 2027, 13:24. They used to stay on the phone they were added on. Now each goes to the account as a file of its own, in the private bucket `diary` in Supabase, at `<person>/<trip or sighting>/<place>/<what's in it>.jpg`, and `pics` on the diary's row lists them. `js/pictures.js` does it, last, so that a picture that won't go never stops the words or the trips.
 
 - **`js/pictures.js` is fetched with `js/account.js`'s mark on its address,** so a change to it needs something changed in `js/account.js` as well, or phones keep the old one.
+- **`pics_` and `left` in `js/account.js`** are the way in to it.
 - **`hi-pics` is what this device and the account agreed on last time.** It's how a new picture is told from one that was deleted on another phone. Don't clear it by itself.
 - **The list only changes if it's still what was read,** so two phones at once can't lose each other's. `put()` in `js/diary.js` does the same for a page that was open while one arrived.
 - **Limits:** 2 MB each and 300 for each person, and the free plan holds a gigabyte in all, about 3,000 pictures. Past that the diary says that some haven't been saved, and they stay on the phone.
