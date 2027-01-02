@@ -9,7 +9,7 @@ window.Trips = (function () {
   const favs = () => read("hi-favs", {});
   const isFav = (id) => { const f = favs()[id]; return !!(f && f[1]); };
   const setFav = (id, on) => { const f = favs(); f[id] = [now(), on ? 1 : 0]; write("hi-favs", f); tell(); return on; };
-  const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1] && !/^(coin(star|knucker|brigidwell|scarborough|shovell|carabrownie)$|scan|door)/.test(id))   /* what js/coins.js and js/veil-reading.js keep beside them */.sort((a, b) => f[b][0] - f[a][0]); };
+  const favIds = () => { const f = favs(); return Object.keys(f).filter((id) => f[id][1] && !/^(coin(star|knucker|brigidwell|scarborough|shovell|carabrownie)$|scan|glimpse|door)/.test(id))   /* what js/coins.js and js/veil-reading.js keep beside them */.sort((a, b) => f[b][0] - f[a][0]); };
 
   /* their portal: ADDING.md, "Your portal" */
   const door = () => { const f = favs(), K = Object.keys(f).filter((k) => /^door/.test(k)), on = K.filter((k) => f[k][1]).sort((a, b) => f[b][0] - f[a][0])[0]; if (on) return on.slice(4); if (K.length) return ""; try { if (!localStorage.getItem("hi-crossed")) return ""; return Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo" ? "dover" : "chigasaki"; } catch (e) { return ""; } };

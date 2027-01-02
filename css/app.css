@@ -298,3 +298,7 @@ p.whatis{margin:4px 2px 16px;color:#d9d2c0;line-height:1.5}details.whatis{margin
 .portal-at span{position:absolute;left:0;bottom:60px;/* above it, because the map writes a place's name below its light */transform:translateX(-50%) scale(var(--k,1));transform-origin:50% 100%;white-space:nowrap;font:400 1.02rem/1.2 "IM Fell English",Georgia,serif;color:#aef7d2;text-shadow:0 0 2px #0a1214,0 0 4px #0a1214,0 1px 7px #0a1214;opacity:0;transition:opacity .6s}.portal-at.named span{opacity:1}
 /* a pinch anywhere on the map's page is for the map. One that began on a button, the search box or the portal made the whole page bigger, and it stuck (James, 1 January 2027, 22:31) */
 body:has(#map){touch-action:pan-x pan-y}
+
+/* Wander here: only words, in the amber, with the eye beside them, and as easy to hit as any button (James, 2 January 2027). Beside it on a place's small card, Read about it is a plain link */
+.wander{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#ffcf87;text-decoration:none;font-size:1rem}.wander svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.golink a.wander.quiet{color:var(--wisp);text-decoration:underline}
+.cd-link{min-height:44px;padding:0;border:0;background:none;color:var(--wisp);font-size:1rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}

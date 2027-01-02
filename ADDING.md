@@ -374,6 +374,10 @@ James, 29 December 2026, 13:49: "if someone is on the same page as a likely link
 3. **The one page that's most likely next,** six seconds after everything has gone quiet. It's the map, unless the page says otherwise (`js/nav.js`).
 4. **Whatever a finger or a mouse is on goes ahead of all of it,** for any link inside the site. A card that opens on the map brings that place's story.
 
+**What a page marks `rel="later"` isn't fetched ahead** (2 January 2027). A finger on Second sight used to bring the spirit guide and the minecart as well, 717 KB where it's 404 now, and every look at Places brought the almanac's drawings. The one exception is `wordsfile`, which Second sight wants straight away.
+
+**The portal is made ready in three steps** (James, 2 January 2027, 08:30: "loading things intelligently"). `Doorway()` in `js/portal.js` brings the crossing when somebody is near enough to touch the portal: close in on the map, its card open in Second sight, on the flight to Dover, or once the land is down at either end. `bring()` in `js/crossing.js` brings the far end while they're on the way there. And the ground at both ends is ours (`img/ground/`, made by `tools/ground.py`), with the same dots as the far-off server's, which is still asked if ours doesn't answer. **Run `tools/ground.py` again for a new end, or if where somebody arrives moves by more than a mile,** and then build.
+
 Nothing is fetched ahead when the phone is saving data, or on a very slow line. Don't add lists of pages to fetch just in case: people pay for them, and what they want ends up waiting behind them.
 
 ## How the veil loads
@@ -812,12 +816,12 @@ The ghost face and the picture of the place on a place page are information, not
 - **The weather** is MET Norway's, asked for only once a town is given, and kept for half an hour at least. Its credit has to stay. A place that belongs to a kind of weather goes in `WX` in `tools/almanac.py`, once its story has been read, and only if it wouldn't have happened without that weather.
 - **A ghost with a night of its own** is left out of "Nearest" on every other night. That comes from the calendar.
 
-## Counting visits
+## Google Analytics
 
 James, 2 January 2027, asked for Google Analytics. It's `js/stats.js`, fetched last by `js/nav.js` on every page with the menu.
 
-- **The measurement ID goes in one place,** `ID` at the top of `js/stats.js`. While it's empty the live site does nothing. The test site shows the question and never counts anybody.
-- **Nothing is asked of Google until somebody says yes.** The two buttons look the same. The answer is kept for six months (`hi-stats` in the browser), and the privacy page shows it and lets them change it.
+- **The measurement ID goes in one place,** `ID` at the top of `js/stats.js`. While it's empty the live site does nothing, and the privacy page keeps saying that there are no cookies (`_GA` in `tools/pages.py`), so none of it can go live early. The test site shows the box and never counts anybody. After putting the ID in, run `tools/build.py` and change the date at the top of the privacy page.
+- **Nothing is asked of Google until somebody says yes.** The two buttons look the same. The box is worded like any other site's (James, 2 January 2027, 09:20: "We're making people think more about the page views than we actually need to"). The answer is kept for six months (`hi-stats` in the browser), and the privacy page shows it and lets them change it.
 - **Only a page's address and title are sent,** never what comes after `#` or `?`, because a trip's link holds its name, its date and who's going. A page whose title has something of the visitor's in it needs a plain title in `TITLE`.
 - **"Enhanced measurement" stays off in Google Analytics.** It sends whole addresses and what's typed in search boxes by itself.
 - It isn't asked over the title screen, Second sight or a Fireside tale.
@@ -1231,8 +1235,17 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 | Go somewhere | Walk | Touch the ground, or a light | The same |
 
 - **"Level" and "ahead" are however the phone was being held** (`feel`, `look` in `js/veil-visit.js`), so it works in a lap, or overhead in bed. Only the change from one moment to the next counts. Out there they're the real ones (`live()` in `js/veil.js`), and nothing about that has changed.
+- **Sitting up** (`level`, same file): held upright and still for a second with the view well off, the view eases round to where the phone really points, and from then on the two agree. James, 2 January 2027, 09:12, chose this over a "Look level" button. Lowering it to a lap again isn't corrected, because that's also how somebody looks down.
 - **An iPhone asks about motion at the first touch,** because it only answers from one.
 - **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
+
+### The drummer boy
+
+James, 1 January 2027, 21:33: he "doesn't walk across the battlements properly", and "his drumming comes and goes and glitches in and out when you're near him". Half of his path was along the face of Peverell's Tower, which is higher than he was, so he went through it. Now it's 71 metres of the outer wall and nothing else (`content/walls/dover.json`). His feet go by the top of the wall as it's drawn (`upon` in `js/veil.js`, `top` in `js/veil-walls.js`), and not by the ground under it. He strides in time with the drum (`stride` in `js/veil-ghosts.js`), and turns round at the end over a second or so (`faces`).
+
+The drum is set a second ahead by the sound's own clock (`drumming`). Each tap used to wait for a picture to be drawn, so a slow one lost it. Within 65 metres it never stops. Further off it still breaks off for 7 seconds in 27, and comes again further along.
+
+From a chair they're led to his own height (`hi`), and go along with him about 11 metres off to one side of the wall until they turn away (`step` in `js/veil-visit.js`). Anything else with a path of its own (`go`) does the same. `tools/test/visit.py` has him.
 
 ### One portal, the same everywhere
 
@@ -1254,7 +1267,17 @@ At Chigasaki the portal is at the end of the old bridge, as the crossing has it.
 
 ### The edge
 
-James, 22:49: "a wall of mist, swirling and transparent in places and not just a grey solid wall". `edge()` in `js/veil-visit.js` says how far they can go in each direction: 0.6 of a mile past whatever's furthest that way, and at least `rim` miles (`content/visit/ID.json`) where there's nothing. So nothing is out of reach. `js/veil-edge.js` draws the mist from about three quarters of a mile off, and only a touch on the ground is stopped by it.
+James, 1 January 2027, 22:49: "a wall of mist, swirling and transparent in places and not just a grey solid wall". 2 January, 08:11: "It jumps when you get closer to it... have a little bit more depth and slow you down and get thicker as you go through it".
+
+- **Where:** `edge()` in `js/veil-visit.js` is how far they can go in each direction, about half a mile past whatever's furthest that way, and at least `rim` miles (`content/visit/ID.json`) where there's nothing. Nothing there is to see stands in the mist. Only a touch on the ground is stopped by it.
+- **What's seen** (`js/veil-edge.js`): a pale bank on the skyline from about a mile and a half, then six rows, one behind another, the first of them 470 metres before the edge. In the last 560 metres (`DEEP`) they're in it: everything dims, most the way that's out (`inside`), and the sound drops (`VeilSound.dull`).
+- **Nothing in it may switch on or off.** It jumped because half of the dark came on at once at 600 metres, a hill turned a piece off in one picture, and they stopped dead at about 90 miles an hour. Everything goes by distance now, and what a hill hides fades (`KEEP`).
+- **How fast** (`most_`): slower the deeper they are, from a run to a drift. At the edge they stop softly and are carried back about fifteen yards (`drift`).
+- **The words:** "Your spirit energy is running low." on the way in, and "Your spirit energy won't carry you any further. Turn back towards the portal." at the edge. They're his (1 January, 15:22), and they never mention the mist.
+
+### Pinching, everywhere in Second sight
+
+James, 2 January 2027, 08:12: "it doesn't pinch back out when you reverse the motion", and that it should be the same here and at Chigasaki. `zoom()` and the two fingers in `js/veil.js`. It goes from 0.55 of the ordinary view (`WIDE`) to 6 times. Turning the fingers round does something at once, even at either end. Zoomed in, it springs back by itself. Zoomed out, it stays. With the camera on, or lining up a photo, it stops at the ordinary view.
 
 ### Nothing black underfoot
 
@@ -1269,6 +1292,22 @@ On 1 January 2027 at 22:40 James still had "plenty of black parts and glitches".
 - Whoever's travelling is kept above the land as it's drawn in that picture (`drawn`), and not above what it's about to be.
 
 **What may come up on a tap:** only something with words, a picture or somewhere to go (`says` in `js/veil.js`). Japan's sun has its own sayings in `data/sunlore-japan.json`. **Nearest ghost** goes to hauntings and nothing else (`ghostly`), on the map here as well.
+
+## Wander: on the test site only
+
+James, 2 January 2027, 08:16: "I wonder if we should be able to have this universal across the entire country for people that just want to explore normally. I just don't think they'd be able to capture ghosts". **None of it goes live until he says so:** the switch, the links and the words are left off on the live site's address (`TRIAL` in `js/veil.js`, `DOOR` in `js/app.js`).
+
+- **The switch** is in ordinary Second sight, between the two dials and above the two round buttons (08:54: "build 2 above the big 2 buttons"). Wander goes off from where they are, and the same switch says Return while they're away. `js/veil-wander.js` turns it on and off. Getting about is `js/veil-visit.js`, the same as at the two ends of the portal, so what's under "Going round from a chair" goes for this too.
+- **`VIS` in `js/veil.js` comes and goes now.** It was set once, for a page that was always a visit. `window.VISIT` is still only for those two pages, and `window.WANDER` is for this. Anything that means "not where the phone is" asks `Veil.wandering()` as well.
+- **The phone's own position is kept and not used** while they're away (`here` in `js/veil.js`), and Return puts them wherever it says by then. Steps don't move them either.
+- **No edge and no mist:** the whole country is there. A ghost more than about three miles off is a moment in the dark and not a long glide (`hop`).
+- **Somebody whose phone won't say where it is** starts at one of a few well-known places (`BEGIN`).
+- **Glimpsed and caught** (08:18: "happy with glimpsed and caught"). A ghost scanned while wandering is kept as glimpsed: `glimpse` and its id, in `hi-favs` beside the scanned ones, so it goes with an account. Its story opens. Scanned in person it's caught, and `saw()` in `js/veil-reading.js` stops counting it as glimpsed. The card says where to go to catch it, and for somewhere private or unsafe it says that and sends nobody. Across the portal still counts as caught.
+- **Only in person:** the guide's food, coins for the ferryman, the camera, Near me.
+- **Wander here** is on a place's small card in the amber, as words with an eye and no outline (08:54: "it's just really the orange rather than the capsule around it"). On the full entry and a trip's stops it's a plain blue link, because those have an amber button already. It opens `veil.html?wander=ID`, which asks nobody where they are, and Return goes back to the card.
+- **The small map** has the coast, water and towns from the pieces of map that the sea is made from, so it works anywhere. It has no roads on it here.
+- **The foot of the screen is smaller** everywhere in Second sight, the two ends included (08:54: "can we slim down the bottom part of the UI at all?"): the round buttons are 64 across where they were 82.
+- **Checks:** `python3 tools/test/wander.py`.
 
 ## Land and sea in Second sight
 
@@ -1329,17 +1368,17 @@ James, 1 January 2027, 20:42: "what it stops and what it starts and what it allo
 - **A ghost scanned from a chair counts in the other country** (20:58: "it's unlikely that you're ever going to go there"), and is listed on Your Haunted Isles under the town's name (`away` in `js/veil-reading.js`). In their own country they still have to go there.
 - None of this does anything on the live site's address.
 
-## Ghosts that go somewhere: on the test site only
+## Ghosts that go somewhere
 
 James, 2 January 2027, 06:50: "Ghosts that go through a looped animation where they move laterally just look fake as they repeat the motion over and over, like the fox". 07:41: "make sure the other moving ghosts are updated next." The fox used to trot in, stop, look and fade inside a small box, and start again from the other side. Now it goes over the real land (`js/veil-roam.js`, which every page with Second sight fetches when there's somebody to be led to who travels). It's standing at its place when somebody gets there. After about a quarter of a minute it goes off into the dark, and it's back later by another way, chosen at random each time. It stands still while it's scanned and while its tag is up, and Scan brings it back at once if it's away. `js/ghosts-folk.js` only draws it, from how fast it's going and which way (`S.road`). Anywhere without land, as in a picture or by the minecart, it stands and looks about. `python3 tools/test/roam.py`.
 
-- **The black dogs, the riders and the coaches never stop** (`run` in `KIND`, `past` in `js/veil-roam.js`), so they need James's word before they're live. They're the same drawing as on the live site, gathering out of mist, going by and dissolving, about ten seconds at a time with one to four seconds between. Only the way they go is different: either side, nearer or further off, and now and then away into the distance or in from it. One's going by already when somebody arrives, and they keep going while they're scanned, with the tag following. For an hour or two they pulled up and stood, and James (2 January, 08:42 to 08:44) said "They're just sitting there now", "there's burnout, and they don't seem as sophisticated as the previous ones". They're made from photographs of a gallop, so never stand them still. Smaller or turned away, the same lights lie closer together and burn white, so they're dimmed (`thick_` in `js/veil-ghosts.js`). Put any change to them beside the live ones, frame by frame, before he sees it.
+- **The black dogs, the riders and the coaches never stop** (`run` in `KIND`, `past` in `js/veil-roam.js`), and they're live since 2 January 2027, 09:30 or so, at 0812f5193, with the Grey Lady (James, 09:12: "all the animations are good for the UK"). Japan's aren't live. To go back: 4c3bd5cad. They're the same drawing as before, gathering out of mist, going by and dissolving, about ten seconds at a time with one to four seconds between. Only the way they go is different: either side, nearer or further off, and now and then away into the distance or in from it. One's going by already when somebody arrives, and they keep going while they're scanned, with the tag following. For an hour or two they pulled up and stood, and James (2 January, 08:42 to 08:44) said "They're just sitting there now", "there's burnout, and they don't seem as sophisticated as the previous ones". They're made from photographs of a gallop, so never stand them still. Smaller or turned away, the same lights lie closer together and burn white, so they're dimmed (`thick_` in `js/veil-ghosts.js`). In `led` in `js/veil.js`, `l` and `z` have to be `let`: on the live site they were `const`, and the picture froze on arrival until that was changed. Put any change to them beside the live ones, frame by frame, before he sees it.
 - **The dog is black against a black land** ("I can't see them against the darker background that we now have"), so there's pale mist behind it and under it, a thin edge of cold light, a solid body and a brighter eye.
 - **The Grey Lady** goes over the land too, stopping and looking as the fox does.
 - **The line of lanterns** has its own way over the land, each lantern on its own ground (`lanterns` in `js/ghosts-folk.js`). From further off they're bigger and go faster than life.
 - **Oine's wheels** go by from either side, by a slightly different way each time, with a longer wait (`wheels` in `js/veil-visit.js`). **The kappa** comes up somewhere else each time and not always as far. **The serpent** only has a longer wait and a side chosen at random, because it's going to be drawn again.
 - **Left alone:** the white hare and the clown, which already chose at random; the drummer boy, who walks a real wall and is on another list; the will-o'-the-wisps, which wander and never repeat; and everybody who stands still.
-- **To go straight to one:** `veil.html?meet=leeds` here, on the test site only, and `visit-chigasaki.html?go=seimei` there. James, 08:13, of the ones here: "actually I like what you've done". He's still to say if they go live.
+- **To go straight to one:** `veil.html?meet=leeds` here, on the test site only, and `visit-chigasaki.html?go=seimei` there. James, 08:13, of the ones here: "actually I like what you've done"..
 - **To add another:** a line in `KIND`, its name in `going` in `js/veil.js`, and a drawing that reads `o.road` (how fast, `sx` for which way across the picture, and `q` for how far through it is). Nothing should ever be drawn sliding from side to side by the clock.
 
 ## The portal on the map: on the test site only
