@@ -182,7 +182,7 @@
       if (ac.state === "running") go(); else ac.resume().then(go, () => {});
     }
     function end(now) { if (!going) return; going = false; tell(); show(); const o = out, R = rows, x = ac; rows = []; o.gain.cancelScheduledValues(x.currentTime); o.gain.setTargetAtTime(0, x.currentTime, now ? 0.03 : 0.25); setTimeout(() => { R.forEach((l) => l.remove()); o.disconnect(); if (!going) x.suspend(); }, now ? 120 : 1300); }
-    const turn = () => { if (want() && going) { put(L, "hi-sound", "off"); end(); } else { put(L, "hi-sound", "on"); put(V, "hi-heard", "1"); if (window.SACore) begin(); else engine().then(begin, () => {}); } show(); };
+    const turn = () => { if (want() && going) { put(L, "hi-sound", "off"); end(); } else { put(L, "hi-sound", "on"); put(V, "hi-heard", "1"); if (window.SACore) { if (!going && SACore.renew) SACore.renew(); begin(); } else engine().then(begin, () => {}); } show(); };
     b.addEventListener("click", turn); row.addEventListener("click", turn); show();
     const touch = (e) => { if (going || !want() || (e.target.closest && e.target.closest("a,#site-snd,.sn-snd"))) return; begin(); }; ["pointerup", "touchend", "click", "keydown"].forEach((n) => addEventListener(n, touch, { passive: true }));
     if (want()) engine().then(begin, () => {});

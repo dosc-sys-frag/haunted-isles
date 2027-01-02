@@ -1268,6 +1268,18 @@ What was wrong: at Dover, over 700 metres away, it was always drawn on the skyli
 
 At Chigasaki the portal is at the end of the old bridge, as the crossing has it. It was 60 metres away. People arrive a little further back, so that Mount Fuji, the bridge and the portal are all in front of them. A touch on the swirl goes to the crossing's screen from however far off. Over 260 metres it used to set off on a journey to it as if it were a ghost, with the sound, Stop and a second, flat portal, and after Stop a touch anywhere near the middle set off again (James, 2 January 2027, 08:05). So nobody is ever led to the portal. One bad picture is skipped now (`tick` in `js/veil.js`), where it used to stop Second sight until the page was opened again: the water asked where somebody was before it was known (`place` in `js/veil-ground.js`). It's drawn from their real height, unlike the other lights, or it slid along in front of anybody going up to it. A touch on "The Bredenstone" or "The old bridge" opens its card.
 
+### The Portal button, and where Return goes
+
+James, 2 January 2027, 11:33 to 11:59. Where Wander's switch is at home, each end of the portal has a **Portal** button, back to where they came in (`home` in `js/veil-visit.js`). It was Return, always on, and there was nothing to turn off. "Wandering near Chigasaki" is under the small map, and is left out beside the portal. A card on the map of Japan has "Wander here" for somebody at that end (`visit-chigasaki.html?go=ID`). In Wander itself, **Return is always ordinary Second sight, where they're really standing,** also for somebody who came from a place's card (`afresh` in `js/veil.js`). Back goes to the card.
+
+### What's heard at the two ends
+
+James, 2 January 2027, 12:40. The map's whole night, as loud as it is there (`NIGHT` in `js/veil-sound.js`). Near the sea all of it goes, and by the water there's only the sea (`veer`, everywhere in Second sight). Ordinary Second sight still has the wind and an owl.
+
+### Sound after another app
+
+An iPhone stops the sound when somebody goes to another app, and can come back saying that it's playing with nothing to be heard. The first touch after coming back stops it and starts it properly (`back_` in `js/sounds.js`), and a sound button turned off and on makes a new engine (`renew`). Any new page that makes a sound uses `SACore.ctx()`, every time it starts.
+
 ### The small map
 
 `js/veil-chart.js` (James, 22:40: "a mini map that shows where you are"). Only to look at. A mile round them, with the way they're looking at the top. A touch makes it bigger, three miles with the towns' names. The coast, rivers and roads come from `tools/radar.py`, which is run by hand when an end is added.
@@ -1396,6 +1408,8 @@ James, 1 January 2027, 22:00: "I believe it actually says the word tap on it at 
 
 James, 1 January 2027, 20:42: "what it stops and what it starts and what it allows you to do and what it doesn't allow you to do." `js/nav.js` works it out once for every page and puts it in `window.Island`: `at` is the end they're at, `own` is their own end, and `far` is true when the map being looked at, or the end they're at, isn't their own.
 
+- **The map here is home for anybody from here** (James, 2 January 2027, 11:32: "It's got the reduced navigation as if it's in Chigasaki"). Opening `index.html` brings them back at once, so the bar with three in it is never on the map of these islands for them.
+- **The phone's clock says whose end is whose,** in these islands and in Japan (`CLOCK` in `js/nav.js`, and the same in `owes` in `js/crossing.js`). The portal kept on an account used to come first. James's had "Start from Chigasaki" kept from trying things, and it followed him to the live site. Now it only settles it for anybody whose clock is somewhere else, and nobody else is offered the change.
 - **Only the portal moves anybody** (`hi-at`, set when a crossing ends and by Second sight at either end). Opening the other island's map shows it and doesn't move them. After six hours away they're back at their own end (20:58).
 - **Their own end** is the side they first crossed from, and before that the phone's time zone. Nobody is asked.
 - **Nothing that goes by where the phone is, while they're across** (20:56: "I shouldn't be allowed to do that"): the lantern, Near me and Directions. `body.far` in `css/base.css`. At their own end it all works, anywhere in Japan included.

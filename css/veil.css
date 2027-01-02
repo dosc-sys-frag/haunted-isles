@@ -127,7 +127,7 @@ body.veil:has(#start[hidden]) .site-nav,body.veil:has(#start[hidden]) .sn-more,b
 #foot #find.busy{animation:none;opacity:.75;font-size:.98rem}
 @keyframes v-hot{50%{box-shadow:0 0 0 10px rgba(217,160,90,.07),0 0 40px rgba(255,190,110,.42)}}
 @media (prefers-reduced-motion:reduce){#foot #find.hot{animation:none}}
-#foot #zero{display:block;min-height:40px;margin:0 auto 12px;padding:0 16px;border-radius:20px;background:rgba(8,12,14,.6);font-size:.92rem}
+/* quieter than Wander's switch, which is under it: only words, and clear of it (James, 2 January 2027, 11:50: "it's clashing with it and looks just as important") */#foot #zero{display:block;min-height:44px;margin:0 auto 12px;padding:0 14px;border:0;background:none;color:#9fb0b0;font-size:.84rem;text-shadow:0 0 6px #04070a,0 0 3px #04070a}body:has(#wan:not([hidden])) #foot #zero{margin-bottom:22px}
 /* ---------- what's on the screen goes by what they're doing ---------- James, 29 December 2026: "It's not contextual... Prioritize stories". The body has m-look, m-way, m-with, m-done or m-try (doing() in js/veil.js) */
 .m-try #closest,.m-try #dials{display:none}
 .m-look #say{top:calc(16px + env(safe-area-inset-top,0px))}#zm,body:not(.m-try) #aim button{display:none}
@@ -257,7 +257,7 @@ body.veil #say{top:auto!important;left:50%!important;right:auto!important;bottom
 /* the switch stands up above the dials, so what's said goes over it and not across the top of it (James, 2 January 2027, 10:39: "the return button is clipped by the notification") */ body.veil:not(.v-low):has(#wan:not([hidden])) #say{bottom:calc(var(--foot,240px) + 24px)}
 #foot #wan{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);z-index:1;display:grid;justify-items:center;gap:1px;width:64px;min-height:56px;padding:2px 0 0;border:0;background:none;color:var(--wisp);font-size:.84rem;line-height:1.2;text-shadow:0 0 6px #04070a,0 0 3px #04070a}#foot #wan[hidden]{display:none}
 #wan i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.3px solid rgba(169,216,210,.55);background:rgba(8,16,20,.62);transition:border-color .5s,background .5s,box-shadow .5s}#wan svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#wan[aria-pressed=true] i{border-color:#8ff0b8;background:rgba(20,62,46,.8);box-shadow:0 0 16px rgba(130,240,180,.35)}#wan[aria-pressed=true]{color:#c9f3da}#wan.wait i{animation:gd-wait 1s ease-in-out infinite alternate}
+#wan[aria-pressed=true] i{border-color:#8ff0b8;background:rgba(20,62,46,.8);box-shadow:0 0 16px rgba(130,240,180,.35)}#wan[aria-pressed=true]{color:#c9f3da}#wan.to-door{color:#aef7d2}#wan.to-door i{border-color:rgba(174,247,210,.55)}#wan.wait i{animation:gd-wait 1s ease-in-out infinite alternate}
 body:not(.m-try) #foot #find,#foot #closest{width:64px;height:64px;padding:0 3px;font-size:.84rem;line-height:1.12;box-shadow:0 0 0 4px rgba(169,216,210,.07)}body:not(.m-try) #foot #find.long{font-size:.71rem;line-height:1.1;padding:0}body:not(.m-try) #foot #find.busy{font-size:.8rem}#closest:before{inset:-6px;padding:3.5px}#closest:after,#find:after{top:-14px;width:24px;height:24px;margin-left:-12px}
 #mid{gap:16px}#foot{padding-top:20px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#foot .v-bar{margin-top:13px}
 .m-try #wan,.trying #wan,.riding #wan{display:none!important}

@@ -27,7 +27,7 @@ window.Wander = (function () {
   const stand_ = (p, m) => { m = m || (p.near || 12) + 170; const a = 200 * W; K.stand({ lat: p.lat + m * Math.cos(a) / 111195, lon: p.lon + m * Math.sin(a) / (111195 * Math.cos(p.lat * W)), az: 20, el: -3 }); dial("#up", 50); };
   /* where they are, under the small map */
   function near() { const t = (Visit.near_ && Visit.near_()) || ""; if (t === said && $("#wanat")) return; if (!t && said) return; said = t; const d = box("wanat"); d.textContent = t ? "Wandering near " + t : "Wandering"; }
-  function face() { const y = B.contains("wandering"); b.setAttribute("aria-pressed", y); b.querySelector("span").textContent = y ? "Return" : "Wander"; b.setAttribute("aria-label", y ? (place ? "Return to where you came from" : "Return to where you\u2019re really standing") : "Wander off round the country from here"); }
+  function face() { const y = B.contains("wandering"); b.setAttribute("aria-pressed", y); b.querySelector("span").textContent = y ? "Return" : "Wander"; b.setAttribute("aria-label", y ? "Return to where you\u2019re really standing" : "Wander off round the country from here"); }
 
   function put_back() {
     const w = was, V = window.WANDER, real = (V && V.real) || w.me; was = null; clearInterval(clock); said = ""; if ($("#wanat")) $("#wanat").remove(); if (K.aim()) K.leave(); K.shut(); K.drop(); Visit.stop(); K.set(null); window.WANDER = null; S.fake = w.fake; B.remove("wandering"); if (!real) Object.assign(K.TELL, w.tell);
@@ -35,7 +35,9 @@ window.Wander = (function () {
   }
   /* back to the place's own card, for anybody who came from one. It's still there, as they left it */
   const home = () => { let r = null; try { r = new URL(document.referrer); } catch (e) { /* straight here */ } if (r && r.origin === location.origin && history.length > 1) history.back(); else location.href = "index.html#p-" + place.id; };
-  async function press() { if (!Veil.wandering()) return on(); if (place) return home(); await dark("", () => was && put_back()); K.hush("You\u2019re back where you\u2019re standing."); }
+  /* Return is always back to ordinary Second sight, where they're really standing, with the phone to look round. For somebody who'd come from a place's card it used to go back to the card, which is what Back is for (James, 2 January 2027, 11:59). The phone hasn't been asked where it is yet, and an iPhone only answers straight from the touch, so nothing here waits */
+  function real() { place = null; end(); K.afresh(); }
+  async function press() { if (!Veil.wandering()) return on(); if (place) return real(); await dark("", () => was && put_back()); K.hush("You\u2019re back where you\u2019re standing."); }
   /* Back at the foot of the screen */
   const back = () => (place ? home() : $("#stop").dataset.end ? 0 : end_());
   const end_ = () => { end(); const q = $("#stop"); q.click(); };
