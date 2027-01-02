@@ -25,7 +25,7 @@
   /* the map of another island: the same page, with that island's places (tools/visit.py). Nothing on every other page */
   const ISLE = window.ISLE || null;
   /* the way to the other island, on the card of the place where the door is and no other, so that it stays something to find. Test site only, until James says */
-  const DOOR = /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname) ? null : ISLE ? ISLE.door : ["bredenstone", "crossing.html", "Cross to Chigasaki, Japan"];
+  const DOOR = !window.HI_OPEN && /(^|\.)thehauntedisles\.co\.uk$/.test(location.hostname) ? null : ISLE ? ISLE.door : ["bredenstone", "crossing.html", "Cross to Chigasaki, Japan"];
   /* the portal goes from the end that this is the map of, to the other. So the map of Chigasaki never says "Portal to Chigasaki" (James, 1 January 2027, 22:31), whoever is looking at it and wherever they last were */
   const OVER = ISLE ? ["crossing.html?from=chigasaki", "Dover, England"] : ["crossing.html?from=dover", "Chigasaki, Japan"];
   const styleOn = J("https://tiles.openfreemap.org/styles/dark"); styleOn.catch(() => {});

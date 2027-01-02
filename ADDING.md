@@ -1247,6 +1247,10 @@ The drum is set a second ahead by the sound's own clock (`drumming`). Each tap u
 
 From a chair they're led to his own height (`hi`), and go along with him about 11 metres off to one side of the wall until they turn away (`step` in `js/veil-visit.js`). Anything else with a path of its own (`go`) does the same. `tools/test/visit.py` has him.
 
+### The portal's switch
+
+`window.HI_OPEN` in `js/nav.js` is the one switch for the portal, both ends, the map of Japan, trips there and Wander. At `true` they're on the live site too (James, 2 January 2027, 10:39: "push all of these updates to live"). At `false` nothing leads to any of them there, and the test site isn't affected. `TRIAL` in `js/veil.js` is a different thing: it holds what's only for trying out, and that stays off the live site.
+
 ### One portal, the same everywhere
 
 **What it says.** "Portal to Dover" is its name. "Go to the portal" is on anything that takes somebody to stand in front of it: the cards, and under its name in Second sight. "Cross to Dover" is only on the crossing's own screen, where a touch really does set off. Back is there as well, so a tap by accident doesn't send anybody to Japan. James, 2 January 2027, 07:43: "is it not just go to portal or something simple like that?", and yes at 07:45.
