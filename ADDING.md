@@ -1234,6 +1234,14 @@ James, 1 January 2027, 22:40: "We need to make a call in how we decide how we de
 - **An iPhone asks about motion at the first touch,** because it only answers from one.
 - **The dial always says how high they really are.** By a ghost they come down to its height and the dial goes with them, so Stop leaves them there with the ghost still in front of them (`lower`, `lift`, and `stay` in `js/veil.js`). Setting off over the land again puts them back up to where they were.
 
+### The drummer boy
+
+James, 1 January 2027, 21:33: he "doesn't walk across the battlements properly", and "his drumming comes and goes and glitches in and out when you're near him". Half of his path was along the face of Peverell's Tower, which is higher than he was, so he went through it. Now it's 71 metres of the outer wall and nothing else (`content/walls/dover.json`). His feet go by the top of the wall as it's drawn (`upon` in `js/veil.js`, `top` in `js/veil-walls.js`), and not by the ground under it. He strides in time with the drum (`stride` in `js/veil-ghosts.js`), and turns round at the end over a second or so (`faces`).
+
+The drum is set a second ahead by the sound's own clock (`drumming`). Each tap used to wait for a picture to be drawn, so a slow one lost it. Within 65 metres it never stops. Further off it still breaks off for 7 seconds in 27, and comes again further along.
+
+From a chair they're led to his own height (`hi`), and go along with him about 11 metres off to one side of the wall until they turn away (`step` in `js/veil-visit.js`). Anything else with a path of its own (`go`) does the same. `tools/test/visit.py` has him.
+
 ### One portal, the same everywhere
 
 **What it says.** "Portal to Dover" is its name. "Go to the portal" is on anything that takes somebody to stand in front of it: the cards, and under its name in Second sight. "Cross to Dover" is only on the crossing's own screen, where a touch really does set off. Back is there as well, so a tap by accident doesn't send anybody to Japan. James, 2 January 2027, 07:43: "is it not just go to portal or something simple like that?", and yes at 07:45.

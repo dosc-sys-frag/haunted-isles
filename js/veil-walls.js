@@ -57,6 +57,8 @@ window.Walls = function (gl, CAM, make, M) {
     const g = new Float32Array(k_); for (let i = 0; i < k_; i++) { const s = SPK[i * 2] * 2, k = SPK[i * 2 + 1]; g[i] = VIS[s] * (1 - k) + VIS[s + 1] * k; }
     for (const [B, X] of [[F, f], [P, d], [K, g]]) { gl.bindBuffer(gl.ARRAY_BUFFER, B.eb); gl.bufferData(gl.ARRAY_BUFFER, X, gl.DYNAMIC_DRAW); }
   }
+  /* the top of the wall that somebody's standing on, or null. Whoever walks on one goes by this, and not by the ground under it, which rises and falls more than the wall does */
+  function top(e, no, ox, oy) { let b = 2.5, z = null; for (const s of SEG) { const x0 = s[0] - ox, y0 = s[1] - oy, x = s[2] - ox - x0, y = s[3] - oy - y0, k = Math.max(0, Math.min(1, ((e - x0) * x + (no - y0) * y) / (x * x + y * y || 1))), d = Math.hypot(e - x0 - x * k, no - y0 - y * k) + (s[6] > 10 ? 1.5 : 0); if (d < b) { b = d; z = s[4] + (s[5] - s[4]) * k; } } return z; }
   /* is there a wall between them and that? e, n: metres from where they are now. ox, oy: how far they've come since the walls were stood up. Not within twenty yards of them, because a phone can't tell which side of a wall it's on */
   function behind(e, no, z, ez, ox, oy) {
     const d = Math.hypot(e, no); if (!n || d < 25) return false;
@@ -74,5 +76,5 @@ window.Walls = function (gl, CAM, make, M) {
     if (lights) { if (dark) { gl.depthFunc(gl.LEQUAL); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); dark_ = true; go(face, F, n, 1); dark_ = false; gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthFunc(gl.LESS); } put(sparks); const u = sparks.u; gl.uniform1f(u.T, t); gl.uniform1f(u.A, a); gl.uniform1f(u.G, grown); gl.uniform1f(u.L, D); gl.bindVertexArray(K.va); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(gl.MAX); /* lights over each other don't add up, or the far walls and the near ones burn out to white together as they go up */ gl.drawArraysInstanced(gl.POINTS, 0, k_, near_ ? 6 : 1); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); return; }
     go(face, F, n, 1); go(dust, P, m, 0.9);
   }
-  return { set: (d) => { data = d; }, on: () => !!data, raise, look, behind, rim, draw, size: () => [n, m, k_] };
+  return { top, set: (d) => { data = d; }, on: () => !!data, raise, look, behind, rim, draw, size: () => [n, m, k_] };
 };
