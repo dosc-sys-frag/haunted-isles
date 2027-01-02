@@ -1310,6 +1310,8 @@ James, 2 January 2027, 08:16: "I wonder if we should be able to have this univer
 - **The foot of the screen is smaller** everywhere in Second sight, the two ends included (08:54: "can we slim down the bottom part of the UI at all?"): the round buttons are 64 across where they were 82.
 - **Checks:** `python3 tools/test/wander.py`.
 
+**The flight between places** (`js/veil-flight.js`; James, 2 January 2027, 09:47: "it feels a little bit like hyperspace, doesn't it? Just a little bit to show travel", and yes at 10:14). Anything more than about three miles off is flown to, where it used to be a dark screen with its name. It goes the true way, over the real coast and towns (`data/doors/coast.json`, the same as the flight to the portal) and past the map's own lights, which run into streaks. Two seconds for somewhere near and three and a half for the far end of the country, and longer only if the land there hasn't come yet. The land is laid out underneath while it's going. A touch hurries it. With less movement asked for, or if it can't be fetched, it's the dark and the name as before (`dark` in `js/veil-wander.js`). Coming back with Return is still a moment in the dark. Keep it faint: the first one had twice the dots and glared. `tools/test/wander.py` has it.
+
 ## Land and sea in Second sight
 
 James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.
