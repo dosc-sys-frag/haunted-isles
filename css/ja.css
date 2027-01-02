@@ -17,8 +17,9 @@ b,strong{font-weight:600}
 .cv-frame h1{font-family:"IM Fell English",var(--jp);font-weight:400}.cv-tease p{line-height:1.9}
 .sn-brand{font-family:"IM Fell English",var(--jp)}
 @media(max-width:899px){.sn-links,.abroad .sn-links{grid-template-columns:1fr 1.35fr 1fr}}
-/* trips and favourites are still only in English, so nothing here leads to them yet */
-.golink:has([data-a="trip"]),[data-a="trip"],.ic.fav,[data-a="fav"]{display:none!important}
 body>#site-snd[data-now="wait"]::after{font-size:.62rem!important}
 @media(max-width:899.98px){body>#site-snd[data-now="wait"]::after,#b-sound.hs[data-now="wait"]::after,.v-bar .hs[data-now="wait"]::after{content:"タップ"!important;font-size:.62rem!important}}
 #hwp,#hollows{display:none!important}
+/* what's still only in English: Japanese has no he, she or it to choose, and these lists lead to English pages */
+.fg-s,#thmore,.soon{display:none!important}
+html body p.cu-l{font-style:normal!important;line-height:1.75!important}

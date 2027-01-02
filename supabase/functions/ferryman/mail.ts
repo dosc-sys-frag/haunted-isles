@@ -22,16 +22,30 @@ export function shell(o: { title: string; pre: string; top: string; body: string
 <tr><td class="pad" style="padding:18px 34px 44px;border-top:1px solid #232c28"><p style="margin:0;font-family:${BODY};font-size:13px;line-height:1.55;color:#a8a494">${o.foot}</p></td></tr>
 </table></td></tr></table></body></html>`;
 }
+// The same email in Japanese (James, 2 January 2027, 14:40): the reader's own Mincho lettering and nothing fetched for it, no slant, and no space between letters except in the code
+const MINCHO = "'Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','Noto Serif JP',serif";
+const japanese = (h: string) => h.replace('lang="en-GB"', 'lang="ja"').replace(/<link href="https:\/\/fonts[^>]*>\n?/, "").replaceAll(DISPLAY, MINCHO).replaceAll(CAPS, MINCHO).replaceAll(BODY, MINCHO).replace(/letter-spacing:[12]px/g, "letter-spacing:0").replace(/font-style:italic/g, "font-style:normal").replace(/line-height:1\.(1|15|2|35|4|55)([;"])/g, "line-height:1.75$2");
 export const lantern = `<img src="${SITE}email/lantern.gif" width="600" alt="A lantern on a post, with dark water behind it" style="display:block;width:100%;max-width:600px;height:auto">`;
+const codeBox = (code: string) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 20px"><tr><td align="center" bgcolor="#151a18" style="background:#151a18;background-image:linear-gradient(#151a18,#151a18);border:1px solid #3a2f1c;border-radius:12px;padding:20px 8px 18px;font-family:${DISPLAY};font-size:42px;line-height:1;letter-spacing:9px;color:#f3c27a">${keep(esc(code))}</td></tr></table>`;
+const homeJa = `<a href="${SITE}ja/" style="color:#a8a494">The Haunted Isles</a>`;
 const home = `<a href="${SITE}" style="color:#a8a494">The Haunted Isles</a>`;
 
-export function codeMail(code: string) {
+export function codeMail(code: string, ja = false) {
+  if (ja) return {
+    subject: `${code} は The Haunted Isles のログイン用コードです`,
+    html: japanese(shell({
+      title: "ログイン用コード", pre: "渡し守が、明かりをつけて待っています。", top: lantern.replace("A lantern on a post, with dark water behind it", "柱に掛かった提灯と、そのうしろの暗い水"),
+      body: h1("渡し守が待っています") + p("この数字を伝えると、向こう岸へ渡してくれます。") + codeBox(code) + p("一時間のあいだ使えます。", "margin-bottom:0"),
+      foot: `お心当たりのないときは、このメールを無視してください。<br>${homeJa}`,
+    })),
+    text: `渡し守が待っています。\n\nこの数字を伝えると、向こう岸へ渡してくれます。\n\n${code}\n\n一時間のあいだ使えます。お心当たりのないときは、このメールを無視してください。\n\nThe Haunted Isles\n${SITE}ja/`,
+  };
   return {
     subject: `${code} is your code for The Haunted Isles`,
     html: shell({
       title: "Your code", pre: "The ferryman has kept the light on for you.", top: lantern,
       body: h1("The ferryman's waiting") + p("Tell him these numbers and he'll take you across.") +
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 20px"><tr><td align="center" bgcolor="#151a18" style="background:#151a18;background-image:linear-gradient(#151a18,#151a18);border:1px solid #3a2f1c;border-radius:12px;padding:20px 8px 18px;font-family:${DISPLAY};font-size:42px;line-height:1;letter-spacing:9px;color:#f3c27a">${keep(esc(code))}</td></tr></table>` +
+        codeBox(code) +
         p("They're good for an hour.", "margin-bottom:0"),
       foot: `If you didn't ask for a code, you can ignore this.<br>${home}`,
     }),
@@ -40,32 +54,36 @@ export function codeMail(code: string) {
 }
 
 const TEMPER = ["", "Keeps to itself", "Wants company", "Plays tricks", "Follows you", "Means you harm"];
+const TEMPER_JA = ["", "こちらにかまわない", "そばにいてほしがる", "いたずらをする", "ついてくる", "害をなす"];
+const PLACE_JA = ["私有地。外から見る", "誰でも入れる", "入場券か見学ツアー", "泊まれる", "人里離れた場所", "危険な場所"];
 const PLACE = ["Private. Look from outside", "Open to everyone", "Ticket or tour", "Stay the night", "A long way from anybody", "Dangerous ground"];
 // deno-lint-ignore no-explicit-any
 type Place = any;
-export function inviteMail(o: { from: string; name: string; date: string; note: string; stops: Place[]; link: string; stop: string }) {
+export function inviteMail(o: { from: string; name: string; date: string; note: string; stops: Place[]; link: string; stop: string; ja?: boolean; english?: string }) {
+  const ja = !!o.ja, T = ja ? { trip: "幽霊めぐりの旅", see: "旅を見る", more: (n: number) => `ほか${n}か所。`, to: (a: string, b: string) => `${a}から${b}へ`, subject: (t: string) => `${o.from}さんからの誘い：${t}`, going: `${o.from}さんが出かけます。あなたにも、一緒に来てほしいそうです。`, by: `${o.from}さんに頼まれて、渡し守がお届けしました。`, stop: "招待はもういりません", temper: TEMPER_JA, place: PLACE_JA, comma: "、" }
+    : { trip: "a haunted road trip", see: "See the trip", more: (n: number) => `And ${n} more.`, to: (a: string, b: string) => a + " to " + b, subject: (t: string) => `${o.from} wants you to come: ${t}`, going: `${o.from} is going, and wants you to come too.`, by: `${o.from} asked the ferryman to bring you this.`, stop: "Don't bring me any more", temper: TEMPER, place: PLACE, comma: ", " };
   const S = o.stops, lead = S.find((x) => x.et && x.et.w >= x.et.h) || S.find((x) => x.im) || S.find((x) => x.et);
-  const old = (x: Place) => x.et && (x.et.w >= x.et.h || !x.im), pic = (x: Place) => SITE + "img/" + (old(x) ? x.et.f : x.im.f) + ".jpg", alt = (x: Place) => (old(x) ? x.et.cap : x.n);
-  const day = o.date ? new Date(o.date + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  const old = (x: Place) => x.et && (x.et.w >= x.et.h || !x.im), pic = (x: Place) => SITE + "img/" + (old(x) ? x.et.f : x.im.f) + ".jpg", alt = (x: Place) => ((old(x) && x.et.cap) || x.n);
+  const day = o.date ? new Date(o.date + "T12:00:00Z").toLocaleDateString(ja ? "ja-JP" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
   const top = !lead ? lantern : `<img src="${pic(lead)}" width="600" alt="${esc(alt(lead))}" style="display:block;width:100%;max-width:600px;height:auto">`;
   const cell = (src: string, w: number, h: number, t: string) => `<td valign="middle" width="50%" style="padding:8px 6px 8px 10px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td><img src="${SITE}email/${src}" width="${w}" height="${h}" alt="" style="display:block"></td><td style="padding-left:9px;font-family:${DISPLAY};font-size:16px;line-height:1.2;color:#e9e2d0">${keep(esc(t))}</td></tr></table></td>`;
   const stops = S.slice(0, 8).map((x, i) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#151a18" style="margin:0 0 14px;background:#151a18;background-image:linear-gradient(#151a18,#151a18);border:1px solid #232c28;border-radius:12px;border-collapse:separate;overflow:hidden">
 ${x === lead || !(x.im || x.et) ? "" : `<tr><td style="line-height:0"><img src="${pic(x)}" width="530" alt="${esc(alt(x))}" style="display:block;width:100%;height:auto;border-radius:12px 12px 0 0"></td></tr>`}
 <tr><td style="padding:16px 18px 14px"><p style="margin:0 0 2px;font-family:${DISPLAY};font-size:24px;line-height:1.15;color:#e9e2d0">${keep(`<span style="color:#e9a24a">${i + 1}.</span> ${esc(x.n)}`)}</p><p style="margin:0 0 8px;font-family:${BODY};font-size:14px;color:#a8a494">${keep(esc(x.pl))}</p><p style="margin:0 0 12px;font-family:${DISPLAY};font-style:italic;font-size:18px;line-height:1.35;color:#d6cfbd">${keep(esc(x.tag))}</p>
-${x.g && x.g[0] ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0e0d" style="background:#0a0e0d;background-image:linear-gradient(#0a0e0d,#0a0e0d);border-radius:8px"><tr>${x.g[2] ? cell(`ghost${x.g[2]}.png`, 44, 44, TEMPER[x.g[2]]) : ""}${cell(`place${x.g[3]}.png`, 44, 44, PLACE[x.g[3]])}</tr></table>` : ""}
-</td></tr></table>`).join("") + (S.length > 8 ? p(`And ${S.length - 8} more.`) : "");
-  const title = o.name || (S.length > 1 ? S[0].n + " to " + S[S.length - 1].n : S[0].n);
+${x.g && x.g[0] ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0e0d" style="background:#0a0e0d;background-image:linear-gradient(#0a0e0d,#0a0e0d);border-radius:8px"><tr>${x.g[2] ? cell(`ghost${x.g[2]}.png`, 44, 44, T.temper[x.g[2]]) : ""}${cell(`place${x.g[3]}.png`, 44, 44, T.place[x.g[3]])}</tr></table>` : ""}
+</td></tr></table>`).join("") + (S.length > 8 ? p(T.more(S.length - 8)) : "");
+  const title = o.name || (S.length > 1 ? T.to(S[0].n, S[S.length - 1].n) : S[0].n);
   return {
-    subject: `${o.from} wants you to come: ${title}`,
-    html: shell({
-      title, pre: `${day ? day + ". " : ""}${S.map((x) => x.n).join(", ")}`, top,
-      body: eyebrow("a haunted road trip") + h1(title) + (day ? p(esc(day), `font-family:${DISPLAY};font-style:italic;font-size:20px;color:#e3dcc9;margin-bottom:12px`) : "") +
-        p(`${esc(o.from)} is going, and wants you to come too.`) +
+    subject: T.subject(title),
+    html: (ja ? japanese : (h: string) => h)(shell({
+      title, pre: `${day ? day + (ja ? "。" : ". ") : ""}${S.map((x) => x.n).join(T.comma)}`, top,
+      body: eyebrow(T.trip) + h1(title) + (day ? p(esc(day), `font-family:${DISPLAY};font-style:italic;font-size:20px;color:#e3dcc9;margin-bottom:12px`) : "") +
+        p(esc(T.going)) +
         (o.note ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px"><tr><td style="border-left:2px solid #e9a24a;padding:2px 0 2px 14px;font-family:${DISPLAY};font-style:italic;font-size:19px;line-height:1.4;color:#e9e2d0">${keep(esc(o.note))}</td></tr></table>` : "") +
-        button("See the trip", o.link) + `<div style="height:26px;line-height:26px">&nbsp;</div>` + stops + button("See the trip", o.link),
-      foot: `${esc(o.from)} asked the ferryman to bring you this. <a href="${esc(o.stop)}" style="color:#a8a494">Don't bring me any more</a><br>${home}`,
-    }),
-    text: `${o.from} is going on a haunted road trip, and wants you to come too.\n\n${title}${day ? "\n" + day : ""}${o.note ? `\n\n"${o.note}"` : ""}\n\n${S.map((x, i) => `${i + 1}. ${x.n}, ${x.pl}\n   ${x.tag}`).join("\n")}\n\nSee the trip: ${o.link}\n\nDon't bring me any more: ${o.stop}\n\nThe Haunted Isles\n${SITE}`,
+        button(T.see, o.link) + `<div style="height:26px;line-height:26px">&nbsp;</div>` + stops + button(T.see, o.link),
+      foot: `${esc(T.by)} <a href="${esc(o.stop)}" style="color:#a8a494">${T.stop}</a>${ja && o.english ? `<br><a href="${esc(o.english)}" lang="en" style="color:#a8a494">See the trip in English</a>` : ""}<br>${ja ? homeJa : home}`,
+    })),
+    text: ja ? `${T.going}\n\n${title}${day ? "\n" + day : ""}${o.note ? `\n\n「${o.note}」` : ""}\n\n${S.map((x, i) => `${i + 1}. ${x.n}、${x.pl}\n   ${x.tag}`).join("\n")}\n\n旅を見る：${o.link}\n\n招待はもういりません：${o.stop}${o.english ? `\n\nSee the trip in English: ${o.english}` : ""}\n\nThe Haunted Isles\n${SITE}ja/` : `${o.from} is going on a haunted road trip, and wants you to come too.\n\n${title}${day ? "\n" + day : ""}${o.note ? `\n\n"${o.note}"` : ""}\n\n${S.map((x, i) => `${i + 1}. ${x.n}, ${x.pl}\n   ${x.tag}`).join("\n")}\n\nSee the trip: ${o.link}\n\nDon't bring me any more: ${o.stop}\n\nThe Haunted Isles\n${SITE}`,
   };
 }
 
