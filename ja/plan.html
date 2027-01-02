@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="description" content="幽霊の出る場所をめぐる旅を計画する。日本と、イギリスとアイルランドのおすすめの旅も。">
+<link rel="canonical" href="https://thehauntedisles.co.uk/ja/plan.html">
+<link rel="alternate" hreflang="ja" href="https://thehauntedisles.co.uk/ja/plan.html">
+<link rel="alternate" hreflang="en" href="https://thehauntedisles.co.uk/plan.html">
+<meta property="og:site_name" content="The Haunted Isles">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://thehauntedisles.co.uk/ja/plan.html">
+<meta property="og:title" content="幽霊めぐりの旅 | The Haunted Isles">
+<meta property="og:description" content="幽霊の出る場所をめぐる旅を計画する。日本と、イギリスとアイルランドのおすすめの旅も。">
+<meta property="og:image" content="https://thehauntedisles.co.uk/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>幽霊めぐりの旅 | The Haunted Isles</title>
+<meta name="theme-color" content="#0d100f">
+<link rel="icon" href="favicon.ico?v=70f2392e" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=7d8eb73b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d2b038fe">
+<link rel="manifest" href="site.webmanifest?v=3ef9d5fb">
+<link href="css/base.css?v=4fa980a3" rel="stylesheet">
+<link href="css/read.css?v=8b64d744" rel="stylesheet">
+<link rel="preload" as="fetch" href="/ja/data/list.json?v=ef6b68e1" crossorigin>
+<link href="css/trip.css?v=bad31180" rel="stylesheet">
+<link href="css/themes.css?v=e6a02233" rel="stylesheet">
+<link rel="preload" as="image" href="img/trips_top.jpg" fetchpriority="high">
+<script src="ja/words.js?v=e35f2412"></script>
+<script src="js/ja.js?v=3379e2cf"></script>
+<link href="css/ja.css?v=77e9fbe3" rel="stylesheet">
+</head>
+<body class="page" data-page="trips">
+<main>
+<section class="view"><div class="wrap" id="home">
+<div class="tr-top"><div><h1>幽霊めぐりの旅</h1><p class="lede">遅めに出発しましょう。帰り道が、暗くなってからになるように。怖がらない人を一人、連れていってください。できれば古い道を通ること。そして道ばたに誰かが立っていたら、止まる前によく考えてください。</p></div>
+<section id="mine" hidden><h2 class="mine-h">あなたの旅</h2><div class="mine" id="last"></div><div class="oths"><ul id="oth"></ul><p class="pl-quiet"><button type="button" id="allmine" hidden></button><span id="signup">まだアカウントがないので、旅は消えてしまうかもしれません。<a href="account.html">無料で作る</a>と、消えずに残ります。</span></p></div></section>
+<section class="own" id="own"><h2 id="ownh">自分の旅を始める</h2><form class="f" id="ownf" role="search"><label class="vh" for="oq">どこへ行きますか</label><input id="oq" type="search" placeholder="町の名前か、幽霊" autocomplete="off" enterkeyhint="go"><button class="own-go">始める</button></form><p class="pl-quiet"><button type="button" data-s="near">近くを探す</button><button type="button" data-s="map">地図で選ぶ</button><button type="button" data-s="fav">お気に入り</button></p><script>/* somebody quick: what they press before js/plan.js is ready is kept, and done the moment it is. Before this the page loaded again and lost their town */
+(function(){var o=document.getElementById("own"),g=o.querySelector(".own-go");function h(e){var f=e.type==="submit",b=f?0:e.target.closest("[data-s]");if(f)e.preventDefault();else if(!b)return;window.HI_ASKED=f?["find",document.getElementById("oq").value.trim()]:[b.dataset.s,""];back();if(f)g.textContent="One moment";else{b.dataset.was=b.textContent;b.textContent="One moment"}clearTimeout(w);w=setTimeout(function(){(f?g:b).textContent="Still loading"},8000)}var w=0;function back(){clearTimeout(w);g.textContent="Start";o.querySelectorAll("[data-was]").forEach(function(b){b.textContent=b.dataset.was;delete b.dataset.was})}o.addEventListener("submit",h);o.addEventListener("click",h);window.HI_THERE=function(){o.removeEventListener("submit",h);o.removeEventListener("click",h);back();var a=window.HI_ASKED;window.HI_ASKED=null;return a}})()</script></section></div>
+<div class="th-h"><h2>おすすめの旅</h2><div class="fchips"><button type="button" id="thnear">近くを探す</button></div></div><p class="th-sub">おすすめの旅を用意しました。わたしたちの知るかぎり、出かけた人はみんな帰ってきています。</p><p class="count" id="thnote" role="status" hidden></p>
+<ul class="th-tiles"><li class=w><a href="themes/dover/"><img loading="lazy" src="img/dover-castle-haze-above-trees-1911_m.webp" style="object-position:45% 45%" alt=""><b>ドーバー</b><span>二つの古い砦と、崖に掘られた二つの部屋と、帰り道をなくした太鼓の少年</span><small>6か所</small></a></li></ul><p class="cred pl-cred">テッドワースの太鼓打ち、ジョゼフ・グランヴィル『打ち砕かれたサドカイ主義』1681年より。狼男、1722年のドイツの木版画より。</p></div>
+<div class="wrap" id="choose" hidden><p class="th-back"><a href="plan.html" id="chback">← 旅</a></p>
+<div class="th-two"><div class="ch-l"><h2 class="ch-h">場所を選ぶ</h2><p class="ch-onto" id="onto" hidden></p><div class="ch-top"><div class="land" id="land" role="group" aria-label="国を選ぶ" hidden><button type="button" data-land="isles" aria-pressed="true">イギリスとアイルランド</button><button type="button" data-land="japan" aria-pressed="false">日本</button></div><form id="pf" role="search"><label class="vh" for="pq">場所を探す</label><input id="pq" type="search" placeholder="町の名前か、幽霊" autocomplete="off" enterkeyhint="search"></form><div class="fchips" id="src" role="group" aria-label="選び方"><button type="button" data-s="find" aria-pressed="true">検索</button><button type="button" data-s="near" aria-pressed="false">近くを探す</button><button type="button" data-s="map" aria-pressed="false">地図</button><button type="button" data-s="themes" aria-pressed="false">おすすめ</button><button type="button" data-s="fav" aria-pressed="false">お気に入り</button></div></div>
+<div id="pmapbox" hidden><div class="pm" data-land="isles"><div class="pm-map" id="map" role="region" aria-label="幽霊の出る場所の地図"></div></div><div class="pk-card" id="pkcard" aria-live="polite" hidden></div></div>
+<p class="count" id="addnote" aria-live="polite" hidden></p><ul class="pl-add" id="add"></ul><ul class="th-rows" id="thlist"></ul><p class="pl-quiet"><button type="button" id="moreb" hidden>もっと表示</button><a href="themes.html" id="thmore" hidden>場所や時間で探す</a></p></div>
+<div class="th-r"><div id="side"></div></div></div></div></section>
+</main>
+<noscript><nav aria-label="Main"><p style="padding:20px"><a href="index.html">Map</a> <a href="almanac.html">Almanac</a> <a href="hidden-land.html">The hidden land</a> <a href="places.html">Places</a> <a href="stories.html">Fireside tales</a> <a href="plan.html">Trips</a> <a href="scariest.html">Scariest</a> <a href="themes.html">Suggested trips</a> <a href="veil.html">Second sight</a> <a href="sightings.html">Seen a ghost?</a> <a href="patterns.html">Patterns</a> <a href="pictures.html">Pictures</a> <a href="about.html">About</a></p></nav></noscript>
+<script src="js/pics.js?v=6a7ea0fd"></script>
+<script src="js/ui.js?v=4ddee4a0"></script>
+<script src="js/nav.js?v=9aacb50d"></script>
+<script src="js/grades.js?v=1a5fd9a0"></script>
+<script src="js/trips.js?v=9ed11fc5"></script>
+<script src="js/diary.js?v=4ec2bce5"></script>
+<script src="js/account.js?v=2ce9c0b3"></script>
+<script src="js/entry.js?v=a00013f8"></script>
+<script src="js/order.js?v=d016d13a"></script>
+<script src="js/light.js?v=58f4ccf3"></script>
+<script src="js/threads.js?v=2c267976"></script>
+<script src="js/tripmap.js?v=9ae47ccf"></script>
+<script src="js/panel.js?v=e72fc0ee"></script>
+<script src="js/themelist.js?v=82cae415"></script>
+<script src="js/pickmap.js?v=8378f053"></script>
+<script src="js/plan.js?v=f108850d"></script>
+</body>
+</html>

@@ -13,6 +13,7 @@ window.Edge = (function () {
     x.putImageData(I, 0, 0); return d;
   }
   const PALE = [[176, 204, 212], [150, 190, 200], [196, 208, 218]].map((q, i) => whirl(3 + i * 5, q)), DARK = whirl(21, [9, 15, 24], true);
+  const GLOW = document.createElement("canvas"); { GLOW.width = GLOW.height = 32; const x = GLOW.getContext("2d"), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); [[0, 1], [0.16, 0.62], [0.45, 0.14], [1, 0]].forEach(([k, a]) => g.addColorStop(k, `rgba(196,228,228,${a})`)); x.fillStyle = g; x.fillRect(0, 0, 32, 32); }
   /* the edge as points about seventy yards apart, in metres from the portal */
   let L = null; function points() { const R = V.edge(); L = []; let a = 0; while (a < 360) { const m = R[a | 0]; L.push([m * Math.sin(a * RAD), m * Math.cos(a * RAD), Math.sin(a * RAD), Math.cos(a * RAD)]); a += clamp(64 / m / RAD, 0.15, 6); } }
   /* Six rows of it, one behind another, from 480 metres inside the edge to just past it, so that they go into it and it closes round them. [metres past the edge, how tall, how strong]. James, 2 January 2027, 08:11: "be a little bit more sophisticated and have a little bit more depth and slow you down and get thicker as you go through it". Nothing in here may switch on or off: it all comes and goes by how far off it is, and what a hill hides fades. It used to jump, because half of the dark came on at once at 600 metres, and a hill turned a piece off in one picture */
@@ -29,11 +30,18 @@ window.Edge = (function () {
       const [x, y] = px(to(E, M, q.z - ez)); if (x < -w || x > W + w || y < -h || y > H + h) continue;
       /* gaps come and go along it, and nothing's ever quite still or quite solid. They close as somebody gets further in */
       const gap = dark ? 0.75 : 0.12 + 0.88 * ss(0.36 - 0.14 * in_, 0.68 - 0.14 * in_, noise(i * 0.34 + row * 7, t * 0.085 + row * 3, 5)), a = gap * k * far * ss(SEE, 1300, d) * ss(broad * 0.35, broad * 1.25, r) * q.h * much * (dark ? 1 : 0.72 - 0.2 * ss(900, 350, d) * ss(120, 300, d)) /* seen along its length, many lie over each other, and together they burnt white */; if (a < 0.008) continue; if (!dark) near_ = Math.max(near_, a);
-      c.save(); c.translate(x, y); c.scale(1, h / w); c.rotate((i % 2 ? 1 : -1) * t * (0.1 + 0.09 * s) + s * TAU); c.globalAlpha = Math.min(1, a); c.drawImage(dark ? DARK : PALE[(i + row) % 3], -w, -w, w * 2, w * 2); c.restore(); } }
-    if (in_ > 0.01) inside(c, W, H, F, t, in_, to); c.restore();
+      c.save(); c.translate(x, y); c.scale(1, h / w); c.rotate((i % 2 ? 1 : -1) * t * (0.1 + 0.09 * s) + s * TAU); c.globalAlpha = Math.min(1, a); c.drawImage(dark ? DARK : PALE[(i + row) % 3], -w, -w, w * 2, w * 2); c.restore();
+      /* small wisps glimmering in it, as there are in the mist on the low ground (glints in js/veil-lights.js) */ if (!dark && s > 0.35) { const s2 = hash(i, row + 50), lit = Math.pow(Math.max(0, 0.3 + 0.7 * Math.sin(t * (0.16 + 0.14 * s2) + s * 50)), 1.4) * (0.75 + 0.25 * Math.sin(t * (1.7 + s2) + i)); if (lit > 0.03) { const p = to(E - un * 30 * (s2 - 0.5), M + ue * 30 * (s2 - 0.5), g + 3 + tall * 0.4 * s2 + 1.5 * Math.sin(t * 0.33 + s * 20) - ez); if (p[2] > 12) { const [X, Y] = px(p), z_ = clamp(F * 2.4 / p[2], 3.4, 15); c.globalAlpha = Math.min(1, lit * q.h * k * far * 0.7 * (0.5 + 0.5 * Math.min(1, 420 / p[2]))); c.drawImage(GLOW, X - z_, Y - z_, z_ * 2, z_ * 2); } } } } }
+    if (in_ > 0.01) { inside(c, W, H, F, t, in_, to); close_(c, W, H, F, t, in_, to, px, ez, land); } c.restore();
   }
   /* in the mist itself: everything dims, more the way that's out than the way that's back, so turning round clears it. And wisps go by close to */
   const ray = (e, n) => { let q = 0; for (const m of [30, 90, 170, 270, 390]) q += V.deep(V.room(e * m, n * m)) * (m < 100 ? 0.7 : 1); return 1 - Math.exp(-q * 0.62); };
+  /* the small wisps close to, over the mist that hangs round them. One to about every forty yards of ground, each in its own place, so they slide past at different speeds as somebody goes by */
+  function close_(c, W, H, F, t, k, to, px, ez, land) {
+    const [x0, y0] = V.out(), S = 38, I = Math.floor(x0 / S), J = Math.floor(y0 / S); for (let i = I - 4; i <= I + 4; i++) for (let j = J - 4; j <= J + 4; j++) {
+      const s = hash(i + j * 57, 61), s2 = hash(i + j * 57, 62), s3 = hash(i + j * 57, 63), lit = Math.pow(Math.max(0, 0.3 + 0.7 * Math.sin(t * (0.16 + 0.14 * s) + s3 * 40)), 1.4) * (0.72 + 0.28 * Math.sin(t * (1.7 + s) + s2 * 9)); if (lit < 0.03) continue;
+      const E = (i + s) * S - x0 + 4 * Math.sin(t * 0.13 + s2 * 30), M = (j + s2) * S - y0 + 4 * Math.cos(t * 0.11 + s3 * 30), g = land.seen(E, M), p = to(E, M, g + (ez - g) * (0.1 + 1.1 * s3) + 1.2 * Math.sin(t * 0.33 + s * 20) - ez); if (p[2] < 9) continue; const [x, y] = px(p); if (x < -16 || x > W + 16 || y < -16 || y > H + 16) continue;
+      const w = clamp(F * 0.9 / p[2], 2.6, 15); c.globalAlpha = Math.min(1, Math.sqrt(k) * lit * 0.85 * ss(9, 26, p[2]) * ss(150, 95, Math.hypot(E, M))); c.drawImage(GLOW, x - w, y - w, w * 2, w * 2); } }
   function inside(c, W, H, F, t, k, to) {
     const f = to(0, 1, 0), g = to(1, 0, 0), az = Math.atan2(g[2], f[2]), n = 6, G = [c.createLinearGradient(0, 0, W, 0), c.createLinearGradient(0, 0, W, 0)], A = []; for (let i = 0; i <= n; i++) { const a = az + Math.atan((i / n - 0.5) * W / F), v = Math.sqrt(k) * ray(Math.sin(a), Math.cos(a)); A.push(v); G[0].addColorStop(i / n, `rgba(13,21,30,${(0.78 * v).toFixed(3)})`); G[1].addColorStop(i / n, `rgba(96,122,134,${(0.13 * v).toFixed(3)})`); }
     c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; for (const q of G) { c.fillStyle = q; c.fillRect(0, 0, W, H); } c.globalCompositeOperation = "lighter";

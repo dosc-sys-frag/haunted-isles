@@ -12,7 +12,7 @@ window.Account = (function () {
   async function who() { if (user) return user; if (!has()) return null; const c = await client(), { data } = await c.auth.getSession(); return (user = data.session ? data.session.user : null); }
   async function call(body) {
     const h = { "Content-Type": "application/json", apikey: KEY }; if (user && sb) { const { data } = await sb.auth.getSession(); if (data.session) h.Authorization = "Bearer " + data.session.access_token; }
-    let r; try { r = await fetch(URL_ + "/functions/v1/ferryman", { method: "POST", headers: h, body: JSON.stringify(body) }); } catch (e) { return { error: navigator.onLine === false ? "offline" : "refused" }; }   /* a reply that the browser threw away isn't a lost signal */
+    let r; try { r = await fetch(URL_ + "/functions/v1/ferryman", { method: "POST", headers: h, body: JSON.stringify(document.documentElement.lang === "ja" ? Object.assign({ lang: "ja" }, body) : body) }); } catch (e) { return { error: navigator.onLine === false ? "offline" : "refused" }; }   /* a reply that the browser threw away isn't a lost signal */
     return r.json().catch(() => ({ error: "broken" }));
   }
   const ask = (email) => call({ do: "code", email });

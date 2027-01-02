@@ -4,6 +4,8 @@ What's in Japanese is in content/ja/:
   *.md              the places and the old roads, one after another. `# id`, then name, place, era, tag, look (the first thing that's seen in Second sight, in Japan), visit, last, by, and then the story
   words.json        the buttons and messages, by the English: "map" for everywhere, "veil" for Second sight as well
   captions.json     what's under the pictures, by the English caption
+  themes.json       the opening of each suggested trip that's in Japanese. One goes in when all of its places are
+  privacy.json      the privacy page, paragraph by paragraph, by the English. When the English changes, the build stops and says which
   roads.json, spots.json, sunlore-japan.json   the short notes on the roads round Dover, the two ghosts in Dover Castle, and what's said about the sun in Japan
   from.json         a mark of the English that each place was made from, so that check.py can say when it has changed since
 
@@ -13,11 +15,13 @@ import glob, hashlib, html, json, os, re, shutil
 SITE = 'https://thehauntedisles.co.uk/'
 J = lambda f: json.load(open(f, encoding='utf8')); e = lambda s: html.escape(str(s), quote=True)
 ONLY = 'この話は、いまのところ英語だけです。'
-PAGES = ['index.html', 'map-japan.html', 'veil.html', 'visit-dover.html', 'visit-chigasaki.html', 'crossing.html']
+PAGES = ['index.html', 'map-japan.html', 'veil.html', 'visit-dover.html', 'visit-chigasaki.html', 'crossing.html', 'plan.html', 'trip.html', 'account.html', 'diary.html', 'no-more.html', 'privacy.html']
 KIND = dict(haunt='幽霊', stones='古い石', strange='奇談', folk='言い伝え')
 HIDDEN = re.compile(r'^(No single date|Only in the story|Never|Nobody )')   # what js/grades.js leaves out, so it has to go on seeing the English
 TITLE = {'index.html': ('The Haunted Isles：イギリスとアイルランドの幽霊地図', 'イングランド、スコットランド、ウェールズ、アイルランドの幽霊、言い伝え、奇談、古い石を地図でたどる。'), 'map-japan.html': ('日本の地図 | The Haunted Isles', ''),
-         'veil.html': ('霊視：スマートフォンで見る幽霊とレイライン', 'スマートフォンをかざすと、まわりの丘に重なって、レイラインと古道と幽霊が見えてくる。'), 'visit-dover.html': ('霊視：イングランド、ドーバー', ''), 'visit-chigasaki.html': ('霊視：日本、茅ヶ崎', ''), 'crossing.html': ('渡し場', '')}
+         'veil.html': ('霊視：スマートフォンで見る幽霊とレイライン', 'スマートフォンをかざすと、まわりの丘に重なって、レイラインと古道と幽霊が見えてくる。'), 'visit-dover.html': ('霊視：イングランド、ドーバー', ''), 'visit-chigasaki.html': ('霊視：日本、茅ヶ崎', ''), 'crossing.html': ('渡し場', ''),
+         'plan.html': ('幽霊めぐりの旅 | The Haunted Isles', '幽霊の出る場所をめぐる旅を計画する。日本と、イギリスとアイルランドのおすすめの旅も。'), 'trip.html': ('幽霊めぐりの旅 | The Haunted Isles', '幽霊の出る場所をめぐる旅。訪ねる場所と、地図と、その夜の月。'), 'account.html': ('あなたの Haunted Isles | The Haunted Isles', 'お気に入り、旅、幽霊日記、調べた幽霊、案内霊。'), 'diary.html': ('幽霊日記 | The Haunted Isles', '見たものを書きとめて、渡し守に送る。'),
+         'no-more.html': ('招待を止める | The Haunted Isles', ''), 'privacy.html': ('プライバシーと利用規約 | The Haunted Isles', 'The Haunted Isles のプライバシーの扱いと、利用規約。')}
 # the front page says what's there, in an order that Japanese can be read in, and names only what is in Japanese
 TEASE = '<div class="cv-tease"><p>この島々を、何百もの<b>幽霊</b>が歩いています。古い石のあいだを、<b>レイライン</b>に沿って。</p><p>地図の明かりに触れると、その場所の話が読めます。</p><p><b>霊視</b>をかざせば、暗闇の中に、その姿が見えてきます。</p></div>'
 
@@ -81,7 +85,7 @@ def write():
         for k in ('im', 'et'):
             if m.get(k): pic(m[k])
         return m
-    en = {i: GUIDE[i]['n'] for i in A if i in GUIDE}; en.update({p['id']: p['n'] for p in J('data/visit/japan-list.json')['places']})
+    E_ = {**GUIDE, **{p['id']: p for p in J('data/visit/japan-list.json')['places']}}; en = {i: GUIDE[i]['n'] for i in A if i in GUIDE}; en.update({p['id']: p['n'] for p in J('data/visit/japan-list.json')['places']})
     # ---- the map of these islands
     d = J('data/list.json'); [light(p) for p in d['places']]; [line(l) for l in d['leys']]; out('data/list.json', d)
     d = J('data/words.json')
@@ -127,10 +131,18 @@ def write():
         d = J(f'data/walls/{i}.json')
         for s in d['spots']: s.update(t.get(s['id'], {}))
         out(f'data/walls/{i}.json', d)
+    # ---- the suggested trips that are in Japanese all the way through
+    TH = J('content/ja/themes.json'); mine = []
+    for f in ('data/themes.json', 'data/visit/japan-themes.json'):
+        d = [t for t in J(f) if t['id'] in TH and not set(t['ids']) - set(A)]   # one with a place that isn't in Japanese yet is left out until it is
+        for t in d:
+            for k in ('n', 'line'): assert t[k] in W, f'the suggested trip {t["id"]} has no Japanese for: {t[k]}'; t[k] = W[t[k]]
+            t['time'] = W.get(t.get('time'), t.get('time'))
+        mine += d; out(f, d)
     # ---- the words, and what js/ja.js needs to know
     for i, q in A.items():
         if i in en: W.setdefault(en[i], q['name'])
-    T = [p for p in PAGES if os.path.exists(p)] + [GUIDE[i]['u'] for i in A if i in GUIDE]
+    T = [p for p in PAGES if os.path.exists(p)] + [GUIDE[i]['u'] for i in A if i in GUIDE] + [f'themes/{t["id"]}/' for t in mine]
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     open('ja/words.js', 'w', encoding='utf8').write(f'window.JA={{w:{js(W)},f:{js(F)},t:{js(T)},only:{js(ONLY)}}};\n'); open('ja/words-veil.js', 'w', encoding='utf8').write(f'Object.assign(JA.w,{js(WORDS["veil"])});\n')
     mark = lambda f: hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
@@ -154,9 +166,24 @@ def write():
     def save(f, s): os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf8').write(s)
     for p in PAGES:
         if not os.path.exists(p): continue
-        veil = p not in ('index.html', 'map-japan.html', 'crossing.html'); s = page(p, 'ja/' if p == 'index.html' else 'ja/' + p, *TITLE[p], veil)
+        veil = p in ('veil.html', 'visit-dover.html', 'visit-chigasaki.html', 'account.html', 'diary.html'); s = page(p, 'ja/' if p == 'index.html' else 'ja/' + p, *TITLE[p], veil)
         if p == 'index.html': s, n = re.subn(r'<div class="cv-tease">.*?</div>', lambda m: TEASE, s, count=1, flags=re.S); assert n, 'the front page has no words to put into Japanese'
+        if p == 'plan.html':
+            tile = lambda t, big: f'<li{" class=w" if big else ""}><a href="themes/{t["id"]}/"><img loading="lazy" src="img/{t["im"]["f"]}_m.webp"' + (f' style="object-position:{t["im"]["p"]}"' if t['im'].get('p') else '') + f' alt=""><b>{e(t["n"])}</b>' + (f'<span>{e(t["line"])}</span>' if big else '') + f'<small>{len(t["ids"])}か所</small></a></li>'
+            here = [t for t in mine if not t['id'].startswith('japan-')]; s, n = re.subn(r'<ul class="th-tiles">.*(?=<p class="cred pl-cred">)', lambda m: '<ul class="th-tiles">' + ''.join(tile(t, not k) for k, t in enumerate(here)) + '</ul>', s, count=1, flags=re.S); assert n, 'plan.html has no suggested trips to put into Japanese'
+            s = re.sub(r'<p class="cred pl-cred">.*?</p>', '<p class="cred pl-cred">テッドワースの太鼓打ち、ジョゼフ・グランヴィル『打ち砕かれたサドカイ主義』1681年より。狼男、1722年のドイツの木版画より。</p>', s, flags=re.S)
+        if p == 'privacy.html':
+            P_ = J('content/ja/privacy.json'); B_ = P_['blocks']; a = s.index('<main>'); z = s.index('</main>'); lost = []
+            def put(m): lost.extend([] if m[2] in B_ else [m[2][:70]]); return m[1] + B_.get(m[2], m[2]) + m[3]
+            body = re.sub(r'(<(?:h1|h3|p class="lede"|p|li)>)(.*?)(</(?:h1|h3|p|li)>)', put, s[a:z], flags=re.S); assert not lost, f'the privacy page has changed, and content/ja/privacy.json has no Japanese for: {lost}'
+            s = s[:a] + body.replace('<p class="lede">', f'<p class="cred">{P_["note"]}</p>\n<p class="lede">', 1) + s[z:]
         save('ja/' + p, text(s))
+    for t in mine:
+        p = f'themes/{t["id"]}/index.html'; s = page(p, f'ja/themes/{t["id"]}/', f'{t["n"]} | The Haunted Isles', t['line'] + '。'); s, n = re.subn(r'<p class="th-open">.*?</p>', lambda m: f'<p class="th-open">{e(TH[t["id"]])}</p>', s, count=1, flags=re.S); assert n, p
+        for i in t['ids']:
+            g = E_[i]; s = re.sub(rf'(<li id="s-{i}">.*?<i class="tn">\d+</i>).*?</b><span class="pl">.*?</span><span class="tg">.*?</span>', lambda m: f'{m[1]}{e(A[i]["name"])}</b><span class="pl">{e(A[i]["place"])}</span><span class="tg">{e(A[i]["tag"])}</span>', s, count=1, flags=re.S)
+            s = s.replace(f'href="places/{g["u"]}/"', f'href="ja/places/{g["u"]}/"') if i in GUIDE else s.replace(f'href="japan/{g["u"]}/"', f'href="ja/map-japan.html#p-{i}"')
+        s = s.replace('<a href="themes.html">More suggestions</a>', '<a href="ja/plan.html#choose=themes">ほかのおすすめ</a>').replace('<a href="themes.html">&larr; Suggestions</a>', '<a href="ja/plan.html#choose=themes">&larr; おすすめ</a>'); s = re.sub(r'data-back="[^"]*"', f'data-back="{e(t["n"])}"', s, count=1); save(f'ja/themes/{t["id"]}/index.html', text(s))
     # ---- a page for each place of these islands that's in Japanese, and the list of them all
     for i, q in A.items():
         if i not in GUIDE: continue
@@ -180,10 +207,11 @@ def write():
         if os.path.exists(p): head(p, 'ja/' if p == 'index.html' else 'ja/' + p)
     for i in A:
         if i in GUIDE: head(f'places/{GUIDE[i]["u"]}/index.html', f'ja/places/{GUIDE[i]["u"]}/')
+    for t in mine: head(f'themes/{t["id"]}/index.html', f'ja/themes/{t["id"]}/')
     head('places/index.html', 'ja/places/')
     if os.path.exists('places.html'): head('places.html', 'ja/places/')
     # ---- the map for search engines
-    s = open('sitemap.xml', encoding='utf8').read(); U = ['ja/', 'ja/veil.html', 'ja/places/'] + [f'ja/places/{GUIDE[i]["u"]}/' for i in A if i in GUIDE]; open('sitemap.xml', 'w', encoding='utf8').write(re.sub(r'<url><loc>[^<]*/ja/.*?</url>\n', '', s).replace('</urlset>', ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in U) + '</urlset>'))
+    s = open('sitemap.xml', encoding='utf8').read(); U = ['ja/', 'ja/veil.html', 'ja/plan.html', 'ja/privacy.html', 'ja/places/'] + [f'ja/themes/{t["id"]}/' for t in mine if not t['id'].startswith('japan-')] + [f'ja/places/{GUIDE[i]["u"]}/' for i in A if i in GUIDE]; open('sitemap.xml', 'w', encoding='utf8').write(re.sub(r'<url><loc>[^<]*/ja/.*?</url>\n', '', s).replace('</urlset>', ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in U) + '</urlset>'))
     f = 'content/ja/from.json'; old = J(f) if os.path.exists(f) else {}; E = sources(); json.dump({i: old.get(i) or english(E[i]) for i in sorted(A) if i in E}, open(f, 'w', encoding='utf8'), indent=0)   # to say that one's been looked at again, take its line out and build
     return len(A)
 if __name__ == '__main__': os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); print(write(), 'places in Japanese')

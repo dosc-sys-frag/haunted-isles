@@ -1350,7 +1350,19 @@ On 1 January 2027 at 22:40 James still had "plenty of black parts and glitches".
 
 **What may come up on a tap:** only something with words, a picture or somewhere to go (`says` in `js/veil.js`). Japan's sun has its own sayings in `data/sunlore-japan.json`. **Nearest ghost** goes to hauntings and nothing else (`ghostly`), on the map here as well.
 
-## Wander: on the test site only
+## Spirit flight (Wander, in the code)
+
+James, 2 January 2027, 13:42 and 13:43: "Wander doesn't say what it is to people", and "replace with Spirit Flight... make sure we've got a Japanese version and that it updates across both UK and Japan". The words everybody sees changed, and the names in the code, the files and the addresses (`?wander=`) didn't.
+
+- **The Japanese** is in `content/ja/words.json` with everything else, by the English. The name is 幽体離脱, the everyday word for the spirit leaving the body. It replaces さすらう.
+- **The switch is two words on two lines,** so its ring stands higher than it did, and what's said and Follow phone are moved up to clear it. Return keeps the same room, so the ring doesn't jump. The Japanese is one line.
+- **Back says where it goes** (13:48): "Back to map" in Spirit flight and at both ends of the portal, and "Back to trip" for somebody who came from a trip. It's the map of whichever country they're flying over. Ordinary Second sight still says Back.
+- **Small wisps glimmer in the mist** (13:48: "just small little ones that add perspective"). `glints` in `js/veil-lights.js` for the mist on low ground, everywhere in Second sight, and the same in the mist at the edge (`js/veil-edge.js`). Each has its own place in the land, so near ones go by faster. Pale, few and slow: lights like these were once "a disco". A phone that's struggling draws half as many.
+- **Archcliffe Fort, the Fairbairn crane and others at Dover** that aren't on the map are the Ancient sites layer under the compass: Historic England's list of protected sites, asked for as they go. It's off until somebody turns it on, and then it's remembered.
+
+What follows was written while it was called Wander.
+
+## Wander
 
 James, 2 January 2027, 08:16: "I wonder if we should be able to have this universal across the entire country for people that just want to explore normally. I just don't think they'd be able to capture ghosts". **None of it goes live until he says so:** the switch, the links and the words are left off on the live site's address (`TRIAL` in `js/veil.js`, `DOOR` in `js/app.js`).
 
@@ -1366,7 +1378,7 @@ James, 2 January 2027, 08:16: "I wonder if we should be able to have this univer
 - **The foot of the screen is smaller** everywhere in Second sight, the two ends included (08:54: "can we slim down the bottom part of the UI at all?"): the round buttons are 64 across where they were 82.
 - **Checks:** `python3 tools/test/wander.py`.
 
-**A place stays when they stop there** (James, 2 January 2027, 13:35, at Long Meg: "the location has disappeared"). Anything within 25 metres was "where they're standing" and had no light or name. In Wander and at both ends of the portal they're set down 15 metres off, so every stone, tale and strange place went out at Stop. Now that's only so for somebody who's really there (`at_it` in `js/veil.js`). And the portal's light is placed from where they are, not from where the land was last laid out (`js/veil-beacon.js`). `python3 tools/test/stays.py` tries places of every kind at both ends, and `python3 tools/test/away.py` counts what's still sounding after they've gone.
+**The portal stays where it is.** In Spirit flight its light is placed from where they are, and not from where the land was last laid out, or it slid along with them for a couple of hundred metres and jumped back (James, 2 January 2027, 13:23; `js/veil-beacon.js`). `python3 tools/test/away.py` counts what's still sounding after they've gone to another app.
 
 **Names in Second sight get smaller and duller with distance** (James, 2 January 2027, 10:24: "we need more gradation between them, eg. making ones further away a bit duller and smaller"; and 1 January, 15:34: "the lights stay as they are"). `off_` in `js/veil.js` gives 0 at half a mile or nearer and 1 at the edge of the dial, in equal steps each time the distance doubles. A place goes from 19 down to 11 pixels and from full white to under half; a road or a line from 16 down to 12. It goes by how far the place really is: before, 26 miles was written bigger than 5 if the dial was turned right up. A place somebody has chosen, or is being led to, stays full size. The sun's and moon's names stand in the middle. The portal's name keeps its own rule.
 
@@ -1383,6 +1395,10 @@ James, 2 January 2027, 09:46, on Wander: "It doesn't appear like it's something 
 - **What kind, by ear** (`js/veil-haunt.js`) was only ever heard at a castle's own ghosts. It asked for something that no other ghost has.
 - **Two fingers on a phone that's being followed only zoom.** If the hand slid while it pinched, it took them up into the air.
 - **Lights and roads are measured from where they are** (`from_me`). More ground coming while they were on the way put them all back by as far as they'd gone.
+
+### A place with no ghost stays where it is as well
+
+James, 2 January 2027, 14:46: fly to a strange place from the map, close its card, touch it, and "it will disappear completely". The mend at 09:46 was only for ghosts (`stood` goes by `kind_`). Strange places, folklore and old stones with no figure had two faults left, at both ends. While somebody was at one, there was nothing there to touch, so it counted as the ground and `walk` carried them off. Then, within 25 yards and no longer being led to it, it had no light (`BY`), which is right for somebody standing there on foot and wrong from a chair (`at_`). Check: `python3 tools/test/places.py`, one of each kind at each end.
 
 ### A castle is seen before its ghosts are
 
@@ -1547,5 +1563,8 @@ Everything under `ja/` is made by `tools/ja.py`, the last step of `tools/build.p
 - **A place:** add it to a file in `content/ja/` and build. It gets its own page, its name on the map and a line on the Japanese Places page. A place with no Japanese keeps its English, under a line that says so.
 - **When the English changes:** `check.py` names any place whose English has changed since. Put the Japanese right, take its line out of `content/ja/from.json`, and build.
 - **The switch** is in `js/nav.js`, in the menu and at the foot of every page with a foot. The phone's own language decides only for somebody who has never touched the switch. The choice is `hi-lang` in localStorage.
-- **Left out until they're in Japanese:** the almanac, tales, trips, favourites, the account, About, and the filters for lines, hollow ways, shapes and crop circles. `css/ja.css` hides the buttons.
+- **Left out until they're in Japanese:** the almanac, tales, Scariest, Patterns, Pictures, About, and the filters for lines, hollow ways, shapes and crop circles. Everything else is the same at both ends and in both languages: trips, favourites, the account, the ghost diary and signing in (James, 2 January 2027, 14:24: "It should be the same functionality").
+- **The privacy page:** `content/ja/privacy.json`, by the English paragraph. If a paragraph of the English changes, the build stops and says which, so change both together.
+- **A suggested trip** is in Japanese when its opening is in `content/ja/themes.json` and its name and line are in `words.json`. All of its places have to be in Japanese.
+- **The emails:** `js/account.js` tells the ferryman when somebody's reading in Japanese, and the code and the invitation come in Japanese. Both languages are in `supabase/functions/ferryman/mail.ts`, so change both, then deploy the function at the new commit. The emails to James are in English.
 - A place of that kind is 奇談. The names for everything else are in the project's `JAPANESE-step-1-look-and-words.md`.
