@@ -10,7 +10,7 @@
   const japan = async () => { if (!J) { J = await Trips.abroad("japan"); J.forEach((p) => { M[p.id] = p; }); } return J; }, here_ = () => (land === "japan" ? J : P), missing = () => Trips.ABROAD && !J && Trips.list().some((t) => t.s.some((x) => !M[x]));
   if (Trips.ABROAD) { let w = AT; try { w = sessionStorage.getItem(LAND) || AT; } catch (e) {} try { if (w === "japan" || missing()) await japan(); if (w === "japan") land = "japan"; } catch (e) { /* the ones here are still there */ } }
   const thumb = (p) => (p.im || p.et ? '<img loading="lazy" src="img/' + (p.im ? p.im.f + "_t" : p.et.f) + '.jpg"' + Trips.at(p.im) + ' alt="">' : '<i class="glyph ' + p.k + '"></i>');
-  if (document.readyState === "complete") Later(); else addEventListener("load", Later);   /* the stories, once the page is up */
+  if (document.readyState === "complete") Later(); else addEventListener("load", Later);   /* their favourites, once the page is up */
   let src = "find", q = "", at = null, asked = null, most = 14, note = "", towns = 0, choosing = false, all = false, homeY = 0;
   /* the stories, to look inside them. What matches by name is there straight away, and the rest when they've come */
   let told = null; const searching = () => told || (told = PG.then(Words).then(() => { if (q) drawAdd(); }).catch(() => { told = null; }));

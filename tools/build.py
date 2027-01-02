@@ -55,7 +55,7 @@ def galleries(g):
     open('pictures.html', 'w', encoding='utf8').write(s)
 def split(g):
     """What the pages read in place of data/guide.json, which holds everything and is only for these tools and for the credits on About. js/pics.js puts them back together.
-    data/list.json: every place, with what a list, a card or the map shows. data/more/<id>.json: the rest of one place, fetched when it's opened. data/words.json: every place's story and visiting note. data/rest.json: every place's sources, credits and what's nearby. Those two are the second wave: they come in the background once the first is up, so that any place opens at once (James, 29 December 2026, 13:36: "loads the names etc. in the first wave and then after that it starts loading stories").
+    data/list.json: every place, with what a list, a card or the map shows. data/more/<id>.json: the rest of one place, fetched when it's opened. data/near/<square>.json: the same for every place in one square of the country, a degree by a degree and a half, which the map fetches for where somebody's looking (James, 2 January 2027: "loading stories by area"). data/words.json: every place's story and visiting note, only for a search.
     A new field on a place goes in the list by itself. One that's long and only shows when the place is open goes in LONG."""
     LONG = ('story', 'rec', 'src', 'visit', 'near', 'ex', 'hear', 'site', 'file', 'tale', 'custom')
     on = {o[1] for s in J('data/shapes.json') for o in s.get('on', []) if o[0] == 'p'}; W = lambda f, o: open(f, 'w', encoding='utf8').write(json.dumps(o, ensure_ascii=False, separators=(',', ':')))
@@ -67,11 +67,16 @@ def split(g):
         return q
     W('data/list.json', dict({k: v for k, v in g.items() if k not in ('witches', 'gal', 'prints')}, places=[light(p) for p in g['places']]))
     W('data/words.json', {p['id']: [p['story'], p['rec'], p['visit']] for p in g['places']})
-    W('data/rest.json', {p['id']: {k: p[k] for k in LONG + ('im', 'et') if k not in ('story', 'rec', 'visit') and p.get(k) is not None} for p in g['places']})
     os.makedirs('data/more', exist_ok=True); ids = {p['id'] for p in g['places']}
     for f in glob.glob('data/more/*.json'):
         if os.path.basename(f)[:-5] not in ids: os.remove(f)
-    for p in g['places']: W(f'data/more/{p["id"]}.json', {k: p[k] for k in LONG + ('im', 'et') if p.get(k) is not None})
+    full = lambda p: {k: p[k] for k in LONG + ('im', 'et') if p.get(k) is not None}; near = {}
+    for p in g['places']: W(f'data/more/{p["id"]}.json', full(p)); near.setdefault(f"{math.floor(p['lat'])}_{math.floor(p['lon'] / 1.5)}", {})[p['id']] = full(p)   # the same sum as square() in js/pics.js
+    os.makedirs('data/near', exist_ok=True)
+    for f in glob.glob('data/near/*.json'):
+        if os.path.basename(f)[:-5] not in near: os.remove(f)
+    for s, o in near.items(): W(f'data/near/{s}.json', o)
+    if os.path.exists('data/rest.json'): os.remove('data/rest.json')
 def veil(g):
     """data/veil.json: what the camera page needs and nothing more, in two files: see below. Each place's words are cut to the few sentences that a card shows (few() in js/veil.js, which gives the same again). A new field on a place goes in by itself: only the long ones in HEAVY are left out."""
     HEAVY = {'src', 'visit', 'near', 'rec', 'ex', 'hear', 'site', 'file', 'tale', 'custom', 'on', 'era', 'nat'}
