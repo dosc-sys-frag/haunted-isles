@@ -15,8 +15,8 @@ with sync_playwright() as p:
     for who, far in (('chigasaki', 'Portal to Dover'), ('dover', 'Portal to Chigasaki')):
         GOT.clear(); SENT.clear(); g.goto(U + f'visit-{who}.html'); g.wait_for_function('window.Veil&&Veil.S.me', timeout=30000); ok(f'{who}: no ghosts of Japan fetched before the land is up', not any('ghosts-' in u for u in GOT)); ok('and not the whole country', not any(u.split('?')[0].endswith('data/veil.json') for u in GOT)); g.wait_for_timeout(8000); print('     heights', len(SENT), 'squares,', sum(SENT) // 1024, 'KB')
         ok('the light to the other end is there', g.evaluate("Veil.lights().some(l=>l.k==='door'&&l.name===" + repr(far) + ')')); ok('it never asks where they are', g.evaluate('Veil.S.fake'))
-        a = g.evaluate('[Veil.S.me.lat,Veil.S.me.lon]'); g.evaluate('Veil.nearest()'); g.wait_for_timeout(600); ok('Nearest ghost sets off', g.evaluate('Visit.G.on')); arrived(); ok('and gets there', g.evaluate('Veil.aim().d<60'), g.evaluate('[Veil.aim().name,Math.round(Veil.aim().d)]')); one = g.evaluate('Veil.aim().name')
-        g.evaluate('Veil.leave();Veil.nearest()'); g.wait_for_timeout(600); arrived(); ok('the next is somewhere else', g.evaluate('Veil.aim().name') != one, g.evaluate('Veil.aim().name')); g.evaluate('Veil.leave();Veil.shut()'); g.wait_for_timeout(1500)
+        a = g.evaluate('[Veil.S.me.lat,Veil.S.me.lon]'); g.evaluate('Veil.nearest()'); g.wait_for_timeout(600); ok('Nearest ghost sets off', g.evaluate('Visit.G.on')); arrived(); ok('and gets there', g.evaluate('Veil.aim().d<60'), g.evaluate('[Veil.aim().name,Math.round(Veil.aim().d)]')); who_ = '(a=>a.name+(a.sp?" "+a.sp.id:""))(Veil.aim())'; one = g.evaluate(who_)
+        g.evaluate('Veil.leave();Veil.nearest()'); g.wait_for_timeout(600); arrived(); ok('the next is somewhere else', g.evaluate(who_) != one, g.evaluate(who_)); g.evaluate('Veil.leave();Veil.shut()'); g.wait_for_timeout(1500)
         ok('a touch on the ground goes there', g.evaluate('Visit.walk(200,560)&&Visit.G.free')); arrived()
         at = "(()=>{const S=Veil.S;return [(S.me.lon-%s)*111195*Math.cos(S.me.lat*Math.PI/180)+Veil.C_[0],(S.me.lat-%s)*111195+Veil.C_[1]]})()" % tuple(g.evaluate('[Veil.S.me.lon,Veil.S.me.lat]')); g.wait_for_timeout(1500)
         # touching the ground goes to the very spot, sets off at once, and goes over the hills (James, 1 January 2027, 21:38: "I just point to a hill and it takes me to it")
@@ -55,7 +55,7 @@ with sync_playwright() as p:
         g.evaluate("()=>{const K=Visit.K(),o=Visit.out(),a=110*Math.PI/180;[420*Math.sin(a)-o[0],420*Math.cos(a)-o[1]].forEach((v,i)=>{K.C_[i]+=v;K.T_[i]=K.C_[i]});K.S.look.az=290;K.S.look.el=-2;K.relay()}"); g.wait_for_timeout(5000)
         for X, Y in ((345, 520), (40, 560), (330, 560)):
             g.evaluate('Veil.shut()'); g.wait_for_timeout(400); g.touchscreen.tap(X, Y); g.wait_for_timeout(500); ok(f'the land beside the portal goes there {X},{Y}', g.evaluate('Visit.G.on||!document.querySelector("#card").hidden') and 'visit-' in g.url); g.wait_for_timeout(3500)
-        g.evaluate('Veil.shut()'); g.evaluate("()=>{const K=Visit.K(),o=Visit.out(),a=110*Math.PI/180;[420*Math.sin(a)-o[0],420*Math.cos(a)-o[1]].forEach((v,i)=>{K.C_[i]+=v;K.T_[i]=K.C_[i]});K.S.look.az=290;K.S.look.el=-2;K.relay()}"); g.wait_for_timeout(5000)
+        arrived(); g.evaluate('Veil.aim()&&Veil.leave()'); g.evaluate('Veil.shut()'); g.evaluate("()=>{const K=Visit.K(),o=Visit.out(),a=110*Math.PI/180;[420*Math.sin(a)-o[0],420*Math.cos(a)-o[1]].forEach((v,i)=>{K.C_[i]+=v;K.T_[i]=K.C_[i]});K.S.look.az=290;K.S.look.el=-2;K.relay()}"); g.wait_for_timeout(5000)
         # every part of the swirl goes to the portal, whatever's behind it, and never opens a card (James, 2 January 2027, 09:40)
         g.evaluate("window.CR_=Visit.cross;Visit.cross=()=>{window.WENT=1}"); miss = []
         for f in (-.35, -.2, -.05, .1, .25, .4):
