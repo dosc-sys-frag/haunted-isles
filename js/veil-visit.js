@@ -16,7 +16,7 @@ window.Visit = (function () {
     /* back from the portal's page without having crossed: where they were, facing the way they were */
     let was_ = null; if (Q.has("back")) try { was_ = JSON.parse(sessionStorage.getItem("hi-was")); if (was_ && was_.id === V.id) at = was_; else was_ = null; } catch (e) { was_ = null; }
     $("#far").value = V.far || 14; $("#up").value = V.up || 30; if (was_) { $("#far").value = was_.far; $("#up").value = was_.up; } $("#up").oninput(); K.far(); S.nocam = true; ask(); K.begin(at); if (p) if (!Q.has("face")) setTimeout(() => S.on && K.lead(K.goal(p)), 1800);
-    setTimeout(() => document.body.classList.add("here"), 500); setTimeout(() => { for (const k of ["chartlib", "edgelib"]) Later.get(k).catch(() => {}); }, 900); setTimeout(ghosts, 3500);
+    setTimeout(() => document.body.classList.add("here"), 500); setTimeout(() => { for (const k of ["chartlib", "edgelib"]) Later.get(k).catch(() => {}); }, 900); setTimeout(ghosts, 3500); setInterval(named, 900);
     if (Q.has("try")) document.head.append(Object.assign(document.createElement("script"), { src: "js/veil-try.js" }));   /* a strip for finding what a phone struggles with: test site only */
   }
   /* ---------- wandering off from ordinary Second sight, and back ---------- js/veil-wander.js. z is how high they were already, from the land's own zero, so nothing jumps */
@@ -133,6 +133,11 @@ window.Visit = (function () {
   let gone = false; function cross() { if (!gone) leave(); }   /* from however far off. Over 260 metres away it used to set off on a journey to the portal as if it were a ghost, with the sound, Stop and a second set of rings, and after Stop a touch anywhere near the middle set it off again (James, 2 January 2027, 08:05) */
   /* Back goes to this island's map, which has the bar at its foot, as Back does in Second sight here (James, 1 January 2027, 15:20: "There's no way for me to get to the map or anything else") */
   const back = () => { location.href = V.map || "index.html"; };
+  /* Return, the same switch as in Wander. To the place's card for anybody who came from one, and otherwise back to where they came in, by the portal */
+  let homing = false; function home() { const id = Q.get("go"); if (id) { let r = null; try { r = new URL(document.referrer); } catch (e) { /* straight here */ } if (r && r.origin === location.origin && history.length > 1) history.back(); else location.href = (V.map || "index.html") + "#p-" + id; return; }
+    if (homing || gone || !K || !K.S.on || K.riding()) return; homing = true; const B = document.body.classList; B.remove("here"); K.shut(); setTimeout(() => { homing = false; if (gone) return; G.on = false; G.back = null; G.only = null; if (K.aim()) K.leave(); high = null; $("#up").value = V.up || 30; $("#up").oninput(); $("#far").value = V.far || 14; K.far(); K.dials(); K.stand({ lat: V.stand[0], lon: V.stand[1], az: V.face, el: V.tilt }); up = null; B.add("here"); K.hush("You\u2019re back by the portal."); }, 700); }
+  /* where they are, under the small map, as Wander has it (js/veil-wander.js) */
+  let said = ""; function named() { const t = (Visit.near_ && Visit.near_()) || ""; let d = $("#wanat"); if (d) d.style.visibility = Math.hypot(...out()) < 500 ? "hidden" : ""; /* beside the portal its name is there already, in the same corner */ if (!t || t === said && d || !d && Math.hypot(...out()) < 500) return; said = t; if (!d) { document.head.append(Object.assign(document.createElement("style"), { textContent: "#wanat{position:fixed;right:calc(env(safe-area-inset-right,0px) + 11px);top:calc(env(safe-area-inset-top,0px) + 201px);z-index:1;max-width:124px;text-align:right;font-size:.86rem;line-height:1.25;color:#dfe9e2;pointer-events:none;text-shadow:0 0 8px #04070a,0 0 3px #04070a;transition:opacity .3s}.ringed #wanat,body:has(#card:not([hidden],[data-h=low])) #wanat{opacity:0}" })); d = document.createElement("div"); d.id = "wanat"; document.body.append(d); } d.textContent = "Wandering near " + t; }
   function leave() { gone = true; try { const S = K.S, c = Math.cos(S.me.lat * RAD); sessionStorage.setItem("hi-was", JSON.stringify({ id: V.id, lat: S.me.lat + K.C_[1] / 111195, lon: S.me.lon + K.C_[0] / (111195 * c), face: S.look.az, tilt: S.look.el, up: $("#up").value, far: $("#far").value })); } catch (e) { /* no storage */ } document.body.classList.remove("here"); K.S.on && setTimeout(() => { location.href = "crossing.html?from=" + V.id + "&by=sight"; }, 650); }
 
   /* ---------- what only this place has ---------- */
@@ -156,5 +161,9 @@ window.Visit = (function () {
   }
   /* back from the other page with the browser’s own button: it’s still here, and dark */
   addEventListener("pageshow", (e) => { if (e.persisted) { gone = false; document.body.classList.add("here"); } });
+<<<<<<< HEAD
   return { soon, start, stop, target, edge, out, room, deep, sensing, feel, lower, can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, back, face, slip, K: () => K, far, near, G, been: BEEN };
+=======
+  return { start, stop, target, edge, out, room, deep, sensing, feel, lower, can: (k) => !!SIZE[k] /* one of the ghosts that are only here, which the minecart can stand beside its rails (js/veil-cart.js) */, wire, begin, go, step, eye, moved, walk, next, door, cross, leave, home, back, face, slip, K: () => K, far, near, G, been: BEEN };
+>>>>>>> origin/main
 })();

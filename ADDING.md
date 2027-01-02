@@ -307,6 +307,8 @@ The four sets of lettering are our own files, in `fonts/`, since 29 December 202
 - The version is in the file's name. If a file changes, give it a new name, because phones keep them (`sw.js`).
 - A new weight or a new face is another 20 to 50 KB on every page that uses it. Try to do without.
 
+**Names in Second sight get smaller and duller with distance** (James, 2 January 2027, 10:24: "we need more gradation between them, eg. making ones further away a bit duller and smaller"; and 1 January, 15:34: "the lights stay as they are"). `off_` in `js/veil.js` gives 0 at half a mile or nearer and 1 at the edge of the dial, in equal steps each time the distance doubles. A place goes from 19 down to 11 pixels and from full white to under half; a road or a line from 16 down to 12. It goes by how far the place really is: before, 26 miles was written bigger than 5 if the dial was turned right up. A place somebody has chosen, or is being led to, stays full size. The sun's and moon's names stand in the middle. The portal's name keeps its own rule.
+
 ## Land and sea in Second sight
 
 James, 1 January 2027, 18:01: "We should be able to tell the difference between land and see when in the veil". The land's dots were laid over the water as flat ground, so no shore could be seen, at Chigasaki or at Dover.
