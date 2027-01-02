@@ -176,6 +176,9 @@ def connected():
         E += [f'calendar, {k}: {x}' for x in feasts.faults(e)]   # what the night is called, and how the date is written
         if e['day'] and not k.startswith('h:') and k not in DRAWN[0] & DRAWN[1]: E.append(f"calendar: {k} is on the wheel and has no drawing, or no small icon (js/drawn.js)")
     import themes; e, w = themes.faults(); E += e; W += w
+    # only a haunting has a figure in Second sight (ADDING.md, "The four kinds of place"). These two were there before the rule
+    V_ = json.load(open('data/veil.json', encoding='utf8')); K_ = {p['id']: p['k'] for p in V_['g']['places']}
+    E += [f'{i} has a figure in Second sight and is {K_[i]}, not a haunting: see "The four kinds of place" in ADDING.md' for i in V_['w'] if K_.get(i, 'haunt') != 'haunt' and i not in ('sandlingroad', 'theatreshoreditch')]
     cal = {e['link'] for e in J('content/calendar.json')}; MON = 'January|February|March|April|May|June|July|August|September|October|November|December'
     for p in P:
         t = p['story'] + ' ' + p['rec']

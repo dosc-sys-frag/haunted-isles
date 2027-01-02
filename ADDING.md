@@ -42,6 +42,7 @@ James, 27 December 2026: "A god or a dragon isn't the same as a haunting, even i
 - **Where two fit, go by what the piece is mostly about.** Herne was a dead keeper once, but people mean the horned hunter, so he's folklore. A house where the Devil came to play cards and a girl has walked ever since is a haunting.
 - **A county with no hauntings doesn't get one by calling something else a haunting.** Look for the ones that are missing.
 - Folklore is only graded if something is said to be met there, the same as everything else.
+- **Only a haunting has a figure in Second sight.** Folklore, strange places and old stones have their light and their story. James, 2 January 2027, 07:41: "the rules need to apply consistently from now on for the UK. Chigasaki is an exception at the moment." `check.py` refuses a new one here. Two were there already and stay as they are for now: Sandling Road (a strange place with a headless figure) and the Theatre, Shoreditch (folklore, with the Devil). Chigasaki has figures at twelve places that aren't hauntings, the fox at the magician's well among them. Don't take them off, and don't copy it here. He may want figures for dragons and water-horses here one day, and isn't worried about it now (07:42).
 - The map, its key, Places, the county pages and every count come from this one word. Nothing is listed by hand. The stills of the county maps are the one thing to take again (`tools/still.py`).
 
 ### Putting something live
