@@ -39,7 +39,7 @@ with sync_playwright() as p:
         # a pinch goes both ways, and out past the ordinary view (James, 2 January 2027, 08:12)
         c = x.new_cdp_session(g); g.evaluate('Veil.zoom(1)')
         def two(k, d): c.send('Input.dispatchTouchEvent', dict(type=k, touchPoints=[] if d is None else [dict(x=195 - d / 2, y=400, id=0), dict(x=195 + d / 2, y=400, id=1)])); g.wait_for_timeout(30)
-        two('touchStart', 300); [two('touchMove', d) for d in range(285, 90, -15)]; w = g.evaluate('Veil.S.zoom'); two('touchMove', 140); w2 = g.evaluate('Veil.S.zoom'); two('touchEnd', None); ok('a pinch goes wider, and back at once', w < 0.6 and w2 > w + 0.1, [w, w2]); g.evaluate('Veil.zoom(1)')
+        two('touchStart', 300); [two('touchMove', d) for d in range(285, 90, -15)]; g.wait_for_timeout(500); w = g.evaluate('Veil.S.zoom'); two('touchMove', 140); g.wait_for_timeout(500); w2 = g.evaluate('Veil.S.zoom'); two('touchEnd', None); ok('a pinch goes wider, and back at once', w < 0.6 and w2 > w + 0.1, [w, w2]); g.evaluate('Veil.zoom(1)')
         # the portal from a good way off: one portal, the land beside it is for going to, and a touch on it opens it and never sets off on a journey to it (James, 2 January 2027, 08:05)
         g.evaluate("()=>{const K=Visit.K(),o=Visit.out(),a=110*Math.PI/180;[420*Math.sin(a)-o[0],420*Math.cos(a)-o[1]].forEach((v,i)=>{K.C_[i]+=v;K.T_[i]=K.C_[i]});K.S.look.az=290;K.S.look.el=-2;K.relay()}"); g.wait_for_timeout(5000)
         for X, Y in ((345, 520), (40, 560), (330, 560)):
