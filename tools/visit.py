@@ -30,7 +30,7 @@ def japan(v):
     assert not set(W) - {'open'} - set(Q) - set(QL), 'words for a place that isn\u2019t in the file'
     first = [dict({k: x for k, x in q.items() if k not in ('tag', 'jp', 'noway', 'shut')}, g=['', 0, q['g'][2]]) for q in P]   # as veil() in build.py leaves them: the gradings come with the words, and a scan reads them from there
     out(f'data/visit/{v["id"]}.json', dict(g=dict(places=first, haunts=[], leys=[{k: x for k, x in l.items() if k != 'jp'} for l in L]), a=[], s=[], w=G, no=[])); out(f'data/visit/{v["id"]}-words.json', dict(p=Q, l=QL, s={}, h={}, a={}))
-    chart(v, W, I, P, L); shutil.rmtree('japan', ignore_errors=True); pages(v, W, I)
+    chart(v, W, I, P, L); shutil.rmtree('japan', ignore_errors=True); pages(v, W, I); import themes; themes.japan(v)
 MAP = 'map-japan.html'
 def chart(v, W, I, P, L):
     """The map of Japan: index.html itself, with Japan's places in place of the ones here (window.ISLE, which js/pics.js, js/app.js and js/nav.js read). The same engine, lights, trays and bar. Its list is data/visit/japan-list.json, in the form of data/list.json, and each place's own file is in data/visit/more/, in the form of data/more/, so the tray needs nothing new. Never edited by hand."""
@@ -45,7 +45,7 @@ def chart(v, W, I, P, L):
     for q in P: D.setdefault(q['pl'].split(',')[0], []).append(q)
     out('data/visit/japan-towns.json', T + [[n, round(sum(q['lon'] for q in L_) / len(L_), 5), round(sum(q['lat'] for q in L_) / len(L_), 5), ''] for n, L_ in D.items() if n not in {t[0] for t in T} and not re.search(r'^(the|off|between) ', n)])
     for q in P:
-        i = q['id']; im = I.get(i) or []; m = dict(story='\n\n'.join(W[i]['text']), rec='', visit=v.get('noway', {}).get(i, ["Check that you can get to it before you set off."])[0], src=[B[x] for x in v['src'][i].split()], near=[[j, round(far(at[i], at[j]))] for j in sorted((j for j in at if j != i), key=lambda j: far(at[i], at[j]))[:6]])
+        i = q['id']; im = I.get(i) or []; m = dict(story='\n\n'.join(W[i]['text']), rec='', visit=v['noway'][i][0] if i in v.get('noway', {}) else v['visit'][i], src=[B[x] for x in v['src'][i].split()], near=[[j, round(far(at[i], at[j]))] for j in sorted((j for j in at if j != i), key=lambda j: far(at[i], at[j]))[:6]])
         if im: m['im'] = dict(pic(im[0]), **({'x': [pic(x) for x in im[1:]]} if im[1:] else {}))
         out(f'data/visit/more/{i}.json', m)
     # it opens on the town, where nearly everything is: the few places further out are found by moving the map. Opened on all of them, the middle is one white blur

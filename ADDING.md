@@ -332,7 +332,9 @@ James, 1 January 2027, 22:47: "We should be able to plan them from our normal uk
 - **Towns for the search** are the stations (`towns` in `content/visit/chigasaki.json`, from Japan's own address search) and the districts that the places are in. Japanese works as well, and so do the places' own names.
 - **On the trip,** distances are in miles and kilometres, and sunset is by the clock there. In their own country the button is Directions. In the other it's a quiet link, "See the route on Google Maps" (22:53), until "Go in second sight" is built.
 - **Places with no directions** (`noway` in `content/visit/chigasaki.json`, with what its Visiting says, and a 1 if it's private): the tanuki's grave, the two Jizo at people's homes, Omoyo's well and the old woman's rock. They can be stops, but Google's link leaves them out, and so does every tray.
-- **Not done:** real visiting notes, "Go in second sight", invitations by email and a kept copy for when there's no signal (a link can be sent), and suggested trips.
+- **Visiting notes** are `visit` in `content/visit/chigasaki.json`, one for each place, from the town's own walking maps, the temples' pages and visitors' accounts (2 January 2027). A place in `noway` has its note there instead. The build stops if a place has neither. Where a spot is only roughly known, or there's nothing left to see, the note says so.
+- **Suggested trips in Japan** are `trips` in the same file, in the form of `content/themes.json`, and each one's id begins `japan-`. Their pages are in `themes/` with the rest and are kept away from search engines and the sitemap (`japan()` in `tools/themes.py`). They're under Suggestions once Japan is chosen, and for somebody at that end they're first on Trips, with Dover next among the ones here. They're never in `data/themes.json`. The test is `python3 tools/test/suggest.py`.
+- **Not done:** "Go in second sight", invitations by email and a kept copy for when there's no signal (a link can be sent).
 - The test is `python3 tools/test/abroad.py`, as somebody here and somebody in Chigasaki.
 
 ## Stops that a page doesn't know
@@ -1269,6 +1271,10 @@ James said three more times that he couldn't see the sea at Chigasaki (18:58, 21
 - `&face=190` after `?go=ID` opens an end at that place, looking that way, and leads nobody: `visit-chigasaki.html?go=hamaori&face=190` is the beach.
 - **Checks:** `python3 tools/test/sea.py`.
 - **Rivers and lakes are left as land.**
+- **The white cliffs** (James, 2 January 2027, 07:05: "Try it"; on the test site only). Steep faces by the sea are a pale, cold white where the cliff is chalk. `CHALK` in `js/veil-sea.js` is a list of stretches of coast, and **Dover, from Folkestone Warren to Kingsdown, is the only one so far.** Another is one more line: west, south, east, north. Only put a line round cliffs that really are chalk.
+  - `white()` there finds the cliffs from the survey of heights (about 25 metres to a dot), and the height of each one's top edge, so that the turf above stays dark. **Don't take the steepness from the land as it's drawn:** that's made of big flat pieces, and the cliffs came out as shards.
+  - `chalk()` in `js/veil-lights.js` paints it: upright stains, thin broken seams of flint, a dark foot. A little of the white shows in the water in front.
+  - It knows about cliffs three or four miles off at most, which is as far as that survey is fetched, and it looks again when more ground comes.
 - It's in ordinary Second sight as well as the two ends, so **it needs James's word before it goes live,** with the rest of `js/veil-lights.js`.
 
 ## One site at both ends: a pilot, on the test site only
@@ -1306,6 +1312,10 @@ James, 1 January 2027, 20:42: "what it stops and what it starts and what it allo
 - **The first crossing is free, there and back. After that it takes an account to set off from their own side** (20:57). Coming back never does (`owes` in `js/crossing.js`).
 - **A ghost scanned from a chair counts in the other country** (20:58: "it's unlikely that you're ever going to go there"), and is listed on Your Haunted Isles under the town's name (`away` in `js/veil-reading.js`). In their own country they still have to go there.
 - None of this does anything on the live site's address.
+
+## The fox goes somewhere: on the test site only
+
+James, 2 January 2027, 06:50: "Ghosts that go through a looped animation where they move laterally just look fake as they repeat the motion over and over, like the fox". It used to trot in, stop, look and fade inside a small box, and start again from the other side. Now it goes over the real land (`roam` in `js/veil-visit.js`). It's standing at its place when somebody gets there. After about a quarter of a minute it goes off into the dark, and it's back later by another way, chosen at random each time. It stands still while it's scanned and while its tag is up, and Scan brings it back at once if it's away. `js/ghosts-folk.js` only draws it, from how fast it's going and which way (`S.road`). Anywhere without land, as in a picture or by the minecart, it stands and looks about. To give another beast the same, add its speed in metres a second to `ROAM`, and have its `act` read `S.road`. `python3 tools/test/fox.py`.
 
 ## The portal on the map: on the test site only
 
