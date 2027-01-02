@@ -35,7 +35,7 @@
     if (o.open) { map.touchZoomRotate.disableRotation(); hands(false); }
     function hands(on) { HANDS.forEach((h) => map[h][on ? "enable" : "disable"]()); if (on) map.touchZoomRotate.disableRotation(); }
     /* the whole trip, or only the stops that are close together when somebody asks for them */
-    let only = null; const view = (ms) => { S = o.stops(); if (!S.length) return; const L = (only || S).filter((p) => S.includes(p)); map.resize(); if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: 10 }); return; } const b = new maplibregl.LngLatBounds(); L.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: o.pad ? o.pad() : 44, maxZoom: only ? 16 : 12, duration: ms || 0 }); };
+    let only = null; const view = (ms) => { S = o.stops(); if (!S.length) return; const L = (only || S).filter((p) => S.includes(p)); map.resize(); if (S.length === 1) { map.jumpTo({ center: [S[0].lon, S[0].lat], zoom: S[0].isle ? 13 : 10 }); return; } const b = new maplibregl.LngLatBounds(); L.forEach((p) => b.extend([p.lon, p.lat])); map.fitBounds(b, { padding: o.pad ? o.pad() : 44, maxZoom: 16 /* as close as it takes to tell them apart. It stopped at 12, so three stops in one town were one marker in the middle of an empty map (James, 2 January 2027, 06:33) */, duration: ms || 0 }); };
     const fit = () => { only = null; view(); };
     fit(); addEventListener("resize", () => { if (!o.open || !o.open()) view(); });
     let marks = []; const ms = matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 900;
