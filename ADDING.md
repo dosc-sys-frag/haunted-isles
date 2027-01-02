@@ -320,6 +320,38 @@ The four sets of lettering are our own files, in `fonts/`, since 29 December 202
 - The version is in the file's name. If a file changes, give it a new name, because phones keep them (`sw.js`).
 - A new weight or a new face is another 20 to 50 KB on every page that uses it. Try to do without.
 
+## Pictures in the diary
+
+James, 2 January 2027, 13:24. They used to stay on the phone they were added on. Now each goes to the account as a file of its own, in the private bucket `diary` in Supabase, at `<person>/<trip or sighting>/<place>/<what's in it>.jpg`, and `pics` on the diary's row lists them. `js/pictures.js` does it, last, so that a picture that won't go never stops the words or the trips.
+
+- **`js/pictures.js` is fetched with `js/account.js`'s mark on its address,** so a change to it needs something changed in `js/account.js` as well, or phones keep the old one.
+- **`pics_` and `left` in `js/account.js`** are the way in to it.
+- **`hi-pics` is what this device and the account agreed on last time.** It's how a new picture is told from one that was deleted on another phone. Don't clear it by itself.
+- **The list only changes if it's still what was read,** so two phones at once can't lose each other's. `put()` in `js/diary.js` does the same for a page that was open while one arrived.
+- **Limits:** 2 MB each and 300 for each person, and the free plan holds a gigabyte in all, about 3,000 pictures. Past that the diary says that some haven't been saved, and they stay on the phone.
+- **Deleting an account** deletes the files first (`burn`), because the database can't take them with it. If that fails, the account stays and it says so.
+- **Anything new that's kept beside the favourites** can have up to 40 letters in its name. One that the database refuses is left behind by itself now, and everything else still goes.
+
+**Taking a scanned or glimpsed ghost off:** the cross on it on Your Haunted Isles (`off` in `js/veil-reading.js`). It can be put back, or scanned again.
+
+**Invitations by email to a trip in Japan** go out like the others. The ferryman reads the places from `data/visit/japan-list.json` on the live site.
+
+## Pictures in the diary
+
+James, 2 January 2027, 13:24. They used to stay on the phone they were added on. Now each goes to the account as a file of its own, in the private bucket `diary` in Supabase, at `<person>/<trip or sighting>/<place>/<what's in it>.jpg`, and `pics` on the diary's row lists them. `js/pictures.js` does it, last, so that a picture that won't go never stops the words or the trips.
+
+- **`js/pictures.js` is fetched with `js/account.js`'s mark on its address,** so a change to it needs something changed in `js/account.js` as well, or phones keep the old one.
+- **`pics_` and `left` in `js/account.js`** are the way in to it.
+- **`hi-pics` is what this device and the account agreed on last time.** It's how a new picture is told from one that was deleted on another phone. Don't clear it by itself.
+- **The list only changes if it's still what was read,** so two phones at once can't lose each other's. `put()` in `js/diary.js` does the same for a page that was open while one arrived.
+- **Limits:** 2 MB each and 300 for each person, and the free plan holds a gigabyte in all, about 3,000 pictures. Past that the diary says that some haven't been saved, and they stay on the phone.
+- **Deleting an account** deletes the files first (`burn`), because the database can't take them with it. If that fails, the account stays and it says so.
+- **Anything new that's kept beside the favourites** can have up to 40 letters in its name. One that the database refuses is left behind by itself now, and everything else still goes.
+
+**Taking a scanned or glimpsed ghost off:** the cross on it on Your Haunted Isles (`off` in `js/veil-reading.js`). It can be put back, or scanned again.
+
+**Invitations by email to a trip in Japan** go out like the others. The ferryman reads the places from `data/visit/japan-list.json` on the live site.
+
 ## How heavy a page can be
 
 `tools/heavy.py` has a limit for each kind of page: how big it is, and how much script and style it fetches. `check.py` stops when one is over, and says which. `python3 tools/heavy.py` shows them all. It also stops a picture of more than 800 KB, or a small copy for a card of more than 65. When something is over, look first for what can wait until the page is on the screen. Raise a limit only when it's worth the wait, and tell James what it costs.
@@ -1504,3 +1536,16 @@ James, 1 January 2027: "I love the way the landscape is 3d and has hills and the
 - **What's behind a hill** (`hides`, `above` and `row` in `js/veil-ground.js`; James, 1 January 2027, 21:35: "everything is constantly glitching in terms of where vertical labels are, where roads are. Sometimes it's blinking in and out"). The table that says so was made round the spot where the land was laid out, and was wrong about half of the time at Dover once somebody had gone 150 metres from there. More than 8 metres from it there's another now, made round where they are, one direction at a time and only for the directions that are asked for, at most 70 in a picture. `tools/test/visit.py` holds it against the real ground. **Names and lights glide to a new height** and never hop (`glide` in `draw`, `js/veil.js`). All of this is in ordinary Second sight too, so it goes live only on James's word.
 - **Only the land that can be seen is drawn, when somebody has moved on as well** (`see`, in `draw` in `js/veil-lights.js`; 1 January 2027). The dots are sorted into 33 slices round the spot where they were laid out, and a slice that's behind somebody isn't drawn. That only held while they stood on that spot: 20 metres from it all 33 were drawn, which was nearly four times the work (257,000 dots for 69,000) for as long as anybody glided, walked on, or waited for new dots. Now lines are run out from where they are, across what they can see, and each slice that a line crosses is drawn: about 12 of the 32 on a phone. More than 1,000 metres from the spot, all of it is drawn. **The minecart is as it was,** with all of it drawn (`moved` is 2 there: `js/veil-ground.js`). `node tools/test/slices.js` takes the lines out of the file and tries them on 21,000 views, and no dot that could be on the screen may be in a slice that's left out. Run it after any change to how the dots are sorted (`W`, in `core`) or chosen. It's in ordinary Second sight too, so it goes live with the rest of `js/veil-lights.js`, on James's word.
 - **Every phone starts at `lite` 1,** so that isn't a sign that it's struggling. Only 2 is, and only then are there fewer dots. The first version got this wrong, and James's iPhone had a sixth of them.
+
+
+## The Japanese pages
+
+Everything under `ja/` is made by `tools/ja.py`, the last step of `tools/build.py`, and is never edited by hand. Live since 2 January 2027 (James, 13:14: "build it and push it live").
+
+- **What to edit:** `content/ja/`. The places are in its `.md` files, one after another, and the buttons and messages are in `words.json`, by their English. The top of `tools/ja.py` says what each file is.
+- **How it works:** each page is the English one with `js/ja.js` in front of its scripts. The English scripts go on writing English, and `js/ja.js` turns it into Japanese before it's drawn. So a new button or message in English shows in English on the Japanese pages until it has a line in `words.json`. `Ja.missing()` in the browser's console lists what's had none.
+- **A place:** add it to a file in `content/ja/` and build. It gets its own page, its name on the map and a line on the Japanese Places page. A place with no Japanese keeps its English, under a line that says so.
+- **When the English changes:** `check.py` names any place whose English has changed since. Put the Japanese right, take its line out of `content/ja/from.json`, and build.
+- **The switch** is in `js/nav.js`, in the menu and at the foot of every page with a foot. The phone's own language decides only for somebody who has never touched the switch. The choice is `hi-lang` in localStorage.
+- **Left out until they're in Japanese:** the almanac, tales, trips, favourites, the account, About, and the filters for lines, hollow ways, shapes and crop circles. `css/ja.css` hides the buttons.
+- A place of that kind is 奇談. The names for everything else are in the project's `JAPANESE-step-1-look-and-words.md`.
